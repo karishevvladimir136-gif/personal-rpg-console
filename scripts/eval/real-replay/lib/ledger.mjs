@@ -40,6 +40,9 @@ export const LEDGERS = {
   providers1: { file: join(ROOT, "docs", "runs", "anthropic-providers-1-ledger.json"), capUsd: 6,
     label: "the Anthropic providers stage (O = OpenRouter, B = Amazon Bedrock)", stageCaps: { O: 3, B: 3 },
     markdown: join(ROOT, "docs", "runs", "anthropic-providers-1-ledger.md") },
+  // The English voice layer (docs/stages/VOICE_EN_1.md): the one paid smoke of part 7 via OpenRouter, $8.
+  voiceen1: { file: join(ROOT, "docs", "runs", "voice-en-1-ledger.json"), capUsd: 8, label: "VOICE_EN_1 (the English voice smoke)",
+    markdown: join(ROOT, "docs", "runs", "voice-en-1-ledger.md") },
 };
 export const DEFAULT_LEDGER = "fixs2";
 export const LEDGER_FILE = LEDGERS[DEFAULT_LEDGER].file;

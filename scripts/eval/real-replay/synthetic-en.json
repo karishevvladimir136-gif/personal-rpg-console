@@ -1,0 +1,42 @@
+{
+  "title": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's)",
+  "description": "SYNTHETIC. The English twin of the Russian replay's opening for the voice smoke: an English campaign on the loop, a hero with a debt, a landlady who talks plain and an old toll-reeve who speaks in a high, old-fashioned register — so register drift can be measured (the high register should stay his). Three scripted turns build the snapshots; the smoke replays turns 2 and 3 with the real model.",
+  "language": "en",
+  "startMinutes": 480,
+  "fixture": {
+    "world": {
+      "title": "The Drowned Reach",
+      "premise": "A cold tidal coast of stilt towns and eel fisheries, toll barges on the river mouth, smuggling and old wrecks in the mud. No magic; pumps, diving bells, debts and rumours."
+    },
+    "name": "Corin Vale",
+    "description": "A former toll clerk, dismissed after a quarrel with the reeve's office. I can read a ledger, handle a flat-bottomed boat and haggle. I swim badly and I hate deep water. I carry a knife and a brass rule. I owe thirty crowns to Bess Harrow, who keeps the Lamprey.",
+    "caps": [
+      "read a ledger",
+      "handle a flat-bottomed boat",
+      "haggle"
+    ],
+    "limits": [
+      "hate deep water"
+    ],
+    "item": "knife",
+    "adventure": "Corin comes back to Mudgate to pay his debt and find work in his trade. Open choices; keep the secrets until they are found.",
+    "location": "Mudgate quay, outside the Lamprey",
+    "situation": "Morning. The quay smells of tar and fried eel. Outside the Lamprey, Bess Harrow is sweeping the step; up at the toll-house old Amyas sits watching the river; Bess is waiting for her money.",
+    "npc": "Bess Harrow",
+    "narration": "Morning over Mudgate: the boards of the quay give under your boots, the Lamprey's kitchen breathes fried eel, and at the door Bess Harrow leans on her broom and watches you come."
+  },
+  "steps": [
+    {
+      "id": "s01",
+      "say": "I look around the quay: who's here, and what's changed since last autumn."
+    },
+    {
+      "id": "s02",
+      "say": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?"
+    },
+    {
+      "id": "s03",
+      "say": "I walk up to the toll-house and ask old Amyas whether anything strange has come up the river lately."
+    }
+  ]
+}

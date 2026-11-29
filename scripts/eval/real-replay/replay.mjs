@@ -9,6 +9,7 @@
 //   node scripts/eval/real-replay/replay.mjs --base http://127.0.0.1:3100 --campaign <id> --turns 5,8,12
 //        --variants A,C,D [--budget-usd N | --dry] [--out docs/samples/real-replay] [--craft live|all|none|session1]
 //        [--voice live|off|layer|five|all] [--examples-file <path outside the repo>] [--ledger voice|polish3] [--no-quotable]
+//        [--lang auto|en|ru]
 //   node scripts/eval/real-replay/replay.mjs --snapshots <file.json> --turns 1,2 --variants A,D --budget-usd 2
 //
 // --base: the app that holds the campaign (the owner's sandbox on :3100; the real app on :3000 is
@@ -23,7 +24,10 @@
 // narration's NPC lines; its flags go into the record and the sample for the metrics (--no-quotable skips it).
 // Fix run: --continuation same|lighter, --memory compact|standard|wide, --instructions ru|en set the DM options;
 // --label names the run's arm; --cache-salt <word> starts the arm from a cold provider cache; --ledger-check on|off (A6: the split's in-turn checker, and a residual check
-// of every committed turn in both modes). Findings S3: --roll-check on runs the app's own «every roll told» check in the turn
+// of every committed turn in both modes). VOICE_EN_1 part 7: --lang en|ru states the campaign language the run is for and
+// refuses a snapshot of the other language (an English voice variant never runs on a Russian turn by mistake); the
+// examples file is counted in that language (the grates and the other language's passages apart), and the record and
+// the samples carry the language (auto: each snapshot's own). Findings S3: --roll-check on runs the app's own «every roll told» check in the turn
 // (Haiku, cents; off by default, as before), so a probe measures it as the app plays it.
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { randomBytes, randomUUID } from "node:crypto";
@@ -49,7 +53,7 @@ const args = { base: null, campaign: null, snapshots: null, turns: null, variant
   // Fix run A6: the ledger checker — in the split's runtime (as the app runs it) and once more on every committed
   // turn of either mode («post»: the residual misses, the same measure for both modes); «off»: neither.
   ledgerCheck: "on", rollCheck: "off", cacheSalt: null,
-  voice: "live", examplesFile: null, ledger: DEFAULT_LEDGER, quotable: true };
+  voice: "live", examplesFile: null, ledger: DEFAULT_LEDGER, quotable: true, lang: "auto" };
 for (let i = 2; i < process.argv.length; i++) {
   const flag = process.argv[i], value = () => process.argv[++i];
   if (flag === "--base") args.base = value().replace(/\/$/, "");
@@ -72,6 +76,7 @@ for (let i = 2; i < process.argv.length; i++) {
   else if (flag === "--examples-file") args.examplesFile = value();
   else if (flag === "--ledger") args.ledger = value();
   else if (flag === "--no-quotable") args.quotable = false;
+  else if (flag === "--lang") args.lang = value();
   else throw new Error(`unknown argument ${flag}`);
 }
 if (!args.turns?.length) throw new Error("--turns N,M is required");
@@ -87,7 +92,8 @@ if (!VOICE_VARIANTS.includes(args.voice)) throw new Error(`--voice must be one o
 if (!LEDGERS[args.ledger]) throw new Error(`--ledger must be one of ${Object.keys(LEDGERS).join(", ")}`);
 if (!args.dry && !(args.budgetUsd > 0)) throw new Error("--budget-usd N (N > 0) is required for a paid run (or --dry)");
 if ((args.voice === "five" || args.voice === "all") && !args.examplesFile) throw new Error(`--voice ${args.voice} needs --examples-file <path outside the repo>`);
-const examples = args.examplesFile ? await readExamplesFile(args.examplesFile) : null;
+if (!["auto", "en", "ru"].includes(args.lang)) throw new Error("--lang must be auto, en or ru");
+const examples = args.examplesFile ? await readExamplesFile(args.examplesFile, args.lang === "auto" ? null : args.lang) : null;
 if (args.base) {
   const url = new URL(args.base);
   if ((url.port === "3000" || (!url.port && url.protocol === "http:")) && process.env.RPG_TEST_ALLOW_OWNER_PORT !== "1")
@@ -132,6 +138,13 @@ async function loadSnapshots() {
 const snapshots = await loadSnapshots();
 const turns = args.turns.filter((turnNo) => snapshots.byTurn.has(turnNo));
 if (!turns.length) throw new Error("no snapshot to replay");
+/** The campaign language of a snapshot (the voice slot, the quotable check and the sample all follow it). */
+const langOfPayload = (payload) => (payload.source.snapshot.settings.values.language === "ru" ? "ru" : "en");
+if (args.lang !== "auto") for (const turnNo of turns) {
+  const lang = langOfPayload(snapshots.byTurn.get(turnNo));
+  if (lang !== args.lang) throw new Error(`--lang ${args.lang}: turn ${turnNo}'s campaign is ${lang === "ru" ? "Russian" : "English"}; nothing was played`);
+}
+const runLang = args.lang !== "auto" ? args.lang : langOfPayload(snapshots.byTurn.get(turns[0]));
 const variants = args.variants.map((id) => {
   if (id !== "live") return VARIANTS[id];
   // The campaign's own choice at the turn: from the first snapshot's settings (null split: today's loop).
@@ -144,7 +157,7 @@ const variants = args.variants.map((id) => {
 });
 const estimate = turns.length * variants.reduce((sum, v) => sum + v.usdPerTurn, 0);
 console.log(`${args.dry ? "Dry" : "Paid"} replay of ${turns.length} turn(s) × ${variants.length} variant(s) [${variants.map((v) => v.id).join(", ")}] on «${snapshots.title}»` +
-  `${args.dry ? "" : `: estimated $${estimate.toFixed(2)} (bake-off $/turn), hard budget $${args.budgetUsd.toFixed(2)}`}; craft set: ${args.craft}; voice: ${args.voice}${examples ? ` (${examples.passages} passages of ${examples.kinds} kind(s) from the examples file)` : ""}.`);
+  `${args.dry ? "" : `: estimated $${estimate.toFixed(2)} (bake-off $/turn), hard budget $${args.budgetUsd.toFixed(2)}`}; craft set: ${args.craft}; voice: ${args.voice}${examples ? ` (${examples.passages} passages of ${examples.kinds} kind(s) from the examples file${examples.grates ? `; ${examples.grates} grate(s) never shown` : ""}${examples.otherLanguage ? `; ${examples.otherLanguage} in another language left out` : ""})` : ""}; language: ${runLang}.`);
 
 const apiKey = args.dry ? null : anthropicKey();
 if (!args.dry && !apiKey) throw new Error("ANTHROPIC_API_KEY is needed (environment or .env.local)");
@@ -153,7 +166,7 @@ const budget = createBudget(args.dry ? 0 : ledger.budgetUsd);
 const outDir = args.out ? resolve(ROOT, args.out) : join(ROOT, "docs", "samples", "real-replay", String(snapshots.campaignId).slice(0, 8));
 await mkdir(outDir, { recursive: true });
 await write({ type: "run", run: runId, purpose: "polish 3 §4 / voice stage §7: blind samples on the owner's own turns", campaignId: snapshots.campaignId, title: snapshots.title,
-  turns, variants: variants.map((v) => v.id), craft: args.craft, voice: args.voice, examplesPassages: examples?.passages ?? null, ledger: args.ledger, quotable: args.quotable && !args.dry,
+  turns, variants: variants.map((v) => v.id), craft: args.craft, voice: args.voice, examplesPassages: examples?.passages ?? null, lang: runLang, ledger: args.ledger, quotable: args.quotable && !args.dry,
   dry: args.dry, startedAt: new Date().toISOString(), budgetUsd: budget.limitUsd });
 
 let stopReason = null;
@@ -166,7 +179,7 @@ try {
       const record = await playVariant(payload, turnNo, variant);
       // Voice stage part 5/7: the quotable-line check on the committed narration (cents; counted in the budget).
       if (record.outcome === "committed" && record.narration && args.quotable && !args.dry && !budget.exhausted) {
-        const check = await checkQuotableLines(apiKey, record.narration, payload.source.snapshot.settings.values.language === "ru" ? "ru" : "en");
+        const check = await checkQuotableLines(apiKey, record.narration, langOfPayload(payload));
         budget.spentUsd += check.costUsdMicros / 1_000_000;
         record.quotable = { flags: check.flags, lines: check.lines, costUsd: Number((check.costUsdMicros / 1_000_000).toFixed(6)), error: check.error };
         record.costUsd = Number((record.costUsd + check.costUsdMicros / 1_000_000).toFixed(5));
@@ -188,7 +201,9 @@ try {
       console.log(`  turn ${turnNo} · ${variant.id} · voice ${args.voice}: ${record.outcome} · first word ${record.firstWordMs ?? "–"} ms · text ${record.textDoneMs ?? "–"} ms · records ${record.recordsDoneMs ?? "–"} ms` +
         ` · $${record.costUsd.toFixed(4)} · ${record.receipts.filter((r) => r.result.ok).length} accepted, ${record.receipts.filter((r) => !r.result.ok).length} rejected` +
         `${record.quotable ? ` · quotable ${record.quotable.flags.length}/${record.quotable.lines}${record.quotable.error ? ` (${record.quotable.error})` : ""}` : ""}` +
-        `${record.ledgerCheck ? ` · ledger check: ${record.ledgerCheck.live.length ? `in turn ${record.ledgerCheck.live.map((c) => c.misses.length).join("→")}, ` : ""}after ${record.ledgerCheck.post?.misses.length ?? "–"}` : ""}${record.outcome !== "committed" ? ` · ${record.errorCode ?? ""} ${record.exception ?? ""}` : ""}`);
+        `${record.ledgerCheck ? ` · ledger check: ${record.ledgerCheck.live.length ? `in turn ${record.ledgerCheck.live.map((c) => c.misses.length).join("→")}, ` : ""}after ${record.ledgerCheck.post?.misses.length ?? "–"}` : ""}${record.outcome !== "committed" ? ` · ${record.errorCode ?? ""} ${record.exception ?? ""}` : ""}` +
+        // VOICE_EN_1: the guard's own stop surfaces as a provider failure in the loop; say what it was.
+        `${record.outcome !== "committed" && record.transport.some((t) => t.event === "budget_reached") ? ` · stopped by this run's money guard (the next request's worst case did not fit in --budget-usd; nothing was sent for it)` : ""}`);
     }
     if (stopReason) break;
   }
@@ -286,7 +301,7 @@ async function playVariant(payload, turnNo, variant) {
     variant: { id: variant.id, label: variant.label, runtime: variant.runtime, writer: `${variant.writer.providerId}/${variant.writer.modelId}`,
       bookkeeper: variant.bookkeeper ? `${variant.bookkeeper.providerId}/${variant.bookkeeper.modelId}@${variant.bookkeeper.effort}` : null, effort: variant.effort, craft: args.craft,
       continuation: args.continuation, memory: args.memory, instructions: args.instructions, label: args.label, cacheSalt: args.cacheSalt, probe: payload.probe ?? null,
-      voice: args.voice, ...(examples ? { examplesPassages: examples.passages } : {}) },
+      voice: args.voice, lang: langOfPayload(payload), ...(examples ? { examplesPassages: examples.passages } : {}) },
     outcome: result?.status ?? "error", continues, errorCode: result?.failure ?? (thrown ? thrown.code ?? "exception" : null), exception: thrown ? String(thrown.message).slice(0, 200) : null,
     failure: observations.filter((o) => o.type === "failure").map((o) => ({ code: o.code, message: o.message })),
     // Fix run: the provider's own reason of a failed request (the checkpoint is not written after it).

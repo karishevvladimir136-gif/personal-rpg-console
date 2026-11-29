@@ -467,3 +467,47 @@ test("§6 the metrics script: --lang en over synthetic samples, the examples ove
     await assert.rejects(run(process.execPath, ["--experimental-transform-types", "--no-warnings", script, dir, "--examples-file", join(root, "README.md")], { cwd: root }), /must point outside the repository/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+// --- Part 7: the replay's --lang, the English synthetic campaign and its examples ---------------------------------
+
+test("§7 the English synthetic campaign builds, its examples file is written outside the repo only, and the replay counts it by language and refuses a turn of the other language", async () => {
+  const run = promisify(execFile);
+  const root = new URL("..", import.meta.url).pathname;
+  const dir = await mkdtemp(join(tmpdir(), "voice-en-replay-"));
+  const out = `scripts/eval/out/voice-en-1-test-${randomUUID().slice(0, 8)}.json`;
+  try {
+    const synthetic = join(root, "scripts", "eval", "real-replay", "synthetic.mjs");
+    const built = await run(process.execPath, ["--experimental-transform-types", "--no-warnings", synthetic, "--lang", "en", "--out", out, "--examples-out", join(dir, "examples.md")], { cwd: root });
+    assert.match(built.stdout, /synthetic English examples \(7 passages, written by the session\)/);
+    assert.match(built.stdout, /3 synthetic snapshot\(s\) written/);
+    const snapshots = JSON.parse(await readFile(join(root, out), "utf8")).snapshots;
+    assert.equal(snapshots[1].payload.source.snapshot.settings.values.language, "en");
+    assert.equal(snapshots[1].payload.input.input, "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?");
+    await assert.rejects(run(process.execPath, ["--experimental-transform-types", "--no-warnings", synthetic, "--lang", "en", "--examples-out", join(root, "docs", "x.md")], { cwd: root }), /must point outside the repository/);
+    // The examples file, counted for an English campaign: six the DM may see, the grate apart, one high passage.
+    const { readExamplesFile, voiceVariant } = await import("../scripts/eval/real-replay/lib/voice.mjs");
+    const examples = await readExamplesFile(join(dir, "examples.md"), "en");
+    assert.deepEqual({ passages: examples.passages, grates: examples.grates, otherLanguage: examples.otherLanguage, high: examples.high }, { passages: 6, grates: 1, otherLanguage: 0, high: 1 });
+    await writeFile(join(dir, "ru.md"), "## торг\nСинтетический отрывок.", "utf8");
+    await assert.rejects(readExamplesFile(join(dir, "ru.md"), "en"), /no passage the DM can be shown in English/);
+    assert.equal((await readExamplesFile(join(dir, "ru.md"))).passages, 1, "without a language nothing is filtered (the voice stage's behaviour)");
+    // The «five» variant on the English turn: the English layer, five examples, at most one high, never the grate.
+    const payload = snapshots[1].payload;
+    const five = voiceVariant(payload, "five", examples);
+    const context = buildDmLoopContext(five.source, five.input);
+    const layer1 = context.system[0].text;
+    assert.ok(layer1.includes(VOICE_LAYER_EN) && layer1.includes(VOICE_EXAMPLES_HEAD_EN));
+    assert.equal((layer1.match(/<example /g) ?? []).length, 5);
+    assert.ok((layer1.match(/<example [^>]*register="high"/g) ?? []).length <= 1);
+    assert.doesNotMatch(layer1, /creditors|must never reach the prompt/, "the grate never reaches the prompt");
+    assert.ok(context.system.at(-1).text.endsWith(VOICE_REMINDER_EN));
+    const off = voiceVariant(payload, "off", null);
+    assert.ok(!buildDmLoopContext(off.source, off.input).system[0].text.includes(VOICE_LAYER_EN), "off: the prompt before the voice stages");
+    // The replay refuses an English turn under --lang ru before it writes anything.
+    const replay = join(root, "scripts", "eval", "real-replay", "replay.mjs");
+    await assert.rejects(run(process.execPath, ["--experimental-transform-types", "--no-warnings", replay, "--snapshots", out, "--turns", "2", "--variants", "A", "--voice", "layer", "--lang", "ru", "--dry"], { cwd: root }),
+      /--lang ru: turn 2's campaign is English; nothing was played/);
+    const ledger = await import("../scripts/eval/real-replay/lib/ledger.mjs");
+    assert.equal(ledger.ledgerSpec("voiceen1").capUsd, 8, "the stage's own ledger, $8");
+  } finally { await rm(dir, { recursive: true, force: true }); await rm(join(root, out), { force: true }); }
+});

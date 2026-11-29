@@ -6,20 +6,27 @@
 // isolated copy's source only; the snapshot's own samples are replaced, never kept alongside.
 import { readFile } from "node:fs/promises";
 import { isAbsolute, relative, resolve } from "node:path";
-import { parseVoicePassages } from "../../../../src/lib/gameplay/dm-loop/voice.ts";
+import { isNegativeKind, parseVoicePassages, passageLanguage } from "../../../../src/lib/gameplay/dm-loop/voice.ts";
 import { ROOT } from "./ledger.mjs";
 
 export const VOICE_VARIANTS = ["live", "off", "layer", "five", "all"];
 
-/** The examples file must lie outside the repository (the bank is private and the repo is public). */
-export async function readExamplesFile(path) {
+/** The examples file must lie outside the repository (the bank is private and the repo is public). VOICE_EN_1: with
+ * the campaign's language ("ru" | "en") the counts are the passages the DM can be shown — the owner's grates and the
+ * passages in the other language are counted apart (the voice slot leaves them out), and a file with none left is refused. */
+export async function readExamplesFile(path, language = null) {
   const full = resolve(path);
   const inside = !relative(ROOT, full).startsWith("..") && !isAbsolute(relative(ROOT, full));
   if (inside) throw new Error(`--examples-file must point outside the repository (got ${path})`);
   const text = await readFile(full, "utf8");
-  const passages = parseVoicePassages(text);
-  if (!passages.length) throw new Error(`--examples-file ${path}: no passage found (passages are separated by a line ---)`);
-  return { text, passages: passages.length, kinds: [...new Set(passages.map((row) => row.kind ?? ""))].length };
+  const parsed = parseVoicePassages(text);
+  if (!parsed.length) throw new Error(`--examples-file ${path}: no passage found (passages are separated by a line ---)`);
+  const positives = parsed.filter((row) => !isNegativeKind(row.kind));
+  const wanted = language === "ru" ? "Russian" : language === "en" ? "English" : null;
+  const usable = wanted ? positives.filter((row) => passageLanguage(row.text) === wanted) : positives;
+  if (!usable.length) throw new Error(`--examples-file ${path}: no passage the DM can be shown${wanted ? ` in ${wanted}` : ""} (grates ${parsed.length - positives.length}, other language ${positives.length - usable.length})`);
+  return { text, passages: usable.length, kinds: [...new Set(usable.map((row) => row.kind ?? ""))].length,
+    grates: parsed.length - positives.length, otherLanguage: positives.length - usable.length, high: usable.filter((row) => row.register === "high").length };
 }
 
 /** The copy's source for the voice variant; `examples` is the result of readExamplesFile (five/all). */

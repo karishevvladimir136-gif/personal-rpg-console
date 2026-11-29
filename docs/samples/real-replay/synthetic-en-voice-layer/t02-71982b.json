@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "scene": "t02",
+  "title": "Turn 2",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 2, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t2",
+  "createdAt": "2026-11-29T09:32:21.514Z",
+  "run": "real-replay-20261129-093110",
+  "record": "docs/runs/real-replay-20261129-093110.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "layer"
+  },
+  "before": {
+    "input": "I look around the quay: who's here, and what's changed since last autumn.",
+    "narration": "You look around: the quay, the barges, Bess at the Lamprey's door with her broom, and up at the toll-house old Amyas watching the river."
+  },
+  "turns": [
+    {
+      "step": "t2",
+      "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+      "outcome": "committed",
+      "narration": "Bess doesn't stop sweeping when you come up. The broom keeps working the same board long after it's clean. She lets you say all of it, the debt, the paying, the work first, before she looks at you.\n\n\"You said that last autumn too. Then you were gone by the Thursday.\"\n\nShe knocks the broom head against the step and a fish scale comes loose.\n\n\"Work. Right.\" She glances up the quay at the toll-house on its pilings, where old Amyas sits with a blanket over his knees and his eyes on the river. \"Tobin Marsh drowned. A fortnight back. The lad they put on your stool after they threw you off it.\" She says it flat, the way the quay says everything. \"They reckon he went off the toll steps in the dark. They found him in the eel traps at Cobb's Reach two days later.\"\n\nThe broom moves again.\n\n\"So Amyas has no clerk. He's writing the chits himself, and he can't see past his own nose. Barges are queueing half the tide. The reeve's office hasn't sent anyone.\" She shrugs. \"Maybe nobody wants a drowned man's stool.\"\n\nA carter goes by with a load of withies and she waits until he's passed.\n\n\"Widow Pell's been in twice. Says she carried four ton and got charged for six. Nobody listens to Pell.\"\n\nShe turns the broom over and looks at the bristles as if they've let her down.\n\n\"Amyas would take you on. He liked you, God knows why. The reeve's office won't like it.\" The broom stops. \"That's your trouble, not mine. Mine's thirty crowns.\"\n\nInside, somebody drops a pan. She turns her head and shouts at it, and when she turns back she's sweeping again.\n\nUp on the toll-house gallery, Amyas has seen you. He hasn't waved, but he's stopped watching the river.",
+      "firstWordMs": 31829,
+      "textDoneMs": 67451,
+      "recordsDoneMs": 67451,
+      "durationMs": 67451,
+      "requests": 1,
+      "effort": "high",
+      "tension": "calm",
+      "tokens": {
+        "input": 33478,
+        "output": 6892,
+        "cached": 0,
+        "cacheWrite": 33474,
+        "cacheWrite1h": 30824
+      },
+      "cacheReadShare": 0,
+      "costUsd": 0.39813,
+      "quotable": {
+        "flags": [],
+        "lines": 10,
+        "costUsd": 0.000198,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "advance_time",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_place",
+          "upsert_place",
+          "quest",
+          "quest",
+          "note_character",
+          "note_world",
+          "note_world",
+          "note_world",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "Time passes: 10 minutes",
+          "Faction: The reeve's office",
+          "New place: Mudgate toll-house",
+          "A rumour of a place: Cobb's Reach",
+          "Debt: Thirty crowns to Bess Harrow",
+          "Lead: A drowned man's stool"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "calm",
+          "reason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.39813,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}

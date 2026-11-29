@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "scene": "t03",
+  "title": "Turn 3",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 3, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t3",
+  "createdAt": "2026-11-29T09:33:59.413Z",
+  "run": "real-replay-20261129-093246",
+  "record": "docs/runs/real-replay-20261129-093246.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "off"
+  },
+  "before": {
+    "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+    "narration": "“Work, is it,” says Bess. “You owe me thirty crowns, Corin. Don't think I've forgotten.”"
+  },
+  "turns": [
+    {
+      "step": "t3",
+      "input": "I walk up to the toll-house and ask old Amyas whether anything strange has come up the river lately.",
+      "outcome": "committed",
+      "narration": "The toll-house sits on its own stilts at the mouth of the cut, twelve steps up from the quay. The steps are greener than you remember. Halfway up you can smell Amyas's pipe: cheap leaf with river damp in it. He's where he always is, on a stool under the overhang, a blanket over his knees and his eyes on the water. He doesn't turn his head until you're on the top step.\n\n\"Corin Vale,\" he says. \"Thought that was your walk. Bess seen you yet?\"\n\nHe doesn't wait for an answer, because the whole quay heard it. He moves the pipe to the other side of his mouth and thinks about your question for a while, the way he always did. Below you a barge called the *Margery* is poling in on the flood with its hold full of peat. Nobody looks up at either of you.\n\n\"Strange,\" he says at last. \"Depends what you call strange. Eels have come up bad from the Sallow side these three weeks. Green under the gills, dead in the pots. Ned Cotter says it's the cold. Ned Cotter says a lot.\"\n\nHe taps the pipe against the rail.\n\n\"And there's a barge goes up at slack water, middle of the night. No lantern. Low in the water going up, lower coming down, which is the wrong way round for anything honest. I've counted it three nights out of the last seven. I don't sleep much.\" He jerks his chin at the shut door behind him. \"Young Pell keeps the book now, since you. I had a look at it Sunday while he was at his dinner. That barge isn't in it. Not once.\"\n\nHe goes quiet for a moment and watches the *Margery* tie up.\n\n\"Then this. Came up in Cotter's eel trap off the Sallow bank, tangled in the withies.\" He feels in his coat and holds it out on his palm. It's a disc of lead about as wide as a crown piece, gone grey and soft at the edges, with a cut end of cord still threaded through it. Someone pressed a mark into one face: a bell inside a ring, with letters round the rim too worn to read. The other face has a single stamped mark, sharp and new-looking, as if it went on long after the first.\n\n\"Cotter wanted to melt it for sinkers. I gave him a penny for it.\" Amyas keeps his hand out and doesn't give it to you, just shows it. \"You did seals and tallies for the office four years, lad. You tell me what that is.\"",
+      "firstWordMs": 21275,
+      "textDoneMs": 68068,
+      "recordsDoneMs": 68068,
+      "durationMs": 68068,
+      "requests": 1,
+      "effort": "high",
+      "tension": "tense",
+      "tokens": {
+        "input": 32818,
+        "output": 6718,
+        "cached": 32814,
+        "cacheWrite": 0,
+        "cacheWrite1h": 0
+      },
+      "cacheReadShare": 1,
+      "costUsd": 0.14152,
+      "quotable": {
+        "flags": [],
+        "lines": 9,
+        "costUsd": 0.000202,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "upsert_place",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "item",
+          "quest",
+          "note_world",
+          "note_world",
+          "note_world",
+          "note_world",
+          "note_character",
+          "note_character",
+          "move_party",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "New place: Mudgate toll-house",
+          "Amyas now has: lead seal with a bell mark",
+          "Lead: The barge with no lantern",
+          "Travel: Mudgate toll-house (5 minutes)"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "tense",
+          "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.14152,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "scene": "t02",
+  "title": "Turn 2",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 2, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t2",
+  "createdAt": "2026-11-29T09:30:01.326Z",
+  "run": "real-replay-20261129-092853",
+  "record": "docs/runs/real-replay-20261129-092853.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "off"
+  },
+  "before": {
+    "input": "I look around the quay: who's here, and what's changed since last autumn.",
+    "narration": "You look around: the quay, the barges, Bess at the Lamprey's door with her broom, and up at the toll-house old Amyas watching the river."
+  },
+  "turns": [
+    {
+      "step": "t2",
+      "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+      "outcome": "committed",
+      "narration": "Bess keeps sweeping until your boots reach the bottom step. Then she props the broom against the doorframe and looks at you the way she looks at a delivery of eels: counting, and expecting to be short.\n\n\"You remember it. Good.\" She wipes her hands on her apron. \"Thirty, Corin. Not twenty-eight and a story.\"\n\nYou tell her about the work. She snorts, but she doesn't go inside.\n\n\"Work. You and everyone else off the last barge.\" She glances up the quay, toward the toll-house on its stilts. \"Some things changed while you were gone. Tolls went up a penny a barrel at Lady Day. The reeve's put a new man at your old desk. Osric Dunn. Young, clean cuffs, never once been in here for a drink.\" She says it like that's the worst thing she knows about him.\n\n\"Work, though.\" She counts it off on her fingers, red from the wash water. \"One. Tamsin Reed. Her Walter went under at the weirs in March, drowned off his own boards. Now Gaskell, the eel buyer, says Walter owed him forty crowns, and he's got a book that says so. Tamsin can't read Walter's hand, and she can't read Gaskell's either. She wants somebody who can. She can't pay much. Maybe nothing, if the book's true.\"\n\n\"Two. There's a salvage crew out on the Spit with a diving bell, dragging some old hulk. They're paying tally men by the day to write down whatever comes up.\" She looks at you sideways. \"Out on the water. In a boat, over deep mud and deeper water. You'd hate every hour of it, but it pays.\"\n\n\"And there's Amyas.\" She nods up at the toll-house, where the old man sits on his bench with his chin on his stick, looking at the river mouth. \"He's been up there every morning since Dunn came. Comes at first light, goes home at dark. I asked him what he's watching for. He told me to mind my eels.\"\n\nShe picks up the broom again.\n\n\"Tamsin's out past the fish-stairs at the north end, at the weirs. Gaskell's shed is by the salt house. And Corin,\" she adds, without looking up from the step, \"I want something by the end of the week. A few crowns, so I know you mean it. If I don't get it, your name goes up on the slate by the door, where everyone drinking here can read it.\"\n\nThe broom goes back to work. Behind her, in the Lamprey's kitchen, somebody drops a pan.",
+      "firstWordMs": 21467,
+      "textDoneMs": 64004,
+      "recordsDoneMs": 64004,
+      "durationMs": 64004,
+      "requests": 1,
+      "effort": "high",
+      "tension": "calm",
+      "tokens": {
+        "input": 32609,
+        "output": 6621,
+        "cached": 29667,
+        "cacheWrite": 2938,
+        "cacheWrite1h": 409
+      },
+      "cacheReadShare": 0.91,
+      "costUsd": 0.15485,
+      "quotable": {
+        "flags": [],
+        "lines": 13,
+        "costUsd": 0.00029,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "advance_time",
+          "note_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_place",
+          "upsert_place",
+          "upsert_place",
+          "upsert_place",
+          "quest",
+          "quest",
+          "quest",
+          "note_world",
+          "note_world",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "Time passes: 10 minutes",
+          "New place: Reed weirs",
+          "New place: Gaskell's eel shed",
+          "New place: Mudgate toll-house",
+          "A rumour of a place: The Spit salvage",
+          "Debt: Thirty crowns to Bess Harrow",
+          "Lead: Walter Reed's debt",
+          "Lead: Tally man for the Spit salvage"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "calm",
+          "reason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.15485,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}

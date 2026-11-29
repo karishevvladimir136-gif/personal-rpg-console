@@ -9,7 +9,7 @@
 // VOICE_EN_1 part 6: --lang picks the metric set — auto (default: each file's language, a sample's `language`, a run's
 // `lang`, else the narration's letters), ru (the voice stage's set) or en (the English set: contractions, the English
 // quotes, the over-used-phrase list, the LAMP markers, register drift, the StoryScope flags). With --examples-file the
-// English set adds the verbatim 5-gram overlap with that bank (the «all» mode copying phrases); --reference adds rows
+// English set adds the verbatim 5-gram overlap with that bank (the «all» mode copying phrases); --reference (repeatable) adds rows
 // for the owner's bank itself and for his grates (amendment 1's negatives) as baselines, their phrases never printed.
 // Both files are read from OUTSIDE the repository only; nothing of them is written anywhere.
 import { readdir, readFile, stat } from "node:fs/promises";
@@ -19,20 +19,20 @@ import { insideRepo } from "./lib/voice-bank.mjs";
 import { ROOT } from "./real-replay/lib/ledger.mjs";
 import { isNegativeKind, parseVoicePassages, passageLanguage } from "../../src/lib/gameplay/dm-loop/voice.ts";
 
-const args = { paths: [], by: "voice", json: false, lang: "auto", examplesFile: null, reference: null };
+const args = { paths: [], by: "voice", json: false, lang: "auto", examplesFile: null, references: [] };
 for (let i = 2; i < process.argv.length; i++) {
   const flag = process.argv[i];
   if (flag === "--by") args.by = process.argv[++i];
   else if (flag === "--json") args.json = true;
   else if (flag === "--lang") args.lang = process.argv[++i];
   else if (flag === "--examples-file") args.examplesFile = process.argv[++i];
-  else if (flag === "--reference") args.reference = process.argv[++i];
+  else if (flag === "--reference") args.references.push(process.argv[++i]);
   else args.paths.push(flag);
 }
-if (!args.paths.length && !args.reference) throw new Error("give sample directories, sample files or run records");
+if (!args.paths.length && !args.references.length) throw new Error("give sample directories, sample files or run records");
 if (!["voice", "variant", "file"].includes(args.by)) throw new Error("--by must be voice, variant or file");
 if (!["auto", "ru", "en"].includes(args.lang)) throw new Error("--lang must be auto, ru or en");
-for (const [flag, path] of [["--examples-file", args.examplesFile], ["--reference", args.reference]])
+for (const [flag, path] of [["--examples-file", args.examplesFile], ...args.references.map((path) => ["--reference", path])])
   if (path && insideRepo(ROOT, path)) throw new Error(`${flag} must point outside the repository (got ${path})`);
 
 async function files(path) {
@@ -60,7 +60,7 @@ async function turnsOf(file) {
 
 const all = [];
 for (const path of args.paths) for (const file of await files(path)) all.push(...await turnsOf(file));
-if (!all.length && !args.reference) throw new Error("no turn with a narration found");
+if (!all.length && !args.references.length) throw new Error("no turn with a narration found");
 // Names for the per-character phrases: the attributions themselves name the people; collect capitalised words
 // that follow an attribution verb as candidates («сказал Фрол», «говорит Марта», «says Osric»), and in English the
 // name before one («Osric says»), plus any names the samples carry.
@@ -78,8 +78,9 @@ const rows = [...groups.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([
   return { variant, lang, metrics: voiceMetrics(turns, [...names], { lang, reference: examplesText }) };
 });
 // The owner's bank and grates as baseline rows (each passage counted as one «turn»; no flags; phrases not printed).
-if (args.reference) {
-  const passages = parseVoicePassages(await readFile(resolve(args.reference), "utf8"));
+// --reference may be given more than once (the converted bank and the grates file).
+for (const reference of args.references) {
+  const passages = parseVoicePassages(await readFile(resolve(reference), "utf8"));
   for (const [label, chosen] of [["reference · the bank", passages.filter((row) => !isNegativeKind(row.kind))], ["reference · the owner's grates", passages.filter((row) => isNegativeKind(row.kind))]]) {
     if (!chosen.length) continue;
     const lang = args.lang !== "auto" ? args.lang : passageLanguage(chosen.map((row) => row.text).join("\n")) === "Russian" ? "ru" : "en";
