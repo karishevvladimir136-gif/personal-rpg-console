@@ -1,77 +1,127 @@
-# The sandbox: play a branch without touching your real campaigns
+# First run: the sandbox
 
-The sandbox is a second, separate copy of the local database. It has its own name
-(`personal-rpg-console-sandbox`), its own ports and its own Docker volumes, so nothing in it can reach the
-project that holds your real campaigns (ports 34320–34327, `Start RPG Console.cmd`). You can create worlds,
-play, break things and delete the sandbox afterwards.
+The sandbox is the way to run Personal RPG Console on your own computer: one command starts a private local
+database in Docker, creates a sign-in for you, and opens the game in your browser. It works the same on
+Windows, macOS and Linux.
+
+You can play two ways:
+
+- **Free, no key:** `--fake` answers every turn with a built-in stand-in game master. Nothing is sent to any AI
+  service and nothing is paid. Good for seeing the whole game work.
+- **A real AI game master:** add your own API key (below). Each turn is a paid call on your account
+  (roughly $0.30–0.50 a turn with Claude Opus 5.5, plus about $0.75 of preparation before the first turn).
 
 ## What you need
 
-- Docker Desktop running (the same one the normal start uses).
-- Node.js installed (the normal start uses it too), and `pnpm install` done once in this checkout.
-- The Supabase command-line tool. The launcher uses, in this order: the copy in `test-results/supabase-cli/`,
-  a `supabase` on your PATH, or downloads a pinned version through `npx` on first use.
-- Optional: `.env.local` with `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` to play on the real models, and `FAL_KEY` for
-  the pictures (live frames, portraits, places; Settings → Картинки). Without keys, start with `--fake` and play on a
-  stand-in game master that costs nothing; without `FAL_KEY` the game plays on and the picture panel says the key is missing.
+- **Docker** running (Docker Desktop on Windows and macOS; Docker Engine on Linux, usable without `sudo`).
+- **Node.js 24** (`node -v` prints `v24.…`).
+- **pnpm.** Any recent pnpm works: this repository pins pnpm 11.25.0 and pnpm switches to it by itself.
+  If you do not have pnpm: `npm install -g pnpm`.
+- **Git**, and about 3 GB of free disk for the Docker images.
+
+## Play free on the stand-in game master
+
+```sh
+git clone --branch claude/play-package-1 https://github.com/karishevvladimir136-gif/personal-rpg-console.git
+cd personal-rpg-console
+pnpm install
+node scripts/sandbox-start.mjs --fake
+```
+
+The first start downloads Docker images and takes a few minutes; later starts take about half a minute. When it
+prints `The sandbox is open at http://127.0.0.1:3100/campaigns`, the browser opens there and you are already
+signed in. (If no browser opens, open that address yourself.)
+
+Then, in the browser:
+
+1. **New campaign.** Step 1 *World*: pick or create a world. Step 2 *Hero*: describe a hero, **Build the hero**,
+   then approve the sheet. Step 3 *What we play*: **Next**. Step 4 *Who runs the game?*: keep the default.
+   Step 5: **Propose the first scene**, then start the campaign.
+2. The **Game** screen opens with the first scene and the action box at the bottom. Type what your hero does and
+   press **Send**. The stand-in answers with a short, plain reply that repeats your action: it is not a story
+   teller, it proves that the turn, the dice, the save and the journal all work.
+
+A quicker way to an empty game: on the campaign list, **More → Advanced creation → Create empty campaign**.
+
+## Play with a real AI game master
+
+1. Stop the free sandbox: `node scripts/sandbox-start.mjs --stop`.
+2. Make your own settings file from the template and put **one** key in it (the file is ignored by Git; never
+   share it):
+
+   ```sh
+   cp .env.example .env.local
+   ```
+
+   Open `.env.local` in a text editor and fill in one of:
+   - `ANTHROPIC_API_KEY=` — a key from console.anthropic.com (Claude, the default game master), or
+   - `ANTHROPIC_PROVIDER=openrouter` and `OPENROUTER_API_KEY=` — an OpenRouter key, or
+   - `OPENAI_API_KEY=` — an OpenAI key, if you choose GPT-6 Astra as the game master in step 4 of the wizard.
+
+   `FAL_KEY` is optional: it turns on pictures. Without it the game plays on and the picture panel says the key
+   is missing.
+3. Start without `--fake`:
+
+   ```sh
+   node scripts/sandbox-start.mjs
+   ```
+
+The launcher reads only the names the app knows (the ones in `.env.example`) from `.env.local` or your shell.
+Anything else in your shell — other tools' keys included — is not passed to the app.
 
 ## Start, stop, delete
 
-| What | Windows | Any system |
-| --- | --- | --- |
-| Start (or reuse) and open the browser | double-click **Start Sandbox.cmd** | `node scripts/sandbox-start.mjs` |
-| Start on the free stand-in DM | `Start Sandbox.cmd --fake` from a terminal | `node scripts/sandbox-start.mjs --fake` |
-| Stop (data kept) | double-click **Stop Sandbox.cmd** | `node scripts/sandbox-start.mjs --stop` |
-| Delete the sandbox and its data | `Stop Sandbox.cmd --reset` | `node scripts/sandbox-start.mjs --reset` |
+| What | Command |
+| --- | --- |
+| Show the options | `node scripts/sandbox-start.mjs --help` |
+| Start (or reuse) and open the browser | `node scripts/sandbox-start.mjs` |
+| Start on the free stand-in game master | `node scripts/sandbox-start.mjs --fake` |
+| Stop (your campaigns are kept) | `node scripts/sandbox-start.mjs --stop` |
+| Delete the sandbox and everything in it | `node scripts/sandbox-start.mjs --reset` |
 
-The first start downloads Docker images and takes a few minutes; later starts take about half a minute.
-The app opens at **http://127.0.0.1:3100/campaigns** and signs you in as the sandbox owner on its own. The
-sandbox's Supabase Studio is at http://127.0.0.1:44323 if you want to look at the tables.
+Other options: `--no-browser` (do not open a browser), `--no-app` (database only), `--prod` (a production build:
+less memory and no compile pauses; not with `--fake`), `--no-build` (with `--prod`, reuse the last build).
+On Windows you can also double-click **Start Sandbox.cmd** / **Stop Sandbox.cmd**; they run the same script.
 
-A second start while the sandbox runs just opens the browser again. Stopping keeps every campaign in the
-sandbox; the next start continues them, and applies any migration added to the branch since.
+A second start while the sandbox runs just opens the browser again. Stopping keeps every campaign; the next start
+continues them and applies any database change added to the branch since.
 
 ## What the launcher does
 
-1. Writes `.sandbox/supabase/config.toml` (the committed config with the sandbox name and ports) and copies the
-   committed migrations next to it. `.sandbox/` is ignored by Git.
-2. `supabase start` in that folder. A new sandbox gets every migration applied; an existing one gets the
-   pending ones through `supabase migration up`.
-3. Creates the sandbox owner `owner@sandbox.local` through the local Auth admin API (the password is generated
-   once and kept in `.sandbox/owner-login.txt`), and registers that user as the one owner in
-   `rpg_private.owner_registry`.
-4. Starts `next dev` on port 3100 with the sandbox's Supabase values and the trusted local owner mode, exactly
-   like the normal start does for your real project. Your AI keys are read from `.env.local`; its Supabase
-   values and owner ID are deliberately **not** passed through. With `--prod` it builds and runs `next start`
-   as a real production server (`NODE_ENV=production`) and sets `APP_SANDBOX_TRUSTED_OWNER=1`, the only switch
-   that lets a production server sign the owner in on its own (localhost requests only). A production server
-   started any other way has no trusted sign-in and no `/api/local-launch/health`. `--fake` is dev-server only.
-5. Writes `.sandbox/.env.sandbox` (the sandbox's URL, keys and owner ID) for scripts and tests that want to
-   talk to the sandbox database directly.
+1. Writes `.sandbox/supabase/config.toml` (the committed config with its own project name and ports) and copies
+   the committed migrations next to it. `.sandbox/` is ignored by Git.
+2. Runs the Supabase command-line tool (`supabase start`) in that folder. It uses `test-results/supabase-cli/`, a
+   `supabase` on your PATH, or downloads a pinned version through `npx` on first use. A new sandbox gets every
+   migration; an existing one gets the pending ones.
+3. Creates the sandbox owner `owner@sandbox.local` (the password is generated once and kept in
+   `.sandbox/owner-login.txt`) and registers it as the app's one owner.
+4. Starts the app (`next dev`) on port 3100 with the sandbox's database values and the local sign-in switched on.
+   The app's environment is built from a fixed list of names: the system basics (PATH, home and temp folders,
+   proxy and certificate settings), the AI and picture settings listed in `.env.example`, and the sandbox's own
+   values. Database or owner values in `.env.local` are ignored, so the sandbox can never reach another database.
+5. Writes `.sandbox/.env.sandbox` (the sandbox's addresses and keys) for scripts and tests.
 
-Addresses: API/Auth `http://127.0.0.1:44321`, Postgres `127.0.0.1:44322`, Studio `44323`, test mail `44324`.
-Analytics, the edge runtime, realtime and the image proxy are not started; the app does not use them.
+Addresses: app `http://127.0.0.1:3100`, API/Auth `127.0.0.1:44321`, Postgres `127.0.0.1:44322`, Supabase Studio
+`http://127.0.0.1:44323` (to look at the tables), test mail `44324`. The Docker project is named
+`personal-rpg-console-sandbox`.
 
-## The stand-in DM (`--fake`)
+## The stand-in game master (`--fake`)
 
-With `--fake` the server sets `RPG_DM_FAKE_MODEL=1` and every DM request is answered by a built-in stand-in:
-it narrates a short, plain reply that quotes your input and ends the turn through the real `finish_turn`
-tool. The whole turn pipeline (tools, receipts, saves, journal, session digest) runs as usual; only the model
-is missing. Nothing is sent anywhere and nothing is paid. Production never honours this switch.
-
-## Proven in the cloud VM
-
-Stage 4 proved the launcher in the cloud VM (Docker, Supabase CLI 2.121.0 through `npx`): start, create a
-world and a campaign, play three turns on the stand-in DM, stop, start again and continue the same campaign.
-The VM's proxy blocks the default image registry, so there it ran with
-`RPG_SANDBOX_IMAGE_REGISTRY=docker.io` (forwarded to the CLI as `SUPABASE_INTERNAL_IMAGE_REGISTRY`); on a
-laptop with ordinary internet this variable is not needed. The two Windows wrappers cannot be run in the VM:
-they only locate `node` and call the same script, so keep them as they are.
+With `--fake` the app answers every game-master request with a built-in stand-in: a short reply that quotes your
+input and ends the turn through the real tools. The whole turn pipeline (tools, dice receipts, saves, journal,
+session summary) runs as usual; only the AI model is missing. The wizard's first-scene proposal uses the same
+stand-in. Only the development server honours it; `--prod` refuses `--fake`.
 
 ## If something goes wrong
 
-- *Docker is not running*: start Docker Desktop and retry.
+- *Docker is not running*: start Docker and retry.
 - *Port 3100 is used by another program*: close it, or set `RPG_SANDBOX_APP_PORT` to another port.
-- *The sandbox database did not start*: the message shows the CLI's last lines. `Stop Sandbox.cmd --reset`
-  deletes only the sandbox; your real project is a different Docker project and is not touched.
-- The app's output is in `.sandbox/app.log`.
+- *The sandbox database did not start*: the message shows the tool's last lines. If image downloads fail behind a
+  proxy, set `RPG_SANDBOX_IMAGE_REGISTRY=docker.io` and retry. `node scripts/sandbox-start.mjs --reset` deletes the
+  sandbox only.
+- *A turn says the game master needs setup*: there is no key for the chosen game master. Use `--fake`, or add a key
+  as above and start again.
+- The app's own log is `.sandbox/app.log`.
+
+The manual route (your own Supabase project, set up by hand) is in [SUPABASE_SETUP.md](../SUPABASE_SETUP.md); it is
+the owner's setup and is not needed to play.
