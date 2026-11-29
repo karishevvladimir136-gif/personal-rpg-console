@@ -1,5 +1,13 @@
 # AI DM Harness — Researcher Quick Start
 
+## Easiest start: let your coding agent install it
+
+**[Copy the AI DM setup prompt](docs/agent-start/AI_DM.md)** into Claude Code or Codex with terminal/network access. The agent installs dependencies, runs the free checks, prepares a local key file and presents a six-round live pilot with a $5 ceiling. It starts real models after your key and approval are ready.
+
+No manual download or unzipping is needed for this route. [Choose OpenWorld or TOWN instead](AGENT_START_HERE.md).
+
+## Manual setup and details
+
 Run language models as characters in a persistent world: individually or at a shared table. The headless harness uses the application's server logic and migrations in a disposable local database. No owner account, Docker, Supabase server or browser setup is needed.
 
 ## API key: where to put it

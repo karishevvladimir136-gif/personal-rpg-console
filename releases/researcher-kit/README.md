@@ -1,5 +1,9 @@
 # AI DM Researcher Kit
 
+**Want the simplest setup? [Paste the AI DM prompt into Claude Code or Codex](../../docs/agent-start/AI_DM.md).** The agent retrieves and installs the source, performs the free checks and prepares your first experiment. You can skip downloading and unzipping this archive. [OpenWorld and TOWN prompts](../../AGENT_START_HERE.md) are separate.
+
+The manual archive route remains below. The verified ZIP is unchanged; the agent prompts are maintained on GitHub.
+
 **[Download AI_DM_Researcher_Kit.zip](https://raw.githubusercontent.com/karishevvladimir136-gif/personal-rpg-console/85fa641e089dc070efda8b6715a337968e0226d5/releases/researcher-kit/AI_DM_Researcher_Kit.zip)** — 7,001,743 bytes (about 7 MB).
 
 This is the independently runnable **AI DM** source kit. [OpenWorld and TOWN have separate entry points](../../HARNESS_INDEX.md).

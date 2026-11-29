@@ -1,5 +1,13 @@
 # OpenWorld Harness
 
+## Easiest start: paste this into Claude Code or Codex
+
+**[Open the complete OpenWorld setup prompt](../../agent-start/OPENWORLD.md).** Copy its entire prompt block into your coding agent. It retrieves both pinned repositories, installs the engine, runs free checks and prepares the local key file and experiment plan. The first proposed live run uses one family and three episodes, with a $25 OpenRouter ceiling, after your approval.
+
+You do not need to clone, install or unzip anything yourself. [All three prompts](../../../AGENT_START_HERE.md).
+
+## Harness and manual instructions
+
 **Independent harness:** model-agent interaction with a formal game engine through a text observation/action adapter.
 
 The environment's state transitions and time progression are implemented by the OpenWorld engine. The adapter exposes observations, parses action lines, executes the engine's controls, and records the resulting trajectory. In the referenced adapter study, the model-based world modifier is disabled: undefined interactions take the engine's defaults and are logged. The controlled contrast is between an agent's proposed action and a rule-governed world's response.

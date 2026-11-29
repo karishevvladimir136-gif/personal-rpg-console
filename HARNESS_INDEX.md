@@ -1,5 +1,13 @@
 # Research Harnesses
 
+## Easiest start: paste one prompt into your coding agent
+
+**[Start here: three ready-to-paste prompts for Claude Code or Codex](AGENT_START_HERE.md).** The agent downloads the right source, installs prerequisites, runs the free checks, prepares the key file and helps run your approved experiment. You do not need to unzip or set up the harness by hand.
+
+[AI DM prompt](docs/agent-start/AI_DM.md) · [OpenWorld prompt](docs/agent-start/OPENWORLD.md) · [TOWN prompt](docs/agent-start/TOWN.md)
+
+## Choose a harness
+
 Three independent research harnesses belong to this program. Each has its own environment, interaction loop, source references, setup and experimental records. Select the harness relevant to the research question.
 
 | Harness | Environment and interaction | Main unit of observation | Researcher entry |
@@ -22,7 +30,7 @@ Use your own provider credentials locally. Keep keys out of GitHub and shared fi
 
 ## Which entry to send a colleague
 
-For AI DM, send the **[quick start and downloadable kit](RESEARCHER_START_HERE.md)**. After installing Node/pnpm, `pnpm check:researcher` verifies the payload, tests and both offline smoke modes. OpenWorld and TOWN each use a separate checkout and the commands in their own guide.
+Send **[the coding-agent start page](AGENT_START_HERE.md)**, or the prompt for the specific harness above. Each prompt is self-contained: paste it into Claude Code or Codex with terminal/network access and let the agent perform setup. Manual installation and the AI DM ZIP remain available in the individual guides.
 
 The 28 November audit ran all three harnesses with scripted providers. These are verified local starting points. Live model calls require the researcher's keys, accessible model IDs and a deliberate experiment budget; exact historical world recovery can additionally require separately retained snapshots. Each harness has its own verification record below.
 

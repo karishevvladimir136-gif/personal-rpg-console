@@ -1,5 +1,13 @@
 # TOWN Harness
 
+## Easiest start: paste this into Claude Code or Codex
+
+**[Open the complete TOWN setup prompt](../../agent-start/TOWN.md).** Copy its entire prompt block into your coding agent. It installs the source, runs free town/replay checks and prepares a live TOWN_0 smoke: three citizens, twenty turns each, with a $5 llmapi.ai ceiling, after your approval.
+
+The free checks also cover a ten-citizen TOWN_11 town. Larger live stages have separate budgets and configuration. The prompt shows the correct local key setup for the selected stage. [All three prompts](../../../AGENT_START_HERE.md).
+
+## Harness and manual instructions
+
 **Independent harness:** persistent, multi-agent town simulations for observing individual behavior and social organization across repeated cycles.
 
 Agents receive individual observations, choose actions and maintain diaries within a shared town. The town engine applies the environment's rules and preserves world state. Stage-specific protocols vary conditions, model families and time horizons. The citizen trajectory and the whole town are the relevant units of observation; a town cycle is not a round of the AI DM table.

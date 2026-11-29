@@ -1,6 +1,6 @@
 # Personal RPG Console — Phase 1 persistence
 
-> **Researchers:** start with [AI DM Harness — Researcher Quick Start](RESEARCHER_START_HERE.md) for a verified, isolated headless run, then the [full guide](docs/researcher-guide/README.md). The owner-app instructions and historical development overview below are not the researcher setup.
+> **Researchers: [start with a ready-to-paste prompt for Claude Code or Codex](AGENT_START_HERE.md).** Choose [AI DM](docs/agent-start/AI_DM.md), [OpenWorld](docs/agent-start/OPENWORLD.md) or [TOWN](docs/agent-start/TOWN.md); the agent installs the harness, runs free checks and prepares your experiment. For manual setup, see the [harness catalog](HARNESS_INDEX.md). The owner-app instructions below describe a different setup.
 
 ## Local owner app
 
