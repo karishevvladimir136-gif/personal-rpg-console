@@ -2,6 +2,30 @@
 
 Run language models as characters in a persistent world: individually or at a shared table. The headless harness uses the application's server logic and migrations in a disposable local database. No owner account, Docker, Supabase server or browser setup is needed.
 
+## API key: where to put it
+
+**For the free installation check below, no API key is needed.** To use real models, first prepare the separate `ai-dm-live-pilot` folder using [the live setup instructions](docs/researcher-guide/README.md#51-export-an-isolated-working-copy). That preparation starts from a Git checkout; ZIP recipients should follow the guide's checkout step first.
+
+Create a plain-text file named **`.env.local`** inside `ai-dm-live-pilot`, next to `package.json`. Paste these two lines and replace the placeholder with **your own OpenRouter API key**:
+
+```dotenv
+ANTHROPIC_PROVIDER=openrouter
+OPENROUTER_API_KEY=replace-with-your-own-openrouter-key
+```
+
+The full location is `ai-dm-live-pilot/.env.local`. Keep the exact filename, including the initial dot; do not save it as `.env.local.txt`. Keep this file on your own computer and out of GitHub and shared archives. Calls use your provider account.
+
+From that prepared folder, check the account balance, then start the real-model company pilot:
+
+```sh
+node --experimental-transform-types scripts/multi-hero-1/run.mjs --spend
+node --experimental-transform-types scripts/multi-hero-1/run.mjs --haiku --rounds 6 --label lab-pilot-01
+```
+
+`--spend` reads the balance without generating model tokens. **`--haiku` makes paid model calls** and uses this pilot's cumulative $5 OpenRouter stage ceiling. The cap can stop a partial run; see [the budget and output instructions](docs/researcher-guide/README.md#53-inspect-budget-then-launch). The configured models must be available to your provider account; live provider access was not checked in the handoff.
+
+Adding a key does **not** turn `pnpm check:researcher` into a live run: that command always uses scripted replies.
+
 ## Two commands to verify your installation
 
 1. **[Download the researcher ZIP](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/releases/researcher-kit/README.md)** and unzip it.

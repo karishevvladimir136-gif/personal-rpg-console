@@ -6,6 +6,17 @@ The environment's state transitions and time progression are implemented by the 
 
 This harness has its own source checkout, external engine dependency, command interface, output files and model configuration.
 
+## API key for real-model runs
+
+After making the separate checkout below, create **`openworld-harness/.env.local`** in the adapter's root, beside its `scripts` and `src` folders. This is the adapter checkout, not the sibling `openworld` engine directory. Paste:
+
+```dotenv
+ANTHROPIC_PROVIDER=openrouter
+OPENROUTER_API_KEY=replace-with-your-own-openrouter-key
+```
+
+The adapter loads these settings automatically. Keep the file local and out of GitHub/shared archives. The `--selftest`, `--selftest-talk` and `--dry` commands below still use no paid models even when this file exists. For a real experiment, choose the stage and its budget and follow [live execution](#live-experiments-and-records); adding a key does not bypass the stage's paid-run gate.
+
 ## Source and implementation
 
 - [Pinned adapter source](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/291cfbcb16820ad434a49c44d6729621457ab494/scripts/openworld): commit `291cfbcb16820ad434a49c44d6729621457ab494`, branch `claude/open-world-adapter-1-ukfdri`.

@@ -13,6 +13,17 @@ pnpm check:researcher
 
 Expect `RESEARCHER CHECK PASSED`. This checks 1,617 payload files, runs 112 regression tests and executes both company and solo smoke through the real server/database path with scripted model replies. No Git, API keys, GPU, owner account or paid calls are needed for this archive route. Internet access is needed for dependency installation. On the tested Linux host the combined check took about two minutes.
 
+## Where to add your API key
+
+The commands above are free scripted checks. **For real models, follow [API key setup and the live launch command](../../RESEARCHER_START_HERE.md#api-key-where-to-put-it).** After preparing the separate live working copy, put your OpenRouter key in `ai-dm-live-pilot/.env.local` beside `package.json`:
+
+```dotenv
+ANTHROPIC_PROVIDER=openrouter
+OPENROUTER_API_KEY=replace-with-your-own-openrouter-key
+```
+
+The live-copy preparation starts from a Git checkout, as explained in the linked instructions. Keep the key file local. `pnpm check:researcher` remains scripted even when a key exists; the live company command is `--haiku`, with the documented $5 stage ceiling.
+
 ## Source and integrity
 
 - Exported source: [`49de37878826149bf4ae258351e54e581bafcc1e`](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/49de37878826149bf4ae258351e54e581bafcc1e).

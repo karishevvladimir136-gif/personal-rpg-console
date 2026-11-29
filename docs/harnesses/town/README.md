@@ -6,6 +6,19 @@ Agents receive individual observations, choose actions and maintain diaries with
 
 This harness has its own engine, action interface, runners, provider configuration, budgets, saved states and analysis code.
 
+## API keys for real citizens
+
+The current **TOWN_11** runner reads **both** `APP_LLMAPI_KEY` and `APP_OPENROUTER_API_KEY` from its process environment. Set them in the same terminal that will launch the runner (macOS/Linux/WSL):
+
+```sh
+export APP_LLMAPI_KEY="replace-with-your-own-llmapi-key"
+export APP_OPENROUTER_API_KEY="replace-with-your-own-openrouter-key"
+```
+
+This runner does not automatically load `.env.local`. The earlier TOWN_0 smoke requires only `APP_LLMAPI_KEY` when run live. Keep credentials local; never put them in scripts, commits or shared results.
+
+All `--dry` / `--scripted` checks on this page still use scripted gateways, regardless of whether keys are set. Before starting real citizens, choose the stage and inspect [its live commands and budget](#choose-a-stage-before-live-execution); TOWN_11's existing account and spending gates still apply.
+
 ## Source and implementation
 
 - [Pinned TOWN source](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/029da0fb8092b604f127dbd8d83a2da016c6a372/scripts): commit `029da0fb8092b604f127dbd8d83a2da016c6a372`, branch `claude/town-11`.

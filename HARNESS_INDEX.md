@@ -8,6 +8,18 @@ Three independent research harnesses belong to this program. Each has its own en
 | **OpenWorld** | A text adapter exposes a separate rule-based game engine to an agent. The engine executes actions and advances world time. | An agent episode in a formal game world | [OpenWorld: independent source and setup](docs/harnesses/openworld/README.md) |
 | **TOWN** | A town environment gives multiple agents individual observations, actions and diaries across repeated cycles. | A citizen trajectory or a whole town | [TOWN: independent source and setup](docs/harnesses/town/README.md) |
 
+## API keys for real-model runs
+
+The free checks in these guides need no keys. For real models, configure credentials in the selected harness's own working copy:
+
+| Harness | Where your key goes | Exact configuration |
+|---|---|---|
+| **AI DM company pilot** | `ai-dm-live-pilot/.env.local`, beside `package.json`, after preparing the isolated live copy | `ANTHROPIC_PROVIDER=openrouter` and `OPENROUTER_API_KEY=your-key`; [copy-and-paste setup and launch](RESEARCHER_START_HERE.md#api-key-where-to-put-it) |
+| **OpenWorld** | `openworld-harness/.env.local`, in the adapter checkout | The same two OpenRouter settings; [key setup](docs/harnesses/openworld/README.md#api-key-for-real-model-runs) |
+| **TOWN_11** | Environment variables in the terminal that launches TOWN | `APP_LLMAPI_KEY` and `APP_OPENROUTER_API_KEY`; [key setup](docs/harnesses/town/README.md#api-keys-for-real-citizens) |
+
+Use your own provider credentials locally. Keep keys out of GitHub and shared files. A key's presence does not enable real models in a scripted check; the live command and budget are specific to each harness.
+
 ## Which entry to send a colleague
 
 For AI DM, send the **[quick start and downloadable kit](RESEARCHER_START_HERE.md)**. After installing Node/pnpm, `pnpm check:researcher` verifies the payload, tests and both offline smoke modes. OpenWorld and TOWN each use a separate checkout and the commands in their own guide.
