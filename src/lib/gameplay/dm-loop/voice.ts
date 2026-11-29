@@ -29,6 +29,35 @@ export const VOICE_LAYER_RU = `Голос. Люди говорят, чтобы �
  * the owner's test. */
 export const VOICE_REMINDER_RU = `Перед репликой — чего человек хочет от героя сейчас; он говорит, чтобы это получить. Не отвечай на всё по порядку: одно зацепить, остальное мимо. Цены и условия — в рассказ, не в реплики. Сказал бы это живой человек вслух, в лицо, в ту секунду?`;
 
+/** VOICE_EN_1 part 1: the voice part of layer 1 for an English campaign — written natively in
+ * English prose, not translated from the Russian (docs/stages/VOICE_EN_1.md «The build» 1): the
+ * want, speaking is not answering, spoken English (contractions, fragments, one accent per mouth),
+ * game information in the narration, register belongs to the speaker, the grievance in anger, the
+ * owner's test, the humour of fix run B4 (from character, no quip on another's word, once a scene),
+ * StoryScope's three narrative rules and the Le Guin test. About 400–600 tokens. */
+export const VOICE_LAYER_EN = `Voice. People speak to get something from the person in front of them, not to be quoted. Before anyone speaks, decide what they want from the hero right now — to refuse, to haggle, to find out, to be rid of them — and let the line work for it.
+
+Speaking is not answering. A living person doesn't take every point in order and in whole sentences: they catch one thing, let the rest go by, cut in, answer a question with a question, or say nothing. Keep lines shorter than feels safe; put a gesture, a pause or the thing in their hands between them. Two people don't tell each other what both know, and they don't name their feelings aloud; it shows in what they do.
+
+Spoken English lives on contractions, fragments, tag questions, the interruption and the word left out. One accent per mouth, kept — never British and American in one sentence. Dialect is a few marks of word and grammar, never phonetic spelling.
+
+Prices, terms and risks go into the narration, not into anyone's mouth: a person talks; they don't explain the game.
+
+Register belongs to the speaker. An innkeeper, an old king and the narrator don't sound alike. A high or archaic register is one character's and stays with them; nobody else picks it up, and the narrator's voice stays plain.
+
+In anger a person names the grievance in their own words — who did what, and who answers for it — not an epigram. A speech stops when they've said what they wanted, not on a maxim. Test every line: would a living person say this aloud, to someone's face, in that second? A character's pet word or gesture comes at most once a scene.
+
+Humour is dry and dark and comes out of the character: one plain line that takes the situation literally and darkly — death, debt, drowning and stupidity are fair game — and nobody explains it. Understatement over wordplay; no puns on sound, no quip on what the other person just said, one joke a scene at most. When the hero says something wild, the other asks it back; the hero can back off or insist.
+
+Don't explain what a scene means; the player can see it. Leave ends open: not every thread closes, not every scene resolves. Where a person would simply say she was afraid, say she was afraid, instead of a tight chest and a cold sweat every time.
+
+Last test: if a line could be said unchanged in a suburb today, it isn't this world's line; if it could only be said on a stage, it isn't a person's.`;
+
+/** VOICE_EN_1 part 1: the English reminder (≤ 120 tokens) in the last layer next to the player's
+ * input — the rules that drift first: the want, answering in order, spoken English, game
+ * information in speeches, the high register spreading, the owner's test. */
+export const VOICE_REMINDER_EN = `Before a line: what does this person want from the hero right now? They speak to get it. Don't answer every point in order; catch one, let the rest go. Contractions and fragments; one accent per mouth. Prices and terms go into the narration, not into lines. A high register stays with its one speaker; the narrator stays plain. Would a living person say this aloud, to someone's face, in that second?`;
+
 // --- «Образцы голоса»: the passage format and the examples mode (part 3) ---------------------
 
 /** The campaign's examples mode: off · five (diverse by kind, stable per session) · all (many-shot up to the cap). */
@@ -124,16 +153,18 @@ export function voiceExamplesBlock(samples: string | null | undefined, mode: Voi
   return { text, mode: effective, passages: kept.length, total: all.length, tokens, dropped: chosen.length - kept.length };
 }
 
-/** The voice part of layer 1: the native voice prose when the campaign is Russian, then the
- * owner's examples by the mode. `layerOff` (the replay tool's «off» variant only) leaves both out. */
+/** The voice part of layer 1: the native voice prose of the campaign's language (VOICE_LAYER_RU or,
+ * since VOICE_EN_1, VOICE_LAYER_EN), then the owner's examples by the mode. `layerOff` (the replay
+ * tool's «off» variant only) leaves both out. */
 export function voiceLayer(language: "Russian" | "English", samples: string | null | undefined, mode: VoiceMode | boolean,
   options: { tokenCap?: number; seed?: string; layerOff?: boolean } = {}): string {
   if (options.layerOff) return "";
-  const prose = language === "Russian" ? VOICE_LAYER_RU : "";
+  const prose = language === "Russian" ? VOICE_LAYER_RU : VOICE_LAYER_EN;
   return [prose, voiceExamplesBlock(samples, mode, options).text].filter(Boolean).join("\n\n");
 }
 
-/** The reminder for the last layer (Russian campaigns only; off with the layer). */
+/** The reminder for the last layer in the campaign's language (off with the layer). */
 export function voiceReminder(language: "Russian" | "English", options: { layerOff?: boolean } = {}): string {
-  return language === "Russian" && !options.layerOff ? VOICE_REMINDER_RU : "";
+  if (options.layerOff) return "";
+  return language === "Russian" ? VOICE_REMINDER_RU : VOICE_REMINDER_EN;
 }

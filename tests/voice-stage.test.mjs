@@ -43,11 +43,12 @@ test("§1 the voice layer is native Russian prose of about 400–600 tokens, the
     assert.ok(VOICE_LAYER_RU.includes(needle), needle);
   for (const needle of ["чего человек хочет от героя сейчас", "Не отвечай на всё по порядку", "в рассказ, не в реплики", "в ту секунду?"])
     assert.ok(VOICE_REMINDER_RU.includes(needle), needle);
-  // Russian campaigns only; the examples block is separate (part 3).
+  // The Russian prose for Russian campaigns; the examples block is separate (part 3). Since VOICE_EN_1 an English
+  // campaign gets its own English layer and reminder (tests/voice-en-1.test.mjs), never the Russian ones.
   assert.equal(voiceLayer("Russian", null, "off"), VOICE_LAYER_RU);
-  assert.equal(voiceLayer("English", null, "off"), "");
+  assert.doesNotMatch(voiceLayer("English", null, "off"), /Голос\. Люди говорят/);
   assert.equal(voiceReminder("Russian"), VOICE_REMINDER_RU);
-  assert.equal(voiceReminder("English"), "");
+  assert.notEqual(voiceReminder("English"), VOICE_REMINDER_RU);
 });
 
 test("§1 the layer sits in the cached layer 1 after the turn shape and the reminder in the last block next to the input, for both roles of a Russian campaign", async () => {
@@ -72,7 +73,7 @@ test("§1 the layer sits in the cached layer 1 after the turn shape and the remi
   } finally { await c.f.db.close(); }
 });
 
-test("§1 an English campaign gets neither the layer nor the reminder", async () => {
+test("§1 an English campaign gets neither the Russian layer nor the Russian reminder (VOICE_EN_1 gives it its own)", async () => {
   const c = await loopCampaign({ language: "en" });
   try {
     const first = await c.turn("I look at the water.", [{ text: "Water. ", toolCalls: [finish()] }]);
