@@ -19,7 +19,7 @@
 
 The sole skip is the existing explicitly opted-in hosted Supabase Auth/PostgREST test. It is not a pass or evidence of hosted behavior. Full test/type/lint/build environments had provider credentials removed and used the local preview only. Build-generated route-import path changes were restored to the reviewed file after the successful build; no application change followed the freeze.
 
-Logs: [fresh verification directory](C:/Users/<owner>/.codex/visualizations/2026/09/20/01a0bdc4-4046-70f0-8b15-9c7d87f43b29/adventure-media-live-video-final); quality-results.json records all exits and candidate; full-suite-final.log contains the complete new result. [Browser matrix/screenshots](C:/Users/<owner>/.codex/visualizations/2026/09/20/01a0bdc4-4046-70f0-8b15-9c7d87f43b29/adventure-media-live-video-final-browser) record actual viewports. Three preliminary EN mobile-labelled captures were actually desktop-sized; they remain invalid-viewport-* and are excluded. The counted12 have exact actual dimensions. Browser review used ordinary components in the synthetic premium shell, not an authenticated hosted Campaign or physical iPhone.
+Logs: fresh verification directory (not kept in the repository); quality-results.json records all exits and candidate; full-suite-final.log contains the complete new result. Browser matrix/screenshots (not kept in the repository) record actual viewports. Three preliminary EN mobile-labelled captures were actually desktop-sized; they remain invalid-viewport-* and are excluded. The counted12 have exact actual dimensions. Browser review used ordinary components in the synthetic premium shell, not an authenticated hosted Campaign or physical iPhone.
 
 ## Live lifecycle and bounded media inspection
 

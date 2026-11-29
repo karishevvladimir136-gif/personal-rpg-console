@@ -77,4 +77,4 @@ Historical charges/reservations remain separate: Stage 1.0 $0.064055; Stage 1.1 
 
 ## Verification and runtime prerequisite
 
-See [timeout recovery verification](D2A_TIMEOUT_RECOVERY.md) and [DEV_STATUS.md](DEV_STATUS.md). Deterministic verification does not establish live latency, model quality or hosted behavior. The existing local Node path supports the configured deadlines; hosted use requires the documented route windows and a compatible platform duration. No deployment is part of this recovery.
+See [timeout recovery verification](D2A_TIMEOUT_RECOVERY.md) and [DEV_STATUS.md](../../DEV_STATUS.md). Deterministic verification does not establish live latency, model quality or hosted behavior. The existing local Node path supports the configured deadlines; hosted use requires the documented route windows and a compatible platform duration. No deployment is part of this recovery.

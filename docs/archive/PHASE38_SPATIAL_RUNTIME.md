@@ -10,10 +10,10 @@ Design is based on production main cb7f6be2fb513de13604d381046a3240f3261383, not
 
 | Accepted seam | Spatial design use, not an implemented extension |
 | --- | --- |
-| [DmProvider / TurnStore](src/lib/gameplay/server-contracts.ts), [direct structured requester](src/lib/server/dm/provider.ts) | Normal DM/mechanics validation and authoritative commit remain unchanged; spatial providers never receive a state-writing tool |
-| [Memory provider](src/lib/server/memory/provider.ts), [Memory timeline membership](src/lib/memory/timeline.ts) | Use authorized source versions and branch membership; generated geometry is not factual Memory or retrieval evidence |
-| [Save contracts](src/lib/saves/contracts.ts), [save validation](src/lib/saves/validation.ts), [SaveStore](src/lib/saves/server-contracts.ts) | Reuse timeline IDs, activation epoch, expected revisions, operation IDs and immutable history; never build a second spatial rollback engine |
-| [World Library / Packs](WORLD_LIBRARY_AND_WORLD_PACKS_BRIEF.md) and future FRAME / Visual Bible | Reuse approved source/visual associations and existing Supabase Storage; do not invent another canon or reference registry |
+| [DmProvider / TurnStore](../../src/lib/gameplay/server-contracts.ts), [direct structured requester](../../src/lib/server/dm/provider.ts) | Normal DM/mechanics validation and authoritative commit remain unchanged; spatial providers never receive a state-writing tool |
+| [Memory provider](../../src/lib/server/memory/provider.ts), [Memory timeline membership](../../src/lib/memory/timeline.ts) | Use authorized source versions and branch membership; generated geometry is not factual Memory or retrieval evidence |
+| [Save contracts](../../src/lib/saves/contracts.ts), [save validation](../../src/lib/saves/validation.ts), [SaveStore](../../src/lib/saves/server-contracts.ts) | Reuse timeline IDs, activation epoch, expected revisions, operation IDs and immutable history; never build a second spatial rollback engine |
+| [World Library / Packs](../../WORLD_LIBRARY_AND_WORLD_PACKS_BRIEF.md) and future FRAME / Visual Bible | Reuse approved source/visual associations and existing Supabase Storage; do not invent another canon or reference registry |
 
 Future implementation uses the existing Next.js server, Supabase Postgres/Auth/Storage, a small adapter registry and durable bounded job records where generation outlives a request. No microservices, Kubernetes, extra orchestration service, custom 3D backend, game-engine server or second authoritative store. Browser rendering libraries, if needed, get a separate measured selection; none is added now. Single-user scope does not remove owner/campaign authorization.
 

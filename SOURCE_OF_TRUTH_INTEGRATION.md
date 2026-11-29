@@ -14,7 +14,7 @@
 
 Candidate branch: **codex/source-of-truth-integration**. It was created from exact main, then fast-forwarded through the complete roadmap history before targeted reconciliation. The commit containing this review is the candidate; its exact SHA is reported to the owner after commit creation. Neither the original local main checkout nor GitHub main is advanced by this task. Main requires review of the candidate/checks and explicit owner approval.
 
-Source priority: MASTER_SPEC → DEVELOPMENT_PLAN → AGENTS → repository → DEV_STATUS. The [production-safe final architecture record](PHASE38B_ARCHITECTURE_FREEZE.md) preserves accepted decisions with immutable evidence URLs. Its bytes are not the historical canonical freeze and do not inherit that hash.
+Source priority: MASTER_SPEC → DEVELOPMENT_PLAN → AGENTS → repository → DEV_STATUS. The [production-safe final architecture record](docs/archive/PHASE38B_ARCHITECTURE_FREEZE.md) preserves accepted decisions with immutable evidence URLs. Its bytes are not the historical canonical freeze and do not inherit that hash.
 
 ## Reconciliation decisions
 
@@ -45,11 +45,11 @@ There was no wholesale selection of the freeze's overlapping documents and no me
 | DM Craft; Campaign DM Style; progressive implementation order | [RPG doctrine](RPG_DESIGN_DOCTRINE.md), [Model Runtime](MODEL_RUNTIME_BRIEF.md), MASTER_SPEC §25/40, DEVELOPMENT_PLAN progressive DM Craft slices |
 | Spellbook / spellcasting; World Magic Rules | MASTER_SPEC §9, [Rulesets](RULESETS_AND_DYNAMIC_UI_BRIEF.md#world-magic-rules-and-spellcasting-profiles) |
 | Semantic physical causality | [World Engine](WORLD_ENGINE_BRIEF.md#semantic-physical-causality-and-selective-simulation), MASTER_SPEC §44 |
-| Text / 2D Live / EXPLORE; style-agnostic presentation; travel / POIs / marker preferences | MASTER_SPEC §45/46, [2D direction](2D_RENDERING_DIRECTION.md), [Spatial Runtime](PHASE38_SPATIAL_RUNTIME.md), DEVELOPMENT_PLAN post-Phase-4 slices |
-| Interaction Bindings; stable canonical identity; artifact projection authority | MASTER_SPEC §45/46, [Spatial Runtime](PHASE38_SPATIAL_RUNTIME.md), [final architecture record](PHASE38B_ARCHITECTURE_FREEZE.md) |
-| Provider-neutral Model Runtime; nontechnical onboarding; optional Decision Model only | [Model Runtime](MODEL_RUNTIME_BRIEF.md), [Phase 3.75 decision](PHASE375_ARCHITECTURE_DECISION.md) |
+| Text / 2D Live / EXPLORE; style-agnostic presentation; travel / POIs / marker preferences | MASTER_SPEC §45/46, [2D direction](2D_RENDERING_DIRECTION.md), [Spatial Runtime](docs/archive/PHASE38_SPATIAL_RUNTIME.md), DEVELOPMENT_PLAN post-Phase-4 slices |
+| Interaction Bindings; stable canonical identity; artifact projection authority | MASTER_SPEC §45/46, [Spatial Runtime](docs/archive/PHASE38_SPATIAL_RUNTIME.md), [final architecture record](docs/archive/PHASE38B_ARCHITECTURE_FREEZE.md) |
+| Provider-neutral Model Runtime; nontechnical onboarding; optional Decision Model only | [Model Runtime](MODEL_RUNTIME_BRIEF.md), [Phase 3.75 decision](docs/archive/PHASE375_ARCHITECTURE_DECISION.md) |
 | World Lab / What If; parallel realities; Enter This World | [World Lab](WORLD_LAB_WHAT_IF_BRIEF.md), MASTER_SPEC §44, DEVELOPMENT_PLAN 3.75D/E |
-| Reuse accepted Memory / Saves / Timelines; no parallel authority | [World Engine](WORLD_ENGINE_BRIEF.md), [Spatial Runtime](PHASE38_SPATIAL_RUNTIME.md), MASTER_SPEC §38/42/43/44 |
+| Reuse accepted Memory / Saves / Timelines; no parallel authority | [World Engine](WORLD_ENGINE_BRIEF.md), [Spatial Runtime](docs/archive/PHASE38_SPATIAL_RUNTIME.md), MASTER_SPEC §38/42/43/44 |
 
 The coverage map is not a replacement specification. The complete approved roadmap documents remain present. No product requirement is rescoped or newly implemented by this integration.
 
@@ -68,11 +68,11 @@ Text remains permanently first-class and spatial-independent. 2D Live is the pla
 - [DEV_STATUS.md](DEV_STATUS.md)
 - [MASTER_SPEC.md](MASTER_SPEC.md)
 - [MODEL_RUNTIME_BRIEF.md](MODEL_RUNTIME_BRIEF.md)
-- [PHASE375_ARCHITECTURE_DECISION.md](PHASE375_ARCHITECTURE_DECISION.md)
-- [PHASE38B_ARCHITECTURE_FREEZE.md](PHASE38B_ARCHITECTURE_FREEZE.md)
-- [PHASE38B_LIVE_PROTOCOL.md](PHASE38B_LIVE_PROTOCOL.md)
-- [PHASE38_PROVIDER_CAPABILITIES.md](PHASE38_PROVIDER_CAPABILITIES.md)
-- [PHASE38_SPATIAL_RUNTIME.md](PHASE38_SPATIAL_RUNTIME.md)
+- [PHASE375_ARCHITECTURE_DECISION.md](docs/archive/PHASE375_ARCHITECTURE_DECISION.md)
+- [PHASE38B_ARCHITECTURE_FREEZE.md](docs/archive/PHASE38B_ARCHITECTURE_FREEZE.md)
+- [PHASE38B_LIVE_PROTOCOL.md](docs/archive/PHASE38B_LIVE_PROTOCOL.md)
+- [PHASE38_PROVIDER_CAPABILITIES.md](docs/archive/PHASE38_PROVIDER_CAPABILITIES.md)
+- [PHASE38_SPATIAL_RUNTIME.md](docs/archive/PHASE38_SPATIAL_RUNTIME.md)
 - [POV_AND_WORLD_LEVERAGE.md](POV_AND_WORLD_LEVERAGE.md)
 - [RPG_DESIGN_DOCTRINE.md](RPG_DESIGN_DOCTRINE.md)
 - [RULESETS_AND_DYNAMIC_UI_BRIEF.md](RULESETS_AND_DYNAMIC_UI_BRIEF.md)

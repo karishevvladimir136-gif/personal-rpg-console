@@ -24,7 +24,7 @@ Candidate for **both** tasks remains **GPT-5.4 / high**, direct OpenAI Responses
 
 ## Frozen fixtures and offline preflight
 
-Committed fixture definitions: [d2a-evaluation-fixtures.mjs](tests/d2a-evaluation-fixtures.mjs). The matching [preflight regression](tests/d2a-evaluation-preflight.test.mjs) uses the actual authoring service, provider adapters, explicit scripted review/approval, D1 continuation and disposable PGlite state. Its transport is scripted, global network fetch is blocked, and no real key is read. Test-only approval of scripted responses does not authorize automatic approval of future live results.
+Committed fixture definitions: [d2a-evaluation-fixtures.mjs](../../tests/d2a-evaluation-fixtures.mjs). The matching [preflight regression](../../tests/d2a-evaluation-preflight.test.mjs) uses the actual authoring service, provider adapters, explicit scripted review/approval, D1 continuation and disposable PGlite state. Its transport is scripted, global network fetch is blocked, and no real key is read. Test-only approval of scripted responses does not authorize automatic approval of future live results.
 
 The same eight semantic cases, languages, model and reasoning from Stage 1.0 remain:
 
@@ -76,4 +76,4 @@ The original [quality/safety criteria](D2A_LIVE_EVAL_PLAN.md) continue to apply.
 
 Focused repair regressions: **81 passed, zero failed**. All four disposable fixture flows passed and accounted for eight scripted provider requests. Coverage includes task caps, unchanged ordinary tasks, context reserve boundaries, strict malformed/incomplete rejection, pinned GPT-5.4/high, no fallback/retry, ambiguous approval blocking, future-source separation, unchanged active projection and durable continuation replay.
 
-After the corrected code candidate was frozen, exactly one fresh complete repository run collected **1,096 tests: 1,095 passed, zero failed, one explicitly opt-in hosted test skipped**, in **393.960 seconds**. Route type generation, non-incremental typecheck, repository-wide zero-warning lint and the production webpack build all passed. Final source hashes remained unchanged during verification. [DEV_STATUS.md](DEV_STATUS.md) records the checks and limitations; the publication SHA accompanies the owner handoff. No additional live evaluation, Astra Stage 2 or D2B is authorized by this document.
+After the corrected code candidate was frozen, exactly one fresh complete repository run collected **1,096 tests: 1,095 passed, zero failed, one explicitly opt-in hosted test skipped**, in **393.960 seconds**. Route type generation, non-incremental typecheck, repository-wide zero-warning lint and the production webpack build all passed. Final source hashes remained unchanged during verification. [DEV_STATUS.md](../../DEV_STATUS.md) records the checks and limitations; the publication SHA accompanies the owner handoff. No additional live evaluation, Astra Stage 2 or D2B is authorized by this document.

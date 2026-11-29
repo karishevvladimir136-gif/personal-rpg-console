@@ -21,10 +21,10 @@ Open <http://127.0.0.1:3116/preview/bootstrap> on this computer. This runs the a
 
 | View | Required-value review | New-person opening review |
 | --- | --- | --- |
-| EN desktop | [Required values](docs/review/universal-bootstrap-correction/en-desktop-required-values.png) | [Opening](docs/review/universal-bootstrap-correction/en-desktop-opening.png) |
-| EN mobile | [Required values](docs/review/universal-bootstrap-correction/en-mobile-required-values.png) | [Opening](docs/review/universal-bootstrap-correction/en-mobile-opening.png) |
-| RU desktop | [Required values](docs/review/universal-bootstrap-correction/ru-desktop-required-values.png) | [Opening](docs/review/universal-bootstrap-correction/ru-desktop-opening.png) |
-| RU mobile | [Required values](docs/review/universal-bootstrap-correction/ru-mobile-required-values.png) | [Opening](docs/review/universal-bootstrap-correction/ru-mobile-opening.png) |
+| EN desktop | [Required values](../review/universal-bootstrap-correction/en-desktop-required-values.png) | [Opening](../review/universal-bootstrap-correction/en-desktop-opening.png) |
+| EN mobile | [Required values](../review/universal-bootstrap-correction/en-mobile-required-values.png) | [Opening](../review/universal-bootstrap-correction/en-mobile-opening.png) |
+| RU desktop | [Required values](../review/universal-bootstrap-correction/ru-desktop-required-values.png) | [Opening](../review/universal-bootstrap-correction/ru-desktop-opening.png) |
+| RU mobile | [Required values](../review/universal-bootstrap-correction/ru-mobile-required-values.png) | [Opening](../review/universal-bootstrap-correction/ru-mobile-opening.png) |
 
 Desktop/mobile viewport checks are synthetic, not physical-iPhone or real-local database activation. Existing live evidence is retained; this correction made zero provider calls. Migration31 was amended only on the branch and disposable databases; migration30 is unchanged. Main remains unchanged. No revised live gate runs automatically: separate owner authorization is required for the two revised opening cases. [Fresh verification](UNIVERSAL_BOOTSTRAP_VERIFICATION.md).
 
@@ -65,10 +65,10 @@ Actual production forms in the synthetic harness were checked at 1440×1000 and 
 
 | View | Character review | Opening review | After approval |
 | --- | --- | --- | --- |
-| EN desktop, fantasy | [Character](docs/review/universal-bootstrap/en-desktop-character.jpg) | [Opening](docs/review/universal-bootstrap/en-desktop-opening.jpg) | [Game preview](docs/review/universal-bootstrap/en-desktop-game.jpg) |
-| RU desktop, Jupiter | [Character](docs/review/universal-bootstrap/ru-desktop-character.jpg) | [Opening](docs/review/universal-bootstrap/ru-desktop-opening.jpg) | [Game preview](docs/review/universal-bootstrap/ru-desktop-game.jpg) |
-| EN mobile, Jupiter | [Character](docs/review/universal-bootstrap/en-mobile-character.jpg) | [Opening](docs/review/universal-bootstrap/en-mobile-opening.jpg) | [Game preview](docs/review/universal-bootstrap/en-mobile-game.jpg) |
-| RU mobile, fantasy | [Character](docs/review/universal-bootstrap/ru-mobile-character.jpg) | [Opening](docs/review/universal-bootstrap/ru-mobile-opening.jpg) | [Game preview](docs/review/universal-bootstrap/ru-mobile-game.jpg) |
+| EN desktop, fantasy | [Character](../review/universal-bootstrap/en-desktop-character.jpg) | [Opening](../review/universal-bootstrap/en-desktop-opening.jpg) | [Game preview](../review/universal-bootstrap/en-desktop-game.jpg) |
+| RU desktop, Jupiter | [Character](../review/universal-bootstrap/ru-desktop-character.jpg) | [Opening](../review/universal-bootstrap/ru-desktop-opening.jpg) | [Game preview](../review/universal-bootstrap/ru-desktop-game.jpg) |
+| EN mobile, Jupiter | [Character](../review/universal-bootstrap/en-mobile-character.jpg) | [Opening](../review/universal-bootstrap/en-mobile-opening.jpg) | [Game preview](../review/universal-bootstrap/en-mobile-game.jpg) |
+| RU mobile, fantasy | [Character](../review/universal-bootstrap/ru-mobile-character.jpg) | [Opening](../review/universal-bootstrap/ru-mobile-opening.jpg) | [Game preview](../review/universal-bootstrap/ru-mobile-game.jpg) |
 
 ## Boundaries and setup before real use
 

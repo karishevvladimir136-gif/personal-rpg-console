@@ -70,16 +70,20 @@ Owner startup on Windows: `Start RPG Console.cmd` (uses existing local Supabase 
 
 ## Map of the current turn path
 
-`src/components/gameplay-composer.tsx` → `src/lib/server/gameplay-service.ts` →
-`src/lib/gameplay/astra-primary.ts` (turn loop, validation) → `astra-plan-context.ts` /
-`astra-plan-schema.ts` (prompt and response schema) → `src/lib/server/dm/astra-primary-provider.ts`
-→ `src/lib/server/dm/provider.ts` (OpenAI Responses transport) → `src/lib/gameplay/dm-store.ts`
-→ `public.rpg_runtime(...)` in `supabase/migrations`.
+The DM loop (`dm-loop-v1`; a campaign's runtime is its `rpg_private.dm_settings` row):
+`src/components/gameplay-composer.tsx` → `POST /api/campaigns/{id}/turns` (`src/app/api/campaigns/[campaignId]/turns/`)
+→ `src/lib/server/gameplay-service.ts` → `runCampaignTurn` in `src/lib/gameplay/dm-loop/two-pass/runtime.ts`
+(the single loop `dm-loop/loop.ts`, or the writer + bookkeeper split) → `dm-loop/context.ts` (prompt) and
+`dm-loop/tools.ts` / `dm-loop/execute.ts` (validated tool calls; dice through `src/lib/gameplay/dice.ts`)
+→ `src/lib/server/dm/model/` (`createDmModel`: `anthropic.ts` through the door in `src/lib/server/anthropic-endpoint.ts`,
+`openai.ts` for GPT-6 Astra, `fake.ts` the stand-in for `RPG_DM_FAKE_MODEL=1`); the commit goes through `src/lib/server/dm/store.ts` and `src/lib/gameplay/dm-store.ts`
+→ `public.rpg_runtime(...)` in `supabase/migrations`. Narration streams back over `…/turns/{operationId}/stream`.
 
-Related: `astra-capabilities.ts`, `astra-settlement.ts`, `astra-ordered-effects.ts`,
-`astra-privacy-context.ts`, `dm-context.ts`, `src/lib/memory/*`, `character-model.ts`,
-`src/lib/dm-craft/*`, `src/lib/model-runtime/*`.
+Related: `dm-loop/settings.ts` (DM choice), `src/lib/model-runtime/dm-models.ts` (models and prices),
+`src/lib/production/dm-loop-pin.ts` (per-operation pin), `dm-loop/digest.ts` / `hidden-layer.ts` (background work),
+`src/lib/memory/*`, `src/lib/dm-craft/*`. Older campaigns on `astra-primary-v1` still run
+`src/lib/gameplay/astra-primary.ts`.
 
 Useful test helpers: `tests/universal-bootstrap-fixture.mjs`, `tests/astra-freedom-fixture.mjs`
-(creates a bootstrapped campaign on PGlite), `test-fixtures/mega-dm/*` (48 synthetic scenes,
-character and afterglow probes).
+(creates a bootstrapped campaign on PGlite), `gameplay/dm-loop/scripted-model.ts` (scripted DM for tests),
+`test-fixtures/mega-dm/*` (48 synthetic scenes, character and afterglow probes).
