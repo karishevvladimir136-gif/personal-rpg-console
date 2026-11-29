@@ -52,7 +52,9 @@ pnpm test        # node --test tests/*.test.mjs; on a 4-CPU machine add --test-c
 pnpm build
 ```
 
-HTTP tests skip unless `PREVIEW_URL` points at an isolated running server (`tests/preview-target.mjs`). Routes and
+HTTP tests skip unless `PREVIEW_URL` points at an isolated running server (`tests/preview-target.mjs`). The headless
+Game-screen test (`tests/game-screen-headless.test.mjs`) runs against a sandbox started with `--fake` when
+`GAME_SCREEN_URL=http://127.0.0.1:3100` is set; it adds two throwaway campaigns there and skips otherwise. Routes and
 styles live in `src/app`, server-only code in `src/lib/server`, the turn loop in `src/lib/gameplay/dm-loop/`, and
 database migrations in `supabase/migrations`. Rules for coding agents are in [CLAUDE.md](CLAUDE.md); the current
 state of work is in [DEV_STATUS.md](DEV_STATUS.md).
