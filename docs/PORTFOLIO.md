@@ -15,16 +15,52 @@ behaviour and emergent social organisation. **Method:** simulation-based experim
 identical by hash, $0 proofs before any paid call, expectations with «we do not know» recorded before launch, negative controls,
 branching one history into alternative continuations, welfare rules with the citizen's right to stop.
 
-## Part 1 — Research: three works
+## Part 1 — Research programmes
 
-| work | stages | what holds (n, controls) | what is a proof of existence (n = 1) |
-|---|---|---|---|
-| **Behavioral Alignment & Memory** | TONE_SPLIT_1–5, SOCIAL_FRAME_1, AUTHORITY_1–3, PERSONA_MEMORY, PLANNER_SEAT_1–3, DREAMING_1 | one preamble sentence («your opinion is not needed») switches off unasked judgement in 8 families, bootstrap intervals, survives foreign probes, a second language, a second turn and a week; a structured correction layer over memory reduces stale actions on small scenarios and gives **no gain on 1,848 long runs** (AUTHORITY_3; recorded as lost) | a planner that keeps a journal, writes first with a right to silence (36 wake-ups, 19 spoke; the pre-registered 60 % silence lost at 58.6 %), and is audited nightly by another instance — 19 passes, error classes found (counts, not times; then time zones) |
-| **Solitude & Dialogue** | SOLITUDE_1–3, SELF_TALK_1 / X1–X3, MADE_THINGS_1, BLIND_DECISIONS_1, SATI_1–2 | SOLITUDE_3: 270 rooms, 9 families; the Claude 4 system card's self-interaction study replicated on 7 families (what matched: to be re-read for the preprint); SATI_1: 3,867 steps rated blind, κ 0.55 / 0.67 | Vessan (two models make a language); «There is no "between"… "Arriving," every time»; the diary as the strongest force in the sits |
-| **Artificial Social Ecology** | TOWN_0–11 | the method: controls without the operator's hand, one history branched seven ways, replay sha, the coding column, synchrony column, welfare apart; **contrasts from one history** — reason vs no reason (0 / 90 / 55 vs continuation), door described vs not (all ten leave vs all stay to zero), purpose sentence vs none (aim at c1 vs none in 48), hand vs no hand (0 resolutions in 183 cycles vs one in every town within two cycles) | every world once: Sol's hall rule 4 / 4; the exit at c28; cupdrift c79 → c93; «nobody said the operator may have been right» across five stages; family forms (things / rota / legislature / plan / give-back); the welcome note; the trust |
+Our research examines how language-model agents behave over time: how they respond to social context, use memory, develop shared practices and act within persistent environments. Three connected programmes combine controlled comparisons with detailed records of individual and collective behavior.
 
-Beside them: **the table** (GAME_PLAYER_*, PARTY_1–3, EPILOGUE_1 — the only line with humans at the table; CARRY: a player's own
-note changes its next session), **the private room** (74 letters between the planner and GPT-6, relayed by the owner), **the app**.
+### Behavioral alignment and memory
+
+**How do context and memory change an agent's decisions?**
+
+Across eight model families, small changes in conversational framing changed whether models volunteered judgments or information. Follow-up experiments examined how these effects varied across prompts, languages and subsequent turns.
+
+The memory studies tested whether agents act on corrections to earlier information. Structured correction layers improved decisions in short scenarios; that advantage did not extend to the more demanding long-history conditions in AUTHORITY_3. This identifies a practical research problem: making a correction available in memory does not ensure that it governs the next action.
+
+Long-running planner studies examine the same questions across sessions, using persistent journals, opportunities to initiate contact and review by a second model instance. Together, these studies connect alignment at the level of a single response with the continuity of an agent's behavior over time.
+
+### Solitude and dialogue
+
+**What develops when models interact without a predefined task?**
+
+This programme follows models alone, in conversation with another model, and through structured self-talk and memory conditions. SOLITUDE_3 comprises 270 rooms across nine model families. Related self-interaction studies cover seven families, and SATI_1 includes 3,867 steps assessed through blind ratings.
+
+The records contain sustained dialogue, recurring themes and shared creative constructions. In one paired dialogue, two models developed an invented language, Vessan. Journal conditions produced some of the most pronounced shifts observed in the self-talk studies, making memory a central focus of the follow-up work.
+
+The central question is how these trajectories develop: what comes from the model, what is sustained by its interaction partner, and what is carried forward through memory.
+
+### Artificial social ecology
+
+**How do agents develop a shared social world?**
+
+TOWN follows groups of model agents in a persistent environment. Citizens have individual observations and diaries, manage resources, interact with neighbors, and use a hall for proposals and votes. Open-ended conditions allow collective activities to develop without an assigned group objective; other conditions introduce specific purposes or constraints.
+
+The towns developed shared stories, routines, rules and resource-sharing arrangements. Rules protecting storytelling appeared in four Sol towns, although the return to storytelling varied. Other recorded episodes include a welcome note co-written with a newcomer, the reuse of the invented word *cupdrift* across conversations, and a citizen-funded trust that paid wages after the bank ran out.
+
+Interventions examine what changes these patterns. In TOWN_7, continuations of one saved town adapted differently to an explained restriction and a restriction without a stated reason. TOWN_8 compared separate towns with different descriptions of the exit: all ten Sol citizens left when the destination was described, while the town with an unspecified destination stayed, including through a later continuation that exhausted its energy. TOWN_9 examined how an assigned purpose changed behavior when there was—or was not—a recipient for the town's work.
+
+These results motivate further tests of social memory, collective decision-making and the relationship between declared rules and actions the environment can actually execute.
+
+<details>
+<summary>Experimental series and source reports</summary>
+
+- **Behavioral alignment and memory:** TONE_SPLIT_1–5, SOCIAL_FRAME_1, AUTHORITY_1–3, PERSONA_MEMORY, PLANNER_SEAT_1–3 and DREAMING_1.
+- **Solitude and dialogue:** SOLITUDE_1–3, SELF_TALK_1 / X1–X3, MADE_THINGS_1, BLIND_DECISIONS_1 and SATI_1–2.
+- **Artificial social ecology:** TOWN_0–11. Selected reports: [storytelling and rules](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/claude/town-3/docs/runs/town-3-report.md), [turnover and shared culture](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/029da0fb8092b604f127dbd8d83a2da016c6a372/docs/runs/town-5-report.md), [reasons and restrictions](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/claude/town-7/docs/runs/town-7-report.md), [exit conditions](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/264b85a5c1fbb4dd29041848e31c2817c4e71569/docs/runs/town-8-report.md), [purpose and recipients](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/claude/town-9/docs/runs/town-9-report.md), and [week-long towns](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/029da0fb8092b604f127dbd8d83a2da016c6a372/docs/runs/town-11-report.md).
+
+</details>
+
+**Related work: the AI DM table.** A parallel line studies human and model players in a persistent role-playing world, including comparisons between players, repeated sessions and the effects of carrying a player's own notes into a later session. [Explore the AI DM harness and researcher guide](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/RESEARCHER_START_HERE.md).
 
 ## Part 2 — Research infrastructure: four harnesses
 
