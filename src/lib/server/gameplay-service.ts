@@ -21,6 +21,7 @@ import { runCampaignTurn, resumeCampaignTurn, bookkeeperOf, type BookkeeperSelec
   type TwoPassObservation } from "../gameplay/dm-loop/two-pass";
 import { dmLoopPinFromProfile, dmLoopProfile } from "../production/dm-loop-pin";
 import { createDmModel } from "./dm/model";
+import { fakeDmModelEnabled } from "./dm/model/fake";
 import { keepLiveTurnLedger, publishLiveTurnEvent } from "./dm/live-turns";
 import { appendObservations } from "../gameplay/dm-loop/observations";
 import { saveTurnSnapshot } from "./turn-snapshots";
@@ -252,7 +253,8 @@ export async function readPlay(campaignId: string, options: { prep?: boolean } =
       const pure = dmSettings.options.pureSimulation;
       if (options.prep !== false && prepSchedulable(campaignId, Date.now(), "play", pure)) schedulePrep(campaignId, owner.user.id, play.turns.some((turn) => turn.status === "committed") ? "existing" : "first", pure);
     }
-    return { ...(pending ? { ...play, startupPending: true } : play), configured: !!key?.trim(), model: choice.modelId,
+    // PLAY_PACKAGE_1 decision 2: the sandbox stand-in answers every DM request, so the DM counts as configured.
+    return { ...(pending ? { ...play, startupPending: true } : play), configured: fakeDmModelEnabled() || !!key?.trim(), model: choice.modelId,
       rulesetId: settings.ruleset.id };
   }
   const startupPending = await campaignStartupPending(owner.client, campaignId, timeline,

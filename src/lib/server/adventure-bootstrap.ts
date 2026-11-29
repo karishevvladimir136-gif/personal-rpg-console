@@ -6,6 +6,8 @@ import { authorizeCampaign } from "./campaign-authorization";
 import { PersistenceError } from "./errors";
 import { createBootstrapService } from "../adventures/bootstrap-service.ts";
 import { createBootstrapProvider } from "./adventure-bootstrap-provider.ts";
+import { fakeOpeningProposal } from "../adventures/fake-opening.ts";
+import { fakeDmModelEnabled } from "./dm/model/fake.ts";
 import { createHeroDraftProvider } from "./hero-draft-provider.ts";
 import { HERO_DRAFT_DM } from "../adventures/hero-draft-request.ts";
 import { resolveExecutionProfile } from "../model-runtime/registry.ts";
@@ -79,6 +81,8 @@ export async function performBootstrap(command: BootstrapCommand) {
     (ticket) =>
       ticket.kind === "creation"
         ? createHeroDraftProvider()(ticket)
+        // PLAY_PACKAGE_1 decision 2: on the sandbox stand-in the first scene is the stand-in's too (no key, no call).
+        : fakeDmModelEnabled() ? Promise.resolve(fakeOpeningProposal(ticket))
         : createBootstrapProvider({
             ...executionProviderOptions(ticket.profile, "world.compose"),
             ...(company ? { company } : {}),
