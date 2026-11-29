@@ -1,5 +1,5 @@
 **Installs and builds from a fresh clone of the base: YES** (`origin/codex/researcher-harness-guide-2026-11-28` @ `56a244c6`; Node 24 on PATH, pnpm switches itself to the pinned 11.25.0).
-**Suite: 3,084 / 3,111 pass, 0 fail, 27 skip** as `pnpm test` — exactly the owner's recorded run. 26 of the skips are HTTP tests that need `PREVIEW_URL`; against an isolated server they pass (32/32), so effectively 3,110 / 3,111. After the one fix below: FINAL_COUNT.
+**Suite: 3,084 / 3,111 pass, 0 fail, 27 skip** as `pnpm test` — exactly the owner's recorded run. 26 of the skips are HTTP tests that need `PREVIEW_URL`; against an isolated server they pass (32/32), so effectively 3,110 / 3,111. After the one fix below (`5c5fe637`, +2 tests): **3,086 / 3,113, 0 fail, 27 skip**; typecheck, lint and build pass.
 **Can a stranger reach the Game composer: NO as the repo stands** — two stops. (1) As on `main`, following SUPABASE_SETUP the campaign opens to 503 "The campaign store could not be reached" until `SUPABASE_SERVICE_ROLE_KEY` is added. (2) With the key, or through the repo's own sandbox, the Game screen hangs on "Loading saved turns…" under `next dev` (every documented way to run the app) — fixed in `5c5fe637`. With the fix, `node scripts/sandbox-start.mjs --fake` → *More → Advanced creation → Create empty campaign* → Game shows the composer visible and enabled with no key. The main **New campaign** wizard still stops at "Propose the first scene" (503) without a model key, even on `--fake`.
 
 # APP_AUDIT_1b — the application on the research-era base
@@ -55,7 +55,7 @@ Stage: `docs/stages/APP_AUDIT_1.md` + **Amendment 1** (origin/claude/handoff). B
 | 4b | sandbox, empty campaign → Game | **Same hang**, "Loading saved turns…". A single window `focus` event → a second `/play` read → composer visible and enabled. [sbx-empty-game.png](app-audit-1b/sbx-empty-game.png) | 45 s |
 | 4b | sandbox, **New campaign** wizard on the stand-in DM | 1 World: "Create World" works (`POST /api/worlds` 200, no model). 2 Hero: "Build the hero" without a key returns a canned sample sheet (a wizard-type "Arcana +9, Quarterstaff" for my fighter; "No HP came from the DM: it is 8"); Approve works. 3 What we play → Next. 4 **Who runs the game?**: Claude Opus 5.5 / GPT-6 Astra, effort low → max, depth, voice samples → `POST /dm-settings` 200 [sbx-wizard-dm-step.png](app-audit-1b/sbx-wizard-dm-step.png). 5 **"Propose the first scene" → `POST /api/campaign-bootstrap` 503**, "The proposal could not be prepared or saved. Check AI configuration…" [sbx-wizard-first-scene-503.png](app-audit-1b/sbx-wizard-first-scene-503.png). | — |
 | fix | `5c5fe637` (below), hot-reloaded in the sandbox | Both sandbox campaigns: composer **visible and enabled in ~40 ms** with no focus event. Send disabled (empty draft). No turn sent. [sbx-fixed-empty-game.png](app-audit-1b/sbx-fixed-empty-game.png), [sbx-fixed-wizard-game.png](app-audit-1b/sbx-fixed-wizard-game.png) | — |
-| final | `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm test` on `5c5fe637` | FINAL_LINE | FINAL_SECS |
+| final | `pnpm typecheck`, `pnpm lint`, `pnpm build`, `pnpm test` on `5c5fe637` | All pass. Suite **3,113: 3,086 pass, 0 fail, 27 skip** (the same 26 HTTP + 1 opt-in); both new tests pass. | 4 s / 40 s / 25 s / 1,038 s |
 
 ## Part 2 — what it is (base)
 
@@ -122,7 +122,7 @@ Where the kit or brief could send a stranger wrong (small):
   - Supabase ports 34320–34327 and app port 3000.
   - The single-owner model (`RPG_OWNER_USER_ID` + `owner_registry` singleton).
   - Bedrock tuned to the owner's `us-west-1` (comment in `anthropic-endpoint.ts:17`).
-- **New and portable:** `scripts/sandbox-start.mjs` (any OS). It uses its own project, ports 44320–44327 and app port 3100, creates `owner@sandbox.local` through the Auth admin API, registers it, and signs it in by itself. It is the closest thing to a stranger setup in the repo. **No entry document links to it**: not README, START_HERE or SUPABASE_SETUP, only DEV_STATUS and CLAUDE-era stage docs.
+- **New and portable:** `scripts/sandbox-start.mjs` (any OS). It uses its own project, ports 44320–44327 and app port 3100, creates `owner@sandbox.local` through the Auth admin API, registers it, and signs it in by itself. It is the closest thing to a stranger setup in the repo. **No entry document links to it**: not README, START_HERE or SUPABASE_SETUP, only DEV_STATUS and stage docs (`docs/stages/STAGE_4.md`, `docs/stages/INTEGRATION.md`, `docs/SANDBOX_LOAD_FIX_S2.md`).
 - **No owner paths in code any more** (`src`, `scripts`, `tests`). `C:/Users/<owner>` appears in 27 docs (24 in `docs/archive`, plus `FINAL_BOUNDED_PRODUCT_COMPLETION.md`, `docs/BASELINE.md`, `docs/REBUILD_PLAN.md`).
 
 ### Env surface (read by the app at runtime, `src/`; names only)
