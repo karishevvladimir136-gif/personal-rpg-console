@@ -1,4 +1,6 @@
-# Phase 1 persistence setup
+# Manual Supabase setup (the owner's route)
+
+To play, you do not need this page: [docs/SANDBOX.md](docs/SANDBOX.md) sets up a private local database, the owner and the app with one command. This page is the manual route the owner used to build the app's first database.
 
 **Current local owner startup:** use [Start RPG Console.cmd](Start%20RPG%20Console.cmd) and [the local startup guide](LOCAL_OWNER_STARTUP.md). The preserved owner project now uses API **34321**, PostgreSQL **34322**, Studio **34323** to avoid the former Windows-reserved range. The launcher reuses existing volumes and performs silent verified owner sign-in only in explicitly enabled loopback development. The historical setup/account-creation instructions below are not steps to repeat against the populated owner database.
 
@@ -21,7 +23,7 @@ Run these from the repository folder after opening Docker Desktop, only when the
 ## Smallest owner checklist
 
 1. Use a **local, disposable Supabase instance** for verification first. Docker and the Supabase CLI are required; see the [official local-development instructions](https://supabase.com/docs/guides/local-development/cli/getting-started). Inspect existing Docker containers/volumes before starting. Restrict published ports to localhost and verify the actual bindings. On Docker Desktop 4.91.0, the documented bridge-network loopback option alone did not restrict host publishing in this acceptance run; select localhost-only publishing in Docker Desktop network settings before continuing. This is local development, not deployment.
-2. Run `supabase start` from this initialized repository using the selected local network. On a new empty database the CLI applies committed migrations automatically in filename order. Inspect migration history before applying anything manually; do not apply the same migrations twice. In local Studio (`http://127.0.0.1:54323`), check that there are no existing campaign records before synthetic verification. For an existing project, review and back up its data first. **Do not run `supabase db reset` against existing data.** There is no automatic seed.
+2. Run `supabase start` from this initialized repository using the selected local network. On a new empty database the CLI applies committed migrations automatically in filename order. Inspect migration history before applying anything manually; do not apply the same migrations twice. In local Studio (`http://127.0.0.1:34323`, the `[studio]` port in `supabase/config.toml`), check that there are no existing campaign records before synthetic verification. For an existing project, review and back up its data first. **Do not run `supabase db reset` against existing data.** There is no automatic seed.
 3. In Studio → Authentication → Users, create the owner email/password account. Confirm the account. Public signup is disabled in the committed local configuration; also disable “Allow new users to sign up” in any separately configured project's authentication settings. There is no registration screen.
 
    Keep global `auth.enable_signup = false`. The local CLI maps `auth.email.enable_signup` to its email-provider enable flag, so that provider flag must remain `true` for existing email/password accounts to sign in. The live integration test verifies that attempted public registration still returns `signup_disabled`.
@@ -39,10 +41,11 @@ Run these from the repository folder after opening Docker Desktop, only when the
    ```dotenv
    SUPABASE_URL=your-local-Supabase-URL
    SUPABASE_PUBLISHABLE_KEY=your-local-publishable-key
+   SUPABASE_SERVICE_ROLE_KEY=your-local-service-role-key
    RPG_OWNER_USER_ID=your-owner-user-UUID
    ```
 
-   `SUPABASE_ANON_KEY` is supported instead of `SUPABASE_PUBLISHABLE_KEY` for a legacy local instance. No `NEXT_PUBLIC_` key or service-role key is required by the application. Ordinary reads/writes use the owner's verified cookie session plus database policies.
+   `SUPABASE_ANON_KEY` is supported instead of `SUPABASE_PUBLISHABLE_KEY` for a legacy local instance. **`SUPABASE_SERVICE_ROLE_KEY` is required**: the server uses it for campaign reads, worlds, game-master settings and turns (without it a campaign opens to 503 "The campaign store could not be reached"). It stays server-side; no `NEXT_PUBLIC_` key is used. `supabase status` prints all three values for a local instance. For a game master, add one AI key as listed in `.env.example`.
 
 6. Restart `pnpm dev`, open `http://127.0.0.1:3000`, sign in, create two unrelated throwaway campaigns, save a document and an inventory correction, reload, sign out and sign back in. Both campaigns must retain their own records. Try an older document version and verify that restoring creates another version. Keep real campaign/private material out until the checks below pass.
 
@@ -80,7 +83,7 @@ Keep the application configuration in ignored `.env.local` and the disposable te
 node --env-file=.env.local --env-file=.env.acceptance.local scripts/persistence-app-acceptance.mjs
 ```
 
-Use the same two environment-file arguments for the initial integration test when its test settings are stored separately. The application does not need test-account passwords or a service-role key in its own environment. The HTTP checks cover anonymous/non-owner denial (including an independently authenticated non-owner cookie session), owner login/logout/relogin, campaign isolation, immutable restore/conflicts, independent settings, manual records, feedback/guide separation, and rejected gameplay/foreign-origin operations. Browser draft retention and layout checks are separate.
+Use the same two environment-file arguments for the initial integration test when its test settings are stored separately. The application does not need test-account passwords in its own environment (it does need `SUPABASE_SERVICE_ROLE_KEY`, step 5). The HTTP checks cover anonymous/non-owner denial (including an independently authenticated non-owner cookie session), owner login/logout/relogin, campaign isolation, immutable restore/conflicts, independent settings, manual records, feedback/guide separation, and rejected gameplay/foreign-origin operations. Browser draft retention and layout checks are separate.
 
 The local acceptance run additionally places synthetic canaries in the unexposed private schema through a trusted local SQL connection and checks their absence from public responses/client bundles. Only synthetic markers are permitted; never import real private material for this test.
 

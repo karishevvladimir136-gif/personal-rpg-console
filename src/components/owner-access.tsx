@@ -118,7 +118,7 @@ export function SetupRequired() {
           </li>
           <li>
             {t(
-              "Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and RPG_OWNER_USER_ID in .env.local, then restart this preview. Never paste secret values into chat or Git.",
+              "Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY and RPG_OWNER_USER_ID in .env.local (see .env.example), then restart the app. Never paste secret values into chat or Git.",
             )}
           </li>
           <li>
