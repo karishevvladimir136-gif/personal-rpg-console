@@ -8,7 +8,7 @@ import { modelBudget } from "../gameplay/dm-context.ts";
 import { DmError } from "../gameplay/dm-errors.ts";
 import { modelCapabilities } from "./capabilities.ts";
 import { dmModelSpec } from "./dm-models.ts";
-import { DEFAULT_GAMEPLAY_MODEL } from "../production/task-defaults.ts";
+import { DEFAULT_DM_TURN_MODEL } from "../production/task-defaults.ts";
 
 // Every task except "dm.turn" admits only the already accepted direct
 // Responses adapter. Budgets remain owned by the existing context builder; no
@@ -169,10 +169,10 @@ export function resolveExecutionProfile(options: {
   // Only an intentionally unset value inherits. An explicit invalid choice
   // throws before it can fall through to a different model or provider.
   // "dm.turn" never inherits the OpenAI-only primary/global selection: unset,
-  // it is the application's default DM model (GPT-6 Astra, as before).
+  // it is the application's one DM default, Claude Opus 5.5 (PLAY_PACKAGE_1 decision 3).
   const selected =
     options.task === "dm.turn"
-      ? policy?.taskOverrides["dm.turn"] ?? DEFAULT_GAMEPLAY_MODEL
+      ? policy?.taskOverrides["dm.turn"] ?? DEFAULT_DM_TURN_MODEL
       : policy?.taskOverrides[options.task] ??
         policy?.primary ??
         options.globalDefault;

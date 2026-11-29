@@ -34,10 +34,11 @@ test("only the dm.turn task may choose Claude Opus 5.5; every other task stays O
   assert.deepEqual(validateRuntimePolicy(policy(2, { "dm.turn": opus })).taskOverrides["dm.turn"], opus);
 });
 
-test("dm.turn defaults to Astra, never inherits the OpenAI primary, and pins its own registry version", () => {
+test("dm.turn defaults to Claude Opus 5.5 (PLAY_PACKAGE_1 decision 3), never inherits the OpenAI primary, and pins its own registry version", () => {
   const id = randomUUID();
   const unset = resolveExecutionProfile({ task: "dm.turn", profileId: id, campaignPolicy: null, globalDefault: null });
-  assert.deepEqual({ providerId: unset.providerId, modelId: unset.modelId, reasoning: unset.reasoning }, astra);
+  assert.deepEqual({ providerId: unset.providerId, modelId: unset.modelId, reasoning: unset.reasoning },
+    { providerId: "anthropic", modelId: "claude-opus-5-5", reasoning: "high" });
   assert.equal(unset.registryVersion, "dm-models-v1");
   const chosen = resolveExecutionProfile({ task: "dm.turn", profileId: id,
     campaignPolicy: policy(3, { "dm.turn": { ...opus, reasoning: null } },
@@ -47,7 +48,7 @@ test("dm.turn defaults to Astra, never inherits the OpenAI primary, and pins its
   assert.equal(chosen.policyRevision, 3);
   const inheritsPrimary = resolveExecutionProfile({ task: "dm.turn", profileId: id,
     campaignPolicy: policy(4, {}, { providerId: "openai", modelId: "gpt-5.4", reasoning: "low" }), globalDefault: null });
-  assert.equal(inheritsPrimary.modelId, "gpt-6-astra");
+  assert.equal(inheritsPrimary.modelId, "claude-opus-5-5");
   assert.equal(registryVersionFor("dm.plan"), "openai-responses-v1");
   assert.throws(() => validateExecutionProfile({ ...chosen, registryVersion: "openai-responses-v1" }, "dm.turn"),
     { code: "configuration" });
@@ -263,9 +264,10 @@ test("SQL rejects a dm.turn pin with a foreign model, a wrong registry or a miss
       assert.ok(response.error, JSON.stringify(Object.keys(profiles)));
     }
     assert.deepEqual(await c.pins(input.operationId), {});
-    assert.equal((await c.profileRpc({ ...base, p_profiles: good })).data["dm.turn"].modelId, "gpt-6-astra");
+    // The unset campaign's requested dm.turn is the default, Claude Opus 5.5 (PLAY_PACKAGE_1); Astra still serves it.
+    assert.equal((await c.profileRpc({ ...base, p_profiles: good })).data["dm.turn"].modelId, "claude-opus-5-5");
     // Read-first: a later, different pin request returns the original pin.
-    const later = astraTurnProfiles(policy(1, { "dm.turn": opus }));
-    assert.equal((await c.profileRpc({ ...base, p_profiles: later })).data["dm.turn"].modelId, "gpt-6-astra");
+    const later = astraTurnProfiles(policy(1, { "dm.turn": astra }));
+    assert.equal((await c.profileRpc({ ...base, p_profiles: later })).data["dm.turn"].modelId, "claude-opus-5-5");
   } finally { await c.f.db.close(); }
 });
