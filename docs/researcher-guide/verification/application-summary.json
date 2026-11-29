@@ -1,0 +1,18 @@
+{
+  "command": "node --test --test-concurrency=6 tests/*.test.mjs",
+  "sourceCommit": "49de37878826149bf4ae258351e54e581bafcc1e",
+  "tests": 3111,
+  "passed": 3084,
+  "failed": 0,
+  "skipped": 27,
+  "cancelled": 0,
+  "durationMs": 797352.349847,
+  "exitCode": 0,
+  "node": "v24.22.3",
+  "pnpm": "11.25.0",
+  "platform": "Linux",
+  "paidCalls": 0,
+  "typecheck": "passed",
+  "lint": "passed",
+  "productionBuild": "passed"
+}

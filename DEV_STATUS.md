@@ -2,7 +2,7 @@
 
 The dedicated handoff branch now supplies a complete offline `pnpm check:researcher` command: dependency/package integrity preflight, 112 focused harness tests, strict company and solo checks. The portable package includes the three exact historical JSON records needed by replication tests and presents researcher-specific scripts and documentation. Source-export integrity and failure cases have regression coverage. No application rules, experiment prompts, migrations or historical records changed.
 
-Typecheck, lint and production build passed. Independent OpenWorld and TOWN execution evidence is linked from `HARNESS_INDEX.md`; live provider access and browser behavior are not certified. See `docs/researcher-guide/VERIFICATION.md` for the release evidence and limits.
+Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 total); the 200-turn production/replay scenario passed. Typecheck, lint and production build passed. Independent OpenWorld and TOWN execution evidence is linked from `HARNESS_INDEX.md`; live provider access and browser behavior are not certified. See `docs/researcher-guide/VERIFICATION.md` for the release evidence and limits.
 
 ---
 

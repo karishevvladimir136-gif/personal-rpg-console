@@ -10,6 +10,12 @@ The [expanded source suite](verification/expanded-tests.txt) passed **112 tests*
 
 Application typecheck, lint and production build passed on the audit source. These compile/static checks do not establish browser behavior. The final portable release is exercised again after packaging; its evidence is recorded below. Independent [OpenWorld](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/docs/harnesses/openworld/VERIFICATION.md) and [TOWN](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/docs/harnesses/town/VERIFICATION.md) checks have separate records.
 
+**Full application suite:** 3,111 tests, **3,084 passed**, **0 failed**, **27 skipped**, exit 0, approximately 13 minutes. Command: `node --test --test-concurrency=6 tests/*.test.mjs` (the same file set as `pnpm test`, with bounded parallelism). The 200-turn production scenario passed its bounded-context, committed-state, continuity and exact-replay checks. Skipped cases require their separately configured integration targets; they are listed individually in the evidence and are not counted as passes. No paid calls were made.
+
+[Application test names, skips and summary](verification/application-tests.txt) · [machine-readable result](verification/application-summary.json) · [source comparison](verification/source-match.json). All 1,551 checked runtime/test/package files match source commit `49de37878826149bf4ae258351e54e581bafcc1e`; the audit worktree's earlier Git HEAD and documentation edits do not change those bytes. Typecheck, full lint and production build each exited 0. Actual browser/HTTP integration remains outside the passed checks.
+
+The release was [downloaded again from its immutable GitHub URL](verification/published-download.json) and matched the tested ZIP byte for byte and every payload hash.
+
 The older records below remain as execution history; their narrower verification scope does not override the new audit.
 
 ---

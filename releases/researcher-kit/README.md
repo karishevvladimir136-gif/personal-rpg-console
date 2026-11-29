@@ -1,6 +1,6 @@
 # AI DM Researcher Kit
 
-**[Download AI_DM_Researcher_Kit.zip](https://raw.githubusercontent.com/karishevvladimir136-gif/personal-rpg-console/codex/researcher-harness-guide-2026-11-28/releases/researcher-kit/AI_DM_Researcher_Kit.zip)** — 7,001,743 bytes (about 7 MB).
+**[Download AI_DM_Researcher_Kit.zip](https://raw.githubusercontent.com/karishevvladimir136-gif/personal-rpg-console/85fa641e089dc070efda8b6715a337968e0226d5/releases/researcher-kit/AI_DM_Researcher_Kit.zip)** — 7,001,743 bytes (about 7 MB).
 
 This is the independently runnable **AI DM** source kit. [OpenWorld and TOWN have separate entry points](../../HARNESS_INDEX.md).
 
