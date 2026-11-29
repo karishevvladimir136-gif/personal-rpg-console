@@ -8,6 +8,29 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## PLAY_PACKAGE_1 — the game a stranger can run — 2026-11-29
+
+Branch `claude/play-package-1` from `claude/app-audit-1b` (6aeec95c). Implementation complete; **owner acceptance
+pending** (the owner plays a session on it before anyone else sees it). Report: `docs/runs/play-package-1-report.md`.
+
+- **Entry (decisions 1, 5, 8):** `docs/SANDBOX.md` is the first run on any OS; README rewritten for a stranger;
+  SUPABASE_SETUP, `/setup` and `.env.example` name `SUPABASE_SERVICE_ROLE_KEY`; the sandbox launcher prints usage on
+  `--help`/unknown flags and builds the app's environment from an allowlist (`APP_*` never passes; `--fake` passes no
+  key); broken doc links repaired; CLAUDE.md maps the `dm-loop` turn path.
+- **Play loop (decisions 2, 3, 7):** the wizard's first scene runs on the stand-in under `--fake`, and the stand-in
+  counts as a configured DM; an unset `dm.turn` defaults to Claude Opus 5.5 / high; the production bundle no longer
+  imports `tests/`; three dead modules deleted. Save-restores-DM was **not** made: migration 53 keeps DM settings out
+  of timeline manifests by rule (needs the owner's word).
+- **Proof:** `tests/game-screen-headless.test.mjs` (opt-in via `GAME_SCREEN_URL` against a `--fake` sandbox) asserts
+  the Game composer within 5 s for an empty and a wizard campaign; it fails with the 5c5fe637 hang restored.
+- **Verification:** every SANDBOX.md command run from a fresh clone: clone → install → `--fake` → wizard → Game → a
+  played stand-in turn, no key, zero provider requests. Full suite 3,120: 3,092 pass, 0 fail, 28 skip;
+  typecheck, zero-warning lint, build and `pnpm check:researcher` pass. No paid call.
+- **Not done here:** decision 6 (repo weight) is the owner's; the one paid turn (Part 4) waits for the owner's word.
+- **Next:** the owner plays a session on this branch; then Part 4 if he asks for it.
+
+---
+
 ## Independent harness documentation — 2026-11-28 (PST)
 
 Separated AI DM, OpenWorld and TOWN into independent researcher entry points. `HARNESS_INDEX.md` is the
