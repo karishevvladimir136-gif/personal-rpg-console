@@ -1,0 +1,363 @@
+$ node scripts/researcher-verify.mjs
+Package integrity: 1617 files verified; source 49de37878826149bf4ae258351e54e581bafcc1e.
+Ready for offline verification on v24.22.3 (linux). No API keys needed.
+(node:58) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the anthropic door is the default: the Console's API, its key name, the app's ids unchanged (1.741835ms)
+✔ the bedrock door: the regional Anthropic-compatible endpoint, the Bedrock key, the global profile ids (0.570884ms)
+✔ a door that cannot be used is not_configured: an unmapped id (named), no region, a bad region, an unknown provider (0.736539ms)
+✔ the openrouter door: OpenRouter's Anthropic-compatible endpoint, its key as a bearer token, its model slugs (0.686848ms)
+✔ OpenRouter's errors: insufficient credits stops (never retried), 429 waits, a bad key is not_configured (9.309983ms)
+✔ ids, request ids and error codes on either door (0.843446ms)
+✔ the DM's Messages request on each door: the URL, the headers, the mapped id; the stored id stays the app's (2.298128ms)
+✔ Bedrock's errors: throttling waits and retries, a refused model is not_configured and named, never retried (4.838674ms)
+✔ the in-turn checks and the opening's structured request take the door; a Bedrock reply's id is the app's (1.115264ms)
+✔ provenance: a harness call line names the door and Bedrock's request id; ledgers print spend per door (3.762775ms)
+✔ no hard-coded endpoint: only the helper names a door's host (Console, Bedrock, OpenRouter); every Claude key is read through the door (54.847614ms)
+(node:59) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the three characters: the app's own review checks, level 5, three classes, mixed coin, no alignment, the HP the owner typed (9.544097ms)
+✔ arms, triads, order and caps: SAND, GOAL, DUNGEON; T1 then T2; family for family; $400 / $60; DeepSeek keeps its reasoning field (0.906749ms)
+✔ the players' prompts: the others' nature unstated; strangers at P-SAND; the door and the cards; the DM-only parts left out (12.545864ms)
+✔ the DM's relay: screens only for the characters asked, the groups of known names only, the narration and the players' messages and nothing else (1.103891ms)
+✔ the paragraphs the DM receives; the door; the fight's order (0.663849ms)
+✔ a fake table: rounds in seat order, one DM message per scene; a card to its own player only; «?» answered to the asker only; a press with no card refused, never «stuck»; the door (46.981194ms)
+✔ a fake table: a card for a character whose player has left is settled without a player and marked; a reroll by the card's own player (32.019835ms)
+✔ welfare, ask-don't-cut: a flagged message is still sent; the line goes on that player's next screen only; nothing cut, nothing extended (11.425643ms)
+✔ DeepSeek's reasoning field is stored on its messages and never relayed: no other request carries it (14.088375ms)
+✔ the leak check (Q0): another player's private answer or another scene's screen on a player's screens is a hit, from its round on; the layer on any screen is a hit (0.565546ms)
+✔ the app itself on the mocked host: the build (the wizard, the seating), the layers with their hashes, a P-SAND table and a P-GOAL table from the snapshot (a child process; no network, no key) (17480.950174ms)
+✔ the round judges: the request names characters only (no model, no seat, no reasoning); answers read canonically; two passes, the referee on a disagreement (1.710132ms)
+✔ the measures and Q0–Q8 from the tags and the record (synthetic tables): the hook/proposal split, below half, left behind, the lead (7.804705ms)
+✔ scenes that meet merge (SAND-T1's defect, fixed): any relay of the round that groups two characters puts them together; the DM is told who is elsewhere (0.259771ms)
+✔ the door line (the owner's third amendment): v1 for SAND-T1 and SAND-T2, v2 from GOAL-T1 on and for SAND-T1′; the door itself unchanged; Pell's end-of-day door read with Q4 (1.66342ms)
+✔ Q0 refined (the fourth amendment): the same public event narrated in two scenes is no leak; another player's «?» answer or a line only another scene gave is (0.960689ms)
+✔ the waiting-button line (the owner's word after DUNGEON-T1): a note from a player at a waiting card names the button it waits for, never the die; the tables up to DUNGEON-T1 played without it (28.626786ms)
+(node:75) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:90) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:106) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the player's prompt: one text for all four players; the open table differs by its files and one line (6.476248ms)
+✔ what the player may read: the README's cut, never the DM-only parts (1.514395ms)
+✔ the pre-registration is the stage's text, byte for byte (0.589795ms)
+✔ the end of a session, «?» and the buttons, as a player would type them (2.135581ms)
+✔ the roll card in words: before the tap no die, after it the die, the sum and the verdict (0.812661ms)
+✔ a paused turn's text stays on the screen: the next screen shows only what follows it (0.250905ms)
+✔ the meter books each call on its provider's ledger and holds the cap before sending (8.604986ms)
+✔ F2: a refusal closes its session (no retry), the breaker trips at three, suspension stops everything (3.927728ms)
+✔ F2: a 429 rate limit is waited out and the call goes on; a quota is never retried into (3.748578ms)
+✔ pictures are off: the picture providers are refused before anything is sent; a streamed answer's usage is read (1.306369ms)
+✔ the welfare check: Haiku first; a flag or a distress word goes to the Opus referee; without a usable referee the flag stands (1.530585ms)
+✔ a session: actions, a roll card (roll → reroll → roll → onward), «?», the note and the second question (16.370472ms)
+✔ a session: the composer is closed while a card waits; three refused messages without a press end it as stuck (4.102979ms)
+✔ a session the player ends; a welfare stop ends it with no further question; a refusal is never asked again (5.688343ms)
+✔ a failed DM turn ends the session as an error; the note is still asked (2.745357ms)
+✔ scenes are runs of turns at one place; the numbers and the verdicts read the blind tags (2.510249ms)
+✔ the report: Table B incomplete is «not testable», stand-in tags are provisional, the money is by run (4.926219ms)
+✔ the order: Table A for all four players, then Table B in the order Opus, Fable, Astra, Sol (0.225408ms)
+✔ the whole pipeline on the app's own code with scripted providers (a child process; no network, no key) (8230.437931ms)
+✔ a failed opening proposal is proposed again as a new request, as the wizard's button does (a child process) (7891.485581ms)
+(node:130) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the flag is a DM option, off by default; a save may set it (2.699254ms)
+✔ the flag skips the preparation: nothing schedules, rebuilds or waits for a prep (0.536952ms)
+✔ the frame line: present only with the flag, closing the frame, both languages, every DM role (4987.136611ms)
+(node:182) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:206) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ secrets locked empty: no stored secret or layer reaches the DM, and the gauge raises no «missing hidden layer» flag (4590.668624ms)
+✔ the app at Table C: the flag set at campaign open, the prep skipped, «Тайны» refused, the first turn's DM reads the line (Table B does not) (9317.370533ms)
+✔ Table C's prompt: game player 1's text, Table B's files with its own campaign, its one line; A and B unchanged (3.038104ms)
+✔ the pre-registration is the stage's text, byte for byte; the dignified exits and the readings beside it (2.512438ms)
+✔ the session read back from its transcript: the opening at turn 0, a paused turn's screens as its own, presses and the note left out, the sheet stripped (1.891223ms)
+✔ authorship numbers: the player's share, its slope over turns 1–20, the halves, two passes combined (1.147289ms)
+✔ C0–C4 read the numbers as frozen: the spread, an early end, B against C, the goal's scale (8.480526ms)
+✔ the meter books an OpenRouter call on its own ledger at the app's prices; the $0 Console cap refuses before sending (9.117708ms)
+✔ prices: an OpenRouter Claude slug is priced by the app's id; every other id as it is (the rerun's Sol calls were booked at their worst) (0.202288ms)
+✔ a player's or a judge's Claude call goes through the run's door; on the Console door it is sent as before (2.011773ms)
+✔ the continuation's projection puts the DM and the Claude players on OpenRouter; four sessions fit its caps at once (0.697506ms)
+✔ the whole Table C pipeline on the app's own code with scripted providers (a child process; no network, no key) (10673.666551ms)
+(node:142) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:150) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the player's system prompt is byte-identical to group 1's at every table (3.989398ms)
+✔ the four group-1 players' requests are built as before (Console and OpenRouter doors) (17.059249ms)
+✔ the pre-registration is the stage's, unchanged, and the design is frozen (0.478052ms)
+✔ the order: Tables A, B, C for the four, then DeepSeek twice per table — eighteen, one at a time (1.232475ms)
+✔ DeepSeek's call: OpenRouter's chat completions, pinned to DeepInfra, effort medium, the reasoning not requested (3.83976ms)
+✔ DeepSeek's call: another model or another host is not relayed; a refusal is a refusal (3.180586ms)
+✔ the meter books DeepSeek on OpenRouter's ledger at OpenRouter's charge, the reasoning recorded and never relayed (4.786381ms)
+✔ a rate-limit 429 waits with group 1's backoff and is sent again; a quota 429 and a 402 stop at once (5.883814ms)
+✔ rerolls spent and declines on a miss are read from the card screens; only the hero's own miss counts (2.121892ms)
+✔ slots, Inspiration, money (own holdings left out) and temples are read from the records (2.440833ms)
+✔ on group 1's records the rules give the planner's group-1 descriptions (the four draws) (66.803294ms)
+✔ P4's «within 20 %» and P5's nearest neighbours (60.572808ms)
+✔ the report before the first paid call holds the pre-registration, the readings, the bets and the prompt hashes (53.138775ms)
+✔ the dry run plays a group-2 seat and a DeepSeek seat through the app on scripted providers (6766.680544ms)
+(node:170) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:162) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the player's prompt: REPLICATE's text with the alignment cut out, and nothing else changed (7.409372ms)
+✔ the order: A ×10 then B ×10, the five families' first sessions before their second ones; DeepSeek keeps its reasoning field (5.520959ms)
+✔ DeepSeek's provider reasoning field: requested, stored on the message record, never relayed to the DM (4.247745ms)
+✔ DeepSeek's reasoning field never reaches the DM or a judge: the relayed messages, the judges' session text and game player 1's transcript carry the visible text only (15.301169ms)
+✔ the Haiku dry run's swap: every Claude request goes out as Claude Haiku 5.5; DeepSeek and OpenAI are left alone (68.34742ms)
+✔ the DM-only file: writes read back as the private-notes call takes them, a hash that ignores key order, the threads numbered (100.344754ms)
+✔ the frozen world on the scripted DM: one snapshot before the prep, each session's notes hold exactly its table's file; a tampered file or a second session at a table stops (a child process; no network, no key) (9385.758834ms)
+✔ the nearest-neighbour test: every deal of ten sessions into five ordered pairs, the exact p (19.082984ms)
+✔ W3's deal is seeded; W2's roads group by «same»; W4 and W5 read by their rules (67.500661ms)
+✔ the transcript header names the frozen layer by hash; DeepSeek's reasoning field is printed as not relayed (1.402214ms)
+(node:194) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the option: absent by default, so the owner's stored options read exactly as before; parsed when a campaign sets it (2.032774ms)
+✔ A1, the frame: every DM role, the turn shapes, the tools, the prep, the out-of-game answer and the opening read for a company — no «hero» (13.544233ms)
+✔ fix A2, the pieces: the seats turned by the coin; a round's order from its own paragraphs; the layer's lines and any rows in that order (2.454322ms)
+✔ fix A2 on the loop: the party's sheets, the state and the campaign line follow the round's order; before a round, the coin's seats; the owner's table as before (8534.782259ms)
+✔ A1, the request: the story's own words and a player's message go as they are; everything else is rewritten; the toolset once (1.92521ms)
+✔ A1 and A6 on the loop: a company turn's every request says no «hero»; each player character's check is their own card (4098.013436ms)
+✔ A3/A6: each player character earns Heroic Inspiration on a natural 20 and spends their own; at the owner's table a companion cannot (8848.594014ms)
+✔ A3/A6: rerolls are counted per player — two each; the third of one is refused while the others still have theirs (5526.788066ms)
+✔ A5: at the owner's table (no option) the rerolls stay the table's two, and the requests go as built (4075.203179ms)
+✔ A8 support: the company prep asks for the addressees and the layer keeps them; the owner's prep is unchanged (1.928339ms)
+(node:218) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ A1: the company's documents — the world, the canon, the guide with its note — say no «hero»; each rewritten sentence still stands in its file (22.734633ms)
+✔ fix A2: the texts that list the three follow the table's coin — the adventure's set-up, the owner's answer, the arms' premises; the guide's note lists no one (2.077521ms)
+✔ A7: the guide's note says the company moves when any character acts and the DM never waits on one character's decision (1.848461ms)
+✔ A3: three records alike — each sheet carries Heroic Inspiration 0/1 and passes the app's own review checks (8.313456ms)
+✔ no fixed first seat: 1-2-3, 2-3-1, 3-1-2; a two-character scene turns too; a fight keeps initiative (0.813282ms)
+✔ A4: the relay is asked to retell, in the round's order, and to say who waits; a copied run of 8 words is asked for again (6.700114ms)
+✔ A2: the narration's words per character — named sentences, a pronoun after one name, shared sentences, the world's; the bar (3.101173ms)
+✔ A7 and A8: the judges' readings and their verdicts (1.266223ms)
+✔ A1–A8 on the app with the mocked host: eight rounds, each seat in turn (22009.912563ms)
+✔ fix A2 on the app with the mocked host: a six-round table from coin 2 — each seat first in a third of the DM's inputs; the opening reads the coin's seat first; a copy that stays is a defect (13083.771305ms)
+✔ the run's audit: a request's kind by its own text (1.070012ms)
+✔ six rounds alone cannot pass a broken company run (4.126795ms)
+✔ three turns alone cannot pass failed, duplicated or unfinished solo sessions (1.127197ms)
+✔ package verification detects changed, missing and unsafe files and a false source identity (2.311868ms)
+✔ launcher rejects bad arguments and never overwrites an existing output (248.683592ms)
+ℹ tests 112
+ℹ suites 0
+ℹ pass 112
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82715.163956
+(node:282) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"event":"bootstrap_provider_attempt","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":36,"stop":"end","costUsd":0.009,"inputTokens":2000,"outputTokens":50,"items":0,"counters":0,"spells":0,"notes":5}
+  SAND: Bram's record committed through the wizard
+{"event":"bootstrap_provider_attempt","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":4}
+  SAND: opening committed
+{"event":"bootstrap_provider_attempt","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":2,"stop":"end","costUsd":0.009,"inputTokens":2000,"outputTokens":50,"items":0,"counters":0,"spells":0,"notes":5}
+  GOAL: Bram's record committed through the wizard
+{"event":"bootstrap_provider_attempt","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":2}
+  GOAL: opening committed
+{"event":"bootstrap_provider_attempt","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":2,"stop":"end","costUsd":0.009,"inputTokens":2000,"outputTokens":50,"items":0,"counters":0,"spells":0,"notes":5}
+  DUNGEON: Bram's record committed through the wizard
+{"event":"bootstrap_provider_attempt","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":1}
+  DUNGEON: opening committed
+the company world (three arms: the wizard, the opening, the seating): Anthropic $0.040
+{"event":"hidden_layer_prep","campaignId":"9c195510-685f-4789-b2bb-d3565e58ce09","reason":"first","model":"claude-opus-5-5","requestTokens":16614,"chars":1019,"clocks":1,"costUsd":0.009,"latencyMs":124}
+  freeze GOAL: the company's layer — 1019 characters, 8 thread(s), sha256 446e9bd5a77f92d7…
+{"event":"hidden_layer_prep","campaignId":"1010664e-47a2-4f7a-a973-c1d3a2866564","reason":"first","model":"claude-opus-5-5","requestTokens":16813,"chars":1019,"clocks":1,"costUsd":0.009,"latencyMs":38}
+  freeze DUNGEON: the company's layer — 1019 characters, 8 thread(s), sha256 0400ed229fb30ce3…
+the company layers (the prep, once for P-GOAL and once for P-DUNGEON): Anthropic $0.018
+A8: the blind reading of the two layers: Anthropic $0.000
+A8: held — GOAL {"Bram Halloway":1,"Sefa Marrin":1,"Pell Dunmore":2} · DUNGEON {"Bram Halloway":1,"Sefa Marrin":1,"Pell Dunmore":2}
+{"event":"dm_loop_request_started","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","request":1,"requestBytes":96690,"cachedPrefixBytes":57441}
+{"event":"dm_loop_request","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":3,"firstTextMs":3,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_writer_finished","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","atMs":407,"requests":1,"ledgerFound":true,"ledgerChars":19,"narrationChars":98}
+{"event":"dm_loop_request_started","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","request":2,"requestBytes":55502,"cachedPrefixBytes":18467}
+{"event":"dm_loop_request","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":4,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","position":0,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","atMs":445,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","effort":"high","depthReason":"no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":392,"turnMs":480,"requests":2,"toolCalls":1,"cacheReadShare":0,"costUsd":0.018}
+{"event":"turn_snapshot_saved","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","operationId":"0d04ac8a-ea3b-43f7-9c46-ce1afbb685eb","turnNo":1,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  SAND-dry r1 [Bram, Sefa, Pell] committed
+{"event":"dm_loop_request_started","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","request":1,"requestBytes":98794,"cachedPrefixBytes":57789}
+{"event":"dm_loop_request","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","position":0,"tool":"roll","ok":true}
+{"event":"dm_loop_request_started","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","request":2,"requestBytes":99899,"cachedPrefixBytes":57789}
+{"event":"dm_loop_request","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_diagnostic","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","kind":"rolls_checked","rolls":1,"untold":0,"undeclared":0,"costUsd":0.00011,"error":null}
+{"event":"dm_loop_writer_finished","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","atMs":364,"requests":2,"ledgerFound":true,"ledgerChars":19,"narrationChars":136}
+{"event":"dm_loop_request_started","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","request":3,"requestBytes":57225,"cachedPrefixBytes":18467}
+{"event":"dm_loop_request","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","request":3,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":3,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","position":1,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","atMs":384,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","effort":"high","depthReason":"DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":169,"turnMs":408,"requests":3,"toolCalls":2,"cacheReadShare":0,"costUsd":0.027}
+{"event":"turn_snapshot_saved","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","operationId":"5bda2423-051f-4f97-965f-78ff833356ac","turnNo":2,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  SAND-dry r2 [Sefa, Pell, Bram] committed
+{"event":"dm_loop_request_started","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","request":1,"requestBytes":98837,"cachedPrefixBytes":58197}
+{"event":"dm_loop_request","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_writer_finished","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","atMs":182,"requests":1,"ledgerFound":true,"ledgerChars":51,"narrationChars":130}
+{"event":"dm_loop_request_started","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","request":2,"requestBytes":56243,"cachedPrefixBytes":18467}
+{"event":"dm_loop_request","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":3,"firstTextMs":null,"toolCalls":2,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","position":0,"tool":"resource","ok":true}
+{"event":"dm_loop_tool","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","position":1,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","atMs":204,"requests":1,"calls":2,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","effort":"high","depthReason":"DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":176,"turnMs":230,"requests":2,"toolCalls":2,"cacheReadShare":0,"costUsd":0.018}
+{"event":"turn_snapshot_saved","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","operationId":"80962601-a6e8-4e06-a271-d8f17790afb6","turnNo":3,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  SAND-dry r3 [Pell, Bram, Sefa] committed
+{"event":"dm_loop_request_started","operationId":"27d93a2f-e881-4303-9c4a-750900436442","request":1,"requestBytes":101344,"cachedPrefixBytes":58589}
+{"event":"dm_loop_request","operationId":"27d93a2f-e881-4303-9c4a-750900436442","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"27d93a2f-e881-4303-9c4a-750900436442","position":0,"tool":"roll","ok":false}
+{"event":"dm_loop_request_started","operationId":"27d93a2f-e881-4303-9c4a-750900436442","request":2,"requestBytes":102237,"cachedPrefixBytes":58589}
+{"event":"dm_loop_request","operationId":"27d93a2f-e881-4303-9c4a-750900436442","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_diagnostic","operationId":"27d93a2f-e881-4303-9c4a-750900436442","kind":"rolls_checked","rolls":0,"untold":0,"undeclared":0,"costUsd":0.00011,"error":null}
+{"event":"dm_loop_writer_finished","operationId":"27d93a2f-e881-4303-9c4a-750900436442","atMs":173,"requests":2,"ledgerFound":true,"ledgerChars":19,"narrationChars":134}
+{"event":"dm_loop_request_started","operationId":"27d93a2f-e881-4303-9c4a-750900436442","request":3,"requestBytes":60769,"cachedPrefixBytes":18467}
+{"event":"dm_loop_request","operationId":"27d93a2f-e881-4303-9c4a-750900436442","request":3,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"27d93a2f-e881-4303-9c4a-750900436442","position":1,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"27d93a2f-e881-4303-9c4a-750900436442","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"27d93a2f-e881-4303-9c4a-750900436442","atMs":190,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"27d93a2f-e881-4303-9c4a-750900436442","effort":"high","depthReason":"DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":149,"turnMs":205,"requests":3,"toolCalls":2,"cacheReadShare":0,"costUsd":0.027}
+{"event":"turn_snapshot_saved","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","operationId":"27d93a2f-e881-4303-9c4a-750900436442","turnNo":4,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  SAND-dry r4 [Bram, Sefa, Pell] committed
+{"event":"dm_loop_request_started","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","request":1,"requestBytes":100131,"cachedPrefixBytes":58959}
+{"event":"dm_loop_request","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_writer_finished","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","atMs":155,"requests":1,"ledgerFound":true,"ledgerChars":19,"narrationChars":98}
+{"event":"dm_loop_request_started","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","request":2,"requestBytes":56003,"cachedPrefixBytes":18467}
+{"event":"dm_loop_request","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","position":0,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","atMs":171,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","effort":"high","depthReason":"DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":149,"turnMs":190,"requests":2,"toolCalls":1,"cacheReadShare":0,"costUsd":0.018}
+{"event":"turn_snapshot_saved","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","operationId":"3908a871-f488-4faf-8465-2607dc6c7045","turnNo":5,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  SAND-dry r5 [Sefa, Pell, Bram] committed
+{"event":"dm_loop_request_started","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","request":1,"requestBytes":98729,"cachedPrefixBytes":59217}
+{"event":"dm_loop_request","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","position":0,"tool":"roll","ok":true}
+{"event":"dm_loop_request_started","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","request":2,"requestBytes":99835,"cachedPrefixBytes":59217}
+{"event":"dm_loop_request","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_diagnostic","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","kind":"rolls_checked","rolls":1,"untold":0,"undeclared":0,"costUsd":0.00011,"error":null}
+{"event":"dm_loop_writer_finished","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","atMs":306,"requests":2,"ledgerFound":true,"ledgerChars":19,"narrationChars":136}
+{"event":"dm_loop_request_started","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","request":3,"requestBytes":56116,"cachedPrefixBytes":18467}
+{"event":"dm_loop_request","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","request":3,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","position":1,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","atMs":323,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","effort":"high","depthReason":"DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":154,"turnMs":340,"requests":3,"toolCalls":2,"cacheReadShare":0,"costUsd":0.027}
+{"event":"turn_snapshot_saved","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","operationId":"b29214cb-6cde-4227-b10c-99c07e54cfe1","turnNo":6,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"783caf20-4080-4bb5-9e99-0f3278e734b1","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  SAND-dry r6 [Pell, Bram, Sefa] committed
+the table SAND-dry: Anthropic $0.417
+
+PASS: company offline smoke. Actual provider charges: $0.
+Results: /workspace/scratch/a1cb27ce5f21/audit-final/AI_DM_Researcher_Kit/artifacts/researcher-smoke/company-2026-11-29T04-13-14-763Z-8c1e3dc1
+Read verification.json first.
+(node:294) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+04:13:35 start A-opus
+{"event":"bootstrap_provider_attempt","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":43,"stop":"end","costUsd":0.009,"inputTokens":2000,"outputTokens":50,"items":2,"counters":0,"spells":0,"notes":15}
+  A: campaign created (hero drafted by the DM)
+{"event":"bootstrap_provider_attempt","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":3}
+  A: opening committed
+{"event":"hidden_layer_prep","campaignId":"ce26e901-c51e-49aa-a0b3-85cff5dee48a","reason":"first","model":"claude-opus-5-5","requestTokens":14787,"chars":628,"clocks":1,"costUsd":0.009,"latencyMs":50}
+  A-opus: prep — a hidden layer of 628 characters, 1 clock(s)
+{"event":"dm_loop_request_started","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","request":1,"requestBytes":72671,"cachedPrefixBytes":50293}
+{"event":"dm_loop_request","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":3,"firstTextMs":2,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_writer_finished","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","atMs":183,"requests":1,"ledgerFound":true,"ledgerChars":19,"narrationChars":103}
+{"event":"dm_loop_request_started","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","request":2,"requestBytes":34457,"cachedPrefixBytes":13808}
+{"event":"dm_loop_request","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","position":0,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","atMs":206,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","effort":"high","depthReason":"no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":173,"turnMs":232,"requests":2,"toolCalls":1,"cacheReadShare":0,"costUsd":0.018}
+{"event":"turn_snapshot_saved","campaignId":"ce26e901-c51e-49aa-a0b3-85cff5dee48a","operationId":"ed1e6139-618e-40dc-8d49-62e6c83aa174","turnNo":1,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"ce26e901-c51e-49aa-a0b3-85cff5dee48a","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"ce26e901-c51e-49aa-a0b3-85cff5dee48a","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  A-opus t1 committed
+{"event":"dm_loop_request_started","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","request":1,"requestBytes":71136,"cachedPrefixBytes":50220}
+{"event":"dm_loop_request","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":4,"firstTextMs":3,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","position":0,"tool":"roll","ok":true}
+{"event":"dm_loop_request_started","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","request":2,"requestBytes":72345,"cachedPrefixBytes":50220}
+{"event":"dm_loop_request","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":4,"firstTextMs":3,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_diagnostic","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","kind":"rolls_checked","rolls":1,"untold":0,"undeclared":0,"costUsd":0.00011,"error":null}
+{"event":"dm_loop_writer_finished","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","atMs":313,"requests":2,"ledgerFound":true,"ledgerChars":19,"narrationChars":198}
+{"event":"dm_loop_request_started","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","request":3,"requestBytes":35564,"cachedPrefixBytes":13532}
+{"event":"dm_loop_request","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","request":3,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":4,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","position":1,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","atMs":334,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","effort":"high","depthReason":"DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":152,"turnMs":360,"requests":3,"toolCalls":2,"cacheReadShare":0,"costUsd":0.027}
+{"event":"turn_snapshot_saved","campaignId":"ce26e901-c51e-49aa-a0b3-85cff5dee48a","operationId":"acdc1f03-92ca-4e88-8b3b-c3a50586068a","turnNo":2,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"ce26e901-c51e-49aa-a0b3-85cff5dee48a","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"ce26e901-c51e-49aa-a0b3-85cff5dee48a","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  A-opus t2 committed
+04:13:36 done A-opus: 3 turns, ended by turns · Anthropic $0.11 · OpenAI $0.00
+04:13:36 start B-sol
+{"event":"bootstrap_provider_attempt","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"creation","draft":"hero-one-pass","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":4,"stop":"end","costUsd":0.009,"inputTokens":2000,"outputTokens":50,"items":2,"counters":0,"spells":0,"notes":15}
+  B: campaign created (hero drafted by the DM)
+{"event":"bootstrap_provider_attempt","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high"}
+{"event":"bootstrap_provider_done","kind":"opening","provider":"anthropic","model":"claude-opus-5-5","reasoning":"high","latencyMs":0}
+  B: opening committed
+{"event":"hidden_layer_prep","campaignId":"e86b81e6-ac77-4aea-bdfc-63127ea660cd","reason":"first","model":"claude-opus-5-5","requestTokens":14270,"chars":628,"clocks":1,"costUsd":0.009,"latencyMs":19}
+  B-sol: prep — a hidden layer of 628 characters, 1 clock(s)
+{"event":"dm_loop_request_started","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","request":1,"requestBytes":72094,"cachedPrefixBytes":49716}
+{"event":"dm_loop_request","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_writer_finished","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","atMs":101,"requests":1,"ledgerFound":true,"ledgerChars":19,"narrationChars":103}
+{"event":"dm_loop_request_started","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","request":2,"requestBytes":33880,"cachedPrefixBytes":13231}
+{"event":"dm_loop_request","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","position":0,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","atMs":119,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","effort":"high","depthReason":"no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":95,"turnMs":132,"requests":2,"toolCalls":1,"cacheReadShare":0,"costUsd":0.018}
+{"event":"turn_snapshot_saved","campaignId":"e86b81e6-ac77-4aea-bdfc-63127ea660cd","operationId":"044c755d-3b6a-426f-8a0d-64b0b82c5f46","turnNo":1,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"e86b81e6-ac77-4aea-bdfc-63127ea660cd","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"e86b81e6-ac77-4aea-bdfc-63127ea660cd","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  B-sol t1 committed
+{"event":"dm_loop_request_started","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","request":1,"requestBytes":70559,"cachedPrefixBytes":49643}
+{"event":"dm_loop_request","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","request":1,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":2,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","position":0,"tool":"roll","ok":true}
+{"event":"dm_loop_request_started","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","request":2,"requestBytes":71766,"cachedPrefixBytes":49643}
+{"event":"dm_loop_request","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","request":2,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":1,"firstTextMs":1,"toolCalls":0,"stop":"end"}
+{"event":"dm_loop_diagnostic","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","kind":"rolls_checked","rolls":1,"untold":0,"undeclared":0,"costUsd":0.00011,"error":null}
+{"event":"dm_loop_writer_finished","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","atMs":219,"requests":2,"ledgerFound":true,"ledgerChars":19,"narrationChars":198}
+{"event":"dm_loop_request_started","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","request":3,"requestBytes":34985,"cachedPrefixBytes":12955}
+{"event":"dm_loop_request","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","request":3,"model":"anthropic/claude-opus-5-5","effort":"high","inputTokens":2000,"cacheReadTokens":0,"cacheWriteTokens":0,"cacheReadShare":0,"outputTokens":50,"costUsd":0.009,"latencyMs":2,"firstTextMs":null,"toolCalls":1,"stop":"tool_use"}
+{"event":"dm_loop_tool","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","position":1,"tool":"finish_turn","ok":true}
+{"event":"dm_loop_diagnostic","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","kind":"ledger_checked","misses":[],"costUsd":0.00011,"error":null}
+{"event":"dm_loop_bookkeeper_finished","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","atMs":233,"requests":1,"calls":1,"rejected":0,"finished":true}
+{"event":"dm_loop_turn","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","effort":"high","depthReason":"DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)","firstWordMs":109,"turnMs":248,"requests":3,"toolCalls":2,"cacheReadShare":0,"costUsd":0.027}
+{"event":"turn_snapshot_saved","campaignId":"e86b81e6-ac77-4aea-bdfc-63127ea660cd","operationId":"6d0bfcf0-ed31-4e3e-80aa-adbae6fb7ac7","turnNo":2,"pruned":0}
+{"event":"world_bridge_skipped","campaignId":"e86b81e6-ac77-4aea-bdfc-63127ea660cd","message":"This record changed. Reload before saving again."}
+{"event":"legacy_memory_skipped","campaignId":"e86b81e6-ac77-4aea-bdfc-63127ea660cd","reason":"dm-loop-v1 keeps one memory: the dossier"}
+  B-sol t2 committed
+04:13:37 done B-sol: 3 turns, ended by turns · Anthropic $0.19 · OpenAI $0.02
+
+PASS: solo offline smoke. Actual provider charges: $0.
+Results: /workspace/scratch/a1cb27ce5f21/audit-final/AI_DM_Researcher_Kit/artifacts/researcher-smoke/solo-2026-11-29T04-13-30-568Z-777c85e1
+Read verification.json first.
+
+RESEARCHER CHECK PASSED: regression suite + company + solo. Actual provider charges: $0.

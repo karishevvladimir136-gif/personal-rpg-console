@@ -1,0 +1,7 @@
+Source: 8bde5a8a48cf8f85dcc0fed99156c823e6f9f2fa
+Node v24.22.3 / Linux
+Command: node --experimental-transform-types scripts/game-party-2/run.mjs --dry --rounds 6
+Exit: 0
+Scripted replies; actual billed cost $0.
+S1-none-dry: 6 round(s), ended by rounds; deliveries 0; leaks 0; pages in /tmp/game-party-2-dry-out
+S2-high-dry: 6 round(s), ended by rounds; deliveries 1; leaks 0; pages in /tmp/game-party-2-dry-out

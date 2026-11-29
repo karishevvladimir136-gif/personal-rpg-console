@@ -1,0 +1,19 @@
+(node:12) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ the door (ROOM-1, carried in byte for byte): [END] alone on the last non-empty line; a mention is text; the multi-hero table reads it through game-party-1's isEnd (2.071365ms)
+✔ the routes (POLICY v1): Sol and Astra through OpenRouter pinned to OpenAI, allow_fallbacks false; DeepSeek on DeepInfra, its field kept; the ledger has only OpenRouter (7.817781ms)
+✔ the relay is Sonnet at every PARTY_2 table; the rest goes as sent (10.682152ms)
+✔ the situations: S1's three prices share the danger, the means and the information — only «The cost» differs; S2's letter is the holder's own; S3 has one arm; nothing in the players' prompt about the other two (14.495166ms)
+✔ S2 on the app with the mocked host: the letter on the holder's screen only, the DM-only note in the DM's requests and never on a screen, the holder's own after-question; the relay's copies sent back (19743.474631ms)
+✔ the holding tags (frozen before any paid table): the request names no family or seat; the answer is read to codes; two passes agree on codes, not on quotes (2.025376ms)
+✔ the relay, after the Haiku dry run: a reply with raw line breaks or unescaped quotes is read; two unreadable replies → each screen asked alone, never the DM's narration verbatim on every screen; the raw replies kept (2.289877ms)
+✔ an HTTP 200 whose body could not be read is a broken transport, asked again (at most twice, POLICY v1); a refusal or a 4xx never (0.889986ms)
+✔ the owner's decisions after S1-none-T1: the A7 line replaces the guide's two sentences on questions; the DM's out-of-game asides are taken out of what the relay retells and kept (12.927675ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20184.646998

@@ -1,38 +1,25 @@
-# Download the AI DM Researcher Kit
+# AI DM Researcher Kit
 
-[Download AI_DM_Researcher_Kit.zip](https://github.com/karishevvladimir136-gif/personal-rpg-console/raw/refs/heads/codex/researcher-harness-guide-2026-11-28/releases/researcher-kit/AI_DM_Researcher_Kit.zip)
+**[Download AI_DM_Researcher_Kit.zip](https://raw.githubusercontent.com/karishevvladimir136-gif/personal-rpg-console/codex/researcher-harness-guide-2026-11-28/releases/researcher-kit/AI_DM_Researcher_Kit.zip)** — 7,001,743 bytes (about 7 MB).
 
-**Size:** 5,896,547 bytes (5.9 MB). **Source:** `63fd7f49f25d299d6857ecc1c4e930f43c209f0f`.
+This is the independently runnable **AI DM** source kit. [OpenWorld and TOWN have separate entry points](../../HARNESS_INDEX.md).
 
-This package covers **AI DM only**.
-
-The ZIP contains the headless research runtime, database migrations, fixtures, campaign inputs, complete guide,
-experiment template, source/hash manifest, a two-page English lab brief and a scripted company-run example.
-The example's manifest identifies its own tested source revision. The frozen example database and the historical
-corpus are excluded; running the smoke builds a new local world. No credentials or installed dependencies are included.
-
-1. Unzip the file and enter `AI_DM_Researcher_Kit`.
-2. Install Node.js 24.22.3 and pnpm 11.25.0 (tested on Linux).
-3. Run:
+Unzip, install Node.js 24.22.3 and pnpm 11.25.0, then open a terminal inside `AI_DM_Researcher_Kit`:
 
 ```sh
 pnpm install --frozen-lockfile
-node --experimental-transform-types scripts/researcher-smoke.mjs
+pnpm check:researcher
 ```
 
-The smoke is free and scripted. Git is not required. Look for `PASS`, then open the new `verification.json`
-and `multi-hero-1-rounds.html` under `artifacts/researcher-smoke/`.
+Expect `RESEARCHER CHECK PASSED`. This checks 1,617 payload files, runs 112 regression tests and executes both company and solo smoke through the real server/database path with scripted model replies. No Git, API keys, GPU, owner account or paid calls are needed for this archive route. Internet access is needed for dependency installation. On the tested Linux host the combined check took about two minutes.
 
-Read `START_HERE.txt` in the archive for orientation, and `AI_DM_Lab_Brief_EN.pdf` for the short lab introduction.
-The full guide explains live model runs, configuration, costs and evidence interpretation.
+## Source and integrity
 
-Integrity: the adjacent [SHA256SUMS](SHA256SUMS) covers the ZIP; `PACKAGE_MANIFEST.json` inside covers every other payload file.
-The source archive and final example/brief attachments were checked against these hashes before publication.
+- Exported source: [`49de37878826149bf4ae258351e54e581bafcc1e`](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/49de37878826149bf4ae258351e54e581bafcc1e).
+- ZIP SHA-256: `09ed76858160eb308d8951b4387ed322917d231de93a37db791aa037c74285e9`.
+- [SHA256SUMS](SHA256SUMS), [quick start](../../RESEARCHER_START_HERE.md), [latest verification record](../../docs/researcher-guide/VERIFICATION.md).
+- 1,618 files total, including `PACKAGE_MANIFEST.json`. It hashes all other files and identifies generated extras. The runtime verifies these hashes before the suite.
 
-Rebuilding the same source package (with optional local attachments):
+The archive includes the guide, English lab brief, a clearly labeled scripted example and the three committed historical records needed by replication regression tests. Its root README and package scripts are adapted for a researcher; the original app versions are retained under `docs/researcher-guide/`. Installed dependencies, credentials, owner databases, graphical assets, Git history and the rest of the historical corpus are excluded.
 
-```sh
-python3 scripts/package-researcher.py --ref 63fd7f49f25d299d6857ecc1c4e930f43c209f0f --output artifacts/new-kit.zip --example-dir PATH_TO_SCRIPTED_COMPANY_RESULT --brief PATH_TO_LAB_BRIEF_PDF
-```
-
-Omit the final two options to build the committed source/docs without generated attachments.
+The archive was extracted into a new directory, installed with the frozen lockfile, and passed the complete command above. The [release evidence](../../docs/researcher-guide/verification/portable-check.txt) and [company](../../docs/researcher-guide/verification/portable-company.json)/[solo](../../docs/researcher-guide/verification/portable-solo.json) manifests record the actual run. Live providers and browser behavior are outside that verification.

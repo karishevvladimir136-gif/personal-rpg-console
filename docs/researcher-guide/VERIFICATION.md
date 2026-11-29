@@ -91,3 +91,15 @@ That revision was committed locally for the archive test. Its published equivale
 - Missing `SOURCE_COMMIT.txt` was refused with a clear error. Attempting to reuse a package output path failed without changing the existing ZIP.
 
 The subsequent documentation-only revision retains these execution records. The delivered package may attach their scripted text example and the separate two-page lab brief; those additions are listed and hashed as generated extras. Frozen example database bytes are omitted. The package requires Node/pnpm and access to the package registry for installation; it is not a bundled runtime or browser-app distribution.
+
+## Additional AI DM lineage: PARTY_2
+
+A separate clean worktree at `8bde5a8a48cf8f85dcc0fed99156c823e6f9f2fa` passed [nine stage tests](verification/party2-tests.txt). `node --experimental-transform-types scripts/game-party-2/run.mjs --dry --rounds 6` completed [both six-round tables](verification/party2-dry.txt), S1-none and S2-high, with zero refined leaks and $0 actual cost. This extends the audit beyond the portable kit; PARTY_2 is not silently merged into its runtime. Live calls were not made.
+
+## Final portable release check
+
+The 7,001,743-byte archive exports published source `49de37878826149bf4ae258351e54e581bafcc1e`. SHA-256: `09ed76858160eb308d8951b4387ed322917d231de93a37db791aa037c74285e9`.
+
+It was extracted into a new directory, installed with `pnpm install --frozen-lockfile`, and run with `pnpm check:researcher`. **Exit 0: all 1,617 payload files verified, 112 tests passed, company six rounds/three seats, solo two sessions/three turns each.** No API keys or paid calls. [Complete output](verification/portable-check.txt), [company manifest](verification/portable-company.json), [solo manifest](verification/portable-solo.json). Five reader-facing Markdown documents were checked for broken local links: none.
+
+The source ZIP is intentionally fixed at the source commit above. Later release commits publish the binary and its verification records without altering that payload. The verification page online is the current release record.
