@@ -1,6 +1,6 @@
 **A stranger's path from clone to a played turn on the stand-in: YES** — every command in `docs/SANDBOX.md` run as written from a fresh clone of `claude/play-package-1`, no key: clone → `pnpm install` → `node scripts/sandbox-start.mjs --fake` → *New campaign* wizard (world, hero, adventure, DM, first scene) → Game → one turn answered by the stand-in. Zero provider requests.
-**Suite: 3,120 tests — 3,092 pass, 0 fail, 28 skip** as `node --test --test-concurrency=2 tests/*.test.mjs`; typecheck pass, zero-warning lint pass, build pass, `pnpm check:researcher` passes (kit untouched).
-**The one paid turn (Part 4): not asked.**
+**Suite: 3,123 tests — 3,095 pass, 0 fail, 28 skip** on the final code `ee56b3dd` (3,120 / 3,092 before the Part 4 prep fix added 3 tests) as `node --test --test-concurrency=2 tests/*.test.mjs`; typecheck pass, zero-warning lint pass, build pass, `pnpm check:researcher` passes (kit untouched).
+**The one paid turn (Part 4): done** on the owner's «go» — Opus 5.5 / high through OpenRouter, one turn: first word **15.7 s**, turn 36.6 s, turn cost **$0.367**, composer visible and enabled after it. Whole Part 4 **$1.3169** of the $2 ceiling — $0.79 of it four duplicate background preps, a bug found and fixed here (`ee56b3dd`).
 
 # PLAY_PACKAGE_1 — the game a stranger can run
 
@@ -61,6 +61,21 @@ Full log: [play-package-1/fresh-clone-run.log](play-package-1/fresh-clone-run.lo
 | `pnpm build` | pass | 32 s |
 | `pnpm check:researcher` | **RESEARCHER CHECK PASSED**: regression suite (112) + company + solo smoke, «Actual provider charges: $0». | 75 s |
 
+## Part 4 — one real turn (on the owner's «go», 2026-11-29)
+Sandbox started from this branch without `--fake`, every `APP_*`/`*_KEY` removed, and only `OPENROUTER_API_KEY` (from the environment's `APP_OPENROUTER_API_KEY`, passed on the command line — nothing written to disk) plus `ANTHROPIC_PROVIDER=openrouter`. The app's environment held those two and the sandbox's own Supabase values, nothing else. OpenRouter usage read before and after (free `/api/v1/key`): **$1.3169** in total.
+
+| Step | Result | Cost (app log) |
+|---|---|---|
+| Wizard: world, hero «Mara Vell» (Opus builds the sheet) | 30.5 s; a proper fighter sheet (12 HP, Second Wind, 9 gp…) | $0.0748 |
+| First scene | 21 s; a drifting barge at Gull Stair Quay, Ysolde Marr. [first scene](play-package-1/paid-5-first-scene.png) | ≈ $0.04 |
+| **Play** (approve) | **500**: Next's own `SyntaxError: Unexpected end of JSON input` — the request body arrived empty (handler 70 ms; no model call). The browser tab that held the draft was gone, so the opening could not be recovered. [500](play-package-1/paid-fail.png) Seen once; not reproduced on the stand-in in ~10 wizard runs. Not investigated further. | — |
+| **Background prep ×4 (bug)** | Opening the campaign's pages started **four** hidden-layer preps (Opus, ~100 s each): `readPlay` (the `/play` read and the music panel's scene poll every few seconds) checked the «never twice at a time» slot but the slot was only taken when Next's `after()` began the job. **Fixed in `ee56b3dd`** (slot taken at schedule time; `tests/prep-slots.test.mjs`). The app was stopped as soon as the spend was seen. | $0.2616 + $0.1982 + $0.1667 + $0.1591 = **$0.7856** |
+| Adventures → Start Adventure → Prepare proposal with AI → Approve opening and play | 22 s; approved; Game composer visible and enabled in 2.3 s. [first scene](play-package-1/paid-5b-first-scene.png), [game](play-package-1/paid-6-game.png) | ≈ $0.04 |
+| **The turn**: «I check the signpost and read where the roads go.» | One request, 10 tool calls, **first word 15,749 ms**, turn 36,568 ms (39 s wall); 39,568 input tokens (cache write), 3,916 output. Narration: the signpost's five roads into the fog and a missing-boy notice. Composer **visible and enabled**, empty, afterwards. [turn](play-package-1/paid-7-turn.png), [full page](play-package-1/paid-7-turn-full.png) | **$0.367** |
+| Total (OpenRouter) | | **$1.3169** |
+
+Seen on the real turn: markdown bold in the narration shows as raw `**…**`, and the «DESCRIBE YOUR ACTION» label overlaps the last narration line (also on the stand-in). Not fixed.
+
 ## For Codex (the researcher kit; not touched here)
 1. **The live loader's `APP_*` fallback.** The live-pilot loader falls back to `APP_*` variables from the environment (guide §5.2). On a machine like this cloud VM, which has `APP_OPENROUTER_API_KEY`, the paid `--haiku` command bills without any `.env.local`. Suggest: read only `.env.local` / unprefixed names, or require an explicit flag for `APP_*`.
 2. **Bedrock keys not blanked.** `scripts/researcher-verify.mjs` blanks `(APP_)?(OPENAI|ANTHROPIC|OPENROUTER)_API_KEY` but not `BEDROCK_API_KEY` / `APP_BEDROCK_API_KEY` (nor `AWS_*`). Harmless today (the smoke replaces `fetch`), but not the «no keys» promise in code.
@@ -70,6 +85,7 @@ Full log: [play-package-1/fresh-clone-run.log](play-package-1/fresh-clone-run.lo
 ## For the owner
 1. **Decision 6 — repo weight — is yours; untouched:** the `.git` pack is 798 MB; two `world-base.tar.gz` (12 MB each) are full PostgreSQL data directories; `docs/runs` holds 155 mp3 files (83 MB) and the transcripts. Keep in git, or move to release assets / LFS.
 2. **Save restores DM** needs your word on migration 53's rule (above).
+2a. **The prep bug (`ee56b3dd`) was in your app too**: any campaign without a hidden layer could start several paid preps at once while Game was open (the music poll). Fixed here; it reaches your app only when this branch does.
 3. **The unset-DM default is now Opus 5.5.** Any of your `dm-loop` campaigns whose DM was never chosen (no `dm_turn` row value) would move from GPT-6 Astra to Opus 5.5 on its next turn. The wizard always saves a choice, so wizard campaigns are not affected.
 4. Before anyone else sees it: play a session on this branch yourself (stage rule). On your PC the sandbox launcher uses your play sandbox's Docker project and port 3100; the headless test only runs when you set `GAME_SCREEN_URL`.
 5. `docs/CLOUD.md` (handoff copy) should get a row: `claude/play-package-1` from `claude/app-audit-1b`.

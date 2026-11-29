@@ -24,10 +24,13 @@ pending** (the owner plays a session on it before anyone else sees it). Report: 
 - **Proof:** `tests/game-screen-headless.test.mjs` (opt-in via `GAME_SCREEN_URL` against a `--fake` sandbox) asserts
   the Game composer within 5 s for an empty and a wizard campaign; it fails with the 5c5fe637 hang restored.
 - **Verification:** every SANDBOX.md command run from a fresh clone: clone → install → `--fake` → wizard → Game → a
-  played stand-in turn, no key, zero provider requests. Full suite 3,120: 3,092 pass, 0 fail, 28 skip;
+  played stand-in turn, no key, zero provider requests. Full suite 3,123: 3,095 pass, 0 fail, 28 skip (final, after the prep fix);
   typecheck, zero-warning lint, build and `pnpm check:researcher` pass. No paid call.
-- **Not done here:** decision 6 (repo weight) is the owner's; the one paid turn (Part 4) waits for the owner's word.
-- **Next:** the owner plays a session on this branch; then Part 4 if he asks for it.
+- **Part 4 (owner's «go»):** one wizard campaign and one turn on Opus 5.5 via OpenRouter: first word 15.7 s, turn $0.367,
+  composer enabled after; total $1.3169 of $2. Found and fixed: duplicate background hidden-layer preps ($0.79,
+  `ee56b3dd`). Seen once, not fixed: a 500 on the wizard's «Play» (empty request body).
+- **Not done here:** decision 6 (repo weight) is the owner's.
+- **Next:** the owner plays a session on this branch before anyone else sees it.
 
 ---
 
