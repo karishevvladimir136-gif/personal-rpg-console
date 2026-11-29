@@ -73,6 +73,29 @@ Quotes ≤ 125 characters. Our relation to each is written as ours, not as the a
 - **Campos, «On the Kafkaian agent swarm that locked out my cofounder» (Substack, 2026-11-20)** — read 11-21; a founder's account, not
   a paper; «traumatized bureaucrats». *Ours:* a shape beside TOWN_4's Haiku and TOWN_10's unused lock, not a datum.
 
+## Opened 2026-11-28 — the prose of the DM (Astra's three, 11-28; for VOICE_EN_1)
+- **Chakrabarty, Laban, Wu, «Can AI writing be salvaged? Mitigating Idiosyncrasies and Improving Human-AI Alignment in the Writing
+  Process through Edits», arXiv 2409.14509 (v5, 2025-03-04)** — read 11-28 (abstract and §4.5–5.1 of the html): «We recruited 18 writers
+  with formal creative writing backgrounds»; LAMP: 1,057 LLM paragraphs, «8,035 fine-grained edits»; seven categories (Table 3): Cliche,
+  Unnecessary/Redundant Exposition, Purple Prose, Poor Sentence Structure, Lack of Specificity and Detail, Awkward Word Choice and
+  Phrasing, Tense Inconsistency; «experts largely prefer text edited by other experts»; the order «Writer-edited > LLM-edited >
+  LLM-generated». *Not confirmed:* Astra's «CHI 2025» — the arXiv page names no venue. *Ours:* VOICE's quotable-line check is the
+  surface layer this paper edits; a separate editing pass stays a candidate for the English arm.
+- **Reinhart, Markey, Laudenbach, Pantusen, Yurko, Weinberg, Brown, «Do LLMs write like humans? Variation in grammatical and rhetorical
+  styles», arXiv 2410.16107; PNAS 122 (2025) e2422455122** — read 11-28 (abstract): parallel human/LLM corpora from common prompts,
+  Biber's lexical, grammatical and rhetorical features; differences «persist when moving from smaller models to larger ones», larger for
+  instruction-tuned than base models; «LLMs struggle to match human stylistic variation». *Not confirmed:* Astra's line that the
+  differences survive continuing a human sample in its style — not in the abstract; the body not opened. *Ours:* a metric set for the
+  English voice beside humanizer-ru.
+- **Russell, Rajendhran, Pham, Iyyer, Wieting, «StoryScope: Investigating idiosyncrasies in AI fiction», arXiv 2604.03136 (COLM 2026;
+  v6 2026-08-10)** — read 11-28: 10,272 prompts, one human story (Books3) and five LLM stories each (Claude Sonnet 4.6, DeepSeek V3.2,
+  Gemini 3 Flash, GPT-5.4, Kimi K2.5), 61,608 stories; narrative features alone give 93.2 % macro-F1 human vs AI; AI narrators state the
+  theme 77 % vs 52 %, protagonist-driven resolutions 69 % vs 46 %, internal-acceptance resolutions 47 % vs 27 %, no subplots 79 % vs 57 %;
+  emotion through the body 81 % vs 38 %, humans name the emotion 29 % vs 8 %; LAMP-style surface rewriting of Gemini stories moved
+  narrative detection only from 95.5 % to 93.9 % — narrative structure is largely independent of surface artifacts. *Ours:* three rules
+  for the English voice layer that are not surface — do not explain what the scene means; leave ends open; name a feeling plainly where
+  a person would — and three metrics beside the LAMP ones.
+
 ## Not yet opened (Astra's map, 2026-11-27 16:45) — not to be cited until opened
 - «AI Behavioral Science: A Framework and Agenda», arXiv 2509.13323 (found by search; abstract not read).
 - «Toward a Science of AI Agent Societies» (Astra: 2026-11-19) — not found by title; nearby: «From the Physics of Society to a Sociology
