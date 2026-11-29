@@ -1,0 +1,50 @@
+# TOWN Harness
+
+**Independent harness:** persistent, multi-agent town simulations for observing individual behavior and social organization across repeated cycles.
+
+Agents receive individual observations, choose actions and maintain diaries within a shared town. The town engine applies the environment's rules and preserves world state. Stage-specific protocols vary conditions, model families and time horizons. The citizen trajectory and the whole town are the relevant units of observation; a town cycle is not a round of the AI DM table.
+
+This harness has its own engine, action interface, runners, provider configuration, budgets, saved states and analysis code.
+
+## Source and implementation
+
+- [Pinned TOWN source](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/029da0fb8092b604f127dbd8d83a2da016c6a372/scripts): commit `029da0fb8092b604f127dbd8d83a2da016c6a372`, branch `claude/town-11`.
+- [Core town engine](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/029da0fb8092b604f127dbd8d83a2da016c6a372/scripts/town-0).
+- [Initial TOWN protocol](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/029da0fb8092b604f127dbd8d83a2da016c6a372/docs/stages/TOWN_0.md).
+- [TOWN_11 frozen design](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/029da0fb8092b604f127dbd8d83a2da016c6a372/docs/runs/town-11-freeze.md) and [study report](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/029da0fb8092b604f127dbd8d83a2da016c6a372/docs/runs/town-11-report.md).
+- [Source map](SOURCES.json).
+
+| Location | Role |
+|---|---|
+| `scripts/town-0/world.mjs`, `rules.mjs`, `town.mjs` | Environment state, rules and simulation loop |
+| `scripts/town-0/interface.mjs`, `seats.mjs` | Agent-facing interface and citizen configuration |
+| `scripts/town-0/smoke.mjs` | Initial scripted/live smoke runner |
+| `scripts/town-1/`, `town-2/`, `town-5/`, `town-11/` | Distinct experiment stages, configurations and analysis |
+| `scripts/town-11/pilot.mjs` | Multi-day world runner, checks, resumption and replay |
+| `docs/runs/town-*` | Stage evidence, diaries, frozen designs and derived reports |
+
+## Start with a scripted town
+
+Use a separate checkout:
+
+```sh
+git clone --depth 1 --single-branch --branch claude/town-11 https://github.com/karishevvladimir136-gif/personal-rpg-console.git town-harness
+cd town-harness
+git fetch --depth 1 origin 029da0fb8092b604f127dbd8d83a2da016c6a372
+git checkout --detach 029da0fb8092b604f127dbd8d83a2da016c6a372
+node scripts/town-0/smoke.mjs --dry
+```
+
+The script's dry mode uses a scripted gateway, requires no live key and makes no paid model calls. Its fixed initial design uses three citizens over twenty turns per citizen. Inspect the returned record and printed output path. `--out FILE` can select a new result path; preserve existing records.
+
+This page was checked against the source interface. The documentation separation did not execute a new TOWN study or validate a new installation. Use the pinned reports and engine tests for the original verification evidence; runtime requirements and optional analysis dependencies are separate from the AI DM package.
+
+## Choose a stage before live execution
+
+TOWN_11's CLI distinguishes `spend-check`, `check`, `project`, `seat`, `run`, `finish` and `replay`. Its `--scripted` option substitutes a scripted gateway and scratch outputs. World names and settings come from that stage's own source and frozen design.
+
+Some commands call models even when their names sound like checks. The stage has its own provider identities, account reservations, per-world ceilings and cumulative ledger. A live run can resume an existing save, so choose its output/state scope deliberately. Follow the stage's exact key configuration and budget; the AI DM pilot's provider setup and $5 ceiling do not apply here.
+
+Retain initial and checkpoint states, citizen identities, condition, cycle count, observations, raw actions, diaries, model/provider provenance, complete cost records and after-questions. Keep refusals, exhausted energy, waiting, transport failures and deliberate actions distinct in analysis. Analyze multiple independent towns when making population-level comparisons.
+
+[All research harnesses](../../../HARNESS_INDEX.md)

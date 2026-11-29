@@ -1,0 +1,27 @@
+{
+  "harness": "OpenWorld",
+  "scope": "Formal game engine plus text-agent adapter",
+  "repository": "karishevvladimir136-gif/personal-rpg-console",
+  "implementation": {
+    "branch": "claude/open-world-adapter-1-ukfdri",
+    "commit": "291cfbcb16820ad434a49c44d6729621457ab494",
+    "path": "scripts/openworld"
+  },
+  "externalEngine": {
+    "repository": "SihanXU/openworld",
+    "adapterExpectedCommit": "19629aa",
+    "directoryOverride": "OPENWORLD_DIR"
+  },
+  "specification": {
+    "commit": "029da0fb8092b604f127dbd8d83a2da016c6a372",
+    "path": "docs/stages/OPEN_WORLD_ADAPTER_1.md",
+    "note": "Archived specification; not the adapter implementation checkout."
+  },
+  "otherLineages": [
+    {
+      "branch": "claude/open-world-human-play",
+      "commit": "d5f48eb6a5f9e63d09aef114b22e79d06e74a530"
+    }
+  ],
+  "verificationThisChange": "Source and documentation review; no new runtime execution"
+}

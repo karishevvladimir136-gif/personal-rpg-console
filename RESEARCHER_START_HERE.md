@@ -43,7 +43,7 @@ The builder excludes installed dependencies, credentials, owner data, Git histor
 
 - [Full researcher guide](docs/researcher-guide/README.md): apparatus, installation, a separate live run, configuration, outputs, analysis and troubleshooting.
 - [Experiment template](docs/researcher-guide/EXPERIMENT_TEMPLATE.md): a concrete protocol to complete before a new study.
-- [Source and branch map](docs/researcher-guide/SOURCES.json): exact commits for AI DM, OpenWorld and TOWN.
+- [Source and branch map](docs/researcher-guide/SOURCES.json): exact commits for the AI DM harness and its experimental variants.
 - [Verification record](docs/researcher-guide/VERIFICATION.md): what was actually run for this handoff.
 
 **First live run:** follow the guide's clean-export procedure. The original runners contain historical stage budgets and write to `docs/runs`; a new live experiment needs its own empty output directory and ledger. The documented company pilot has a **$5 OpenRouter stage ceiling**, with no OpenAI or direct Anthropic spending allowed by its meter. Live provider availability was not tested for this handoff.

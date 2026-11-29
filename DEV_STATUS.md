@@ -1,5 +1,15 @@
 # Development status
 
+## Independent harness documentation — 2026-11-28 (PST)
+
+Separated AI DM, OpenWorld and TOWN into independent researcher entry points. `HARNESS_INDEX.md` is the
+program-level catalog; each harness has its own scope and source map. The AI DM guide, source map, lab brief
+and rebuilt kit cover AI DM only. OpenWorld and TOWN documentation points to their own pinned implementations,
+dependencies, protocols, runners and evidence; neither inherits the AI DM verification claims or budget.
+This is a documentation/package-content correction, with no runtime or experiment-design changes.
+
+---
+
 ## Researcher source kit — 2026-11-28 (PST)
 
 Extended the offline launcher to work from a source ZIP without Git, using an explicit source-commit marker.

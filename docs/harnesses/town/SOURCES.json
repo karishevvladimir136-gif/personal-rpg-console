@@ -1,0 +1,18 @@
+{
+  "harness": "TOWN",
+  "scope": "Persistent multi-agent town environment and stage runners",
+  "repository": "karishevvladimir136-gif/personal-rpg-console",
+  "implementation": {
+    "branch": "claude/town-11",
+    "commit": "029da0fb8092b604f127dbd8d83a2da016c6a372",
+    "engine": "scripts/town-0",
+    "stageRunner": "scripts/town-11/pilot.mjs"
+  },
+  "evidence": [
+    "docs/stages/TOWN_0.md",
+    "docs/runs/town-0-report.md",
+    "docs/runs/town-11-freeze.md",
+    "docs/runs/town-11-report.md"
+  ],
+  "verificationThisChange": "Source and documentation review; no new runtime execution"
+}

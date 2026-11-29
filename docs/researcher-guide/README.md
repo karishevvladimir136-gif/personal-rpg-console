@@ -2,6 +2,8 @@
 
 **Handoff date:** 28 November 2026, America/Los_Angeles (PST).  
 **Repository:** [personal-rpg-console](https://github.com/karishevvladimir136-gif/personal-rpg-console).  
+**Scope:** AI DM only: solo play, party play and company-mode experiments.
+
 **Handoff branch:** `codex/researcher-harness-guide-2026-11-28`.  
 **Underlying application and harness:** `9b8c82c796c9e51711e4d5d60f926d13dbc40ec2`, from `claude/multi-hero-1-mdk43v`.
 
@@ -48,8 +50,6 @@ The research code is distributed across branches. This handoff chooses the compa
 | Historical evidence | `docs/runs/` | Run JSON, transcripts, reports, frozen-layer manifests and ledgers |
 
 The local `docs/stages/` includes `GAME_PLAYER_1.md` and `GAME_PLAYER_2.md`. The party/company specifications were on a different handoff branch; exact source copies are included here as [GAME_PARTY_1.md](specifications/GAME_PARTY_1.md) and [MULTI_HERO_1.md](specifications/MULTI_HERO_1.md), with provenance in `SOURCES.json`. Read the specification together with `frozen.mjs`, the runner and its report. Historical acceptance language can have later amendments; for example, company-mode narration-share measurements are not interchangeable with a claim that every individual table must be perfectly balanced.
-
-OpenWorld and TOWN have separate pinned branches and dependencies; see §10 and [SOURCES.json](SOURCES.json). Their code is not installed by the AI DM quick start.
 
 **Later multi-player study:** `claude/game-party-2` at `8bde5a8a48cf8f85dcc0fed99156c823e6f9f2fa` adds `scripts/game-party-2/run.mjs` on the company-mode lineage. Its free `--dry` builds a world, three layers and two short tables; paid modes include `--freeze`, `--haiku ARM`, and `--table KEY --allowance N`, sharing a historical $60 OpenRouter ceiling. This branch is indexed rather than silently merged into the verified company pilot. Read its `frozen.mjs`, stage references and archived runs when reproducing PARTY_2; it was source-inspected, not executed for this handoff.
 
@@ -252,24 +252,7 @@ A compact first study could compare an explicit-goal table with a sandbox table 
 
 Original stage commands are historical experiment interfaces. Avoid calling an unfamiliar runner without a mode flag: not every CLI uses the same default. The new `researcher-smoke.mjs` entry point is offline by construction.
 
-## 10. Related environments: OpenWorld and TOWN
-
-These are separate research apparatuses. The exact refs are in [SOURCES.json](SOURCES.json); do not overlay their files onto the AI DM checkout.
-
-**OpenWorld adapter:** `claude/open-world-adapter-1-ukfdri` at `291cfbcb16820ad434a49c44d6729621457ab494`. The adapter in `scripts/openworld/world.ts` imports a sibling OpenWorld engine checkout, expects its pinned `19629aa` commit, and defaults to `../openworld` unless `OPENWORLD_DIR` is set. `play.ts` provides deterministic/scripted actions; `model.ts` adds model policies and analysis. The engine checkout is an external prerequisite, not vendored here. Follow that branch's `docs/stages/OPEN_WORLD_ADAPTER_1.md` for the engine acquisition details. These commands are reference entry points, **not verified by this handoff**:
-
-```sh
-OPENWORLD_DIR=../openworld ../openworld/node_modules/.bin/tsx scripts/openworld/play.ts --selftest
-OPENWORLD_DIR=../openworld ../openworld/node_modules/.bin/tsx scripts/openworld/model.ts --dry
-```
-
-`play.ts --model` is deliberately refused; model runs use `model.ts`. Its paid `--go` has an additional explicit stage gate and budget configuration. That stage is distinct from the AI DM pilot.
-
-**TOWN:** `claude/town-11` at `029da0fb8092b604f127dbd8d83a2da016c6a372`. It contains the town engine in `scripts/town-0/` and stage-specific pilots, including `scripts/town-11/pilot.mjs`. The latter distinguishes `spend-check`, `check`, `project`, `seat`, `run`, `finish` and `replay`; adding `--scripted` uses its scripted gateway and scratch outputs. Read its stage specification and world names before selecting a run. Its shared account reservations, multi-day world budgets and provider configuration are not the AI DM $5 pilot budget. No TOWN run was executed for this handoff.
-
-The branch `claude/open-world-human-play` is a further interface lineage; the table monograph branch is a research manuscript, not the runnable installation source. Solitude, Dialogue, Authority and contemplative-practice studies belong to the broader program but are not presented here as AI DM modes.
-
-## 11. A handoff to a colleague
+## 10. A handoff to a colleague
 
 Send [RESEARCHER_START_HERE.md](../../RESEARCHER_START_HERE.md), the pinned commit, this guide and the experiment template. The recipient should first produce a successful `verification.json` locally. For a live experiment, agree on the condition and budget, freeze the source/settings, retain the initial state, and return the raw record plus ledger and analysis, not only selected quotations.
 

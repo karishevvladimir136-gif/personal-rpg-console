@@ -48,7 +48,7 @@ Company fixture readings: zero frame hits; paraphrase check true; initiative che
 - Some turns logged `world_bridge_skipped` with “This record changed. Reload before saving again.” The foreground turns committed and the smoke/test completion checks passed. This handoff does not certify that the skipped background bridge update succeeded.
 - `legacy_memory_skipped` is also logged: this path uses the DM-loop dossier rather than the legacy-memory path.
 - Live API availability, pricing accuracy, provider budgets and paid outcomes were not tested. The documented live command is source-inspected; the clean-export offline path is checked separately below.
-- Full browser/UI behavior, deployment, the entire application test suite, application typecheck/build, OpenWorld and TOWN were outside this handoff's verification scope. The change adds documentation and a launcher around existing tested runners; it does not rebuild application features.
+- Full browser/UI behavior, deployment, the entire application test suite, application typecheck/build and other independent harnesses were outside this handoff's verification scope. The change adds documentation and a launcher around existing tested runners; it does not rebuild application features.
 - Linux execution was tested. macOS/WSL commands are supplied as compatible shell instructions, without a claim of testing those hosts.
 
 ## Release checks
