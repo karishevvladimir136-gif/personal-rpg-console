@@ -2,7 +2,9 @@
 
 [Download AI_DM_Researcher_Kit.zip](https://github.com/karishevvladimir136-gif/personal-rpg-console/raw/refs/heads/codex/researcher-harness-guide-2026-11-28/releases/researcher-kit/AI_DM_Researcher_Kit.zip)
 
-**Size:** 5,897,602 bytes (5.9 MB). **Source:** `f23929e97c7a3435c3f27bb33ea50adba02bc80d`.
+**Size:** 5,896,547 bytes (5.9 MB). **Source:** `63fd7f49f25d299d6857ecc1c4e930f43c209f0f`.
+
+This package covers **AI DM only**.
 
 The ZIP contains the headless research runtime, database migrations, fixtures, campaign inputs, complete guide,
 experiment template, source/hash manifest, a two-page English lab brief and a scripted company-run example.
@@ -30,7 +32,7 @@ The source archive and final example/brief attachments were checked against thes
 Rebuilding the same source package (with optional local attachments):
 
 ```sh
-python3 scripts/package-researcher.py --ref f23929e97c7a3435c3f27bb33ea50adba02bc80d --output artifacts/new-kit.zip --example-dir PATH_TO_SCRIPTED_COMPANY_RESULT --brief PATH_TO_LAB_BRIEF_PDF
+python3 scripts/package-researcher.py --ref 63fd7f49f25d299d6857ecc1c4e930f43c209f0f --output artifacts/new-kit.zip --example-dir PATH_TO_SCRIPTED_COMPANY_RESULT --brief PATH_TO_LAB_BRIEF_PDF
 ```
 
 Omit the final two options to build the committed source/docs without generated attachments.
