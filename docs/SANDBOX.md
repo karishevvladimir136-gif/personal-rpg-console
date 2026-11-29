@@ -34,12 +34,15 @@ signed in. (If no browser opens, open that address yourself.)
 
 Then, in the browser:
 
-1. **New campaign.** Step 1 *World*: pick or create a world. Step 2 *Hero*: describe a hero, **Build the hero**,
-   then approve the sheet. Step 3 *What we play*: **Next**. Step 4 *Who runs the game?*: keep the default.
-   Step 5: **Propose the first scene**, then start the campaign.
-2. The **Game** screen opens with the first scene and the action box at the bottom. Type what your hero does and
-   press **Send**. The stand-in answers with a short, plain reply that repeats your action: it is not a story
-   teller, it proves that the turn, the dice, the save and the journal all work.
+1. **New campaign.** Step *World*: **Create World**, give it a name and a few lines of description, **Create World**,
+   then **Next →**. Step *Hero*: a name and a few words about the hero, **Build the hero**, then **Approve the hero**.
+   Step *Adventure*: **Next →** (or write what you want to play first). Step *DM*: **Next →**. Step *First scene*:
+   **Propose the first scene**, tick *I have read the opening — ready to play.*, then **Play**. (The wizard calls the
+   hero and the first scene paid requests; on `--fake` they are answered by the stand-in and cost nothing. The hero
+   sheet is a plain sample you can edit.)
+2. The **Game** screen opens with the first scene and the action box (*What do you do next?*) at the bottom. Type what
+   your hero does and press **Send**. The stand-in answers with a short, plain reply that repeats your action: it is
+   not a story teller, it proves that the turn, the dice, the save and the journal all work.
 
 A quicker way to an empty game: on the campaign list, **More → Advanced creation → Create empty campaign**.
 
