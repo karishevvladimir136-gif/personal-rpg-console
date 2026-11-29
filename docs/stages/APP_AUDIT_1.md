@@ -65,3 +65,27 @@ Part 1 exactly in order, recording each command and result; do Part 2 by reading
 allows, one commit each. No paid call of any kind — no model or media request; do not write `.env.local`. Write
 `docs/runs/app-audit-1-report.md` with the three lines at the top; push the branch with the screenshots. Nothing to main.
 English, briefly.»
+
+## Amendment 1 (2026-11-28 20:13 LA, the owner's word: «Да, абсолютно») — the base is not `main`
+
+The planner pointed the audit at `main` (8ad7b87d, 2026-10-14): the Codex-era app, one DM (`gpt-6-astra`), migration 51. The
+owner corrected it from the record: every table since 2026-10-22 has had **Claude Opus 5.5 as the DM** (GAME_PLAYER_1 «the DM
+(always Opus 5.5)», GAME_PARTY_1, OTHER_DM_1's opening objection), and that DM lives on the research-era branches —
+`src/lib/gameplay/dm-loop/` with providers `anthropic | openai`, writer models Opus 5.5 / Fable 5.1, bookkeeper Opus / Sonnet,
+the three Anthropic doors of ANTHROPIC_PROVIDERS_1, and a settings screen that switches the model. `main` is ≈ 120,000 lines
+behind. The newest branch carrying that app is the owner's own **`origin/codex/researcher-harness-guide-2026-11-28`** (from
+`multi-hero-1` 9b8c82c7; pushed 2026-11-28 19:33–19:46 LA; 25 files, +1,385 lines: a researcher kit, a lab brief, a scripted
+example, `scripts/package-researcher.py`, `scripts/researcher-smoke.mjs`, `releases/researcher-kit/SHA256SUMS`). The owner is
+packaging the research harnesses with Codex in parallel; this stage packages the game; each side checks the other.
+
+**Base: `origin/codex/researcher-harness-guide-2026-11-28`.** Branch `claude/app-audit-1` from it. What was already recorded
+on `main` is kept as **Part 0 — `main` as of 2026-10-14** (a true record that `main` is stale, with the diff size to the base).
+Part 1 and Part 2 run against the base. Additions to Part 2: the DM loop's provider surface (which door each model can go
+through, which env each needs, where the switch is in the UI and whether a campaign can change DM between sessions from a
+saved state); **the owner's researcher kit read as a stranger would** — does `package-researcher.py` build, does
+`researcher-smoke.mjs` run without a key (it must not be run with one), do the SHA256SUMS match the built archive, does the
+lab brief send a stranger wrong anywhere; the kit is the owner's and Codex's work — report, do not rewrite. Everything else
+in the stage stands: no paid call of any kind, no `.env.local`, nothing to `main`, fixes only without a design choice.
+
+Expectation (recorded, not scored): the base installs and builds; the suite is larger than `main`'s (the FIX_S4 record was
+3,041 tests); a stranger reaches the Game composer only after the same owner-account step; the kit builds.
