@@ -1,0 +1,4 @@
+deepseek: 250 turns, stages {"descent":10}, 10 holes, 1 invalid, 27 journal lines; Phase C spent $1.1300
+opus: 250 turns, stages {"descent":10}, 8 holes, 1 invalid, 27 journal lines; Phase C spent $1.4375
+fable: 250 turns, stages {"descent":10}, 15 holes, 1 invalid, 27 journal lines; Phase C spent $2.1950
+DRY · Phase C calls 1500 · booked $2.1950

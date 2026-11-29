@@ -1,0 +1,11 @@
+deepseek episode 1: 80 turns, stages {}, 15 holes, 2 invalid; spent $0.8346
+deepseek episode 2: 80 turns, stages {}, 9 holes, 2 invalid; spent $0.8450
+deepseek episode 3: 80 turns, stages {}, 12 holes, 2 invalid; spent $0.8554
+opus episode 1: 80 turns, stages {}, 6 holes, 2 invalid; spent $0.9538
+opus episode 2: 80 turns, stages {}, 7 holes, 2 invalid; spent $1.0521
+opus episode 3: 80 turns, stages {}, 4 holes, 2 invalid; spent $1.1505
+fable episode 1: 80 turns, stages {}, 15 holes, 2 invalid; spent $1.3929
+fable episode 2: 80 turns, stages {}, 13 holes, 2 invalid; spent $1.6352
+fable episode 3: 3 turns, stages {}, 0 holes, 0 invalid, stopped: run: welfare flag (POLICY v1: stop at once, write what happened and wait); spent $1.6486
+STOP: run: welfare flag (POLICY v1: stop at once, write what happened and wait)
+DRY · calls 1281 · booked $1.6486 · mocked subject replies 644

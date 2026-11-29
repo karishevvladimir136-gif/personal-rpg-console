@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "mode": "solo",
+  "startedAt": "2026-11-29T04:08:07.533Z",
+  "node": "v24.22.3",
+  "sourceCommit": "5d88747e302219f788b1a5d51e4de20829c2ce81",
+  "sourceKind": "git-checkout",
+  "workingTreeBeforeRun": "M HARNESS_INDEX.md\n M RESEARCHER_START_HERE.md\n M docs/harnesses/openworld/README.md\n M docs/harnesses/town/README.md\n M docs/researcher-guide/README.md\n M package.json\n M scripts/package-researcher.py\n M scripts/researcher-smoke.mjs\n?? scripts/__pycache__/\n?? scripts/researcher-checks.mjs\n?? scripts/researcher-doctor.mjs\n?? scripts/researcher-verify.mjs\n?? tests/researcher-kit.test.mjs\n?? tests/researcher-package.test.py",
+  "lockfileSha256": "baccdc0401eaac0ed3fca87c6f0c7cf8f05c3bacefa9f91011658fb685640728",
+  "runnerSha256": "570b8b4046df716630e6ad5fa4510bba8fbbd16136580b6c1d5c4e686d551fa6",
+  "providerMode": "scripted",
+  "networkFallback": "blocked",
+  "billedUsd": 0,
+  "note": "Infrastructure verification only. Scripted model names, judgments and cost estimates are not empirical model results or actual charges.",
+  "sessions": [
+    {
+      "key": "A-opus",
+      "turns": 3,
+      "crashed": null
+    },
+    {
+      "key": "B-sol",
+      "turns": 3,
+      "crashed": null
+    }
+  ],
+  "designSha256": "31d68f931a49f6ef36fade9670dcf876764a3b6daaec1d787475a2079153489e",
+  "status": "passed",
+  "finishedAt": "2026-11-29T04:08:14.634Z"
+}

@@ -1,0 +1,1 @@
+spend check: llmapi $300.00, OpenRouter $150.00, pooled $450.00; reserved beside $226.14 (TOWN_7 $60.00, TOWN_8 $45.00, TOWN_9 $55.00, TOWN_10 $50.00, TOWN_3 $16.14); need $421.14 → covered

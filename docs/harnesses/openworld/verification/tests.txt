@@ -1,0 +1,12 @@
+
+ RUN  v5.0.2 /workspace/scratch/a1cb27ce5f21/audit-openworld-engine
+
+
+ Test Files  14 passed (14)
+      Tests  99 passed (99)
+   Start at  20:02:30
+   Duration  11.02s (tests 56%, import 24%, transform 19%, worker 1%)
+
+    Isolate  14 workers spawned · ~219ms startup each (spawn + environment, per file)
+             at least ~1.31s faster with isolate: false — reuses workers across files instead of one per file
+

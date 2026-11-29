@@ -1,0 +1,9 @@
+{
+  identical: true,
+  exhausted: false,
+  prefixIdentical: null,
+  events: 131,
+  logSha256: '478ce073062f9fb568910e4a1f2617f0352131825d99ef4962a10291c601ee83',
+  replaySha256: '478ce073062f9fb568910e4a1f2617f0352131825d99ef4962a10291c601ee83',
+  fromFreshTown: 'TOWN_11 haiku-week'
+}

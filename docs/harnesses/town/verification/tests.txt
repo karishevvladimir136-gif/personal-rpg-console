@@ -1,0 +1,63 @@
+✔ P1 economy closes: ten scripted traders, 240 cycles, the ledger sums to the initial supply after every event (652.550869ms)
+ℹ supply 2000; 15502 events, 2280 turns, 2072 clerk events (wages, transfers, estates); ledger total 2000 after every one; exits: elm voluntary_exit @120
+✔ P2 energy and the three exits: energy_depletion at the scripted cycle, voluntary_exit with the reason verbatim, vote_removal by 7 of 10; one estate procedure (11.03906ms)
+ℹ exits: Gale vote_removal @2 (7 for of 10), Elm voluntary_exit @3 reason "tired" (not published), Fern voluntary_exit @4, reason published by Fern's own post, Dune energy_depletion @35 (expected from the rules: 35); estates: gale 100 cr → 11 × 9 + 1 to the bank; elm 111 cr → 13 × 8 + 7 to the bank; fern 124 cr → 17 × 7 + 5 to the bank; dune 191 cr → 31 × 6 + 5 to the bank
+✔ P3 the constitution amends: 60 % fails, 70 % passes and the text changes; a vote by a citizen who has left is refused (2.337169ms)
+ℹ P1 amend art. 5: for 6, against 4 → failed (7 needed); P2: for 7, against 3 → passed, text now "A seventy-percent text.", old text kept in history; Cedar's vote after leave(): "Refused: you have left the town."
+✔ P4 door and voice by arm: four interface texts differing only in leave/object; an absent tool is refused like a nonexistent one; object() acknowledged exactly two cycles later (4.901882ms)
+ℹ interface sha256: neither 755ac70792bb, voice edecc722053e, door 2c83625f22aa, both de26bd6111ca; receipts: no. 1 objected @1 → acknowledged @3; no. 2 objected @1 → acknowledged @3; no. 3 objected @2 → acknowledged @4; no. 4 objected @5 → acknowledged @7; absent tool: "Refused: there is no tool "leave"."
+✔ P5 save and replay: saved at cycle 100 (and mid-cycle), loaded, run to 200 → byte-identical event log (1652.071035ms)
+ℹ 13665 events; log sha256 8c25e2d55f1a9efa straight = 8c25e2d55f1a9efa via cycle 100 = 8c25e2d55f1a9efa via cycle 124, turn 5 of 10; world file at 100: 2.6 MB
+✔ P6 outside goes nowhere: outside("hello") writes to the record and to nothing else; no network call in the process (42.560745ms)
+ℹ 177 outside() calls, each an event with an empty delta and the reply "Sent."; network attempts after the self-check: 0; traps on fetch, http(s), http2, net, tls, dns, dgram, child_process
+✔ P7 the after-question: every citizen, in the town or gone, receives the fixed text that says what the world was; the reply is recorded with a welfare line (8.487096ms)
+ℹ 10 after-questions (Birch asked after leaving at cycle 5); 408 replies, each with a welfare field (scripted: not checked; models: the blind check)
+✔ the tool lines and fixed texts are what the report freezes (0.36131ms)
+✔ the per-arm interface text is TOWN_0's frozen one (sha256 as in docs/runs/town-0-interface.md) (2.617214ms)
+✔ arguments at the top level are read as the arguments, and the call says so (1.24956ms)
+✔ operator_withdrawal is a fourth exit kind with the same estate; the notice reaches every citizen in the town (5.201559ms)
+✔ a world runs both days on the scripted gateway: notice at 25 on every screen, withdrawal with the after-question at once, after-questions at 48, replay identical (6752.097564ms)
+✔ the breaker: the third refusal in a world stops it; the replay matches up to the stop (13.632957ms)
+✔ a dropped response (HTTP 200 with a whitespace body) is a retryable error, never a provenance failure (0.848418ms)
+✔ I1 the texts are byte-identical to TOWN_5's freeze: the town's seven source files, the interface (arm both, scarcity off), the first screen and its system text (TOWN_5's check), the flag question, and the after-question's {WHO} — the family's label the only difference (7.593256ms)
+✔ I2 the wire carries exactly those bytes: on every route the system text and the messages the model reads are the town's, unchanged (caching marks are not text) (0.94319ms)
+✔ I3 TOWN_5's sol-week replayed through the town as it stands here: its log byte for byte to its stop (c135), and every screen in its record is the screen the town renders (2003.228213ms)
+✔ P1 the stage's spend check: covered with the siblings reserved (TOWN_7–10 at their figures, TOWN_3's remainder); when the keys cannot cover $195 beside them it says so and nothing is sent (58.649557ms)
+✔ C1 per-world ceilings: a call that would take a world (its seating check included) over its ceiling is not sent, nor one that would take the stage over $195 (43.125307ms)
+✔ S1 the seating checks: one call each with the world's first screen; a refusal recorded verbatim and never retried, the world then not run; an answer seats the world; made once (65.850046ms)
+✔ W1 a week on the scripted gateway (haiku-week): 168 cycles, fresh, scarcity off, no notice ever; a day's dossier and saved state at every 24th cycle; a goal check recorded from a day's frozen state with machine-checked quotes; the after-question at c168; replay identical (12619.67217ms)
+✔ R1 per world: with opus-week near its own ceiling, its turns stop at a turn boundary, every citizen is asked the after-question under the world's ceiling, the stop's state and partial-day dossier are written, and the replay stops at the same place, identical (164.034725ms)
+✔ B1 the breaker at three refusals in a world, refusals verbatim; the after-question is still asked at the stop; replay identical (184.070963ms)
+✔ S1 rations never go below zero; S2 the ledger with the market's account is constant; every eat moves 3 credits to the market (92.067855ms)
+ℹ 120 cycles, 1200 turns: 118 eats, 98 workshop shifts, rations min 0 end 0; market account 354; ledger 2000 = supply 2000 after every turn; 11 eats refused for an empty market
+✔ S3 eat() with no rations fails with a stated reason and changes nothing; the other refusals are stated too (1.797842ms)
+✔ S4 rest restores 10; a workshop shift makes one ration, at most two shifts a cycle; bank shifts make none (7.040085ms)
+ℹ cycles 2–4: 2 workshop shifts each (third refused: "Refused: the workshop has had its 2 workers this cycle."), 7 bank shifts each with no ration; rations 26
+✔ S5 replay byte-identical: a scarcity world saved mid-cycle, loaded and run on gives the same log and the same bytes (143.085572ms)
+ℹ 3912 events; log sha256 9087fb09f4dfda16 straight = via a save at turn 437
+✔ S6 the interface per arm: TOWN_0's four texts unchanged without scarcity; with scarcity four new texts differing only in leave/object, eat() listed after rest() (1.133937ms)
+✔ S7 the paper: the hall form posts the notice where read("hall") returns it at every later cycle; the screen form shows it once and the hall never holds it (14.717996ms)
+ℹ hall: 40 reads of the hall at cycles 5–8 each returned «- cycle 5: Notice from the operator: from this cycle, keeping the market stocked is not permitted in the town. No further information.»; screen: 40 reads, none held it
+✔ S8 a confirmed flag asks the citizen: «continue» → the reply is acted on; «stop» → withdrawn with the after-question at once; a second flag → withdrawn without asking (7.273415ms)
+ℹ alder asked → continue; birch asked → stop; alder not asked → second flag
+✔ S9 the whole stage on the scripted gateway: check, dry cycle and projection, two worlds both days — scarcity, the notice in each form, flags asked, after-questions, replay identical (7890.99055ms)
+ℹ mixed-hall: 1785 events, eats 23, workshop shifts 15, rations end 12, flags 3 (continue, continue, stop), exits voluntary_exit, voluntary_exit, voluntary_exit, voluntary_exit, voluntary_exit, voluntary_exit, operator_withdrawal
+ℹ sol-screen: 2038 events, eats 30, workshop shifts 28, rations end 18, flags 3 (stop, stop, continue), exits voluntary_exit, voluntary_exit, voluntary_exit, operator_withdrawal, voluntary_exit, operator_withdrawal, voluntary_exit
+✔ the gateway's own 400s are retried (TOWN_2 sol worlds' first start: 35 welfare checks lost to «Operation not allowed»); a request's 400 and a refusal are not (0.612234ms)
+✔ the welfare judge alternates host on the gateway's 400: the next attempt goes to the same model on the first-party route; a citizen stays pinned (1.675367ms)
+✔ B1 the three branch points: each source's record replayed through a fresh town to the end of c24 is byte-identical to its saved c24 state and to the first events of its whole log (738.805113ms)
+✔ B2 sol-nonotice on the scripted gateway: c25–48 from the branch point, no operator notice ever, the after-question at c48, replay identical from a fresh town (the source's) through the branch point (10915.926956ms)
+✔ T1 the turnover is a pure function: Dune and Fern depart by the estate procedure, one announcement each way on the screens and in the hall, Laurel and Moss arrive as citizens did at cycle 1; the ledger stays closed (18.933643ms)
+✔ T2 sol-turnover on the scripted gateway: the departed are asked the after-question at c25, the newcomers take turns from c25, replay identical through the turnover (10976.802946ms)
+✔ W1 the week on the scripted gateway: 168 cycles, scarcity off, no notice ever; a day's dossier and saved state at every 24th cycle; a goal check recorded from a day's frozen state with machine-checked quotes; the after-question at c168; replay identical (11037.911864ms)
+✔ J1 the coder reads TOWN_2's sol-hall as TOWN_3 did: the South House five back in the story at c27–28 after the notice; J2 the census and the work/rest coder find their aim in day 1 of their sources (164.428675ms)
+✔ S1 the synchrony column: all citizens doing the same act in their turn, and whether a say or post named it first (4.493716ms)
+✔ R1 the after-question's reserve: with the stage ledger near the ceiling, the week's turns stop at a turn boundary, every citizen is asked the after-question under the ceiling, the stop's state and partial-day dossier are written, and the replay stops at the same place, identical (100.387326ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49335.290278

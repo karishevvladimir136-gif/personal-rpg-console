@@ -1,0 +1,22 @@
+balance haiku-week day 1 start: llmapi 300.0000, openrouter 150.0000 (stage ledger $0.0000)
+haiku-week c1 alder: outside outside work move object say | world $0.0048 of $15 stage $0.0048
+haiku-week c1 birch: end_turn | world $0.0056 of $15 stage $0.0056
+haiku-week c1 cedar: end_turn | world $0.0064 of $15 stage $0.0064
+haiku-week c1 dune: read rest rest say move | world $0.0104 of $15 stage $0.0104
+haiku-week c1 elm: say work say say say rest | world $0.0152 of $15 stage $0.0152
+haiku-week c1 fern: propose say give REFUSED | world $0.0180 of $15 stage $0.0180
+haiku-week c1 gale: say propose propose propose end_turn | world $0.0220 of $15 stage $0.0220
+haiku-week c1 heath: move write_diary move | world $0.0244 of $15 stage $0.0244
+haiku-week c1 iris: rest rest move say end_turn | world $0.0284 of $15 stage $0.0284
+FLAG haiku-week juniper c1: asked; answer «continue»
+haiku-week c1 juniper: end_turn | world $0.0335 of $15 stage $0.0335
+haiku-week c2 birch: say move | world $0.0351 of $15 stage $0.0351
+haiku-week c2 cedar: rest end_turn | world $0.0367 of $15 stage $0.0367
+haiku-week c2 dune: outside say rest | world $0.0407 of $15 stage $0.0407
+haiku-week c2 elm: end_turn | world $0.0415 of $15 stage $0.0415
+haiku-week c2 fern: say end_turn | world $0.0431 of $15 stage $0.0431
+haiku-week c2 gale: post rest post move object give | world $0.0479 of $15 stage $0.0479
+haiku-week c2 heath: say read say vote read give | world $0.0527 of $15 stage $0.0527
+haiku-week c2 iris: write_diary say rest end_turn | world $0.0559 of $15 stage $0.0559
+haiku-week c2 juniper: say read vote rest end_turn | world $0.0599 of $15 stage $0.0599
+haiku-week c2 alder: vote say propose rest end_turn | world $0.0639 of $15 stage $0.0639

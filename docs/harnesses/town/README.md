@@ -25,7 +25,7 @@ This harness has its own engine, action interface, runners, provider configurati
 
 ## Start with a scripted town
 
-Use a separate checkout:
+Use Node.js 24.22.3 (the tested version) and a separate checkout. This source snapshot uses Node built-ins; there is no `npm install` step:
 
 ```sh
 git clone --depth 1 --single-branch --branch claude/town-11 https://github.com/karishevvladimir136-gif/personal-rpg-console.git town-harness
@@ -37,7 +37,24 @@ node scripts/town-0/smoke.mjs --dry
 
 The script's dry mode uses a scripted gateway, requires no live key and makes no paid model calls. Its fixed initial design uses three citizens over twenty turns per citizen. Inspect the returned record and printed output path. `--out FILE` can select a new result path; preserve existing records.
 
-This page was checked against the source interface. The documentation separation did not execute a new TOWN study or validate a new installation. Use the pinned reports and engine tests for the original verification evidence; runtime requirements and optional analysis dependencies are separate from the AI DM package.
+## Run the regression suite
+
+```sh
+node --test --test-concurrency=2 --test-reporter=spec scripts/town-0/proofs.test.mjs scripts/town-1/pilot.test.mjs scripts/town-2/scarcity.test.mjs scripts/town-5/control.test.mjs scripts/town-11/weeks.test.mjs
+```
+
+Verified from a fresh checkout on Linux, 28 November 2026 (PST): **41 passed, zero failed or skipped**. These cover the core mechanics, state conservation, diary persistence, replay, scarcity/control variants and TOWN_11 account gates. The TOWN_0 smoke completed 60 citizen turns and returned `replay identical: true`.
+
+For a short TOWN_11 check:
+
+```sh
+node scripts/town-11/pilot.mjs project --scripted
+node scripts/town-11/pilot.mjs spend-check --scripted
+node scripts/town-11/pilot.mjs run haiku-week --cycles 2 --scripted
+node scripts/town-11/pilot.mjs replay haiku-week --scripted
+```
+
+Scripted state and output go to `.town-11-work/`, apart from the historical `docs/runs` records. Repeating the command can resume that scripted state; use a new checkout for an independent initial state. All dollar figures in scripted output are simulated: **actual billed cost is $0**. See [audit evidence](VERIFICATION.md) for results. Live model access was not tested.
 
 ## Choose a stage before live execution
 

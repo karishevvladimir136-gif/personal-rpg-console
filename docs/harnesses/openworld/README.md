@@ -9,7 +9,7 @@ This harness has its own source checkout, external engine dependency, command in
 ## Source and implementation
 
 - [Pinned adapter source](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/291cfbcb16820ad434a49c44d6729621457ab494/scripts/openworld): commit `291cfbcb16820ad434a49c44d6729621457ab494`, branch `claude/open-world-adapter-1-ukfdri`.
-- [External engine](https://github.com/SihanXU/openworld): the adapter expects commit prefix `19629aa`, as defined in its `world.ts`.
+- [External engine](https://github.com/SihanXU/openworld): the adapter expects commit `19629aa4d5b3e16debe9e113663381b1182d1388`, as defined in its `world.ts`.
 - [Adapter protocol](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/029da0fb8092b604f127dbd8d83a2da016c6a372/docs/stages/OPEN_WORLD_ADAPTER_1.md): the specification is archived on a different branch from the executable adapter. This link points to an existing pinned copy.
 - [Recorded adapter study](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/291cfbcb16820ad434a49c44d6729621457ab494/docs/runs/open-world-adapter-1-report.md).
 - [Source map](SOURCES.json), including the separate human-play interface lineage.
@@ -25,7 +25,7 @@ This harness has its own source checkout, external engine dependency, command in
 
 ## Start with the engine self-test
 
-Use a separate checkout for this harness. From a parent directory:
+Use Node.js 24.22.3 and a separate checkout for this harness. From a parent directory:
 
 ```sh
 git clone --depth 1 --single-branch --branch claude/open-world-adapter-1-ukfdri https://github.com/karishevvladimir136-gif/personal-rpg-console.git openworld-harness
@@ -35,19 +35,41 @@ git checkout --detach 291cfbcb16820ad434a49c44d6729621457ab494
 cd ..
 git clone https://github.com/SihanXU/openworld.git openworld
 cd openworld
-git checkout --detach 19629aa
+git checkout --detach 19629aa4d5b3e16debe9e113663381b1182d1388
 npm ci
 cd ../openworld-harness
-OPENWORLD_DIR=../openworld ../openworld/node_modules/.bin/tsx scripts/openworld/play.ts --selftest
+OPENWORLD_DIR=../openworld node --import ../openworld/node_modules/tsx/dist/loader.mjs scripts/openworld/play.ts --selftest
 ```
 
 The engine is a sibling checkout, not part of the AI DM distribution. `OPENWORLD_DIR` overrides its path. The self-test is a non-model path; its implementation checks the scripted firewood trajectory and deterministic replay. A mocked model-policy run uses:
 
 ```sh
-OPENWORLD_DIR=../openworld ../openworld/node_modules/.bin/tsx scripts/openworld/model.ts --dry
+OPENWORLD_DIR=../openworld node --import ../openworld/node_modules/tsx/dist/loader.mjs scripts/openworld/model.ts --dry
 ```
 
-These are source-inspected POSIX-shell entry points. This documentation separation did not re-run the OpenWorld installation or make live calls; inspect the pinned study report for its original execution evidence. Check runtime requirements in the pinned external engine's package files.
+These commands were executed from fresh checkouts on Linux with Node 24.22.3. The Node loader form avoids the optional IPC socket used by the `tsx` CLI, which this audit host blocks. It uses the engine's installed dependencies; no AI DM installation is required.
+
+Additional free checks:
+
+```sh
+OPENWORLD_DIR=../openworld node --import ../openworld/node_modules/tsx/dist/loader.mjs scripts/openworld/play.ts --selftest-talk
+OPENWORLD_DIR=../openworld node --import ../openworld/node_modules/tsx/dist/loader.mjs scripts/openworld/phase-c.ts --dry
+cd ../openworld
+node node_modules/vitest/vitest.mjs run packages/engine/test packages/format/test games/starter/test --maxWorkers=2
+```
+
+## Verified on 28 November 2026 (PST)
+
+| Check | Observed result |
+|---|---|
+| Engine installation | `npm ci` passed at the exact commit above |
+| Engine, format and starter-game regression suite | **99 tests passed across 14 files** |
+| Firewood self-test | 30 valid actions, quest stage 100, identical replay logs and saves, successful reload |
+| Talk self-test | Dialog opened/closed; trade opened/closed; passed |
+| Model-policy dry run | 1,281 simulated calls; the scripted welfare case deliberately stopped the last episode |
+| Phase C dry run | Three 250-turn episodes; 1,500 simulated calls |
+
+All calls above use scripted gateways; printed dollar amounts are simulated, with **$0 actually billed**. The deliberate stop in the model-policy dry run is an exercised stop condition, not a completed behavioral study. Logs and checkpoints are written under `docs/runs/open-world-adapter-1/`; preserve real historical records and use a dedicated checkout. [Audit evidence](VERIFICATION.md) contains the exact commands and logs. Live model access and other engine games/renderers were not verified.
 
 ## Live experiments and records
 

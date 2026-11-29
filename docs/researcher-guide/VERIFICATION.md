@@ -1,5 +1,19 @@
 # Handoff Verification
 
+## Release re-audit: clean recipient installation
+
+The public ZIP at release commit `5d88747e302219f788b1a5d51e4de20829c2ce81` was downloaded over HTTPS into a new directory. Its SHA-256 (`43951cd02eaa24b57e19f0e5664422c4a405988c617593ad14f1107e53d65c16`) and all 1,604 payload files matched. The broader eight-file harness suite exposed **two missing-data failures**: replication tests need three historical JSON records that the original compact export omitted. Those exact committed records are now included; no historical evidence was altered.
+
+The handoff now has `pnpm check:researcher`: dependency/integrity preflight, nine focused test files, company smoke and solo smoke. It checks committed turns, error records, expected termination, complete relay views and scripted acceptance readings, and rejects a damaged archive. The ZIP provides researcher-specific package scripts and README; original application versions are retained in `docs/researcher-guide/APP_PACKAGE.json` and `APP_README.md`.
+
+The [expanded source suite](verification/expanded-tests.txt) passed **112 tests**, including four new failure-path tests. A separate Python packaging regression verifies committed-only export, payload hashes, exclusion of local credentials/unselected files, preservation of the original app metadata, refusal to overwrite an existing ZIP, and rejection of symlinks. Python is only needed to build/test a package, not run one. [Company](verification/strict-company.json) and [solo](verification/strict-solo.json) smoke passed with the stricter checks. Out-of-game question turns do not have action-only ledger fields; the validator preserves that schema distinction.
+
+Application typecheck, lint and production build passed on the audit source. These compile/static checks do not establish browser behavior. The final portable release is exercised again after packaging; its evidence is recorded below. Independent [OpenWorld](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/docs/harnesses/openworld/VERIFICATION.md) and [TOWN](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/docs/harnesses/town/VERIFICATION.md) checks have separate records.
+
+The older records below remain as execution history; their narrower verification scope does not override the new audit.
+
+---
+
 Performed on **28 November 2026 (PST)**; raw manifests use UTC (29 November). No paid calls were made.
 
 ## Source and environment

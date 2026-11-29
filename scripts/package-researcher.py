@@ -17,6 +17,10 @@ SOURCES = [
     "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "tsconfig.json",
     "eslint.config.mjs", "next-env.d.ts", "next.config.ts", "postcss.config.mjs",
     "RESEARCHER_START_HERE.md", "README.md", ".gitignore", "CLAUDE.md",
+    # Exact committed records required by the replication regression tests.
+    "docs/runs/game-player-replicate-1-group1.json",
+    "docs/runs/game-player-replicate-1-group1-tags.json",
+    "docs/runs/game-player-2-run-20261025-092000.json",
 ]
 
 
@@ -41,7 +45,20 @@ def main():
             contents[member.name] = archive.extractfile(member).read()
     contents["SOURCE_COMMIT.txt"] = (commit + "\n").encode()
     contents["docs/runs/.keep"] = b""
-    extras = []
+    # Give the portable export a researcher front door, retaining the app's originals.
+    contents["docs/researcher-guide/APP_PACKAGE.json"] = contents["package.json"]
+    contents["docs/researcher-guide/APP_README.md"] = contents["README.md"]
+    package = json.loads(contents["package.json"])
+    package["scripts"] = {
+        "doctor": "node scripts/researcher-doctor.mjs",
+        "test": "node scripts/researcher-verify.mjs",
+        "check:researcher": "node scripts/researcher-verify.mjs",
+        "smoke": "node --experimental-transform-types scripts/researcher-smoke.mjs",
+        "smoke:solo": "node --experimental-transform-types scripts/researcher-smoke.mjs --mode solo",
+    }
+    contents["package.json"] = (json.dumps(package, indent=2) + "\n").encode()
+    contents["README.md"] = contents["RESEARCHER_START_HERE.md"]
+    extras = ["researcher-facing README and package scripts; original app files preserved under docs/researcher-guide"]
     if args.example_dir:
         verification = json.loads((args.example_dir / "verification.json").read_text())
         if (verification.get("mode"), verification.get("status"), verification.get("providerMode"), verification.get("billedUsd")) != ("company", "passed", "scripted", 0):
@@ -72,9 +89,10 @@ def main():
         "No Git installation is required to execute this source export.\n\n"
         "From this folder:\n"
         "  pnpm install --frozen-lockfile\n"
-        "  node --experimental-transform-types scripts/researcher-smoke.mjs\n\n"
-        "Optional solo check:\n"
-        "  node --experimental-transform-types scripts/researcher-smoke.mjs --mode solo\n\n"
+        "  pnpm check:researcher\n\n"
+        "This verifies package integrity, the harness regression tests and both smoke modes.\n"
+        "Expected ending: RESEARCHER CHECK PASSED. Allow about two minutes after installation.\n"
+        "Optional: pnpm doctor (preflight only), pnpm smoke, pnpm smoke:solo.\n\n"
         "These commands use scripted model replies and make no paid calls.\n"
         "See verification.json in the new artifacts/researcher-smoke folder.\n"
         "The complete guide explains live calls, budgets, configuration and analysis.\n"
@@ -83,7 +101,7 @@ def main():
     manifest = {
         "format": "ai-dm-researcher-kit-v1", "sourceCommit": commit,
         "includedSourcePaths": SOURCES, "extras": extras,
-        "excluded": ["node_modules", "Git history", "historical docs/runs", "credentials", "owner databases"],
+        "excluded": ["node_modules", "Git history", "historical docs/runs except three required regression records", "credentials", "owner databases"],
         "files": {name: {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()} for name, data in sorted(contents.items())},
         "note": "Hashes cover every payload file except this manifest. Generated extras are distinguished from committed source.",
     }

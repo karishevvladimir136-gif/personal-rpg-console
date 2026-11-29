@@ -35,6 +35,7 @@ The research code is distributed across branches. This handoff chooses the compa
 
 | Component | Location in this checkout | Purpose |
 |---|---|---|
+| Complete offline verification | `scripts/researcher-verify.mjs`; `scripts/researcher-doctor.mjs` | Package preflight, focused tests and both smoke modes |
 | Offline entry point | `scripts/researcher-smoke.mjs` | Isolated, key-free check with a result manifest |
 | In-process app host | `scripts/game-player-1/app.mjs` | Loads actual server services, substitutes local infrastructure |
 | Local persistence adapter | `scripts/game-player-1/supabase-shim.mjs`; `tests/phase35-storage-fixture.mjs` | Disposable PGlite database using all migrations |
@@ -57,7 +58,7 @@ The local `docs/stages/` includes `GAME_PLAYER_1.md` and `GAME_PLAYER_2.md`. The
 
 The tested host was Linux with Node.js `v24.22.3`, pnpm `11.25.0` and PGlite `0.5.8` from the lockfile. Keep `pnpm-lock.yaml` unchanged. Git and ordinary development-machine disk space are required; no local GPU is needed. The handoff does not establish a minimum RAM or performance requirement.
 
-If pnpm is not installed and Corepack is available in your Node installation:
+If pnpm is not installed, run `npm install --global pnpm@11.25.0`. Alternatively, if Corepack is available in your Node installation:
 
 ```sh
 corepack enable
@@ -81,13 +82,16 @@ The research host does **not** require the owner's `Start RPG Console.cmd`, exis
 
 ### Run from the compact researcher kit
 
-The optional `AI_DM_Researcher_Kit.zip` contains the committed runtime, migrations, fixtures, researcher documentation, campaign inputs and a source manifest. Unzip it and run the install and smoke commands inside its `AI_DM_Researcher_Kit` folder. The launcher reads `SOURCE_COMMIT.txt` when the folder has no `.git`, records `sourceKind: "source-export"`, and leaves `workingTreeBeforeRun` null because Git status is unavailable. Keep the package manifest when changing files; its hashes describe the original payload, not later edits.
+The optional `AI_DM_Researcher_Kit.zip` contains the committed runtime, migrations, fixtures, researcher documentation, campaign inputs and a source manifest. Unzip it and run the install and smoke commands inside its `AI_DM_Researcher_Kit` folder. The launcher reads `SOURCE_COMMIT.txt` when the folder has no `.git`, records `sourceKind: "source-export"`, and leaves `workingTreeBeforeRun` null because Git status is unavailable. The doctor verifies every packaged file against the manifest and rejects changed or missing payloads. Use a Git checkout for modifications; the export is an integrity-checked handoff.
 
-The kit is a source distribution: it still needs Node and pnpm plus internet access for the initial dependency installation. It does not include the graphical application assets or the full historical corpus. Its headless entry points are the supported package path. To fetch the full source or archived studies, use the pinned repository commits.
+The kit is a source distribution: it still needs Node and pnpm plus internet access for the initial dependency installation. It does not include the graphical application assets or the full historical corpus. Three exact historical JSON records are included because the replication regression tests read them. The root README and package scripts are adapted for researchers; the original app files are preserved as `docs/researcher-guide/APP_README.md` and `APP_PACKAGE.json`. Its headless entry points are the supported package path. To fetch the full source or archived studies, use the pinned repository commits.
 
 Build a kit from a committed checkout with `python3 scripts/package-researcher.py --output artifacts/AI_DM_Researcher_Kit.zip`. The builder accepts `--ref COMMIT`, refuses to replace an existing output, and can attach a successful scripted company result with `--example-dir PATH`. Generated example files are identified separately in the package manifest; they are not part of the committed source. A lab brief can be attached with `--brief PDF_PATH`.
 
 ## 4. First execution: offline, three players
+
+Run `pnpm check:researcher` after installation. It performs preflight, the nine-file regression suite and both modes below; it fails if turns do not commit, a session records errors, a player view is missing, or the scripted acceptance checks fail. The ZIP maps `pnpm test` to the same command; repository-wide application tests remain separate.
+
 
 ```sh
 node --experimental-transform-types scripts/researcher-smoke.mjs
@@ -116,7 +120,7 @@ Both modes accept `--out NEW_DIRECTORY`. Inside the checkout, it must be under `
 
 ## 5. First live run: a bounded company pilot
 
-This handoff did not make paid calls. The original live entry point is available, but its historical model IDs and provider routing need to work in the researcher's account. The following procedure deliberately creates a new experiment directory without historical ledgers or snapshots.
+This handoff did not make paid calls. For a ZIP recipient, first make the Git checkout in §3: the export command below requires Git history and is not a command to run inside the ZIP. The original live entry point is available, but its historical model IDs and provider routing need to work in the researcher's account. The following procedure deliberately creates a new experiment directory without historical ledgers or snapshots.
 
 ### 5.1 Export an isolated working copy
 
@@ -237,6 +241,7 @@ A compact first study could compare an explicit-goal table with a sandbox table 
 |---|---|
 | Research script is absent | You cloned `main` or a documentation-only branch. Use the handoff branch. |
 | TypeScript parameter-property or import error | Use the tested Node version and `--experimental-transform-types`; plain `node` is insufficient for the AI DM host. |
+| `Preflight failed` / payload hash mismatch | Re-extract the complete ZIP into a new directory. Do not erase the manifest to hide a modified payload. For development, use the Git checkout. |
 | Cannot find PGlite | Run `pnpm install --frozen-lockfile` in this checkout/export. |
 | Missing campaign/spec file | Preserve `docs/campaigns` and `docs/stages`; sparse copies often omit them. |
 | `ENOENT` writing to `docs/runs` | Create it in a clean export; original runners assume the directory exists. |

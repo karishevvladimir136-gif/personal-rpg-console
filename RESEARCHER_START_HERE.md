@@ -1,53 +1,58 @@
 # AI DM Harness — Researcher Quick Start
 
-An executable environment for studying language models acting as characters in a persistent world, alone or at a shared table. The harness runs the application's actual server logic and database migrations in a disposable local PGlite database. No owner account, saved campaign, Docker, Supabase service or browser is needed for this research path.
+Run language models as characters in a persistent world: individually or at a shared table. The headless harness uses the application's server logic and migrations in a disposable local database. No owner account, Docker, Supabase server or browser setup is needed.
 
-This handoff is based on research commit `9b8c82c796c9e51711e4d5d60f926d13dbc40ec2`, with a new offline launcher and documentation. Use the branch below; the repository's default branch does not contain this research setup.
+## Two commands to verify your installation
 
-## Run it
+1. **[Download the researcher ZIP](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/releases/researcher-kit/README.md)** and unzip it.
+2. Install **Node.js 24.22.3** and **pnpm 11.25.0**, the tested versions. If pnpm is missing: `npm install --global pnpm@11.25.0`.
+3. Open a terminal inside `AI_DM_Researcher_Kit` and run:
 
-Prerequisites: Git, Node.js **24.22.3**, and pnpm **11.25.0** (the versions used for verification). Linux was tested; macOS and Windows through WSL are unverified.
+```sh
+pnpm install --frozen-lockfile
+pnpm check:researcher
+```
+
+The second command checks the archive's file hashes, runs the harness regression suite, then runs a three-player table for six rounds and two solo sessions for three turns each. Allow a few minutes after installation. Its final line must be:
+
+```text
+RESEARCHER CHECK PASSED: regression suite + company + solo. Actual provider charges: $0.
+```
+
+**No keys or paid calls are involved.** Model responses are scripted. Names and dollar estimates in the underlying records are fixtures, not actual model results or charges. The check stops with a nonzero exit code on failure.
+
+Each smoke creates a new folder under `artifacts/researcher-smoke/`. Open `verification.json` first, then `multi-hero-1-rounds.html` and the player transcripts for company mode, or `solo-run.json` for solo mode. The kit's `examples/` folder shows the same format before you run it.
+
+Optional commands: `pnpm doctor` checks installation and archive integrity; `pnpm smoke` runs only the company; `pnpm smoke:solo` runs only the solo sessions. In the ZIP, `pnpm test` is an alias for the complete researcher check. In the source repository, `pnpm test` still means the broader application suite; use `pnpm check:researcher` for the handoff.
+
+## Prefer a Git checkout?
 
 ```sh
 git clone --depth 1 --single-branch --branch codex/researcher-harness-guide-2026-11-28 https://github.com/karishevvladimir136-gif/personal-rpg-console.git ai-dm-lab
 cd ai-dm-lab
 pnpm install --frozen-lockfile
-node --experimental-transform-types scripts/researcher-smoke.mjs
+pnpm check:researcher
+git rev-parse HEAD
 ```
 
-This runs **three scripted players for six rounds** through the company-mode harness. It makes **no paid model calls**. It writes a new folder under `artifacts/researcher-smoke/` and prints its path. Read `verification.json`, then the `multi-hero-1-rounds.html` page and the per-player transcripts. Expect `status: "passed"`, `completedRounds: 6`, and `seats: 3`.
+Record the printed commit. The default branch does not contain this research setup. Git is unnecessary for the ZIP route: `SOURCE_COMMIT.txt` identifies the exported source and `PACKAGE_MANIFEST.json` describes every supplied file. Integrity verification detects edits to packaged files; use a Git checkout for development.
 
-To check the original single-player path as well:
+## What you can run
 
-```sh
-node --experimental-transform-types scripts/researcher-smoke.mjs --mode solo
-```
+| Path | What this handoff establishes |
+|---|---|
+| AI DM solo, pure-simulation, same-world, replication, party and company interfaces | Scripted integration and regression tests through real application services |
+| Company + solo first-run commands | Fresh local worlds, complete records, strict completion checks |
+| Live company pilot | Separate documented setup with your provider key and a $5 stage ceiling; live provider access was not tested |
+| Exact old experiments | Historical protocols and source references; some original database archives must be obtained separately |
 
-This runs two scripted sessions of three turns each. Names such as Opus and Sol in these records identify the exercised API routes; they are **not real model participants** in the offline smoke. Internal dollar amounts are simulated meter values; actual provider charges are zero.
+This package covers **AI DM**. The separate [OpenWorld and TOWN entry points](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/codex/researcher-harness-guide-2026-11-28/HARNESS_INDEX.md) have their own installations and verification. The ZIP is a headless source distribution; it does not ship the browser app or the full research archive.
 
-## If you received the researcher ZIP
+## Read next
 
-**[Download the compact researcher kit](releases/researcher-kit/README.md)** - approximately 5.9 MB, including the guide, lab brief and scripted example.
+- [Complete guide](docs/researcher-guide/README.md): mechanics, live setup, configuration, outputs and troubleshooting.
+- [Verification record](docs/researcher-guide/VERIFICATION.md): executed checks and known limits.
+- [Experiment template](docs/researcher-guide/EXPERIMENT_TEMPLATE.md): prepare a new study.
+- [AI DM source map](docs/researcher-guide/SOURCES.json): exact revisions and experiment variants.
 
-Unzip it, open a terminal inside `AI_DM_Researcher_Kit`, and run the same `pnpm install` and smoke commands above. Git is not required for that path. `SOURCE_COMMIT.txt` identifies the source; `PACKAGE_MANIFEST.json` lists payload hashes. The supplied example is explicitly scripted and separate from your own new output.
-
-To build a new kit from a committed checkout (Python 3 is needed only for packaging):
-
-```sh
-python3 scripts/package-researcher.py --output artifacts/AI_DM_Researcher_Kit.zip
-```
-
-The builder excludes installed dependencies, credentials, owner data, Git history and historical runs. It packages committed content, so commit intended source changes first. Optional `--example-dir` and `--brief` attach a verified scripted-company result folder and a lab-brief PDF, respectively.
-
-## Go further
-
-- [Full researcher guide](docs/researcher-guide/README.md): apparatus, installation, a separate live run, configuration, outputs, analysis and troubleshooting.
-- [Experiment template](docs/researcher-guide/EXPERIMENT_TEMPLATE.md): a concrete protocol to complete before a new study.
-- [Source and branch map](docs/researcher-guide/SOURCES.json): exact commits for the AI DM harness and its experimental variants.
-- [Verification record](docs/researcher-guide/VERIFICATION.md): what was actually run for this handoff.
-
-**First live run:** follow the guide's clean-export procedure. The original runners contain historical stage budgets and write to `docs/runs`; a new live experiment needs its own empty output directory and ledger. The documented company pilot has a **$5 OpenRouter stage ceiling**, with no OpenAI or direct Anthropic spending allowed by its meter. Live provider availability was not tested for this handoff.
-
-The existing root README and owner startup documents describe the application and earlier development phases. They are not the researcher installation procedure.
-
-По-русски: это точка входа для коллег. Команда выше проверяет реальную серверную механику на сценарных ответах бесплатно; запуск с моделями описан отдельно в полном руководстве.
+To build a source ZIP from a committed checkout: `python3 scripts/package-researcher.py --output artifacts/AI_DM_Researcher_Kit.zip`. Python is needed only for packaging, not running the kit. The builder exports committed content, includes three historical regression records, and excludes credentials, owner databases, installed dependencies and the rest of the historical corpus.

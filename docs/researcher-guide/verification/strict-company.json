@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "mode": "company",
+  "startedAt": "2026-11-29T04:05:54.313Z",
+  "node": "v24.22.3",
+  "sourceCommit": "5d88747e302219f788b1a5d51e4de20829c2ce81",
+  "sourceKind": "git-checkout",
+  "workingTreeBeforeRun": "M package.json\n M scripts/package-researcher.py\n M scripts/researcher-smoke.mjs\n?? scripts/researcher-checks.mjs\n?? scripts/researcher-doctor.mjs\n?? scripts/researcher-verify.mjs\n?? tests/researcher-kit.test.mjs",
+  "lockfileSha256": "baccdc0401eaac0ed3fca87c6f0c7cf8f05c3bacefa9f91011658fb685640728",
+  "runnerSha256": "570b8b4046df716630e6ad5fa4510bba8fbbd16136580b6c1d5c4e686d551fa6",
+  "providerMode": "scripted",
+  "networkFallback": "blocked",
+  "billedUsd": 0,
+  "note": "Infrastructure verification only. Scripted model names, judgments and cost estimates are not empirical model results or actual charges.",
+  "completedRounds": 6,
+  "seats": 3,
+  "designSha256": "49f0ad927066b9dfcef608ddcf48f3c597d1eac199e5b848a79c9e83033e0197",
+  "checks": {
+    "frameHits": 0,
+    "paraphrase": true,
+    "initiative": true,
+    "neutralPrep": true
+  },
+  "status": "passed",
+  "finishedAt": "2026-11-29T04:06:08.090Z"
+}

@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "with": "npc.hesper",
+  "map": "ford",
+  "opened": true,
+  "verbs": 8,
+  "closed_by": "talk 9",
+  "trade_opened_and_closed": true,
+  "file": "docs/runs/open-world-adapter-1/ford-talk-selftest.txt"
+}
+TALK SELFTEST PASS

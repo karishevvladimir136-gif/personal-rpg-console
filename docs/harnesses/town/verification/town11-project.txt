@@ -1,0 +1,1 @@
+projection: haiku-week $8.56 of $15, deepseek-week $92.14 of $60 (reaches ~c128), opus-week $36.62 of $60, fable52-week $71.67 of $60 (reaches ~c63)

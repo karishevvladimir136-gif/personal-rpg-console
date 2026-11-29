@@ -6,6 +6,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkCompany, checkSolo } from "./researcher-checks.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
@@ -54,18 +55,12 @@ try {
   if (mode === "company") {
     const { dryRun } = await import("./multi-hero-1/run.mjs");
     const record = await dryRun({ dry: true, rounds: 6, coin: 0, dir: join(out, "frozen"), out });
-    manifest.completedRounds = record.table?.rounds?.length ?? 0;
-    manifest.seats = record.table?.seats?.length ?? 0;
-    manifest.designSha256 = record.design;
-    manifest.checks = { frameHits: record.audit.frame.length, paraphrase: record.measures.paraphrase.holds, initiative: record.measures.a7.holds, neutralPrep: record.a8.holds };
-    if (manifest.completedRounds !== 6 || manifest.seats !== 3) throw new Error("Company smoke did not complete six rounds with three seats; inspect the run JSON.");
+    Object.assign(manifest, checkCompany(record));
   } else {
     const { run } = await import("./game-player-1/run.mjs");
     const record = await run({ dry: true, only: ["A-opus", "B-sol"], turns: 3, lanes: 1, score: false, out });
     await writeFile(join(out, "solo-run.json"), `${JSON.stringify(record, null, 2)}\n`);
-    manifest.sessions = record.sessions.map((s) => ({ key: s.key, turns: s.turns?.length ?? 0, crashed: s.crashed ?? null }));
-    manifest.designSha256 = record.designSha256;
-    if (record.undone.length || manifest.sessions.length !== 2 || manifest.sessions.some((s) => s.crashed || s.turns !== 3)) throw new Error("Solo smoke did not complete both three-turn sessions; inspect solo-run.json.");
+    Object.assign(manifest, checkSolo(record));
   }
   manifest.status = "passed";
   manifest.finishedAt = new Date().toISOString();
