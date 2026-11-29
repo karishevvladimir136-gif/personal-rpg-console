@@ -10,6 +10,7 @@ stage**, and every table stage branches from the previous one. Current line:
 
 | as of | branch | from |
 |---|---|---|
+| 2026-11-28 | `claude/app-audit-1b` 6aeec95c (the codex base + the Game-screen hang fix 5c5fe637; APP_AUDIT_1b) | `codex/researcher-harness-guide-2026-11-28` 56a244c6 |
 | 2026-11-28 | `codex/researcher-harness-guide-2026-11-28` (the owner's researcher kit on top of the app) | `multi-hero-1` 9b8c82c7 |
 | 2026-11-02 | `claude/game-party-2` | `multi-hero-1` |
 | 2026-10-29 | `claude/multi-hero-1` | `claude/anthropic-providers-1` ← `claude/fix-s4-run-1-apsty3` ← `claude/s3-candidate` ← `main` |
