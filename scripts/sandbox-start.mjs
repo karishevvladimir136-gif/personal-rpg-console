@@ -11,6 +11,7 @@
 //   --no-browser   do not open the browser      --no-app   database only
 //   --prod         a production build (`next build`, then `next start`) instead of the dev server: much less memory
 //                  and no compile pauses during play (fix run after session 2); --no-build reuses the last build
+//   --help         print the options and exit; any other flag prints them and exits without starting (PLAY_PACKAGE_1)
 import { execFile as execFileCallback, spawn } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -32,6 +33,47 @@ const EXCLUDED = ["vector", "logflare", "edge-runtime", "realtime", "imgproxy", 
 const windows = process.platform === "win32";
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 const flags = new Set(process.argv.slice(2));
+
+export const USAGE = `Usage: node scripts/sandbox-start.mjs [options]
+
+  (no option)    start the sandbox (or reuse it) and open the browser
+  --fake         play on the free stand-in game master: no API key, nothing paid (dev server only)
+  --stop         stop the app and the sandbox database (your campaigns are kept)
+  --reset        stop and delete the sandbox and its data (the sandbox only)
+  --no-browser   do not open the browser
+  --no-app       start the database only
+  --prod         production build and server instead of the dev server (not with --fake)
+  --no-build     with --prod: reuse the last build
+  --help         show this text
+
+Guide: docs/SANDBOX.md`;
+const KNOWN_FLAGS = new Set(["--fake", "--stop", "--reset", "--no-browser", "--no-app", "--prod", "--no-build", "--help", "-h"]);
+
+/** What the command line asks for: start, or print usage (help, or an unknown flag) without starting anything. */
+export function parseFlags(args) {
+  const unknown = args.filter((arg) => !KNOWN_FLAGS.has(arg));
+  if (unknown.length) return { action: "usage", exitCode: 2, message: `Unknown option: ${unknown.join(" ")}` };
+  if (args.includes("--help") || args.includes("-h")) return { action: "usage", exitCode: 0 };
+  return { action: "run" };
+}
+
+// The app's environment is built from these names only (PLAY_PACKAGE_1 decision 8): the system basics a
+// Node/Next process needs, then what the app itself reads. Everything else in the shell — other tools'
+// tokens, cloud credentials, APP_* names — never reaches the app.
+const SYSTEM_NAMES = new Set([
+  "PATH", "Path", "PATHEXT", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LANGUAGE", "TERM", "TZ",
+  "TMPDIR", "TEMP", "TMP", "XDG_CACHE_HOME", "XDG_CONFIG_HOME", "XDG_DATA_HOME", "XDG_RUNTIME_DIR",
+  "USERPROFILE", "APPDATA", "LOCALAPPDATA", "SystemRoot", "SYSTEMROOT", "windir", "WINDIR", "ComSpec", "COMSPEC",
+  "SystemDrive", "ProgramFiles", "ProgramFiles(x86)", "ProgramData", "OS", "NUMBER_OF_PROCESSORS", "PROCESSOR_ARCHITECTURE",
+  "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy", "no_proxy", "NODE_USE_ENV_PROXY",
+  "NODE_EXTRA_CA_CERTS", "SSL_CERT_FILE", "SSL_CERT_DIR", "NODE_OPTIONS", "NEXT_TELEMETRY_DISABLED", "CI",
+]);
+const PAID_KEYS = ["ANTHROPIC_API_KEY", "BEDROCK_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "FAL_KEY"];
+export const APP_NAMES = new Set([
+  "ANTHROPIC_PROVIDER", "ANTHROPIC_API_KEY", "BEDROCK_API_KEY", "AWS_REGION", "OPENROUTER_API_KEY", "OPENAI_API_KEY",
+  "OPENAI_DM_MODEL", "OPENAI_DM_REASONING", "RPG_ASTRA_PRIMARY_P1", "FAL_KEY", "RPG_MEDIA_BUDGET_ID",
+  "RPG_FRAME_ENABLED", "RPG_FRAME_MODEL", "RPG_FRAME_VERIFY_MODEL", "RPG_FRAME_VERIFY_REASONING", "RPG_VIDEO_ENABLED", "RPG_VIDEO_MODEL",
+]);
 
 export class SandboxError extends Error {}
 
@@ -73,14 +115,13 @@ export function parseDotEnv(contents) {
   return values;
 }
 
-/** The app's environment: the owner's AI keys from .env.local (never its
- * Supabase or owner values), then the sandbox project, owner and switches. */
+/** The app's environment, from an allowlist: the system basics from the shell, the app's AI and
+ * picture settings from the shell or .env.local (never its Supabase or owner values, never APP_*),
+ * then the sandbox project, owner and switches. */
 export function appEnvironment(base, dotEnvLocal, status, owner, options) {
   const env = {};
-  const forbidden = (key) => key.startsWith("SUPABASE_") || key === "RPG_OWNER_USER_ID" || key.startsWith("RPG_LOCAL_OWNER") ||
-    key === "RPG_TRUSTED_LOCAL_OWNER" || key === "APP_SANDBOX_TRUSTED_OWNER" || key === "RPG_DM_FAKE_MODEL";
-  for (const [key, value] of Object.entries(base)) if (!forbidden(key)) env[key] = value;
-  for (const [key, value] of dotEnvLocal) if (!forbidden(key) && key !== "NODE_ENV") env[key] = value;
+  for (const [key, value] of Object.entries(base)) if (SYSTEM_NAMES.has(key) || APP_NAMES.has(key)) env[key] = value;
+  for (const [key, value] of dotEnvLocal) if (APP_NAMES.has(key)) env[key] = value;
   Object.assign(env, {
     SUPABASE_URL: status.get("API_URL"),
     SUPABASE_ANON_KEY: status.get("ANON_KEY"),
@@ -96,6 +137,11 @@ export function appEnvironment(base, dotEnvLocal, status, owner, options) {
   // A production server signs the sandbox owner in only through this opt-in (src/lib/server/trusted-local-owner.ts).
   if (options.prod) env.APP_SANDBOX_TRUSTED_OWNER = "1";
   if (options.fake) env.RPG_DM_FAKE_MODEL = "1";
+  // --fake pays nothing: no provider or picture key reaches the app, even one in .env.local.
+  if (options.fake) for (const key of PAID_KEYS) env[key] = "";
+  // Next loads .env.local by itself, but never over a name already set: every other name there is set to ""
+  // so the allowlist holds inside the app too (its Supabase values, RPG_DM_FAKE_MODEL, APP_* ...).
+  for (const key of dotEnvLocal.keys()) if (!(key in env)) env[key] = "";
   return env;
 }
 
@@ -334,7 +380,7 @@ async function start() {
   ].join("\n"), { mode: 0o600 });
   if (!flags.has("--no-app")) {
     const keys = ["ANTHROPIC_API_KEY", "BEDROCK_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY"].filter((key) => env[key]);
-    if (!fake && !keys.length) console.log("No ANTHROPIC_API_KEY, BEDROCK_API_KEY, OPENROUTER_API_KEY or OPENAI_API_KEY in .env.local: turns will fail. Start with --fake to play on the stand-in DM.");
+    if (!fake && !keys.length) console.log("No ANTHROPIC_API_KEY, BEDROCK_API_KEY, OPENROUTER_API_KEY or OPENAI_API_KEY in .env.local or the shell: turns will fail. Start with --fake to play on the stand-in DM.");
     if (fake) console.log("Playing on the stand-in DM: no model is contacted and nothing is paid.");
     await startApp(env, { prod: flags.has("--prod"), build: !flags.has("--no-build") });
     if (!flags.has("--no-browser")) openBrowser(`${APP_URL}/campaigns`);
@@ -343,6 +389,13 @@ async function start() {
 }
 
 async function main() {
+  const parsed = parseFlags(process.argv.slice(2));
+  if (parsed.action === "usage") {
+    if (parsed.message) console.error(parsed.message);
+    (parsed.exitCode ? console.error : console.log)(USAGE);
+    process.exitCode = parsed.exitCode;
+    return;
+  }
   process.chdir(root);
   process.env.PATH = [dirname(process.execPath), process.env.PATH ?? ""].join(delimiter);
   await ensureDocker();

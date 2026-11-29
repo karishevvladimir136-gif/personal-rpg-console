@@ -67,7 +67,8 @@ A quicker way to an empty game: on the campaign list, **More → Advanced creati
    ```
 
 The launcher reads only the names the app knows (the ones in `.env.example`) from `.env.local` or your shell.
-Anything else in your shell — other tools' keys included — is not passed to the app.
+Anything else in your shell — other tools' keys included — is not passed to the app. With `--fake` no key is
+passed at all, even one in `.env.local`, so a free run stays free.
 
 ## Start, stop, delete
 
