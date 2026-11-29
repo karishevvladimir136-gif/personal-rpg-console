@@ -24,11 +24,13 @@ export function useGameplayRuntime(reviewOnly = false) {
   const timelineRef = useRef(data?.timeline);
   const refreshRecordsRef = useRef(refreshRecords);
   useEffect(() => { timelineRef.current = data?.timeline; refreshRecordsRef.current = refreshRecords; }, [data?.timeline, refreshRecords]);
-  const inFlight = useRef<Promise<PlaySnapshot | null> | null>(null);
+  const inFlight = useRef<{ sequence: number; read: Promise<PlaySnapshot | null> } | null>(null);
   const refresh = useCallback(async () => {
     if (reviewOnly) return null;
-    // One read at a time: a caller that comes while a read runs shares it.
-    if (inFlight.current) return inFlight.current;
+    // One read at a time: a caller that comes while a current read runs shares it. A read the
+    // effect cleanup invalidated (StrictMode's re-mount in `next dev`) is not joined: it would
+    // never clear `loading`, and the Game screen would wait on it forever.
+    if (inFlight.current?.sequence === generation.current) return inFlight.current.read;
     const sequence = ++generation.current;
     const read = (async () => {
       try {
@@ -55,8 +57,8 @@ export function useGameplayRuntime(reviewOnly = false) {
         if (sequence === generation.current) setLoading(false);
       }
     })();
-    inFlight.current = read;
-    try { return await read; } finally { inFlight.current = null; }
+    inFlight.current = { sequence, read };
+    try { return await read; } finally { if (inFlight.current?.read === read) inFlight.current = null; }
   }, [campaignId, reviewOnly]);
   useEffect(() => {
     if (reviewOnly) return;
