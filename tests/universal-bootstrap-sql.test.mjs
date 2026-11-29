@@ -456,10 +456,13 @@ test("Migration 30 is byte-identical and Basic compatibility remains available a
       "../supabase/migrations/202609290030_adventure_playable_opening.sql",
       import.meta.url,
     ),
+    "utf8",
   );
+  // Hash the committed (LF) content, so a Windows CRLF checkout and a
+  // Linux/macOS LF checkout both verify the same bytes.
   assert.equal(
-    createHash("sha256").update(bytes).digest("hex"),
-    "92f4cf70c40855c48332b6738e2a5921819962d1f2631dc6f22425b720a9ea5b",
+    createHash("sha256").update(bytes.replace(/\r\n/g, "\n")).digest("hex"),
+    "c0adc32d295497a77ab16cf9964b9d5d20e6a11be91c402cea4dc8468741bb82",
   );
   const f = await setup();
   try {
