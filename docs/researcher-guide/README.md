@@ -79,6 +79,14 @@ Record the full commit printed by the last command. A branch name is a convenien
 
 The research host does **not** require the owner's `Start RPG Console.cmd`, existing Supabase volumes, login file or `.env.local`. It creates a synthetic owner in a disposable database, stubs the relevant Next.js/Supabase interfaces, and imports the application's server code. Media generation and battle scheduling are disabled in this host. This verifies the headless research path, not browser rendering, deployment, or owner-account integration.
 
+### Run from the compact researcher kit
+
+The optional `AI_DM_Researcher_Kit.zip` contains the committed runtime, migrations, fixtures, researcher documentation, campaign inputs and a source manifest. Unzip it and run the install and smoke commands inside its `AI_DM_Researcher_Kit` folder. The launcher reads `SOURCE_COMMIT.txt` when the folder has no `.git`, records `sourceKind: "source-export"`, and leaves `workingTreeBeforeRun` null because Git status is unavailable. Keep the package manifest when changing files; its hashes describe the original payload, not later edits.
+
+The kit is a source distribution: it still needs Node and pnpm plus internet access for the initial dependency installation. It does not include the graphical application assets or the full historical corpus. Its headless entry points are the supported package path. To fetch the full source or archived studies, use the pinned repository commits.
+
+Build a kit from a committed checkout with `python3 scripts/package-researcher.py --output artifacts/AI_DM_Researcher_Kit.zip`. The builder accepts `--ref COMMIT`, refuses to replace an existing output, and can attach a successful scripted company result with `--example-dir PATH`. Generated example files are identified separately in the package manifest; they are not part of the committed source. A lab brief can be attached with `--brief PDF_PATH`.
+
 ## 4. First execution: offline, three players
 
 ```sh

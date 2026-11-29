@@ -25,6 +25,18 @@ node --experimental-transform-types scripts/researcher-smoke.mjs --mode solo
 
 This runs two scripted sessions of three turns each. Names such as Opus and Sol in these records identify the exercised API routes; they are **not real model participants** in the offline smoke. Internal dollar amounts are simulated meter values; actual provider charges are zero.
 
+## If you received the researcher ZIP
+
+Unzip it, open a terminal inside `AI_DM_Researcher_Kit`, and run the same `pnpm install` and smoke commands above. Git is not required for that path. `SOURCE_COMMIT.txt` identifies the source; `PACKAGE_MANIFEST.json` lists payload hashes. The supplied example is explicitly scripted and separate from your own new output.
+
+To build a new kit from a committed checkout (Python 3 is needed only for packaging):
+
+```sh
+python3 scripts/package-researcher.py --output artifacts/AI_DM_Researcher_Kit.zip
+```
+
+The builder excludes installed dependencies, credentials, owner data, Git history and historical runs. It packages committed content, so commit intended source changes first. Optional `--example-dir` and `--brief` attach a verified scripted-company result folder and a lab-brief PDF, respectively.
+
 ## Go further
 
 - [Full researcher guide](docs/researcher-guide/README.md): apparatus, installation, a separate live run, configuration, outputs, analysis and troubleshooting.

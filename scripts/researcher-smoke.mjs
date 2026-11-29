@@ -22,6 +22,12 @@ for (let i = 0; i < argv.length; i += 2) {
 }
 const mode = opts.mode ?? "company";
 if (!["company", "solo"].includes(mode)) throw new Error("Mode must be company or solo.");
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+const isCheckout = existsSync(join(root, ".git"));
+const sourceFile = join(root, "SOURCE_COMMIT.txt");
+if (!isCheckout && !existsSync(sourceFile)) throw new Error("This source export needs SOURCE_COMMIT.txt from the package builder. Use a Git checkout or the researcher kit.");
+const sourceCommit = isCheckout ? git("rev-parse", "HEAD") : readFileSync(sourceFile, "utf8").trim();
+if (!/^[0-9a-f]{40}$/.test(sourceCommit)) throw new Error("Invalid source commit; expected a full 40-character Git SHA.");
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const out = resolve(opts.out ?? join(root, "artifacts", "researcher-smoke", `${mode}-${stamp}-${randomUUID().slice(0, 8)}`));
 const inside = relative(root, out);
@@ -31,11 +37,11 @@ if (inside === "" || (inside !== ".." && !inside.startsWith(`..${sep}`) && !insi
 if (existsSync(out)) throw new Error(`Output already exists; choose a new directory: ${out}`);
 await mkdir(dirname(out), { recursive: true });
 await mkdir(out); // Exclusive creation: do not overwrite another run.
-const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
 const sha256 = (path) => createHash("sha256").update(readFileSync(join(root, path))).digest("hex");
 const manifest = {
   schemaVersion: 1, mode, startedAt: new Date().toISOString(), node: process.version,
-  sourceCommit: git("rev-parse", "HEAD"), workingTreeBeforeRun: git("status", "--porcelain", "--untracked-files=normal"),
+  sourceCommit, sourceKind: isCheckout ? "git-checkout" : "source-export",
+  workingTreeBeforeRun: isCheckout ? git("status", "--porcelain", "--untracked-files=normal") : null,
   lockfileSha256: sha256("pnpm-lock.yaml"), runnerSha256: sha256("scripts/researcher-smoke.mjs"),
   providerMode: "scripted", networkFallback: "blocked", billedUsd: 0,
   note: "Infrastructure verification only. Scripted model names, judgments and cost estimates are not empirical model results or actual charges.",

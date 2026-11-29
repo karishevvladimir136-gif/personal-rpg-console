@@ -8,7 +8,7 @@ Performed on **28 November 2026 (PST)**; raw manifests use UTC (29 November). No
 - Host: Linux; Node `v24.22.3`; pnpm `11.25.0`.
 - PGlite: `0.5.8`, installed from the unchanged lockfile.
 - Lockfile SHA-256: `baccdc0401eaac0ed3fca87c6f0c7cf8f05c3bacefa9f91011658fb685640728`.
-- New launcher SHA-256: `702d5fc3083c5b6d5f5dc810b9871abff5468a66ae273f71cd7735b7ec8e38f2`.
+- Original Git-only launcher SHA-256: `702d5fc3083c5b6d5f5dc810b9871abff5468a66ae273f71cd7735b7ec8e38f2`. The source-export extension has a separate verification record below.
 
 The first smoke runs used the base checkout plus the uncommitted launcher. Their manifests explicitly record that working-tree state. Documentation and output-ignore entries were added afterward; no underlying application or experiment logic changed. This is not a claim that the first smoke ran at a subsequently created Git commit.
 
