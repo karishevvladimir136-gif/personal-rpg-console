@@ -1,0 +1,66 @@
+{
+  "repository": "karishevvladimir136-gif/personal-rpg-console",
+  "capturedDate": "2026-11-28",
+  "timezone": "America/Los_Angeles",
+  "handoffBranch": "codex/researcher-harness-guide-2026-11-28",
+  "runnableBase": {
+    "branch": "claude/multi-hero-1-mdk43v",
+    "commit": "9b8c82c796c9e51711e4d5d60f926d13dbc40ec2",
+    "verification": "dependency installation, focused tests, company and solo scripted smoke"
+  },
+  "refs": [
+    {
+      "branch": "main",
+      "commit": "8ad7b87da43100320e93a44646a87016fc9a95ad",
+      "role": "owner application; not the researcher installation branch"
+    },
+    {
+      "branch": "claude/game-player-2",
+      "commit": "6158fffeb30a225045f6f15433cf0dbeb286a446",
+      "role": "pure-simulation single-player lineage"
+    },
+    {
+      "branch": "claude/game-party-2",
+      "commit": "8bde5a8a48cf8f85dcc0fed99156c823e6f9f2fa",
+      "role": "later company-mode multi-player study; source-inspected, not run"
+    },
+    {
+      "branch": "claude/open-world-adapter-1-ukfdri",
+      "commit": "291cfbcb16820ad434a49c44d6729621457ab494",
+      "role": "external OpenWorld engine adapter; separate installation, not run"
+    },
+    {
+      "branch": "claude/open-world-human-play",
+      "commit": "d5f48eb6a5f9e63d09aef114b22e79d06e74a530",
+      "role": "OpenWorld human-play interface; not run"
+    },
+    {
+      "branch": "claude/town-11",
+      "commit": "029da0fb8092b604f127dbd8d83a2da016c6a372",
+      "role": "town engine and multi-day study; not run"
+    }
+  ],
+  "specificationCopies": [
+    {
+      "file": "specifications/GAME_PARTY_1.md",
+      "sourcePath": "docs/stages/GAME_PARTY_1.md",
+      "sourceRef": "23220d61b207189cceb4f739dfd6963d9501a773",
+      "sourceBlob": "2e349db1083717e7bc3950b7470befa9a20b877c",
+      "note": "Exact text from the stage reference cited by game-party-1/frozen.mjs; subsequent amendments also live in frozen.mjs."
+    },
+    {
+      "file": "specifications/MULTI_HERO_1.md",
+      "sourcePath": "docs/stages/MULTI_HERO_1.md",
+      "sourceRef": "ce2be8150e59d5219946bbe88bba500598a9c3b9",
+      "sourceBlob": "6b3c6796c58e51706c744c581c17fb348113886b",
+      "note": "Exact text from the stage reference cited by multi-hero-1/frozen.mjs."
+    }
+  ],
+  "excludedPrivateMaterial": "No private correspondence, credentials or owner database is included.",
+  "externalEngine": {
+    "adapterExpectedCommit": "19629aa",
+    "defaultSiblingDirectory": "../openworld",
+    "override": "OPENWORLD_DIR",
+    "note": "Not vendored; see the pinned adapter specification."
+  }
+}

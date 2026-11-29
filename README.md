@@ -1,5 +1,7 @@
 # Personal RPG Console — Phase 1 persistence
 
+> **Researchers:** start with [AI DM Harness — Researcher Quick Start](RESEARCHER_START_HERE.md) for a verified, isolated headless run, then the [full guide](docs/researcher-guide/README.md). The owner-app instructions and historical development overview below are not the researcher setup.
+
 ## Local owner app
 
 Double-click **Start RPG Console.cmd** for the real saved-campaign application. It starts the existing local services, signs the existing owner in silently on loopback, and opens the campaign list. See [local owner startup](LOCAL_OWNER_STARTUP.md) for the privacy boundary and recovery behavior. **Start Preview.cmd** remains the isolated demonstration launcher.

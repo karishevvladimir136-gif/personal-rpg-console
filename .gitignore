@@ -7,6 +7,7 @@ out/
 *.log
 .pnpm-store/
 test-results/
+artifacts/
 scripts/eval/out/
 
 .worktrees/

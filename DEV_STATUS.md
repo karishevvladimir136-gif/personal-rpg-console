@@ -1,5 +1,20 @@
 # Development status
 
+## Researcher handoff — 2026-11-28 (PST)
+
+Branch `codex/researcher-harness-guide-2026-11-28`, based on `9b8c82c796c9e51711e4d5d60f926d13dbc40ec2`.
+Added `RESEARCHER_START_HERE.md`, an English researcher guide, pinned branch/source map, experiment template,
+and an offline-only `scripts/researcher-smoke.mjs` launcher. The launcher uses the existing stage runners,
+creates exclusive output folders, blocks fallback fetch, and records source/runtime hashes. No application
+logic, archived runs, model prompts, database migrations or paid-study budgets changed.
+
+Verified clean lockfile installation; 73 focused harness tests passed; the company smoke completed six
+rounds with three seats, and the solo smoke completed two three-turn sessions. Syntax and targeted lint
+passed for the new launcher. Paid calls were not run. See `docs/researcher-guide/VERIFICATION.md` for evidence
+and scope, including the known skipped background world-bridge warning. The prior milestone follows unchanged.
+
+---
+
 **Current milestone: multi-hero 1 — a table with no main character** (`docs/stages/MULTI_HERO_1.md` on
 origin/claude/handoff at ce2be81, with its amendments A1–A8, of 2026-10-29 02:30 LA: three fixes, and of 18:10 LA:
 the decisions) — **done; ready for PARTY_2 to branch from.** Branch `claude/multi-hero-1-mdk43v` (the stage's

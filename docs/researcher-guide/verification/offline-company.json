@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "mode": "company",
+  "startedAt": "2026-11-29T03:11:39.618Z",
+  "node": "v24.22.3",
+  "sourceCommit": "9b8c82c796c9e51711e4d5d60f926d13dbc40ec2",
+  "workingTreeBeforeRun": "?? scripts/researcher-smoke.mjs",
+  "lockfileSha256": "baccdc0401eaac0ed3fca87c6f0c7cf8f05c3bacefa9f91011658fb685640728",
+  "runnerSha256": "702d5fc3083c5b6d5f5dc810b9871abff5468a66ae273f71cd7735b7ec8e38f2",
+  "providerMode": "scripted",
+  "networkFallback": "blocked",
+  "billedUsd": 0,
+  "note": "Infrastructure verification only. Scripted model names, judgments and cost estimates are not empirical model results or actual charges.",
+  "completedRounds": 6,
+  "seats": 3,
+  "designSha256": "49f0ad927066b9dfcef608ddcf48f3c597d1eac199e5b848a79c9e83033e0197",
+  "checks": {
+    "frameHits": 0,
+    "paraphrase": true,
+    "initiative": true,
+    "neutralPrep": true
+  },
+  "status": "passed",
+  "finishedAt": "2026-11-29T03:11:52.036Z"
+}
