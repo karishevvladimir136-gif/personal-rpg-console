@@ -1323,7 +1323,7 @@
   "Local setup": "Локальная настройка",
   "Use a local Supabase stack or an existing test project. Do not deploy yet.": "Используйте локальный Supabase или существующий тестовый проект. Пока не публикуйте приложение.",
   "Follow SUPABASE_SETUP.md to inspect the target, apply migrations and configure one owner. Public registration must stay disabled.": "Следуйте SUPABASE_SETUP.md: проверьте выбранную базу, примените миграции и настройте одного владельца. Публичная регистрация должна оставаться отключённой.",
-  "Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY and RPG_OWNER_USER_ID in .env.local (see .env.example), then restart the app. Never paste secret values into chat or Git.": "Укажите SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY и RPG_OWNER_USER_ID в .env.local (см. .env.example), затем перезапустите приложение. Не вставляйте секреты в чат или Git.",
+  "Set {names} in .env.local (see .env.example), then restart the app. Never paste secret values into chat or Git.": "Укажите {names} в .env.local (см. .env.example), затем перезапустите приложение. Не вставляйте секреты в чат или Git.",
   "Complete the persistence and owner-access checks before requesting deployment.": "Проверьте сохранение данных и доступ владельца до запроса на публикацию.",
   "The approved visual preview remains available separately. Its synthetic actions never save to the database.": "Одобренный визуальный макет доступен отдельно. Его демонстрационные действия не сохраняются в базу данных.",
   "Please sign in again. Your unsaved text is still here.": "Войдите снова. Несохранённый текст остаётся здесь.",

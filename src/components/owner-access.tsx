@@ -93,7 +93,8 @@ export function OwnerLogin() {
     </section>
   );
 }
-export function SetupRequired() {
+/** `requiredNames`: the server's list (src/app/setup/page.tsx), so no server-only name is in the client bundle. */
+export function SetupRequired({ requiredNames }: { requiredNames: string }) {
   const { t } = useLanguage();
   return (
     <section className="owner-access">
@@ -118,7 +119,8 @@ export function SetupRequired() {
           </li>
           <li>
             {t(
-              "Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY and RPG_OWNER_USER_ID in .env.local (see .env.example), then restart the app. Never paste secret values into chat or Git.",
+              "Set {names} in .env.local (see .env.example), then restart the app. Never paste secret values into chat or Git.",
+              { names: requiredNames },
             )}
           </li>
           <li>
