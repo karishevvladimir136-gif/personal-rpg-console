@@ -267,3 +267,47 @@ test("§3 the conversion script reads and writes outside the repository only and
     await assert.rejects(run(process.execPath, ["--experimental-transform-types", "--no-warnings", script, "--in", join(root, "README.md"), "--check"], { cwd: root }), /must point outside the repository/);
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
+
+// --- Part 4: speech profiles in English ----------------------------------------------------------------------------
+
+const time = (minutes = 5) => ({ name: "advance_time", arguments: { minutes, reason: "talk" } });
+
+test("§4 an English campaign: a named person who spoke in quotes without a profile is asked for (habit set, comic stance, address); once drafted, the profiles travel next to the English reminder", async () => {
+  const c = await loopCampaign({ language: "en" });
+  try {
+    const first = await c.turn("I walk up to Wenna.", [{ text: "Wenna wipes her hands on her apron.\n“What do you want?” ", toolCalls: [
+      { name: "upsert_character", arguments: { localKey: "wenna", name: "Wenna", kind: "npc", present: true, important: true } }, time(), finish("conversation")] }]);
+    assert.equal(first.result.status, "committed", JSON.stringify(c.errors));
+    assert.doesNotMatch(first.model.requests[0].system.at(-1).text, /without a speech profile/, "nothing to ask before anyone spoke");
+    const second = await c.turn("I ask about the boat.", [{ text: "“Boat's not for sale.” ", toolCalls: [
+      { name: "note_character", arguments: { actorRef: "Wenna", identity: { values: ["her own boat"], wants: ["to put to sea"], boundaries: [], loyalties: [], signatures: [], observableVoice: "Short." },
+        current: { goal: "sell the catch", stress: "settled" },
+        speech: { register: "Plain dockside; dry, jokes about drowning; calls the hero «love».", sentenceLength: "short", tics: [{ phrase: "spits over the side", frequency: "sometimes" }],
+          neverSays: ["speeches"], address: [{ actorRef: c.hero, form: "ты" }] } } },
+      time(), finish("conversation")] }]);
+    assert.equal(second.result.status, "committed", JSON.stringify(c.errors));
+    const askedNow = second.model.requests[0].system.at(-1).text;
+    assert.match(askedNow, /Wenna spoke in the last turn without a speech profile: draft it this turn — note_character speech: register in a line with their comic stance/, "the English ask");
+    assert.match(askedNow, /a habit set as tics with a frequency \(one ending or gesture, three or four images from their own trade\)/);
+    assert.match(askedNow, /ты for familiar — a first name, «mate»; вы for formal — a title, «sir»/);
+    assert.ok(askedNow.indexOf("spoke in the last turn") < askedNow.indexOf(VOICE_REMINDER_EN), "next to the reminder, before it");
+    const writer = buildDmLoopContext((await c.row(second.input.operationId)).source, second.input, { role: "writer" });
+    assert.match(writer.parts.now, /in the ledger's people line say how they speak \(register, sentence length, a habit set .* their comic stance/);
+    const third = await c.turn("I say nothing.", [{ text: "“Suit yourself.” ", toolCalls: [time(), finish("conversation")] }]);
+    const now = third.model.requests[0].system.at(-1).text;
+    assert.match(now, /Speech profiles of the people in the scene[\s\S]*- Wenna: Plain dockside; dry, jokes about drowning; calls the hero «love»\.; sentences short; tics: «spits over the side» \(sometimes\); never says: speeches; address: [^\n]+ — familiar/);
+    assert.doesNotMatch(now, /without a speech profile/);
+    assert.ok(now.indexOf("Speech profiles of the people") < now.indexOf(VOICE_REMINDER_EN), "the profiles stand right before the reminder");
+    assert.ok(now.endsWith(VOICE_REMINDER_EN));
+  } finally { await c.f.db.close(); }
+});
+
+test("§4 straight quotes count as dialogue in an English campaign; a Russian campaign's detection is unchanged", async () => {
+  const c = await loopCampaign({ language: "en" });
+  try {
+    await c.turn("I greet Osric.", [{ text: "Osric looks up. \"Shut the door.\" ", toolCalls: [
+      { name: "upsert_character", arguments: { localKey: "osric", name: "Osric", kind: "npc", present: true, important: true } }, time(), finish("conversation")] }]);
+    const next = await c.turn("I shut it.", [{ text: "The latch drops. ", toolCalls: [time(), finish("quiet")] }]);
+    assert.match(next.model.requests[0].system.at(-1).text, /Osric spoke in the last turn without a speech profile/);
+  } finally { await c.f.db.close(); }
+});
