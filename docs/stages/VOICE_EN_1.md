@@ -85,3 +85,14 @@ on `origin/claude/voice`, and `src/lib/gameplay/dm-loop/voice.ts` on the base. B
 `origin/claude/app-audit-1b`. Build parts 1–7 in order, commit and push after each; synthetic passages only in the repo;
 the smoke is the only paid call, ≤ $8, OpenRouter pinned, key from the environment, never `.env.local`. Write the report
 with both texts in full and `docs/REPLAY_EN_PROMPT.md`. Nothing to main. English, briefly.»
+
+## Amendment 1 (2026-11-28 23:16 LA, Astra's note relayed by the owner) — the owner's picks as a kind
+Astra: take the English prose the owner already likes — including turns written by Astra as DM in his app — as the sample of his
+taste; collect a few passages he liked and a few that grated, and state the preferences they show (rhythm, how much is explained,
+dialogue, metaphor, what is left unsaid); pick examples per scene; verify the narrative-level habits too (scene repetition, rushing
+to a neat ending). Taken: (a) the bank gains a kind **«owner's pick»** — model-written passages he marked as good, tagged like the
+rest, never in the repo, loaded by his local session with the bank; and **«owner's grate»** — passages he marked as bad, used only by
+the metrics and the blind page as negatives, never shown to the DM as examples; (b) the blind page shows, beside each scene's four
+variants, the owner's stated preferences inferred from his picks (the PROSE shape, by hand — the planner writes them from his marks,
+the owner edits); (c) the StoryScope flags already cover the narrative habits. Not taken: fine-tuning (Opus cannot be; the
+copyrighted-books paper's result is the ceiling we cannot reach, LITERATURE.md). The four papers are opened and quoted in LITERATURE.md.

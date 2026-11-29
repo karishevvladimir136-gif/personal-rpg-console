@@ -95,6 +95,21 @@ Quotes ≤ 125 characters. Our relation to each is written as ours, not as the a
   narrative detection only from 95.5 % to 93.9 % — narrative structure is largely independent of surface artifacts. *Ours:* three rules
   for the English voice layer that are not surface — do not explain what the scene means; leave ends open; name a feeling plainly where
   a person would — and three metrics beside the LAMP ones.
+- **Chakrabarty, Ginsburg, Dhillon, «Readers Prefer Outputs of AI Trained on Copyrighted Books over Expert Human Writers», arXiv
+  2510.13939 (v4, 2026-03-18)** — read 11-28 (abstract): preregistered; MFA writers vs ChatGPT / Claude / Gemini, ≤ 450-word excerpts in
+  the styles of 50 award-winning authors; 28 MFA readers, 516 general readers. In-context prompting: MFA readers disfavour the AI
+  (fidelity OR 0.16, quality OR 0.13); after fine-tuning ChatGPT on each author's complete works the preference flips (MFA fidelity OR
+  8.16, quality 1.87; general readers 16.65 / 5.42); detectors flag 3 % vs 97 %; median fine-tuning $81 per author. *Caveats stated:*
+  fine-tuning tested on ChatGPT only; «effort to transform AI output into publishable prose» not counted. *Ours:* we cannot fine-tune
+  Opus; the many-shot bank is our ceiling, and this paper says where the ceiling is not.
+- **Guo, Conia, Zhou, Li, Potdar, Xiao, «Do Large Language Models have an English Accent?», ACL 2025 (long), pp. 3823–3838** — read
+  11-28 (abstract): French and Chinese; corpus-level metrics for lexical and syntactic naturalness; «English-centric patterns in both
+  vocabulary and grammar»; an alignment method that improves naturalness without hurting general benchmarks. *Ours:* the external name
+  for what humanizer-ru calls калька; the Russian pair was not tested — Astra's reading of «Astra's English is better» stays a hypothesis.
+- **Aroca-Ouellette, Mackraz, Theobald, Metcalf, «Aligning LLMs by Predicting Preferences from User Writing Samples» (PROSE), ICML 2025,
+  PMLR 267:1690–1721** — read 11-28 (abstract): iterative refinement of inferred preferences, verified across several samples; tasks are
+  summarisation and e-mail; +33 % over CIPHER, up to +9 % over in-context learning alone, «complementary». *Ours:* a method for turning
+  the owner's picks into a stated preference beside the examples — not fiction-tested; a candidate step for VOICE_EN_1's blind test.
 
 ## Not yet opened (Astra's map, 2026-11-27 16:45) — not to be cited until opened
 - «AI Behavioral Science: A Framework and Agenda», arXiv 2509.13323 (found by search; abstract not read).
