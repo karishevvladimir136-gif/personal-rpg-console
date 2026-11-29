@@ -12,7 +12,7 @@ import { fixture, id } from "./phase2-mechanics-fixtures.mjs";
 import { translate } from "../src/lib/i18n.ts";
 import { characterDescription } from "../src/components/character-presentation.ts";
 import { foundationText } from "../src/components/foundation-loop/text.ts";
-import { foundationUiFixture } from "./wave4-ui-fixtures.mjs";
+import { foundationUiFixture } from "../src/lib/wave4-ui-fixtures.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);

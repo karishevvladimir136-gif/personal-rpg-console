@@ -11,7 +11,7 @@ import {
   progressionInput,
   versionDefinitions,
 } from "../src/lib/foundation-loop-client.ts";
-import { foundationUiFixture, uiId } from "./wave4-ui-fixtures.mjs";
+import { foundationUiFixture, uiId } from "../src/lib/wave4-ui-fixtures.mjs";
 
 test("owner corrections advance only changed rows and preserve unchanged authority exactly", () => {
   const view = foundationUiFixture();

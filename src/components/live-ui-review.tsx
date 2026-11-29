@@ -5,7 +5,7 @@ import fixture from "@/lib/v1-completion/preview-fixtures.json";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import type { FoundationLoopView } from "@/lib/foundation-loop/client-contracts";
-import { foundationUiFixture } from "../../tests/wave4-ui-fixtures.mjs";
+import { foundationUiFixture } from "../lib/wave4-ui-fixtures.mjs";
 import type { MapPlacement } from "@/lib/map/placement-contracts";
 import { buildMapVisualJob, MAP_VISUAL_ASSET_PREFIX } from "@/lib/visual-frame/map-job";
 import { buildRealFrame } from "@/lib/visual-frame/real-frame";

@@ -11,7 +11,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as client from "../src/lib/foundation-loop-client.ts";
 import * as fence from "../src/lib/saves/fence.ts";
 import { foundationText } from "../src/components/foundation-loop/text.ts";
-import { foundationUiFixture } from "./wave4-ui-fixtures.mjs";
+import { foundationUiFixture } from "../src/lib/wave4-ui-fixtures.mjs";
 
 const require = createRequire(import.meta.url);
 const components = fileURLToPath(

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { fixture, id } from "./phase2-mechanics-fixtures.mjs";
 import {
   atlasLevelView,
@@ -170,10 +170,8 @@ test("edge coordinates remain stored at 0 or 1 while the painted 44px pin stays 
 
 test("map image preparation updates the atlas with the persisted placement basis", () => {
   const atlas = readFileSync(new URL("../src/components/atlas-map.tsx", import.meta.url), "utf8");
-  const generator = readFileSync(new URL("../src/components/visual-frame/generate-map.tsx", import.meta.url), "utf8");
-  // Polish group 5: the legacy map generator is no longer on the player's map screen; its
-  // placement basis stays with the component for the owner's legacy pages.
+  // Polish group 5: the legacy map generator is no longer on the player's map screen
+  // (PLAY_PACKAGE_1 decision 7 deleted the unused component, src/components/visual-frame/generate-map.tsx).
   assert.doesNotMatch(atlas, /onPlacementsReady=\{setPlacements\}/);
-  assert.match(generator, /onPlacementsReady\?\.\(layout\.placements\)/);
-  assert.match(generator, /ensureCurrentMapPlacement\(/);
+  assert.equal(existsSync(new URL("../src/components/visual-frame/generate-map.tsx", import.meta.url)), false);
 });
