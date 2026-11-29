@@ -171,7 +171,7 @@ test("§3 in play: an English campaign's «five» quotes English passages only, 
   const c = await loopCampaign({ language: "en" });
   try {
     const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;
-    // The account default is a Russian bank (as the owner's is today); the campaign has none of its own yet.
+    // The account default is a Russian bank (as it may be for the owner); the campaign has none of its own yet.
     await call("voice_save", { requestId: randomUUID(), scope: "account", samples: "## торг\nСинтетический отрывок по-русски.\n---\n## тишина\nЕщё один синтетический отрывок." });
     let s = await c.settings.read();
     await c.settings.save({ expectedRevision: s.revision, runtime: s.runtime, dmTurn: s.dmTurn, voiceMode: "five" });

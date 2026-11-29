@@ -12,8 +12,8 @@ paid smoke is a synthetic placeholder written by this session and marked as such
 English campaigns now get a voice layer of their own, written in English (not translated), and a short reminder next to
 your input — before this stage they got neither. «Voice samples» understand a register tag (`## kind · register: spoken |
 neutral | high`); «Five» never takes more than one high-register passage; your **grates** are never shown to the DM;
-a passage in the other language never reaches the prompt (your account default is the Russian bank, so without this an
-English campaign would have quoted Russian passages). A script converts your project file into that format, reading and
+a passage in the other language never reaches the prompt (a campaign without samples of its own uses the account
+default, so if that holds your Russian bank, an English campaign would otherwise have quoted Russian passages). A script converts your project file into that format, reading and
 writing outside the repo. Speech profiles now work in English (before, English dialogue in quotes was never noticed, so
 the DM was never asked for a profile). The quotable-line check now reads English (it read nothing in English before) and
 adds StoryScope's three tells: a line that states the scene's meaning, a neat closing beat, a body sensation instead of
@@ -77,8 +77,8 @@ neutral | high` (also with `|` or `;`; an unknown register is ignored; the Russi
 most one `high` passage and stays diverse by kind and stable per session. Amendment 1: a passage of kind **«owner's
 grate»** is never an example (not in «Five», not in «All»), it is only counted; **«owner's pick»** is an example like the
 rest. With the campaign's language known, a passage in the other language never travels, and the dossier report says how
-many were left out — needed because the account default (your Russian bank) applies to a campaign without its own
-samples. An English campaign's examples open with `VOICE_EXAMPLES_HEAD_EN` and each carries its kind and register
+many were left out — needed because the account default applies to a campaign without its own samples, and it may
+hold the Russian bank. An English campaign's examples open with `VOICE_EXAMPLES_HEAD_EN` and each carries its kind and register
 (`<example kind="bargaining" register="spoken">`); a Russian campaign's block is byte-for-byte as before. The settings
 screen's «Voice samples» text for an English campaign names the register tag, «owner's pick» and «owner's grate», and the
 placeholder shows the tagged format (both UI languages; the Russian campaign's text is unchanged). The conversion:
@@ -224,7 +224,16 @@ the runs' spend. No other paid call: no Console API, no OpenAI, no fal; the fake
 
 ## Final checks
 
-{{CHECKS}}
+| Check | Result |
+| --- | --- |
+| `pnpm typecheck` | pass |
+| `pnpm lint --max-warnings 0` (the whole repo) | pass, zero warnings |
+| `pnpm build` (local Supabase placeholders, no real project) | pass |
+| Full suite on the part-7 code (`node --test --test-concurrency=2 tests/*.test.mjs`, Node 24.22, 1 990 s; it ran beside the smoke) | **3 132 tests · 3 105 pass · 0 fail · 27 skipped** |
+| After the suite: one console line in `replay.mjs` (the money-guard message) | `voice-en-1`, `voice-stage`, `polish3-replay`, `mega-dm-frozen-replay`: 40/40 pass; lint and typecheck again pass |
+| The stage's tests (`tests/voice-en-1.test.mjs`) | 19 pass; the voice stage's own file (16) and `polish-group7` pass with their two updated assertions |
+| Fake bench, loop runtime (`scripts/eval/run.mjs --runtime dm-loop-v1 --scenario all`) | 349/351 checks, 20/21 scenarios; the two failed checks are `10-tool-cap` («the cap was reached and logged», «calls past the cap were refused»), which **fail the same way on the base 6aeec95c** (checked in a detached worktree) — pre-existing, not this stage; the known weakness W2 of scenario 08 stays open as the bench expects |
+| Screenshots | not taken: the only UI change is the text of one note and a placeholder on the settings screen for English campaigns (no layout change) |
 
 ## What to click
 
@@ -259,4 +268,8 @@ the runs' spend. No other paid call: no Console API, no OpenAI, no fal; the fake
   mechanics and measures the cache, not the prose; the prose is judged blind on your own session.
 - The metrics are counts and marker lists, crude by design; the high-register list includes words a formal speaker may
   use honestly (shall, thus, my lord). The quotable judge is a cheap model; it can miss and over-flag.
-- {{BENCH_NOTE}}
+- The bench's `10-tool-cap` scenario fails two checks on the base too (pre-existing; worth its own fix).
+- The replay tool's money guard needs a run budget a few dollars above the run's real spend (it reserves each request's
+  worst case: $1.65–1.75 here, more on a long history); `docs/REPLAY_EN_PROMPT.md` sets the budgets with that in mind.
+- One thing seen by eye in the «layer» run's turn 3: the narration put a thought in the hero's head in quotes («"Chain's
+  raised at night," you'd think»). One case in eight turns; not the voice layer's subject, noted for the blind test.

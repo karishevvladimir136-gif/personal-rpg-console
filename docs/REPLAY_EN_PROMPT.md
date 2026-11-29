@@ -31,7 +31,8 @@ message, a log or a test. Report counts, never text.
    unknown register tag was ignored, or the re-parsed count differs, stop and tell me; do not edit my file yourself.
    If my file has no source lines, run it again with --no-source-line.
 
-3. Load the bank. Campaign: my English campaign «Envoy of Luck» (FIX_S4_TABLE, played 2026-10-23). POST
+3. Load the bank. Campaign: the English campaign I played the «Envoy of Luck» session in (FIX_S4_TABLE, 2026-10-23,
+   22:45–00:25); if more than one English campaign could be it, ask me which. POST
    http://127.0.0.1:3100/api/campaigns/<id>/dossier with {"action":"voice_save","scope":"campaign","samples":<the text of
    bank-en.md>} (never the grates file). Leave «Samples in the DM's prompt» on «Off» (the replays set their own variant;
    my live play keeps today's prompt until I choose). Check with GET …/dossier?view=voice that the campaign's samples
