@@ -12,6 +12,7 @@ import { DIGEST_OUTPUT_TOKENS } from "../gameplay/dm-loop/digest";
 import { buildPrepRequest, hiddenLayerOf, parsePrep, prepWrites } from "../gameplay/dm-loop/hidden-layer";
 import { companyOn, companyRequest } from "../gameplay/dm-loop/company";
 import { FIRST_TURN_PREP_WAIT_MS, prepDecision, type PrepTrigger } from "../gameplay/dm-loop/prep-schedule";
+import { createPrepSlots } from "../gameplay/dm-loop/prep-slots";
 
 // Fix run B1 (key finding 2): the DM's prep — once per campaign, before its first session or, for a campaign that has
 // none yet, on the next entry. One private call of the campaign's DM model at high; the hidden layer and its clocks go
@@ -20,7 +21,7 @@ import { FIRST_TURN_PREP_WAIT_MS, prepDecision, type PrepTrigger } from "../game
 // Fix S3-pre (KF-hidden-layer): never from the Settings screen's read; rebuilt once when the owner saves «Тайны»; a
 // brand-new campaign's first turn waits for it, once (src/lib/gameplay/dm-loop/prep-schedule.ts decides).
 type PrepReason = "first" | "existing" | "secrets";
-const running = new Map<string, Promise<void>>();
+const running = createPrepSlots();
 const failedAt = new Map<string, number>();
 /** Campaigns known to have their layer (in this process): no source read for them on later entries. */
 const known = new Set<string>();
@@ -36,16 +37,14 @@ export function prepSchedulable(campaignId: string, now = Date.now(), trigger: P
   return prepDecision(trigger, stateOf(campaignId, now, 1, pureSimulation)) === "background";
 }
 
-function start(campaignId: string, ownerId: string, reason: PrepReason): Promise<void> {
-  const job = prepHiddenLayer(campaignId, ownerId, reason).finally(() => running.delete(campaignId));
-  running.set(campaignId, job);
-  return job;
+/** Takes the campaign's slot at once (PLAY_PACKAGE_1); `later` begins the paid call after the response. */
+function start(campaignId: string, ownerId: string, reason: PrepReason, later = false): Promise<void> {
+  return running.take(campaignId, () => prepHiddenLayer(campaignId, ownerId, reason), later ? (begin) => after(begin) : undefined);
 }
 
 export function schedulePrep(campaignId: string, ownerId: string, reason: "first" | "existing", pureSimulation = false): boolean {
   if (!prepSchedulable(campaignId, Date.now(), "play", pureSimulation)) return false;
-  const run = () => start(campaignId, ownerId, reason);
-  try { after(run); } catch { void run(); }
+  void start(campaignId, ownerId, reason, true);
   return true;
 }
 
@@ -56,8 +55,7 @@ export function scheduleSecretsPrep(campaignId: string, ownerId: string): boolea
   failedAt.delete(campaignId);
   known.delete(campaignId);
   // "secrets" rebuilds a layer the source has (known in this process or not) and builds one when there is none.
-  const run = () => start(campaignId, ownerId, "secrets");
-  try { after(run); } catch { void run(); }
+  void start(campaignId, ownerId, "secrets", true);
   return true;
 }
 
