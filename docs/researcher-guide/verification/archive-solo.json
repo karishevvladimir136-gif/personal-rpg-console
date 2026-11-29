@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "mode": "solo",
+  "startedAt": "2026-11-29T03:26:31.097Z",
+  "node": "v24.22.3",
+  "sourceCommit": "7b4ae0432377796985c4efc9eef8fb5ff6fc8557",
+  "sourceKind": "source-export",
+  "workingTreeBeforeRun": null,
+  "lockfileSha256": "baccdc0401eaac0ed3fca87c6f0c7cf8f05c3bacefa9f91011658fb685640728",
+  "runnerSha256": "0e0263322fbf0c2fc0aefc5b6e98347f7c0618ccc43824baa9635a2af33d4d38",
+  "providerMode": "scripted",
+  "networkFallback": "blocked",
+  "billedUsd": 0,
+  "note": "Infrastructure verification only. Scripted model names, judgments and cost estimates are not empirical model results or actual charges.",
+  "sessions": [
+    {
+      "key": "A-opus",
+      "turns": 3,
+      "crashed": null
+    },
+    {
+      "key": "B-sol",
+      "turns": 3,
+      "crashed": null
+    }
+  ],
+  "designSha256": "31d68f931a49f6ef36fade9670dcf876764a3b6daaec1d787475a2079153489e",
+  "status": "passed",
+  "finishedAt": "2026-11-29T03:26:38.087Z"
+}

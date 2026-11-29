@@ -1,5 +1,16 @@
 # Development status
 
+## Researcher source kit — 2026-11-28 (PST)
+
+Extended the offline launcher to work from a source ZIP without Git, using an explicit source-commit marker.
+Added `scripts/package-researcher.py` to export committed research-runtime files, package hashes and optional
+scripted examples/lab brief, excluding installed dependencies, credentials, owner databases and archived runs.
+Verified extraction, every payload hash, frozen-lockfile installation, six-round company and two three-turn
+solo smoke with Git deliberately unavailable. Package overwrite and missing-source-marker checks passed.
+See `docs/researcher-guide/VERIFICATION.md` and its archive manifests. No paid calls or application logic changes.
+
+---
+
 ## Researcher handoff — 2026-11-28 (PST)
 
 Branch `codex/researcher-harness-guide-2026-11-28`, based on `9b8c82c796c9e51711e4d5d60f926d13dbc40ec2`.

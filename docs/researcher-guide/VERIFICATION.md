@@ -59,3 +59,21 @@ Company fixture readings: zero frame hits; paraphrase check true; initiative che
 - Archive-path guard: correctly refused a new output under `docs/runs`.
 - Whitespace check: `git diff --check` passed.
 - Clean-export procedure from §5.1: archive created without historical run files, lockfile installation passed, original company runner's `--dry --rounds 6` completed six rounds. This verifies the setup command in a separate source export; it still makes no paid calls.
+
+## Compact ZIP verification (same day)
+
+Source revision `7b4ae0432377796985c4efc9eef8fb5ff6fc8557` extends the launcher to accept a source export's `SOURCE_COMMIT.txt` and adds the standard-library Python package builder. No application logic or experiment prompts changed.
+
+That revision was committed locally for the archive test. Its published equivalent is `977e835e65725fa6e4c04eb19a05f1ea7879d80a`; both have the identical Git tree `d3cfe0b38da4e04bf49904b1f70c1d3b1e8b850a` (the complete source snapshot). The original execution manifests retain the local commit they actually ran. Publication changed commit metadata, not source bytes.
+
+- Built a compact source ZIP: 1,592 files including the manifest, 5,792,551 bytes before optional examples/PDF.
+- Extracted it into a new directory and verified every payload SHA-256 against `PACKAGE_MANIFEST.json`.
+- Installed dependencies with the frozen lockfile in the extracted directory.
+- Ran company and solo smoke with a failing `git` stub first on `PATH`; neither invoked Git.
+- Company: six rounds, three seats; solo: two sessions of three turns. Both passed with zero billed cost.
+- [Archive company manifest](verification/archive-company.json) and [archive solo manifest](verification/archive-solo.json) record the exact code revision, runtime and source-export provenance.
+- Extended runner SHA-256: `0e0263322fbf0c2fc0aefc5b6e98347f7c0618ccc43824baa9635a2af33d4d38`.
+- Targeted JavaScript lint, syntax check and Python compilation passed.
+- Missing `SOURCE_COMMIT.txt` was refused with a clear error. Attempting to reuse a package output path failed without changing the existing ZIP.
+
+The subsequent documentation-only revision retains these execution records. The delivered package may attach their scripted text example and the separate two-page lab brief; those additions are listed and hashed as generated extras. Frozen example database bytes are omitted. The package requires Node/pnpm and access to the package registry for installation; it is not a bundled runtime or browser-app distribution.
