@@ -16,6 +16,7 @@ import { buildDmLoopContext, estimateTokens } from "../src/lib/gameplay/dm-loop/
 import { VOICE_EXAMPLES_HEAD, VOICE_EXAMPLES_HEAD_EN, VOICE_LAYER_EN, VOICE_LAYER_RU, VOICE_REMINDER_EN, VOICE_REMINDER_RU, isNegativeKind, parseVoicePassages,
   passageLanguage, pickFivePassages, voiceExamplesBlock, voiceLayer, voiceReminder } from "../src/lib/gameplay/dm-loop/voice.ts";
 import { convertBank, insideRepo } from "../scripts/eval/lib/voice-bank.mjs";
+import { checkQuotableLines, npcLines, parseQuotableFlags, quotableItems, quotableLine, quotableRequest, QUOTABLE_MODEL, QUOTABLE_TELLS } from "../src/lib/gameplay/dm-loop/quotable.ts";
 import { writerSystem } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { dmTurnShape, writerTurnShape, WANT_BEFORE_THE_LINE_EN } from "../src/lib/gameplay/dm-loop/roles.ts";
 
@@ -309,5 +310,79 @@ test("§4 straight quotes count as dialogue in an English campaign; a Russian ca
       { name: "upsert_character", arguments: { localKey: "osric", name: "Osric", kind: "npc", present: true, important: true } }, time(), finish("conversation")] }]);
     const next = await c.turn("I shut it.", [{ text: "The latch drops. ", toolCalls: [time(), finish("quiet")] }]);
     assert.match(next.model.requests[0].system.at(-1).text, /Osric spoke in the last turn without a speech profile/);
+  } finally { await c.f.db.close(); }
+});
+
+// --- Part 5: the quotable-line check in English, with the three StoryScope tells ----------------------------------
+// A SYNTHETIC narration written for the test.
+const NARRATION_EN = [
+  "Wenna wipes her hands on her apron.",
+  "“What do you want?” she says, not looking up. “Coin, or trouble?”",
+  "\"No.\"",
+  "Osric's chest tightens as he hears it. \"You stole our sky. I will take a piece of it back,\" he says.",
+  "“You'll answer for what you did to my clan,” Osric says.",
+  "In the end they both knew that some debts are paid in more than coin, and the harbour was quiet again.",
+].join("\n");
+
+test("§5 the English check reads the people's lines (curly and straight quotes, attribution split off, fragments out), the body-for-feeling sentences and the closing", () => {
+  assert.deepEqual(npcLines(NARRATION_EN, "en"), ["What do you want?", "Coin, or trouble?", "You stole our sky. I will take a piece of it back", "You'll answer for what you did to my clan"]);
+  assert.deepEqual(npcLines(NARRATION_EN), [], "the Russian reading (the default) is unchanged: no dash lines, no «…» here");
+  const items = quotableItems(NARRATION_EN, "en");
+  assert.deepEqual(items.filter((item) => item.kind === "line").map((item) => item.text), npcLines(NARRATION_EN, "en"));
+  assert.deepEqual(items.filter((item) => item.kind === "narration").map((item) => item.text), ["Osric's chest tightens as he hears it."]);
+  assert.deepEqual(items.filter((item) => item.kind === "closing").map((item) => item.text), ["In the end they both knew that some debts are paid in more than coin, and the harbour was quiet again."]);
+  assert.deepEqual(quotableItems("— Чего тебе? — говорит она.\nТихо.", "ru"), [{ kind: "line", text: "Чего тебе?" }], "a Russian check reads the lines only");
+  const request = quotableRequest(items, "en");
+  for (const tell of QUOTABLE_TELLS) assert.ok(request.system.includes(tell), tell);
+  assert.match(request.system, /states what the scene means/);
+  assert.match(request.system, /ends tied up/);
+  assert.match(request.system, /a bodily sensation .* standing in for a feeling a person would simply name/);
+  assert.match(request.user, /^1\. \[line\] What do you want\?$/m);
+  assert.match(request.user, /^5\. \[narration\] Osric's chest tightens/m);
+  assert.match(request.user, /^6\. \[closing\] In the end/m);
+  assert.equal(quotableRequest(["Чего тебе?"], "ru").user, "1. Чего тебе?", "the Russian request is unchanged");
+  // The answer: a known tell is kept, an unknown one dropped, the rest as before.
+  const flags = parseQuotableFlags('{"flags":[{"n":3,"tell":"epigram","why":"symmetric epigram"},{"n":6,"tell":"neat_ending","why":"ties the scene up with a lesson"},{"n":5,"tell":"vibes","why":"body for fear"}]}', items);
+  assert.deepEqual(flags, [{ line: "You stole our sky. I will take a piece of it back", why: "symmetric epigram", tell: "epigram" },
+    { line: items[5].text, why: "ties the scene up with a lesson", tell: "neat_ending" }, { line: "Osric's chest tightens as he hears it.", why: "body for fear" }]);
+});
+
+test("§5 the English call: a turn with no dialogue still has its closing read; flags carry their tell; the tail is one line whose advice follows the tells", async () => {
+  const calls = [];
+  const fetcher = async (url, init) => {
+    calls.push(JSON.parse(init.body));
+    return { ok: true, status: 200, json: async () => ({ content: [{ type: "text", text: '{"flags":[{"n":1,"tell":"meaning","why":"states the lesson"}]}' }], usage: { input_tokens: 500, output_tokens: 20 } }) };
+  };
+  const quiet = await checkQuotableLines("key", "The tide comes in. They learned that the sea forgives nothing.", "en", { fetcher });
+  assert.equal(quiet.lines, 1);
+  assert.deepEqual(quiet.flags, [{ line: "The tide comes in. They learned that the sea forgives nothing.", why: "states the lesson", tell: "meaning" }]);
+  assert.equal(quiet.costUsdMicros, 60);
+  assert.equal(calls[0].model, QUOTABLE_MODEL);
+  assert.match(calls[0].messages[0].content, /^1\. \[closing\] /);
+  assert.deepEqual(await checkQuotableLines("key", "Wind.", "en", { fetcher }), { flags: [], lines: 0, usage: null, costUsdMicros: 0, elapsedMs: 0, error: null }, "too short: nothing read, no call");
+  const stored = { operationId: "op-1", flags: [{ line: "Some debts are paid in more than coin.", why: "states the meaning", tell: "meaning" },
+    { line: "And the harbour was quiet again.", why: "a neat close", tell: "neat_ending" }] };
+  const line = quotableLine(stored, "op-1", "en");
+  assert.equal(line, "The quotable-line check of the last turn: «Some debts are paid in more than coin.» — states the meaning; «And the harbour was quiet again.» — a neat close. Don't explain what a scene means; leave the end open. Nothing else is wrong.");
+  assert.equal(line.split("\n").length, 1, "one line");
+  assert.match(quotableLine({ operationId: "op-1", flags: [{ line: "We take back the sky.", why: "slogan" }] }, "op-1", "en"), /That sounds like a quote for the reader/, "a flag without a tell is a quotable line");
+  assert.match(quotableLine({ operationId: "op-1", flags: [{ line: "Her chest tightened.", why: "body for fear", tell: "body_for_feeling" }] }, "op-1", "en"), /Where a person would name a feeling, name it\./);
+  assert.equal(quotableLine(stored, "op-2", "en"), "", "an older turn's flags do not travel");
+});
+
+test("§5 in play: an English turn's flags with their tells are stored per turn and the next turn's tail carries the one line", async () => {
+  const c = await loopCampaign({ language: "en" });
+  try {
+    const one = await c.turn("I come closer.", [{ text: "“You stole our sky,” says Osric. ", toolCalls: [
+      { name: "upsert_character", arguments: { localKey: "osric", name: "Osric", kind: "npc", present: true } }, time(), finish("conversation")] }]);
+    assert.equal(one.result.status, "committed", JSON.stringify(c.errors));
+    const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;
+    const flags = [{ line: "You stole our sky", why: "a slogan instead of the grievance", tell: "slogan" }];
+    const saved = await call("voice_flags_save", { requestId: randomUUID(), operationId: one.input.operationId, flags, lines: 2, model: QUOTABLE_MODEL, usage: { inputTokens: 400, outputTokens: 30 }, costUsdMicros: 55 });
+    assert.deepEqual(saved.flags, flags, "the tell is stored with the flag (no migration: the row keeps the flag object)");
+    const two = await c.turn("I wait.", [{ text: "Osric waits. ", toolCalls: [time(), finish("conversation")] }]);
+    assert.match(two.model.requests[0].system.at(-2).text, /The quotable-line check of the last turn: «You stole our sky» — a slogan instead of the grievance\. That sounds like a quote for the reader/);
+    const three = await c.turn("I go.", [{ text: "You go. ", toolCalls: [time(), finish("quiet")] }]);
+    assert.doesNotMatch(three.model.requests[0].system.at(-2).text, /quotable-line check/, "only for the last committed turn");
   } finally { await c.f.db.close(); }
 });

@@ -185,7 +185,7 @@ export type RuntimeSource = {
   dmSecrets?: { campaign: string; world: string; /** Fix S3-accept Ж1 (migration 202610230551): «Пожелания к приключению». */ wishes?: string };
   /** Voice stage part 5: the quotable-line check's newest flags (the line, why); quoted in the
    * next turn's tail only when they belong to the last committed turn. */
-  voiceFlags?: { operationId: string; flags: { line: string; why: string }[] } | null;
+  voiceFlags?: { operationId: string; flags: { line: string; why: string; tell?: "slogan" | "epigram" | "metaphor" | "meaning" | "neat_ending" | "body_for_feeling" }[] } | null;
   /** The replay tool's «off» voice variant only (never set by the database): no voice layer,
    * no reminder, no examples — the prompt as it was before the voice stage. */
   voiceLayerOff?: boolean;

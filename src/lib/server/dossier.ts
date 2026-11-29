@@ -88,7 +88,7 @@ export async function dossierService(ownerId: string, campaignId: string) {
     /** Fix run B3: an owner's standing out-of-game rule, pinned as an owner fact (the owner removes it like any pin). */
     pin: (text: string) => call(ownerId, campaignId, "pin", { requestId: randomUUID(), text: text.slice(0, 300) }),
     /** Voice stage part 5: the quotable-line check's flags of a committed turn (the per-turn log; the newest row feeds the next turn's tail). */
-    voiceFlagsSave: (payload: { operationId: string; flags: { line: string; why: string }[]; lines: number; model: string | null; usage: unknown; costUsdMicros: number }) =>
+    voiceFlagsSave: (payload: { operationId: string; flags: { line: string; why: string; tell?: string }[]; lines: number; model: string | null; usage: unknown; costUsdMicros: number }) =>
       call(ownerId, campaignId, "voice_flags_save", { requestId: randomUUID(), ...payload }),
     voiceFlagsRead: (limit = 50) => call(ownerId, campaignId, "voice_flags_read", { limit }) as Promise<{ campaignId: string; rows: { operationId: string; flags: { line: string; why: string }[]; lines: number; model: string | null; costUsdMicros: number; createdAt: string }[] }>,
   };
