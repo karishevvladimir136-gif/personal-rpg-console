@@ -27,6 +27,8 @@ This runs two scripted sessions of three turns each. Names such as Opus and Sol 
 
 ## If you received the researcher ZIP
 
+**[Download the compact researcher kit](releases/researcher-kit/README.md)** - approximately 5.9 MB, including the guide, lab brief and scripted example.
+
 Unzip it, open a terminal inside `AI_DM_Researcher_Kit`, and run the same `pnpm install` and smoke commands above. Git is not required for that path. `SOURCE_COMMIT.txt` identifies the source; `PACKAGE_MANIFEST.json` lists payload hashes. The supplied example is explicitly scripted and separate from your own new output.
 
 To build a new kit from a committed checkout (Python 3 is needed only for packaging):
