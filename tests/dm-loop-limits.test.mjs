@@ -140,7 +140,11 @@ test("foldsFinish: accepted bookkeeping that closes with time passing; never a d
 test("Astra's finish_turn round is folded into the final bookkeeping message; Opus and open rounds are untouched", async () => {
   const c = await loopCampaign();
   try {
-    // Astra (OpenAI pin, the default): text, then one message of bookkeeping ending with time → the turn ends there.
+    // Astra (OpenAI pin; chosen explicitly since PLAY_PACKAGE_1 made Opus the unset default): text, then one message of
+    // bookkeeping ending with time → the turn ends there.
+    const chosen = await c.settings.read();
+    await c.settings.save({ expectedRevision: chosen.revision, runtime: "dm-loop-v1",
+      dmTurn: { providerId: "openai", modelId: "gpt-6-astra", reasoning: "high" } });
     const folded = await c.turn("I greet the miller.", [
       { text: "Oswin looks up from the grindstone. ", toolCalls: [
         { name: "upsert_character", arguments: { localKey: "miller", name: "Oswin the miller", kind: "npc", description: "Floury.", present: true } },

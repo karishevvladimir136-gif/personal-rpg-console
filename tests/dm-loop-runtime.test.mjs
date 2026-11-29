@@ -34,7 +34,7 @@ test("a fresh campaign plays its first scene on dm-loop-v1: streamed text, tools
     assert.ok(row.checkpoint.dmLoop.receipts.every((receipt) => receipt.result.ok));
     assert.equal(row.checkpoint.dmLoop.requests, 2);
     assert.deepEqual(row.checkpoint.dmLoop.meta.sceneKinds, ["conversation"]);
-    assert.ok(row.checkpoint.dmLoop.pin.modelId === "gpt-6-astra");
+    assert.ok(row.checkpoint.dmLoop.pin.modelId === "claude-opus-5-5", "the unset DM is Opus 5.5 (PLAY_PACKAGE_1 decision 3)");
     // Reward terms are server-kept, privately.
     assert.ok(Object.keys(state.dmState.fact ?? {}).some((key) => key.startsWith("quest_reward_")));
     // The player saw the text stream in before the commit.
