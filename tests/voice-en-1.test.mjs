@@ -9,6 +9,7 @@ import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { buildDmLoopContext, estimateTokens } from "../src/lib/gameplay/dm-loop/context.ts";
 import { VOICE_LAYER_EN, VOICE_LAYER_RU, VOICE_REMINDER_EN, VOICE_REMINDER_RU, voiceLayer, voiceReminder } from "../src/lib/gameplay/dm-loop/voice.ts";
 import { writerSystem } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
+import { dmTurnShape, writerTurnShape, WANT_BEFORE_THE_LINE_EN } from "../src/lib/gameplay/dm-loop/roles.ts";
 
 const finish = (kind = "quiet") => ({ name: "finish_turn", arguments: { sceneKinds: [kind], spotlight: [], playerMoment: false, nextTension: "calm" } });
 
@@ -68,5 +69,22 @@ test("§1 an English campaign carries the English layer in the cached layer 1 af
     const off = buildDmLoopContext({ ...source, voiceLayerOff: true }, first.input);
     assert.ok(!off.system[0].text.includes(VOICE_LAYER_EN));
     assert.ok(!off.system.at(-1).text.endsWith(VOICE_REMINDER_EN));
+  } finally { await c.f.db.close(); }
+});
+
+// --- Part 2: want before the line (VOICE part 2 built it for both languages; verified here, not rewritten) -------
+
+test("§2 «want before the line» heads the English turn shape of both roles and reaches an English campaign's layer 1 before the voice layer", async () => {
+  assert.equal(WANT_BEFORE_THE_LINE_EN, "Before a person speaks, decide in your thinking what they want from the hero right now — the line serves that want (a step of thought, not a tool).");
+  for (const shape of [dmTurnShape("English"), writerTurnShape("English")]) assert.equal(shape.split("\n")[1], WANT_BEFORE_THE_LINE_EN, "the first line after the heading");
+  const c = await loopCampaign({ language: "en" });
+  try {
+    const first = await c.turn("I wait.", [{ text: "You wait. ", toolCalls: [finish()] }]);
+    const layer1 = first.model.requests[0].system[0].text;
+    assert.ok(layer1.includes(`Shape of a turn (examples; the arrows are tool calls inside the same reply):\n${WANT_BEFORE_THE_LINE_EN}`), "the single loop");
+    assert.ok(layer1.indexOf(WANT_BEFORE_THE_LINE_EN) < layer1.indexOf(VOICE_LAYER_EN), "the want first, then the voice prose");
+    const source = (await c.row(first.input.operationId)).source;
+    const writer = writerSystem(buildDmLoopContext(source, first.input, { role: "writer" }))[0].text;
+    assert.ok(writer.includes(`the block at the end is the ledger):\n${WANT_BEFORE_THE_LINE_EN}`), "the writer");
   } finally { await c.f.db.close(); }
 });

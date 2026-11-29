@@ -6,4 +6,5 @@ Synthetic passages only in the repo; the smoke (part 7) is the only paid call, �
 
 | Part | State | Commit |
 | --- | --- | --- |
-| 1 · `VOICE_LAYER_EN` (600 est. tokens) and `VOICE_REMINDER_EN` (100) in `dm-loop/voice.ts`; English campaigns get them in layer 1 / the last block, both roles | done; `tests/voice-en-1.test.mjs` §1, old «English gets nothing» assertions updated | (this commit) |
+| 1 · `VOICE_LAYER_EN` (600 est. tokens) and `VOICE_REMINDER_EN` (100) in `dm-loop/voice.ts`; English campaigns get them in layer 1 / the last block, both roles | done; `tests/voice-en-1.test.mjs` §1, old «English gets nothing» assertions updated | part-1 commit |
+| 2 · want before the line — verified in both English turn shapes and in an English campaign's layer 1 (both roles); not rewritten | done; §2 | (this commit) |
