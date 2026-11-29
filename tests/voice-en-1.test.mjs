@@ -16,6 +16,8 @@ import { buildDmLoopContext, estimateTokens } from "../src/lib/gameplay/dm-loop/
 import { VOICE_EXAMPLES_HEAD, VOICE_EXAMPLES_HEAD_EN, VOICE_LAYER_EN, VOICE_LAYER_RU, VOICE_REMINDER_EN, VOICE_REMINDER_RU, isNegativeKind, parseVoicePassages,
   passageLanguage, pickFivePassages, voiceExamplesBlock, voiceLayer, voiceReminder } from "../src/lib/gameplay/dm-loop/voice.ts";
 import { convertBank, insideRepo } from "../scripts/eval/lib/voice-bank.mjs";
+import { contractionRate, isHighRegister, metaphorDensityEn, ngramOverlap, quoteRows, registerDrift, repeatedPhrasesPerCharacterEn, tennisShareEn, voiceMetrics, voiceMetricsTable }
+  from "../scripts/eval/lib/voice-metrics.mjs";
 import { checkQuotableLines, npcLines, parseQuotableFlags, quotableItems, quotableLine, quotableRequest, QUOTABLE_MODEL, QUOTABLE_TELLS } from "../src/lib/gameplay/dm-loop/quotable.ts";
 import { writerSystem } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { dmTurnShape, writerTurnShape, WANT_BEFORE_THE_LINE_EN } from "../src/lib/gameplay/dm-loop/roles.ts";
@@ -385,4 +387,83 @@ test("§5 in play: an English turn's flags with their tells are stored per turn 
     const three = await c.turn("I go.", [{ text: "You go. ", toolCalls: [time(), finish("quiet")] }]);
     assert.doesNotMatch(three.model.requests[0].system.at(-2).text, /quotable-line check/, "only for the last committed turn");
   } finally { await c.f.db.close(); }
+});
+
+// --- Part 6: the English metrics -----------------------------------------------------------------------------------
+// SYNTHETIC narrations written for the test.
+const TENNIS = ["“Two coins,” Wenna says.", "“One,” Osric said.", "“Two.”", "Osric counts the coins onto the board, slowly, one by one, like a man burying something.", "“Don't you dare,” Wenna says. “You can't.”"].join("\n");
+const HIGH = ["“Thou art late, and the hour is nigh,” says the King.", "“Shut it,” says Wenna. “It's late.”", "“Hath the tide turned?” says the King.", "“Aye,” says Osric. “It has.”"].join("\n");
+
+test("§6 the English counts: contractions, metaphor markers, the English quotes and beats, tennis, repeated phrases per character, register drift, n-gram overlap", () => {
+  assert.equal(contractionRate(["I don't know.", "It's late, isn't it?", "We'll see."]), (4 / 9) * 100, "don't, it's, isn't, we'll over nine words");
+  assert.equal(contractionRate(["I do not know."]), 0);
+  assert.equal(contractionRate([]), null);
+  assert.ok(metaphorDensityEn("She moved like a ghost, as if the floor might break.") > 0);
+  assert.equal(metaphorDensityEn("I like bread."), 0, "«like» as a verb is not a simile marker");
+  assert.deepEqual(quoteRows("“Two coins,” Wenna says, not looking up.")[0], { speech: "Two coins,", beat: "Wenna says, not looking up" });
+  // Tennis: «“One,” Osric said.» answers «“Two coins,” Wenna says.» with bare attributions; «“Two.”» answers it bare too.
+  assert.equal(tennisShareEn(TENNIS), 2 / 3);
+  assert.equal(tennisShareEn("“One.”"), null);
+  const phrases = repeatedPhrasesPerCharacterEn([`“Not a copper less,” Wenna says.\n“Fine.”`, `“Not a copper less, I said,” says Wenna.`], ["Wenna", "Osric"]);
+  assert.deepEqual(phrases[0], { who: "Wenna", phrase: "not a copper", times: 2 });
+  assert.ok(isHighRegister("Thou art late") && isHighRegister("Hath the tide turned?") && !isHighRegister("Shut it."));
+  const drift = registerDrift([HIGH], ["King", "Wenna", "Osric"]);
+  assert.equal(drift.share, 2 / 5, "thou art, hath — two of the five spoken lines (the one-word «Aye» is left out as a fragment)");
+  assert.deepEqual(drift.byCharacter, [{ who: "King", high: 2, lines: 2 }, { who: "Osric", high: 1, lines: 1 }]);
+  assert.equal(ngramOverlap("one two three four five six", "zero one two three four five"), 1 / 2, "one of the two 5-grams is copied");
+  assert.equal(ngramOverlap("one two", "one two"), null, "too short");
+  assert.equal(ngramOverlap("one two three four five", null), null, "no reference");
+});
+
+test("§6 the English set over turns: flags by tell, the over-used and LAMP markers, the table with every column; the Russian set is unchanged", () => {
+  const turns = [
+    { narration: `${TENNIS}\nThe silence stretched. A testament to the calm before the storm. As you know, the ethereal light was impossibly, achingly bright.`,
+      flags: [{ line: "x", why: "y", tell: "meaning" }, { line: "z", why: "w", tell: "neat_ending" }] },
+    { narration: HIGH, flags: [{ line: "q", why: "r", tell: "body_for_feeling" }, { line: "s", why: "t" }] },
+    { narration: "Short.\nA longer paragraph of six words here." },
+  ];
+  const m = voiceMetrics(turns, ["Wenna", "Osric", "King"], { lang: "en", reference: "the ethereal light was impossibly achingly bright" });
+  assert.equal(m.lang, "en");
+  assert.equal(m.turns, 3);
+  assert.equal(m.quotableFlags, 4);
+  assert.equal(m.quotableChecked, 2);
+  assert.equal(m.themeStatedFlags, 1);
+  assert.equal(m.neatEndingFlags, 1);
+  assert.equal(m.bodyForFeelingFlags, 1);
+  assert.ok(m.overusedPerThousand > 0, "silence stretched, testament to");
+  for (const key of ["cliche", "exposition", "purple"]) assert.ok(m.lamp[key] > 0, key);
+  assert.equal(m.lamp.awkward, 0);
+  assert.ok(m.lyAdverbsPer100 > 0);
+  assert.ok(m.highRegisterShare > 0);
+  assert.ok(m.ngramOverlap > 0, "the copied stretch is found");
+  assert.ok(m.contractionRate > 0 && m.speechLines > 0);
+  const table = voiceMetricsTable([{ variant: "five · A", metrics: m }, { variant: "reference · the bank (3 passages)", metrics: m, hidePhrases: true }], { lang: "en" });
+  for (const column of ["Contractions /100 speech words", "Theme-stated flags", "Neat-ending flags", "Body-for-feeling flags", "Tennis", "Over-used phrases /1000", "LAMP: cliché · exposition · purple · awkward /1000",
+    "High-register lines (drift)", "High register by character", "Repeated phrases per character", "5-gram overlap with the examples"]) assert.ok(table.includes(column), column);
+  assert.equal(table.split("\n").length, 4);
+  assert.match(table.split("\n")[3], /\| \(not shown\) \|/, "a reference row never prints phrases");
+  // The Russian set keeps its columns (the voice stage's table).
+  assert.match(voiceMetricsTable([{ variant: "ru", metrics: voiceMetrics([{ narration: "— Ну и что? — говорит Фрол." }], ["Фрол"]) }]), /Particles \/100 speech words/);
+});
+
+test("§6 the metrics script: --lang en over synthetic samples, the examples overlap and the reference rows from files outside the repo, phrases of the bank never printed", async () => {
+  const run = promisify(execFile);
+  const root = new URL("..", import.meta.url).pathname;
+  const dir = await mkdtemp(join(tmpdir(), "voice-en-metrics-"));
+  try {
+    const sample = (voice, narration) => ({ language: "en", variant: { id: "A", voice }, turns: [{ narration, quotable: { flags: [{ line: "x", why: "y", tell: "neat_ending" }] } }] });
+    await writeFile(join(dir, "s1.json"), JSON.stringify(sample("layer", TENNIS)), "utf8");
+    await writeFile(join(dir, "s2.json"), JSON.stringify(sample("all", HIGH)), "utf8");
+    await writeFile(join(dir, "bank.md"), `## argument · register: high\n${HIGH}\n---\n## owner's grate\nA synthetic grate passage that repeats itself, repeats itself, repeats itself.`, "utf8");
+    const script = join(root, "scripts", "eval", "voice-metrics.mjs");
+    const { stdout } = await run(process.execPath, ["--experimental-transform-types", "--no-warnings", script, dir, "--examples-file", join(dir, "bank.md"), "--reference", join(dir, "bank.md")], { cwd: root });
+    assert.match(stdout, /\| Variant \| Turns \| Words \| Speech lines \| Contractions/);
+    assert.match(stdout, /\| all · A \|/);
+    assert.match(stdout, /\| layer · A \|/);
+    assert.match(stdout, /\| reference · the bank \(1 passages\) \|/);
+    assert.match(stdout, /\| reference · the owner's grates \(1 passages\) \|/);
+    assert.match(stdout.split("\n").find((line) => line.startsWith("| all · A")), /\| 100% \|$/, "the «all» row copied the whole bank passage");
+    assert.doesNotMatch(stdout.split("\n").filter((line) => line.startsWith("| reference")).join("\n"), /«/, "no phrase of the bank or the grates");
+    await assert.rejects(run(process.execPath, ["--experimental-transform-types", "--no-warnings", script, dir, "--examples-file", join(root, "README.md")], { cwd: root }), /must point outside the repository/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });
