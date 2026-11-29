@@ -84,9 +84,10 @@ test("the voice slot and the reminder (filled by the voice stage); the samples a
   // The voice stage filled the slots (tests/voice-stage.test.mjs); here only the mechanics around them.
   assert.ok(voiceLayer("Russian", "Отрывок.", "off").length > 1000, "the Russian prose is in the slot");
   assert.doesNotMatch(voiceLayer("Russian", "Отрывок.", "off"), /Отрывок\./, "no examples while the mode is off");
-  // VOICE_EN_1: an English campaign gets the English voice prose first, then the examples.
-  assert.ok(voiceLayer("English", "Отрывок.", "five").startsWith(VOICE_LAYER_EN));
-  assert.ok(voiceLayer("English", "Отрывок.", "five").endsWith("Образцы голоса (отрывки прозы, которую любит игрок; учись у их интонации и ритма, не копируй сюжет и имена):\n<example>\nОтрывок.\n</example>"));
+  // VOICE_EN_1: an English campaign gets the English voice prose, and a Russian passage never reaches it (the account
+  // default may be the Russian bank); an English passage travels under the English head.
+  assert.equal(voiceLayer("English", "Отрывок.", "five"), VOICE_LAYER_EN);
+  assert.ok(voiceLayer("English", "A passage.", "five").endsWith("<example>\nA passage.\n</example>"));
   assert.ok(voiceReminder("Russian").length > 0);
   assert.match(voiceExamplesBlock("Первый.\n---\nВторой.\n---\nТретий.", "five").text, /<example>\nПервый\.\n<\/example>\n<example>\nВторой\./);
   assert.equal(voiceExamplesBlock("", "five").text, "");

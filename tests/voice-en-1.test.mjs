@@ -5,9 +5,17 @@
 // written for the test — never the owner's bank, never another author's text.
 import test from "node:test";
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { buildDmLoopContext, estimateTokens } from "../src/lib/gameplay/dm-loop/context.ts";
-import { VOICE_LAYER_EN, VOICE_LAYER_RU, VOICE_REMINDER_EN, VOICE_REMINDER_RU, voiceLayer, voiceReminder } from "../src/lib/gameplay/dm-loop/voice.ts";
+import { VOICE_EXAMPLES_HEAD, VOICE_EXAMPLES_HEAD_EN, VOICE_LAYER_EN, VOICE_LAYER_RU, VOICE_REMINDER_EN, VOICE_REMINDER_RU, isNegativeKind, parseVoicePassages,
+  passageLanguage, pickFivePassages, voiceExamplesBlock, voiceLayer, voiceReminder } from "../src/lib/gameplay/dm-loop/voice.ts";
+import { convertBank, insideRepo } from "../scripts/eval/lib/voice-bank.mjs";
 import { writerSystem } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { dmTurnShape, writerTurnShape, WANT_BEFORE_THE_LINE_EN } from "../src/lib/gameplay/dm-loop/roles.ts";
 
@@ -87,4 +95,175 @@ test("§2 «want before the line» heads the English turn shape of both roles an
     const writer = writerSystem(buildDmLoopContext(source, first.input, { role: "writer" }))[0].text;
     assert.ok(writer.includes(`the block at the end is the ledger):\n${WANT_BEFORE_THE_LINE_EN}`), "the writer");
   } finally { await c.f.db.close(); }
+});
+
+// --- Part 3: English examples — the register tag, the five with at most one «high», the owner's picks and grates ---
+// SYNTHETIC passages, written for this test only (not the owner's bank, not any author's text).
+const en = (kind, n, register) => `## ${kind}${register ? ` · register: ${register}` : ""}\nSynthetic passage ${n} (${kind}), written for the test.\n\n"A line," somebody says.\n"An answer."\n${"One more synthetic sentence to give the passage some weight. ".repeat(5)}`;
+const EN_BANK = [en("bargaining", 1, "spoken"), en("argument", 2, "high"), en("quiet", 3, "neutral"), en("bargaining", 4, "high"), en("funny", 5),
+  en("owner's pick", 6, "spoken"), en("argument", 7, "high"), en("owner's grate", 8, "high"), en("fight", 9, "high"), en("quiet", 10, "spoken")].join("\n---\n");
+const quotedEn = (text) => [...text.matchAll(/Synthetic passage (\d+)/g)].map((m) => Number(m[1]));
+
+test("§3 the passage head takes an optional register tag beside the kind; an unknown register is ignored; untagged passages carry none", () => {
+  const rows = parseVoicePassages(EN_BANK);
+  assert.equal(rows.length, 10);
+  assert.deepEqual(rows.map((row) => row.kind), ["bargaining", "argument", "quiet", "bargaining", "funny", "owner's pick", "argument", "owner's grate", "fight", "quiet"]);
+  assert.deepEqual(rows.map((row) => row.register ?? null), ["spoken", "high", "neutral", "high", null, "spoken", "high", "high", "high", "spoken"]);
+  assert.ok(rows[0].text.startsWith("Synthetic passage 1"), "the head line is stripped");
+  assert.deepEqual(parseVoicePassages("## quiet | register: HIGH\nA."), [{ kind: "quiet", text: "A.", register: "high" }], "a | separator, any case");
+  assert.deepEqual(parseVoicePassages("## quiet · register: grand\nA."), [{ kind: "quiet", text: "A." }], "an unknown register is ignored");
+  assert.deepEqual(parseVoicePassages("## торг\nА.\n---\nB"), [{ kind: "торг", text: "А." }, { kind: null, text: "B" }], "the Russian format is unchanged");
+  assert.ok(isNegativeKind("owner's grate") && isNegativeKind("Owner’s grate") && isNegativeKind("grate"));
+  assert.ok(!isNegativeKind("owner's pick") && !isNegativeKind("quiet") && !isNegativeKind(null));
+  assert.equal(passageLanguage("Synthetic passage."), "English");
+  assert.equal(passageLanguage("Синтетический отрывок with a word."), "Russian");
+});
+
+test("§3 «five» takes at most one high passage, stays diverse by kind and stable per seed; the owner's grates are never examples", () => {
+  const rows = parseVoicePassages(EN_BANK).filter((row) => !isNegativeKind(row.kind));
+  for (const seed of ["a", "b", "c", "d", "e", "f", "g", "h"]) {
+    const five = pickFivePassages(rows, seed);
+    assert.equal(five.length, 5, seed);
+    assert.ok(five.filter((row) => row.register === "high").length <= 1, `${seed}: at most one high`);
+    assert.ok(new Set(five.map((row) => row.kind)).size >= 4, `${seed}: diverse by kind`);
+    assert.deepEqual(five, pickFivePassages(rows, seed), `${seed}: stable`);
+  }
+  const highs = [1, 2, 3].map((n) => ({ kind: "argument", text: `h${n}`, register: "high" }));
+  assert.equal(pickFivePassages(highs, "x").length, 1, "a bank of fewer than five, all high: one");
+  assert.equal(pickFivePassages([...highs, { kind: "quiet", text: "q" }], "x").filter((row) => row.register === "high").length, 1);
+  for (const mode of ["five", "all"]) {
+    const block = voiceExamplesBlock(EN_BANK, mode, { seed: "s", language: "English" });
+    assert.ok(!quotedEn(block.text).includes(8), `${mode}: the grate is never quoted`);
+    assert.equal(block.negatives, 1);
+    assert.equal(block.total, 10);
+  }
+  assert.equal(voiceExamplesBlock(EN_BANK, "all", { language: "English" }).passages, 9, "all: every passage but the grate");
+});
+
+test("§3 an English campaign's examples: the English head, tags by kind and register, nothing in another language; the Russian block is unchanged", () => {
+  const mixed = `${EN_BANK}\n---\n## торг\nСинтетический русский отрывок для проверки.`;
+  const five = voiceExamplesBlock(mixed, "five", { seed: "session-a", language: "English" });
+  assert.ok(five.text.startsWith(VOICE_EXAMPLES_HEAD_EN));
+  assert.equal(five.otherLanguage, 1, "the Russian passage is left out and counted");
+  assert.doesNotMatch(five.text, /\p{Script=Cyrillic}/u);
+  assert.match(five.text, /<example kind="[a-z' ]+"( register="(spoken|neutral|high)")?>\nSynthetic passage/);
+  assert.doesNotMatch(five.text, /^## /m, "no head line reaches the prompt");
+  assert.ok((five.text.match(/<example [^>]*register="high"/g) ?? []).length <= 1);
+  assert.match(VOICE_EXAMPLES_HEAD_EN, /never their plots or names/);
+  assert.match(VOICE_EXAMPLES_HEAD_EN, /never becomes the narrator's or anyone else's/);
+  // The voice layer of an English campaign: the prose, then the examples.
+  const layer = voiceLayer("English", mixed, "five", { seed: "session-a" });
+  assert.ok(layer.startsWith(VOICE_LAYER_EN) && layer.includes(VOICE_EXAMPLES_HEAD_EN));
+  // A Russian campaign keeps the plain tags and its own head; an English passage does not reach it.
+  const ru = voiceExamplesBlock(mixed, "all", { language: "Russian" });
+  assert.ok(ru.text.startsWith(VOICE_EXAMPLES_HEAD));
+  assert.equal(ru.passages, 1);
+  assert.match(ru.text, /<example>\nСинтетический русский отрывок/);
+  assert.equal(ru.otherLanguage, 9);
+  // Without a language (the old callers) nothing is filtered by language.
+  assert.equal(voiceExamplesBlock(mixed, "all").passages, 10);
+});
+
+test("§3 in play: an English campaign's «five» quotes English passages only, at most one high, never the grate, the same five all session; the left-out passages are reported", async () => {
+  const c = await loopCampaign({ language: "en" });
+  try {
+    const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;
+    // The account default is a Russian bank (as the owner's is today); the campaign has none of its own yet.
+    await call("voice_save", { requestId: randomUUID(), scope: "account", samples: "## торг\nСинтетический отрывок по-русски.\n---\n## тишина\nЕщё один синтетический отрывок." });
+    let s = await c.settings.read();
+    await c.settings.save({ expectedRevision: s.revision, runtime: s.runtime, dmTurn: s.dmTurn, voiceMode: "five" });
+    const layer1Of = (played) => played.model.requests[0].system[0].text;
+    const ruOnly = await c.turn("I look around.", [{ text: "The quay. ", toolCalls: [finish()] }]);
+    assert.doesNotMatch(layer1Of(ruOnly), /Синтетический/, "a Russian account default never reaches an English campaign");
+    assert.ok(!layer1Of(ruOnly).includes(VOICE_EXAMPLES_HEAD_EN), "no examples, no head");
+    const ruContext = buildDmLoopContext((await c.row(ruOnly.input.operationId)).source, ruOnly.input);
+    assert.ok(ruContext.layers[0].dropped.includes("voice examples: 2 passage(s) not in the campaign's language"));
+    await call("voice_save", { requestId: randomUUID(), scope: "campaign", samples: EN_BANK });
+    const five1 = await c.turn("I listen.", [{ text: "Surf. ", toolCalls: [finish()] }]);
+    const five2 = await c.turn("I wait.", [{ text: "You wait. ", toolCalls: [finish()] }]);
+    const quoted = quotedEn(layer1Of(five1));
+    assert.equal(quoted.length, 5);
+    assert.ok(!quoted.includes(8), "never the grate");
+    assert.ok((layer1Of(five1).match(/<example [^>]*register="high"/g) ?? []).length <= 1, "at most one high");
+    assert.deepEqual(quoted, quotedEn(layer1Of(five2)), "the same five on the next turn (the cache holds)");
+    assert.ok(layer1Of(five1).indexOf(VOICE_LAYER_EN) < layer1Of(five1).indexOf(VOICE_EXAMPLES_HEAD_EN));
+    // Privacy: the logged observations and the public state carry no passage.
+    assert.ok(!JSON.stringify(c.observations.filter((o) => o.type !== "live")).includes("Synthetic passage"));
+    assert.doesNotMatch(JSON.stringify(await c.f.saves(c.cid, "campaign")), /Synthetic passage/);
+  } finally { await c.f.db.close(); }
+});
+
+test("§3 the settings screen's «Voice samples» copy names the register tag and the owner's grates for an English campaign; the Russian copy is unchanged", async () => {
+  const screen = await readFile(new URL("../src/components/registry/settings-screen.tsx", import.meta.url), "utf8");
+  assert.match(screen, /data\.settings\.values\.language === "ru"\s*\n?\s*\? c\("Отрывки прозы, которую ты любишь/);
+  assert.ok(screen.includes("«## kind · register: spoken | neutral | high»"));
+  assert.ok(screen.includes("«owner's grate» marks passages you disliked: the DM never sees them"));
+  assert.ok(screen.includes("«Five» takes at most one such passage"));
+  assert.ok(screen.includes('"## bargaining · register: spoken\\nA passage…\\n---\\n## quiet\\nAnother passage…"'));
+});
+
+// The owner's project-file shape, SYNTHETIC: a title, entries «## N. kind» with a source line, the file's own separators.
+const PROJECT_FILE = `# Synthetic bank for the test
+
+## 1. bargaining · register: spoken
+Source: a synthetic placeholder, not a book
+"Two coins," she says. A synthetic line.
+
+A second paragraph of the same synthetic passage.
+
+---
+
+## 2. argument
+Source: another placeholder
+"You did this." A synthetic grievance.
+
+## 3. owner's pick · register: neutral
+Source: a turn the owner liked (synthetic here)
+A synthetic passage the owner marked as good.
+
+## 4. owner's grate · register: high
+Source: a turn that grated (synthetic here)
+A synthetic passage the owner marked as bad.
+
+## 5. quiet · register: grand
+Source: placeholder
+A synthetic quiet passage.
+`;
+
+test("§3 the bank conversion: numbers and source lines dropped, `## kind · register` kept, `---` between, the grates split off; the app's parser reads it back", () => {
+  const result = convertBank(PROJECT_FILE);
+  assert.equal(result.counts.entries, 5);
+  assert.equal(result.counts.passages, 4);
+  assert.equal(result.counts.negatives, 1);
+  assert.equal(result.counts.sourceLinesDropped, 5);
+  assert.equal(result.counts.reparsed, 4);
+  assert.deepEqual(result.counts.unknownRegisters, ["grand"]);
+  assert.deepEqual(result.counts.kinds, { argument: 1, bargaining: 1, "owner's pick": 1, quiet: 1 });
+  assert.doesNotMatch(result.bank, /Source:|^## \d/m, "no source line, no number");
+  assert.doesNotMatch(result.bank, /marked as bad/, "the grate is not in the bank");
+  assert.match(result.negatives, /^## owner's grate · register: high\nA synthetic passage the owner marked as bad\.$/);
+  const rows = parseVoicePassages(result.bank);
+  assert.deepEqual(rows.map((row) => [row.kind, row.register ?? null]), [["bargaining", "spoken"], ["argument", null], ["owner's pick", "neutral"], ["quiet", null]]);
+  assert.ok(rows[0].text.includes("\n\nA second paragraph"), "a multi-paragraph passage stays one");
+  assert.equal(convertBank("## 1. quiet\nA text with no source line.", { sourceLine: false }).counts.passages, 1);
+  assert.ok(insideRepo(new URL("..", import.meta.url).pathname, "docs/x.md"));
+  assert.ok(!insideRepo(new URL("..", import.meta.url).pathname, join(tmpdir(), "x.md")));
+});
+
+test("§3 the conversion script reads and writes outside the repository only and prints counts, never a passage", async () => {
+  const run = promisify(execFile);
+  const root = new URL("..", import.meta.url).pathname;
+  const dir = await mkdtemp(join(tmpdir(), "voice-en-bank-"));
+  try {
+    await writeFile(join(dir, "bank-src.md"), PROJECT_FILE, "utf8");
+    const script = join(root, "scripts", "eval", "voice-bank-convert.mjs");
+    const { stdout } = await run(process.execPath, ["--experimental-transform-types", "--no-warnings", script, "--in", join(dir, "bank-src.md"), "--out", join(dir, "bank.md"), "--grates-out", join(dir, "grates.md")], { cwd: root });
+    assert.match(stdout, /bank passages 4 \(re-parsed 4\); negatives \(owner's grates\) 1/);
+    assert.doesNotMatch(stdout, /Two coins|synthetic grievance|marked as/, "no passage text in the output");
+    assert.equal(parseVoicePassages(await readFile(join(dir, "bank.md"), "utf8")).length, 4);
+    assert.match(await readFile(join(dir, "grates.md"), "utf8"), /owner's grate/);
+    await assert.rejects(run(process.execPath, ["--experimental-transform-types", "--no-warnings", script, "--in", join(dir, "bank-src.md"), "--out", join(root, "docs", "bank.md")], { cwd: root }),
+      /must point outside the repository/);
+    await assert.rejects(run(process.execPath, ["--experimental-transform-types", "--no-warnings", script, "--in", join(root, "README.md"), "--check"], { cwd: root }), /must point outside the repository/);
+  } finally { await rm(dir, { recursive: true, force: true }); }
 });

@@ -734,7 +734,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff };
   const voiceMode = source.voiceMode ?? (source.voiceExamplesOn ? "five" : "off");
   const voice = voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
-  const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, voiceOptions);
+  const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, { ...voiceOptions, language });
   // Fix run B4: «Инструкции ведущего: русские» — the native Russian role, language line and headers for a Russian campaign.
   const ru = instructionsRu(source);
   // Game player 2: «pure simulation» — one line closes the frame (no plan, no secrets); everything else is the same.
@@ -744,7 +744,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
     describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null)].filter(Boolean).join("\n\n");
   layers.push({ layer: 1, budgetTokens: DOSSIER_BUDGETS.layer1 + (examples.mode === "all" ? Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, source.voiceTokenCap ?? VOICE_TOKEN_CAP_DEFAULT)) : 0),
-    usedTokens: estimateTokens(howToDm), dropped: examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : [] });
+    usedTokens: estimateTokens(howToDm), dropped: [...(examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : []),
+      // VOICE_EN_1: what the examples left out on purpose (counted, never silent).
+      ...(examples.mode !== "off" && examples.otherLanguage ? [`voice examples: ${examples.otherLanguage} passage(s) not in the campaign's language`] : [])] });
   const selectedCards = (craft?.cards ?? []).filter((card) => cardForRole(card.role, role));
   const cardsText = craftCardsBlock(selectedCards);
 
