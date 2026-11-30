@@ -1,0 +1,111 @@
+## 2026-11-30T07:51:34Z fresh clone, env: APP_*/*_KEY/AWS_* removed
+node -v: v24.22.3  pnpm -v: 12.23.0  Docker version 29.9.3, build 5457199
+APP_*|AWS_*|*_KEY names in env: 0
+$ git clone --branch claude/play-1 https://github.com/karishevvladimir136-gif/personal-rpg-console.git
+Cloning into 'personal-rpg-console'...
+Updating files: 100% (3580/3580), done.
+exit 0 in 32 s
+HEAD c88fb471
+$ pnpm install
++ typescript 6.0.3
+
+Done in 1.7s using pnpm v11.25.0
+exit 0 in 3 s
+
+$ node scripts/sandbox-start.mjs --help
+Usage: node scripts/sandbox-start.mjs [options]
+
+  (no option)    start the sandbox (or reuse it) and open the browser
+  --fake         play on the free stand-in game master: no API key, nothing paid (dev server only)
+  --stop         stop the app and the sandbox database (your campaigns are kept)
+exit 0
+
+## 2026-11-30T08:31:39Z
+$ node scripts/sandbox-start.mjs --fake
+Creating the sandbox database. The first start downloads Docker images and can take a few minutes...
+Playing on the stand-in DM: no model is contacted and nothing is paid.
+Starting the sandbox app (the first page compiles for a minute)...
+The sandbox is open at http://127.0.0.1:3100/campaigns (Supabase Studio: http://127.0.0.1:44323).
+exit 0 in 111 s
+
+## app process 11419 (/opt/node24/bin/node personal-rpg-console/node_modules/next/dist/bin/next dev --): environment names
+ANTHROPIC_API_KEY BEDROCK_API_KEY FAL_KEY HOME HTTPS_PROXY NODE_ENV NODE_EXTRA_CA_CERTS NODE_OPTIONS NO_PROXY OPENAI_API_KEY OPENROUTER_API_KEY PATH PORT RPG_DM_FAKE_MODEL RPG_LOCAL_OWNER_EMAIL RPG_LOCAL_OWNER_PASSWORD RPG_OWNER_USER_ID RPG_TRUSTED_LOCAL_OWNER SHELL SSL_CERT_FILE SUPABASE_ANON_KEY SUPABASE_PUBLISHABLE_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_URL TEMP TERM TMP TMPDIR https_proxy no_proxy 
+APP_*/AWS_*/GH_* names: 0; provider/picture keys with a value: 0; RPG_DM_FAKE_MODEL=1
+## app process 11430 (next-server (v16.3.5)                                                           ): environment names
+ANTHROPIC_API_KEY BEDROCK_API_KEY FAL_KEY HOME HTTPS_PROXY NEXT_PRIVATE_DEV_SPAN_ATTRS NEXT_PRIVATE_ENABLED_FEATURES NEXT_PRIVATE_START_TIME NEXT_PRIVATE_TRACE_ID NEXT_PRIVATE_WORKER NEXT_RUNTIME NODE_CHANNEL_FD NODE_CHANNEL_SERIALIZATION_MODE NODE_ENV NODE_EXTRA_CA_CERTS NODE_OPTIONS NO_PROXY OPENAI_API_KEY OPENROUTER_API_KEY PATH PORT RPG_DM_FAKE_MODEL RPG_LOCAL_OWNER_EMAIL RPG_LOCAL_OWNER_PASSWORD RPG_OWNER_USER_ID RPG_TRUSTED_LOCAL_OWNER SHELL SSL_CERT_FILE SUPABASE_ANON_KEY SUPABASE_PUBLISHABLE_KEY SUPABASE_SERVICE_ROLE_KEY SUPABASE_URL TEMP TERM TMP TMPDIR __NEXT_DEV_SERVER https_proxy no_proxy 
+APP_*/AWS_*/GH_* names: 0; provider/picture keys with a value: 0; RPG_DM_FAKE_MODEL=1
+health: {"app":"personal-rpg-console","trustedLocalOwner":true,"standIn":true}
+.env.local in the clone: none
+
+## 2026-11-30T08:33:52Z browser: SANDBOX.md steps 1–2 (Playwright, headless Chromium), Campaign language = English
+  25.0 s  campaign list
+  25.5 s  world created
+  27.1 s  hero built (stand-in sheet)
+  31.4 s  DM step
+  32.6 s  first scene proposed (stand-in)
+  45.3 s  Game: composer visible and enabled 5974 ms after the URL
+  52.1 s  turn answered by the stand-in, composer enabled again, 6669 ms after Send
+{"campaignId":"a1986b2a-eca2-40d4-9a30-61e64c41b291","setupNotice":0,"line":"I ask the harbourmaster when they raise the chain, and what it costs to pass after dark.","writes":["POST /api/worlds 200","POST /api/campaign-bootstrap 200","POST /api/campaign-bootstrap 200","POST /api/campaigns/a1986b2a-eca2-40d4-9a30-61e64c41b291/adventures 200","POST /api/campaigns/a1986b2a-eca2-40d4-9a30-61e64c41b291/dm-settings 200","POST /api/campaign-bootstrap 200","POST /api/campaign-bootstrap 200","POST /api/visual-frame 200","POST /api/campaigns/a1986b2a-eca2-40d4-9a30-61e64c41b291/turns 200","POST /api/visual-frame 200"]}
+exit 0
+
+The stand-in's reply on the Game screen (text read from the page; in the screenshot the sticky composer covers it):
+  The room holds its breath for a moment. You said: «Player: I ask the harbourmaster when they raise the chain, and what it costs to pass after dark.». The world answers plainly — this is the sandbox game master, a stand-in that keeps the loop turning without a model. What do you do next?
+
+## 2026-11-30T08:35Z the voice probe (docs/runs/merge-play-1/voice-probe.mjs): the turn's DM request rebuilt from the app's own
+## snapshot of turn 1, on the app's stand-in model, with the snapshot as is («live») and with the voice slot off («off»)
+$ node --experimental-transform-types voice-probe.mjs <clone-dir>/personal-rpg-console http://127.0.0.1:3100 a1986b2a-eca2-40d4-9a30-61e64c41b291 1
+{ "campaignId": "a1986b2a-eca2-40d4-9a30-61e64c41b291", "turnNo": 1, "operationId": "9494a410-13b0-4a64-a968-17762d370acf",
+  "live": { "status": "committed", "language": "en", "requestBytes": 37948, "cachedPrefixBytes": 33245,
+            "layerEn": true, "reminderEn": true, "layerRu": false, "reminderRu": false, "layerInSystemBlock": 0, "systemBlocks": 7, "reminderClosesLastBlock": true },
+  "off":  { "status": "committed", "language": "en", "requestBytes": 35117, "cachedPrefixBytes": 30836,
+            "layerEn": false, "reminderEn": false, "layerRu": false, "reminderRu": false, "layerInSystemBlock": -1, "systemBlocks": 7, "reminderClosesLastBlock": false } }
+The app's own log line for that request: {"event":"dm_loop_request_started","operationId":"9494a410-…","request":1,"requestBytes":38131,"cachedPrefixBytes":33245}
+→ the app's cached prefix (33 245 bytes) is the «live» prefix byte for byte, not the «off» one (30 836): VOICE_LAYER_EN was in layer 1.
+  The whole request differs by 183 bytes in the uncached tail (retrieved memory: the app has its memory index, the probe has none).
+
+## 2026-11-30T08:35:28Z the replay tool, dry (no model), on the played turn
+$ node --experimental-transform-types scripts/eval/real-replay/replay.mjs --base http://127.0.0.1:3100 --campaign <id> --turns 1 --variants live --lang en --voice live --dry --out <scratch>
+Dry replay of 1 turn(s) × 1 variant(s) [live] on «The Chain at Night»; craft set: live; voice: live; language: en.
+  turn 1 · live · voice live: committed · first word 24 ms · text 33 ms · records 33 ms · $0.0000 · 2 accepted, 0 rejected · ledger check: after –
+
+1 sample(s) in <scratch>/replay-out; spent 0.0000 USD. Record: docs/runs/real-replay-20261130-083529-dry.jsonl
+exit 0
+
+## 2026-11-30T08:35:30Z the headless Game-screen test against this sandbox
+$ GAME_SCREEN_URL=http://127.0.0.1:3100 node --test tests/game-screen-headless.test.mjs
+{"event":"game_screen_headless","emptyMs":3634,"wizardMs":3993}
+✔ Game shows the composer, visible and enabled within 5 s, for an empty campaign and a wizard campaign (30838.505849ms)
+ℹ tests 1
+ℹ pass 1
+ℹ fail 0
+ℹ skipped 0
+ℹ duration_ms 33496.799864
+
+## 2026-11-30T08:36:19Z .sandbox/app.log after the route, the replay and the headless test
+lines: 234; naming openrouter.ai / api.anthropic.com / api.openai.com / fal.run / bedrock-runtime: 0
+        2 "event":"bootstrap_provider_attempt"
+        2 "event":"bootstrap_provider_done"
+        1 "event":"dm_loop_quotable_skipped"
+        1 "event":"dm_loop_request"
+        1 "event":"dm_loop_request_started"
+        1 "event":"dm_loop_tool"
+        1 "event":"dm_loop_turn"
+        1 "event":"hidden_layer_prep_unparsed"
+        1 "event":"legacy_memory_skipped"
+        2 "event":"picture_anchor_queued"
+        3 "event":"picture_failed"
+        1 "event":"picture_frame_queued"
+        1 "event":"picture_frame_request"
+        1 "event":"turn_snapshot_saved"
+        1 "event":"world_bridge_skipped"
+{"event":"dm_loop_quotable_skipped","operationId":"9494a410-13b0-4a64-a968-17762d370acf","lines":2,"error":"not_configured"}
+{"event":"hidden_layer_prep_unparsed","campaignId":"a1986b2a-eca2-40d4-9a30-61e64c41b291","reason":"first","stop":"end","costUsd":0.0007,"chars":130}
+{"event":"picture_failed","campaignId":"a1986b2a-eca2-40d4-9a30-61e64c41b291","pictureId":"1f3d67d6-b288-482c-af64-aaff942c06ef","kind":"frame","code":"not_configured","detail":null,"ms":292}
+{"event":"picture_failed","campaignId":"a1986b2a-eca2-40d4-9a30-61e64c41b291","pictureId":"b0bf598c-90fe-40e6-b319-843067f76f6e","kind":"anchor","code":"not_configured","detail":null,"ms":48}
+
+$ node scripts/sandbox-start.mjs --stop
+The sandbox is stopped. Its data is kept for the next start.
+exit 0 in 5 s
+$ node scripts/sandbox-start.mjs --reset
+The sandbox was deleted. The next start creates a fresh one.
+exit 0 in 4 s
