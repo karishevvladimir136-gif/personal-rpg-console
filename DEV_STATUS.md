@@ -8,6 +8,24 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MERGE_PLAY_1 — one branch for the game — 2026-11-30
+
+Branch `claude/play-1` = `claude/play-package-1` + `claude/voice-en-1` (merged by hand, ee55702e; one conflict, this
+file, both sections kept) + step 1b (450a6ad3): the two 2026-11-09 `src/` changes of `claude/intelligent-einstein-p2rs50`,
+`company.ts` COMPANY_CLOSE (036cef52) and the table fact pinned after the commit in `turn-engine.ts` (663de660), with
+`tests/game-party-2-table-fact.test.mjs` and the `src/` part of game-party-2's «A7 v4» test. `docs/SANDBOX.md` and the
+README now clone `claude/play-1`; `docs/CLOUD.md` carries «Where the application lives» with the play-1 and 11-09 rows.
+Report: `docs/runs/merge-play-1-report.md`.
+
+- **Verification:** full suite 3,145: 3,117 pass, 0 fail, 28 skip; typecheck, zero-warning lint, build and
+  `pnpm check:researcher` pass; both stages' tests green; the headless Game-screen test passes against the sandbox.
+- **Fresh clone, stand-in, English campaign:** clone → install → `--fake` → wizard → Game → one turn; 0 provider
+  requests; the English voice layer and reminder in the turn's prompt (rebuilt from the turn's snapshot; the cached prefix
+  matches the app's log byte for byte). No paid call; `.env.local` never written; the researcher kit untouched.
+- **Next:** the planner adds the two CLOUD.md rows to the handoff copy; the owner plays on `claude/play-1`.
+
+---
+
 ## PLAY_PACKAGE_1 — the game a stranger can run — 2026-11-29
 
 Branch `claude/play-package-1` from `claude/app-audit-1b` (6aeec95c). Implementation complete; **owner acceptance
