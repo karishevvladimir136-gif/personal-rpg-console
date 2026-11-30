@@ -1,5 +1,28 @@
 # Cloud sessions — environment and session start
 
+## Where the application lives (read this before saying anything about «the app»)
+
+**`main` is not the application.** Nothing has been pushed to `main` since 2026-10-14 (8ad7b87d, the Codex-era app: one DM,
+`gpt-6-astra`, migration 51), and the rule «nothing to main» has held since 2026-10-22. The application as it stands —
+the DM loop (`src/lib/gameplay/dm-loop/`, providers `anthropic | openai`, writer Opus 5.5 / Fable 5.1, bookkeeper
+Opus / Sonnet, the three Anthropic doors, the model switch in settings) — lives on the branch of the **latest table
+stage**, and every table stage branches from the previous one. Current line:
+
+| as of | branch | from |
+|---|---|---|
+| 2026-11-30 | `claude/play-1` (MERGE_PLAY_1: `claude/play-package-1` dafcf94e + `claude/voice-en-1` 03259b49 merged by hand in ee55702e, + the two 2026-11-09 `src/` changes of `claude/intelligent-einstein-p2rs50` in 450a6ad3; `docs/SANDBOX.md` and the README clone this branch) | `claude/play-package-1` + `claude/voice-en-1` |
+| 2026-11-29 | `claude/voice-en-1` 03259b49 (app-audit-1b + the English voice layer; the owner plays here from 11-29) · `claude/play-package-1` dafcf94e (app-audit-1b + the stranger's route) — to be merged as `claude/play-1` (MERGE_PLAY_1) | `claude/app-audit-1b` |
+| 2026-11-28 | `claude/app-audit-1b` 6aeec95c (the codex base + the Game-screen hang fix 5c5fe637; APP_AUDIT_1b) | `codex/researcher-harness-guide-2026-11-28` 56a244c6 |
+| 2026-11-28 | `codex/researcher-harness-guide-2026-11-28` (the owner's researcher kit on top of the app) | `multi-hero-1` 9b8c82c7 |
+| 2026-11-09 | `claude/intelligent-einstein-p2rs50` 3b93575a (where GAME_PARTY_2 finished: its harness runs, and two `src/` changes no later line had until `claude/play-1` — `company.ts` COMPANY_CLOSE 036cef52, `turn-engine.ts` table fact pinned after the commit 663de660) | `claude/game-party-2` 8bde5a8a |
+| 2026-11-02 | `claude/game-party-2` | `multi-hero-1` |
+| 2026-10-29 | `claude/multi-hero-1` | `claude/anthropic-providers-1` ← `claude/fix-s4-run-1-apsty3` ← `claude/s3-candidate` ← `main` |
+
+**Every stage that changes the app adds a row here.** The DM of every table since 2026-10-22, the owner's own included, has
+been **Claude Opus 5.5** (GAME_PLAYER_1 «the DM (always Opus 5.5)»); Astra was the DM only on `main` before the research
+and in two recorded exceptions (GAME_PLAYER_1A, the Console cap; OTHER_DM_1, three other DMs by design). The planner
+got this wrong on 2026-11-28 by reading `main` and not the date on it; this section is the fix.
+
 From Stage 4 on, development runs in Claude Code cloud sessions (claude.ai/code, the Claude app, or the Desktop app with
 **Cloud** selected). Each session gets its own VM (about 4 vCPU, 16 GB RAM, 30 GB disk, Ubuntu 24.04), clones the repo
 from GitHub, and pushes `claude/*` branches back. The owner's computer and database are never reachable from it.
@@ -21,6 +44,8 @@ cdn.playwright.dev
 playwright.download.prss.microsoft.com
 playwright.azureedge.net
 ```
+(`api.anthropic.com` is reachable by default. On 2026-10-25 the owner set the environment to full network access to
+unblock OpenRouter quickly; the intended setting is this limited list — restore it when convenient.)
 
 **Environment variables.** Keys use an `APP_` prefix on purpose: an `ANTHROPIC_API_KEY` variable can make Claude Code
 itself bill that key instead of the owner's subscription. The session writes the app's `.env.local` from these.
