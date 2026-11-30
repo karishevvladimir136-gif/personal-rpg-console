@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "scene": "t02",
+  "title": "Turn 2",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 2, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t2",
+  "createdAt": "2026-11-29T09:36:32.161Z",
+  "run": "real-replay-20261129-093529",
+  "record": "docs/runs/real-replay-20261129-093529.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "five",
+    "examplesPassages": 6
+  },
+  "before": {
+    "input": "I look around the quay: who's here, and what's changed since last autumn.",
+    "narration": "You look around: the quay, the barges, Bess at the Lamprey's door with her broom, and up at the toll-house old Amyas watching the river."
+  },
+  "turns": [
+    {
+      "step": "t2",
+      "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+      "outcome": "committed",
+      "narration": "Bess keeps sweeping until you reach the step. Then she stops, props the broom against the doorframe and wipes her hands on her apron like she's about to count something.\n\nShe hears you out. With Bess that isn't a kindness.\n\n\"You remember it.\" She looks along the quay and back. \"That's a start. Thirty crowns won't pay themselves.\"\n\nA barge horn sounds down the river. She watches it go past, then picks a fish scale off her sleeve.\n\n\"Work in your line, you mean. Figures.\" She says *figures* the way other people say *lace*. \"The toll-house took on the Pell boy after you left. Amyas says he can't tell a seven from a fish-hook. Amyas says a lot, mind, and nobody asked him.\"\n\nShe jerks her chin past the last of the stilt-houses, out where the mud flats shine. A squat barge sits on the channel out there, with a winch frame over it and something dark hanging under the frame. It's big, round and dripping, and the tide is pulling at it.\n\n\"Hobb Maddock. He brought that bell down from Saltry in the summer and he's been going down on the old wrecks off the Spit. He's had two tallymen since August. The first one drank. The second one went off one night and never said where.\" She doesn't make anything of it. Men leave the quay all the time. \"Hobb pays in coin, by the day.\"\n\nThe talk on the quay puts it at half a crown a day, and that's more than the eel boats have paid anyone this year. You'd be working on Maddock's barge, out on the water.\n\nBess takes the broom back but doesn't sweep.\n\n\"You'll find him at the Spit landing before the tide turns, or in here after it.\" She looks at you straight, the way she does when she's adding up a bill. \"So. When do I see the first of it?\"",
+      "firstWordMs": 28483,
+      "textDoneMs": 59239,
+      "recordsDoneMs": 59239,
+      "durationMs": 59239,
+      "requests": 1,
+      "effort": "high",
+      "tension": "calm",
+      "tokens": {
+        "input": 34420,
+        "output": 5826,
+        "cached": 0,
+        "cacheWrite": 34416,
+        "cacheWrite1h": 31766
+      },
+      "cacheReadShare": 0,
+      "costUsd": 0.38432,
+      "quotable": {
+        "flags": [],
+        "lines": 9,
+        "costUsd": 0.000146,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "advance_time",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_place",
+          "quest",
+          "quest",
+          "note_character",
+          "note_world",
+          "note_world",
+          "note_world",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "Time passes: 10 minutes",
+          "New place: Spit landing",
+          "Debt: Thirty crowns to Bess Harrow",
+          "Quest: Tallyman for the bell barge (reward: Half a crown a day, paid in coin (quay talk))"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "calm",
+          "reason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.38432,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}

@@ -29,6 +29,35 @@ export const VOICE_LAYER_RU = `Голос. Люди говорят, чтобы �
  * the owner's test. */
 export const VOICE_REMINDER_RU = `Перед репликой — чего человек хочет от героя сейчас; он говорит, чтобы это получить. Не отвечай на всё по порядку: одно зацепить, остальное мимо. Цены и условия — в рассказ, не в реплики. Сказал бы это живой человек вслух, в лицо, в ту секунду?`;
 
+/** VOICE_EN_1 part 1: the voice part of layer 1 for an English campaign — written natively in
+ * English prose, not translated from the Russian (docs/stages/VOICE_EN_1.md «The build» 1): the
+ * want, speaking is not answering, spoken English (contractions, fragments, one accent per mouth),
+ * game information in the narration, register belongs to the speaker, the grievance in anger, the
+ * owner's test, the humour of fix run B4 (from character, no quip on another's word, once a scene),
+ * StoryScope's three narrative rules and the Le Guin test. About 400–600 tokens. */
+export const VOICE_LAYER_EN = `Voice. People speak to get something from the person in front of them, not to be quoted. Before anyone speaks, decide what they want from the hero right now — to refuse, to haggle, to find out, to be rid of them — and let the line work for it.
+
+Speaking is not answering. A living person doesn't take every point in order and in whole sentences: they catch one thing, let the rest go by, cut in, answer a question with a question, or say nothing. Keep lines shorter than feels safe; put a gesture, a pause or the thing in their hands between them. Two people don't tell each other what both know, and they don't name their feelings aloud; it shows in what they do.
+
+Spoken English lives on contractions, fragments, tag questions, the interruption and the word left out. One accent per mouth, kept — never British and American in one sentence. Dialect is a few marks of word and grammar, never phonetic spelling.
+
+Prices, terms and risks go into the narration, not into anyone's mouth: a person talks; they don't explain the game.
+
+Register belongs to the speaker. An innkeeper, an old king and the narrator don't sound alike. A high or archaic register is one character's and stays with them; nobody else picks it up, and the narrator's voice stays plain.
+
+In anger a person names the grievance in their own words — who did what, and who answers for it — not an epigram. A speech stops when they've said what they wanted, not on a maxim. Test every line: would a living person say this aloud, to someone's face, in that second? A character's pet word or gesture comes at most once a scene.
+
+Humour is dry and dark and comes out of the character: one plain line that takes the situation literally and darkly — death, debt, drowning and stupidity are fair game — and nobody explains it. Understatement over wordplay; no puns on sound, no quip on what the other person just said, one joke a scene at most. When the hero says something wild, the other asks it back; the hero can back off or insist.
+
+Don't explain what a scene means; the player can see it. Leave ends open: not every thread closes, not every scene resolves. Where a person would simply say she was afraid, say she was afraid, instead of a tight chest and a cold sweat every time.
+
+Last test: if a line could be said unchanged in a suburb today, it isn't this world's line; if it could only be said on a stage, it isn't a person's.`;
+
+/** VOICE_EN_1 part 1: the English reminder (≤ 120 tokens) in the last layer next to the player's
+ * input — the rules that drift first: the want, answering in order, spoken English, game
+ * information in speeches, the high register spreading, the owner's test. */
+export const VOICE_REMINDER_EN = `Before a line: what does this person want from the hero right now? They speak to get it. Don't answer every point in order; catch one, let the rest go. Contractions and fragments; one accent per mouth. Prices and terms go into the narration, not into lines. A high register stays with its one speaker; the narrator stays plain. Would a living person say this aloud, to someone's face, in that second?`;
+
 // --- «Образцы голоса»: the passage format and the examples mode (part 3) ---------------------
 
 /** The campaign's examples mode: off · five (diverse by kind, stable per session) · all (many-shot up to the cap). */
@@ -43,18 +72,41 @@ export const VOICE_TOKEN_CAP_MAX = 150_000;
 export const VOICE_SAMPLES_MAX_CHARS = 200_000;
 export const VOICE_FIVE = 5;
 
-export type VoicePassage = { kind: string | null; text: string };
+/** VOICE_EN_1 part 3: a passage's register — spoken, neutral or high (a high or archaic register is
+ * one speaker's; the five pick takes at most one such passage). */
+export type VoiceRegister = "spoken" | "neutral" | "high";
+export const VOICE_REGISTERS: readonly VoiceRegister[] = ["spoken", "neutral", "high"];
+/** `register` is present only when the passage's head names one. */
+export type VoicePassage = { kind: string | null; text: string; register?: VoiceRegister };
 
 /** The passage format: passages separated by a line `---`; a passage may start with `## <kind>`
- * (торг, ссора, быт, драка, тишина, смешное…). A text without any `---` line is one passage, so a
+ * (торг, ссора, быт, драка, тишина, смешное… / bargaining, argument, quiet, owner's pick…) and,
+ * since VOICE_EN_1, an optional register tag beside the kind: `## kind · register: spoken | neutral
+ * | high` (a `|` or `;` separator works too). A text without any `---` line is one passage, so a
  * multi-paragraph piece never splits into several. */
 export function parseVoicePassages(samples: string | null | undefined): VoicePassage[] {
   const text = (samples ?? "").replace(/\r\n?/g, "\n").trim();
   if (!text) return [];
-  return text.split(/^\s*---+\s*$/mu).map((block) => block.trim()).filter(Boolean).map((block) => {
-    const head = /^##\s*(.+?)\s*\n/u.exec(block);
-    return head ? { kind: head[1].trim() || null, text: block.slice(head[0].length).trim() } : { kind: null, text: block };
+  return text.split(/^\s*---+\s*$/mu).map((block) => block.trim()).filter(Boolean).map((block): VoicePassage => {
+    const head = /^##\s*(.+?)\s*(?:\n|$)/u.exec(block);
+    if (!head) return { kind: null, text: block };
+    const body = block.slice(head[0].length).trim();
+    const tagged = /^(.*?)\s*[·|;]\s*register\s*:\s*(\p{L}+)\s*$/iu.exec(head[1]);
+    const register = tagged ? tagged[2].toLowerCase() : null;
+    const kind = (tagged ? tagged[1] : head[1]).trim() || null;
+    return register && (VOICE_REGISTERS as readonly string[]).includes(register) ? { kind, text: body, register: register as VoiceRegister } : { kind, text: body };
   }).filter((row) => row.text);
+}
+
+/** VOICE_EN_1 amendment 1: «owner's grate» — passages the owner marked as bad. They are negatives for
+ * the metrics and the blind page only: never quoted to the DM as examples. */
+export const isNegativeKind = (kind: string | null | undefined): boolean => !!kind && /^(?:owner['’]?s\s+)?grates?$/iu.test(kind.trim());
+
+/** The language of a passage by its letters: Cyrillic over Latin is Russian, else English. */
+export function passageLanguage(text: string): "Russian" | "English" {
+  const cyrillic = (text.match(/\p{Script=Cyrillic}/gu) ?? []).length;
+  const latin = (text.match(/\p{Script=Latin}/gu) ?? []).length;
+  return cyrillic > latin ? "Russian" : "English";
 }
 
 /** A small stable hash (FNV-1a) for the per-session offset. */
@@ -67,8 +119,11 @@ function hashOf(seed: string): number {
 /** Five passages diverse by kind: round-robin over the kinds in their order of first appearance,
  * each kind's own order rotated by the seed (the session), so the pick is stable for a session —
  * the cached layer does not change turn to turn — and different sessions see different pieces. */
-export function pickFivePassages(passages: VoicePassage[], seed: string, count = VOICE_FIVE): VoicePassage[] {
-  if (passages.length <= count) return passages;
+export function pickFivePassages(passages: VoicePassage[], seed: string, count = VOICE_FIVE, options: { maxHigh?: number } = {}): VoicePassage[] {
+  // VOICE_EN_1 part 3: at most one `high` passage among the five (high register is the drift the model takes most readily).
+  const maxHigh = options.maxHigh ?? 1;
+  const highs = passages.filter((row) => row.register === "high").length;
+  if (passages.length <= count && highs <= maxHigh) return passages;
   const kinds: string[] = [];
   const byKind = new Map<string, VoicePassage[]>();
   for (const row of passages) {
@@ -83,12 +138,16 @@ export function pickFivePassages(passages: VoicePassage[], seed: string, count =
     return [kind, [...rows.slice(start), ...rows.slice(0, start)]];
   }));
   const picked: VoicePassage[] = [];
+  let highPicked = 0;
   const kindStart = offset % kinds.length;
   for (let round = 0; picked.length < count; round++) {
     let any = false;
     for (let k = 0; k < kinds.length && picked.length < count; k++) {
       const rows = rotated.get(kinds[(kindStart + k) % kinds.length])!;
-      if (round < rows.length) { picked.push(rows[round]); any = true; }
+      if (round >= rows.length) continue;
+      any = true;
+      if (rows[round].register === "high") { if (highPicked >= maxHigh) continue; highPicked++; }
+      picked.push(rows[round]);
     }
     if (!any) break;
   }
@@ -96,44 +155,66 @@ export function pickFivePassages(passages: VoicePassage[], seed: string, count =
 }
 
 export const VOICE_EXAMPLES_HEAD = "Образцы голоса (отрывки прозы, которую любит игрок; учись у их интонации и ритма, не копируй сюжет и имена):";
+/** VOICE_EN_1 part 3: the English twin of the examples head; an English campaign's examples carry their kind and register. */
+export const VOICE_EXAMPLES_HEAD_EN = "Voice samples (passages of prose the player likes, each tagged with its kind of scene and, where known, its register; learn their tone, rhythm and how people talk in them, never their plots or names; a register=\"high\" passage shows one speaker's high register — it stays with that kind of speaker and never becomes the narrator's or anyone else's):";
+export const voiceExamplesHead = (language: "Russian" | "English" | undefined) => (language === "English" ? VOICE_EXAMPLES_HEAD_EN : VOICE_EXAMPLES_HEAD);
 
-export type VoiceExamples = { text: string; mode: VoiceMode; passages: number; total: number; tokens: number; dropped: number };
+/** `negatives`: the owner's grates left out; `otherLanguage`: passages not in the campaign's language left out. */
+export type VoiceExamples = { text: string; mode: VoiceMode; passages: number; total: number; tokens: number; dropped: number; negatives: number; otherLanguage: number };
+
+const attribute = (value: string) => value.replace(/["<>\n]/g, "'").trim();
+/** The opening tag of one example: plain for a Russian campaign (as the voice stage had it), with the kind
+ * and the register for an English one (VOICE_EN_1: examples tagged by scene function). */
+function exampleTag(row: VoicePassage, language: "Russian" | "English" | undefined): string {
+  if (language !== "English") return "<example>";
+  const attrs = [row.kind ? `kind="${attribute(row.kind)}"` : "", row.register ? `register="${row.register}"` : ""].filter(Boolean).join(" ");
+  return attrs ? `<example ${attrs}>` : "<example>";
+}
 
 /** The owner's samples as examples for the voice layer by the campaign's mode. The passages are
  * the owner's or other people's texts — they live in the database only, never in the repository,
  * the logs or the fixtures (the caller never logs this block). `all` keeps whole passages in
  * order until the token cap; what the cap drops is counted, never silently lost. */
 export function voiceExamplesBlock(samples: string | null | undefined, mode: VoiceMode | boolean,
-  options: { tokenCap?: number; seed?: string } = {}): VoiceExamples {
+  options: { tokenCap?: number; seed?: string; language?: "Russian" | "English" } = {}): VoiceExamples {
   const effective: VoiceMode = mode === true ? "five" : mode === false ? "off" : mode;
-  const all = parseVoicePassages(samples);
-  const empty: VoiceExamples = { text: "", mode: effective, passages: 0, total: all.length, tokens: 0, dropped: 0 };
+  const parsed = parseVoicePassages(samples);
+  // VOICE_EN_1: the owner's grates are never examples; with the campaign's language known, a passage in the other
+  // language never travels (the account default may be the other language's bank).
+  const positives = parsed.filter((row) => !isNegativeKind(row.kind));
+  const all = options.language ? positives.filter((row) => passageLanguage(row.text) === options.language) : positives;
+  const empty: VoiceExamples = { text: "", mode: effective, passages: 0, total: parsed.length, tokens: 0, dropped: 0,
+    negatives: parsed.length - positives.length, otherLanguage: positives.length - all.length };
   if (effective === "off" || !all.length) return empty;
   const cap = Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, options.tokenCap ?? VOICE_TOKEN_CAP_DEFAULT));
   const chosen = effective === "five" ? pickFivePassages(all, options.seed ?? "") : all;
+  const head = voiceExamplesHead(options.language);
   const kept: VoicePassage[] = [];
-  let tokens = estimateTokens(VOICE_EXAMPLES_HEAD);
+  let tokens = estimateTokens(head);
   for (const row of chosen) {
-    const cost = estimateTokens(row.text) + 8;
+    const tag = exampleTag(row, options.language);
+    const cost = estimateTokens(row.text) + 8 + (tag === "<example>" ? 0 : estimateTokens(tag));
     if (tokens + cost > cap) { if (effective === "all") break; continue; }
     kept.push(row);
     tokens += cost;
   }
   if (!kept.length) return { ...empty, dropped: chosen.length };
-  const text = `${VOICE_EXAMPLES_HEAD}\n${kept.map((row) => `<example>\n${row.text}\n</example>`).join("\n")}`;
-  return { text, mode: effective, passages: kept.length, total: all.length, tokens, dropped: chosen.length - kept.length };
+  const text = `${head}\n${kept.map((row) => `${exampleTag(row, options.language)}\n${row.text}\n</example>`).join("\n")}`;
+  return { ...empty, text, passages: kept.length, tokens, dropped: chosen.length - kept.length };
 }
 
-/** The voice part of layer 1: the native voice prose when the campaign is Russian, then the
- * owner's examples by the mode. `layerOff` (the replay tool's «off» variant only) leaves both out. */
+/** The voice part of layer 1: the native voice prose of the campaign's language (VOICE_LAYER_RU or,
+ * since VOICE_EN_1, VOICE_LAYER_EN), then the owner's examples by the mode. `layerOff` (the replay
+ * tool's «off» variant only) leaves both out. */
 export function voiceLayer(language: "Russian" | "English", samples: string | null | undefined, mode: VoiceMode | boolean,
   options: { tokenCap?: number; seed?: string; layerOff?: boolean } = {}): string {
   if (options.layerOff) return "";
-  const prose = language === "Russian" ? VOICE_LAYER_RU : "";
-  return [prose, voiceExamplesBlock(samples, mode, options).text].filter(Boolean).join("\n\n");
+  const prose = language === "Russian" ? VOICE_LAYER_RU : VOICE_LAYER_EN;
+  return [prose, voiceExamplesBlock(samples, mode, { ...options, language }).text].filter(Boolean).join("\n\n");
 }
 
-/** The reminder for the last layer (Russian campaigns only; off with the layer). */
+/** The reminder for the last layer in the campaign's language (off with the layer). */
 export function voiceReminder(language: "Russian" | "English", options: { layerOff?: boolean } = {}): string {
-  return language === "Russian" && !options.layerOff ? VOICE_REMINDER_RU : "";
+  if (options.layerOff) return "";
+  return language === "Russian" ? VOICE_REMINDER_RU : VOICE_REMINDER_EN;
 }

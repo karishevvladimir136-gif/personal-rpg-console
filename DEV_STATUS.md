@@ -34,6 +34,34 @@ pending** (the owner plays a session on it before anyone else sees it). Report: 
 
 ---
 
+## VOICE_EN_1 — the English voice layer — 2026-11-29 (PST)
+
+Milestone: VOICE_EN_1 (`docs/stages/VOICE_EN_1.md` on `origin/claude/handoff`, amendment 1). Branch `claude/voice-en-1` from
+`origin/claude/app-audit-1b` (6aeec95c). Status: **implementation complete; the wording awaits the owner's approval; the
+blind test on his English session is his local step** (`docs/REPLAY_EN_PROMPT.md`). Report: `docs/runs/voice-en-1-report.md`.
+
+Completed: English campaigns get `VOICE_LAYER_EN` (cached layer 1) and `VOICE_REMINDER_EN` (last block), written natively;
+«Voice samples» take `## kind · register: spoken|neutral|high`, «Five» takes ≤ 1 high passage, «owner's grate» passages are
+never quoted, passages not in the campaign's language are left out (the account default may be the Russian bank), English
+examples carry an English head and kind/register tags; English speech profiles (quoted English dialogue now triggers the
+profile ask; comic stance and address named); the quotable check reads English and names six tells including StoryScope's
+three; an English metrics mode; `replay.mjs --lang`; a synthetic English smoke campaign; the bank conversion script
+(outside the repo only). Areas: `src/lib/gameplay/dm-loop/{voice,quotable,context}.ts`, `settings-screen.tsx`,
+`scripts/eval/{voice-metrics,voice-bank-convert}.mjs`, `scripts/eval/lib/{voice-metrics,voice-bank}.mjs`,
+`scripts/eval/real-replay/*`, `tests/voice-en-1.test.mjs`. No migration, no schema change.
+
+Verification (actual): typecheck pass; lint zero warnings; build pass; full suite 3 132 tests, 3 105 pass, 0 fail, 27
+skipped; stage tests 19/19; fake bench 349/351 (the two misses are `10-tool-cap`, failing identically on the base). Paid: the smoke only, $2.15 of $8 via OpenRouter (8/8 turns committed).
+
+Decisions: comic stance rides in the speech profile's register line (no new field); the language guard filters by the
+passage's letters; the owner's fix-run B4 humour rule kept over the stage's draft wording. Known issues: the bench's
+`10-tool-cap` fails two checks on the base too (pre-existing); register drift was not exercised by the smoke (the
+high-register NPC was played plain); the English layer is 600 estimated tokens, about 748 by Opus's count.
+Next: the owner reads and approves the two texts, then runs `docs/REPLAY_EN_PROMPT.md` locally; the planner builds the
+blind page.
+
+---
+
 ## Independent harness documentation — 2026-11-28 (PST)
 
 Separated AI DM, OpenWorld and TOWN into independent researcher entry points. `HARNESS_INDEX.md` is the

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "scene": "t03",
+  "title": "Turn 3",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 3, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t3",
+  "createdAt": "2026-11-29T09:40:13.717Z",
+  "run": "real-replay-20261129-093744",
+  "record": "docs/runs/real-replay-20261129-093744.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "all",
+    "examplesPassages": 6
+  },
+  "before": {
+    "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+    "narration": "“Work, is it,” says Bess. “You owe me thirty crowns, Corin. Don't think I've forgotten.”"
+  },
+  "turns": [
+    {
+      "step": "t3",
+      "input": "I walk up to the toll-house and ask old Amyas whether anything strange has come up the river lately.",
+      "outcome": "committed",
+      "narration": "The toll-house stands on its own stilts where the quay ends. It's a tarred box with a ladder, a winch drum as wide as a cart wheel, and the great chain slung across the river mouth, sagging into brown water. The ladder rungs are slick. Behind you, Bess's broom starts up again, louder than the step needs.\n\nAmyas is where he always is, on a stool in the doorway with a blanket over his knees, his good eye on the water and the clouded one on nothing. He doesn't turn when your head comes up past the platform.\n\n\"Vale.\" He works his pipe from one side of his mouth to the other. \"Heard you'd gone inland. Mud didn't let go of you, then.\"\n\nYou ask your question. Has anything strange come up the river lately?\n\nHe takes a while over that, as if counting.\n\n\"Up, no. Down.\" He points the pipe stem at the chain. \"Barge. Twice since the new moon. Riding low, no lamp, no pole-light, nobody calling the toll. Came down past me in the black like a log.\"\n\n\"I wind that chain up at dusk. Every dusk. Fifty years.\" He turns his head and looks at you properly for the first time. \"Both nights I come out at the turn of the tide and she's already down. Pawl's lifted, drum's run out. Barge is gone over it and the water's flat.\"\n\nYou know that winch. The pawl that holds it locks with a key. One key hangs on a nail inside this door. The other is kept at the reeve's office.\n\nAmyas's free hand is turning something over in his fingers under the blanket's edge: a grey disc, dull, about the size of a crown. He doesn't show it to you. He doesn't put it away either.\n\n\"Told the new clerk. Lad with the clean cuffs.\" A short breath through the nose. \"He wrote it down. Then he asked me how my eyes were.\"\n\nThe pipe goes back between his teeth. He studies you the way he'd study a hull coming in without a flag.\n\n\"So who's asking? You back on the reeve's coin, Vale?\"",
+      "firstWordMs": 31663,
+      "textDoneMs": 73343,
+      "recordsDoneMs": 73343,
+      "durationMs": 73343,
+      "requests": 1,
+      "effort": "high",
+      "tension": "tense",
+      "tokens": {
+        "input": 34791,
+        "output": 7080,
+        "cached": 31928,
+        "cacheWrite": 2859,
+        "cacheWrite1h": 90
+      },
+      "cacheReadShare": 0.918,
+      "costUsd": 0.1631,
+      "quotable": {
+        "flags": [],
+        "lines": 9,
+        "costUsd": 0.000212,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "upsert_place",
+          "upsert_character",
+          "upsert_character",
+          "note_character",
+          "note_character",
+          "quest",
+          "quest",
+          "note_world",
+          "note_world",
+          "note_world",
+          "note_world",
+          "move_party",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "New place: Mudgate toll-house",
+          "Debt: Thirty crowns to Bess Harrow",
+          "Lead: The lampless barge",
+          "Travel: Mudgate toll-house (5 minutes)"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "tense",
+          "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.1631,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "scene": "t03",
+  "title": "Turn 3",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 3, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t3",
+  "createdAt": "2026-11-29T09:35:28.899Z",
+  "run": "real-replay-20261129-093400",
+  "record": "docs/runs/real-replay-20261129-093400.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "layer"
+  },
+  "before": {
+    "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+    "narration": "“Work, is it,” says Bess. “You owe me thirty crowns, Corin. Don't think I've forgotten.”"
+  },
+  "turns": [
+    {
+      "step": "t3",
+      "input": "I walk up to the toll-house and ask old Amyas whether anything strange has come up the river lately.",
+      "outcome": "committed",
+      "narration": "Bess's broom stops when you turn away.\n\n\"Ask him where his clerk's got to,\" she says to your back. \"Since you're after work.\" Then she goes back to sweeping.\n\nThe toll-house stands on its own pilings at the river end of the quay. You climb a ladder-stair green with weed to reach it. Below it the boom-chain hangs across the channel from a winch post, slack and dripping, and its links show orange wherever the tar has worn off. Amyas sits on a stool in the doorway with a blanket over his knees and a long brass spyglass across them. One of his eyes has gone milky. He doesn't get up.\n\nYou ask him your question. He lowers the glass.\n\n\"Up?\" He works his jaw. \"Nothing comes *up*. Eel boats. Salt out of Fenwick. Same as ever.\" He lifts the spyglass and points it down the channel, past the chain. \"It's what goes down.\"\n\nHe waits to see if you'll ask. Then he goes on anyway.\n\n\"Three nights out of the last ten. Flat barge, no mast, they pole her. Comes down on the ebb, past midnight. Sits low, lower than anything empty ought to sit. And she don't stop for the chain.\"\n\n\"Chain's raised at night,\" you'd think, and he sees you thinking it.\n\n\"Chain's *down* when I come out in the morning. Pin's back in its hole. Tidy.\" He taps the brass against his knee. \"Shows a lamp at the bow, hooded. One night the hood slipped. There was a heron painted on the glass.\"\n\nYou know that heron from the toll passes. It was the old reeve's mark, and it went out of use seven years ago when the new reeve put his own key on the papers. Nobody should be carrying it on a lamp.\n\nAmyas watches you, mostly with the good eye.\n\n\"Tobin had the night watch. Tobin's not been in for four days. Book hasn't balanced since he went.\" He nods back at the shelf inside the door. A fat ledger sits there, swollen with damp, with a pen laid across it. \"Two crowns a day to whoever can make it come out straight.\" He looks at you. \"You still count straight, Vale? Or did the reeve's lot knock that out of you?\"",
+      "firstWordMs": 41971,
+      "textDoneMs": 84120,
+      "recordsDoneMs": 84120,
+      "durationMs": 84120,
+      "requests": 1,
+      "effort": "high",
+      "tension": "tense",
+      "tokens": {
+        "input": 33687,
+        "output": 8359,
+        "cached": 30824,
+        "cacheWrite": 2859,
+        "cacheWrite1h": 90
+      },
+      "cacheReadShare": 0.915,
+      "costUsd": 0.18846,
+      "quotable": {
+        "flags": [],
+        "lines": 12,
+        "costUsd": 0.000199,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "advance_time",
+          "upsert_place",
+          "upsert_character",
+          "upsert_character",
+          "item",
+          "note_character",
+          "note_character",
+          "quest",
+          "quest",
+          "quest",
+          "note_world",
+          "note_world",
+          "note_world",
+          "note_world",
+          "move_party",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "Time passes: 10 minutes",
+          "New place: Mudgate toll-house",
+          "In the camp: Mudgate toll ledger",
+          "Debt: Thirty crowns to Bess Harrow",
+          "Quest: Balance the toll book (reward: Two crowns a day, paid by Amyas)",
+          "Lead: The barge with the heron lamp",
+          "Travel: Mudgate toll-house (3 minutes)"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "tense",
+          "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        },
+        {
+          "kind": "time_words",
+          "detail": "{\"turn\":\"6bf60bbb-544a-4e6d-817a-bf7a9422313f\",\"wrote\":[\"night\"],\"clock\":\"morning\",\"hhmm\":\"08:25\"}"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.18846,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}

@@ -224,6 +224,9 @@ export function speechProfilesBlock(source: RuntimeSource, input: TurnInput, mod
     (present.has(row.id) || controlled.has(row.id) || row.id === input.companionId));
   const people = order ? inCompanyOrder(listed, (row) => row.id, order) : listed;
   const name = (id: string) => snapshot.entities.find((e) => e.id === id)?.name ?? id;
+  // VOICE_EN_1 part 4: an English campaign reads the ты/вы of the stored address as familiar/formal.
+  const english = snapshot.settings.values.language !== "ru";
+  const form = (value: "ты" | "вы") => (english ? (value === "ты" ? "familiar" : "formal") : value);
   const lines: string[] = [];
   for (const row of people) {
     const speech = models.get(row.id)?.speech;
@@ -231,18 +234,27 @@ export function speechProfilesBlock(source: RuntimeSource, input: TurnInput, mod
     const parts = [speech.register, `sentences ${speech.sentenceLength}`];
     if (speech.tics.length) parts.push(`tics: ${speech.tics.map((t) => `«${t.phrase}» (${t.frequency})`).join(", ")}`);
     if (speech.neverSays.length) parts.push(`never says: ${speech.neverSays.join("; ")}`);
-    if (speech.address.length) parts.push(`address: ${speech.address.map((a) => `${name(a.actorId)} — ${a.form}`).join(", ")}`);
+    if (speech.address.length) parts.push(`address: ${speech.address.map((a) => `${name(a.actorId)} — ${form(a.form)}`).join(", ")}`);
     lines.push(`- ${row.name}: ${parts.join("; ")}`);
   }
   // Who spoke in the last narration without a profile: a present person whose name stands in a
-  // narration that has dialogue lines (a dash line or «…»); the hero's own words are the player's.
+  // narration that has dialogue lines (a dash line or «…»; in an English campaign also “…” or "…");
+  // the hero's own words are the player's.
   const lastNarration = [...snapshot.scenes].reverse().find((row) => row.role === "narration")?.body ?? "";
-  const hasDialogue = /(^|\n)\s*[—–-]\s\S/u.test(lastNarration) || /«[^»]{3,}»/u.test(lastNarration);
+  const hasDialogue = /(^|\n)\s*[—–-]\s\S/u.test(lastNarration) || /«[^»]{3,}»/u.test(lastNarration)
+    || (english && (/“[^”]{3,}”/u.test(lastNarration) || /"[^"\n]{3,}"/u.test(lastNarration)));
   const missing = hasDialogue ? people.filter((row) => !models.get(row.id)?.speech && narrationNamesPerson(lastNarration, row.name)).map((row) => row.name) : [];
   const head = lines.length ? `Speech profiles of the people in the scene (every line of theirs comes from these; a tic at most once a scene):\n${lines.join("\n")}` : "";
-  const ask = missing.length ? `${missing.join(", ")} spoke in the last turn without a speech profile: draft it this turn — ${role === "writer"
-    ? "in the ledger's people line say how they speak (register, sentence length, a tic with its frequency, what they never say, ты/вы towards the hero) so the bookkeeper records it"
-    : "note_character speech (register, sentence length, tics with a frequency, what they never say, ты/вы towards each person)"} — so every later line is theirs.` : "";
+  // VOICE_EN_1 part 4: the English profile names the habit set, the comic stance and the form of address (the stored
+  // profile has no field of its own for the stance: it rides in the register line).
+  const how = english
+    ? (role === "writer"
+      ? "in the ledger's people line say how they speak (register, sentence length, a habit set — one ending or gesture and three or four images from their own trade — what they call the hero, their comic stance: how they joke or that they never do, what they never say) so the bookkeeper records it"
+      : "note_character speech: register in a line with their comic stance (how they joke, or that they never do) and what they call the hero; sentence length; a habit set as tics with a frequency (one ending or gesture, three or four images from their own trade); what they never say; address towards each person (ты for familiar — a first name, «mate»; вы for formal — a title, «sir»)")
+    : (role === "writer"
+      ? "in the ledger's people line say how they speak (register, sentence length, a tic with its frequency, what they never say, ты/вы towards the hero) so the bookkeeper records it"
+      : "note_character speech (register, sentence length, tics with a frequency, what they never say, ты/вы towards each person)");
+  const ask = missing.length ? `${missing.join(", ")} spoke in the last turn without a speech profile: draft it this turn — ${how} — so every later line is theirs.` : "";
   return [head, ask].filter(Boolean).join("\n");
 }
 /** A person's name (any word of four letters or more, declined forms by a cut stem) in a text. */
@@ -734,7 +746,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff };
   const voiceMode = source.voiceMode ?? (source.voiceExamplesOn ? "five" : "off");
   const voice = voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
-  const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, voiceOptions);
+  const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, { ...voiceOptions, language });
   // Fix run B4: «Инструкции ведущего: русские» — the native Russian role, language line and headers for a Russian campaign.
   const ru = instructionsRu(source);
   // Game player 2: «pure simulation» — one line closes the frame (no plan, no secrets); everything else is the same.
@@ -744,7 +756,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
     describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null)].filter(Boolean).join("\n\n");
   layers.push({ layer: 1, budgetTokens: DOSSIER_BUDGETS.layer1 + (examples.mode === "all" ? Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, source.voiceTokenCap ?? VOICE_TOKEN_CAP_DEFAULT)) : 0),
-    usedTokens: estimateTokens(howToDm), dropped: examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : [] });
+    usedTokens: estimateTokens(howToDm), dropped: [...(examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : []),
+      // VOICE_EN_1: what the examples left out on purpose (counted, never silent).
+      ...(examples.mode !== "off" && examples.otherLanguage ? [`voice examples: ${examples.otherLanguage} passage(s) not in the campaign's language`] : [])] });
   const selectedCards = (craft?.cards ?? []).filter((card) => cardForRole(card.role, role));
   const cardsText = craftCardsBlock(selectedCards);
 

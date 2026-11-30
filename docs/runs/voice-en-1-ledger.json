@@ -1,0 +1,125 @@
+{
+  "capUsd": 8,
+  "entries": [
+    {
+      "run": "real-replay-20261129-092819",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice off; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:28:19.302Z",
+      "reservedUsd": 1.5,
+      "spentUsd": 0,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:28:19.836Z",
+      "record": "docs/runs/real-replay-20261129-092819.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-092820",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice layer; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:28:20.436Z",
+      "reservedUsd": 1.5,
+      "spentUsd": 0,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:28:20.982Z",
+      "record": "docs/runs/real-replay-20261129-092820.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-092821",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice five; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:28:21.519Z",
+      "reservedUsd": 1.5,
+      "spentUsd": 0,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:28:22.056Z",
+      "record": "docs/runs/real-replay-20261129-092821.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-092822",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice all; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:28:22.650Z",
+      "reservedUsd": 1.5,
+      "spentUsd": 0,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:28:23.191Z",
+      "record": "docs/runs/real-replay-20261129-092822.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-092853",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice off; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:28:53.331Z",
+      "reservedUsd": 2,
+      "spentUsd": 0.3142,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:31:09.865Z",
+      "record": "docs/runs/real-replay-20261129-092853.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-093110",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice layer; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:31:10.539Z",
+      "reservedUsd": 2,
+      "spentUsd": 0.3981,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:32:22.050Z",
+      "record": "docs/runs/real-replay-20261129-093110.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-093246",
+      "what": "real replay: 1 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice off; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:32:46.543Z",
+      "reservedUsd": 3,
+      "spentUsd": 0.1415,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:33:59.416Z",
+      "record": "docs/runs/real-replay-20261129-093246.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-093400",
+      "what": "real replay: 1 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice layer; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:34:00.087Z",
+      "reservedUsd": 3,
+      "spentUsd": 0.1885,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:35:28.902Z",
+      "record": "docs/runs/real-replay-20261129-093400.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-093529",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice five; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:35:29.761Z",
+      "reservedUsd": 3,
+      "spentUsd": 0.5391,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:37:44.105Z",
+      "record": "docs/runs/real-replay-20261129-093529.jsonl"
+    },
+    {
+      "run": "real-replay-20261129-093744",
+      "what": "real replay: 2 turns × A on VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's); voice all; craft live",
+      "provider": "openrouter",
+      "endpointHost": "openrouter.ai",
+      "startedAt": "2026-11-29T09:37:44.868Z",
+      "reservedUsd": 3,
+      "spentUsd": 0.5652,
+      "settled": true,
+      "finishedAt": "2026-11-29T09:40:13.719Z",
+      "record": "docs/runs/real-replay-20261129-093744.jsonl"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "scene": "t03",
+  "title": "Turn 3",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 3, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t3",
+  "createdAt": "2026-11-29T09:37:44.101Z",
+  "run": "real-replay-20261129-093529",
+  "record": "docs/runs/real-replay-20261129-093529.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "five",
+    "examplesPassages": 6
+  },
+  "before": {
+    "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+    "narration": "“Work, is it,” says Bess. “You owe me thirty crowns, Corin. Don't think I've forgotten.”"
+  },
+  "turns": [
+    {
+      "step": "t3",
+      "input": "I walk up to the toll-house and ask old Amyas whether anything strange has come up the river lately.",
+      "outcome": "committed",
+      "narration": "The toll-house steps are slick with river-weed. Up at the top the winch-house squats beside the chain post, and somebody has put a new brass padlock on its door over the winter. Last autumn it had a peg on a string. The padlock is bright and stamped with the reeve's mark, the only clean thing on the whole platform.\n\nAmyas sits on his stool at the rail with a pipe that went out some time ago. He watches you come up the last few steps and doesn't move.\n\n\"Corin Vale.\" He turns back to the water. \"Thought they'd run you off for good.\"\n\nYou ask him your question. He thinks about it for a while. Below him the tide is running out brown and quick, pulling at the stilts.\n\n\"River's always bringing up strange. Dead dog Thursday. A hat.\" He knocks the pipe against the rail, finds nothing in it, and puts it back in his teeth. \"Hat was decent.\"\n\nThe wind turns over a gull feather on the boards between you.\n\n\"I put the chain up at dusk. Same as always. Grease the pawl, set it, go home.\" His thumb points over his shoulder at the padlock without his head turning. \"Three mornings this fortnight the grease on that pawl's been wiped. Wiped the wrong way. Somebody's let my chain down in the night and put it back up.\" He chews the pipe stem. \"And that's their lock. Not mine. I haven't got the key.\"\n\nHe looks at you properly for the first time: your coat, your boots, the brass rule in your pocket.\n\n\"What's it to you, anyway? You've no post here.\"",
+      "firstWordMs": 32475,
+      "textDoneMs": 68876,
+      "recordsDoneMs": 68876,
+      "durationMs": 68876,
+      "requests": 1,
+      "effort": "high",
+      "tension": "tense",
+      "tokens": {
+        "input": 34629,
+        "output": 6676,
+        "cached": 31766,
+        "cacheWrite": 2859,
+        "cacheWrite1h": 90
+      },
+      "cacheReadShare": 0.917,
+      "costUsd": 0.15481,
+      "quotable": {
+        "flags": [],
+        "lines": 9,
+        "costUsd": 0.000153,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "upsert_place",
+          "upsert_character",
+          "note_character",
+          "note_character",
+          "quest",
+          "quest",
+          "note_world",
+          "note_world",
+          "note_world",
+          "move_party",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "New place: Mudgate toll-house",
+          "Debt: Thirty crowns to Bess Harrow",
+          "Lead: The chain in the night",
+          "Travel: Mudgate toll-house (8 minutes)"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "tense",
+          "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        },
+        {
+          "kind": "time_words",
+          "detail": "{\"turn\":\"6bf60bbb-544a-4e6d-817a-bf7a9422313f\",\"wrote\":[\"night\"],\"clock\":\"morning\",\"hhmm\":\"08:25\"}"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.15481,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}

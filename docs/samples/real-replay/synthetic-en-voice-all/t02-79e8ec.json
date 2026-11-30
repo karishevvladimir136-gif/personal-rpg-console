@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "scene": "t02",
+  "title": "Turn 2",
+  "description": "VOICE_EN_1 smoke: a synthetic English harbour campaign (written for the stage; nothing of the owner's): the owner's own turn 2, replayed from the state before it; one turn per variant.",
+  "language": "en",
+  "keyStep": "t2",
+  "createdAt": "2026-11-29T09:38:55.759Z",
+  "run": "real-replay-20261129-093744",
+  "record": "docs/runs/real-replay-20261129-093744.jsonl",
+  "variant": {
+    "id": "A",
+    "label": null,
+    "runtime": "single",
+    "writer": "anthropic/claude-opus-5-5",
+    "bookkeeper": null,
+    "effort": "high",
+    "craft": "live",
+    "voice": "all",
+    "examplesPassages": 6
+  },
+  "before": {
+    "input": "I look around the quay: who's here, and what's changed since last autumn.",
+    "narration": "You look around: the quay, the barges, Bess at the Lamprey's door with her broom, and up at the toll-house old Amyas watching the river."
+  },
+  "turns": [
+    {
+      "step": "t2",
+      "input": "I go up to Bess. I tell her I remember the debt and I'll pay it, but first I need work. What's the talk on the quay?",
+      "outcome": "committed",
+      "narration": "Bess keeps sweeping until you're at the bottom of the step. Then she leans the broom on the doorpost and folds her arms. The door behind her is propped open, and the kitchen smell comes out over both of you: eel fat, smoke, yesterday's onions.\n\n\"Thirty,\" she says. \"Good. I was afraid you'd remember it as twenty.\"\n\nShe lets you finish about the work, and she doesn't nod. She looks at your boots instead. The causeway has put mud on them up to the ankle.\n\n\"Work in your trade.\" She says it flat. \"Not much call for a clerk the toll-house threw out.\"\n\nShe looks up the quay to where Amyas sits on his bench by the boom with his pipe cold in his teeth.\n\n\"Reeve's put the Marle boy in your old chair. Barges sit at the boom half the morning while he counts on his fingers. Amyas does the sums for him, and nobody pays Amyas.\" She picks a splinter off the broom handle. \"That's no use to you. They won't have you back up there.\"\n\nA gull drops onto the rail and she flaps her apron at it without looking.\n\n\"Nan Goss. Ebb went in off the Shoals at Michaelmas. You won't have heard.\" A short breath through her nose. \"He swam worse than you, and he still went out past the posts. She's got his books and she can't make head nor tail of them. Pell's been round to the stilt-house twice with a paper. She'd pay someone who can read.\"\n\nFrom the way she says it, whatever Nan Goss can pay won't be much. A widow who sells eels might have a few crowns, if she has anything.\n\n\"And the bell crew brought something up off the old Margery wreck on Tuesday. Been drinking on it since, and not one of them will say what it is.\" She shrugs. \"Could be a pot. Usually is.\"\n\nShe takes up the broom again and gives the step one hard stroke, right where you're standing.\n\n\"Go and see Nan. Her place is the third stilt-house past the eel-weirs, the one with the blue shutter.\" Another stroke. \"Whatever she pays you, Vale, the first of it comes here. Are you eating, or just talking?\"",
+      "firstWordMs": 26043,
+      "textDoneMs": 66205,
+      "recordsDoneMs": 66205,
+      "durationMs": 66205,
+      "requests": 1,
+      "effort": "high",
+      "tension": "calm",
+      "tokens": {
+        "input": 34582,
+        "output": 6639,
+        "cached": 0,
+        "cacheWrite": 34578,
+        "cacheWrite1h": 31928
+      },
+      "cacheReadShare": 0,
+      "costUsd": 0.40207,
+      "quotable": {
+        "flags": [],
+        "lines": 12,
+        "costUsd": 0.000289,
+        "error": null
+      },
+      "tools": {
+        "accepted": [
+          "advance_time",
+          "upsert_character",
+          "note_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_character",
+          "upsert_place",
+          "upsert_place",
+          "upsert_place",
+          "quest",
+          "quest",
+          "note_world",
+          "note_world",
+          "item",
+          "finish_turn"
+        ],
+        "rejected": [],
+        "player": [
+          "Time passes: 10 minutes",
+          "New place: The Goss stilt-house",
+          "New place: Mudgate toll-house",
+          "New place: The Shoals",
+          "Debt: Thirty crowns to Bess Harrow",
+          "Lead: Ebb Goss's books",
+          "Gained: brass rule"
+        ],
+        "rolls": []
+      },
+      "diagnostics": [
+        {
+          "kind": "depth",
+          "effort": "high",
+          "tension": "calm",
+          "reason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+        }
+      ],
+      "leaks": []
+    }
+  ],
+  "totals": {
+    "costUsd": 0.40207,
+    "committed": 1,
+    "failed": 0,
+    "leaks": 0
+  }
+}
