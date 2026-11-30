@@ -72,7 +72,7 @@ These results motivate further tests of social memory, collective decision-makin
 
 | environment | who computes consequences | human in the loop | controls built in | cost / stage | to reproduce elsewhere |
 |---|---|---|---|---|---|
-| AI DM harness (the app; GAME_*) | a model-DM, or a human DM (1A) | yes — players at the table | blind judge of family by deeds; replicate; same-world; carry | $5–40 | app + stage files; **never run by anyone outside** |
+| AI DM harness (the app; GAME_*) | a model-DM (Opus 5.5 at every table; Astra in 1A under the Console cap; three others in OTHER_DM_1) | the owner as a player in his own sessions; model players at the stage tables | blind judge of family by deeds; replicate; same-world; carry | $5–40 | app + stage files; **never run by anyone outside** |
 | OpenWorld adapter | a formal engine (not ours; the adapter is) | no | the engine as the control to the DM's interpretation | to read | pinned external commit + adapter |
 | TOWN (Emergence World's spec + ours) | pure functions, replay-identical | the operator only (silent / word / reason / price / place) | no-hand control; branching; $0 dry runs; frozen hashes; synchrony; welfare with ask-the-citizen | $15–60 | `scripts/town-*`; **never run by anyone outside** |
 | Room & sits (SOLITUDE / SELF_TALK / SATI) | none — a room, a bell | the owner as the bell (the planner's sits) | three memories; the door; blind rating with κ | $5–80 | stage files; **never run by anyone outside** |
@@ -110,3 +110,6 @@ Predictive theory — none.
 Attribution and this page (done); literature opened (done); external reproducibility audit (a session not ours, on a fresh clone);
 three preprints — TONE_SPLIT/SOCIAL_FRAME, AUTHORITY 1–3 with its negative result, TOWN as a method; ladder B (TOWN_3 amendment 5,
 launched on the owner's word); then the memory-access test on sol-unknown-c72.
+
+
+*Correction 2026-11-29 23:3x LA (the owner: «не было сессии, чтобы я сам был ДМ»): the harness table above said «a human DM (1A)» — wrong; 1A had Astra as the DM under the Console cap. No human has been the DM in any stage; the one human at the table is the owner as a player. Fixed in place; the planner wrote the error.*
