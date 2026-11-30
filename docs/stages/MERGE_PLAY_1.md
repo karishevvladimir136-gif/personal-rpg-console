@@ -35,3 +35,12 @@ Three lines at the top: merged cleanly / with N conflicts (listed); suite count;
 chain, the fresh-clone English turn on the stand-in, the CLOUD.md row. No paid call; `APP_*` and `*_KEY` removed from every
 app process; never `.env.local`; the kit untouched. Write `docs/runs/merge-play-1-report.md`; push `claude/play-1`. Nothing
 to main. English, briefly.»
+
+## Amendment 1 (2026-11-29 23:3x LA; from the morning wake-up's correction of 09:43) — two code changes left behind on 2026-11-09
+`claude/intelligent-einstein-p2rs50` (3b93575a, 2026-11-09; the branch where PARTY_2 finished) carries two `src/` changes that
+none of the three branches has: `company.ts` COMPANY_CLOSE (A7 by harness, 036cef52) and `turn-engine.ts` — the table fact
+pinned **after** the turn's commit (663de660; before it, the out-of-game fact question failed with «conflict»). Verified by the
+planner: `git diff 8bde5a8a 3b93575a -- src/` is two files, +17 −6, and applies cleanly to voice-en-1 (`git apply --check`);
+their tests are `tests/game-party-2-table-fact.test.mjs` and `tests/game-party-2.test.mjs` on that branch. **Step 1b:** after the
+merge, apply that diff (`git diff 8bde5a8a 3b93575a -- src/ | git apply`), bring the two test files over, run them; one commit
+naming both source commits. Add the branch to CLOUD.md's table as the 11-09 row it should have had.
