@@ -105,7 +105,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => {
             const at = cellCentreCss(layout, row.cells[0][0], row.cells[0][1]);
-            return <span key={row.key} className={s.label} style={{ left: at.left - at.size / 2 + 2, top: at.top - at.size / 2 - Math.max(11, at.size * 0.3) - 2, fontSize: Math.max(10, at.size * 0.26) }}>{row.label}</span>;
+            return <span key={row.key} className={s.label} style={{ left: at.left - at.size / 2 + 2, top: at.top - at.size / 2 - Math.max(11, at.size * 0.3) - 2, fontSize: Math.max(13, at.size * 0.26) }}>{row.label}</span>;
           })}
           {state.tokens.map((row) => {
             const at = cellCentreCss(layout, row.x, row.y);

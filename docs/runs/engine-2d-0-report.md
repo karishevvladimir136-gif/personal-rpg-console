@@ -156,7 +156,12 @@ Part C needs **none** of these: every pixel is procedural. Store assets matter o
 ## Verification
 
 - `pnpm typecheck` ✓ · `pnpm lint --max-warnings 0` ✓ (built engine runtimes under `public/preview/live2d/engine-*`
-  added to ESLint's ignores) · `pnpm build` ✓ · `tests/engine-2d-0.test.mjs` 5/5 ✓ · full suite: FULL_SUITE_RESULT.
+  added to ESLint's ignores) · `pnpm build` ✓ · `tests/engine-2d-0.test.mjs` 5/5 ✓ · full suite (one fresh run): 3,150 — 3,116 pass, 3 fail, 3
+  cancelled, 28 skip. One failure was this stage's (`fix-s2-f2`: a 12 px map label under the owner's 13 px floor) —
+  fixed, that file 11/11, the new file 5/5, typecheck, lint and build re-run green, C's check re-run 4/4. The other two
+  failures (`mega-dm-bakeoff-completion`, `mega-dm-living-smoke`: «fatal: bad object 33c6163…», commits missing from
+  this shallow clone) and the three cancellations (`d2a-composition`) reproduce identically on an untouched
+  `origin/claude/play-1` worktree in this container: not caused by this branch.
 - Headless checks on `next start`: A 4/4, C 4/4, B 1/4 (the bridge), each run three times for A and C.
 
 ## Files

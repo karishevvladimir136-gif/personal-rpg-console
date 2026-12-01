@@ -23,7 +23,9 @@ complete; **owner decision pending** (go on to ENGINE_2D_1, and on which rendere
   state 1.9–2.1 s. Recommended for ENGINE_2D_1 (battle map + region map; paintings kept for scenes).
 - Preview routes `/preview/live2d/engine` and `/preview/live2d/gl` exist only with `LIVE2D_ENGINE_PREVIEW=1`; engine
   builds are gitignored. The React battle map's drag now uses the shared `moveIntent` (same words).
-- **Verification:** typecheck, zero-warning lint, build, `tests/engine-2d-0.test.mjs` 5/5; full suite in the report.
+- **Verification:** typecheck, zero-warning lint, build, `tests/engine-2d-0.test.mjs` 5/5; full suite 3,150: 3,116 pass,
+  28 skip, 3 fail + 3 cancelled — one fail was ours (a 12 px label; fixed, file re-run green), the rest reproduce on
+  untouched `claude/play-1` here (shallow-clone git objects, a timing cancellation).
 
 ---
 

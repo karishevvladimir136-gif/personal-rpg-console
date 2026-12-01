@@ -2,6 +2,6 @@
 .wrap { position: relative; width: 100%; height: 100%; }
 .canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; image-rendering: pixelated; }
 .overlay { position: absolute; inset: 0; pointer-events: none; }
-.label { position: absolute; white-space: nowrap; color: #f3ead8; text-shadow: 0 1px 0 #000, 0 0 3px #000; font-size: 12px; line-height: 1; }
+.label { position: absolute; white-space: nowrap; color: #f3ead8; text-shadow: 0 1px 0 #000, 0 0 3px #000; font-size: 13px; line-height: 1; }
 .initials { position: absolute; transform: translate(-50%, -54%); color: #f6efe0; font-weight: 700; text-shadow: 0 1px 0 #0009; line-height: 1; }
 .failed { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; padding: 20px; text-align: center; }

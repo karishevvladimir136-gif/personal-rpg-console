@@ -1,14 +1,14 @@
 {
   "renderer": "gl",
   "base": "http://127.0.0.1:3108",
-  "at": "2026-12-01T02:46:34.625Z",
+  "at": "2026-12-01T03:18:23.938Z",
   "steps": [
     {
       "name": "loads and draws the state it was sent",
       "ok": true,
       "key": "kj85qx",
       "engine": "webgl2 · WebGL 2.0 (OpenGL ES 3.0 Chromium)",
-      "ms": 1950
+      "ms": 1979
     },
     {
       "name": "a state update redraws",
@@ -40,9 +40,9 @@
   "browser": "chromium 158.0.8127.36",
   "offsite": [],
   "cold": {
-    "toFirstDrawMs": 1950,
-    "pageFirstDrawMs": 1266,
-    "bytes": 657578,
+    "toFirstDrawMs": 1979,
+    "pageFirstDrawMs": 1300,
+    "bytes": 657583,
     "requests": 41,
     "large": [
       {
@@ -73,7 +73,7 @@
     "adapter": "adapter"
   },
   "warm": {
-    "toFirstDrawMs": 5180,
+    "toFirstDrawMs": 4638,
     "bytes": 12890,
     "requests": 41,
     "large": []
