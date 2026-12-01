@@ -144,5 +144,7 @@ Branch `claude/engine-2d-2` from `origin/claude/engine-2d-1` (94cdbd0c). 2026-12
 - Headless checks on `next start` (`docs/runs/engine-2d-2/checks/`): scene (a) 9/9, scene (b) 9/9, region 10/10, battle
   9/9, **scene (a) over the paintings 9/9**, **battle with tiles 9/9**; ENGINE_2D_0's own check of the battle map 4/4;
   the sound check 12/12. The new routes are 404 without `LIVE2D_ENGINE_PREVIEW=1`.
-- `pnpm typecheck` ✓ · `pnpm lint --max-warnings 0` ✓ · `pnpm build` ✓ · the full suite: see the report.
+- `pnpm typecheck` ✓ · `pnpm lint --max-warnings 0` ✓ · `pnpm build` ✓ · the full suite: 3,171 — 3,141 pass, 28 skip,
+  2 fail (`fix-s3-accept-b`: two texts Part 1 changed; fixed in the code, that file re-run green with the engine and
+  live2d tests, 69/69).
 - Ledger total $3.715492; fal balance $51.39322366 → $47.94773166.

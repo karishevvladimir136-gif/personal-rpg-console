@@ -177,8 +177,13 @@ gzip -9): scene **62.4 KB raw / 18.1 KB gzip** (was 48.2 / 16.3), region **39.3 
 - Headless checks on `next start` (`checks/*-check.json`): scene (a) **9/9**, scene (b) **9/9**, region **10/10**,
   battle **9/9**, scene (a) over the paintings **9/9**, battle with tiles **9/9**; ENGINE_2D_0's own battle check **4/4**;
   the sound check **12/12**. 0 off-site requests, 0 page errors.
-- Full suite (`node --test --test-concurrency=2 tests/*.test.mjs`, one fresh run, keys removed): **running when this report
-  was pushed; its count follows in the last commit.**
+- Full suite (`node --test --test-concurrency=2 tests/*.test.mjs`, one fresh run, keys removed): **3,171 tests — 3,141
+  pass, 28 skip, 2 fail, 0 cancelled.** Both fails were this stage's, in `tests/fix-s3-accept-b.test.mjs`, which pins two
+  texts Part 1 had changed: the sheet prompt's language sentence (the shape/weather clause had been appended to it; now
+  its own sentence) and the redraw's save line (`sheet: written.sheet`; the owner's values are now merged into
+  `written.sheet` the line before). Fixed in the code, not the test; that file with the engine and live2d tests re-ran
+  **69/69**, typecheck, zero-warning lint and the build green. The full suite was not run a second time. ENGINE_2D_1's
+  two git-history fails and three cancellations did not recur here (the clone has its full history).
 - Not verified: a real phone or a real GPU (all of the above is headless Chromium with software GL here); the sheet
   editor's shape select in the live game screen (typecheck and lint only); how the sounds sound.
 

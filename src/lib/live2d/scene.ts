@@ -70,7 +70,8 @@ export function sheetRequest(source: SheetSource) {
     `shape: what the feature looks like, exactly one of these words: ${FEATURE_SHAPES.join(", ")} — the nearest silhouette (a headframe or a bell tower is tower, a market stall is counter, a fence is wall, a signpost or marker stakes are post, a chest is crate, a brazier or a campfire is fire); null when none fits.`,
     `weather: the weather the passages imply right now, exactly one of: ${SCENE_WEATHERS.join(", ")}; null when they say nothing about it (indoors, give the weather outside only when the passages name it).`,
     "light: the light sources and their quality, one clause. timeOfDay: the time of day the passages imply, or null. never: things that must not be drawn because the story rules them out or would invent a fact (an invented forge, a second door, a lantern nobody has) — 2–6 items. crowded: true only if the place is said to be full of people (a market).",
-    `Use only what the records and passages say and what such a place plainly has; never invent people, exits to places that are not known, or story facts (a body, a hidden door, a forge nobody mentioned). Write summary, description, light and never in ${language}, the campaign's language; brief is always plain English; labels and names in ${language}; shape and weather are always one of the English words above (or null).`,
+    `Use only what the records and passages say and what such a place plainly has; never invent people, exits to places that are not known, or story facts (a body, a hidden door, a forge nobody mentioned). Write summary, description, light and never in ${language}, the campaign's language; brief is always plain English; labels and names in ${language}.`,
+    "shape and weather are always one of the English words above, or null.",
   ].join("\n");
   const user = [
     `The place: ${source.place.name}.`,
