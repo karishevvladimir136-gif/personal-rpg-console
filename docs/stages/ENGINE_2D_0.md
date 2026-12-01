@@ -42,6 +42,26 @@ files on its servers). Every Summer command is run with the network log on; what
 9. **Assets:** read the asset store's licence terms (quoted); take **no** assets into the repo in this stage — list what a
    battle map and a region map would need (tilesets, tokens, UI) and which licences they come under.
 
+## Part C — no engine: a bespoke procedural WebGL2 renderer (the third candidate)
+Owner (17:49 → 17:51 LA): xikhar's «Emberwick» — a pixel metroidvania «using Fable 5.2 and fal MCP in a day. Runs in the
+browser. No game engine. No libraries. No sprites. Everything is procedural and rendered natively as pixels in real time
+using WebGL2.» The planner cloned `xikhar/emberwick-demo` (one `index.html`, 11.4 MB: an importmap of 168 ES modules inlined
+as base64, 3.0 MB of JS — `engine/` with its own WebGL2 renderer and a GI pass, `game/` with scenery themes, materials,
+flora, a player rig; 202 audio clips as data URIs — the fal part; «MIT» in the code). Read it for its shape, **take nothing
+from it** (another author's code; not vendored, not copied).
+10. The same battle map from the same JSON, drawn by **our own** WebGL2 renderer inside the Next app (`src/lib/live2d-gl/*`,
+    TypeScript, no library): tiles and tokens as procedural pixels (materials from a small theme — stone, wood, water, snow),
+    the hero's legal moves lit, a click → the same intent string. No sprites, no store assets, no engine. Served at
+    `/preview/live2d/gl` beside A and B; the same headless check, the same measures (bundle size, cold load, browsers —
+    WebGL2 runs where WebGPU does not).
+11. Note what a **region map** and a **scene with hotspots** would need from this path (themes per place kind; where the
+    DM's structure ends and the renderer's invention begins) — list only, build nothing more.
+12. If the environment offers Fable 5.2 as a session model, Part C may be written by it and the report says so; otherwise
+    Opus 5.5 as the rest.
+
+The six lines at the top of the report become **A · B · C** columns. «Needs the owner» adds the third option: the bespoke
+renderer for the battle map and the region map, pictures kept for scenes.
+
 ## What the report holds
 Six lines at the top: **embeds in our page (A yes/no · B yes/no); takes live state and returns a click (A · B); build size
 and cold load (A · B); browsers (A · B); what Summer sent off the machine (hosts, counts); Summer's licence (quoted, or
