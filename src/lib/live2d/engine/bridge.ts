@@ -4,15 +4,18 @@
 // call). The page accepts an intent only when it is one of the legal moves of
 // the state it sent: a renderer can show and pick, never invent.
 import type { EngineBattleState } from "./battle-state.ts";
+import { sceneIntents, type EngineSceneState } from "./scene-state.ts";
 
 export const ENGINE_CHANNEL = "rpg-live2d-engine";
-export type PageToEngine = { channel: typeof ENGINE_CHANNEL; type: "state"; state: EngineBattleState };
+/** ENGINE_2D_1: every screen's state goes through the same bridge; `kind` tells them apart. */
+export type EngineState = EngineBattleState | EngineSceneState;
+export type PageToEngine = { channel: typeof ENGINE_CHANNEL; type: "state"; state: EngineState };
 export type EngineToPage =
   | { channel: typeof ENGINE_CHANNEL; type: "ready"; renderer: string }
   | { channel: typeof ENGINE_CHANNEL; type: "drawn"; key: string; tokens: number; reach: number }
   | { channel: typeof ENGINE_CHANNEL; type: "intent"; key: string; text: string };
 
-export const stateMessage = (state: EngineBattleState): string => JSON.stringify({ channel: ENGINE_CHANNEL, type: "state", state } satisfies PageToEngine);
+export const stateMessage = (state: EngineState): string => JSON.stringify({ channel: ENGINE_CHANNEL, type: "state", state } satisfies PageToEngine);
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const short = (v: unknown, max: number) => (typeof v === "string" && v.length > 0 && v.length <= max ? v : null);
@@ -32,8 +35,16 @@ export function parseEngineMessage(data: unknown): EngineToPage | null {
   return null;
 }
 
-/** The intent the action box takes: only a legal move of the state on screen, word for word. */
-export function acceptIntent(state: EngineBattleState, message: { key: string; text: string }): string | null {
+/** The words a state offers: the hero's legal moves (battle), the hotspots' and exits' words (scene). */
+export function stateIntents(state: EngineState): string[] {
+  switch (state.kind) {
+    case "battle-map": return state.reach.map((row) => row.intent);
+    case "scene": return sceneIntents(state);
+  }
+}
+
+/** The intent the action box takes: only one of the state's own intents, of the state on screen, word for word. */
+export function acceptIntent(state: EngineState, message: { key: string; text: string }): string | null {
   if (message.key !== state.key) return null;
-  return state.reach.some((row) => row.intent === message.text) ? message.text : null;
+  return stateIntents(state).includes(message.text) ? message.text : null;
 }

@@ -80,7 +80,8 @@ export function legalMoves(field: Field, hero: Fighter | null, activeId: string 
   return reach;
 }
 
-function hash(text: string): string {
+/** The short stable key of a state's body (FNV-1a), shared by every engine state. */
+export function engineHash(text: string): string {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
   return (h >>> 0).toString(36);
@@ -118,5 +119,5 @@ export function engineBattleState(input: {
     features: field.features.map((row) => ({ key: row.key, kind: row.kind, label: row.label, cells: row.cells.map(([x, y]) => [x, y] as [number, number]), cover: row.cover ?? null, heightFeet: row.heightFeet ?? null })),
     light, seen, tokens, reach: legalMoves(field, hero, input.activeId, fighters, language, heroDown),
   };
-  return { ...body, key: hash(JSON.stringify(body)) };
+  return { ...body, key: engineHash(JSON.stringify(body)) };
 }

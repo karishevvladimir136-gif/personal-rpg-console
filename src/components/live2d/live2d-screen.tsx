@@ -11,7 +11,7 @@ import { loadMapLayout } from "@/lib/map/placement-client";
 import { appendToComposerDraft, draftStorage } from "@/lib/ui/composer-draft";
 import { anchorFor, pictureCostUsdMicros, type PublicPicture } from "@/lib/visual-frame/pictures";
 import { usd } from "@/lib/visual-frame/fal-image";
-import { emptyLive2dBoard, regionMapOf, sceneOf, MARKER_VISIBILITIES, type Live2dBoard, type MarkerVisibility, type Poi, type SceneSheet } from "@/lib/live2d/contracts";
+import { emptyLive2dBoard, regionMapOf, sceneOf, FEATURE_STATES, MARKER_VISIBILITIES, SCENE_WEATHERS, type FeatureState, type Live2dBoard, type MarkerVisibility, type Poi, type SceneSheet, type SceneWeather } from "@/lib/live2d/contracts";
 import { defaultLive2dTransport, type Live2dAction, type Live2dTransport } from "@/lib/live2d/client";
 import { live2dCrumbs, live2dMapOpening, live2dOpeningLevel, live2dView, parentChain, type Live2dLevel, type Live2dPin } from "@/lib/live2d/hierarchy";
 import { markerLabel, trackedPlaceIds, visiblePins } from "@/lib/live2d/markers";
@@ -52,6 +52,13 @@ export type Live2dPreviewInput = {
 type Position = { level: Live2dLevel; focusId: string | null };
 
 const pct = (value: number) => `${(value * 100).toFixed(2)}%`;
+/** ENGINE_2D_1: the scene sheet's editable part — the words, the weather, and each feature's state (null = not recorded). */
+type SheetDraft = { summary: string; light: string; never: string; weather: SceneWeather | null; states: Record<string, FeatureState | null> };
+const weatherWord = (value: SceneWeather, language: "ru" | "en") => (language === "ru"
+  ? { clear: "ясно", overcast: "пасмурно", rain: "дождь", snow: "снег", fog: "туман" } : { clear: "clear", overcast: "overcast", rain: "rain", snow: "snow", fog: "fog" })[value];
+const featureStateWord = (value: FeatureState, language: "ru" | "en") => (language === "ru"
+  ? { open: "открыто", closed: "закрыто", lit: "горит свет", unlit: "погашено", burning: "в огне", broken: "сломано" }
+  : { open: "open", closed: "closed", lit: "lit", unlit: "unlit", burning: "burning", broken: "broken" })[value];
 const busy = (board: Live2dBoard) => board.scenes.some((row) => row.status === "drawing") || board.regionMaps.some((row) => row.status === "drawing");
 
 export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2dTransport, onSaved, entry = "live", tools }: {
@@ -405,7 +412,7 @@ function SceneLevel({ snapshot, play, board, locationId, urlFor, anchorUrl, send
   const pois = useMemo(() => (locationId ? scenePois(board.pois, snapshot, locationId, { presentIds, includeHidden: editing }) : []), [board.pois, snapshot, locationId, presentIds, editing]);
   const art = urlFor(scene?.pictureId ?? null) ?? (locationId ? anchorUrl({ kind: "location", id: locationId }, "location") : null);
   const [comment, setComment] = useState("");
-  const [sheetDraft, setSheetDraft] = useState<{ summary: string; light: string; never: string } | null>(null);
+  const [sheetDraft, setSheetDraft] = useState<SheetDraft | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -453,10 +460,14 @@ function SceneLevel({ snapshot, play, board, locationId, urlFor, anchorUrl, send
     : scene.status === "failed" ? { text: `${c("Сцену нарисовать не удалось", "The scene could not be drawn")}${scene.error ? `: ${scene.error}` : "."}`, warn: true }
     : scene.status === "draft" ? { text: c("Лист сцены готов; картинка ещё не нарисована.", "The scene sheet is ready; the picture is not drawn yet."), warn: false } : null;
   const price = usd(pictureCostUsdMicros("quality", "scene"));
-  const draft = sheetDraft ?? (scene ? { summary: scene.sheet.summary, light: scene.sheet.light, never: scene.sheet.never.join("\n") } : { summary: "", light: "", never: "" });
+  const draft: SheetDraft = sheetDraft ?? (scene
+    ? { summary: scene.sheet.summary, light: scene.sheet.light, never: scene.sheet.never.join("\n"), weather: scene.sheet.weather ?? null, states: Object.fromEntries(scene.sheet.features.map((row) => [row.key, row.state ?? null])) }
+    : { summary: "", light: "", never: "", weather: null, states: {} });
   const saveSheet = () => {
     if (!scene) return;
-    const sheet: SceneSheet = { ...scene.sheet, summary: draft.summary.trim(), light: draft.light.trim(), never: draft.never.split(/\n/).map((row) => row.trim()).filter(Boolean) };
+    // ENGINE_2D_1: the weather and each feature's state are the owner's to set (absent = not recorded).
+    const sheet: SceneSheet = { ...scene.sheet, summary: draft.summary.trim(), light: draft.light.trim(), never: draft.never.split(/\n/).map((row) => row.trim()).filter(Boolean),
+      weather: draft.weather, features: scene.sheet.features.map((row) => ({ ...row, state: draft.states[row.key] ?? null })) };
     void send("scene.sheet.save", { locationId: scene.locationId, expectedRevision: scene.revision, sheet });
   };
   const token = (poi: Poi) => {
@@ -525,6 +536,26 @@ function SceneLevel({ snapshot, play, board, locationId, urlFor, anchorUrl, send
             <label className={s.field}>{c("Чего здесь никогда нет (по строке)", "What is never here (one per line)")}
               <textarea value={draft.never} onChange={(event) => setSheetDraft({ ...draft, never: event.target.value.slice(0, 1500) })} />
             </label>
+            <label className={s.field}>{c("Погода", "Weather")}
+              <select value={draft.weather ?? ""} onChange={(event) => setSheetDraft({ ...draft, weather: (event.target.value || null) as SceneWeather | null })}>
+                <option value="">{c("не записана", "not recorded")}</option>
+                {SCENE_WEATHERS.map((row) => <option key={row} value={row}>{weatherWord(row, language)}</option>)}
+              </select>
+            </label>
+            {scene.sheet.features.length > 0 && (
+              <fieldset className={s.field} style={{ border: 0, padding: 0, margin: 0 }}>
+                <legend>{c("Состояние вещей", "What each thing is doing")}</legend>
+                {scene.sheet.features.map((row) => (
+                  <label key={row.key} className={r.row} style={{ justifyContent: "space-between" }}>
+                    <span>{row.label}</span>
+                    <select value={draft.states[row.key] ?? ""} onChange={(event) => setSheetDraft({ ...draft, states: { ...draft.states, [row.key]: (event.target.value || null) as FeatureState | null } })}>
+                      <option value="">{c("не записано", "not recorded")}</option>
+                      {FEATURE_STATES.map((state) => <option key={state} value={state}>{featureStateWord(state, language)}</option>)}
+                    </select>
+                  </label>
+                ))}
+              </fieldset>
+            )}
             <div className={r.row}>
               <button type="button" className={r.btn} disabled={!sheetDraft} onClick={saveSheet}>{c("Сохранить лист", "Save the sheet")}</button>
               {scene.check && <span className={`${r.small} ${r.muted}`}>{c("Проверка", "Check")}: {scene.check.items.filter((row) => row.visible).length}/{scene.check.items.length} {c("найдено", "found")}{scene.check.contradictions.length ? ` · ${c("лишнее", "extra")}: ${scene.check.contradictions.map((row) => row.what).join(", ")}` : ""}</span>}

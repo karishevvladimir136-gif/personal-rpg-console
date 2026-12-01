@@ -15,6 +15,13 @@ export const defaultLive2dSettings: Live2dSettings = { markers: "standard", revi
  * and the narration named. `mustShow` features are the promise the picture has to keep. */
 export type SheetFeatureKind = "entrance" | "exit" | "object" | "feature";
 export const SHEET_FEATURE_KINDS: SheetFeatureKind[] = ["entrance", "exit", "object", "feature"];
+/** ENGINE_2D_1: what a feature is doing now, as the records say (a door open or shut, a lamp lit, a beam burning,
+ * a cart broken) — set by the DM or the owner, never read out of a description. Absent means not recorded. */
+export type FeatureState = "open" | "closed" | "lit" | "unlit" | "burning" | "broken";
+export const FEATURE_STATES: FeatureState[] = ["open", "closed", "lit", "unlit", "burning", "broken"];
+/** ENGINE_2D_1: the weather of a scene, as the records say (no campaign field held it before this stage). */
+export type SceneWeather = "clear" | "overcast" | "rain" | "snow" | "fog";
+export const SCENE_WEATHERS: SceneWeather[] = ["clear", "overcast", "rain", "snow", "fog"];
 export type SheetFeature = {
   /** Stable key within the sheet (lowercase, dashes). */
   key: string;
@@ -30,6 +37,8 @@ export type SheetFeature = {
   mustShow: boolean;
   /** An exit leading to a known child or neighbour place, when the records name one. */
   targetLocationId: string | null;
+  /** ENGINE_2D_1: its state now, when the sheet holds one (the DM may set it, the owner may edit it); absent = null. */
+  state?: FeatureState | null;
 };
 /** A person the story put in this place, and the feature they stand at (from the narration). */
 export type SheetPerson = { name: string; entityId: string | null; at: string | null };
@@ -47,6 +56,8 @@ export type SceneSheet = {
   never: string[];
   /** A crowded place (a market) may have background extras; otherwise the place is drawn empty. */
   crowded: boolean;
+  /** ENGINE_2D_1: the weather now, when the records hold it (the DM may set it, the owner may edit it); absent = null. */
+  weather?: SceneWeather | null;
   /** Fix S3-accept Б2: the language the player-facing text (summary, descriptions, light, never) is written in — set
    * when it is the campaign's; absent on sheets written in plain English before (the one-time redo sets it). */
   language?: "ru" | "en";
@@ -195,7 +206,7 @@ export function parseSheetFeature(raw: unknown): SheetFeature | null {
   if (!label) return null;
   const brief = str(raw.brief, 240);
   return { key: String(raw.key), label, kind: raw.kind, description: str(raw.description, 240), ...(brief ? { brief } : {}), mustShow: raw.mustShow === true,
-    targetLocationId: isUuid(raw.targetLocationId) ? raw.targetLocationId : null };
+    targetLocationId: isUuid(raw.targetLocationId) ? raw.targetLocationId : null, ...(oneOf(FEATURE_STATES, raw.state) ? { state: raw.state } : {}) };
 }
 export function parseSceneSheet(raw: unknown): SceneSheet | null {
   if (!isRecord(raw)) return null;
@@ -217,6 +228,7 @@ export function parseSceneSheet(raw: unknown): SceneSheet | null {
     timeOfDay: str(raw.timeOfDay, 40) || null,
     never: Array.isArray(raw.never) ? raw.never.map((row) => str(row, 120)).filter(Boolean).slice(0, 12) : [],
     crowded: raw.crowded === true,
+    ...(oneOf(SCENE_WEATHERS, raw.weather) ? { weather: raw.weather } : {}),
     ...(raw.language === "ru" || raw.language === "en" ? { language: raw.language } : {}),
   };
 }

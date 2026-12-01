@@ -304,7 +304,7 @@
 }
 .placeCard > b { font-family: var(--f-display); color: var(--brass-hi); }
 .field { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
-.field textarea, .field input {
+.field textarea, .field input, .field select {
   min-height: var(--touch);
   padding: 8px 10px;
   border: 1px solid var(--line);
