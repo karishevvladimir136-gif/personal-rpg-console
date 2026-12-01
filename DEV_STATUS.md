@@ -10,7 +10,7 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 ## ENGINE_2D_0 — can a game engine render 2D Live? (reconnaissance) — 2026-12-01
 
-Branch `claude/engine-2d-0` from `claude/play-1` (a9eabd0c); a reconnaissance stage, not the play line. Implementation
+Branch `claude/engine-2d-0-abc` (beside a parallel session's `claude/engine-2d-0`, A and B only) from `claude/play-1` (a9eabd0c); a reconnaissance stage, not the play line. Implementation
 complete; **owner decision pending** (go on to ENGINE_2D_1, and on which renderer). Report: `docs/runs/engine-2d-0-report.md`.
 
 - **A, plain Godot 4.7.2** (pinned beside the repo): the battle map from one battle-state JSON in an iframe; state in and

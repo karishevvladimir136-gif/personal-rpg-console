@@ -1,6 +1,8 @@
 # ENGINE_2D_0 — can a game engine render 2D Live? — report
 
-Branch `claude/engine-2d-0` from `origin/claude/play-1` (a9eabd0c). 2026-12-01. **No paid call of any kind** (no model,
+Branch **`claude/engine-2d-0-abc`** from `origin/claude/play-1` (a9eabd0c). 2026-12-01. (A parallel session pushed its own
+Parts A and B to `claude/engine-2d-0` first; the two histories conflict, so by the owner's choice this one — A, B and C —
+sits beside it; nothing of the other is touched.) **No paid call of any kind** (no model,
 no picture, no Summer generation; no key used, `.env.local` never written). No Summer sign-in, no Summer account needed
 or created. Third-party code pinned beside the repo (`../godot-4.7.2`, `../summer`), never in it. Nothing to `main`.
 
