@@ -81,3 +81,13 @@ everything» and «The slice», and `src/components/live2d/battle/battle-model.t
 engines pinned beside the repo, never in it; nothing from any campaign in the engine project; network log on for every Summer
 command; the Summer account, if needed, is the owner's — ask and wait. Write `docs/runs/engine-2d-0-report.md` with the six
 lines at the top as A · B · C columns; push with the screenshots of all three. Nothing to main. English, briefly.»
+
+## Amendment 1 (2026-11-30 18:06 LA) — the Emberwick author's word
+The owner asked the author on X (@xikhar) whether part of the demo's code could be used; the author's public reply, verbatim:
+«I haven't pushed the source code, only demo build. You can use things from it if you need. I am planning to open source the
+underlying core engine which powers this game as well as the workflow as a skill in the coming days.» What this changes: the
+demo build may be **read for its form** without reservation (Part C already does only that). What it does not change: a reply
+is a personal permission, not a licence — nothing from the demo build (the 3.0 MB bundled modules, the audio clips, the themes)
+is copied into the repository until the author's engine is published **with a LICENSE file**; then it is cloned pinned beside the
+repo and judged as a fourth column in the next stage (ENGINE_2D_1), together with his «workflow as a skill». Part C stays as
+written: our renderer, our JSON, our code.
