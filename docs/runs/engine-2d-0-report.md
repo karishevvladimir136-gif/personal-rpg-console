@@ -11,7 +11,7 @@ or created. Third-party code pinned beside the repo (`../godot-4.7.2`, `../summe
 | **Build size · cold load** | 39.8 MB raw / 10.2 MB gzip / 7.2 MB brotli (wasm 39.5 MB) · first drawn state **2.5–2.8 s** (engine up 2.1 s) | runtime 45.0 MB raw / 11.5 MB gzip / 8.1 MB brotli (wasm 44.6 MB) · engine up **2.2 s**, never drawn (no state) | renderer **17 KB raw / 6.6 KB gzip**; whole page 0.66 MB · first drawn state **1.9–2.1 s** (first frame 1.3 s after navigation) |
 | **Browsers** | WebGL 2.0 (Compatibility), threads off → no COOP/COEP headers. Godot: Safari «has several issues with WebGL 2.0». Tested: Chromium 158 | Public 0.8.8 runtime: WebGL 2.0 like A. The documented export template is **WebGPU + JSPI, Forward+/Mobile only, «refuses Compatibility projects»**; Summer names no browsers («not stated») | WebGL 2.0 only — runs wherever WebGL 2.0 runs, no WebGPU needed. Tested: Chromium 158 |
 | **What Summer sent off the machine** | — | CLI: `registry.npmjs.org` (npm fetching the CLI, 25 conns), `api.github.com` ×1 (Linux engine lookup; refused), `www.summerengine.com` ×1 (the CLI's one-time anonymous `cli_first_run` line, 2.4 KB up). **No project file left the machine** (the engine never ran; nothing signed in). Summer's runtime in the browser: **0** off-site requests | — (no third party; 0 off-site requests) |
-| **Licence** | Godot: «free and open source software released under the permissive MIT license» | «The desktop app is free proprietary software. The CLI, MCP server, skills, hooks, and plugin manifests are MIT open source.» Runtime / web template: **not stated** | Ours (this repository); no third-party code |
+| **Licence** | Godot: «free and open source software released under the permissive MIT license» | Additions: «The Proprietary Modules are licensed, not sold» (EULA 4.2); Godot code: «IN ANY CONFLICT THE OPEN SOURCE LICENSE CONTROLS» (EULA 4.3). Runtime: only «as embedded in Games you export from the Platform or the Editor» (Runtime License) — «You must not use the Runtime for any purpose other than operating your Exported Games» (4.4) | Ours (this repository); no third-party code |
 
 ## The mechanism that worked (A; C uses the same contract in-page)
 
@@ -78,6 +78,9 @@ Every Summer command ran through `scripts/engine/summer-logged.sh`: all proxies 
    matches the manifest) into `../summer/cdn/`. Its `godot.runtime.json`: `executionProfile "summer-web-compat-v1",
    webgpu false, webgl2 true, javascriptEval false, threads false`. The same Compatibility project, exported with the
    stock 4.7.2 editor onto it as a custom template → `public/preview/live2d/engine-summer/` (gitignored).
+   **Licence note:** the Runtime License covers the runtime «as embedded in Games you export from the Platform or the
+   Editor»; this fallback exported with the stock Godot editor, so it sits outside that scope. It was a local
+   measurement only — never committed or pushed — and the build and the downloaded template were deleted afterwards.
 4. Result: it **loads and runs** in our iframe as fast as stock Godot, but the scene logs «Cannot call method
    'addEventListener' on a null value» — the JS bridge is compiled out. The runtime's only page↔engine channel is
    `SummerHostChannel`, a handshake-and-binary protocol for Summer's own services («Past this the game runs with no Host
@@ -107,9 +110,15 @@ The docs' project-chunk upload («Summer stores chunks of your changed files wit
   documentation.»
 - **Summer — engine additions / desktop app** (/source-status): «The desktop app is free proprietary software. The CLI,
   MCP server, skills, hooks, and plugin manifests are MIT open source.» · «Its source is not public right now.»
-- **Summer — the runtime inside an exported game and the web template: not stated.** Nearest (/ownership): «You can own
-  the work you create while also using assets licensed from someone else, an engine runtime and hosted services. Those
-  dependencies keep their own requirements.»
+- **Summer — EULA** (/legal/eula, effective 2026-09-28): «The Proprietary Modules are licensed, not sold» (4.2) · «IN ANY
+  CONFLICT THE OPEN SOURCE LICENSE CONTROLS» (4.3, the MIT Godot code) · «does not offer a setting that turns usage
+  telemetry or crash reporting off» (7.3, the desktop software).
+- **Summer — the runtime inside an exported game** (/legal/runtime-license, effective 2026-09-28): licensed «as embedded
+  in Games you export from the Platform or the Editor» · «You must not use the Runtime for any purpose other than
+  operating your Exported Games» (4.4) · «Summer charges no fee, revenue share, per-seat, per-install or export fee on
+  Exported Games» (3.5) · «the Runtime, as shipped by the export process, does not transmit End User data to Summer».
+  *Correction:* my first research pass missed these two pages and called the runtime licence «not stated»; a parallel
+  session on this stage (below) found them; quotes re-checked on the live pages.
 - **Summer — commercial / research use** (/terms): «We grant you a limited, non-exclusive, non-transferable license to
   use the Service for your own direct use. This license does not permit you to offer, embed, or redistribute the Service
   (including the CLI, MCP server, or API) as part of any third-party product or platform without a separate commercial
@@ -180,8 +189,8 @@ check-engine-preview.mjs,netlog-proxy.py,summer-logged.sh}` · `tests/engine-2d-
    and already speaks the same contract. **A (plain Godot)** is the fallback if we later want an engine's animation,
    physics or editor; it works today and its licence is MIT. **Summer: neither as renderer nor as authoring tool for
    now** — no Linux engine, its public web runtime has the JS bridge compiled out, its documented web template needs
-   WebGPU and refuses Compatibility, its runtime licence is not stated, and on the Free plan prompts and code may be used
-   for training. The «part to take» from Summer is at most **assets** (CC0 ones need nothing; CC BY need credit), and
+   WebGPU and refuses Compatibility, its Runtime License ties the runtime to games exported from Summer's own editor,
+   the desktop software has no telemetry off-switch, and on the Free plan prompts and code may be used for training. The «part to take» from Summer is at most **assets** (CC0 ones need nothing; CC BY need credit), and
    C needs none.
 2. **Only if you want B tested properly:** `summer_export_game` needs the Summer app on your Mac or Windows (0.8.8). No
    Summer account is needed for building or exporting («Building and playing games needs no sign-in»); it was not needed
