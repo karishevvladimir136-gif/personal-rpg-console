@@ -104,3 +104,27 @@ line quoted before its first call; no DM call, no video; synthetic fixtures only
 demo; start every app process with `APP_*` and `*_KEY` removed; never write `.env.local`. Write
 `docs/runs/engine-2d-2-report.md` with the six lines at the top; push with all screenshots and the ledger. Nothing to
 main. English, briefly.»
+
+## Amendment 1 (2026-12-01 13:20 LA, the owner: «да в обоих случаях. и ретро глянь») — three more columns, nothing else moved
+- **Part 3, a third painter:** beside the FLUX.2 edit and Nano Banana edit endpoints, **`fal-ai/flux-pro/v1/canny`** ($0.05/MP;
+  `control_image_url` + prompt + `guidance_scale`) and, if cheaper for the sweep, `fal-ai/flux-control-lora-canny` /
+  `-depth` (FLUX.1 dev — its licence line quoted first; dev weights carry a non-commercial licence upstream, so a dev-based
+  result enters the repository only if fal's page for that endpoint allows it). The sketch is the control image. **Open
+  question the session answers first with one call:** whether a pre-drawn edge map can be passed as the control image
+  directly (the page says the endpoint «generates the Canny edge map from» the image) — if the endpoint re-extracts edges,
+  render the sketch in high contrast so the extraction reproduces our lines. Same displacement measure.
+- **Part 4, a CC0 column:** Kenney's Roguelike/RPG pack (16×16, ≈1,700 tiles; licence to be read on **kenney.nl**, not
+  OpenGameArt, and quoted) as a second tile source for the battle map — one theme (lair or ford) mapped onto it, screenshots
+  beside the generated tiles. Taken into the repository only if the quoted licence is CC0; credit line regardless.
+- **Part 4, Retro Diffusion (optional, the owner's key):** pixel-art model with a tileset style (`rd_tile__tileset`, from
+  $0.06; seamless `tile_x`/`tile_y`; a locked palette; up to 9 reference images; API `api.retrodiffusion.ai/v2`,
+  `X-RD-Token`; legal entity Astropulse, LLC). Its FAQ: «You own your outputs and can use them in personal and commercial
+  projects alike»; its Terms page did not render for the planner (JS), training use **not found** — the session opens
+  `retrodiffusion.ai/terms` in the headless browser and quotes the output and training clauses into the report before the
+  first call. Only if the owner has put `RD_API_KEY` in the cloud environment; ceiling **$5** of his RD balance inside the
+  stage's $30; one theme's tileset with the campaign palette, compared beside fal's tiles and Kenney's. No key → the
+  column says «not run».
+- **Queued as ENGINE_2D_3 (not here):** relief, rivers and coast on the region sketch after Azgaar's Fantasy Map Generator
+  (MIT, «Copyright 2017-2024 Max Haniyeu»; algorithms carried over with attribution, the app itself cloned pinned beside
+  the repo, never in it); normal maps from the paintings so the renderer's light has surface relief (normalmap.js, MIT, as
+  the reference); watabou's generators as composition only (code closed by the author's FAQ).
