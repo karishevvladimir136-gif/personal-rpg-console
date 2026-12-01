@@ -10,9 +10,13 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import path from "node:path";
 
-export const LEDGER = "docs/runs/engine-2d-2-ledger.json";
-export const CEILING_USD = 30;
-export const GUARD_USD = 28;
+export let LEDGER = "docs/runs/engine-2d-2-ledger.json";
+export let CEILING_USD = 30;
+export let GUARD_USD = 28;
+/** ENGINE_2D_3A: a later stage keeps its own ledger, ceiling and guard (its scripts call this before any paid call). */
+export function configureLedger({ ledger, ceiling, guard }) {
+  LEDGER = ledger; CEILING_USD = ceiling; GUARD_USD = guard;
+}
 
 /** The licence line each model's fal page shows, quoted when it was read (2026-12-01), before the model's first call. */
 export const LICENCES = {
@@ -24,6 +28,9 @@ export const LICENCES = {
   "fal-ai/nano-banana-pro/edit": { page: "https://fal.ai/models/fal-ai/nano-banana-pro/edit", line: "«License: Commercial use permitted» (and «Watermarking: SynthID digital watermarking on all outputs»)" },
   "fal-ai/nano-banana-2/edit": { page: "https://fal.ai/models/fal-ai/nano-banana-2/edit", line: "«License: Commercial use enabled through fal.ai» (and «SynthID digital watermarking on all outputs»)" },
   "openrouter/router/vision": { page: "https://fal.ai/models/openrouter/router/vision", line: "«Commercial use» (page badge); powered by OpenRouter, billed by fal at the provider's token price (the reply carries usage.cost)" },
+  // ENGINE_2D_3A: the third painter (FLUX.1 [pro] Canny, fal-ai/flux-pro/v1/canny, has no page, price or licence on fal
+  // any more — read 2026-12-01: 404 — so the live edge-controlled endpoint with fal's own canny preprocessing stands in).
+  "fal-ai/z-image/turbo/controlnet": { page: "https://fal.ai/models/fal-ai/z-image/turbo/controlnet", line: "«License: Commercial use permitted» (page table; badge «Commercial use»); «Your request will cost $0.0065 per megapixel.»" },
   "elevenlabs/sound-effects/v3": { page: "https://fal.ai/models/elevenlabs/sound-effects/v3", line: "«Commercial use» (page badge); «Generate sound effects up to 30 seconds from a text prompt with ElevenLabs SFX v3, with optional seamless looping.»" },
 };
 
@@ -68,8 +75,13 @@ export async function falBalance() {
 const priceCache = new Map();
 export async function falPrice(endpoint) {
   if (priceCache.has(endpoint)) return priceCache.get(endpoint);
-  const { status, value } = await falJson(`https://api.fal.ai/v1/models/pricing?endpoint_id=${encodeURIComponent(endpoint)}`);
-  const row = status === 200 ? value?.prices?.find((item) => item.endpoint_id === endpoint) : null;
+  let row = null;
+  // ENGINE_2D_3A: the pricing API sometimes answers 429 between quick calls — up to three tries, a few seconds apart.
+  for (let attempt = 0; attempt < 3 && !row; attempt++) {
+    if (attempt) await new Promise((resolve) => setTimeout(resolve, 4000 * attempt));
+    const { status, value } = await falJson(`https://api.fal.ai/v1/models/pricing?endpoint_id=${encodeURIComponent(endpoint)}`);
+    row = status === 200 ? value?.prices?.find((item) => item.endpoint_id === endpoint) ?? null : null;
+  }
   if (!row) throw new Stop(`no listed price for ${endpoint}`);
   priceCache.set(endpoint, row);
   return row;

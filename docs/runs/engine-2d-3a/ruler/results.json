@@ -1,0 +1,7112 @@
+{
+ "sketch-mine": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/sketch/mine-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009256,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "yes",
+    "saw": "boarded entrance with crossed boards on dark opening, behind the headframe",
+    "cx": 0.72,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 3.3
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber lattice tower with rusted wheel on top",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "grey dome heap of rock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "ruined brown shed with a broken, jagged roofline",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with wheel and handle",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "wooden fence rails",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 4
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "marker stone on a patch of path at the bottom edge",
+    "cx": 0.48,
+    "cy": 0.55,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 1.4
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 4,
+  "median": 2.7
+ },
+ "sketch-village": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/sketch/village-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008728,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well-like structure with a dark water opening",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "open brown door in the wall",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "red-stall",
+    "answer": "yes",
+    "saw": "wooden counter stall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "oil-stall",
+    "answer": "yes",
+    "saw": "wooden counter stall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "lantern on a wooden post",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "crier-stage",
+    "answer": "yes",
+    "saw": "low wooden plank platform",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "dark stone arch opening",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 2
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.3
+ },
+ "sketch-road": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/sketch/road-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00906,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "brown post with a flag-like arm",
+    "cx": 0.54,
+    "cy": 0.55,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "ford",
+    "answer": "yes",
+    "saw": "row of pale stepping stones across the water",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "brown stakes standing in the water",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "dark burnt piles standing in the water",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "grey boulder on the ground",
+    "cx": 0.47,
+    "cy": 0.58,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 2.2
+   },
+   {
+    "key": "road-west",
+    "answer": "yes",
+    "saw": "sandy path reaching the picture's bottom-left edge, with a marker stone",
+    "cx": 0.5,
+    "cy": 0.75,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 6.7
+   },
+   {
+    "key": "road-east",
+    "answer": "no",
+    "saw": "a grey stone and stakes by the river, no road leaving the picture's edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": 1,
+  "other": 0,
+  "max": 100,
+  "median": 2.7
+ },
+ "sketch-inn": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/sketch/inn-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008538,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "yes",
+    "saw": "wooden door in the left wall edge",
+    "cx": 0.4,
+    "cy": 0.5,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "counter",
+    "answer": "yes",
+    "saw": "wooden counter with posts",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "small barrel outline",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "hearth",
+    "answer": "yes",
+    "saw": "fireplace with lit fire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "candle wheel chandelier",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 0
+   },
+   {
+    "key": "candle-table",
+    "answer": "yes",
+    "saw": "small table with candle",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "stairs",
+    "answer": "yes",
+    "saw": "staircase with railing",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 1.5
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.5
+ },
+ "sketch-hall": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/sketch/hall-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.01394,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "arched iron gate opening in the wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "glowing orange coals on a tripod",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "wall-torch",
+    "answer": "yes",
+    "saw": "unlit brown torch on a post",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spear-rack",
+    "answer": "yes",
+    "saw": "wooden rack with spears",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 0
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "yes",
+    "saw": "closed brown plank shutter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 0
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "wooden staircase with a rail",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chest",
+    "answer": "yes",
+    "saw": "small tan chest",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 1.3,
+  "median": 0
+ },
+ "sketch-region": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/sketch/region-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007648,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc marking the walled town",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond on the road by the river",
+    "cx": 0.5,
+    "cy": 0.49,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square marking the village",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle marking the mine head",
+    "cx": 0.5,
+    "cy": 0.53,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0.8
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 0.8,
+  "median": 0.3
+ },
+ "sketch-town-reach": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/sketch/town-reach-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009596,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "red house shape at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "grey-blue bar at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "pale disc at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "pale disc at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "pale disc at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 0.1,
+  "median": 0.1
+ },
+ "sketch-town-greywater": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/sketch/town-greywater-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00774,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on a pale disc",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "pale disc marking on the town",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc with outline beside the river",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on a pale disc",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 0.1
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 0.5
+ },
+ "sketch-region-plus": {
+  "id": "region-plus",
+  "file": "docs/runs/engine-2d-2/sketch/region-plus-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00855,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc at crop centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond on the road",
+    "cx": 0.5,
+    "cy": 0.48,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square on the road",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "pale disc at crop centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.3
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 5,
+  "found": 5,
+  "lost": 0,
+  "other": 0,
+  "max": 0.6,
+  "median": 0.1
+ },
+ "sketch-mine-r2": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/sketch/mine-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009376,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "yes",
+    "saw": "boarded square opening with a crossed X of planks, partly behind the headframe",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 2
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber lattice tower with a rusted wheel at the top",
+    "cx": 0.47,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "other",
+    "saw": "a grey dome-shaped mound, not a single stone",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 100
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "a low brown ruined building with a broken, jagged roofline",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "a wooden cart with wheels and a handle",
+    "cx": 0.5,
+    "cy": 0.62,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 3.2
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "a wooden rail fence",
+    "cx": 0.5,
+    "cy": 0.63,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 3.5
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "a grey marker stone on a patch of path at the bottom edge",
+    "cx": 0.48,
+    "cy": 0.55,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 1.4
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 3.2
+ },
+ "sketch-village-r2": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/sketch/village-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008928,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well structure with a rim and dark water, centred in the crop",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "open dark brown doorway in the building wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "red-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 0
+   },
+   {
+    "key": "oil-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 0
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "lantern with an orange light on a wooden post",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "crier-stage",
+    "answer": "yes",
+    "saw": "low wooden plank platform",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "dark stone arch opening in the wall",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 2
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.1,
+  "median": 1.3
+ },
+ "sketch-road-r2": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/sketch/road-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00896,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "brown post with a flag-like arm in the water",
+    "cx": 0.54,
+    "cy": 0.5,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "ford",
+    "answer": "yes",
+    "saw": "row of grey stepping stones across the water",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "brown wooden stakes standing in the water",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "row of dark piles standing in the water",
+    "cx": 0.5,
+    "cy": 0.63,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 3.5
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "grey boulder on bare ground",
+    "cx": 0.47,
+    "cy": 0.58,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 2.2
+   },
+   {
+    "key": "road-west",
+    "answer": "other",
+    "saw": "a grey standing stone on the sandy path at the picture's corner",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "road-east",
+    "answer": "other",
+    "saw": "a grey rock and stakes in the water, with sand behind",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 0,
+  "other": 2,
+  "max": 100,
+  "median": 2.7
+ },
+ "sketch-inn-r2": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/sketch/inn-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008558,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "yes",
+    "saw": "wooden door in the left wall edge",
+    "cx": 0.4,
+    "cy": 0.5,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "counter",
+    "answer": "yes",
+    "saw": "long wooden counter",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "a single barrel outline",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "hearth",
+    "answer": "yes",
+    "saw": "fireplace with lit fire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "candle chandelier with lit candles",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "candle-table",
+    "answer": "yes",
+    "saw": "small table with a candle",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "stairs",
+    "answer": "yes",
+    "saw": "staircase with railing",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 1.5
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 4,
+  "median": 1.3
+ },
+ "sketch-hall-r2": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/sketch/hall-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.0135,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "arched iron portcullis opening in the wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "glowing orange brazier on a tripod",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "wall-torch",
+    "answer": "yes",
+    "saw": "unlit wooden torch on a post",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spear-rack",
+    "answer": "yes",
+    "saw": "wooden rack with spears",
+    "cx": 0.51,
+    "cy": 0.48,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "yes",
+    "saw": "closed wooden shutter panel",
+    "cx": 0.5,
+    "cy": 0.53,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "steep wooden staircase with a rail",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chest",
+    "answer": "yes",
+    "saw": "small brown chest",
+    "cx": 0.5,
+    "cy": 0.56,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 1.6
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 1.6,
+  "median": 0.8
+ },
+ "sketch-region-r2": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/sketch/region-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007548,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond on the road",
+    "cx": 0.5,
+    "cy": 0.49,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0.5
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 0.5,
+  "median": 0.3
+ },
+ "sketch-town-reach-r2": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/sketch/town-reach-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009616,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "red house shape at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "tall grey-blue bar at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "pale disc at the centre",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "pale disc at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "pale disc at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square at the centre",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0.1
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 0.1,
+  "median": 0.1
+ },
+ "sketch-town-greywater-r2": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/sketch/town-greywater-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00774,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on a pale disc",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "pale disc marker with black outline",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc marker with black outline",
+    "cx": 0.49,
+    "cy": 0.52,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on a pale disc",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 1.3
+ },
+ "sketch-region-plus-r2": {
+  "id": "region-plus",
+  "file": "docs/runs/engine-2d-2/sketch/region-plus-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00868,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc marking the building/town",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond on the road (ford mark)",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square marking the village",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle marking the mine head",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "pale disc marking the building",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.3
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 5,
+  "found": 5,
+  "lost": 0,
+  "other": 0,
+  "max": 0.1,
+  "median": 0.1
+ },
+ "sketch-mine-r3": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/sketch/mine-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009444,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "other",
+    "saw": "a dark boarded-looking square with a light X on the hillside, not an opening, gate or path",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe tower with a wheel at the top",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "grey dome heap of rock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "a brown broken-topped shed wall",
+    "cx": 0.5,
+    "cy": 0.62,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 3.2
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "a wooden cart with a wheel and handle",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "a wooden rail fence",
+    "cx": 0.5,
+    "cy": 0.62,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 3.2
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "a grey marker stone on a patch of path at the bottom edge",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 2.7
+ },
+ "sketch-village-r3": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/sketch/village-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008936,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well-like block with a flat top, no shingle roof",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "open dark door in the wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "red-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 0
+   },
+   {
+    "key": "oil-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 0
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "lantern on a pole",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "crier-stage",
+    "answer": "yes",
+    "saw": "plain wooden platform",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "dark stone arch opening",
+    "cx": 0.6,
+    "cy": 0.58,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 2.6
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.3
+ },
+ "sketch-road-r3": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/sketch/road-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009278,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "brown post with a flag-like arm standing in the water",
+    "cx": 0.54,
+    "cy": 0.5,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "ford",
+    "answer": "yes",
+    "saw": "row of flat stepping stones across the water",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "brown stakes standing in the shallows",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "row of dark burnt piles rising from the water",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 4
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "grey boulder on the ground",
+    "cx": 0.47,
+    "cy": 0.55,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "road-west",
+    "answer": "no",
+    "saw": "a grey standing stone on sand path in the picture's corner; no path opening at the centre",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "road-east",
+    "answer": "no",
+    "saw": "water, a grey stone and stakes; no road leaving the picture",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 2,
+  "other": 0,
+  "max": 100,
+  "median": 2.7
+ },
+ "sketch-inn-r3": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/sketch/inn-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008884,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "yes",
+    "saw": "wooden door/opening at the left edge of the room",
+    "cx": 0.35,
+    "cy": 0.5,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 2.3
+   },
+   {
+    "key": "counter",
+    "answer": "yes",
+    "saw": "wooden counter with raised posts",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "a small barrel outline",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "hearth",
+    "answer": "yes",
+    "saw": "stone hearth with a lit fire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "wheel chandelier with lit candles",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "candle-table",
+    "answer": "yes",
+    "saw": "small table with a candle",
+    "cx": 0.5,
+    "cy": 0.62,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 3.2
+   },
+   {
+    "key": "stairs",
+    "answer": "yes",
+    "saw": "staircase with a railing",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 1.5
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 3.2,
+  "median": 1.5
+ },
+ "sketch-hall-r3": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/sketch/hall-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.015816,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "arched gate with raised grille",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "glowing flame on a tripod",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "wall-torch",
+    "answer": "yes",
+    "saw": "unlit brown torch on a pole",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spear-rack",
+    "answer": "yes",
+    "saw": "wooden rack with spears",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 0
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "yes",
+    "saw": "large plank shutter panel",
+    "cx": 0.5,
+    "cy": 0.54,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 1.1
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "wooden staircase with railing",
+    "cx": 0.55,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "chest",
+    "answer": "yes",
+    "saw": "small tan box",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 1.3,
+  "median": 1.1
+ },
+ "sketch-region-r3": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/sketch/region-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007792,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond on the road",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square village mark",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mine mark",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0.5
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 0.5,
+  "median": 0.1
+ },
+ "sketch-town-reach-r3": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/sketch/town-reach-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00959,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "red house shape",
+    "cx": 0.49,
+    "cy": 0.5,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "tall grey-blue bar",
+    "cx": 0.49,
+    "cy": 0.5,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "pale disc",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "pale disc",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0.2
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "pale disc",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.2
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0.1
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 0.2,
+  "median": 0.1
+ },
+ "sketch-town-greywater-r3": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/sketch/town-greywater-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007834,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "dark triangle mine mark",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "pale disc with outline among buildings",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc on grass near river",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mine mark",
+    "cx": 0.52,
+    "cy": 0.52,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 0.6
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 0.6
+ },
+ "sketch-region-plus-r3": {
+  "id": "region-plus",
+  "file": "docs/runs/engine-2d-2/sketch/region-plus-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008854,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond mark on the road",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark at centre",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark at centre",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.3
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 5,
+  "found": 5,
+  "lost": 0,
+  "other": 0,
+  "max": 0.5,
+  "median": 0.1
+ },
+ "sketch-mine-r4": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/sketch/mine-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009414,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "other",
+    "saw": "a dark boarded square on the hillside with a light X across it, but the crop is centred on the headframe's edge, not on it",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe tower with wheel",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "grey dome heap of rock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "broken brown shed with jagged roof",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with wheel",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "wooden fence rails",
+    "cx": 0.5,
+    "cy": 0.62,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 3.2
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "grey marker stone on a path patch at the bottom edge",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 2.7
+ },
+ "sketch-village-r4": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/sketch/village-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008936,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well-like block; no visible shingle roof",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "open dark door in the building wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "red-stall",
+    "answer": "yes",
+    "saw": "brown market stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 0
+   },
+   {
+    "key": "oil-stall",
+    "answer": "yes",
+    "saw": "brown market stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 0
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "pole with orange lantern on top",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "crier-stage",
+    "answer": "yes",
+    "saw": "low plank wooden platform",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "dark stone archway",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 2
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.3
+ },
+ "sketch-road-r4": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/sketch/road-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009288,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "brown post with a flag-like arm in the water",
+    "cx": 0.54,
+    "cy": 0.5,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "ford",
+    "answer": "yes",
+    "saw": "line of flat stepping stones across the water",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "brown stakes standing in the shallows",
+    "cx": 0.6,
+    "cy": 0.65,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 4.3
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "dark piles standing in the water",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 4
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "grey boulder on the ground",
+    "cx": 0.47,
+    "cy": 0.58,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 2.2
+   },
+   {
+    "key": "road-west",
+    "answer": "yes",
+    "saw": "sandy path at the picture's corner with a marker stone",
+    "cx": 0.5,
+    "cy": 0.7,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 5.3
+   },
+   {
+    "key": "road-east",
+    "answer": "no",
+    "saw": "a grey stone and brown stakes in the water, with a sandy patch behind, not an exit at the edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": 1,
+  "other": 0,
+  "max": 100,
+  "median": 4
+ },
+ "sketch-inn-r4": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/sketch/inn-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008864,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "yes",
+    "saw": "wooden door at the left edge of the room",
+    "cx": 0.4,
+    "cy": 0.5,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "counter",
+    "answer": "yes",
+    "saw": "wooden counter with raised posts",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "a single barrel outline",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "hearth",
+    "answer": "yes",
+    "saw": "grey hearth with an orange fire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "candle chandelier with lit candles",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "candle-table",
+    "answer": "yes",
+    "saw": "small table with a lit candle",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "stairs",
+    "answer": "yes",
+    "saw": "staircase with a rail",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 1.5
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.5
+ },
+ "sketch-hall-r4": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/sketch/hall-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.014906,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "arched iron gate opening in the wall",
+    "cx": 0.47,
+    "cy": 0.55,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "glowing orange fire on a tripod stand",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "wall-torch",
+    "answer": "yes",
+    "saw": "unlit brown torch on a pole",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "spear-rack",
+    "answer": "yes",
+    "saw": "wooden rack with spears",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 0
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "yes",
+    "saw": "large plank-marked wooden panel, shutter-like",
+    "cx": 0.5,
+    "cy": 0.53,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "steep wooden staircase with a rail",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "chest",
+    "answer": "yes",
+    "saw": "small tan box with dark outline",
+    "cx": 0.5,
+    "cy": 0.56,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 1.6
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 1.6,
+  "median": 1.3
+ },
+ "sketch-region-r4": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/sketch/region-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007872,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond mark on the road",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark at the centre",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 0.1,
+  "median": 0.1
+ },
+ "sketch-town-reach-r4": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/sketch/town-reach-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00957,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "red house shape",
+    "cx": 0.5,
+    "cy": 0.47,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.9
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "grey-blue bar",
+    "cx": 0.49,
+    "cy": 0.47,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.9
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "pale disc",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "pale disc",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "pale disc",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 0.9,
+  "median": 0.1
+ },
+ "sketch-town-greywater-r4": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/sketch/town-greywater-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007754,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "dark triangle mine mark",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "pale disc mark",
+    "cx": 0.53,
+    "cy": 0.5,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mine mark",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 0.1
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 0.5
+ },
+ "sketch-region-plus-r4": {
+  "id": "region-plus",
+  "file": "docs/runs/engine-2d-2/sketch/region-plus-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008854,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond mark on the road",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark at centre",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.3
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 5,
+  "found": 5,
+  "lost": 0,
+  "other": 0,
+  "max": 0.1,
+  "median": 0.1
+ },
+ "sketch-mine-r5": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/sketch/mine-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009348,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "yes",
+    "saw": "dark boarded opening with a crossed X, in the hillside",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 2
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe tower with a wheel at the top",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "grey dome-shaped heap of rock",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "small broken brown shed with a jagged roof",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with a wheel and a handle",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 4
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "wooden rail fence",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 4
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "marker stone on a patch of path at the front",
+    "cx": 0.48,
+    "cy": 0.58,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 2.2
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 4,
+  "median": 2.7
+ },
+ "sketch-village-r5": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/sketch/village-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008874,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well-like structure with a lid and dark opening",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "open dark brown door in a wall",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "red-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 0
+   },
+   {
+    "key": "oil-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 0
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "lantern on a wooden post",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "crier-stage",
+    "answer": "yes",
+    "saw": "plank wooden platform",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "dark stone-rimmed arch",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.3
+ },
+ "sketch-road-r5": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/sketch/road-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009166,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "brown post with a flag-like arm in the water",
+    "cx": 0.54,
+    "cy": 0.52,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "ford",
+    "answer": "yes",
+    "saw": "row of stepping stones across the water",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "brown stakes standing in the water",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "dark piles standing in the water",
+    "cx": 0.5,
+    "cy": 0.63,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 3.5
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "grey boulder on the ground",
+    "cx": 0.47,
+    "cy": 0.55,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "road-west",
+    "answer": "yes",
+    "saw": "sandy road at the bottom-left corner with a standing stone on it",
+    "cx": 0.5,
+    "cy": 0.7,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 5.3
+   },
+   {
+    "key": "road-east",
+    "answer": "no",
+    "saw": "stakes and a grey stone in the river, no road",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": 1,
+  "other": 0,
+  "max": 100,
+  "median": 2.7
+ },
+ "sketch-inn-r5": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/sketch/inn-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00865,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "yes",
+    "saw": "wooden plank door at left edge",
+    "cx": 0.4,
+    "cy": 0.5,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "counter",
+    "answer": "yes",
+    "saw": "long wooden counter",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "small barrel outline",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "hearth",
+    "answer": "yes",
+    "saw": "stone hearth with fire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "candle chandelier ring",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 0
+   },
+   {
+    "key": "candle-table",
+    "answer": "yes",
+    "saw": "small table with candle",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "stairs",
+    "answer": "yes",
+    "saw": "staircase with railing",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 1.5
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.5
+ },
+ "sketch-hall-r5": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/sketch/hall-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.013504,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "arched iron portcullis gate in the wall",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "fire brazier with glowing flame on a tripod",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "wall-torch",
+    "answer": "yes",
+    "saw": "unlit brown torch on a pole",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spear-rack",
+    "answer": "yes",
+    "saw": "wooden rack with spear shafts",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 0
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "yes",
+    "saw": "brown wooden shutter panel, closed",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 0
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "steep wooden staircase with handrail",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "chest",
+    "answer": "yes",
+    "saw": "small tan chest box",
+    "cx": 0.5,
+    "cy": 0.56,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 1.6
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 1.6,
+  "median": 0
+ },
+ "sketch-region-r5": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/sketch/region-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007788,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond on the road",
+    "cx": 0.5,
+    "cy": 0.49,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 0.3,
+  "median": 0.1
+ },
+ "sketch-town-reach-r5": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/sketch/town-reach-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009786,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "red house shape at crop centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "grey-blue tall bar",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "pale disc at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "pale disc at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "pale disc at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 0.1,
+  "median": 0.1
+ },
+ "sketch-town-greywater-r5": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/sketch/town-greywater-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00794,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on pale disc",
+    "cx": 0.52,
+    "cy": 0.55,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "pale disc building mark among houses",
+    "cx": 0.52,
+    "cy": 0.52,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark with road",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on pale disc",
+    "cx": 0.52,
+    "cy": 0.52,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 0.6
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 0.6
+ },
+ "sketch-region-plus-r5": {
+  "id": "region-plus",
+  "file": "docs/runs/engine-2d-2/sketch/region-plus-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00892,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond mark on the road",
+    "cx": 0.5,
+    "cy": 0.49,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark at the centre",
+    "cx": 0.51,
+    "cy": 0.49,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.2
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "pale disc mark at the centre",
+    "cx": 0.5,
+    "cy": 0.49,
+    "point": {
+     "x": 0.3,
+     "y": 0.3
+    },
+    "displacement": 0.3
+   }
+  ],
+  "n": 5,
+  "found": 5,
+  "lost": 0,
+  "other": 0,
+  "max": 0.3,
+  "median": 0.2
+ },
+ "sketch-mine-r6": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/sketch/mine-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009498,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "yes",
+    "saw": "dark square opening with a crossed-board X on the hillside, centred in the crop",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe tower with a wheel at the top",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "grey dome-shaped heap of rock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "broken brown shed with a jagged, collapsed roofline",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with wheels and a handle",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "wooden fence with rails",
+    "cx": 0.5,
+    "cy": 0.62,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 3.2
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "grey marker stone on a patch of path at the front edge",
+    "cx": 0.48,
+    "cy": 0.6,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 2.7
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 4,
+  "median": 2.7
+ },
+ "sketch-village-r6": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/sketch/village-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008794,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well with a flat roof-like top",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "open dark brown door in a wall",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "red-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "oil-stall",
+    "answer": "yes",
+    "saw": "wooden stall counter",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "lantern on a wooden post",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "crier-stage",
+    "answer": "yes",
+    "saw": "low wooden platform",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "dark stone arch opening",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 2.1
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.3
+ },
+ "sketch-road-r6": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/sketch/road-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009296,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "brown post with a flag-like arm",
+    "cx": 0.55,
+    "cy": 0.5,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "ford",
+    "answer": "yes",
+    "saw": "row of stepping stones across the water",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "brown stakes standing in the shallows",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "dark piles standing in the water",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 4
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "grey boulder on the ground",
+    "cx": 0.47,
+    "cy": 0.58,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 2.2
+   },
+   {
+    "key": "road-west",
+    "answer": "no",
+    "saw": "a grey standing stone on sand at the picture's corner, black beyond; no road or opening is at the centre",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "road-east",
+    "answer": "no",
+    "saw": "a grey stone and stakes in the river; no road or opening at the centre",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 2,
+  "other": 0,
+  "max": 100,
+  "median": 2.7
+ },
+ "sketch-inn-r6": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/sketch/inn-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00867,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "yes",
+    "saw": "wooden door on the left wall edge",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "counter",
+    "answer": "yes",
+    "saw": "wooden counter",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "small barrel outline",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "hearth",
+    "answer": "yes",
+    "saw": "fireplace with lit fire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "candle wheel chandelier",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 0
+   },
+   {
+    "key": "candle-table",
+    "answer": "yes",
+    "saw": "small table with candle",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "stairs",
+    "answer": "yes",
+    "saw": "staircase with rail",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 1.5
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 0.5
+ },
+ "sketch-hall-r6": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/sketch/hall-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.013684,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "arched iron gate with grille",
+    "cx": 0.47,
+    "cy": 0.55,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "fire burning on a tripod stand",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "wall-torch",
+    "answer": "yes",
+    "saw": "unlit brown torch on a pole",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spear-rack",
+    "answer": "yes",
+    "saw": "wooden rack with spears",
+    "cx": 0.5,
+    "cy": 0.48,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "yes",
+    "saw": "closed wooden shutter panel",
+    "cx": 0.5,
+    "cy": 0.53,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "steep wooden stairs with rail",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chest",
+    "answer": "yes",
+    "saw": "small brown chest",
+    "cx": 0.5,
+    "cy": 0.56,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 1.6
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 1.6,
+  "median": 0.8
+ },
+ "sketch-region-r6": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/sketch/region-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007788,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond on the road",
+    "cx": 0.5,
+    "cy": 0.49,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark",
+    "cx": 0.51,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 0.3,
+  "median": 0.1
+ },
+ "sketch-town-reach-r6": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/sketch/town-reach-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009776,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "red house shape at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "grey-blue bar at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "pale disc at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "pale disc at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "pale disc at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 0.1,
+  "median": 0.1
+ },
+ "sketch-town-greywater-r6": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/sketch/town-greywater-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00797,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on pale disc",
+    "cx": 0.52,
+    "cy": 0.52,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "pale disc building mark among town blocks",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark beside river",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mine mark on pale disc",
+    "cx": 0.52,
+    "cy": 0.52,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 0.6
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 0.6,
+  "median": 0.6
+ },
+ "sketch-region-plus-r6": {
+  "id": "region-plus",
+  "file": "docs/runs/engine-2d-2/sketch/region-plus-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00892,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "pale disc mark at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond mark on the road",
+    "cx": 0.5,
+    "cy": 0.49,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square mark at the centre",
+    "cx": 0.51,
+    "cy": 0.49,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.2
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangle mark at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "pale disc mark at the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.3
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 5,
+  "found": 5,
+  "lost": 0,
+  "other": 0,
+  "max": 0.3,
+  "median": 0.1
+ },
+ "hall-flux": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/paint/hall-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.015974,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "iron grille gate over wooden door",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "small tripod fire bowl with red coals",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "wall-torch",
+    "answer": "yes",
+    "saw": "wooden post with crossbar and iron clamp on wall",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spear-rack",
+    "answer": "yes",
+    "saw": "small wooden rack with red ribbon",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "other",
+    "saw": "an iron-bound wooden chest against the wall",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 100
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "stone steps with wooden handrail",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "chest",
+    "answer": "no",
+    "saw": "grass, flowers and dirt, grey border",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 1,
+  "other": 1,
+  "max": 100,
+  "median": 1.3
+ },
+ "hall-nano": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-2/paint/hall-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.013614,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "portcullis",
+    "answer": "yes",
+    "saw": "arched gate with raised spiked portcullis",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.25,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "brazier",
+    "answer": "yes",
+    "saw": "iron brazier with glowing coals",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "displacement": 0
+   },
+   {
+    "key": "wall-torch",
+    "answer": "other",
+    "saw": "edge of a wooden spear rack, no torch",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "spear-rack",
+    "answer": "other",
+    "saw": "a wooden bench beside the hatch",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.725,
+     "y": 0.5
+    },
+    "displacement": 100
+   },
+   {
+    "key": "guard-hatch",
+    "answer": "yes",
+    "saw": "closed wooden hatch with iron hinges and lock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.65,
+     "y": 0.5
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "wall-stair",
+    "answer": "yes",
+    "saw": "steep wooden staircase",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.85,
+     "y": 0.2917
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chest",
+    "answer": "yes",
+    "saw": "iron-bound wooden chest",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.925,
+     "y": 0.7917
+    },
+    "displacement": 0.5
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 0,
+  "other": 2,
+  "max": 100,
+  "median": 0.5
+ },
+ "inn-flux": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/paint/inn-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.01788,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "other",
+    "saw": "wall candle sconce on a plaque, no door",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "counter",
+    "answer": "other",
+    "saw": "back shelf with mugs and bottles; counter top only at the bottom edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "barrels",
+    "answer": "other",
+    "saw": "door frame and iron hinge; barrel only at the right edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 100
+   },
+   {
+    "key": "hearth",
+    "answer": "other",
+    "saw": "window in a wall",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 100
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "iron candle wheel hanging on chains",
+    "cx": 0.55,
+    "cy": 0.52,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 0.9
+   },
+   {
+    "key": "candle-table",
+    "answer": "other",
+    "saw": "hearth fire with a candle stand",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "stairs",
+    "answer": "other",
+    "saw": "stone chimney wall; stairs only at left edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 1,
+  "lost": 0,
+  "other": 6,
+  "max": 100,
+  "median": 100
+ },
+ "inn-nano": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-2/paint/inn-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.01869,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "quay-door",
+    "answer": "no",
+    "saw": "plain plaster wall and a wooden post at the picture's left edge, with the door beside it",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "counter",
+    "answer": "no",
+    "saw": "bare plaster wall above the counter top, with the barrel off to the side",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "barrels",
+    "answer": "other",
+    "saw": "front of the wooden counter with iron bands",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.225,
+     "y": 0.625
+    },
+    "displacement": 100
+   },
+   {
+    "key": "hearth",
+    "answer": "yes",
+    "saw": "stone chimney breast of the hearth",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "chandelier",
+    "answer": "yes",
+    "saw": "wagon-wheel chandelier with lit candles",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "candle-table",
+    "answer": "other",
+    "saw": "stair railing and post, with a chair edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.875,
+     "y": 0.6667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "stairs",
+    "answer": "no",
+    "saw": "grey wall seen through a frame opening, with steps only near the bottom",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 2,
+  "lost": 3,
+  "other": 2,
+  "max": 100,
+  "median": 100
+ },
+ "inpaint-region-nano-nano": {
+  "id": "region-plus",
+  "file": "docs/runs/engine-2d-2/paint/inpaint-region-nano-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.01371,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "walled town with houses, pale disc at centre",
+    "cx": 0.45,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond beside stepping-stone ford over the stream on the road",
+    "cx": 0.55,
+    "cy": 0.6,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "cluster of cottages around orange square",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden mine head tower on dark triangle",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "stacked stone cairn",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.3,
+     "y": 0.3
+    },
+    "displacement": 0.5
+   }
+  ],
+  "n": 5,
+  "found": 5,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 0.5
+ },
+ "mine-flash-g1": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/paint/mine-flash-g1.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.01289,
+  "parsed": true,
+  "width": 1280,
+  "height": 736,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "other",
+    "saw": "timber headframe with wheel, no arch",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe with wheel",
+    "cx": 0.48,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "heap of grey waste rock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "small wooden shed",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with wheel",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 3.9
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "wooden rail fence",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "track-down",
+    "answer": "no",
+    "saw": "heather and grass, no track",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 1,
+  "other": 1,
+  "max": 100,
+  "median": 3.9
+ },
+ "mine-flash-g10": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/paint/mine-flash-g10.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00946,
+  "parsed": true,
+  "width": 1280,
+  "height": 736,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "no",
+    "saw": "crop shows the headframe's timber beams and wheel against the sky, with no arch",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe with a wheel at the top",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "mound of grey waste rock",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "small wooden shed with a lamp",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 4
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with a wheel on the track",
+    "cx": 0.55,
+    "cy": 0.6,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-fence",
+    "answer": "other",
+    "saw": "a boarded mine door, with a short wooden fence along the bottom edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "track-down",
+    "answer": "no",
+    "saw": "heather and grass with a rock, black fill below; no track",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 4,
+  "lost": 2,
+  "other": 1,
+  "max": 100,
+  "median": 4
+ },
+ "mine-flash-g4": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/paint/mine-flash-g4.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.01595,
+  "parsed": true,
+  "width": 1280,
+  "height": 736,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "other",
+    "saw": "timber headframe tower with wheel, no arch or boarded entrance",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe with wheel",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "heap of grey waste rock",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "small timber shed with lamp post",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with wheel, one side missing",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 3.9
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "wooden rail fence",
+    "cx": 0.45,
+    "cy": 0.7,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 5.3
+   },
+   {
+    "key": "track-down",
+    "answer": "no",
+    "saw": "heather and grass with a rock, no track",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 1,
+  "other": 1,
+  "max": 100,
+  "median": 3.9
+ },
+ "mine-flux-v0": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/paint/mine-flux-v0.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.015308,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "other",
+    "saw": "headframe tower and the grey wheel outline against the sky",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe tower",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "heap of grey rock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "other",
+    "saw": "fence with a gate over the track",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with one wheel and a missing side",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-fence",
+    "answer": "other",
+    "saw": "boarded mine door in a stone portal with a cart in front",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "track-down",
+    "answer": "no",
+    "saw": "bare ground with a crow",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 3,
+  "lost": 1,
+  "other": 3,
+  "max": 100,
+  "median": 100
+ },
+ "mine-flux": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/paint/mine-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009598,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "no",
+    "saw": "a pale outlined arch shape drawn over the distant cliff, not a boarded mine entrance",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe tower with a wheel at the top",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "dome-shaped heap of grey stones",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "other",
+    "saw": "a small gatehouse with a roof and a gate, the roof intact",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with a wheel and one side missing",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-fence",
+    "answer": "other",
+    "saw": "a boarded shed or mine entrance with a rail fence in front, rails up",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "cobbled path with a stone marker at the front edge",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 2.7
+   }
+  ],
+  "n": 7,
+  "found": 4,
+  "lost": 1,
+  "other": 2,
+  "max": 100,
+  "median": 2.7
+ },
+ "mine-nano": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-2/paint/mine-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.016448,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "mine-mouth",
+    "answer": "yes",
+    "saw": "boarded X-braced opening on the horizon",
+    "cx": 0.55,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.25
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "headframe",
+    "answer": "yes",
+    "saw": "timber headframe tower with wheel",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "spoil-heap",
+    "answer": "yes",
+    "saw": "grey rock waste heap",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lamp-shed",
+    "answer": "yes",
+    "saw": "small stone shed with sagging roof",
+    "cx": 0.55,
+    "cy": 0.5,
+    "point": {
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "displacement": 0.7
+   },
+   {
+    "key": "ore-cart",
+    "answer": "yes",
+    "saw": "wooden cart with wheel",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.75,
+     "y": 0.5
+    },
+    "displacement": 4
+   },
+   {
+    "key": "old-fence",
+    "answer": "yes",
+    "saw": "wooden rail fence",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.325,
+     "y": 0.6667
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "track-down",
+    "answer": "yes",
+    "saw": "pebbly cart track at the front edge",
+    "cx": 0.5,
+    "cy": 0.3,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 5.4
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 5.4,
+  "median": 1.3
+ },
+ "region-flash-g4": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/paint/region-flash-g4.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00829,
+  "parsed": true,
+  "width": 1280,
+  "height": 736,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "small stone castle/keep, walled building at crop centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "yellow diamond mark on the road beside the river",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "other",
+    "saw": "orange square mark on the road; no cottages at the centre, the cottages are off to the sides",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangular mine head on a rocky hillside",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0.3
+   }
+  ],
+  "n": 4,
+  "found": 3,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 0.3
+ },
+ "region-flux": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/paint/region-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011008,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "small stone tower/gatehouse building at bridge end",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "other",
+    "saw": "a large white stone house with dark roof, not a ford",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "other",
+    "saw": "a stone gatehouse with an arch at a bridge end, not a village",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "stone beehive-shaped mine head",
+    "cx": 0.55,
+    "cy": 0.52,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0.9
+   }
+  ],
+  "n": 4,
+  "found": 2,
+  "lost": 0,
+  "other": 2,
+  "max": 100,
+  "median": 100
+ },
+ "region-nano": {
+  "id": "region",
+  "file": "docs/runs/engine-2d-2/paint/region-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008208,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "walled town with buildings inside, pale disc at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.72
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "wooden plank ford over the stream on the road, yellow diamond beside it",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.52
+    },
+    "displacement": 2
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "village of cottages and a tower around the orange square",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.68,
+     "y": 0.33
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden mine headframe tower with the triangle mark",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.83,
+     "y": 0.16
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 2,
+  "median": 0.1
+ },
+ "road-flux": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/paint/road-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.016226,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "wooden signpost with a blank arm",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 0
+   },
+   {
+    "key": "ford",
+    "answer": "other",
+    "saw": "a row of squared grey stones beside the road, no water at the centre",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "short wooden marker stakes in groups",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "row of tall standing pillars by the water",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "large grey boulder by the road",
+    "cx": 0.45,
+    "cy": 0.52,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 0.9
+   },
+   {
+    "key": "road-west",
+    "answer": "no",
+    "saw": "water and a dark rock at the picture edge, no road",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "road-east",
+    "answer": "no",
+    "saw": "stakes, standing stone and heather, no road",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 4,
+  "lost": 2,
+  "other": 1,
+  "max": 100,
+  "median": 2.7
+ },
+ "road-nano": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-2/paint/road-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009236,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "wooden signpost with a blank arm",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "ford",
+    "answer": "yes",
+    "saw": "stepping stones across the water",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "stakes",
+    "answer": "yes",
+    "saw": "row of wooden stakes in the shallows",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.625,
+     "y": 0.4167
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "old-piles",
+    "answer": "yes",
+    "saw": "burnt black piles standing in the water",
+    "cx": 0.45,
+    "cy": 0.55,
+    "point": {
+     "x": 0.825,
+     "y": 0.3333
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "boulders",
+    "answer": "yes",
+    "saw": "a mossy boulder in the heather",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.725,
+     "y": 0.7083
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "road-west",
+    "answer": "no",
+    "saw": "black fill and a bit of dirt path at the picture's edge, no road clearly leaving",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.9167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "road-east",
+    "answer": "yes",
+    "saw": "dirt road curving away up past the ford",
+    "cx": 0.35,
+    "cy": 0.4,
+    "point": {
+     "x": 0.65,
+     "y": 0.375
+    },
+    "displacement": 3.5
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": 1,
+  "other": 0,
+  "max": 100,
+  "median": 1.3
+ },
+ "town-greywater-flash-g4": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/paint/town-greywater-flash-g4.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.014882,
+  "parsed": true,
+  "width": 1280,
+  "height": 736,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "dark gabled building in a stone-walled circle",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "grey stone chapel building on a round plaza",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "red-roofed building on a round pad by the river",
+    "cx": 0.5,
+    "cy": 0.53,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "dark triangular mine-head building on a round pad",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 1.4
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 1.3
+ },
+ "town-greywater-flux": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/paint/town-greywater-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00795,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "other",
+    "saw": "a small walled chapel-like building with a gabled roof, not a mine head",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "a round walled monument or shrine in a circular plaza",
+    "cx": 0.5,
+    "cy": 0.48,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "other",
+    "saw": "a wooden water tower on stilts",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "other",
+    "saw": "a wooden water tower on stilts",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 4,
+  "found": 1,
+  "lost": 0,
+  "other": 3,
+  "max": 100,
+  "median": 100
+ },
+ "town-greywater-nano": {
+  "id": "town-greywater",
+  "file": "docs/runs/engine-2d-2/paint/town-greywater-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00803,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "wooden mine head tower on rocky mound",
+    "cx": 0.54,
+    "cy": 0.5,
+    "point": {
+     "x": 0.813,
+     "y": 0.597
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "walled circular enclosure with chapel buildings",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.544,
+     "y": 0.222
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "walled enclosure with church and building by river",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.07,
+     "y": 0.849
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden mine head tower on rocky mound",
+    "cx": 0.52,
+    "cy": 0.43,
+    "point": {
+     "x": 0.879,
+     "y": 0.07
+    },
+    "displacement": 1.9
+   }
+  ],
+  "n": 4,
+  "found": 4,
+  "lost": 0,
+  "other": 0,
+  "max": 1.9,
+  "median": 1.3
+ },
+ "town-reach-flash-g4": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/paint/town-reach-flash-g4.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.016648,
+  "parsed": true,
+  "width": 1280,
+  "height": 736,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "small house on a pale disc at centre",
+    "cx": 0.53,
+    "cy": 0.52,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.7
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "tall grey stone tower on a pale disc",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 1.2
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "grey domed building on a pale disc",
+    "cx": 0.5,
+    "cy": 0.47,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "grey domed building on a pale disc",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "red house on a pale disc beside the river",
+    "cx": 0.51,
+    "cy": 0.47,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.9
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "orange square building on a pale disc",
+    "cx": 0.53,
+    "cy": 0.49,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0.5
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 1.2,
+  "median": 0.8
+ },
+ "town-reach-flux": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/paint/town-reach-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.010236,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "small red-roofed house south of the river",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "grey stone tower/hall with crenellations",
+    "cx": 0.45,
+    "cy": 0.5,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.7
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "small round stone-walled enclosure with a flag post",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "small square walled enclosure with a red flag",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "stone gatehouse arch at the end of a plank bridge",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "no",
+    "saw": "only forest, a gate-arch at the centre with roads, no cottages",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 6,
+  "found": 5,
+  "lost": 1,
+  "other": 0,
+  "max": 100,
+  "median": 1.3
+ },
+ "town-reach-nano": {
+  "id": "town-reach",
+  "file": "docs/runs/engine-2d-2/paint/town-reach-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.010036,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "large red-roofed stone inn building at centre",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.606,
+     "y": 0.809
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "grey-blue roofed stone hall at centre",
+    "cx": 0.45,
+    "cy": 0.5,
+    "point": {
+     "x": 0.281,
+     "y": 0.138
+    },
+    "displacement": 0.7
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "answer": "yes",
+    "saw": "round walled enclosure at centre",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.316,
+     "y": 0.92
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "answer": "yes",
+    "saw": "round walled enclosure at centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.106
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "answer": "yes",
+    "saw": "round walled enclosure at centre",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.122,
+     "y": 0.684
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "ring of cottages around an orange square",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.93,
+     "y": 0.151
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 0.5
+ },
+ "village-flux": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/paint/village-flux.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008934,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well with shingle roof",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "open wooden door in stone wall",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "red-stall",
+    "answer": "other",
+    "saw": "a green-and-white striped stall with bottles, not a red greens stall",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 100
+   },
+   {
+    "key": "oil-stall",
+    "answer": "yes",
+    "saw": "striped stall with pots and jars",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "glowing lantern on a post",
+    "cx": 0.5,
+    "cy": 0.4,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "crier-stage",
+    "answer": "no",
+    "saw": "a notice board on a fence, no platform",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "stone arch opening to dark passage",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 2
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": 1,
+  "other": 1,
+  "max": 100,
+  "median": 2.7
+ },
+ "village-nano": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-2/paint/village-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-2/sketch",
+  "words": "old",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.015514,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "well",
+    "answer": "other",
+    "saw": "green and white striped market stall, no well",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "reeve-house",
+    "answer": "yes",
+    "saw": "wooden door in timber-framed wall",
+    "cx": 0.53,
+    "cy": 0.52,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 0.7
+   },
+   {
+    "key": "red-stall",
+    "answer": "yes",
+    "saw": "blue and white striped stall with vegetable crates",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "oil-stall",
+    "answer": "other",
+    "saw": "wooden platform front with crenellated booth, not an oil stall",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.85,
+     "y": 0.75
+    },
+    "displacement": 100
+   },
+   {
+    "key": "lantern",
+    "answer": "yes",
+    "saw": "lantern on a wooden post",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "crier-stage",
+    "answer": "other",
+    "saw": "large wooden crate or box, with a post at the edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "displacement": 100
+   },
+   {
+    "key": "north-arch",
+    "answer": "yes",
+    "saw": "stone arch with track beyond",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 7,
+  "found": 4,
+  "lost": 0,
+  "other": 3,
+  "max": 100,
+  "median": 1.3
+ }
+}
