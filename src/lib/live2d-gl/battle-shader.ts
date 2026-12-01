@@ -28,6 +28,8 @@ uniform highp sampler2D uCells;
 uniform vec4 uTok[${MAX_TOKENS}];
 uniform vec4 uTokB[${MAX_TOKENS}];
 uniform int uTokCount;
+uniform sampler2D uTiles;   // ENGINE_2D_2 Part 4: the theme's tile atlas — 4 variants across, 6 rows (ground, wall, cover, difficult, water, elevation) of 64 × 64
+uniform int uTileOn;        // 1 when the atlas is loaded; else the formula draws every material
 out vec4 outColor;
 
 const float PX = 16.0;
@@ -45,18 +47,31 @@ int materialOf(ivec4 d) { return (d.r >> 3) & 7; }
 float lightOf(ivec2 c) { return float(cellData(clamp(c, ivec2(0), uGrid - 1)).g & 3) / 2.0; }
 
 ${MATERIAL}
+// ENGINE_2D_2 Part 4: a cell's surface — the atlas where a tile exists, else the formula. A tile spans 4 × 4 cells pixel for
+// pixel (16 art pixels a cell); each 4 × 4 block picks a variant, so a seam between variants falls on a grid line. Water
+// keeps the formula's moving light over its tile (the animation stays procedural).
+vec3 surface(int slot, int m, vec2 g, vec2 local, ivec2 cell) {
+  vec3 f = material(m, g, local, cell);
+  if (uTileOn == 0) return f;
+  int s = m == 3 ? 4 : slot;
+  ivec2 p = ivec2((cell.x & 3) * 16 + int(local.x * 16.0), (cell.y & 3) * 16 + int(local.y * 16.0));
+  int v = int(hash(vec2(cell / 4) + float(s) * 7.31) * 4.0) & 3;
+  vec3 t = texelFetch(uTiles, ivec2(v * 64 + p.x, s * 64 + p.y), 0).rgb;
+  if (m == 3) return t * clamp(0.72 + (dot(f, vec3(0.3, 0.59, 0.11)) - 0.22) * 2.2, 0.6, 1.45);
+  return t;
+}
 vec3 feature(ivec4 d, vec3 ground, vec2 g, vec2 local, ivec2 cell) {
   int k = kindOf(d), m = materialOf(d);
   if (k == 1 && m == 2) { // a wall of wood: stacked logs, rounded by their shading
     float row = floor(local.y * 3.0), f = fract(local.y * 3.0);
-    vec3 c = material(2, g, vec2(local.x, f), cell) * (0.55 + 0.5 * sin(f * 3.14159));
+    vec3 c = surface(1, 2, g, local, cell) * (0.55 + 0.5 * sin(f * 3.14159));
     if (f < 0.08) c *= 0.4;
     if (kindOf(cellData(cell - ivec2(0, 1))) != 1 && local.y < 0.1) c *= 1.35;
     return c;
   }
   if (k == 1) { // wall: bricks, raised, a lit top edge
     vec2 b = local * vec2(2.0, 4.0); float r = floor(b.y); b.x += mod(r, 2.0) * 0.5; vec2 f = fract(b);
-    vec3 c = material(m, g, local, cell) * (0.62 + 0.28 * hash(floor(b) + vec2(cell) * 1.7));
+    vec3 c = surface(1, m, g, local, cell) * (0.62 + 0.28 * hash(floor(b) + vec2(cell) * 1.7));
     if (f.y < 0.16 || f.x < 0.07) c *= 0.42;
     if (kindOf(cellData(cell - ivec2(0, 1))) != 1 && local.y < 0.12) c *= 1.45;
     return c;
@@ -67,7 +82,7 @@ vec3 feature(ivec4 d, vec3 ground, vec2 g, vec2 local, ivec2 cell) {
     vec3 base = ground * (shadow < 0.42 ? 0.55 : 1.0);
     if (m == 2) {
       if (abs(q.x) < 0.36 && abs(q.y) < 0.36) {
-        vec3 c = material(2, g * vec2(1.0, 1.0), local, cell) * 1.05;
+        vec3 c = surface(2, 2, g, local, cell) * 1.05;
         if (abs(q.x) > 0.29 || abs(q.y) > 0.29 || abs(q.x - q.y) < 0.05) c *= 0.55;
         return c;
       }
@@ -77,7 +92,7 @@ vec3 feature(ivec4 d, vec3 ground, vec2 g, vec2 local, ivec2 cell) {
     if (length(q) < r) {
       vec3 nrm = normalize(vec3(q, sqrt(max(0.0, r * r - dot(q, q)))));
       float lit = clamp(dot(nrm, normalize(vec3(-0.5, -0.6, 0.65))), 0.0, 1.0);
-      return material(m, g, local, cell) * (0.45 + 0.75 * floor(lit * 4.0) / 4.0);
+      return surface(2, m, g, local, cell) * (0.45 + 0.75 * floor(lit * 4.0) / 4.0);
     }
     return base;
   }
@@ -85,13 +100,13 @@ vec3 feature(ivec4 d, vec3 ground, vec2 g, vec2 local, ivec2 cell) {
     if (m == 1) {
       vec2 s = local * 3.0; vec2 id = floor(s); vec2 f = fract(s) - 0.5;
       float r = 0.25 + hash(id + vec2(cell)) * 0.2;
-      if (length(f + (vec2(hash(id + 3.3), hash(id + 5.5)) - 0.5) * 0.2) < r) return material(1, g, local, cell) * (0.7 + 0.5 * hash(id + vec2(cell) * 2.0));
+      if (length(f + (vec2(hash(id + 3.3), hash(id + 5.5)) - 0.5) * 0.2) < r) return surface(3, 1, g, local, cell) * (0.7 + 0.5 * hash(id + vec2(cell) * 2.0));
       return ground * 0.7;
     }
-    return material(m, g, local, cell);
+    return surface(3, m, g, local, cell);
   }
   if (k == 4) { // a ledge: lighter, bevelled where it ends
-    vec3 c = material(m, g, local, cell) * 1.2;
+    vec3 c = surface(5, m, g, local, cell) * 1.2;
     bool up = kindOf(cellData(cell - ivec2(0, 1))) != 4, left = kindOf(cellData(cell - ivec2(1, 0))) != 4;
     bool down = kindOf(cellData(cell + ivec2(0, 1))) != 4, right = kindOf(cellData(cell + ivec2(1, 0))) != 4;
     if ((up && local.y < 0.1) || (left && local.x < 0.1)) c *= 1.3;
@@ -136,7 +151,7 @@ void main() {
   ivec2 cell = ivec2(floor(gq));
   vec2 local = fract(gq);
   ivec4 d = cellData(cell);
-  vec3 ground = material(d.a & 7, gq, local, cell);
+  vec3 ground = surface(0, d.a & 7, gq, local, cell);
   vec3 c = feature(d, ground, gq, local, cell);
   if (((d.g >> 3) & 1) == 1) c = fire(c, local);
   if (((d.g >> 4) & 1) == 1) c = lamp(c, local);

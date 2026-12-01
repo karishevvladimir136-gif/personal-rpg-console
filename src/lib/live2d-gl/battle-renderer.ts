@@ -15,6 +15,10 @@ const SIDE = { party: 0, foe: 1, other: 2 } as const;
 const seed = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 
 /** One texel per cell (see the shader): R kind | its material << 3, G light | seen << 2 | burning << 3 | lamp << 4, B reach, A ground material. */
+/** ENGINE_2D_2 Part 4: where a theme's tile atlas is served (the fixture's library; a campaign's own would sit with its media). */
+export const TILE_THEMES = ["mine", "village", "road", "inn", "hall", "ford", "lair", "winter"] as const;
+export const tileAtlasUrl = (theme: string) => (TILE_THEMES as readonly string[]).includes(theme) ? `/preview/live2d/tiles/${theme}.png` : null;
+
 export function encodeCells(state: EngineBattleState): Uint8Array {
   const { cols, rows } = state.grid;
   const data = new Uint8Array(cols * rows * 4);
@@ -89,8 +93,34 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const u = (name: string) => gl.getUniformLocation(program, name);
-  const loc = { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount") };
+  const loc = { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount"),
+    tiles: u("uTiles"), tileOn: u("uTileOn") };
   gl.uniform1i(loc.cells, 0);
+  // ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1, loaded when the state names one; until then the formula draws.
+  gl.uniform1i(loc.tiles, 1);
+  const tilesTex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE1);
+  gl.bindTexture(gl.TEXTURE_2D, tilesTex);
+  for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+  let tilesUrl: string | null = null, tilesReady = false, tilesLoading: HTMLImageElement | null = null;
+  const loadTiles = (url: string | null) => {
+    if (url === tilesUrl) return;
+    tilesUrl = url; tilesReady = false;
+    if (tilesLoading) tilesLoading.onload = null;
+    if (!url) return;
+    const image = new Image();
+    tilesLoading = image;
+    image.onload = () => {
+      if (tilesLoading !== image) return;
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, tilesTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      gl.activeTexture(gl.TEXTURE0);
+      tilesReady = true;
+    };
+    image.src = url;
+  };
   const artTex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE3);
   gl.bindTexture(gl.TEXTURE_2D, artTex);
@@ -136,7 +166,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
 
   return {
     info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
-    setState: (next) => { state = next; picked = [-1, -1]; dirty = true; },
+    setState: (next) => { state = next; picked = [-1, -1]; dirty = true; loadTiles(next.tiles ? tileAtlasUrl(next.tiles) : null); },
     setLayout: (next) => { layout = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h ? [h.x, h.y] : [-1, -1]; picked = p ? [p.x, p.y] : [-1, -1]; },
     frame: (seconds) => {
@@ -154,6 +184,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       gl.uniform1f(loc.time, seconds);
       gl.uniform2i(loc.hover, hover[0], hover[1]);
       gl.uniform2i(loc.picked, picked[0], picked[1]);
+      gl.uniform1i(loc.tileOn, tilesReady ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.useProgram(blit);
@@ -163,8 +194,9 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       gl.uniform2f(blitLoc.res, layout.width, layout.height);
       gl.uniform4f(blitLoc.rect, layout.ox, layout.oy, layout.cols * layout.cell, layout.rows * layout.cell);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return state.key;
+      // a state that names a tile library is on screen once its atlas is (until then the formula is drawn, unacknowledged)
+      return state.tiles && !tilesReady ? null : state.key;
     },
-    destroy: () => { gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
+    destroy: () => { if (tilesLoading) tilesLoading.onload = null; gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
   };
 }

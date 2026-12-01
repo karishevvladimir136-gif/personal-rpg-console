@@ -1,0 +1,72 @@
+[
+ {
+  "id": "ford-1",
+  "device": "desktop",
+  "file": "battle-tiles-ford-1-desktop.jpg"
+ },
+ {
+  "id": "ford-2",
+  "device": "desktop",
+  "file": "battle-tiles-ford-2-desktop.jpg"
+ },
+ {
+  "id": "ford-3",
+  "device": "desktop",
+  "file": "battle-tiles-ford-3-desktop.jpg"
+ },
+ {
+  "id": "ford-4",
+  "device": "desktop",
+  "file": "battle-tiles-ford-4-desktop.jpg"
+ },
+ {
+  "id": "lair-1",
+  "device": "desktop",
+  "file": "battle-tiles-lair-1-desktop.jpg"
+ },
+ {
+  "id": "lair-2",
+  "device": "desktop",
+  "file": "battle-tiles-lair-2-desktop.jpg"
+ },
+ {
+  "id": "lair-3",
+  "device": "desktop",
+  "file": "battle-tiles-lair-3-desktop.jpg"
+ },
+ {
+  "id": "ford-1",
+  "device": "phone",
+  "file": "battle-tiles-ford-1-phone.jpg"
+ },
+ {
+  "id": "ford-2",
+  "device": "phone",
+  "file": "battle-tiles-ford-2-phone.jpg"
+ },
+ {
+  "id": "ford-3",
+  "device": "phone",
+  "file": "battle-tiles-ford-3-phone.jpg"
+ },
+ {
+  "id": "ford-4",
+  "device": "phone",
+  "file": "battle-tiles-ford-4-phone.jpg"
+ },
+ {
+  "id": "lair-1",
+  "device": "phone",
+  "file": "battle-tiles-lair-1-phone.jpg"
+ },
+ {
+  "id": "lair-2",
+  "device": "phone",
+  "file": "battle-tiles-lair-2-phone.jpg"
+ },
+ {
+  "id": "lair-3",
+  "device": "phone",
+  "file": "battle-tiles-lair-3-phone.jpg"
+ }
+]

@@ -39,6 +39,8 @@ export type EngineBattleState = {
   grid: { cols: number; rows: number; feetPerCell: number };
   ambient: Ambient;
   theme: EngineTheme;
+  /** ENGINE_2D_2 Part 4: the tile library the renderer draws the materials with (a theme's name); absent or null: the formula. */
+  tiles?: string | null;
   features: EngineFeature[];
   /** Row-major, one per cell: 0 dark, 1 dim, 2 bright (our lightAt). */
   light: number[];
@@ -95,7 +97,7 @@ export function engineHash(text: string): string {
 
 export function engineBattleState(input: {
   title: string; round: number; field: Field; fighters: readonly Fighter[]; heroId: string | null; activeId: string | null;
-  hp: (fighter: Fighter) => { current: number; max: number } | null; language: EngineLanguage; theme: EngineTheme;
+  hp: (fighter: Fighter) => { current: number; max: number } | null; language: EngineLanguage; theme: EngineTheme; tiles?: string | null;
   /** The class word of a fighter's record, when it holds one. */
   roleOf?: (fighter: Fighter) => string | null;
 }): EngineBattleState {
@@ -124,7 +126,7 @@ export function engineBattleState(input: {
     kind: "battle-map" as const, version: 1 as const, language, title: input.title, round: input.round,
     activeName: active?.name ?? null, heroToAct: !!hero && hero.participantId === active?.participantId && !heroDown,
     moveLeftFeet: hero ? hero.combatant.economy.moveFeet : null,
-    grid: { cols, rows, feetPerCell }, ambient: field.ambient, theme: input.theme,
+    grid: { cols, rows, feetPerCell }, ambient: field.ambient, theme: input.theme, ...(input.tiles ? { tiles: input.tiles } : {}),
     features: field.features.map((row) => ({ key: row.key, kind: row.kind, label: row.label, cells: row.cells.map(([x, y]) => [x, y] as [number, number]), cover: row.cover ?? null, heightFeet: row.heightFeet ?? null })),
     light, seen, tokens, reach: legalMoves(field, hero, input.activeId, fighters, language, heroDown),
   };

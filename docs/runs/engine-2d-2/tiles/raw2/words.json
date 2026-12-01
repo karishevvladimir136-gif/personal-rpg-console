@@ -1,0 +1,66 @@
+{
+ "mine": {
+  "ground": "packed grey-brown spoil earth with grit and small stones",
+  "wall": "rough hewn grey rock",
+  "cover": "old weathered timber planks",
+  "difficult": "loose broken rock rubble",
+  "water": "dark still water surface",
+  "elevation": "flat grey bedrock"
+ },
+ "village": {
+  "ground": "worn grey cobblestones with moss in the joints",
+  "wall": "dark oak planks",
+  "cover": "split firewood log ends",
+  "difficult": "muddy cobbles with puddles",
+  "water": "dark rippled water surface",
+  "elevation": "large flat stone flags"
+ },
+ "road": {
+  "ground": "heather and peaty earth",
+  "wall": "grey dry-stone fieldstones",
+  "cover": "lichen-covered grey stone",
+  "difficult": "shallow water over pebbles",
+  "water": "peaty brown rippled water surface",
+  "elevation": "flat lichen-covered rock"
+ },
+ "inn": {
+  "ground": "worn oak floorboards",
+  "wall": "dark oak planks",
+  "cover": "oak barrel-lid wood",
+  "difficult": "loose straw over floorboards",
+  "water": "dark rippled water surface",
+  "elevation": "worn stone hearth flags"
+ },
+ "hall": {
+  "ground": "worn ashlar flagstones",
+  "wall": "large dressed ashlar stone blocks",
+  "cover": "dark oak boards with iron bands",
+  "difficult": "broken flagstones and rubble",
+  "water": "dark still water surface",
+  "elevation": "smooth pale stone"
+ },
+ "ford": {
+  "ground": "earth with short grass",
+  "wall": "split log ends packed together",
+  "cover": "mossy grey stone",
+  "difficult": "shallow water over pebbles",
+  "water": "rippling grey-blue water surface",
+  "elevation": "flat river stones"
+ },
+ "lair": {
+  "ground": "damp dark stone floor",
+  "wall": "rough dark cave rock",
+  "cover": "rotting timber planks",
+  "difficult": "loose cave rubble",
+  "water": "black still water surface",
+  "elevation": "flat dark rock"
+ },
+ "winter": {
+  "ground": "trampled snow",
+  "wall": "frosted log ends",
+  "cover": "snow-capped timber",
+  "difficult": "deep drifted snow",
+  "water": "grey water surface with thin broken ice",
+  "elevation": "snow-dusted grey rock"
+ }
+}

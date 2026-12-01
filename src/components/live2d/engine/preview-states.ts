@@ -15,7 +15,8 @@ export const enginePreviewEnabled = () => process.env.LIVE2D_ENGINE_PREVIEW === 
  * one each (a character sheet's role), so the weapon hints show. Preview-only; the fixture itself is unchanged. */
 const PREVIEW_ROLES: Record<string, string> = { "Ярвен": "Следопыт", "Тобин": "Воин", "Хват": "Воин", "Косой": "Лучник", "Рябой": "Варвар", "Вельда": "Колдунья", "Грым": "Воин", "Жук": "Плут" };
 
-export function enginePreviewStates(language: EngineLanguage): PreviewState[] {
+/** ENGINE_2D_2 Part 4: `tiles` — draw the materials with the fight's theme's tile library (ford, lair) instead of the formula. */
+export function enginePreviewStates(language: EngineLanguage, tiles = false): PreviewState[] {
   const fights: Fight[] = ["ford", "lair"];
   return fights.flatMap((fight) => Array.from({ length: fightRounds(fight) }, (_, index) => {
     const round = index + 1;
@@ -25,7 +26,7 @@ export function enginePreviewStates(language: EngineLanguage): PreviewState[] {
     const state = engineBattleState({
       title: encounter.public_summary, round: encounter.round, field: view.field, fighters: view.fighters,
       heroId: view.hero?.participantId ?? null, activeId: view.active?.participantId ?? null,
-      hp: (fighter) => hpOf(fighter, snapshot), language, theme: THEMES[fight],
+      hp: (fighter) => hpOf(fighter, snapshot), language, theme: THEMES[fight], ...(tiles ? { tiles: fight } : {}),
       roleOf: (fighter) => snapshot.entities.find((row) => row.id === fighter.entityId)?.character_sheet?.role ?? PREVIEW_ROLES[fighter.name.split(/\s+/)[0]] ?? null,
     });
     return { id: `${fight}-${round}`, label: `${fight === "ford" ? (language === "ru" ? "Брод" : "Ford") : (language === "ru" ? "Логово" : "Lair")} · ${round}`, state };

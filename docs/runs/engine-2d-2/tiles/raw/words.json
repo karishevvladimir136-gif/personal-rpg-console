@@ -1,0 +1,66 @@
+{
+ "mine": {
+  "ground": "packed grey-brown spoil earth of a mine yard with grit and small stones",
+  "wall": "rough hewn grey rock blocks",
+  "cover": "old weathered pit-timber planks",
+  "difficult": "loose broken rock rubble",
+  "water": "dark still pit water",
+  "elevation": "a flat grey bedrock slab"
+ },
+ "village": {
+  "ground": "worn grey cobblestones with moss in the joints",
+  "wall": "dark oak timber planks",
+  "cover": "stacked split firewood logs, ends showing",
+  "difficult": "muddy cobbles with puddles",
+  "water": "a village pond's dark water",
+  "elevation": "large flat stone flags"
+ },
+ "road": {
+  "ground": "heather moor and peaty earth",
+  "wall": "a dry-stone wall of grey fieldstones",
+  "cover": "lichen-covered moor boulders",
+  "difficult": "shallow water running over pebbles",
+  "water": "peaty brown moor-stream water",
+  "elevation": "a flat lichen-covered rock outcrop"
+ },
+ "inn": {
+  "ground": "worn oak floorboards",
+  "wall": "dark oak wall planks",
+  "cover": "oak barrel lids and crate tops",
+  "difficult": "spilled straw over floorboards",
+  "water": "dark river water at a quay",
+  "elevation": "stone hearth flags"
+ },
+ "hall": {
+  "ground": "worn ashlar flagstones",
+  "wall": "large dressed ashlar stone blocks",
+  "cover": "dark oak crate tops with iron bands",
+  "difficult": "broken flagstones and rubble",
+  "water": "dark moat water",
+  "elevation": "a smooth raised stone dais"
+ },
+ "ford": {
+  "ground": "riverbank earth with short grass",
+  "wall": "a palisade of split logs, seen from above",
+  "cover": "mossy river boulders",
+  "difficult": "a shallow river ford, water over pebbles",
+  "water": "flowing river water",
+  "elevation": "flat river stones"
+ },
+ "lair": {
+  "ground": "a damp cave floor of dark stone",
+  "wall": "rough dark cave rock",
+  "cover": "rotting timber planks",
+  "difficult": "loose cave rubble",
+  "water": "a dark underground pool",
+  "elevation": "a flat cave rock shelf"
+ },
+ "winter": {
+  "ground": "trampled snow",
+  "wall": "a frosted log wall, seen from above",
+  "cover": "snow-capped timber",
+  "difficult": "deep drifted snow",
+  "water": "half-frozen icy water",
+  "elevation": "snow-dusted grey rock"
+ }
+}

@@ -93,3 +93,24 @@ Branch `claude/engine-2d-2` from `origin/claude/engine-2d-1` (94cdbd0c). 2026-12
   painting, the hotspots at the sketch's coordinates (the composition of scene (b), so no locator call), light, weather and
   the people's marks on top. Screenshots: `painted-nano-*` (all 20 states, desktop and phone), `painted-flux-*` (day,
   clear); rows of five per place in `docs/runs/engine-2d-2/rows/`.
+
+## Part 4 — tiles for the battle map
+
+- Source: one 512 × 512 seamless top-down texture per theme (mine, village, road, inn, hall, ford, lair, winter) and
+  material (ground, wall, cover, difficult, water, elevation) = 48, on FLUX.2 [flash] edit ($0.005 per processed
+  megapixel; $0.01 a texture counted high) with the style reference (`scripts/engine/engine-2d-2-tiles.mjs`).
+  v1 (6 textures of the ford) passed the whole style picture: its river leaked into most textures and «wall» came out
+  as an enclosure. v2 passes a swatch of the style picture's foreground (palette and brushwork, no scene) and material
+  words; the ford's water still drew a river with banks («river water») and was asked again as «… water surface».
+- Atlases (`scripts/engine/engine-2d-2-tiles.py`): each texture eased to 128 × 128 and cut in four 64 × 64 variants, each
+  made seamless (cross-fade with itself rolled by half, across then down), tiles darker than a floor of mean brightness
+  lifted (the lair's), 4 variants × 6 rows = 256 × 384, 256 colours: `public/preview/live2d/tiles/<theme>.png` + NOTICE,
+  **632 KB for all eight** (≤ 2 MB). Sheet: `docs/runs/engine-2d-2/tiles/atlases.jpg`.
+- The battle shader samples the atlas where a tile exists (`surface()` in place of `material()`): a tile spans 4 × 4
+  cells pixel for pixel; each 4 × 4 block picks a variant, so a seam between variants falls on a grid line; walls keep
+  their bricks or logs, cover its crate or boulder, ledges their bevels — drawn over the tile. Light, sight, fire, the
+  lamp and the legal-move marks stay procedural; water keeps the formula's moving light over its tile. The state names
+  its library (`EngineBattleState.tiles`, optional; absent = the formula); until the atlas has loaded the formula is
+  drawn and the frame is not acknowledged. Preview: `/preview/live2d/gl?tiles=1`.
+- Screenshots: `battle-formula-*` and `battle-tiles-*` — the seven rounds of the two ENGINE_2D_0 fights, desktop and
+  phone; side by side: `docs/runs/engine-2d-2/rows/battle-formula-vs-tiles-<device>.jpg`.
