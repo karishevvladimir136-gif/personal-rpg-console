@@ -1,0 +1,202 @@
+[
+ {
+  "id": "mine-day-clear",
+  "device": "desktop",
+  "file": "scene-b-mine-day-clear-desktop.jpg"
+ },
+ {
+  "id": "mine-day-rain",
+  "device": "desktop",
+  "file": "scene-b-mine-day-rain-desktop.jpg"
+ },
+ {
+  "id": "mine-night-clear",
+  "device": "desktop",
+  "file": "scene-b-mine-night-clear-desktop.jpg"
+ },
+ {
+  "id": "mine-night-rain",
+  "device": "desktop",
+  "file": "scene-b-mine-night-rain-desktop.jpg"
+ },
+ {
+  "id": "village-day-clear",
+  "device": "desktop",
+  "file": "scene-b-village-day-clear-desktop.jpg"
+ },
+ {
+  "id": "village-day-rain",
+  "device": "desktop",
+  "file": "scene-b-village-day-rain-desktop.jpg"
+ },
+ {
+  "id": "village-night-clear",
+  "device": "desktop",
+  "file": "scene-b-village-night-clear-desktop.jpg"
+ },
+ {
+  "id": "village-night-rain",
+  "device": "desktop",
+  "file": "scene-b-village-night-rain-desktop.jpg"
+ },
+ {
+  "id": "road-day-clear",
+  "device": "desktop",
+  "file": "scene-b-road-day-clear-desktop.jpg"
+ },
+ {
+  "id": "road-day-rain",
+  "device": "desktop",
+  "file": "scene-b-road-day-rain-desktop.jpg"
+ },
+ {
+  "id": "road-night-clear",
+  "device": "desktop",
+  "file": "scene-b-road-night-clear-desktop.jpg"
+ },
+ {
+  "id": "road-night-rain",
+  "device": "desktop",
+  "file": "scene-b-road-night-rain-desktop.jpg"
+ },
+ {
+  "id": "inn-day-clear",
+  "device": "desktop",
+  "file": "scene-b-inn-day-clear-desktop.jpg"
+ },
+ {
+  "id": "inn-day-rain",
+  "device": "desktop",
+  "file": "scene-b-inn-day-rain-desktop.jpg"
+ },
+ {
+  "id": "inn-night-clear",
+  "device": "desktop",
+  "file": "scene-b-inn-night-clear-desktop.jpg"
+ },
+ {
+  "id": "inn-night-rain",
+  "device": "desktop",
+  "file": "scene-b-inn-night-rain-desktop.jpg"
+ },
+ {
+  "id": "hall-day-clear",
+  "device": "desktop",
+  "file": "scene-b-hall-day-clear-desktop.jpg"
+ },
+ {
+  "id": "hall-day-rain",
+  "device": "desktop",
+  "file": "scene-b-hall-day-rain-desktop.jpg"
+ },
+ {
+  "id": "hall-night-clear",
+  "device": "desktop",
+  "file": "scene-b-hall-night-clear-desktop.jpg"
+ },
+ {
+  "id": "hall-night-rain",
+  "device": "desktop",
+  "file": "scene-b-hall-night-rain-desktop.jpg"
+ },
+ {
+  "id": "mine-day-clear",
+  "device": "phone",
+  "file": "scene-b-mine-day-clear-phone.jpg"
+ },
+ {
+  "id": "mine-day-rain",
+  "device": "phone",
+  "file": "scene-b-mine-day-rain-phone.jpg"
+ },
+ {
+  "id": "mine-night-clear",
+  "device": "phone",
+  "file": "scene-b-mine-night-clear-phone.jpg"
+ },
+ {
+  "id": "mine-night-rain",
+  "device": "phone",
+  "file": "scene-b-mine-night-rain-phone.jpg"
+ },
+ {
+  "id": "village-day-clear",
+  "device": "phone",
+  "file": "scene-b-village-day-clear-phone.jpg"
+ },
+ {
+  "id": "village-day-rain",
+  "device": "phone",
+  "file": "scene-b-village-day-rain-phone.jpg"
+ },
+ {
+  "id": "village-night-clear",
+  "device": "phone",
+  "file": "scene-b-village-night-clear-phone.jpg"
+ },
+ {
+  "id": "village-night-rain",
+  "device": "phone",
+  "file": "scene-b-village-night-rain-phone.jpg"
+ },
+ {
+  "id": "road-day-clear",
+  "device": "phone",
+  "file": "scene-b-road-day-clear-phone.jpg"
+ },
+ {
+  "id": "road-day-rain",
+  "device": "phone",
+  "file": "scene-b-road-day-rain-phone.jpg"
+ },
+ {
+  "id": "road-night-clear",
+  "device": "phone",
+  "file": "scene-b-road-night-clear-phone.jpg"
+ },
+ {
+  "id": "road-night-rain",
+  "device": "phone",
+  "file": "scene-b-road-night-rain-phone.jpg"
+ },
+ {
+  "id": "inn-day-clear",
+  "device": "phone",
+  "file": "scene-b-inn-day-clear-phone.jpg"
+ },
+ {
+  "id": "inn-day-rain",
+  "device": "phone",
+  "file": "scene-b-inn-day-rain-phone.jpg"
+ },
+ {
+  "id": "inn-night-clear",
+  "device": "phone",
+  "file": "scene-b-inn-night-clear-phone.jpg"
+ },
+ {
+  "id": "inn-night-rain",
+  "device": "phone",
+  "file": "scene-b-inn-night-rain-phone.jpg"
+ },
+ {
+  "id": "hall-day-clear",
+  "device": "phone",
+  "file": "scene-b-hall-day-clear-phone.jpg"
+ },
+ {
+  "id": "hall-day-rain",
+  "device": "phone",
+  "file": "scene-b-hall-day-rain-phone.jpg"
+ },
+ {
+  "id": "hall-night-clear",
+  "device": "phone",
+  "file": "scene-b-hall-night-clear-phone.jpg"
+ },
+ {
+  "id": "hall-night-rain",
+  "device": "phone",
+  "file": "scene-b-hall-night-rain-phone.jpg"
+ }
+]

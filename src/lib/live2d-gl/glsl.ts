@@ -1,0 +1,108 @@
+// ENGINE_2D_1: GLSL shared by our renderers (battle map, scene, region). Pure
+// strings spliced into the fragment shaders; no library. ENGINE_2D_0's noise and
+// materials (earth, stone, wood, water, snow) moved here unchanged; the palette
+// snap and the pixel figure are new.
+
+/** Value noise and three-octave fbm (ENGINE_2D_0). */
+export const NOISE = `float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float noise(vec2 p) {
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 3; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
+`;
+
+/** The five procedural materials at 16 art pixels a cell (ENGINE_2D_0); needs `PX` and `uTime`. */
+export const MATERIAL = `vec3 material(int m, vec2 g, vec2 local, ivec2 cell) {
+  vec2 ap = floor(g * PX);
+  float n = fbm(g * 2.7);
+  if (m == 0) {
+    vec3 c = mix(vec3(0.27, 0.21, 0.14), vec3(0.38, 0.30, 0.19), n);
+    c = mix(c, vec3(0.28, 0.36, 0.16), step(0.88, hash(ap)) * 0.75);
+    c = mix(c, vec3(0.47, 0.43, 0.36), step(0.95, hash(ap + 7.1)) * 0.6);
+    return c;
+  }
+  if (m == 1) {
+    vec2 s = local * 2.0; float row = floor(s.y); s.x += mod(row + float(cell.y), 2.0) * 0.5;
+    vec2 f = fract(s); vec2 id = floor(s) + vec2(cell) * 3.1;
+    float edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
+    vec3 c = mix(vec3(0.29, 0.29, 0.31), vec3(0.43, 0.42, 0.43), hash(id) * 0.7 + n * 0.3);
+    c *= edge < 0.06 ? 0.6 : (edge < 0.12 ? 0.9 : 1.0);
+    return c;
+  }
+  if (m == 2) {
+    float plank = floor(local.y * 4.0);
+    float shade = hash(vec2(plank, float(cell.y * 7 + cell.x)));
+    float grain = sin(g.x * 10.0 + noise(vec2(g.x * 2.0, plank * 5.0)) * 5.0) * 0.5 + 0.5;
+    vec3 c = mix(vec3(0.33, 0.21, 0.11), vec3(0.52, 0.34, 0.18), shade * 0.6 + grain * 0.3);
+    c *= fract(local.y * 4.0) < 0.13 ? 0.58 : 1.0;
+    return c;
+  }
+  if (m == 3) {
+    float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + fbm(g * 1.7 + uTime * 0.15) * 6.0) * 0.5 + 0.5;
+    vec3 c = mix(vec3(0.08, 0.21, 0.30), vec3(0.16, 0.35, 0.46), floor(w * 4.0) / 4.0);
+    c += step(0.93, w) * step(0.55, hash(ap + floor(uTime * 3.0))) * 0.2;
+    return c;
+  }
+  vec3 c = mix(vec3(0.74, 0.78, 0.86), vec3(0.93, 0.95, 0.99), floor(n * 5.0) / 5.0);
+  c += step(0.987, hash(ap + floor(uTime * 2.0))) * 0.2;
+  return c;
+}
+`;
+
+/** Snap a colour to the theme's palette through its lookup texture (themes.ts paletteLut: x = r + 32·b, y = g). */
+export const SNAP = `
+vec3 snapToPalette(sampler2D lut, vec3 c) {
+  ivec3 q = ivec3(clamp(c, 0.0, 1.0) * 31.0 + 0.5);
+  return texelFetch(lut, ivec2(q.r + 32 * q.b, q.g), 0).rgb;
+}
+`;
+
+/** Weapon hints by the record's class word (figureWeapon in figures.ts): 0 none, 1 blade, 2 bow, 3 staff, 4 dagger, 5 mace, 6 axe. */
+export const FIGURE = `
+// A figure stands in a cell of 16 × 16 art pixels (a: y down), in a 12 × 16 box from x = 2, drawn from a handful of
+// parts: head, hair, body in the side's colour, arms, hands, legs, a belt (gold for the hero), and a weapon hint. Part
+// ids: 0 none, 1 skin, 2 hair, 3 body, 4 body shade, 5 legs, 6 belt, 7 steel, 8 wood, 9 boots. A figure that is down
+// lies on its side along the cell's lower part (the box transposed).
+int figurePart(ivec2 a, int weapon, bool down) {
+  ivec2 q = down ? ivec2(a.y - 4, a.x) : ivec2(a.x - 2, a.y);
+  int x = q.x, y = q.y;
+  if (x < 0 || y < 0 || x > 11 || y > 15) return 0;
+  // weapon first: it is held in front
+  if (weapon == 1 && x == 10 && y >= 3 && y <= 10) return y == 9 ? 6 : 7;
+  if (weapon == 1 && y == 9 && (x == 9 || x == 11)) return 6;
+  if (weapon == 2 && ((x == 1 && (y == 3 || y == 4 || y == 11 || y == 12)) || (x == 0 && y >= 5 && y <= 10))) return 8;
+  if (weapon == 3 && x == 10 && y >= 1 && y <= 14) return 8;
+  if (weapon == 3 && y <= 1 && x >= 10 && x <= 11) return 7;
+  if (weapon == 4 && x == 10 && y >= 8 && y <= 10) return y == 10 ? 6 : 7;
+  if (weapon == 5 && x == 10 && y >= 6 && y <= 11) return 8;
+  if (weapon == 5 && x >= 9 && x <= 11 && y >= 4 && y <= 5) return 7;
+  if (weapon == 6 && x == 10 && y >= 4 && y <= 11) return 8;
+  if (weapon == 6 && x == 11 && y >= 3 && y <= 6) return 7;
+  if (y >= 1 && y <= 2 && x >= 4 && x <= 7) return 2;
+  if (y == 3 && (x == 4 || x == 7)) return 2;
+  if (y >= 3 && y <= 5 && x >= 4 && x <= 7) return 1;
+  if (y >= 6 && y <= 10 && x >= 3 && x <= 8) return y == 9 ? 6 : (x >= 7 ? 4 : 3);
+  if (y >= 6 && y <= 9 && (x == 2 || x == 9)) return 4;
+  if (y == 10 && (x == 2 || x == 9)) return 1;
+  if (y >= 11 && y <= 13 && ((x >= 4 && x <= 5) || (x >= 6 && x <= 7))) return 5;
+  if (y == 14 && ((x >= 3 && x <= 5) || (x >= 6 && x <= 8))) return 9;
+  return 0;
+}
+// The figure's colour at art pixel q of its cell (with a dark outline one pixel round), or alpha 0. side: 0 party, 1 foe, 2 other; hair varies by seed.
+vec4 figureColor(ivec2 q, int side, bool hero, bool down, int weapon, float seed) {
+  int part = figurePart(q, weapon, down);
+  if (part == 0) {
+    bool edge = figurePart(q + ivec2(1, 0), weapon, down) != 0 || figurePart(q - ivec2(1, 0), weapon, down) != 0 ||
+                figurePart(q + ivec2(0, 1), weapon, down) != 0 || figurePart(q - ivec2(0, 1), weapon, down) != 0;
+    return edge ? vec4(0.06, 0.05, 0.05, 1.0) : vec4(0.0);
+  }
+  vec3 body = side == 0 ? vec3(0.20, 0.55, 0.52) : (side == 1 ? vec3(0.70, 0.22, 0.16) : vec3(0.56, 0.50, 0.40));
+  vec3 hair = mix(vec3(0.16, 0.10, 0.06), vec3(0.62, 0.46, 0.22), fract(seed * 7.13));
+  vec3 c = part == 1 ? vec3(0.86, 0.66, 0.50) : part == 2 ? hair : part == 3 ? body : part == 4 ? body * 0.72 :
+           part == 5 ? vec3(0.20, 0.17, 0.15) : part == 6 ? (hero ? vec3(0.95, 0.76, 0.34) : vec3(0.30, 0.22, 0.14)) :
+           part == 7 ? vec3(0.80, 0.82, 0.86) : part == 8 ? vec3(0.46, 0.30, 0.16) : vec3(0.12, 0.10, 0.09);
+  if (down) c = mix(c, vec3(0.35, 0.33, 0.32), 0.55);
+  return vec4(c, 1.0);
+}
+`;

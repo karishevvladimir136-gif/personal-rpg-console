@@ -1,0 +1,246 @@
+// ENGINE_2D_1 Part 2: our WebGL2 scene renderer, two variants on one shader
+// (scene-shader.ts). It draws the scene-state JSON it is given — over the painting
+// (a) or composed from the contract (b) — and reports the key it drew; it also
+// says where each hotspot sits on screen so the caller can pick a click. It never
+// writes an intent: the words come from the state.
+import type { EngineSceneState } from "../live2d/engine/scene-state.ts";
+import type { Material } from "../live2d/engine/battle-state.ts";
+import { composeScene, hexRgb, LAYOUT_CODE, pictureLights, type ComposedLight, type ComposedScene } from "./scene-compose.ts";
+import { BLIT_FRAGMENT, MAX_FIGURES, MAX_HOTSPOTS, MAX_LIGHTS, MAX_PROPS, SCENE_FRAGMENT, SCENE_VERTEX } from "./scene-shader.ts";
+import { paletteLut, paletteOf, themeOf, type PlaceTheme } from "./themes.ts";
+import { gridRect, gridView, rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
+
+export type SceneVariant = "a" | "b";
+const MATERIAL: Record<Material, number> = { earth: 0, stone: 1, wood: 2, water: 3, snow: 4 };
+const TOD = { dawn: 0, day: 1, dusk: 2, night: 3 } as const;
+const WEATHER = { clear: 0, overcast: 1, rain: 2, snow: 3, fog: 4 } as const;
+const HOT_KIND = { exit: 1, person: 2 } as Record<string, number>;
+
+/** Where a clickable thing is on screen (CSS pixels from the canvas's top-left): its hotspot key and a box to hit. */
+export type ScenePick = { key: string; left: number; top: number; width: number; height: number };
+
+/** The scene for one state and variant: what is composed (b), the lights, the theme. */
+export function sceneModel(state: EngineSceneState, variant: SceneVariant): { theme: PlaceTheme; composed: ComposedScene | null; lights: ComposedLight[] } {
+  const theme = themeOf(state.placeKind);
+  if (variant === "a" && state.picture) return { theme, composed: null, lights: pictureLights(state, theme) };
+  const composed = composeScene(state, theme);
+  return { theme, composed, lights: composed.lights };
+}
+
+/** Where the place sits: the painting fitted (a), or the composed grid with whole-pixel cells (b). */
+export function sceneRect(state: EngineSceneState, variant: SceneVariant, composed: ComposedScene | null, widthCss: number, heightCss: number, dpr: number, view: View = VIEW_ONE): RectLayout {
+  if (composed) return gridRect(gridView(widthCss, heightCss, dpr, composed.cols, composed.rows, view));
+  const picture = state.picture;
+  return rectView(widthCss, heightCss, dpr, picture ? picture.width / picture.height : 16 / 9, view);
+}
+
+/** The clickable things on screen: (a) a ring round each hotspot; (b) the prop or figure that stands for it. */
+export function scenePicks(state: EngineSceneState, composed: ComposedScene | null, rect: RectLayout): ScenePick[] {
+  const css = (x: number, y: number, w: number, h: number): Omit<ScenePick, "key"> => ({ left: (rect.x + x * rect.w) / rect.dpr, top: (rect.y + y * rect.h) / rect.dpr, width: (w * rect.w) / rect.dpr, height: (h * rect.h) / rect.dpr });
+  if (!composed) {
+    const r = Math.max(22, (0.04 * rect.h) / rect.dpr);
+    return state.hotspots.map((row) => { const at = css(row.x, row.y, 0, 0); return { key: row.key, left: at.left - r, top: at.top - r, width: 2 * r, height: 2 * r }; });
+  }
+  const { cols, rows } = composed;
+  return [
+    ...composed.props.filter((row) => row.hotspot).map((row) => ({ key: row.hotspot!, ...css(row.x / cols, row.y / rows, row.w / cols, row.h / rows) })),
+    ...composed.figures.filter((row) => row.hotspot).map((row) => ({ key: row.hotspot!, ...css(row.x / cols, row.y / rows, 1 / cols, 1 / rows) })),
+  ];
+}
+
+/** The hotspot under a point (CSS pixels): the smallest box that holds it, else none. */
+export function pickAt(picks: readonly ScenePick[], xCss: number, yCss: number): string | null {
+  const hits = picks.filter((row) => xCss >= row.left && xCss <= row.left + row.width && yCss >= row.top && yCss <= row.top + row.height);
+  return hits.sort((a, b) => a.width * a.height - b.width * b.height)[0]?.key ?? null;
+}
+
+function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
+  const shader = gl.createShader(type)!;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? "shader did not compile");
+  return shader;
+}
+function texture(gl: WebGL2RenderingContext, unit: number, filter: number): WebGLTexture {
+  const made = gl.createTexture()!;
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, made);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([18, 16, 14, 255]));
+  return made;
+}
+
+export type SceneRenderer = {
+  info: string;
+  setScene: (state: EngineSceneState, variant: SceneVariant) => void;
+  setRect: (rect: RectLayout) => void;
+  /** The hotspot under the pointer and the one clicked last, by key. */
+  setPointer: (hover: string | null, picked: string | null) => void;
+  /** Draws one frame; returns the key of the state now on screen (null while its picture is still loading). */
+  frame: (seconds: number) => string | null;
+  destroy: () => void;
+};
+
+export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | null {
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
+  if (!gl) return null;
+  const link = (fragment: string) => {
+    const made = gl.createProgram()!;
+    gl.attachShader(made, compile(gl, gl.VERTEX_SHADER, SCENE_VERTEX));
+    gl.attachShader(made, compile(gl, gl.FRAGMENT_SHADER, fragment));
+    gl.bindAttribLocation(made, 0, "aPos");
+    gl.linkProgram(made);
+    if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made) ?? "program did not link");
+    return made;
+  };
+  const program = link(SCENE_FRAGMENT), blit = link(BLIT_FRAGMENT);
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  const pictureTex = texture(gl, 0, gl.LINEAR), cellsTex = texture(gl, 1, gl.NEAREST), lutTex = texture(gl, 2, gl.NEAREST), artTex = texture(gl, 3, gl.NEAREST);
+  // (b) is drawn at its art resolution into artTex, then scaled up by the blit pass.
+  const framebuffer = gl.createFramebuffer();
+  let artSize: [number, number] = [0, 0];
+  const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
+  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3); gl.useProgram(program);
+  const u = (name: string) => gl.getUniformLocation(program, name);
+  const names = ["uRes", "uRect", "uGrid", "uVariant", "uTime", "uTod", "uWeather", "uLayout", "uBackRows", "uMat", "uAmbient", "uPicture", "uCells", "uLut",
+    "uProp", "uPropB", "uPropCount", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount"] as const;
+  const loc = Object.fromEntries(names.map((name) => [name, u(name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
+  gl.uniform1i(loc.uPicture, 0); gl.uniform1i(loc.uCells, 1); gl.uniform1i(loc.uLut, 2);
+
+  let state: EngineSceneState | null = null;
+  let variant: SceneVariant = "a";
+  let model: ReturnType<typeof sceneModel> | null = null;
+  let rect: RectLayout | null = null;
+  let dirty = true;
+  let pictureUrl: string | null = null, pictureReady = false, loading: HTMLImageElement | null = null;
+  let hover: string | null = null, picked: string | null = null;
+  const lutCache = new Map<PlaceTheme, Uint8Array>();
+
+  const loadPicture = (url: string | null) => {
+    if (url === pictureUrl) return;
+    pictureUrl = url; pictureReady = !url;
+    if (loading) loading.onload = null;
+    if (!url) return;
+    const image = new Image();
+    loading = image;
+    image.decoding = "async";
+    image.onload = () => {
+      if (loading !== image) return;
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, pictureTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      pictureReady = true;
+    };
+    image.src = url;
+  };
+
+  const upload = () => {
+    if (!state || !model) return;
+    const { theme, composed, lights } = model;
+    gl.uniform1i(loc.uVariant, composed ? 1 : 0);
+    gl.uniform1i(loc.uTod, state.timeOfDay ? TOD[state.timeOfDay] : 1);
+    gl.uniform1i(loc.uWeather, state.weather ? WEATHER[state.weather] : 0);
+    gl.uniform1i(loc.uLayout, LAYOUT_CODE[theme.layout]);
+    gl.uniform1iv(loc.uMat, [theme.ground, theme.cover, theme.difficult, theme.wall, theme.elevation].map((row) => MATERIAL[row]));
+    const ambient = theme.lights.find((row) => row.use === "ambient");
+    gl.uniform3fv(loc.uAmbient, ambient ? hexRgb(ambient.color) : [0, 0, 0]);
+    let lut = lutCache.get(theme);
+    if (!lut) { lut = paletteLut(paletteOf(theme)); lutCache.set(theme, lut); }
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, lutTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1024, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, lut);
+    if (composed) {
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, cellsTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, composed.cols, composed.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, composed.cells);
+      gl.uniform2i(loc.uGrid, composed.cols, composed.rows);
+      gl.uniform1i(loc.uBackRows, composed.backRows);
+      const w = composed.cols * 16, h = composed.rows * 16;
+      if (artSize[0] !== w || artSize[1] !== h) {
+        artSize = [w, h];
+        gl.activeTexture(gl.TEXTURE3);
+        gl.bindTexture(gl.TEXTURE_2D, artTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      }
+    }
+    const light = new Float32Array(MAX_LIGHTS * 4), lightC = new Float32Array(MAX_LIGHTS * 4);
+    lights.slice(0, MAX_LIGHTS).forEach((row, i) => { light.set([row.x, row.y, row.radius, row.flicker], i * 4); lightC.set([...row.color, row.strength], i * 4); });
+    gl.uniform4fv(loc.uLight, light); gl.uniform4fv(loc.uLightC, lightC); gl.uniform1i(loc.uLightCount, Math.min(MAX_LIGHTS, lights.length));
+    dirty = false;
+  };
+  const pointerUniforms = () => {
+    if (!state || !model) return;
+    const hotOf = (key: string | null) => (!key ? 0 : key === hover || key === picked ? 2 : 1);
+    const composed = model.composed;
+    if (composed) {
+      const prop = new Float32Array(MAX_PROPS * 4), propB = new Float32Array(MAX_PROPS * 4);
+      composed.props.slice(0, MAX_PROPS).forEach((row, i) => { prop.set([row.x, row.y, row.w, row.h], i * 4); propB.set([row.type, row.state, row.seed, hotOf(row.hotspot)], i * 4); });
+      gl.uniform4fv(loc.uProp, prop); gl.uniform4fv(loc.uPropB, propB); gl.uniform1i(loc.uPropCount, Math.min(MAX_PROPS, composed.props.length));
+      const fig = new Float32Array(MAX_FIGURES * 4), figB = new Float32Array(MAX_FIGURES * 4);
+      composed.figures.slice(0, MAX_FIGURES).forEach((row, i) => { fig.set([row.x, row.y, row.side, hotOf(row.hotspot)], i * 4); figB.set([row.weapon, row.seed, 0, 0], i * 4); });
+      gl.uniform4fv(loc.uFig, fig); gl.uniform4fv(loc.uFigB, figB); gl.uniform1i(loc.uFigCount, Math.min(MAX_FIGURES, composed.figures.length));
+      gl.uniform1i(loc.uHotCount, 0);
+    } else {
+      const hot = new Float32Array(MAX_HOTSPOTS * 4);
+      state.hotspots.slice(0, MAX_HOTSPOTS).forEach((row, i) => hot.set([row.x, row.y, HOT_KIND[row.kind] ?? 0, hotOf(row.key)], i * 4));
+      gl.uniform4fv(loc.uHot, hot); gl.uniform1i(loc.uHotCount, Math.min(MAX_HOTSPOTS, state.hotspots.length));
+      gl.uniform1i(loc.uPropCount, 0); gl.uniform1i(loc.uFigCount, 0);
+    }
+  };
+
+  return {
+    info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
+    setScene: (next, nextVariant) => {
+      state = next; variant = nextVariant; model = sceneModel(next, variant); dirty = true; picked = null;
+      loadPicture(model.composed ? null : next.picture?.url ?? null);
+    },
+    setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
+    setPointer: (h, p) => { hover = h; picked = p; },
+    frame: (seconds) => {
+      if (!state || !rect || !model) return null;
+      gl.useProgram(program);
+      if (dirty) upload();
+      pointerUniforms();
+      gl.uniform1f(loc.uTime, seconds);
+      if (model.composed) {
+        const [w, h] = artSize;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(loc.uRes, w, h);
+        gl.uniform4f(loc.uRect, 0, 0, w, h);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.useProgram(blit);
+        gl.activeTexture(gl.TEXTURE3);
+        gl.bindTexture(gl.TEXTURE_2D, artTex);
+        gl.viewport(0, 0, rect.width, rect.height);
+        gl.uniform2f(blitLoc.res, rect.width, rect.height);
+        gl.uniform4f(blitLoc.rect, rect.x, rect.y, rect.w, rect.h);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        return state.key;
+      }
+      gl.viewport(0, 0, rect.width, rect.height);
+      gl.uniform2f(loc.uRes, rect.width, rect.height);
+      gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      return pictureReady ? state.key : null;
+    },
+    destroy: () => {
+      if (loading) loading.onload = null;
+      [pictureTex, cellsTex, lutTex, artTex].forEach((row) => gl.deleteTexture(row));
+      gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit);
+    },
+  };
+}

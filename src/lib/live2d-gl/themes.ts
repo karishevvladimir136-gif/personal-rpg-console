@@ -6,9 +6,10 @@
 import { THEMES as BATTLE_THEMES, type EngineTheme } from "../live2d/engine/battle-state.ts";
 import type { PlaceKind } from "../live2d/engine/scene-state.ts";
 
-/** How the procedural scene (variant b) composes the place: walls on three sides (inside), a rock face or house fronts
- * at the back under a sky (a yard, a street), or open land to the horizon (a road). */
-export type SceneLayout = "inside" | "yard" | "street" | "open";
+/** How the procedural scene (variant b) composes the place: walls on three sides under a roof (inside) or under the sky
+ * (a court), a rock face or house fronts at the back under a sky (a yard, a street), or open land to the horizon (a
+ * road). Weather is drawn everywhere but inside. */
+export type SceneLayout = "inside" | "court" | "yard" | "street" | "open";
 /** A light source typical of the kind: its colour, how much it flickers (0 steady … 1 wild), and where the renderer
  * uses it — on a feature the records mark lit or burning (`feature`), or as unlabelled ambient light (`ambient`:
  * windows at dusk and night, a fill inside). */
@@ -55,7 +56,7 @@ export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
     lights: [{ name: "hearth", color: "#ffa24a", flicker: 0.5, use: "feature" }, { name: "lamp fill", color: "#ffc27a", flicker: 0.08, use: "ambient" }],
   },
   hall: {
-    ground: "stone", cover: "wood", difficult: "stone", wall: "stone", elevation: "stone", layout: "inside",
+    ground: "stone", cover: "wood", difficult: "stone", wall: "stone", elevation: "stone", layout: "court",
     ramps: [
       { name: "ashlar", dark: "#0e0f13", light: "#bcbfc8" }, { name: "dark oak", dark: "#140b06", light: "#a6724a" },
       { name: "brazier", dark: "#2a0a03", light: "#ffc660" }, { name: "gilt", dark: "#1a1204", light: "#f2d16c" },

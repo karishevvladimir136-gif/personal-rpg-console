@@ -1,0 +1,488 @@
+// ENGINE_2D_1 Part 2: the scene as one fragment shader, two ways.
+//  (a) the place's painting, kept as painted, with our layer over it: a grade for
+//      the time of day, light pools that flicker where the records say a thing is
+//      lit or burning, weather as pixel particles, the hotspots' glow and outline.
+//  (b) the place composed from the contract (scene-compose.ts): a cell texture for
+//      the floor, walls, sky, rock face or house fronts; props and figures from
+//      uniform arrays; the same light, weather and grade; every pixel snapped to the
+//      theme's palette. 16 art pixels a cell; no sprites; no text (labels are DOM).
+import { FIGURE, MATERIAL, NOISE, SNAP } from "./glsl.ts";
+
+export const MAX_PROPS = 16, MAX_FIGURES = 12, MAX_LIGHTS = 12, MAX_HOTSPOTS = 16;
+
+export const SCENE_VERTEX = `#version 300 es
+in vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+export const SCENE_FRAGMENT = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uRes;
+uniform vec4 uRect;          // the place on the canvas in device pixels: x, y (from the top), width, height
+uniform ivec2 uGrid;         // (b) cols, rows
+uniform int uVariant;        // 0 painting + light layer, 1 composed
+uniform float uTime;
+uniform int uTod;            // 0 dawn, 1 day, 2 dusk, 3 night
+uniform int uWeather;        // 0 clear, 1 overcast, 2 rain, 3 snow, 4 fog
+uniform int uLayout;         // 0 inside, 1 court, 2 yard, 3 street, 4 open
+uniform int uBackRows;
+uniform int uMat[5];         // ground, cover, difficult, wall, elevation
+uniform vec3 uAmbient;       // the kind's ambient light (windows, a fill inside); 0 when it has none
+uniform sampler2D uPicture;
+uniform highp sampler2D uCells;
+uniform sampler2D uLut;
+uniform vec4 uProp[${MAX_PROPS}];    // x, y, w, h in cells
+uniform vec4 uPropB[${MAX_PROPS}];   // type, state, seed, hot (0 none, 1 a hotspot, 2 hovered or picked)
+uniform int uPropCount;
+uniform vec4 uFig[${MAX_FIGURES}];   // x, y (cell), side, hot
+uniform vec4 uFigB[${MAX_FIGURES}];  // weapon, seed, 0, 0
+uniform int uFigCount;
+uniform vec4 uLight[${MAX_LIGHTS}];  // x, y (0..1 of the place), radius (of the place's height), flicker
+uniform vec4 uLightC[${MAX_LIGHTS}]; // rgb, strength
+uniform int uLightCount;
+uniform vec4 uHot[${MAX_HOTSPOTS}];  // (a) x, y (0..1), kind (0 thing, 1 exit, 2 person), hot (1, 2)
+uniform int uHotCount;
+out vec4 outColor;
+
+const float PX = 16.0;
+const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
+${NOISE}
+${MATERIAL}
+${SNAP}
+${FIGURE}
+
+ivec4 cellData(ivec2 c) {
+  c = clamp(c, ivec2(0), uGrid - 1);
+  return ivec4(texelFetch(uCells, c, 0) * 255.0 + 0.5);
+}
+float luma(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
+
+vec3 skyColor(float v, vec2 ap) {
+  vec3 top = uTod == 0 ? vec3(0.20, 0.24, 0.42) : uTod == 1 ? vec3(0.30, 0.50, 0.78) : uTod == 2 ? vec3(0.17, 0.14, 0.30) : vec3(0.02, 0.03, 0.07);
+  vec3 low = uTod == 0 ? vec3(0.95, 0.62, 0.48) : uTod == 1 ? vec3(0.70, 0.82, 0.93) : uTod == 2 ? vec3(0.92, 0.47, 0.28) : vec3(0.07, 0.10, 0.20);
+  vec3 c = mix(top, low, clamp(v, 0.0, 1.0));
+  if (uWeather == 1 || uWeather == 2) c = mix(vec3(luma(c)), vec3(0.45, 0.47, 0.50) * (uTod == 3 ? 0.2 : 1.0), 0.6);
+  if (uWeather == 3 || uWeather == 4) c = mix(c, vec3(0.75, 0.76, 0.78) * (uTod == 3 ? 0.25 : 1.0), 0.55);
+  if (uTod == 3 && uWeather == 0 && step(0.985, hash(ap)) > 0.0) c += vec3(0.55, 0.55, 0.6) * hash(ap + 3.1);
+  float cloud = fbm(vec2(ap.x * 0.025 + uTime * 0.01, ap.y * 0.08));
+  if (cloud > 0.55) c = mix(c, uTod == 3 ? vec3(0.08, 0.09, 0.12) : vec3(0.9, 0.88, 0.86) * (uTod == 2 ? vec3(1.0, 0.7, 0.55) : vec3(1.0)), 0.35);
+  return c;
+}
+
+vec3 ambientLight() {
+  vec3 a = uTod == 0 ? vec3(0.82, 0.72, 0.72) : uTod == 1 ? vec3(1.0, 0.98, 0.94) : uTod == 2 ? vec3(0.78, 0.6, 0.5) : vec3(0.44, 0.50, 0.76);
+  if (uLayout == 0) a = uTod == 3 ? vec3(0.24, 0.22, 0.24) + uAmbient * 0.22 : a * 0.62 + uAmbient * 0.1;
+  if (uLayout != 0) {
+    if (uWeather == 1) a *= 0.86;
+    if (uWeather == 2) a *= 0.8;
+    if (uWeather == 4) a *= 0.88;
+    if (uWeather == 3) a = a * 0.9 + vec3(0.04, 0.05, 0.07);
+  }
+  return a;
+}
+
+// ---- (b): the composed place ----
+vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap) {
+  // floors read at half the battle map's scale: wider planks and flags
+  vec2 gf = uMat[0] == 2 ? g * vec2(1.0, 0.5) : g;
+  vec3 c = material(uMat[0], gf, fract(gf), ivec2(floor(gf)));
+  if ((d.b & 1) == 1) { // a road: packed lighter earth with two ruts
+    c = mix(vec3(0.40, 0.33, 0.22), vec3(0.50, 0.42, 0.29), noise(ap * 0.3));
+    if (abs(fract(g.x * 0.5 + g.y * 0.15) - 0.3) < 0.04 || abs(fract(g.x * 0.5 + g.y * 0.15) - 0.7) < 0.04) c *= 0.78;
+    c *= 0.95 + 0.1 * step(0.9, hash(ap));
+  } else if (uLayout == 4) { // the moor: heather and tussock over the earth
+    float n = fbm(g * 1.3);
+    c = mix(c, vec3(0.36, 0.22, 0.32), smoothstep(0.45, 0.7, n) * 0.8);
+    c = mix(c, vec3(0.34, 0.38, 0.20), step(0.86, hash(ap)) * 0.7);
+  } else if (uLayout == 3) { // a street: cobbles
+    vec2 s = g * 3.0; s.x += mod(floor(s.y), 2.0) * 0.5; vec2 f = fract(s);
+    float e = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
+    c = mix(vec3(0.36, 0.34, 0.31), vec3(0.50, 0.47, 0.42), hash(floor(s))) * (e < 0.12 ? 0.6 : 1.0);
+  }
+  // shade under the back wall and the side walls
+  if (cell.y == uBackRows && local.y < 0.22 && uLayout != 4) c *= 0.62;
+  if ((uLayout == 0 || uLayout == 1) && ((cell.x == 1 && local.x < 0.18) || (cell.x == uGrid.x - 2 && local.x > 0.82))) c *= 0.7;
+  if (uLayout != 0 && uWeather == 3) c = mix(c, vec3(0.86, 0.88, 0.93), smoothstep(0.35, 0.6, fbm(g * 2.1)) * 0.75);
+  if (uLayout != 0 && uWeather == 2) { c *= 0.82; if (fbm(g * 1.7 + 4.0) > 0.62) c = mix(c, vec3(0.42, 0.48, 0.58) * (uTod == 3 ? 0.4 : 1.0), 0.45); }
+  return c;
+}
+
+vec3 drawWall(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky) {
+  sky = false;
+  int m = uMat[3];
+  if (kind == 2) { // the top of a side wall
+    vec3 c = material(m, g, local, cell) * 0.5;
+    if ((cell.x == 0 && local.x > 0.82) || (cell.x > 0 && local.x < 0.18)) c *= 1.6;
+    return c;
+  }
+  if (uLayout == 1 && band == 0 && local.y < 0.45) { // battlements against the sky
+    if (mod(floor(g.x * 2.0), 2.0) == 1.0) { sky = true; return vec3(0.0); }
+  }
+  if (band == 0 && uLayout == 0) return material(2, g, local, cell) * 0.38; // the beam under the roof
+  vec3 c;
+  if (m == 2) { // planks, upright
+    float plank = floor(g.x * 3.0);
+    c = material(2, vec2(g.y, g.x), vec2(local.y, fract(g.x * 3.0)), ivec2(cell.y, int(plank))) * (0.8 + 0.25 * hash(vec2(plank, 1.0)));
+    if (fract(g.x * 3.0) < 0.1) c *= 0.55;
+    if (mod(g.y, 1.0) < 0.07 && band == 1) c *= 0.6;
+  } else {
+    vec2 b = g * vec2(2.0, 4.0); float r = floor(b.y); b.x += mod(r, 2.0) * 0.5; vec2 f = fract(b);
+    c = material(1, g, local, cell) * (0.7 + 0.3 * hash(floor(b) + 3.3));
+    if (f.y < 0.14 || f.x < 0.06) c *= 0.5;
+  }
+  if (cell.y == uBackRows - 1 && local.y > 0.86) c *= 0.55; // skirting
+  return c;
+}
+
+vec3 drawRockFace(int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky) {
+  sky = false;
+  if (band == 0) {
+    float h = 0.35 + 0.5 * fbm(vec2(g.x * 0.6, 3.0)) + 0.2 * sin(g.x * 0.45);
+    if (local.y < 1.0 - h) { sky = true; return vec3(0.0); }
+  }
+  vec2 s = g * vec2(1.3, 2.2); vec2 id = floor(s + vec2(fbm(g) * 0.6, 0.0));
+  vec3 c = mix(vec3(0.26, 0.25, 0.24), vec3(0.45, 0.43, 0.40), hash(id) * 0.6 + fbm(g * 3.0) * 0.4);
+  vec2 f = fract(s + vec2(fbm(g) * 0.6, 0.0));
+  if (f.y < 0.08 || f.x < 0.05) c *= 0.55;
+  c *= 0.75 + 0.25 * (1.0 - local.y * 0.3 - float(band) * 0.1);
+  return c;
+}
+
+vec3 drawRoofOrHouse(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky, out vec3 emit) {
+  sky = false; emit = vec3(0.0);
+  float house = floor(g.x / 4.0); float hx = fract(g.x / 4.0);
+  float tint = hash(vec2(house, 9.0));
+  if (kind == 6) { // a pitched roof against the sky
+    float ridge = 1.0 - abs(hx - 0.5) * 2.0;
+    if (local.y < 1.0 - ridge * 0.85 - 0.12) { sky = true; return vec3(0.0); }
+    vec3 c = mix(vec3(0.50, 0.40, 0.20), vec3(0.66, 0.54, 0.28), noise(vec2(ap.x * 0.5, ap.y * 2.0)));
+    if (tint > 0.6) c = mix(vec3(0.24, 0.25, 0.28), vec3(0.34, 0.35, 0.38), hash(floor(ap * vec2(0.25, 0.5)))); // slate
+    if (mod(ap.y, 3.0) < 1.0) c *= 0.8;
+    return c;
+  }
+  vec3 plaster = mix(vec3(0.70, 0.64, 0.52), vec3(0.62, 0.58, 0.50), tint) * (0.92 + 0.08 * noise(ap * 0.4));
+  vec3 c = plaster;
+  if (hx < 0.04 || hx > 0.96 || (band == 0 && local.y > 0.92)) c = vec3(0.26, 0.17, 0.10); // timbers
+  // a window on the upper floor, two to a house
+  vec2 w = vec2(fract(hx * 2.0), local.y);
+  if (band == 0 && abs(w.x - 0.5) < 0.2 && w.y > 0.3 && w.y < 0.75) {
+    bool lit = uTod >= 2 || uTod == 0;
+    float on = step(0.3, hash(vec2(floor(g.x * 0.5), 2.0)));
+    c = vec3(0.10, 0.12, 0.15);
+    if (lit && on > 0.0) { c = vec3(0.0); emit = uAmbient * (uTod == 3 ? 1.0 : 0.6); }
+    if (abs(w.x - 0.5) < 0.03 || abs(w.y - 0.52) < 0.03) { c = vec3(0.22, 0.14, 0.08); emit = vec3(0.0); }
+  }
+  if (band == 1 && local.y > 0.86) c *= 0.6;
+  return c;
+}
+
+vec3 drawHorizon(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky) {
+  sky = false;
+  float h = 0.35 + 0.35 * fbm(vec2(g.x * 0.35, 7.0));
+  if (local.y < 1.0 - h) { sky = true; return vec3(0.0); }
+  vec3 c = mix(vec3(0.34, 0.27, 0.33), vec3(0.42, 0.40, 0.34), noise(ap * 0.2));
+  if ((d.b & 1) == 1 && abs(fract(g.x) - 0.5) < 0.12 * local.y + 0.02) c = vec3(0.52, 0.45, 0.33);
+  return mix(c, skyColor(1.0, ap), 0.35);
+}
+
+vec3 fire(vec2 l, float strength) {
+  float n = fbm(vec2(l.x * 4.0, l.y * 3.0 + uTime * 2.6));
+  float shape = (1.0 - l.y) * 1.25 - abs(l.x - 0.5) * 1.8 + n * 0.55 - 0.45;
+  if (shape <= 0.0) return vec3(-1.0);
+  float h = clamp(shape * 2.2, 0.0, 1.0);
+  return (h > 0.66 ? vec3(1.0, 0.92, 0.5) : h > 0.33 ? vec3(1.0, 0.56, 0.14) : vec3(0.8, 0.22, 0.06)) * strength;
+}
+
+// A prop's colour (alpha 0 where the floor shows through); emit: its own light.
+vec4 drawProp(int type, int state, float seed, vec2 pl, vec2 a, vec2 size, vec2 g, ivec2 cell, out vec3 emit) {
+  emit = vec3(0.0);
+  int cover = uMat[1], wall = uMat[3];
+  bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
+  if (type == 0) { // an opening in the back: an arch in its frame
+    vec2 q = a - vec2(size.x * 0.5, 0.0);
+    float hw = size.x * 0.34; float top = size.y * 0.18;
+    bool inside = abs(q.x) < hw && (a.y > top + hw * 0.5 || length(vec2(q.x / hw, (a.y - top - hw * 0.5) / (hw * 0.5))) < 1.0);
+    bool frame = abs(q.x) < hw + 2.0 && a.y > top - 2.0 && !inside && (a.y > top + hw * 0.5 - 2.0 || length(vec2(q.x / (hw + 2.0), (a.y - top - hw * 0.5) / (hw * 0.5 + 2.0))) < 1.0);
+    int frameMat = uLayout == 2 ? 2 : wall;
+    if (frame) return vec4(material(frameMat, g, fract(g), cell) * 0.9, 1.0);
+    if (!inside) return vec4(0.0);
+    vec3 dark = vec3(0.035, 0.03, 0.03);
+    if (closed || broken) {
+      if (uLayout == 2) { // a mine mouth boarded crosswise
+        float d1 = abs((a.x - size.x * 0.5) - (a.y - size.y * 0.55)), d2 = abs((a.x - size.x * 0.5) + (a.y - size.y * 0.55));
+        if ((d1 < 2.0 || d2 < 2.0) && !(broken && hash(floor(a / 4.0) + seed) > 0.6)) return vec4(material(2, g, fract(g), cell), 1.0);
+        return vec4(dark, 1.0);
+      }
+      float plank = floor(a.x / 4.0);
+      vec3 c = material(2, vec2(g.y, g.x), vec2(fract(a.y / 16.0), fract(a.x / 4.0)), ivec2(int(plank), 0)) * (0.85 + 0.2 * hash(vec2(plank, seed)));
+      if (mod(a.x, 4.0) < 1.0) c *= 0.55;
+      if (abs(a.y - size.y * 0.45) < 1.0 || abs(a.y - size.y * 0.85) < 1.0) c = vec3(0.16, 0.16, 0.18);
+      if (broken && hash(vec2(plank, floor(a.y / 5.0)) + seed) > 0.55) return vec4(dark, 1.0);
+      return vec4(c, 1.0);
+    }
+    if (lit || burning) { emit = vec3(1.0, 0.6, 0.25) * (0.25 + 0.15 * sin(uTime * 5.0)) * (1.0 - a.y / size.y); return vec4(dark, 1.0); }
+    return vec4(dark * (0.6 + 0.4 * a.y / size.y), 1.0);
+  }
+  if (type == 1 || type == 2 || type == 3) { // a gap in a side wall, or a threshold at the front
+    vec3 floorC = material(uMat[0], g, fract(g), cell);
+    bool side = type != 3;
+    float across = side ? a.x : a.y, along = side ? a.y : a.x;
+    float edge = side ? (type == 1 ? 15.0 - a.x : a.x) : a.y;
+    if (closed && abs(across - (side ? 8.0 : 3.0)) < 2.5) return vec4(material(2, g, fract(g), cell) * (mod(along, 5.0) < 1.0 ? 0.6 : 1.0), 1.0);
+    if (open && along < 6.0 && abs(across - 8.0) < 7.0 && side) return vec4(material(2, g, fract(g), cell) * 0.85, 1.0);
+    if (broken && hash(floor(a / 3.0) + seed) > 0.75) return vec4(material(2, g, fract(g), cell) * 0.6, 1.0);
+    return vec4(floorC * (0.55 + 0.45 * clamp(edge / 16.0, 0.0, 1.0)), 1.0);
+  }
+  if (type == 6) { // a waymark: a cairn on the moor, a post by a street
+    vec2 q = a - vec2(size.x * 0.5, size.y);
+    if (uLayout == 3) {
+      if (abs(q.x) < 1.5 && q.y > -14.0) return vec4(material(2, g, fract(g), cell) * 0.8, 1.0);
+      if (q.y > -14.0 && q.y < -10.0 && q.x > -1.5 && q.x < 6.0) return vec4(material(2, g, fract(g), cell), 1.0);
+      return vec4(0.0);
+    }
+    for (int i = 0; i < 3; i++) {
+      vec2 c = vec2(float(i - 1) * 1.5, -3.0 - float(i) * 4.0); float r = 4.5 - float(i);
+      if (length((q - c) * vec2(1.0, 1.3)) < r) {
+        float lit2 = clamp(dot(normalize(vec3(q - c, r)), normalize(vec3(-0.5, -0.6, 0.7))), 0.0, 1.0);
+        return vec4(material(1, g, fract(g), cell) * (0.5 + 0.6 * floor(lit2 * 3.0) / 3.0), 1.0);
+      }
+    }
+    return vec4(0.0);
+  }
+  if (type == 4) { // an object on one cell
+    vec2 q = a - vec2(8.0, 16.0);
+    if (lit || unlit) { // a lantern on a post
+      if (abs(q.x) < 1.0 && q.y > -10.0) return vec4(material(2, g, fract(g), cell) * 0.7, 1.0);
+      if (abs(q.x) < 3.5 && q.y > -15.0 && q.y <= -9.0) {
+        bool glass = abs(q.x) < 2.0 && q.y > -14.0 && q.y < -10.0;
+        if (glass && lit) { emit = vec3(1.0, 0.85, 0.5) * (1.1 + 0.25 * sin(uTime * 9.0 + seed * 20.0)); return vec4(0.0, 0.0, 0.0, 1.0); }
+        return vec4(glass ? vec3(0.12, 0.12, 0.14) : vec3(0.18, 0.16, 0.15), 1.0);
+      }
+      return vec4(0.0);
+    }
+    vec4 body = vec4(0.0);
+    if (cover == 2) {
+      if (seed < 0.5 || open || closed) { // a crate, or a chest when the records open or shut it
+        if (abs(q.x) < 6.0 && q.y > -11.0 && q.y < 0.0) {
+          vec3 c = material(2, g, fract(g), cell) * 1.05;
+          if (abs(q.x) > 4.8 || q.y > -1.5 || q.y < -9.5 || abs(q.x - (q.y + 5.5)) < 0.8) c *= 0.6;
+          if (q.y < -8.0) c *= 1.2;
+          if ((open || closed) && abs(q.y + 7.0) < 0.8) c = vec3(0.2, 0.2, 0.22);
+          if (open && q.y < -6.0 && abs(q.x) < 4.0) c = vec3(0.05);
+          body = vec4(c, 1.0);
+        } else if (open && abs(q.x) < 6.0 && q.y >= -15.0 && q.y < -11.0) body = vec4(material(2, g, fract(g), cell) * 0.8, 1.0);
+      } else { // a barrel
+        float r = 5.0 - abs(q.y + 6.0) * 0.12;
+        if (abs(q.x) < r && q.y > -12.0 && q.y < 0.0) {
+          vec3 c = material(2, vec2(g.y, g.x), fract(g), cell) * (0.7 + 0.5 * (1.0 - abs(q.x) / r));
+          if (abs(q.y + 3.0) < 0.8 || abs(q.y + 9.0) < 0.8) c = vec3(0.22, 0.22, 0.24);
+          body = vec4(c, 1.0);
+        }
+      }
+    } else { // a boulder
+      float r = 6.0 + (noise(vec2(atan(q.y + 6.0, q.x) * 2.0, seed * 9.0)) - 0.5) * 2.0;
+      vec2 c0 = q - vec2(0.0, -6.0);
+      if (length(c0 * vec2(1.0, 1.2)) < r) {
+        float l = clamp(dot(normalize(vec3(c0, r)), normalize(vec3(-0.5, -0.6, 0.7))), 0.0, 1.0);
+        body = vec4(material(1, g, fract(g), cell) * (0.45 + 0.75 * floor(l * 4.0) / 4.0), 1.0);
+      }
+    }
+    if (broken && body.a > 0.0 && hash(floor(a / 3.0) + seed) > 0.62) body = vec4(0.0);
+    if (broken && body.a == 0.0 && q.y > -3.0 && hash(floor(a / 2.0) + seed * 3.0) > 0.86) body = vec4(material(cover, g, fract(g), cell) * 0.7, 1.0);
+    if (burning) { vec3 f = fire(vec2(a.x / 16.0, a.y / 16.0 + 0.15), 1.2); if (f.x >= 0.0) { emit = f; return vec4(0.0, 0.0, 0.0, 1.0); } }
+    return body;
+  }
+  // a feature on four cells: a raised structure, its top lighter
+  vec2 q = a - vec2(size.x * 0.5, size.y);
+  int m = lit || burning || unlit ? uMat[4] : cover;
+  if (abs(q.x) < size.x * 0.44 && q.y > -size.y * 0.66 && q.y < -1.0) {
+    bool top = q.y < -size.y * 0.3;
+    vec3 c = material(m, g, fract(g), cell) * (top ? 1.3 : 0.55);
+    if (abs(q.y + size.y * 0.3) < 0.8) c *= 1.35;
+    if (abs(q.x) > size.x * 0.44 - 1.2 || q.y < -size.y * 0.66 + 1.0) c *= 0.6;
+    if (broken && (abs(q.x - q.y * 0.4 - 3.0) < 0.9 || abs(q.x + q.y * 0.7 + 6.0) < 0.9)) c = vec3(0.06);
+    if (open && top && abs(q.x) < size.x * 0.22 && q.y > -size.y * 0.6 && q.y < -size.y * 0.36) c = vec3(0.04);
+    if (closed && top && abs(q.x) < size.x * 0.24 && q.y > -size.y * 0.62 && q.y < -size.y * 0.34) c = material(2, g, fract(g), cell) * (mod(a.x, 4.0) < 1.0 ? 0.6 : 1.0);
+    if ((lit || unlit) && top && abs(q.x) < size.x * 0.2 && q.y > -size.y * 0.56 && q.y < -size.y * 0.4) c = lit ? vec3(0.95, 0.42, 0.12) : vec3(0.3, 0.29, 0.28);
+    if (lit && top && abs(q.x) < size.x * 0.2 && q.y > -size.y * 0.56 && q.y < -size.y * 0.4) emit = vec3(1.0, 0.5, 0.15) * (0.6 + 0.3 * hash(floor(a) + floor(uTime * 6.0)));
+    return vec4(c, 1.0);
+  }
+  if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < size.x * 0.5 && hash(floor(a / 2.0) + seed) > 0.8) return vec4(material(m, g, fract(g), cell) * 0.7, 1.0);
+  if (lit && abs(q.x) < size.x * 0.2 && q.y > -size.y) { vec3 f = fire(vec2((q.x / (size.x * 0.4)) + 0.5, (q.y + size.y) / (size.y * 0.5)), 1.0); if (f.x >= 0.0) { emit = f; return vec4(0.0, 0.0, 0.0, 1.0); } }
+  if (burning && abs(q.x) < size.x * 0.45) { vec3 f = fire(vec2(q.x / (size.x * 0.9) + 0.5, (q.y + size.y) / size.y), 1.3); if (f.x >= 0.0) { emit = f; return vec4(0.0, 0.0, 0.0, 1.0); } }
+  return vec4(0.0);
+}
+
+vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
+  emit = vec3(0.0); sky = false;
+  vec2 g = pq * vec2(uGrid);
+  ivec2 cell = ivec2(floor(g)); vec2 local = fract(g);
+  vec2 ap = floor(g * PX);
+  ivec4 d = cellData(cell);
+  int kind = d.r, band = d.g;
+  vec3 c;
+  if (kind == 3) { sky = true; c = vec3(0.0); }
+  else if (kind == 0) c = drawFloor(d, g, local, cell, ap);
+  else if (kind == 1 || kind == 2) c = drawWall(kind, band, g, local, cell, ap, sky);
+  else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, sky);
+  else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, sky, emit);
+  else c = drawHorizon(d, g, local, cell, ap, sky);
+  if (sky) { float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y); c = skyColor((pq.y - top) / max(0.01, bottom - top), ap); emit = c; c = vec3(0.0); }
+  // props, back to front; each casts a short shadow on the floor
+  for (int i = 0; i < ${MAX_PROPS}; i++) {
+    if (i >= uPropCount) break;
+    vec4 r = uProp[i]; vec4 b = uPropB[i];
+    vec2 size = r.zw * PX;
+    vec2 a = floor((g - r.xy) * PX) + 0.5;
+    int type = int(b.x + 0.5), state = int(b.y + 0.5), hot = int(b.w + 0.5);
+    vec3 e;
+    if (kind == 0 && type >= 4) {
+      vec2 sa = a - vec2(2.0, 1.0);
+      if (sa.x >= 0.0 && sa.y >= 0.0 && sa.x < size.x && sa.y < size.y) { vec3 e2; if (drawProp(type, state, b.z, sa / size, sa, size, g, cell, e2).a > 0.0 && a.y > size.y * 0.5) c *= 0.6; }
+    }
+    if (a.x < -1.0 || a.y < -1.0 || a.x > size.x || a.y > size.y) continue;
+    bool within = a.x >= 0.0 && a.y >= 0.0 && a.x < size.x && a.y < size.y;
+    vec4 p = within ? drawProp(type, state, b.z, a / size, a, size, g, cell, e) : vec4(0.0);
+    if (p.a == 0.0 && type >= 4) { // a dark outline one art pixel round the thing
+      vec3 e2; bool edge = false;
+      for (int k = 0; k < 4; k++) {
+        vec2 n = a + (k == 0 ? vec2(1.0, 0.0) : k == 1 ? vec2(-1.0, 0.0) : k == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0));
+        if (n.x >= 0.0 && n.y >= 0.0 && n.x < size.x && n.y < size.y && drawProp(type, state, b.z, n / size, n, size, g, cell, e2).a > 0.0) { edge = true; break; }
+      }
+      if (edge) { c = vec3(0.05, 0.04, 0.035); emit = vec3(0.0); sky = false; }
+    }
+    if (!within) continue;
+    if (p.a > 0.0) { c = p.rgb; emit = e; sky = false; if (hot == 2) c = c * 1.25 + BRONZE * 0.12; }
+    if (hot > 0) {
+      float edge = min(min(a.x, size.x - a.x), min(a.y, size.y - a.y));
+      bool corner = (a.x < 4.0 || a.x > size.x - 4.0) && (a.y < 4.0 || a.y > size.y - 4.0);
+      if (edge < 1.0 && (hot == 2 || corner)) { c = BRONZE * (hot == 2 ? 1.15 : 0.75 + 0.25 * sin(uTime * 3.0)); emit = hot == 2 ? BRONZE * 0.4 : vec3(0.0); sky = false; }
+    }
+  }
+  // people
+  for (int i = 0; i < ${MAX_FIGURES}; i++) {
+    if (i >= uFigCount) break;
+    vec4 f = uFig[i]; vec4 fb = uFigB[i];
+    vec2 a = floor((g - f.xy) * PX);
+    if (a.x < -1.0 || a.y < -1.0 || a.x > 16.0 || a.y > 16.0) continue;
+    int hot = int(f.w + 0.5);
+    if (a.y >= 13.0 && a.y <= 15.0 && abs(a.x - 7.5) < 4.5) c *= 0.55; // the shadow at the feet
+    if (hot == 2 && a.y >= 14.0 && a.y <= 15.0 && abs(a.x - 7.5) < 6.0 && abs(a.x - 7.5) > 4.0) { c = BRONZE; emit = BRONZE * 0.3; }
+    vec4 col = figureColor(ivec2(a), int(f.z + 0.5), false, false, int(fb.x + 0.5), fb.y);
+    if (col.a > 0.0) { c = col.rgb; emit = vec3(0.0); sky = false; }
+  }
+  return c;
+}
+
+// ---- both: light, weather, hotspots ----
+vec3 lightAt(vec2 p, bool banded) {
+  vec3 L = vec3(0.0);
+  float aspect = uRect.z / uRect.w;
+  for (int i = 0; i < ${MAX_LIGHTS}; i++) {
+    if (i >= uLightCount) break;
+    vec4 l = uLight[i]; vec4 lc = uLightC[i];
+    float d = length((p - l.xy) * vec2(aspect, 1.0));
+    float f = clamp(1.0 - d / l.z, 0.0, 1.0); f *= f;
+    float flick = 1.0 + l.w * 0.3 * sin(uTime * 11.0 + float(i) * 7.1) * sin(uTime * 6.3 + float(i) * 2.3);
+    if (banded) f = floor(f * 5.0) / 5.0;
+    L += mix(lc.rgb, vec3(1.0, 0.92, 0.8), 0.35) * lc.a * f * flick;
+  }
+  return L;
+}
+
+vec3 weather(vec3 c, vec2 ap, vec2 pq, bool banded) {
+  if (uLayout == 0 || uWeather == 0) return c;
+  float night = uTod == 3 ? 0.45 : 1.0;
+  if (uWeather == 1 || uWeather == 2) c = mix(c, vec3(luma(c)), 0.3);
+  if (uWeather == 2) {
+    float x = ap.x + floor(ap.y * 0.35);
+    float col = hash(vec2(x, 3.7));
+    if (col < 0.3) {
+      float len = 52.0 + col * 60.0;
+      float y = mod(ap.y + uTime * (110.0 + col * 120.0) + col * 500.0, len);
+      if (y < 4.0) c = mix(c, vec3(0.72, 0.78, 0.88) * night, 0.6 * (1.0 - y / 5.0));
+    }
+  }
+  if (uWeather == 3) {
+    vec2 q = ap + vec2(floor(sin(uTime * 0.8 + ap.y * 0.04) * 3.0), -floor(uTime * 16.0));
+    vec2 id = floor(q / 9.0); vec2 at = mod(q, 9.0);
+    vec2 spot = floor(vec2(hash(id), hash(id + 1.7)) * 7.0) + 1.0;
+    if (hash(id + 4.2) < 0.55 && at == spot) c = mix(c, vec3(0.95, 0.96, 1.0) * (uTod == 3 ? 0.6 : 1.0), 0.9);
+  }
+  if (uWeather == 4) {
+    float f = fbm(pq * vec2(3.0, 7.0) + vec2(uTime * 0.03, 0.0));
+    float dens = smoothstep(0.3, 0.75, f) * (0.5 + 0.4 * (1.0 - pq.y));
+    if (banded) dens = floor(dens * 4.0) / 4.0;
+    c = mix(c, (uTod == 3 ? vec3(0.16, 0.18, 0.24) : vec3(0.78, 0.79, 0.80)), dens * 0.8);
+  }
+  return c;
+}
+
+vec3 gradePicture(vec3 c) {
+  float y = luma(c);
+  if (uTod == 0) return mix(c, vec3(y), 0.1) * vec3(1.02, 0.88, 0.84) * 0.88;
+  if (uTod == 2) return mix(c, vec3(y), 0.15) * vec3(1.0, 0.78, 0.62) * 0.78;
+  if (uTod == 3) return mix(c, vec3(y), 0.72) * vec3(0.28, 0.36, 0.6) * 0.7;
+  return c;
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 p = (px - uRect.xy) / uRect.zw;
+  if (p.x < 0.0 || p.y < 0.0 || p.x >= 1.0 || p.y >= 1.0) {
+    vec2 uv = px / uRes - 0.5;
+    outColor = vec4(vec3(0.07, 0.063, 0.055) * (1.0 - dot(uv, uv) * 0.6), 1.0);
+    return;
+  }
+  vec2 artRes = uVariant == 1 ? vec2(uGrid) * PX : vec2(320.0, floor(320.0 * uRect.w / uRect.z));
+  vec2 ap = floor(p * artRes);
+  vec2 pq = (ap + 0.5) / artRes;
+  vec3 c;
+  if (uVariant == 0) {
+    vec3 base = texture(uPicture, p).rgb;
+    c = gradePicture(base) + base * lightAt(p, false) * 1.05;
+    c = weather(c, ap, pq, false);
+    float aspect = uRect.z / uRect.w;
+    for (int i = 0; i < ${MAX_HOTSPOTS}; i++) {
+      if (i >= uHotCount) break;
+      vec4 h = uHot[i];
+      float d = length((p - h.xy) * vec2(aspect, 1.0));
+      int kind = int(h.z + 0.5), hot = int(h.w + 0.5);
+      float r = kind == 2 ? 0.03 : 0.036;
+      float pulse = 0.5 + 0.5 * sin(uTime * 2.6 + float(i));
+      vec3 ring = kind == 1 ? vec3(0.95, 0.86, 0.55) : kind == 2 ? vec3(0.55, 0.85, 0.80) : BRONZE;
+      if (d < r) c = mix(c, ring, hot == 2 ? 0.28 : 0.06 + 0.06 * pulse);
+      if (abs(d - r) < 0.0035) c = mix(c, ring * 1.15, hot == 2 ? 1.0 : 0.75);
+      if (abs(d - r - 0.0055) < 0.0018) c *= 0.35;
+      if (hot == 2 && d > r && d < r + 0.03) c += ring * 0.25 * (1.0 - (d - r) / 0.03);
+    }
+  } else {
+    vec3 emit; bool sky;
+    vec3 base = composed(pq, emit, sky);
+    c = sky ? emit : base * (ambientLight() + lightAt(pq, true)) + emit;
+    c = weather(c, ap, pq, true);
+    c = snapToPalette(uLut, c);
+  }
+  outColor = vec4(c, 1.0);
+}
+`;
+
+/** (b) is drawn at its art resolution (16 pixels a cell) into a texture, then this pass scales it up, pixel for pixel. */
+export const BLIT_FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform vec4 uRect;
+uniform sampler2D uArt;
+out vec4 outColor;
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 p = (px - uRect.xy) / uRect.zw;
+  if (p.x < 0.0 || p.y < 0.0 || p.x >= 1.0 || p.y >= 1.0) {
+    vec2 uv = px / uRes - 0.5;
+    outColor = vec4(vec3(0.07, 0.063, 0.055) * (1.0 - dot(uv, uv) * 0.6), 1.0);
+    return;
+  }
+  outColor = vec4(texture(uArt, vec2(p.x, 1.0 - p.y)).rgb, 1.0);
+}
+`;

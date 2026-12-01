@@ -5,3 +5,7 @@
 .label { position: absolute; white-space: nowrap; color: #f3ead8; text-shadow: 0 1px 0 #000, 0 0 3px #000; font-size: 13px; line-height: 1; }
 .initials { position: absolute; transform: translate(-50%, -54%); color: #f6efe0; font-weight: 700; text-shadow: 0 1px 0 #0009; line-height: 1; }
 .failed { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; padding: 20px; text-align: center; }
+/* ENGINE_2D_1: a person's two-letter mark over a figure, the hover note of a hotspot. */
+.mark { position: absolute; transform: translate(-50%, -100%); padding: 0 3px; border-radius: 3px; background: #0d0c0bcc; color: #f6efe0; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.tip { position: absolute; transform: translateX(-50%); max-width: min(320px, 80%); padding: 6px 9px; border: 1px solid #6b5535; border-radius: 6px; background: #14110ef2; color: #efe6d4; font-size: 13px; line-height: 1.35; white-space: normal; box-shadow: 0 4px 14px #0008; }
+.tip b { color: var(--gold); font-weight: 600; }

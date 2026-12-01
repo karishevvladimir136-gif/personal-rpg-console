@@ -18,3 +18,9 @@
 .box textarea { width: 100%; min-height: 64px; padding: 10px 12px; border: 1px solid #4a3c2c; border-radius: 6px; background: #14110e; color: var(--text); font: inherit; font-size: 15px; resize: vertical; }
 .note { color: var(--muted); font-size: 13px; margin: 0; }
 @media (max-width: 640px) { .page { padding: 12px 16px; } .stage { aspect-ratio: 4 / 3; } }
+/* ENGINE_2D_1: the variant links and the ways out under a scene. */
+.link { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid #3a3027; border-radius: 999px; background: #17130f; color: var(--muted); font-size: 13px; text-decoration: none; }
+.link[aria-current="page"] { border-color: var(--gold); color: var(--gold); background: #2a2016; }
+.exits { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--muted); font-size: 13px; }
+.exits button { min-height: 36px; padding: 0 12px; border: 1px solid #4a3c2c; border-radius: 6px; background: #17130f; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.exits button:hover { border-color: var(--gold); color: var(--gold); }

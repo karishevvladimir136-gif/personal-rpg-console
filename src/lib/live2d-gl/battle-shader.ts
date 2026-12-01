@@ -5,6 +5,8 @@
 // fire, lamp), light and sight from our geometry, the hero's legal moves, then the
 // tokens. No sprites, no textures but one small data texture of the cells.
 
+import { MATERIAL, NOISE } from "./glsl.ts";
+
 export const MAX_TOKENS = 32;
 
 export const VERTEX = `#version 300 es
@@ -31,13 +33,7 @@ out vec4 outColor;
 const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 
-float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-float noise(vec2 p) {
-  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
-}
-float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 3; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
-
+${NOISE}
 // R: kind (bits 0-2) | its material (bits 3-5); G: light (0-2) | seen << 2 | burning << 3 | lamp << 4; B: reach; A: the ground's material.
 ivec4 cellData(ivec2 c) {
   if (c.x < 0 || c.y < 0 || c.x >= uGrid.x || c.y >= uGrid.y) return ivec4(0, 6, 0, 0);
@@ -47,42 +43,7 @@ int kindOf(ivec4 d) { return d.r & 7; }
 int materialOf(ivec4 d) { return (d.r >> 3) & 7; }
 float lightOf(ivec2 c) { return float(cellData(clamp(c, ivec2(0), uGrid - 1)).g & 3) / 2.0; }
 
-vec3 material(int m, vec2 g, vec2 local, ivec2 cell) {
-  vec2 ap = floor(g * PX);
-  float n = fbm(g * 2.7);
-  if (m == 0) {
-    vec3 c = mix(vec3(0.27, 0.21, 0.14), vec3(0.38, 0.30, 0.19), n);
-    c = mix(c, vec3(0.28, 0.36, 0.16), step(0.88, hash(ap)) * 0.75);
-    c = mix(c, vec3(0.47, 0.43, 0.36), step(0.95, hash(ap + 7.1)) * 0.6);
-    return c;
-  }
-  if (m == 1) {
-    vec2 s = local * 2.0; float row = floor(s.y); s.x += mod(row + float(cell.y), 2.0) * 0.5;
-    vec2 f = fract(s); vec2 id = floor(s) + vec2(cell) * 3.1;
-    float edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
-    vec3 c = mix(vec3(0.29, 0.29, 0.31), vec3(0.43, 0.42, 0.43), hash(id) * 0.7 + n * 0.3);
-    c *= edge < 0.06 ? 0.6 : (edge < 0.12 ? 0.9 : 1.0);
-    return c;
-  }
-  if (m == 2) {
-    float plank = floor(local.y * 4.0);
-    float shade = hash(vec2(plank, float(cell.y * 7 + cell.x)));
-    float grain = sin(g.x * 10.0 + noise(vec2(g.x * 2.0, plank * 5.0)) * 5.0) * 0.5 + 0.5;
-    vec3 c = mix(vec3(0.33, 0.21, 0.11), vec3(0.52, 0.34, 0.18), shade * 0.6 + grain * 0.3);
-    c *= fract(local.y * 4.0) < 0.13 ? 0.58 : 1.0;
-    return c;
-  }
-  if (m == 3) {
-    float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + fbm(g * 1.7 + uTime * 0.15) * 6.0) * 0.5 + 0.5;
-    vec3 c = mix(vec3(0.08, 0.21, 0.30), vec3(0.16, 0.35, 0.46), floor(w * 4.0) / 4.0);
-    c += step(0.93, w) * step(0.55, hash(ap + floor(uTime * 3.0))) * 0.2;
-    return c;
-  }
-  vec3 c = mix(vec3(0.74, 0.78, 0.86), vec3(0.93, 0.95, 0.99), floor(n * 5.0) / 5.0);
-  c += step(0.987, hash(ap + floor(uTime * 2.0))) * 0.2;
-  return c;
-}
-
+${MATERIAL}
 vec3 feature(ivec4 d, vec3 ground, vec2 g, vec2 local, ivec2 cell) {
   int k = kindOf(d), m = materialOf(d);
   if (k == 1 && m == 2) { // a wall of wood: stacked logs, rounded by their shading

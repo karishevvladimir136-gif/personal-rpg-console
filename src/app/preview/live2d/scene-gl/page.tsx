@@ -1,0 +1,25 @@
+import { notFound } from "next/navigation";
+import { GlHost } from "@/components/live2d/engine/gl-host";
+import { enginePreviewEnabled } from "@/components/live2d/engine/preview-states";
+import { sceneGlStates } from "@/components/live2d/engine/scene-states";
+
+/** ENGINE_2D_1 Part 2: a scene on our own WebGL2 renderer, two ways — (a) the painting with our light layer, (b) the
+ * place composed from the records. Behind LIVE2D_ENGINE_PREVIEW=1. ?variant=a|b&state=mine-day-clear..hall-night-rain&lang=ru|en */
+export const dynamic = "force-dynamic";
+
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
+  if (!enginePreviewEnabled()) notFound();
+  const query = await searchParams;
+  const language = query.lang === "en" ? "en" : "ru";
+  const variant = query.variant === "b" ? "b" : "a";
+  const states = sceneGlStates(language);
+  const initial = Math.max(0, states.findIndex((row) => row.id === query.state));
+  const ru = language === "ru";
+  const link = (v: "a" | "b") => `/preview/live2d/scene-gl?variant=${v}&state=${states[initial].id}${language === "en" ? "&lang=en" : ""}`;
+  return (
+    <GlHost variant={variant} states={states} initial={initial}
+      links={[{ href: link("a"), label: ru ? "(a) картина + свет" : "(a) painting + light", current: variant === "a" }, { href: link("b"), label: ru ? "(b) процедурная сцена" : "(b) procedural scene", current: variant === "b" }]}
+      heading={ru ? "Сцена · свой WebGL2" : "Scene · our WebGL2"}
+      note={ru ? "Состояние из записей; клик по точке возвращает её намерение." : "State from the records; a click on a hotspot returns its intent."} />
+  );
+}

@@ -90,7 +90,7 @@ test("scene state: every field is a record or null; hotspots and exits carry the
   ], "a hidden hotspot is not sent");
   assert.deepEqual(s.exits.map((row) => [row.name, row.relation, row.poiKey, row.intent]), [["Test Valley", "parent", null, "We go to Test Valley."], ["Mill Yard", "neighbour", "to-mill", "We go to Mill Yard."]],
     "a rumoured place is no exit");
-  assert.deepEqual(s.people.map((row) => [row.name, row.side, row.initials, row.x, row.y]), [["Keeper Brann", "other", "KB", 0.34, 0.66], ["Nobody Placed", "other", "NP", null, null]]);
+  assert.deepEqual(s.people.map((row) => [row.name, row.side, row.initials, row.poiKey, row.x, row.y]), [["Keeper Brann", "other", "KB", "person-keeper", 0.34, 0.66], ["Nobody Placed", "other", "NP", null, null, null]]);
   assert.equal(build({ role: null }).placeKind, null);
   assert.equal(build({ role: "river-quay inn" }).placeKind, "inn");
   assert.equal(engineSceneState({ snapshot, locationId: id(51), sheet: { ...sheet, weather: undefined, timeOfDay: null }, pois, role: null, language: "en" }).weather, null);
