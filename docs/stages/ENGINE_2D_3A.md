@@ -90,3 +90,15 @@ guard at $13, ledger per call, licence line per model first; no DM call, no vide
 third-party engine or demo; app processes with `APP_*` and `*_KEY` removed; never write `.env.local`. Write
 `docs/runs/engine-2d-3a-report.md` with the five lines at the top and `docs/PLAY_PAINTED_PROMPT.md`; push with all rows
 and screenshots. Nothing to main. English, briefly.»
+
+## Amendment 1 (2026-12-01 15:25 LA, the owner: «да, добавь») — GPT Image 2 as the fourth painter
+Part 2, item 5 gains a fourth column: **GPT Image 2** through the app's own OpenAI door (`src/lib/visual-frame/openai-image.ts`,
+`gpt-image-2`, up to 6 reference images: the sketch and the style reference; key `APP_OPENAI_API_KEY` from the cloud
+environment, never printed). Arenas put OpenAI first on text-to-image (Artificial Analysis, June 2026: Elo 1338, ≈ 64 above
+the next) and on image edit (arena.ai, 2026-03-02: 1406 ± 4 against Google's 1393–1396) — but an arena scores beauty by
+prompt, not obedience to a sketch, so it enters the same ruler as the others. **Before the first call:** quote OpenAI's
+price per image for this model and size and its usage terms line for generated images; if the price is not found, use
+the API's returned usage and the published rate card, counted high. The same prompt and the same 16 pictures (five
+scenes, the region, two towns, day/clear); its spend inside the stage's $15 (the OpenAI calls go on the same ledger,
+marked by door). The report's painter table becomes Nano · Canny · GPT (FLUX.2 [pro] from ENGINE_2D_2 kept as the
+reference row, not re-painted). If the OpenAI key is absent from the environment, the column says «not run».
