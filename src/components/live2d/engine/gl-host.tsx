@@ -11,6 +11,7 @@ import s from "./engine.module.css";
 
 // Our renderer in the page; loaded only on its route.
 const GlScene = dynamic(() => import("./gl-scene"), { ssr: false });
+const GlRegion = dynamic(() => import("./gl-region"), { ssr: false });
 
 // ENGINE_2D_1: the host of our renderer's scene screen — the states above, the
 // canvas in the middle, the ways out and the action box under it. State in (the
@@ -40,6 +41,12 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
 
   const ru = current.language === "ru";
   const scene = current.kind === "scene" ? current : null;
+  const region = current.kind === "region" ? current : null;
+  // Amendment 1: a settlement's map opens from its mark; the breadcrumb leads back. Navigation only — nothing is recorded.
+  const open = (scale: "region" | "town", anchorId: string | null) => {
+    const at = states.findIndex((row) => row.state.kind === "region" && row.state.scale === scale && row.state.anchorId === anchorId && !row.state.party.route);
+    if (at >= 0) { setIndex(at); setAction(""); }
+  };
   return (
     <main className={s.page} data-renderer={`gl-${current.kind}${scene ? `-${variant}` : ""}`} data-ready={ready ?? ""} data-state-key={current.key} data-drawn-key={drawn ?? ""} data-first-draw-ms={firstDrawMs ?? ""}>
       <div className={s.wrap}>
@@ -48,8 +55,17 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
         <nav className={s.rounds} aria-label={ru ? "Состояния" : "States"}>
           {states.map((row, i) => <button key={row.id} type="button" data-state={row.id} aria-pressed={i === index} onClick={() => { setIndex(i); setAction(""); }}>{row.label}</button>)}
         </nav>
+        {region && (
+          <nav className={s.crumbs} aria-label={ru ? "Уровни карты" : "Map levels"}>
+            {region.crumbs.map((row, i) => i < region.crumbs.length - 1
+              ? <span key={`${row.scale}-${row.anchorId}`}><button type="button" data-crumb={row.scale} onClick={() => open(row.scale, row.anchorId)}>{row.name}</button> ›</span>
+              : <b key={`${row.scale}-${row.anchorId}`}>{row.name}</b>)}
+            <span className={s.scale}>{region.scale === "town" ? (ru ? "масштаб города" : "town scale") : (ru ? "масштаб края" : "region scale")}</span>
+          </nav>
+        )}
         <div className={s.stage} data-intents={stateIntents(current).length}>
           {scene && <GlScene state={scene} variant={variant} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} />}
+          {region && <GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => open("town", anchorId)} />}
         </div>
         <div className={s.status}>
           <span>{ru ? "Рендер" : "Renderer"}: <b>{ready ?? "…"}</b></span>
@@ -67,7 +83,9 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
         )}
         <div className={s.box}>
           <label htmlFor="action-box">{ru ? "Действие" : "Action"}</label>
-          <textarea id="action-box" data-testid="action-box" value={action} onChange={(event) => setAction(event.target.value)} placeholder={ru ? "Клик по точке впишет сюда намерение; ДМ решает." : "A click on a hotspot writes the intent here; the DM decides."} />
+          <textarea id="action-box" data-testid="action-box" value={action} onChange={(event) => setAction(event.target.value)} placeholder={region
+            ? (ru ? "Клик по месту впишет сюда «Идём в…»; ДМ решает." : "A click on a place writes «We go to…» here; the DM decides.")
+            : (ru ? "Клик по точке впишет сюда намерение; ДМ решает." : "A click on a hotspot writes the intent here; the DM decides.")} />
           <p className={s.note}>{ru ? "Предпросмотр: ничего не отправляется." : "Preview: nothing is sent."}</p>
         </div>
       </div>

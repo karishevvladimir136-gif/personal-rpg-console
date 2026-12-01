@@ -123,3 +123,71 @@ test("themes: the five kinds extend the battle themes; 48 colours each; the look
   const keys = new Set(palette.map((c) => c.join(",")));
   for (let i = 0; i < lut.length; i += 4 * 97) assert.ok(keys.has(`${lut[i]},${lut[i + 1]},${lut[i + 2]}`));
 });
+
+// ---- Part 3 (+ Amendment 1): the region map and the town scale ----
+import { edgePoint, engineRegionState, terrainOf } from "../src/lib/live2d/engine/region-state.ts";
+import { GREYWATER_IDS as G, greywaterPlacements, greywaterPrep, greywaterSnapshot } from "../src/lib/ui/preview/greywater-fixture.ts";
+import { partyPoint, riverCourse } from "../src/lib/live2d-gl/region-renderer.ts";
+
+const region = (over = {}) => engineRegionState({ snapshot: greywaterSnapshot("en"), placements: greywaterPlacements(), prep: greywaterPrep("en"), scale: "region", anchorId: G.anchor, language: "en", ...over });
+
+test("region state: four marks and two routes, all records; kind from the prep's role; the party where the records put it", () => {
+  const s = region();
+  assert.equal(s.kind, "region");
+  assert.equal(s.scale, "region");
+  assert.deepEqual(s.marks.map((row) => [row.name, row.placeKind, row.knowledge, row.opens, row.party]), [
+    ["Vell's Reach", "other", "visited", true, false], ["the Moor Road", "road", "visited", false, false],
+    ["Greywater", "village", "visited", true, true], ["Greywater Mine", "mine", "known", false, false],
+  ]);
+  assert.deepEqual(s.marks.map((row) => row.intent), ["We go to Vell's Reach.", "We go to the Moor Road.", "We go to Greywater.", "We go to Greywater Mine."]);
+  assert.deepEqual(s.routes.map((row) => [row.from, row.to, row.days, row.road]), [[G.reach, G.village, 2, true], [G.village, G.mine, 0.2, true]]);
+  assert.deepEqual(s.party, { at: G.village, route: null });
+  assert.deepEqual(s.crumbs.map((row) => row.name), ["Vell's Moor"]);
+  const ids = new Set(s.marks.map((row) => row.locationId));
+  assert.ok(s.routes.every((row) => ids.has(row.from) && ids.has(row.to)), "no route to a place the map does not show");
+  const road = region({ travel: { fromId: G.reach, toId: G.village, progress: 0.45 } });
+  assert.deepEqual(road.party.route, { from: G.reach, to: G.village, progress: 0.45 });
+  assert.equal(road.routes[0].party, true);
+  assert.ok(road.marks.every((row) => !row.party));
+  assert.notEqual(road.key, s.key);
+  assert.equal(region().key, s.key);
+});
+
+test("town scale: the settlement's own places, its ways out at the edge, the breadcrumb back, the party at the square", () => {
+  const reach = region({ scale: "town", anchorId: G.reach });
+  assert.equal(reach.scale, "town");
+  assert.deepEqual(reach.crumbs.map((row) => [row.scale, row.name]), [["region", "Vell's Moor"], ["town", "Vell's Reach"]]);
+  assert.deepEqual(reach.marks.filter((row) => !row.way).map((row) => [row.name, row.placeKind]).sort(), [
+    ["The Drowned Lantern", "inn"], ["Vell Hall", "hall"], ["the Counting House", "other"], ["the Old Bridge", "other"], ["the Tide Temple", "other"],
+  ]);
+  const ways = reach.marks.filter((row) => row.way);
+  assert.deepEqual(ways.map((row) => row.name), ["Greywater"], "the one route that leaves Vell's Reach");
+  assert.ok(ways[0].x > 0.9 && ways[0].y < 0.5, "at the edge, towards Greywater (north-east)");
+  assert.equal(reach.party.at, null, "the party is not in Vell's Reach");
+  const grey = region({ scale: "town", anchorId: G.village });
+  assert.deepEqual(grey.marks.map((row) => [row.name, row.way, row.knowledge]), [
+    ["the Mine Office", false, "known"], ["the Chapel", false, "rumoured"], ["Vell's Reach", true, "visited"], ["Greywater Mine", true, "known"],
+  ]);
+  assert.equal(grey.party.at, G.village, "at the settlement itself: its square");
+  assert.deepEqual(partyPoint(grey), { x: 0.5, y: 0.52 });
+  assert.equal(acceptIntent(grey, { key: grey.key, text: "We go to the Chapel." }), "We go to the Chapel.");
+  assert.equal(acceptIntent(grey, { key: grey.key, text: "We go to the Hidden Vault." }), null, "nothing the records do not hold");
+  assert.equal(region({ scale: "town", anchorId: G.mine }).marks.filter((row) => !row.way).length, 0, "a place with nothing inside has no town of its own");
+  assert.equal(region({ scale: "town", anchorId: null }), null);
+});
+
+test("the land's words map to a small vocabulary; the invented river never makes a mark; edges stay on the sheet", () => {
+  assert.deepEqual(terrainOf("across the open heather moor, at a ford"), ["moor", "river"]);
+  assert.deepEqual(terrainOf("high on the bare hillside above Greywater"), ["hills"]);
+  assert.deepEqual(terrainOf("тележный путь вверх по ручью"), ["river", "road"]);
+  assert.deepEqual(terrainOf(""), []);
+  const s = region();
+  const river = riverCourse(s);
+  assert.ok(river.length >= 3);
+  assert.equal(s.marks.length, 4, "the river adds no place");
+  for (const [dx, dy] of [[1, 0], [-1, 0.3], [0.2, -1], [1, 1]]) {
+    const p = edgePoint(dx, dy);
+    assert.ok(p.x >= 0.07 - 1e-9 && p.x <= 0.93 + 1e-9 && p.y >= 0.07 - 1e-9 && p.y <= 0.93 + 1e-9, JSON.stringify(p));
+    assert.ok(Math.abs(p.x - 0.5) > 0.42 || Math.abs(p.y - 0.5) > 0.42, "on the edge");
+  }
+});

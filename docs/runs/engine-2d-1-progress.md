@@ -13,3 +13,15 @@ Branch `claude/engine-2d-1` from `origin/claude/engine-2d-0-abc` (82f85a3c). No 
   (b) draws at its art resolution (320 × 192) and is scaled up; (a) no finer than its painting.
 - Amendment 1 (owner, 23:04 LA) taken in: Fabled Lands' store screenshots looked at (composition only, nothing kept); the
   town scale goes into Part 3.
+- **Amendment 1, the look at Fabled Lands** (Steam 1299620, 14 public store screenshots viewed in the session's scratch
+  folder, deleted after; nothing in the repository): the painted map is the home screen between everything; the party is
+  one standing figure on it with a ring at its feet; place names on small banner labels; arriving opens a two-page book
+  over the map — text first, the place's options or a settlement's schematic of clickable buildings; combat is its own
+  full screen (hex grid, figures, turn order, action bar); trade and quests are panels over the map.
+- **Part 3 — the region map, and the town scale (Amendment 1)** ✓ `/preview/live2d/region-gl`: `src/lib/live2d/engine/region-state.ts`
+  (`EngineRegionState`, `scale: "region" | "town"`; marks from the hierarchy's layout of the atlas placements, kinds from the
+  prep's role, routes from the prep, ways out at a town's edge), `src/lib/live2d-gl/{region-shader,region-renderer}.ts`,
+  `src/components/live2d/engine/{gl-region,region-states}`; the fixture gains the world/region placements, Vell's Reach's hall,
+  counting house, temple, inn, bridge and Greywater's office and chapel (the mine mouth is its way out). A settlement's map
+  opens from its clicked mark («Карта поселения»); the breadcrumb leads back. Screenshots `region-*` (4 states × 2 devices).
+  Tests 8/8 in `tests/engine-2d-1.test.mjs`; typecheck, lint clean.

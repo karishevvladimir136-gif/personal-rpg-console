@@ -112,3 +112,17 @@ export function paletteLut(palette: readonly [number, number, number][]): Uint8A
   }
   return data;
 }
+
+/** ENGINE_2D_1 Part 3: the palettes of the two map scales (the renderer's invention, like the place themes). */
+export const MAP_THEMES: Record<"region" | "town", Pick<PlaceTheme, "ramps">> = {
+  region: { ramps: [
+    { name: "heather", dark: "#140b14", light: "#bc86ac" }, { name: "grass", dark: "#0b120a", light: "#a2c274" },
+    { name: "earth", dark: "#140e08", light: "#c8a46c" }, { name: "water", dark: "#060c16", light: "#90c4e2" },
+    { name: "stone", dark: "#101114", light: "#c6c8ca" }, { name: "fog", dark: "#1a1712", light: "#f0e8d2" },
+  ] },
+  town: { ramps: [
+    { name: "red roofs", dark: "#1c0806", light: "#d2724e" }, { name: "slate", dark: "#0c0e12", light: "#909eb2" },
+    { name: "thatch", dark: "#1a1405", light: "#e4c476" }, { name: "cobble", dark: "#111111", light: "#c4beb2" },
+    { name: "grass", dark: "#081008", light: "#a0be72" }, { name: "water", dark: "#060c16", light: "#8cc0de" },
+  ] },
+};

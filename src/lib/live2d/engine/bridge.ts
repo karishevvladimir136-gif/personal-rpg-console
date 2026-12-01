@@ -4,11 +4,12 @@
 // call). The page accepts an intent only when it is one of the legal moves of
 // the state it sent: a renderer can show and pick, never invent.
 import type { EngineBattleState } from "./battle-state.ts";
+import type { EngineRegionState } from "./region-state.ts";
 import { sceneIntents, type EngineSceneState } from "./scene-state.ts";
 
 export const ENGINE_CHANNEL = "rpg-live2d-engine";
 /** ENGINE_2D_1: every screen's state goes through the same bridge; `kind` tells them apart. */
-export type EngineState = EngineBattleState | EngineSceneState;
+export type EngineState = EngineBattleState | EngineSceneState | EngineRegionState;
 export type PageToEngine = { channel: typeof ENGINE_CHANNEL; type: "state"; state: EngineState };
 export type EngineToPage =
   | { channel: typeof ENGINE_CHANNEL; type: "ready"; renderer: string }
@@ -35,11 +36,12 @@ export function parseEngineMessage(data: unknown): EngineToPage | null {
   return null;
 }
 
-/** The words a state offers: the hero's legal moves (battle), the hotspots' and exits' words (scene). */
+/** The words a state offers: the hero's legal moves (battle), the hotspots' and exits' words (scene), the marks' (region). */
 export function stateIntents(state: EngineState): string[] {
   switch (state.kind) {
     case "battle-map": return state.reach.map((row) => row.intent);
     case "scene": return sceneIntents(state);
+    case "region": return state.marks.map((row) => row.intent);
   }
 }
 

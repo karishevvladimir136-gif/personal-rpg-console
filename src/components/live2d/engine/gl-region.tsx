@@ -1,0 +1,112 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
+import { createRegionRenderer, regionPicks, regionRect, type RegionRenderer } from "@/lib/live2d-gl/region-renderer";
+import { pickAt } from "@/lib/live2d-gl/scene-renderer";
+import s from "./gl-battle-map.module.css";
+
+// ENGINE_2D_1 Part 3: the region map — or a settlement's map at town scale — on our
+// own WebGL2 renderer. The canvas draws marks, routes, the party and the invented land;
+// names are text over it. A click on a mark hands back its place intent; a settlement's
+// mark, once clicked, also offers its own map (the page opens it; nothing is recorded).
+
+export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: {
+  state: EngineRegionState;
+  onReady: (renderer: string) => void;
+  onDrawn: (key: string) => void;
+  onIntent: (message: { key: string; text: string }) => void;
+  onOpen: (anchorId: string) => void;
+}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const renderer = useRef<RegionRenderer | null>(null);
+  const callbacks = useRef({ onReady, onDrawn, onIntent });
+  const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
+  const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr) : null), [size]);
+  const picks = useMemo(() => (rect ? regionPicks(state, rect) : []), [rect, state]);
+  const byId = useMemo(() => new Map(state.marks.map((row) => [row.locationId, row])), [state]);
+
+  useEffect(() => {
+    if (!canvas.current) return;
+    let made: RegionRenderer | null = null;
+    try { made = createRegionRenderer(canvas.current); } catch (error) { console.error(error); }
+    if (!made) { queueMicrotask(() => setFailed("WebGL2 is not available in this browser.")); return; }
+    renderer.current = made;
+    callbacks.current.onReady(made.info);
+    let frame = 0, last = 0, acked: string | null = null;
+    const start = performance.now();
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      if (now - last < 48) return;
+      last = now;
+      const key = made.frame((now - start) / 1000);
+      if (key && key !== acked) { acked = key; callbacks.current.onDrawn(key); }
+    };
+    frame = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
+  }, []);
+  useEffect(() => { renderer.current?.setState(state); queueMicrotask(() => { setPicked(null); setHover(null); }); }, [state]);
+  useEffect(() => { if (rect) renderer.current?.setRect(rect); }, [rect]);
+  useEffect(() => { renderer.current?.setPointer(hover, picked); }, [hover, picked]);
+  useEffect(() => {
+    const element = wrap.current;
+    if (!element) return;
+    const measure = () => setSize({ w: element.clientWidth, h: element.clientHeight, dpr: window.devicePixelRatio || 1 });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const at = (event: React.PointerEvent | React.MouseEvent) => {
+    const bounds = canvas.current!.getBoundingClientRect();
+    return pickAt(picks, event.clientX - bounds.left, event.clientY - bounds.top);
+  };
+  const ru = state.language === "ru";
+  const chosen = picked ? byId.get(picked) : undefined;
+  const chosenBox = picked ? picks.find((row) => row.key === picked) : undefined;
+  const tip = hover ? byId.get(hover) : undefined;
+  const known = { visited: ru ? "посещено" : "visited", known: ru ? "известно" : "known", rumoured: ru ? "слух" : "rumoured" };
+
+  return (
+    <div ref={wrap} className={s.wrap} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
+      <canvas ref={canvas} className={s.canvas} aria-label={state.title}
+        onPointerMove={(event) => { const key = at(event); if (key !== hover) setHover(key); event.currentTarget.style.cursor = key ? "pointer" : "default"; }}
+        onPointerLeave={() => setHover(null)}
+        onClick={(event) => {
+          const key = at(event);
+          const mark = key ? byId.get(key) : undefined;
+          if (!mark) { setPicked(null); return; }
+          setPicked(mark.locationId);
+          callbacks.current.onIntent({ key: state.key, text: mark.intent });
+        }} />
+      {rect && (
+        <div className={s.overlay} aria-hidden="true">
+          {picks.map((row) => {
+            const mark = byId.get(row.key)!;
+            const text = `${mark.way ? "→ " : ""}${mark.name}${mark.knowledge === "rumoured" ? " ?" : ""}`;
+            const half = Math.min((size?.w ?? 0) / 2, text.length * 3.6 + 6);
+            const left = Math.min(Math.max(row.left + row.width / 2, half), (size?.w ?? 0) - half);
+            return <span key={row.key} className={s.label} style={{ left, top: row.top + row.height + 2, transform: "translateX(-50%)", fontSize: 13, opacity: mark.knowledge === "rumoured" ? 0.75 : 1 }}>{text}</span>;
+          })}
+          {tip && !chosen && (() => { const box = picks.find((row) => row.key === tip.locationId)!; return (
+            <span className={s.tip} style={{ left: Math.min(Math.max(90, box.left + box.width / 2), (size?.w ?? 0) - 90), top: box.top + box.height + 20 }}>
+              <b>{tip.name}</b> · {known[tip.knowledge]}{tip.approximate ? (ru ? " · положение примерное" : " · position approximate") : ""}
+            </span>
+          ); })()}
+        </div>
+      )}
+      {chosen?.opens && chosenBox && (
+        <button type="button" className={s.open} data-open={chosen.locationId} style={{ left: chosenBox.left + chosenBox.width / 2, top: chosenBox.top - 6 }} onClick={() => onOpen(chosen.locationId)}>
+          {ru ? "Карта поселения" : "Settlement map"} ⌂
+        </button>
+      )}
+      {failed && <div className={s.failed}>{failed}</div>}
+    </div>
+  );
+}

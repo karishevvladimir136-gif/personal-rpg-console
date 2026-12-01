@@ -1,0 +1,42 @@
+[
+ {
+  "id": "region",
+  "device": "desktop",
+  "file": "region-region-desktop.jpg"
+ },
+ {
+  "id": "region-road",
+  "device": "desktop",
+  "file": "region-region-road-desktop.jpg"
+ },
+ {
+  "id": "town-reach",
+  "device": "desktop",
+  "file": "region-town-reach-desktop.jpg"
+ },
+ {
+  "id": "town-greywater",
+  "device": "desktop",
+  "file": "region-town-greywater-desktop.jpg"
+ },
+ {
+  "id": "region",
+  "device": "phone",
+  "file": "region-region-phone.jpg"
+ },
+ {
+  "id": "region-road",
+  "device": "phone",
+  "file": "region-region-road-phone.jpg"
+ },
+ {
+  "id": "town-reach",
+  "device": "phone",
+  "file": "region-town-reach-phone.jpg"
+ },
+ {
+  "id": "town-greywater",
+  "device": "phone",
+  "file": "region-town-greywater-phone.jpg"
+ }
+]

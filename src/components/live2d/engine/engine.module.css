@@ -24,3 +24,8 @@
 .exits { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; color: var(--muted); font-size: 13px; }
 .exits button { min-height: 36px; padding: 0 12px; border: 1px solid #4a3c2c; border-radius: 6px; background: #17130f; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
 .exits button:hover { border-color: var(--gold); color: var(--gold); }
+/* ENGINE_2D_1 Amendment 1: the breadcrumb of the map's scales. */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: 14px; }
+.crumbs button { min-height: 32px; padding: 0 6px; border: 0; background: none; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; }
+.crumbs b { color: var(--text); font-weight: 600; }
+.scale { margin-left: 6px; padding: 2px 8px; border: 1px solid #3a3027; border-radius: 999px; font-size: 12px; }

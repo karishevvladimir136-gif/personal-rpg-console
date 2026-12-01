@@ -1,0 +1,184 @@
+// ENGINE_2D_1 Part 3: our WebGL2 renderer of the region map and of a settlement at
+// town scale (region-shader.ts). It draws the region-state JSON it is given at the
+// map's art resolution, scales it up, reports the key it drew, and says where each
+// mark sits on screen so the caller can pick a click; the words come from the state.
+import type { EngineRegionState, Terrain } from "../live2d/engine/region-state.ts";
+import type { PlaceKind } from "../live2d/engine/scene-state.ts";
+import { MAX_MARKS, MAX_RIVER, MAX_ROUTES, REGION_FRAGMENT } from "./region-shader.ts";
+import { BLIT_FRAGMENT, SCENE_VERTEX } from "./scene-shader.ts";
+import { MAP_THEMES, paletteLut, paletteOf } from "./themes.ts";
+import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
+
+export const MAP_ART = { width: 320, height: 192 } as const;
+const KIND: Record<PlaceKind, number> = { mine: 0, village: 1, road: 2, inn: 3, hall: 4, other: 5 };
+const TERRAIN_BIT: Record<Terrain, number> = { moor: 1, hills: 2, river: 4, forest: 8, road: 16 };
+const KNOW = { visited: 0, known: 1, rumoured: 2 } as const;
+const bits = (terrain: readonly Terrain[]) => terrain.reduce((sum, row) => sum | TERRAIN_BIT[row], 0);
+const seedOf = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+
+/** A route's bend, as LIVE2D_1's routePath draws it: a gentle curve to one side so a road reads as a road. */
+export function routeBend(a: { x: number; y: number }, b: { x: number; y: number }) {
+  const dx = b.x - a.x, dy = b.y - a.y, length = Math.hypot(dx, dy) || 1, bend = Math.min(0.06, length * 0.12);
+  return { x: (a.x + b.x) / 2 - (dy / length) * bend, y: (a.y + b.y) / 2 + (dx / length) * bend };
+}
+/** Where the party figure stands: beside its mark, at the square of the town, or along its route. */
+export function partyPoint(state: EngineRegionState): { x: number; y: number } | null {
+  const mark = (id: string) => state.marks.find((row) => row.locationId === id) ?? null;
+  const route = state.party.route;
+  if (route) {
+    const a = route.from === state.anchorId && state.scale === "town" ? { x: 0.5, y: 0.5 } : mark(route.from), b = mark(route.to);
+    if (!a || !b) return null;
+    const c = routeBend(a, b), t = route.progress;
+    const lerp = (p: number, q: number, r: number) => (1 - t) * (1 - t) * p + 2 * (1 - t) * t * q + t * t * r;
+    return { x: lerp(a.x, c.x, b.x), y: lerp(a.y, c.y, b.y) };
+  }
+  if (!state.party.at) return null;
+  if (state.scale === "town" && state.party.at === state.anchorId) return { x: 0.5, y: 0.52 };
+  const at = mark(state.party.at);
+  return at ? { x: at.x + 10 / MAP_ART.width, y: at.y + 3 / MAP_ART.height } : null;
+}
+/** The river the land invents: past the places whose words name water (region), or across the town (town); none else.
+ * It is land, unlabelled and unclickable; it never marks a place. */
+export function riverCourse(state: EngineRegionState): { x: number; y: number }[] {
+  const seed = seedOf(state.seed);
+  if (state.scale === "town") {
+    if (!state.terrain.includes("river")) return [];
+    const y = 0.8 + (seed - 0.5) * 0.08;
+    return [{ x: -0.02, y: y - 0.03 }, { x: 0.35, y: y + 0.02 }, { x: 0.7, y: y - 0.02 }, { x: 1.02, y: y + 0.04 }];
+  }
+  const wet = state.marks.filter((row) => row.terrain.includes("river")).sort((a, b) => a.x - b.x);
+  if (!wet.length) return [];
+  const by = wet.map((row) => ({ x: row.x, y: row.y + 0.07 }));
+  const first = by[0], last = by[by.length - 1];
+  const prev = by.length > 1 ? by[by.length - 2] : { x: last.x - 0.2, y: last.y + 0.1 };
+  const dx = last.x - prev.x, dy = last.y - prev.y, k = Math.hypot(dx, dy) || 1;
+  return [{ x: -0.02, y: first.y + 0.12 }, ...by, { x: last.x + (dx / k) * 0.4, y: last.y + (dy / k) * 0.4 }].slice(0, MAX_RIVER);
+}
+
+/** A mark's box on screen (CSS pixels from the canvas's top-left). */
+export type MapPick = { key: string; left: number; top: number; width: number; height: number };
+export function regionPicks(state: EngineRegionState, rect: RectLayout): MapPick[] {
+  const scale = rect.w / MAP_ART.width / rect.dpr;
+  const half = Math.max(16, 11 * scale);
+  return state.marks.map((row) => {
+    const cx = (rect.x + row.x * rect.w) / rect.dpr, cy = (rect.y + row.y * rect.h) / rect.dpr - 4 * scale;
+    return { key: row.locationId, left: cx - half, top: cy - half, width: 2 * half, height: 2 * half };
+  });
+}
+export const regionRect = (widthCss: number, heightCss: number, dpr: number, view: View = VIEW_ONE): RectLayout => rectView(widthCss, heightCss, dpr, MAP_ART.width / MAP_ART.height, view);
+
+function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
+  const shader = gl.createShader(type)!;
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? "shader did not compile");
+  return shader;
+}
+
+export type RegionRenderer = {
+  info: string;
+  setState: (state: EngineRegionState) => void;
+  setRect: (rect: RectLayout) => void;
+  setPointer: (hover: string | null, picked: string | null) => void;
+  frame: (seconds: number) => string | null;
+  destroy: () => void;
+};
+
+export function createRegionRenderer(canvas: HTMLCanvasElement): RegionRenderer | null {
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
+  if (!gl) return null;
+  const link = (fragment: string) => {
+    const made = gl.createProgram()!;
+    gl.attachShader(made, compile(gl, gl.VERTEX_SHADER, SCENE_VERTEX));
+    gl.attachShader(made, compile(gl, gl.FRAGMENT_SHADER, fragment));
+    gl.bindAttribLocation(made, 0, "aPos");
+    gl.linkProgram(made);
+    if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made) ?? "program did not link");
+    return made;
+  };
+  const program = link(REGION_FRAGMENT), blit = link(BLIT_FRAGMENT);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  const makeTexture = (unit: number, width: number, height: number, data: Uint8Array | null) => {
+    const made = gl.createTexture()!;
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, made);
+    for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    return made;
+  };
+  const luts = { region: paletteLut(paletteOf(MAP_THEMES.region)), town: paletteLut(paletteOf(MAP_THEMES.town)) };
+  const lutTex = makeTexture(2, 1024, 32, luts.region), artTex = makeTexture(3, MAP_ART.width, MAP_ART.height, null);
+  const framebuffer = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty"] as const;
+  const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
+  const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
+  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
+  gl.useProgram(program); gl.uniform1i(loc.uLut, 2);
+
+  let state: EngineRegionState | null = null, rect: RectLayout | null = null, dirty = true;
+  let hover: string | null = null, picked: string | null = null;
+  const upload = () => {
+    if (!state) return;
+    gl.activeTexture(gl.TEXTURE2);
+    gl.bindTexture(gl.TEXTURE_2D, lutTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1024, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, state.scale === "town" ? luts.town : luts.region);
+    gl.uniform1i(loc.uScale, state.scale === "town" ? 1 : 0);
+    gl.uniform1f(loc.uSeed, seedOf(state.seed));
+    gl.uniform1i(loc.uTerrain, bits(state.terrain));
+    const routes = state.routes.slice(0, MAX_ROUTES), route = new Float32Array(MAX_ROUTES * 4), routeB = new Float32Array(MAX_ROUTES * 4);
+    const at = (id: string) => (state!.scale === "town" && id === state!.anchorId ? { x: 0.5, y: 0.5 } : state!.marks.find((row) => row.locationId === id) ?? { x: 0.5, y: 0.5 });
+    routes.forEach((row, i) => { const a = at(row.from), b = at(row.to), c = routeBend(a, b); route.set([a.x, a.y, b.x, b.y], i * 4); routeB.set([c.x, c.y, row.road ? 1 : 0, row.party ? 1 : 0], i * 4); });
+    gl.uniform4fv(loc.uRoute, route); gl.uniform4fv(loc.uRouteB, routeB); gl.uniform1i(loc.uRouteCount, routes.length);
+    const river = riverCourse(state), riverData = new Float32Array(MAX_RIVER * 2);
+    river.forEach((row, i) => riverData.set([row.x, row.y], i * 2));
+    gl.uniform2fv(loc.uRiver, riverData); gl.uniform1i(loc.uRiverCount, river.length);
+    const party = partyPoint(state);
+    gl.uniform4f(loc.uParty, party?.x ?? 0, party?.y ?? 0, party ? 1 : 0, 0);
+    dirty = false;
+  };
+  const marks = () => {
+    if (!state) return;
+    const mark = new Float32Array(MAX_MARKS * 4), markB = new Float32Array(MAX_MARKS * 4);
+    state.marks.slice(0, MAX_MARKS).forEach((row, i) => {
+      mark.set([row.x, row.y, KIND[row.placeKind ?? "other"], KNOW[row.knowledge] | (row.way ? 4 : 0)], i * 4);
+      markB.set([bits(row.terrain), row.locationId === picked ? 2 : row.locationId === hover ? 1 : 0, 0, 0], i * 4);
+    });
+    gl.uniform4fv(loc.uMark, mark); gl.uniform4fv(loc.uMarkB, markB); gl.uniform1i(loc.uMarkCount, Math.min(MAX_MARKS, state.marks.length));
+  };
+
+  return {
+    info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
+    setState: (next) => { state = next; dirty = true; picked = null; },
+    setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
+    setPointer: (h, p) => { hover = h; picked = p; },
+    frame: (seconds) => {
+      if (!state || !rect) return null;
+      gl.useProgram(program);
+      if (dirty) upload();
+      marks();
+      gl.uniform1f(loc.uTime, seconds);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.viewport(0, 0, MAP_ART.width, MAP_ART.height);
+      gl.uniform2f(loc.uRes, MAP_ART.width, MAP_ART.height);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.useProgram(blit);
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, artTex);
+      gl.viewport(0, 0, rect.width, rect.height);
+      gl.uniform2f(blitLoc.res, rect.width, rect.height);
+      gl.uniform4f(blitLoc.rect, rect.x, rect.y, rect.w, rect.h);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      return state.key;
+    },
+    destroy: () => { gl.deleteTexture(lutTex); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
+  };
+}
