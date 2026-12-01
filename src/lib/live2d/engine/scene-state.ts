@@ -9,7 +9,7 @@ import type { CampaignSnapshot } from "../../persistence/contracts.ts";
 import type { FeatureState, Poi, PoiKind, SceneSheet, SceneWeather, SheetFeatureKind } from "../contracts.ts";
 import { placeIntent, poiIntent } from "../intents.ts";
 import { scenePois, sheetSourceOf } from "../scene.ts";
-import { engineHash, type EngineLanguage } from "./battle-state.ts";
+import { engineHash, engineInitials, type EngineLanguage } from "./battle-state.ts";
 
 /** The five Greywater place kinds the renderer has themes for, and `other`. */
 export type PlaceKind = "mine" | "village" | "road" | "inn" | "hall" | "other";
@@ -89,7 +89,7 @@ export type EngineSceneState = {
   exits: EngineExit[];
 };
 
-export const sceneInitials = (name: string) => name.split(/\s+/).map((word) => word[0] ?? "").join("").slice(0, 2).toUpperCase();
+export { engineInitials as sceneInitials } from "./battle-state.ts";
 
 /** The region prep's `role` of a place: the record of what the place is (see PLACE_KIND_WORDS). */
 export function placeRoleOf(board: { regionMaps: { prep: { places: { locationId: string; role: string }[] } | null }[] }, locationId: string): string | null {
@@ -120,7 +120,7 @@ export function engineSceneState(input: {
     const own = shown.find((poi) => poi.kind === "person" && !!row.entityId && poi.entityId === row.entityId);
     const at = row.at ? byKey.get(row.at) : undefined;
     const spot = own ?? at;
-    return { name: row.name, side: entity && (entity.kind === "player" || entity.kind === "companion") ? "party" : "other", initials: sceneInitials(row.name),
+    return { name: row.name, side: entity && (entity.kind === "player" || entity.kind === "companion") ? "party" : "other", initials: engineInitials(row.name),
       role: entity?.character_sheet?.role?.trim() || null, at: row.at, poiKey: own?.key ?? null, x: spot?.x ?? null, y: spot?.y ?? null };
   });
   const hotspots: EngineHotspot[] = shown.map((poi) => ({

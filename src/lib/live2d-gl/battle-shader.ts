@@ -5,7 +5,7 @@
 // fire, lamp), light and sight from our geometry, the hero's legal moves, then the
 // tokens. No sprites, no textures but one small data texture of the cells.
 
-import { MATERIAL, NOISE } from "./glsl.ts";
+import { FIGURE, MATERIAL, NOISE } from "./glsl.ts";
 
 export const MAX_TOKENS = 32;
 
@@ -34,6 +34,7 @@ const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 
 ${NOISE}
+${FIGURE}
 // R: kind (bits 0-2) | its material (bits 3-5); G: light (0-2) | seen << 2 | burning << 3 | lamp << 4; B: reach; A: the ground's material.
 ivec4 cellData(ivec2 c) {
   if (c.x < 0 || c.y < 0 || c.x >= uGrid.x || c.y >= uGrid.y) return ivec4(0, 6, 0, 0);
@@ -157,30 +158,23 @@ void main() {
     c = mix(c, BRONZE, strong ? 0.42 : 0.11 + 0.04 * sin(uTime * 3.0));
     if (edge < 1.0 / PX) c = mix(c, BRONZE * 1.15, strong ? 0.95 : 0.3);
   }
-  // Tokens: a shaded disc with an outline; party verdigris, foes rust; the hero's gold ring; whoever acts haloed.
+  // Tokens (ENGINE_2D_1 Part 4): small pixel figures — party verdigris, foes rust, others grey; the hero's gold belt and
+  // ring; whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet.
   for (int i = 0; i < ${MAX_TOKENS}; i++) {
     if (i >= uTokCount) break;
     vec4 a = uTok[i]; vec4 b = uTokB[i];
-    vec2 q = gq - (a.xy + 0.5);
-    if (abs(q.x) > 0.6 || abs(q.y) > 0.62) continue;
+    vec2 fa = floor((gq - a.xy) * PX);
+    if (fa.x < -1.0 || fa.y < -1.0 || fa.x > 16.0 || fa.y > 16.0) continue;
     int side = int(a.z + 0.5), flags = int(a.w + 0.5);
     bool hero = (flags & 1) == 1, acting = (flags & 2) == 2, down = (flags & 4) == 4;
-    float r = 0.37, dist = length(q);
-    if (length((q - vec2(0.05, 0.08)) * vec2(1.0, 1.3)) < r) c *= 0.55;
-    if (acting && dist > r && dist < r + 0.1) c = mix(c, vec3(1.0, 0.92, 0.7), 0.45 + 0.25 * sin(uTime * 4.0));
-    if (dist < r) {
-      vec3 col = side == 0 ? vec3(0.22, 0.52, 0.50) : (side == 1 ? vec3(0.66, 0.22, 0.16) : vec3(0.5, 0.5, 0.47));
-      if (down) col = vec3(0.32, 0.31, 0.3);
-      vec3 nrm = normalize(vec3(q, sqrt(max(0.0, r * r - dist * dist))));
-      float lit = clamp(dot(nrm, normalize(vec3(-0.5, -0.6, 0.7))), 0.0, 1.0);
-      col *= 0.55 + 0.6 * floor(lit * 3.0 + 0.5) / 3.0;
-      if (hero && dist > r - 0.075) col = BRONZE * 1.1;
-      if (dist > r - 1.2 / PX) col *= 0.35;
-      if (down && (abs(q.x - q.y) < 0.05 || abs(q.x + q.y) < 0.05) && dist < r * 0.75) col = vec3(0.85, 0.18, 0.15);
-      c = col * (0.6 + 0.4 * L);
-    }
-    if (b.y > 0.5 && side != 0 && abs(q.x) < 0.38 && q.y > r + 0.02 && q.y < r + 0.1) {
-      c = (q.x + 0.38) / 0.76 < b.x ? vec3(0.82, 0.2, 0.14) : vec3(0.08, 0.06, 0.05);
+    float r = length((fa + 0.5 - vec2(8.0, 14.0)) / vec2(6.5, 2.4));
+    if (r < 0.8) c *= 0.55;
+    if (hero && r >= 0.8 && r < 1.05) c = BRONZE * 1.1;
+    if (acting && r >= 1.05 && r < 1.4) c = mix(c, vec3(1.0, 0.92, 0.7), 0.5 + 0.3 * sin(uTime * 4.0));
+    vec4 col = figureColor(ivec2(fa), side, hero, down, int(b.z + 0.5), b.w);
+    if (col.a > 0.0) c = col.rgb * (0.62 + 0.38 * L);
+    if (b.y > 0.5 && side != 0 && fa.y == 15.0 && fa.x >= 2.0 && fa.x <= 13.0) {
+      c = (fa.x - 2.0) / 12.0 < b.x ? vec3(0.82, 0.2, 0.14) : vec3(0.08, 0.06, 0.05);
     }
   }
   outColor = vec4(c, 1.0);

@@ -5,7 +5,7 @@ export const WEAPON_CODE: Record<Weapon, number> = { blade: 1, bow: 2, staff: 3,
 export const WEAPON_WORDS: Record<Weapon, readonly string[]> = {
   blade: ["fighter", "warrior", "paladin", "knight", "soldier", "swordsman", "воин", "рыцарь", "паладин", "боец", "мечник", "солдат"],
   bow: ["ranger", "hunter", "archer", "scout", "следопыт", "охотник", "лучник", "разведчик"],
-  staff: ["wizard", "mage", "sorcerer", "warlock", "druid", "маг", "волшебник", "чародей", "колдун", "друид"],
+  staff: ["wizard", "mage", "sorcerer", "warlock", "druid", "маг", "волшебник", "чародей", "чародейка", "колдун", "колдунья", "ведьма", "друид"],
   dagger: ["rogue", "thief", "assassin", "вор", "плут", "разбойник", "убийца"],
   mace: ["cleric", "priest", "жрец", "клирик", "священник"],
   axe: ["barbarian", "berserker", "варвар", "берсерк"],

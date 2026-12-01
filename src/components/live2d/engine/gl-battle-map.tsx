@@ -109,7 +109,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
           })}
           {state.tokens.map((row) => {
             const at = cellCentreCss(layout, row.x, row.y);
-            return <span key={row.id} className={s.initials} style={{ left: at.left, top: at.top, fontSize: Math.max(10, at.size * 0.3) }} title={row.name}>{row.initials}</span>;
+            // ENGINE_2D_1 Part 4: the two-letter mark rides above the figure's head, never on it.
+            return <span key={row.id} className={s.mark} style={{ left: at.left, top: at.top - at.size / 2 + 3, fontSize: 13 }} title={row.name}>{row.initials}</span>;
           })}
         </div>
       )}

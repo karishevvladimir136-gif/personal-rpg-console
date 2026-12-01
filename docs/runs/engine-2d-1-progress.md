@@ -25,3 +25,8 @@ Branch `claude/engine-2d-1` from `origin/claude/engine-2d-0-abc` (82f85a3c). No 
   counting house, temple, inn, bridge and Greywater's office and chapel (the mine mouth is its way out). A settlement's map
   opens from its clicked mark («Карта поселения»); the breadcrumb leads back. Screenshots `region-*` (4 states × 2 devices).
   Tests 8/8 in `tests/engine-2d-1.test.mjs`; typecheck, lint clean.
+- **Part 4 — figures instead of letters** ✓ battle map and scene (b): a pixel figure from a handful of parts (head, hair, body
+  in the side's colour, arms, legs, belt; weapon hint from the record's class word — `figures.ts`, never a sprite file), the
+  hero's gold belt and ring, the active ring, the «down» pose (lying on its side), foes' HP bar under the feet; the
+  two-letter mark (first two letters of a one-word name) above the head. `EngineToken.role` added. The ENGINE_2D_0 fights'
+  records hold no class word: the preview gives their synthetic fighters one (`preview-states.ts`). Shots `battle-*`.

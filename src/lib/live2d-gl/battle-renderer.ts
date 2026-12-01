@@ -6,10 +6,12 @@
 import type { EngineBattleState, Material } from "../live2d/engine/battle-state.ts";
 import { FRAGMENT, MAX_TOKENS, VERTEX } from "./battle-shader.ts";
 import type { GridLayout } from "./layout.ts";
+import { weaponCode } from "./figures.ts";
 
 const KIND = { ground: 0, wall: 1, cover: 2, difficult: 3, elevation: 4 } as const;
 const MATERIAL: Record<Material, number> = { earth: 0, stone: 1, wood: 2, water: 3, snow: 4 };
 const SIDE = { party: 0, foe: 1, other: 2 } as const;
+const seed = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 
 /** One texel per cell (see the shader): R kind | its material << 3, G light | seen << 2 | burning << 3 | lamp << 4, B reach, A ground material. */
 export function encodeCells(state: EngineBattleState): Uint8Array {
@@ -97,7 +99,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     const tokens = state.tokens.slice(0, MAX_TOKENS);
     tokens.forEach((row, i) => {
       tok.set([row.x, row.y, SIDE[row.side], (row.hero ? 1 : 0) | (row.active ? 2 : 0) | (row.down ? 4 : 0)], i * 4);
-      tokB.set([row.hp ? Math.max(0, Math.min(1, row.hp.current / row.hp.max)) : 0, row.hp ? 1 : 0, 0, 0], i * 4);
+      tokB.set([row.hp ? Math.max(0, Math.min(1, row.hp.current / row.hp.max)) : 0, row.hp ? 1 : 0, weaponCode(row.role), seed(row.id)], i * 4);
     });
     gl.uniform4fv(loc.tok, tok);
     gl.uniform4fv(loc.tokB, tokB);

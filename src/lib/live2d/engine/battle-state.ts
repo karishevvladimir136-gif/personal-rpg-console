@@ -20,7 +20,9 @@ export const THEMES = {
 } as const satisfies Record<string, EngineTheme>;
 
 export type EngineFeature = { key: string; kind: FeatureKind; label: string; cells: [number, number][]; cover: Cover | null; heightFeet: number | null };
-export type EngineToken = { id: string; name: string; initials: string; side: Side; x: number; y: number; hero: boolean; active: boolean; down: boolean; hp: { current: number; max: number } | null };
+/** ENGINE_2D_1 Part 4: `role` — the class word the fighter's record holds (a character sheet's role), else null; the
+ * renderer draws a weapon hint from it. */
+export type EngineToken = { id: string; name: string; initials: string; side: Side; x: number; y: number; hero: boolean; active: boolean; down: boolean; hp: { current: number; max: number } | null; role: string | null };
 /** A legal move of the hero this turn: the cell, its cost, and the exact words for the action box. */
 export type EngineReach = { x: number; y: number; feet: number; intent: string };
 export type EngineBattleState = {
@@ -46,7 +48,11 @@ export type EngineBattleState = {
   reach: EngineReach[];
 };
 
-export const engineInitials = (name: string) => name.split(/\s+/).map((word) => word[0] ?? "").join("").slice(0, 2).toUpperCase();
+/** A two-letter mark: the first letters of the first two words, or the first two letters of a one-word name (Part 4). */
+export const engineInitials = (name: string) => {
+  const words = name.split(/\s+/).filter(Boolean);
+  return (words.length > 1 ? `${words[0][0]}${words[1][0]}` : (words[0] ?? "").slice(0, 2)).toUpperCase();
+};
 const DOWN = /dead|unconscious|без сознания|мертв|fled|бежал/iu;
 
 /** The feature a cell shows first: anything but a ledge, else the ledge (the React map's order). */
@@ -90,6 +96,8 @@ export function engineHash(text: string): string {
 export function engineBattleState(input: {
   title: string; round: number; field: Field; fighters: readonly Fighter[]; heroId: string | null; activeId: string | null;
   hp: (fighter: Fighter) => { current: number; max: number } | null; language: EngineLanguage; theme: EngineTheme;
+  /** The class word of a fighter's record, when it holds one. */
+  roleOf?: (fighter: Fighter) => string | null;
 }): EngineBattleState {
   const { field, fighters, language } = input;
   const { cols, rows, feetPerCell } = field.grid;
@@ -101,6 +109,7 @@ export function engineBattleState(input: {
       id: row.participantId, name: row.name, initials: engineInitials(row.name), side: row.combatant.side, x: row.placement.x!, y: row.placement.y!,
       hero: row.participantId === hero?.participantId, active: row.participantId === active?.participantId,
       down: row.combatant.conditions.some((word) => DOWN.test(word)) || (hp !== null && hp.current <= 0), hp,
+      role: input.roleOf?.(row)?.trim() || null,
     };
   });
   const heroDown = tokens.find((row) => row.hero)?.down ?? false;

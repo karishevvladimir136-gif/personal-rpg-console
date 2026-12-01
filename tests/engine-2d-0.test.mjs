@@ -36,7 +36,7 @@ test("battle state: grid, light and sight per cell, tokens with initials, a key 
   assert.equal(s.light[5 * 10 + 9], 1, "20 ft from the fire: dim");
   assert.equal(s.light[5 * 10 + 0], 0, "25 ft from the fire: dark");
   assert.equal(s.seen[2 * 10 + 4], 0, "behind the wall the hero sees nothing");
-  assert.deepEqual(s.tokens.map((row) => [row.initials, row.hero, row.active, row.side]), [["ЯТ", true, true, "party"], ["Х", false, false, "foe"]]);
+  assert.deepEqual(s.tokens.map((row) => [row.initials, row.hero, row.active, row.side]), [["ЯТ", true, true, "party"], ["ХВ", false, false, "foe"]]);
   assert.equal(s.heroToAct, true);
   assert.notEqual(state({ round: 3 }).key, s.key);
   assert.equal(state().key, s.key, "the same records give the same key");
