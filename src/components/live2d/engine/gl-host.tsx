@@ -7,6 +7,7 @@ import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import type { SceneVariant } from "@/lib/live2d-gl/scene-renderer";
 import { composeScene } from "@/lib/live2d-gl/scene-compose";
 import { themeOf } from "@/lib/live2d-gl/themes";
+import { SceneSound } from "./scene-sound";
 import s from "./engine.module.css";
 
 // Our renderer in the page; loaded only on its route.
@@ -32,6 +33,7 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
   const [firstDrawMs, setFirstDrawMs] = useState<number | null>(null);
   const [action, setAction] = useState("");
   const [refused, setRefused] = useState(0);
+  const [hover, setHover] = useState<string | null>(null);
   useEffect(() => { currentRef.current = current; }, [current]);
   const onDrawn = useCallback((key: string) => { setDrawn(key); setFirstDrawMs((value) => value ?? Math.round(performance.now())); }, []);
   const onIntent = useCallback((message: { key: string; text: string }) => {
@@ -64,13 +66,14 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
           </nav>
         )}
         <div className={s.stage} data-intents={stateIntents(current).length}>
-          {scene && <GlScene state={scene} variant={variant} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} />}
+          {scene && <GlScene state={scene} variant={variant} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onHover={setHover} />}
           {region && <GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => open("town", anchorId)} />}
         </div>
         <div className={s.status}>
           <span>{ru ? "Рендер" : "Renderer"}: <b>{ready ?? "…"}</b></span>
           <span>{current.title}</span>
           {scene && <SceneFacts scene={scene} variant={variant} />}
+          {scene && <SceneSound state={scene} hover={hover} />}
           <span>{ru ? "Кликабельно" : "Clickable"}: <b data-testid="intent-count">{stateIntents(current).length}</b></span>
           <span>{drawn === current.key ? (ru ? "перерисовано" : "redrawn") : (ru ? "рисует…" : "drawing…")}</span>
           {refused > 0 && <span>{ru ? "Отклонено намерений" : "Intents refused"}: {refused}</span>}

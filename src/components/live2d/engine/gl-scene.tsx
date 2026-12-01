@@ -20,12 +20,14 @@ const visibleRing = (pick: { key: string; left: number; top: number; width: numb
   return { key: pick.key, left: cx - r, top: cy - r, width: 2 * r, height: 2 * r };
 };
 
-export default function GlScene({ state, variant, onReady, onDrawn, onIntent }: {
+export default function GlScene({ state, variant, onReady, onDrawn, onIntent, onHover }: {
   state: EngineSceneState;
   variant: SceneVariant;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
   onIntent: (message: { key: string; text: string }) => void;
+  /** ENGINE_2D_2 Part 5: the hotspot under the pointer (a spot sound plays for it). */
+  onHover?: (key: string | null) => void;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -71,6 +73,9 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent }: 
   useEffect(() => { renderer.current?.setScene(state, variant); queueMicrotask(() => { setPicked(null); setHover(null); }); }, [state, variant]);
   useEffect(() => { if (rect) renderer.current?.setRect(rect); }, [rect]);
   useEffect(() => { renderer.current?.setPointer(hover, picked); }, [hover, picked]);
+  const hoverCallback = useRef(onHover);
+  useEffect(() => { hoverCallback.current = onHover; }, [onHover]);
+  useEffect(() => { hoverCallback.current?.(hover); }, [hover]);
   useEffect(() => {
     const element = wrap.current;
     if (!element) return;

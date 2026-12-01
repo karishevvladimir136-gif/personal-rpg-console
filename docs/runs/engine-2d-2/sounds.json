@@ -1,0 +1,42 @@
+{
+ "model": "elevenlabs/sound-effects/v3",
+ "bedSeconds": 24,
+ "spotSeconds": 4,
+ "sounds": {
+  "mine": {
+   "bed": "Ambience of an abandoned mine mouth on a bare windy hillside: steady wind over a heap of broken rock, an occasional faint drip echoing deep inside a tunnel. Calm, continuous, seamless loop.",
+   "spots": [
+    "A big rusty iron wheel on a timber headframe creaking slowly once in the wind.",
+    "A single water drop falling into a puddle deep inside a stone mine tunnel, with a short echo."
+   ]
+  },
+  "village": {
+   "bed": "Ambience of a small northern village square by day: a soft murmur of distant people without clear words, a hammer on an anvil far off, a few birds. Calm, continuous, seamless loop.",
+   "spots": [
+    "An iron chain rattling as a wooden bucket is drawn up a stone well, then a splash.",
+    "A dog barking twice in the distance, outdoors."
+   ]
+  },
+  "road": {
+   "bed": "Ambience of open heather moorland: wind over the heather, curlews and lapwings calling far away, a shallow stream running over stones nearby. Calm, continuous, seamless loop.",
+   "spots": [
+    "Boots splashing through a shallow ford, three or four steps through knee-deep water.",
+    "A single curlew's call on an open moor, distant."
+   ]
+  },
+  "inn": {
+   "bed": "Ambience of a quiet tavern common room at evening: a crackling log fire in a hearth, low indistinct murmur of a few people, an occasional mug set on a wooden table. Calm, continuous, seamless loop.",
+   "spots": [
+    "One old wooden floorboard creaking under a step.",
+    "A heavy pewter mug set down on a wooden table, a small clink."
+   ]
+  },
+  "hall": {
+   "bed": "Ambience of a stone castle courtyard: a brazier's coals crackling, wind moving through a stone gateway, faint distant footsteps. Calm, continuous, seamless loop.",
+   "spots": [
+    "An iron portcullis chain rattling and clanking for a moment.",
+    "Four footsteps in boots on stone flagstones in an open courtyard."
+   ]
+  }
+ }
+}

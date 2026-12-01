@@ -1,0 +1,71 @@
+{
+ "passed": 12,
+ "total": 12,
+ "checks": [
+  {
+   "name": "off before any gesture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no audio context before a gesture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no sound file fetched before a gesture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rain: the bed louder than in clear weather",
+   "ok": true,
+   "detail": "0.9"
+  },
+  {
+   "name": "rain heard",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "on after the click",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the context runs",
+   "ok": true,
+   "detail": "running"
+  },
+  {
+   "name": "the road's bed is playing",
+   "ok": true,
+   "detail": "road-bed.mp3"
+  },
+  {
+   "name": "a spot sound on pointing at a hotspot",
+   "ok": true,
+   "detail": "road-bed.mp3,road-spot-1.mp3"
+  },
+  {
+   "name": "the inn's bed after moving to the inn",
+   "ok": true,
+   "detail": "road-bed.mp3,road-spot-1.mp3,inn-bed.mp3"
+  },
+  {
+   "name": "clear weather: the plain volume, no rain",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "muted again",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "fetched": [
+  "road-bed.mp3",
+  "road-spot-1.mp3",
+  "inn-bed.mp3"
+ ]
+}

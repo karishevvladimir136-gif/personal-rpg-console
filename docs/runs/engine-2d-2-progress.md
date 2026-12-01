@@ -114,3 +114,23 @@ Branch `claude/engine-2d-2` from `origin/claude/engine-2d-1` (94cdbd0c). 2026-12
   drawn and the frame is not acknowledged. Preview: `/preview/live2d/gl?tiles=1`.
 - Screenshots: `battle-formula-*` and `battle-tiles-*` — the seven rounds of the two ENGINE_2D_0 fights, desktop and
   phone; side by side: `docs/runs/engine-2d-2/rows/battle-formula-vs-tiles-<device>.jpg`.
+
+## Part 5 — sounds for the five places ($0.32)
+
+- Model: ElevenLabs Sound Effects **v3** on fal (`elevenlabs/sound-effects/v3`, $0.002 per second, licence line
+  «Commercial use»). The app's ambient layer uses v2 (`fal-ai/elevenlabs/sound-effects/v2`, same price), but its fal
+  page says «This model will be removed on February 1, 2027. Migrate to ElevenLabs Sound Effects V3»: v3 is the same
+  vendor's successor, with looping.
+- 15 clips from ENGINE_2D_1's list: per kind a 24 s bed (`loop: true`) and two 4 s spots; mp3 96 kbps, **1.9 MB** in the
+  repository (`public/preview/live2d/sounds/` + NOTICE; ≤ 3 MB). 160 s asked for = $0.32. Words:
+  `docs/runs/engine-2d-2/sounds.json`; spectrograms: `docs/runs/engine-2d-2/sounds/spectrograms.jpg`.
+- Levels measured (ffmpeg volumedetect): beds −32 … −41 dB mean, spots −1 … −23 dB peak; each clip gets a gain at play
+  (`src/lib/live2d-gl/sounds.ts`: a bed to −34 dB mean, a spot to −6 dB peak); the files are kept as generated.
+- Played by the scene screens (`scene-sound.tsx` in the scene host): the bed by place kind in a gapless loop (the
+  decoder's silent lead-in and tail cut from the loop), its volume by the weather (rain 0.9 against 0.6 clear, with a rain
+  hiss drawn from noise — no file — low-passed indoors), a spot sound when a hotspot is pointed at (the place's two in
+  turn, at most one a second and a half), a «Sound: off · turn on» button that mutes it again. Nothing is made or
+  fetched before the click: the AudioContext is created inside it.
+- Headless check (`scripts/engine/check-scene-sound.mjs`, `docs/runs/engine-2d-2/sound-check.json`): **12/12** — off,
+  no context and no fetch before a gesture; on after the click and running; the road's bed; a spot on hover; the inn's
+  bed after moving there; rain louder; muted again. Not verified: how they sound (no ear here) — the owner's.
