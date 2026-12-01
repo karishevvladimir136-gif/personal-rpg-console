@@ -47,7 +47,7 @@ Owner (17:49 → 17:51 LA): xikhar's «Emberwick» — a pixel metroidvania «us
 browser. No game engine. No libraries. No sprites. Everything is procedural and rendered natively as pixels in real time
 using WebGL2.» The planner cloned `xikhar/emberwick-demo` (one `index.html`, 11.4 MB: an importmap of 168 ES modules inlined
 as base64, 3.0 MB of JS — `engine/` with its own WebGL2 renderer and a GI pass, `game/` with scenery themes, materials,
-flora, a player rig; 202 audio clips as data URIs — the fal part; «MIT» in the code). Read it for its shape, **take nothing
+flora, a player rig; 202 audio clips as data URIs — the fal part; no LICENSE file and no licence in the code — the planner's earlier «MIT» was a grep match on EMIT/LIMITS, corrected 2026-11-30 17:49). Read it for its shape, **take nothing
 from it** (another author's code; not vendored, not copied).
 10. The same battle map from the same JSON, drawn by **our own** WebGL2 renderer inside the Next app (`src/lib/live2d-gl/*`,
     TypeScript, no library): tiles and tokens as procedural pixels (materials from a small theme — stone, wood, water, snow),

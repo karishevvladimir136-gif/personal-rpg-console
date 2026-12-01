@@ -4,7 +4,7 @@ Owner (2026-11-30 22:41 LA, «Да. Погнали», after the ENGINE_2D_0 scre
 (Part C of ENGINE_2D_0)** — 6.6 KB gzip, first state in ≈ 2 s, the same JSON-in / intent-out contract as the Godot column,
 no third-party licence or data question. Plain Godot (A) stays as the fallback on `claude/engine-2d-0-abc`; Summer is
 closed (no Linux engine, JS bridge compiled out of its web runtime, Runtime License tied to its editor); the Emberwick demo
-is read for form only until its engine is published with a LICENSE file. The owner's three decisions: **pixel art** (the
+is read for form only until its engine is published with a LICENSE file. The planner's three proposals, taken by the owner's «Погнали» (he did not decide them one by one): **pixel art** (the
 renderer already is); **the battle map first, then the scene and the region map**; **Greywater as the polygon** — five
 place kinds: mine, village, road, inn, lord's hall.
 
