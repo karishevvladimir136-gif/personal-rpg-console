@@ -5,7 +5,7 @@
 // cells by the caller (layout.ts), which looks the intent up in the state.
 import type { EngineBattleState, Material } from "../live2d/engine/battle-state.ts";
 import { FRAGMENT, MAX_TOKENS, VERTEX } from "./battle-shader.ts";
-import { BLIT_FRAGMENT } from "./scene-shader.ts";
+import { BLIT_FRAGMENT } from "./glsl.ts";
 import type { GridLayout } from "./layout.ts";
 import { weaponCode } from "./figures.ts";
 

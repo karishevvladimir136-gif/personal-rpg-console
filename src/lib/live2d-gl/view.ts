@@ -38,3 +38,9 @@ export function clampView(view: View, widthCss: number, heightCss: number, place
   const limitX = Math.max(0, (w - widthCss) / 2), limitY = Math.max(0, (h - heightCss) / 2);
   return { zoom, panX: Math.max(-limitX, Math.min(limitX, view.panX)), panY: Math.max(-limitY, Math.min(limitY, view.panY)) };
 }
+
+/** The thing under a point (CSS pixels): of the boxes that hold it, the smallest, else none. */
+export function pickAt(picks: readonly { key: string; left: number; top: number; width: number; height: number }[], xCss: number, yCss: number): string | null {
+  const hits = picks.filter((row) => xCss >= row.left && xCss <= row.left + row.width && yCss >= row.top && yCss <= row.top + row.height);
+  return hits.sort((a, b) => a.width * a.height - b.width * b.height)[0]?.key ?? null;
+}

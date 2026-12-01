@@ -8,6 +8,24 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## ENGINE_2D_1 — the three screens on our own renderer — 2026-12-01
+
+Branch `claude/engine-2d-1` from `claude/engine-2d-0-abc` (82f85a3c); preview stage, not the play line. Implementation
+complete; **owner decisions pending** (scene variant per place, who sets `weather`, the DM-loop lines for the next stage).
+Report: `docs/runs/engine-2d-1-report.md`.
+
+- **Contracts:** `EngineSceneState` (`scene-state.ts`), `EngineRegionState` with `scale: "region" | "town"` (`region-state.ts`,
+  Amendment 1), `EngineBattleState` + `EngineToken.role`; `acceptIntent` takes only a state's own intents for all three.
+  The scene sheet gains optional `weather` and `SheetFeature.state` (owner-editable selects; default null).
+- **Renderer** (`src/lib/live2d-gl`, ours, no library): scene (a) painting + light/weather/hotspot layer, (b) composed from
+  the records; region and town maps; pixel figures; every screen drawn at art resolution and scaled; pinch/pan/wheel/buttons;
+  DOM labels at 13 px that never cover a token. Routes `/preview/live2d/{scene-gl,region-gl,gl}` only with
+  `LIVE2D_ENGINE_PREVIEW=1`. Synthetic Greywater fixture; no paid call; no third-party code.
+- **Verification:** see the report (typecheck, zero-warning lint, build, `tests/engine-2d-1.test.mjs`, headless checks of all
+  four routes on `next start`, the full suite).
+
+---
+
 ## ENGINE_2D_0 — can a game engine render 2D Live? (reconnaissance) — 2026-12-01
 
 Branch `claude/engine-2d-0-abc` (beside a parallel session's `claude/engine-2d-0`, A and B only) from `claude/play-1` (a9eabd0c); a reconnaissance stage, not the play line. Implementation

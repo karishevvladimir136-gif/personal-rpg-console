@@ -6,14 +6,13 @@
 //      the floor, walls, sky, rock face or house fronts; props and figures from
 //      uniform arrays; the same light, weather and grade; every pixel snapped to the
 //      theme's palette. 16 art pixels a cell; no sprites; no text (labels are DOM).
+// One source, two programs: COMPOSED picks the variant at compile time, so (a) never compiles (b)'s code (a GPU
+// compiles lazily, on the first draw; under software GL the whole of (b) took seconds).
 import { FIGURE, MATERIAL, NOISE, SNAP } from "./glsl.ts";
+export { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 
 export const MAX_PROPS = 16, MAX_FIGURES = 12, MAX_LIGHTS = 12, MAX_HOTSPOTS = 16;
 
-export const SCENE_VERTEX = `#version 300 es
-in vec2 aPos;
-void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
-`;
 
 export const SCENE_FRAGMENT = `#version 300 es
 precision highp float;
@@ -48,6 +47,8 @@ out vec4 outColor;
 const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 ${NOISE}
+float luma(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
+#if COMPOSED
 ${MATERIAL}
 ${SNAP}
 ${FIGURE}
@@ -56,7 +57,6 @@ ivec4 cellData(ivec2 c) {
   c = clamp(c, ivec2(0), uGrid - 1);
   return ivec4(texelFetch(uCells, c, 0) * 255.0 + 0.5);
 }
-float luma(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
 
 vec3 skyColor(float v, vec2 ap) {
   vec3 top = uTod == 0 ? vec3(0.20, 0.24, 0.42) : uTod == 1 ? vec3(0.30, 0.50, 0.78) : uTod == 2 ? vec3(0.17, 0.14, 0.30) : vec3(0.02, 0.03, 0.07);
@@ -375,6 +375,8 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
   return c;
 }
 
+#endif
+
 // ---- both: light, weather, hotspots ----
 vec3 lightAt(vec2 p, bool banded) {
   vec3 L = vec3(0.0);
@@ -419,6 +421,7 @@ vec3 weather(vec3 c, vec2 ap, vec2 pq, bool banded) {
   return c;
 }
 
+#if !COMPOSED
 vec3 gradePicture(vec3 c) {
   float y = luma(c);
   if (uTod == 0) return mix(c, vec3(y), 0.1) * vec3(1.02, 0.88, 0.84) * 0.88;
@@ -426,6 +429,7 @@ vec3 gradePicture(vec3 c) {
   if (uTod == 3) return mix(c, vec3(y), 0.72) * vec3(0.28, 0.36, 0.6) * 0.7;
   return c;
 }
+#endif
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
@@ -439,7 +443,8 @@ void main() {
   vec2 ap = floor(p * artRes);
   vec2 pq = (ap + 0.5) / artRes;
   vec3 c;
-  if (uVariant == 0) {
+#if !COMPOSED
+  {
     vec3 base = texture(uPicture, p).rgb;
     c = gradePicture(base) + base * lightAt(p, false) * 1.05;
     c = weather(c, ap, pq, false);
@@ -457,32 +462,19 @@ void main() {
       if (abs(d - r - 0.0055) < 0.0018) c *= 0.35;
       if (hot == 2 && d > r && d < r + 0.03) c += ring * 0.25 * (1.0 - (d - r) / 0.03);
     }
-  } else {
+  }
+#else
+  {
     vec3 emit; bool sky;
     vec3 base = composed(pq, emit, sky);
     c = sky ? emit : base * (ambientLight() + lightAt(pq, true)) + emit;
     c = weather(c, ap, pq, true);
     c = snapToPalette(uLut, c);
   }
+#endif
   outColor = vec4(c, 1.0);
 }
 `;
 
-/** (b) is drawn at its art resolution (16 pixels a cell) into a texture, then this pass scales it up, pixel for pixel. */
-export const BLIT_FRAGMENT = `#version 300 es
-precision highp float;
-uniform vec2 uRes;
-uniform vec4 uRect;
-uniform sampler2D uArt;
-out vec4 outColor;
-void main() {
-  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
-  vec2 p = (px - uRect.xy) / uRect.zw;
-  if (p.x < 0.0 || p.y < 0.0 || p.x >= 1.0 || p.y >= 1.0) {
-    vec2 uv = px / uRes - 0.5;
-    outColor = vec4(vec3(0.07, 0.063, 0.055) * (1.0 - dot(uv, uv) * 0.6), 1.0);
-    return;
-  }
-  outColor = vec4(texture(uArt, vec2(p.x, 1.0 - p.y)).rgb, 1.0);
-}
-`;
+/** The fragment source of one variant: (a) the painting with its light layer, (b) the composed place. */
+export const sceneFragment = (composed: boolean) => SCENE_FRAGMENT.replace("#version 300 es\n", `#version 300 es\n#define COMPOSED ${composed ? 1 : 0}\n`);

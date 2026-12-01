@@ -106,3 +106,29 @@ vec4 figureColor(ivec2 q, int side, bool hero, bool down, int weapon, float seed
   return vec4(c, 1.0);
 }
 `;
+
+/** The one full-screen triangle every pass draws. */
+export const PASS_VERTEX = `#version 300 es
+in vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+/** A screen drawn at its art resolution (16 pixels a cell) into a texture is scaled up by this pass, pixel for pixel, to its
+ * rectangle on the canvas (a zoom or a pan only moves the rectangle); outside it, the dark vignette. */
+export const BLIT_FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform vec4 uRect;
+uniform sampler2D uArt;
+out vec4 outColor;
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 p = (px - uRect.xy) / uRect.zw;
+  if (p.x < 0.0 || p.y < 0.0 || p.x >= 1.0 || p.y >= 1.0) {
+    vec2 uv = px / uRes - 0.5;
+    outColor = vec4(vec3(0.07, 0.063, 0.055) * (1.0 - dot(uv, uv) * 0.6), 1.0);
+    return;
+  }
+  outColor = vec4(texture(uArt, vec2(p.x, 1.0 - p.y)).rgb, 1.0);
+}
+`;

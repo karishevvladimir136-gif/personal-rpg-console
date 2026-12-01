@@ -37,3 +37,8 @@ Branch `claude/engine-2d-1` from `origin/claude/engine-2d-0-abc` (82f85a3c). No 
   resolution and is scaled up like the others (same pixels; a zoom only moves the rectangle). Checked headless at 390 px
   on the dev server (`scripts/engine/check-gl-screens.mjs`): pinch, tap-when-zoomed, drag-pans-not-writes, labels ≥ 13 px
   and off every token — all four routes.
+- **Part 6 — proof** ✓ tests 12/12 (+ ENGINE_2D_0's 5/5); headless checks on `next start`: battle 9/9, scene (a) 9/9,
+  scene (b) 9/9, region 10/10, ENGINE_2D_0's battle check 4/4; cold loads (three each); typecheck, zero-warning lint,
+  build; full suite 3,162 (3 fails + 3 cancellations: one ours, fixed; the rest pre-existing). The scene shader is now two
+  programs from one source ((a) no longer compiles (b)'s code: first draw 6.3 s → 0.9 s under software GL). All
+  screenshots re-taken on the final build. Report: `docs/runs/engine-2d-1-report.md`.

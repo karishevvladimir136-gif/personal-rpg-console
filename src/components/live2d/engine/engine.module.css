@@ -28,4 +28,4 @@
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: 14px; }
 .crumbs button { min-height: 32px; padding: 0 6px; border: 0; background: none; color: var(--gold); font: inherit; text-decoration: underline; cursor: pointer; }
 .crumbs b { color: var(--text); font-weight: 600; }
-.scale { margin-left: 6px; padding: 2px 8px; border: 1px solid #3a3027; border-radius: 999px; font-size: 12px; }
+.scale { margin-left: 6px; padding: 2px 8px; border: 1px solid #3a3027; border-radius: 999px; font-size: 13px; }

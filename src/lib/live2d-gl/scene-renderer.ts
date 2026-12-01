@@ -6,7 +6,7 @@
 import type { EngineSceneState } from "../live2d/engine/scene-state.ts";
 import type { Material } from "../live2d/engine/battle-state.ts";
 import { composeScene, hexRgb, LAYOUT_CODE, pictureLights, type ComposedLight, type ComposedScene } from "./scene-compose.ts";
-import { BLIT_FRAGMENT, MAX_FIGURES, MAX_HOTSPOTS, MAX_LIGHTS, MAX_PROPS, SCENE_FRAGMENT, SCENE_VERTEX } from "./scene-shader.ts";
+import { BLIT_FRAGMENT, MAX_FIGURES, MAX_HOTSPOTS, MAX_LIGHTS, MAX_PROPS, SCENE_VERTEX, sceneFragment } from "./scene-shader.ts";
 import { paletteLut, paletteOf, themeOf, type PlaceTheme } from "./themes.ts";
 import { gridRect, gridView, rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 
@@ -48,11 +48,7 @@ export function scenePicks(state: EngineSceneState, composed: ComposedScene | nu
   ];
 }
 
-/** The hotspot under a point (CSS pixels): the smallest box that holds it, else none. */
-export function pickAt(picks: readonly ScenePick[], xCss: number, yCss: number): string | null {
-  const hits = picks.filter((row) => xCss >= row.left && xCss <= row.left + row.width && yCss >= row.top && yCss <= row.top + row.height);
-  return hits.sort((a, b) => a.width * a.height - b.width * b.height)[0]?.key ?? null;
-}
+export { pickAt } from "./view.ts";
 
 function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
   const shader = gl.createShader(type)!;
@@ -96,8 +92,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
     if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made) ?? "program did not link");
     return made;
   };
-  const program = link(SCENE_FRAGMENT), blit = link(BLIT_FRAGMENT);
-  gl.useProgram(program);
+  const blit = link(BLIT_FRAGMENT);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -109,12 +104,26 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
   const framebuffer = gl.createFramebuffer();
   let artSize: [number, number] = [0, 0];
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
-  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3); gl.useProgram(program);
-  const u = (name: string) => gl.getUniformLocation(program, name);
+  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
   const names = ["uRes", "uRect", "uGrid", "uVariant", "uTime", "uTod", "uWeather", "uLayout", "uBackRows", "uMat", "uAmbient", "uPicture", "uCells", "uLut",
     "uProp", "uPropB", "uPropCount", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount"] as const;
-  const loc = Object.fromEntries(names.map((name) => [name, u(name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
-  gl.uniform1i(loc.uPicture, 0); gl.uniform1i(loc.uCells, 1); gl.uniform1i(loc.uLut, 2);
+  type Locations = Record<(typeof names)[number], WebGLUniformLocation | null>;
+  // One program per variant, linked when first needed (a uniform the variant does not use has no location: a no-op).
+  const programs = new Map<boolean, { program: WebGLProgram; loc: Locations }>();
+  const programOf = (composed: boolean) => {
+    let made = programs.get(composed);
+    if (!made) {
+      const program = link(sceneFragment(composed));
+      const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Locations;
+      gl.useProgram(program);
+      gl.uniform1i(loc.uPicture, 0); gl.uniform1i(loc.uCells, 1); gl.uniform1i(loc.uLut, 2);
+      made = { program, loc };
+      programs.set(composed, made);
+    }
+    return made;
+  };
+  let program: WebGLProgram | null = null;
+  let loc = {} as Locations;
 
   let state: EngineSceneState | null = null;
   let variant: SceneVariant = "a";
@@ -204,12 +213,13 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
     info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
     setScene: (next, nextVariant) => {
       state = next; variant = nextVariant; model = sceneModel(next, variant); dirty = true; picked = null;
+      ({ program, loc } = programOf(!!model.composed));
       loadPicture(model.composed ? null : next.picture?.url ?? null);
     },
     setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h; picked = p; },
     frame: (seconds) => {
-      if (!state || !rect || !model) return null;
+      if (!state || !rect || !model || !program) return null;
       gl.useProgram(program);
       if (dirty) upload();
       pointerUniforms();
@@ -240,7 +250,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
     destroy: () => {
       if (loading) loading.onload = null;
       [pictureTex, cellsTex, lutTex, artTex].forEach((row) => gl.deleteTexture(row));
-      gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit);
+      gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); for (const row of programs.values()) gl.deleteProgram(row.program); gl.deleteProgram(blit);
     },
   };
 }

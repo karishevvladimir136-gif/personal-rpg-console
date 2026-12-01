@@ -5,7 +5,7 @@
 import type { EngineRegionState, Terrain } from "../live2d/engine/region-state.ts";
 import type { PlaceKind } from "../live2d/engine/scene-state.ts";
 import { MAX_MARKS, MAX_RIVER, MAX_ROUTES, REGION_FRAGMENT } from "./region-shader.ts";
-import { BLIT_FRAGMENT, SCENE_VERTEX } from "./scene-shader.ts";
+import { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 import { MAP_THEMES, paletteLut, paletteOf } from "./themes.ts";
 import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 
