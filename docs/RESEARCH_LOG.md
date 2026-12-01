@@ -5073,3 +5073,26 @@ shaped the queue: **«оно должно работать в любой кам�
    a base package and may assign another to single place kinds. Order: fantasy → **steam & gas** (the owner's preference
    and his own campaign) → neon (the most contrasting portability test) → wasteland → void and modern by demand.
 3. Then the owner's own session on the layer, and `claude/play-2` for the colleagues.
+
+## 2026-12-01 14:48 → 15:14 LA — ENGINE_2D_2 Parts 3–5 read; ENGINE_2D_3A / 3B written; the coder trial; two more queued
+ENGINE_2D_2 Parts 3–5 (14:30–14:45 LA): Nano Banana Pro keeps the sketch (region max 5.4 % / median 3 % / 0 lost; mine
+28 / 4 / 0), FLUX.2 [pro] invents (region 34 / 34; mine 100 / 37.5 / 3 lost); the checker loses 1 of 7 on a bare sketch;
+the painter drew the map glyphs as objects; a patch repaint changed 1.1 % outside the patch, 0 % when pasted back; tiles
+added little; sounds by ElevenLabs SFX on fal. The owner: «прогресс сильный — это прям похоже на мир игры»; on the town —
+«странное село, с пятью дальними штуками вокруг»; on the battle — «тоже можно посимпатичнее… фигуры крупнее»; and the
+rule restated: **«точно лучше позже, чем хуёво»** — the show waits for his own fresh campaign on the painted layer with
+nothing out of place. Two stages written (f0ae562c), to run in parallel from engine-2d-2 Part 6: **ENGINE_2D_3A**
+(obedience: a coordinate ruler, marks as things, known places inside the town, Canny as a third painter, a 2048 detail
+pass, place kinds 5 → 20, the style pick in the wizard, a fresh D&D fixture, `PLAY_PAINTED_PROMPT.md`; Opus 5.5; $15) and
+**ENGINE_2D_3B** (the battlefield sketch painted top-down under the renderer's light and grid, figures twice the size,
+portrait tokens from the record cached per entity; **Fable 5.2** if offered — the owner's trial of Fable as the coder:
+«Opus пока отлично пишет движок, просто посмотрим, сравним… Fable сильно быстрее жрёт лимиты»; $15). The planner's note:
+3A/3B differ in task, so this shows handwriting and spend, not «which is better».
+
+**Queued (the owner: «отличная идея… как всё добьём и сольём, так и сделаем»):**
+- **CODER_PAIR_1** — one small stage (a candidate: the Azgaar-style relief of ENGINE_2D_3's queue) given to Opus 5.5 and
+  Fable 5.2 in parallel, identical prompt and cap, branches without model names; a third session compares blind.
+- **CODE_AUDIT_FABLE_1** — after 3A and 3B are merged: a Fable 5.2 session (ultracode on, for the reading) reads `live2d`,
+  `live2d-gl`, `dm-loop` and the engine scripts and **changes nothing**; writes `docs/runs/audit-fable-1.md` — what it would
+  rewrite, why, the cost, what breaks if left — by importance, with paths and lines; no commit to code. Opus then executes
+  the list item by item, one commit each quoting the audit. Author stays one, reviewer another (the private-room pattern).
