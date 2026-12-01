@@ -1,0 +1,50 @@
+{"t":"2026-12-01T01:46:29.615Z","kind":"start","port":39400,"upstream":"127.0.0.1:39303"}
+{"t":"2026-12-01T01:46:30Z","kind":"command","label":"probe-npm-view","argv":"npm view summer-engine versions time.modified dist-tags --json"}
+{"t":"2026-12-01T01:46:32.426Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":2051,"downBytes":41797,"ms":992}
+{"t":"2026-12-01T01:46:32Z","kind":"exit","label":"probe-npm-view","status":0}
+{"t":"2026-12-01T01:46:36Z","kind":"command","label":"pack-cli","argv":"npm pack summer-engine@4.9.2 --pack-destination /home/user/summer/inspect"}
+{"t":"2026-12-01T01:46:38.263Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":3169,"downBytes":3340618,"ms":791}
+{"t":"2026-12-01T01:46:38Z","kind":"exit","label":"pack-cli","status":0}
+{"t":"2026-12-01T01:46:56Z","kind":"command","label":"probe-latest","argv":"curl -sS -o /dev/null -w %{http_code} %{redirect_url}\n https://github.com/SummerEngine/SummerEngine/releases/latest"}
+{"t":"2026-12-01T01:46:56.619Z","kind":"connect","target":"github.com:443","status":200,"upBytes":741,"downBytes":3750,"ms":270}
+{"t":"2026-12-01T01:46:56Z","kind":"exit","label":"probe-latest","status":0}
+{"t":"2026-12-01T01:47:06Z","kind":"command","label":"probe-latest2","argv":"curl -sS -i https://github.com/SummerEngine/SummerEngine/releases/latest"}
+{"t":"2026-12-01T01:47:06.904Z","kind":"connect","target":"github.com:443","status":200,"upBytes":741,"downBytes":3751,"ms":277}
+{"t":"2026-12-01T01:47:06Z","kind":"exit","label":"probe-latest2","status":0}
+{"t":"2026-12-01T01:47:06Z","kind":"command","label":"probe-tags","argv":"git ls-remote --tags https://github.com/SummerEngine/SummerEngine"}
+{"t":"2026-12-01T01:47:07.393Z","kind":"connect","target":"github.com:443","status":200,"upBytes":727,"downBytes":3540,"ms":417}
+{"t":"2026-12-01T01:47:07Z","kind":"exit","label":"probe-tags","status":128}
+{"t":"2026-12-01T01:47:32Z","kind":"command","label":"npm-install-cli","argv":"npm install --prefix /home/user/summer/cli --no-save --ignore-scripts summer-engine@4.9.2"}
+{"t":"2026-12-01T01:47:44.055Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":5042,"downBytes":58733,"ms":7761}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":20408,"downBytes":1273077,"ms":10949}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":21421,"downBytes":1696532,"ms":10948}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":21407,"downBytes":1479561,"ms":10946}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":4930,"downBytes":63237,"ms":7771}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":5959,"downBytes":45624,"ms":7769}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":4403,"downBytes":67223,"ms":7768}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":6126,"downBytes":89796,"ms":7767}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":3816,"downBytes":177329,"ms":7767}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":4896,"downBytes":382032,"ms":7766}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":4001,"downBytes":55335,"ms":7765}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":4957,"downBytes":291279,"ms":7764}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":5519,"downBytes":257882,"ms":7763}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":4340,"downBytes":91932,"ms":7763}
+{"t":"2026-12-01T01:47:44.056Z","kind":"connect","target":"registry.npmjs.org:443","status":200,"upBytes":4393,"downBytes":52324,"ms":7762}
+{"t":"2026-12-01T01:47:44Z","kind":"exit","label":"npm-install-cli","status":0}
+{"t":"2026-12-01T01:47:44Z","kind":"command","label":"summer-version","argv":"summer --version"}
+{"t":"2026-12-01T01:47:44Z","kind":"exit","label":"summer-version","status":0}
+{"t":"2026-12-01T01:47:47Z","kind":"command","label":"summer-install","argv":"summer install --path /home/user/summer/engine --yes"}
+{"t":"2026-12-01T01:47:48.992Z","kind":"connect","target":"api.github.com:443","status":200,"upBytes":1941,"downBytes":4847,"ms":224}
+{"t":"2026-12-01T01:47:49.555Z","kind":"connect","target":"www.summerengine.com:443","status":200,"upBytes":2261,"downBytes":8106,"ms":637}
+{"t":"2026-12-01T01:47:49Z","kind":"exit","label":"summer-install","status":1}
+{"t":"2026-12-01T01:48:20Z","kind":"command","label":"fetch-desktop-releases","argv":"curl -sS -o desktop-releases.json https://www.summerengine.com/api/desktop/releases"}
+{"t":"2026-12-01T01:48:21.361Z","kind":"connect","target":"www.summerengine.com:443","status":200,"upBytes":804,"downBytes":8993,"ms":565}
+{"t":"2026-12-01T01:48:21Z","kind":"exit","label":"fetch-desktop-releases","status":0}
+{"t":"2026-12-01T01:48:24Z","kind":"command","label":"fetch-templates-manifest","argv":"curl -sS -o manifest-0.8.8.json -w %{http_code}\n https://downloads.summer.games/engine-templates/0.8.8/manifest.json"}
+{"t":"2026-12-01T01:48:25.409Z","kind":"connect","target":"downloads.summer.games:443","status":200,"upBytes":816,"downBytes":7664,"ms":495}
+{"t":"2026-12-01T01:48:25Z","kind":"exit","label":"fetch-templates-manifest","status":0}
+{"t":"2026-12-01T01:48:36Z","kind":"command","label":"fetch-web-template","argv":"curl -sS -o web_nothreads_release.zip https://downloads.summer.games/engine-templates/0.8.8/web/web_nothreads_release.zip"}
+{"t":"2026-12-01T01:48:37.129Z","kind":"connect","target":"downloads.summer.games:443","status":200,"upBytes":863,"downBytes":11619524,"ms":834}
+{"t":"2026-12-01T01:48:37Z","kind":"exit","label":"fetch-web-template","status":0}
+{"t":"2026-12-01T01:49:22Z","kind":"command","label":"summer-help","argv":"summer --help"}
+{"t":"2026-12-01T01:49:23Z","kind":"exit","label":"summer-help","status":0}

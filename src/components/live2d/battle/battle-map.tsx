@@ -4,6 +4,7 @@ import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } fro
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import { adjacentIds, caught, lineCells, lineTemplateCells, lightAt, moveCost, sight, sphereCells, type Cell } from "@/lib/live2d/battle/geometry";
 import type { Feature } from "@/lib/live2d/battle/contracts";
+import { moveIntent } from "@/lib/live2d/engine/engine-state";
 import { useCopy } from "../../registry/primitives";
 import { hpOf, initials, type BattleView } from "./battle-model";
 import s from "./battle.module.css";
@@ -78,9 +79,7 @@ export function BattleMap({ view, snapshot, art, portraitUrl, target, onTarget, 
     if (to.x === heroCell.x && to.y === heroCell.y) return;
     const feature = featureAt(to);
     const feet = moveCost(field, heroCell, to).feet;
-    intent(feature
-      ? (c.language === "ru" ? `Подхожу к ${feature.label}, ${feet} фт.` : `I approach ${feature.label}, ${feet} ft.`)
-      : (c.language === "ru" ? `Иду в клетку (${to.x}, ${to.y}), ${feet} фт.` : `I move to cell (${to.x}, ${to.y}), ${feet} ft.`));
+    intent(moveIntent(feature, to, feet, c.language));
   };
   const place = (cell: Cell) => {
     if (!template || !templateCells.length) return;

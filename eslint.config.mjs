@@ -4,5 +4,6 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", ".worktrees/**", "next-env.d.ts"]),
+  // ENGINE_2D_0: the Godot web exports are generated third-party output (gitignored).
+  globalIgnores([".next/**", ".worktrees/**", "next-env.d.ts", "public/preview/live2d/engine/build/**", "public/preview/live2d/engine/summer/**"]),
 ]);

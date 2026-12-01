@@ -17,3 +17,7 @@ supabase/.branches/
 .sandbox/
 docs/runs/game-player-same-world-1-haiku-frozen/world-base.tar.gz
 docs/runs/multi-hero-1-frozen*/world-base.tar.gz
+
+# ENGINE_2D_0: the Godot web export is built locally (pnpm engine:export), never committed.
+public/preview/live2d/engine/build/
+public/preview/live2d/engine/summer/

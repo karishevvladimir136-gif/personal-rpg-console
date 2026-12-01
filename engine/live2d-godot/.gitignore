@@ -1,0 +1,4 @@
+# Godot's import cache and any local export land outside version control.
+.godot/
+/build/
+*.tmp

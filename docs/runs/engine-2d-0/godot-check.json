@@ -1,0 +1,62 @@
+{
+  "build": "godot",
+  "flags": [],
+  "ok": true,
+  "steps": {
+    "cold": {
+      "readyMs": 3220,
+      "drawnMs": 3423,
+      "transferredBytes": 10970583,
+      "engineFiles": {
+        "index.png": 21724,
+        "index.html": 2581,
+        "index.js": 69574,
+        "index.pck": 18468,
+        "index.wasm": 10193633
+      },
+      "externalHosts": []
+    },
+    "capabilities": {
+      "webgl2": true,
+      "webgpu": true,
+      "crossOriginIsolated": false
+    },
+    "engine": "Godot 4.7.2-stable (official) · gl_compatibility",
+    "update": {
+      "seqBefore": "101",
+      "seqAfter": "102",
+      "pixelsChanged": true
+    },
+    "click": {
+      "illegalWrote": "",
+      "legalWrote": "Иду в клетку (6, 8), 5 фт.",
+      "note": "В поле действия: «Иду в клетку (6, 8), 5 фт.». Ведущий решит."
+    },
+    "warm": {
+      "readyMs": 3424,
+      "drawnMs": 3588,
+      "transferredBytes": 10208682,
+      "engineStatus": {
+        "index.png": 200,
+        "index.html": 200,
+        "index.js": 200,
+        "index.pck": 200,
+        "index.wasm": 200
+      },
+      "externalHosts": []
+    },
+    "phone": {
+      "drawnMs": 3219
+    }
+  },
+  "browser": "159.0.8154.6",
+  "console": [
+    "log: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org",
+    "log: OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL",
+    "log: Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.",
+    "warning: [.WebGL-0x368c050e3000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x368c050e3000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x368c050e3000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+    "warning: [.WebGL-0x368c050e3000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+  ]
+}

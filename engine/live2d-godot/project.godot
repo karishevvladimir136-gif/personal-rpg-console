@@ -1,0 +1,26 @@
+; Engine settings file (Godot 4.7). ENGINE_2D_0 — the battle map on the engine renderer.
+; This project holds scenes, generated tiles, primitive sprites and glue only. All game state arrives at
+; runtime from the page and is never written to a file here.
+
+config_version=5
+
+[application]
+
+config/name="Live2D Battle Map (ENGINE_2D_0)"
+config/description="Draws the battle state the page sends; a click on a legal cell sends that cell's intent text back."
+run/main_scene="res://battle_map.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.0784314, 0.0666667, 0.0588235, 1)
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=576
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0784314, 0.0666667, 0.0588235, 1)

@@ -8,6 +8,27 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## ENGINE_2D_0: can a game engine render 2D Live? (reconnaissance) — 2026-12-01
+
+Branch `claude/engine-2d-0` from `origin/claude/play-1` (a9eabd0c). This is a reconnaissance stage and needs the owner's
+decision. Report: `docs/runs/engine-2d-0-report.md`; screenshots in `docs/runs/engine-2d-0/`.
+
+- **Part A (plain Godot 4.7.2, pinned beside the repo): works.**
+  - `engine/live2d-godot/` draws the battle map from the state built by `src/lib/live2d/engine/engine-state.ts`.
+  - The scene runs in an iframe and talks to the page by `postMessage`, using `JavaScriptBridge` on the Godot side.
+  - A click on a legal cell sends that cell's intent text verbatim; the page accepts it only if it is one of the moves it sent. The React map now uses the same `moveIntent()`.
+  - `/preview/live2d/engine` is behind `LIVE2D_ENGINE_PREVIEW=1` (404 without it). `pnpm engine:export` builds into a gitignored folder.
+  - Stock nothreads template, Compatibility/WebGL 2, no COOP/COEP needed.
+  - Measures: 39.9 MB on disk, 10.97 MB over the wire, first drawn state at 3.4 s cold in headless Chromium.
+- **Part B (Summer Engine): blocked at `summer install`.**
+  - Its only Linux source is api.github.com for SummerEngine/SummerEngine, which this session's GitHub policy refuses.
+  - The network log (clean environment, log proxy, strace) shows 2 connections from that command and no direct sockets.
+  - Licence pages are quoted in the report. Using Summer's runtime outside its own export feature was not attempted, because of Runtime License 4.4.
+- **Verification:** focused tests 5/5; typecheck, zero-warning lint (now ignoring the generated Godot builds) and `next build` pass. Full suite: running at this commit; the result follows in the next commit.
+- **Next:** the owner decides on ENGINE_2D_1 and the authoring tool, and on whether to run B on their own computer or skip it.
+
+---
+
 ## MERGE_PLAY_1 — one branch for the game — 2026-11-30
 
 Branch `claude/play-1` = `claude/play-package-1` + `claude/voice-en-1` (merged by hand, ee55702e; one conflict, this

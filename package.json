@@ -13,7 +13,8 @@
     "doctor": "node scripts/researcher-doctor.mjs",
     "check:researcher": "node scripts/researcher-verify.mjs",
     "smoke": "node --experimental-transform-types scripts/researcher-smoke.mjs",
-    "smoke:solo": "node --experimental-transform-types scripts/researcher-smoke.mjs --mode solo"
+    "smoke:solo": "node --experimental-transform-types scripts/researcher-smoke.mjs --mode solo",
+    "engine:export": "node scripts/engine-2d-export.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
