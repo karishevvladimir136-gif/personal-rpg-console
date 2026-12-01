@@ -44,3 +44,18 @@ Branch `claude/engine-2d-2` from `origin/claude/engine-2d-1` (94cdbd0c). 2026-12
   generic platform and the cairns).
 - Compile: the prop loop now calls `drawProp` from one site (the pixel, its four neighbours, the shadow), so the
   compiler inlines it once; under this container's software GL the first draw of (b) takes ≈ 8 s (ENGINE_2D_1: 4.3 s).
+
+## Part 2 — one style ($0.21)
+
+- Three candidates from the owner's style words (`scripts/engine/engine-2d-2-style.mjs`; prompt in
+  `docs/runs/engine-2d-2/style/candidates.json`): a, b — FLUX.2 [pro] text-to-image, 768 × 512, seeds 1201 and 2402
+  ($0.03 each); c — Nano Banana Pro, 1264 × 848 ($0.15). Sheet: `docs/runs/engine-2d-2/style/style-candidates.jpg`.
+- **Chosen: a.** The most visible brushwork and the northern palette (heather, slate, grey water), the moor, cottages,
+  a ford and a headframe all in one; a faux signature in its lower-left corner was cropped away (local crop, 768 × 501).
+  b is a close second (softer, more photographic). c drew a «style sheet» with captions («STYLE EXAMPLE», «MAP
+  CONCEPT») and people round a fire — text and figures, so not usable as a reference as it stands (its map panel alone
+  could be cropped if the owner wants that look).
+- Stored: `public/preview/live2d/greywater/style.jpg` + `NOTICE.md`. Every later generation of this stage passes it as
+  a reference image.
+- fal balance after the three calls: $51.33322366 (−$0.06 so far; the Nano Banana call had not reached the balance
+  yet when read). Ledger total: $0.21.

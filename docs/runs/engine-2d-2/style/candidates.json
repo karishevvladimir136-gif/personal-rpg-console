@@ -1,0 +1,32 @@
+{
+ "prompt": "Style reference sheet for a fantasy role-playing campaign: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text. One small painting that shows the style: a northern moorland valley from a raised viewpoint — heather, a river with a ford, bare hills, a few slate-roofed stone cottages, a timber mine headframe on a far slope, an overcast sky. Painted with visible brushwork in muted greys, greens, ochres and slate blues; readable shapes; no people, no text, no letters, no frame, no signature, no watermark.",
+ "candidates": [
+  {
+   "id": "a",
+   "endpoint": "fal-ai/flux-2-pro",
+   "seed": 1201,
+   "width": 768,
+   "height": 512,
+   "file": "docs/runs/engine-2d-2/style/style-a-raw.jpg",
+   "usd": 0.03
+  },
+  {
+   "id": "b",
+   "endpoint": "fal-ai/flux-2-pro",
+   "seed": 2402,
+   "width": 768,
+   "height": 512,
+   "file": "docs/runs/engine-2d-2/style/style-b-raw.jpg",
+   "usd": 0.03
+  },
+  {
+   "id": "c",
+   "endpoint": "fal-ai/nano-banana-pro",
+   "seed": null,
+   "width": 1264,
+   "height": 848,
+   "file": "docs/runs/engine-2d-2/style/style-c-raw.jpg",
+   "usd": 0.15
+  }
+ ]
+}
