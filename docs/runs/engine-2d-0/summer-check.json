@@ -1,0 +1,59 @@
+{
+  "renderer": "summer",
+  "base": "http://127.0.0.1:3108",
+  "at": "2026-12-01T02:47:28.914Z",
+  "steps": [
+    {
+      "name": "loads and draws the state it was sent",
+      "ok": false,
+      "error": "TimeoutError: page.waitForFunction: Timeout 90000ms exceeded."
+    },
+    {
+      "name": "a state update redraws",
+      "ok": false,
+      "error": "TimeoutError: page.waitForFunction: Timeout 30000ms exceeded."
+    },
+    {
+      "name": "a click on a legal cell yields the intent",
+      "ok": false,
+      "cell": [
+        0,
+        2
+      ],
+      "expected": "Иду в клетку (0, 2), 30 фт.",
+      "error": "TimeoutError: page.waitForFunction: Timeout 10000ms exceeded."
+    },
+    {
+      "name": "a click on an illegal cell writes nothing",
+      "ok": true,
+      "cell": [
+        19,
+        13
+      ],
+      "got": ""
+    }
+  ],
+  "errors": [
+    "SCRIPT ERROR: Cannot call method 'addEventListener' on a null value. (Release build: line 35 is the start of function '_ready'. Enable debug/settings/gdscript/always_track_call_stacks for exact lines.)",
+    "   at: _ready (res://battle.gd:35)",
+    "SCRIPT ERROR: Cannot call method 'addEventListener' on a null value. (Release build: line 35 is the start of function '_ready'. Enable debug/settings/gdscript/always_track_call_stacks for exact lines.)",
+    "   at: _ready (res://battle.gd:35)"
+  ],
+  "browser": "chromium 158.0.8127.36",
+  "offsite": [],
+  "engineStart": {
+    "cold": 2194,
+    "warm": 2172
+  },
+  "gpu": {
+    "webgpu": true,
+    "webgl2": true,
+    "dpr": 2,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
+    "adapter": "adapter"
+  },
+  "warm": {
+    "error": "TimeoutError: page.waitForFunction: Timeout 90000ms exceeded."
+  },
+  "pass": false
+}

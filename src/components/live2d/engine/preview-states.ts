@@ -1,0 +1,28 @@
+// ENGINE_2D_0: the battle-state JSON of every round of the two synthetic fights
+// (src/lib/ui/preview/live2d-battle-fixture.ts) — the same records the React
+// /preview/live2d/battle draws, read through the same battle view. Invented
+// names only; built on the server, sent to the renderer at runtime.
+import { battlePreview, fightRounds, type Fight } from "@/lib/ui/preview/live2d-battle-fixture";
+import { engineBattleState, THEMES, type EngineBattleState, type EngineLanguage } from "@/lib/live2d/engine/battle-state";
+import { battleView, hpOf } from "../battle/battle-model";
+
+export type PreviewState = { id: string; label: string; state: EngineBattleState };
+
+/** The process-wide switch for the engine previews (ENGINE_2D_0): off unless LIVE2D_ENGINE_PREVIEW=1. */
+export const enginePreviewEnabled = () => process.env.LIVE2D_ENGINE_PREVIEW === "1";
+
+export function enginePreviewStates(language: EngineLanguage): PreviewState[] {
+  const fights: Fight[] = ["ford", "lair"];
+  return fights.flatMap((fight) => Array.from({ length: fightRounds(fight) }, (_, index) => {
+    const round = index + 1;
+    const { snapshot, play } = battlePreview(fight, round);
+    const encounter = play.encounters[0];
+    const view = battleView(play, snapshot, encounter);
+    const state = engineBattleState({
+      title: encounter.public_summary, round: encounter.round, field: view.field, fighters: view.fighters,
+      heroId: view.hero?.participantId ?? null, activeId: view.active?.participantId ?? null,
+      hp: (fighter) => hpOf(fighter, snapshot), language, theme: THEMES[fight],
+    });
+    return { id: `${fight}-${round}`, label: `${fight === "ford" ? (language === "ru" ? "Брод" : "Ford") : (language === "ru" ? "Логово" : "Lair")} · ${round}`, state };
+  }));
+}

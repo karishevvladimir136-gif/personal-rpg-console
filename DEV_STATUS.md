@@ -8,6 +8,25 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## ENGINE_2D_0 — can a game engine render 2D Live? (reconnaissance) — 2026-12-01
+
+Branch `claude/engine-2d-0` from `claude/play-1` (a9eabd0c); a reconnaissance stage, not the play line. Implementation
+complete; **owner decision pending** (go on to ENGINE_2D_1, and on which renderer). Report: `docs/runs/engine-2d-0-report.md`.
+
+- **A, plain Godot 4.7.2** (pinned beside the repo): the battle map from one battle-state JSON in an iframe; state in and
+  the clicked legal move's intent out via `postMessage` ⇄ `JavaScriptBridge`; 4/4 headless checks; 39.8 MB (10.2 MB gzip),
+  first drawn state 2.5–2.8 s.
+- **B, Summer Engine:** `summer install` has no Linux engine to fetch here; `summer_export_game` refused («not installed»).
+  Summer's public 0.8.8 web runtime runs our scene but ships with the JS bridge compiled out → no state, no intents.
+  Network log on for every Summer command; no project file left the machine; no account needed.
+- **C, our WebGL2 renderer** (`src/lib/live2d-gl`, no library, procedural pixels): 4/4 checks; 6.6 KB gzip; first drawn
+  state 1.9–2.1 s. Recommended for ENGINE_2D_1 (battle map + region map; paintings kept for scenes).
+- Preview routes `/preview/live2d/engine` and `/preview/live2d/gl` exist only with `LIVE2D_ENGINE_PREVIEW=1`; engine
+  builds are gitignored. The React battle map's drag now uses the shared `moveIntent` (same words).
+- **Verification:** typecheck, zero-warning lint, build, `tests/engine-2d-0.test.mjs` 5/5; full suite in the report.
+
+---
+
 ## MERGE_PLAY_1 — one branch for the game — 2026-11-30
 
 Branch `claude/play-1` = `claude/play-package-1` + `claude/voice-en-1` (merged by hand, ee55702e; one conflict, this

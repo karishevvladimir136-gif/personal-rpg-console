@@ -17,3 +17,8 @@ supabase/.branches/
 .sandbox/
 docs/runs/game-player-same-world-1-haiku-frozen/world-base.tar.gz
 docs/runs/multi-hero-1-frozen*/world-base.tar.gz
+
+# ENGINE_2D_0: engine builds carry third-party runtimes (Godot wasm, Summer template); built locally, never pushed
+public/preview/live2d/engine-godot/
+public/preview/live2d/engine-summer/
+engine/*/.godot/

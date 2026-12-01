@@ -3,11 +3,11 @@
 import { useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import { adjacentIds, caught, lineCells, lineTemplateCells, lightAt, moveCost, sight, sphereCells, type Cell } from "@/lib/live2d/battle/geometry";
-import type { Feature } from "@/lib/live2d/battle/contracts";
 import { useCopy } from "../../registry/primitives";
 import { hpOf, initials, type BattleView } from "./battle-model";
 import s from "./battle.module.css";
 import { conditionWord, conditionsText } from "@/lib/live2d/battle/words";
+import { moveIntent } from "@/lib/live2d/engine/battle-state";
 
 // The battle map (Part 2): the top-down picture under a 5-ft grid, the features
 // (cover, difficult ground, light, fire, walls, ledges), light and line of sight
@@ -43,7 +43,6 @@ export function BattleMap({ view, snapshot, art, portraitUrl, target, onTarget, 
     const x = Math.floor(((event.clientX - bounds.left) / bounds.width) * cols), y = Math.floor(((event.clientY - bounds.top) / bounds.height) * rows);
     return x >= 0 && y >= 0 && x < cols && y < rows ? { x, y } : null;
   };
-  const featureAt = (cell: Cell): Feature | null => field.features.find((row) => row.kind !== "elevation" && row.cells.some(([x, y]) => x === cell.x && y === cell.y)) ?? field.features.find((row) => row.cells.some(([x, y]) => x === cell.x && y === cell.y)) ?? null;
 
   // The shading, computed once per field: dark cells, dim cells, cells the hero cannot see.
   const shade = useMemo(() => {
@@ -76,11 +75,7 @@ export function BattleMap({ view, snapshot, art, portraitUrl, target, onTarget, 
     setDrag(null);
     const to = cell ?? drag;
     if (to.x === heroCell.x && to.y === heroCell.y) return;
-    const feature = featureAt(to);
-    const feet = moveCost(field, heroCell, to).feet;
-    intent(feature
-      ? (c.language === "ru" ? `Подхожу к ${feature.label}, ${feet} фт.` : `I approach ${feature.label}, ${feet} ft.`)
-      : (c.language === "ru" ? `Иду в клетку (${to.x}, ${to.y}), ${feet} фт.` : `I move to cell (${to.x}, ${to.y}), ${feet} ft.`));
+    intent(moveIntent(field, heroCell, to, c.language === "ru" ? "ru" : "en"));
   };
   const place = (cell: Cell) => {
     if (!template || !templateCells.length) return;
