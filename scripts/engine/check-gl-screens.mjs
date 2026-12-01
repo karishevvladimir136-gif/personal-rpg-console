@@ -1,7 +1,7 @@
 // ENGINE_2D_1 Part 6: the headless checks of ENGINE_2D_0 extended to our renderer's
 // new screens — the scene (a, b), the region map with its town scale — and the battle
 // map's phone behaviour (Part 5).
-//   node scripts/engine/check-gl-screens.mjs <base-url> <scene-a|scene-b|region|battle> <out-dir> [cold-runs]
+//   node scripts/engine/check-gl-screens.mjs <base-url> <scene-a|scene-b|region|battle|scene-painted|battle-tiles> <out-dir> [cold-runs]
 // Desktop: the state goes in and its key comes back drawn; another state redraws; a
 // click on a hotspot puts its exact words in the action box; a click elsewhere writes
 // nothing; (region) a settlement's map opens from its mark and the breadcrumb leads
@@ -20,6 +20,9 @@ const ROUTES = {
   "scene-b": { path: "scene-gl?variant=b", first: "inn-night-clear", next: "mine-day-rain" },
   region: { path: "region-gl", first: "region", next: "region-road" },
   battle: { path: "gl", first: "ford-1", next: "lair-2" },
+  // ENGINE_2D_2: scene (a) over the paintings made from the sketches; the battle map drawn with the tile library
+  "scene-painted": { path: "scene-gl?variant=a&set=painted&model=nano", first: "inn-night-clear", next: "mine-day-rain" },
+  "battle-tiles": { path: "gl?tiles=1", first: "ford-1", next: "lair-2" },
 };
 const spec = ROUTES[route];
 if (!spec) throw new Error(`unknown route ${route}`);

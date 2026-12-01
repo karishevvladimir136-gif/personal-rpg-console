@@ -11,6 +11,14 @@ import { composeScene, PROP, SHAPE_CODE, shapeBox } from "../src/lib/live2d-gl/s
 import { SHAPES } from "../src/lib/live2d-gl/shapes-glsl.ts";
 import { sceneFragment } from "../src/lib/live2d-gl/scene-shader.ts";
 import { SCENE_THEMES, themeOf } from "../src/lib/live2d-gl/themes.ts";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { sketchPositions } from "../src/lib/live2d-gl/scene-renderer.ts";
+import { REGION_FRAGMENT } from "../src/lib/live2d-gl/region-shader.ts";
+import { FRAGMENT as BATTLE_FRAGMENT } from "../src/lib/live2d-gl/battle-shader.ts";
+import { encodeCells, TILE_THEMES, tileAtlasUrl } from "../src/lib/live2d-gl/battle-renderer.ts";
+import { defaultEconomy, parseCombatant, parseField } from "../src/lib/live2d/battle/contracts.ts";
+import { engineBattleState, THEMES } from "../src/lib/live2d/engine/battle-state.ts";
+import { PLACE_SOUNDS, soundPlan, WEATHER_VOLUME } from "../src/lib/live2d-gl/sounds.ts";
 import { GREYWATER, GREYWATER_IDS, GREYWATER_PLACES, greywaterPois, greywaterRegionMap, greywaterSheet, greywaterSnapshot } from "../src/lib/ui/preview/greywater-fixture.ts";
 
 const feature = (extra) => ({ key: "f", label: "Thing", kind: "object", description: "", mustShow: false, targetLocationId: null, ...extra });
@@ -110,4 +118,85 @@ test("the shader draws every shape word", () => {
   assert.match(source, /uniform vec4 uPropC\[/);
   assert.match(source, /vec4 drawShape\(/);
   assert.equal((source.match(/drawProp\(type, state, shape/g) ?? []).length, 1, "one call site: the compiler inlines it once");
+});
+
+const greywaterState = (place, weather = "clear") => {
+  const language = "en";
+  const snapshot = greywaterSnapshot(language);
+  return engineSceneState({ snapshot, locationId: GREYWATER_IDS[place], sheet: greywaterSheet(place, language, "day", weather), pois: greywaterPois(place, language),
+    role: placeRoleOf({ regionMaps: [greywaterRegionMap(language)] }, GREYWATER_IDS[place]), picture: null, language });
+};
+
+test("the sketch: both shaders have a flat sketch mode; the positions of its things are known by construction", () => {
+  const scene = sceneFragment(true);
+  assert.match(scene, /uniform int uSketch;/);
+  for (const name of ["SKETCH_SKY", "sketchShape(", "sketchFloor("]) assert.ok(scene.includes(name), name);
+  assert.match(scene, /if \(uSketch == 1\) c = sky \? SKETCH_SKY : base;/, "no light, weather or palette snap in the sketch");
+  assert.match(REGION_FRAGMENT, /uniform int uSketch;/);
+  assert.match(REGION_FRAGMENT, /vec4 glyph\(int kind, vec2 d\)/);
+  const mine = greywaterState("mine");
+  const composed = composeScene(mine, themeOf(mine.placeKind));
+  const at = sketchPositions(composed);
+  const headframe = composed.props.find((row) => row.key === "headframe");
+  assert.deepEqual(at.headframe, { x: (headframe.x + headframe.w / 2) / composed.cols, y: (headframe.y + headframe.h / 2) / composed.rows });
+  for (const row of mine.features) if (row.x !== null) assert.ok(at[row.key] && at[row.key].x > 0 && at[row.key].x < 1 && at[row.key].y > 0 && at[row.key].y < 1, row.key);
+  assert.ok(at["person-hesk"], "a person's hotspot: where the composition stands them");
+  // the sketches and their positions the session painted over are in the repository
+  const positions = JSON.parse(readFileSync("docs/runs/engine-2d-2/sketch/positions.json", "utf8"));
+  assert.deepEqual(positions.mine.positions.headframe, at.headframe, "the exported sketch agrees with the composition");
+});
+
+test("tiles: the battle shader samples the theme's atlas where a tile exists, else the formula; the library is within 2 MB", () => {
+  assert.match(BATTLE_FRAGMENT, /vec3 surface\(int slot, int m, vec2 g, vec2 local, ivec2 cell\)/);
+  assert.match(BATTLE_FRAGMENT, /if \(uTileOn == 0\) return f;/, "no atlas: the formula");
+  assert.ok(!/= material\(d\.a/.test(BATTLE_FRAGMENT), "the ground goes through surface()");
+  for (const kept of ["vec3 fire(", "vec3 lamp(", "lightOf(", "Sight"]) assert.ok(BATTLE_FRAGMENT.includes(kept), kept);
+  assert.equal(tileAtlasUrl("ford"), "/preview/live2d/tiles/ford.png");
+  assert.equal(tileAtlasUrl("../x"), null);
+  let total = 0;
+  for (const theme of TILE_THEMES) {
+    const bytes = readFileSync(`public/preview/live2d/tiles/${theme}.png`);
+    assert.deepEqual([bytes.readUInt32BE(16), bytes.readUInt32BE(20)], [256, 384], theme);
+    total += bytes.length;
+  }
+  assert.ok(total <= 2 * 1024 * 1024, `${total} bytes`);
+  assert.ok(existsSync("public/preview/live2d/tiles/NOTICE.md"));
+  // the state names its library only when asked; the cells it encodes are the same either way
+  const field = parseField({ grid: { cols: 6, rows: 4, feetPerCell: 5 }, ambient: "bright", activeParticipantId: "p", features: [{ key: "w", kind: "wall", label: "w", cells: [[2, 1]] }] });
+  const fighters = [{ participantId: "p", entityId: null, name: "Hero", turnOrder: 1, placement: { position: "nearby", x: 0, y: 0, z: 0 },
+    combatant: parseCombatant({ side: "party", economy: { ...defaultEconomy(), moveFeet: 10 } }, { side: "party" }) }];
+  const base = { title: "t", round: 1, field, fighters, heroId: "p", activeId: "p", hp: () => null, language: "en", theme: THEMES.ford };
+  const plain = engineBattleState(base), tiled = engineBattleState({ ...base, tiles: "ford" });
+  assert.equal("tiles" in plain, false);
+  assert.equal(tiled.tiles, "ford");
+  assert.notEqual(plain.key, tiled.key, "a different drawing: a different key");
+  assert.deepEqual(encodeCells(plain), encodeCells(tiled));
+});
+
+test("sounds: a bed and two spots per place kind, the bed's volume by the weather, nothing for a place of no kind", () => {
+  const files = readdirSync("public/preview/live2d/sounds").filter((name) => name.endsWith(".mp3"));
+  assert.equal(files.length, 15);
+  assert.ok(files.reduce((sum, name) => sum + statSync(`public/preview/live2d/sounds/${name}`).size, 0) <= 3 * 1024 * 1024);
+  for (const [kind, sounds] of Object.entries(PLACE_SOUNDS)) for (const row of [sounds.bed, ...sounds.spots]) assert.ok(files.includes(row.url.split("/").pop()), `${kind}: ${row.url}`);
+  assert.ok(WEATHER_VOLUME.rain > WEATHER_VOLUME.clear, "rain louder");
+  const road = soundPlan({ placeKind: "road", weather: "rain" }, false), inn = soundPlan({ placeKind: "inn", weather: "rain" }, true);
+  assert.equal(road.sounds.bed.url, "/preview/live2d/sounds/road-bed.mp3");
+  assert.ok(road.rain > inn.rain && inn.rainMuffled && !road.rainMuffled, "rain is heard, muffled indoors");
+  assert.equal(soundPlan({ placeKind: "road", weather: null }, false).rain, 0);
+  assert.equal(soundPlan({ placeKind: "other", weather: null }, false).sounds, null);
+  assert.ok(existsSync("public/preview/live2d/sounds/NOTICE.md"));
+});
+
+test("the ledger: every paid call on fal, under the guard, each model's licence line quoted at its first call", () => {
+  const rows = JSON.parse(readFileSync("docs/runs/engine-2d-2-ledger.json", "utf8"));
+  const total = Math.round(rows.reduce((sum, row) => sum + row.usd, 0) * 1e6) / 1e6;
+  assert.ok(total <= 28, `${total}`);
+  assert.equal(rows.at(-1).total, total);
+  const seen = new Set();
+  for (const row of rows) {
+    assert.ok(/^(fal-ai|openrouter|elevenlabs)\//.test(row.endpoint), row.endpoint);
+    if (!seen.has(row.endpoint)) { assert.ok(row.licence && row.licencePage, `${row.endpoint}: licence quoted at its first call`); seen.add(row.endpoint); }
+  }
+  assert.ok(!rows.some((row) => row.status === 402));
+  for (const notice of ["public/preview/live2d/greywater/NOTICE.md", "docs/runs/engine-2d-2/paint/NOTICE.md", "docs/runs/engine-2d-2/style/NOTICE.md", "docs/runs/engine-2d-2/tiles/NOTICE.md"]) assert.ok(existsSync(notice), notice);
 });

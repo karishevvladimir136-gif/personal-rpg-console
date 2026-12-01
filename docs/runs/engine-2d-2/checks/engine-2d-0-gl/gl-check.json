@@ -1,0 +1,82 @@
+{
+  "renderer": "gl",
+  "base": "http://127.0.0.1:3107",
+  "at": "2026-12-01T22:50:55.815Z",
+  "steps": [
+    {
+      "name": "loads and draws the state it was sent",
+      "ok": true,
+      "key": "4uxzup",
+      "engine": "webgl2 · WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "ms": 1448
+    },
+    {
+      "name": "a state update redraws",
+      "ok": true,
+      "from": "4uxzup",
+      "to": "rzelqv"
+    },
+    {
+      "name": "a click on a legal cell yields the intent",
+      "ok": true,
+      "cell": [
+        0,
+        2
+      ],
+      "expected": "Иду в клетку (0, 2), 30 фт.",
+      "got": "Иду в клетку (0, 2), 30 фт."
+    },
+    {
+      "name": "a click on an illegal cell writes nothing",
+      "ok": true,
+      "cell": [
+        19,
+        13
+      ],
+      "got": ""
+    }
+  ],
+  "errors": [],
+  "browser": "chromium 159.0.8154.6",
+  "offsite": [],
+  "cold": {
+    "toFirstDrawMs": 1448,
+    "pageFirstDrawMs": 1288,
+    "bytes": 663611,
+    "requests": 41,
+    "large": [
+      {
+        "path": "/_next/static/chunks/12_nnmhlhxdg4.js",
+        "status": 200,
+        "bytes": 69983,
+        "encoding": "gzip"
+      },
+      {
+        "path": "/_next/static/chunks/1lmdlmyv_038w.js",
+        "status": 200,
+        "bytes": 72019,
+        "encoding": "gzip"
+      },
+      {
+        "path": "/_next/static/chunks/3016cumxjq-fl.js",
+        "status": 200,
+        "bytes": 71941,
+        "encoding": "gzip"
+      }
+    ]
+  },
+  "gpu": {
+    "webgpu": true,
+    "webgl2": true,
+    "dpr": 2,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+    "adapter": "adapter"
+  },
+  "warm": {
+    "toFirstDrawMs": 1513,
+    "bytes": 11665,
+    "requests": 40,
+    "large": []
+  },
+  "pass": true
+}

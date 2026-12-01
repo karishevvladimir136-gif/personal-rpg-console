@@ -134,3 +134,15 @@ Branch `claude/engine-2d-2` from `origin/claude/engine-2d-1` (94cdbd0c). 2026-12
 - Headless check (`scripts/engine/check-scene-sound.mjs`, `docs/runs/engine-2d-2/sound-check.json`): **12/12** — off,
   no context and no fetch before a gesture; on after the click and running; the road's bed; a spot on hover; the inn's
   bed after moving there; rain louder; muted again. Not verified: how they sound (no ear here) — the owner's.
+
+## Part 6 — proof
+
+- `tests/engine-2d-2.test.mjs` 9/9: shape and weather parsing (enum, Russian words, dropped otherwise), the sheet writer's
+  prompt, the owner's authority over a later model sheet, shapes in the composition and the shader, the sketch mode and
+  its known positions (agreeing with the exported `positions.json`), the tile shader and the atlases (size, ≤ 2 MB), the
+  sounds (≤ 3 MB, volume by weather), the ledger (under the guard, a licence line at each model's first call).
+- Headless checks on `next start` (`docs/runs/engine-2d-2/checks/`): scene (a) 9/9, scene (b) 9/9, region 10/10, battle
+  9/9, **scene (a) over the paintings 9/9**, **battle with tiles 9/9**; ENGINE_2D_0's own check of the battle map 4/4;
+  the sound check 12/12. The new routes are 404 without `LIVE2D_ENGINE_PREVIEW=1`.
+- `pnpm typecheck` ✓ · `pnpm lint --max-warnings 0` ✓ · `pnpm build` ✓ · the full suite: see the report.
+- Ledger total $3.715492; fal balance $51.39322366 → $47.94773166.
