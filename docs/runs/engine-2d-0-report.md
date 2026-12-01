@@ -194,7 +194,8 @@ Not measured, because the editor never ran: what opening a project sends. The do
 
 **Checks:**
 - Focused tests: 5/5 pass.
-- Typecheck, zero-warning lint, `next build`, and the full suite: see `DEV_STATUS.md`, which holds the final numbers.
+- Typecheck, zero-warning lint and `next build` pass. ESLint now ignores the generated Godot build folders.
+- Full suite: 3,150 tests; 3,120 pass, 28 skipped, **2 fail**. The two failing tests are `mega-dm-bakeoff-completion` and `mega-dm-living-smoke`. They fail the same way on the base a9eabd0c, because they `git show` historical commits that are missing from this clone. Nothing in this stage touches them.
 
 **To try it** (needs the Godot 4.7.2 download beside the repo): `pnpm engine:export`, set `LIVE2D_ENGINE_PREVIEW=1` in `.env.local`, start the app, open `/preview/live2d/engine`. Click «Раунд 2», then go back to «Раунд 1» and click a lit cell.
 

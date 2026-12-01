@@ -24,7 +24,7 @@ decision. Report: `docs/runs/engine-2d-0-report.md`; screenshots in `docs/runs/e
   - Its only Linux source is api.github.com for SummerEngine/SummerEngine, which this session's GitHub policy refuses.
   - The network log (clean environment, log proxy, strace) shows 2 connections from that command and no direct sockets.
   - Licence pages are quoted in the report. Using Summer's runtime outside its own export feature was not attempted, because of Runtime License 4.4.
-- **Verification:** focused tests 5/5; typecheck, zero-warning lint (now ignoring the generated Godot builds) and `next build` pass. Full suite: running at this commit; the result follows in the next commit.
+- **Verification:** focused tests 5/5; typecheck, zero-warning lint (now ignoring the generated Godot builds) and `next build` pass. Full suite: 3,150 tests, 3,120 pass, 28 skipped, 2 fail. The 2 failures (`mega-dm-bakeoff-completion`, `mega-dm-living-smoke`) are the same on the base a9eabd0c: they `git show` historical commits that are missing from this clone.
 - **Next:** the owner decides on ENGINE_2D_1 and the authoring tool, and on whether to run B on their own computer or skip it.
 
 ---
