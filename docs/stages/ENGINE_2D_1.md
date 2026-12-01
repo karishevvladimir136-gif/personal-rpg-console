@@ -93,3 +93,16 @@ commit and push after each part; no paid call of any kind; synthetic fixtures on
 or demo in the repository; start every app process with `APP_*` and `*_KEY` removed; never write `.env.local`. Write
 `docs/runs/engine-2d-1-report.md` with the five lines at the top and the three contracts printed in full; push with all
 screenshots. Nothing to main. English, briefly.»
+
+## Amendment 1 (2026-11-30 23:04 LA, the owner: «Да. Именно… когда приходит в город — такая же карта города, села»)
+- **A layout reference, not a source:** before Part 3, look at the public store screenshots of *Fabled Lands* (Prime Games,
+  Steam 1299620) for the **composition** — the map as the main screen between scenes, the party figure on it, text first on
+  arrival, combat as its own screen one click away. Look, describe in the report in a few lines, take nothing: no image, no
+  asset, no copied layout file; our map is drawn by our renderer from our records.
+- **The town scale is the same renderer:** Part 3's region map gains a second scale — a settlement opened from its mark
+  shows its own map at town scale (the hierarchy of LIVE2D_1 item 4: world → region → town → district → scene): the
+  settlement's known places as marks (inn, hall, chapel, mine office, gate), streets and squares as invention between them,
+  the party figure where the records put it, a breadcrumb back to the region. Same state shape (`EngineRegionState` with a
+  `scale` field), same rule: marks and routes are records, the rest is unlabelled invention. The Greywater fixture gains the
+  two settlements at town scale (Vell's Reach: hall, counting house, temple, inn, bridge; Greywater: office, chapel, mine
+  mouth). Screenshots of both.
