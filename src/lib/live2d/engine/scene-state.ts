@@ -6,7 +6,7 @@
 // picks, and hands back the words of what was clicked. The DM and the rules decide;
 // the records remember; the renderer shows.
 import type { CampaignSnapshot } from "../../persistence/contracts.ts";
-import type { FeatureState, Poi, PoiKind, SceneSheet, SceneWeather, SheetFeatureKind } from "../contracts.ts";
+import type { FeatureShape, FeatureState, Poi, PoiKind, SceneSheet, SceneWeather, SheetFeatureKind } from "../contracts.ts";
 import { placeIntent, poiIntent } from "../intents.ts";
 import { scenePois, sheetSourceOf } from "../scene.ts";
 import { engineHash, engineInitials, type EngineLanguage } from "./battle-state.ts";
@@ -55,7 +55,8 @@ export function timeOfDayOf(text: string | null | undefined): TimeOfDay | null {
 }
 
 /** A named thing of the sheet, with its state and — when its hotspot is on screen — where it is (0..1 of the place). */
-export type EngineSceneFeature = { key: string; label: string; kind: SheetFeatureKind; mustShow: boolean; state: FeatureState | null; x: number | null; y: number | null };
+/** ENGINE_2D_2: `shape` — the sheet's shape word (what the renderer draws); null when not recorded. */
+export type EngineSceneFeature = { key: string; label: string; kind: SheetFeatureKind; mustShow: boolean; state: FeatureState | null; shape: FeatureShape | null; x: number | null; y: number | null };
 /** A person the sheet puts here: at their own hotspot, else at the feature they stand at, else nowhere on screen.
  * `role`: the class word their record holds (the character sheet's role), else null. `poiKey`: their own hotspot. */
 export type EngineScenePerson = { name: string; side: "party" | "other"; initials: string; role: string | null; at: string | null; poiKey: string | null; x: number | null; y: number | null };
@@ -113,7 +114,7 @@ export function engineSceneState(input: {
   const byKey = new Map(shown.map((row) => [row.key, row]));
   const features: EngineSceneFeature[] = sheet.features.map((row) => {
     const poi = byKey.get(row.key);
-    return { key: row.key, label: row.label, kind: row.kind, mustShow: row.mustShow, state: row.state ?? null, x: poi?.x ?? null, y: poi?.y ?? null };
+    return { key: row.key, label: row.label, kind: row.kind, mustShow: row.mustShow, state: row.state ?? null, shape: row.shape ?? null, x: poi?.x ?? null, y: poi?.y ?? null };
   });
   const people: EngineScenePerson[] = sheet.people.map((row) => {
     const entity = row.entityId ? snapshot.entities.find((item) => item.id === row.entityId && item.campaign_id === snapshot.campaign.id) : null;

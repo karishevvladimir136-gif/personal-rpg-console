@@ -11,7 +11,7 @@ import { activeStyle, anchorFor, capRemaining, modelForTier, styleTextFor } from
 import { timeOfDay } from "../../visual-frame/prompt-compiler";
 import type { Live2dBoard, SceneCheck, SceneSheet, SheetFeature } from "../contracts";
 import { parseSceneSheet, sceneOf } from "../contracts";
-import { fallbackSheet, joinConcurrentPrepare, placePois, poiCandidates, sceneBrief, sceneVerdict, SHEET_MIN_FEATURES, sheetLanguageOf, sheetSourceOf, sideListOf } from "../scene";
+import { fallbackSheet, joinConcurrentPrepare, keepOwnerValues, ownerSheet, placePois, poiCandidates, sceneBrief, sceneVerdict, SHEET_MIN_FEATURES, sheetLanguageOf, sheetSourceOf, sideListOf } from "../scene";
 import { buildSheet, checkScene, locateScene, type Image } from "./vision";
 import { redoSceneLanguage } from "./scene-language-job";
 import { boardOf, live2dContext, replacePois, saveScene, updateScene, type Live2dContext } from "./store";
@@ -75,7 +75,8 @@ export async function prepareScene(campaignId: string, value: unknown, schedule:
     sheet = existing.sheet;
   } else {
     const written = await writeSheet(campaignId, snapshot, locationId);
-    sheet = written.sheet;
+    // ENGINE_2D_2: a value the owner set on the stored sheet stays (the owner's edit is the higher authority).
+    sheet = keepOwnerValues(existing?.sheet ?? null, written.sheet);
     sheetCost = written.costUsdMicros;
   }
   let saved = existing && (value.force === true && existing.sheet.features.length) ? existing : null;
@@ -110,7 +111,7 @@ export async function redrawScene(campaignId: string, value: unknown, schedule: 
     const written = await writeSheet(campaignId, await readCampaign(campaignId), locationId);
     sheetCost = written.costUsdMicros;
     if (written.model && written.sheet.features.length > existing.sheet.features.length)
-      sheet = (await saveScene(ctx, { locationId, sheet: written.sheet, source: "model", expectedRevision: existing.revision })).sheet;
+      sheet = (await saveScene(ctx, { locationId, sheet: keepOwnerValues(existing.sheet, written.sheet), source: "model", expectedRevision: existing.revision })).sheet;
   }
   await updateScene(ctx, { locationId, status: "drawing", error: null });
   const comment = typeof value.comment === "string" && value.comment.trim() ? value.comment.trim() : null;
@@ -155,7 +156,9 @@ export async function saveSheet(campaignId: string, value: unknown) {
   const sheet = parseSceneSheet(value.sheet);
   if (!sheet || !sheet.features.length) throw new PersistenceError("validation");
   const ctx = await live2dContext(campaignId);
-  return saveScene(ctx, { locationId: value.locationId, sheet, source: "owner", expectedRevision: value.expectedRevision });
+  // ENGINE_2D_2: the values the owner changed (weather, a feature's shape or state) are marked as the owner's here.
+  const before = sceneOf(await boardOf(ctx), value.locationId)?.sheet ?? null;
+  return saveScene(ctx, { locationId: value.locationId, sheet: ownerSheet(before, sheet), source: "owner", expectedRevision: value.expectedRevision });
 }
 
 type DrawOptions = { comment: string | null; redraws: number; extraCostUsdMicros: number };

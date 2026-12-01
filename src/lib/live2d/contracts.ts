@@ -22,6 +22,38 @@ export const FEATURE_STATES: FeatureState[] = ["open", "closed", "lit", "unlit",
 /** ENGINE_2D_1: the weather of a scene, as the records say (no campaign field held it before this stage). */
 export type SceneWeather = "clear" | "overcast" | "rain" | "snow" | "fog";
 export const SCENE_WEATHERS: SceneWeather[] = ["clear", "overcast", "rain", "snow", "fog"];
+/** ENGINE_2D_2: what a feature looks like, as one word of a closed vocabulary the renderer can draw (a headframe is a
+ * `tower`, a ford a `ford`) — set by the DM or the owner, never read out of a label. Absent means not recorded. */
+export type FeatureShape = "tower" | "wheel" | "arch" | "door" | "gate" | "stairs" | "pit" | "fire" | "hearth" | "table" | "counter" | "barrel" |
+  "crate" | "stone" | "post" | "well" | "bridge" | "ford" | "tree" | "wall" | "cart" | "rack" | "altar" | "bed";
+export const FEATURE_SHAPES: FeatureShape[] = ["tower", "wheel", "arch", "door", "gate", "stairs", "pit", "fire", "hearth", "table", "counter", "barrel",
+  "crate", "stone", "post", "well", "bridge", "ford", "tree", "wall", "cart", "rack", "altar", "bed"];
+/** ENGINE_2D_2: the documented words a sheet in Russian may use for a shape or the weather (the sheet's language); the
+ * parser maps them to the English enum and drops anything else. Whole words, lowercase. */
+export const SHAPE_WORDS_RU: Record<FeatureShape, readonly string[]> = {
+  tower: ["башня", "вышка", "копёр", "копер"], wheel: ["колесо"], arch: ["арка"], door: ["дверь"], gate: ["ворота", "решётка", "решетка"],
+  stairs: ["лестница", "ступени"], pit: ["яма"], fire: ["костёр", "костер", "огонь", "жаровня"], hearth: ["очаг", "камин"], table: ["стол"],
+  counter: ["стойка", "прилавок"], barrel: ["бочка", "бочки"], crate: ["ящик", "сундук"], stone: ["камень", "камни", "валун"], post: ["столб", "кол", "вешка"],
+  well: ["колодец"], bridge: ["мост"], ford: ["брод"], tree: ["дерево"], wall: ["стена", "изгородь", "забор"], cart: ["телега", "тележка", "повозка"],
+  rack: ["оружейная", "пирамида"], altar: ["алтарь"], bed: ["кровать", "постель"],
+};
+export const WEATHER_WORDS_RU: Record<SceneWeather, readonly string[]> = {
+  clear: ["ясно", "ясная"], overcast: ["пасмурно", "облачно"], rain: ["дождь"], snow: ["снег"], fog: ["туман"],
+};
+/** One shape word (the enum, or a documented Russian word), else null. */
+export function featureShapeOf(value: unknown): FeatureShape | null {
+  if (typeof value !== "string") return null;
+  const word = value.trim().toLocaleLowerCase();
+  return FEATURE_SHAPES.find((row) => row === word || SHAPE_WORDS_RU[row].includes(word)) ?? null;
+}
+/** One weather word (the enum, or a documented Russian word), else null. */
+export function sceneWeatherOf(value: unknown): SceneWeather | null {
+  if (typeof value !== "string") return null;
+  const word = value.trim().toLocaleLowerCase();
+  return SCENE_WEATHERS.find((row) => row === word || WEATHER_WORDS_RU[row].includes(word)) ?? null;
+}
+/** ENGINE_2D_2: which of the sheet's recorded values the owner set (by key); a later sheet write by a model keeps them. */
+export type SheetOwnerSet = { weather?: true; shape?: string[]; state?: string[] };
 export type SheetFeature = {
   /** Stable key within the sheet (lowercase, dashes). */
   key: string;
@@ -39,6 +71,8 @@ export type SheetFeature = {
   targetLocationId: string | null;
   /** ENGINE_2D_1: its state now, when the sheet holds one (the DM may set it, the owner may edit it); absent = null. */
   state?: FeatureState | null;
+  /** ENGINE_2D_2: what it looks like, one word the renderer draws (the DM may set it, the owner may edit it); absent = null. */
+  shape?: FeatureShape | null;
 };
 /** A person the story put in this place, and the feature they stand at (from the narration). */
 export type SheetPerson = { name: string; entityId: string | null; at: string | null };
@@ -58,6 +92,8 @@ export type SceneSheet = {
   crowded: boolean;
   /** ENGINE_2D_1: the weather now, when the records hold it (the DM may set it, the owner may edit it); absent = null. */
   weather?: SceneWeather | null;
+  /** ENGINE_2D_2: the values the owner set (weather, a feature's shape or state); a model's later sheet keeps them. */
+  ownerSet?: SheetOwnerSet;
   /** Fix S3-accept Б2: the language the player-facing text (summary, descriptions, light, never) is written in — set
    * when it is the campaign's; absent on sheets written in plain English before (the one-time redo sets it). */
   language?: "ru" | "en";
@@ -206,7 +242,16 @@ export function parseSheetFeature(raw: unknown): SheetFeature | null {
   if (!label) return null;
   const brief = str(raw.brief, 240);
   return { key: String(raw.key), label, kind: raw.kind, description: str(raw.description, 240), ...(brief ? { brief } : {}), mustShow: raw.mustShow === true,
-    targetLocationId: isUuid(raw.targetLocationId) ? raw.targetLocationId : null, ...(oneOf(FEATURE_STATES, raw.state) ? { state: raw.state } : {}) };
+    targetLocationId: isUuid(raw.targetLocationId) ? raw.targetLocationId : null, ...(oneOf(FEATURE_STATES, raw.state) ? { state: raw.state } : {}),
+    ...(featureShapeOf(raw.shape) ? { shape: featureShapeOf(raw.shape)! } : {}) };
+}
+/** The owner's marks, kept only for the features the sheet has; null when there are none. */
+function parseOwnerSet(raw: unknown, keys: ReadonlySet<string>): { ownerSet: SheetOwnerSet } | null {
+  if (!isRecord(raw)) return null;
+  const list = (v: unknown) => (Array.isArray(v) ? [...new Set(v.filter((row): row is string => typeof row === "string" && keys.has(row)))].slice(0, 24) : []);
+  const shape = list(raw.shape), state = list(raw.state);
+  const out: SheetOwnerSet = { ...(raw.weather === true ? { weather: true as const } : {}), ...(shape.length ? { shape } : {}), ...(state.length ? { state } : {}) };
+  return Object.keys(out).length ? { ownerSet: out } : null;
 }
 export function parseSceneSheet(raw: unknown): SceneSheet | null {
   if (!isRecord(raw)) return null;
@@ -228,7 +273,8 @@ export function parseSceneSheet(raw: unknown): SceneSheet | null {
     timeOfDay: str(raw.timeOfDay, 40) || null,
     never: Array.isArray(raw.never) ? raw.never.map((row) => str(row, 120)).filter(Boolean).slice(0, 12) : [],
     crowded: raw.crowded === true,
-    ...(oneOf(SCENE_WEATHERS, raw.weather) ? { weather: raw.weather } : {}),
+    ...(sceneWeatherOf(raw.weather) ? { weather: sceneWeatherOf(raw.weather)! } : {}),
+    ...(parseOwnerSet(raw.ownerSet, keys) ?? {}),
     ...(raw.language === "ru" || raw.language === "en" ? { language: raw.language } : {}),
   };
 }

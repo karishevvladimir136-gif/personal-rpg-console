@@ -11,7 +11,7 @@ import { loadMapLayout } from "@/lib/map/placement-client";
 import { appendToComposerDraft, draftStorage } from "@/lib/ui/composer-draft";
 import { anchorFor, pictureCostUsdMicros, type PublicPicture } from "@/lib/visual-frame/pictures";
 import { usd } from "@/lib/visual-frame/fal-image";
-import { emptyLive2dBoard, regionMapOf, sceneOf, FEATURE_STATES, MARKER_VISIBILITIES, SCENE_WEATHERS, type FeatureState, type Live2dBoard, type MarkerVisibility, type Poi, type SceneSheet, type SceneWeather } from "@/lib/live2d/contracts";
+import { emptyLive2dBoard, regionMapOf, sceneOf, FEATURE_SHAPES, FEATURE_STATES, MARKER_VISIBILITIES, SCENE_WEATHERS, type FeatureShape, type FeatureState, type Live2dBoard, type MarkerVisibility, type Poi, type SceneSheet, type SceneWeather } from "@/lib/live2d/contracts";
 import { defaultLive2dTransport, type Live2dAction, type Live2dTransport } from "@/lib/live2d/client";
 import { live2dCrumbs, live2dMapOpening, live2dOpeningLevel, live2dView, parentChain, type Live2dLevel, type Live2dPin } from "@/lib/live2d/hierarchy";
 import { markerLabel, trackedPlaceIds, visiblePins } from "@/lib/live2d/markers";
@@ -53,7 +53,13 @@ type Position = { level: Live2dLevel; focusId: string | null };
 
 const pct = (value: number) => `${(value * 100).toFixed(2)}%`;
 /** ENGINE_2D_1: the scene sheet's editable part — the words, the weather, and each feature's state (null = not recorded). */
-type SheetDraft = { summary: string; light: string; never: string; weather: SceneWeather | null; states: Record<string, FeatureState | null> };
+type SheetDraft = { summary: string; light: string; never: string; weather: SceneWeather | null; states: Record<string, FeatureState | null>; shapes: Record<string, FeatureShape | null> };
+/** ENGINE_2D_2: the shape words as the owner reads them. */
+const featureShapeWord = (value: FeatureShape, language: "ru" | "en") => (language === "ru"
+  ? { tower: "башня", wheel: "колесо", arch: "арка", door: "дверь", gate: "ворота", stairs: "лестница", pit: "яма", fire: "огонь", hearth: "очаг", table: "стол",
+    counter: "стойка", barrel: "бочка", crate: "ящик", stone: "камни", post: "столб", well: "колодец", bridge: "мост", ford: "брод", tree: "дерево", wall: "стена",
+    cart: "телега", rack: "оружейная стойка", altar: "алтарь", bed: "кровать" } as Record<FeatureShape, string>
+  : null)?.[value] ?? value;
 const weatherWord = (value: SceneWeather, language: "ru" | "en") => (language === "ru"
   ? { clear: "ясно", overcast: "пасмурно", rain: "дождь", snow: "снег", fog: "туман" } : { clear: "clear", overcast: "overcast", rain: "rain", snow: "snow", fog: "fog" })[value];
 const featureStateWord = (value: FeatureState, language: "ru" | "en") => (language === "ru"
@@ -461,13 +467,15 @@ function SceneLevel({ snapshot, play, board, locationId, urlFor, anchorUrl, send
     : scene.status === "draft" ? { text: c("Лист сцены готов; картинка ещё не нарисована.", "The scene sheet is ready; the picture is not drawn yet."), warn: false } : null;
   const price = usd(pictureCostUsdMicros("quality", "scene"));
   const draft: SheetDraft = sheetDraft ?? (scene
-    ? { summary: scene.sheet.summary, light: scene.sheet.light, never: scene.sheet.never.join("\n"), weather: scene.sheet.weather ?? null, states: Object.fromEntries(scene.sheet.features.map((row) => [row.key, row.state ?? null])) }
-    : { summary: "", light: "", never: "", weather: null, states: {} });
+    ? { summary: scene.sheet.summary, light: scene.sheet.light, never: scene.sheet.never.join("\n"), weather: scene.sheet.weather ?? null, states: Object.fromEntries(scene.sheet.features.map((row) => [row.key, row.state ?? null])),
+      shapes: Object.fromEntries(scene.sheet.features.map((row) => [row.key, row.shape ?? null])) }
+    : { summary: "", light: "", never: "", weather: null, states: {}, shapes: {} });
   const saveSheet = () => {
     if (!scene) return;
-    // ENGINE_2D_1: the weather and each feature's state are the owner's to set (absent = not recorded).
+    // ENGINE_2D_1/2: the weather and each feature's state and shape are the owner's to set (absent = not recorded); the
+    // server marks what the owner changed so a later sheet from the model keeps it.
     const sheet: SceneSheet = { ...scene.sheet, summary: draft.summary.trim(), light: draft.light.trim(), never: draft.never.split(/\n/).map((row) => row.trim()).filter(Boolean),
-      weather: draft.weather, features: scene.sheet.features.map((row) => ({ ...row, state: draft.states[row.key] ?? null })) };
+      weather: draft.weather, features: scene.sheet.features.map((row) => ({ ...row, state: draft.states[row.key] ?? null, shape: draft.shapes[row.key] ?? null })) };
     void send("scene.sheet.save", { locationId: scene.locationId, expectedRevision: scene.revision, sheet });
   };
   const token = (poi: Poi) => {
@@ -544,14 +552,20 @@ function SceneLevel({ snapshot, play, board, locationId, urlFor, anchorUrl, send
             </label>
             {scene.sheet.features.length > 0 && (
               <fieldset className={s.field} style={{ border: 0, padding: 0, margin: 0 }}>
-                <legend>{c("Состояние вещей", "What each thing is doing")}</legend>
+                <legend>{c("Вид и состояние вещей", "What each thing looks like and is doing")}</legend>
                 {scene.sheet.features.map((row) => (
                   <label key={row.key} className={r.row} style={{ justifyContent: "space-between" }}>
                     <span>{row.label}</span>
-                    <select value={draft.states[row.key] ?? ""} onChange={(event) => setSheetDraft({ ...draft, states: { ...draft.states, [row.key]: (event.target.value || null) as FeatureState | null } })}>
-                      <option value="">{c("не записано", "not recorded")}</option>
-                      {FEATURE_STATES.map((state) => <option key={state} value={state}>{featureStateWord(state, language)}</option>)}
-                    </select>
+                    <span className={r.row}>
+                      <select aria-label={c("Вид", "Shape")} value={draft.shapes[row.key] ?? ""} onChange={(event) => setSheetDraft({ ...draft, shapes: { ...draft.shapes, [row.key]: (event.target.value || null) as FeatureShape | null } })}>
+                        <option value="">{c("вид не записан", "shape not recorded")}</option>
+                        {FEATURE_SHAPES.map((shape) => <option key={shape} value={shape}>{featureShapeWord(shape, language)}</option>)}
+                      </select>
+                      <select aria-label={c("Состояние", "State")} value={draft.states[row.key] ?? ""} onChange={(event) => setSheetDraft({ ...draft, states: { ...draft.states, [row.key]: (event.target.value || null) as FeatureState | null } })}>
+                        <option value="">{c("не записано", "not recorded")}</option>
+                        {FEATURE_STATES.map((state) => <option key={state} value={state}>{featureStateWord(state, language)}</option>)}
+                      </select>
+                    </span>
                   </label>
                 ))}
               </fieldset>

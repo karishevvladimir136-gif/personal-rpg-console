@@ -5,7 +5,7 @@
 // invented marker). The paid calls live in server/; this file is testable alone.
 import type { CampaignSnapshot } from "../persistence/contracts.ts";
 import type { Live2dScene, Poi, SceneCheck, SceneSheet, SheetFeature } from "./contracts.ts";
-import { KEY_PATTERN, parseSceneSheet } from "./contracts.ts";
+import { FEATURE_SHAPES, KEY_PATTERN, parseSceneSheet, SCENE_WEATHERS, type SheetOwnerSet } from "./contracts.ts";
 import { foreignTexts, withLanguageMark, type SheetLanguage } from "./scene-language.ts";
 
 /** Fix S3-accept Б3 (the owner: «точек пока мало»): a scene has 5–8 hotspots — every thing a player would look at or
@@ -62,12 +62,15 @@ export function sheetRequest(source: SheetSource) {
   const system = [
     "You write the scene sheet of one place of an illustrated role-playing campaign: what an illustrator must draw so that the picture never contradicts the story, and what a player can click in it.",
     "Reply with one JSON object only, no prose:",
-    "{\"summary\":\"...\",\"features\":[{\"key\":\"...\",\"label\":\"...\",\"kind\":\"entrance|exit|object|feature\",\"description\":\"...\",\"brief\":\"...\",\"mustShow\":true,\"targetLocationId\":null}],\"people\":[{\"name\":\"...\",\"entityId\":null,\"at\":\"<feature key or null>\"}],\"light\":\"...\",\"timeOfDay\":\"...\",\"never\":[\"...\"],\"crowded\":false}",
+    "{\"summary\":\"...\",\"features\":[{\"key\":\"...\",\"label\":\"...\",\"kind\":\"entrance|exit|object|feature\",\"description\":\"...\",\"brief\":\"...\",\"mustShow\":true,\"targetLocationId\":null,\"shape\":\"<shape word or null>\"}],\"people\":[{\"name\":\"...\",\"entityId\":null,\"at\":\"<feature key or null>\"}],\"light\":\"...\",\"timeOfDay\":\"...\",\"weather\":\"<weather word or null>\",\"never\":[\"...\"],\"crowded\":false}",
     "summary: one paragraph (60–120 words): the place as the records and the story describe it — materials, size, layout, what is where.",
     `features: ${SHEET_MIN_FEATURES}–${SHEET_MAX_FEATURES} hotspots, never fewer than ${SHEET_MIN_FEATURES} — every thing a player would look at or walk to here: the entrance and the ways out (a door, a gate, a back gate to the yard, stairs, a cellar hatch, the road), windows, a fence or a wall, the houses and sheds around, a well, barrels and crates, a counter, a stall, a shrine, a bell tower, a body, a notable object. Name first what the story and the records name; when they name fewer than ${SHEET_MIN_FEATURES}, add the plain visible parts such a place has and the records do not rule out (its door and windows, the road past it, the fence of its yard, the neighbouring houses). key: lowercase latin letters, digits and dashes, unique. label: the name in the campaign's language, as the player would say it (1–4 words). description: one sentence in the campaign's language for the player — what it is and what is known about it; it is shown when the player points at it. brief: the same thing as one clause of plain English for the illustrator. mustShow: true for the things the story relies on (at most 6). kind exit: a way to another known place; put its ID in targetLocationId when the known places below name it, else null.`,
     "people: the named people the passages put in this place right now, with the feature key they stand at (or null); entityId from the list below when the name matches, else null. People are never drawn into the background: they are shown as tokens.",
+    // ENGINE_2D_2: two closed vocabularies the renderer draws; a value outside them is dropped by the parser.
+    `shape: what the feature looks like, exactly one of these words: ${FEATURE_SHAPES.join(", ")} — the nearest silhouette (a headframe or a bell tower is tower, a market stall is counter, a fence is wall, a signpost or marker stakes are post, a chest is crate, a brazier or a campfire is fire); null when none fits.`,
+    `weather: the weather the passages imply right now, exactly one of: ${SCENE_WEATHERS.join(", ")}; null when they say nothing about it (indoors, give the weather outside only when the passages name it).`,
     "light: the light sources and their quality, one clause. timeOfDay: the time of day the passages imply, or null. never: things that must not be drawn because the story rules them out or would invent a fact (an invented forge, a second door, a lantern nobody has) — 2–6 items. crowded: true only if the place is said to be full of people (a market).",
-    `Use only what the records and passages say and what such a place plainly has; never invent people, exits to places that are not known, or story facts (a body, a hidden door, a forge nobody mentioned). Write summary, description, light and never in ${language}, the campaign's language; brief is always plain English; labels and names in ${language}.`,
+    `Use only what the records and passages say and what such a place plainly has; never invent people, exits to places that are not known, or story facts (a body, a hidden door, a forge nobody mentioned). Write summary, description, light and never in ${language}, the campaign's language; brief is always plain English; labels and names in ${language}; shape and weather are always one of the English words above (or null).`,
   ].join("\n");
   const user = [
     `The place: ${source.place.name}.`,
@@ -100,6 +103,54 @@ export function finishSheet(sheet: SceneSheet, language: SheetLanguage): SceneSh
   const keep = new Set([...sheet.features.filter((row) => row.mustShow), ...sheet.features.filter((row) => !row.mustShow)].slice(0, SHEET_MAX_FEATURES).map((row) => row.key));
   const features = sheet.features.filter((row) => keep.has(row.key));
   return withLanguageMark({ ...sheet, features, people: sheet.people.map((row) => (row.at && !keep.has(row.at) ? { ...row, at: null } : row)) }, language);
+}
+/** A copy of an object without the named fields. */
+function omit<T extends object, K extends keyof T>(value: T, ...keys: K[]): Omit<T, K> {
+  const out = { ...value };
+  for (const key of keys) delete out[key];
+  return out;
+}
+/** ENGINE_2D_2: the owner's edit stays the higher authority. Which recorded values (weather, a feature's shape or state)
+ * the owner's save set: the ones it changed from the stored sheet, plus the ones the owner had set before. */
+export function ownerMarks(before: SceneSheet | null, edited: SceneSheet): SheetOwnerSet {
+  const had = before?.ownerSet ?? {};
+  const old = new Map((before?.features ?? []).map((row) => [row.key, row]));
+  const keys = new Set(edited.features.map((row) => row.key));
+  const changed = (field: "shape" | "state") => edited.features.filter((row) => (row[field] ?? null) !== (old.get(row.key)?.[field] ?? null)).map((row) => row.key);
+  const merge = (field: "shape" | "state") => [...new Set([...(had[field] ?? []).filter((key) => keys.has(key)), ...changed(field)])];
+  const shape = merge("shape"), state = merge("state");
+  const weather = had.weather === true || (edited.weather ?? null) !== (before?.weather ?? null);
+  return { ...(weather ? { weather: true as const } : {}), ...(shape.length ? { shape } : {}), ...(state.length ? { state } : {}) };
+}
+/** The sheet as the owner saves it: its owner marks computed here (a client never sets them). */
+export function ownerSheet(before: SceneSheet | null, edited: SceneSheet): SceneSheet {
+  const rest = omit(edited, "ownerSet");
+  const marks = ownerMarks(before, rest);
+  return Object.keys(marks).length ? { ...rest, ownerSet: marks } : rest;
+}
+/** A model's new sheet over a stored one: every value the owner set (weather, a feature's shape or state, matched by
+ * key) stays as the owner set it, and the marks carry over; everything else is the new sheet's. */
+export function keepOwnerValues(before: SceneSheet | null, written: SceneSheet): SceneSheet {
+  const marks = before?.ownerSet;
+  if (!before || !marks) return written;
+  const old = new Map(before.features.map((row) => [row.key, row]));
+  const features = written.features.map((row) => {
+    const prior = old.get(row.key);
+    if (!prior) return row;
+    let next = row;
+    for (const field of ["shape", "state"] as const) {
+      if (!marks[field]?.includes(row.key)) continue;
+      const without = omit(next, field);
+      next = prior[field] ? { ...without, [field]: prior[field] } : without;
+    }
+    return next;
+  });
+  const keys = new Set(features.map((row) => row.key));
+  const kept = (field: "shape" | "state") => (marks[field] ?? []).filter((key) => keys.has(key));
+  const ownerSet: SheetOwnerSet = { ...(marks.weather ? { weather: true as const } : {}), ...(kept("shape").length ? { shape: kept("shape") } : {}), ...(kept("state").length ? { state: kept("state") } : {}) };
+  const rest = omit(written, "weather", "ownerSet");
+  const weather = marks.weather ? before.weather ?? null : written.weather ?? null;
+  return { ...rest, features, ...(weather ? { weather } : {}), ...(Object.keys(ownerSet).length ? { ownerSet } : {}) };
 }
 export function parseSheetReply(text: string): SceneSheet | null {
   const start = text.indexOf("{"), end = text.lastIndexOf("}");

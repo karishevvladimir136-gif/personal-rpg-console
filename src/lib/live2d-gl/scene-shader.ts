@@ -9,6 +9,7 @@
 // One source, two programs: COMPOSED picks the variant at compile time, so (a) never compiles (b)'s code (a GPU
 // compiles lazily, on the first draw; under software GL the whole of (b) took seconds).
 import { FIGURE, MATERIAL, NOISE, SNAP } from "./glsl.ts";
+import { SHAPES } from "./shapes-glsl.ts";
 export { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 
 export const MAX_PROPS = 16, MAX_FIGURES = 12, MAX_LIGHTS = 12, MAX_HOTSPOTS = 16;
@@ -33,6 +34,9 @@ uniform highp sampler2D uCells;
 uniform sampler2D uLut;
 uniform vec4 uProp[${MAX_PROPS}];    // x, y, w, h in cells
 uniform vec4 uPropB[${MAX_PROPS}];   // type, state, seed, hot (0 none, 1 a hotspot, 2 hovered or picked)
+uniform vec4 uPropC[${MAX_PROPS}];   // ENGINE_2D_2: shape (0 none, 1.. FEATURE_SHAPES), 0, 0, 0
+uniform int uTower;          // ENGINE_2D_2: how the theme draws a tower: 0 a timber headframe, 1 stone
+uniform vec4 uStream;        // ENGINE_2D_2: a stream across the floor where a ford is: centre row (cells), half width (cells), on (1)
 uniform int uPropCount;
 uniform vec4 uFig[${MAX_FIGURES}];   // x, y (cell), side, hot
 uniform vec4 uFigB[${MAX_FIGURES}];  // weapon, seed, 0, 0
@@ -52,6 +56,7 @@ float luma(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
 ${MATERIAL}
 ${SNAP}
 ${FIGURE}
+${SHAPES}
 
 ivec4 cellData(ivec2 c) {
   c = clamp(c, ivec2(0), uGrid - 1);
@@ -99,6 +104,13 @@ vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap) {
     vec2 s = g * 3.0; s.x += mod(floor(s.y), 2.0) * 0.5; vec2 f = fract(s);
     float e = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
     c = mix(vec3(0.36, 0.34, 0.31), vec3(0.50, 0.47, 0.42), hash(floor(s))) * (e < 0.12 ? 0.6 : 1.0);
+  }
+  // ENGINE_2D_2: the stream a ford crosses, across the whole floor, its banks wavering
+  if (uStream.z > 0.0) {
+    float centre = uStream.x + 0.35 * sin(g.x * 0.55 + 1.3) + 0.2 * sin(g.x * 1.7);
+    float d = abs(g.y - centre) - uStream.y - (noise(g * 2.0) - 0.5) * 0.25;
+    if (d < 0.0) c = material(3, g, local, cell) * (d > -0.12 ? 1.25 : 1.0);
+    else if (d < 0.14) c = mix(c, vec3(0.30, 0.27, 0.22), 0.6);
   }
   // shade under the back wall and the side walls
   if (cell.y == uBackRows && local.y < 0.22 && uLayout != 4) c *= 0.62;
@@ -195,19 +207,29 @@ vec3 fire(vec2 l, float strength) {
 }
 
 // A prop's colour (alpha 0 where the floor shows through); emit: its own light.
-vec4 drawProp(int type, int state, float seed, vec2 pl, vec2 a, vec2 size, vec2 g, ivec2 cell, out vec3 emit) {
+// ENGINE_2D_2: shape — a recorded shape word draws the thing as that shape (shapes-glsl.ts); a back opening takes
+// a door's square frame or a gate's wide one with its portcullis.
+vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec2 g, ivec2 cell, out vec3 emit) {
   emit = vec3(0.0);
   int cover = uMat[1], wall = uMat[3];
   bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
-  if (type == 0) { // an opening in the back: an arch in its frame
+  if (shape > 0 && (type >= 4 || ((type == 1 || type == 2 || type == 3) && shape != 3 && shape != 4 && shape != 5))) return drawShape(shape, state, seed, a, size, g, cell, emit);
+  if (type == 0) { // an opening in the back: an arch in its frame (a door: square; a gate: wide, with a portcullis)
     vec2 q = a - vec2(size.x * 0.5, 0.0);
-    float hw = size.x * 0.34; float top = size.y * 0.18;
-    bool inside = abs(q.x) < hw && (a.y > top + hw * 0.5 || length(vec2(q.x / hw, (a.y - top - hw * 0.5) / (hw * 0.5))) < 1.0);
-    bool frame = abs(q.x) < hw + 2.0 && a.y > top - 2.0 && !inside && (a.y > top + hw * 0.5 - 2.0 || length(vec2(q.x / (hw + 2.0), (a.y - top - hw * 0.5) / (hw * 0.5 + 2.0))) < 1.0);
-    int frameMat = uLayout == 2 ? 2 : wall;
+    bool square = shape == 4, gate = shape == 5;
+    float hw = size.x * (gate ? 0.42 : square ? 0.28 : 0.34); float top = size.y * (square ? 0.3 : 0.18);
+    bool inside = abs(q.x) < hw && (a.y > top + hw * 0.5 || (square ? a.y > top : length(vec2(q.x / hw, (a.y - top - hw * 0.5) / (hw * 0.5))) < 1.0));
+    bool frame = abs(q.x) < hw + 2.0 && a.y > top - 2.0 && !inside && (a.y > top + hw * 0.5 - 2.0 || square || length(vec2(q.x / (hw + 2.0), (a.y - top - hw * 0.5) / (hw * 0.5 + 2.0))) < 1.0);
+    int frameMat = uLayout == 2 ? 2 : square ? 2 : wall;
     if (frame) return vec4(material(frameMat, g, fract(g), cell) * 0.9, 1.0);
     if (!inside) return vec4(0.0);
     vec3 dark = vec3(0.035, 0.03, 0.03);
+    if (gate) { // the portcullis: drawn up into the arch when open
+      float drop = open ? (size.y - top) * 0.3 : size.y;
+      if (a.y < top + drop && (mod(q.x + hw, 4.0) < 1.2 || mod(a.y, 5.0) < 1.2) && !(broken && hash(floor(a / 3.0) + seed) > 0.6)) return vec4(vec3(0.17, 0.17, 0.19) * 1.5, 1.0);
+      return vec4(dark * (0.6 + 0.4 * a.y / size.y), 1.0);
+    }
+    if (square && open) { if (q.x < -hw + 3.0) return vec4(material(2, g, fract(g), cell) * 0.75, 1.0); return vec4(dark, 1.0); }
     if (closed || broken) {
       if (uLayout == 2) { // a mine mouth boarded crosswise
         float d1 = abs((a.x - size.x * 0.5) - (a.y - size.y * 0.55)), d2 = abs((a.x - size.x * 0.5) + (a.y - size.y * 0.55));
@@ -329,35 +351,38 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
   else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, sky, emit);
   else c = drawHorizon(d, g, local, cell, ap, sky);
   if (sky) { float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y); c = skyColor((pq.y - top) / max(0.01, bottom - top), ap); emit = c; c = vec3(0.0); }
-  // props, back to front; each casts a short shadow on the floor
+  // props, back to front; each casts a short shadow on the floor. One call site of drawProp (k: the pixel, its four
+  // neighbours for the outline, the shadow's offset), so the compiler inlines it once.
   for (int i = 0; i < ${MAX_PROPS}; i++) {
     if (i >= uPropCount) break;
     vec4 r = uProp[i]; vec4 b = uPropB[i];
     vec2 size = r.zw * PX;
     vec2 a = floor((g - r.xy) * PX) + 0.5;
-    int type = int(b.x + 0.5), state = int(b.y + 0.5), hot = int(b.w + 0.5);
-    vec3 e;
-    if (kind == 0 && type >= 4) {
-      vec2 sa = a - vec2(2.0, 1.0);
-      if (sa.x >= 0.0 && sa.y >= 0.0 && sa.x < size.x && sa.y < size.y) { vec3 e2; if (drawProp(type, state, b.z, sa / size, sa, size, g, cell, e2).a > 0.0 && a.y > size.y * 0.5) c *= 0.6; }
-    }
-    if (a.x < -1.0 || a.y < -1.0 || a.x > size.x || a.y > size.y) continue;
+    if (a.x < -3.0 || a.y < -2.0 || a.x > size.x + 2.0 || a.y > size.y + 2.0) continue;
+    int type = int(b.x + 0.5), state = int(b.y + 0.5), hot = int(b.w + 0.5), shape = int(uPropC[i].x + 0.5);
     bool within = a.x >= 0.0 && a.y >= 0.0 && a.x < size.x && a.y < size.y;
-    vec4 p = within ? drawProp(type, state, b.z, a / size, a, size, g, cell, e) : vec4(0.0);
-    if (p.a == 0.0 && type >= 4) { // a dark outline one art pixel round the thing
-      vec3 e2; bool edge = false;
-      for (int k = 0; k < 4; k++) {
-        vec2 n = a + (k == 0 ? vec2(1.0, 0.0) : k == 1 ? vec2(-1.0, 0.0) : k == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0));
-        if (n.x >= 0.0 && n.y >= 0.0 && n.x < size.x && n.y < size.y && drawProp(type, state, b.z, n / size, n, size, g, cell, e2).a > 0.0) { edge = true; break; }
-      }
-      if (edge) { c = vec3(0.05, 0.04, 0.035); emit = vec3(0.0); sky = false; }
+    vec4 p = vec4(0.0); vec3 e = vec3(0.0); bool edge = false, shade = false;
+    for (int k = 0; k < 6; k++) {
+      vec2 o = k == 0 ? vec2(0.0) : k == 1 ? vec2(1.0, 0.0) : k == 2 ? vec2(-1.0, 0.0) : k == 3 ? vec2(0.0, 1.0) : k == 4 ? vec2(0.0, -1.0) : vec2(-2.0, -1.0);
+      if (k > 0 && type < 4) break;
+      if (k == 5 && (kind != 0 || edge || a.y <= size.y * 0.5)) break;
+      if (k > 0 && k < 5 && edge) continue;
+      vec2 n = a + o;
+      if (n.x < 0.0 || n.y < 0.0 || n.x >= size.x || n.y >= size.y) continue;
+      vec3 e2;
+      vec4 col = drawProp(type, state, shape, b.z, n, size, g, cell, e2);
+      if (k == 0) { p = col; e = e2; if (p.a > 0.0) break; }
+      else if (k < 5) edge = col.a > 0.0;
+      else shade = col.a > 0.0;
     }
+    if (shade) c *= 0.6;
+    if (edge) { c = vec3(0.05, 0.04, 0.035); emit = vec3(0.0); sky = false; }
     if (!within) continue;
     if (p.a > 0.0) { c = p.rgb; emit = e; sky = false; if (hot == 2) c = c * 1.25 + BRONZE * 0.12; }
     if (hot > 0) {
-      float edge = min(min(a.x, size.x - a.x), min(a.y, size.y - a.y));
+      float hedge = min(min(a.x, size.x - a.x), min(a.y, size.y - a.y));
       bool corner = (a.x < 4.0 || a.x > size.x - 4.0) && (a.y < 4.0 || a.y > size.y - 4.0);
-      if (edge < 1.0 && (hot == 2 || corner)) { c = BRONZE * (hot == 2 ? 1.15 : 0.75 + 0.25 * sin(uTime * 3.0)); emit = hot == 2 ? BRONZE * 0.4 : vec3(0.0); sky = false; }
+      if (hedge < 1.0 && (hot == 2 || corner)) { c = BRONZE * (hot == 2 ? 1.15 : 0.75 + 0.25 * sin(uTime * 3.0)); emit = hot == 2 ? BRONZE * 0.4 : vec3(0.0); sky = false; }
     }
   }
   // people

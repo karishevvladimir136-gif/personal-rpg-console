@@ -16,10 +16,13 @@ export type SceneLayout = "inside" | "court" | "yard" | "street" | "open";
 export type ThemeLight = { name: string; color: string; flicker: number; use: "feature" | "ambient" };
 /** A ramp of the palette: eight shades from near-black to its lightest. */
 export type Ramp = { name: string; dark: string; light: string };
-export type PlaceTheme = EngineTheme & { layout: SceneLayout; ramps: Ramp[]; lights: ThemeLight[] };
+/** ENGINE_2D_2: how the kind draws a feature whose shape is a tower — a timber headframe with its wheel (a mine), or stone. */
+export type TowerStyle = "headframe" | "stone";
+export type PlaceTheme = EngineTheme & { layout: SceneLayout; ramps: Ramp[]; lights: ThemeLight[]; tower: TowerStyle };
 
 export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
   mine: {
+    tower: "headframe",
     ground: "earth", cover: "wood", difficult: "stone", wall: "stone", elevation: "stone", layout: "yard",
     ramps: [
       { name: "rock", dark: "#0e0d0c", light: "#aaa39a" }, { name: "spoil earth", dark: "#140c06", light: "#b08656" },
@@ -29,6 +32,7 @@ export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
     lights: [{ name: "miner's lamp", color: "#ffe39a", flicker: 0.15, use: "feature" }, { name: "pitch torch", color: "#ff9a40", flicker: 0.55, use: "feature" }],
   },
   village: {
+    tower: "stone",
     ground: "earth", cover: "wood", difficult: "stone", wall: "wood", elevation: "stone", layout: "street",
     ramps: [
       { name: "thatch", dark: "#1a1405", light: "#e2c274" }, { name: "timber", dark: "#150c06", light: "#ac7648" },
@@ -38,6 +42,7 @@ export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
     lights: [{ name: "lantern", color: "#ffc870", flicker: 0.2, use: "feature" }, { name: "window glow", color: "#ffbe62", flicker: 0.05, use: "ambient" }],
   },
   road: {
+    tower: "stone",
     ground: "earth", cover: "stone", difficult: "water", wall: "stone", elevation: "stone", layout: "open",
     ramps: [
       { name: "heather", dark: "#120a12", light: "#b47ea2" }, { name: "moor earth", dark: "#120d07", light: "#a88c60" },
@@ -47,6 +52,7 @@ export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
     lights: [{ name: "wayside lantern", color: "#ffd488", flicker: 0.25, use: "feature" }],
   },
   inn: {
+    tower: "stone",
     ground: "wood", cover: "wood", difficult: "wood", wall: "wood", elevation: "stone", layout: "inside",
     ramps: [
       { name: "oak", dark: "#1a0f08", light: "#cc8c50" }, { name: "plaster", dark: "#15120f", light: "#dccfb2" },
@@ -56,6 +62,7 @@ export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
     lights: [{ name: "hearth", color: "#ffa24a", flicker: 0.5, use: "feature" }, { name: "lamp fill", color: "#ffc27a", flicker: 0.08, use: "ambient" }],
   },
   hall: {
+    tower: "stone",
     ground: "stone", cover: "wood", difficult: "stone", wall: "stone", elevation: "stone", layout: "court",
     ramps: [
       { name: "ashlar", dark: "#0e0f13", light: "#bcbfc8" }, { name: "dark oak", dark: "#140b06", light: "#a6724a" },
@@ -65,6 +72,7 @@ export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
     lights: [{ name: "brazier", color: "#ff9440", flicker: 0.6, use: "feature" }, { name: "candle fill", color: "#ffd890", flicker: 0.1, use: "ambient" }],
   },
   other: {
+    tower: "stone",
     ground: "earth", cover: "wood", difficult: "stone", wall: "stone", elevation: "stone", layout: "yard",
     ramps: [
       { name: "stone", dark: "#0f0f10", light: "#b4b0a8" }, { name: "wood", dark: "#160d06", light: "#b07c4c" },

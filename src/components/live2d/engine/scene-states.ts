@@ -2,7 +2,8 @@
 // day × two weathers — built on the server from the synthetic records
 // (src/lib/ui/preview/greywater-fixture.ts) through the same builder the app uses.
 import { engineSceneState, placeRoleOf, type EngineSceneState } from "@/lib/live2d/engine/scene-state";
-import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
+import { engineHash, type EngineLanguage } from "@/lib/live2d/engine/battle-state";
+import type { FeatureShape, FeatureState } from "@/lib/live2d/contracts";
 import { GREYWATER, GREYWATER_IDS, GREYWATER_PLACES, greywaterPois, greywaterRegionMap, greywaterSheet, greywaterSnapshot, type GreywaterPlace } from "@/lib/ui/preview/greywater-fixture";
 
 export type SceneStateRow = { id: string; label: string; state: EngineSceneState };
@@ -22,4 +23,27 @@ export function sceneGlStates(language: EngineLanguage): SceneStateRow[] {
     const label = `${PLACE_WORD[place][ru ? 0 : 1]} · ${ru ? timeRu : time} · ${ru ? (weather === "rain" ? "дождь" : "ясно") : weather}`;
     return { id: `${place}-${time}-${weather}`, label, state };
   })));
+}
+
+/** ENGINE_2D_2 Part 1: every shape word drawn once, in three layouts (a mine yard, an inn's room, the open moor) — a gallery
+ * for the owner and the checks (`?set=shapes`). Synthetic: no records behind it; the words are the shapes' own. */
+export function shapeGalleryStates(language: EngineLanguage): SceneStateRow[] {
+  type Row = [FeatureShape, number, number, FeatureState | null, "object" | "feature"];
+  const sets: { id: string; kind: EngineSceneState["placeKind"]; rows: Row[] }[] = [
+    { id: "shapes-yard", kind: "mine", rows: [["tower", 0.12, 0.3, null, "feature"], ["wheel", 0.3, 0.42, null, "feature"], ["arch", 0.45, 0.42, "closed", "object"], ["door", 0.6, 0.42, "open", "object"],
+      ["gate", 0.8, 0.42, "open", "feature"], ["stairs", 0.15, 0.85, null, "feature"], ["pit", 0.4, 0.75, null, "object"], ["fire", 0.62, 0.8, "lit", "object"], ["tree", 0.85, 0.85, null, "feature"]] },
+    { id: "shapes-inside", kind: "inn", rows: [["hearth", 0.2, 0.3, "lit", "feature"], ["wheel", 0.5, 0.15, "lit", "object"], ["stairs", 0.85, 0.3, null, "feature"], ["table", 0.35, 0.6, "lit", "object"],
+      ["counter", 0.6, 0.55, null, "feature"], ["barrel", 0.12, 0.85, null, "feature"], ["crate", 0.32, 0.88, "closed", "object"], ["altar", 0.55, 0.88, "lit", "object"], ["bed", 0.8, 0.85, null, "object"]] },
+    { id: "shapes-open", kind: "road", rows: [["ford", 0.45, 0.42, null, "feature"], ["post", 0.65, 0.48, null, "feature"], ["bridge", 0.88, 0.4, "broken", "object"], ["post", 0.1, 0.6, null, "object"],
+      ["well", 0.3, 0.7, null, "feature"], ["wall", 0.55, 0.75, null, "feature"], ["cart", 0.8, 0.72, null, "object"], ["rack", 0.15, 0.9, null, "object"], ["stone", 0.4, 0.92, null, "feature"], ["post", 0.7, 0.92, "lit", "object"]] },
+  ];
+  return sets.map((set) => {
+    const features = set.rows.map(([shape, x, y, featureState, kind], i) => ({ key: `${shape}-${i}`, label: shape, kind, mustShow: false, state: featureState, shape, x, y }));
+    const body: Omit<EngineSceneState, "key"> = {
+      kind: "scene", version: 1, language, title: set.id, placeKind: set.kind, timeOfDay: "day", weather: null, light: "", summary: "", crowded: false, picture: null,
+      features, people: [], exits: [],
+      hotspots: features.map((row) => ({ key: row.key, kind: "feature" as const, label: row.label, note: "", x: row.x, y: row.y, approximate: false, intent: `I examine ${row.label}.` })),
+    };
+    return { id: set.id, label: set.id, state: { ...body, key: engineHash(JSON.stringify(body)) } };
+  });
 }

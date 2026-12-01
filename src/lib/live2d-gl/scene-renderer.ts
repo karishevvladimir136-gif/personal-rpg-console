@@ -106,7 +106,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
   const names = ["uRes", "uRect", "uGrid", "uVariant", "uTime", "uTod", "uWeather", "uLayout", "uBackRows", "uMat", "uAmbient", "uPicture", "uCells", "uLut",
-    "uProp", "uPropB", "uPropCount", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount"] as const;
+    "uProp", "uPropB", "uPropC", "uPropCount", "uTower", "uStream", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount"] as const;
   type Locations = Record<(typeof names)[number], WebGLUniformLocation | null>;
   // One program per variant, linked when first needed (a uniform the variant does not use has no location: a no-op).
   const programs = new Map<boolean, { program: WebGLProgram; loc: Locations }>();
@@ -160,6 +160,8 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
     gl.uniform1i(loc.uWeather, state.weather ? WEATHER[state.weather] : 0);
     gl.uniform1i(loc.uLayout, LAYOUT_CODE[theme.layout]);
     gl.uniform1iv(loc.uMat, [theme.ground, theme.cover, theme.difficult, theme.wall, theme.elevation].map((row) => MATERIAL[row]));
+    gl.uniform1i(loc.uTower, theme.tower === "headframe" ? 0 : 1);
+    gl.uniform4f(loc.uStream, composed?.stream?.row ?? 0, composed?.stream?.half ?? 0, composed?.stream ? 1 : 0, 0);
     const ambient = theme.lights.find((row) => row.use === "ambient");
     gl.uniform3fv(loc.uAmbient, ambient ? hexRgb(ambient.color) : [0, 0, 0]);
     let lut = lutCache.get(theme);
@@ -194,9 +196,9 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
     const hotOf = (key: string | null) => (!key ? 0 : key === hover || key === picked ? 2 : 1);
     const composed = model.composed;
     if (composed) {
-      const prop = new Float32Array(MAX_PROPS * 4), propB = new Float32Array(MAX_PROPS * 4);
-      composed.props.slice(0, MAX_PROPS).forEach((row, i) => { prop.set([row.x, row.y, row.w, row.h], i * 4); propB.set([row.type, row.state, row.seed, hotOf(row.hotspot)], i * 4); });
-      gl.uniform4fv(loc.uProp, prop); gl.uniform4fv(loc.uPropB, propB); gl.uniform1i(loc.uPropCount, Math.min(MAX_PROPS, composed.props.length));
+      const prop = new Float32Array(MAX_PROPS * 4), propB = new Float32Array(MAX_PROPS * 4), propC = new Float32Array(MAX_PROPS * 4);
+      composed.props.slice(0, MAX_PROPS).forEach((row, i) => { prop.set([row.x, row.y, row.w, row.h], i * 4); propB.set([row.type, row.state, row.seed, hotOf(row.hotspot)], i * 4); propC.set([row.shape, 0, 0, 0], i * 4); });
+      gl.uniform4fv(loc.uProp, prop); gl.uniform4fv(loc.uPropB, propB); gl.uniform4fv(loc.uPropC, propC); gl.uniform1i(loc.uPropCount, Math.min(MAX_PROPS, composed.props.length));
       const fig = new Float32Array(MAX_FIGURES * 4), figB = new Float32Array(MAX_FIGURES * 4);
       composed.figures.slice(0, MAX_FIGURES).forEach((row, i) => { fig.set([row.x, row.y, row.side, hotOf(row.hotspot)], i * 4); figB.set([row.weapon, row.seed, 0, 0], i * 4); });
       gl.uniform4fv(loc.uFig, fig); gl.uniform4fv(loc.uFigB, figB); gl.uniform1i(loc.uFigCount, Math.min(MAX_FIGURES, composed.figures.length));

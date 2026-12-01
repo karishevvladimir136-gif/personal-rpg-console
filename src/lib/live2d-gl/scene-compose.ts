@@ -8,7 +8,7 @@
 // thing is lit or burning. Pure and deterministic: the same state, the same place.
 // A feature with no hotspot on screen is not placed (the page lists it).
 import type { EngineSceneState } from "../live2d/engine/scene-state.ts";
-import type { FeatureState } from "../live2d/contracts.ts";
+import { FEATURE_SHAPES, type FeatureShape, type FeatureState } from "../live2d/contracts.ts";
 import { weaponCode } from "./figures.ts";
 import type { PlaceTheme, SceneLayout } from "./themes.ts";
 
@@ -19,8 +19,33 @@ export const CELL = { floor: 0, wallFace: 1, wallTop: 2, sky: 3, horizon: 4, roc
 export const PROP = { backOpening: 0, leftOpening: 1, rightOpening: 2, frontOpening: 3, object: 4, feature: 5, waymark: 6 } as const;
 export const STATE_CODE: Record<FeatureState, number> = { open: 1, closed: 2, lit: 3, unlit: 4, burning: 5, broken: 6 };
 export const LAYOUT_CODE: Record<SceneLayout, number> = { inside: 0, court: 1, yard: 2, street: 3, open: 4 };
+/** ENGINE_2D_2: the shape code the shader reads: 0 none, else 1 + the word's index in FEATURE_SHAPES. */
+export const SHAPE_CODE = Object.fromEntries(FEATURE_SHAPES.map((row, i) => [row, i + 1])) as Record<FeatureShape, number>;
+/** ENGINE_2D_2: a shape's footprint on the floor (w × foot cells) and the box it is drawn in above it (w × h cells), for
+ * an object (small) and a feature (large). A footprint of 0 rows hangs (a wheel chandelier inside): nothing is taken. */
+export type ShapeBox = { w: number; h: number; foot: number };
+const SHAPE_BOXES: Record<FeatureShape, [ShapeBox, ShapeBox]> = {
+  tower: [{ w: 2, h: 4, foot: 1 }, { w: 2, h: 4, foot: 1 }], wheel: [{ w: 2, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }],
+  arch: [{ w: 2, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }], door: [{ w: 2, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }], gate: [{ w: 2, h: 2, foot: 1 }, { w: 3, h: 2, foot: 1 }],
+  stairs: [{ w: 2, h: 2, foot: 1 }, { w: 2, h: 3, foot: 1 }], pit: [{ w: 2, h: 1, foot: 1 }, { w: 2, h: 1, foot: 1 }], fire: [{ w: 1, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }],
+  hearth: [{ w: 2, h: 3, foot: 1 }, { w: 2, h: 3, foot: 1 }], table: [{ w: 1, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }], counter: [{ w: 2, h: 2, foot: 1 }, { w: 3, h: 2, foot: 1 }],
+  barrel: [{ w: 1, h: 1, foot: 1 }, { w: 2, h: 2, foot: 1 }], crate: [{ w: 1, h: 1, foot: 1 }, { w: 2, h: 2, foot: 1 }], stone: [{ w: 1, h: 1, foot: 1 }, { w: 3, h: 2, foot: 1 }],
+  post: [{ w: 1, h: 2, foot: 1 }, { w: 3, h: 2, foot: 1 }], well: [{ w: 2, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }], bridge: [{ w: 3, h: 2, foot: 1 }, { w: 4, h: 2, foot: 1 }],
+  ford: [{ w: 4, h: 2, foot: 2 }, { w: 4, h: 2, foot: 2 }], tree: [{ w: 2, h: 3, foot: 1 }, { w: 2, h: 3, foot: 1 }], wall: [{ w: 2, h: 2, foot: 1 }, { w: 3, h: 2, foot: 1 }],
+  cart: [{ w: 2, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }], rack: [{ w: 1, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }], altar: [{ w: 2, h: 2, foot: 1 }, { w: 2, h: 2, foot: 1 }],
+  bed: [{ w: 2, h: 1, foot: 1 }, { w: 2, h: 1, foot: 1 }],
+};
+/** Where in its box (0 top … 1 bottom) a lit shape's light sits: a hearth's fire low, a lantern on its post high. */
+const LIGHT_AT: Partial<Record<number, number>> = { 9: 0.78, 10: 0.45, 8: 0.5, 2: 0.6, 23: 0.35, 15: 0.15, 1: 0.55, 7: 0.6 };
+/** Shapes that stand against the back wall when their hotspot is near it (a hearth, stairs, a door, a rack). */
+const WALL_SHAPES = new Set<FeatureShape>(["hearth", "stairs", "door", "arch", "gate", "rack"]);
+export function shapeBox(shape: FeatureShape, big: boolean, layout: SceneLayout): ShapeBox {
+  if (shape === "wheel" && layout === "inside") return { w: 2, h: 2, foot: 0 };
+  return SHAPE_BOXES[shape][big ? 1 : 0];
+}
 
-export type ComposedProp = { key: string; label: string; hotspot: string | null; type: number; x: number; y: number; w: number; h: number; state: number; seed: number };
+/** A thing of the place: drawn in its box (x, y, w, h in cells); `shape` 0 none or SHAPE_CODE. */
+export type ComposedProp = { key: string; label: string; hotspot: string | null; type: number; x: number; y: number; w: number; h: number; state: number; shape: number; seed: number };
 export type ComposedFigure = { key: string; name: string; initials: string; hotspot: string | null; x: number; y: number; side: 0 | 1 | 2; weapon: number; seed: number };
 /** A light in place units (0..1 of the place's width and height); radius in units of the place's height. */
 export type ComposedLight = { x: number; y: number; radius: number; color: [number, number, number]; strength: number; flicker: number };
@@ -31,6 +56,8 @@ export type ComposedScene = {
   props: ComposedProp[]; figures: ComposedFigure[]; lights: ComposedLight[];
   /** Features the place has but no hotspot puts on screen: listed by the page, never guessed. */
   unplaced: string[];
+  /** ENGINE_2D_2: the stream a ford crosses (its centre row and half width in cells), or null. */
+  stream: { row: number; half: number } | null;
 };
 
 const BACK_ROWS: Record<SceneLayout, number> = { inside: 3, court: 4, yard: 4, street: 4, open: 4 };
@@ -86,7 +113,8 @@ export function composeScene(state: EngineSceneState, theme: PlaceTheme): Compos
   const order = (kind: string) => (kind === "entrance" || kind === "exit" ? 0 : kind === "feature" ? 1 : 2);
   for (const feature of [...placed].sort((a, b) => order(a.kind) - order(b.kind))) {
     const x = feature.x!, y = feature.y!;
-    const base = { key: feature.key, label: feature.label, hotspot: hotspotOf(feature.key), state: feature.state ? STATE_CODE[feature.state] : 0, seed: seedOf(feature.key) };
+    const base = { key: feature.key, label: feature.label, hotspot: hotspotOf(feature.key), state: feature.state ? STATE_CODE[feature.state] : 0,
+      shape: feature.shape ? SHAPE_CODE[feature.shape] : 0, seed: seedOf(feature.key) };
     if (feature.kind === "entrance" || feature.kind === "exit") {
       const edge = edgeOf(x, y);
       if (edge === "back") {
@@ -110,6 +138,20 @@ export function composeScene(state: EngineSceneState, theme: PlaceTheme): Compos
       continue;
     }
     const big = feature.kind === "feature";
+    if (feature.shape) { // ENGINE_2D_2: the shape's own footprint and box
+      const box = shapeBox(feature.shape, big, layout);
+      if (box.foot === 0) { // hangs: no footprint, drawn where its hotspot is, at most down to the back's lower edge
+        props.push({ ...base, type: big ? PROP.feature : PROP.object, x: clamp(Math.round(x * cols - box.w / 2), minX, cols - box.w - minX), y: clamp(Math.round(y * rows - box.h / 2), 0, back - 1), w: box.w, h: box.h });
+        continue;
+      }
+      const row = Math.floor(y * rows) - (box.foot - 1);
+      const wantY = WALL_SHAPES.has(feature.shape) && row <= back + 1 ? back : clamp(row, back, rows - box.foot);
+      const spot = nearest(clamp(Math.round(x * cols - box.w / 2), minX, cols - box.w - minX), wantY, box.w, box.foot);
+      if (!spot) { unplaced.push(feature.label); continue; }
+      take(spot.x, spot.y, box.w, box.foot);
+      props.push({ ...base, type: big ? PROP.feature : PROP.object, x: spot.x, y: spot.y + box.foot - box.h, w: box.w, h: box.h });
+      continue;
+    }
     const w = big ? 2 : 1, h = big ? 2 : 1;
     const want = big ? { x: Math.round(x * cols - 1), y: Math.round(y * rows - 1) } : { x: Math.floor(x * cols), y: Math.floor(y * rows) };
     const spot = nearest(clamp(want.x, minX, cols - w - minX), clamp(want.y, back, rows - h), w, h);
@@ -148,11 +190,17 @@ export function composeScene(state: EngineSceneState, theme: PlaceTheme): Compos
   const own = theme.lights.find((row) => row.use === "feature") ?? { color: "#ffc870", flicker: 0.2 };
   const lights: ComposedLight[] = props.filter((row) => row.state === STATE_CODE.lit || row.state === STATE_CODE.burning).map((row) => {
     const burning = row.state === STATE_CODE.burning;
-    const top = row.type === PROP.backOpening ? row.y + row.h * 0.6 : row.y + 0.3;
+    const top = row.type === PROP.backOpening ? row.y + row.h * 0.6 : row.y + (LIGHT_AT[row.shape] ?? 0.3 / row.h) * row.h;
     return { x: (row.x + row.w / 2) / cols, y: top / rows, radius: ((row.type === PROP.feature ? 4.4 : 3.2) + (burning ? 1.6 : 0)) / rows,
       color: burning ? FIRE : hexRgb(own.color), strength: burning ? 1.35 : 1, flicker: burning ? 0.85 : own.flicker };
   });
-  return { cols, rows, backRows: back, layout, cells, props, figures, lights, unplaced };
+  // ENGINE_2D_2: a ford lies on a stream across the floor; the things are drawn back to front (the openings in the
+  // back first, then by the row their footprint stands on).
+  const ford = props.find((row) => row.shape === SHAPE_CODE.ford);
+  const stream = ford ? { row: ford.y + ford.h * 0.55, half: 0.8 } : null;
+  const baseRow = (row: ComposedProp) => (row.type === PROP.backOpening ? -1 : row.shape === SHAPE_CODE.ford ? row.y : row.y + row.h);
+  props.sort((a, b) => baseRow(a) - baseRow(b));
+  return { cols, rows, backRows: back, layout, cells, props, figures, lights, unplaced, stream };
 }
 
 /** Variant (a): the light sources of the painting are the features the records say are lit or burning, at their hotspots. */

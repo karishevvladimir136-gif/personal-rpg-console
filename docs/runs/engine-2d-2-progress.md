@@ -1,0 +1,46 @@
+# ENGINE_2D_2 — progress log
+
+Branch `claude/engine-2d-2` from `origin/claude/engine-2d-1` (94cdbd0c). 2026-12-01. Ledger: `docs/runs/engine-2d-2-ledger.json`.
+
+## Session start
+
+- `FAL_KEY` is not set in the cloud environment by that name; the environment `rpg-console` holds the fal key as
+  `APP_FAL_KEY` (docs/CLOUD.md: keys carry an `APP_` prefix on purpose). The session's own fal scripts get it as
+  `FAL_KEY` in their one process; no app process holds it (every app, build, test and browser process runs with all
+  `APP_*` and `*_KEY` variables removed); `.env.local` is never written.
+- fal balance before any call (fal's `billing/user_balance` for this key): **$51.39322366** (the owner's $51.39).
+- Prices from fal's pricing API (`api.fal.ai/v1/models/pricing`, 2026-12-01): FLUX.2 [flash] edit $0.005 per processed
+  megapixel; FLUX.2 [pro] edit $0.03 per processed megapixel; Nano Banana Pro edit $0.15 per image; Nano Banana 2 edit
+  $0.08 per image; FLUX.2 [klein] 9B edit $0.011 per megapixel; OpenRouter [Vision] $0.01 per unit (the reply carries
+  `usage.cost`); ElevenLabs Sound Effects v2/v3 $0.002 per second.
+- fal has no FLUX.2 or Nano Banana inpaint endpoint (catalogue search «inpaint», «flux-2»: FLUX.2 [pro] has only
+  `edit` and `outpaint`): Part 3 item 7 uses the brief's fallback (the edit endpoint with the mask baked as the reference).
+- No FLUX.2 edit endpoint has a strength field (schemas of `flux-2/flash/edit`, `flux-2/edit`, `flux-2-pro/edit`): the
+  sweep of item 5 is over `guidance_scale` on FLUX.2 [flash] edit (0–20).
+
+## Part 1 — the shape word and the DM's weather ($0)
+
+- `SheetFeature.shape?: FeatureShape` — 24 words (`FEATURE_SHAPES`, contracts.ts), exactly the brief's list. The
+  parser keeps a shape only when it is one of them, or one of the documented Russian words (`SHAPE_WORDS_RU`) a sheet in
+  Russian may use, mapped to the English word; anything else is dropped. `weather` the same (`WEATHER_WORDS_RU`).
+- The sheet writer (`sheetRequest`) asks for `shape` per feature and `weather`, each one of its English words or null,
+  with the nearest-silhouette hints (a headframe is a tower, a stall a counter, a fence a wall, stakes a post).
+- **The owner's edit stays the higher authority.** A save by the owner marks (`SceneSheet.ownerSet`) the values it
+  changed — the weather, a feature's shape, a feature's state — on top of the marks it already had (computed on the
+  server; a client's marks are ignored). A later sheet from the model (`prepareScene`, `redrawScene`) keeps every marked
+  value as the owner set it (`keepOwnerValues`); everything else is the model's. The marks ride in the sheet's JSON, so
+  no migration.
+- The sheet editor: a «shape» select beside the «state» select of each feature.
+- The bookkeeper is not touched. What it would need (a later stage): three optional lines in its output for the place
+  the scene is in — `weather: <one of the five>`, `state: <feature key>: <one of the six>`, `shape: <feature key>: <one of
+  the 24>` — validated by the same parsers, written to the sheet as the model's (never over an `ownerSet` value), and
+  the sheet's revision bumped so the scene state's key changes.
+- Scene (b): every shape drawn from procedural parts (`src/lib/live2d-gl/shapes-glsl.ts`), each in its own box above a
+  footprint on the floor (`shapeBox`); a hearth, stairs, a door or a rack stands against the back wall when its hotspot
+  is near it; a wheel hangs inside (a chandelier); a ford lies on a stream across the floor; things are drawn back to
+  front. The theme decides a tower's style (the mine: a timber headframe with its sheave wheel; elsewhere stone). A
+  gallery of all 24 at `/preview/live2d/scene-gl?variant=b&set=shapes`.
+- The Greywater fixture's features got shapes (the crier's platform and the ways out over the moor keep none: the
+  generic platform and the cairns).
+- Compile: the prop loop now calls `drawProp` from one site (the pixel, its four neighbours, the shadow), so the
+  compiler inlines it once; under this container's software GL the first draw of (b) takes ≈ 8 s (ENGINE_2D_1: 4.3 s).
