@@ -30,3 +30,10 @@ Branch `claude/engine-2d-1` from `origin/claude/engine-2d-0-abc` (82f85a3c). No 
   hero's gold belt and ring, the active ring, the «down» pose (lying on its side), foes' HP bar under the feet; the
   two-letter mark (first two letters of a one-word name) above the head. `EngineToken.role` added. The ENGINE_2D_0 fights'
   records hold no class word: the preview gives their synthetic fighters one (`preview-states.ts`). Shots `battle-*`.
+- **Part 5 — a phone can use it** ✓ on all three screens: two-finger pinch (about the fingers' midpoint), one-finger drag
+  once zoomed, the wheel, and − / + / ⟲ buttons (`use-pan-zoom.ts`, `zoom-controls.tsx`, `view.ts`); a drag or pinch is never a
+  click. Labels are DOM at the 13 px floor, placed above/below/beside their point where they cover no token, no other mark
+  and no label (`labels.ts`); one with no such spot is left to the hover/tap note. The battle map now draws at its art
+  resolution and is scaled up like the others (same pixels; a zoom only moves the rectangle). Checked headless at 390 px
+  on the dev server (`scripts/engine/check-gl-screens.mjs`): pinch, tap-when-zoomed, drag-pans-not-writes, labels ≥ 13 px
+  and off every token — all four routes.

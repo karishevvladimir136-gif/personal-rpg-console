@@ -2,8 +2,11 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
-import { createRegionRenderer, regionPicks, regionRect, type RegionRenderer } from "@/lib/live2d-gl/region-renderer";
+import { createRegionRenderer, MAP_ART, partyPoint, regionPicks, regionRect, type RegionRenderer } from "@/lib/live2d-gl/region-renderer";
 import { pickAt } from "@/lib/live2d-gl/scene-renderer";
+import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
+import { usePanZoom } from "./use-pan-zoom";
+import { ZoomControls } from "./zoom-controls";
 import s from "./gl-battle-map.module.css";
 
 // ENGINE_2D_1 Part 3: the region map — or a settlement's map at town scale — on our
@@ -27,7 +30,10 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
   const [picked, setPicked] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
-  const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr) : null), [size]);
+  // Part 5: pinch, wheel, drag and the buttons zoom and pan the map; a drag is never a click.
+  const fit = useMemo(() => { if (!size) return null; const r = regionRect(size.w, size.h, size.dpr); return { w: r.w / size.dpr, h: r.h / size.dpr }; }, [size]);
+  const panZoom = usePanZoom(wrap, fit, state.anchorId);
+  const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr, panZoom.view) : null), [size, panZoom.view]);
   const picks = useMemo(() => (rect ? regionPicks(state, rect) : []), [rect, state]);
   const byId = useMemo(() => new Map(state.marks.map((row) => [row.locationId, row])), [state]);
 
@@ -68,17 +74,27 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
     return pickAt(picks, event.clientX - bounds.left, event.clientY - bounds.top);
   };
   const ru = state.language === "ru";
+  // Part 5: the names go below, above or beside their marks — never over a mark or the party.
+  const party = rect ? partyPoint(state) : null;
+  const scale = rect ? rect.w / MAP_ART.width / rect.dpr : 1;
+  const partyBox = rect && party ? [{ key: "party", left: (rect.x + party.x * rect.w) / rect.dpr - 3 * scale, top: (rect.y + party.y * rect.h) / rect.dpr - 16 * scale, width: 14 * scale, height: 16 * scale }] : [];
+  const labels = size ? placeLabels(picks.map((row) => {
+    const mark = byId.get(row.key)!;
+    return { key: row.key, text: `${mark.way ? "→ " : ""}${mark.name}${mark.knowledge === "rumoured" ? " ?" : ""}`, x: row.left + row.width / 2, y: row.top + row.height / 2, r: row.height / 2 };
+  }), [...picks, ...partyBox, zoomButtonsBox({ width: size.w, height: size.h })], { width: size.w, height: size.h }) : [];
   const chosen = picked ? byId.get(picked) : undefined;
   const chosenBox = picked ? picks.find((row) => row.key === picked) : undefined;
   const tip = hover ? byId.get(hover) : undefined;
   const known = { visited: ru ? "посещено" : "visited", known: ru ? "известно" : "known", rumoured: ru ? "слух" : "rumoured" };
 
   return (
-    <div ref={wrap} className={s.wrap} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
-      <canvas ref={canvas} className={s.canvas} aria-label={state.title}
-        onPointerMove={(event) => { const key = at(event); if (key !== hover) setHover(key); event.currentTarget.style.cursor = key ? "pointer" : "default"; }}
+    <div ref={wrap} className={s.wrap} data-tokens={JSON.stringify(partyBox.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
+      <canvas ref={canvas} className={s.canvas} aria-label={state.title} data-zoomed={panZoom.view.zoom > 1.001}
+        onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
+        onPointerMove={(event) => { panZoom.handlers.onPointerMove(event); const key = at(event); if (key !== hover) setHover(key); event.currentTarget.style.cursor = key ? "pointer" : "default"; }}
         onPointerLeave={() => setHover(null)}
         onClick={(event) => {
+          if (panZoom.consumeDrag()) return;
           const key = at(event);
           const mark = key ? byId.get(key) : undefined;
           if (!mark) { setPicked(null); return; }
@@ -87,13 +103,7 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
         }} />
       {rect && (
         <div className={s.overlay} aria-hidden="true">
-          {picks.map((row) => {
-            const mark = byId.get(row.key)!;
-            const text = `${mark.way ? "→ " : ""}${mark.name}${mark.knowledge === "rumoured" ? " ?" : ""}`;
-            const half = Math.min((size?.w ?? 0) / 2, text.length * 3.6 + 6);
-            const left = Math.min(Math.max(row.left + row.width / 2, half), (size?.w ?? 0) - half);
-            return <span key={row.key} className={s.label} style={{ left, top: row.top + row.height + 2, transform: "translateX(-50%)", fontSize: 13, opacity: mark.knowledge === "rumoured" ? 0.75 : 1 }}>{text}</span>;
-          })}
+          {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px`, opacity: byId.get(row.key)?.knowledge === "rumoured" ? 0.75 : 1 }}>{row.text}</span>)}
           {tip && !chosen && (() => { const box = picks.find((row) => row.key === tip.locationId)!; return (
             <span className={s.tip} style={{ left: Math.min(Math.max(90, box.left + box.width / 2), (size?.w ?? 0) - 90), top: box.top + box.height + 20 }}>
               <b>{tip.name}</b> · {known[tip.knowledge]}{tip.approximate ? (ru ? " · положение примерное" : " · position approximate") : ""}
@@ -106,6 +116,7 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
           {ru ? "Карта поселения" : "Settlement map"} ⌂
         </button>
       )}
+      <ZoomControls panZoom={panZoom} ru={ru} />
       {failed && <div className={s.failed}>{failed}</div>}
     </div>
   );

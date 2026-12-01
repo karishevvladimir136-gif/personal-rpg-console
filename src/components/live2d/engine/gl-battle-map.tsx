@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
 import { createBattleRenderer, type BattleRenderer } from "@/lib/live2d-gl/battle-renderer";
 import { cellAtPoint, cellCentreCss, gridLayout, type GridLayout } from "@/lib/live2d-gl/layout";
+import { gridView } from "@/lib/live2d-gl/view";
+import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
+import { usePanZoom } from "./use-pan-zoom";
+import { ZoomControls } from "./zoom-controls";
 import s from "./gl-battle-map.module.css";
 
 // ENGINE_2D_0 Part C: the battle map on our own WebGL2 renderer, inside the page.
@@ -22,8 +26,13 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
   const renderer = useRef<BattleRenderer | null>(null);
   const callbacks = useRef({ onReady, onDrawn, onIntent });
   const pointer = useRef<{ hover: { x: number; y: number } | null; picked: { x: number; y: number } | null }>({ hover: null, picked: null });
-  const [layout, setLayout] = useState<GridLayout | null>(null);
+  const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  // Part 5: pinch, wheel, drag and the buttons zoom and pan the grid; a drag is never a click.
+  const fit = useMemo(() => { if (!size) return null; const base = gridLayout(size.w, size.h, size.dpr, state.grid.cols, state.grid.rows); return { w: (base.cols * base.cell) / size.dpr, h: (base.rows * base.cell) / size.dpr }; }, [size, state.grid.cols, state.grid.rows]);
+  const panZoom = usePanZoom(wrap, fit, `${state.grid.cols}x${state.grid.rows}`);
+  const layout: GridLayout | null = useMemo(() => (size ? gridView(size.w, size.h, size.dpr, state.grid.cols, state.grid.rows, panZoom.view) : null), [size, state.grid.cols, state.grid.rows, panZoom.view]);
+  useEffect(() => { if (layout) renderer.current?.setLayout(layout); }, [layout]);
 
   useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
 
@@ -56,16 +65,12 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
   useEffect(() => {
     const element = wrap.current;
     if (!element) return;
-    const measure = () => {
-      const next = gridLayout(element.clientWidth, element.clientHeight, window.devicePixelRatio || 1, state.grid.cols, state.grid.rows);
-      renderer.current?.setLayout(next);
-      setLayout(next);
-    };
+    const measure = () => setSize({ w: element.clientWidth, h: element.clientHeight, dpr: window.devicePixelRatio || 1 });
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [state.grid.cols, state.grid.rows]);
+  }, []);
 
   const cellOf = (event: React.PointerEvent | React.MouseEvent) => {
     if (!layout || !canvas.current) return null;
@@ -75,17 +80,23 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
   const legal = (cell: { x: number; y: number } | null) => (cell ? state.reach.find((row) => row.x === cell.x && row.y === cell.y) ?? null : null);
 
   const labelled = new Set<string>();
-  const labels = state.features.filter((row) => row.kind !== "light" && row.cells.length > 0).filter((row) => {
+  const features = state.features.filter((row) => row.kind !== "light" && row.cells.length > 0).filter((row) => {
     const at = `${row.cells[0][0]},${row.cells[0][1]}`;
     if (labelled.has(at)) return false;
     labelled.add(at);
     return true;
   });
+  // Part 5: a feature's name goes above, below or beside its first cell — wherever it covers no token and no other name.
+  const tokenBoxes = layout ? state.tokens.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return { key: `token-${row.id}`, left: at.left - at.size / 2, top: at.top - at.size / 2 - 16, width: at.size, height: at.size + 16 }; }) : [];
+  const labels = layout && size ? placeLabels(features.map((row) => { const at = cellCentreCss(layout, row.cells[0][0], row.cells[0][1]); return { key: row.key, text: row.label, x: at.left, y: at.top, r: at.size / 2 }; }), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h })], { width: size.w, height: size.h }) : [];
 
   return (
-    <div ref={wrap} className={s.wrap}>
-      <canvas ref={canvas} className={s.canvas} aria-label={state.language === "ru" ? "Карта боя" : "Battle map"}
+    <div ref={wrap} className={s.wrap} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))}
+      data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left), Math.round(at.top), row.intent]; })) : "[]"}>
+      <canvas ref={canvas} className={s.canvas} aria-label={state.language === "ru" ? "Карта боя" : "Battle map"} data-zoomed={panZoom.view.zoom > 1.001}
+        onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
         onPointerMove={(event) => {
+          panZoom.handlers.onPointerMove(event);
           const move = legal(cellOf(event));
           const hover = move ? { x: move.x, y: move.y } : null;
           if (hover?.x !== pointer.current.hover?.x || hover?.y !== pointer.current.hover?.y) {
@@ -95,6 +106,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
           event.currentTarget.style.cursor = move ? "pointer" : "default";
         }}
         onClick={(event) => {
+          if (panZoom.consumeDrag()) return;
           const move = legal(cellOf(event));
           if (!move) return;
           pointer.current = { ...pointer.current, picked: { x: move.x, y: move.y } };
@@ -103,10 +115,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
         }} />
       {layout && (
         <div className={s.overlay} aria-hidden="true">
-          {labels.map((row) => {
-            const at = cellCentreCss(layout, row.cells[0][0], row.cells[0][1]);
-            return <span key={row.key} className={s.label} style={{ left: at.left - at.size / 2 + 2, top: at.top - at.size / 2 - Math.max(11, at.size * 0.3) - 2, fontSize: Math.max(13, at.size * 0.26) }}>{row.label}</span>;
-          })}
+          {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
           {state.tokens.map((row) => {
             const at = cellCentreCss(layout, row.x, row.y);
             // ENGINE_2D_1 Part 4: the two-letter mark rides above the figure's head, never on it.
@@ -114,6 +123,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
           })}
         </div>
       )}
+      <ZoomControls panZoom={panZoom} ru={state.language === "ru"} />
       {failed && <div className={s.failed}>{failed}</div>}
     </div>
   );

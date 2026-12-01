@@ -191,3 +191,75 @@ test("the land's words map to a small vocabulary; the invented river never makes
     assert.ok(Math.abs(p.x - 0.5) > 0.42 || Math.abs(p.y - 0.5) > 0.42, "on the edge");
   }
 });
+
+// ---- Part 2(b) composition, Part 5 labels and view ----
+import { composeScene, edgeOf, PROP, STATE_CODE } from "../src/lib/live2d-gl/scene-compose.ts";
+import { themeOf } from "../src/lib/live2d-gl/themes.ts";
+import { LABEL_FLOOR_PX, labelSize, placeLabels } from "../src/lib/live2d-gl/labels.ts";
+import { clampView, gridView, rectView } from "../src/lib/live2d-gl/view.ts";
+import { weaponOf } from "../src/lib/live2d-gl/figures.ts";
+
+test("scene (b): composed from the contract alone — ways in at an edge, things at their hotspots, people at their feature, light only where the records say", () => {
+  const s = build({ role: "river-quay inn" });
+  const c = composeScene(s, themeOf(s.placeKind));
+  assert.equal(c.layout, "inside");
+  assert.equal(edgeOf(0.5, 0.2), "back");
+  assert.equal(edgeOf(0.05, 0.6), "left");
+  assert.equal(edgeOf(0.5, 0.95), "front");
+  const door = c.props.find((row) => row.key === "door");
+  assert.equal(door.type, PROP.backOpening);
+  assert.equal(door.state, STATE_CODE.closed);
+  const lamp = c.props.find((row) => row.key === "lamp");
+  assert.equal(lamp.type, PROP.object);
+  assert.deepEqual([lamp.x, lamp.y], [Math.floor(0.3 * 20), Math.floor(0.6 * 12)]);
+  assert.equal(c.props.find((row) => row.key === "to-mill").type, PROP.rightOpening);
+  assert.deepEqual(c.unplaced, ["Table"], "a feature with no hotspot on screen is listed, not placed");
+  assert.equal(c.lights.length, 1, "one lamp is lit: one light");
+  assert.deepEqual(c.figures.map((row) => [row.name, row.hotspot]), [["Keeper Brann", "person-keeper"]], "a person nobody placed is not drawn");
+  const taken = new Set(c.props.filter((row) => row.type >= PROP.object).flatMap((row) => Array.from({ length: row.w * row.h }, (_, i) => `${row.x + (i % row.w)},${row.y + Math.floor(i / row.w)}`)));
+  assert.ok(c.figures.every((row) => !taken.has(`${row.x},${row.y}`)), "never on a thing");
+  assert.deepEqual(composeScene(s, themeOf(s.placeKind)).cells, c.cells, "the same state, the same place");
+  const unlit = composeScene({ ...s, features: s.features.map((row) => ({ ...row, state: null })) }, themeOf(s.placeKind));
+  assert.equal(unlit.lights.length, 0, "no state, no light");
+});
+
+test("labels: at the 13 px floor; never over a token or another label; left out when there is no room", () => {
+  const area = { width: 390, height: 260 };
+  const tokens = [{ key: "t1", left: 180, top: 80, width: 30, height: 40 }];
+  const placed = placeLabels([
+    { key: "a", text: "Колодец", x: 195, y: 130, r: 10 },
+    { key: "b", text: "Помост глашатая", x: 200, y: 140, r: 10 },
+    { key: "c", text: "Край", x: 385, y: 5, r: 4 },
+  ], tokens, area);
+  const hit = (p, q) => p.left < q.left + q.width && q.left < p.left + p.width && p.top < q.top + q.height && q.top < p.top + p.height;
+  for (const row of placed) {
+    assert.ok(row.fontPx >= LABEL_FLOOR_PX);
+    assert.ok(!tokens.some((t) => hit(row, t)), row.key);
+    assert.ok(row.left >= 0 && row.top >= 0 && row.left + row.width <= area.width && row.top + row.height <= area.height, row.key);
+  }
+  for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) assert.ok(!hit(placed[i], placed[j]));
+  const walled = placeLabels([{ key: "x", text: "Здесь нет места", x: 50, y: 50, r: 10 }], [{ key: "wall", left: 0, top: 0, width: 390, height: 260 }], area);
+  assert.deepEqual(walled, [], "no spot: no label (the name shows on hover or tap)");
+  assert.ok(labelSize("Колодец").width > labelSize("Ко").width);
+});
+
+test("view: a zoomed grid keeps whole-pixel cells; a zoomed picture grows about the centre; the pan stays on the place", () => {
+  const one = gridView(1000, 600, 2, 20, 12), two = gridView(1000, 600, 2, 20, 12, { zoom: 2, panX: 0, panY: 0 });
+  assert.equal(two.cell, one.cell * 2);
+  assert.ok(Number.isInteger(two.cell));
+  const r1 = rectView(1000, 600, 1, 1.75), r2 = rectView(1000, 600, 1, 1.75, { zoom: 2, panX: 30, panY: 0 });
+  assert.equal(r2.w, r1.w * 2);
+  assert.equal(r2.x, Math.round((1000 - r2.w) / 2 + 30));
+  assert.deepEqual(clampView({ zoom: 1, panX: 50, panY: 50 }, 1000, 600, 1000, 600), { zoom: 1, panX: 0, panY: 0 }, "nothing to pan at zoom 1");
+  assert.equal(clampView({ zoom: 2, panX: 9999, panY: 0 }, 1000, 600, 2000, 1200).panX, 500);
+  assert.equal(clampView({ zoom: 9, panX: 0, panY: 0 }, 1000, 600, 9000, 5400).zoom, 4);
+});
+
+test("figures: a weapon hint only from a class word the record holds", () => {
+  assert.equal(weaponOf("Ranger"), "bow");
+  assert.equal(weaponOf("Следопыт"), "bow");
+  assert.equal(weaponOf("Колдунья"), "staff");
+  assert.equal(weaponOf("Fighter"), "blade");
+  assert.equal(weaponOf("Innkeeper"), null);
+  assert.equal(weaponOf(null), null);
+});

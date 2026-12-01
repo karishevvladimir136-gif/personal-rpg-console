@@ -5,6 +5,7 @@
 // cells by the caller (layout.ts), which looks the intent up in the state.
 import type { EngineBattleState, Material } from "../live2d/engine/battle-state.ts";
 import { FRAGMENT, MAX_TOKENS, VERTEX } from "./battle-shader.ts";
+import { BLIT_FRAGMENT } from "./scene-shader.ts";
 import type { GridLayout } from "./layout.ts";
 import { weaponCode } from "./figures.ts";
 
@@ -61,18 +62,24 @@ export type BattleRenderer = {
 export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer | null {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
   if (!gl) return null;
-  const program = gl.createProgram()!;
-  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
-  gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? "program did not link");
+  const link = (fragment: string) => {
+    const made = gl.createProgram()!;
+    gl.attachShader(made, compile(gl, gl.VERTEX_SHADER, VERTEX));
+    gl.attachShader(made, compile(gl, gl.FRAGMENT_SHADER, fragment));
+    gl.bindAttribLocation(made, 0, "aPos");
+    gl.linkProgram(made);
+    if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made) ?? "program did not link");
+    return made;
+  };
+  // ENGINE_2D_1 Part 5: the map is drawn at its art resolution (16 pixels a cell — the shader already snaps every pixel
+  // to them) into a texture, then scaled up to the cells on screen; a zoom or a pan only moves that rectangle.
+  const program = link(FRAGMENT), blit = link(BLIT_FRAGMENT);
   gl.useProgram(program);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const aPos = gl.getAttribLocation(program, "aPos");
-  gl.enableVertexAttribArray(aPos);
-  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const texture = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, texture);
@@ -84,6 +91,15 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   const u = (name: string) => gl.getUniformLocation(program, name);
   const loc = { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount") };
   gl.uniform1i(loc.cells, 0);
+  const artTex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE3);
+  gl.bindTexture(gl.TEXTURE_2D, artTex);
+  for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+  const framebuffer = gl.createFramebuffer();
+  let artSize: [number, number] = [0, 0];
+  const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
+  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3); gl.useProgram(program);
+  gl.activeTexture(gl.TEXTURE0);
 
   let state: EngineBattleState | null = null;
   let layout: GridLayout | null = null;
@@ -105,27 +121,50 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     gl.uniform4fv(loc.tokB, tokB);
     gl.uniform1i(loc.tokCount, tokens.length);
     gl.uniform2i(loc.grid, cols, rows);
+    if (artSize[0] !== cols * 16 || artSize[1] !== rows * 16) {
+      artSize = [cols * 16, rows * 16];
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, artTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, artSize[0], artSize[1], 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     dirty = false;
   };
 
   return {
     info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
     setState: (next) => { state = next; picked = [-1, -1]; dirty = true; },
-    setLayout: (next) => { layout = next; canvas.width = next.width; canvas.height = next.height; },
+    setLayout: (next) => { layout = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h ? [h.x, h.y] : [-1, -1]; picked = p ? [p.x, p.y] : [-1, -1]; },
     frame: (seconds) => {
       if (!state || !layout) return null;
+      gl.useProgram(program);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, texture);
       if (dirty) upload();
-      gl.viewport(0, 0, layout.width, layout.height);
-      gl.uniform2f(loc.res, layout.width, layout.height);
-      gl.uniform2f(loc.origin, layout.ox, layout.oy);
-      gl.uniform1f(loc.cell, layout.cell);
+      const [w, h] = artSize;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+      gl.viewport(0, 0, w, h);
+      gl.uniform2f(loc.res, w, h);
+      gl.uniform2f(loc.origin, 0, 0);
+      gl.uniform1f(loc.cell, 16);
       gl.uniform1f(loc.time, seconds);
       gl.uniform2i(loc.hover, hover[0], hover[1]);
       gl.uniform2i(loc.picked, picked[0], picked[1]);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.useProgram(blit);
+      gl.activeTexture(gl.TEXTURE3);
+      gl.bindTexture(gl.TEXTURE_2D, artTex);
+      gl.viewport(0, 0, layout.width, layout.height);
+      gl.uniform2f(blitLoc.res, layout.width, layout.height);
+      gl.uniform4f(blitLoc.rect, layout.ox, layout.oy, layout.cols * layout.cell, layout.rows * layout.cell);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
       return state.key;
     },
-    destroy: () => { gl.deleteTexture(texture); gl.deleteBuffer(buffer); gl.deleteProgram(program); },
+    destroy: () => { gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
   };
 }
