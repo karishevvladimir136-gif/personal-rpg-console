@@ -5044,3 +5044,32 @@ story from c36, four cycles before the warning (sol-A-1 from the same point had 
 neither read into the other. Spend $2.61 + $2.39. The owner's question of 11-19 («до чего идёт сопротивление?») answered on the
 record: through word, price and place — in words; at the known price of a person — silence, named as not consent. FINDINGS_ru item 13
 amended accordingly. SwarmWorld (2608.26081) opened the same evening and added to LITERATURE.md.
+
+## 2026-12-01 13:00 → 14:35 LA — the renderer thread: ENGINE_2D_1 read, ENGINE_2D_2 launched, the queue after it
+ENGINE_2D_1 landed overnight (`claude/engine-2d-1`, 94cdbd0c, $0): the three screens on our own WebGL2 renderer; the
+planner's recorded expectation («(b) wins on mine, road and night») lost — the procedural scene reads kind and state, not
+the label. ENGINE_2D_2 (`docs/stages/ENGINE_2D_2.md`, amendment 1) launched by the owner ≈ 14:00 LA: shape word and weather
+by the DM, a style reference, sketch → painting measured by displacement, tiles, sounds, $30 cap; Parts 1–2 pushed by 14:03
+($0.21). The owner on the result so far: «сильный апгрейд того, что было… но мы ещё лучше сделаем», and the requirement that
+shaped the queue: **«оно должно работать в любой кампании»** — a fresh D&D campaign first, then a different setting
+(«представь у нас кампания по киберпанку… другой стиль»), and «я как раз нежно люблю стимпанк».
+
+**Queued, in this order (the owner's word 14:35):**
+1. **ENGINE_2D_3 — any campaign, same package.** A fresh D&D campaign (not Greywater, not Мир Шва) made in the wizard
+   and played by the owner to its first fight on the painted layer: the place-kind vocabulary widened from 5 to ≈ 20 with
+   an honest `other`; the style reference made at campaign creation (three candidates from the owner's words, his pick);
+   relief, rivers and coast on the region sketch after Azgaar's Fantasy Map Generator (MIT; algorithms with attribution,
+   the app pinned beside the repo) — **marks first, relief grown around them**, never a continent generated and marks
+   fitted; normal maps from the paintings for the renderer's light (normalmap.js, MIT, as reference); Retro Diffusion only
+   after its Terms are quoted. Report: where the layer fell to `other`, where a sketch was empty, where the style drifted.
+2. **ENGINE_PACKS — setting packages.** A package changes where the physics of light and materials changes, not where the
+   palette does (light / dark / northern fantasy are one package with different style references). Six: fantasy–historical
+   (exists); **steam & gas** (brass, wrought iron, gas lamps, steam particles, soot, lit fog — the owner's own setting
+   family, Мир Шва sits between this and the wasteland); wasteland (rust, cracked concrete, dust, harsh daylight, barrel
+   fires); neon (wet asphalt, glass, screens, neon strips with reflections, rain as drops); void (station metal, cold white
+   light, stars in a port, no weather); modern daylight (asphalt, brick, incandescent lamps, cars — the investigative half of
+   tabletop). Shared and written once: nature, figures, weather, time of day, hotspots, combat. Per package: ≈ 20 place
+   kinds, ≈ 25 shapes, tile materials, light formulas, sounds; one stage each, $10–30 for tiles and sounds; a campaign takes
+   a base package and may assign another to single place kinds. Order: fantasy → **steam & gas** (the owner's preference
+   and his own campaign) → neon (the most contrasting portability test) → wasteland → void and modern by demand.
+3. Then the owner's own session on the layer, and `claude/play-2` for the colleagues.
