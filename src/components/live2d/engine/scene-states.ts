@@ -4,6 +4,9 @@
 import { engineSceneState, placeRoleOf, type EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import { engineHash, type EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import type { FeatureShape, FeatureState } from "@/lib/live2d/contracts";
+import { composeScene } from "@/lib/live2d-gl/scene-compose";
+import { sketchPositions } from "@/lib/live2d-gl/scene-renderer";
+import { themeOf } from "@/lib/live2d-gl/themes";
 import { GREYWATER, GREYWATER_IDS, GREYWATER_PLACES, greywaterPois, greywaterRegionMap, greywaterSheet, greywaterSnapshot, type GreywaterPlace } from "@/lib/ui/preview/greywater-fixture";
 
 export type SceneStateRow = { id: string; label: string; state: EngineSceneState };
@@ -46,4 +49,26 @@ export function shapeGalleryStates(language: EngineLanguage): SceneStateRow[] {
     };
     return { id: set.id, label: set.id, state: { ...body, key: engineHash(JSON.stringify(body)) } };
   });
+}
+
+/** ENGINE_2D_2 Part 3 item 8: the five places over the paintings made from their sketches (`model`: the painter), with
+ * the hotspots where the sketch put their things — known by construction (the composition of scene (b)), so no locator
+ * call; the (a) layer (light, weather, hotspots, people's marks) on top. `only`: one time-and-weather id to keep. */
+export function paintedSceneStates(language: EngineLanguage, model: "nano" | "flux", only: string | null = null): SceneStateRow[] {
+  const snapshot = greywaterSnapshot(language);
+  const board = { regionMaps: [greywaterRegionMap(language)] };
+  const ru = language === "ru";
+  const size = model === "nano" ? { width: 1344, height: 750 } : { width: 1280, height: 720 };
+  return GREYWATER_PLACES.flatMap((place) => TIMES.flatMap(([time, timeRu]) => WEATHERS.map((weather) => {
+    const id = `${place}-${time}-${weather}`;
+    if (only && !id.endsWith(only)) return null;
+    const sheet = greywaterSheet(place, language, ru ? timeRu : time, weather);
+    const base = { snapshot, locationId: GREYWATER_IDS[place], sheet, role: placeRoleOf(board, GREYWATER_IDS[place]), language };
+    const sketch = engineSceneState({ ...base, pois: greywaterPois(place, language), picture: null })!;
+    const at = sketchPositions(composeScene(sketch, themeOf(sketch.placeKind)));
+    const pois = greywaterPois(place, language).map((row) => (at[row.key] ? { ...row, x: at[row.key].x, y: at[row.key].y } : row));
+    const state = engineSceneState({ ...base, pois, picture: { url: `/preview/live2d/greywater/painted/${place}-${model}.jpg`, ...size } })!;
+    const label = `${PLACE_WORD[place][ru ? 0 : 1]} · ${ru ? timeRu : time} · ${ru ? (weather === "rain" ? "дождь" : "ясно") : weather}`;
+    return { id, label, state };
+  })).filter((row): row is SceneStateRow => row !== null));
 }

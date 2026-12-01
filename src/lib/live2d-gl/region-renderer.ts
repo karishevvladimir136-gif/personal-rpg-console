@@ -84,8 +84,9 @@ export type RegionRenderer = {
   destroy: () => void;
 };
 
-export function createRegionRenderer(canvas: HTMLCanvasElement): RegionRenderer | null {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
+/** ENGINE_2D_2 Part 3: `sketch` — the flat map an image model paints over; `preserve` — keep the buffer for read-back. */
+export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketch?: boolean; preserve?: boolean } = {}): RegionRenderer | null {
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: !!options.preserve });
   if (!gl) return null;
   const link = (fragment: string) => {
     const made = gl.createProgram()!;
@@ -117,11 +118,11 @@ export function createRegionRenderer(canvas: HTMLCanvasElement): RegionRenderer 
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty"] as const;
+  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch"] as const;
   const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
-  gl.useProgram(program); gl.uniform1i(loc.uLut, 2);
+  gl.useProgram(program); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0);
 
   let state: EngineRegionState | null = null, rect: RectLayout | null = null, dirty = true;
   let hover: string | null = null, picked: string | null = null;

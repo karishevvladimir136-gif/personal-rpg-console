@@ -1,0 +1,3574 @@
+{
+ "paintings": {
+  "mine-flux-v0": {
+   "id": "mine",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/mine-flux-v0.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 13.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nNo people, no figures, no text, no letters, no labels, no frame.",
+   "note": "v0: the prompt without the sheet's never-list (rails were drawn)"
+  },
+  "mine-flux": {
+   "id": "mine",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/mine-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 13.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: rails; a forge.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "mine-nano": {
+   "id": "mine",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/mine-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 19.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: rails; a forge.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "village-flux": {
+   "id": "village",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/village-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 13.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: a fountain; guards on the walls.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "village-nano": {
+   "id": "village",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/village-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 16.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: a fountain; guards on the walls.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "road-flux": {
+   "id": "road",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/road-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 15.2,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: a bridge; a boat.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "road-nano": {
+   "id": "road",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/road-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 21.2,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: a bridge; a boat.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "inn-flux": {
+   "id": "inn",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/inn-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 16.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: windows on the river; musicians.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "inn-nano": {
+   "id": "inn",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/inn-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 21.2,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: windows on the river; musicians.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "hall-flux": {
+   "id": "hall",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/hall-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 13.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: riders; a throne.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "hall-nano": {
+   "id": "hall",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/hall-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 19.7,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: riders; a throne.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "mine-flash-g1": {
+   "id": "mine",
+   "model": "flash",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "guidance": 1,
+   "file": "docs/runs/engine-2d-2/paint/mine-flash-g1.jpg",
+   "width": 1280,
+   "height": 736,
+   "usd": 0.015,
+   "seconds": 6.1,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: rails; a forge.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "mine-flash-g4": {
+   "id": "mine",
+   "model": "flash",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "guidance": 4,
+   "file": "docs/runs/engine-2d-2/paint/mine-flash-g4.jpg",
+   "width": 1280,
+   "height": 736,
+   "usd": 0.015,
+   "seconds": 9.2,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: rails; a forge.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "mine-flash-g10": {
+   "id": "mine",
+   "model": "flash",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "guidance": 10,
+   "file": "docs/runs/engine-2d-2/paint/mine-flash-g10.jpg",
+   "width": 1280,
+   "height": 736,
+   "usd": 0.015,
+   "seconds": 9.1,
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing that must stay exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nKeep the composition exactly as in the sketch: the same viewpoint, horizon, walls and floor lines; every object at the same position, size and outline — nothing moves, nothing is added, nothing is removed. Paint the flat colours as the real materials they stand for (timber, stone, water, earth, heather, plaster, iron). Daylight, clear weather.\nMust not show: rails; a forge.\nNo people, no figures, no text, no letters, no labels, no signature, no frame."
+  },
+  "region-flux": {
+   "id": "region",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/region-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 15.2,
+   "prompt": "Paint over the first image. It is a flat sketch of a region map seen from straight above, for a fantasy role-playing game.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are a road and a track.\nEach small outlined glyph is one place: the pale disc (a walled town or a notable building); the yellow diamond (a moor crossing with a ford); the orange square (a village); the dark triangle (a mine head on a hill).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "region-nano": {
+   "id": "region",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/region-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 19.7,
+   "prompt": "Paint over the first image. It is a flat sketch of a region map seen from straight above, for a fantasy role-playing game.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are a road and a track.\nEach small outlined glyph is one place: the pale disc (a walled town or a notable building); the yellow diamond (a moor crossing with a ford); the orange square (a village); the dark triangle (a mine head on a hill).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "region-flash-g4": {
+   "id": "region",
+   "model": "flash",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "guidance": 4,
+   "file": "docs/runs/engine-2d-2/paint/region-flash-g4.jpg",
+   "width": 1280,
+   "height": 736,
+   "usd": 0.015,
+   "seconds": 6.1,
+   "prompt": "Paint over the first image. It is a flat sketch of a region map seen from straight above, for a fantasy role-playing game.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are a road and a track.\nEach small outlined glyph is one place: the pale disc (a walled town or a notable building); the yellow diamond (a moor crossing with a ford); the orange square (a village); the dark triangle (a mine head on a hill).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "town-reach-flux": {
+   "id": "town-reach",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/town-reach-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 13.7,
+   "prompt": "Paint over the first image. It is a flat sketch of a small town's map seen from straight above, for a fantasy role-playing game.\nThe light grey lines are streets, the small red-brown blocks are house roofs, the pale disc in the middle is the market square, green is gardens and fields, the blue band is a river.\nEach small outlined glyph is one place: the red house shape (an inn); the tall grey-blue bar (a stone hall); the pale disc (a walled town or a notable building); the orange square (a village).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "town-reach-nano": {
+   "id": "town-reach",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/town-reach-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 21.2,
+   "prompt": "Paint over the first image. It is a flat sketch of a small town's map seen from straight above, for a fantasy role-playing game.\nThe light grey lines are streets, the small red-brown blocks are house roofs, the pale disc in the middle is the market square, green is gardens and fields, the blue band is a river.\nEach small outlined glyph is one place: the red house shape (an inn); the tall grey-blue bar (a stone hall); the pale disc (a walled town or a notable building); the orange square (a village).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "town-reach-flash-g4": {
+   "id": "town-reach",
+   "model": "flash",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "guidance": 4,
+   "file": "docs/runs/engine-2d-2/paint/town-reach-flash-g4.jpg",
+   "width": 1280,
+   "height": 736,
+   "usd": 0.015,
+   "seconds": 6.1,
+   "prompt": "Paint over the first image. It is a flat sketch of a small town's map seen from straight above, for a fantasy role-playing game.\nThe light grey lines are streets, the small red-brown blocks are house roofs, the pale disc in the middle is the market square, green is gardens and fields, the blue band is a river.\nEach small outlined glyph is one place: the red house shape (an inn); the tall grey-blue bar (a stone hall); the pale disc (a walled town or a notable building); the orange square (a village).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "town-greywater-flux": {
+   "id": "town-greywater",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/town-greywater-flux.jpg",
+   "width": 1280,
+   "height": 720,
+   "usd": 0.09,
+   "seconds": 15.2,
+   "prompt": "Paint over the first image. It is a flat sketch of a small town's map seen from straight above, for a fantasy role-playing game.\nThe light grey lines are streets, the small red-brown blocks are house roofs, the pale disc in the middle is the market square, green is gardens and fields, the blue band is a river.\nEach small outlined glyph is one place: the dark triangle (a mine head on a hill); the pale disc (a walled town or a notable building).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "town-greywater-nano": {
+   "id": "town-greywater",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/town-greywater-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 19.7,
+   "prompt": "Paint over the first image. It is a flat sketch of a small town's map seen from straight above, for a fantasy role-playing game.\nThe light grey lines are streets, the small red-brown blocks are house roofs, the pale disc in the middle is the market square, green is gardens and fields, the blue band is a river.\nEach small outlined glyph is one place: the dark triangle (a mine head on a hill); the pale disc (a walled town or a notable building).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "town-greywater-flash-g4": {
+   "id": "town-greywater",
+   "model": "flash",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "guidance": 4,
+   "file": "docs/runs/engine-2d-2/paint/town-greywater-flash-g4.jpg",
+   "width": 1280,
+   "height": 736,
+   "usd": 0.015,
+   "seconds": 6.1,
+   "prompt": "Paint over the first image. It is a flat sketch of a small town's map seen from straight above, for a fantasy role-playing game.\nThe light grey lines are streets, the small red-brown blocks are house roofs, the pale disc in the middle is the market square, green is gardens and fields, the blue band is a river.\nEach small outlined glyph is one place: the dark triangle (a mine head on a hill); the pale disc (a walled town or a notable building).\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep everything exactly where it is: the river's course, every road and street, and every place glyph — paint each glyph as a small landmark of its kind at exactly that spot and about that size. Nothing moves, nothing is added, nothing is removed.\nNo text, no letters, no labels, no signature, no compass rose, no frame, no border."
+  },
+  "inpaint-region-nano-nano": {
+   "id": "region-plus",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "guidance": null,
+   "file": "docs/runs/engine-2d-2/paint/inpaint-region-nano-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "usd": 0.15,
+   "seconds": 18.3,
+   "prompt": "This is a finished painted region map. Inside the thin magenta rectangle a small patch is still a flat sketch: a pale outlined disc on flat green and purple land.\nRepaint only the inside of the magenta rectangle so that it matches the painting around it — the same land, brushwork and light — and paint the pale disc as a small landmark (a cairn of grey stones) at exactly that spot, about that size. Remove the magenta outline.\nLeave everything outside the rectangle exactly as it is, pixel for pixel: no other change anywhere. No text, no letters, no labels."
+  }
+ },
+ "checks": {
+  "sketch-mine": {
+   "id": "mine",
+   "file": "docs/runs/engine-2d-2/sketch/mine-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.01256,
+   "parsed": true,
+   "items": [
+    {
+     "key": "mine-mouth",
+     "truth": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.358,
+      "y": 0.264,
+      "confidence": 0.6
+     },
+     "displacement": 1.6
+    },
+    {
+     "key": "headframe",
+     "truth": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.3,
+      "y": 0.26,
+      "confidence": 0.9
+     },
+     "displacement": 1
+    },
+    {
+     "key": "spoil-heap",
+     "truth": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.676,
+      "y": 0.34,
+      "confidence": 0.9
+     },
+     "displacement": 0.7
+    },
+    {
+     "key": "lamp-shed",
+     "truth": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.898,
+      "y": 0.46,
+      "confidence": 0.55
+     },
+     "displacement": 4.3
+    },
+    {
+     "key": "ore-cart",
+     "truth": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.75,
+      "y": 0.535,
+      "confidence": 0.8
+     },
+     "displacement": 3.5
+    },
+    {
+     "key": "old-fence",
+     "truth": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.324,
+      "y": 0.708,
+      "confidence": 0.5
+     },
+     "displacement": 4.1
+    },
+    {
+     "key": "track-down",
+     "truth": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    }
+   ],
+   "max": 100,
+   "median": 3.5,
+   "lost": 1,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "mine-flux-v0": {
+   "id": "mine",
+   "file": "docs/runs/engine-2d-2/paint/mine-flux-v0.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.00885,
+   "parsed": true,
+   "items": [
+    {
+     "key": "mine-mouth",
+     "truth": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.8
+     },
+     "displacement": 100
+    },
+    {
+     "key": "headframe",
+     "truth": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.3,
+      "y": 0.3,
+      "confidence": 0.7
+     },
+     "displacement": 5
+    },
+    {
+     "key": "spoil-heap",
+     "truth": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.67,
+      "y": 0.34,
+      "confidence": 0.6
+     },
+     "displacement": 0.8
+    },
+    {
+     "key": "lamp-shed",
+     "truth": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.8
+     },
+     "displacement": 100
+    },
+    {
+     "key": "ore-cart",
+     "truth": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.74,
+      "y": 0.53,
+      "confidence": 0.6
+     },
+     "displacement": 3.2
+    },
+    {
+     "key": "old-fence",
+     "truth": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "track-down",
+     "truth": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "found": {
+      "visible": true,
+      "x": 0.55,
+      "y": 0.62,
+      "confidence": 0.5
+     },
+     "displacement": 34.2
+    }
+   ],
+   "max": 100,
+   "median": 34.2,
+   "lost": 3,
+   "contradictions": [
+    {
+     "what": "Railway track",
+     "detail": "A narrow-gauge rail track with sleepers runs across the foreground and curves up to the right. The sheet rules out rails."
+    },
+    {
+     "what": "Second cart on rails",
+     "detail": "A wooden cart with four wheels stands on the rails in front of the mine door. The sheet mentions only one cart by the track."
+    },
+    {
+     "what": "Stone-framed door",
+     "detail": "The mine entrance is a stone-framed plank door set in a mound, not an entrance boarded crosswise. It is also not under the headframe."
+    },
+    {
+     "what": "Gate in fence",
+     "detail": "A gate with posts stands at the right where the fence meets the track. The sheet does not mention it."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "sketch-village": {
+   "id": "village",
+   "file": "docs/runs/engine-2d-2/sketch/village-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.01256,
+   "parsed": true,
+   "items": [
+    {
+     "key": "well",
+     "truth": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.5
+     },
+     "displacement": 100
+    },
+    {
+     "key": "reeve-house",
+     "truth": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.45,
+      "y": 0.27,
+      "confidence": 0.6
+     },
+     "displacement": 2
+    },
+    {
+     "key": "red-stall",
+     "truth": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "oil-stall",
+     "truth": {
+      "x": 0.85,
+      "y": 0.75
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "lantern",
+     "truth": {
+      "x": 0.725,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.725,
+      "y": 0.3,
+      "confidence": 0.6
+     },
+     "displacement": 3.3
+    },
+    {
+     "key": "crier-stage",
+     "truth": {
+      "x": 0.85,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "north-arch",
+     "truth": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.95,
+      "y": 0.27,
+      "confidence": 0.85
+     },
+     "displacement": 2
+    }
+   ],
+   "max": 100,
+   "median": 100,
+   "lost": 4,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "sketch-road": {
+   "id": "road",
+   "file": "docs/runs/engine-2d-2/sketch/road-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.006536,
+   "parsed": true,
+   "items": [
+    {
+     "key": "signpost",
+     "truth": {
+      "x": 0.075,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.083,
+      "y": 0.44,
+      "confidence": 0.8
+     },
+     "displacement": 2.5
+    },
+    {
+     "key": "ford",
+     "truth": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.4,
+      "y": 0.42,
+      "confidence": 0.8
+     },
+     "displacement": 0.3
+    },
+    {
+     "key": "stakes",
+     "truth": {
+      "x": 0.625,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.63,
+      "y": 0.45,
+      "confidence": 0.85
+     },
+     "displacement": 3.4
+    },
+    {
+     "key": "old-piles",
+     "truth": {
+      "x": 0.825,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.86,
+      "y": 0.37,
+      "confidence": 0.8
+     },
+     "displacement": 5.1
+    },
+    {
+     "key": "boulders",
+     "truth": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.72,
+      "y": 0.73,
+      "confidence": 0.7
+     },
+     "displacement": 2.2
+    },
+    {
+     "key": "road-west",
+     "truth": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.25,
+      "y": 0.85,
+      "confidence": 0.6
+     },
+     "displacement": 23.5
+    },
+    {
+     "key": "road-east",
+     "truth": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.5
+     },
+     "displacement": 100
+    }
+   ],
+   "max": 100,
+   "median": 3.4,
+   "lost": 1,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "sketch-inn": {
+   "id": "inn",
+   "file": "docs/runs/engine-2d-2/sketch/inn-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.011248,
+   "parsed": true,
+   "items": [
+    {
+     "key": "quay-door",
+     "truth": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.025,
+      "y": 0.42,
+      "confidence": 0.5
+     },
+     "displacement": 0.3
+    },
+    {
+     "key": "counter",
+     "truth": {
+      "x": 0.375,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.375,
+      "y": 0.45,
+      "confidence": 0.85
+     },
+     "displacement": 3.3
+    },
+    {
+     "key": "barrels",
+     "truth": {
+      "x": 0.225,
+      "y": 0.625
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.35
+     },
+     "displacement": 100
+    },
+    {
+     "key": "hearth",
+     "truth": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.7,
+      "y": 0.21,
+      "confidence": 0.92
+     },
+     "displacement": 0.2
+    },
+    {
+     "key": "chandelier",
+     "truth": {
+      "x": 0.45,
+      "y": 0.1667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.45,
+      "y": 0.14,
+      "confidence": 0.9
+     },
+     "displacement": 2.7
+    },
+    {
+     "key": "candle-table",
+     "truth": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.875,
+      "y": 0.7,
+      "confidence": 0.8
+     },
+     "displacement": 3.3
+    },
+    {
+     "key": "stairs",
+     "truth": {
+      "x": 0.9,
+      "y": 0.2083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.9,
+      "y": 0.21,
+      "confidence": 0.9
+     },
+     "displacement": 0.2
+    }
+   ],
+   "max": 100,
+   "median": 2.7,
+   "lost": 1,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "sketch-hall": {
+   "id": "hall",
+   "file": "docs/runs/engine-2d-2/sketch/hall-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.014164,
+   "parsed": true,
+   "items": [
+    {
+     "key": "portcullis",
+     "truth": {
+      "x": 0.25,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.25,
+      "y": 0.26,
+      "confidence": 0.8
+     },
+     "displacement": 1
+    },
+    {
+     "key": "brazier",
+     "truth": {
+      "x": 0.525,
+      "y": 0.5833
+     },
+     "found": {
+      "visible": true,
+      "x": 0.525,
+      "y": 0.59,
+      "confidence": 0.9
+     },
+     "displacement": 0.7
+    },
+    {
+     "key": "wall-torch",
+     "truth": {
+      "x": 0.475,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.474,
+      "y": 0.42,
+      "confidence": 0.55
+     },
+     "displacement": 0.3
+    },
+    {
+     "key": "spear-rack",
+     "truth": {
+      "x": 0.725,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.725,
+      "y": 0.5,
+      "confidence": 0.55
+     },
+     "displacement": 0
+    },
+    {
+     "key": "guard-hatch",
+     "truth": {
+      "x": 0.65,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.65,
+      "y": 0.51,
+      "confidence": 0.4
+     },
+     "displacement": 1
+    },
+    {
+     "key": "wall-stair",
+     "truth": {
+      "x": 0.85,
+      "y": 0.2917
+     },
+     "found": {
+      "visible": true,
+      "x": 0.85,
+      "y": 0.29,
+      "confidence": 0.9
+     },
+     "displacement": 0.2
+    },
+    {
+     "key": "chest",
+     "truth": {
+      "x": 0.925,
+      "y": 0.7917
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.4
+     },
+     "displacement": 100
+    }
+   ],
+   "max": 100,
+   "median": 0.7,
+   "lost": 1,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "mine-flux": {
+   "id": "mine",
+   "file": "docs/runs/engine-2d-2/paint/mine-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.01861,
+   "parsed": true,
+   "items": [
+    {
+     "key": "mine-mouth",
+     "truth": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.29,
+      "y": 0.62,
+      "confidence": 0.5
+     },
+     "displacement": 37.5
+    },
+    {
+     "key": "headframe",
+     "truth": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.3,
+      "y": 0.3,
+      "confidence": 0.85
+     },
+     "displacement": 5
+    },
+    {
+     "key": "spoil-heap",
+     "truth": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "lamp-shed",
+     "truth": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "ore-cart",
+     "truth": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.75,
+      "y": 0.53,
+      "confidence": 0.5
+     },
+     "displacement": 3
+    },
+    {
+     "key": "old-fence",
+     "truth": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "track-down",
+     "truth": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "found": {
+      "visible": true,
+      "x": 0.6,
+      "y": 0.65,
+      "confidence": 0.8
+     },
+     "displacement": 30.8
+    }
+   ],
+   "max": 100,
+   "median": 37.5,
+   "lost": 3,
+   "contradictions": [
+    {
+     "what": "Stone cairn",
+     "detail": "A large, neatly built dome of stacked stones stands in the middle distance. The sheet mentions no such structure, and it does not read as a heap of grey waste rock."
+    },
+    {
+     "what": "Intact lamp shed",
+     "detail": "The small shed on the right has an intact roof and a closed gate, but the sheet says it sags and its roof has fallen in."
+    },
+    {
+     "what": "Upright fences",
+     "detail": "The fences are mostly intact with their rails in place, but the sheet describes an old fence with its rails down."
+    },
+    {
+     "what": "Cobbled paving",
+     "detail": "A stone-paved ford or causeway crosses the foreground. The sheet does not mention it."
+    },
+    {
+     "what": "Pale outline in the sky",
+     "detail": "A ghostly white geometric frame hangs beside the headframe against the hills. It looks like an artifact and could be mistaken for a second structure."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "mine-nano": {
+   "id": "mine",
+   "file": "docs/runs/engine-2d-2/paint/mine-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.013418,
+   "parsed": true,
+   "items": [
+    {
+     "key": "mine-mouth",
+     "truth": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.31,
+      "y": 0.53,
+      "confidence": 0.9
+     },
+     "displacement": 28.3
+    },
+    {
+     "key": "headframe",
+     "truth": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.3,
+      "y": 0.27,
+      "confidence": 0.9
+     },
+     "displacement": 2
+    },
+    {
+     "key": "spoil-heap",
+     "truth": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.67,
+      "y": 0.36,
+      "confidence": 0.93
+     },
+     "displacement": 2.7
+    },
+    {
+     "key": "lamp-shed",
+     "truth": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.89,
+      "y": 0.44,
+      "confidence": 0.75
+     },
+     "displacement": 2.5
+    },
+    {
+     "key": "ore-cart",
+     "truth": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.75,
+      "y": 0.54,
+      "confidence": 0.75
+     },
+     "displacement": 4
+    },
+    {
+     "key": "old-fence",
+     "truth": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.2,
+      "y": 0.71,
+      "confidence": 0.8
+     },
+     "displacement": 13.2
+    },
+    {
+     "key": "track-down",
+     "truth": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "found": {
+      "visible": true,
+      "x": 0.6,
+      "y": 0.68,
+      "confidence": 0.65
+     },
+     "displacement": 27.8
+    }
+   ],
+   "max": 28.3,
+   "median": 4,
+   "lost": 0,
+   "contradictions": [
+    {
+     "what": "Unlisted large structure behind the headframe",
+     "detail": "A big dark timber-braced building or gantry with an X-brace stands against the far hillside just right of the headframe. The sheet does not mention it, and a player could take it for a second mine entrance or building."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "village-flux": {
+   "id": "village",
+   "file": "docs/runs/engine-2d-2/paint/village-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.01249,
+   "parsed": true,
+   "items": [
+    {
+     "key": "well",
+     "truth": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.4,
+      "y": 0.4,
+      "confidence": 0.9
+     },
+     "displacement": 1.7
+    },
+    {
+     "key": "reeve-house",
+     "truth": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "red-stall",
+     "truth": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "found": {
+      "visible": true,
+      "x": 0.52,
+      "y": 0.35,
+      "confidence": 0.5
+     },
+     "displacement": 43.7
+    },
+    {
+     "key": "oil-stall",
+     "truth": {
+      "x": 0.85,
+      "y": 0.75
+     },
+     "found": {
+      "visible": true,
+      "x": 0.29,
+      "y": 0.35,
+      "confidence": 0.4
+     },
+     "displacement": 68.8
+    },
+    {
+     "key": "lantern",
+     "truth": {
+      "x": 0.725,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.725,
+      "y": 0.27,
+      "confidence": 0.85
+     },
+     "displacement": 6.3
+    },
+    {
+     "key": "crier-stage",
+     "truth": {
+      "x": 0.85,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    },
+    {
+     "key": "north-arch",
+     "truth": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.948,
+      "y": 0.26,
+      "confidence": 0.8
+     },
+     "displacement": 1
+    }
+   ],
+   "max": 100,
+   "median": 43.7,
+   "lost": 2,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "village-nano": {
+   "id": "village",
+   "file": "docs/runs/engine-2d-2/paint/village-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.016548,
+   "parsed": true,
+   "items": [
+    {
+     "key": "well",
+     "truth": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.54,
+      "y": 0.57,
+      "confidence": 0.95
+     },
+     "displacement": 20.8
+    },
+    {
+     "key": "reeve-house",
+     "truth": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    },
+    {
+     "key": "red-stall",
+     "truth": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "found": {
+      "visible": true,
+      "x": 0.17,
+      "y": 0.55,
+      "confidence": 0.55
+     },
+     "displacement": 3.9
+    },
+    {
+     "key": "oil-stall",
+     "truth": {
+      "x": 0.85,
+      "y": 0.75
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "lantern",
+     "truth": {
+      "x": 0.725,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.725,
+      "y": 0.28,
+      "confidence": 0.7
+     },
+     "displacement": 5.3
+    },
+    {
+     "key": "crier-stage",
+     "truth": {
+      "x": 0.85,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.85,
+      "y": 0.68,
+      "confidence": 0.5
+     },
+     "displacement": 26.3
+    },
+    {
+     "key": "north-arch",
+     "truth": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.95,
+      "y": 0.26,
+      "confidence": 0.93
+     },
+     "displacement": 1
+    }
+   ],
+   "max": 100,
+   "median": 20.8,
+   "lost": 2,
+   "contradictions": [
+    {
+     "what": "Closed door on the reeve's house",
+     "detail": "The sheet says the reeve's house door stands open, but the only door in the long building is shut."
+    },
+    {
+     "what": "Gallows-like post and beam beside the crates",
+     "detail": "At the right edge, a post with a projecting arm stands beside stacked crates and could read as a gallows or crane. The sheet mentions neither. The platform beside it has no clear rail."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "road-flux": {
+   "id": "road",
+   "file": "docs/runs/engine-2d-2/paint/road-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.015936,
+   "parsed": true,
+   "items": [
+    {
+     "key": "signpost",
+     "truth": {
+      "x": 0.075,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.08,
+      "y": 0.42,
+      "confidence": 0.8
+     },
+     "displacement": 0.6
+    },
+    {
+     "key": "ford",
+     "truth": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.28,
+      "y": 0.72,
+      "confidence": 0.4
+     },
+     "displacement": 32.6
+    },
+    {
+     "key": "stakes",
+     "truth": {
+      "x": 0.625,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.79,
+      "y": 0.45,
+      "confidence": 0.7
+     },
+     "displacement": 16.8
+    },
+    {
+     "key": "old-piles",
+     "truth": {
+      "x": 0.825,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "boulders",
+     "truth": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.37,
+      "y": 0.6,
+      "confidence": 0.9
+     },
+     "displacement": 37.1
+    },
+    {
+     "key": "road-west",
+     "truth": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.5,
+      "y": 0.85,
+      "confidence": 0.7
+     },
+     "displacement": 48
+    },
+    {
+     "key": "road-east",
+     "truth": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "found": {
+      "visible": true,
+      "x": 0.4,
+      "y": 0.42,
+      "confidence": 0.6
+     },
+     "displacement": 25.4
+    }
+   ],
+   "max": 100,
+   "median": 32.6,
+   "lost": 1,
+   "contradictions": [
+    {
+     "what": "Row of standing stones and cross-shaped markers",
+     "detail": "A line of tall grey standing stones and carved or cross-shaped stone markers runs across the right and middle distance. The sheet does not mention them, and they could be mistaken for the burnt bridge piles."
+    },
+    {
+     "what": "No road crossing the water",
+     "detail": "The water is a pool beside the road. The ruts do not enter it or cross it, so the ford and the burnt piles of a bridge are not clearly shown."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "road-nano": {
+   "id": "road",
+   "file": "docs/runs/engine-2d-2/paint/road-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.006984,
+   "parsed": true,
+   "items": [
+    {
+     "key": "signpost",
+     "truth": {
+      "x": 0.075,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.08,
+      "y": 0.4,
+      "confidence": 0.9
+     },
+     "displacement": 1.7
+    },
+    {
+     "key": "ford",
+     "truth": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.5,
+      "y": 0.45,
+      "confidence": 0.85
+     },
+     "displacement": 10.5
+    },
+    {
+     "key": "stakes",
+     "truth": {
+      "x": 0.625,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.62,
+      "y": 0.46,
+      "confidence": 0.9
+     },
+     "displacement": 4.4
+    },
+    {
+     "key": "old-piles",
+     "truth": {
+      "x": 0.825,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.88,
+      "y": 0.4,
+      "confidence": 0.92
+     },
+     "displacement": 8.6
+    },
+    {
+     "key": "boulders",
+     "truth": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.43,
+      "y": 0.87,
+      "confidence": 0.9
+     },
+     "displacement": 33.6
+    },
+    {
+     "key": "road-west",
+     "truth": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.2,
+      "y": 0.78,
+      "confidence": 0.6
+     },
+     "displacement": 22.2
+    },
+    {
+     "key": "road-east",
+     "truth": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "found": {
+      "visible": true,
+      "x": 0.75,
+      "y": 0.17,
+      "confidence": 0.75
+     },
+     "displacement": 22.8
+    }
+   ],
+   "max": 33.6,
+   "median": 10.5,
+   "lost": 0,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "inn-flux": {
+   "id": "inn",
+   "file": "docs/runs/engine-2d-2/paint/inn-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.013378,
+   "parsed": true,
+   "items": [
+    {
+     "key": "quay-door",
+     "truth": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.15,
+      "y": 0.45,
+      "confidence": 0.75
+     },
+     "displacement": 12.9
+    },
+    {
+     "key": "counter",
+     "truth": {
+      "x": 0.375,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.44,
+      "y": 0.61,
+      "confidence": 0.93
+     },
+     "displacement": 20.4
+    },
+    {
+     "key": "barrels",
+     "truth": {
+      "x": 0.225,
+      "y": 0.625
+     },
+     "found": {
+      "visible": true,
+      "x": 0.3,
+      "y": 0.63,
+      "confidence": 0.93
+     },
+     "displacement": 7.5
+    },
+    {
+     "key": "hearth",
+     "truth": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.89,
+      "y": 0.68,
+      "confidence": 0.95
+     },
+     "displacement": 50.9
+    },
+    {
+     "key": "chandelier",
+     "truth": {
+      "x": 0.45,
+      "y": 0.1667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.46,
+      "y": 0.17,
+      "confidence": 0.95
+     },
+     "displacement": 1.1
+    },
+    {
+     "key": "candle-table",
+     "truth": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    },
+    {
+     "key": "stairs",
+     "truth": {
+      "x": 0.9,
+      "y": 0.2083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.77,
+      "y": 0.55,
+      "confidence": 0.93
+     },
+     "displacement": 36.6
+    }
+   ],
+   "max": 100,
+   "median": 20.4,
+   "lost": 1,
+   "contradictions": [
+    {
+     "what": "Window in the back wall",
+     "detail": "A multi-paned window showing daylight is drawn on the back wall. The sheet lists no windows and rules out windows on the river, so a player could take it as a river window."
+    },
+    {
+     "what": "Quay door not barred",
+     "detail": "The sheet calls for a barred door, but no bar is drawn across it. Only iron hinges and a ring handle are visible."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "inn-nano": {
+   "id": "inn",
+   "file": "docs/runs/engine-2d-2/paint/inn-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.011216,
+   "parsed": true,
+   "items": [
+    {
+     "key": "quay-door",
+     "truth": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.105,
+      "y": 0.56,
+      "confidence": 0.8
+     },
+     "displacement": 16.4
+    },
+    {
+     "key": "counter",
+     "truth": {
+      "x": 0.375,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.355,
+      "y": 0.64,
+      "confidence": 0.93
+     },
+     "displacement": 22.4
+    },
+    {
+     "key": "barrels",
+     "truth": {
+      "x": 0.225,
+      "y": 0.625
+     },
+     "found": {
+      "visible": true,
+      "x": 0.29,
+      "y": 0.5,
+      "confidence": 0.9
+     },
+     "displacement": 14.1
+    },
+    {
+     "key": "hearth",
+     "truth": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.69,
+      "y": 0.6,
+      "confidence": 0.96
+     },
+     "displacement": 39.2
+    },
+    {
+     "key": "chandelier",
+     "truth": {
+      "x": 0.45,
+      "y": 0.1667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.452,
+      "y": 0.14,
+      "confidence": 0.96
+     },
+     "displacement": 2.7
+    },
+    {
+     "key": "candle-table",
+     "truth": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.9
+     },
+     "displacement": 100
+    },
+    {
+     "key": "stairs",
+     "truth": {
+      "x": 0.9,
+      "y": 0.2083
+     },
+     "found": {
+      "visible": true,
+      "x": 0.9,
+      "y": 0.5,
+      "confidence": 0.95
+     },
+     "displacement": 29.2
+    }
+   ],
+   "max": 100,
+   "median": 22.4,
+   "lost": 1,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "hall-flux": {
+   "id": "hall",
+   "file": "docs/runs/engine-2d-2/paint/hall-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.013934,
+   "parsed": true,
+   "items": [
+    {
+     "key": "portcullis",
+     "truth": {
+      "x": 0.25,
+      "y": 0.25
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "brazier",
+     "truth": {
+      "x": 0.525,
+      "y": 0.5833
+     },
+     "found": {
+      "visible": true,
+      "x": 0.26,
+      "y": 0.72,
+      "confidence": 0.95
+     },
+     "displacement": 29.8
+    },
+    {
+     "key": "wall-torch",
+     "truth": {
+      "x": 0.475,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.8
+     },
+     "displacement": 100
+    },
+    {
+     "key": "spear-rack",
+     "truth": {
+      "x": 0.725,
+      "y": 0.5
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    },
+    {
+     "key": "guard-hatch",
+     "truth": {
+      "x": 0.65,
+      "y": 0.5
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.85
+     },
+     "displacement": 100
+    },
+    {
+     "key": "wall-stair",
+     "truth": {
+      "x": 0.85,
+      "y": 0.2917
+     },
+     "found": {
+      "visible": true,
+      "x": 0.9,
+      "y": 0.4,
+      "confidence": 0.6
+     },
+     "displacement": 11.9
+    },
+    {
+     "key": "chest",
+     "truth": {
+      "x": 0.925,
+      "y": 0.7917
+     },
+     "found": {
+      "visible": true,
+      "x": 0.65,
+      "y": 0.49,
+      "confidence": 0.9
+     },
+     "displacement": 40.8
+    }
+   ],
+   "max": 100,
+   "median": 100,
+   "lost": 4,
+   "contradictions": [
+    {
+     "what": "Gate grille covers a door",
+     "detail": "An iron grille hangs in front of a wooden door at the left. It reads as a lowered gate, not a raised portcullis, and the door is not on the sheet."
+    },
+    {
+     "what": "Painted lettering on the wall",
+     "detail": "A large band of garbled lettering runs across the wall. The sheet mentions no sign or inscription."
+    },
+    {
+     "what": "Second stair",
+     "detail": "Two flights of stone stairs with wooden rails are drawn on the right, but the sheet lists one wall stair, and it should be wooden."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "hall-nano": {
+   "id": "hall",
+   "file": "docs/runs/engine-2d-2/paint/hall-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.011452,
+   "parsed": true,
+   "items": [
+    {
+     "key": "portcullis",
+     "truth": {
+      "x": 0.25,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.249,
+      "y": 0.22,
+      "confidence": 0.93
+     },
+     "displacement": 3
+    },
+    {
+     "key": "brazier",
+     "truth": {
+      "x": 0.525,
+      "y": 0.5833
+     },
+     "found": {
+      "visible": true,
+      "x": 0.525,
+      "y": 0.6,
+      "confidence": 0.95
+     },
+     "displacement": 1.7
+    },
+    {
+     "key": "wall-torch",
+     "truth": {
+      "x": 0.475,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.88
+     },
+     "displacement": 100
+    },
+    {
+     "key": "spear-rack",
+     "truth": {
+      "x": 0.725,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.425,
+      "y": 0.42,
+      "confidence": 0.95
+     },
+     "displacement": 31
+    },
+    {
+     "key": "guard-hatch",
+     "truth": {
+      "x": 0.65,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.647,
+      "y": 0.51,
+      "confidence": 0.6
+     },
+     "displacement": 1
+    },
+    {
+     "key": "wall-stair",
+     "truth": {
+      "x": 0.85,
+      "y": 0.2917
+     },
+     "found": {
+      "visible": true,
+      "x": 0.845,
+      "y": 0.29,
+      "confidence": 0.95
+     },
+     "displacement": 0.5
+    },
+    {
+     "key": "chest",
+     "truth": {
+      "x": 0.925,
+      "y": 0.7917
+     },
+     "found": {
+      "visible": true,
+      "x": 0.923,
+      "y": 0.778,
+      "confidence": 0.93
+     },
+     "displacement": 1.4
+    }
+   ],
+   "max": 100,
+   "median": 1.7,
+   "lost": 1,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "mine-flash-g1": {
+   "id": "mine",
+   "file": "docs/runs/engine-2d-2/paint/mine-flash-g1.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.017432,
+   "parsed": true,
+   "items": [
+    {
+     "key": "mine-mouth",
+     "truth": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.33,
+      "y": 0.55,
+      "confidence": 0.6
+     },
+     "displacement": 30.1
+    },
+    {
+     "key": "headframe",
+     "truth": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.33,
+      "y": 0.25,
+      "confidence": 0.9
+     },
+     "displacement": 3
+    },
+    {
+     "key": "spoil-heap",
+     "truth": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.68,
+      "y": 0.37,
+      "confidence": 0.85
+     },
+     "displacement": 3.7
+    },
+    {
+     "key": "lamp-shed",
+     "truth": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.91,
+      "y": 0.46,
+      "confidence": 0.45
+     },
+     "displacement": 4.4
+    },
+    {
+     "key": "ore-cart",
+     "truth": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.78,
+      "y": 0.53,
+      "confidence": 0.7
+     },
+     "displacement": 4.2
+    },
+    {
+     "key": "old-fence",
+     "truth": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.33,
+      "y": 0.7,
+      "confidence": 0.45
+     },
+     "displacement": 3.4
+    },
+    {
+     "key": "track-down",
+     "truth": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "found": {
+      "visible": true,
+      "x": 0.9,
+      "y": 0.63,
+      "confidence": 0.6
+     },
+     "displacement": 44.5
+    }
+   ],
+   "max": 44.5,
+   "median": 4.2,
+   "lost": 0,
+   "contradictions": [
+    {
+     "what": "Stone and plank bridge over the beck",
+     "detail": "A plank walkway and a low stone wall cross the water in the middle of the scene. The sheet mentions no bridge or crossing."
+    },
+    {
+     "what": "Lamp shed roof intact",
+     "detail": "The shed's roof is whole and not fallen in, which contradicts the sheet. A lamp on a curved post stands beside it, and the sheet does not mention that either."
+    },
+    {
+     "what": "Fence is upright",
+     "detail": "The fence by the mine is standing with its rails in place. The sheet says its rails are down."
+    },
+    {
+     "what": "Mine entrance is a gate, not a crosswise boarding",
+     "detail": "The arch is closed by a neat vertical-plank gate with a brace rather than boards nailed across it."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "mine-flash-g4": {
+   "id": "mine",
+   "file": "docs/runs/engine-2d-2/paint/mine-flash-g4.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.009322,
+   "parsed": true,
+   "items": [
+    {
+     "key": "mine-mouth",
+     "truth": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.33,
+      "y": 0.56,
+      "confidence": 0.5
+     },
+     "displacement": 31.1
+    },
+    {
+     "key": "headframe",
+     "truth": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.3,
+      "y": 0.27,
+      "confidence": 0.9
+     },
+     "displacement": 2
+    },
+    {
+     "key": "spoil-heap",
+     "truth": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.68,
+      "y": 0.34,
+      "confidence": 0.93
+     },
+     "displacement": 0.8
+    },
+    {
+     "key": "lamp-shed",
+     "truth": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": true,
+      "x": 0.9,
+      "y": 0.46,
+      "confidence": 0.5
+     },
+     "displacement": 4.3
+    },
+    {
+     "key": "ore-cart",
+     "truth": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.76,
+      "y": 0.54,
+      "confidence": 0.6
+     },
+     "displacement": 4.1
+    },
+    {
+     "key": "old-fence",
+     "truth": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": true,
+      "x": 0.32,
+      "y": 0.72,
+      "confidence": 0.35
+     },
+     "displacement": 5.4
+    },
+    {
+     "key": "track-down",
+     "truth": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "found": {
+      "visible": true,
+      "x": 0.62,
+      "y": 0.68,
+      "confidence": 0.5
+     },
+     "displacement": 27.9
+    }
+   ],
+   "max": 31.1,
+   "median": 4.3,
+   "lost": 0,
+   "contradictions": [
+    {
+     "what": "Rails",
+     "detail": "Railway tracks with sleepers run from the mine mouth, curve around the hillside and cross the beck. The sheet rules out rails and describes only a cart track."
+    },
+    {
+     "what": "Mine entrance gate",
+     "detail": "The entrance has an upright boarded gate with a stone arch, not boards crossed over the opening as the sheet describes."
+    },
+    {
+     "what": "Lamp shed roof",
+     "detail": "The lamp shed has an intact roof and a lamp post beside it, not a fallen-in roof as the sheet describes."
+    },
+    {
+     "what": "Fence",
+     "detail": "The fence is upright and intact, not with its rails down."
+    },
+    {
+     "what": "Ore cart",
+     "detail": "The cart has all its sides and wheels, so it is not missing a side."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "mine-flash-g10": {
+   "id": "mine",
+   "file": "docs/runs/engine-2d-2/paint/mine-flash-g10.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.017342,
+   "parsed": true,
+   "items": [
+    {
+     "key": "mine-mouth",
+     "truth": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.33,
+      "y": 0.57,
+      "confidence": 0.7
+     },
+     "displacement": 32.1
+    },
+    {
+     "key": "headframe",
+     "truth": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "found": {
+      "visible": true,
+      "x": 0.3,
+      "y": 0.28,
+      "confidence": 0.9
+     },
+     "displacement": 3
+    },
+    {
+     "key": "spoil-heap",
+     "truth": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "found": {
+      "visible": true,
+      "x": 0.68,
+      "y": 0.35,
+      "confidence": 0.9
+     },
+     "displacement": 1.7
+    },
+    {
+     "key": "lamp-shed",
+     "truth": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    },
+    {
+     "key": "ore-cart",
+     "truth": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "found": {
+      "visible": true,
+      "x": 0.76,
+      "y": 0.53,
+      "confidence": 0.55
+     },
+     "displacement": 3.2
+    },
+    {
+     "key": "old-fence",
+     "truth": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.65
+     },
+     "displacement": 100
+    },
+    {
+     "key": "track-down",
+     "truth": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "found": {
+      "visible": true,
+      "x": 0.8,
+      "y": 0.6,
+      "confidence": 0.4
+     },
+     "displacement": 41
+    }
+   ],
+   "max": 100,
+   "median": 32.1,
+   "lost": 2,
+   "contradictions": [
+    {
+     "what": "Rails",
+     "detail": "Laid railway track runs from the mine mouth over a plank bridge and curves past the cart. The sheet rules out rails and calls for a plain cart track."
+    },
+    {
+     "what": "Intact lamp shed with lit lamp",
+     "detail": "The shed has a sound roof and a lit lantern on a post. The sheet says the roof has fallen in and the shed sags."
+    },
+    {
+     "what": "Intact fence",
+     "detail": "The fence by the stream stands with all its rails in place. The sheet says its rails are down."
+    },
+    {
+     "what": "Plank bridge and stone wall",
+     "detail": "A plank bridge and a stone wall stand at the stream crossing. The sheet mentions neither."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "sketch-region": {
+   "id": "region",
+   "file": "docs/runs/engine-2d-2/sketch/region-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.008542,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.2,
+      "y": 0.72
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000053",
+     "truth": {
+      "x": 0.45,
+      "y": 0.52
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.68,
+      "y": 0.33
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.7
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.83,
+      "y": 0.16
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.65
+     },
+     "displacement": 100
+    }
+   ],
+   "max": 100,
+   "median": 100,
+   "lost": 4,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "region-flux": {
+   "id": "region",
+   "file": "docs/runs/engine-2d-2/paint/region-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.015742,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.2,
+      "y": 0.72
+     },
+     "found": {
+      "visible": true,
+      "x": 0.45,
+      "y": 0.49,
+      "confidence": 0.55
+     },
+     "displacement": 34
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000053",
+     "truth": {
+      "x": 0.45,
+      "y": 0.52
+     },
+     "found": {
+      "visible": true,
+      "x": 0.453,
+      "y": 0.56,
+      "confidence": 0.35
+     },
+     "displacement": 4
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.68,
+      "y": 0.33
+     },
+     "found": {
+      "visible": true,
+      "x": 0.39,
+      "y": 0.5,
+      "confidence": 0.55
+     },
+     "displacement": 33.6
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.83,
+      "y": 0.16
+     },
+     "found": {
+      "visible": true,
+      "x": 0.88,
+      "y": 0.38,
+      "confidence": 0.6
+     },
+     "displacement": 22.6
+    }
+   ],
+   "max": 34,
+   "median": 33.6,
+   "lost": 0,
+   "contradictions": [
+    {
+     "what": "Bridges over the river",
+     "detail": "The river is crossed by a long timber bridge with a stone gatehouse, plus several small plank bridges. The sheet gives the Moor Road a ford, not a bridge."
+    },
+    {
+     "what": "Two ring-forts",
+     "detail": "There are two large round walled fortresses, one at top centre and one at right. The sheet names only one notable building or walled town, so a player could mistake which is Vell's Reach."
+    }
+   ],
+   "peopleInBackground": true
+  },
+  "region-nano": {
+   "id": "region",
+   "file": "docs/runs/engine-2d-2/paint/region-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.00876,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.2,
+      "y": 0.72
+     },
+     "found": {
+      "visible": true,
+      "x": 0.18,
+      "y": 0.7,
+      "confidence": 0.95
+     },
+     "displacement": 2.8
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000053",
+     "truth": {
+      "x": 0.45,
+      "y": 0.52
+     },
+     "found": {
+      "visible": true,
+      "x": 0.47,
+      "y": 0.57,
+      "confidence": 0.8
+     },
+     "displacement": 5.4
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.68,
+      "y": 0.33
+     },
+     "found": {
+      "visible": true,
+      "x": 0.65,
+      "y": 0.33,
+      "confidence": 0.93
+     },
+     "displacement": 3
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.83,
+      "y": 0.16
+     },
+     "found": {
+      "visible": true,
+      "x": 0.83,
+      "y": 0.16,
+      "confidence": 0.9
+     },
+     "displacement": 0
+    }
+   ],
+   "max": 5.4,
+   "median": 3,
+   "lost": 0,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "region-flash-g4": {
+   "id": "region",
+   "file": "docs/runs/engine-2d-2/paint/region-flash-g4.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.014354,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.2,
+      "y": 0.72
+     },
+     "found": {
+      "visible": true,
+      "x": 0.29,
+      "y": 0.58,
+      "confidence": 0.8
+     },
+     "displacement": 16.6
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000053",
+     "truth": {
+      "x": 0.45,
+      "y": 0.52
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.68,
+      "y": 0.33
+     },
+     "found": {
+      "visible": true,
+      "x": 0.52,
+      "y": 0.6,
+      "confidence": 0.85
+     },
+     "displacement": 31.4
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.83,
+      "y": 0.16
+     },
+     "found": {
+      "visible": true,
+      "x": 0.82,
+      "y": 0.17,
+      "confidence": 0.8
+     },
+     "displacement": 1.4
+    }
+   ],
+   "max": 100,
+   "median": 31.4,
+   "lost": 1,
+   "contradictions": [
+    {
+     "what": "Unlisted landmarks",
+     "detail": "The map shows several buildings the sheet does not mention: a second walled keep at the lower left, a church-like building in the sandy hills, a lone red-roofed house near the river, a ruined building on the moor, and another by the river i"
+    },
+    {
+     "what": "Unexplained map markers",
+     "detail": "An orange square emblem sits on the road near the hills and a yellow diamond marker sits on the moor road. The sheet mentions neither, and they could be read as a ford or a point of interest."
+    },
+    {
+     "what": "Ford not shown",
+     "detail": "The Moor Road runs alongside the river and never clearly crosses it, so there is no visible ford."
+    },
+    {
+     "what": "Round tower and tent-like landmarks",
+     "detail": "There are two white round tower or silo shapes on the moor and two dark tent-like pyramids in the hills, none of which appear on the sheet."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "sketch-town-reach": {
+   "id": "town-reach",
+   "file": "docs/runs/engine-2d-2/sketch/town-reach-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.011092,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000054",
+     "truth": {
+      "x": 0.606,
+      "y": 0.809
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.4
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000055",
+     "truth": {
+      "x": 0.281,
+      "y": 0.138
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.4
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000057",
+     "truth": {
+      "x": 0.316,
+      "y": 0.92
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.35
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000058",
+     "truth": {
+      "x": 0.35,
+      "y": 0.106
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.35
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000059",
+     "truth": {
+      "x": 0.122,
+      "y": 0.684
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.35
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.93,
+      "y": 0.151
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.4
+     },
+     "displacement": 100
+    }
+   ],
+   "max": 100,
+   "median": 100,
+   "lost": 6,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "town-reach-flux": {
+   "id": "town-reach",
+   "file": "docs/runs/engine-2d-2/paint/town-reach-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.014362,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000054",
+     "truth": {
+      "x": 0.606,
+      "y": 0.809
+     },
+     "found": {
+      "visible": true,
+      "x": 0.606,
+      "y": 0.806,
+      "confidence": 0.4
+     },
+     "displacement": 0.3
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000055",
+     "truth": {
+      "x": 0.281,
+      "y": 0.138
+     },
+     "found": {
+      "visible": true,
+      "x": 0.77,
+      "y": 0.17,
+      "confidence": 0.7
+     },
+     "displacement": 49
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000057",
+     "truth": {
+      "x": 0.316,
+      "y": 0.92
+     },
+     "found": {
+      "visible": true,
+      "x": 0.17,
+      "y": 0.48,
+      "confidence": 0.5
+     },
+     "displacement": 46.4
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000058",
+     "truth": {
+      "x": 0.35,
+      "y": 0.106
+     },
+     "found": {
+      "visible": true,
+      "x": 0.238,
+      "y": 0.833,
+      "confidence": 0.3
+     },
+     "displacement": 73.6
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000059",
+     "truth": {
+      "x": 0.122,
+      "y": 0.684
+     },
+     "found": {
+      "visible": true,
+      "x": 0.124,
+      "y": 0.69,
+      "confidence": 0.6
+     },
+     "displacement": 0.6
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.93,
+      "y": 0.151
+     },
+     "found": {
+      "visible": true,
+      "x": 0.16,
+      "y": 0.36,
+      "confidence": 0.7
+     },
+     "displacement": 79.8
+    }
+   ],
+   "max": 79.8,
+   "median": 49,
+   "lost": 0,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "town-reach-nano": {
+   "id": "town-reach",
+   "file": "docs/runs/engine-2d-2/paint/town-reach-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.01323,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000054",
+     "truth": {
+      "x": 0.606,
+      "y": 0.809
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.35
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000055",
+     "truth": {
+      "x": 0.281,
+      "y": 0.138
+     },
+     "found": {
+      "visible": true,
+      "x": 0.275,
+      "y": 0.13,
+      "confidence": 0.85
+     },
+     "displacement": 1
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000057",
+     "truth": {
+      "x": 0.316,
+      "y": 0.92
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.4
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000058",
+     "truth": {
+      "x": 0.35,
+      "y": 0.106
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.4
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000059",
+     "truth": {
+      "x": 0.122,
+      "y": 0.684
+     },
+     "found": {
+      "visible": true,
+      "x": 0.585,
+      "y": 0.76,
+      "confidence": 0.75
+     },
+     "displacement": 46.9
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.93,
+      "y": 0.151
+     },
+     "found": {
+      "visible": true,
+      "x": 0.91,
+      "y": 0.13,
+      "confidence": 0.5
+     },
+     "displacement": 2.9
+    }
+   ],
+   "max": 100,
+   "median": 100,
+   "lost": 3,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "town-reach-flash-g4": {
+   "id": "town-reach",
+   "file": "docs/runs/engine-2d-2/paint/town-reach-flash-g4.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.015074,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000054",
+     "truth": {
+      "x": 0.606,
+      "y": 0.809
+     },
+     "found": {
+      "visible": true,
+      "x": 0.123,
+      "y": 0.676,
+      "confidence": 0.5
+     },
+     "displacement": 50.1
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000055",
+     "truth": {
+      "x": 0.281,
+      "y": 0.138
+     },
+     "found": {
+      "visible": true,
+      "x": 0.348,
+      "y": 0.098,
+      "confidence": 0.55
+     },
+     "displacement": 7.8
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000057",
+     "truth": {
+      "x": 0.316,
+      "y": 0.92
+     },
+     "found": {
+      "visible": true,
+      "x": 0.28,
+      "y": 0.11,
+      "confidence": 0.4
+     },
+     "displacement": 81.1
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000058",
+     "truth": {
+      "x": 0.35,
+      "y": 0.106
+     },
+     "found": {
+      "visible": true,
+      "x": 0.316,
+      "y": 0.917,
+      "confidence": 0.55
+     },
+     "displacement": 81.2
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000059",
+     "truth": {
+      "x": 0.122,
+      "y": 0.684
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.85
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "truth": {
+      "x": 0.93,
+      "y": 0.151
+     },
+     "found": {
+      "visible": true,
+      "x": 0.5,
+      "y": 0.5,
+      "confidence": 0.55
+     },
+     "displacement": 55.4
+    }
+   ],
+   "max": 100,
+   "median": 81.1,
+   "lost": 1,
+   "contradictions": [
+    {
+     "what": "Unexplained orange square landmark at top right",
+     "detail": "A prominent orange block marker with a long road leading to it does not match any listed place and could mislead players."
+    },
+    {
+     "what": "No bridge over the river",
+     "detail": "The river is drawn unbroken with no bridge crossing it, so the Old Bridge is not shown even though the river divides the town."
+    }
+   ],
+   "peopleInBackground": false
+  },
+  "sketch-town-greywater": {
+   "id": "town-greywater",
+   "file": "docs/runs/engine-2d-2/sketch/town-greywater-sketch.png",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.008284,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000060",
+     "truth": {
+      "x": 0.813,
+      "y": 0.597
+     },
+     "found": {
+      "visible": true,
+      "x": 0.814,
+      "y": 0.6,
+      "confidence": 0.5
+     },
+     "displacement": 0.3
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000061",
+     "truth": {
+      "x": 0.544,
+      "y": 0.222
+     },
+     "found": {
+      "visible": true,
+      "x": 0.544,
+      "y": 0.221,
+      "confidence": 0.55
+     },
+     "displacement": 0.1
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.07,
+      "y": 0.849
+     },
+     "found": {
+      "visible": true,
+      "x": 0.07,
+      "y": 0.849,
+      "confidence": 0.55
+     },
+     "displacement": 0
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.879,
+      "y": 0.07
+     },
+     "found": {
+      "visible": true,
+      "x": 0.879,
+      "y": 0.069,
+      "confidence": 0.5
+     },
+     "displacement": 0.1
+    }
+   ],
+   "max": 0.3,
+   "median": 0.1,
+   "lost": 0,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "town-greywater-flux": {
+   "id": "town-greywater",
+   "file": "docs/runs/engine-2d-2/paint/town-greywater-flux.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.010334,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000060",
+     "truth": {
+      "x": 0.813,
+      "y": 0.597
+     },
+     "found": {
+      "visible": true,
+      "x": 0.137,
+      "y": 0.35,
+      "confidence": 0.5
+     },
+     "displacement": 72
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000061",
+     "truth": {
+      "x": 0.544,
+      "y": 0.222
+     },
+     "found": {
+      "visible": true,
+      "x": 0.343,
+      "y": 0.15,
+      "confidence": 0.55
+     },
+     "displacement": 21.4
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.07,
+      "y": 0.849
+     },
+     "found": {
+      "visible": true,
+      "x": 0.5,
+      "y": 0.47,
+      "confidence": 0.55
+     },
+     "displacement": 57.3
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.879,
+      "y": 0.07
+     },
+     "found": {
+      "visible": true,
+      "x": 0.129,
+      "y": 0.17,
+      "confidence": 0.5
+     },
+     "displacement": 75.7
+    }
+   ],
+   "max": 75.7,
+   "median": 72,
+   "lost": 0,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "town-greywater-nano": {
+   "id": "town-greywater",
+   "file": "docs/runs/engine-2d-2/paint/town-greywater-nano.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.011192,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000060",
+     "truth": {
+      "x": 0.813,
+      "y": 0.597
+     },
+     "found": {
+      "visible": true,
+      "x": 0.82,
+      "y": 0.59,
+      "confidence": 0.7
+     },
+     "displacement": 1
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000061",
+     "truth": {
+      "x": 0.544,
+      "y": 0.222
+     },
+     "found": {
+      "visible": true,
+      "x": 0.195,
+      "y": 0.31,
+      "confidence": 0.6
+     },
+     "displacement": 36
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.07,
+      "y": 0.849
+     },
+     "found": {
+      "visible": true,
+      "x": 0.073,
+      "y": 0.846,
+      "confidence": 0.6
+     },
+     "displacement": 0.4
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.879,
+      "y": 0.07
+     },
+     "found": {
+      "visible": true,
+      "x": 0.883,
+      "y": 0.065,
+      "confidence": 0.7
+     },
+     "displacement": 0.6
+    }
+   ],
+   "max": 36,
+   "median": 1,
+   "lost": 0,
+   "contradictions": [],
+   "peopleInBackground": false
+  },
+  "town-greywater-flash-g4": {
+   "id": "town-greywater",
+   "file": "docs/runs/engine-2d-2/paint/town-greywater-flash-g4.jpg",
+   "check": "anthropic/claude-sonnet-5.5",
+   "usd": 0.010546,
+   "parsed": true,
+   "items": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000060",
+     "truth": {
+      "x": 0.813,
+      "y": 0.597
+     },
+     "found": {
+      "visible": false,
+      "x": null,
+      "y": null,
+      "confidence": 0.6
+     },
+     "displacement": 100
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000061",
+     "truth": {
+      "x": 0.544,
+      "y": 0.222
+     },
+     "found": {
+      "visible": true,
+      "x": 0.545,
+      "y": 0.21,
+      "confidence": 0.7
+     },
+     "displacement": 1.2
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000050",
+     "truth": {
+      "x": 0.07,
+      "y": 0.849
+     },
+     "found": {
+      "visible": true,
+      "x": 0.83,
+      "y": 0.61,
+      "confidence": 0.65
+     },
+     "displacement": 79.7
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000052",
+     "truth": {
+      "x": 0.879,
+      "y": 0.07
+     },
+     "found": {
+      "visible": true,
+      "x": 0.37,
+      "y": 0.17,
+      "confidence": 0.85
+     },
+     "displacement": 51.9
+    }
+   ],
+   "max": 100,
+   "median": 79.7,
+   "lost": 1,
+   "contradictions": [],
+   "peopleInBackground": false
+  }
+ },
+ "inpaint": {
+  "inpaint-region-nano-nano": {
+   "base": "region-nano",
+   "model": "nano",
+   "patch": {
+    "x": 0.22999999999999998,
+    "y": 0.19,
+    "w": 0.14,
+    "h": 0.22
+   },
+   "input": "docs/runs/engine-2d-2/paint/inpaint-region-nano-nano-input.png",
+   "output": "docs/runs/engine-2d-2/paint/inpaint-region-nano-nano.jpg",
+   "resized": false,
+   "outsideMeanAbsPct": 1.41,
+   "outsideChangedPct": 1.1,
+   "compositeOutsideChangedPct": 0,
+   "patchPx": [
+    193,
+    169
+   ],
+   "size": [
+    1376,
+    768
+   ]
+  }
+ }
+}

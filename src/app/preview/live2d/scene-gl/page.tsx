@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { GlHost } from "@/components/live2d/engine/gl-host";
 import { enginePreviewEnabled } from "@/components/live2d/engine/preview-states";
-import { sceneGlStates, shapeGalleryStates } from "@/components/live2d/engine/scene-states";
+import { paintedSceneStates, sceneGlStates, shapeGalleryStates } from "@/components/live2d/engine/scene-states";
 
 /** ENGINE_2D_1 Part 2: a scene on our own WebGL2 renderer, two ways — (a) the painting with our light layer, (b) the
  * place composed from the records. Behind LIVE2D_ENGINE_PREVIEW=1. ?variant=a|b&state=mine-day-clear..hall-night-rain&lang=ru|en (&set=shapes: the ENGINE_2D_2 shape gallery) */
@@ -14,10 +14,12 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const variant = query.variant === "b" ? "b" : "a";
   // ENGINE_2D_2: ?set=shapes — every shape word drawn once (scene (b) only: the gallery has no painting).
   const gallery = query.set === "shapes";
-  const states = gallery ? shapeGalleryStates(language) : sceneGlStates(language);
+  // ENGINE_2D_2 Part 3: ?set=painted&model=nano|flux[&only=day-clear] — scene (a) over the paintings made from the sketches.
+  const painted = query.set === "painted" ? (query.model === "flux" ? "flux" : "nano") : null;
+  const states = gallery ? shapeGalleryStates(language) : painted ? paintedSceneStates(language, painted, query.only ?? null) : sceneGlStates(language);
   const initial = Math.max(0, states.findIndex((row) => row.id === query.state));
   const ru = language === "ru";
-  const link = (v: "a" | "b") => `/preview/live2d/scene-gl?variant=${v}&state=${states[initial].id}${language === "en" ? "&lang=en" : ""}${gallery ? "&set=shapes" : ""}`;
+  const link = (v: "a" | "b") => `/preview/live2d/scene-gl?variant=${v}&state=${states[initial].id}${language === "en" ? "&lang=en" : ""}${gallery ? "&set=shapes" : ""}${painted ? `&set=painted&model=${painted}` : ""}`;
   return (
     <GlHost variant={variant} states={states} initial={initial}
       links={[{ href: link("a"), label: ru ? "(a) картина + свет" : "(a) painting + light", current: variant === "a" }, { href: link("b"), label: ru ? "(b) процедурная сцена" : "(b) procedural scene", current: variant === "b" }]}

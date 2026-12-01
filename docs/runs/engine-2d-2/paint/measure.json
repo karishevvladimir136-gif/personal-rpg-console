@@ -1,0 +1,1093 @@
+{
+ "sketch-mine": {
+  "id": "mine",
+  "max": 100,
+  "median": 3.5,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "displacement": 1.6
+   },
+   {
+    "key": "headframe",
+    "displacement": 1
+   },
+   {
+    "key": "spoil-heap",
+    "displacement": 0.7
+   },
+   {
+    "key": "lamp-shed",
+    "displacement": 4.3
+   },
+   {
+    "key": "ore-cart",
+    "displacement": 3.5
+   },
+   {
+    "key": "old-fence",
+    "displacement": 4.1
+   },
+   {
+    "key": "track-down",
+    "displacement": 100
+   }
+  ]
+ },
+ "mine-flux-v0": {
+  "id": "mine",
+  "max": 100,
+  "median": 34.2,
+  "lost": 3,
+  "n": 7,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "displacement": 100
+   },
+   {
+    "key": "headframe",
+    "displacement": 5
+   },
+   {
+    "key": "spoil-heap",
+    "displacement": 0.8
+   },
+   {
+    "key": "lamp-shed",
+    "displacement": 100
+   },
+   {
+    "key": "ore-cart",
+    "displacement": 3.2
+   },
+   {
+    "key": "old-fence",
+    "displacement": 100
+   },
+   {
+    "key": "track-down",
+    "displacement": 34.2
+   }
+  ]
+ },
+ "sketch-village": {
+  "id": "village",
+  "max": 100,
+  "median": 100,
+  "lost": 4,
+  "n": 7,
+  "items": [
+   {
+    "key": "well",
+    "displacement": 100
+   },
+   {
+    "key": "reeve-house",
+    "displacement": 2
+   },
+   {
+    "key": "red-stall",
+    "displacement": 100
+   },
+   {
+    "key": "oil-stall",
+    "displacement": 100
+   },
+   {
+    "key": "lantern",
+    "displacement": 3.3
+   },
+   {
+    "key": "crier-stage",
+    "displacement": 100
+   },
+   {
+    "key": "north-arch",
+    "displacement": 2
+   }
+  ]
+ },
+ "sketch-road": {
+  "id": "road",
+  "max": 100,
+  "median": 3.4,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "signpost",
+    "displacement": 2.5
+   },
+   {
+    "key": "ford",
+    "displacement": 0.3
+   },
+   {
+    "key": "stakes",
+    "displacement": 3.4
+   },
+   {
+    "key": "old-piles",
+    "displacement": 5.1
+   },
+   {
+    "key": "boulders",
+    "displacement": 2.2
+   },
+   {
+    "key": "road-west",
+    "displacement": 23.5
+   },
+   {
+    "key": "road-east",
+    "displacement": 100
+   }
+  ]
+ },
+ "sketch-inn": {
+  "id": "inn",
+  "max": 100,
+  "median": 2.7,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "quay-door",
+    "displacement": 0.3
+   },
+   {
+    "key": "counter",
+    "displacement": 3.3
+   },
+   {
+    "key": "barrels",
+    "displacement": 100
+   },
+   {
+    "key": "hearth",
+    "displacement": 0.2
+   },
+   {
+    "key": "chandelier",
+    "displacement": 2.7
+   },
+   {
+    "key": "candle-table",
+    "displacement": 3.3
+   },
+   {
+    "key": "stairs",
+    "displacement": 0.2
+   }
+  ]
+ },
+ "sketch-hall": {
+  "id": "hall",
+  "max": 100,
+  "median": 0.7,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "portcullis",
+    "displacement": 1
+   },
+   {
+    "key": "brazier",
+    "displacement": 0.7
+   },
+   {
+    "key": "wall-torch",
+    "displacement": 0.3
+   },
+   {
+    "key": "spear-rack",
+    "displacement": 0
+   },
+   {
+    "key": "guard-hatch",
+    "displacement": 1
+   },
+   {
+    "key": "wall-stair",
+    "displacement": 0.2
+   },
+   {
+    "key": "chest",
+    "displacement": 100
+   }
+  ]
+ },
+ "mine-flux": {
+  "id": "mine",
+  "max": 100,
+  "median": 37.5,
+  "lost": 3,
+  "n": 7,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "displacement": 37.5
+   },
+   {
+    "key": "headframe",
+    "displacement": 5
+   },
+   {
+    "key": "spoil-heap",
+    "displacement": 100
+   },
+   {
+    "key": "lamp-shed",
+    "displacement": 100
+   },
+   {
+    "key": "ore-cart",
+    "displacement": 3
+   },
+   {
+    "key": "old-fence",
+    "displacement": 100
+   },
+   {
+    "key": "track-down",
+    "displacement": 30.8
+   }
+  ]
+ },
+ "mine-nano": {
+  "id": "mine",
+  "max": 28.3,
+  "median": 4,
+  "lost": 0,
+  "n": 7,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "displacement": 28.3
+   },
+   {
+    "key": "headframe",
+    "displacement": 2
+   },
+   {
+    "key": "spoil-heap",
+    "displacement": 2.7
+   },
+   {
+    "key": "lamp-shed",
+    "displacement": 2.5
+   },
+   {
+    "key": "ore-cart",
+    "displacement": 4
+   },
+   {
+    "key": "old-fence",
+    "displacement": 13.2
+   },
+   {
+    "key": "track-down",
+    "displacement": 27.8
+   }
+  ]
+ },
+ "village-flux": {
+  "id": "village",
+  "max": 100,
+  "median": 43.7,
+  "lost": 2,
+  "n": 7,
+  "items": [
+   {
+    "key": "well",
+    "displacement": 1.7
+   },
+   {
+    "key": "reeve-house",
+    "displacement": 100
+   },
+   {
+    "key": "red-stall",
+    "displacement": 43.7
+   },
+   {
+    "key": "oil-stall",
+    "displacement": 68.8
+   },
+   {
+    "key": "lantern",
+    "displacement": 6.3
+   },
+   {
+    "key": "crier-stage",
+    "displacement": 100
+   },
+   {
+    "key": "north-arch",
+    "displacement": 1
+   }
+  ]
+ },
+ "village-nano": {
+  "id": "village",
+  "max": 100,
+  "median": 20.8,
+  "lost": 2,
+  "n": 7,
+  "items": [
+   {
+    "key": "well",
+    "displacement": 20.8
+   },
+   {
+    "key": "reeve-house",
+    "displacement": 100
+   },
+   {
+    "key": "red-stall",
+    "displacement": 3.9
+   },
+   {
+    "key": "oil-stall",
+    "displacement": 100
+   },
+   {
+    "key": "lantern",
+    "displacement": 5.3
+   },
+   {
+    "key": "crier-stage",
+    "displacement": 26.3
+   },
+   {
+    "key": "north-arch",
+    "displacement": 1
+   }
+  ]
+ },
+ "road-flux": {
+  "id": "road",
+  "max": 100,
+  "median": 32.6,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "signpost",
+    "displacement": 0.6
+   },
+   {
+    "key": "ford",
+    "displacement": 32.6
+   },
+   {
+    "key": "stakes",
+    "displacement": 16.8
+   },
+   {
+    "key": "old-piles",
+    "displacement": 100
+   },
+   {
+    "key": "boulders",
+    "displacement": 37.1
+   },
+   {
+    "key": "road-west",
+    "displacement": 48
+   },
+   {
+    "key": "road-east",
+    "displacement": 25.4
+   }
+  ]
+ },
+ "road-nano": {
+  "id": "road",
+  "max": 33.6,
+  "median": 10.5,
+  "lost": 0,
+  "n": 7,
+  "items": [
+   {
+    "key": "signpost",
+    "displacement": 1.7
+   },
+   {
+    "key": "ford",
+    "displacement": 10.5
+   },
+   {
+    "key": "stakes",
+    "displacement": 4.4
+   },
+   {
+    "key": "old-piles",
+    "displacement": 8.6
+   },
+   {
+    "key": "boulders",
+    "displacement": 33.6
+   },
+   {
+    "key": "road-west",
+    "displacement": 22.2
+   },
+   {
+    "key": "road-east",
+    "displacement": 22.8
+   }
+  ]
+ },
+ "inn-flux": {
+  "id": "inn",
+  "max": 100,
+  "median": 20.4,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "quay-door",
+    "displacement": 12.9
+   },
+   {
+    "key": "counter",
+    "displacement": 20.4
+   },
+   {
+    "key": "barrels",
+    "displacement": 7.5
+   },
+   {
+    "key": "hearth",
+    "displacement": 50.9
+   },
+   {
+    "key": "chandelier",
+    "displacement": 1.1
+   },
+   {
+    "key": "candle-table",
+    "displacement": 100
+   },
+   {
+    "key": "stairs",
+    "displacement": 36.6
+   }
+  ]
+ },
+ "inn-nano": {
+  "id": "inn",
+  "max": 100,
+  "median": 22.4,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "quay-door",
+    "displacement": 16.4
+   },
+   {
+    "key": "counter",
+    "displacement": 22.4
+   },
+   {
+    "key": "barrels",
+    "displacement": 14.1
+   },
+   {
+    "key": "hearth",
+    "displacement": 39.2
+   },
+   {
+    "key": "chandelier",
+    "displacement": 2.7
+   },
+   {
+    "key": "candle-table",
+    "displacement": 100
+   },
+   {
+    "key": "stairs",
+    "displacement": 29.2
+   }
+  ]
+ },
+ "hall-flux": {
+  "id": "hall",
+  "max": 100,
+  "median": 100,
+  "lost": 4,
+  "n": 7,
+  "items": [
+   {
+    "key": "portcullis",
+    "displacement": 100
+   },
+   {
+    "key": "brazier",
+    "displacement": 29.8
+   },
+   {
+    "key": "wall-torch",
+    "displacement": 100
+   },
+   {
+    "key": "spear-rack",
+    "displacement": 100
+   },
+   {
+    "key": "guard-hatch",
+    "displacement": 100
+   },
+   {
+    "key": "wall-stair",
+    "displacement": 11.9
+   },
+   {
+    "key": "chest",
+    "displacement": 40.8
+   }
+  ]
+ },
+ "hall-nano": {
+  "id": "hall",
+  "max": 100,
+  "median": 1.7,
+  "lost": 1,
+  "n": 7,
+  "items": [
+   {
+    "key": "portcullis",
+    "displacement": 3
+   },
+   {
+    "key": "brazier",
+    "displacement": 1.7
+   },
+   {
+    "key": "wall-torch",
+    "displacement": 100
+   },
+   {
+    "key": "spear-rack",
+    "displacement": 31
+   },
+   {
+    "key": "guard-hatch",
+    "displacement": 1
+   },
+   {
+    "key": "wall-stair",
+    "displacement": 0.5
+   },
+   {
+    "key": "chest",
+    "displacement": 1.4
+   }
+  ]
+ },
+ "mine-flash-g1": {
+  "id": "mine",
+  "max": 44.5,
+  "median": 4.2,
+  "lost": 0,
+  "n": 7,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "displacement": 30.1
+   },
+   {
+    "key": "headframe",
+    "displacement": 3
+   },
+   {
+    "key": "spoil-heap",
+    "displacement": 3.7
+   },
+   {
+    "key": "lamp-shed",
+    "displacement": 4.4
+   },
+   {
+    "key": "ore-cart",
+    "displacement": 4.2
+   },
+   {
+    "key": "old-fence",
+    "displacement": 3.4
+   },
+   {
+    "key": "track-down",
+    "displacement": 44.5
+   }
+  ]
+ },
+ "mine-flash-g4": {
+  "id": "mine",
+  "max": 31.1,
+  "median": 4.3,
+  "lost": 0,
+  "n": 7,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "displacement": 31.1
+   },
+   {
+    "key": "headframe",
+    "displacement": 2
+   },
+   {
+    "key": "spoil-heap",
+    "displacement": 0.8
+   },
+   {
+    "key": "lamp-shed",
+    "displacement": 4.3
+   },
+   {
+    "key": "ore-cart",
+    "displacement": 4.1
+   },
+   {
+    "key": "old-fence",
+    "displacement": 5.4
+   },
+   {
+    "key": "track-down",
+    "displacement": 27.9
+   }
+  ]
+ },
+ "mine-flash-g10": {
+  "id": "mine",
+  "max": 100,
+  "median": 32.1,
+  "lost": 2,
+  "n": 7,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "displacement": 32.1
+   },
+   {
+    "key": "headframe",
+    "displacement": 3
+   },
+   {
+    "key": "spoil-heap",
+    "displacement": 1.7
+   },
+   {
+    "key": "lamp-shed",
+    "displacement": 100
+   },
+   {
+    "key": "ore-cart",
+    "displacement": 3.2
+   },
+   {
+    "key": "old-fence",
+    "displacement": 100
+   },
+   {
+    "key": "track-down",
+    "displacement": 41
+   }
+  ]
+ },
+ "sketch-region": {
+  "id": "region",
+  "max": 100,
+  "median": 100,
+  "lost": 4,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "kind": "road",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 100
+   }
+  ]
+ },
+ "region-flux": {
+  "id": "region",
+  "max": 34,
+  "median": 33.6,
+  "lost": 0,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 34
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "kind": "road",
+    "displacement": 4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 33.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 22.6
+   }
+  ]
+ },
+ "region-nano": {
+  "id": "region",
+  "max": 5.4,
+  "median": 3,
+  "lost": 0,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 2.8
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "kind": "road",
+    "displacement": 5.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 0
+   }
+  ]
+ },
+ "region-flash-g4": {
+  "id": "region",
+  "max": 100,
+  "median": 31.4,
+  "lost": 1,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 16.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "kind": "road",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 31.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 1.4
+   }
+  ]
+ },
+ "sketch-town-reach": {
+  "id": "town-reach",
+  "max": 100,
+  "median": 100,
+  "lost": 6,
+  "n": 6,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "kind": "inn",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "kind": "hall",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "kind": "other",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "kind": "other",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "kind": "other",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 100
+   }
+  ]
+ },
+ "town-reach-flux": {
+  "id": "town-reach",
+  "max": 79.8,
+  "median": 41.5,
+  "lost": 0,
+  "n": 6,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "kind": "inn",
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "kind": "hall",
+    "displacement": 49
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "kind": "other",
+    "displacement": 11.7
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "kind": "other",
+    "displacement": 41.5
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "kind": "other",
+    "displacement": 0.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 79.8
+   }
+  ]
+ },
+ "town-reach-nano": {
+  "id": "town-reach",
+  "max": 100,
+  "median": 100,
+  "lost": 3,
+  "n": 6,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "kind": "inn",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "kind": "hall",
+    "displacement": 1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "kind": "other",
+    "displacement": 31.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "kind": "other",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "kind": "other",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 2.9
+   }
+  ]
+ },
+ "town-reach-flash-g4": {
+  "id": "town-reach",
+  "max": 100,
+  "median": 50.1,
+  "lost": 1,
+  "n": 6,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "kind": "inn",
+    "displacement": 50.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "kind": "hall",
+    "displacement": 7.8
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "kind": "other",
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "kind": "other",
+    "displacement": 7
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "kind": "other",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "kind": "village",
+    "displacement": 55.4
+   }
+  ]
+ },
+ "sketch-town-greywater": {
+  "id": "town-greywater",
+  "max": 0.3,
+  "median": 0.1,
+  "lost": 0,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "kind": "mine",
+    "displacement": 0.3
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "kind": "other",
+    "displacement": 0.1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 0
+   }
+  ]
+ },
+ "town-greywater-flux": {
+  "id": "town-greywater",
+  "max": 75.7,
+  "median": 72,
+  "lost": 0,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "kind": "mine",
+    "displacement": 72
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 75.7
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "kind": "other",
+    "displacement": 21.4
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 57.3
+   }
+  ]
+ },
+ "town-greywater-nano": {
+  "id": "town-greywater",
+  "max": 36,
+  "median": 1,
+  "lost": 0,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "kind": "mine",
+    "displacement": 1
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 0.6
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "kind": "other",
+    "displacement": 36
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 0.4
+   }
+  ]
+ },
+ "town-greywater-flash-g4": {
+  "id": "town-greywater",
+  "max": 100,
+  "median": 79.7,
+  "lost": 1,
+  "n": 4,
+  "items": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "kind": "mine",
+    "displacement": 100
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "kind": "mine",
+    "displacement": 51.9
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "kind": "other",
+    "displacement": 1.2
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "kind": "other",
+    "displacement": 79.7
+   }
+  ]
+ }
+}

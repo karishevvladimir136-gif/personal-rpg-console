@@ -28,6 +28,7 @@ uniform int uRouteCount;
 uniform vec2 uRiver[${MAX_RIVER}];   // the river's course (region: by the river places; town: across the town)
 uniform int uRiverCount;
 uniform vec4 uParty;                 // x, y (0..1), shown, 0
+uniform int uSketch;                 // ENGINE_2D_2 Part 3: 1 — the sketch: land classes flat, marks as plain glyphs, routes as lines
 out vec4 outColor;
 
 const vec3 BRONZE = vec3(0.88, 0.68, 0.32);
@@ -140,11 +141,46 @@ vec3 land(vec2 pq, vec2 ap) {
   return c;
 }
 
+// ENGINE_2D_2 Part 3: the sketch's land — each class one flat colour (grass, moor, hills, forest), as land() weighs them.
+vec3 landSketch(vec2 pq, vec2 ap) {
+  float aspect = uRes.x / uRes.y;
+  float moor = (uTerrain & 1) != 0 ? 0.3 : 0.0, hills = (uTerrain & 2) != 0 ? 0.25 : 0.0, forest = (uTerrain & 8) != 0 ? 0.3 : 0.0;
+  if (uScale == 0) for (int i = 0; i < ${MAX_MARKS}; i++) {
+    if (i >= uMarkCount) break;
+    int t = int(uMarkB[i].x + 0.5);
+    vec2 d = (pq - uMark[i].xy) * vec2(aspect, 1.0);
+    float w = exp(-dot(d, d) / 0.045);
+    if ((t & 1) != 0) moor = max(moor, w);
+    if ((t & 2) != 0) hills = max(hills, w);
+    if ((t & 8) != 0) forest = max(forest, w);
+  }
+  vec2 sp = pq * vec2(aspect, 1.0) * 4.0 + uSeed * 17.0;
+  vec3 c = vec3(0.56, 0.64, 0.40);
+  if (moor * 1.2 * smoothstep(0.3, 0.6, fbm(sp * 1.7 + 3.0) + moor * 0.3) > 0.45) c = vec3(0.56, 0.44, 0.50);
+  if (hills > 0.05 && fbm(sp * 1.3 + 9.0) * hills > 0.22) c = vec3(0.68, 0.62, 0.50);
+  if (forest > 0.1 && fbm(sp * 3.0 + 5.0) > 0.62 - forest * 0.25) c = vec3(0.26, 0.42, 0.25);
+  return c;
+}
+// A mark as a plain glyph (y down, from its centre, art pixels): a mound (mine), a square (village), a diamond (road),
+// a house (inn), a tower (hall), a disc (another place). Its fill, or alpha 0.
+vec4 glyph(int kind, vec2 d) {
+  bool in_ = false;
+  if (kind == 0) in_ = d.y < 5.0 && d.y > -5.0 && abs(d.x) < (d.y + 5.0) * 0.75;
+  else if (kind == 1) in_ = max(abs(d.x), abs(d.y)) < 5.0;
+  else if (kind == 2) in_ = abs(d.x) + abs(d.y) < 6.0;
+  else if (kind == 3) in_ = (abs(d.x) < 5.0 && d.y > -1.0 && d.y < 5.0) || (d.y <= -1.0 && d.y > -6.0 && abs(d.x) < 6.0 + d.y + 1.0);
+  else if (kind == 4) in_ = abs(d.x) < 3.5 && abs(d.y) < 6.0;
+  else in_ = length(d) < 5.5;
+  if (!in_) return vec4(0.0);
+  vec3 c = kind == 0 ? vec3(0.36, 0.31, 0.28) : kind == 1 ? vec3(0.82, 0.56, 0.36) : kind == 2 ? vec3(0.88, 0.78, 0.48) : kind == 3 ? vec3(0.76, 0.34, 0.26) : kind == 4 ? vec3(0.56, 0.60, 0.68) : vec3(0.88, 0.85, 0.78);
+  return vec4(c, 1.0);
+}
+
 void main() {
   vec2 ap = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y));
   vec2 pq = (ap + 0.5) / uRes;
   float aspect = uRes.x / uRes.y;
-  vec3 c = land(pq, ap);
+  vec3 c = uSketch == 1 ? landSketch(pq, ap) : land(pq, ap);
 
   // the river: a course by the river places (or across the town), meandering, lighter mid-stream
   if (uRiverCount > 1) {
@@ -152,8 +188,8 @@ void main() {
     for (int i = 1; i < ${MAX_RIVER}; i++) { if (i >= uRiverCount) break; d = min(d, segDist(ap, uRiver[i - 1] * uRes, uRiver[i] * uRes)); }
     d += (fbm(ap * 0.08 + uSeed * 5.0) - 0.5) * 6.0;
     float width = uScale == 1 ? 4.5 : 1.8;
-    if (d < width) c = mix(vec3(0.16, 0.32, 0.46), vec3(0.30, 0.50, 0.64), step(d, width * 0.4) * (0.6 + 0.4 * step(0.5, hash(ap + floor(uTime * 2.0)))));
-    else if (d < width + 1.0) c *= 0.72;
+    if (d < width) c = uSketch == 1 ? vec3(0.30, 0.47, 0.64) : mix(vec3(0.16, 0.32, 0.46), vec3(0.30, 0.50, 0.64), step(d, width * 0.4) * (0.6 + 0.4 * step(0.5, hash(ap + floor(uTime * 2.0)))));
+    else if (d < width + 1.0 && uSketch == 0) c *= 0.72;
   }
 
   // town scale: the square in the middle, streets out to each mark and each way out, houses on the lots between
@@ -175,12 +211,14 @@ void main() {
       if (street < 2.0) { // cobbles
         c = mix(vec3(0.46, 0.43, 0.38), vec3(0.60, 0.57, 0.50), hash(floor(ap / 2.0) + uSeed));
         if (street > 1.0) c *= 0.8;
+        if (uSketch == 1) c = vec3(0.72, 0.69, 0.62);
       } else if (town < 1.0) { // a lot: a house along a street, else a garden behind its hedge
         vec2 lot = floor(ap / vec2(7.0, 6.0)); vec2 f = ap - lot * vec2(7.0, 6.0);
         float h = hash(lot + uSeed * 3.0);
         float lotStreet = street + (hash(lot + 7.7) - 0.5) * 4.0;
         bool house = h > 0.22 && lotStreet > 2.5 && lotStreet < 12.0 + 6.0 * (1.0 - town);
-        if (!house) { c = mix(c, vec3(0.36, 0.48, 0.24), 0.5); if ((f.x == 0.0 && h > 0.55) || (f.y == 0.0 && h < 0.3)) c *= 0.85; }
+        if (uSketch == 1) c = house && f.x >= 1.0 && f.x <= 5.0 && f.y >= 1.0 && f.y <= 4.0 ? vec3(0.64, 0.40, 0.32) : house ? vec3(0.60, 0.56, 0.46) : vec3(0.46, 0.58, 0.34);
+        else if (!house) { c = mix(c, vec3(0.36, 0.48, 0.24), 0.5); if ((f.x == 0.0 && h > 0.55) || (f.y == 0.0 && h < 0.3)) c *= 0.85; }
         else if (f.x >= 1.0 && f.x <= 5.0 && f.y >= 1.0 && f.y <= 4.0) {
           vec3 roof = h > 0.7 ? vec3(0.62, 0.30, 0.22) : h > 0.45 ? vec3(0.40, 0.42, 0.48) : vec3(0.70, 0.58, 0.32);
           c = roof * (f.y <= 1.0 ? 1.2 : f.y >= 4.0 ? 0.6 : 1.0);
@@ -198,6 +236,7 @@ void main() {
     vec2 da = routeDist(ap, r, rb.xy);
     bool road = rb.z > 0.5, party = rb.w > 0.5;
     float along = da.y * length((r.zw - r.xy) * uRes);
+    if (uSketch == 1) { if (da.x < 1.5) c = vec3(0.74, 0.62, 0.42); continue; }
     if (road) {
       if (da.x < 1.6) c = vec3(0.66, 0.54, 0.36);
       else if (da.x < 2.4) c *= 0.6;
@@ -222,7 +261,21 @@ void main() {
     fog = max(fog, (1.0 - smoothstep(0.03, 0.09, d)) * 0.55);
   }
   fog = floor(fog * 4.0 + 0.5) / 4.0;
-  c = mix(c, vec3(0.80, 0.77, 0.68), fog * 0.85);
+  if (uSketch == 0) c = mix(c, vec3(0.80, 0.77, 0.68), fog * 0.85);
+
+  // the sketch: each mark a plain glyph at its exact place, outlined; no party, no vignette, no palette snap
+  if (uSketch == 1) {
+    for (int i = 0; i < ${MAX_MARKS}; i++) {
+      if (i >= uMarkCount) break;
+      vec2 d = ap + 0.5 - uMark[i].xy * uRes;
+      int kind = int(uMark[i].z + 0.5);
+      vec4 g = glyph(kind, d);
+      if (g.a > 0.0) c = g.rgb;
+      else if (glyph(kind, d + vec2(1.0, 0.0)).a > 0.0 || glyph(kind, d - vec2(1.0, 0.0)).a > 0.0 || glyph(kind, d + vec2(0.0, 1.0)).a > 0.0 || glyph(kind, d - vec2(0.0, 1.0)).a > 0.0) c = vec3(0.08, 0.07, 0.06);
+    }
+    outColor = vec4(c, 1.0);
+    return;
+  }
 
   // marks: an icon with an outline; only known — dimmer; rumoured — a ghost; the hovered one ringed
   for (int i = 0; i < ${MAX_MARKS}; i++) {

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "mine-day-clear",
+  "device": "desktop",
+  "file": "painted-flux-mine-day-clear-desktop.jpg"
+ },
+ {
+  "id": "village-day-clear",
+  "device": "desktop",
+  "file": "painted-flux-village-day-clear-desktop.jpg"
+ },
+ {
+  "id": "road-day-clear",
+  "device": "desktop",
+  "file": "painted-flux-road-day-clear-desktop.jpg"
+ },
+ {
+  "id": "inn-day-clear",
+  "device": "desktop",
+  "file": "painted-flux-inn-day-clear-desktop.jpg"
+ },
+ {
+  "id": "hall-day-clear",
+  "device": "desktop",
+  "file": "painted-flux-hall-day-clear-desktop.jpg"
+ },
+ {
+  "id": "mine-day-clear",
+  "device": "phone",
+  "file": "painted-flux-mine-day-clear-phone.jpg"
+ },
+ {
+  "id": "village-day-clear",
+  "device": "phone",
+  "file": "painted-flux-village-day-clear-phone.jpg"
+ },
+ {
+  "id": "road-day-clear",
+  "device": "phone",
+  "file": "painted-flux-road-day-clear-phone.jpg"
+ },
+ {
+  "id": "inn-day-clear",
+  "device": "phone",
+  "file": "painted-flux-inn-day-clear-phone.jpg"
+ },
+ {
+  "id": "hall-day-clear",
+  "device": "phone",
+  "file": "painted-flux-hall-day-clear-phone.jpg"
+ }
+]

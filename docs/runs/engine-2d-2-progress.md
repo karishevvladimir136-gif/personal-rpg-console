@@ -59,3 +59,37 @@ Branch `claude/engine-2d-2` from `origin/claude/engine-2d-1` (94cdbd0c). 2026-12
   a reference image.
 - fal balance after the three calls: $51.33322366 (−$0.06 so far; the Nano Banana call had not reached the balance
   yet when read). Ledger total: $0.21.
+
+## Part 3 — sketch → painting
+
+- **The sketch** (item 4): a `sketch` flag on the scene renderer and on the region renderer. Scene: flat colours (one per
+  shape, material-like so a painter reads timber, stone, water; one per part of the place), the thing's dark parts one
+  shade darker, flames orange; no light, weather, shadow, figures, hotspot marks or palette snap. Region and towns: land
+  classes flat (grass, moor, hills, woods), the river flat, streets and roofs flat, every mark a plain glyph per kind
+  (mine ▲, village ■, road ◆, inn ⌂, hall ▮, other ●) at its exact spot, routes as plain lines, no fog, party or vignette.
+  Exported at the art resolution (320 × 192) by `/preview/live2d/sketch` (behind the preview flag), read back with the
+  positions of its things (the centre of each thing's box; a mark's spot), scaled to 1280 × 720 for the models
+  (`scripts/engine/engine-2d-2-sketches.mjs`; `docs/runs/engine-2d-2/sketch/`).
+- **The painting** (item 5): sketch + `style.jpg` → FLUX.2 [pro] edit and Nano Banana Pro edit; prompt = the style words,
+  the sheet's summary, «nothing moves, nothing is added, nothing is removed», the sheet's «never» list, no people, no text
+  (`scripts/engine/engine-2d-2-paint.mjs`). The first FLUX painting of the mine was made without the «never» list and
+  drew rails: kept as `mine-flux-v0`, and «never» + «no signature» added for all ten.
+- **The measure**: the existing scene check (`checkRequest` / `parseCheckReply`, every feature asked for), Claude Sonnet 5.5
+  through fal's OpenRouter [Vision] endpoint (reasoning is mandatory there). Run on each sketch too: the check's own
+  error. On scene sketches it finds 6 of 7 things within 0.2–5 % (it misses the way-out cairns, the village's flat
+  stalls and well, the inn's barrel, the hall's chest); on two of the three map sketches it recognises no glyph as a
+  named place (a painted map has no names; same-kind marks are matched to known places so the total distance is least —
+  `scripts/engine/engine-2d-2-measure.mjs`, no call). Tables: `docs/runs/engine-2d-2/paint/measure.md`.
+- **Strength sweep**: no FLUX.2 edit endpoint has a strength field; `guidance_scale` on FLUX.2 [flash] edit, mine: 1 → max
+  44.5 / median 4.2 % / 0 lost; 4 → 31.1 / 4.3 / 0; 10 → 100 / 32.1 / 2 lost. Fidelity breaks between 4 and 10.
+- **Maps** (item 6): region, Vell's Reach, Greywater × FLUX.2 [pro], Nano Banana Pro, FLUX.2 [flash] g4 (9 paintings).
+- **Adding a place without a redraw** (item 7): fal has no FLUX.2 or Nano Banana inpaint endpoint, so the brief's
+  fallback: the painted region (Nano Banana Pro) with the patch round a fifth mark («the Cairn», synthetic) replaced by the
+  same patch of the sketch that has it, outlined in magenta (the mask baked into the picture), sent to the same edit
+  endpoint with «repaint only inside the rectangle». The model painted a cairn there; outside the patch (6 px margin)
+  **1.1 % of pixels changed by more than 16 levels; mean change 1.41 %**. Pasting the model's patch back into the
+  untouched painting (soft 3 px edge) keeps the rest byte-identical (0 %).
+- **Scene (a) on the new paintings** (item 8): `/preview/live2d/scene-gl?variant=a&set=painted&model=nano|flux`: the
+  painting, the hotspots at the sketch's coordinates (the composition of scene (b), so no locator call), light, weather and
+  the people's marks on top. Screenshots: `painted-nano-*` (all 20 states, desktop and phone), `painted-flux-*` (day,
+  clear); rows of five per place in `docs/runs/engine-2d-2/rows/`.

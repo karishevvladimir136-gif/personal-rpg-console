@@ -37,6 +37,7 @@ uniform vec4 uPropB[${MAX_PROPS}];   // type, state, seed, hot (0 none, 1 a hots
 uniform vec4 uPropC[${MAX_PROPS}];   // ENGINE_2D_2: shape (0 none, 1.. FEATURE_SHAPES), 0, 0, 0
 uniform int uTower;          // ENGINE_2D_2: how the theme draws a tower: 0 a timber headframe, 1 stone
 uniform vec4 uStream;        // ENGINE_2D_2: a stream across the floor where a ford is: centre row (cells), half width (cells), on (1)
+uniform int uSketch;         // ENGINE_2D_2 Part 3: 1 — the sketch: flat colours, no light, weather, shadow or figures
 uniform int uPropCount;
 uniform vec4 uFig[${MAX_FIGURES}];   // x, y (cell), side, hot
 uniform vec4 uFigB[${MAX_FIGURES}];  // weapon, seed, 0, 0
@@ -87,6 +88,41 @@ vec3 ambientLight() {
   return a;
 }
 
+// ENGINE_2D_2: the stream's signed distance (cells; < 0 in the water)
+float streamD(vec2 g) {
+  float centre = uStream.x + 0.35 * sin(g.x * 0.55 + 1.3) + 0.2 * sin(g.x * 1.7);
+  return abs(g.y - centre) - uStream.y - (noise(g * 2.0) - 0.5) * 0.25;
+}
+// ENGINE_2D_2 Part 3: the sketch's flat colours — a distinct one per shape (material-like, so a painter reads timber,
+// stone, water), one per part of the place; a thing's dark parts (holes, iron, seams) one shade darker; flames orange.
+const vec3 SKETCH_SKY = vec3(0.74, 0.80, 0.88), SKETCH_FLAME = vec3(1.0, 0.62, 0.18), SKETCH_WATER = vec3(0.30, 0.47, 0.64), SKETCH_ROAD = vec3(0.72, 0.62, 0.44);
+vec3 sketchShape(int shape, int type) {
+  if (shape == 1) return vec3(0.50, 0.34, 0.20); if (shape == 2) return vec3(0.42, 0.30, 0.20); if (shape == 3) return vec3(0.50, 0.48, 0.45);
+  if (shape == 4) return vec3(0.58, 0.38, 0.20); if (shape == 5) return vec3(0.36, 0.37, 0.40); if (shape == 6) return vec3(0.64, 0.46, 0.27);
+  if (shape == 7) return vec3(0.30, 0.27, 0.24); if (shape == 8) return vec3(0.34, 0.31, 0.30); if (shape == 9) return vec3(0.60, 0.57, 0.53);
+  if (shape == 10) return vec3(0.66, 0.47, 0.28); if (shape == 11) return vec3(0.52, 0.33, 0.19); if (shape == 12) return vec3(0.57, 0.39, 0.22);
+  if (shape == 13) return vec3(0.68, 0.52, 0.31); if (shape == 14) return vec3(0.58, 0.58, 0.56); if (shape == 15) return vec3(0.44, 0.30, 0.19);
+  if (shape == 16) return vec3(0.62, 0.62, 0.60); if (shape == 17) return vec3(0.48, 0.35, 0.24); if (shape == 18) return vec3(0.66, 0.66, 0.63);
+  if (shape == 19) return vec3(0.27, 0.42, 0.22); if (shape == 20) return uMat[1] == 2 ? vec3(0.50, 0.36, 0.22) : vec3(0.53, 0.51, 0.47); if (shape == 21) return vec3(0.60, 0.41, 0.22);
+  if (shape == 22) return vec3(0.47, 0.33, 0.22); if (shape == 23) return vec3(0.72, 0.70, 0.66); if (shape == 24) return vec3(0.64, 0.31, 0.27);
+  if (type <= 3) return vec3(0.52, 0.50, 0.47); // an opening's frame
+  if (type == 6) return vec3(0.55, 0.55, 0.53); // a cairn or a post
+  return type == 5 ? vec3(0.56, 0.44, 0.30) : vec3(0.60, 0.48, 0.32);
+}
+vec3 sketchCell(int kind, int band, vec3 detail) {
+  float tone = luma(detail) < 0.14 ? 0.55 : 1.0;
+  if (kind == 1 || kind == 2) return (uLayout == 0 ? (band == 0 ? vec3(0.30, 0.20, 0.12) : vec3(0.47, 0.32, 0.19)) : vec3(0.44, 0.45, 0.48)) * (kind == 2 ? 0.8 : 1.0);
+  if (kind == 5) return vec3(0.47, 0.46, 0.44);
+  if (kind == 6) return vec3(0.60, 0.50, 0.32) * tone;
+  if (kind == 7) return vec3(0.80, 0.75, 0.64) * tone;
+  return vec3(0.50, 0.44, 0.42); // the horizon
+}
+vec3 sketchFloor(ivec4 d, vec2 g) {
+  if (uStream.z > 0.0 && streamD(g) < 0.0) return SKETCH_WATER;
+  if ((d.b & 1) == 1) return SKETCH_ROAD;
+  return uLayout == 0 ? vec3(0.56, 0.40, 0.25) : uLayout == 1 ? vec3(0.58, 0.58, 0.58) : uLayout == 3 ? vec3(0.64, 0.62, 0.58) : uLayout == 4 ? vec3(0.52, 0.45, 0.42) : vec3(0.55, 0.45, 0.32);
+}
+
 // ---- (b): the composed place ----
 vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap) {
   // floors read at half the battle map's scale: wider planks and flags
@@ -107,8 +143,7 @@ vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap) {
   }
   // ENGINE_2D_2: the stream a ford crosses, across the whole floor, its banks wavering
   if (uStream.z > 0.0) {
-    float centre = uStream.x + 0.35 * sin(g.x * 0.55 + 1.3) + 0.2 * sin(g.x * 1.7);
-    float d = abs(g.y - centre) - uStream.y - (noise(g * 2.0) - 0.5) * 0.25;
+    float d = streamD(g);
     if (d < 0.0) c = material(3, g, local, cell) * (d > -0.12 ? 1.25 : 1.0);
     else if (d < 0.14) c = mix(c, vec3(0.30, 0.27, 0.22), 0.6);
   }
@@ -350,7 +385,8 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
   else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, sky);
   else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, sky, emit);
   else c = drawHorizon(d, g, local, cell, ap, sky);
-  if (sky) { float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y); c = skyColor((pq.y - top) / max(0.01, bottom - top), ap); emit = c; c = vec3(0.0); }
+  if (uSketch == 1 && !sky) { c = kind == 0 ? sketchFloor(d, g) : sketchCell(kind, band, c); emit = vec3(0.0); }
+  if (sky) { float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y); c = uSketch == 1 ? SKETCH_SKY : skyColor((pq.y - top) / max(0.01, bottom - top), ap); emit = c; c = vec3(0.0); }
   // props, back to front; each casts a short shadow on the floor. One call site of drawProp (k: the pixel, its four
   // neighbours for the outline, the shadow's offset), so the compiler inlines it once.
   for (int i = 0; i < ${MAX_PROPS}; i++) {
@@ -365,7 +401,7 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
     for (int k = 0; k < 6; k++) {
       vec2 o = k == 0 ? vec2(0.0) : k == 1 ? vec2(1.0, 0.0) : k == 2 ? vec2(-1.0, 0.0) : k == 3 ? vec2(0.0, 1.0) : k == 4 ? vec2(0.0, -1.0) : vec2(-2.0, -1.0);
       if (k > 0 && type < 4) break;
-      if (k == 5 && (kind != 0 || edge || a.y <= size.y * 0.5)) break;
+      if (k == 5 && (kind != 0 || edge || a.y <= size.y * 0.5 || uSketch == 1)) break;
       if (k > 0 && k < 5 && edge) continue;
       vec2 n = a + o;
       if (n.x < 0.0 || n.y < 0.0 || n.x >= size.x || n.y >= size.y) continue;
@@ -378,16 +414,17 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
     if (shade) c *= 0.6;
     if (edge) { c = vec3(0.05, 0.04, 0.035); emit = vec3(0.0); sky = false; }
     if (!within) continue;
+    if (p.a > 0.0 && uSketch == 1) { bool fl = dot(e, vec3(1.0)) > 0.0; c = fl ? SKETCH_FLAME : sketchShape(shape, type) * (luma(p.rgb) < 0.12 ? 0.5 : 1.0); emit = vec3(0.0); sky = false; continue; }
     if (p.a > 0.0) { c = p.rgb; emit = e; sky = false; if (hot == 2) c = c * 1.25 + BRONZE * 0.12; }
-    if (hot > 0) {
+    if (hot > 0 && uSketch == 0) {
       float hedge = min(min(a.x, size.x - a.x), min(a.y, size.y - a.y));
       bool corner = (a.x < 4.0 || a.x > size.x - 4.0) && (a.y < 4.0 || a.y > size.y - 4.0);
       if (hedge < 1.0 && (hot == 2 || corner)) { c = BRONZE * (hot == 2 ? 1.15 : 0.75 + 0.25 * sin(uTime * 3.0)); emit = hot == 2 ? BRONZE * 0.4 : vec3(0.0); sky = false; }
     }
   }
-  // people
+  // people (none in the sketch)
   for (int i = 0; i < ${MAX_FIGURES}; i++) {
-    if (i >= uFigCount) break;
+    if (i >= uFigCount || uSketch == 1) break;
     vec4 f = uFig[i]; vec4 fb = uFigB[i];
     vec2 a = floor((g - f.xy) * PX);
     if (a.x < -1.0 || a.y < -1.0 || a.x > 16.0 || a.y > 16.0) continue;
@@ -492,9 +529,12 @@ void main() {
   {
     vec3 emit; bool sky;
     vec3 base = composed(pq, emit, sky);
-    c = sky ? emit : base * (ambientLight() + lightAt(pq, true)) + emit;
-    c = weather(c, ap, pq, true);
-    c = snapToPalette(uLut, c);
+    if (uSketch == 1) c = sky ? SKETCH_SKY : base; // flat: no light, weather or palette snap
+    else {
+      c = sky ? emit : base * (ambientLight() + lightAt(pq, true)) + emit;
+      c = weather(c, ap, pq, true);
+      c = snapToPalette(uLut, c);
+    }
   }
 #endif
   outColor = vec4(c, 1.0);

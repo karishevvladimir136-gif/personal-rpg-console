@@ -50,6 +50,17 @@ export function scenePicks(state: EngineSceneState, composed: ComposedScene | nu
 
 export { pickAt } from "./view.ts";
 
+/** ENGINE_2D_2 Part 3: where each thing of the place is drawn — the centre of its box, 0..1 of the place — known by
+ * construction, so a painting made over the sketch needs no locator: its hotspots go here. */
+export function sketchPositions(composed: ComposedScene): Record<string, { x: number; y: number }> {
+  const out: Record<string, { x: number; y: number }> = {};
+  const at = (x: number, y: number) => ({ x: Math.round((x / composed.cols) * 1e4) / 1e4, y: Math.round((y / composed.rows) * 1e4) / 1e4 });
+  for (const row of composed.props) out[row.key] = at(row.x + row.w / 2, row.y + row.h / 2);
+  // a person's hotspot: where the composition stands them (the sketch draws no figure; the painted scene shows a token there)
+  for (const row of composed.figures) if (row.hotspot) out[row.hotspot] = at(row.x + 0.5, row.y + 0.5);
+  return out;
+}
+
 function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
   const shader = gl.createShader(type)!;
   gl.shaderSource(shader, source);
@@ -80,8 +91,11 @@ export type SceneRenderer = {
   destroy: () => void;
 };
 
-export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | null {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: false });
+/** ENGINE_2D_2 Part 3: `sketch` — the flat sketch an image model paints over (flat colours, no light, weather or figures);
+ * `preserve` — keep the drawing buffer so the canvas can be read back (the sketch export). */
+export type SceneRendererOptions = { sketch?: boolean; preserve?: boolean };
+export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRendererOptions = {}): SceneRenderer | null {
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: !!options.preserve });
   if (!gl) return null;
   const link = (fragment: string) => {
     const made = gl.createProgram()!;
@@ -106,7 +120,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
   const names = ["uRes", "uRect", "uGrid", "uVariant", "uTime", "uTod", "uWeather", "uLayout", "uBackRows", "uMat", "uAmbient", "uPicture", "uCells", "uLut",
-    "uProp", "uPropB", "uPropC", "uPropCount", "uTower", "uStream", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount"] as const;
+    "uProp", "uPropB", "uPropC", "uPropCount", "uTower", "uStream", "uSketch", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount"] as const;
   type Locations = Record<(typeof names)[number], WebGLUniformLocation | null>;
   // One program per variant, linked when first needed (a uniform the variant does not use has no location: a no-op).
   const programs = new Map<boolean, { program: WebGLProgram; loc: Locations }>();
@@ -161,6 +175,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement): SceneRenderer | 
     gl.uniform1i(loc.uLayout, LAYOUT_CODE[theme.layout]);
     gl.uniform1iv(loc.uMat, [theme.ground, theme.cover, theme.difficult, theme.wall, theme.elevation].map((row) => MATERIAL[row]));
     gl.uniform1i(loc.uTower, theme.tower === "headframe" ? 0 : 1);
+    gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0);
     gl.uniform4f(loc.uStream, composed?.stream?.row ?? 0, composed?.stream?.half ?? 0, composed?.stream ? 1 : 0, 0);
     const ambient = theme.lights.find((row) => row.use === "ambient");
     gl.uniform3fv(loc.uAmbient, ambient ? hexRgb(ambient.color) : [0, 0, 0]);
