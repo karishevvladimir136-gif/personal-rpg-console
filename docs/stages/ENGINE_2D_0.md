@@ -77,7 +77,7 @@ asset. Owner: «взять у них часть для 2D Live» — whether the
 ## Launch prompt
 «Read `docs/stages/ENGINE_2D_0.md` to the end (on `origin/claude/handoff`), `docs/stages/LIVE2D_1.md` «The rule over
 everything» and «The slice», and `src/components/live2d/battle/battle-model.ts` on `origin/claude/play-1`. Branch
-`claude/engine-2d-0` from `origin/claude/play-1`. Do Part A, then Part B, as written; no paid call of any kind; third-party
+`claude/engine-2d-0` from `origin/claude/play-1`. Do Part A, then Part B, then Part C, as written; no paid call of any kind; third-party
 engines pinned beside the repo, never in it; nothing from any campaign in the engine project; network log on for every Summer
 command; the Summer account, if needed, is the owner's — ask and wait. Write `docs/runs/engine-2d-0-report.md` with the six
-lines at the top; push with the screenshots. Nothing to main. English, briefly.»
+lines at the top as A · B · C columns; push with the screenshots of all three. Nothing to main. English, briefly.»
