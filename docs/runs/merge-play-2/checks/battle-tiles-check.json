@@ -1,18 +1,25 @@
 {
-  "route": "battle-tiles",
+  "route": "tiles",
   "base": "http://127.0.0.1:3107",
-  "at": "2026-12-02T06:51:18.266Z",
+  "at": "2026-12-02T07:04:47.254Z",
   "steps": [
     {
       "name": "loads and draws the state it was sent",
       "ok": true,
-      "key": "12oowe3"
+      "key": "1h80yn7"
+    },
+    {
+      "name": "the ground is drawn with the tiles",
+      "ok": true,
+      "look": "tiles",
+      "pictured": 0,
+      "tokens": 5
     },
     {
       "name": "a state update redraws",
       "ok": true,
-      "from": "12oowe3",
-      "to": "2p8t4k"
+      "from": "1h80yn7",
+      "to": "5djwrg"
     },
     {
       "name": "a click on a hotspot yields its intent",
@@ -34,7 +41,13 @@
       "got": ""
     },
     {
-      "name": "phone: every label ≥ 13 px and none covers a token",
+      "name": "the grid is drawn round the legal moves only; the switch shows the whole grid",
+      "ok": true,
+      "before": "reach",
+      "after": "all"
+    },
+    {
+      "name": "phone: every label ≥ 13 px and none covers a figure or its mark",
       "ok": true,
       "labels": 3,
       "small": [],
@@ -42,14 +55,21 @@
       "tokens": 10
     },
     {
+      "name": "phone: every figure's mark is beside it, not on it, at 13 px",
+      "ok": true,
+      "tokens": 5,
+      "onOwnFigure": 0,
+      "smallMarks": 0
+    },
+    {
       "name": "phone: a two-finger pinch zooms",
       "ok": true,
       "zoom": 2.2
     },
     {
-      "name": "phone: zoomed, every label ≥ 13 px and none covers a token",
+      "name": "phone: zoomed, every label ≥ 13 px and none covers a figure or its mark",
       "ok": true,
-      "labels": 3,
+      "labels": 2,
       "small": [],
       "covering": [],
       "tokens": 10
@@ -71,17 +91,17 @@
   "errors": [],
   "cold": [
     {
-      "toFirstDrawMs": 6568,
-      "bytes": 858230,
-      "requests": 45
+      "toFirstDrawMs": 3489,
+      "bytes": 770654,
+      "requests": 44
     }
   ],
   "offsite": [],
   "browser": "chromium 158.0.8127.36",
   "warm": {
-    "toFirstDrawMs": 7175,
-    "bytes": 20427,
-    "requests": 45
+    "toFirstDrawMs": 3633,
+    "bytes": 19529,
+    "requests": 44
   },
   "pass": true
 }

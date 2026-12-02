@@ -1,0 +1,107 @@
+{
+  "route": "painting",
+  "base": "http://127.0.0.1:3107",
+  "at": "2026-12-02T07:05:10.394Z",
+  "steps": [
+    {
+      "name": "loads and draws the state it was sent",
+      "ok": true,
+      "key": "102a400"
+    },
+    {
+      "name": "the ground is drawn with the painting",
+      "ok": true,
+      "look": "painting",
+      "pictured": 0,
+      "tokens": 6
+    },
+    {
+      "name": "a state update redraws",
+      "ok": true,
+      "from": "102a400",
+      "to": "1u68woc"
+    },
+    {
+      "name": "a click on a hotspot yields its intent",
+      "ok": true,
+      "at": [
+        596,
+        337
+      ],
+      "expected": "Иду в клетку (11, 6), 20 фт.",
+      "got": "Иду в клетку (11, 6), 20 фт."
+    },
+    {
+      "name": "a click elsewhere writes nothing",
+      "ok": true,
+      "at": [
+        52,
+        156
+      ],
+      "got": ""
+    },
+    {
+      "name": "the grid is drawn round the legal moves only; the switch shows the whole grid",
+      "ok": true,
+      "before": "reach",
+      "after": "all"
+    },
+    {
+      "name": "phone: every label ≥ 13 px and none covers a figure or its mark",
+      "ok": true,
+      "labels": 5,
+      "small": [],
+      "covering": [],
+      "tokens": 12
+    },
+    {
+      "name": "phone: every figure's mark is beside it, not on it, at 13 px",
+      "ok": true,
+      "tokens": 6,
+      "onOwnFigure": 0,
+      "smallMarks": 0
+    },
+    {
+      "name": "phone: a two-finger pinch zooms",
+      "ok": true,
+      "zoom": 2.2
+    },
+    {
+      "name": "phone: zoomed, every label ≥ 13 px and none covers a figure or its mark",
+      "ok": true,
+      "labels": 4,
+      "small": [],
+      "covering": [],
+      "tokens": 12
+    },
+    {
+      "name": "phone: zoomed, a tap still picks",
+      "ok": true,
+      "expected": "Иду в клетку (6, 3), 25 фт.",
+      "got": "Иду в клетку (6, 3), 25 фт."
+    },
+    {
+      "name": "phone: a one-finger drag pans and writes nothing",
+      "ok": true,
+      "from": "0,0",
+      "to": "-10,3",
+      "action": ""
+    }
+  ],
+  "errors": [],
+  "cold": [
+    {
+      "toFirstDrawMs": 7389,
+      "bytes": 956205,
+      "requests": 45
+    }
+  ],
+  "offsite": [],
+  "browser": "chromium 158.0.8127.36",
+  "warm": {
+    "toFirstDrawMs": 7512,
+    "bytes": 20070,
+    "requests": 45
+  },
+  "pass": true
+}

@@ -1,7 +1,7 @@
 {
   "route": "scene-b",
   "base": "http://127.0.0.1:3107",
-  "at": "2026-12-02T06:54:03.538Z",
+  "at": "2026-12-02T07:01:18.548Z",
   "steps": [
     {
       "name": "loads and draws the state it was sent",
@@ -43,8 +43,8 @@
     },
     {
       "name": "phone: a two-finger pinch zooms",
-      "ok": false,
-      "zoom": 1
+      "ok": true,
+      "zoom": 2.2
     },
     {
       "name": "phone: zoomed, every label ≥ 13 px and none covers a token",
@@ -57,21 +57,21 @@
     {
       "name": "phone: zoomed, a tap still picks",
       "ok": true,
-      "expected": "Осматриваю Люстра-колесо.",
-      "got": "Осматриваю Люстра-колесо."
+      "expected": "Осматриваю Стойка.",
+      "got": "Осматриваю Стойка."
     },
     {
       "name": "phone: a one-finger drag pans and writes nothing",
-      "ok": false,
+      "ok": true,
       "from": "0,0",
-      "to": "0,0",
+      "to": "-10,3",
       "action": ""
     }
   ],
   "errors": [],
   "cold": [
     {
-      "toFirstDrawMs": 9831,
+      "toFirstDrawMs": 12693,
       "bytes": 704171,
       "requests": 45
     }
@@ -79,9 +79,9 @@
   "offsite": [],
   "browser": "chromium 158.0.8127.36",
   "warm": {
-    "toFirstDrawMs": 12131,
-    "bytes": 15445,
+    "toFirstDrawMs": 10689,
+    "bytes": 15447,
     "requests": 45
   },
-  "pass": false
+  "pass": true
 }
