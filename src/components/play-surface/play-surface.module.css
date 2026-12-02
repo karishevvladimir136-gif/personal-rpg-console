@@ -37,10 +37,10 @@
 .notice p { max-width: 420px; margin: 0 auto 10px; }
 
 /* The docked box: the latest turn above one line that grows. */
-.boxWrap { flex: 0 0 auto; max-height: 46%; overflow: auto; padding: 8px 12px 10px; border-top: 1px solid var(--line); background: var(--panel, #171411); }
+.boxWrap { flex: 0 0 auto; max-height: 40%; overflow: auto; padding: 8px 12px 10px; border-top: 1px solid var(--line); background: var(--panel, #171411); }
 .box { min-width: 0; }
 .box :global(.gameplay-channel) { display: flex; flex-direction: column; gap: 6px; }
-.box :global(.session-saved-turn) { max-height: 28vh; overflow: auto; }
+.box :global(.session-saved-turn) { max-height: 22vh; overflow: auto; }
 .box :global(.field > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .box textarea { min-height: 2.6em; max-height: 9em; field-sizing: content; resize: none; }
 

@@ -80,3 +80,26 @@ Written by Claude Opus 5.5 (the session did not offer Fable 5.2).
   far **$1.25** (`docs/runs/two-hands-1/ledger-part2.jsonl`). Screenshot: `docs/runs/two-hands-1/part2/desktop-painted-gullhaven.jpg`.
 - Tests: `tests/two-hands-1.test.mjs` 9/9 (Part 2 adds 6: stages, next steps, look-ahead order, the queue, the layout,
   the prompt); with `engine-2d-3a` and `fix-s2-f2`: 31/31. Typecheck ✓, lint ✓.
+
+## Part 3 — the walk ($0)
+
+- **`src/lib/live2d/engine/walk.ts`**: `startWalk`, `walkAt` (walking → waiting with a small idle → arrived; returning →
+  back), `refuseWalk` (back from where it was, as long as it had walked), `walkDuration` (region 3 s whatever the days,
+  town 1.5 s, battle 0.25 s a cell; reduced motion 0), `regionTravel` (the renderer's own route bend), `townTravel` (via
+  the square: the state's route always starts at the settlement itself; a place-to-place walk is two legs),
+  `gridPath` (A*, 8 ways, never through a wall or another token, no corner cutting), `battleWalkCells`, `battleCellAt`.
+- **The surface** (`use-walk.ts`): a «go» sentence the surface wrote, when sent (Enter or Send), sets the figure out at
+  once on the map that holds both places; the records decide — the party there → the walk finishes and the place opens;
+  a new turn committed and the party still here (4 s grace for the records) → the figure walks back. A move the records
+  make without a click walks too, then the place opens. In a fight the hero's token walks its path cell by cell to the
+  recorded cell. While a walk runs the map is the view; `data-walk`, `data-walk-share` for the checks.
+- **Found on the sandbox**: the stand-in's turn commits faster than the page sees it open, so a walk keyed on «the turn
+  opened» never started → it starts on send and settles on a new committed turn. A turn this page did not watch open (a
+  mechanic step, another tab) did not refresh the records → the surface reads the records again on every new committed turn.
+- **Headless check** (`scripts/engine/two-hands-1-walkcheck.mjs`, stand-in DM, $0): **10/10** — mark → «We go to Brine
+  Hollow.» → Enter → walking → waiting → returning → back (the stand-in moves nobody); a record move (`location.move`
+  mechanic turn) → walking 3.5 s → arrived → Brine Hollow's town map opens; reduced motion → no walk, the place opens at
+  once; 0 page errors. In headless software GL the page draws few frames during the walk (the check samples 1–3); the
+  share only grows. Screenshots `docs/runs/two-hands-1/part3/`.
+- Tests: `tests/two-hands-1.test.mjs` 13/13 (Part 3 adds 4: speeds and reduced motion, the arrival rule, the walk back,
+  the three paths). Typecheck ✓, lint ✓.

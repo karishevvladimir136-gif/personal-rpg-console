@@ -22,7 +22,7 @@ export function writeSentence(input: { campaignId: string; timeline: TimelineFen
   return saveJournal(storage, journalKey(input.campaignId, "game", null, input.timeline), { ...journal, timeline: input.timeline, text: input.text });
 }
 
-export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce }: {
+export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend }: {
   play: PlaySnapshot;
   nonce: number;
   onSaved: () => Promise<void>;
@@ -32,6 +32,8 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
   onDraftText?: (text: string) => void;
   /** Changes when a click wrote a sentence: the box takes the focus with the caret at its end. */
   focusNonce: number;
+  /** The words in the box as the turn is sent (Enter or Send): the surface starts the walk of a «go» sentence. */
+  onSend?: (text: string) => void;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -46,6 +48,7 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
   }, [focusNonce, nonce]);
   return (
     <div ref={wrap} className={s.box} data-testid="surface-box"
+      onSubmitCapture={() => { const area = wrap.current?.querySelector("textarea"); if (area && !area.disabled && area.value.trim()) onSend?.(area.value); }}
       onKeyDownCapture={(event) => {
         // Enter sends the sentence as the turn (the composer's own submit); Shift+Enter is a new line.
         const target = event.target as HTMLElement;

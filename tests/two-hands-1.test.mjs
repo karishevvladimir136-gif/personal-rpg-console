@@ -153,3 +153,65 @@ test("the painter's prompt is ENGINE_2D_3A's obedience prompt from the sheet: th
   assert.equal(whereWords({ x: 0.9, y: 0.9 }), "right, front");
   assert.doesNotMatch(placePaintPrompt({ placeName: "x", sheet, positions, styleWords: "ink", hasStyleImage: false }), /second image/);
 });
+
+// ---- Part 3: the walk ----
+import { battleCellAt, battleWalkCells, gridPath, refuseWalk, regionTravel, startWalk, townTravel, walkAt, walkDuration, walkShare, WALK_MS } from "../src/lib/live2d/engine/walk.ts";
+
+test("the walk's speed is by scale: a route in 3 s whatever its days, a town in 1.5 s, a quarter second a cell; reduced motion: a cut", () => {
+  assert.equal(walkDuration("region"), 3000);
+  assert.equal(walkDuration("town"), 1500);
+  assert.equal(walkDuration("battle", 5), 1000, "five cells: four steps");
+  assert.equal(walkDuration("region", 0, true), 0);
+  assert.deepEqual(WALK_MS, { region: 3000, town: 1500, cell: 250 });
+  const cut = startWalk({ scale: "region", from: "a", to: "b", now: 0, reducedMotion: true });
+  assert.deepEqual(walkAt(cut, 0, "arrived"), { share: 1, phase: "arrived", idle: 0 }, "reduced motion: the figure is where the record puts it");
+  assert.equal(walkShare({ startedAt: 0, durationMs: 1000 }, 500), 0.5);
+  assert.ok(walkShare({ startedAt: 0, durationMs: 1000 }, 250) < 0.25, "eased: a slow start");
+});
+
+test("arrival is when the record says so: the turn first → the walk finishes, then the place opens; the walk first → it waits at the mark", () => {
+  const walk = startWalk({ scale: "region", from: "haven", to: "hollow", now: 1000 });
+  assert.equal(walkAt(walk, 2000, "arrived").phase, "walking", "the record arrived early: the figure still finishes its walk");
+  assert.equal(walkAt(walk, 4000, "arrived").phase, "arrived", "then the place opens");
+  const waiting = walkAt(walk, 4500, "pending");
+  assert.equal(waiting.phase, "waiting", "the walk ended first: it waits at the mark");
+  assert.equal(waiting.share, 1);
+  assert.ok(waiting.idle >= 0 && waiting.idle <= 1, "with a small idle");
+  assert.equal(walkAt(walk, 9000, "arrived").phase, "arrived");
+});
+
+test("a refused move walks the figure back from where it was, as long as it had walked", () => {
+  const walk = startWalk({ scale: "region", from: "haven", to: "hollow", now: 0 });
+  const back = refuseWalk(walk, 1500);
+  assert.equal(back.back.from, 0.5);
+  assert.equal(refuseWalk(back, 2500), back, "refused once");
+  const mid = walkAt(back, 2250, "refused");
+  assert.equal(mid.phase, "returning");
+  assert.ok(mid.share > 0 && mid.share < 0.5);
+  assert.deepEqual(walkAt(back, 3000, "refused"), { share: 0, phase: "back", idle: 0 });
+});
+
+test("the figure's path: the route's own bend (region), via the square (town), the shortest legal cells (battle)", () => {
+  const region = startWalk({ scale: "region", from: "haven", to: "hollow", now: 0 });
+  assert.deepEqual(regionTravel(region, 0.4), { fromId: "haven", toId: "hollow", progress: 0.4 });
+  const town = startWalk({ scale: "town", from: "inn", to: "quay", now: 0 });
+  assert.deepEqual(townTravel(town, 0.25, "haven"), { fromId: "haven", toId: "inn", progress: 0.5 }, "first leg: from the inn back to the square");
+  assert.deepEqual(townTravel(town, 0.75, "haven"), { fromId: "haven", toId: "quay", progress: 0.5 }, "second leg: from the square out to the quay");
+  assert.deepEqual(townTravel(startWalk({ scale: "town", from: "haven", to: "quay", now: 0 }), 0.3, "haven"), { fromId: "haven", toId: "quay", progress: 0.3 });
+  assert.deepEqual(townTravel(startWalk({ scale: "town", from: "quay", to: "haven", now: 0 }), 0.3, "haven"), { fromId: "haven", toId: "quay", progress: 0.7 });
+  // a wall across the middle with a gap at the bottom
+  const wall = new Set(["3,0", "3,1", "3,2", "3,3"]);
+  const path = gridPath({ cols: 7, rows: 5 }, (x, y) => wall.has(`${x},${y}`), { x: 1, y: 1 }, { x: 5, y: 1 });
+  assert.ok(path && path.every((cell) => !wall.has(`${cell.x},${cell.y}`)), "never through a wall");
+  assert.ok(path.some((cell) => cell.x === 3 && cell.y === 4), "round it, through the gap");
+  assert.deepEqual(path[0], { x: 1, y: 1 });
+  assert.deepEqual(path.at(-1), { x: 5, y: 1 });
+  assert.ok(path.slice(1).every((cell, i) => Math.max(Math.abs(cell.x - path[i].x), Math.abs(cell.y - path[i].y)) === 1), "one cell a step");
+  assert.equal(gridPath({ cols: 3, rows: 3 }, (x) => x === 1, { x: 0, y: 1 }, { x: 2, y: 1 }), null, "no way through");
+  const state = { grid: { cols: 6, rows: 3, feetPerCell: 5 }, features: [{ key: "w", kind: "wall", label: "wall", cells: [[2, 0], [2, 1]], cover: null, heightFeet: null }],
+    tokens: [{ id: "hero", x: 0, y: 0 }, { id: "foe", x: 3, y: 2 }] };
+  const cells = battleWalkCells(state, "hero", { x: 0, y: 0 }, { x: 4, y: 0 });
+  assert.ok(cells.every((cell) => !(cell.x === 2 && cell.y < 2) && !(cell.x === 3 && cell.y === 2)), "round the wall and the other token");
+  assert.deepEqual(battleCellAt(cells, 0), cells[0]);
+  assert.deepEqual(battleCellAt(cells, 1), cells.at(-1));
+});

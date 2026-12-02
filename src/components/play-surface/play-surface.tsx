@@ -17,6 +17,7 @@ import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import { intentSentence, onlyVerb, thingOfIntent, verbsFor, VERB_WORDS, type SurfaceThing, type Verb } from "@/lib/live2d/engine/intent-sentence";
 import { currentSession, heroOf, inCombat, partyOf, questsOf } from "@/lib/ui/campaign-view";
 import { RecordBoundary } from "../persistent-records";
+import { useCampaignData } from "../persistence-context";
 import { useGameplayRuntime } from "../gameplay-runtime";
 import { GameplayTurn } from "../gameplay-turn";
 import { usePictures } from "../registry/live-frames";
@@ -30,6 +31,7 @@ import { activeEncounter } from "../live2d/battle/battle-model";
 import { battleStateOf, defaultView, mapViewOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
 import { SurfaceBox, writeSentence } from "./surface-box";
 import { usePlaceLifecycle } from "./use-place-lifecycle";
+import { useWalk } from "./use-walk";
 import s from "./play-surface.module.css";
 
 // TWO_HANDS_1 Part 1 (docs/TWO_HANDS.md §1, «one loop, two hands»): the play screen is the surface — the region or town
@@ -126,7 +128,22 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   // A view the player chose (a tab, a settlement's map, a crumb) lasts until the records move the party or a fight starts.
   const basis = `${currentId}:${fighting}`;
   const [chosen, setChosen] = useState<{ view: SurfaceView; basis: string } | null>(null);
-  const view = chosen && chosen.basis === basis ? chosen.view : auto;
+  // Part 3: while the party walks, the map that holds both places is the view (the walk decides when the place opens).
+  const fight = useMemo(() => (fighting ? battleStateOf({ play, snapshot: data, board, language }) : null), [fighting, play, data, board, language]);
+  const [heading, setHeading] = useState<{ id: string; basis: string } | null>(null);
+  const toward = heading && heading.basis === basis ? heading.id : null;
+  const busy = !!play?.turns.some(isUnresolved);
+  const committed = play?.turns.filter((turn) => turn.status === "committed").length ?? 0;
+  const walk = useWalk({ tree, placements, currentId, busy, committed, battle: fight });
+  // A turn committed that this page did not watch open (another tab, a mechanic step): the records are read again, so
+  // the surface follows where the record puts the party.
+  const { refresh: refreshRecords } = useCampaignData();
+  const lastCommitted = useRef(committed);
+  useEffect(() => {
+    if (committed > lastCommitted.current) void refreshRecords?.().catch(() => {});
+    lastCommitted.current = committed;
+  }, [committed, refreshRecords]);
+  const view = walk.view ?? (chosen && chosen.basis === basis ? chosen.view : auto);
   const choose = (next: SurfaceView) => { setChosen({ view: next, basis }); setPicked(null); };
   const mapView = useMemo(() => mapViewOf({ tree, placements }), [tree, placements]);
 
@@ -137,9 +154,10 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   }, [pictures, campaignId]);
   const scene = useMemo(() => (view.kind === "scene" ? sceneStateOf({ snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
     [view, data, board, presentIds, language, pictureOf]);
-  const region = useMemo(() => (view.kind === "map" ? regionStateOf({ tree, placements, board, scale: view.scale, anchorId: view.anchorId, language }) : null),
-    [view, tree, placements, board, language]);
-  const battle = useMemo(() => (view.kind === "battle" ? battleStateOf({ play, snapshot: data, board, language }) : null), [view, play, data, board, language]);
+  const travel = walk.view ? walk.travel : null;
+  const region = useMemo(() => (view.kind === "map" ? regionStateOf({ tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel }) : null),
+    [view, tree, placements, board, language, travel]);
+  const battle = view.kind === "battle" ? walk.walkedBattle : null;
   const current: EngineState | null = scene?.state ?? region ?? battle;
   const currentRef = useRef(current);
   useEffect(() => { currentRef.current = current; }, [current]);
@@ -150,17 +168,16 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   const { resolveSend, chip: addresseeChip, setDraft } = useAddressee({ present: present.map((row) => row.entity), combat: inCombat(play) });
   const [liveView, setLiveView] = useState<LiveTurnView | null>(null);
   const { liveBlock, moment } = useTurnAftermath({ play, live: liveView, mode: "game", dmSettings });
-  const busy = !!play?.turns.some(isUnresolved);
   const [nonce, setNonce] = useState(0);
+  // The «go» sentence the surface wrote and the place it names: when that sentence is sent, the figure sets out.
+  const sentFor = useRef<{ id: string; text: string } | null>(null);
   const [focusNonce, setFocusNonce] = useState(0);
   const [note, setNote] = useState<string | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
   const [drawer, setDrawer] = useState<"journal" | "sheet" | null>(null);
   const [drawn, setDrawn] = useState<string | null>(null);
   const [ready, setReady] = useState<string | null>(null);
-  // Part 2: where the party is heading (the place a «go» sentence names), until the records move the party.
-  const [heading, setHeading] = useState<{ id: string; basis: string } | null>(null);
-  const toward = heading && heading.basis === basis ? heading.id : null;
+  // Part 2: where the party is heading (`heading` above: the place a «go» sentence names), until the records move the party.
   const quiet = useQuietPictures();
   const lifecycle = usePlaceLifecycle({ campaignId, snapshot: data, tree, board, refreshBoard, turnOpen: busy, onScreen: view.kind === "scene" ? view.locationId : null,
     toward, quiet: quiet.value, presentIds, language, loaded: boardLoaded });
@@ -197,7 +214,7 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
     if (!thing) { write(text); return; } // a battle cell: the legal move as it is
     const only = onlyVerb(thing);
     const destination = destinationOf(state, text);
-    if (only) { write(intentSentence(thing, only, language).text); if (only === "go" && destination) setHeading({ id: destination, basis }); }
+    if (only) { const text = intentSentence(thing, only, language).text; write(text); if (only === "go" && destination) { setHeading({ id: destination, basis }); sentFor.current = { id: destination, text }; } }
     else setPicked({ thing, verbs: verbsFor(thing), destination });
   }, [write, language, basis]);
   const onDrawn = useCallback((key: string) => setDrawn(key), []);
@@ -214,7 +231,8 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
     <div className={s.surface} data-drawer={drawer ? "open" : "closed"} data-testid="play-surface" data-view={viewName}
       data-state-key={current?.key ?? ""} data-drawn-key={drawn ?? ""} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
       data-location={view.kind === "scene" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
-      data-picture={scene?.state.picture ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}>
+      data-picture={scene?.state.picture ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
+      data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")}>
         <div className={s.picture}>
           {scene && fading && <div className={s.gl} aria-hidden="true"><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} /></div>}
@@ -261,7 +279,7 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
             <div className={s.row} role="group" aria-label={picked.thing.label} data-testid="action-row">
               <b>{picked.thing.label}</b>
               {picked.verbs.map((verb) => (
-                <button key={verb} type="button" data-verb={verb} onClick={() => { write(intentSentence(picked.thing, verb, language).text); if (verb === "go" && picked.destination) setHeading({ id: picked.destination, basis }); }}>{VERB_WORDS[language][verb]}</button>
+                <button key={verb} type="button" data-verb={verb} onClick={() => { const text = intentSentence(picked.thing, verb, language).text; write(text); if (verb === "go" && picked.destination) { setHeading({ id: picked.destination, basis }); sentFor.current = { id: picked.destination, text }; } }}>{VERB_WORDS[language][verb]}</button>
               ))}
               <button type="button" className={s.close} aria-label={c("Закрыть", "Close")} onClick={() => setPicked(null)}>×</button>
             </div>
@@ -278,7 +296,7 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
           )}
           {play && !play.startupPending && sessionClosed && <SessionEnd sessionId={session?.id ?? null} />}
           {play && !play.startupPending && !sessionClosed && (
-            <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView}
+            <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
               beforeInput={<>{liveBlock}{moment}{addresseeChip}</>} resolveSend={resolveSend} onDraftText={setDraft} />
           )}
         </div>
