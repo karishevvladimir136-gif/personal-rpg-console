@@ -293,8 +293,11 @@ async function play() {
       if (!committedAt && !retried && await page.getByText(/Campaign records changed|Записи кампании изменились/).first().isVisible().catch(() => false) && await again.isVisible().catch(() => false)) {
         retried = true; await again.click().catch(() => {}); log(n, "conflict: pressed «Try again»");
       }
-      const onward = page.getByRole("button", { name: /^(Onward|Дальше|Roll|Бросить)/ }).first();
-      if (await onward.isVisible().catch(() => false) && await onward.isEnabled().catch(() => false)) { await onward.click().catch(() => {}); log(n, "pressed", await onward.textContent().catch(() => "")); }
+      // the player's own buttons of a waiting card (a die to roll, then «Onward»): the first one that can be pressed — an
+      // already-rolled card keeps its own button first in the page (MERGE_PLAY_2: two checks in one turn waited on it)
+      for (const onward of await page.getByRole("button", { name: /^(Onward|Дальше|Roll|Бросить)/ }).all()) {
+        if (await onward.isVisible().catch(() => false) && await onward.isEnabled().catch(() => false)) { const label = await onward.textContent().catch(() => ""); await onward.click().catch(() => {}); log(n, "pressed", label); break; }
+      }
       // a6: a town or region map's first frame (the (b) render) — once per map, before its painting lands
       if (info && (info.view === "town" || info.view === "region") && info.mapPainting === "no" && info.key && info.key === info.drawn && !firstFrames.has(`${info.view}:${info.location}`)) {
         firstFrames.add(`${info.view}:${info.location}`);
