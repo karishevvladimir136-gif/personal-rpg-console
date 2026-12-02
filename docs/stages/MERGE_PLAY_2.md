@@ -74,3 +74,17 @@ the owner's decisions, make the player's-notes fixes, every stage's tests green,
 paid walk-through on the surface (ceiling $10, the app's own doors, the ledger), the CLOUD.md row. `APP_*` and `*_KEY`
 removed from every other process; never `.env.local`; the kit untouched. Write `docs/runs/merge-play-2-report.md` with the
 five lines at the top; push `claude/play-2`. Nothing to main. English, briefly.»
+
+## Amendment 1 (2026-12-01 20:4x LA, the owner on the 3C pictures: «а как тут шахта оказалась? а тут мост посередине реки. но в целом санберст весьма хорош») — two layout lines and the painter
+- **The map thing of an office is a house, not the kind's thing.** Greywater's «the Mine Office» took the head noun «mine» and
+  was drawn as a headframe with a spoil heap at the square (`region-state.ts` / `region-things.ts`): a place whose role names
+  an *office, house, hall, shop, counting house* gets the building thing with a sign, whatever noun comes with it; the kind's
+  thing (headframe, cairn, tower) is for the place itself. The way out towards a place is drawn as a **signpost**, never as
+  the destination's thing (the second headframe at the town's edge).
+- **A bridge stands where the way crosses the water.** Vell's Reach's «the Old Bridge» sat at the river's middle by the rim
+  rule («the middle first»); a rim place with *bridge, ford, ferry* in its words goes to the point where a way out crosses
+  the river — the road leads onto it and continues on the far bank. Tests for both lines in the merge's own test file.
+- **The painter for the owner's game, by 3C's numbers:** `gpt-image-2.5-sunburst` through the app's own OpenAI door for the
+  sketch route (Way B on scenes: 32/35; all three maps within target; $0.04–0.05 a picture), Nano Banana Pro as the fallback
+  when the OpenAI key is absent or a call fails; the owner's eye may still override per scene on 3C's rows (the owner,
+  20:41: «санберст весьма хорош»). `APP_OPENAI_API_KEY` stays in the cloud environment; the sandbox app reads it by name.
