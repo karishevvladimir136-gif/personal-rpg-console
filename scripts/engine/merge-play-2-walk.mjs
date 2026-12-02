@@ -205,9 +205,15 @@ async function play() {
         clicked = await clickThing(page, () => pick);
         const row = page.locator(`[data-testid="action-row"] [data-verb="${chosen}"]`);
         if (await row.count()) await row.click(); // a single-verb thing writes at once
+        else {
+          // MERGE_PLAY_2: the thing does not offer the planned verb (a feature has look · use, no take): the row's own verb
+          const offered = await page.locator('[data-testid="action-row"] [data-verb]').evaluateAll((rows) => rows.map((el) => el.getAttribute("data-verb")));
+          const other = ["use", "look", "talk", "go"].find((verb) => offered.includes(verb));
+          if (other) { await page.locator(`[data-testid="action-row"] [data-verb="${other}"]`).click(); verb = other; }
+        }
       };
-      await lastClick();
       verb = chosen; extra = words;
+      await lastClick();
     };
     if (typed) {
       const area = page.locator('[data-testid="surface-box"] textarea');
