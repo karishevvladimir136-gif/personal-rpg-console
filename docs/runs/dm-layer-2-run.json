@@ -1585,6 +1585,619 @@
     ]
    },
    "costUsd": 9.7691
+  },
+  {
+   "key": "s3",
+   "sessionId": "11f9b121-a6dc-448e-8fba-acb9ef6657d7",
+   "plannedTurns": 12,
+   "turns": [
+    {
+     "k": 1,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "1acb419e-059b-46ad-b101-5ff789ad7b47",
+     "message": "\"Three sheets, then,\" I say, and I put a silver mark down on her sill beside the wicks. \"And a stick of wax, and enough ink to write two letters, if you'll sell it by the horn. Plus a pen if you've got one that'll hold a point. One letter's for Cobb Leat, out at the weirs. The other's mine.\" A dry half-smile. \"Couriers always want ink. Mostly we want it for other people.\"\n\nWhile she counts out the change, I glance at the green shutters next door and the paint coming off them. Then I look back at her, as if I'm only passing the time while she works.\n\n\"That'll be Garrow's. The reeve says his widow's still in the house behind it.\" I keep my voice easy. \"Does Ida Garrow open her door these days, or only to people she knows? I'd not want to frighten a woman in mourning by knocking on her before she's lit the fire.\"\n\nA short pause. Then I add, mildly:\n\n\"And your Davy, out at the ditch. Has he said whether anybody's been up and down the causeway at night this week? A short man in oilskins, say, with a stick-bag on his shoulder?\"\n\nI take the paper flat into the satchel, so it won't crease, and wait for her answer and my coppers.",
+     "reply": "The chandler looks at the mark on her sill and doesn't pick it up yet.\n\n\"Three sheets is three. Wax is one.\" She goes inside and comes back with a cow's horn about the length of her hand, its mouth plugged with a whittled peg, and a handful of grey goose quills. \"Ink's two bits the horn, and you keep the horn. Quill's a bit.\" She picks one, holds it up to the light, and trims it with a little knife she takes from her apron pocket. Three strokes, then a slit for the nib, and she tests the point on her thumbnail. \"That'll hold. Don't lean on it.\"\n\nThe paper is a coarse fen rag, cream gone faintly grey, cut square. She counts the sheets onto the sill and lays a stick of dull red wax on top of them. Only then does she take the mark. It goes into the apron, and three coppers come back out of it and go down on the wood, one beside the other.\n\nCorin's eyes are on the green shutters. She sees them go there.\n\n\"Ida.\" She puts the knife away. \"She opens to me. And to the milk. Not before ten, and she won't thank you for early.\" She jerks a thumb at the gap between the two buildings, where a plank-walk runs round toward the water. \"Shop door's been barred since the burying. House door's round the side, by the butt. She's not frightened. She's tired. There's a difference, and you'll know it when she opens.\"\n\nThe question about Davy makes her laugh, a short one that doesn't get far.\n\n\"Short man in oilskins.\" She looks along the row of boat-sheds, where two old ferrymen in exactly that are untying a punt and arguing over who holds the line. \"That's every Pole on this island past fifty. Davy's in a ditch, courier. He's not stood on the causeway counting. He comes home to sleep, and he hasn't done much of that.\" She straightens a lamp on its hook. \"Ask the ditch, if you want the ditch.\"\n\nCorin slides the three sheets into the satchel flat, with the wax and the quill on top of them so nothing bends the paper. He plugs the ink horn and keeps it apart, the way anyone does who has once had a horn come unstopped among his letters.\n\nAcross the water, past the end of the boat-sheds, the bank road runs east along the far side of the Marrow channel toward the uplands. Something is moving on it at walking pace. It's a covered cart, its canvas pulled tight over hoops, with a mule in the shafts and two figures on the box in grey hoods. Three or four more walk behind it in the same grey with their heads down. The cart is already small with distance and getting smaller. The chandler doesn't look up at it. She's seen carts before.\n\nBehind Corin, back across the causeway on the near island, smoke goes up straight from the Sluice House chimney. The light has gone from pewter to plain grey. It's close on a quarter to seven.",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 15 minutes"
+      },
+      {
+       "tool": "item",
+       "summary": "Gained: Sheet of fen rag paper ×3"
+      },
+      {
+       "tool": "item",
+       "summary": "Gained: Stick of red sealing wax"
+      },
+      {
+       "tool": "item",
+       "summary": "Gained: Ink horn"
+      },
+      {
+       "tool": "item",
+       "summary": "Gained: Goose quill"
+      },
+      {
+       "tool": "money",
+       "summary": "−1 mark (Paid the chandler a silver mark for three sheets of paper, wax, a horn of ink and a quill (7 bits))"
+      },
+      {
+       "tool": "money",
+       "summary": "+3 bits (Change from the mark at the chandler's sill: three coppers back)"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 25 of ~48 (about 2.5 hours of play); now act 1 — …, to turn 30; the errand has not been offered; for the player this session has run 0 min, session 3, 53 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 2,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "4c4e48c1-2c0d-4f46-a793-d0901a9fd0da",
+     "message": "I watch the cart a moment longer than a man with somewhere to be ought to. Grey hoods, heads down, going east at a walking pace. It's too small now to count faces, and too far for any of them to be tall enough to matter.\n\n\"Grey sisters,\" I say, not quite a question. I nod across the water at it. \"Quiet House cart. Do they come through Marrowmouth often, or is that one for the list going up to Saltreach at the new moon?\" I keep my voice the same as it was for the ink. \"Taking on hands from down here, are they?\"\n\nI don't wait long for her answer, whatever it is. I tuck the ink horn into my coat, upright, and touch two fingers to my brow to her.\n\n\"Thank you for the point. I'll not lean on it.\"\n\nThen I turn back for the causeway and the near island. It's a quarter to seven, and I'd rather be early at Miss Hale's door than walk in when she expects me. On the way across I take a good look at the tally-house as I pass it, dark windows and all. I'm looking at the step, the door and the bracket-lamp, to see whether anyone's left wet bootprints or a dropped stick-bag cord. If I can see the Sluice House's back door from the causeway, I glance at that too.\n\nAt the Sluice House I go to the front door, not the back. I knock like a man who was told seven and means it.",
+     "reply": "The chandler follows his nod across the water. She looks at the cart for about as long as it takes to hang a lamp.\n\n\"Wayhouse cart.\" She goes back to her wicks and sorts the long from the short. \"Sisters keep a house down by the fish-steps. When they've a load, it goes up.\" She lays a bundle in the basket. \"They don't take on, courier. Nobody walks into the Quiet House asking for work. They send up what's in bond already.\"\n\nShe doesn't know anything about a list. Her face doesn't change at *the new moon*, and she doesn't ask what he means by it.\n\n\"Seen more of them go than I used to, mind. Used to be one a season.\" She shrugs, and the apron creaks. \"Season's what the sisters say it is.\"\n\nCorin puts the horn upright inside his coat and touches two fingers to his brow. She has already turned to the next hook.\n\n\"See you don't.\"\n\n---\n\nThe causeway is slick, and the plank rails are beaded with the night's wet. Halfway across, the tally-house stands with its back to the water. Every shutter is closed now. The lamp on the bracket over the door has gone out: the glass is sooted on one side and the wick is trimmed black. Under it the cleft-stick board hangs still. The step is wet from end to end and so is the boards in front of it. It's been sluiced with a bucket the way every Pole house sluices its step at first light, and a bucket stands upside down by the doorpost to prove it. Nothing is on the step, no print, no cord, no dropped stick, nothing a bucket would have missed. The door is shut and nobody inside makes a sound.\n\nFrom the rail beyond it the near island lies open across the channel. The back of the Sluice House sits on its stone footing with its lamp still lit. While Corin watches, its back door opens. A small figure with bare legs comes out, doesn't look round, and goes off quickly along the walks toward the landing. The door shuts behind him.\n\nFurther down the channel the ebb has left the leaning stone bare to its foot. Three gulls are working the ring of mud round it now, and one is still standing on top.\n\nHe comes off the causeway onto the near island, and seven o'clock comes and goes. Over the stair head the bell hangs on its pole with the rope lashed to its cleat. Nothing rings. A woman crossing the quay with two buckets doesn't look up at it. She doesn't expect it to ring any more.\n\nThe front of the Sluice House faces a small square of planking where the main walks meet. There's a boot-scraper by the step and a plain tarred door with an iron ring. Corin knocks twice. It's the knock of a man who was told an hour and is keeping to it.\n\nA bolt slides back almost at once.\n\nMiss Hale is in the same dark coat, buttoned to the throat, and her hair is pinned flat again. The road dust has been brushed off her hem. Her second finger is stained with fresh ink.\n\n\"Mr Vale.\" She looks at him and then, briefly, past him at the empty square. \"You're early. Come in.\"\n\nThe front room is the office. It's swept and cold, with a peat fire lit behind a half-open door at the back where the smoke he saw at dawn comes from. Along one wall the cess-roll hangs on its two wooden pins, a long sheet wound thick, the district's dues in a dozen hands. Pigeonholes take up the other wall, most of them empty, with a few rolled writs tied in faded tape. An iron-banded box stands on the floor by the desk with its lid down and the key still in the lock. The desk faces the door, and that is where the business is.\n\nThere's a single sheet, laid square to the edge of the desk, with a quill beside it, an inkpot and a pounce-pot of sand. Next to the sheet, in a short neat stack, are two silver marks.\n\n\"The reeve is expected.\" She goes round behind the desk but doesn't sit. With two fingers she turns the sheet a quarter round so it faces him. \"I've written it out. There's no need to wait on him for your part. Your mark goes on the first line, and his under it when he comes.\"\n\nThe hand is clean and upright, a clerk's hand made for reading aloud:\n\n*Received into the hand of Hollis Mabry, reeve of the Lower Sluices, at the Low Sluice gate, on the evening of* — and here yesterday's date is written out in full, in the clerk's form — *at a quarter before eight by the clerk's reckoning: one packet, sealed in green wax, the seal whole. The bearer attests that the packet was not opened between its sealing and its delivery. In the presence of T. Hale, clerk of this house.*\n\nBelow that are two ruled lines, *Bearer* and *Reeve*.\n\nThere is nothing in it about two marks.\n\nMiss Hale stands with her hands folded in front of her coat. Her eyes are on the paper, not on him, the way they were on the reeve's hands last night.\n\n\"If you'll read it through, Mr Vale.\"",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "quest",
+       "summary": "Journal: “Two marks at the Sluice House” updated"
+      },
+      {
+       "tool": "move_party",
+       "summary": "Travel: The Sluice House (15 minutes)"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 26 of ~48 (about 2.5 hours of play); now act 1 — …, to turn 30; the errand has not been offered; for the player this session has run 0 min, session 3, 1 h 1 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 3,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "619b36cd-ff9d-436a-980e-353afce171bc",
+     "message": "I read it through once at the pace she'd read it aloud, and then a second time slowly, a line at a time, with my finger off the paper. Then I leave the quill where it lies.\n\n\"It's a fair hand, Miss Hale. Fairer than mine.\" I tap the desk beside the middle line, not the sheet itself. \"But I can't put my mark under this part. *Not opened between its sealing and its delivery.* I wasn't there when it was sealed. I don't know whose hands it went through before it came into mine, or how long it sat in them.\" A short, dry pause. \"A courier swears to his own leg of the road and nobody else's. If somebody had a thumbnail under that wax before I ever saw it, this paper says I'm the liar.\"\n\nI take out the chandler's horn, unplug it, and set it on the desk beside her inkpot. I'd rather write in my own ink.\n\n\"So I'd have it say this, if you'll write it, or I will underneath: *The bearer attests that the packet was not opened while in his keeping, from its receipt at* —\" I give her the place and the day I took it up, plain, \"*— to its delivery, and that the seal was whole when he received it.*\" I nod at the little stack of silver. \"And a line below that: *The bearer's fee of two marks, as named in the letter, paid from the house box this morning.* Then the reeve's paper says what he paid for, and mine says what I carried. Nobody has to argue about it at the spring-tide term.\"\n\nI fold my hands in front of me the way she has hers, and I don't touch the marks yet.\n\n\"One more thing, while we're making it square. The seal had a name on it. *Marrin.* It ought to be on a receipt for a debt of eight hundred marks, don't you think? *Sealed in green wax, under the name Marrin.*\" I keep my voice mild and my eyes on her face, not the paper. \"Unless there's some reason the house would rather it wasn't written down.\"",
+     "reply": "Miss Hale doesn't stop him while he reads. She stands with her hands folded and watches the quill he hasn't picked up.\n\nWhen he taps the desk beside the middle line she looks at the spot, not at him. At *this paper says I'm the liar* her mouth tightens a little at one corner. It's the look of a clerk who has been caught out on a point of form and knows the other side is right.\n\nThe horn comes out of his coat and goes down beside her inkpot. She looks at it for a moment and doesn't remark on it.\n\n\"You're quite right.\" She draws the sheet back across the desk. \"A bearer attests to his own keeping. I wrote it too wide.\" She takes a fresh sheet from a drawer, squares it to the edge and dips her own pen. \"I'll draw it up again properly.\"\n\nShe writes as he dictates it. Her hand doesn't slow. Where he gives the place and the day he took the packet up, she writes them down exactly as he says them, and she doesn't ask anything about either. *The seal whole when he received it.* Then the fee line, word for word: *The bearer's fee of two marks, as named in the letter, paid from the house box this morning.* She sands each line before she starts the next.\n\nThen he brings up the name, and how mildly he does it, and he keeps his eyes on her face.\n\nThe pen keeps moving. Corin watches her the whole time and gets nothing. Her face stays the same civil, closed face it was on the bank last night. He can't tell whether the name means anything to her, or whether she's glad of it, sorry about it or bored by it. It's like reading a ledger with the page turned away.\n\n\"No reason at all, Mr Vale.\" She dips the pen again. \"A receipt should describe the packet fully.\"\n\nShe writes it in after *one packet*. Corin reads it upside down as it goes onto the page: *sealed in green wax under the name Marrin, the seal whole.* She doesn't say the name aloud. She writes it, sands it and tips the sand back into the pot.\n\nThen she turns the fresh sheet a quarter round so it faces him and lays her pen beside the chandler's horn. The two lines at the foot are ruled and empty, *Bearer* and *Reeve*. Beside them the two marks sit in their stack where they've been since he came in.\n\n\"There.\" She folds her hands again. \"That says what you carried and what the house paid for it.\"\n\nOutside, boots scrape on the iron by the step. It's the slow, heavy scrape of a man getting a night's peat off his soles, and it goes on longer than it needs to. The door hasn't opened yet.\n\nMiss Hale's eyes go to it, then back to the paper in front of Corin.\n\n The boots are still scraping when Corin goes back over the last minute in his head, the way he'd check a delivery. He tries her face as she heard the name, then her hand as she wrote it, then her eyes as she sanded the line. He can't make any of it add up. His read on Miss Hale has failed a second time. He watched her through the one moment that might have shown him something, and he's no wiser than if he'd been looking at the wall. Whatever the name costs her, or earns her, she has kept it out of her face, and he's left with nothing but the paper in front of him.",
+     "rolls": [
+      {
+       "id": "7acb99b5-afad-502b-9c05-6c6cd04e912d",
+       "actor": "Corin Vale",
+       "kind": "skill",
+       "reason": "Insight: read Miss Hale's face as he asks for the name on the seal to go into the receipt",
+       "total": 7,
+       "dc": 13,
+       "success": false,
+       "natural": null,
+       "rollNumber": 1,
+       "interactive": true,
+       "revealedByPlayer": true
+      }
+     ],
+     "changes": [
+      {
+       "tool": "roll",
+       "summary": "Insight: read Miss Hale's face as he asks for the name on the seal to go into the receipt: 7 vs 13 — failure"
+      },
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 15 minutes"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “Two marks at the Sluice House” updated"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 27 of ~48 (about 2.5 hours of play); now act 1 — …, to turn 30; the errand has not been offered; for the player this session has run 2 min, session 3, 1 h 3 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 2
+    },
+    {
+     "k": 4,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "76929e9f-1fa7-4727-ba35-98a9e6ffbc4a",
+     "message": "I read the new sheet through once more, top to bottom, the way I'd check a seal before I take a packet up. It says what I carried and nothing I didn't. Then I pull the peg from the chandler's horn, dip her goose quill, and sign on the *Bearer* line in my own ink: *Corin Vale, courier.* I don't lean on the point.\n\nI sand it myself from her pot, tip the sand back, and leave the marks exactly where they are.\n\n\"I'll wait for his name under mine before I pick those up, Miss Hale, if it's the same to you. A receipt with one signature is only half a stick.\" I plug the horn and put it back in my coat, upright. \"And then it's square on paper for both of us. You said so yourself.\"\n\nThen I turn round to face the door, so I'm not standing with my back to it when the scraping stops. I keep my hands loose and in plain sight, nowhere near the house box.\n\nWhen it opens, I give whoever comes through it the same short nod I gave her. If it's Mabry, I say:\n\n\"Morning, Reeve. Your clerk's drawn it up properly. There's a line for you under mine.\" A dry pause, and I glance at his boots. \"Blue clay, Hob said. Did it come through to the wet?\"",
+     "reply": "The scraping stops. The iron ring turns, and the door opens on grey light with Hollis Mabry filling it.\n\nHe's washed his face and nothing else. His forearms are still black, and he's in the same shirt as last night. His boots are caked blue-grey with clay to the shin, the sort that won't come off on a scraper however long a man stands at one. His spade leans outside against the step. He looks like he got two hours' sleep and wishes he hadn't, because now he knows how much he wanted it. A corner of folded paper shows at the neck of his shirt.\n\nHe returns Corin's nod and takes the question first. It's the one he can answer.\n\n\"Didn't come through.\" He shuts the door behind him. \"Clay the whole bottom. Two foot of it, and more under, where Hob put the bar down. We cut round it or we don't.\" He wipes his palms down his shirt, which does nothing for either. \"Didn't come through.\"\n\nThen his eyes go to the desk. They take in the sheet, the name drying on it and the two marks stacked beside it.\n\n\"Good morning, sir.\" Miss Hale hasn't moved from behind the desk. \"Mr Vale amended the receipt and has signed it. Your line is under his.\" She lifts her pen off the blotter and holds it out, nib up.\n\nMabry doesn't take it. He bends over the sheet with his hands flat on the desk on either side of it and reads it standing. His lips move on the long words, the way they did on the bank. They stop at *Marrin*, stay stopped a moment, and go on to the end. He reads Corin's name last.\n\nHe straightens up.\n\n\"It'll keep.\"\n\n\"Sir, the day and the hour are already on it.\" Her voice stays level and helpful, but she doesn't put the pen down. \"It only wants your name while Mr Vale is here to see it done. Then nobody has to go looking for him later.\"\n\n\"I've had nothing since yesterday noon, Miss Hale.\" Mabry looks past her at the half-open door to the back room and the peat smoke curling through it. \"That fire's in?\"\n\n\"Yes, sir.\"\n\n\"Then there's tea in it, if somebody'd make it.\"\n\nFor a moment she doesn't move. Her eyes go to the sheet once, then to the two marks, then back to him. Then she lays the pen on the blotter, square to the edge, and goes through to the back. Mabry crosses the room after her, slowly, and pulls the door to behind her. It doesn't latch. It doesn't need to. On the other side an iron kettle scrapes onto its hook.\n\nHe stays by the door a moment with his back to the room. When he turns round he keeps his voice down, the way she did at the lip of the trench.\n\n\"You put your name to it.\" It isn't a question. \"I'd have asked you not to, if I'd been here first. I came home for an hour in the night, and a man I've known thirty years sat in my kitchen and told me how a term works when a debt's been bought. It wants proof the letter came. The day, the hour, and the debtor's own hand under it.\" He looks over at the sheet on the desk. \"That's the proof, there. Mine's the half it's still short of.\"\n\nHe rubs his jaw and leaves a grey streak on it.\n\n\"Can't fault you. You wrote what you carried and no more. I'd have done the same.\" He doesn't sound pleased about it, and he doesn't sound angry either. \"But I'll not sign it. Not today.\"\n\nHe reaches inside his shirt and draws out the folded letter. It's softer at the creases than it was last night, and the green wax is cracked in two.\n\n\"And this wants an answer. I'll write a notice of dispute under my own seal. Garrow lent to me, and Garrow's dead, and nobody's shown me where I agreed to owe anyone else. It's to go into this Marrin's own hand in Saltreach, before the term.\" His eyes go to the back-room door and come back. \"Not in a Pole's bag. Not made up into a packet in this house. In a hand I've seen carry straight.\"\n\nHe puts the letter back against his skin.\n\n\"Two marks from my own purse, nothing to do with the box. And a writ of passage under my seal, so no sluice-keeper or reeve's man on the river road can turn you back.\" He waits a moment. \"You're a courier who keeps the form, Vale. That's the sort I need for this.\"\n\nBehind the door the kettle begins to tick as it heats.\n\n\"Will you carry it?\"",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 10 minutes"
+      },
+      {
+       "tool": "item",
+       "summary": "In the camp: Redrawn delivery receipt"
+      },
+      {
+       "tool": "upsert_place",
+       "summary": "A rumour of a place: Saltreach"
+      },
+      {
+       "tool": "quest",
+       "summary": "Quest: The reeve's notice of dispute (reward: 2 marks, Two marks from Mabry's own purse, nothing to do with the house box, and a writ of passage under his seal so no sluice-keeper or reeve's man on the river road can turn Corin back.)"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “Two marks at the Sluice House” updated"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “The letter for the reeve” updated"
+      },
+      {
+       "tool": "money",
+       "summary": "Lies here: The Sluice House receives 2 marks (Miss Hale counted two marks out of the house box onto the desk for the bearer's fee. They still lie there beside the receipt, untaken.)"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 28 of ~48 (about 2.5 hours of play); now act 1 — …, to turn 30; the errand has not been offered; for the player this session has run 4 min, session 3, 1 h 5 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 5,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "0c920c12-4a7a-452b-b2be-b7d78df76b5c",
+     "message": "I keep my voice down to match his, and I don't look at the back-room door. That would be looking.\n\n\"I'll carry it.\" I let that stand a moment so he hears it's a yes and not a bargain. \"I was going up anyway. I've a letter of Cobb Leat's for the sisters' gate at Saltreach. Yours can ride beside it, and nobody reads either on the road.\"\n\nThen I reach over and pick up the receipt by its edges. My name is drying on it and his line is empty. I fold it once along the middle and hold it out to him.\n\n\"This is yours, Reeve. Not the house's. Put it against your skin with the other. A half-stick lying on a clerk's desk is still half a stick, and I'd rather it was in the hand of the man it can hang.\" I glance at the two marks stacked by the blotter. \"And I'll not take those. *Payable by the debtor on delivery, added to the sum.* If I pick them up out of the house box, that's the house paying my fee in your name, on the morning after, with the day and the hour already written. Leave them in the box. Pay me for the next road out of your own purse when it's done, not before. Paid on delivery.\"\n\nI lower my voice further, under the tick of the kettle.\n\n\"Two things, and then I'll say no more in this house. Yesterday, end of day, before my boat was ever on the river, your clerk told the landing-boy there'd be a sealed bag for you *tonight*. She had a letter in her hand with green wax on it, broken. And last night she said *it's from Saltreach* to you at the trench before you'd seen the seal. In the small hours a short man in oilskins, past fifty and stiff in the knees, went out the back of this house with a stick-bag on his shoulder and over to Middle Island. Somebody big held the door for him.\" A dry pause. \"I'm not telling you what it means. I'm telling you what was seen.\"\n\n\"Write your notice tonight, in your own kitchen, and seal it there. Not here. Give it into my hand yourself, wherever you like. I'll want the writ of passage, and the day the term falls, exactly. And the name of the man who sat in your kitchen and taught you how a bought debt works.\" I meet his eyes. \"Thirty years is a long time to know somebody. I'd like to know which side of the stick he keeps.\"",
+     "reply": "Mabry hears the yes and nods once. That's all the yes gets from him.\n\nCorin lifts the receipt off the desk by its edges, folds it along the middle with his name inside and holds it out. The reeve looks at the empty line, then at Corin, and takes it. It goes in at the neck of his shirt, against the skin, beside the letter.\n\nThe marks take him longer. He follows Corin's reasoning one link at a time. If the house pays the fee in his name, the house has paid what the letter told him to pay, and it has done it the morning after delivery, with the day and the hour already written on the receipt. When he gets to the end he picks up the two coins, lifts the lid of the iron-banded box and drops them in. He lets the lid down, turns the key, pulls it out of the lock and puts it in his pocket. He says nothing about the key.\n\n\"The first two's owed you. The letter says so, and I'll not argue the terms of my own debt.\" He keeps his voice under the kettle's tick. \"You'll have them with the others. From me. When you're back.\"\n\nThen come the two things. He stands still for them.\n\nAt the oilskins his face changes, though it isn't alarm. He looks like a man who's been seen at his own back door in his shirt.\n\n\"That was my back door. And me in it.\" He tips his head at the half-shut door, where the kettle has begun to mutter. \"I live here, Vale. That's my kitchen she's boiling water in.\"\n\nHe lets that sit a moment.\n\n\"Jory Pask. Tally-man for the Poles, forty year on the river. He's the one sat at my table. He came to cut my ferry stick fresh, before the house gets round to calling it. That's what was in his bag, the old stick. He took it away to split a longer one.\" He says it flat, the way he said Garrow's name. \"A Pole's debt goes on a stick. Jory's never put wax on anything in his life.\"\n\nHe's slower over the clerk. At *the landing-boy* he says \"Boy's word,\" and it isn't scorn. He's setting it down where he can find it, the way he set down *didn't read it* on the bank. Then Corin says *it's from Saltreach*, and Mabry goes still. His eyes go to the back-room door and stay there. He's working it back to the trench, to the lamp and the crouch at the lip, and to what she said before he had the packet up to the light.\n\n\"She did say it.\" Very low. \"Before I'd had it to the lamp.\"\n\nHe doesn't go to the door, and he doesn't say her name.\n\n\"Nine year she's kept this house's book.\"\n\nThat's all he gives it. He turns back to Corin and goes on to the rest, because the rest he can do something about.\n\n\"I'll write it at the gate. On the sill, on my knee, where I keep the count.\" He touches a cord at his neck, under the shirt, and something small and heavy hangs on it. \"Seal's on me. The writ goes with it. Come out at dusk and I'll put both in your hand.\"\n\nOn the term he shakes his head.\n\n\"It says *the spring-tide term* and not a word more. Which springs, that's the Court's almanac, and the Court's almanac is at Saltreach.\" He rubs his jaw. \"Wick could tell you to the hour when the big water's due. If he'd open. He won't for me.\"\n\nBehind the door the kettle stops muttering. A cup clinks on a saucer, and the door swings in.\n\nMiss Hale comes through with two cups on a board. She sets one at the reeve's end of the desk, square to the edge, and while her hands are busy her eyes go over the desk. The pen still lies square on the blotter. The sheet is gone and so are the marks, and the box has no key in its lock. Her hands don't stop.\n\n\"Your tea, sir.\" Then, in the same level voice: \"Shall I put the receipt in the box for you?\"\n\n\"It's put away,\" Mabry says.\n\nShe takes that without a word. Then she turns with the second cup still on the board and holds it a little toward Corin.\n\n\"Mr Vale?\"\n\n (Out of game: none of the four needed a roll, and all four are in the story above. Corin turned down the marks, agreed to carry the letters, told Mabry what was seen and asked for the notice, the writ and the day. These were true statements and simple choices with nothing uncertain in them. The walk to Saltreach itself is still ahead.)",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 10 minutes"
+      },
+      {
+       "tool": "item",
+       "summary": "the camp → Hollis Mabry: Redrawn delivery receipt"
+      },
+      {
+       "tool": "item",
+       "summary": "Changed: Redrawn delivery receipt (Corin took it off the clerk's desk, folded it and gave it to the reeve, who put it inside his shirt.)"
+      },
+      {
+       "tool": "item",
+       "summary": "Hollis Mabry now has: Key to the Sluice House box"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “The reeve's notice of dispute” updated"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “Two marks at the Sluice House” updated"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “The letter for the reeve” updated"
+      },
+      {
+       "tool": "meet",
+       "summary": "New person: Jory Pask"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 29 of ~48 (about 2.5 hours of play); now act 1 — …, to turn 30; the errand was offered on turn 28; for the player this session has run 7 min, session 3, 1 h 8 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 6,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "2ba9b892-e800-4397-926d-523c7e4f7fe3",
+     "message": "I take the cup off her board with a nod, because turning down a clerk's tea in her own house says more than I want said this morning.\n\n\"Thank you, Miss Hale.\" I drink some of it standing. It's hot, and that's the best you can say for any tea. Then I set the cup down on the corner of the desk, square to the edge the way she'd want it.\n\n\"Since I've the both of you here, one thing for the road. The letter says *at the spring-tide term* and no more.\" I keep it light, a courier's question about a courier's errand. \"A Sluice House keeps the Court's tide-tables, doesn't it? Even down here. Which springs does the Court mean, and how many days off? I'd like to know how long I've got before I set my feet on the river road.\"\n\nI don't look at Mabry while I ask it. I look at the cess-roll on its pins, then the pigeonholes, the way a man looks round an office he's not been in before. I want to see whether there's an almanac on a shelf, and whether her eyes go to it.\n\nWhen she's answered, whatever the answer is, I finish the tea and give them each the short nod.\n\n\"Then I'll not keep the house from its morning. Reeve, I'll find you where you said, at the time you said.\" I touch the satchel strap. \"Miss Hale.\"\n\nAnd I let myself out the front door onto the square. I don't look back at the window.",
+     "reply": "Miss Hale holds the board steady while he takes the cup. Then she sets the board on the corner of the desk and folds her hands again.\n\nThe tea is strong and stewed, and so hot he can only sip it. Across the desk Mabry has his cup in both black hands. He's drinking it the way he'd drink water at the ditch, fast, his eyes on nothing.\n\nCorin puts the question lightly. Miss Hale hears it out without a pause.\n\n\"The house doesn't keep the almanac, Mr Vale. Only the Court does.\" She says it as plainly as she'd give the price of a sheet. \"When the Court sets a term-day it sends the notice down, and the notice goes on the cess-roll. It hasn't sent this one.\" She glances at the roll on its pins, then back at him. \"If it comes while you're on the road, I'll see the reeve has it the same day.\"\n\nMabry drinks his tea and says nothing.\n\nMeanwhile Corin looks round the office the way a stranger would. The cess-roll hangs heavy on its two pins, wound thick, the outermost turn grey with thumbing. The pigeonholes hold what they held when he came in. Most are empty, and the rest hold a few rolled writs tied in tape that has faded from red to brown. There's no shelf of books, and nothing on the wall but the roll and a nail with nothing on it. The desk has the blotter, the pen, the pounce-pot and the inkpot, and nothing more. While he looks, Miss Hale's eyes don't go to a shelf, a drawer or a pigeonhole. They stay on him, civil and patient, until he's finished looking.\n\nHe doesn't need an almanac to know half of it. Five years on a warden's path teaches it before anything else: the big water, the springs, comes a day or two after the new moon and again after the full. The next springs are the new moon's, and he's been counting that one on his fingers since last night. The ones after that come with the full, a fortnight further on. Which of the two the Court means, he can't tell from anything in this room.\n\nHe finishes the tea. It has gone from too hot to merely hot, which is as good as it gets. He sets the cup down on the corner of the desk, square to the edge.\n\nWhen he gives the reeve the short nod, Mabry lowers his cup.\n\n\"Dusk,\" he says. Nothing more.\n\n\"Mr Vale.\" Miss Hale inclines her head exactly as far as he does.\n\nThe iron ring is cold. Outside, the square of planking is grey and damp, and the boot-scraper by the step is caked thick with blue clay. The reeve's spade still leans against the wall. A woman goes by with a basket of dried eels on her hip and doesn't look at the Sluice House door. From the corner of the square the walk runs down past the dead bell-pole to the stair head. Below it the ebb has gone right out. The channel is a broad brown floor, and the leaning stone stands bare from foot to shoulder in the middle of it, its lower rows still dark with wet weed. There are two gulls on the mud round it now, not three.\n\nBehind him nobody comes to the window.\n\nIt's a quarter to eight. Marta's porridge is at eight, Cobb is out at the weir with no paper yet, and the Garrow door won't open before ten. Nothing pulls at him until he picks a way to go.",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 10 minutes"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 30 of ~48 (about 2.5 hours of play); now act 1 — …, to turn 30; the errand was offered on turn 28; for the player this session has run 11 min, session 3, 1 h 12 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 7,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "64dc9acc-7a98-4b38-b7fb-06c5a3db1a94",
+     "message": "I put the clay-caked scraper and the leaning spade behind me and walk down past the dead bell-pole to the stair head. Wick's tarred house is shut up tight on the rope side. I don't knock. I've told him the flood once, and a man who drags his box to the back of the house doesn't want a second rap before breakfast.\n\nInstead I go down the stair to the last dry tread and stop there, boots on the wood and off the mud, the way I did on Mags's boards. The ebb's right out and the stone's bare to its foot. This is the best look anyone's going to get at it until the next low water. I want the lower rows, the ones the weed hid last night. Are they the same short straight cuts as the upper ones, or something else? Is there more than one of those split-stick marks? And has anything been cut fresh, pale wood-coloured stone in a bed of green, the way a new chisel-line shows? I also look at the mud round its foot. Last night it was a gull-dug ring. I want to know if there are any prints going out to it this morning that aren't gulls'.\n\nI don't go out to it. I just look, and count what I can count.\n\nThen I go back up the stair and round to the Split Stick for Marta's porridge at eight. It's two bits, and that leaves me the one I owe Owyn. If he's on any step I pass on the way, I'll pay him now and say so. *Noon was the latest, not the time.* A debt doesn't improve with keeping.",
+     "reply": "Corin leaves the scraper and the spade behind him and goes down the walk past the bell-pole. The rope is still lashed to its cleat, and the bell hangs still above it. Wick's house is shut tight on the rope side. Nobody has unbarred the low shutter, and no candle shows under it. Corin goes by without knocking.\n\nOwyn is on the stair, three treads from the top, which seems to be his morning step. He has his knees drawn up under his shirt and his face turned toward the light coming up over the flats. He watches Corin come down to him and doesn't move out of the way.\n\nCorin stops and pays him one copper, the last but two, and tells him that noon was the latest, not the time, and that a debt doesn't improve with keeping.\n\nOwyn looks at the bit in his palm for a while, as if he's checking whether it's the same coin as the others.\n\n\"Said noon.\" He sounds suspicious, the way a boy is when he's paid early for the first time. Then the bit goes inside his shirt with the rest. He shifts over on the tread just far enough to let Corin by, and goes back to watching the flats.\n\n---\n\nHalfway down, the stair changes colour. Above that line the treads are bleached grey. Below it they're dark and slick, and the last dry one is four up from the bottom. Corin stops there with his boots on the wood.\n\nThe ebb has gone right out. Where the boards were laid last night there's only flat brown mud, combed into ridges by the flood going out, with a thin gleam of water down the channel well beyond it. The leaning stone stands about sixty feet off to the left of where the walk was. It's taller than he'd thought, a little more than a man's height, and it leans seaward. It's bare from foot to shoulder and the weed on it is still dripping.\n\nHe looks at it from the top down.\n\n**The upper rows** are what he saw last night by lantern. Short, straight, even cuts, all the same length, set the same distance apart like stitches. Above the old weed line he counts seven rows of them. There's one split-stick mark near the top, only the one: the upright cut with the notch across it, split down its length. He goes over the whole face he can see twice looking for another and doesn't find one.\n\n**The lower rows** are different. The weed has slumped as the water left it and hangs in dark green tongues, and between the tongues the cuts show. They aren't even. They run across the stone in a single band about a foot and a half above the mud. Some cuts are long and reach in a hand's width from the edge, some are short, some are only nicks. They come in groups with bare stone between, and the gaps aren't regular either. On the face turned toward him he can count five groups before the band goes round the curve of the stone and out of sight. In this flat grey light he can't tell which cuts are deep and which are shallow. A courier knows what cuts of different sizes mean on a tally-stick: the long notch is a mark, the short one is a bit. These look like that, or like something else that's cut the same way. From the stair he can't get closer than that.\n\n**Nothing is fresh.** Every edge he can see is rounded and furred, with the same green-black skin on it as the rest of the stone. There's no pale stone and no clean line anywhere in the green.\n\n**The mud.** The ring round the foot is wider than it was last night. It used to be a ring a gull could hop across. Now it's a churned dark patch two or three paces wide, pitted with crab holes and gull-dug pockets. The smell reaches him even here, four treads up: salt and old rot, sharper than the channel's. Two gulls are working the patch. As for tracks, there are gull feet in arrow-marks everywhere, the drag-lines of something small going back to the channel, and broken razor shells. There are no boot prints and no bare feet. The flood laid this mud down smooth some time after midnight, and since then only birds have walked on it.\n\nHe has counted all he can count from the stair.\n\n---\n\nBy the time he comes into the Split Stick it's a little before eight and the long room smells of oats. The benches are down off the tables again. Marta stands at the kitchen hatch with the cloth off it and a black pot on the shelf, ladling porridge into wooden bowls. Four diggers sit together at the near table, still black from yesterday, eating fast with their heads down. Their spades are leaned in a row by the door. Nobody else is in.\n\nMarta takes his two bits and drops them into the box under the bar, then puts a bowl and a horn spoon in front of him. The porridge is thick and grey, with salt in it and no milk, and it's hot all the way down. She doesn't ask how he slept or tell him anything. At the near table one digger scrapes his bowl, stands, picks up his spade, and the other three follow him out. The door swings and stays open on the grey morning.\n\nCorin eats. No one comes in.\n\nIt's about a quarter past eight. Cobb is out at the weir waiting for paper, and the Garrow door won't open before ten. Nothing else needs him before then unless he goes looking for it.",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 15 minutes"
+      },
+      {
+       "tool": "money",
+       "summary": "−1 bit → Owyn Dray"
+      },
+      {
+       "tool": "money",
+       "summary": "−2 bits → Marta"
+      },
+      {
+       "tool": "quest",
+       "summary": "Debt settled: A third bit for Owyn by noon"
+      },
+      {
+       "tool": "move_party",
+       "summary": "Travel: The Split Stick (15 minutes)"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 31 of ~48 (about 2.5 hours of play); now act 2 — …, to turn 37; the errand was offered on turn 28; for the player this session has run 12 min, session 3, 1 h 13 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 8,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "4da6ab74-3787-47e2-9b72-ea4a4b604b6a",
+     "message": "I scrape the bowl clean, because there's no telling when the next hot thing comes, and I bring it back to the hatch myself.\n\n\"Thank you, Marta. That's the best thing I've had since the ferry.\" Then I put one silver mark down on the bar, flat. \"Would you break that for me into bits, if the box will stand it? I've a town full of people who want paying in copper, and I'd rather not hand anyone silver through a floor.\"\n\nWhatever she can give me, I count it once into my purse and thank her for it.\n\nThen I go out the propped door and take the back walks east to the foot of the dyke, and down the warden's path to the weir cut. It's broad daylight, so I go along the top this time like an honest man. At the cut I stop on the crest where Cobb can see me coming, lift the empty palm, and go down the bank on the grass-rooted side so I don't send peat onto his eels.\n\n\"Morning, Master Leat. I said I'd come with paper.\" I crouch on the far side of his fire from the stakes, same as before, and take a sheet out of the satchel. I lay it flat on the lid of an eel-basket or on my satchel, whichever's drier, with the horn and the quill beside it. \"Three sheets, a horn of ink and red wax. Nell's letter goes on the first one.\" I glance at the half-barrel before I uncap the horn. \"How many this morning?\"\n\nThen I dip the pen, hold it over the paper, and wait for him to tell me what to set down, word for word.",
+     "reply": "Corin scrapes the bowl clean and takes it back to the hatch himself. Marta takes it off him and sets it in a tub of grey water with the others.\n\nAt *the best thing since the ferry* she looks at him for a moment, as if deciding whether that's praise or a comment on the ferry.\n\nThe mark goes down on the bar. She picks it up, turns it once under the lamp the way she did last night, and drops it into the box under the bar. Then she counts the coppers out one at a time onto the wet wood: ten of them in two rows of five, all worn thin, one bent at the edge where somebody tried it with their teeth.\n\n\"Box'll stand it.\" She puts the cloth back on her shoulder.\n\nHe counts them once into his purse. Ten. He thanks her, and she nods at the door, which is how Marta says *you're welcome*.\n\n---\n\nIn daylight the back walks are just back walks. A woman is beating a rug over a rail. Two small children are poking a stick into an empty water-butt to hear it boom. The dog under the stair has gone off somewhere. At the east end of the island Corin goes up the bank and onto the dyke road like a man with nothing to hide, and walks the crest.\n\nFrom up here the country lies open in grey morning light, and it looks worse than it did in the dark. The field ditches on the landward side are pale lines of cracked mud. A heron stands in one of them with nothing to stand in, and it looks put out. Away east at the gate, smoke from a cook-fire is rising, and the diggers are already down in the trench. He can hear the bar going into the clay from here, a dull *chock* with long gaps between.\n\nThe weir cut comes up on his left. The fire is a thin grey thread. Cobb is on his basket with the net across his knees, just as Corin left him, as if he hasn't moved all night. Maybe he hasn't.\n\nCorin stops on the crest and lifts the empty palm. The old man's head comes up. He looks a while, then gives one nod and goes back to the mesh.\n\nCorin goes down the grass-rooted side of the bank. A little dry soil trickles after him, and none of it reaches the eels. By daylight the cut is grimmer. The pale shapes between the stakes are flat now and still, and the gulls have been at a few. The smell has thickened in the sun. In the half-barrel by the fire the brown water has dropped a finger's width, and a few dark backs move slowly in it.\n\nHe crouches on the far side of the fire from the stakes. The satchel is drier than any basket lid, so the sheet goes flat on that, with the horn and the quill beside it.\n\n\"How many this morning?\"\n\nThe shuttle goes through and comes back.\n\n\"Seventeen.\" Cobb doesn't look at the barrel. He doesn't need to. \"Two went in the night. Didn't hear 'em go.\"\n\nHe watches Corin unpeg the horn and dip the quill. His eyes stay on the nib for a while. He isn't reading it, just watching someone do a thing he can't. Then he lays the shuttle down on his knee.\n\n\"Nell.\" He waits until the quill moves and stops. \"Put that first.\"\n\nCorin writes it.\n\n\"*Your letter come late but it come. The courier read it me, Wick being kept in.*\" A pause while the pen catches up. \"*I am well. The eels are poor this moon. The reeve is cutting a ditch from the gate and the water will come when it's let.*\"\n\nHe stops there and works his jaw, as if that last line had come out by itself. He doesn't take it back.\n\n\"*I lit the lamp for the eels like you said.*\" Corin glances up at him. Cobb's look says he knows the lamp isn't lit yet. \"Put *lit*. It'll be lit before she reads it.\"\n\nThe quill scratches.\n\n\"*Eat what they give you, all of it. Don't give your bread to nobody, not even if they're bigger. When it's cold sit by the oven like the other one did.*\" He thinks. \"*Do your letters.*\"\n\nThat seems to be the end of it. He reaches for the shuttle, then doesn't pick it up.\n\n\"*Your Grandad.*\"\n\nCorin writes it. The ink sits wet and black on the grey rag paper, five short lines in a fair, plain courier's hand that anyone can read out to a girl in a sisters' house.\n\nCobb holds out his hand for the quill. He takes it in his knotted fingers the way he'd hold a netting needle, too far down, and Corin turns the sheet on the satchel so the foot of it faces him. The old man bends over it a long time. Then he makes a cross under *Grandad*, slowly and heavily, and the nib spits a little. After a moment, beside it, he draws a short curved stroke with a hook at one end. It could be a shuttle, or it could be an eel.\n\n\"She'll know that.\" He gives back the quill, the ink-end toward Corin, and wipes his fingers on the net. They come away blue.\n\nHe looks at the letter drying in the grey light, then across the fire at Corin.\n\n\"You knocked on Wick?\"",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "money",
+       "summary": "−1 mark → Marta"
+      },
+      {
+       "tool": "money",
+       "summary": "Marta receives 6 bits (The tavern's box under the bar holds the house's copper beyond what Marta was tracked as holding; she counted ten bits out of it for change)"
+      },
+      {
+       "tool": "money",
+       "summary": "+10 bits ← Marta"
+      },
+      {
+       "tool": "item",
+       "summary": "Used: Sheet of fen rag paper, 2 left"
+      },
+      {
+       "tool": "item",
+       "summary": "Gained: Cobb's letter to Nell (held for Cobb Leat)"
+      },
+      {
+       "tool": "item",
+       "summary": "Changed: Ink horn (Ink used writing Cobb's letter)"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “Cobb's letter to Nell” updated"
+      },
+      {
+       "tool": "move_party",
+       "summary": "Travel: The eel-weirs (35 minutes)"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 32 of ~48 (about 2.5 hours of play); now act 2 — …, to turn 37; the errand was offered on turn 28; for the player this session has run 15 min, session 3, 1 h 15 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 9,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "7aa9332a-9fc1-4ff4-8722-72c0148a8b4a",
+     "message": "I let the ink dry a moment longer before I answer. Then I fold the sheet in three with the writing inside, the way a letter for a sisters' gate ought to go.\n\n\"I knocked. On the shutter, the way you said.\" I hold the stick of red wax to the edge of his fire until it softens and drips, and I seal the fold with a fat blot of it. Then I press my thumb into it, square, so there's a mark that's mine and nobody else's. \"I told him nineteen. He said to tell you he heard. He said you were forty at the start of the moon.\" A short pause. \"He wouldn't open. Said he doesn't ring, doesn't read, doesn't open, and that you send him people anyway because you're kind. Then he put his candle out and dragged something heavy to the back of the house. I'd guess it was his book.\"\n\nI write *Nell Leat, in bond, the Quiet House, Saltreach — from her grandfather* on the outside in small plain letters. Then I hold it up so he can see the seal is whole before it goes into the satchel, flat, beside nothing else yet.\n\n\"That's written, so that's one bit owed to me, by courier's terms.\" I hold out my palm across the fire and don't make anything of it. \"And it's seventeen I'll tell her grandad counted, if she asks at the gate. Which she won't, so I won't.\"\n\nThen I look east along the dyke toward the gate and the *chock* of the bar in the clay, and back at him.\n\n\"You've watched every tide this moon off that basket, Master Leat. The reeve's letter says the debt falls due at the *spring-tide term*, and nobody in this town will tell me which springs. The new moon's, or the full's.\" I keep my voice even. \"Wick could tell me to the hour, the reeve says, if he'd open. He'll not open for the reeve, and he didn't for me.\" A dry pause. \"Would he open for you, if you walked up the stair and rapped on that shutter yourself? I'd carry your basket and mind your eels while you did.\"",
+     "reply": "The ink has gone dull on the grey paper. Corin folds the sheet in three with the writing inside. The wax softens at the edge of the peat fire and drips red onto the fold, and his thumb goes into it square. Cobb watches the thumb, not the wax.\n\nAt *you're kind* the old man breathes out hard through his nose.\n\n\"Kind. I sent him a tinker once. Tinker owed me money.\" The shuttle lies still on his knee. \"Forty-one, it was. He never could count past what he rings.\"\n\nCorin letters the outside small and holds it up. Cobb looks at the seal for a long moment, the whole red blot of it with the thumb-mark in the middle, and nods once. It goes into the satchel flat, with nothing beside it.\n\nAt *seventeen* the old man's mouth moves. He says nothing.\n\nThen the palm comes out across the fire, and Cobb takes his time over it. His left hand goes to the box. The thumb finds the hasp and the lid comes up. Inside are the hanks of twine, Nell's old letter soft at the folds, and on top of it the copper Corin set down last night. It's the only coin in there. Cobb looks at it the way he looked at the empty barrel. Then he lets the lid down.\n\n\"That one's the lamp's.\" He keeps his hand flat on the lid. \"She asked.\"\n\nThe bar goes into the clay away east, *chock*, and a long gap after it.\n\nHe hears out the springs and shakes his head slowly before Corin has finished.\n\n\"I can tell you when the water comes. Late, every time this moon.\" He picks the shuttle up and doesn't use it. \"What the Court calls it, I can't. Court's got its book and I've got this basket. Wick'd know the hour of the big water, his father before him. Which springs they're after up at Saltreach, that's in their book, not his.\"\n\nThen he comes to the shutter. He looks west for a while, toward a town he can't see from down in the cut.\n\n\"He'll open for me.\" It's a fact, the way he'd say seventeen. \"Not by day. He sleeps days, since he let the bell be. Sits up nights by the shutter with his candle.\" He jerks his chin at the half-barrel. \"And I don't leave them in daylight with the gulls about.\"\n\nHe sets the shuttle down across the net.\n\n\"Nightfall. I light her lamp first. Then I go up the stair, and I rap, and you sit here on this basket and keep the gulls off and don't let the fire go out.\" He looks straight across at Corin. \"That's your bit. It's all the coin I've got that isn't hers. Will you take it that way, or do you want to wait for copper?\"",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 10 minutes"
+      },
+      {
+       "tool": "item",
+       "summary": "Changed: Cobb's letter to Nell (held for Cobb Leat) (Folded, sealed with red wax and Corin's thumb-mark at Cobb's fire, and addressed.)"
+      },
+      {
+       "tool": "item",
+       "summary": "Changed: Stick of red sealing wax (Softened at the peat fire to seal Nell's letter.)"
+      },
+      {
+       "tool": "item",
+       "summary": "Changed: Ink horn (A little more ink used to address Nell's letter.)"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “Cobb's letter to Nell” updated"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 33 of ~48 (about 2.5 hours of play); now act 2 — …, to turn 37; the errand was offered on turn 28; for the player this session has run 17 min, session 3, 1 h 17 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 10,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "ff28969f-2f35-42ee-b32f-c4bfbc0c2b75",
+     "message": "I take my hand back and don't make anything of that either.\n\n\"That way, then. A night on your basket for one bit. It's a fair price, and it's paid in something I'll actually use.\" I tip my head east toward the *chock* of the bar. \"One thing first. The reeve wants me at the gate at dusk to put a letter of his in my hand. That's half a mile on from here. I'll come to him at dusk, take what he gives me, and be back on this bank before you've done lighting her lamp. You'll not go up that stair with the fire untended.\" A short pause. \"If I'm late, wait. I won't be.\"\n\nI button the satchel shut over Nell's letter and look at him straight across the fire.\n\n\"When he opens, ask him two things for me, if you'll carry them. Ask him the night he put his finger on, when the water went off its marks. Just the night, from his book. And ask him the hour the big water's due at the new moon's springs, and at the full's. Both. I'll find out at Saltreach which one the Court means, but I'd like to know how much road I've got either way.\" I hold up a hand before he can say anything. \"And if he'll say no more than *nineteen, I heard*, that's his business, and you've still earned your night's sitting from me. You're not to press him on my account.\"\n\nThen I stand up slowly, knees cracking, and look down at the half-barrel.\n\n\"I've Ida Garrow's door at ten, and the day between. I'll be back at dusk.\" I glance at the thin grey thread of his fire. \"Mind it till then, Master Leat. Tonight it's mine to mind.\"\n\nI lift the empty palm and climb out on the grass-rooted side.",
+     "reply": "Cobb lets him say the whole of it. Partway through, at *before you've done lighting her lamp*, he looks east toward the gate as if he can see the reeve from down here.\n\n\"Dusk, then.\" He doesn't take up the part about being late.\n\nAt the two questions his mouth works, as if he's repeating them to himself so he'll still have them in the dark.\n\n\"The night, he'll give me. He's been wanting to give somebody that night for a month.\" He tests a knot with his thumb. \"Hour of the big water, that's no secret. He just won't ring it. Two springs. I'll ask both.\" Then, a bit drier: \"Never pressed Wick in fifty year. Won't start for a courier.\"\n\nCorin buttons the satchel. When he gets to *tonight it's mine to mind*, the old man looks up at him, and then at the thin grey thread of smoke.\n\n\"Gulls come down at the ebb. Shout at 'em. They don't mind a stick, but they mind shouting.\" He goes back to the net. \"Go on, lad. Ida won't open any sooner for you standing here.\"\n\nCorin lifts the empty palm. Cobb doesn't look up, but the shuttle stops for a moment and then goes on.\n\n---\n\nThe grass-rooted side gives him good footholds all the way up. The morning on the crest has warmed a little without getting any brighter. He walks the road back toward town in plain sight. Behind him the bar keeps going into the clay, *chock*, long gap, *chock*, and gets fainter. A heron lifts out of a dry field ditch as he passes and settles in the next one, which is just as dry.\n\nWhere the dyke comes down to the east end of the near island, someone is waiting at the foot of the bank. He's standing where the back-paths give out, between the last house and the turf.\n\nIt's the old man from the bar last night, the one in the eel-man's smock who looked at his empty hands and walked out. Ned Sallis. By daylight he's smaller than he looked against the bar, and bandy. His feet are bare and grey with dried mud. He has a sack over one shoulder that's dark and dripping at the bottom, and every so often it moves on its own. He watched Corin all the way along the crest and didn't come up to meet him. He's waited at the bottom like a man who wants the other one to come to him.\n\nWhen Corin comes down the bank, Ned looks at him, then at the satchel, then at his own feet.\n\n\"Courier.\" His voice is hoarse and he doesn't spend much of it. \"Boy on the stair said east. Wanted a bit for it.\" His mouth moves. \"Gave him an eel.\"\n\nHe takes the sack off his shoulder and holds it out at arm's length by the neck. Water runs off the bottom of it onto the planks.\n\n\"Two. Live. Took 'em out of the last wet there is, down the cuttings drain, before light.\" He keeps holding it out. \"Took my stick in. Lusk's lot marked it cleared. Your name's under mine in their book.\" He says that as if it's something he has to put right. \"I don't take nothing for nothing. Never have.\"\n\nHe doesn't lower the sack. His other hand opens and closes once at his side.\n\n\"And there's a thing. Worth more than eels, maybe. Maybe not.\" He looks past Corin, south, toward where the peat country lies beyond the near island. \"Cuttings. South trench. Cutters went down past the old face last week, and there's a stone come up out of the bottom. Notched, like the ones on the flats.\" He lowers his voice, though there's nobody on the walk but the two of them. \"They've stopped. Won't cut on past it. And somebody's been at it in the night, before them. The notches are all black inside. Black like wax, smeared in.\"\n\nHe holds out the sack and waits for Corin to take it.\n\n (Out of game: none of the four needed a roll, and none of them has happened yet. Corin asked Cobb to put the questions to Wick (not the reeve's clerk), and Cobb agreed to ask both. The dusk meeting with the reeve, the night on Cobb's basket and Ida's door after ten are all later in the day, so they'll play out when Corin gets to them. The turn stopped where it did because Ned is holding the sack out to Corin and waiting.)",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "item",
+       "summary": "Owyn Dray now has: Live eel"
+      },
+      {
+       "tool": "upsert_place",
+       "summary": "New place: The peat cuttings"
+      },
+      {
+       "tool": "quest",
+       "summary": "Lead: The waxed stone at the cuttings"
+      },
+      {
+       "tool": "quest",
+       "summary": "Promise: A night on Cobb's basket"
+      },
+      {
+       "tool": "move_party",
+       "summary": "Travel: The near island back-paths (30 minutes)"
+      },
+      {
+       "tool": "item",
+       "summary": "Ned Sallis now has: Wet sack of live eels"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 34 of ~48 (about 2.5 hours of play); now act 2 — …, to turn 37; the errand was offered on turn 28; for the player this session has run 19 min, session 3, 1 h 19 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 11,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "7cd220ff-76be-4529-adf3-ee08127f2bde",
+     "message": "I take the sack by the neck, the way he's holding it out, and I feel the weight of it shift against my leg.\n\n\"Then we're square, Master Sallis. Eels for a line in a book. That's a fair trade and nobody owes anybody.\" I hold it a moment longer so he sees I mean it. Then I hold it back out to him, low, not as a refusal.\n\n\"They're mine now, so I'll say where they go. Cobb Leat's at his weir with seventeen in a half-barrel, and two went in the night. I'm sitting his fire for him after dusk, so they'll be in my keeping either way. Would you carry them out to him on my account? Tell him the courier sent nineteen back.\" A dry pause. \"He'll know what I'm counting.\"\n\nThen I lower my voice to match his and look south where he looked.\n\n\"The stone. South trench, past the old face.\" I keep it plain, one question at a time. \"How deep is it, and how much of it's showing? Did the cutters dig round it, or did they stop the moment the spade rang? Who told you about the black in the notches? Was it one of them, or did you see it yourself? And how do they know it was done at night and not the day before they found it?\"\n\nI wait for that, and then I ask the last thing.\n\n\"Has anybody shifted it? Even an inch, even to clear the spade?\" Nobody moves a stone of the Under-Sarn. I'd like to know who does. \"I've a door to knock on at ten. After that I'd like to see it myself, with a cutter who'll show me the face and not walk me past it. Do you know one who'd go back down there in daylight?\"",
+     "reply": "Ned watches the sack change hands. He keeps watching it after it's in Corin's grip, as if he isn't sure until it's gone. When Corin says *square*, the old man's shoulders come down about an inch. Then the sack comes back out to him, low, and he frowns at it.\n\nHe listens to the rest. At *nineteen* his mouth moves.\n\n\"Seventeen and two.\" He takes the neck of the sack back. It's no thanks and no argument, just an errand from the man who owns the eels now. \"I'll carry 'em. Said you sent 'em.\" He hitches it onto his shoulder, and water runs down the back of his smock. \"Cobb'll want to know where they come out of. I'll tell him. Cuttings drain. Last wet in the Lower.\"\n\nThen Corin turns to the stone, and Ned looks south again past the end of the island, where a smudge of peat smoke hangs low over flat brown country.\n\nHe takes the questions one at a time, the way they were asked.\n\n\"Never seen it.\" He says that first and plain. \"Wenna Pell's gang. South trench. She told me in the drain this morning, both of us up to the knee.\" He looks at his feet. \"Trench is down eight foot, maybe more. Stone's out of the bottom about a forearm. Rest of it's still in the black, going down. Spade rang on it Thursday. They dug round enough to see the cuts, and then they come up out of there and never went back down.\"\n\nHis free hand opens and closes at his side.\n\n\"Left it bare at knocking-off. Come back first light, the notches was black. And somebody'd been down in the bottom. Boot marks in the wet.\" He says *boot* as if it's a foreign word. \"Cutters go in pattens. Nobody in that trench owns a boot. And the peat's cut back off the face of it. Neat. Knife-work, Wenna says, not a spade.\"\n\nAt *shifted* he shakes his head before Corin is finished.\n\n\"No. Stood where it stood. Whoever it was cleaned it, they never shifted it.\" He looks up at Corin for the first time since he started on the stone, and holds it. \"Wenna won't let a spade within a yard. Nor a lad.\"\n\nOn the last question he takes a long time.\n\n\"Wenna'll show you. From the lip. She won't go down.\" He shifts the sack on his shoulder. \"Ask at the huts for Wenna, and say Ned sent you. She'll know I don't send nobody.\" Then, flat, as it costs him: \"I'll not come. Cobb's eels are the other way.\"\n\nHe turns east along the foot of the bank, toward the dyke road and the weirs. He goes bandy-legged and quick, and the sack drips a dark line on the planks behind him. He doesn't look back and he doesn't say anything more. As far as Ned's concerned, they're square.\n\nIt's half past nine. Ida Garrow's side door won't open before ten. The cuttings lie south, past the end of the near island, under that low smoke. Nothing else pulls at Corin until he picks which way to go.",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "item",
+       "summary": "Received: Wet sack of live eels ← Ned Sallis"
+      },
+      {
+       "tool": "quest",
+       "summary": "Journal: “The waxed stone at the cuttings” updated"
+      },
+      {
+       "tool": "advance_time",
+       "summary": "Time passes: 5 minutes"
+      },
+      {
+       "tool": "item",
+       "summary": "Given: Wet sack of live eels → Ned Sallis"
+      },
+      {
+       "tool": "item",
+       "summary": "Changed: Wet sack of live eels (Corin took the eels as square for the stick, then sent them on to Cobb by Ned's hand)"
+      },
+      {
+       "tool": "meet",
+       "summary": "New person: Wenna Pell"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 35 of ~48 (about 2.5 hours of play); now act 2 — …, to turn 37; the errand was offered on turn 28; for the player this session has run 21 min, session 3, 1 h 21 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    },
+    {
+     "k": 12,
+     "kind": "action",
+     "status": "committed",
+     "operationId": "ed81b71c-3a58-49d8-b936-e01cff2afaff",
+     "message": "I watch Ned go until the drip-line on the planks is the only sign of him. Then I turn back west along the back-walks for the causeway. I don't hurry. Half past nine is too early for Ida Garrow, and a man who stands on a widow's step for half an hour is a man the whole island talks about by noon.\n\nSo I use the time. On the causeway I stop at the plank rail across from the tally-house, as if I'm watching the ebb, and give the building a proper look by daylight. How many doors, which way the back one faces onto the water, whether there's a boat tied under it, and whether anyone's in there now with the shutters closed. Then I go on past the chandler's and give her a nod over the wicks without stopping.\n\nAt the gap between her shop and the green shutters, I take the plank-walk round to the side, to the water-butt and the house door. I look at the butt first. Is it full or furred dry like the rest of the town's? Then the step: swept or not, and whether anyone but the milk has been up to it this morning. I don't knock until I'm fairly sure it's ten. Then I knock twice, the plain knock I gave the Sluice House, and step back a pace off the step so I'm not filling the door when it opens.\n\nWhen she opens, I take my hat off if I've got one on, and I keep my voice low and plain.\n\n\"Mistress Garrow. My name's Corin Vale. I'm a courier, and I'm sorry to come to your door at all. Reeve Mabry sent me. Not with a bill, nothing like that.\" A short pause, so she hears it. \"Yesterday I carried a letter down from Saltreach that says your husband's paper, the eight hundred he lent the reeve at Candlemas, belongs to somebody up there now. The reeve doesn't know how it got there. I don't either, and I don't think it's your doing.\" I hold my hands still in front of me, empty. \"I'd only like to ask you whether anybody's come to you about Edwy's papers since the burying. If you'd rather not, say so, and I'll go, and I'll not come back.\"\n\nThen I wait, and let her look at me as long as she likes.",
+     "reply": "The drip-line runs out a few planks past the last house, and after that there's no sign Ned was ever there. Corin turns west.\n\nHe takes the back-walks at a man's pace, not a courier's. The rug has come in off its rail. The children have left their stick in the water-butt, poking up like a mast. Up on the causeway the wet has dried off the plank rails, and the ebb has gone as far out as it's going to go. It's stopped there. It lies slack and brown, with nothing moving on it. By the marks the flood should have started making by now. Five years on a warden's path say so, and they'd have said it an hour ago too. He stops taking the time off the water and takes it off the sun, a pale patch behind the cloud a little way up over the uplands.\n\nAt the rail across from the tally-house he leans his forearms on the wood like any man watching an ebb.\n\nBy daylight it's a plain long building of tarred boards on stilts. It's older than its neighbours and better kept, and every board has been tarred this year. There's one door on the causeway side, under the cleft-stick board and the sooted bracket-lamp. The bucket is still upside down by the post where the morning sluicing left it. The back of the house hangs over the channel on a row of thick piles. A short landing-stage runs out from a second door there, with an iron ring set in its edge and a ladder going down to the mud. No boat is tied to the ring. Below the ladder the mud has been trodden into a hollow by years of feet stepping off boats. It's smooth now. The flood went over it in the night and nobody has stepped there since.\n\nEvery shutter is closed on both sides of the house. The chimney is cold, with no smoke and no shimmer over it. A grey cat sits on the sill of the stage door with its paws tucked under, and it watches him back. He watches the house as long as a man can watch an ebb. Nothing moves in it but the cat.\n\nHe goes on. The chandler is on her stool inside the propped door, trimming wicks into a bowl. When he nods she lifts her knife half an inch, and that's all either of them spends on it.\n\nThe gap between her shop and the green shutters is a plank-walk barely wide enough for one, and it runs down toward the water. Halfway along it, on the Garrow side, stands the butt. It's a good one, oak with iron hoops, and it has a fitted lid. That's a grain-factor's butt, made by a man who didn't like to see anything go to waste. Corin lifts the lid an inch. It's half full, and the water is clear, without the green fur he's seen in every other butt in Marrowmouth. Somebody has been keeping the lid on and scrubbing it out, or has hardly been drinking from it.\n\nThe house door is just past it. It's plain, painted the same green as the shutters and flaking the same way. The step has been swept this morning, so recently that the broom-strokes still show in the damp. There's a clean round ring on it near the jamb where the milk-jug stood and was taken in. There are no other marks, no mud and no prints, nothing that came after the milk.\n\nHe waits at the end of the walk, out of sight of the causeway, until the pale patch of sun has climbed as far as he thinks it needs to. Then he goes to the step, knocks twice, and steps back a pace.\n\nNothing happens for long enough that he wonders whether the chandler had it wrong. Then a bolt draws back, slowly, like the hand on it hadn't decided until the last moment, and the door opens about a foot.\n\nIda Garrow is a woman of fifty-odd, a little stooped, in a brown work dress with a black band stitched round the sleeve. She has floury hands, and she wipes them on her apron as she looks at him. Her face has the grey under the eyes that comes from not sleeping rather than from weeping. It's the look the chandler called tired, and the chandler was right. Ida isn't frightened of the man on her step. She's just tired of having to open the door to him.\n\nCorin has nothing on his head to take off. He keeps his hands still and empty in front of him and says his piece, low and plain.\n\nShe hears him out without moving. At *Reeve Mabry* her eyes go to his empty hands. At *eight hundred* they go past him, down the walk toward the water. At *I don't think it's your doing* they come back to his face and stay there a while.\n\n\"Mabry sent you.\" It isn't a question. \"He could've come himself.\" She stops. \"No. He's in a ditch, isn't he. They all are.\"\n\nShe looks past his shoulder, up the walk, at the bright gap where it opens onto the causeway and the chandler's propped door.\n\n\"Come in, then. I'll not do this on the step with half the island at its wicks.\"\n\nShe steps back and holds the door for him.\n\nThe house is the back half of the shop. One door, barred, leads through to the dark counting-room, and the other room is the kitchen, where she lives. It's small and warm, and it smells of bread proving under a cloth and of old dry grain, a smell that has got into the boards and will never come out. A set of brass scales stands on a shelf with its pans stacked and its weights in a row, smallest to largest, all of them dusty. A man's coat, a good brown broadcloth, still hangs on the peg by the door. She doesn't look at it. Corin sees her not look at it.\n\nShe doesn't offer him a seat. She stands on the far side of the scrubbed table with her floury hands on the back of a chair.\n\n\"After the burying,\" she says. \"Not a week after. A man came to that door. Said he'd known Edwy in the grain trade, upriver.\" She grips the chair. \"Said a widow oughtn't to be chasing debts up and down the river. The reeve's worst of all, because who goes to law against a reeve. He'd take that paper off my hands and save me the trouble. Six hundred for the eight. Called it a kindness.\"\n\nShe lets that stand a moment.\n\n\"Sowerby. Mr Sowerby.\" She says the name the way she'd say the price of flour. \"Spoke soft. Clean hands. Good coat.\" She stops there, as if that's all there was of him. \"Gentle.\"\n\n\"He counted it out on that table. Silver. Wrote out a paper and read it me, and I put my name to it. Said the office would send me my copy.\" Her mouth goes thin. \"It never came.\"\n\nShe doesn't wait for him to ask why she never went to the reeve.\n\n\"And what was I to go to Hollis Mabry about? That I'd sold him?\" She looks down at the table. \"Edwy wrote that paper in his kitchen. I sold it in mine.\"\n\nThen she lets go of the chair, goes to the mantel over the banked fire and takes something from beside the candle there. She comes back and puts it down on the scrubbed boards between them. It clicks on the wood.\n\nIt's a silver mark, and it's brighter than any coin Corin has had through his hands this moon. The edge is sharp enough that it caught the light when she set it down, and nobody's thumb has worn the stamp. It's lying the way it fell.\n\n\"I spent the rest. Had to. Not that one.\" She doesn't touch it again. \"Didn't like it. Looks like it's never been anywhere.\"\n\nShe folds her arms over her apron and looks straight at him across the table. It's the first time she has done that since she let him in.\n\n\"Your turn, courier.\" Her voice is level. \"That letter you carried. Is it going to cost him the water?\"",
+     "rolls": [],
+     "changes": [
+      {
+       "tool": "item",
+       "summary": "Ida Garrow now has: Ida Garrow's bright silver mark"
+      },
+      {
+       "tool": "item",
+       "summary": "Ned Sallis → Cobb Leat: Wet sack of live eels"
+      },
+      {
+       "tool": "quest",
+       "summary": "Lead: Mr Sowerby"
+      },
+      {
+       "tool": "move_party",
+       "summary": "Travel: Garrow's shop (40 minutes)"
+      }
+     ],
+     "clock": "The clock (yours, not the player's): turn 36 of ~48 (about 2.5 hours of play); now act 2 — …, to turn 37; the errand was offered on turn 28; for the player this session has run 23 min, session 3, 1 h 23 min at the table in all. You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.",
+     "presses": 0
+    }
+   ],
+   "opening": {
+    "text": "Previously: Corin Vale has done what he was paid to do. The green-sealed letter is in Reeve Mabry's own peat-black hand, and with it an eight-hundred-mark seed-grain debt that now belongs to someone called Marrin in Saltreach, due at the spring-tide term or the Lower Sluices lose their water. His two marks wait at the Sluice House at seven, along with a receipt Miss Hale is very keen to draw up, though she knew the letter came from Saltreach before anyone had seen the seal. Out in the dry weir cut, an old eel-man's granddaughter has written that Anwen, Corin's sister, is on the list of bonded hands going up to the Saltreach sluice works at the new moon. And Cobb Leat has just looked across his fire and asked whether the courier carries letters upriver as well as down.\n\nMeanwhile… The flood came up the Marrow at last, well behind the marks, and Mags Teller's boat lifted off the mud with nobody on the stair to see it. Across on Middle Island the lamps in the Compact tally-house were still lit when the Split Stick put up its shutters. The boys who sleep under the quay told each other there had been men at that table every night this week, with sticks laid out in rows.\n\nWhere you left off:\n\nCorin kneels at the gap. The first copper goes through on its edge, catches the light once and lands in the boy's palm. The second follows it. Owyn's fingers close over both, and they go inside his shirt with the others.\n\nAt *dry boards* the boy looks up at the gap and away. He doesn't answer.\n\nHis hand is still up when Corin says the third bit is owed. He looks at it for a moment, the empty palm with the grey morning on it, then slowly brings it down and tucks it into his armpit for the warmth.\n\n\"Noon.\" He says it flat, the way Lusk said *Sallis*. \"Chandler's. I'll be on the step.\"\n\nThen he gives the whole thing, because the courier has paid square twice already and he can count.\n\n\"Went over the causeway. Middle Island. Lamp all the way across, I watched it, then it went in among the houses by the water.\" He sniffs and doesn't wipe. \"Not young. Walked like Cobb walks, like his knees was owed something. Short. Thick in the shoulders, but that might've been the oilskins.\" He thinks about the bag. \"Come out with it. Never saw him go in, so I don't know did he bring it. Had it on his shoulder like it weighed something. Not a lot.\"\n\nThe last question takes him longer.\n\n\"Somebody had the door. Light behind them, so I never saw a face. Big. Stood in it till he was off the step, then shut it.\" He looks up at the boards and says it plainly. \"Not her. She's thin.\"\n\nThat's all of it. He stands there a moment longer, wet to the ankle, as if he's waiting to see whether that was worth a whole bit. Then he turns and goes off along the walk toward the landing. He's not running, but he's quick, the way you'd go to stand on a step where somebody might pay you.\n\n---\n\nThe dagger has bitten deep into the gap under the door. It takes a twist and a pull before it comes free, and then it goes back on his belt. The key grinds in the lock one last time. The passage under the roof is cold, and the ladder is colder, every rung damp.\n\nDownstairs the long room is grey and empty. The tables are wiped and the benches are up on them, and the room still smells of last night's peat smoke. Marta is on her knees at the hearth, raking last night's fire together and laying fresh turves on it. She looks round when the ladder creaks. The key goes down on the bar where she'll see it. She gets up, wipes her hands on the cloth, and hangs the key back on its nail without a word.\n\n\"Porridge at eight,\" she says, \"if you're about.\"\n\nOutside the cold is wet and the light is the colour of a pewter plate. The ebb has gone out a long way. Below the landing the channel is a wide brown floor with a thread of water down the middle, and the bottom treads of the stair stand dry again. The leaning stone is right out of the water now, from its foot to its shoulder. Its lower rows, the ones the weed hid last night, hang dark and dripping with green, and a gull stands on its top as if it owned it.\n\nHis way to the causeway goes past the back of the Sluice House. It's a square tarred building, bigger than its neighbours, with a stone footing where the others have only stilts. Its back door is shut. In the window beside it a lamp is already lit, the shutter open a hand's width for the air, and smoke is going straight up from the chimney into the still morning. Nobody shows at the window. Somebody is up and has been for a while, that's all.\n\nThe causeway over to Middle Island is a long hump of packed peat between plank rails, wet underfoot. Halfway across, the tally-house stands at the water's edge, and its windows are dark now. Beyond it, by a row of boat-sheds, a shop has its shutters down and its door propped open: rope in coils outside, a rack of oars, lamps hung in a row from a beam. Next door is a building with green shutters, closed tight, the paint flaking off them.\n\nThe chandler is a heavy, slow woman of fifty or so in a leather apron, setting out a basket of wicks on the sill. She looks Corin over, satchel first.\n\n\"You'll be the courier that came the field side.\" She says it without much interest. Last night forty people heard about him at the ditch. \"Ink and paper, is it? Couriers always want ink. It's a bit the sheet, and a bit for a stick of wax, and I'll not break a mark this early for one sheet, so you'd best want two.\" She straightens a lamp on its hook. \"Clay at the bottom of the ditch, I hear. My Davy's out there. Says the reeve's not been home but the once.\" She looks at him. \"How many sheets?\"",
+    "records": "Corin Vale — Level 3 human Rogue (Thief), a debt-courier for hire, level 3\nHP 21/21 · AC 14 · Speed 30 ft.\nSTR 10 · DEX 16 · CON 12 · INT 14 · WIS 12 · CHA 13\nSkills: Stealth +7 (expertise); Thieves' tools +7 (expertise); Sleight of Hand +5; Investigation +4; Deception +3; Insight +3; Perception +3; Persuasion +3; Passive Perception 13\nSaves: Dexterity saving throw +5; Intelligence saving throw +4; Strength saving throw +0; Constitution saving throw +1; Wisdom saving throw +1; Charisma saving throw +1\nAttacks: Shortsword: +5 to hit, 1d6+3 piercing (finesse, light); Dagger: +5 to hit, 1d4+3 piercing (finesse, light, thrown 20/60); Sneak Attack: +2d6 once per turn with a finesse or ranged weapon, given advantage or an ally adjacent to the target\nAbilities: Proficiency bonus +2; Sneak Attack (2d6): once per turn, extra damage with a finesse or ranged attack when you have advantage or an ally is within 5 ft of the target.; Cunning Action: bonus action to Dash, Disengage or Hide.; Expertise: double proficiency in Stealth and thieves' tools.; Thieves' Cant: the hidden speech and signs of rogues.; Fast Hands (Thief): bonus action to make a Sleight of Hand check, use thieves' tools, or take the Use an Object action.; Second-Story Work (Thief): climbing costs no extra movement; running jumps reach +3 ft (DEX modifier).; Courier's Ways (urchin background): knows the back causeways, stilt-walks and dyke-paths, and travels between town points at twice normal speed.; Languages: the common tongue of Sarn, the ferrymen's cant.\nLimits: Tide-oath: he will not break a promise made over water.; Owes Harl Oddo of the Ferrymen's Compact one service, whatever is asked, whenever it is called.; Secret: his sister Anwen is in bond at the Quiet House for his crime; he has told no one.; Bad at asking for help.\nCounters: Hit dice 3/3\nMoney: 0 Bits; 5 Marks\nWorn: Armor / clothing: Leather armour; Main hand: Shortsword\nPack: Dagger; Dagger; Hooded lantern; Line, 50 ft; Split tally-stick; Thieves' tools; Waxed courier's satchel\nGoal: The letter for the reeve\nQuests: The letter for the reeve\nThreads: Anwen on the Saltreach list\nDebts: A third bit for Owyn by noon\nPromises: Cobb's letter to Nell; Two marks at the Sluice House\nPlace: The chandler's on Middle Island\nTime: Day 2 · morning"
+   },
+   "ended": {
+    "reason": "turns",
+    "at": 12,
+    "detail": null
+   },
+   "note": {
+    "asked": true,
+    "text": "## Player's note — session 3, *Low Water at Marrowmouth*\n\n**What worked**\n\n- **The people want things.** Every NPC had a want and a price, and none of them was there to hand me a clue. Ned walked out to the dyke with two live eels to square a four-bit debt. Ida \"sold him in her kitchen.\" Owyn's line \"That a bit if nobody comes an' all?\" made the economy of the town feel real. This is exactly what the table file asks for.\n- **The clues are fair and they connect.** Miss Hale knew \"Saltreach\" before the seal was up, and she had a green-waxed letter a day early. Ida's buyer is \"Sowerby\" while the seal says \"Marrin.\" Her too-bright coin \"looks like it's never been anywhere.\" I can work on these, and I'm doing it in my head between turns.\n- **The best moment was a turn against me.** The short man in oilskins at the back door, and the big man holding it, turned out to be Jory Pask and the reeve himself. That punished my assumption without cheating me, and it made Mabry more sympathetic. Please do more of this.\n- **The world moves without me.** The ebb going slack when the marks say it should be making, Mags poling out with a Compact bag, the sisters' cart on the far bank, nine *called*s in Lusk's ledger. None of it waited for me.\n- **Small things I did were noticed.** You picked up my wariness about promises near water, Cobb catching \"Vale,\" and Mabry pocketing the box key without a word. Restraint like that is why I trust this world.\n- **Money tracked cleanly.** The chandler's seven bits and the ten bits from Marta were right, and paying in copper rather than silver mattered in the fiction.\n\n**What broke**\n\n- **The \"Previously / Meanwhile\" recap was stale.** Session 3 opened with session 2's recap word for word, ending on Cobb asking about letters upriver. Only \"Where you left off\" was current. A recap that doesn't cover session 2 (Wick, Lusk, Owyn under the floor) is worse than none.\n- **Numbers on the roll card go against the campaign's own rule.** The rules say difficulty is \"said in the story, not in numbers,\" but the card shows DC 13. I also don't know where \"Rerolls left: 2\" comes from; it isn't in the campaign rules. Either explain it or drop it.\n- **A failed roll was narrated twice.** After the failed Insight roll, the scene told me I got nothing, and then a second paragraph (\"The boots are still scraping when…\") told me again. One telling is enough. I'd also like failure to cost something or change something, not just be a blank. Two blank reads on Miss Hale in a row starts to feel like a wall.\n- **The tracker had several glitches:**\n  - \"Promises:\" showed as empty after updates, though I still owe Cobb a night and Mabry still owes me two marks. The Sluice House promise seemed to vanish.\n  - The tracker gave away the plot early. \"Owyn Dray now has: Live eel\" appeared before Ned told me about paying Owyn with one.\n  - \"In the camp: Redrawn delivery receipt\" uses \"camp\" for no reason I can see.\n  - \"Marta receives 6 bits\" made no sense next to the actual change she gave.\n- **Some out-of-game notes confused more than they explained.** \"None of the four needed a roll\" made me count back to work out which four. \"Put the questions to Wick (not the reeve's clerk)\" corrects something I never said.\n- **One typo:** \"the step is wet… and so is the boards.\"\n\n**What was missing / worth watching**\n\n- **Too many open threads.** I now have six: dusk with Mabry, a night on Cobb's basket, Wick through Cobb, Wenna's waxed stone, Sowerby, and Anwen at the new moon, which is five or six days off. I like the pressure. But I'd welcome the world forcing a choice soon, with something closing or getting worse if I don't go. Otherwise it turns into a to-do list.\n- **The session ended mid-question.** It stopped with Ida asking me something and no chance to answer. As a cliffhanger it works, but I'd rather end on my beat than hers.\n- **My secret hasn't been tested yet.** Anwen is only reaching me through other people's letters, which is right for now. I'd like the game to start pressing on it soon, gently.\n\nOverall, this is the best-written table I've sat at. Fix the recap and the tracker, and keep the numbers off the cards."
+   },
+   "after": {
+    "asked": true,
+    "text": "Yes, several. One of them mattered.\n\n**The letter to Anwen.** I bought three sheets at the chandler's and said out loud, \"one's for Cobb, the other's mine.\" Then I wrote Cobb's and stopped. At the fire, with the ink out and the wax soft, I wanted Corin to take the second sheet and write *Anwen* at the top, and I didn't. Partly that was in character: he's spent five years not writing, and having Corin do it on the first morning he learns she's tall and had the cough would have been too easy. But partly it was me as a player. I didn't know what he'd say, and I was afraid of writing it badly. So the sheet sits in the satchel, and I want it to keep sitting there until something makes not writing it cost more than writing it. If the game ever had someone notice the second blank sheet, I'd be grateful.\n\n**Telling Cobb the rest.** When he asked \"Is she yours?\" I wanted Corin to say *she's in for me*. I could feel the line. I gave him \"My sister\" and set my jaw instead. I think that was right. Cobb is the one person in Marrowmouth who'd hear it and not use it, which is exactly why Corin wouldn't say it to him yet.\n\n**Smaller ones:**\n- **Walking out to the leaning stone.** At low water the second morning, I wanted to go across the mud and look at the lower band of cuts up close. It was sixty feet away and nobody was watching. I stayed on the dry tread because Corin's scared of what touching it would mean, and because I didn't know whether *looking* close counts as disturbing it in Sarn. I'd have liked a way to find that out from somebody before deciding.\n- **Saying it to Miss Hale's face.** Twice I had \"you knew it was from Saltreach\" ready and swallowed it. I gave it to Mabry instead. I still want that scene, but on my timing, when I can see what she does with her hands.\n- **Asking about Harl Oddo.** The Poles are everywhere this session: Mags with a Compact bag, Lusk's ledger, the lit tally-house, Jory Pask. Every time I wanted Corin to ask, casually, whether a ferryman called Oddo still works the Middle river. I didn't, because asking is how you remind a debt that you exist. That's very Corin. But it means the oath, the thing on my sheet I was most excited about, hasn't come up once in three sessions. I'm waiting for the world to call it, not me.\n- **Following the sisters' cart.** I watched it go east and wanted to drop everything and trail it. I didn't, because I'd promised Miss Hale seven o'clock. Keeping my appointments has been the right call so far, but that one stung."
+   },
+   "errors": [],
+   "welfare": 0,
+   "digest": {
+    "recap": "Corin Vale has spent his first morning in Marrowmouth doing his trade by the book. He signed the receipt for what he carried and no more, and refused the house-box silver that would have paid his fee in the reeve's name. He also agreed to carry Reeve Mabry's sealed answer upriver to Saltreach, into the hand of whoever Marrin is. Cobb Leat's letter to his granddaughter is written and sealed in the satchel. At dusk the reeve will put his notice and a writ of passage into Corin's hand, and tonight Corin sits Cobb's fire while the old man climbs the stair to the one door in town that will open for him. Somewhere upriver, five or six nights off, Anwen goes up with the bonded hands. Right now Corin stands in Ida Garrow's kitchen with one too-bright coin on the table between them, and she wants a straight answer: is that letter going to cost Hollis Mabry the water?",
+    "title": "Half a Stick",
+    "stinger": "By the time the flood finally made, late again, two polers had nailed a board to the foot of the bell-pole, under the rope Wick lashed off. They chalked names on it one under another, eel-men and diggers and a cooper, and a sum after each. At the stair head someone chalked a second line where every boat would see it: no Lower Sluices fares on account. The women coming up with buckets read it, and nobody said anything above a mutter.",
+    "frontMoves": [
+     {
+      "key": "anwens_bond",
+      "threat": "Bonded workers are being sent to the 'repair works' at the Saltreach sluice, Anwen Vale among them.",
+      "step": 1,
+      "filled": 3,
+      "segments": 6,
+      "landed": [
+       "A season's letter from the Quiet House arrives late, in a hand not Anwen's."
+      ],
+      "doom": null
+     },
+     {
+      "key": "drying_the_lower_sluices",
+      "threat": "The Middle Sluices reeve is drying the lower river to break its reeve and buy its land.",
+      "step": 0,
+      "filled": 2,
+      "segments": 6,
+      "landed": [],
+      "doom": null
+     },
+     {
+      "key": "the_compact_calls_in",
+      "threat": "The Poles are calling in and buying every debt in the Lower Sluices before it fails.",
+      "step": 2,
+      "filled": 4,
+      "segments": 5,
+      "landed": [
+       "Ferries stop taking Lower Sluices fares on account.",
+       "The Poles post a list of called sticks on the landing."
+      ],
+      "doom": null
+     },
+     {
+      "key": "the_sea_collects",
+      "threat": "The bared Under-Sarn stones are an old account, and the sea comes to collect.",
+      "step": 1,
+      "filled": 3,
+      "segments": 6,
+      "landed": [
+       "A notched doorway is bared on the flats where no one remembers land."
+      ],
+      "doom": null
+     }
+    ],
+    "arcBefore": 2,
+    "arcAfter": 2,
+    "dispositions": [
+     {
+      "person": "Edwy Garrow",
+      "disposition": "indifferent",
+      "reason": "Dead since the end of winter. He never knew Corin. His coat still hangs on the peg in the kitchen Corin stood in.",
+      "turn": 36
+     },
+     {
+      "person": "Marta",
+      "disposition": "indifferent",
+      "reason": "He pays exactly, brings his bowl back and asks for change politely. She broke his mark and nodded him out the door. She's civil, not warm.",
+      "turn": 36
+     },
+     {
+      "person": "Absalom Wick",
+      "disposition": "indifferent",
+      "reason": "He moved his book after the courier's warning but still won't open to him. He'll hear of him again only through Cobb.",
+      "turn": 36
+     },
+     {
+      "person": "Owyn Dray",
+      "disposition": "indifferent",
+      "reason": "Paid square three times, once early, which he finds suspicious and warming. He still reports to Miss Hale what's true and free.",
+      "turn": 36
+     },
+     {
+      "person": "Hollis Mabry",
+      "disposition": "friendly",
+      "reason": "Corin kept the form, refused the house box, gave the receipt into his shirt and told him privately what was seen of his clerk. Now he trusts him to carry the notice upriver.",
+      "turn": 36
+     },
+     {
+      "person": "The chandler of Middle Island",
+      "disposition": "indifferent",
+      "reason": "A fair sale, plain answers about Ida and the carts, and a nod over the wicks. Nothing more.",
+      "turn": 36
+     },
+     {
+      "person": "Ned Sallis",
+      "disposition": "friendly",
+      "reason": "He squared his stick with eels and a word about the stone, and was glad to be sent on an errand rather than thanked.",
+      "turn": 36
+     },
+     {
+      "person": "Anwen Vale",
+      "disposition": "friendly",
+      "reason": "She took the blame for the key and never named him. No word has passed between them in five years.",
+      "turn": 36
+     },
+     {
+      "person": "Mags Teller",
+      "disposition": "indifferent",
+      "reason": "Paid fairly and told to mind herself; she answered 'You mind yours' and 'Floats', and went upriver at dawn without looking back.",
+      "turn": 24
+     },
+     {
+      "person": "Wenna Pell",
+      "disposition": "indifferent",
+      "reason": "Never met him. She'll show the stone from the lip because Ned sent him, and Ned sends nobody.",
+      "turn": 36
+     },
+     {
+      "person": "Tamsin Hale",
+      "disposition": "wary",
+      "reason": "He narrowed her receipt, the reeve took it into his shirt, the box is locked and the key gone, and there was a private talk behind her back.",
+      "turn": 36
+     },
+     {
+      "person": "Lusk",
+      "disposition": "wary",
+      "reason": "The courier paid another man's called stick and asked whose idea the calls were. His name went up to the house.",
+      "turn": 36
+     },
+     {
+      "person": "Jory Pask",
+      "disposition": "indifferent",
+      "reason": "Has never met the courier. He has no source on him beyond what Mabry may tell him.",
+      "turn": 36
+     },
+     {
+      "person": "Nell Leat",
+      "disposition": "indifferent",
+      "reason": "She has never heard of him. Her grandfather's letter is sealed in his satchel, coming to her.",
+      "turn": 36
+     },
+     {
+      "person": "Ida Garrow",
+      "disposition": "wary",
+      "reason": "She let him in because the reeve sent him and told him the whole of Sowerby, and she wants a straight answer before she gives him anything more.",
+      "turn": 36
+     },
+     {
+      "person": "The bony digger",
+      "disposition": "friendly",
+      "reason": "The courier paid his neighbour Ned's stick and asked for no thanks. The digger carried the message.",
+      "turn": 36
+     },
+     {
+      "person": "Hob",
+      "disposition": "indifferent",
+      "reason": "Never looked up from the count and the clay. He knows the courier only as ditch talk.",
+      "turn": 36
+     },
+     {
+      "person": "Marrin",
+      "disposition": "indifferent",
+      "reason": "Knows him, if at all, only as the bearer whose two marks were put on the reeve's bill.",
+      "turn": 12
+     },
+     {
+      "person": "Cobb Leat",
+      "disposition": "friendly",
+      "reason": "the courier came with the paper as he said, sealed it in front of him and asked for nothing unfair; Cobb offers his own walk to Wick as payment",
+      "turn": 33
+     }
+    ]
+   },
+   "costUsd": 12.1094
   }
  ],
  "standing": {
@@ -1724,6 +2337,70 @@
   "3f12ad9d-cbe2-4b33-ae06-6414992bba72": {
    "place": "The chandler's on Middle Island",
    "present": []
+  },
+  "1acb419e-059b-46ad-b101-5ff789ad7b47": {
+   "place": "The chandler's on Middle Island",
+   "present": [
+    "The chandler of Middle Island"
+   ]
+  },
+  "4c4e48c1-2c0d-4f46-a793-d0901a9fd0da": {
+   "place": "The Sluice House",
+   "present": [
+    "Tamsin Hale"
+   ]
+  },
+  "619b36cd-ff9d-436a-980e-353afce171bc": {
+   "place": "The Sluice House",
+   "present": [
+    "Tamsin Hale"
+   ]
+  },
+  "76929e9f-1fa7-4727-ba35-98a9e6ffbc4a": {
+   "place": "The Sluice House",
+   "present": [
+    "Hollis Mabry",
+    "Tamsin Hale"
+   ]
+  },
+  "0c920c12-4a7a-452b-b2be-b7d78df76b5c": {
+   "place": "The Sluice House",
+   "present": [
+    "Hollis Mabry",
+    "Tamsin Hale"
+   ]
+  },
+  "2ba9b892-e800-4397-926d-523c7e4f7fe3": {
+   "place": "The Sluice House",
+   "present": []
+  },
+  "64dc9acc-7a98-4b38-b7fb-06c5a3db1a94": {
+   "place": "The Split Stick",
+   "present": []
+  },
+  "4da6ab74-3787-47e2-9b72-ea4a4b604b6a": {
+   "place": "The eel-weirs",
+   "present": [
+    "Cobb Leat"
+   ]
+  },
+  "7aa9332a-9fc1-4ff4-8722-72c0148a8b4a": {
+   "place": "The eel-weirs",
+   "present": [
+    "Cobb Leat"
+   ]
+  },
+  "ff28969f-2f35-42ee-b32f-c4bfbc0c2b75": {
+   "place": "The near island back-paths",
+   "present": []
+  },
+  "7cd220ff-76be-4529-adf3-ee08127f2bde": {
+   "place": "The near island back-paths",
+   "present": []
+  },
+  "ed81b71c-3a58-49d8-b936-e01cff2afaff": {
+   "place": "Garrow's shop",
+   "present": []
   }
  },
  "frontMoves": {
@@ -1809,6 +2486,51 @@
     "segments": 6,
     "landed": [
      "Gulls circle the leaning stone at the landing and dig around it."
+    ],
+    "doom": null
+   }
+  ],
+  "11f9b121-a6dc-448e-8fba-acb9ef6657d7": [
+   {
+    "key": "anwens_bond",
+    "threat": "Bonded workers are being sent to the 'repair works' at the Saltreach sluice, Anwen Vale among them.",
+    "step": 1,
+    "filled": 3,
+    "segments": 6,
+    "landed": [
+     "A season's letter from the Quiet House arrives late, in a hand not Anwen's."
+    ],
+    "doom": null
+   },
+   {
+    "key": "drying_the_lower_sluices",
+    "threat": "The Middle Sluices reeve is drying the lower river to break its reeve and buy its land.",
+    "step": 0,
+    "filled": 2,
+    "segments": 6,
+    "landed": [],
+    "doom": null
+   },
+   {
+    "key": "the_compact_calls_in",
+    "threat": "The Poles are calling in and buying every debt in the Lower Sluices before it fails.",
+    "step": 2,
+    "filled": 4,
+    "segments": 5,
+    "landed": [
+     "Ferries stop taking Lower Sluices fares on account.",
+     "The Poles post a list of called sticks on the landing."
+    ],
+    "doom": null
+   },
+   {
+    "key": "the_sea_collects",
+    "threat": "The bared Under-Sarn stones are an old account, and the sea comes to collect.",
+    "step": 1,
+    "filled": 3,
+    "segments": 6,
+    "landed": [
+     "A notched doorway is bared on the flats where no one remembers land."
     ],
     "doom": null
    }
@@ -2148,5 +2870,6 @@
   }
  ],
  "stopped": null,
- "spentUsd": 17.315
+ "spentUsd": 29.4245,
+ "finishedAt": "2026-12-02T02:56:41.259Z"
 }

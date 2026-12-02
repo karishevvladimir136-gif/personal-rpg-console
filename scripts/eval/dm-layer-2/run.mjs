@@ -148,7 +148,10 @@ async function main() {
           const view = await readView();
           if (!first) return view;
           first = false;
-          const last = [...view.snapshot.sessions].filter((row) => row.recap?.trim()).at(-1);
+          // The session that just closed (the snapshot's own order is not the order of play: the paid run's third session
+          // opened with the first one's recap).
+          const closedId = run.sessions.at(-1)?.sessionId;
+          const last = view.snapshot.sessions.find((row) => row.id === closedId && row.recap?.trim()) ?? null;
           // The scene the screen opens on (screen.mjs openingText: the current scene, else the last one).
           const ordered = [...view.snapshot.scenes].sort((a, b) => (a.sequence ?? 0) - (b.sequence ?? 0));
           const shown = ordered.find((row) => row.id === view.snapshot.publicState?.current_scene_id) ?? ordered.at(-1);
