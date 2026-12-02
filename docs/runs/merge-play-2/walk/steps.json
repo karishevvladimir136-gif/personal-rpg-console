@@ -775,5 +775,49 @@
     "detail": "r1 ready"
    }
   ]
+ },
+ {
+  "n": 11,
+  "verb": "typed",
+  "clicked": null,
+  "sentence": "If anyone is camped at the tower and they are the wreckers, I don't wait: I shoot the nearest one with my crossbow and draw my short sword.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 19.356,
+  "walk": [],
+  "arrivedS": 19.493,
+  "opened": {
+   "view": "scene",
+   "location": "12b258d1-9b6f-515b-96cf-9aaedfbda499"
+  },
+  "placeAfter": "The ruined beacon tower",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "layout": "2d",
+  "cards": {
+   "roll": 0,
+   "damage": 0,
+   "change": 0,
+   "toast": 0,
+   "page": "open"
+  },
+  "retriedAfterConflict": false,
+  "mapStage": "",
+  "mapPainting": "no",
+  "sketchFromSendS": 19.494,
+  "sketchFromArrivalS": 0.001,
+  "paintFromSendS": 19.494,
+  "paintFromArrivalS": 0.001,
+  "lookahead": [
+   "The ruined beacon tower",
+   "The dyke road",
+   "Cobb's Waystation"
+  ],
+  "timeline": []
  }
 ]
