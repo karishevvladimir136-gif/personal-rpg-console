@@ -15,6 +15,9 @@ import { EFFORT_ORDER } from "../gameplay/dm-loop/depth";
 import { DM_LOOP_RUNTIME } from "../gameplay/dm-loop/contracts";
 import { appendObservations } from "../gameplay/dm-loop/observations";
 import { HIDDEN_LAYER_KEY, privateNotes, serializeNote } from "../gameplay/dm-loop/private-notes";
+import { frontsBetweenSessions } from "../gameplay/dm-loop/content-layer";
+import { arcPrepDue, dispositionFact, dispositionOf, gameTurns } from "../gameplay/dm-loop/arcs";
+import { prepNextArc } from "./hidden-layer-prep";
 import { queueFatePortraits, type Schedule } from "./media/pictures-service";
 import { clearStaleRunning, digestInFlight, digestSchedulable, enterDigest, entryDigestAllowed, leaveDigest, readDigestStatus, setStatus, type DigestStatus } from "../gameplay/dm-loop/digest-guard";
 import type { PlaySnapshot } from "../gameplay/contracts";
@@ -62,7 +65,10 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
     // Fix run A4 (item 17): the digest thinks at the depth range's base (high at least), never at its top.
     const base = settings.depth ? settings.depth.min : pin.effort;
     const effort: DmEffort = EFFORT_ORDER[Math.max(EFFORT_ORDER.indexOf("high"), EFFORT_ORDER.indexOf(base))];
-    const request = buildDigestRequest(source, { id: session.id, title: session.title, scenes, startWorldMinutes: null, endWorldMinutes: source.runtime.worldMinutes, shape }, effort);
+    // DM_LAYER_2 Part 2: the fronts move between sessions — computed before the digest (so the «Meanwhile» and the notebook
+    // can carry what landed), written with it; once per session, never in a turn. None in a pure simulation.
+    const fronts = settings.options.pureSimulation ? { writes: [], moves: [] } : frontsBetweenSessions(source, sessionId);
+    const request = buildDigestRequest(source, { id: session.id, title: session.title, scenes, startWorldMinutes: null, endWorldMinutes: source.runtime.worldMinutes, shape }, effort, { frontMoves: fronts.moves });
     const model = createDmModel(pin);
     const result = await runDigest(model, request, source, source.runtime.worldMinutes, { operationId: randomUUID(), cacheKey: campaignId });
     const spec = dmModelSpec(pin.providerId, pin.modelId);
@@ -83,14 +89,17 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
     const folds = result.digest.folds;
     // Findings S3 §6: the voice blocks of the companions and the people who recur, written beside the layer and the folds.
     const voices = innerVoiceWrites(result.digest.voices, source.snapshot.entities, source.privateState);
-    if (result.digest.hiddenLayer || folds.length || voices.length) {
+    // DM_LAYER_2: the dispositions the digest wrote (kept across sessions) and the fronts' new clocks.
+    const turnNow = gameTurns(source);
+    const dispositions = result.digest.dispositions.map((row) => ({ kind: "fact" as const, ...dispositionFact(row.entityId, { disposition: row.disposition, reason: row.reason || dispositionOf(source, row.entityId)?.reason || "", turn: turnNow }) }));
+    if (result.digest.hiddenLayer || folds.length || voices.length || dispositions.length || fronts.writes.length) {
       const notes = privateNotes(source.privateState);
       const set = [...(result.digest.hiddenLayer ? [{ kind: "fact" as const, key: HIDDEN_LAYER_KEY, value: result.digest.hiddenLayer }] : []),
         ...folds.map((fold, index) => {
           const covered = notes.filter((note) => fold.keys.some((k) => k.kind === note.kind && k.key === note.key));
           const since = Math.min(...covered.map((note) => note.since ?? Infinity)), until = Math.max(...covered.map((note) => note.until ?? 0));
           return { kind: "fact" as const, key: `fold_${sessionId.slice(0, 8)}_${index}`, value: serializeNote(fold.line, Number.isFinite(since) ? since : null, until || source.runtime.worldMinutes) };
-        }), ...voices];
+        }), ...voices, ...dispositions, ...fronts.writes];
       await dossier.privateNotes({ set, remove: folds.flatMap((fold) => fold.keys) }, source.timeline)
         .catch((error) => console.info(JSON.stringify({ event: "session_digest_notes_failed", campaignId, sessionId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })));
     }
@@ -105,6 +114,10 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
       // Findings S3 §2: the notebook's first-person forms per 100 words (the DM's own notes, not a summary).
       notebookFirstPer100: firstPersonPer100(result.digest.notebook), voices: result.digest.voices.length,
       folded: folds.reduce((sum, fold) => sum + fold.keys.length, 0), costUsd: cost, latencyMs: Math.round(performance.now() - started) }));
+    if (fronts.moves.length) console.info(JSON.stringify({ event: "fronts_advanced", campaignId, sessionId, moves: fronts.moves.map((move) => ({ key: move.key, step: move.step, filled: move.filled, segments: move.segments, landed: move.landed.length, doom: !!move.doom })) }));
+    // DM_LAYER_2 Part 2: an arc's end is an event — the prep runs again, once, with what play left (a failure never undoes the digest).
+    if (!settings.options.pureSimulation && arcPrepDue(await dossier.source()))
+      await prepNextArc(campaignId, user.id).catch((error) => console.info(JSON.stringify({ event: "arc_prep_failed", campaignId, sessionId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })));
     setStatus(campaignId, sessionId, { state: "done", reason: null, costUsd: cost });
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

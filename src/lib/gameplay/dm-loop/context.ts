@@ -26,6 +26,7 @@ import { battlefield } from "./battlefield.ts";
 import { cardForRole, pinnedCraftForStage, type ContextCard } from "../dm-craft-context.ts";
 import { tableNotesOf, tableNotesText } from "./table-notes.ts";
 import { clockLine, currentActNumber } from "./clock.ts";
+import { contentLayer, contentNow, contentTail, isContentKey } from "./content-layer.ts";
 import { timeCheckLine, TIME_CHECK_KEY } from "./time-words.ts";
 import { quotableLine } from "./quotable.ts";
 
@@ -422,7 +423,7 @@ function pinnedFacts(source: RuntimeSource): Budgeted {
 
 const RESERVED_FACTS = new Set(["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", TIME_CHECK_KEY, HIDDEN_LAYER_KEY]);
 // Findings S3 §6: a person's voice block travels in their card (peopleModels), never in the general notes.
-const serverKept = (_kind: string, key: string) => key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key);
+const serverKept = (_kind: string, key: string) => key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key);
 /** Fix run B1/B2: the owner's secrets and the hidden layer head the private notes and are never budget-dropped; the
  * notes follow in priority order (open clocks and consequences, open facts newest first, closed ones last) with their
  * validity, so a budget drops the closed notes first. */
@@ -752,6 +753,8 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // Game player 2: «pure simulation» — one line closes the frame (no plan, no secrets); everything else is the same.
   const roleText = role === "writer" ? writerRoleText(ru) : dmRoleText(ru);
   const howToDm = [parseDmOptions(source.dmOptions).pureSimulation ? withPureSimulation(roleText, ru) : roleText, role === "writer" ? writerTurnShape(language) : dmTurnShape(language), voice,
+    // DM_LAYER_2 Part 3: the content block beside the voice layer — only for a campaign whose prep wrote the content layer.
+    parseDmOptions(source.dmOptions).pureSimulation ? "" : contentLayer(source, language),
     ru ? campaignLanguageRu() : `Campaign language: ${language}. Narrate and voice characters in ${language}; keep established names in the campaign's spelling.`,
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
     describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null)].filter(Boolean).join("\n\n");
@@ -793,7 +796,10 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const ledger = parseLedger(source.privateState);
   const stableParts = [partyInShort(source, input), codexOfPeople(source, input, models), factions(source), journal(source, "stable"), pinnedFacts(source),
     notebook(source), adventureGuidance(source), sessionRecaps(source)];
-  const tailParts = [peopleModels(source, input, models), journal(source, "open"), tableNotes(source), privateSecrets(source, input), offScreenPlans(source),
+  // DM_LAYER_2: the content layer's private part (the seed table) follows the hidden layer; none in a pure simulation.
+  const pureSimulation = parseDmOptions(source.dmOptions).pureSimulation;
+  const contentPart: Budgeted = { text: pureSimulation ? "" : contentTail(source, snapshot.settings.values.language === "ru"), dropped: [], used: 0 };
+  const tailParts = [peopleModels(source, input, models), journal(source, "open"), tableNotes(source), privateSecrets(source, input), contentPart, offScreenPlans(source),
     playerLikes(source), attentionLedger(source, ledger), battlefield(source)];
   const living = stableParts.map((part) => part.text).filter(Boolean).join("\n\n")
     || "No dossier yet. Start it as the story needs: note_character for people who matter, note_world for secrets and plans, quest for the journal.";
@@ -827,7 +833,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // Voice stage part 4: the speech profiles of the people present next to the reminder, after the state.
   // FIX_S4 11c: the clock line (the act plan's budget, the errand, the real time at the table); none without a plan.
   const clock = parseDmOptions(source.dmOptions).pureSimulation ? "" : clockLine(source, input.operationId, ru);
-  const now = [varietyCounter(source, input), retrieved.text, state.text, clock, speechProfilesBlock(source, input, models, role), voiceReminder(language, { layerOff: voiceOptions.layerOff })].filter(Boolean).join("\n\n");
+  // DM_LAYER_2: the seed row at the door and the floating-secret count (DM-only, like the clock line).
+  const content = pureSimulation ? "" : contentNow(source, input.input, snapshot.settings.values.language === "ru");
+  const now = [varietyCounter(source, input), retrieved.text, state.text, clock, content, speechProfilesBlock(source, input, models, role), voiceReminder(language, { layerOff: voiceOptions.layerOff })].filter(Boolean).join("\n\n");
   layers.push({ layer: 5, budgetTokens: DOSSIER_BUDGETS.layer4.memory, usedTokens: estimateTokens(now), dropped: [...retrieved.dropped, ...state.dropped] });
 
   const addressee = input.mode === "companion" && input.companionId

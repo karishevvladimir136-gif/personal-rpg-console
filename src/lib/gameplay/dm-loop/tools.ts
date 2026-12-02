@@ -284,9 +284,9 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   {
     name: "note_world",
     strict: { anthropic: false },
-    description: "Private DM notes about the world: facts (set), clocks (set or advance by an amount), factions, consequences, and off-screen plans. Keys are stable identifiers (lowercase, dashes). A plan is a fact whose key starts with plan_: who pursues what, when it comes due (in game minutes from now), the consequence and whether the hero gets a fair warning; the receipts of advance_time, move_party and rest list the plans that came due, and you resolve a plan by setting planStatus. A note that stopped being true is closed (operation close), not overwritten; recall still finds it. The player never sees these.",
+    description: "Private DM notes about the world: facts (set), clocks (set or advance by an amount), factions, consequences, and off-screen plans. Keys are stable identifiers (lowercase, dashes). A plan is a fact whose key starts with plan_: who pursues what, when it comes due (in game minutes from now), the consequence and whether the hero gets a fair warning; the receipts of advance_time, move_party and rest list the plans that came due, and you resolve a plan by setting planStatus. A note that stopped being true is closed (operation close), not overwritten; recall still finds it. kind content (operation set) is a mark on the content layer the context shows you, by key: secret (a floating secret revealed; value: which), portent (a landed portent shown; value: the front's key), against / touched (the hero's stance toward a front; value: its key), disposition (value «Name: hostile | wary | indifferent | friendly | devoted — why»), arc_end (the account given; value: how it ended), villain (died; value: how), seed (what a place drawn after prep holds, value «place: what»; never for an empty place). The player never sees these.",
     parameters: object({
-      kind: { type: "string", enum: ["fact", "clock", "faction", "consequence"] },
+      kind: { type: "string", enum: ["fact", "clock", "faction", "consequence", "content"] },
       key: { type: "string", minLength: 1, maxLength: 120, pattern: "^[a-zA-Z0-9_-]+$" },
       operation: { type: "string", enum: ["set", "advance", "close"] },
       value: opt(str("The note (set); for a plan: the goal and the steps in a few lines.", 2000)),

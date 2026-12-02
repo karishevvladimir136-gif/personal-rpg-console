@@ -1,0 +1,217 @@
+{
+ "sessions": [
+  {
+   "session": "The Field Side",
+   "turns": 12,
+   "hooked": 12,
+   "noHook": 0,
+   "longestNoHook": 0,
+   "hooksByKind": {
+    "question": 4,
+    "lead": 11,
+    "threat": 9,
+    "price": 4
+   },
+   "clockSegmentsInPlay": 0,
+   "frontSegments": 4,
+   "portentsLanded": 1,
+   "portentsShown": 0,
+   "threadsOpened": 3,
+   "threadsClosed": 0,
+   "openThreads": 3,
+   "openedWhileHanging": 0,
+   "consequences": 0,
+   "longestConsequenceGap": 12,
+   "consequenceGapAtEnd": 12,
+   "repeats": 2,
+   "longestRepeatRun": 2,
+   "doors": 5,
+   "emptySeedViolations": 7,
+   "violations": [
+    {
+     "turn": 1,
+     "place": "Marrowmouth Ferry Landing",
+     "what": "a floating secret"
+    },
+    {
+     "turn": 2,
+     "place": "Marrowmouth Ferry Landing",
+     "what": "item: Sealed debt-letter; lead: The letter for the reeve"
+    },
+    {
+     "turn": 4,
+     "place": "Marrowmouth Ferry Landing",
+     "what": "person: Tamsin Hale"
+    },
+    {
+     "turn": 6,
+     "place": "The Low Sluice gate",
+     "what": "item: Spade; person: Hollis Mabry; person: Hob; person: Old eel-man at the weir fire"
+    },
+    {
+     "turn": 7,
+     "place": "The Low Sluice gate",
+     "what": "person: Marrin; a floating secret"
+    },
+    {
+     "turn": 8,
+     "place": "The Low Sluice gate",
+     "what": "person: Ida Garrow; person: Edwy Garrow; lead: Two marks at the Sluice House"
+    },
+    {
+     "turn": 10,
+     "place": "The warden's path on the dyke road",
+     "what": "person: Marta"
+    }
+   ],
+   "floatingReveals": 3,
+   "floatingCap": 3,
+   "floatingOverCap": 0,
+   "dispositionChanges": 6,
+   "hooksPerTurn": 1,
+   "noHookShare": 0,
+   "noHookOverLimit": false
+  },
+  {
+   "session": "Cash or Water",
+   "turns": 12,
+   "hooked": 11,
+   "noHook": 1,
+   "longestNoHook": 1,
+   "hooksByKind": {
+    "question": 4,
+    "lead": 6,
+    "threat": 3,
+    "price": 5
+   },
+   "clockSegmentsInPlay": 0,
+   "frontSegments": 4,
+   "portentsLanded": 4,
+   "portentsShown": 1,
+   "threadsOpened": 3,
+   "threadsClosed": 1,
+   "openThreads": 5,
+   "openedWhileHanging": 3,
+   "consequences": 0,
+   "longestConsequenceGap": 24,
+   "consequenceGapAtEnd": 24,
+   "repeats": 1,
+   "longestRepeatRun": 2,
+   "doors": 3,
+   "emptySeedViolations": 1,
+   "violations": [
+    {
+     "turn": 24,
+     "place": "The chandler's on Middle Island",
+     "what": "person: The chandler of Middle Island; lead: A third bit for Owyn by noon"
+    }
+   ],
+   "floatingReveals": 0,
+   "floatingCap": 3,
+   "floatingOverCap": 0,
+   "dispositionChanges": 2,
+   "hooksPerTurn": 0.92,
+   "noHookShare": 0.08,
+   "noHookOverLimit": false
+  },
+  {
+   "session": "Half a Stick",
+   "turns": 12,
+   "hooked": 11,
+   "noHook": 1,
+   "longestNoHook": 1,
+   "hooksByKind": {
+    "question": 4,
+    "lead": 5,
+    "threat": 7,
+    "price": 6
+   },
+   "clockSegmentsInPlay": 0,
+   "frontSegments": 4,
+   "portentsLanded": 4,
+   "portentsShown": 4,
+   "threadsOpened": 4,
+   "threadsClosed": 1,
+   "openThreads": 8,
+   "openedWhileHanging": 4,
+   "consequences": 0,
+   "longestConsequenceGap": 36,
+   "consequenceGapAtEnd": 36,
+   "repeats": 2,
+   "longestRepeatRun": 2,
+   "doors": 2,
+   "emptySeedViolations": 4,
+   "violations": [
+    {
+     "turn": 25,
+     "place": "The chandler's on Middle Island",
+     "what": "item: Sheet of fen rag paper; item: Stick of red sealing wax; item: Ink horn; item: Goose quill"
+    },
+    {
+     "turn": 28,
+     "place": "The Sluice House",
+     "what": "item: Redrawn delivery receipt; lead: The reeve's notice of dispute"
+    },
+    {
+     "turn": 29,
+     "place": "The Sluice House",
+     "what": "item: Key to the Sluice House box; person: Jory Pask"
+    },
+    {
+     "turn": 36,
+     "place": "Garrow's shop",
+     "what": "item: Ida Garrow's bright silver mark; lead: Mr Sowerby; a floating secret"
+    }
+   ],
+   "floatingReveals": 1,
+   "floatingCap": 3,
+   "floatingOverCap": 0,
+   "dispositionChanges": 2,
+   "hooksPerTurn": 0.92,
+   "noHookShare": 0.08,
+   "noHookOverLimit": false
+  }
+ ],
+ "campaign": {
+  "sessions": 3,
+  "turns": 36,
+  "hooked": 34,
+  "noHook": 2,
+  "hooksPerTurn": 0.94,
+  "noHookShare": 0.06,
+  "noHookOverLimit": false,
+  "longestNoHook": 1,
+  "hooksByKind": {
+   "question": 12,
+   "lead": 22,
+   "threat": 19,
+   "price": 15
+  },
+  "clockSegmentsInPlay": 0,
+  "frontSegments": 12,
+  "portentsLanded": 9,
+  "portentsShown": 5,
+  "threadsOpened": 10,
+  "threadsClosed": 2,
+  "openThreads": 8,
+  "openedWhileHanging": 7,
+  "consequences": 0,
+  "longestConsequenceGap": 36,
+  "consequenceGapAtEnd": 36,
+  "repeats": 5,
+  "longestRepeatRun": 2,
+  "doors": 10,
+  "emptySeedViolations": 12,
+  "floatingReveals": 4,
+  "floatingOverCap": 0,
+  "dispositionChanges": 10,
+  "arcs": 2,
+  "spotlight": {
+   "Anwen Vale, his sister, who took the blame": 1,
+   "The Saltreach sluice-key and the man who paid for it": 1,
+   "The tide-oath he carries": 0,
+   "A courier's word: into the hand named, no other": 0
+  },
+  "spotlightSpread": 1
+ }
+}

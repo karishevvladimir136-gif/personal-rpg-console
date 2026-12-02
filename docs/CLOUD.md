@@ -10,6 +10,7 @@ stage**, and every table stage branches from the previous one. Current line:
 
 | as of | branch | from |
 |---|---|---|
+| 2026-12-02 | `claude/dm-layer-2` (DM_LAYER_2: the content layer in the DM loop — seeds by place, fronts, arcs, the villain, dispositions; **not yet on the play line**: to be merged with ENGINE_2D_3A/3B) | `claude/engine-2d-2` 3b7e89e3 |
 | 2026-11-30 | `claude/play-1` (MERGE_PLAY_1: `claude/play-package-1` dafcf94e + `claude/voice-en-1` 03259b49 merged by hand in ee55702e, + the two 2026-11-09 `src/` changes of `claude/intelligent-einstein-p2rs50` in 450a6ad3; `docs/SANDBOX.md` and the README clone this branch) | `claude/play-package-1` + `claude/voice-en-1` |
 | 2026-11-29 | `claude/voice-en-1` 03259b49 (app-audit-1b + the English voice layer; the owner plays here from 11-29) · `claude/play-package-1` dafcf94e (app-audit-1b + the stranger's route) — to be merged as `claude/play-1` (MERGE_PLAY_1) | `claude/app-audit-1b` |
 | 2026-11-28 | `claude/app-audit-1b` 6aeec95c (the codex base + the Game-screen hang fix 5c5fe637; APP_AUDIT_1b) | `codex/researcher-harness-guide-2026-11-28` 56a244c6 |

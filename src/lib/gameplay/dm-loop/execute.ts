@@ -25,6 +25,7 @@ import { naturalHint } from "./standing-roll.ts";
 import { patchSheet, sheetChanges, type AnySheet, type CharacterSheetV2, type SheetPatch } from "../../inventory/sheet.ts";
 import { convertSpellProse, withCard } from "../../inventory/spell-records.ts";
 import type { DmLoopMeta, DmLoopReceipt, DmLoopReceiptResult, DmLoopTension, DmLoopToolCall } from "./contracts.ts";
+import { applyContentMark, isContentKey } from "./content-layer.ts";
 import type { EncounterParticipant } from "../contracts.ts";
 import { combatantJson, DEFAULT_GRID, defaultEconomy, fieldJson, MAX_LOG, parseCombatant, parseFeature, parseField, parsePlacement, placementJson, type Combatant, type Field, type LogLine, type Side } from "../../live2d/battle/contracts.ts";
 import { adjacentIds, cellDistance, distanceFeet, insideGrid, moveCost, sight, zoneFrom } from "../../live2d/battle/geometry.ts";
@@ -2595,8 +2596,16 @@ function holdingTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopR
 
 // --- notes -----------------------------------------------------------------
 function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
+  // DM_LAYER_2: a mark on the content layer (a floating secret revealed, a late-drawn seed written) — the server's own keys.
+  if (str(args.kind) === "content") {
+    reject(str(args.operation) === "set", "A content mark is operation set.");
+    const mark = applyContentMark(shadow, str(args.key), str(args.value));
+    if (!mark.ok) throw new ToolReject(mark.reason, mark.hint);
+    return ok({ kind: "content", key: str(args.key), ...mark.value } as JsonObject, `DM content mark: ${mark.summary}`);
+  }
   const kind = str(args.kind) as "fact" | "clock" | "faction" | "consequence";
   const key = str(args.key);
+  reject(!isContentKey(key), "That key belongs to the content layer (the server keeps it).", "Use kind content with key secret or seed.");
   reject(!key.startsWith("character_") && !key.startsWith("quest_reward_") && !key.startsWith("statblock_") && !key.startsWith("holding_"),
     "That key prefix is reserved by the server.");
   // Fix run B2 (5): a note is closed, never silently overwritten — «true until» now; recall still finds it.

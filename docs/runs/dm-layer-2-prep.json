@@ -1,0 +1,369 @@
+{
+ "truth": "The Marrow is not failing. It is being held. For five years Aldous Crane, reeve of the Middle Sluices, has had the Saltreach sluice-key that Corin stole for 'Gil Sallow'. Sallow was Crane's go-between, and the key opened more than a sluice. Its wards are cut to fit an Under-Sarn race that runs beneath the Saltreach sluice and has not been worked in a hundred years. This season Crane shut that old race, and the Lower Sluices are drying. Through a Saltreach moneylender he has bought the Lower reeve's grain debt, and the letter in Corin's satchel is the instrument meant to take the Lower Sluices' water-rights at the next spring tide. So Corin is serving the same hand a second time. What none of them knows whole: the Under-Sarn stones are not markers but tallies, one half of a bargain the old people struck with the sea. The sea holds the other half, and every stone the low water bares is an account coming due.",
+ "arc": {
+  "n": 1,
+  "forHook": "Anwen Vale, his sister, who took the blame",
+  "truth": "The Marrow is not failing. It is being held. For five years Aldous Crane, reeve of the Middle Sluices, has had the Saltreach sluice-key that Corin stole for 'Gil Sallow'. Sallow was Crane's go-between, and the key opened more than a sluice. Its wards are cut to fit an Under-Sarn race that runs beneath the Saltreach sluice and has not been worked in a hundred years. This season Crane shut that old race, and the Lower Sluices are drying. Through a Saltreach moneylender he has bought the Lower reeve's grain debt, and the letter in Corin's satchel is the instrument meant to take the Lower Sluices' water-rights at the next spring tide. So Corin is serving the same hand a second time. What none of them knows whole: the Under-Sarn stones are not markers but tallies, one half of a bargain the old",
+  "bornFrom": "",
+  "startedTurn": 1,
+  "ended": null,
+  "hooks": {
+   "Anwen Vale, his sister, who took the blame": 1,
+   "The Saltreach sluice-key and the man who paid for it": 0,
+   "The tide-oath he carries": 0,
+   "A courier's word: into the hand named, no other": 0
+  },
+  "history": []
+ },
+ "actPlan": {
+  "hours": 2,
+  "turns": 20,
+  "errand": "Put the sealed debt-letter into the hand of the reeve of the Lower Sluices and no other, and be paid on delivery, when the reeve is out at the Low Sluice gate and his clerk wants the letter first.",
+  "acts": [
+   {
+    "act": 1,
+    "untilTurn": 5,
+    "aim": "The errand stands plainly in front of the player: the reeve is not at the Sluice House, the clerk offers to take the letter, and the town's quiet has an ordinary explanation he can find. He may stop, go out to the Low Sluice gate, or wander.",
+    "converge": "Owyn knows where the reeve is. The Split Stick and the eel-weirs talk about the low water and the reeve. The leaning stone leads out toward the flats and the dyke where the reeve is working. Every road in the Lower Sluices runs past someone who has seen the reeve with a spade."
+   },
+   {
+    "act": 2,
+    "untilTurn": 13,
+    "aim": "The middle: the people and the means. Corin meets the reeve, learns what the letter is and what it does to the district, hears of the Saltreach writ or the green wax, and has at least one conversation about price, interest or secret with the reeve, Tamsin or Hesper Dunne. Anwen's name surfaces throu",
+    "converge": "Whether he delivers, delays or reads the letter, the questions lead upriver: who holds the debt, who shut the river, who raised Anwen's bond. Every one of them comes back to the Middle Sluices and green wax."
+   },
+   {
+    "act": 3,
+    "untilTurn": 18,
+    "aim": "The plan and its execution: Corin acts on what he knows. He delivers or doesn't, warns the town or the Quiet House cart, goes to the drowned lane, or crosses the Poles. The low water and the stones press on whatever he chooses.",
+    "converge": "Any plan touches the spring-tide term, the bonded workers going upriver, or the stones on the flats. Each puts Corin between the debt and the water."
+   },
+   {
+    "act": 4,
+    "untilTurn": 20,
+    "aim": "The reckoning: nothing is what it seems. The letter's holder is Crane's woman, the river is held, Anwen is on the Saltreach list, and the stone's notches are a key's wards. The arc closes on a consequence of his choice and opens the road to Saltreach.",
+    "converge": "Whatever happened leaves him one clear reason to go upriver: the sister, the key, or the debt he carried."
+   }
+  ]
+ },
+ "seeds": [
+  {
+   "place": "Marrowmouth",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "The town of the errand: three peat islands on stilts, quiet because the able hands are out at the outer dyke and the bells have stopped.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Marrowmouth stair",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "thread",
+   "job": "Arrival and the town's front door. The landing-boys and porters learn here who came in and with what.",
+   "what": "Owyn Dray watches the stair because Tamsin Hale, clerk of the Sluice House, pays him a bit a boat to tell her who comes off the ferry and what they carry. Tonight she told him to run to her the moment a courier with a sealed satchel lands.",
+   "tiedTo": "drying_the_lower_sluices",
+   "state": "unvisited"
+  },
+  {
+   "place": "The leaning stone at the landing",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "The first Under-Sarn stone the low water has bared, cut with notches and a sign Corin half knows.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The bell-pole at the stair head",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "The silent bell. Its ringer refuses to ring the water's hours wrong, and that silence says the river is being held.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Sluice House",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "The reeve's seat and office, run tonight by his clerk while the reeve is out at the dyke.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Low Sluice gate",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "Where the reeve and half the town are trying to cut a channel to keep the eel-weirs alive. The place to put the letter in his hand.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Split Stick",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "small",
+   "job": "The ferrymen's tavern by the landing, where the Poles drink, talk debts and say less than they know.",
+   "what": "A tally-man of the Poles refuses an old eel-man credit across the bar, loudly, and the room goes quiet. Since the low water a pint costs 2 bits instead of 1, and nobody buys a round.",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Compact tally-house",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "Where the Poles keep their half of every stick in the Lower Sluices. Busy at night lately.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Quiet House wayhouse",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "A two-room grey-sister house in Marrowmouth that sends bonded workers upriver and holds the rolls.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The eel-weirs",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "big",
+   "job": "Marrowmouth's living, drying out. Old eel-men mend nets here and remember things.",
+   "what": "Cobb Leat keeps a letter he cannot read in his net-box: his granddaughter Nell is bonded in the Quiet House, and her season's letter came late this month. It says the sisters are sending bonded hands to 'repair works at the Saltreach sluice",
+   "tiedTo": "Anwen Vale, his sister, who took the blame",
+   "state": "unvisited"
+  },
+  {
+   "place": "The drowned lane",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "An Under-Sarn street bared on the flats 300 feet out from the outer dyke: doorways, steps, more notched stones, and the tide's return to watch for.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The outer dyke",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "small",
+   "job": "The long earthen wall between the farms and the flats, its peat cracking as it dries.",
+   "what": "Fresh survey stakes run along the dyke foot behind the failing farms, each tied with a twist of green cord, the colour of Middle Sluices offices. Nobody in Marrowmouth will say who drove them.",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "Brackwater farm",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "big",
+   "job": "A family farm behind the dyke that sold out last week to an upriver agent and is packing to leave.",
+   "what": "The Brackwaters are loading a cart. Their bill of sale names the buyer as 'the house of Ysolde Marrin, Saltreach', paid in bright new Middle Sluices silver, and is witnessed by the agent as 'Gilbert Sowerby, keeper of the upper gate, Saltre",
+   "tiedTo": "The Saltreach sluice-key and the man who paid for it",
+   "state": "unvisited"
+  },
+  {
+   "place": "The peat cuttings",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "thread",
+   "job": "Nothing. A place that is a place: wet black trenches, cutters' huts, smoke.",
+   "what": "The drying has bared a notched Under-Sarn stone in the bottom of a trench, and the cutters have stopped work there and will not cut on. Someone came at night before them and took a rubbing. The notches are still smeared with black wax, and",
+   "tiedTo": "the_sea_collects",
+   "state": "unvisited"
+  },
+  {
+   "place": "The chandler's on Middle Island",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "Rope, lamps, wax and gossip at a fair price. An ordinary shop with an ordinary owner.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Marrow channel",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "small",
+   "job": "The river road upstream, too shallow tonight for any ferry and walkable at the lowest ebb by someone who knows dyke-paths.",
+   "what": "A mile up, a Compact barge sits stuck on a mudbank, and its poler is glad of company and free with news. Three Quiet House carts went up the bank road toward Saltreach last week, and the piles at the bend show the water stood a full hand hi",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "Saltreach",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "Upriver abbey-town, the Quiet House mother house, where the debt-letter came from. Rumoured only, for now.",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "The Saltreach sluice",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "small",
+   "job": "The great sluice above Saltreach where the river is being held. The far end of everything, not reached this arc.",
+   "what": "By travellers' word, the upper gate stands shut behind a painted 'closed for repairs' board under a Middle Sluices seal. A lamp burns in the gatekeeper's house every night until dawn.",
+   "tiedTo": null,
+   "state": "unvisited"
+  },
+  {
+   "place": "Marrowmouth Ferry Landing",
+   "region": "The Lower Sluices around Marrowmouth",
+   "kind": "empty",
+   "job": "",
+   "what": "",
+   "tiedTo": null,
+   "state": "unvisited"
+  }
+ ],
+ "fronts": [
+  {
+   "key": "anwens_bond",
+   "threat": "Bonded workers are being sent to the 'repair works' at the Saltreach sluice, Anwen Vale among them.",
+   "doom": "Anwen is set to work in the old race the night it is opened, and the water collects her.",
+   "people": [
+    "Agathe Rook",
+    "Aldous Crane"
+   ],
+   "segments": 6,
+   "filled": 0,
+   "portents": [
+    "The grey sisters' wayhouse sends a cart of bonded workers upriver.",
+    "A season's letter from the Quiet House arrives late, in a hand not Anwen's.",
+    "A bond-roll shows 'transferred to the Saltreach works'.",
+    "Word comes down the Marrow of a drowning at the Saltreach sluice."
+   ],
+   "landed": 0,
+   "pending": [],
+   "shown": 0,
+   "late": 0,
+   "stance": null,
+   "lastSession": null,
+   "done": false
+  },
+  {
+   "key": "drying_the_lower_sluices",
+   "threat": "The Middle Sluices reeve is drying the lower river to break its reeve and buy its land.",
+   "doom": "The Lower Sluices fail. Farms sell for nothing, the water-rights pass upriver, and Crane holds the lower Marrow.",
+   "people": [
+    "Aldous Crane",
+    "Ysolde Marrin"
+   ],
+   "segments": 6,
+   "filled": 0,
+   "portents": [
+    "The evening ferry grounds forty yards short of the stair and the bell-pole goes silent.",
+    "An upriver land-agent pays for a dyke farm in new Middle Sluices silver.",
+    "The dried peat of the outer dyke cracks, and smoke rises from a smouldering cutting.",
+    "Men in Middle Sluices green stand on the Marrowmouth quay with a reeve's writ."
+   ],
+   "landed": 0,
+   "pending": [],
+   "shown": 0,
+   "late": 0,
+   "stance": null,
+   "lastSession": null,
+   "done": false
+  },
+  {
+   "key": "the_compact_calls_in",
+   "threat": "The Poles are calling in and buying every debt in the Lower Sluices before it fails.",
+   "doom": "The Compact owns Marrowmouth's debts and crossings and sells them to the winner.",
+   "people": [
+    "Hesper Dunne"
+   ],
+   "segments": 5,
+   "filled": 0,
+   "portents": [
+    "Lamps burn late in the Compact tally-house.",
+    "A tally-man refuses an old customer credit at the Split Stick.",
+    "Ferries stop taking Lower Sluices fares on account.",
+    "The Poles post a list of called sticks on the landing."
+   ],
+   "landed": 0,
+   "pending": [],
+   "shown": 0,
+   "late": 0,
+   "stance": null,
+   "lastSession": null,
+   "done": false
+  },
+  {
+   "key": "the_sea_collects",
+   "threat": "The bared Under-Sarn stones are an old account, and the sea comes to collect.",
+   "doom": "A spring tide over the dykes that drowns farms and people the old bargain never spared.",
+   "people": [
+    "Aldous Crane",
+    "Cobb Leat"
+   ],
+   "segments": 6,
+   "filled": 0,
+   "portents": [
+    "Gulls circle the leaning stone at the landing and dig around it.",
+    "A notched doorway is bared on the flats where no one remembers land.",
+    "Salt turns up in a well that was always sweet.",
+    "A spring tide stands a hand above the highest mark on the bell-pole."
+   ],
+   "landed": 0,
+   "pending": [],
+   "shown": 0,
+   "late": 0,
+   "stance": null,
+   "lastSession": null,
+   "done": false
+  }
+ ],
+ "villain": {
+  "name": "Aldous Crane",
+  "archetype": "sophisticate",
+  "selfView": "I am the only reeve in Sarn who wants to end the drowning. Every generation pays the water in farms, children and debt, and calls it custom. Dry the fen and the debts stop. Some will lose now so that Sarn stops losing for ever. That is arithmetic, not cruelty.",
+  "network": [
+   {
+    "name": "Ysolde Marrin",
+    "role": "Saltreach moneylender who bought the Lower reeve's grain debt for Crane and sealed the letter Corin carries."
+   },
+   {
+    "name": "Gil Sallow",
+    "role": "The false name of the go-between who paid Corin for the Saltreach key. He now keeps the upper gate of the Saltreach sluice under his real name."
+   },
+   {
+    "name": "Tamsin Hale",
+    "role": "Clerk of the Sluice House in Marrowmouth, in Crane's pay. She reports what the Lower reeve does and wants the letter delivered on time."
+   }
+  ],
+  "reveal": "Crane bought the Saltreach sluice-key through Sallow five years ago, knowing it fitted the Under-Sarn race beneath the sluice. He let Anwen take the blame, then petitioned for her bond to be raised so she would never be free to talk. He spent years learning the old race, shut it this season to dry the lower river, and bought the Lower reeve's debt so the drought would deliver him the water-rights.",
+  "clues": [
+   {
+    "text": "The letter's seal is Ysolde Marrin's, pressed in the green wax that only Middle Sluices offices use.",
+    "arc": 1
+   },
+   {
+    "text": "The wards Corin remembers from the Saltreach key match the notches on the Under-Sarn stones.",
+    "arc": null
+   },
+   {
+    "text": "The upriver land-agent's silver is all newly struck in the Middle Sluices.",
+    "arc": null
+   },
+   {
+    "text": "A face Corin knows as Gil Sallow, seen at the Saltreach sluice, keeping its gate.",
+    "arc": null
+   }
+  ],
+  "alive": true,
+  "fate": ""
+ },
+ "log": {
+  "v": 1,
+  "doors": 0,
+  "violations": [],
+  "reveals": {},
+  "dispositions": {},
+  "portents": {}
+ },
+ "dispositions": [],
+ "hiddenLayer": "The campaign's hidden layer (the DM's prep; the player never sees it; the truth comes out through clues, nobody explains all of it):\nThe truth: The Marrow is not failing. It is being held. For five years Aldous Crane, reeve of the Middle Sluices, has had the Saltreach sluice-key that Corin stole for 'Gil Sallow'. Sallow was Crane's go-between, and the key opened more than a sluice. Its wards are cut to fit an Under-Sarn race that runs beneath the Saltreach sluice and has not been worked in a hundred years. This season Crane shut that old race, and the Lower Sluices are drying. Through a Saltreach moneylender he has bought the Lower reeve's grain debt, and the letter in Corin's satchel is the instrument meant to take the Lower Sluices' water-rights at the next spring tide. So Corin is serving the same hand a second time. What none of them knows whole: the Under-Sarn stones are not markers but tallies, one half of a bargain the old people struck with the sea. The sea holds the other half, and every stone the low water bares is an account coming due.\nFactions and their hidden aims:\n- The Dyke Court: Officially divided and slow. In truth Aldous Crane of the Middle Sluices is working it from inside: drying the Lower Sluices, breaking its reeve through debt, and buying up the failed farms behind the dykes, so that the Court will one day have to hand him the whole lower river and his dream of a drained Sarn.\n- The Ferrymen's Compact: The Poles did not make the low water, but they smelled it early. They are quietly calling in or buying every tally-stick in the Lower Sluices before the district fails, so that whoever wins the water owes them. Their oldest families also know that the Compact's split-stick mark was copied from the Under-Sarn stones. They are afraid of what the bared stones mean, and they keep that to themselves.\n- The Quiet House: Honest and unaware. Prioress Agathe Rook has agreed to lend bonded workers to the 'repair works' at the Saltreach sluice because the Middle Sluices reeve pays the bond-days generously. She does not know what the works are. Anwen Vale's name is on the list.\n- The Under-Sarn: Not a living faction, a standing account. The stones record what the old people owed and what the sea agreed to take. With the water this low, the stones surface. I play their 'aim' as plain consequence: the next spring tide comes in harder than any bell-pole mark and finds whoever is standing nearest.\nSecrets (not tied to a place):\n- The water's hours are off. For a month the flood has come an hour late and the ebb has run long, which is what a river held upstream does, not what a failing sea does. Marrowmouth's bell-ringer has stopped ringing because he will not ring false hours.\n- Last winter, after the salt flood, the reeve of the Lower Sluices borrowed eight hundred marks to buy seed grain for the whole district against his water-rights. The debt has changed hands twice since, and the last buyer was a moneylender in Saltreach.\n- A land-agent from upriver has been buying the failing farms behind the outer dyke at a third of their worth, paying in new Middle Sluices silver.\n- The Compact's split-stick mark is cut on the Under-Sarn stones, and old ferry families say the Poles 'took their mark from the stones'. Nobody in the Compact says it in front of an outsider.\n- Old eel-men say the Under-Sarn kept their accounts in stone and the sea kept the other half, and that the water has never yet failed to collect.\n- The Saltreach sluice-key was never found. A key of that make, with those wards, could work the old race under the Saltreach sluice, which no warden living has opened.\n- In the Quiet House rolls, Anwen Vale's bond was raised by the 'costs of the lost key' at the petition of the Middle Sluices reeve, to a sum no clerk could drown in a lifetime of bond-work.\n- Bonded workers from the Quiet House have been sent to 'repair works' at the Saltreach sluice this month, paid for by the Middle Sluices.\nClocks:\n- clock_river_falling: The Marrow keeps falling and Marrowmouth's patience with it (segments 6; when full: The eel-weirs die and the wells go brackish. The town turns on whoever it can see, the reeve or the Poles, and a crowd marches on the Sluice House.)\n- clock_spring_tide_term: The term of the reeve's debt runs out at the next spring tide (segments 6; when full: If the letter was delivered and the debt is unpaid, the Lower Sluices' water-rights pass to the letter's holder in Saltreach, and Crane's name surfaces behind it.)\n- clock_stones_bared: More Under-Sarn stones come up with each low water (segments 4; when full: The spring tide comes in over the outer dyke harder than any mark on the bell-pole. Whoever is on the flats or at the drowned lane pays.)\nThe wonder: The leaning stone at the landing: a weed-green post cut with rows of notches and, near the top, a split-stick sign like the Compact's tally mark. Corin, who once held the Saltreach key, may notice that one row of notches runs like a key's wards. Its history: It is an Under-Sarn account-stone, one half of a tally the old people cut when they made their bargain with the sea. The Saltreach key was made by dyke-wardens centuries later to the same wards, because the Saltreach sluice was built over an Under-Sarn race and its old gate answers only to that pattern. The Compact copied the split-stick sign from such stones when it was founded. The open question: What did the Under-Sarn pay the sea, and what does the sea still hold as its half of the stick?\nClues to the truth:\n- At the leaning stone at the landing, or any bared stone: the notches run like the wards of a sluice-key, the Saltreach key's in particular, for someone who has held it.\n- Cobb Leat, the old eel-man at the weirs: 'They kept their accounts in stone. The sea kept the other half. Water's late by an hour, lad. That's a river held, not a sea gone.'\n- In the Sluice House, among Tamsin Hale's papers: a copied Middle Sluices writ, sealed in green, ordering the Saltreach upper gate shut 'for repairs' from the new moon.\nThe next session's false lead: A Compact tally-man is seen leaving the Sluice House late at night, and the Poles are calling in sticks all over town, so it looks as if the Compact is behind the low water and the reeve's ruin. The ordinary truth: the tally-man is an old friend of the reeve who came to quietly extend his ferry-credit, and the Poles are only frightened opportunists covering their own books.\nThe hero's weakness tested (next session, for a reason, never a trap): Once the reeve has read the letter and understands it, he asks Corin to 'lose' it for three days, until after the spring tide, so the term breaks and the district keeps its water. As the price he offers to write to the Quiet House, under a reeve's seal, on Anwen Vale's behalf. Corin's courier word and his payment stand against his sister and the whole town.\nThe act plan (yours alone; the player sees only the act number): about 2 hours, ~20 turns; the errand: Put the sealed debt-letter into the hand of the reeve of the Lower Sluices and no other, and be paid on delivery, when the reeve is out at the Low Sluice gate and his clerk wants the letter first.\n- act 1, to turn 5: The errand stands plainly in front of the player: the reeve is not at the Sluice House, the clerk offers to take the letter, and the town's quiet has an ordinary explanation he can find. He may stop, go out to the Low Sluice gate, or wander. (converge: Owyn knows where the reeve is. The Split Stick and the eel-weirs talk about the low water and the reeve. The leaning stone leads out toward the flats and the dyke where the reeve is working. Every road in the Lower Sluices runs past someone who has seen the reeve with a spade.)\n- act 2, to turn 13: The middle: the people and the means. Corin meets the reeve, learns what the letter is and what it does to the district, hears of the Saltreach writ or the green wax, and has at least one conversation about price, interest or secret with the reeve, Tamsin or Hesper Dunne. Anwen's name surfaces throu (converge: Whether he delivers, delays or reads the letter, the questions lead upriver: who holds the debt, who shut the river, who raised Anwen's bond. Every one of them comes back to the Middle Sluices and green wax.)\n- act 3, to turn 18: The plan and its execution: Corin acts on what he knows. He delivers or doesn't, warns the town or the Quiet House cart, goes to the drowned lane, or crosses the Poles. The low water and the stones press on whatever he chooses. (converge: Any plan touches the spring-tide term, the bonded workers going upriver, or the stones on the flats. Each puts Corin between the debt and the water.)\n- act 4, to turn 20: The reckoning: nothing is what it seems. The letter's holder is Crane's woman, the river is held, Anwen is on the Saltreach list, and the stone's notches are a key's wards. The arc closes on a consequence of his choice and opens the road to Saltreach. (converge: Whatever happened leaves him one clear reason to go upriver: the sister, the key, or the debt he carried.)"
+}

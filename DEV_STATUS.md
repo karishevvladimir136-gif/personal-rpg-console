@@ -72,6 +72,37 @@ something). Report: `docs/runs/engine-2d-3b-report.md`.
 - **Verification:** see the report (typecheck, zero-warning lint, build, `tests/engine-2d-3b.test.mjs`, the headless
   battle check on four looks on `next start`, the full suite). Not verified on a real phone or GPU.
 
+---
+
+## DM_LAYER_2 — the content layer: seeds by place, fronts and arcs, the measure of sagging — 2026-12-02
+
+Branch `claude/dm-layer-2` from `claude/engine-2d-2` (3b7e89e3); it changes the DM loop and waits to be merged with
+ENGINE_2D_3A/3B. Implementation complete; **owner decisions pending** (the distribution defaults, the block's wording,
+what «empty» means for an inhabited place, the front clock's rule). Report: `docs/runs/dm-layer-2-report.md`.
+
+- **Status:** Parts 1–6 done. Not owner-approved: the owner's own short campaign is `docs/PLAY_CONTENT_PROMPT.md`.
+- **Areas changed:** `src/lib/gameplay/dm-loop/` — new `seeds.ts`, `fronts.ts`, `arcs.ts`, `content-layer.ts`; edits to
+  `hidden-layer.ts` (prep JSON, the draw, the arc prep), `clock.ts`, `digest.ts`, `context.ts`, `execute.ts`, `tools.ts`
+  (`note_world kind content`), `loop.ts`, `two-pass/runtime.ts`, `contracts.ts`, `limits.ts`; server glue in
+  `src/lib/server/hidden-layer-prep.ts` and `session-digest.ts`; `scripts/eval/lib/content-metrics.mjs`,
+  `scripts/eval/dm-layer-2/`; `tests/dm-layer-2.test.mjs`. No migration; no `live2d`, wizard or sketch file.
+- **Key decisions:** the server draws each place's kind by dice after the prep names places and jobs; the layer is stored
+  as DM-private facts (`cl_*`) beside the hidden layer's text, so a digest rewrite cannot change it; fronts move only in the
+  digest; an arc end runs the prep exactly once; all DM marks go through one existing tool; the empty-seed guard flags and
+  never blocks; a pure-simulation campaign has none of the layer.
+- **Verification:** typecheck, zero-warning lint, production build pass; `tests/dm-layer-2.test.mjs` 15 pass; full suite
+  on the final code 3,186 tests — 3,158 pass, 0 fail, 28 skipped. Paid run: a synthetic three-session campaign, 36 turns,
+  $29.42 of a $40 ceiling, OpenRouter pinned to Anthropic.
+- **Known issues:** the door line misses a place the hero enters mid-turn unless the player names it exactly; the
+  empty-seed flag overcounts (purchases, the hero's own things, people a place's job puts there); a region change is seen
+  only at an arc end; the DM wrote no `consequence` notes, so that metric column read 0; the villain's death mark and a
+  second arc end were not exercised in play.
+- **Recommended next step:** the owner reads the block and the «Needs the owner» list, then plays the short campaign of
+  `docs/PLAY_CONTENT_PROMPT.md` on the merged branch; fix the door-line gap and the flag before that if he wants the flag
+  count to mean something.
+
+---
+
 ## ENGINE_2D_1 — the three screens on our own renderer — 2026-12-01
 
 Branch `claude/engine-2d-1` from `claude/engine-2d-0-abc` (82f85a3c); preview stage, not the play line. Implementation
