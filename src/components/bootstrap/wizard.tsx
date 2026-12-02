@@ -25,6 +25,7 @@ import { adventureText } from "../adventures/text";
 import { Plate, Segmented, registry as r } from "../registry/primitives";
 import { OWNER_WISHES_MAX_CHARS } from "../registry/owner-secrets";
 import { HeroStep, type HeroCreated } from "./hero-step";
+import { LookOfWorld } from "./look-step";
 import { OpeningBootstrap } from "./opening";
 import lib from "../registry/library.module.css";
 import w from "./wizard.module.css";
@@ -224,6 +225,8 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
                 <p className={w.help}>{ru ? "Отрывки прозы, которую ты любишь (их пишут в настройках кампании): «Пять» — пять разных на всю сессию, «Все» — весь банк."
                   : "Passages of prose you like (written in the campaign settings): «Five» — five different ones for a session, «All» — the whole bank."}</p>
               </div>
+              {/* ENGINE_2D_3A: the owner's look of the world, three candidates, the pick stored as the campaign's style. */}
+              <LookOfWorld language={language} campaignId={campaignId} preview={!!preview} />
               <div className={w.footer}>
                 <button type="button" className={r.btnMain} disabled={busy} onClick={() => void (async () => {
                   if (preview || !campaignId) { setDmSaved(true); setStep(4); return; }

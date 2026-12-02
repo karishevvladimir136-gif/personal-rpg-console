@@ -277,5 +277,113 @@
   "usd": 0.15,
   "seconds": 25.8,
   "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border."
+ },
+ "coast-gullhaven-nano": {
+  "id": "coast-gullhaven",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-gullhaven-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-gullhaven-sketch.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nThe place: The harbour street of Gullhaven: the stone Sea Gate to the quay, a fish stall, barrels, a lamp post, a net rack, steps down to the water.\nThe things, as drawn: Sea Gate (The arch to the Fish Quay) — left, back; Fish stall (Cod and herring on ice) — middle, middle; Salt barrels (Salt for the curing) — right, middle; Lamp post (An oil lamp on an iron post) — left, back; Net rack (Nets drying on poles) — right, back; Steps to the water (Slick stone steps) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. The light: grey daylight under cloud; the lamp is not lit. Time of day: day; weather: overcast.\nMust not show: a ship against the wall; cannons.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border."
+ },
+ "coast-hollow-nano": {
+  "id": "coast-hollow",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-hollow-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-hollow-sketch.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nThe place: Brine Hollow in a cove under the cliffs: tarred cottages, nets on racks, an upturned boat, a fire under a cauldron, a well.\nThe things, as drawn: Wenna's door (A low door in a tarred wall) — left, back; Net racks (Long poles hung with nets) — right, back; Cauldron fire (Pitch on the boil) — middle, middle; Well (A stone well with a windlass) — left, middle; Upturned boat (Its hull is patched) — right, front; Track over the dunes (To the camp, they say) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. The light: morning fog; the fire under the cauldron is burning. Time of day: morning; weather: fog.\nMust not show: a harbour with ships; stone houses.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border."
+ },
+ "coast-pinewood-nano": {
+  "id": "coast-pinewood",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-pinewood-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-pinewood-sketch.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nThe place: The Pinewood Road: a sandy track under tall pines, a milestone, a fallen trunk, a woodcutter's cart, a signpost at the fork.\nThe things, as drawn: Pines (Tall and resinous) — left, back; Milestone (Four miles to the harbour) — middle, middle; Fallen trunk (Across the verge) — right, middle; Woodcutter's cart (Loaded with brushwood) — right, middle; Signpost (Two arms: the harbour and the cove) — middle, middle; Road to the harbour (West) — left, middle; Track to the cove (Down, south) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. The light: sun through the pines. Time of day: afternoon; weather: clear.\nMust not show: houses; a river.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border."
+ },
+ "coast-watch-nano": {
+  "id": "coast-watch",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-watch-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-watch-sketch.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nThe place: The Old Watch on the cliff: the tower's empty doorway, a broken stair, the beacon basket, a pile of fallen stones, a wall with arrow slits.\nThe things, as drawn: Tower doorway (No door; the opening is empty) — middle, back; Broken stair (Half the steps are gone) — right, back; Beacon basket (An iron basket on a pole) — middle, middle; Fallen stones (From the upper storey) — left, middle; Wall with arrow slits (It faces the sea) — left, back; Cliff path (Back to the harbour) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. The light: dusk in the rain; the beacon is not lit. Time of day: dusk; weather: rain.\nMust not show: a whole roof; guards.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border."
+ },
+ "coast-camp-nano": {
+  "id": "coast-camp",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-camp-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-camp-sketch.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 21.3,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nThe place: The Smugglers' Camp in the dunes: a fire pit, crates and kegs under sailcloth, a lean-to of driftwood, a lookout pole.\nThe things, as drawn: Fire pit (Ringed with stones) — middle, middle; Crates under sailcloth (No marks on them) — right, middle; Kegs (Brandy, by the smell) — right, middle; Driftwood lean-to (Bedrolls beneath it) — left, back; Lookout pole (With a rag for a flag) — middle, back; Path to the Hollow (Over the dunes) — left, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. The light: night; the fire in the pit is burning. Time of day: night; weather: overcast.\nMust not show: army tents; horses.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border."
+ },
+ "coast-bells-nano": {
+  "id": "coast-bells",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-bells-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-bells-sketch.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 21.3,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nThe place: The Drowned Bells: a tidal cave, a pool by the mouth, the frame of a bell with a green bell in it, wet rocks, an old chest on a ledge, steps cut in the rock.\nThe things, as drawn: Mouth to the sea (The tide comes in here) — left, back; Tide pool (Cold and deep) — middle, front; Bell frame (A green bell on a beam) — middle, back; Wet rocks (Slippery) — right, middle; Chest on the ledge (Locked, copper-bound) — right, back; Steps cut in the rock (Up to the ledge) — right, middle.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. The light: light from the cave mouth; dim within. Time of day: day; weather: clear.\nMust not show: torches on the walls; heaps of treasure.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border."
+ },
+ "coast-region-nano": {
+  "id": "coast-region",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-region-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-region-sketch-ticks.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat sketch of a region map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are roads and tracks.\nThe places on it, each a small thing at its exact spot: a town: a large cluster of nine roofs (a walled harbour town of slate roofs climbing from the quays) — middle left; a waypoint on a road: a wooden signpost with two arms (a sandy track under tall pine trees) — upper centre; a village: a small cluster of four cottage roofs (tarred cottages and net racks on the shingle) — lower centre; a tower: one tall round stone tower with a pointed roof (a broken stone watchtower on the headland) — upper left; a camp: two canvas tents and a small campfire (lean-tos and a fire pit hidden in the dunes) — middle right; a cave: a dark cave mouth in a grey rock mound (a tidal cave with a pool and an old bell frame) — middle right.\nTurn it into a finished painted map in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame exactly: do not zoom in or crop.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
+ },
+ "coast-town-gullhaven-nano": {
+  "id": "coast-town-gullhaven",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-town-gullhaven-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-town-gullhaven-sketch-ticks.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: a harbour: a stone quay with a wooden pier and a moored boat on the water (a stone quay of fishing boats and drying nets) — lower centre; an inn: one large house under a big roof with a fenced yard beside it (a crooked tavern with a gull on its sign) — middle centre; a market: three stalls under striped awnings on a paved patch (a covered market of fish and salt) — middle centre; a tower: one tall round stone tower with a pointed roof (a white lighthouse on the mole) — middle centre; a plain cairn of grey stones (a tall narrow house with a weather vane) — lower centre; a gate: a gatehouse of two stone towers with an arch between, wall stubs on each side (a stone gate with a portcullis) — middle left; a waypoint on a road: a wooden signpost with two arms (a sandy track under tall pine trees) — middle right; a tower: one tall round stone tower with a pointed roof (a broken stone watchtower on the headland) — upper left.\nTurn it into a finished painted map in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
+ },
+ "coast-town-hollow-nano": {
+  "id": "coast-town-hollow",
+  "model": "nano",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-town-hollow-nano.jpg",
+  "sketch": "docs/runs/engine-2d-3a/coast/sketch/coast-town-hollow-sketch-ticks.png",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: a plain cairn of grey stones (a long loft hung with nets) — upper right; a plain cairn of grey stones (a squat smokehouse trailing smoke) — middle centre; a temple: a hall-like building with a tall pointed tower (a little shrine of shells and driftwood) — lower centre; a plain cairn of grey stones (a timber slipway into the cove) — middle centre; a waypoint on a road: a wooden signpost with two arms (a sandy track under tall pine trees) — upper centre; a camp: two canvas tents and a small campfire (lean-tos and a fire pit hidden in the dunes) — upper right.\nTurn it into a finished painted map in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
  }
 }

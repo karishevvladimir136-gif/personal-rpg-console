@@ -11,26 +11,49 @@ import { placeIntent, poiIntent } from "../intents.ts";
 import { scenePois, sheetSourceOf } from "../scene.ts";
 import { engineHash, engineInitials, type EngineLanguage } from "./battle-state.ts";
 
-/** The place kinds the renderer has themes and map things for (the five Greywater kinds; ENGINE_2D_3A: town, temple,
- * bridge for the town maps), and `other`. */
-export type PlaceKind = "mine" | "village" | "road" | "inn" | "hall" | "town" | "temple" | "bridge" | "other";
-export const PLACE_KINDS: PlaceKind[] = ["mine", "village", "road", "inn", "hall", "town", "temple", "bridge", "other"];
+/** The place kinds the renderer has themes and map things for — ENGINE_2D_1's five Greywater kinds and, from ENGINE_2D_3A,
+ * fifteen more so any campaign's places draw as what they are — and `other`: the honest grey theme and a plain cairn for
+ * a place whose words no kind knows (never a guess). */
+export type PlaceKind = "mine" | "village" | "town" | "road" | "ford" | "bridge" | "inn" | "hall" | "temple" | "market" | "gate" | "tower" | "ruin"
+  | "cave" | "forest" | "camp" | "farm" | "harbour" | "cemetery" | "dungeon" | "other";
+export const PLACE_KINDS: PlaceKind[] = ["mine", "village", "town", "road", "ford", "bridge", "inn", "hall", "temple", "market", "gate", "tower", "ruin",
+  "cave", "forest", "camp", "farm", "harbour", "cemetery", "dungeon", "other"];
+
+/** The documented map from a record's kind words to a place kind. The location record has no kind or tags field, so
+ * the record read is the DM's region prep `role` of the place («what it is, 1–4 English words»). Whole words only:
+ * the head noun (the last word) first, then the others; no word of the map → `other`; no role at all → null.
+ * ENGINE_2D_3A: when the head noun names a building of some trade (`BUILDING_NOUNS`: «office», «house», «shop»…), only a
+ * building kind among the other words counts («manor house» → hall), never a site («mine office» is not a mine) —
+ * else `other`. */
+export const PLACE_KIND_WORDS: Record<Exclude<PlaceKind, "other">, readonly string[]> = {
+  mine: ["mine", "mines", "mineshaft", "shaft", "adit", "pit", "quarry", "colliery", "diggings", "шахта", "рудник", "копи", "штольня", "карьер"],
+  village: ["village", "hamlet", "settlement", "thorp", "деревня", "село", "посёлок", "поселок", "хутор"],
+  town: ["town", "city", "borough", "город", "городок"],
+  road: ["road", "track", "highway", "trail", "path", "causeway", "crossroads", "дорога", "тракт", "тропа", "перекрёсток", "перекресток"],
+  ford: ["ford", "брод"],
+  bridge: ["bridge", "мост"],
+  inn: ["inn", "tavern", "alehouse", "taproom", "hostelry", "трактир", "таверна", "корчма"],
+  hall: ["hall", "manor", "keep", "castle", "palace", "fort", "fortress", "stronghold", "зал", "усадьба", "замок", "палаты", "чертог", "крепость", "дворец"],
+  temple: ["temple", "chapel", "shrine", "church", "sanctuary", "abbey", "monastery", "cathedral", "храм", "часовня", "святилище", "церковь", "монастырь"],
+  market: ["market", "marketplace", "bazaar", "fair", "рынок", "базар", "ярмарка"],
+  gate: ["gate", "gates", "gatehouse", "ворота"],
+  tower: ["tower", "watchtower", "lighthouse", "spire", "beacon", "башня", "маяк"],
+  ruin: ["ruin", "ruins", "руины", "развалины"],
+  cave: ["cave", "caves", "cavern", "grotto", "пещера", "грот"],
+  forest: ["forest", "wood", "woods", "grove", "thicket", "лес", "роща", "чаща"],
+  camp: ["camp", "encampment", "campsite", "bivouac", "лагерь", "стоянка"],
+  farm: ["farm", "farmstead", "homestead", "croft", "ферма"],
+  harbour: ["harbour", "harbor", "port", "quay", "wharf", "docks", "dock", "pier", "anchorage", "гавань", "порт", "пристань", "причал"],
+  cemetery: ["cemetery", "graveyard", "churchyard", "burial", "кладбище", "погост"],
+  dungeon: ["dungeon", "crypt", "catacomb", "catacombs", "vault", "подземелье", "склеп", "катакомбы"],
+};
+/** Head nouns that name a building of some trade, not what kind of place it is (see PLACE_KIND_WORDS). */
+export const BUILDING_NOUNS: readonly string[] = ["office", "house", "shop", "store", "workshop", "warehouse", "hut", "shed", "lodge", "cottage", "home", "barn",
+  "дом", "контора", "лавка", "мастерская", "склад", "хижина", "изба"];
+const BUILDING_KINDS: readonly PlaceKind[] = ["inn", "hall", "temple", "market", "gate", "tower", "farm"];
 export type TimeOfDay = "dawn" | "day" | "dusk" | "night";
 export const TIMES_OF_DAY: TimeOfDay[] = ["dawn", "day", "dusk", "night"];
 
-/** The documented map from a record's kind words to a place kind. The location record has no kind or tags field, so
- * the record read is the DM's region prep `role` of the place («what it is, 1–4 English words»). Whole words only,
- * the head noun (the last word) first, then the others; no word of the map → `other`; no role at all → null. */
-export const PLACE_KIND_WORDS: Record<Exclude<PlaceKind, "other">, readonly string[]> = {
-  mine: ["mine", "mines", "mineshaft", "shaft", "adit", "pit", "quarry", "шахта", "рудник", "копи", "штольня"],
-  village: ["village", "hamlet", "settlement", "деревня", "село", "посёлок", "поселок", "хутор"],
-  road: ["road", "track", "highway", "trail", "дорога", "тракт", "тропа"],
-  inn: ["inn", "tavern", "alehouse", "taproom", "трактир", "таверна", "корчма"],
-  hall: ["hall", "manor", "keep", "castle", "зал", "усадьба", "замок", "палаты", "чертог"],
-  town: ["town", "city", "borough", "город", "городок"],
-  temple: ["temple", "chapel", "shrine", "church", "sanctuary", "храм", "часовня", "святилище", "церковь"],
-  bridge: ["bridge", "мост"],
-};
 /** The documented map from the sheet's `timeOfDay` words to the four times; whole words, the first that matches. */
 export const TIME_OF_DAY_WORDS: Record<TimeOfDay, readonly string[]> = {
   dawn: ["dawn", "sunrise", "daybreak", "morning", "рассвет", "заря", "утро", "утром"],
@@ -44,9 +67,11 @@ export function placeKindOf(role: string | null | undefined): PlaceKind | null {
   const list = words(role ?? "");
   if (!list.length) return null;
   const kinds = Object.keys(PLACE_KIND_WORDS) as Exclude<PlaceKind, "other">[];
-  for (const word of [list[list.length - 1], ...list.slice(0, -1)]) {
+  const head = list[list.length - 1];
+  const building = BUILDING_NOUNS.includes(head);
+  for (const word of [head, ...list.slice(0, -1)]) {
     const kind = kinds.find((row) => PLACE_KIND_WORDS[row].includes(word));
-    if (kind) return kind;
+    if (kind && (!building || BUILDING_KINDS.includes(kind))) return kind;
   }
   return "other";
 }

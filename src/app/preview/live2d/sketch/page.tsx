@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { enginePreviewEnabled } from "@/components/live2d/engine/preview-states";
-import { regionGlStates } from "@/components/live2d/engine/region-states";
-import { sceneGlStates } from "@/components/live2d/engine/scene-states";
+import { coastRegionStates, regionGlStates } from "@/components/live2d/engine/region-states";
+import { coastSceneStates, sceneGlStates } from "@/components/live2d/engine/scene-states";
 import { SketchExport, type SketchInput } from "@/components/live2d/engine/sketch-export";
 
 /** ENGINE_2D_2 Part 3: the sketches of the five Greywater places (day, clear, no painting: scene (b)) and of the region and
@@ -20,6 +20,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     x: 0.3, y: 0.3, approximate: false, way: false, opens: false, party: false, terrain: ["moor" as const], intent: "We go to the Cairn." };
   const plus = { id: "region-plus", state: { ...region, marks: [...region.marks, cairn], key: `${region.key}-plus` } };
   // ENGINE_2D_3A: `?set=3a` — the five places and the three maps only (the maps with things, the towns laid out inside).
-  const inputs: SketchInput[] = query.set === "3a" ? [...scenes, ...maps] : [...scenes, ...maps, plus];
+  // `?set=coast` — the fresh coast campaign (ENGINE_2D_3A Part 3): its six places and its three maps.
+  const coast: SketchInput[] = [...coastSceneStates(language), ...coastRegionStates(language)].map((row) => ({ id: row.id, state: row.state }));
+  const inputs: SketchInput[] = query.set === "coast" ? coast : query.set === "3a" ? [...scenes, ...maps] : [...scenes, ...maps, plus];
   return <SketchExport inputs={inputs} />;
 }

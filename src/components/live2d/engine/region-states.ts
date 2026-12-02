@@ -4,6 +4,7 @@
 import { engineRegionState, type EngineRegionState } from "@/lib/live2d/engine/region-state";
 import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import { GREYWATER_IDS as I, greywaterPlacements, greywaterPrep, greywaterSnapshot } from "@/lib/ui/preview/greywater-fixture";
+import { COAST_IDS as C, coastPlacements, coastPrep, coastSnapshot } from "@/lib/ui/preview/coast-fixture";
 
 export type RegionStateRow = { id: string; label: string; state: EngineRegionState };
 
@@ -17,5 +18,16 @@ export function regionGlStates(language: EngineLanguage): RegionStateRow[] {
     { id: "region-road", label: ru ? "Край · отряд в пути" : "Region · party on the road", state: build("region", I.anchor, { fromId: I.reach, toId: I.village, progress: 0.45 }) },
     { id: "town-reach", label: ru ? "Город · Веллс-Рич" : "Town · Vell's Reach", state: build("town", I.reach) },
     { id: "town-greywater", label: ru ? "Деревня · Грейуотер" : "Town · Greywater", state: build("town", I.village) },
+  ];
+}
+
+/** ENGINE_2D_3A Part 3: the fresh coast campaign's region and its two settlements at town scale. */
+export function coastRegionStates(language: EngineLanguage): RegionStateRow[] {
+  const snapshot = coastSnapshot(language), placements = coastPlacements(), prep = coastPrep(language);
+  const build = (scale: "region" | "town", anchorId: string) => engineRegionState({ snapshot, placements, prep, scale, anchorId, language, travel: null })!;
+  return [
+    { id: "coast-region", label: "Region · the Saltreach", state: build("region", C.anchor) },
+    { id: "coast-town-gullhaven", label: "Town · Gullhaven", state: build("town", C.gullhaven) },
+    { id: "coast-town-hollow", label: "Town · Brine Hollow", state: build("town", C.hollow) },
   ];
 }

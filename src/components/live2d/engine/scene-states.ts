@@ -8,6 +8,7 @@ import { composeScene } from "@/lib/live2d-gl/scene-compose";
 import { sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { themeOf } from "@/lib/live2d-gl/themes";
 import { GREYWATER, GREYWATER_IDS, GREYWATER_PLACES, greywaterPois, greywaterRegionMap, greywaterSheet, greywaterSnapshot, type GreywaterPlace } from "@/lib/ui/preview/greywater-fixture";
+import { COAST, COAST_IDS, COAST_PLACES, coastPois, coastRegionMap, coastSheet, coastSnapshot } from "@/lib/ui/preview/coast-fixture";
 
 export type SceneStateRow = { id: string; label: string; state: EngineSceneState };
 const TIMES = [["day", "день"], ["night", "ночь"]] as const;
@@ -71,4 +72,21 @@ export function paintedSceneStates(language: EngineLanguage, model: "nano" | "fl
     const label = `${PLACE_WORD[place][ru ? 0 : 1]} · ${ru ? timeRu : time} · ${ru ? (weather === "rain" ? "дождь" : "ясно") : weather}`;
     return { id, label, state };
   })).filter((row): row is SceneStateRow => row !== null));
+}
+
+/** ENGINE_2D_3A Part 3: the fresh coast campaign's six places, each at its own sheet's time of day and weather, no picture
+ * (scene (b), the sketch's source). Synthetic records (src/lib/ui/preview/coast-fixture.ts) through the app's builder. */
+export function coastSceneStates(language: EngineLanguage, painted = false): SceneStateRow[] {
+  const snapshot = coastSnapshot(language);
+  const board = { regionMaps: [coastRegionMap(language)] };
+  return COAST_PLACES.map((place) => {
+    const base = { snapshot, locationId: COAST_IDS[place], sheet: coastSheet(place, language), role: placeRoleOf(board, COAST_IDS[place]), language };
+    const sketch = engineSceneState({ ...base, pois: coastPois(place, language), picture: null })!;
+    if (!painted) return { id: `coast-${place}`, label: `${sketch.title} · ${COAST[place].role}`, state: sketch };
+    // `?set=coast` on the scene preview: (a) over the place's painting, its hotspots where the sketch put the things
+    const at = sketchPositions(composeScene(sketch, themeOf(sketch.placeKind)));
+    const pois = coastPois(place, language).map((row) => (at[row.key] ? { ...row, x: at[row.key].x, y: at[row.key].y } : row));
+    const state = engineSceneState({ ...base, pois, picture: { url: `/preview/live2d/coast/painted/${place}.jpg`, width: 1376, height: 768 } })!;
+    return { id: `coast-${place}`, label: `${state.title} · ${COAST[place].role}`, state };
+  });
 }

@@ -188,8 +188,9 @@ test("the land's words map to a small vocabulary; the invented river never makes
   assert.equal(s.marks.length, 4, "the river adds no place");
   for (const [dx, dy] of [[1, 0], [-1, 0.3], [0.2, -1], [1, 1]]) {
     const p = edgePoint(dx, dy);
-    assert.ok(p.x >= 0.07 - 1e-9 && p.x <= 0.93 + 1e-9 && p.y >= 0.07 - 1e-9 && p.y <= 0.93 + 1e-9, JSON.stringify(p));
-    assert.ok(Math.abs(p.x - 0.5) > 0.42 || Math.abs(p.y - 0.5) > 0.42, "on the edge");
+    // ENGINE_2D_3A: the margin is 0.09 (a way out's thing and its sketch tick stay inside the picture)
+    assert.ok(p.x >= 0.09 - 1e-9 && p.x <= 0.91 + 1e-9 && p.y >= 0.09 - 1e-9 && p.y <= 0.91 + 1e-9, JSON.stringify(p));
+    assert.ok(Math.abs(p.x - 0.5) > 0.40 || Math.abs(p.y - 0.5) > 0.40, "on the edge");
   }
 });
 

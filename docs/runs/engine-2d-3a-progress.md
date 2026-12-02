@@ -107,3 +107,64 @@ Branch `claude/engine-2d-3a` from `origin/claude/engine-2d-2` (ce66cce7, which c
   / 0; median +0.1 %; 4.8 % of pixels changed by > 32 levels at 344 px, mean 5.4 levels: roof texture, chimney smoke,
   gardens); **Vell's Reach v2 not kept** by the rule (max 100: the one miss of the base painting — the inn painted across
   the river — stays; median 1.3 → 1.4).
+
+## Part 3 — any campaign, same package
+
+- **Kinds 9 → 21** (`PLACE_KIND_WORDS`, documented with each kind's theme and map thing in
+  `docs/runs/engine-2d-3a/kind-map.md`, written from the code by `scripts/engine/engine-2d-3a-kinds.mjs`): mine, village,
+  town, road, ford, bridge, inn, hall, temple, market, gate, tower, ruin, cave, forest, camp, farm, harbour, cemetery,
+  dungeon, `other`. Twelve new scene themes (`scene-kinds.ts`; the ford keeps the battle map's ford materials), twelve
+  new map things (shader codes 9–20). **One rule fix:** a head noun that names a building of some trade («office»,
+  «house», «shop», …) lets only a building kind decide from the other words — «mine office» was a `mine` (Greywater's
+  Mine Office was painted as a headframe at the square in Part 2); now `other`; «manor house» stays `hall`.
+- **The town layout's spacing**, found on the coast's Gullhaven (8 marks): things are up to 24 px wide, the layout kept
+  18 px between centres and ignored the ways out; now 26 px from every place and every way out, and the next clear node
+  is taken instead of rotating in place (rings 32 / 52 / 70 px). The shader skipped pixels farther than 14 px from a
+  thing before drawing its tick (clipping the ticks of the gate, harbour and tower things): now 16. A way out sits 9 %
+  from the map's edge (was 7 %), so a tall thing's tick stays on the picture. Read-back on the coast: **20 of 20 at
+  0 px**. (Part 2's Greywater sketches and paintings were made with the earlier spacing; they are kept as made.)
+- **«The look of this world»** (item 8): `src/lib/visual-frame/look.ts` (words check, prompt, label, fixture words),
+  `src/lib/server/media/look.ts` (`pictures.look.candidates`: three FLUX.2 [pro] pictures with the server's `FAL_KEY`,
+  stored at once as style references in the campaign's private media; `pictures.look.save`: the picked one becomes the
+  campaign's active style, the owner's words its text — Settings → World style shows it as a version),
+  `src/components/bootstrap/look-step.tsx` (in the wizard's DM step and in Settings → World style). Without `FAL_KEY`
+  the step says pictures need it and the wizard goes on. The preview (and any test) shows the fixture's three pictures
+  and sends nothing: `scripts/engine/check-look-step.mjs` **22/22** (desktop and phone; 0 requests sent, 0 off-site, 0
+  errors), screenshots `docs/runs/engine-2d-3a/look/`.
+  - **The prompt had to change.** FLUX.2 [pro]'s content checker refused (422, not billed) the first prompt — «A
+    painting that sets the look of a fantasy role-playing world, as its owner describes it: «…»» — and every variant
+    with «the words describe» / «as its owner describes it»; five test calls ($0.15 for the four that passed) found a
+    form that passes: «A hand-painted landscape of a fantasy role-playing world: <words>.» + the subject + «No text…».
+    The server makes one plain re-submit («A hand-painted landscape: <words>.») after a refusal, never a loop.
+- **The fresh campaign** (item 9): `src/lib/ui/preview/coast-fixture.ts` — «the Saltreach», written from kinds only: six
+  places (Gullhaven, a harbour town; Brine Hollow, a fishing village; the Pinewood Road; the Old Watch, a ruined
+  watchtower; the Smugglers' Camp; the Drowned Bells, a sea cave), ten places inside the two settlements, five routes,
+  six scene sheets with shapes, states, weather and time of day. The roles were written as a DM would, before checking
+  them against the kind map.
+  - **The look:** three candidates from `LOOK_FIXTURE_WORDS` through the wizard's own prompt
+    (`scripts/engine/engine-2d-3a-coast.mjs`; `public/preview/live2d/coast/look-{a,b,c}.jpg`); the session picked **a**
+    (a watercolour plate; b drew an old-book paper border with a signature, c is greyer and signed), cropped above its
+    faux signature → `style.jpg`.
+  - **Painted on Nano Banana Pro** (Part 2's truer painter): 6 scenes + the region + 2 towns; the prompt now carries each
+    sheet's light, time of day and weather. Ruler: `docs/runs/engine-2d-3a/coast/paint/measure.md`; rows
+    `coast/rows/`; the previews `?set=coast` on scene-gl (a: over the paintings, hotspots at the sketch's points; b:
+    composed) and region-gl, screenshots `coast/screens/`.
+  - **Fell to `other`:** 4 of 16 roles — «harbourmaster's house» (a building noun), «net loft», «smokehouse», «boat
+    slipway»: the words the map must learn (loft, smokehouse, slipway; a house of a trade). «ruined watchtower» is a
+    `tower` (the head noun): the map draws a whole tower; Nano painted it ruined from the look words — the ruler then
+    counts «other». Likewise Nano painted the harbourmaster's house as a tall house with a weather vane (its look words),
+    not the `other` cairn.
+  - **Thin sketches:** the renderer has no sea — the coast region's terrain words (bay, shore, cove, dunes, marsh) map to
+    nothing, so the region sketch is green land with a river (Nano painted a coastline from the words anyway); the harbour
+    street has no water in its sketch (Nano painted the quay's water below the steps); the upturned boat has no shape
+    word and is drawn as a small crate; the well and the net rack read as a box and a fence to the ruler; the bell frame
+    is drawn as a tower; the beacon basket as a stool. The ruler finds 31 of 37 things on the six scene sketches
+    themselves (all 20 on the maps).
+  - **Style drift:** one consistent grey watercolour across the nine; the cave came back with a paper border like a book
+    plate (the words say «plates in an old travel book»); the maps run warmer (tan, yellow) than the grey scenes.
+- `docs/PLAY_PAINTED_PROMPT.md` (item 10): the owner's local-session prompt — this branch, the sandbox with the real DM,
+  a new campaign with his own world words, the look picked in the wizard, play to the end of the first fight, every
+  scene on arrival, the region map and a town map; the previews of the coast campaign's painted layer; what was out of
+  place written in `docs/runs/engine-2d-3a-play/notes.md` on a new branch. It says plainly that the obedient painted
+  layer is not in the game yet (preview pages only).
+- Ledger after Part 3: **$5.09** (190 lines).

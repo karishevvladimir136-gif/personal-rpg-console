@@ -22,6 +22,7 @@ import {
   signedPictureUrl,
   signedStyleReferenceUrl,
 } from "@/lib/server/media/pictures-store";
+import { lookCandidates, saveLook } from "@/lib/server/media/look";
 import { autopilotStep, draftVisualProfile, queueFatePortraits, requestAnchor, requestFrame, restyleCampaign, type Schedule } from "@/lib/server/media/pictures-service";
 import { publicJson, errorResponse } from "@/lib/persistence/route-response";
 import { exactKeys } from "@/lib/visual-frame/real-frame";
@@ -116,6 +117,9 @@ async function picturesAction(action: string, campaignId: string, input: unknown
     case "pictures.hide": return hidePicture(campaignId, input);
     case "pictures.profile.save": return saveVisualProfile(campaignId, input);
     case "pictures.profile.draft": return draftVisualProfile(campaignId, input);
+    // ENGINE_2D_3A: «The look of this world» — three candidates from the owner's words, then the pick.
+    case "pictures.look.candidates": return lookCandidates(campaignId, input);
+    case "pictures.look.save": return saveLook(campaignId, input);
     default: throw new PersistenceError("validation");
   }
 }

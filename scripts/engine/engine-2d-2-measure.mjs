@@ -196,7 +196,7 @@ function table4(prefix = "3a-", out = "docs/runs/engine-2d-3a/paint/measure.md",
       within: keys.filter((key) => ruler[key] && ruler[key].max <= 10 && ruler[key].median <= 3 && ruler[key].lost + ruler[key].other === 0).length };
   };
   const pooled = (label, keys) => { const p = pool(keys); return `| ${label} | ${p.max} / ${p.median} / ${p.lost} + ${p.other} of ${p.n} | ${p.within} of ${keys.length} |`; };
-  const extra = Object.keys(ruler).filter((key) => key.startsWith(prefix) && /-(v\d|detail)$/.test(key));
+  const extra = Object.keys(ruler).filter((key) => key.startsWith(prefix) && /-(v\d|detail)$/.test(key) && [...scenes, ...maps].some((id) => key.startsWith(`${prefix}${id}-`)));
   const lines = [
     `| picture | the sketch itself | ${Object.values(painters).join(" | ")} |`,
     `|---|---|${Object.keys(painters).map(() => "---|").join("")}`,
@@ -208,10 +208,13 @@ function table4(prefix = "3a-", out = "docs/runs/engine-2d-3a/paint/measure.md",
     "| pooled | max / median / lost + other | pictures within the target |",
     "|---|---|---|",
     ...Object.entries(painters).flatMap(([p, label]) => [pooled(`${label} — scenes`, scenes.map((id) => `${prefix}${id}-${p}`)), pooled(`${label} — maps`, maps.map((id) => `${prefix}${id}-${p}`))]),
-    ...(ruler[`${prefix}town-reach-nano-v2`] ? [pooled("Nano Banana Pro — maps, Vell's Reach on prompt v2", maps.map((id) => `${prefix}${id}-nano${id === "town-reach" ? "-v2" : ""}`))] : []),
+    ...(maps.includes("town-reach") && ruler[`${prefix}town-reach-nano-v2`] ? [pooled("Nano Banana Pro — maps, Vell's Reach on prompt v2", maps.map((id) => `${prefix}${id}-nano${id === "town-reach" ? "-v2" : ""}`))] : []),
     pooled("the sketches themselves — scenes", scenes.map((id) => `${prefix}sketch-${id}`)), pooled("the sketches themselves — maps", maps.map((id) => `${prefix}sketch-${id}`)),
   ];
   writeFileSync(out, lines.join("\n") + "\n");
   console.log(lines.join("\n"));
 }
-if (command === "table4") table4();
+if (command === "table4" && process.argv[3] === "coast")
+  table4("3a-", "docs/runs/engine-2d-3a/coast/paint/measure.md", ["coast-gullhaven", "coast-hollow", "coast-pinewood", "coast-watch", "coast-camp", "coast-bells"],
+    ["coast-region", "coast-town-gullhaven", "coast-town-hollow"], { nano: "Nano Banana Pro" });
+else if (command === "table4") table4();

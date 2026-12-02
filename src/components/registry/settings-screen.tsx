@@ -26,6 +26,7 @@ import { useAutopilot } from "./visual-autopilot";
 import { MusicBlock } from "./music-settings";
 import { Panel, Plate, registry as r, Segmented, Switch, useCopy, useSubjectImage, type SubjectRef } from "./primitives";
 import { OwnerSecretsPanel } from "./owner-secrets";
+import { LookOfWorld } from "../bootstrap/look-step";
 import s from "./settings.module.css";
 
 type ProviderInfo = { fal: { configured: boolean; persistence: boolean }; openai?: { configured: boolean } } | null;
@@ -681,6 +682,12 @@ function StylePanel({ data, samples }: { data: CampaignSnapshot; samples: (Subje
             <div className={s.samples}>
               {samples.map((row) => <SampleThumb key={row.id} subject={row} name={c(`образец: ${row.name}`, `sample: ${row.name}`)} />)}
             </div>
+            {/* ENGINE_2D_3A: the wizard's «The look of this world», here to change it later (three candidates, the pick saved). */}
+            <details>
+              <summary className={r.small}>{c("Облик этого мира: нарисовать три облика по словам", "The look of this world: draw three looks from words")}</summary>
+              <LookOfWorld language={data.settings.values.language === "ru" ? "ru" : "en"} campaignId={data.campaign.id} preview={!!pictures?.preview}
+                initialWords={active?.styleText ?? ""} onSaved={() => void pictures?.refresh()} />
+            </details>
             {versions.length > 0 && (
               <details>
                 <summary className={r.small}>{c(`Версии стиля (${versions.length})`, `Style versions (${versions.length})`)}</summary>

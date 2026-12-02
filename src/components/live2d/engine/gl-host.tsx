@@ -98,7 +98,9 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
 
 const TOD_RU = { dawn: "рассвет", day: "день", dusk: "сумерки", night: "ночь" } as const;
 const WEATHER_RU = { clear: "ясно", overcast: "пасмурно", rain: "дождь", snow: "снег", fog: "туман" } as const;
-const KIND_RU: Record<PlaceKind, string> = { mine: "шахта", village: "деревня", road: "дорога", inn: "трактир", hall: "зал", town: "город", temple: "храм", bridge: "мост", other: "другое" };
+const KIND_RU: Record<PlaceKind, string> = { mine: "шахта", village: "деревня", town: "город", road: "дорога", ford: "брод", bridge: "мост", inn: "трактир", hall: "зал",
+  temple: "храм", market: "рынок", gate: "ворота", tower: "башня", ruin: "руины", cave: "пещера", forest: "лес", camp: "лагерь", farm: "ферма", harbour: "гавань",
+  cemetery: "кладбище", dungeon: "подземелье", other: "другое" };
 
 /** What the records say about the scene, in words: kind, time, weather, light; what is not on screen. */
 function SceneFacts({ scene, variant }: { scene: EngineSceneState; variant: SceneVariant }) {

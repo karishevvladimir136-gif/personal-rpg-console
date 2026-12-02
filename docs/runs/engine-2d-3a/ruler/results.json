@@ -9644,5 +9644,1715 @@
   "other": 0,
   "max": 2.6,
   "median": 1.6
+ },
+ "3a-sketch-coast-gullhaven": {
+  "id": "coast-gullhaven",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-gullhaven-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00833,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "sea-gate",
+    "answer": "yes",
+    "saw": "arched iron portcullis gate in wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.2,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "fish-stall",
+    "answer": "yes",
+    "saw": "wooden counter/stall with open top",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.45,
+     "y": 0.5
+    },
+    "displacement": 0
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "single brown barrel",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.675,
+     "y": 0.625
+    },
+    "displacement": 0
+   },
+   {
+    "key": "lamp-post",
+    "answer": "yes",
+    "saw": "wooden post with lamp head",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.325,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "net-rack",
+    "answer": "other",
+    "saw": "spiked iron/wooden fence section, no nets",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.8,
+     "y": 0.3333
+    },
+    "displacement": 100
+   },
+   {
+    "key": "water-steps",
+    "answer": "yes",
+    "saw": "stepped wooden/stone stairs shape at bottom edge",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 6,
+  "found": 5,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 1.3
+ },
+ "3a-coast-gullhaven-nano": {
+  "id": "coast-gullhaven",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-gullhaven-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00831,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "sea-gate",
+    "answer": "yes",
+    "saw": "arched iron gate in stone arch",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.25
+    },
+    "displacement": 0
+   },
+   {
+    "key": "fish-stall",
+    "answer": "yes",
+    "saw": "fish counter with fish on ice",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.45,
+     "y": 0.5
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "barrels",
+    "answer": "yes",
+    "saw": "stack of wooden salt barrels",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.675,
+     "y": 0.625
+    },
+    "displacement": 2
+   },
+   {
+    "key": "lamp-post",
+    "answer": "yes",
+    "saw": "iron lamp post with lit lantern",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.325,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "net-rack",
+    "answer": "yes",
+    "saw": "nets hanging on poles",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.8,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "water-steps",
+    "answer": "yes",
+    "saw": "stone steps meeting the water at the top of the crop",
+    "cx": 0.4,
+    "cy": 0.2,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 8.2
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 8.2,
+  "median": 1.5
+ },
+ "3a-sketch-coast-hollow": {
+  "id": "coast-hollow",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-hollow-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008218,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "cottage-door",
+    "answer": "yes",
+    "saw": "brown door in a wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "net-racks",
+    "answer": "yes",
+    "saw": "wooden rack-like frame with spiked poles",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.7,
+     "y": 0.3333
+    },
+    "displacement": 0
+   },
+   {
+    "key": "cauldron-fire",
+    "answer": "yes",
+    "saw": "orange flame on a dark base",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.475,
+     "y": 0.5
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "well",
+    "answer": "other",
+    "saw": "grey stone chest or box, no windlass",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 100
+   },
+   {
+    "key": "upturned-boat",
+    "answer": "other",
+    "saw": "small brown box or crate",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.825,
+     "y": 0.7083
+    },
+    "displacement": 100
+   },
+   {
+    "key": "dune-track",
+    "answer": "yes",
+    "saw": "dark arched opening in the wall",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 6,
+  "found": 4,
+  "lost": 0,
+  "other": 2,
+  "max": 100,
+  "median": 1.3
+ },
+ "3a-coast-hollow-nano": {
+  "id": "coast-hollow",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-hollow-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008308,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "cottage-door",
+    "answer": "yes",
+    "saw": "low dark door in a tarred plank wall",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.3,
+     "y": 0.25
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "net-racks",
+    "answer": "yes",
+    "saw": "pole rack with nets hanging",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.7,
+     "y": 0.3333
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "cauldron-fire",
+    "answer": "yes",
+    "saw": "fire burning under a cauldron",
+    "cx": 0.5,
+    "cy": 0.7,
+    "point": {
+     "x": 0.475,
+     "y": 0.5
+    },
+    "displacement": 5.4
+   },
+   {
+    "key": "well",
+    "answer": "yes",
+    "saw": "stone well with windlass",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.15,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "upturned-boat",
+    "answer": "yes",
+    "saw": "upturned patched wooden hull",
+    "cx": 0.5,
+    "cy": 0.4,
+    "point": {
+     "x": 0.825,
+     "y": 0.7083
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "dune-track",
+    "answer": "yes",
+    "saw": "arched opening with a track leading out",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.95,
+     "y": 0.25
+    },
+    "displacement": 4
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 5.4,
+  "median": 2.7
+ },
+ "3a-sketch-coast-pinewood": {
+  "id": "coast-pinewood",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-pinewood-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009246,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "pines",
+    "answer": "yes",
+    "saw": "green tree with a trunk",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.15,
+     "y": 0.2917
+    },
+    "displacement": 0
+   },
+   {
+    "key": "milestone",
+    "answer": "yes",
+    "saw": "grey stone on the sandy road",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.425,
+     "y": 0.625
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "fallen-trunk",
+    "answer": "yes",
+    "saw": "grey horizontal slab lying on the ground",
+    "cx": 0.5,
+    "cy": 0.68,
+    "point": {
+     "x": 0.725,
+     "y": 0.6667
+    },
+    "displacement": 4.8
+   },
+   {
+    "key": "woodcart",
+    "answer": "yes",
+    "saw": "wooden cart with wheel and handle",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.85,
+     "y": 0.5
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "brown post with a small flag-like arm",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.575,
+     "y": 0.4167
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "road-harbour",
+    "answer": "yes",
+    "saw": "sandy road with a marker stone at the west edge",
+    "cx": 0.5,
+    "cy": 0.65,
+    "point": {
+     "x": 0.025,
+     "y": 0.6667
+    },
+    "displacement": 4
+   },
+   {
+    "key": "track-cove",
+    "answer": "yes",
+    "saw": "sandy track with a stone at the bottom edge",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": 0,
+  "other": 0,
+  "max": 4.8,
+  "median": 2.7
+ },
+ "3a-coast-pinewood-nano": {
+  "id": "coast-pinewood",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-pinewood-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009336,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "pines",
+    "answer": "no",
+    "saw": "only a pine branch tip at the top right; the crop centre is empty grass and sky",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.15,
+     "y": 0.2917
+    },
+    "displacement": 100
+   },
+   {
+    "key": "milestone",
+    "answer": "yes",
+    "saw": "small grey stone on the path",
+    "cx": 0.45,
+    "cy": 0.55,
+    "point": {
+     "x": 0.425,
+     "y": 0.625
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "fallen-trunk",
+    "answer": "yes",
+    "saw": "mossy fallen log",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.725,
+     "y": 0.6667
+    },
+    "displacement": 0
+   },
+   {
+    "key": "woodcart",
+    "answer": "yes",
+    "saw": "wooden cart loaded with brushwood",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.85,
+     "y": 0.5
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "signpost",
+    "answer": "yes",
+    "saw": "wooden signpost with Harbour and Cove arms",
+    "cx": 0.55,
+    "cy": 0.55,
+    "point": {
+     "x": 0.575,
+     "y": 0.4167
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "road-harbour",
+    "answer": "other",
+    "saw": "a grey boulder at the left edge of the picture, not a path or opening",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.025,
+     "y": 0.6667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "track-cove",
+    "answer": "other",
+    "saw": "a grey boulder at the bottom edge, not a path",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.6,
+     "y": 0.9583
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 7,
+  "found": 4,
+  "lost": 1,
+  "other": 2,
+  "max": 100,
+  "median": 1.5
+ },
+ "3a-sketch-coast-watch": {
+  "id": "coast-watch",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-watch-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00869,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "tower-door",
+    "answer": "yes",
+    "saw": "doorway with a dark opening in a brown frame",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "broken-stair",
+    "answer": "yes",
+    "saw": "short brown stair block with a leaning pole",
+    "cx": 0.4,
+    "cy": 0.7,
+    "point": {
+     "x": 0.8,
+     "y": 0.2917
+    },
+    "displacement": 5.5
+   },
+   {
+    "key": "beacon",
+    "answer": "other",
+    "saw": "a small dark three-legged stool or brazier shape, with no pole",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.625,
+     "y": 0.5
+    },
+    "displacement": 100
+   },
+   {
+    "key": "fallen-stones",
+    "answer": "yes",
+    "saw": "a grey dome-shaped heap of stone",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.225,
+     "y": 0.5833
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "slit-wall",
+    "answer": "other",
+    "saw": "a wooden fence in front of a plain wall; no arrow slits",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.125,
+     "y": 0.3333
+    },
+    "displacement": 100
+   },
+   {
+    "key": "cliff-path",
+    "answer": "yes",
+    "saw": "a lighter path patch at the bottom edge",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.5,
+     "y": 0.9583
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 4,
+  "lost": 0,
+  "other": 2,
+  "max": 100,
+  "median": 5.5
+ },
+ "3a-coast-watch-nano": {
+  "id": "coast-watch",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-watch-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.00882,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "tower-door",
+    "answer": "yes",
+    "saw": "open dark doorway with a door leaf swung open",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.45,
+     "y": 0.25
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "broken-stair",
+    "answer": "yes",
+    "saw": "wooden staircase with a handrail",
+    "cx": 0.55,
+    "cy": 0.6,
+    "point": {
+     "x": 0.8,
+     "y": 0.2917
+    },
+    "displacement": 2.8
+   },
+   {
+    "key": "beacon",
+    "answer": "yes",
+    "saw": "iron basket on a pole; only the pole and the lower part of the basket are visible at the left edge of the crop",
+    "cx": 0.1,
+    "cy": 0.4,
+    "point": {
+     "x": 0.625,
+     "y": 0.5
+    },
+    "displacement": 6.6
+   },
+   {
+    "key": "fallen-stones",
+    "answer": "yes",
+    "saw": "heap of fallen dark stones",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.225,
+     "y": 0.5833
+    },
+    "displacement": 0
+   },
+   {
+    "key": "slit-wall",
+    "answer": "other",
+    "saw": "a wooden fence in front of a stone wall; there are no arrow slits visible",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.125,
+     "y": 0.3333
+    },
+    "displacement": 100
+   },
+   {
+    "key": "cliff-path",
+    "answer": "yes",
+    "saw": "muddy path on the ground at the bottom edge of the picture",
+    "cx": 0.5,
+    "cy": 0.3,
+    "point": {
+     "x": 0.5,
+     "y": 0.9583
+    },
+    "displacement": 5.4
+   }
+  ],
+  "n": 6,
+  "found": 5,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 5.4
+ },
+ "3a-sketch-coast-camp": {
+  "id": "coast-camp",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-camp-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008322,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "fire-pit",
+    "answer": "yes",
+    "saw": "orange flame shape with dark marks and gray stones at its base",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "crates",
+    "answer": "yes",
+    "saw": "tan rectangular crate",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.775,
+     "y": 0.4583
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "kegs",
+    "answer": "yes",
+    "saw": "brown barrel",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.875,
+     "y": 0.625
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "lean-to",
+    "answer": "yes",
+    "saw": "wooden fence-like frame",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.225,
+     "y": 0.3333
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "lookout",
+    "answer": "yes",
+    "saw": "tall pole with a flag",
+    "cx": 0.53,
+    "cy": 0.55,
+    "point": {
+     "x": 0.625,
+     "y": 0.3333
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "dune-path",
+    "answer": "yes",
+    "saw": "gray marker stone on a sandy path at the left edge",
+    "cx": 0.5,
+    "cy": 0.7,
+    "point": {
+     "x": 0.025,
+     "y": 0.8333
+    },
+    "displacement": 5.3
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 5.3,
+  "median": 1.4
+ },
+ "3a-coast-camp-nano": {
+  "id": "coast-camp",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-camp-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.016622,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "fire-pit",
+    "answer": "no",
+    "saw": "sandy dune with grass; flame only at the corner",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.5,
+     "y": 0.5
+    },
+    "displacement": 100
+   },
+   {
+    "key": "crates",
+    "answer": "other",
+    "saw": "sailcloth tarp at centre; crate is only at the lower edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.775,
+     "y": 0.4583
+    },
+    "displacement": 100
+   },
+   {
+    "key": "kegs",
+    "answer": "yes",
+    "saw": "wooden barrels",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.875,
+     "y": 0.625
+    },
+    "displacement": 2
+   },
+   {
+    "key": "lean-to",
+    "answer": "no",
+    "saw": "trees and sky; driftwood only at the lower right corner",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.225,
+     "y": 0.3333
+    },
+    "displacement": 100
+   },
+   {
+    "key": "lookout",
+    "answer": "yes",
+    "saw": "wooden pole with rope binding",
+    "cx": 0.54,
+    "cy": 0.55,
+    "point": {
+     "x": 0.625,
+     "y": 0.3333
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "dune-path",
+    "answer": "yes",
+    "saw": "sandy dirt path through dunes",
+    "cx": 0.6,
+    "cy": 0.6,
+    "point": {
+     "x": 0.025,
+     "y": 0.8333
+    },
+    "displacement": 3.1
+   }
+  ],
+  "n": 6,
+  "found": 3,
+  "lost": 2,
+  "other": 1,
+  "max": 100,
+  "median": 100
+ },
+ "3a-sketch-coast-bells": {
+  "id": "coast-bells",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-bells-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008272,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "sea-mouth",
+    "answer": "yes",
+    "saw": "dark stone arched opening",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.1,
+     "y": 0.1667
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "tide-pool",
+    "answer": "yes",
+    "saw": "dark oval pit in the ground",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.35,
+     "y": 0.7083
+    },
+    "displacement": 0
+   },
+   {
+    "key": "bell-frame",
+    "answer": "other",
+    "saw": "a crenellated brown tower, no bell or beam visible",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.6,
+     "y": 0.1667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "wet-rocks",
+    "answer": "yes",
+    "saw": "grey dome-shaped rock",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.775,
+     "y": 0.6667
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "ledge-chest",
+    "answer": "yes",
+    "saw": "small tan rectangular chest",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.875,
+     "y": 0.375
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "rock-steps",
+    "answer": "yes",
+    "saw": "staircase with railing",
+    "cx": 0.6,
+    "cy": 0.55,
+    "point": {
+     "x": 0.9,
+     "y": 0.4583
+    },
+    "displacement": 2
+   }
+  ],
+  "n": 6,
+  "found": 5,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 1.3
+ },
+ "3a-coast-bells-nano": {
+  "id": "coast-bells",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-bells-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.015392,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "sea-mouth",
+    "answer": "yes",
+    "saw": "rock arch edge with sea sky beyond",
+    "cx": 0.6,
+    "cy": 0.6,
+    "point": {
+     "x": 0.1,
+     "y": 0.1667
+    },
+    "displacement": 3.1
+   },
+   {
+    "key": "tide-pool",
+    "answer": "yes",
+    "saw": "dark pool water with stone rim",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.35,
+     "y": 0.7083
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "bell-frame",
+    "answer": "no",
+    "saw": "bare rock wall at the centre, only a wooden beam corner at the lower left edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.6,
+     "y": 0.1667
+    },
+    "displacement": 100
+   },
+   {
+    "key": "wet-rocks",
+    "answer": "yes",
+    "saw": "wet boulders",
+    "cx": 0.4,
+    "cy": 0.4,
+    "point": {
+     "x": 0.775,
+     "y": 0.6667
+    },
+    "displacement": 3.1
+   },
+   {
+    "key": "ledge-chest",
+    "answer": "yes",
+    "saw": "copper-bound wooden chest",
+    "cx": 0.6,
+    "cy": 0.65,
+    "point": {
+     "x": 0.875,
+     "y": 0.375
+    },
+    "displacement": 4.3
+   },
+   {
+    "key": "rock-steps",
+    "answer": "other",
+    "saw": "the wooden chest on the ledge, not steps",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.9,
+     "y": 0.4583
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 6,
+  "found": 4,
+  "lost": 1,
+  "other": 1,
+  "max": 100,
+  "median": 4.3
+ },
+ "3a-sketch-coast-region": {
+  "id": "coast-region",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-region-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009674,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "cluster of nine roofs in three rows",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.2,
+     "y": 0.36
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden signpost with two arms",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.5,
+     "y": 0.3
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "four cottage roofs",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.62,
+     "y": 0.72
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "tall round stone tower with pointed roof",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.1,
+     "y": 0.12
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "two canvas tents and a campfire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.86,
+     "y": 0.52
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "dark cave mouth in grey rock mound",
+    "cx": 0.49,
+    "cy": 0.5,
+    "point": {
+     "x": 0.678,
+     "y": 0.528
+    },
+    "displacement": 0.1
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 0.1
+ },
+ "3a-coast-region-nano": {
+  "id": "coast-region",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-region-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009814,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000050",
+    "answer": "yes",
+    "saw": "walled town with a dense cluster of roofs",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.2,
+     "y": 0.36
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden signpost with two arms at a path junction",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.5,
+     "y": 0.3
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000051",
+    "answer": "yes",
+    "saw": "small cluster of dark cottages",
+    "cx": 0.5,
+    "cy": 0.6,
+    "point": {
+     "x": 0.62,
+     "y": 0.72
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "round stone tower with pointed roof on rocks",
+    "cx": 0.5,
+    "cy": 0.4,
+    "point": {
+     "x": 0.1,
+     "y": 0.12
+    },
+    "displacement": 2.7
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "two tents and a campfire on sand",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.86,
+     "y": 0.52
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000055",
+    "answer": "yes",
+    "saw": "dark cave mouth in grey rock mound with pool",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.678,
+     "y": 0.528
+    },
+    "displacement": 0.1
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 2.7,
+  "median": 1.4
+ },
+ "3a-sketch-coast-town-gullhaven": {
+  "id": "coast-town-gullhaven",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-town-gullhaven-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011872,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "stone quay with blue water, pier and boat",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.381,
+     "y": 0.703
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "red-roofed house with fenced yard beside it",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.528,
+     "y": 0.395
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000062",
+    "answer": "yes",
+    "saw": "three striped-awning stalls on a paved patch",
+    "cx": 0.5,
+    "cy": 0.47,
+    "point": {
+     "x": 0.563,
+     "y": 0.546
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000063",
+    "answer": "yes",
+    "saw": "tall round stone tower with pointed roof",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.443,
+     "y": 0.363
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000064",
+    "answer": "yes",
+    "saw": "grey stone cairn on a pale circle",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.491,
+     "y": 0.703
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000065",
+    "answer": "yes",
+    "saw": "gatehouse with two stone towers and dark arch",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.333,
+     "y": 0.555
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden signpost with two arms",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.91,
+     "y": 0.418
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "tall round stone tower with pointed roof",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.329,
+     "y": 0.09
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 8,
+  "found": 8,
+  "lost": 0,
+  "other": 0,
+  "max": 0.8,
+  "median": 0.1
+ },
+ "3a-coast-town-gullhaven-nano": {
+  "id": "coast-town-gullhaven",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-town-gullhaven-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.012312,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000060",
+    "answer": "other",
+    "saw": "a small round-roofed house with a side annex near a river, not a quay, pier or boat",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.381,
+     "y": 0.703
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "a large timber-framed inn with a big roof, with a fence beside it",
+    "cx": 0.62,
+    "cy": 0.4,
+    "point": {
+     "x": 0.528,
+     "y": 0.395
+    },
+    "displacement": 3.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000062",
+    "answer": "yes",
+    "saw": "three striped-awning market stalls on a paved patch",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.563,
+     "y": 0.546
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000063",
+    "answer": "yes",
+    "saw": "a tall round white stone tower with a pointed roof",
+    "cx": 0.55,
+    "cy": 0.45,
+    "point": {
+     "x": 0.443,
+     "y": 0.363
+    },
+    "displacement": 1.5
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000064",
+    "answer": "other",
+    "saw": "a narrow tower-like house with a weathervane, not a cairn of stones",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.491,
+     "y": 0.703
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000065",
+    "answer": "yes",
+    "saw": "a gatehouse with two stone towers and an arched portcullis gate",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.333,
+     "y": 0.555
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "a wooden signpost with two arms on a dirt road",
+    "cx": 0.52,
+    "cy": 0.5,
+    "point": {
+     "x": 0.91,
+     "y": 0.418
+    },
+    "displacement": 0.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "answer": "other",
+    "saw": "a ruined square stone tower with crenellations, not round with a pointed roof",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.329,
+     "y": 0.09
+    },
+    "displacement": 100
+   }
+  ],
+  "n": 8,
+  "found": 5,
+  "lost": 0,
+  "other": 3,
+  "max": 100,
+  "median": 3.3
+ },
+ "3a-sketch-coast-town-hollow": {
+  "id": "coast-town-hollow",
+  "file": "docs/runs/engine-2d-3a/coast/sketch/coast-town-hollow-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009614,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "grey stone cairn at centre",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.696,
+     "y": 0.337
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000071",
+    "answer": "yes",
+    "saw": "grey stone cairn at centre",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.457,
+     "y": 0.349
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000072",
+    "answer": "yes",
+    "saw": "hall-like building with a tall pointed tower",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.429,
+     "y": 0.845
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000073",
+    "answer": "yes",
+    "saw": "grey stone cairn at centre",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.589,
+     "y": 0.425
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden signpost with two arms",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.383,
+     "y": 0.09
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "two canvas tents with a campfire",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.91,
+     "y": 0.158
+    },
+    "displacement": 0.6
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 1.4,
+  "median": 1.3
+ },
+ "3a-coast-town-hollow-nano": {
+  "id": "coast-town-hollow",
+  "file": "docs/runs/engine-2d-3a/coast/paint/coast-town-hollow-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3a/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.013974,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "grey stone beehive-shaped mound",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.696,
+     "y": 0.337
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000071",
+    "answer": "other",
+    "saw": "a house with a roof on a round plaza",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.457,
+     "y": 0.349
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000072",
+    "answer": "yes",
+    "saw": "church with pointed spire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.429,
+     "y": 0.845
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000073",
+    "answer": "yes",
+    "saw": "domed stone mound with smoke",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.589,
+     "y": 0.425
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden two-armed signpost",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.383,
+     "y": 0.09
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "two tents and a campfire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.91,
+     "y": 0.158
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 5,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 0
  }
 }

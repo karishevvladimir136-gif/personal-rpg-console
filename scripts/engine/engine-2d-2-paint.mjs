@@ -202,7 +202,7 @@ export async function paintPrompt3(id, setDir = `${SET_3A}/sketch`, options = {}
   const plain = "No people, no text, no letters, no labels, no legend, no signature, no frame, no border.";
   if (map) {
     const { mapThingWords } = await import("../../src/lib/live2d-gl/region-things.ts");
-    const town = id.startsWith("town") || options.town;
+    const town = id.startsWith("town") || id.includes("-town-") || options.town;
     const looks = options.looks ?? (await import("./engine-2d-3a-sheets.mjs")).looksOf(id);
     return [
       `Paint over the first image. It is a flat sketch of ${town ? "a town's map" : "a region map"} for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.`,
@@ -218,13 +218,15 @@ export async function paintPrompt3(id, setDir = `${SET_3A}/sketch`, options = {}
   }
   const { sheetOf } = await import("./engine-2d-3a-sheets.mjs");
   const { sheet, summary, never } = sheetOf(id);
+  // the sheet's own light, time of day and weather when it has them (the coast's sheets); else ENGINE_2D_2's daylight
+  const light = sheet.weather || sheet.timeOfDay ? `The light: ${sheet.light}. Time of day: ${sheet.timeOfDay ?? "day"}; weather: ${sheet.weather ?? "clear"}.` : "Daylight, clear weather.";
   const known = positions[id].positions;
   return [
     "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.",
     `Turn it into a finished painting in the style of the second image (${style}).`,
     `The place: ${summary}`,
     `The things, as drawn: ${sheet.features.filter((row) => known[row.key]).map((row) => `${row.label}${row.description ? ` (${row.description.replace(/\.$/, "")})` : ""} — ${where3(known[row.key])}`).join("; ")}.`,
-    `${rule} Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. Daylight, clear weather.`,
+    `${rule} Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. ${light}`,
     // the canny painter is a plain diffusion model with no negative prompt: naming what must not show draws it
     never.length && !options.noNever ? `Must not show: ${never.join("; ")}.` : "",
     plain,
@@ -288,7 +290,7 @@ export async function paint3(id, model, options = {}) {
   return latest[tag];
 }
 const flag3 = (name) => { const args = process.argv.slice(2), at = args.indexOf(name); return at >= 0 ? args[at + 1] : undefined; };
-if (command === "paint3") await paint3(id, arg, { ticks: process.argv.includes("--ticks"), tag: flag3("--tag"), controlScale: flag3("--scale") !== undefined ? Number(flag3("--scale")) : undefined, controlEnd: flag3("--end") !== undefined ? Number(flag3("--end")) : undefined, edges: process.argv.includes("--edges") });
+if (command === "paint3") await paint3(id, arg, { setDir: flag3("--set"), outDir: flag3("--out"), style: flag3("--style"), styleWords: flag3("--words"), ticks: process.argv.includes("--ticks"), tag: flag3("--tag"), controlScale: flag3("--scale") !== undefined ? Number(flag3("--scale")) : undefined, controlEnd: flag3("--end") !== undefined ? Number(flag3("--end")) : undefined, edges: process.argv.includes("--edges") });
 if (command === "prompt3") console.log(await paintPrompt3(id, flag3("--set") ?? `${SET_3A}/sketch`, { ticks: process.argv.includes("--ticks") }));
 
 /** Item 6: the detail pass — the painting itself edited again at 2K (2048 px class) on Nano Banana Pro, «add detail

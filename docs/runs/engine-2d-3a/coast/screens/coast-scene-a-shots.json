@@ -1,0 +1,62 @@
+[
+ {
+  "id": "coast-gullhaven",
+  "device": "desktop",
+  "file": "coast-scene-a-coast-gullhaven-desktop.jpg"
+ },
+ {
+  "id": "coast-hollow",
+  "device": "desktop",
+  "file": "coast-scene-a-coast-hollow-desktop.jpg"
+ },
+ {
+  "id": "coast-pinewood",
+  "device": "desktop",
+  "file": "coast-scene-a-coast-pinewood-desktop.jpg"
+ },
+ {
+  "id": "coast-watch",
+  "device": "desktop",
+  "file": "coast-scene-a-coast-watch-desktop.jpg"
+ },
+ {
+  "id": "coast-camp",
+  "device": "desktop",
+  "file": "coast-scene-a-coast-camp-desktop.jpg"
+ },
+ {
+  "id": "coast-bells",
+  "device": "desktop",
+  "file": "coast-scene-a-coast-bells-desktop.jpg"
+ },
+ {
+  "id": "coast-gullhaven",
+  "device": "phone",
+  "file": "coast-scene-a-coast-gullhaven-phone.jpg"
+ },
+ {
+  "id": "coast-hollow",
+  "device": "phone",
+  "file": "coast-scene-a-coast-hollow-phone.jpg"
+ },
+ {
+  "id": "coast-pinewood",
+  "device": "phone",
+  "file": "coast-scene-a-coast-pinewood-phone.jpg"
+ },
+ {
+  "id": "coast-watch",
+  "device": "phone",
+  "file": "coast-scene-a-coast-watch-phone.jpg"
+ },
+ {
+  "id": "coast-camp",
+  "device": "phone",
+  "file": "coast-scene-a-coast-camp-phone.jpg"
+ },
+ {
+  "id": "coast-bells",
+  "device": "phone",
+  "file": "coast-scene-a-coast-bells-phone.jpg"
+ }
+]

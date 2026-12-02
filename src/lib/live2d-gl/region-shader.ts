@@ -247,6 +247,96 @@ vec4 thing(int t, vec2 d) {
     if (abs(d.y) < 3.5 && abs(d.x) < 10.0) return vec4(T_WATER, 1.0);
     return vec4(0.0);
   }
+  if (t == 9) { // a ford: shallow water with stepping stones across, a marker post on each bank
+    if (abs(d.x + 9.0) < 0.8 && d.y >= -6.0 && d.y < -1.0) return vec4(T_TIMBER, 1.0);
+    if (abs(d.x - 9.0) < 0.8 && d.y >= 1.0 && d.y < 6.0) return vec4(T_TIMBER, 1.0);
+    for (int i = 0; i < 4; i++) if (inEllipse(d, vec2(-6.0 + float(i) * 4.0, i % 2 == 0 ? 0.6 : -0.6), vec2(1.5, 1.0))) return vec4(T_STONE, 1.0);
+    if (abs(d.y) < 3.5 && abs(d.x) < 10.0) return vec4(T_WATER * 1.12, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 10) { // a market: three stalls under striped awnings on a paved patch
+    for (int i = 0; i < 3; i++) {
+      vec2 o = vec2(-10.0 + float(i) * 7.0, i == 1 ? -6.0 : -4.0);
+      if (d.x >= o.x && d.x < o.x + 6.0 && d.y >= o.y && d.y < o.y + 2.0) return vec4(mod(floor(d.x), 2.0) < 1.0 ? vec3(0.78, 0.28, 0.22) : vec3(0.90, 0.86, 0.74), 1.0);
+      if (d.x >= o.x + 0.5 && d.x < o.x + 5.5 && d.y >= o.y + 2.0 && d.y < o.y + 4.0) return vec4(T_TIMBER, 1.0);
+    }
+    if (inEllipse(d, vec2(0.0, 1.5), vec2(11.0, 4.5))) return vec4(T_PAVE, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 11) { // a gate: two stone towers, an arch between them, wall stubs either side
+    bool towerL = d.x >= -9.0 && d.x < -4.0, towerR = d.x >= 4.0 && d.x < 9.0;
+    if ((towerL || towerR) && d.y >= -8.0 && d.y < -7.0 && mod(floor(d.x), 2.0) < 1.0) return vec4(T_STONE, 1.0);
+    if ((towerL || towerR) && d.y >= -7.0 && d.y < 6.0) return vec4(T_STONE * 1.05, 1.0);
+    if (abs(d.x) < 4.0 && d.y >= -4.0 && d.y < 6.0) return vec4((abs(d.x) < 2.5 && (d.y > -1.0 || length(d - vec2(0.0, -1.0)) < 2.5)) ? T_DARK : T_STONE * 0.92, 1.0);
+    if (abs(d.x) >= 9.0 && abs(d.x) < 12.0 && d.y >= 2.0 && d.y < 6.0) return vec4(T_STONE * 0.85, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 12) { // a tower: one tall stone tower under a pointed roof
+    if (d.y >= -12.0 && d.y < -7.0 && abs(d.x) < 4.0 * (d.y + 13.0) / 6.0) return vec4(T_SLATE, 1.0);
+    if (abs(d.x) < 3.0 && d.y >= -7.0 && d.y < 8.0) return vec4((abs(d.x) < 1.0 && ((d.y >= -5.0 && d.y < -3.0) || (d.y >= 0.0 && d.y < 2.0) || d.y >= 6.0)) ? T_DARK : T_STONE, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 13) { // a ruin: broken walls with uneven tops, fallen stones
+    if (inEllipse(d, vec2(0.0, 5.5), vec2(2.4, 1.2)) || inEllipse(d, vec2(6.5, 6.0), vec2(1.4, 0.9))) return vec4(T_STONE * 0.8, 1.0);
+    float col = floor(d.x), top = -5.0 + 4.0 * fract(sin(col * 12.9898) * 43758.5);
+    bool alive = fract(sin(col * 7.13) * 91.37) > 0.25;
+    if (d.x >= -9.0 && d.x < 9.0 && alive && d.y >= top && d.y < 1.0) return vec4(T_STONE * 0.9, 1.0);
+    if (((d.x >= -9.0 && d.x < -2.0) || (d.x >= 2.0 && d.x < 9.0)) && d.y >= 3.0 + 1.5 * fract(sin(col * 3.7) * 17.3) && d.y < 6.0) return vec4(T_STONE, 1.0);
+    if ((abs(d.x + 9.0) < 1.0 || abs(d.x - 8.0) < 1.0) && d.y >= 1.0 && d.y < 6.0) return vec4(T_STONE, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 14) { // a cave: a dark mouth in a grey rock mound
+    if (d.y < 7.0 && inEllipse(d, vec2(0.0, 5.0), vec2(4.0, 4.5))) return vec4(T_DARK, 1.0);
+    if (d.y < 7.0 && inEllipse(d, vec2(0.0, 7.0), vec2(10.5, 12.0))) return vec4(T_HEAP * (d.y < -1.0 ? 1.15 : 1.0), 1.0);
+    return vec4(0.0);
+  }
+  if (t == 15) { // a wood: five trees, the front ones first
+    vec3 leaf = vec3(0.20, 0.38, 0.20), lit = vec3(0.30, 0.50, 0.26);
+    vec2 crowns[5] = vec2[5](vec2(-3.0, 3.0), vec2(3.0, 3.0), vec2(-6.0, -1.5), vec2(6.0, -1.5), vec2(0.0, -4.0));
+    for (int i = 0; i < 5; i++) {
+      vec2 c = crowns[i];
+      if (abs(d.x - c.x) < 0.6 && d.y >= c.y + 2.0 && d.y < c.y + 4.5) return vec4(T_TIMBER, 1.0);
+      if (length(d - c) < 3.2) return vec4(length(d - c - vec2(-1.0, -1.0)) < 1.4 ? lit : leaf, 1.0);
+    }
+    return vec4(0.0);
+  }
+  if (t == 16) { // a camp: two canvas tents and a campfire
+    vec3 canvas = vec3(0.82, 0.76, 0.60);
+    if (inEllipse(d, vec2(1.0, 5.5), vec2(1.2, 1.8)) && d.y < 6.0) return vec4(1.0, 0.62, 0.22, 1.0);
+    if (inEllipse(d, vec2(1.0, 6.5), vec2(2.6, 1.0))) return vec4(T_STONE * 0.8, 1.0);
+    if (d.y >= -5.0 && d.y < 3.0 && abs(d.x + 5.0) < 5.0 * (d.y + 6.0) / 9.0) return vec4(abs(d.x + 5.0) < 0.8 && d.y > 0.0 ? T_DARK : canvas, 1.0);
+    if (d.y >= -3.0 && d.y < 4.0 && abs(d.x - 6.0) < 4.0 * (d.y + 4.0) / 8.0) return vec4(abs(d.x - 6.0) < 0.7 && d.y > 1.5 ? T_DARK : canvas * 0.92, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 17) { // a farm: a thatched farmhouse, a red barn, striped fields in front
+    int h = house(d, 2.0, 1.0, 8.0, 4.0, 3.0); if (h > 0) return houseColor(h, T_ROOF);
+    h = house(d, -10.0, 1.0, 8.0, 3.0, 3.0); if (h > 0) return houseColor(h, vec3(0.80, 0.66, 0.36));
+    if (d.x >= -11.0 && d.x < 11.0 && d.y >= 2.0 && d.y < 7.0) return vec4(mod(floor(d.y), 2.0) < 1.0 ? vec3(0.58, 0.66, 0.32) : vec3(0.52, 0.42, 0.26), 1.0);
+    return vec4(0.0);
+  }
+  if (t == 18) { // a harbour: a stone quay, a pier, a moored boat on the water, a house on the quay
+    int h = house(d, -9.0, -2.0, 6.0, 2.0, 2.0); if (h > 0) return houseColor(h, T_SLATE);
+    if (abs(d.x - 6.3) < 0.5 && d.y >= -2.0 && d.y < 3.0) return vec4(T_DARK, 1.0);
+    if (inEllipse(d, vec2(6.0, 3.5), vec2(3.2, 1.3))) return vec4(T_TIMBER * 0.8, 1.0);
+    if (abs(d.x) < 1.0 && d.y >= 0.0 && d.y < 6.0) return vec4(T_TIMBER, 1.0);
+    if (d.x >= -11.0 && d.x < 11.0 && d.y >= -2.0 && d.y < 0.0) return vec4(T_STONE, 1.0);
+    if (d.x >= -11.0 && d.x < 11.0 && d.y >= 0.0 && d.y < 7.0) return vec4(T_WATER, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 19) { // a cemetery: gravestones in rows inside a low fence
+    if (d.x < -10.0 || d.x >= 10.0 || d.y < -6.0 || d.y >= 6.0) return vec4(0.0);
+    for (int r = 0; r < 2; r++) for (int i = 0; i < 3; i++) {
+      vec2 o = vec2(-6.0 + float(i) * 5.0, r == 0 ? -3.5 : 1.5);
+      if (d.x >= o.x && d.x < o.x + 2.0 && d.y >= o.y && d.y < o.y + 3.0 && !(d.y < o.y + 0.6 && (d.x < o.x + 0.5 || d.x >= o.x + 1.5))) return vec4(T_STONE * 1.1, 1.0);
+    }
+    if (d.x < -9.0 || d.x >= 9.0 || d.y < -5.0 || d.y >= 5.0) return vec4(T_TIMBER * 0.8, 1.0);
+    return vec4(0.50, 0.58, 0.36, 1.0);
+  }
+  if (t == 20) { // a dungeon: a dark stairway going down inside a stone frame
+    if (d.x < -6.0 || d.x >= 6.0 || d.y < -4.0 || d.y >= 6.0) return vec4(0.0);
+    if (d.x >= -4.0 && d.x < 4.0 && d.y >= -2.0 && d.y < 5.0) return vec4(mod(floor(d.y), 2.0) < 1.0 ? T_DARK : vec3(0.24, 0.21, 0.19), 1.0);
+    return vec4(T_STONE * 0.9, 1.0);
+  }
   // another place: a plain cairn of stones
   if (inEllipse(d, vec2(0.0, -5.2), vec2(1.5, 1.2))) return vec4(T_STONE * 1.05, 1.0);
   if (inEllipse(d, vec2(0.0, -2.4), vec2(2.7, 1.7))) return vec4(T_STONE * 0.95, 1.0);
@@ -354,7 +444,7 @@ void main() {
       if (i >= uMarkCount) break;
       vec2 d = ap + 0.5 - uMark[i].xy * uRes;
       int kind = int(uMark[i].z + 0.5);
-      if (abs(d.x) > 14.0 || abs(d.y) > 14.0) continue;
+      if (abs(d.x) > 16.0 || abs(d.y) > 16.0) continue; // the largest box (12) and its tick two pixels outside it
       vec4 g = thing(kind, d);
       if (g.a > 0.0) c = g.rgb;
       else if (thingEdge(kind, d)) c = vec3(0.08, 0.07, 0.06);

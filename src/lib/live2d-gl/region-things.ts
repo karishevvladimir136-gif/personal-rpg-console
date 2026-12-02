@@ -19,6 +19,18 @@ export const MAP_THINGS: Record<PlaceKind, MapThing> = {
   town: { code: 6, words: "a town: a large cluster of nine roofs", box: [12, 7] },
   temple: { code: 7, words: "a temple: a hall-like building with a tall pointed tower", box: [10, 9] },
   bridge: { code: 8, words: "a bridge: a stone bridge crossing a stretch of river", box: [10, 7] },
+  ford: { code: 9, words: "a ford: a shallow stretch of river with stepping stones across and a marker post on each bank", box: [10, 6] },
+  market: { code: 10, words: "a market: three stalls under striped awnings on a paved patch", box: [11, 6] },
+  gate: { code: 11, words: "a gate: a gatehouse of two stone towers with an arch between, wall stubs on each side", box: [12, 8] },
+  tower: { code: 12, words: "a tower: one tall round stone tower with a pointed roof", box: [5, 12] },
+  ruin: { code: 13, words: "a ruin: broken stone walls with uneven tops and fallen stones", box: [10, 7] },
+  cave: { code: 14, words: "a cave: a dark cave mouth in a grey rock mound", box: [11, 7] },
+  forest: { code: 15, words: "a wood: a clump of five dark green trees", box: [10, 8] },
+  camp: { code: 16, words: "a camp: two canvas tents and a small campfire", box: [10, 7] },
+  farm: { code: 17, words: "a farm: a thatched farmhouse and a red barn above striped fields", box: [11, 7] },
+  harbour: { code: 18, words: "a harbour: a stone quay with a wooden pier and a moored boat on the water", box: [12, 7] },
+  cemetery: { code: 19, words: "a cemetery: rows of gravestones inside a low fence", box: [11, 7] },
+  dungeon: { code: 20, words: "a dungeon entrance: a dark stairway going down into the ground inside a stone frame", box: [7, 7] },
 };
 
 export const mapThingOf = (kind: PlaceKind | null): MapThing => MAP_THINGS[kind ?? "other"];

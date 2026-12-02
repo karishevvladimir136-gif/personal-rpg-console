@@ -1,0 +1,114 @@
+[
+ {
+  "device": "desktop",
+  "name": "the step is on the DM page",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "«Draw three looks» waits for words",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "…and is ready once there are words",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "three looks",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "each picture loads",
+  "ok": true,
+  "detail": "[true,true,true]"
+ },
+ {
+  "device": "desktop",
+  "name": "«Use this look» waits for a pick",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "the picked look is marked",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "saved, and said so",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "no request was sent (the preview)",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "0 off-site requests",
+  "ok": true
+ },
+ {
+  "device": "desktop",
+  "name": "0 page errors",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "the step is on the DM page",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "«Draw three looks» waits for words",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "…and is ready once there are words",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "three looks",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "each picture loads",
+  "ok": true,
+  "detail": "[true,true,true]"
+ },
+ {
+  "device": "phone",
+  "name": "«Use this look» waits for a pick",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "the picked look is marked",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "saved, and said so",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "no request was sent (the preview)",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "0 off-site requests",
+  "ok": true
+ },
+ {
+  "device": "phone",
+  "name": "0 page errors",
+  "ok": true
+ }
+]

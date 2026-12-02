@@ -82,7 +82,9 @@ export const TOWN_WORDS = {
   up: ["above", "uphill", "top", "над", "наверху"],
   river: ["river", "riverside", "bank", "water", "waterside", "beck", "brook", "stream", "quay", "река", "реки", "реке", "берегу", "ручей"],
 } as const;
-const TOWN = { width: 320, height: 192, square: 22, rings: [30, 50, 68], rim: 76 };
+/** Art pixels: the square's own nodes, the rings along each street, the rim; `clear`: the least distance between two places'
+ * centres (a map thing is up to 24 px wide). */
+const TOWN = { width: 320, height: 192, square: 22, rings: [32, 52, 70], rim: 76, clear: 26 };
 type TownPlace = { locationId: string; words: Set<string> };
 type TownWay = { locationId: string; name: string; x: number; y: number };
 const wordSet = (...texts: (string | null | undefined)[]) => new Set(texts.join(" ").toLocaleLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
@@ -122,19 +124,24 @@ export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[
   const out = new Map<string, { x: number; y: number }>();
   const classOf = (place: TownPlace) => has(place.words, TOWN_WORDS.rim) ? 4 : has(place.words, TOWN_WORDS.centre) ? 0 : has(place.words, TOWN_WORDS.far) ? 3 : river && has(place.words, TOWN_WORDS.river) ? 2 : 1;
   const order = places.map((place, index) => ({ place, index, kind: classOf(place) })).sort((a, b) => a.kind - b.kind || a.index - b.index);
+  const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot((a.x - b.x) * TOWN.width, (a.y - b.y) * TOWN.height);
+  // clear of every place laid out so far and of the ways out at the edge
+  const isClear = (point: { x: number; y: number }) => [...out.values(), ...ways].every((other) => distance(other, point) >= TOWN.clear);
+  /** The first node of the list (in its order) that is free and clear of every place laid out so far. */
+  const pick = (list: Node[]) => take(list.find((node) => !node.taken && isClear(node)));
   for (const { place, kind } of order) {
-    const free = usable.filter((node) => !node.taken);
+    const free = () => usable.filter((node) => !node.taken);
     let spot: { x: number; y: number } | null = null;
-    if (kind === 0) spot = take(free.find((node) => node.ring === 0) ?? free.filter((node) => node.ring === 1).sort(byStreetLoad)[0]);
+    if (kind === 0) spot = pick([...free().filter((node) => node.ring === 0), ...free().filter((node) => node.ring === 1).sort(byStreetLoad)]);
     else if (kind === 1) {
       // a street the words point along: a way out whose name shares a word with them («by the track to the mine»)
       const toward = ways.findIndex((way) => [...wordSet(way.name)].some((word) => word.length >= 4 && place.words.has(word)));
-      const along = toward >= 0 ? free.filter((node) => node.street === toward && node.ring >= 1).sort((a, b) => a.ring - b.ring)[0] : undefined;
-      spot = take(along ?? free.filter((node) => node.ring >= 1 && node.ring <= 2).sort(byStreetLoad)[0] ?? free.sort(byStreetLoad)[0]);
-    } else if (kind === 2) spot = take(free.filter((node) => node.ring >= 1).sort((a, b) => b.y - a.y || a.ring - b.ring)[0]);
+      const along = toward >= 0 ? free().filter((node) => node.street === toward && node.ring >= 1).sort((a, b) => a.ring - b.ring) : [];
+      spot = pick([...along, ...free().filter((node) => node.ring >= 1 && node.ring <= 2).sort(byStreetLoad), ...free().sort(byStreetLoad)]);
+    } else if (kind === 2) spot = pick(free().filter((node) => node.ring >= 1).sort((a, b) => b.y - a.y || a.ring - b.ring));
     else if (kind === 3) {
-      const outer = free.filter((node) => node.ring >= 2);
-      spot = take((has(place.words, TOWN_WORDS.up) ? outer.sort((a, b) => a.y - b.y) : outer.sort((a, b) => b.ring - a.ring || byStreetLoad(a, b)))[0] ?? free.sort(byStreetLoad)[0]);
+      const outer = free().filter((node) => node.ring >= 2);
+      spot = pick([...(has(place.words, TOWN_WORDS.up) ? outer.sort((a, b) => a.y - b.y) : outer.sort((a, b) => b.ring - a.ring || byStreetLoad(a, b))), ...free().sort(byStreetLoad)]);
     } else {
       // the rim: a bridge on the river where the most downward street meets it, a quay or a mill beside the river, a gate at
       // the end of a street
@@ -150,9 +157,9 @@ export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[
         spot = toFraction(streets[street], TOWN.rim);
       }
     }
-    // never on top of another place: nudge round the square until 18 px clear
+    // never on top of another place: round the square at the same distance until clear
     let point = spot ?? toFraction(out.size * 1.1, TOWN.rings[1]);
-    for (let tries = 0; tries < 12 && [...out.values()].some((other) => Math.hypot((other.x - point.x) * TOWN.width, (other.y - point.y) * TOWN.height) < 18); tries++)
+    for (let tries = 0; tries < 20 && !isClear(point); tries++)
       point = toFraction(angleOf(point) + 0.3, Math.hypot((point.x - 0.5) * TOWN.width, (point.y - 0.5) * TOWN.height));
     out.set(place.locationId, point);
   }
@@ -160,7 +167,8 @@ export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[
 }
 
 /** The point where a ray from the middle of the town towards (dx, dy) leaves the town's square sheet (with a margin). */
-export function edgePoint(dx: number, dy: number, margin = 0.07): { x: number; y: number } {
+/** ENGINE_2D_3A: the margin 0.07 → 0.09, so a way out's thing and its sketch tick stay inside the picture. */
+export function edgePoint(dx: number, dy: number, margin = 0.09): { x: number; y: number } {
   const length = Math.hypot(dx, dy) || 1, ux = dx / length, uy = dy / length;
   const reach = 0.5 - margin;
   const t = Math.min(ux ? reach / Math.abs(ux) : Infinity, uy ? reach / Math.abs(uy) : Infinity);
