@@ -86,10 +86,13 @@ five lines at the top; push `claude/play-2`. Nothing to main. English, briefly.�
 - **A bridge stands where the way crosses the water.** Vell's Reach's «the Old Bridge» sat at the river's middle by the rim
   rule («the middle first»); a rim place with *bridge, ford, ferry* in its words goes to the point where a way out crosses
   the river — the road leads onto it and continues on the far bank. Tests for both lines in the merge's own test file.
-- **The painter for the owner's game, by 3C's numbers:** `gpt-image-2.5-sunburst` through the app's own OpenAI door for the
-  sketch route (Way B on scenes: 32/35; all three maps within target; $0.04–0.05 a picture), Nano Banana Pro as the fallback
-  when the OpenAI key is absent or a call fails; the owner's eye may still override per scene on 3C's rows (the owner,
-  20:41: «санберст весьма хорош»). `APP_OPENAI_API_KEY` stays in the cloud environment; the sandbox app reads it by name.
+- **The painter for the owner's game, by task (the owner, 20:52: «для таких штук Nano Banana Pro оч хороша» on the town
+  replay; 20:41: «санберст весьма хорош» on the scenes):** **Nano Banana Pro edit for everything seen from above** — the
+  region, the towns, the battlefield (3B: median 0.7 %; 3A region max 0.1 %; the agent towns) — and **`gpt-image-2.5-sunburst`
+  through the app's own OpenAI door for everything at eye level** — the scenes by the sketch route (3C Way B: 32/35 against
+  Nano's 18/35 once depth is asked for; $0.04–0.05 a picture). Each is the other's fallback when its key is absent or a call
+  fails. The owner's eye may still override per scene on 3C's rows. `APP_OPENAI_API_KEY` stays in the cloud environment;
+  the sandbox app reads it by name.
 
 ## Amendment 2 (2026-12-01 20:49 LA, the owner: «а вот зачем таун енжин дождаться?») — the town is optional
 ENGINE_TOWN_0 is the research line's replay and its own files; nothing in the owner's game depends on it. The merge starts on
