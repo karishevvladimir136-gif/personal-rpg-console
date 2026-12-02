@@ -41,3 +41,13 @@ test("the surface meets the contracts: the look and the grade, the maps in the l
   const paint = read("src/lib/server/media/paint-place.ts");
   assert.match(paint, /markThingWords\(\{ placeKind/, "the map painter's words follow amendment 1 (an office is a house with a sign)");
 });
+
+test("amendment 10 (f), found on the paid run: the region prep made for a map that was never painted is saved — its map row is made first", () => {
+  const region = read("src/lib/live2d/server/region.ts");
+  const ensure = region.slice(region.indexOf("export async function ensureRegionPrep"), region.indexOf("/** The paid chain of one region map"));
+  const create = ensure.indexOf('if (!existing) await saveRegionMap(ctx, { anchorId, pictureId: null, signature: "", status: "ready" });');
+  assert.ok(create > 0, "the row is made (no picture) when the region has none");
+  assert.ok(create < ensure.indexOf("await prepareRegion("), "before the prep is drafted and saved on it");
+  // the painter's own chain still makes its row as «drawing» (unchanged)
+  assert.match(region, /await saveRegionMap\(ctx, \{ anchorId, pictureId: existing\?\.pictureId \?\? null, signature: existing\?\.signature \?\? "", status: "drawing" \}\);/);
+});

@@ -100,6 +100,10 @@ export async function ensureRegionPrep(campaignId: string, value: unknown, sched
   const regionName = anchorId ? snapshot.locations.find((row) => row.id === anchorId)?.name ?? "" : "";
   schedule(async () => {
     try {
+      // MERGE_PLAY_2 (found on the paid walk-through): the prep is saved on the region's map row, and until now only the
+      // region painter made that row — a prep made here for a region never painted was paid for and lost
+      // («region.prep.save»: not found). The row is made first, with no picture (the painter's own path is unchanged).
+      if (!existing) await saveRegionMap(ctx, { anchorId, pictureId: null, signature: "", status: "ready" });
       const prepared = await prepareRegion(ctx, snapshot, tree, { anchorId, placeIds, existing, names, regionName });
       log("live2d_region_prep_ahead", { campaignId, anchorId, ok: !!prepared.map, places: placeIds.length, costUsdMicros: prepared.costUsdMicros });
     } finally { inFlight.running.delete(key); }

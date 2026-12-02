@@ -1,0 +1,101 @@
+[
+ {
+  "step": 1,
+  "place": "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+  "opened": false,
+  "arrivedS": null,
+  "sketchS": null,
+  "readyS": 14.749,
+  "sketchFromArrival": null,
+  "paintFromArrival": null,
+  "paintFromSketch": null
+ },
+ {
+  "step": 1,
+  "place": "The dues clerk's house",
+  "opened": false,
+  "arrivedS": null,
+  "sketchS": 129.488,
+  "readyS": null,
+  "sketchFromArrival": null,
+  "paintFromArrival": null,
+  "paintFromSketch": null
+ },
+ {
+  "step": 5,
+  "place": "The Tide Office",
+  "opened": true,
+  "arrivedS": 42.944,
+  "sketchS": 64.892,
+  "readyS": 120.671,
+  "sketchFromArrival": 21.9,
+  "paintFromArrival": 77.7,
+  "paintFromSketch": 55.8
+ },
+ {
+  "step": 9,
+  "place": "Tide Office back yard",
+  "opened": false,
+  "arrivedS": null,
+  "sketchS": 104.773,
+  "readyS": null,
+  "sketchFromArrival": null,
+  "paintFromArrival": null,
+  "paintFromSketch": null
+ },
+ {
+  "step": 10,
+  "place": "The ruined beacon tower",
+  "opened": true,
+  "arrivedS": 55.292,
+  "sketchS": 103.535,
+  "readyS": 143.253,
+  "sketchFromArrival": 48.2,
+  "paintFromArrival": 88.0,
+  "paintFromSketch": 39.7
+ },
+ {
+  "step": 10,
+  "place": "The dyke road",
+  "opened": false,
+  "arrivedS": null,
+  "sketchS": 90.411,
+  "readyS": 110.776,
+  "sketchFromArrival": null,
+  "paintFromArrival": null,
+  "paintFromSketch": 20.4
+ },
+ {
+  "step": 10,
+  "place": "Cobb's Waystation",
+  "opened": false,
+  "arrivedS": null,
+  "sketchS": 105.289,
+  "readyS": 156.505,
+  "sketchFromArrival": null,
+  "paintFromArrival": null,
+  "paintFromSketch": 51.2
+ },
+ {
+  "step": 12,
+  "place": "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+  "opened": true,
+  "arrivedS": 36.214,
+  "sketchS": null,
+  "readyS": 26.513,
+  "sketchFromArrival": null,
+  "paintFromArrival": -9.7,
+  "paintFromSketch": null
+ },
+ {
+  "step": 12,
+  "place": "The dues clerk's house",
+  "opened": false,
+  "arrivedS": null,
+  "sketchS": null,
+  "readyS": 26.513,
+  "sketchFromArrival": null,
+  "paintFromArrival": null,
+  "paintFromSketch": null
+ }
+]

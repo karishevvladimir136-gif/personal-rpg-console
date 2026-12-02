@@ -395,7 +395,8 @@ test("Д2 the forced redraw stays a real redraw that changes only the picture", 
   assert.equal(regionDrawDecision({ status: "ready", signature: "a" }, "a", true), "draw");
   assert.equal(regionDrawDecision({ status: "drawing", signature: "a" }, "a", true), "drawing");
   const server = src("src/lib/live2d/server/region.ts");
-  const draw = server.slice(server.indexOf("export async function drawRegionMap"), server.indexOf("async function paintRegion"));
+  // MERGE_PLAY_2: the draw request's own body (it now ends where `ensureRegionPrep`, the prep-alone action, begins)
+  const draw = server.slice(server.indexOf("export async function drawRegionMap"), server.indexOf("export async function ensureRegionPrep"));
   assert.match(draw, /schedule\(\(\) => paintRegion\(ctx, pictures, campaignId, anchorId, \{ signature, force: value\.force === true \}\)\)/);
   assert.doesNotMatch(draw, /prepareRegion|saveRegionPrep/, "the request itself never touches the prep");
   const screen = src("src/components/live2d/live2d-screen.tsx");
