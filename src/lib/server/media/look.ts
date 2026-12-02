@@ -4,6 +4,7 @@ import "server-only";
 // each stored at once in the campaign's private media as a style reference waiting to
 // be picked; the pick names a candidate by id and saves it as the campaign's active
 // style (the owner's words are its style text). No picture leaves fal but to here.
+// MERGE_PLAY_2 a4.2 / a4.3: the pick also keeps the palette card and makes the map twin.
 import { PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import { FalImageError } from "../../visual-frame/fal-image";
@@ -12,6 +13,8 @@ import { styleStoragePath } from "../../visual-frame/picture-job";
 import { LOOK_LABEL, LOOK_MODEL, LOOK_SEEDS, LOOK_SIZE, lookPrompt, lookPromptPlain, lookWords, type LookCandidates } from "../../visual-frame/look";
 import { falImage } from "./fal-image-provider";
 import { picturesContext } from "./pictures-store";
+import { makeMapTwin, parseLookNumbers, storePaletteCard } from "./style-look";
+import type { Schedule } from "./pictures-service";
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 
@@ -43,10 +46,15 @@ export async function lookCandidates(campaignId: string, value: unknown): Promis
   return { words, candidates: made.map(({ id, dataUrl, width, height }) => ({ id, dataUrl, width, height })), costUsdMicros };
 }
 
-/** The pick: the stored candidate becomes the campaign's active style, the owner's words its text. */
-export async function saveLook(campaignId: string, value: unknown) {
+/** The pick: the stored candidate becomes the campaign's active style, the owner's words its text.
+ * MERGE_PLAY_2 a4.2 / a4.3: `look` — the palette and the mean saturation and value the browser computed from the picked
+ * picture (palette.ts) — is kept as the style's palette card; then, after the response, the map twin is made once
+ * (style-look.ts makeMapTwin; skipped without the server's fal key). */
+export async function saveLook(campaignId: string, value: unknown, schedule?: Schedule) {
   const words = isRecord(value) ? lookWords(value.words) : null;
   if (!isRecord(value) || !words || !isUuid(value.candidateId)) throw new PersistenceError("validation");
+  const look = value.look === undefined || value.look === null ? null : parseLookNumbers(value.look);
+  if (value.look !== undefined && value.look !== null && !look) throw new PersistenceError("validation");
   const ctx = await picturesContext(campaignId);
   const storagePath = styleStoragePath(value.candidateId, "image/jpeg");
   const object = await ctx.storage.get(storagePath);
@@ -55,5 +63,10 @@ export async function saveLook(campaignId: string, value: unknown) {
   const style = parsePictureStyle(await ctx.rpc("style.save", { id: value.candidateId, scope: "campaign", preset: "custom", label, styleText: words,
     reference: { storagePath, sha256: ctx.sha256(object.bytes), contentType: object.contentType }, activate: true }));
   if (!style) throw new PersistenceError("unavailable");
+  if (look) await storePaletteCard(ctx, style.id, look).catch(() => false);
+  if (schedule && process.env.FAL_KEY) {
+    const styleId = style.id;
+    schedule(() => makeMapTwin(campaignId, { styleId, words, palette: look?.palette ?? null }));
+  }
   return style;
 }

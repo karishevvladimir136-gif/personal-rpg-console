@@ -254,6 +254,8 @@ export type FalImageInput = {
   acceleration?: "none" | "regular" | "high";
   /** FLUX.2 [pro], FLUX 3 and Nano Banana: content-checker strictness, 1 strict … 5 permissive (fal default 2 on pro). */
   safetyTolerance?: "1" | "2" | "3" | "4" | "5";
+  /** MERGE_PLAY_2 (owner decision 6): Nano Banana only — the 2K class of the town's detail pass (the same price as 1K). */
+  resolution?: "1K" | "2K";
 };
 const MAX_REFERENCE_BYTES = 6_000_000;
 
@@ -285,7 +287,8 @@ export function falRequestBody(input: FalImageInput) {
     references.reduce((sum, reference) => sum + reference.bytes.byteLength, 0) > MAX_REFERENCE_BYTES ||
     (input.acceleration !== undefined && (model.family !== "flux2" || input.model === "fal-ai/flux-2-pro" || !["none", "regular", "high"].includes(input.acceleration))) ||
     (input.safetyTolerance !== undefined && ((model.family === "flux2" && input.model !== "fal-ai/flux-2-pro") || model.family === "seedream" || model.family === "qwen" || model.family === "grok" ||
-      !["1", "2", "3", "4", "5"].includes(input.safetyTolerance))))
+      !["1", "2", "3", "4", "5"].includes(input.safetyTolerance))) ||
+    (input.resolution !== undefined && (model.family !== "nano-banana" || !["1K", "2K"].includes(input.resolution))))
     throw new FalImageError("validation");
   const [width, height] = FAL_SIZES[input.size];
   const imageSize = FAL_NAMED_SIZES.has(input.size) ? input.size : { width, height };
@@ -294,7 +297,7 @@ export function falRequestBody(input: FalImageInput) {
   switch (model.family) {
     case "nano-banana":
       return {
-        prompt: input.prompt, aspect_ratio: falAspectRatio(input.size), resolution: "1K", output_format: input.format, num_images: 1, limit_generations: true,
+        prompt: input.prompt, aspect_ratio: falAspectRatio(input.size), resolution: input.resolution ?? "1K", output_format: input.format, num_images: 1, limit_generations: true,
         ...(input.safetyTolerance ? { safety_tolerance: input.safetyTolerance } : {}), ...seed, ...imageUrls,
       };
     case "grok":

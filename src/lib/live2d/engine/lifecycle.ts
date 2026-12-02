@@ -7,6 +7,7 @@
 // sheet revision); nothing is painted twice for the same revision. Look-ahead: the destination and its neighbours are
 // prepared while the party walks; a queue with a cap (3 in flight), the DM's own turn always first. No I/O here.
 import type { FeatureShape, FeatureState, Poi, SceneSheet, SceneStatus, SceneWeather, SheetFeature } from "../contracts.ts";
+import { engineHash } from "./battle-state.ts";
 
 export type PlaceStage = "unvisited" | "prepared" | "sketched" | "painted" | "visited" | "changed";
 export const PLACE_STAGES: readonly PlaceStage[] = ["unvisited", "prepared", "sketched", "painted", "visited", "changed"];
@@ -111,22 +112,141 @@ export function startNow(waiting: readonly string[], inFlight: readonly string[]
 /** Where a thing stands in words, for the painter (the sketch's thirds; ENGINE_2D_3A's prompt). */
 export const whereWords = (point: { x: number; y: number }) => `${point.x < 0.34 ? "left" : point.x < 0.66 ? "middle" : "right"}, ${point.y < 0.4 ? "back" : point.y < 0.7 ? "middle" : "front"}`;
 
+/** ENGINE_2D_3A's flat line, and (MERGE_PLAY_2 a1) 3C Way B's depth line that takes its place for the eye-level painter. */
+export const FLAT_LINE = "Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline.";
+export const depthLine = (light: string) =>
+  `The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch${light ? ` (${light})` : ""}; every thing stays where the sketch puts it.`;
+
 /** The painter's prompt for a place: ENGINE_2D_3A's obedience prompt (the style words, the sheet's place and things with
- * their places in words, «nothing moves, nothing is added, nothing is removed», the never list, no figures, no text). */
-export function placePaintPrompt(input: { placeName: string; sheet: Pick<SceneSheet, "summary" | "features" | "light" | "timeOfDay" | "weather" | "never">; positions: Record<string, { x: number; y: number }>; styleWords: string; hasStyleImage: boolean }): string {
+ * their places in words, «nothing moves, nothing is added, nothing is removed», the never list, no figures, no text).
+ * MERGE_PLAY_2 a1: `depth` — 3C's Way B (Sunburst at eye level: the flat line replaced by the depth line); a4.3:
+ * `palette` — the palette in words (palette.ts paletteWords), beside the look words. */
+export function placePaintPrompt(input: { placeName: string; sheet: Pick<SceneSheet, "summary" | "features" | "light" | "timeOfDay" | "weather" | "never">; positions: Record<string, { x: number; y: number }>; styleWords: string; hasStyleImage: boolean;
+  depth?: boolean; palette?: string }): string {
   const { sheet, positions } = input;
   const things = sheet.features.filter((row) => positions[row.key]).map((row: SheetFeature) => `${row.label}${row.brief || row.description ? ` (${(row.brief || row.description).replace(/\.$/, "")})` : ""} — ${whereWords(positions[row.key])}`);
   const light = `The light: ${sheet.light || "as the place has it"}. Time of day: ${sheet.timeOfDay ?? "day"}; weather: ${sheet.weather ?? "clear"}.`;
   return [
     "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.",
     input.hasStyleImage ? `Turn it into a finished painting in the style of the second image (${input.styleWords}).` : `Turn it into a finished painting (${input.styleWords}).`,
+    input.palette ?? "",
     `The place: ${input.placeName}. ${sheet.summary}`,
     things.length ? `The things, as drawn: ${things.join("; ")}.` : "",
-    `Nothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the same viewpoint, horizon, walls and floor lines; every thing at the same position, size and outline. Paint the flat colours as the real materials they stand for. ${light}`,
+    `Nothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. ${input.depth ? depthLine(sheet.light) : FLAT_LINE} Paint the flat colours as the real materials they stand for. ${light}`,
     sheet.never.length ? `Must not show: ${sheet.never.join("; ")}.` : "",
     "No people, no figures, no text, no letters, no labels, no legend, no signature, no frame, no border.",
   ].filter(Boolean).join("\n").slice(0, 7900);
 }
+
+// ---- MERGE_PLAY_2 a6: the maps enter the lifecycle (sketch → Nano edit with the map twin → the painting over the (b) render) ----
+
+/** A map of the lifecycle: the region map (anchor: the region place, or null for the flat known region) or a town's. */
+export type MapRef = { scale: "region" | "town"; anchorId: string | null };
+export const mapRefKey = (ref: MapRef) => `map:${ref.scale}:${ref.anchorId ?? "known"}`;
+/** What a map's sketch draws, as the lifecycle keys it: the marks (place, spot, kind, way out), the routes, the land
+ * words, the scale, the anchor and the seed — not the party, the walk, the language or what the party knows. A new
+ * place on the map is a new key: the full chain again; nothing is painted twice for the same key. */
+export type MapSketchBody = { scale: "region" | "town"; anchorId: string | null; seed: string; terrain: readonly string[];
+  marks: readonly { locationId: string; x: number; y: number; placeKind: string | null; way: boolean }[]; routes: readonly { from: string; to: string; road: boolean }[] };
+export function mapKey(state: MapSketchBody): string {
+  return engineHash(JSON.stringify({ s: state.scale, a: state.anchorId, seed: state.seed, t: [...state.terrain].sort(),
+    m: state.marks.map((row) => [row.locationId, row.x, row.y, row.placeKind, row.way]), r: state.routes.map((row) => [row.from, row.to, row.road]) }));
+}
+/** The picture ids of a map's paintings, from (campaign, map, key, part): the base painting and (towns) the detail pass.
+ * Deterministic, so the record of «this map, this key» is its picture rows; a UUID of version 5's shape. */
+export function mapPictureId(campaignId: string, ref: MapRef, key: string, part: "base" | "detail"): string {
+  const text = `${campaignId}|${mapRefKey(ref)}|${key}|${part}`;
+  const hex = [2166136261, 3735928559, 2654435761, 1597334677].map((basis) => {
+    let h = basis >>> 0;
+    for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 13; h = Math.imul(h, 2246822507); h ^= h >>> 16;
+    return (h >>> 0).toString(16).padStart(8, "0");
+  }).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-${((parseInt(hex[16], 16) & 3) | 8).toString(16)}${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
+/** A map's painting record as the server reads it for one key. */
+export type MapRecord = { key: string; status: "none" | "painting" | "ready" | "failed" | "cap"; detail: "none" | "painting" | "ready" | "failed";
+  pictureId: string | null; width: number | null; height: number | null; painter: string | null };
+export type MapStage = "unknown" | "unpainted" | "painting" | "painted" | "detailed" | "failed";
+/** The map's stage for the key it has now: unknown (not asked yet) → unpainted → painting → painted (a town's detail
+ * pass may still run) → detailed; failed leaves the (b) render and says nothing. A record of another key is unknown. */
+export function mapStage(record: MapRecord | null | undefined, key: string, scale: MapRef["scale"]): MapStage {
+  if (!record || record.key !== key) return "unknown";
+  if (record.status === "painting") return "painting";
+  if (record.status === "failed") return "failed";
+  if (record.status !== "ready") return "unpainted";
+  return scale === "town" && record.detail === "ready" ? "detailed" : "painted";
+}
+/** What the lifecycle does next for a map: ask its record, post its sketch, ask again while it paints (or while a
+ * town's detail pass runs), or nothing. `ready`: the map has places and the region's prep (its kinds and routes), so a
+ * painting will not be redone the moment the prep arrives; `quiet`: sketches only. */
+export type MapStep = "status" | "sketch" | "none";
+export function mapNextStep(stage: MapStage, input: { quiet: boolean; ready: boolean; scale: MapRef["scale"]; detail?: MapRecord["detail"] }): MapStep {
+  switch (stage) {
+    case "unknown": return input.ready ? "status" : "none";
+    case "unpainted": return input.ready && !input.quiet ? "sketch" : "none";
+    case "painting": return "status";
+    case "painted": return input.scale === "town" && input.detail === "painting" ? "status" : "none";
+    default: return "none";
+  }
+}
+
+/** The maps to prepare, nearest first: the map on screen; the region the party is in (ready from the campaign's start);
+ * the town the party is heading for (its region route taken); the town the party stands in. */
+export function mapLookAhead(input: { onScreen: MapRef | null; region: MapRef | null; towardTown: MapRef | null; atTown: MapRef | null }): MapRef[] {
+  const out: MapRef[] = [];
+  for (const ref of [input.onScreen, input.region, input.towardTown, input.atTown]) if (ref && !out.some((row) => mapRefKey(row) === mapRefKey(ref))) out.push(ref);
+  return out;
+}
+/** One queue for places and maps (3 at a time, the DM's turn first — startNow): what is on screen first, then the maps
+ * ahead, then the places ahead. Ids: a place's id, a map's mapRefKey. */
+export function queueOrder(input: { screen: string | null; maps: readonly string[]; places: readonly string[] }): string[] {
+  return [...new Set([...(input.screen ? [input.screen] : []), ...input.maps, ...input.places])];
+}
+
+/** Where a mark sits on a map, in words (ENGINE_2D_3A's map prompt). */
+export const whereOnMap = (point: { x: number; y: number }) => `${point.y < 0.34 ? "upper" : point.y < 0.66 ? "middle" : "lower"} ${point.x < 0.34 ? "left" : point.x < 0.66 ? "centre" : "right"}`;
+/** 3C Part 3 item 9: the house words, in every town prompt. */
+export const HOUSE_WORDS = "Houses as roofs of timber and thatch and slate seen from above, each with its yard; never a row of identical boxes.";
+/** The legend of a map's sketch (ENGINE_2D_3A; 3C's coast town: the sea along the bottom takes the river's place). */
+export function mapLegend(scale: MapRef["scale"], water: "river" | "coast" | null): string {
+  if (scale === "region") return `The coloured areas are land: green grass, purple heather moor, tan hills, dark green woods;${water === "river" ? " the blue band is a river;" : ""} the light lines are roads and tracks.`;
+  const sea = water === "coast" ? " the blue water along the bottom is the sea with a pale strip of shore," : water === "river" ? " the blue band is a river," : "";
+  return `The light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields,${sea} the light brown lines are roads leaving the town.`;
+}
+/** A mark as the map painter reads it: the thing the sketch draws (region-things' words), the prep's look words. */
+export type MapPaintMark = { thing: string; look: string | null; x: number; y: number };
+/** The way out of a town towards another place is a signpost on the map, never the destination's thing (amendment 1). */
+export const WAY_OUT_THING = "a wooden signpost where the road leaves the map";
+
+/** The map painter's prompt (ENGINE_2D_3A Part 2's map prompt, ticks off — no ruler runs in the app): the bird's-eye
+ * view kept, the legend, the house words (towns), every place's thing at its spot, the style — the map twin when the
+ * campaign has one (a4.2), else the landscape —, the palette words (a4.3), nothing moves, the frame kept. */
+export function mapPaintPrompt(input: { scale: MapRef["scale"]; water: "river" | "coast" | null; marks: readonly MapPaintMark[]; styleWords: string; styleImage: "map" | "landscape" | null; palette?: string }): string {
+  const town = input.scale === "town";
+  const style = input.styleImage === "map"
+    ? `Turn it into a finished painted map in the style of the second image, a painted map of this same world (${input.styleWords}).`
+    : input.styleImage === "landscape" ? `Turn it into a finished painted map in the style of the second image (${input.styleWords}).` : `Turn it into a finished painted map (${input.styleWords}).`;
+  return [
+    `Paint over the first image. It is a flat sketch of ${town ? "a town's map" : "a region map"} for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.`,
+    mapLegend(input.scale, input.water),
+    town ? HOUSE_WORDS : "",
+    input.marks.length ? `The places on it, each a small thing at its exact spot: ${input.marks.map((row) => `${row.thing}${row.look ? ` (${row.look.replace(/\.$/, "")})` : ""} — ${whereOnMap(row)}`).join("; ")}.` : "",
+    style,
+    input.palette ?? "",
+    "Nothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.",
+    town ? "Keep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town." : "Keep the scale and the frame exactly: do not zoom in or crop.",
+    "No people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  ].filter(Boolean).join("\n").slice(0, 7900);
+}
+/** Owner decision 6 (3C Part 3): the detail pass of every town — the painting itself at 2K, «add detail inside the
+ * lines; move nothing». In the app no ruler runs: the pass's result is kept, the base painting stays on record. */
+export const MAP_DETAIL_PROMPT = [
+  "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.",
+  "Move nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.",
+  "No text, no letters, no labels, no signature, no frame, no border.",
+].join("\n");
 
 // ---- Part 4: the repaint rule ----
 

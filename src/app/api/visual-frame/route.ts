@@ -119,7 +119,8 @@ async function picturesAction(action: string, campaignId: string, input: unknown
     case "pictures.profile.draft": return draftVisualProfile(campaignId, input);
     // ENGINE_2D_3A: «The look of this world» — three candidates from the owner's words, then the pick.
     case "pictures.look.candidates": return lookCandidates(campaignId, input);
-    case "pictures.look.save": return saveLook(campaignId, input);
+    // MERGE_PLAY_2 a4.2: the pick keeps the palette card; the map twin is painted after the response.
+    case "pictures.look.save": return saveLook(campaignId, input, schedule);
     default: throw new PersistenceError("validation");
   }
 }

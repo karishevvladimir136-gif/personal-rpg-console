@@ -42,3 +42,27 @@ export function lookPrompt(words: string): string {
 }
 /** The one fallback after a content-checker refusal: the words alone, as a landscape. */
 export const lookPromptPlain = (words: string) => `A hand-painted landscape: ${words}.`;
+
+// ---- MERGE_PLAY_2 a4.2 / a4.3: the map twin and the palette card, beside the style picture ----
+
+/** Where the twin and the palette card live: beside the reference (`styles/<id>/reference.jpg`). */
+export const styleMapPath = (styleId: string) => `styles/${styleId}/map.jpg`;
+export const stylePalettePath = (styleId: string) => `styles/${styleId}/palette.png`;
+/** The twin's painter: Nano Banana Pro edit with the chosen landscape as its one reference ($0.15, once per campaign) —
+ * the map painter's own model, which kept every map of 3A–3C from above (FLUX.2 [pro] edit drew 3B's top-down tokens as
+ * front-view figurines). */
+export const MAP_TWIN_MODEL = "fal-ai/nano-banana-pro" as const;
+export const MAP_TWIN_PRICE_USD_MICROS = 150_000;
+
+/** The twin's words: the same world as the reference, seen from straight above as a painted map; the same look words
+ * and palette. */
+export function lookMapPrompt(words: string, palette: string): string {
+  return [
+    `A hand-painted map of a fantasy role-playing world: ${words}.`,
+    "The reference image shows this world at eye level. Paint the same world seen from straight above, as a painted map: fields, woods, a river, roads and a small settlement of roofs seen from a bird's-eye view — no horizon, no sky, no perspective. Keep the reference's look, light, brushwork and colours.",
+    palette,
+    "No text, no letters, no labels, no legend, no compass rose, no signature, no frame, no border.",
+  ].filter(Boolean).join("\n");
+}
+/** The one fallback after a content-checker refusal: the words alone, as a map from above. */
+export const lookMapPromptPlain = (words: string) => `A hand-painted map seen from straight above, in this look: ${words}.`;
