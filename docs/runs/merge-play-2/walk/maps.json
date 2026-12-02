@@ -1,0 +1,49 @@
+{
+ "painted": {
+  "first": true,
+  "second": true
+ },
+ "crumbs": 1,
+ "log": [
+  {
+   "label": "map",
+   "t": 0,
+   "view": "town",
+   "location": "62a050f4-07f4-51a3-8ba5-47d35bce9098",
+   "mapStage": "unknown",
+   "painting": "no"
+  },
+  {
+   "label": "map",
+   "t": 65.5,
+   "view": "town",
+   "location": "62a050f4-07f4-51a3-8ba5-47d35bce9098",
+   "mapStage": "unpainted",
+   "painting": "no"
+  },
+  {
+   "label": "map",
+   "t": 68.7,
+   "view": "town",
+   "location": "62a050f4-07f4-51a3-8ba5-47d35bce9098",
+   "mapStage": "painting",
+   "painting": "no"
+  },
+  {
+   "label": "map",
+   "t": 84.3,
+   "view": "town",
+   "location": "62a050f4-07f4-51a3-8ba5-47d35bce9098",
+   "mapStage": "painted",
+   "painting": "yes"
+  },
+  {
+   "label": "crumb",
+   "t": 0.4,
+   "view": "region",
+   "location": "",
+   "mapStage": "painted",
+   "painting": "yes"
+  }
+ ]
+}
