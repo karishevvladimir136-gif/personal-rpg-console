@@ -10,8 +10,10 @@ rule — from 3a), **`claude/engine-town-0`** (the agent towns replayed, distanc
 (seeds, fronts, arcs, the villain, dispositions, the content metrics, the three-session run). This stage makes
 **`claude/play-2`** — the branch the owner plays on, and the one `docs/SANDBOX.md` points at next.
 
-**Do not start until every one of the six branches carries its report** (`docs/runs/<stage>-report.md`); if one is missing,
-stop and say which. Cloud session (`docs/CLOUD.md`, environment `rpg-console`, **Opus 5.5**, ultracode off). Report
+**Do not start until five of the six branches carry their report** (`docs/runs/<stage>-report.md` on engine-2d-3a, 3b, 3c,
+two-hands-1, dm-layer-2); if one of those is missing, stop and say which. **`engine-town-0` is optional** (amendment 2):
+merge it if its report is on the branch when this stage starts; if not, leave it out, say so in the report, and it is
+folded in by a later merge — the owner's game does not wait for it. Cloud session (`docs/CLOUD.md`, environment `rpg-console`, **Opus 5.5**, ultracode off). Report
 `docs/runs/merge-play-2-report.md`. English, briefly. Nothing to `main`. Paid calls only in step 6 (one scripted
 walk-through on the surface with real paintings: fal with `FAL_KEY` from `APP_FAL_KEY`, Anthropic via OpenRouter pinned —
 the app's own doors; **ceiling $10**, guard $8, ledger `docs/runs/merge-play-2-ledger.json`); `.env.local` never
@@ -69,7 +71,7 @@ nothing to decide before he plays — only what to look at.
 «Read `docs/stages/MERGE_PLAY_2.md` to the end (on `origin/claude/handoff`), then the six reports whole:
 `docs/runs/engine-2d-3a-report.md` (on `origin/claude/engine-2d-3a`), `engine-2d-3b-report.md` (3b), `engine-2d-3c-report.md`
 (3c), `two-hands-1-report.md` (two-hands-1), `engine-town-0-report.md` (engine-town-0), `dm-layer-2-report.md` (dm-layer-2)
-— if any is missing, stop and say which. Make `claude/play-2` as the stage says: merge by hand in the stage's order, apply
+— if any of the first five is missing, stop and say which; `engine-town-0` is merged only if its report is there (amendment 2). Make `claude/play-2` as the stage says: merge by hand in the stage's order, apply
 the owner's decisions, make the player's-notes fixes, every stage's tests green, the full chain, `docs/PLAY_PROMPT.md`, the
 paid walk-through on the surface (ceiling $10, the app's own doors, the ledger), the CLOUD.md row. `APP_*` and `*_KEY`
 removed from every other process; never `.env.local`; the kit untouched. Write `docs/runs/merge-play-2-report.md` with the
@@ -88,3 +90,7 @@ five lines at the top; push `claude/play-2`. Nothing to main. English, briefly.�
   sketch route (Way B on scenes: 32/35; all three maps within target; $0.04–0.05 a picture), Nano Banana Pro as the fallback
   when the OpenAI key is absent or a call fails; the owner's eye may still override per scene on 3C's rows (the owner,
   20:41: «санберст весьма хорош»). `APP_OPENAI_API_KEY` stays in the cloud environment; the sandbox app reads it by name.
+
+## Amendment 2 (2026-12-01 20:49 LA, the owner: «а вот зачем таун енжин дождаться?») — the town is optional
+ENGINE_TOWN_0 is the research line's replay and its own files; nothing in the owner's game depends on it. The merge starts on
+the five game branches' reports; `engine-town-0` goes in only if its report is already on its branch, else later.
