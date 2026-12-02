@@ -4,7 +4,7 @@
 // battle-state JSON it is given and reports the key it drew; clicks are mapped to
 // cells by the caller (layout.ts), which looks the intent up in the state.
 import type { EngineBattleState, EngineToken, Material } from "../live2d/engine/battle-state.ts";
-import { areaCells, effectPhase, scheduleEffects, TEMPLATE_SECONDS, type EffectCell, type EffectEnd, type EffectPhase, type EngineEffect } from "../live2d/engine/effects.ts";
+import { areaCells, effectPhase, effectsBegun, pendingEffects, scheduleEffects, TEMPLATE_SECONDS, type EffectCell, type EffectEnd, type EffectPhase, type EngineEffect } from "../live2d/engine/effects.ts";
 import { FRAGMENT, MAX_AREAS, MAX_FX, MAX_TOKENS, TOKEN_ATLAS, VERTEX } from "./battle-shader.ts";
 import { ELEMENT_CODE, KIND_CODE, PEAK_SECONDS } from "./effects-glsl.ts";
 import { BLIT_FRAGMENT } from "./glsl.ts";
@@ -167,7 +167,7 @@ export type BattleRenderer = {
   /** EFFECTS_1: the effects' clock held at this many seconds into the newest turn (screenshots, the owner's scrub); null: live. */
   setEffectClock: (seconds: number | null) => void;
   /** EFFECTS_1: how many effects the frame last drawn was drawing, and the marks still waiting for their moment. */
-  effects: () => { playing: number; waitingMarks: string[]; walking: string[] };
+  effects: () => { playing: number; waitingMarks: string[]; walking: string[]; /** the effects begun on this screen */ begun: number };
   /** Draws one frame — unless the frame before it is still being drawn (ENGINE_2D_3B: a machine that draws slowly is
    * never sent frames faster than it finishes them, so the page keeps answering) — and returns the key of the state
    * whose frame has finished: the state on screen. */
@@ -320,7 +320,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   let reduced = false, clock: number | null = null, aim: BattleAim | null = null, masksKey = "", lastFx: FxFrame = { fx: [], tokens: new Map(), slots: [], waitingMarks: [], walking: [] };
   const phasesNow = (now: number) => {
     if (!state?.effects?.length) return [];
-    if (clock === null) return scheduleEffects(state.effects, seen, now, reduced, "pending");
+    // a turn's effects begin when its state is on screen (the frame acknowledged), not when its first frame is sent
+    if (clock === null) return shown === state.key ? scheduleEffects(state.effects, seen, now, reduced, "pending") : pendingEffects(state.effects, seen);
     const newest = Math.max(...state.effects.map((row) => row.at));
     return state.effects.filter((row) => row.at === newest).map((effect) => ({ effect, phase: effectPhase(effect, 0, clock! * 1000, reduced) })).filter((row) => row.phase.state !== "done");
   };
@@ -406,7 +407,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     setAim: (next) => { aim = next; urgent = true; },
     setReduced: (next) => { reduced = next; urgent = true; },
     setEffectClock: (seconds) => { clock = seconds; urgent = true; },
-    effects: () => ({ playing: lastFx.fx.length + lastFx.walking.length + [...lastFx.tokens.values()].filter((row) => row.fall >= 0 || row.glow >= 0).length, waitingMarks: lastFx.waitingMarks, walking: lastFx.walking }),
+    effects: () => ({ playing: lastFx.fx.length + lastFx.walking.length + [...lastFx.tokens.values()].filter((row) => row.fall >= 0 || row.glow >= 0).length, waitingMarks: lastFx.waitingMarks, walking: lastFx.walking, begun: effectsBegun(seen, performance.now()) }),
     frame: (seconds) => {
       if (!state || !layout) return null;
       const now = performance.now();

@@ -32,7 +32,7 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
   const renderers = useRef<{ scene: SceneRenderer; room: RoomRenderer } | null>(null);
   const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
-  const [facts, setFacts] = useState({ playing: 0, figures: 0, lights: 0, waiting: "", walking: "" });
+  const [facts, setFacts] = useState({ playing: 0, figures: 0, lights: 0, waiting: "", walking: "", begun: 0 });
   const callbacks = useRef({ onReady, onDrawn, drawnKey });
   useEffect(() => { callbacks.current = { onReady, onDrawn, drawnKey }; }, [onReady, onDrawn, drawnKey]);
   // the figures replace the people's hotspot rings: the scene is drawn without them
@@ -61,8 +61,8 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
     made.room.setReduced(settings.current.reduced); made.room.setEffectClock(settings.current.effectClock);
     callbacks.current.onReady?.("webgl2 · room");
     // a machine that draws slowly (software drawing) rests after a slow frame, three times its length (2 s at most),
-    // so the page keeps answering — as the battle renderer does
-    let frame = 0, last = 0, acked: string | null = null, seen = "", rest = 40;
+    // so the page keeps answering — as the battle renderer does — except while a turn's effects play
+    let frame = 0, last = 0, acked: string | null = null, seen = "", rest = 40, sceneShown = false;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -70,12 +70,14 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
       last = now;
       const t0 = performance.now();
       const key = made.scene.frame((now - start) / 1000);
-      const drawn = made.room.frame((now - start) / 1000);
+      if (key) sceneShown = true;
+      const drawn = made.room.frame((now - start) / 1000, sceneShown);
       const took = performance.now() - t0;
-      rest = took > 60 ? Math.min(2000, took * 3) : 40;
+      // while a turn's effects wait or play, the next frame is drawn as soon as this one is done
+      rest = drawn.active ? 40 : took > 60 ? Math.min(2000, took * 3) : 40;
       if (key && callbacks.current.drawnKey !== acked) { acked = callbacks.current.drawnKey; callbacks.current.onDrawn?.(acked); }
-      const said = `${drawn.playing}|${drawn.figures}|${drawn.lights}|${drawn.waitingMarks.join(" ")}|${drawn.walking.join(" ")}`;
-      if (said !== seen) { seen = said; setFacts({ playing: drawn.playing, figures: drawn.figures, lights: drawn.lights, waiting: drawn.waitingMarks.join(" "), walking: drawn.walking.join(" ") }); }
+      const said = `${drawn.playing}|${drawn.figures}|${drawn.lights}|${drawn.waitingMarks.join(" ")}|${drawn.walking.join(" ")}|${drawn.begun}`;
+      if (said !== seen) { seen = said; setFacts({ playing: drawn.playing, figures: drawn.figures, lights: drawn.lights, waiting: drawn.waitingMarks.join(" "), walking: drawn.walking.join(" "), begun: drawn.begun }); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.scene.destroy(); made.room.destroy(); renderers.current = null; };
@@ -110,7 +112,7 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
   const glyphCount = labels.reduce((sum, row) => sum + row.marks.length, 0);
   const ru = scene.language === "ru";
   return (
-    <div ref={wrap} className={`${s.wrap} ${own.room}`} data-room-figures={facts.figures} data-room-effects={facts.playing} data-room-lights={facts.lights} data-room-glyphs={glyphCount}
+    <div ref={wrap} className={`${s.wrap} ${own.room}`} data-room-figures={facts.figures} data-room-effects={facts.playing} data-room-begun={facts.begun} data-room-lights={facts.lights} data-room-glyphs={glyphCount}
       data-room-down={people.filter((row) => row.down).length} data-reduced={reduced ? "1" : "0"}>
       <canvas ref={sceneCanvas} className={s.canvas} aria-label={scene.title} />
       <canvas ref={roomCanvas} className={own.layer} aria-hidden="true" />
@@ -119,7 +121,7 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
         <div className={s.overlay} aria-hidden="true">
           {labels.map(({ row, left, top, marks }) => (
             <span key={row.ref ?? row.name} className={own.who} data-person={row.ref ?? ""} data-down={row.down ? "1" : "0"} style={{ left, top }}>
-              {!compact && <b className={s.mark} style={{ position: "static", transform: "none", fontSize: 12 }} title={row.name}>{row.initials}</b>}
+              {!compact && <b className={s.mark} style={{ position: "static", transform: "none", fontSize: 13 }} title={row.name}>{row.initials}</b>}
               {marks.map((glyph) => <span key={glyph} className={s.glyph} data-glyph={glyph} style={{ position: "static", width: compact ? 12 : 17, height: compact ? 12 : 17 }}><MarkGlyphIcon glyph={glyph} size={compact ? 10 : 15} ru={ru} /></span>)}
             </span>
           ))}

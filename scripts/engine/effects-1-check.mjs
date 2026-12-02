@@ -100,8 +100,14 @@ const sawPlaying = async (page, selector, attribute, ms) => {
   const views = () => page.$eval('[data-testid="battle-views"]', (el) => ({ view: el.dataset.view, card: el.dataset.card }));
   const first = await views();
   step("inn: a fight opens top-down, the room as a corner card on a wide screen", first.view === "grid" && first.card === "1", first);
-  const both = await sawPlaying(page, "[data-room-effects]", "data-room-effects", 10000);
-  step("inn: the effect plays in the corner card too", both > 0, { most: both });
+  // the turn's effects begin in both views: the grid and the room card each count the effects they have begun (frames
+  // are seconds apart in software drawing, so a count that stays is read, not a frame that may fall between two looks)
+  const queued = await page.evaluate(() => { const s = document.querySelector("[data-effects-total]"); return Number(s?.dataset.effectsTotal ?? 0); });
+  const gridBegun = await sawPlaying(page, "[data-begun]", "data-begun", 15000);
+  const roomBegun = await sawPlaying(page, "[data-room-begun]", "data-room-begun", 15000);
+  await page.waitForTimeout(4000);
+  const final = await page.evaluate(() => [Number(document.querySelector("[data-begun]").dataset.begun), Number(document.querySelector("[data-room-begun]").dataset.roomBegun)]);
+  step("inn: the effect plays in the corner card too (the same turn begun in both views)", gridBegun > 0 && roomBegun > 0 && final[0] === final[1], { queued, grid: final[0], room: final[1] });
   await page.keyboard.press("v");
   await page.waitForTimeout(800);
   const flipped = await views();

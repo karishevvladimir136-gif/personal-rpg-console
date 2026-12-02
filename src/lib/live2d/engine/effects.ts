@@ -493,6 +493,15 @@ export function effectPhase(effect: Pick<EffectRecord, "delay" | "duration">, st
   if (t >= effect.duration) return { state: "done", progress: 1, t, still: reduced };
   return reduced ? { state: "playing", progress: 1, t: effect.duration, still: true } : { state: "playing", progress: t / effect.duration, t, still: false };
 }
+/** How many of the queue's effects have begun on this screen in the last ten minutes (a turn played; it stays counted). */
+export const effectsBegun = (seen: ReadonlyMap<string, number>, nowMs: number) => [...seen.values()].filter((start) => start <= nowMs && nowMs - start < 600_000).length;
+/** Before a state is on screen: its turn's effects that have not begun are all waiting (a walker at its start, a faller
+ * standing, a mark held back), and none is counted as begun — the clock starts when the state's frame is shown, so a
+ * slow first frame does not eat the turn's effects. */
+export function pendingEffects(queue: readonly EngineEffect[], seen: ReadonlyMap<string, number>): { effect: EngineEffect; phase: EffectPhase }[] {
+  const newest = queue.length ? Math.max(...queue.map((row) => row.at)) : 0;
+  return queue.filter((row) => !seen.has(row.id) && (seen.size > 0 || row.at === newest)).map((effect) => ({ effect, phase: { state: "waiting" as const, progress: 0, t: -effect.delay, still: false } }));
+}
 /** The renderer's schedule: an effect id first seen starts now; ids gone from the queue are forgotten. Returns the
  * effects playing now with their phase. A screen opened after a turn plays that turn's effects once. */
 export function scheduleEffects(queue: readonly EngineEffect[], seen: Map<string, number>, nowMs: number, reduced = false, include: "playing" | "pending" = "playing"): { effect: EngineEffect; phase: EffectPhase }[] {

@@ -75,6 +75,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   const [waitingMarks, setWaitingMarks] = useState<string>("");
   const [walking, setWalking] = useState<string>("");
   const [playing, setPlaying] = useState(0);
+  const [begun, setBegun] = useState(0);
   const settings = useRef({ aim, effectClock, reduced });
   useEffect(() => { settings.current = { aim, effectClock, reduced }; }, [aim, effectClock, reduced]);
 
@@ -86,7 +87,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     renderer.current = made;
     made.setAim(settings.current.aim); made.setEffectClock(settings.current.effectClock); made.setReduced(settings.current.reduced);
     callbacks.current.onReady(made.info);
-    let frame = 0, last = 0, acked: string | null = null, marksSeen = "", playingSeen = -1, walkSeen = "";
+    let frame = 0, last = 0, acked: string | null = null, marksSeen = "", playingSeen = -1, walkSeen = "", begunSeen = -1;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -97,6 +98,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       const fx = made.effects(), marks = fx.waitingMarks.join(" ");
       if (marks !== marksSeen) { marksSeen = marks; setWaitingMarks(marks); }
       if (fx.playing !== playingSeen) { playingSeen = fx.playing; setPlaying(fx.playing); }
+      if (fx.begun !== begunSeen) { begunSeen = fx.begun; setBegun(fx.begun); }
       const walks = fx.walking.join(" ");
       if (walks !== walkSeen) { walkSeen = walks; setWalking(walks); }
     };
@@ -178,7 +180,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   })), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h }), gridButtonBox], { width: size.w, height: size.h }) : [];
 
   return (
-    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length}
+    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-begun={begun} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length}
       data-grid-box={layout ? JSON.stringify([layout.ox / layout.dpr, layout.oy / layout.dpr, layout.cell / layout.dpr]) : ""} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))}
       data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left), Math.round(at.top), row.intent]; })) : "[]"}>
       <canvas ref={canvas} className={s.canvas} aria-label={state.language === "ru" ? "Карта боя" : "Battle map"} data-zoomed={panZoom.view.zoom > 1.001}

@@ -4,7 +4,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=ford-2&t=0.3",
   "file": "docs/runs/effects-1/top-down/fight-ford-2-move-desktop.jpg",
-  "ms": 8383,
+  "ms": 9062,
   "effects": "2",
   "glyphs": "0",
   "reduced": "0"
@@ -14,7 +14,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=ford-3&t=1.45",
   "file": "docs/runs/effects-1/top-down/fight-ford-3-fall-desktop.jpg",
-  "ms": 10874,
+  "ms": 9204,
   "effects": "1",
   "glyphs": "0",
   "reduced": "0"
@@ -24,7 +24,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=lair-2&t=0.6",
   "file": "docs/runs/effects-1/top-down/fight-lair-2-projectile-desktop.jpg",
-  "ms": 11815,
+  "ms": 10208,
   "effects": "1",
   "glyphs": "0",
   "reduced": "0"
@@ -34,7 +34,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=winter-2&t=1.9",
   "file": "docs/runs/effects-1/top-down/fight-winter-2-burst-desktop.jpg",
-  "ms": 11162,
+  "ms": 9466,
   "effects": "2",
   "glyphs": "0",
   "reduced": "0"
@@ -44,7 +44,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=mine-2&t=2.26",
   "file": "docs/runs/effects-1/top-down/fight-mine-2-lunge-desktop.jpg",
-  "ms": 11639,
+  "ms": 9582,
   "effects": "4",
   "glyphs": "0",
   "reduced": "0"
@@ -54,7 +54,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=village-2&t=1.9",
   "file": "docs/runs/effects-1/top-down/fight-village-2-glow-mark-desktop.jpg",
-  "ms": 10665,
+  "ms": 9265,
   "effects": "1",
   "glyphs": "1",
   "reduced": "0"
@@ -64,7 +64,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=inn-2&t=1.0",
   "file": "docs/runs/effects-1/top-down/fight-inn-2-burst-marks-desktop.jpg",
-  "ms": 9643,
+  "ms": 9624,
   "effects": "1",
   "glyphs": "1",
   "reduced": "0"
@@ -74,7 +74,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=hall-2&t=1.15",
   "file": "docs/runs/effects-1/top-down/fight-hall-2-area-desktop.jpg",
-  "ms": 8859,
+  "ms": 9353,
   "effects": "3",
   "glyphs": "0",
   "reduced": "0"
@@ -84,7 +84,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=mine-2&t=20",
   "file": "docs/runs/effects-1/top-down/form-mine-2-cast-desktop.jpg",
-  "ms": 7783,
+  "ms": 7734,
   "effects": "0",
   "glyphs": "0",
   "reduced": "0"
@@ -94,7 +94,7 @@
   "device": "desktop",
   "url": "/preview/live2d/effects?lang=en&state=mine-2&t=20",
   "file": "docs/runs/effects-1/top-down/form-mine-2-attack-desktop.jpg",
-  "ms": 7100,
+  "ms": 7767,
   "effects": "0",
   "glyphs": "0",
   "reduced": "0"
@@ -104,7 +104,7 @@
   "device": "phone",
   "url": "/preview/live2d/effects?lang=en&state=lair-2&t=0.6",
   "file": "docs/runs/effects-1/top-down/fight-lair-2-projectile-phone.jpg",
-  "ms": 8709,
+  "ms": 9447,
   "effects": "1",
   "glyphs": "0",
   "reduced": "0"
@@ -114,7 +114,7 @@
   "device": "phone",
   "url": "/preview/live2d/effects?lang=en&state=village-2&t=1.9",
   "file": "docs/runs/effects-1/top-down/fight-village-2-glow-mark-phone.jpg",
-  "ms": 8526,
+  "ms": 9944,
   "effects": "1",
   "glyphs": "1",
   "reduced": "0"
@@ -124,7 +124,7 @@
   "device": "phone",
   "url": "/preview/live2d/effects?lang=en&state=hall-2&t=1.15",
   "file": "docs/runs/effects-1/top-down/fight-hall-2-area-phone.jpg",
-  "ms": 9044,
+  "ms": 9879,
   "effects": "3",
   "glyphs": "0",
   "reduced": "0"

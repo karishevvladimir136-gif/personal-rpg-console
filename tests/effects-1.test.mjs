@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { defaultEconomy, parseField } from "../src/lib/live2d/battle/contracts.ts";
 import { engineBattleState, THEMES, withEffects } from "../src/lib/live2d/engine/battle-state.ts";
 import {
-  areaCells, EFFECT_KINDS, EFFECT_QUEUE_MAX, effectPhase, effectsOf, effectsOfTurn, elementOf, FALLBACKS, markOf, marksOf, newLogLines, pushEffects,
+  areaCells, EFFECT_KINDS, EFFECT_QUEUE_MAX, effectPhase, effectsOf, effectsOfTurn, elementOf, FALLBACKS, markOf, marksOf, newLogLines, pendingEffects, pushEffects,
   scheduleEffects, spellOf, SPELLS, turnActions, turnEffectQueue,
 } from "../src/lib/live2d/engine/effects.ts";
 import { extraRoundState, fightReplays } from "../src/components/live2d/engine/gl-battle-effects.ts";
@@ -195,6 +195,11 @@ test("timing: a sequence plays in order, ends, and with reduced motion every eff
   assert.equal(seen.get(next.at(-1).id), 20_000);
   scheduleEffects(next.slice(-1), seen, 20_100);
   assert.equal(seen.size, 1);
+  // before the state is on screen nothing has begun: the newest turn's effects all wait, and none is marked begun
+  const fresh = pushEffects(pushEffects([], effectsOf({ type: "down", target: "x", dead: true }), 10), effectsOf({ type: "move", actor: "a", from: [0, 0], to: [3, 0] }), 20);
+  const none = new Map();
+  assert.deepEqual(pendingEffects(fresh, none).map((row) => [row.effect.kind, row.phase.state]), [["move", "waiting"]], "only the newest turn, waiting");
+  assert.equal(none.size, 0);
   // reduced motion through the schedule: the burst is held still
   const held = scheduleEffects(queue, new Map(), 0, true);
   assert.ok(held.every((row) => row.phase.still && row.phase.progress === 1));

@@ -45,3 +45,10 @@ No paid call; every process with `APP_*` and `*_KEY` removed; `.env.local` never
 - Route `/preview/live2d/effects?set=inn&view=grid|room`. Screenshots `docs/runs/effects-1/inn/` (production build,
   headless Chromium, software GL, the effects' clock held): both views at each step, desktop and phone, plus reduced
   motion, Russian, the cast aim.
+
+## Part 4 — proof (done)
+- `tests/effects-1.test.mjs` 13/13; the headless check with effects on (`scripts/engine/effects-1-check.mjs`) 18/18 on
+  the production build; 3B's battle check (formula) 12/12; the route 404 without the flag.
+- Found by the check and fixed: a turn's effects now begin when its state is on screen (the slow first frame no longer
+  eats them); the room layer draws without resting while effects play; each view counts the effects it has begun.
+- The report: `docs/runs/effects-1-report.md`.

@@ -7,7 +7,7 @@
 // counter and the faces; the scene renderer itself (3C's) is not touched. Its own canvas, its own WebGL2 context, over
 // the scene's; transparent where nothing is drawn.
 import type { MarkGlyph } from "../live2d/engine/effects.ts";
-import { areaCells, effectPhase, scheduleEffects, TEMPLATE_SECONDS, type EffectCell, type EffectEnd, type EffectPhase, type EngineEffect } from "../live2d/engine/effects.ts";
+import { areaCells, effectPhase, effectsBegun, pendingEffects, scheduleEffects, TEMPLATE_SECONDS, type EffectCell, type EffectEnd, type EffectPhase, type EngineEffect } from "../live2d/engine/effects.ts";
 import { EFFECTS_GLSL, ELEMENT_CODE, KIND_CODE, LIGHT_COLOR, PEAK_SECONDS } from "./effects-glsl.ts";
 import { FIGURE2_GLSL } from "./figures-2x.ts";
 import { weaponCode } from "./figures.ts";
@@ -261,8 +261,9 @@ export type RoomRenderer = {
   setRect: (rect: RoomRect) => void;
   setReduced: (reduced: boolean) => void;
   setEffectClock: (seconds: number | null) => void;
-  /** Draws a frame of the people and the effects (and the light layer); returns what it drew. */
-  frame: (seconds: number) => { playing: number; waitingMarks: string[]; walking: string[]; figures: number; lights: number };
+  /** Draws a frame of the people and the effects (and the light layer); returns what it drew. `shown`: the scene under it
+   * is on screen — the turn's effects begin then. */
+  frame: (seconds: number, shown?: boolean) => { playing: number; waitingMarks: string[]; walking: string[]; figures: number; lights: number; /** a turn's effects are waiting or playing */ active: boolean; /** the effects begun here */ begun: number };
   destroy: () => void;
 };
 
@@ -296,9 +297,9 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
   let reduced = false, clock: number | null = null, masksKey = "";
   const seen = new Map<string, number>();
   const light = lightCanvas?.getContext("2d") ?? null;
-  const phasesNow = (now: number) => {
+  const phasesNow = (now: number, shown: boolean) => {
     if (!effects.length) return [];
-    if (clock === null) return scheduleEffects(effects, seen, now, reduced, "pending");
+    if (clock === null) return shown ? scheduleEffects(effects, seen, now, reduced, "pending") : pendingEffects(effects, seen);
     const newest = Math.max(...effects.map((row) => row.at));
     return effects.filter((row) => row.at === newest).map((effect) => ({ effect, phase: effectPhase(effect, 0, clock! * 1000, reduced) })).filter((row) => row.phase.state !== "done");
   };
@@ -315,9 +316,9 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
     },
     setReduced: (next) => { reduced = next; },
     setEffectClock: (seconds) => { clock = seconds; },
-    frame: (seconds) => {
-      if (!rect || !proj) return { playing: 0, waitingMarks: [], walking: [], figures: 0, lights: 0 };
-      const phases = phasesNow(performance.now());
+    frame: (seconds, shown = true) => {
+      if (!rect || !proj) return { playing: 0, waitingMarks: [], walking: [], figures: 0, lights: 0, active: false, begun: 0 };
+      const phases = phasesNow(performance.now(), shown);
       const frame = roomFrame(people, phases, proj, aspect);
       gl.useProgram(program);
       const key = JSON.stringify(frame.slots);
@@ -362,7 +363,8 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
         }
       }
       const playing = frame.fx.length + frame.figures.filter((row) => row.fall >= 0 || row.glow >= 0 || row.dx !== 0 || row.dy !== 0).length;
-      return { playing: playing + frame.walking.length, waitingMarks: frame.waitingMarks, walking: frame.walking, figures: frame.figures.length, lights: frame.lights.length };
+      const active = phases.some((row) => row.effect.kind !== "mark" || row.phase.state === "waiting");
+      return { playing: playing + frame.walking.length, waitingMarks: frame.waitingMarks, walking: frame.walking, figures: frame.figures.length, lights: frame.lights.length, active, begun: effectsBegun(seen, performance.now()) };
     },
     destroy: () => { gl.deleteTexture(mask); gl.deleteBuffer(buffer); gl.deleteProgram(program); },
   };
