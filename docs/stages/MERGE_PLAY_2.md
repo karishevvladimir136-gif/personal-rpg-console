@@ -127,3 +127,10 @@ the map painter never sees «this world from above». Three changes, in this ord
 The measure, in the report's «Style drift» (amendment 3): for every picture of the walk-through campaign, |Δsat| and
 |Δval| to the campaign reference, target ≤ 0.10 each (recorded, not scored; the owner's eye on the strip decides); the
 hue number is dropped — a mean hue over a picture with water and roofs means nothing.
+
+## Amendment 5 (2026-12-01 21:00 LA, the owner on TWO_HANDS_1's walk-through frames: «вот это уже прям ближе к теме. только эти кружки бросаются очень в глаза») — quiet hotspots
+The hotspot rings on the painted scene are too loud. On the merged branch: at rest a hotspot is a small warm dot (4 px,
+the campaign's accent, 60 % opacity) or nothing when the text box has focus; the ring and the name appear on hover, on
+touch-hold and on keyboard focus; a thing the DM named this turn (in «now») may pulse once. One toggle in Settings → World
+style: «Show all hotspots». The battle grid and the map marks are not changed by this. Screenshots of the same scene at
+rest and on hover in the report.
