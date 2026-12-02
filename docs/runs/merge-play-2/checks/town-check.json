@@ -1,0 +1,70 @@
+{
+ "route": "town",
+ "base": "http://127.0.0.1:3107",
+ "at": "2026-12-02T07:07:24.100Z",
+ "steps": [
+  {
+   "name": "sol-week: cycle 1 draws with its citizens",
+   "ok": true,
+   "figures": 10,
+   "words": 1
+  },
+  {
+   "name": "haiku-week: cycle 1 draws with its citizens",
+   "ok": true,
+   "figures": 10,
+   "words": 1
+  },
+  {
+   "name": "opus-week: cycle 1 draws with its citizens",
+   "ok": true,
+   "figures": 10,
+   "words": 1
+  },
+  {
+   "name": "fable52-week: cycle 1 draws with its citizens",
+   "ok": true,
+   "figures": 10,
+   "words": 1
+  },
+  {
+   "name": "deepseek-week: cycle 1 draws with its citizens",
+   "ok": true,
+   "figures": 10,
+   "words": 1
+  },
+  {
+   "name": "sol-week c5: the gathering draws",
+   "ok": true,
+   "figures": 10,
+   "words": 1
+  },
+  {
+   "name": "a later cycle redraws",
+   "ok": true,
+   "figures": 10
+  },
+  {
+   "name": "the embodied day, map mode",
+   "ok": true,
+   "figures": 10
+  },
+  {
+   "name": "the embodied day, sketch mode",
+   "ok": true,
+   "figures": 10
+  },
+  {
+   "name": "no page error",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "nothing off-site",
+   "ok": true,
+   "offsite": []
+  }
+ ],
+ "errors": [],
+ "offsite": []
+}
