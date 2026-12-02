@@ -11,6 +11,8 @@
 // The stopwatch per step: the DM's turn time (send → committed), the walk (phases seen), the time to the sketch and to the
 // painting of the place that opens (from the send and from the arrival), whether the look-ahead had the place's sheet
 // before the click (read from the board at click time), and the lifecycle's own timeline (window.__twoHands).
+// MERGE_PLAY_2: screenshots wait up to 120 s (software GL here: the surface's first seconds draw the places' and the maps'
+// sketches offscreen; a screenshot in that burst overran Playwright's 30 s default).
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -44,7 +46,7 @@ async function newPage(browser, phone = false) {
   await page.goto(`${base}/campaigns`, { waitUntil: "load" });
   return { context, page, errors };
 }
-const shot = async (page, name) => { await page.screenshot({ path: path.join(outDir, "shots", `${name}.png`) }); };
+const shot = async (page, name) => { await page.screenshot({ path: path.join(outDir, "shots", `${name}.png`), timeout: 120000 }); };
 const button = (page, name) => page.getByRole("button", { name, exact: false }).first();
 
 // ---------------------------------------------------------------------------------------------------------------------

@@ -5,6 +5,8 @@
 // The battle: the sandbox's stand-in DM cannot start a fight, so the check injects ENGINE_2D_0's synthetic ford fight
 // (round 1) into the page's own read of the play snapshot — client-side, this page only; nothing is written.
 //   node --experimental-transform-types scripts/engine/two-hands-1-check.mjs <campaignId> <outDir>
+// MERGE_PLAY_2: screenshots wait up to 120 s (software GL here: the surface's first seconds draw the places' and the maps'
+// sketches offscreen; a screenshot in that burst overran Playwright's 30 s default).
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -33,7 +35,7 @@ async function run(device) {
   const surface = page.locator('[data-testid="play-surface"]');
   await surface.waitFor({ timeout: 120000 });
   const drawn = async () => page.waitForFunction(() => { const el = document.querySelector('[data-testid="play-surface"]'); return el && el.getAttribute("data-state-key") && el.getAttribute("data-state-key") === el.getAttribute("data-drawn-key"); }, null, { timeout: 90000 });
-  const shot = async (name) => { await page.screenshot({ path: path.join(outDir, `${device}-${name}.png`) }); };
+  const shot = async (name) => { await page.screenshot({ path: path.join(outDir, `${device}-${name}.png`), timeout: 120000 }); };
   const box = () => page.locator('[data-testid="surface-box"] textarea');
   const picks = async () => JSON.parse(await page.locator('[data-picks]').first().getAttribute("data-picks"));
 

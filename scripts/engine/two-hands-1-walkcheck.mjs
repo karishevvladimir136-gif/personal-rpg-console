@@ -3,6 +3,8 @@
 // the records still say «here», the figure walks back. (2) A move the records make (a mechanic `location.move` turn sent
 // by the page itself): the figure walks, then the place opens. (3) The same with reduced motion: no walk, the place opens.
 //   node scripts/engine/two-hands-1-walkcheck.mjs <campaignId> <seed.json> <outDir>
+// MERGE_PLAY_2: screenshots wait up to 120 s (software GL here: the surface's first seconds draw the places' and the maps'
+// sketches offscreen; a screenshot in that burst overran Playwright's 30 s default).
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -58,9 +60,9 @@ if (!process.env.SKIP1) {
   check("a mark click writes the «go» sentence", (await box.inputValue()) === "We go to Brine Hollow.", await box.inputValue());
   await box.press("Enter");
   const seen = await watch(page, 25000, (el) => el.getAttribute("data-walk") === "returning");
-  await page.screenshot({ path: path.join(outDir, "walk-1-out.png") });
+  await page.screenshot({ path: path.join(outDir, "walk-1-out.png"), timeout: 120000 });
   const after = await watch(page, 20000, (el) => !el.getAttribute("data-walk"));
-  await page.screenshot({ path: path.join(outDir, "walk-2-back.png") });
+  await page.screenshot({ path: path.join(outDir, "walk-2-back.png"), timeout: 120000 });
   const all = [...seen, ...after];
   check("Enter sends it: the turn opens and the figure walks the route", phases(all).includes("walking"), phases(all).join(" → "));
   check("the walk ended before the record spoke: it waited at the mark", phases(all).includes("waiting"));
@@ -87,7 +89,7 @@ for (const [reduced, to, label] of [[false, seed.places.hollow, "Brine Hollow"],
   }, { campaignId, to });
   const seen = await watch(page, 40000, (el, target) => !el.getAttribute("data-walk") && el.getAttribute("data-location") === target, to);
   await page.waitForTimeout(800);
-  await page.screenshot({ path: path.join(outDir, reduced ? "walk-4-reduced.png" : "walk-3-arrived.png") });
+  await page.screenshot({ path: path.join(outDir, reduced ? "walk-4-reduced.png" : "walk-3-arrived.png"), timeout: 120000 });
   const last = seen.at(-1);
   if (process.env.DEBUG) console.log(JSON.stringify(seen.filter((row, i) => i === 0 || row.walk !== seen[i - 1].walk || row.location !== seen[i - 1].location || row.view !== seen[i - 1].view)));
   if (!reduced) {
