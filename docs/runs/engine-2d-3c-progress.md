@@ -146,3 +146,9 @@ every line marked by its door: `fal` or `openai-image.ts`).
 - `pnpm typecheck` ✓, `pnpm lint --max-warnings 0` ✓, `pnpm build` ✓ on the final code (keys removed).
 - fal balance after: **$34.73151566** (before $38.14075766; −$3.41 against the ledger's fal door $2.66 — the key is
   shared with the sessions running in parallel). OpenAI: no balance readable for this key (403, before and after).
+- Full suite, one fresh run on the final code (keys removed): **3,190 tests — 3,155 passed, 4 failed, 3 cancelled, 28 skipped.** The four failures are exactly 3A's four
+  (`fix-s3-accept-b` Б2 and Б3, `mega-dm-bakeoff-completion`, `mega-dm-living-smoke`; they fail on the base commit too).
+  The three cancelled are `tests/d2a-composition.test.mjs` (timeout / pending-request / oversized-context: «Promise
+  resolution is still pending but the event loop has already resolved»); run alone they cancel the same way **on the base
+  commit c2ca5c57** (in a separate worktree), and this stage touched none of their files — not this stage's (3A's run had
+  them passing: something in the environment or the date, not investigated further here).

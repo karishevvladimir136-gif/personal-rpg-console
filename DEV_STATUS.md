@@ -26,7 +26,7 @@ whether the detail pass stays the default town step. Report: `docs/runs/engine-2
   the water's side; a coast town's map has the sea along the bottom; the detail pass runs on every town (kept by the
   ruler on neither of the two repainted). Gullhaven's lighthouse is on the shore now.
 - **Not yet in the game:** the painted layer still runs on the preview pages only (`LIVE2D_ENGINE_PREVIEW=1`).
-- **Verification:** typecheck, zero-warning lint, build ✓; `tests/engine-2d-3c.test.mjs` 8/8, ENGINE_2D_1–3A 32/32; headless checks of five scene/region routes on `next start` all pass; the full suite: see the report.
+- **Verification:** typecheck, zero-warning lint, build ✓; `tests/engine-2d-3c.test.mjs` 8/8, ENGINE_2D_1–3A 32/32; headless checks of five scene/region routes on `next start` all pass; full suite 3,155 passed, 4 failed and 3 cancelled (all seven the same on the base commit c2ca5c57), 28 skipped.
 
 ---
 

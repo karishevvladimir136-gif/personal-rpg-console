@@ -166,7 +166,12 @@ thing in each town. Nano painted some magenta ticks on Hollow (the pass removed 
 - Headless on `next start`: scene (a) 9/9, scene (b) 9/9, region 10/10, scene over 3A's paintings 9/9, **scene over every
   3C candidate 9/9** — 0 page errors, 0 off-site requests (the check's phone fix: Recorded slips).
 - Without `LIVE2D_ENGINE_PREVIEW=1` every preview route answers 404, `?set=3c` and `?set=coast` included.
-- Full suite (`node --test --test-concurrency=2 tests/*.test.mjs`, one fresh run, keys removed): running at this commit; its result follows in the next commit.
+- Full suite (`node --test --test-concurrency=2 tests/*.test.mjs`, one fresh run, keys removed): **3,190 tests — 3,155 passed, 4 failed, 3 cancelled, 28 skipped.** The four failures are exactly 3A's four
+  (`fix-s3-accept-b` Б2 and Б3, `mega-dm-bakeoff-completion`, `mega-dm-living-smoke`; they fail on the base commit too).
+  The three cancelled are `tests/d2a-composition.test.mjs` (timeout / pending-request / oversized-context: «Promise
+  resolution is still pending but the event loop has already resolved»); run alone they cancel the same way **on the base
+  commit c2ca5c57** (in a separate worktree), and this stage touched none of their files — not this stage's (3A's run had
+  them passing: something in the environment or the date, not investigated further here).
 - Not verified: a real phone or GPU; the painted layer in play (preview pages only); how the candidates read to the owner.
 
 ## Recorded slips
