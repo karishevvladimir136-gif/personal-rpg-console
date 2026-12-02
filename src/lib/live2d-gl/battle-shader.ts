@@ -7,6 +7,7 @@
 
 import { MATERIAL, NOISE } from "./glsl.ts";
 import { FIGURE2_GLSL } from "./figures-2x.ts";
+import { GRADE_GLSL } from "./grade-gl.ts";
 
 /** ENGINE_2D_3B Part 2: the token pictures sit in one atlas, a slot per token of the state: 8 across, 4 down. */
 export const TOKEN_ATLAS = { cols: 8, rows: 4, slot: 128 } as const;
@@ -45,6 +46,7 @@ const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 
 ${NOISE}
 ${FIGURE2_GLSL}
+${GRADE_GLSL}
 // R: kind (bits 0-2) | its material (bits 3-5); G: light (0-2) | seen << 2 | burning << 3 | lamp << 4; B: reach; A: the ground's material.
 ivec4 cellData(ivec2 c) {
   if (c.x < 0 || c.y < 0 || c.x >= uGrid.x || c.y >= uGrid.y) return ivec4(0, 6, 0, 0);
@@ -166,7 +168,7 @@ void main() {
   if (painted) {
     // The painting is decoration under the truth: it gives the ground and how the features look; everything below —
     // fire, lamp, water's motion, light, sight, the legal moves, the tokens — is still drawn from the state, on top.
-    c = texture(uPaint, g / vec2(uGrid)).rgb;
+    c = gradePainting(texture(uPaint, g / vec2(uGrid)).rgb); // MERGE_PLAY_2 a4.1: pulled towards the campaign reference
     if (kindOf(d) == 3 && materialOf(d) == 3) {
       float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + fbm(g * 1.7 + uTime * 0.15) * 6.0) * 0.5 + 0.5;
       c = c * (0.9 + 0.22 * w) + smoothstep(0.9, 1.0, w) * 0.1;
@@ -212,7 +214,7 @@ void main() {
     if (strong ? rim < line * 2.0 : edge) c = mix(c, BRONZE * 1.15, strong ? 0.95 : 0.6);
   }
   // Tokens (ENGINE_2D_3B Part 2): figures twice ENGINE_2D_1's size — as wide as the cell, a head and three quarters of
-  // a cell tall, feet on the cell's lower edge — party verdigris, foes rust, others grey; the hero's gold belt and ring;
+  // a cell tall, feet on the cell's lower edge — party verdigris, foes rust (or the campaign's sideColors), others grey; the hero's gold belt and ring;
   // whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet. A token that has a
   // picture is drawn with it instead, in the cell, over the same shadow and rings. The renderer sends them back to
   // front (by row), so a figure in front stands over the one behind it.
@@ -228,6 +230,8 @@ void main() {
     float r = length((hp - vec2(8.0, 14.0)) / vec2(7.0, 2.6));
     if (r < 0.86) c *= 0.55;
     if (hero && r >= 0.86 && r < 1.08) c = BRONZE * 1.1;
+    // MERGE_PLAY_2 (owner decision 3): a token picture stands on a rim of its side's colour (the campaign's look)
+    else if (pictured && side != 2 && r >= 0.82 && r < 1.12) c = (side == 0 ? uSideParty : uSideFoe) * 1.1;
     if (acting && r >= 1.08 && r < 1.42) c = mix(c, vec3(1.0, 0.92, 0.7), 0.5 + 0.3 * sin(uTime * 4.0));
     float shade = 0.62 + 0.38 * L;
     if (pictured) {

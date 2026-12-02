@@ -3,7 +3,9 @@
 // small data texture with a texel per cell, the tokens as uniforms. It draws the
 // battle-state JSON it is given and reports the key it drew; clicks are mapped to
 // cells by the caller (layout.ts), which looks the intent up in the state.
-import type { EngineBattleState, Material } from "../live2d/engine/battle-state.ts";
+import { sideRgb, type EngineBattleState, type Material } from "../live2d/engine/battle-state.ts";
+import type { SatVal } from "../live2d/engine/grade.ts";
+import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
 import { FRAGMENT, MAX_TOKENS, TOKEN_ATLAS, VERTEX } from "./battle-shader.ts";
 import { BLIT_FRAGMENT } from "./glsl.ts";
 import type { GridLayout } from "./layout.ts";
@@ -115,7 +117,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const u = (name: string) => gl.getUniformLocation(program, name);
   const loc = { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount"),
-    tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll"), tokens: u("uTokens") };
+    tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll"), tokens: u("uTokens"),
+    sideParty: u("uSideParty"), sideFoe: u("uSideFoe"), grade: u("uGrade"), gradeOn: u("uGradeOn") };
   gl.uniform1i(loc.cells, 0);
   // ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1, loaded when the state names one; until then the formula draws.
   gl.uniform1i(loc.tiles, 1);
@@ -126,11 +129,12 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
   // A picture the state names (the tile atlas, the painting) loads beside the drawing: until it is in, and if it never
   // comes, the layer below is drawn — the map is never held up by a picture.
-  const pictureLayer = (unit: number, texture: WebGLTexture | null) => {
-    const layer = { url: null as string | null, ready: false, failed: false, loading: null as HTMLImageElement | null,
+  // MERGE_PLAY_2 a4.1: `measure` — read the picture's own mean saturation and value once it loads (the painting's grade).
+  const pictureLayer = (unit: number, texture: WebGLTexture | null, measure = false) => {
+    const layer = { url: null as string | null, ready: false, failed: false, loading: null as HTMLImageElement | null, mean: null as SatVal | null,
       load: (url: string | null) => {
         if (url === layer.url) return;
-        layer.url = url; layer.ready = false; layer.failed = false;
+        layer.url = url; layer.ready = false; layer.failed = false; layer.mean = null;
         if (layer.loading) { layer.loading.onload = null; layer.loading.onerror = null; }
         if (!url) return;
         const image = new Image();
@@ -141,6 +145,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
           gl.bindTexture(gl.TEXTURE_2D, texture);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
           gl.activeTexture(gl.TEXTURE0);
+          if (measure) layer.mean = measurePicture(image);
           layer.ready = true; urgent = true;
         };
         image.onerror = () => { if (layer.loading === image) { layer.failed = true; urgent = true; } };
@@ -159,7 +164,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.bindTexture(gl.TEXTURE_2D, paintTex);
   for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
-  const painting = pictureLayer(2, paintTex);
+  const painting = pictureLayer(2, paintTex, true);
   // ENGINE_2D_3B Part 2: the token pictures on unit 4 — each loaded once by its url, then drawn into one atlas, a slot
   // per token of the state. A token whose picture has not come (or never does) keeps its procedural figure.
   gl.uniform1i(loc.tokens, 4);
@@ -239,6 +244,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     gl.uniform4fv(loc.tokB, tokB);
     gl.uniform1i(loc.tokCount, tokens.length);
     gl.uniform2i(loc.grid, cols, rows);
+    gl.uniform3fv(loc.sideParty, sideRgb(state.sideColors, "party"));
+    gl.uniform3fv(loc.sideFoe, sideRgb(state.sideColors, "foe"));
     dirty = false;
   };
   /** The picture the map is drawn into: the grid at `px` pixels a cell, scaled to the canvas pixel for pixel (the art
@@ -307,6 +314,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       gl.uniform2i(loc.picked, picked[0], picked[1]);
       gl.uniform1i(loc.tileOn, tiles.ready ? 1 : 0);
       gl.uniform1i(loc.paintOn, painting.ready ? 1 : 0);
+      setGradeUniforms(gl, loc, painting.mean, state.grade);
       gl.uniform1i(loc.gridAll, gridAll ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);

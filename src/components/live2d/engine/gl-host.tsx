@@ -22,8 +22,10 @@ const GlRegion = dynamic(() => import("./gl-region"), { ssr: false });
 
 export type HostedEngineState = { id: string; label: string; state: EngineState };
 
-export function GlHost({ heading, note, states, initial, variant = "a", links }: {
+export function GlHost({ heading, note, states, initial, variant = "a", links, showAllHotspots = false, pulse, accent }: {
   heading: string; note: string; states: HostedEngineState[]; initial: number; variant?: SceneVariant; links?: { href: string; label: string; current: boolean }[];
+  /** MERGE_PLAY_2 a5: the scene's hotspots — every ring and name shown; the keys that pulse once; the dots' accent. */
+  showAllHotspots?: boolean; pulse?: readonly string[]; accent?: string;
 }) {
   const [index, setIndex] = useState(initial);
   const current = states[index].state;
@@ -34,6 +36,8 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
   const [action, setAction] = useState("");
   const [refused, setRefused] = useState(0);
   const [hover, setHover] = useState<string | null>(null);
+  // MERGE_PLAY_2 a5: while the action box has focus the scene's dots go quiet
+  const [typing, setTyping] = useState(false);
   useEffect(() => { currentRef.current = current; }, [current]);
   const onDrawn = useCallback((key: string) => { setDrawn(key); setFirstDrawMs((value) => value ?? Math.round(performance.now())); }, []);
   const onIntent = useCallback((message: { key: string; text: string }) => {
@@ -66,7 +70,7 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
           </nav>
         )}
         <div className={s.stage} data-intents={stateIntents(current).length}>
-          {scene && <GlScene state={scene} variant={variant} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onHover={setHover} />}
+          {scene && <GlScene state={scene} variant={variant} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onHover={setHover} showAllHotspots={showAllHotspots} pulse={pulse} quietFocus={typing} accent={accent} />}
           {region && <GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => open("town", anchorId)} />}
         </div>
         <div className={s.status}>
@@ -86,7 +90,7 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
         )}
         <div className={s.box}>
           <label htmlFor="action-box">{ru ? "Действие" : "Action"}</label>
-          <textarea id="action-box" data-testid="action-box" value={action} onChange={(event) => setAction(event.target.value)} placeholder={region
+          <textarea id="action-box" data-testid="action-box" value={action} onChange={(event) => setAction(event.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)} placeholder={region
             ? (ru ? "Клик по месту впишет сюда «Идём в…»; ДМ решает." : "A click on a place writes «We go to…» here; the DM decides.")
             : (ru ? "Клик по точке впишет сюда намерение; ДМ решает." : "A click on a hotspot writes the intent here; the DM decides.")} />
           <p className={s.note}>{ru ? "Предпросмотр: ничего не отправляется." : "Preview: nothing is sent."}</p>

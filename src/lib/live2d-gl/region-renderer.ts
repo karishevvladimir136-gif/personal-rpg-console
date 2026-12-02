@@ -2,12 +2,18 @@
 // town scale (region-shader.ts). It draws the region-state JSON it is given at the
 // map's art resolution, scales it up, reports the key it drew, and says where each
 // mark sits on screen so the caller can pick a click; the words come from the state.
-import { townCoastY, townRiverY, townWaterOf, type EngineRegionState, type Terrain } from "../live2d/engine/region-state.ts";
-import { MAX_MARKS, MAX_RIVER, MAX_ROUTES, REGION_FRAGMENT } from "./region-shader.ts";
+import { routeBend, townCoastY, townRiverCourse, townWaterOf, type EngineRegionState, type Terrain } from "../live2d/engine/region-state.ts";
+import type { SatVal } from "../live2d/engine/grade.ts";
+import { MAP_PAINT_FRAGMENT, MAX_MARKS, MAX_RIVER, MAX_ROUTES, REGION_FRAGMENT } from "./region-shader.ts";
 import { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 import { MAP_THEMES, paletteLut, paletteOf } from "./themes.ts";
-import { mapThingOf } from "./region-things.ts";
+import { markThing } from "./region-things.ts";
 import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
+import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
+
+export { routeBend };
+/** MERGE_PLAY_2 a6: how long a map's painting takes to fade in over the (b) render (reduced motion: at once). */
+export const MAP_FADE_MS = 1000;
 
 export const MAP_ART = { width: 320, height: 192 } as const;
 const TERRAIN_BIT: Record<Terrain, number> = { moor: 1, hills: 2, river: 4, forest: 8, road: 16, coast: 32 };
@@ -15,11 +21,6 @@ const KNOW = { visited: 0, known: 1, rumoured: 2 } as const;
 const bits = (terrain: readonly Terrain[]) => terrain.reduce((sum, row) => sum | TERRAIN_BIT[row], 0);
 const seedOf = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 
-/** A route's bend, as LIVE2D_1's routePath draws it: a gentle curve to one side so a road reads as a road. */
-export function routeBend(a: { x: number; y: number }, b: { x: number; y: number }) {
-  const dx = b.x - a.x, dy = b.y - a.y, length = Math.hypot(dx, dy) || 1, bend = Math.min(0.06, length * 0.12);
-  return { x: (a.x + b.x) / 2 - (dy / length) * bend, y: (a.y + b.y) / 2 + (dx / length) * bend };
-}
 /** Where the party figure stands: beside its mark, at the square of the town, or along its route. */
 export function partyPoint(state: EngineRegionState): { x: number; y: number } | null {
   const mark = (id: string) => state.marks.find((row) => row.locationId === id) ?? null;
@@ -42,8 +43,7 @@ export function riverCourse(state: EngineRegionState): { x: number; y: number }[
   if (state.scale === "town") {
     // ENGINE_2D_3C: a coast town's water is the sea along the bottom (coastLine); it takes the river's place
     if (townWaterOf(state.terrain) !== "river") return [];
-    const y = townRiverY(state.seed); // the town layout keeps the places off it (region-state)
-    return [{ x: -0.02, y: y - 0.03 }, { x: 0.35, y: y + 0.02 }, { x: 0.7, y: y - 0.02 }, { x: 1.02, y: y + 0.04 }];
+    return townRiverCourse(state.seed); // the town layout keeps the places off it, and lays a crossing on it (region-state)
   }
   const wet = state.marks.filter((row) => row.terrain.includes("river")).sort((a, b) => a.x - b.x);
   if (!wet.length) return [];
@@ -80,6 +80,10 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string): WebG
 export type RegionRenderer = {
   info: string;
   setState: (state: EngineRegionState) => void;
+  /** MERGE_PLAY_2 a6: what the map shows now — the (b) render, or its painting (once loaded; faded in over the (b)). */
+  look: () => "map" | "painting";
+  /** MERGE_PLAY_2 a6: reduced motion — the painting is cut in, not faded. */
+  setReducedMotion: (reduced: boolean) => void;
   setRect: (rect: RectLayout) => void;
   setPointer: (hover: string | null, picked: string | null) => void;
   frame: (seconds: number) => string | null;
@@ -121,11 +125,48 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch", "uTicks", "uTaps", "uCoast"] as const;
+  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch", "uTicks", "uTaps", "uCoast", "uLayer"] as const;
   const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
-  gl.useProgram(program); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0); gl.uniform1i(loc.uTicks, options.ticks ? 1 : 0); gl.uniform1i(loc.uTaps, 5);
+  gl.useProgram(program); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0); gl.uniform1i(loc.uTicks, options.ticks ? 1 : 0); gl.uniform1i(loc.uTaps, 5); gl.uniform1i(loc.uLayer, 0);
+  // MERGE_PLAY_2 a6: the map's painting (unit 4, smooth) and the layer of records drawn over it (unit 5, art resolution);
+  // the last pass mixes them over the (b) render. Never in the sketch: the painter's sketch stays flat and colour-coded.
+  const paint = !options.sketch ? link(MAP_PAINT_FRAGMENT) : null;
+  const paintLoc = paint ? { res: gl.getUniformLocation(paint, "uRes"), rect: gl.getUniformLocation(paint, "uRect"), art: gl.getUniformLocation(paint, "uArt"), paint: gl.getUniformLocation(paint, "uPaint"),
+    over: gl.getUniformLocation(paint, "uOver"), fade: gl.getUniformLocation(paint, "uFade"), grade: gl.getUniformLocation(paint, "uGrade"), gradeOn: gl.getUniformLocation(paint, "uGradeOn") } : null;
+  const paintTex = paint ? makeTexture(4, 1, 1, new Uint8Array([0, 0, 0, 255])) : null;
+  if (paintTex) { gl.activeTexture(gl.TEXTURE4); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); }
+  const overTex = paint ? makeTexture(5, MAP_ART.width, MAP_ART.height, null) : null;
+  const overBuffer = paint ? gl.createFramebuffer() : null;
+  if (overBuffer && overTex) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, overBuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, overTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  if (paint && paintLoc) { gl.useProgram(paint); gl.uniform1i(paintLoc.art, 3); gl.uniform1i(paintLoc.paint, 4); gl.uniform1i(paintLoc.over, 5); gl.useProgram(program); }
+  const painting = { url: null as string | null, ready: false, loading: null as HTMLImageElement | null, mean: null as SatVal | null, at: 0 };
+  let reduced = false;
+  const loadPainting = (url: string | null) => {
+    if (!paint || url === painting.url) return;
+    if (painting.loading) { painting.loading.onload = null; painting.loading.onerror = null; }
+    Object.assign(painting, { url, ready: false, loading: null, mean: null, at: 0 });
+    if (!url) return;
+    const image = new Image();
+    painting.loading = image;
+    image.decoding = "async";
+    image.onload = () => {
+      if (painting.loading !== image) return;
+      gl.activeTexture(gl.TEXTURE4);
+      gl.bindTexture(gl.TEXTURE_2D, paintTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      painting.mean = measurePicture(image);
+      painting.ready = true; painting.at = performance.now();
+    };
+    // a painting that does not come leaves the (b) render, and says nothing
+    image.onerror = () => { if (painting.loading === image) painting.loading = null; };
+    image.src = url;
+  };
 
   let state: EngineRegionState | null = null, rect: RectLayout | null = null, dirty = true;
   let hover: string | null = null, picked: string | null = null;
@@ -153,7 +194,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     if (!state) return;
     const mark = new Float32Array(MAX_MARKS * 4), markB = new Float32Array(MAX_MARKS * 4);
     state.marks.slice(0, MAX_MARKS).forEach((row, i) => {
-      mark.set([row.x, row.y, mapThingOf(row.placeKind).code, KNOW[row.knowledge] | (row.way ? 4 : 0)], i * 4);
+      mark.set([row.x, row.y, markThing(row).code, KNOW[row.knowledge] | (row.way ? 4 : 0) | (row.crossing ? 8 : 0)], i * 4);
       markB.set([bits(row.terrain), row.locationId === picked ? 2 : row.locationId === hover ? 1 : 0, 0, 0], i * 4);
     });
     gl.uniform4fv(loc.uMark, mark); gl.uniform4fv(loc.uMarkB, markB); gl.uniform1i(loc.uMarkCount, Math.min(MAX_MARKS, state.marks.length));
@@ -161,7 +202,9 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
 
   return {
     info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
-    setState: (next) => { state = next; dirty = true; picked = null; },
+    setState: (next) => { state = next; dirty = true; picked = null; loadPainting(next.painting?.url ?? null); },
+    look: () => (painting.ready ? "painting" : "map"),
+    setReducedMotion: (next) => { reduced = next; },
     setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h; picked = p; },
     frame: (seconds) => {
@@ -174,6 +217,25 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
       gl.viewport(0, 0, MAP_ART.width, MAP_ART.height);
       gl.uniform2f(loc.uRes, MAP_ART.width, MAP_ART.height);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (paint && paintLoc && painting.ready && overBuffer) {
+        // MERGE_PLAY_2 a6: the records over the painting, then the last pass: (b), the painting faded in and graded, the records
+        gl.bindFramebuffer(gl.FRAMEBUFFER, overBuffer);
+        gl.uniform1i(loc.uLayer, 1);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.uniform1i(loc.uLayer, 0);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.useProgram(paint);
+        gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, artTex);
+        gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, paintTex);
+        gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, overTex);
+        gl.viewport(0, 0, rect.width, rect.height);
+        gl.uniform2f(paintLoc.res, rect.width, rect.height);
+        gl.uniform4f(paintLoc.rect, rect.x, rect.y, rect.w, rect.h);
+        gl.uniform1f(paintLoc.fade, reduced ? 1 : Math.min(1, (performance.now() - painting.at) / MAP_FADE_MS));
+        setGradeUniforms(gl, paintLoc, painting.mean, state.grade);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        return state.key;
+      }
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.useProgram(blit);
       gl.activeTexture(gl.TEXTURE3);
@@ -184,6 +246,10 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return state.key;
     },
-    destroy: () => { gl.deleteTexture(lutTex); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
+    destroy: () => {
+      if (painting.loading) { painting.loading.onload = null; painting.loading.onerror = null; }
+      gl.deleteTexture(lutTex); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit);
+      if (paint) { gl.deleteProgram(paint); gl.deleteTexture(paintTex); gl.deleteTexture(overTex); gl.deleteFramebuffer(overBuffer); }
+    },
   };
 }

@@ -6,7 +6,8 @@
 // server, sent to the renderer at runtime; nothing here is a campaign's record.
 import { defaultEconomy, type Combatant, type Feature, type Field } from "@/lib/live2d/battle/contracts";
 import type { Fighter } from "@/lib/live2d/battle/battlefield";
-import { engineBattleState, withBattlePainting, withTokenPortraits, type BattlePainting, type EngineBattleState, type EngineLanguage, type EngineTheme, type TokenPortrait } from "@/lib/live2d/engine/battle-state";
+import { engineBattleState, withBattlePainting, withSideColors, withTokenPortraits, type BattlePainting, type EngineBattleState, type EngineLanguage, type EngineTheme, type SideColors, type TokenPortrait } from "@/lib/live2d/engine/battle-state";
+import { withGrade, type EngineGrade } from "@/lib/live2d/engine/grade";
 import { THEMES } from "@/lib/live2d-gl/themes";
 import { GREYWATER_IDS } from "@/lib/ui/preview/greywater-fixture";
 import { enginePreviewStates, type PreviewState } from "./preview-states";
@@ -178,11 +179,15 @@ function extraState(fight: Exclude<BattleFight, "ford" | "lair">, language: L, t
 const LABEL: Record<BattleFight, [string, string]> = { ford: ["Брод", "Ford"], lair: ["Логово", "Lair"], winter: ["Зима", "Winter"], mine: ["Шахта", "Mine"], village: ["Деревня", "Village"], inn: ["Трактир", "Inn"], hall: ["Зал", "Hall"] };
 export const fightOf = (stateId: string) => stateId.replace(/-\d+$/, "") as BattleFight;
 
-/** The paintings on disk: per fight and painter, the file's url, its size and the key of the field it was painted from. */
-export type PaintingManifest = Partial<Record<BattleFight, Partial<Record<Exclude<BattlePainter, "best">, BattlePainting>> & { best?: Exclude<BattlePainter, "best"> }>>;
+/** The paintings on disk: per fight and painter, the file's url, its size and the key of the field it was painted from;
+ * `accepted` — the session's verdict on the chosen one (ENGINE_2D_3B: false where the painting added a thing the field
+ * does not hold). */
+export type PaintingManifest = Partial<Record<BattleFight, Partial<Record<Exclude<BattlePainter, "best">, BattlePainting>> & { best?: Exclude<BattlePainter, "best">; accepted?: boolean }>>;
+/** MERGE_PLAY_2 (owner decision 4): a field whose painting was not accepted (the ford, the lair, the inn: each added a
+ * thing) has no painting anywhere — it draws its tiles, whichever painter is asked for. */
 export function paintingOf(manifest: PaintingManifest | undefined, fight: BattleFight, painter: BattlePainter = "best"): BattlePainting | null {
   const row = manifest?.[fight];
-  if (!row) return null;
+  if (!row || row.accepted === false) return null;
   return (painter === "best" ? (row.best ? row[row.best] : row.nano2 ?? row.nano) : row[painter]) ?? null;
 }
 
@@ -191,7 +196,9 @@ export function paintingOf(manifest: PaintingManifest | undefined, fight: Battle
  * loads, and wherever there is none, the tiles are drawn — the interim look). `figures`: the procedural figures, or the
  * token pictures for those that have one (the Greywater party by entity, foes by kind; ENGINE_2D_0's two heroes have
  * none and keep their figures). */
-export function battleGlStates(language: L, options: { look?: BattleLook; painter?: BattlePainter; paintings?: PaintingManifest; figures?: FigureWay; tokens?: TokenManifest } = {}): PreviewState[] {
+export function battleGlStates(language: L, options: { look?: BattleLook; painter?: BattlePainter; paintings?: PaintingManifest; figures?: FigureWay; tokens?: TokenManifest;
+  /** MERGE_PLAY_2: the sides' colours of the campaign's look, and the grade of its paintings (null: today's look). */
+  sideColors?: SideColors | null; grade?: EngineGrade | null } = {}): PreviewState[] {
   const look = options.look ?? "formula", tiles = look !== "formula";
   const subjects = new Map<string, TokenSubject>();
   const fixture = enginePreviewStates(language, tiles);
@@ -204,6 +211,8 @@ export function battleGlStates(language: L, options: { look?: BattleLook; painte
   let rows: PreviewState[] = [...fixture, ...extra];
   if (look === "painting") rows = rows.map((row) => ({ ...row, state: withBattlePainting(row.state, paintingOf(options.paintings, fightOf(row.id), options.painter)) }));
   if (options.figures === "tokens") rows = rows.map((row) => ({ ...row, state: withTokenPortraits(row.state, (token) => { const subject = subjects.get(token.id); return subject ? options.tokens?.[subject] ?? null : null; }) }));
+  if (options.sideColors) rows = rows.map((row) => ({ ...row, state: withSideColors(row.state, options.sideColors) }));
+  if (options.grade) rows = rows.map((row) => ({ ...row, state: withGrade(row.state, options.grade) }));
   return rows;
 }
 

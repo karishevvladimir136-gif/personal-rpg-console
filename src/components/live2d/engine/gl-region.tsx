@@ -13,6 +13,9 @@ import s from "./gl-battle-map.module.css";
 // own WebGL2 renderer. The canvas draws marks, routes, the party and the invented land;
 // names are text over it. A click on a mark hands back its place intent; a settlement's
 // mark, once clicked, also offers its own map (the page opens it; nothing is recorded).
+// MERGE_PLAY_2 a6: what the player sees is the (b) render (roofs, streets, the square, the land); when the state carries the
+// map's painting, it fades in over the (b) render once loaded (1 s; reduced motion: cut). The colour-coded sketch is never
+// shown here — only the offscreen sketch export draws it, for the painter.
 
 export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: {
   state: EngineRegionState;
@@ -44,6 +47,10 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
     if (!made) { queueMicrotask(() => setFailed("WebGL2 is not available in this browser.")); return; }
     renderer.current = made;
     callbacks.current.onReady(made.info);
+    const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    const onMotion = () => made.setReducedMotion(!!motion?.matches);
+    onMotion();
+    motion?.addEventListener?.("change", onMotion);
     let frame = 0, last = 0, acked: string | null = null;
     const start = performance.now();
     const tick = (now: number) => {
@@ -51,10 +58,11 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
       if (now - last < 48) return;
       last = now;
       const key = made.frame((now - start) / 1000);
+      if (wrap.current && wrap.current.dataset.look !== made.look()) wrap.current.dataset.look = made.look();
       if (key && key !== acked) { acked = key; callbacks.current.onDrawn(key); }
     };
     frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
+    return () => { cancelAnimationFrame(frame); motion?.removeEventListener?.("change", onMotion); made.destroy(); renderer.current = null; };
   }, []);
   useEffect(() => { renderer.current?.setState(state); queueMicrotask(() => { setPicked(null); setHover(null); }); }, [state]);
   useEffect(() => { if (rect) renderer.current?.setRect(rect); }, [rect]);

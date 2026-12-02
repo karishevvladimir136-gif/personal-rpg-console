@@ -5,7 +5,7 @@ import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import { createSceneRenderer, sceneModel, sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { createRegionRenderer } from "@/lib/live2d-gl/region-renderer";
-import { tickToCentre } from "@/lib/live2d-gl/region-things";
+import { markThingWords, tickToCentre } from "@/lib/live2d-gl/region-things";
 
 // ENGINE_2D_2 Part 3 (ENGINE_2D_3A: maps carry things and a tick-read copy): the sketches an image model paints over — each scene (b) and
 // each map drawn once in the renderer's sketch mode at its art resolution (320 × 192,
@@ -53,7 +53,8 @@ function draw(input: SketchInput): SketchOutput | null {
   if (!plain || !ticked) return null;
   return { id: input.id, kind: "region", title: state.title, width: WIDTH, height: HEIGHT, png: plain.png, pngTicks: ticked.png, readback: readBack(ticked.pixels!, state),
     positions: Object.fromEntries(state.marks.map((row) => [row.locationId, { x: row.x, y: row.y }])),
-    marks: state.marks.map((row) => ({ key: row.locationId, name: row.name, kind: row.placeKind ?? "other" })) };
+    // MERGE_PLAY_2 a1: `words` — the thing the sketch draws for the mark (a way's signpost, a trade building's house), for the painter
+    marks: state.marks.map((row) => ({ key: row.locationId, name: row.name, kind: row.placeKind ?? "other", words: markThingWords(row) })) };
 }
 
 function readPixels(canvas: HTMLCanvasElement): ImageData {
@@ -73,7 +74,7 @@ function readBack(image: ImageData, state: EngineRegionState) {
   let found = 0, maxErrorPx: number | null = null;
   for (const mark of state.marks) {
     const want = { x: Math.floor(mark.x * WIDTH), y: Math.floor(mark.y * HEIGHT) };
-    const best = corners.map((corner) => tickToCentre(corner, mark.placeKind)).map((centre) => Math.hypot(centre.x - want.x, centre.y - want.y)).sort((a, b) => a - b)[0];
+    const best = corners.map((corner) => tickToCentre(corner, mark)).map((centre) => Math.hypot(centre.x - want.x, centre.y - want.y)).sort((a, b) => a - b)[0];
     if (best !== undefined && best <= 2) { found++; maxErrorPx = Math.max(maxErrorPx ?? 0, best); }
   }
   return { found, of: state.marks.length, maxErrorPx };

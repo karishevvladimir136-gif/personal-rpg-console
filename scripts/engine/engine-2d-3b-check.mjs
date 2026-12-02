@@ -1,6 +1,6 @@
 // ENGINE_2D_3B Part 3: the headless battle check (ENGINE_2D_1's check-gl-screens.mjs, the battle route only) re-run on
 // each look of the battle map — the formula, the tiles, the painting, the painting with token pictures.
-//   node scripts/engine/engine-2d-3b-check.mjs <base-url> <formula|tiles|painting|tokens> <out-dir> [cold-runs]
+//   node scripts/engine/engine-2d-3b-check.mjs <base-url> <formula|tiles|painting|tokens|refused> <out-dir> [cold-runs]
 // Desktop: the state goes in and its key comes back drawn — with the look asked for (and, for tokens, with pictures);
 // another state redraws; a click on a legal cell puts its exact words in the action box; a click elsewhere writes
 // nothing; the whole-grid switch turns the faint grid on. Phone 390 px: every label ≥ 13 px and off every figure and
@@ -13,11 +13,15 @@ import path from "node:path";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const [base = "http://127.0.0.1:3107", route = "painting", outDir = "docs/runs/engine-2d-3b/checks", coldRuns = "2"] = process.argv.slice(2);
+// MERGE_PLAY_2: token pictures are the preview's default figure way now, so the first three looks name `figures=procedural`
+// to keep measuring what they measured; the painting look runs on accepted fields (the ford's and the lair's paintings
+// were not accepted and are never drawn); `refused` — a field whose painting was not accepted draws its tiles.
 const ROUTES = {
-  formula: { path: "gl?look=formula", first: "ford-1", next: "lair-2", look: "formula" },
-  tiles: { path: "gl?look=tiles", first: "ford-1", next: "lair-2", look: "tiles" },
-  painting: { path: "gl?look=painting", first: "ford-1", next: "lair-2", look: "painting" },
+  formula: { path: "gl?look=formula&figures=procedural", first: "ford-1", next: "lair-2", look: "formula" },
+  tiles: { path: "gl?look=tiles&figures=procedural", first: "ford-1", next: "lair-2", look: "tiles" },
+  painting: { path: "gl?look=painting&figures=procedural", first: "winter-1", next: "mine-1", look: "painting" },
   tokens: { path: "gl?look=painting&figures=tokens", first: "winter-1", next: "hall-1", look: "painting", pictured: true },
+  refused: { path: "gl?look=painting&figures=procedural", first: "ford-1", next: "inn-1", look: "tiles" },
 };
 const spec = ROUTES[route];
 if (!spec) throw new Error(`unknown route ${route}`);

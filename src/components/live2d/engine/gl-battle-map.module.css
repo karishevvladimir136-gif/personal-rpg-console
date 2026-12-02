@@ -22,3 +22,14 @@
 .grid[aria-pressed="true"] { opacity: 1; background: #3a2c17f0; }
 /* ENGINE_2D_3B Part 2: a figure's two-letter mark beside it (the battle map; the scene keeps .mark above its people). */
 .side { position: absolute; border-radius: 3px; background: #0d0c0bcc; color: #f6efe0; font-weight: 700; text-align: center; white-space: nowrap; }
+/* MERGE_PLAY_2 a5: quiet hotspots — a small warm dot at rest (the campaign accent at 60 %), a ring that pulses once for a
+   thing the DM named; the keyboard's buttons sit over the hotspots, invisible, and let the pointer through to the canvas. */
+.dot { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0.6; box-shadow: 0 0 2px #000a; }
+.pulse { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid; border-radius: 50%; opacity: 0; animation: hotspot-pulse 1.4s ease-out 1; }
+@keyframes hotspot-pulse { 0% { opacity: 0.9; transform: scale(0.4); } 100% { opacity: 0; transform: scale(3.2); } }
+@keyframes hotspot-pulse-still { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation-name: hotspot-pulse-still; transform: scale(1.6); } }
+.keys { position: absolute; inset: 0; pointer-events: none; }
+.key { position: absolute; padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: none; }
+.key:focus { outline: none; }
+.key:focus-visible { outline: 1px dashed #c8a25a88; outline-offset: 2px; }
