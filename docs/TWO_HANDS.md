@@ -1,0 +1,86 @@
+# The two hands — the play surface of a DM-driven world (architecture note, 2026-12-01)
+
+Owner (2026-12-01 18:28 → 18:38 LA, after playing *Fabled Lands*): «по сравнению с тем, что мы делаем — день и ночь… она
+хорошая, просто детерминистичная: 2–3 точки на карте, кликнул — и всё»; «у нас два типа управления, между которыми можно
+переключаться: полностью текстовый — и карта, где герой заходит в таверну, прорисовывается вся таверна, и можно кликнуть на
+объект или написать «я общаюсь с хозяйкой»»; «герой кинул чашку в хозяйку — остальная сцена не меняется, меняется часть»;
+«вид сверху как в классических TTRPG-картах, или вид сцены, или от первого лица — можно сделать переключение между видами,
+мы сейчас закладываем основы консистентности»; «плавная анимация передвижения по карте»; «запиши всё — на это кредитов не
+жалко». This note is that record: what the surface is, what already exists on the branches, what is missing, and in what
+order it is built. Stages are cut from it; it is not a stage.
+
+## 1. The one rule
+**One loop, two hands.** The DM's turn is the only engine of change. A click is a sentence («the hero goes to the cave»,
+«the hero speaks to the hostess: …») that enters the same turn as typed text; the records change only through the turn and
+its bookkeeper; the renderer draws the records. Nothing on screen is true because it was drawn — it is drawn because it is
+on record. (LIVE2D_1: «the DM and the rules decide; the records remember; the renderer shows»; `bridge.ts`'s `acceptIntent`
+already takes a click only when its text is one of the state's legal intents.)
+
+## 2. What exists (by branch, 2026-12-01)
+- **Truth:** scene sheets (`SceneSheet` with `shape`, `state`, `weather`, `timeOfDay`), the region prep, the town scale,
+  `EngineBattleState` (cells, legal moves, sight), the party's position (`party.at` / `party.route.progress`) — ENGINE_2D_1/2.
+- **Content:** the hidden layer; seeds by place (kind rolled by the server; `job`; `tiedTo`; `state`), fronts with grim
+  portents, arcs, the villain, dispositions, the content metrics — DM_LAYER_2.
+- **Pictures:** the sketch (truth drawn flat), the painting over it (Nano Banana Pro; the ruler measures), the style reference
+  per campaign («The look of this world»), the detail pass, the patch (0 % changed outside once pasted back), 21 place kinds —
+  ENGINE_2D_2/3A. The battlefield as a painting under light/sight/clicks; portrait tokens ($0.15 each) — ENGINE_2D_3B.
+- **People are never paint.** The painter is told «no figures»; every person is a record drawn by the figure layer (token or
+  procedural) at the sheet's position with a state. So «a cup thrown at the hostess» changes her record and her figure —
+  no repaint. A repaint (the patch) is only for decoration that changed: a broken barrel, a fire, a collapsed wall.
+- **Hands:** the text box (the play screen); hotspots and exits as clicks (`stateIntents`); sounds by place kind.
+
+## 3. What is missing — the list
+1. **The play surface.** Today the play screen is text-first with pictures as a frame. The two-hands screen is the opposite:
+   the map / scene / battle as the surface, the text box docked beside it (desktop) or below it (phone), the journal as a
+   drawer. Every view hosts the same box.
+2. **Click = turn.** Hover names a thing (the hotspot's word); a click on a thing opens a small action row — *look · take ·
+   use · talk · go* — and the box with the sentence half-written («I talk to the hostess: …»); a click on a mark on the map
+   writes «we go to X»; a click on a cell in battle is already a legal move. The DM receives the sentence; nothing else is
+   special about a mouse turn.
+3. **The place lifecycle, with look-ahead.** `unvisited (a seed row)` → `prepared (the DM wrote the sheet)` → `sketched
+   (instant)` → `painted (async; the painting fades in over the sketch)` → `visited` → `changed (patch)`. The key: **prepare
+   on approach, not on entry.** When the hero takes a route, the DM prepares the destination and its neighbours while the
+   figure walks (a route takes `days`; the painting takes tens of seconds; the walk is drawn to cover it); when the hero
+   enters a building, its sheet was written when he entered the street. The sketch is the loading screen and it is already
+   playable — hotspots sit on it from the first frame. Cache by (campaign, place, revision); nothing is painted twice.
+4. **The walk.** The figure moves along the route polyline (region), the street graph (town), the A* path over legal cells
+   (battle, dungeon); a tween at a speed by scale; arrival is when the record says so, not when the tween ends. Reduced-motion
+   honoured. (Not in any report today — the position exists, the motion does not.)
+5. **Views as projections.** One record, several projections: **top-down** (the sketch seen from above — the battle and the
+   dungeon default, the TTRPG map, cells = rules), **scene** (eye level, the painting — the default on entering a room to
+   look and talk), later **first person** (a corridor projection per facing — four pictures per room, so it waits for a
+   cost measure). Switching views changes nothing on record; a click is the same intent in every view. The sheet already
+   carries what both need (things with positions and shapes); the top-down projection of a scene is the battle sketch of
+   the same sheet.
+6. **The dungeon as rooms.** A dungeon prep: a graph of rooms (each a sheet with exits), fog by sight, the hero's figure on
+   the top-down map, a room's scene view on «look». Prepared room by room on approach (item 3). Not in `dm-loop` yet.
+7. **Marks that grow.** Seeds revealed by rumour become `rumoured` marks drawn as a question (the «?» the owner liked, born
+   from the record, not from a script); front portents drawn on the map (ENGINE_2D_4); a mark whose seed is `empty` is still
+   a place worth a picture — «a place that is a place».
+8. **Likeness across pictures.** The hero's token is the same on the map, in the scene, in battle and on the talk window;
+   named NPCs get a token on first meeting (cached by entity + revision), shown in scene and on their line of dialogue.
+9. **The repaint policy.** Light, weather, time of day: the renderer's layers, never a repaint. A figure: never a repaint.
+   A decoration change: the bookkeeper's record diff names the feature → a mask round it → one patch. A new place: full
+   chain. Written as a rule with a test, so the DM's turn cannot order a repaint by accident.
+10. **Time and money per entry.** A sheet by the DM + one Nano painting ≈ $0.20–0.30 and tens of seconds; the DM's turn
+    itself ≈ $0.45 (DM_LAYER_2's ledger). A visual campaign ≈ $0.6–0.8 a turn with look-ahead; the per-campaign ceiling and
+    the «quiet» mode (sketch only, paint on demand) are settings. Measured with a stopwatch in the stage, not by eye.
+11. **Scales for a big city.** Region → town → scene exists; a **district** tier for a city larger than a village is a later
+    tier (ENGINE_TOWN_0 in the queue); until then a city is a town with more streets.
+12. **Phone.** The surface at 400 px: map on top, box below, tokens with a rim; the walk and the fade-in cheap enough for a
+    phone (the renderer's 17 KB budget stays).
+13. **Replay and save.** Everything is records; pictures are a derivable cache; a replay (REPLAY_EN_PROMPT) still works with
+    the pictures regenerated or absent.
+
+## 4. The order
+ENGINE_2D_3C (beauty back; GPT as a painter; towns by the water) → DM_LAYER_2 Part 6 lands → **MERGE_PLAY_2** (engine-2d-2 +
+3a + 3b + 3c + dm-layer-2 → `claude/play-2`; the 3B decisions: tokens default, grid round the legal moves, campaign colours;
+the full suite; one player-agent run) → **TWO_HANDS_1** (items 1–4, 9, 10: the surface, click = turn, the lifecycle with
+look-ahead, the walk, the repaint rule, the stopwatch) → the owner's short campaign on the surface («лучше позже, чем хуёво»)
+→ **VIEWS_1** (items 5–6: top-down ↔ scene, the dungeon as rooms) → ENGINE_2D_4 (item 7) → ENGINE_PACKS (the six looks) →
+first person when its cost is measured. CODE_AUDIT_FABLE_1 and CODER_PAIR_1 after the merge, as agreed.
+
+## 5. What the planner expects (recorded, not scored)
+Look-ahead is the piece that decides whether this feels like a game or a loading screen; the walk is the piece the owner
+notices first; the repaint rule is the one a DM session breaks first (it will ask for a new picture when a figure moved);
+the dungeon-as-rooms is where the top-down view earns its keep and the scene view does not; first person is a year away.

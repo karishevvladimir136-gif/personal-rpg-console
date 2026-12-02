@@ -5159,3 +5159,18 @@ with depth, 3A as the reference row — on Nano and on GPT (`gpt-image-2.5-sunbu
 dock, pier, beach, shore, ferry, mill) and the detail pass on every town; ceiling $8. Decisions for the merge (not 3C):
 portrait tokens the default with the procedural figure as the fallback; grid only round the legal moves with `#`; side
 colours from the campaign; the three battle paintings that added things stay out.
+
+## 2026-12-01 18:4x LA — the owner played Fabled Lands; «the two hands» written (`docs/TWO_HANDS.md`)
+
+The owner after playing (18:28): «по сравнению с тем, что мы делаем — день и ночь… она хорошая, просто детерминистичная:
+2–3 точки на карте, кликнул — и всё». His architecture, in his words: two controls to switch between — the classic text box
+and the map/scene where the hero's figure moves, every object clickable, the text box always beside; the whole tavern drawn
+on entry with everyone in it; «кинул чашку в хозяйку — остальная сцена не меняется, меняется часть»; views top-down (TTRPG
+cells, the rules) / scene / first person, switchable because the truth is one; generation as the loading screen; smooth
+movement; «запиши всё — кредитов не жалко». Recorded in `docs/TWO_HANDS.md`: the one rule (one loop, two hands — a click is
+a sentence into the same turn), what exists (people are never paint — a figure change is no repaint; the patch for
+decoration; the sketch as the first playable frame), the thirteen missing pieces (the surface; click = turn; the place
+lifecycle with **look-ahead on approach**; the walk — not in any report, the position exists, the motion does not; views as
+projections; the dungeon as rooms; rumoured marks and portents; likeness across pictures; the repaint policy as a tested
+rule; time and money per entry ≈ $0.6–0.8 a turn; a district tier later; phone; replay) and the order: 3C → Part 6 →
+MERGE_PLAY_2 → TWO_HANDS_1 → the owner's short campaign → VIEWS_1 → ENGINE_2D_4 → ENGINE_PACKS → first person when costed.
