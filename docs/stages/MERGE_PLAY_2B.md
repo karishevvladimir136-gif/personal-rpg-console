@@ -77,6 +77,11 @@ Each as its amendment reads (`docs/stages/MERGE_PLAY_2.md` on `origin/claude/han
    turn's head (the merge's «Day 2 · morning, about 7» — confirm it is the ribbon's first line); the **changes card** —
    what the record changed this turn (a thing, a disposition «Rhylla: none → wary», a place marked known) as one
    collapsed line «3 changes» that opens into cards, each with undo where the record allows it.
+   *(00:53 LA, the owner on their tempered axe that exists only in the prose — «Карлах NPC: нигде не видно +1, не видно,
+   что получился новый топор»):* **a check whose success changes a thing changes its record** — the thing's revision
+   (name, a property, «+1», a damage type) on the holder's record, the companion's included, and the changes card shows
+   it («Karlach's greataxe: Hellblood-tempered, +1»). Fixture turn: «temper her axe with the fluid» → an Arcana check →
+   on a success the axe's record carries the property; the DM's next attack line for her uses it.
 7. **Amendment 13 — density as texture**: the clause in both painters' prompts («crowd as texture, not things»; «no
    object the sheet does not name») — the merge's style strip re-run on the inn and the square (two paintings, $0.10
    on the fal door if the fixtures' paintings are repainted; else recorded as pending).
