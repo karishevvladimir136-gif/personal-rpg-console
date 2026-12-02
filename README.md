@@ -13,7 +13,7 @@ one player; it is not a hosted service.
 Follow **[docs/SANDBOX.md](docs/SANDBOX.md)**. In short, with Docker, Node.js 24 and pnpm installed:
 
 ```sh
-git clone --branch claude/play-1 https://github.com/karishevvladimir136-gif/personal-rpg-console.git
+git clone --branch claude/play-2 https://github.com/karishevvladimir136-gif/personal-rpg-console.git
 cd personal-rpg-console
 pnpm install
 node scripts/sandbox-start.mjs --fake

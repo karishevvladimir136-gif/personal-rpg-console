@@ -22,7 +22,7 @@ You can play two ways:
 ## Play free on the stand-in game master
 
 ```sh
-git clone --branch claude/play-1 https://github.com/karishevvladimir136-gif/personal-rpg-console.git
+git clone --branch claude/play-2 https://github.com/karishevvladimir136-gif/personal-rpg-console.git
 cd personal-rpg-console
 pnpm install
 node scripts/sandbox-start.mjs --fake
