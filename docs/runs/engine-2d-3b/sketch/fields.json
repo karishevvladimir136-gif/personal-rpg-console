@@ -1,0 +1,4227 @@
+{
+ "ford": {
+  "id": "ford",
+  "kind": "battle",
+  "title": "Засада у Каменного брода",
+  "ambient": "a river crossing at dusk: a stony ford, low banks, a guard hut",
+  "width": 1280,
+  "height": 768,
+  "px": 64,
+  "cols": 20,
+  "rows": 12,
+  "fieldKey": "6yxobt",
+  "ground": "earth",
+  "frame": {
+   "aspect": "16:9",
+   "width": 1365,
+   "height": 768,
+   "x": 42,
+   "y": 0
+  },
+  "things": [
+   {
+    "key": "shallows#1",
+    "feature": "shallows",
+    "label": "отмель",
+    "shape": "water",
+    "cells": [
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    "x": 0.475,
+    "y": 0.5416666666666666,
+    "box": {
+     "x0": 0.3,
+     "y0": 0.5,
+     "x1": 0.65,
+     "y1": 0.5833333333333334
+    },
+    "labelEn": "shallows",
+    "ask": "shallow water",
+    "paint": "the blue area is shallow water — water only there, nowhere else"
+   },
+   {
+    "key": "hut#1",
+    "feature": "hut",
+    "label": "сторожка",
+    "shape": "building",
+    "cells": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    "x": 0.75,
+    "y": 0.25,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.16666666666666666,
+     "x1": 0.8,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "guard hut",
+    "ask": "the roof of a small building",
+    "paint": "the red-brown rectangle with a ridge line is the roof of a small building seen from above"
+   },
+   {
+    "key": "boulders#1",
+    "feature": "boulders",
+    "label": "валуны",
+    "shape": "boulder",
+    "cells": [
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "x": 0.45,
+    "y": 0.375,
+    "box": {
+     "x0": 0.4,
+     "y0": 0.3333333333333333,
+     "x1": 0.5,
+     "y1": 0.4166666666666667
+    },
+    "labelEn": "boulders",
+    "ask": "a boulder",
+    "paint": "each grey blob is a boulder"
+   }
+  ],
+  "features": [
+   {
+    "feature": "boulders",
+    "label": "валуны",
+    "shape": "boulder",
+    "cells": [
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "read": [
+     [
+      8,
+      4
+     ],
+     [
+      9,
+      4
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "shallows",
+    "label": "отмель",
+    "shape": "water",
+    "cells": [
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    "read": [
+     [
+      6,
+      6
+     ],
+     [
+      7,
+      6
+     ],
+     [
+      8,
+      6
+     ],
+     [
+      9,
+      6
+     ],
+     [
+      10,
+      6
+     ],
+     [
+      11,
+      6
+     ],
+     [
+      12,
+      6
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "hut",
+    "label": "сторожка",
+    "shape": "building",
+    "cells": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    "read": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   }
+  ],
+  "readbackOk": true,
+  "sketch": "docs/runs/engine-2d-3b/sketch/ford-sketch.png",
+  "padded": "docs/runs/engine-2d-3b/sketch/ford-sketch-padded.png"
+ },
+ "lair": {
+  "id": "lair",
+  "kind": "battle",
+  "title": "Логово под зимовьем",
+  "ambient": "a torchlit cave under a winter lodge: a rough stone floor",
+  "width": 1280,
+  "height": 896,
+  "px": 64,
+  "cols": 20,
+  "rows": 14,
+  "fieldKey": "b81fy5",
+  "ground": "stone",
+  "frame": {
+   "aspect": "3:2",
+   "width": 1344,
+   "height": 896,
+   "x": 32,
+   "y": 0
+  },
+  "things": [
+   {
+    "key": "rubble#1",
+    "feature": "rubble",
+    "label": "обвал",
+    "shape": "rubble",
+    "cells": [
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      9
+     ],
+     [
+      13,
+      10
+     ]
+    ],
+    "x": 0.65,
+    "y": 0.7142857142857143,
+    "box": {
+     "x0": 0.6,
+     "y0": 0.6428571428571429,
+     "x1": 0.7,
+     "y1": 0.7857142857142857
+    },
+    "labelEn": "rockfall",
+    "ask": "a patch of loose rubble",
+    "paint": "the mid-grey speckled patch is loose rubble on the ground"
+   },
+   {
+    "key": "ledge#1",
+    "feature": "ledge",
+    "label": "уступ",
+    "shape": "ledge",
+    "cells": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      16,
+      3
+     ]
+    ],
+    "x": 0.775,
+    "y": 0.21428571428571427,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.14285714285714285,
+     "x1": 0.85,
+     "y1": 0.2857142857142857
+    },
+    "labelEn": "ledge",
+    "ask": "a raised rock ledge",
+    "paint": "the pale grey block with a dark lower edge is a raised rock ledge"
+   },
+   {
+    "key": "wall#1",
+    "feature": "wall",
+    "label": "стена логова",
+    "shape": "wall",
+    "cells": [
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ]
+    ],
+    "x": 0.125,
+    "y": 0.8214285714285714,
+    "box": {
+     "x0": 0,
+     "y0": 0.7857142857142857,
+     "x1": 0.25,
+     "y1": 0.8571428571428571
+    },
+    "labelEn": "lair wall",
+    "ask": "a solid wall",
+    "paint": "the dark slate band is a solid wall seen from above"
+   },
+   {
+    "key": "cart#1",
+    "feature": "cart",
+    "label": "горящая телега",
+    "shape": "cart",
+    "cells": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    "x": 0.5,
+    "y": 0.5357142857142857,
+    "box": {
+     "x0": 0.45,
+     "y0": 0.5,
+     "x1": 0.55,
+     "y1": 0.5714285714285714
+    },
+    "labelEn": "burning cart",
+    "ask": "a cart",
+    "paint": "the brown plank rectangle with dark wheels is a cart seen from above"
+   },
+   {
+    "key": "fire#1",
+    "feature": "fire",
+    "label": "огонь",
+    "shape": "fire",
+    "cells": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    "x": 0.5,
+    "y": 0.5357142857142857,
+    "box": {
+     "x0": 0.45,
+     "y0": 0.5,
+     "x1": 0.55,
+     "y1": 0.5714285714285714
+    },
+    "labelEn": "fire",
+    "ask": "a fire",
+    "paint": "each orange shape is one fire burning on what lies under it"
+   },
+   {
+    "key": "torch#1",
+    "feature": "torch",
+    "label": "факел на столбе",
+    "shape": "lamp",
+    "cells": [
+     [
+      4,
+      4
+     ]
+    ],
+    "x": 0.225,
+    "y": 0.32142857142857145,
+    "box": {
+     "x0": 0.2,
+     "y0": 0.2857142857142857,
+     "x1": 0.25,
+     "y1": 0.35714285714285715
+    },
+    "labelEn": "torch on a post",
+    "ask": "a lamp or torch on a post",
+    "paint": "the small yellow disc with a dark dot is a lamp or torch on a post"
+   }
+  ],
+  "features": [
+   {
+    "feature": "cart",
+    "label": "горящая телега",
+    "shape": "cart",
+    "cells": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    "read": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "fire",
+    "label": "огонь",
+    "shape": "fire",
+    "cells": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    "read": [
+     [
+      9,
+      7
+     ],
+     [
+      10,
+      7
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "ledge",
+    "label": "уступ",
+    "shape": "ledge",
+    "cells": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      16,
+      3
+     ]
+    ],
+    "read": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      16,
+      3
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "torch",
+    "label": "факел на столбе",
+    "shape": "lamp",
+    "cells": [
+     [
+      4,
+      4
+     ]
+    ],
+    "read": [
+     [
+      4,
+      4
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "rubble",
+    "label": "обвал",
+    "shape": "rubble",
+    "cells": [
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      9
+     ],
+     [
+      13,
+      10
+     ]
+    ],
+    "read": [
+     [
+      12,
+      9
+     ],
+     [
+      13,
+      9
+     ],
+     [
+      13,
+      10
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "wall",
+    "label": "стена логова",
+    "shape": "wall",
+    "cells": [
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ]
+    ],
+    "read": [
+     [
+      0,
+      11
+     ],
+     [
+      1,
+      11
+     ],
+     [
+      2,
+      11
+     ],
+     [
+      3,
+      11
+     ],
+     [
+      4,
+      11
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   }
+  ],
+  "readbackOk": true,
+  "sketch": "docs/runs/engine-2d-3b/sketch/lair-sketch.png",
+  "padded": "docs/runs/engine-2d-3b/sketch/lair-sketch-padded.png"
+ },
+ "winter": {
+  "id": "winter",
+  "kind": "battle",
+  "title": "Wolves at the winter camp",
+  "ambient": "a winter camp at the edge of a fir wood: snow everywhere",
+  "width": 1280,
+  "height": 768,
+  "px": 64,
+  "cols": 20,
+  "rows": 12,
+  "fieldKey": "499cfb",
+  "ground": "snow",
+  "frame": {
+   "aspect": "16:9",
+   "width": 1365,
+   "height": 768,
+   "x": 42,
+   "y": 0
+  },
+  "things": [
+   {
+    "key": "drifts#1",
+    "feature": "drifts",
+    "label": "snowdrifts",
+    "shape": "snowdrift",
+    "cells": [
+     [
+      13,
+      3
+     ],
+     [
+      14,
+      3
+     ]
+    ],
+    "x": 0.7,
+    "y": 0.2916666666666667,
+    "box": {
+     "x0": 0.65,
+     "y0": 0.25,
+     "x1": 0.75,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "snowdrifts",
+    "ask": "a snowdrift",
+    "paint": "the white outlined patch is a deep snowdrift"
+   },
+   {
+    "key": "drifts#2",
+    "feature": "drifts",
+    "label": "snowdrifts",
+    "shape": "snowdrift",
+    "cells": [
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ]
+    ],
+    "x": 0.3,
+    "y": 0.4166666666666667,
+    "box": {
+     "x0": 0.25,
+     "y0": 0.3333333333333333,
+     "x1": 0.35,
+     "y1": 0.5
+    },
+    "labelEn": "snowdrifts",
+    "ask": "a snowdrift",
+    "paint": "the white outlined patch is a deep snowdrift"
+   },
+   {
+    "key": "pond#1",
+    "feature": "pond",
+    "label": "pond ice",
+    "shape": "ice",
+    "cells": [
+     [
+      14,
+      8
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      14,
+      9
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      15,
+      10
+     ]
+    ],
+    "x": 0.775,
+    "y": 0.7916666666666666,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.6666666666666666,
+     "x1": 0.85,
+     "y1": 0.9166666666666666
+    },
+    "labelEn": "pond ice",
+    "ask": "a patch of ice",
+    "paint": "the pale blue patch is ice"
+   },
+   {
+    "key": "crag#1",
+    "feature": "crag",
+    "label": "rock ledge",
+    "shape": "ledge",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "x": 0.075,
+    "y": 0.08333333333333333,
+    "box": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 0.15,
+     "y1": 0.16666666666666666
+    },
+    "labelEn": "rock ledge",
+    "ask": "a raised rock ledge",
+    "paint": "the pale grey block with a dark lower edge is a raised rock ledge"
+   },
+   {
+    "key": "palisade#1",
+    "feature": "palisade",
+    "label": "palisade",
+    "shape": "wall",
+    "cells": [
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ]
+    ],
+    "x": 0.475,
+    "y": 0.875,
+    "box": {
+     "x0": 0.35,
+     "y0": 0.8333333333333334,
+     "x1": 0.6,
+     "y1": 0.9166666666666666
+    },
+    "labelEn": "palisade",
+    "ask": "a solid wall",
+    "paint": "the dark slate band is a solid wall seen from above"
+   },
+   {
+    "key": "sledge#1",
+    "feature": "sledge",
+    "label": "sledge",
+    "shape": "cart",
+    "cells": [
+     [
+      11,
+      7
+     ],
+     [
+      12,
+      7
+     ]
+    ],
+    "x": 0.6,
+    "y": 0.625,
+    "box": {
+     "x0": 0.55,
+     "y0": 0.5833333333333334,
+     "x1": 0.65,
+     "y1": 0.6666666666666666
+    },
+    "labelEn": "sledge",
+    "ask": "a cart",
+    "paint": "the brown plank rectangle with dark wheels is a cart seen from above"
+   },
+   {
+    "key": "firs#1",
+    "feature": "firs",
+    "label": "fir trees",
+    "shape": "tree",
+    "cells": [
+     [
+      15,
+      1
+     ]
+    ],
+    "x": 0.775,
+    "y": 0.125,
+    "box": {
+     "x0": 0.75,
+     "y0": 0.08333333333333333,
+     "x1": 0.8,
+     "y1": 0.16666666666666666
+    },
+    "labelEn": "fir trees",
+    "ask": "the crown of a tree",
+    "paint": "each dark green disc is the crown of a tree seen from above"
+   },
+   {
+    "key": "firs#2",
+    "feature": "firs",
+    "label": "fir trees",
+    "shape": "tree",
+    "cells": [
+     [
+      3,
+      2
+     ]
+    ],
+    "x": 0.175,
+    "y": 0.20833333333333334,
+    "box": {
+     "x0": 0.15,
+     "y0": 0.16666666666666666,
+     "x1": 0.2,
+     "y1": 0.25
+    },
+    "labelEn": "fir trees",
+    "ask": "the crown of a tree",
+    "paint": "each dark green disc is the crown of a tree seen from above"
+   },
+   {
+    "key": "firs#3",
+    "feature": "firs",
+    "label": "fir trees",
+    "shape": "tree",
+    "cells": [
+     [
+      17,
+      2
+     ]
+    ],
+    "x": 0.875,
+    "y": 0.20833333333333334,
+    "box": {
+     "x0": 0.85,
+     "y0": 0.16666666666666666,
+     "x1": 0.9,
+     "y1": 0.25
+    },
+    "labelEn": "fir trees",
+    "ask": "the crown of a tree",
+    "paint": "each dark green disc is the crown of a tree seen from above"
+   },
+   {
+    "key": "firs#4",
+    "feature": "firs",
+    "label": "fir trees",
+    "shape": "tree",
+    "cells": [
+     [
+      4,
+      3
+     ]
+    ],
+    "x": 0.225,
+    "y": 0.2916666666666667,
+    "box": {
+     "x0": 0.2,
+     "y0": 0.25,
+     "x1": 0.25,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "fir trees",
+    "ask": "the crown of a tree",
+    "paint": "each dark green disc is the crown of a tree seen from above"
+   },
+   {
+    "key": "firs#5",
+    "feature": "firs",
+    "label": "fir trees",
+    "shape": "tree",
+    "cells": [
+     [
+      17,
+      8
+     ]
+    ],
+    "x": 0.875,
+    "y": 0.7083333333333334,
+    "box": {
+     "x0": 0.85,
+     "y0": 0.6666666666666666,
+     "x1": 0.9,
+     "y1": 0.75
+    },
+    "labelEn": "fir trees",
+    "ask": "the crown of a tree",
+    "paint": "each dark green disc is the crown of a tree seen from above"
+   },
+   {
+    "key": "firs#6",
+    "feature": "firs",
+    "label": "fir trees",
+    "shape": "tree",
+    "cells": [
+     [
+      2,
+      9
+     ]
+    ],
+    "x": 0.125,
+    "y": 0.7916666666666666,
+    "box": {
+     "x0": 0.1,
+     "y0": 0.75,
+     "x1": 0.15,
+     "y1": 0.8333333333333334
+    },
+    "labelEn": "fir trees",
+    "ask": "the crown of a tree",
+    "paint": "each dark green disc is the crown of a tree seen from above"
+   },
+   {
+    "key": "campfire#1",
+    "feature": "campfire",
+    "label": "campfire",
+    "shape": "fire",
+    "cells": [
+     [
+      9,
+      6
+     ]
+    ],
+    "x": 0.475,
+    "y": 0.5416666666666666,
+    "box": {
+     "x0": 0.45,
+     "y0": 0.5,
+     "x1": 0.5,
+     "y1": 0.5833333333333334
+    },
+    "labelEn": "campfire",
+    "ask": "a fire",
+    "paint": "each orange shape is one fire burning on what lies under it"
+   }
+  ],
+  "features": [
+   {
+    "feature": "firs",
+    "label": "fir trees",
+    "shape": "tree",
+    "cells": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      2,
+      9
+     ]
+    ],
+    "read": [
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      2,
+      9
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "campfire",
+    "label": "campfire",
+    "shape": "fire",
+    "cells": [
+     [
+      9,
+      6
+     ]
+    ],
+    "read": [
+     [
+      9,
+      6
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "sledge",
+    "label": "sledge",
+    "shape": "cart",
+    "cells": [
+     [
+      11,
+      7
+     ],
+     [
+      12,
+      7
+     ]
+    ],
+    "read": [
+     [
+      11,
+      7
+     ],
+     [
+      12,
+      7
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "drifts",
+    "label": "snowdrifts",
+    "shape": "snowdrift",
+    "cells": [
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      14,
+      3
+     ]
+    ],
+    "read": [
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      13,
+      3
+     ],
+     [
+      14,
+      3
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "pond",
+    "label": "pond ice",
+    "shape": "ice",
+    "cells": [
+     [
+      14,
+      8
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      14,
+      9
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      15,
+      10
+     ]
+    ],
+    "read": [
+     [
+      14,
+      8
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      14,
+      9
+     ],
+     [
+      15,
+      9
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      15,
+      10
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "palisade",
+    "label": "palisade",
+    "shape": "wall",
+    "cells": [
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ]
+    ],
+    "read": [
+     [
+      7,
+      10
+     ],
+     [
+      8,
+      10
+     ],
+     [
+      9,
+      10
+     ],
+     [
+      10,
+      10
+     ],
+     [
+      11,
+      10
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "crag",
+    "label": "rock ledge",
+    "shape": "ledge",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "read": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   }
+  ],
+  "readbackOk": true,
+  "sketch": "docs/runs/engine-2d-3b/sketch/winter-sketch.png",
+  "padded": "docs/runs/engine-2d-3b/sketch/winter-sketch-padded.png"
+ },
+ "mine": {
+  "id": "mine",
+  "kind": "battle",
+  "title": "Goblins in the mine yard",
+  "ambient": "the yard of a hill mine at dusk: trodden earth under a rock face",
+  "width": 1280,
+  "height": 768,
+  "px": 64,
+  "cols": 20,
+  "rows": 12,
+  "fieldKey": "1jqmmo3",
+  "ground": "earth",
+  "frame": {
+   "aspect": "16:9",
+   "width": 1365,
+   "height": 768,
+   "x": 42,
+   "y": 0
+  },
+  "things": [
+   {
+    "key": "spoil#1",
+    "feature": "spoil",
+    "label": "spoil heap",
+    "shape": "rubble",
+    "cells": [
+     [
+      16,
+      7
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      17,
+      9
+     ]
+    ],
+    "x": 0.825,
+    "y": 0.7083333333333334,
+    "box": {
+     "x0": 0.75,
+     "y0": 0.5833333333333334,
+     "x1": 0.9,
+     "y1": 0.8333333333333334
+    },
+    "labelEn": "spoil heap",
+    "ask": "a patch of loose rubble",
+    "paint": "the mid-grey speckled patch is loose rubble on the ground"
+   },
+   {
+    "key": "staging#1",
+    "feature": "staging",
+    "label": "timber staging",
+    "shape": "platform",
+    "cells": [
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      2
+     ]
+    ],
+    "x": 0.675,
+    "y": 0.16666666666666666,
+    "box": {
+     "x0": 0.6,
+     "y0": 0.08333333333333333,
+     "x1": 0.75,
+     "y1": 0.25
+    },
+    "labelEn": "timber staging",
+    "ask": "a raised timber platform",
+    "paint": "the tan planked block is a raised timber platform"
+   },
+   {
+    "key": "rockface#1",
+    "feature": "rockface",
+    "label": "rock face",
+    "shape": "wall",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ]
+    ],
+    "x": 0.225,
+    "y": 0.041666666666666664,
+    "box": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 0.45,
+     "y1": 0.08333333333333333
+    },
+    "labelEn": "rock face",
+    "ask": "a solid wall",
+    "paint": "the dark slate band is a solid wall seen from above"
+   },
+   {
+    "key": "rockface#2",
+    "feature": "rockface",
+    "label": "rock face",
+    "shape": "wall",
+    "cells": [
+     [
+      11,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      19,
+      0
+     ]
+    ],
+    "x": 0.775,
+    "y": 0.041666666666666664,
+    "box": {
+     "x0": 0.55,
+     "y0": 0,
+     "x1": 1,
+     "y1": 0.08333333333333333
+    },
+    "labelEn": "rock face",
+    "ask": "a solid wall",
+    "paint": "the dark slate band is a solid wall seen from above"
+   },
+   {
+    "key": "shed#1",
+    "feature": "shed",
+    "label": "tool shed",
+    "shape": "building",
+    "cells": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "x": 0.15,
+    "y": 0.3333333333333333,
+    "box": {
+     "x0": 0.1,
+     "y0": 0.25,
+     "x1": 0.2,
+     "y1": 0.4166666666666667
+    },
+    "labelEn": "tool shed",
+    "ask": "the roof of a small building",
+    "paint": "the red-brown rectangle with a ridge line is the roof of a small building seen from above"
+   },
+   {
+    "key": "orecart#1",
+    "feature": "orecart",
+    "label": "ore cart",
+    "shape": "cart",
+    "cells": [
+     [
+      9,
+      4
+     ],
+     [
+      10,
+      4
+     ]
+    ],
+    "x": 0.5,
+    "y": 0.375,
+    "box": {
+     "x0": 0.45,
+     "y0": 0.3333333333333333,
+     "x1": 0.55,
+     "y1": 0.4166666666666667
+    },
+    "labelEn": "ore cart",
+    "ask": "a cart",
+    "paint": "the brown plank rectangle with dark wheels is a cart seen from above"
+   },
+   {
+    "key": "crates#1",
+    "feature": "crates",
+    "label": "crates",
+    "shape": "crate",
+    "cells": [
+     [
+      14,
+      5
+     ]
+    ],
+    "x": 0.725,
+    "y": 0.4583333333333333,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.4166666666666667,
+     "x1": 0.75,
+     "y1": 0.5
+    },
+    "labelEn": "crates",
+    "ask": "a wooden crate or chest",
+    "paint": "each ochre square with a cross is a wooden crate or chest"
+   },
+   {
+    "key": "crates#2",
+    "feature": "crates",
+    "label": "crates",
+    "shape": "crate",
+    "cells": [
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "x": 0.275,
+    "y": 0.5833333333333334,
+    "box": {
+     "x0": 0.25,
+     "y0": 0.5,
+     "x1": 0.3,
+     "y1": 0.6666666666666666
+    },
+    "labelEn": "crates",
+    "ask": "a wooden crate or chest",
+    "paint": "each ochre square with a cross is a wooden crate or chest"
+   },
+   {
+    "key": "barrels#1",
+    "feature": "barrels",
+    "label": "barrels",
+    "shape": "barrel",
+    "cells": [
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "x": 0.4,
+    "y": 0.7916666666666666,
+    "box": {
+     "x0": 0.35,
+     "y0": 0.75,
+     "x1": 0.45,
+     "y1": 0.8333333333333334
+    },
+    "labelEn": "barrels",
+    "ask": "a barrel",
+    "paint": "each brown disc with a ring is a barrel seen from above"
+   },
+   {
+    "key": "lamp#1",
+    "feature": "lamp",
+    "label": "lamp post",
+    "shape": "lamp",
+    "cells": [
+     [
+      8,
+      2
+     ]
+    ],
+    "x": 0.425,
+    "y": 0.20833333333333334,
+    "box": {
+     "x0": 0.4,
+     "y0": 0.16666666666666666,
+     "x1": 0.45,
+     "y1": 0.25
+    },
+    "labelEn": "lamp post",
+    "ask": "a lamp or torch on a post",
+    "paint": "the small yellow disc with a dark dot is a lamp or torch on a post"
+   }
+  ],
+  "features": [
+   {
+    "feature": "rockface",
+    "label": "rock face",
+    "shape": "wall",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      11,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      19,
+      0
+     ]
+    ],
+    "read": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      11,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      19,
+      0
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "orecart",
+    "label": "ore cart",
+    "shape": "cart",
+    "cells": [
+     [
+      9,
+      4
+     ],
+     [
+      10,
+      4
+     ]
+    ],
+    "read": [
+     [
+      9,
+      4
+     ],
+     [
+      10,
+      4
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "crates",
+    "label": "crates",
+    "shape": "crate",
+    "cells": [
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      14,
+      5
+     ]
+    ],
+    "read": [
+     [
+      5,
+      6
+     ],
+     [
+      5,
+      7
+     ],
+     [
+      14,
+      5
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "spoil",
+    "label": "spoil heap",
+    "shape": "rubble",
+    "cells": [
+     [
+      16,
+      7
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      17,
+      9
+     ]
+    ],
+    "read": [
+     [
+      16,
+      7
+     ],
+     [
+      15,
+      8
+     ],
+     [
+      16,
+      8
+     ],
+     [
+      17,
+      8
+     ],
+     [
+      16,
+      9
+     ],
+     [
+      17,
+      9
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "shed",
+    "label": "tool shed",
+    "shape": "building",
+    "cells": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "read": [
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "lamp",
+    "label": "lamp post",
+    "shape": "lamp",
+    "cells": [
+     [
+      8,
+      2
+     ]
+    ],
+    "read": [
+     [
+      8,
+      2
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "staging",
+    "label": "timber staging",
+    "shape": "platform",
+    "cells": [
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      2
+     ]
+    ],
+    "read": [
+     [
+      12,
+      1
+     ],
+     [
+      13,
+      1
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      13,
+      2
+     ],
+     [
+      14,
+      2
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "barrels",
+    "label": "barrels",
+    "shape": "barrel",
+    "cells": [
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "read": [
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   }
+  ],
+  "readbackOk": true,
+  "sketch": "docs/runs/engine-2d-3b/sketch/mine-sketch.png",
+  "padded": "docs/runs/engine-2d-3b/sketch/mine-sketch-padded.png"
+ },
+ "village": {
+  "id": "village",
+  "kind": "battle",
+  "title": "Bandits on the village green",
+  "ambient": "a village green on a grey day: trodden earth and grass between cottages",
+  "width": 1280,
+  "height": 768,
+  "px": 64,
+  "cols": 20,
+  "rows": 12,
+  "fieldKey": "zeeycf",
+  "ground": "earth",
+  "frame": {
+   "aspect": "16:9",
+   "width": 1365,
+   "height": 768,
+   "x": 42,
+   "y": 0
+  },
+  "things": [
+   {
+    "key": "mud#1",
+    "feature": "mud",
+    "label": "mud",
+    "shape": "mud",
+    "cells": [
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      10,
+      9
+     ]
+    ],
+    "x": 0.475,
+    "y": 0.75,
+    "box": {
+     "x0": 0.4,
+     "y0": 0.6666666666666666,
+     "x1": 0.55,
+     "y1": 0.8333333333333334
+    },
+    "labelEn": "mud",
+    "ask": "a patch of mud",
+    "paint": "the dark brown patch is churned mud"
+   },
+   {
+    "key": "house#1",
+    "feature": "house",
+    "label": "reeve's house",
+    "shape": "building",
+    "cells": [
+     [
+      14,
+      1
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      17,
+      3
+     ]
+    ],
+    "x": 0.8,
+    "y": 0.20833333333333334,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.08333333333333333,
+     "x1": 0.9,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "reeve's house",
+    "ask": "the roof of a small building",
+    "paint": "the red-brown rectangle with a ridge line is the roof of a small building seen from above"
+   },
+   {
+    "key": "fence#1",
+    "feature": "fence",
+    "label": "wattle fence",
+    "shape": "fence",
+    "cells": [
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "x": 0.2,
+    "y": 0.625,
+    "box": {
+     "x0": 0.1,
+     "y0": 0.5833333333333334,
+     "x1": 0.3,
+     "y1": 0.6666666666666666
+    },
+    "labelEn": "wattle fence",
+    "ask": "a fence",
+    "paint": "the thin brown band is a fence"
+   },
+   {
+    "key": "well#1",
+    "feature": "well",
+    "label": "well",
+    "shape": "well",
+    "cells": [
+     [
+      10,
+      5
+     ]
+    ],
+    "x": 0.525,
+    "y": 0.4583333333333333,
+    "box": {
+     "x0": 0.5,
+     "y0": 0.4166666666666667,
+     "x1": 0.55,
+     "y1": 0.5
+    },
+    "labelEn": "well",
+    "ask": "a stone well",
+    "paint": "the grey ring with a dark middle is a stone well"
+   },
+   {
+    "key": "stall#1",
+    "feature": "stall",
+    "label": "market stall",
+    "shape": "table",
+    "cells": [
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    "x": 0.35,
+    "y": 0.2916666666666667,
+    "box": {
+     "x0": 0.3,
+     "y0": 0.25,
+     "x1": 0.4,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "market stall",
+    "ask": "a wooden table or counter",
+    "paint": "each light brown rounded rectangle is a wooden table or counter"
+   },
+   {
+    "key": "cart#1",
+    "feature": "cart",
+    "label": "cart",
+    "shape": "cart",
+    "cells": [
+     [
+      12,
+      8
+     ],
+     [
+      13,
+      8
+     ]
+    ],
+    "x": 0.65,
+    "y": 0.7083333333333334,
+    "box": {
+     "x0": 0.6,
+     "y0": 0.6666666666666666,
+     "x1": 0.7,
+     "y1": 0.75
+    },
+    "labelEn": "cart",
+    "ask": "a cart",
+    "paint": "the brown plank rectangle with dark wheels is a cart seen from above"
+   },
+   {
+    "key": "barrels#1",
+    "feature": "barrels",
+    "label": "barrels",
+    "shape": "barrel",
+    "cells": [
+     [
+      16,
+      5
+     ],
+     [
+      17,
+      5
+     ]
+    ],
+    "x": 0.85,
+    "y": 0.4583333333333333,
+    "box": {
+     "x0": 0.8,
+     "y0": 0.4166666666666667,
+     "x1": 0.9,
+     "y1": 0.5
+    },
+    "labelEn": "barrels",
+    "ask": "a barrel",
+    "paint": "each brown disc with a ring is a barrel seen from above"
+   },
+   {
+    "key": "oak#1",
+    "feature": "oak",
+    "label": "old oak",
+    "shape": "tree",
+    "cells": [
+     [
+      3,
+      2
+     ]
+    ],
+    "x": 0.175,
+    "y": 0.20833333333333334,
+    "box": {
+     "x0": 0.15,
+     "y0": 0.16666666666666666,
+     "x1": 0.2,
+     "y1": 0.25
+    },
+    "labelEn": "old oak",
+    "ask": "the crown of a tree",
+    "paint": "each dark green disc is the crown of a tree seen from above"
+   }
+  ],
+  "features": [
+   {
+    "feature": "well",
+    "label": "well",
+    "shape": "well",
+    "cells": [
+     [
+      10,
+      5
+     ]
+    ],
+    "read": [
+     [
+      10,
+      5
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "stall",
+    "label": "market stall",
+    "shape": "table",
+    "cells": [
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    "read": [
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      3
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "house",
+    "label": "reeve's house",
+    "shape": "building",
+    "cells": [
+     [
+      14,
+      1
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      17,
+      3
+     ]
+    ],
+    "read": [
+     [
+      14,
+      1
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      17,
+      1
+     ],
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      15,
+      3
+     ],
+     [
+      16,
+      3
+     ],
+     [
+      17,
+      3
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "fence",
+    "label": "wattle fence",
+    "shape": "fence",
+    "cells": [
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "read": [
+     [
+      2,
+      7
+     ],
+     [
+      3,
+      7
+     ],
+     [
+      4,
+      7
+     ],
+     [
+      5,
+      7
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "oak",
+    "label": "old oak",
+    "shape": "tree",
+    "cells": [
+     [
+      3,
+      2
+     ]
+    ],
+    "read": [
+     [
+      3,
+      2
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "cart",
+    "label": "cart",
+    "shape": "cart",
+    "cells": [
+     [
+      12,
+      8
+     ],
+     [
+      13,
+      8
+     ]
+    ],
+    "read": [
+     [
+      12,
+      8
+     ],
+     [
+      13,
+      8
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "mud",
+    "label": "mud",
+    "shape": "mud",
+    "cells": [
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      10,
+      9
+     ]
+    ],
+    "read": [
+     [
+      8,
+      8
+     ],
+     [
+      9,
+      8
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      10,
+      9
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "barrels",
+    "label": "barrels",
+    "shape": "barrel",
+    "cells": [
+     [
+      16,
+      5
+     ],
+     [
+      17,
+      5
+     ]
+    ],
+    "read": [
+     [
+      16,
+      5
+     ],
+     [
+      17,
+      5
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   }
+  ],
+  "readbackOk": true,
+  "sketch": "docs/runs/engine-2d-3b/sketch/village-sketch.png",
+  "padded": "docs/runs/engine-2d-3b/sketch/village-sketch-padded.png"
+ },
+ "inn": {
+  "id": "inn",
+  "kind": "battle",
+  "title": "A brawl in the common room",
+  "ambient": "the common room of an inn: a floor of worn boards, lamplight",
+  "width": 1280,
+  "height": 768,
+  "px": 64,
+  "cols": 20,
+  "rows": 12,
+  "fieldKey": "xhqr74",
+  "ground": "wood",
+  "frame": {
+   "aspect": "16:9",
+   "width": 1365,
+   "height": 768,
+   "x": 42,
+   "y": 0
+  },
+  "things": [
+   {
+    "key": "benches#1",
+    "feature": "benches",
+    "label": "overturned benches",
+    "shape": "debris",
+    "cells": [
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      5
+     ]
+    ],
+    "x": 0.45,
+    "y": 0.4583333333333333,
+    "box": {
+     "x0": 0.4,
+     "y0": 0.4166666666666667,
+     "x1": 0.5,
+     "y1": 0.5
+    },
+    "labelEn": "overturned benches",
+    "ask": "broken or overturned timber",
+    "paint": "the dark brown bars are broken or overturned timber on the floor"
+   },
+   {
+    "key": "benches#2",
+    "feature": "benches",
+    "label": "overturned benches",
+    "shape": "debris",
+    "cells": [
+     [
+      12,
+      8
+     ]
+    ],
+    "x": 0.625,
+    "y": 0.7083333333333334,
+    "box": {
+     "x0": 0.6,
+     "y0": 0.6666666666666666,
+     "x1": 0.65,
+     "y1": 0.75
+    },
+    "labelEn": "overturned benches",
+    "ask": "broken or overturned timber",
+    "paint": "the dark brown bars are broken or overturned timber on the floor"
+   },
+   {
+    "key": "stairs#1",
+    "feature": "stairs",
+    "label": "stairs up",
+    "shape": "stairs",
+    "cells": [
+     [
+      17,
+      9
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      10
+     ]
+    ],
+    "x": 0.9,
+    "y": 0.8333333333333334,
+    "box": {
+     "x0": 0.85,
+     "y0": 0.75,
+     "x1": 0.95,
+     "y1": 0.9166666666666666
+    },
+    "labelEn": "stairs up",
+    "ask": "a flight of stairs",
+    "paint": "the pale striped block is a flight of stairs seen from above"
+   },
+   {
+    "key": "counter#1",
+    "feature": "counter",
+    "label": "counter",
+    "shape": "table",
+    "cells": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      17,
+      2
+     ]
+    ],
+    "x": 0.8,
+    "y": 0.20833333333333334,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.16666666666666666,
+     "x1": 0.9,
+     "y1": 0.25
+    },
+    "labelEn": "counter",
+    "ask": "a wooden table or counter",
+    "paint": "each light brown rounded rectangle is a wooden table or counter"
+   },
+   {
+    "key": "tables#1",
+    "feature": "tables",
+    "label": "tables",
+    "shape": "table",
+    "cells": [
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ]
+    ],
+    "x": 0.3,
+    "y": 0.4583333333333333,
+    "box": {
+     "x0": 0.25,
+     "y0": 0.4166666666666667,
+     "x1": 0.35,
+     "y1": 0.5
+    },
+    "labelEn": "tables",
+    "ask": "a wooden table or counter",
+    "paint": "each light brown rounded rectangle is a wooden table or counter"
+   },
+   {
+    "key": "tables#2",
+    "feature": "tables",
+    "label": "tables",
+    "shape": "table",
+    "cells": [
+     [
+      10,
+      7
+     ],
+     [
+      11,
+      7
+     ]
+    ],
+    "x": 0.55,
+    "y": 0.625,
+    "box": {
+     "x0": 0.5,
+     "y0": 0.5833333333333334,
+     "x1": 0.6,
+     "y1": 0.6666666666666666
+    },
+    "labelEn": "tables",
+    "ask": "a wooden table or counter",
+    "paint": "each light brown rounded rectangle is a wooden table or counter"
+   },
+   {
+    "key": "tables#3",
+    "feature": "tables",
+    "label": "tables",
+    "shape": "table",
+    "cells": [
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      9
+     ]
+    ],
+    "x": 0.35,
+    "y": 0.7916666666666666,
+    "box": {
+     "x0": 0.3,
+     "y0": 0.75,
+     "x1": 0.4,
+     "y1": 0.8333333333333334
+    },
+    "labelEn": "tables",
+    "ask": "a wooden table or counter",
+    "paint": "each light brown rounded rectangle is a wooden table or counter"
+   },
+   {
+    "key": "barrels#1",
+    "feature": "barrels",
+    "label": "barrels",
+    "shape": "barrel",
+    "cells": [
+     [
+      18,
+      4
+     ],
+     [
+      18,
+      5
+     ]
+    ],
+    "x": 0.925,
+    "y": 0.4166666666666667,
+    "box": {
+     "x0": 0.9,
+     "y0": 0.3333333333333333,
+     "x1": 0.95,
+     "y1": 0.5
+    },
+    "labelEn": "barrels",
+    "ask": "a barrel",
+    "paint": "each brown disc with a ring is a barrel seen from above"
+   },
+   {
+    "key": "posts#1",
+    "feature": "posts",
+    "label": "roof posts",
+    "shape": "pillar",
+    "cells": [
+     [
+      9,
+      3
+     ]
+    ],
+    "x": 0.475,
+    "y": 0.2916666666666667,
+    "box": {
+     "x0": 0.45,
+     "y0": 0.25,
+     "x1": 0.5,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "roof posts",
+    "ask": "a stone pillar",
+    "paint": "each dark grey square is a stone pillar seen from above"
+   },
+   {
+    "key": "posts#2",
+    "feature": "posts",
+    "label": "roof posts",
+    "shape": "pillar",
+    "cells": [
+     [
+      13,
+      6
+     ]
+    ],
+    "x": 0.675,
+    "y": 0.5416666666666666,
+    "box": {
+     "x0": 0.65,
+     "y0": 0.5,
+     "x1": 0.7,
+     "y1": 0.5833333333333334
+    },
+    "labelEn": "roof posts",
+    "ask": "a stone pillar",
+    "paint": "each dark grey square is a stone pillar seen from above"
+   },
+   {
+    "key": "hearth#1",
+    "feature": "hearth",
+    "label": "hearth",
+    "shape": "fire",
+    "cells": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "x": 0.15,
+    "y": 0.125,
+    "box": {
+     "x0": 0.1,
+     "y0": 0.08333333333333333,
+     "x1": 0.2,
+     "y1": 0.16666666666666666
+    },
+    "labelEn": "hearth",
+    "ask": "a fire",
+    "paint": "each orange shape is one fire burning on what lies under it"
+   },
+   {
+    "key": "chandelier#1",
+    "feature": "chandelier",
+    "label": "chandelier",
+    "shape": "lamp",
+    "cells": [
+     [
+      10,
+      5
+     ]
+    ],
+    "x": 0.525,
+    "y": 0.4583333333333333,
+    "box": {
+     "x0": 0.5,
+     "y0": 0.4166666666666667,
+     "x1": 0.55,
+     "y1": 0.5
+    },
+    "labelEn": "chandelier",
+    "ask": "a lamp or torch on a post",
+    "paint": "the small yellow disc with a dark dot is a lamp or torch on a post"
+   }
+  ],
+  "features": [
+   {
+    "feature": "counter",
+    "label": "counter",
+    "shape": "table",
+    "cells": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      17,
+      2
+     ]
+    ],
+    "read": [
+     [
+      14,
+      2
+     ],
+     [
+      15,
+      2
+     ],
+     [
+      16,
+      2
+     ],
+     [
+      17,
+      2
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "hearth",
+    "label": "hearth",
+    "shape": "fire",
+    "cells": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "read": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "tables",
+    "label": "tables",
+    "shape": "table",
+    "cells": [
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      10,
+      7
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      9
+     ]
+    ],
+    "read": [
+     [
+      5,
+      5
+     ],
+     [
+      6,
+      5
+     ],
+     [
+      10,
+      7
+     ],
+     [
+      11,
+      7
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      7,
+      9
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "benches",
+    "label": "overturned benches",
+    "shape": "debris",
+    "cells": [
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      12,
+      8
+     ]
+    ],
+    "read": [
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      5
+     ],
+     [
+      12,
+      8
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "barrels",
+    "label": "barrels",
+    "shape": "barrel",
+    "cells": [
+     [
+      18,
+      4
+     ],
+     [
+      18,
+      5
+     ]
+    ],
+    "read": [
+     [
+      18,
+      4
+     ],
+     [
+      18,
+      5
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "stairs",
+    "label": "stairs up",
+    "shape": "stairs",
+    "cells": [
+     [
+      17,
+      9
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      10
+     ]
+    ],
+    "read": [
+     [
+      17,
+      9
+     ],
+     [
+      18,
+      9
+     ],
+     [
+      17,
+      10
+     ],
+     [
+      18,
+      10
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "posts",
+    "label": "roof posts",
+    "shape": "pillar",
+    "cells": [
+     [
+      9,
+      3
+     ],
+     [
+      13,
+      6
+     ]
+    ],
+    "read": [
+     [
+      9,
+      3
+     ],
+     [
+      13,
+      6
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "chandelier",
+    "label": "chandelier",
+    "shape": "lamp",
+    "cells": [
+     [
+      10,
+      5
+     ]
+    ],
+    "read": [
+     [
+      10,
+      5
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   }
+  ],
+  "readbackOk": true,
+  "sketch": "docs/runs/engine-2d-3b/sketch/inn-sketch.png",
+  "padded": "docs/runs/engine-2d-3b/sketch/inn-sketch-padded.png"
+ },
+ "hall": {
+  "id": "hall",
+  "kind": "battle",
+  "title": "Constructs in the hall court",
+  "ambient": "the stone court of a baron's hall: flagstones under a curtain wall",
+  "width": 1280,
+  "height": 768,
+  "px": 64,
+  "cols": 20,
+  "rows": 12,
+  "fieldKey": "159rgth",
+  "ground": "stone",
+  "frame": {
+   "aspect": "16:9",
+   "width": 1365,
+   "height": 768,
+   "x": 42,
+   "y": 0
+  },
+  "things": [
+   {
+    "key": "broken#1",
+    "feature": "broken",
+    "label": "broken stone",
+    "shape": "rubble",
+    "cells": [
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      10
+     ]
+    ],
+    "x": 0.4,
+    "y": 0.8333333333333334,
+    "box": {
+     "x0": 0.35,
+     "y0": 0.75,
+     "x1": 0.45,
+     "y1": 0.9166666666666666
+    },
+    "labelEn": "broken stone",
+    "ask": "a patch of loose rubble",
+    "paint": "the mid-grey speckled patch is loose rubble on the ground"
+   },
+   {
+    "key": "stair#1",
+    "feature": "stair",
+    "label": "wall stair",
+    "shape": "stairs",
+    "cells": [
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      2
+     ]
+    ],
+    "x": 0.9,
+    "y": 0.16666666666666666,
+    "box": {
+     "x0": 0.85,
+     "y0": 0.08333333333333333,
+     "x1": 0.95,
+     "y1": 0.25
+    },
+    "labelEn": "wall stair",
+    "ask": "a flight of stairs",
+    "paint": "the pale striped block is a flight of stairs seen from above"
+   },
+   {
+    "key": "curtain#1",
+    "feature": "curtain",
+    "label": "court wall",
+    "shape": "wall",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ]
+    ],
+    "x": 0.225,
+    "y": 0.041666666666666664,
+    "box": {
+     "x0": 0,
+     "y0": 0,
+     "x1": 0.45,
+     "y1": 0.08333333333333333
+    },
+    "labelEn": "court wall",
+    "ask": "a solid wall",
+    "paint": "the dark slate band is a solid wall seen from above"
+   },
+   {
+    "key": "curtain#2",
+    "feature": "curtain",
+    "label": "court wall",
+    "shape": "wall",
+    "cells": [
+     [
+      11,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      19,
+      0
+     ]
+    ],
+    "x": 0.775,
+    "y": 0.041666666666666664,
+    "box": {
+     "x0": 0.55,
+     "y0": 0,
+     "x1": 1,
+     "y1": 0.08333333333333333
+    },
+    "labelEn": "court wall",
+    "ask": "a solid wall",
+    "paint": "the dark slate band is a solid wall seen from above"
+   },
+   {
+    "key": "pillars#1",
+    "feature": "pillars",
+    "label": "pillars",
+    "shape": "pillar",
+    "cells": [
+     [
+      5,
+      3
+     ]
+    ],
+    "x": 0.275,
+    "y": 0.2916666666666667,
+    "box": {
+     "x0": 0.25,
+     "y0": 0.25,
+     "x1": 0.3,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "pillars",
+    "ask": "a stone pillar",
+    "paint": "each dark grey square is a stone pillar seen from above"
+   },
+   {
+    "key": "pillars#2",
+    "feature": "pillars",
+    "label": "pillars",
+    "shape": "pillar",
+    "cells": [
+     [
+      14,
+      3
+     ]
+    ],
+    "x": 0.725,
+    "y": 0.2916666666666667,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.25,
+     "x1": 0.75,
+     "y1": 0.3333333333333333
+    },
+    "labelEn": "pillars",
+    "ask": "a stone pillar",
+    "paint": "each dark grey square is a stone pillar seen from above"
+   },
+   {
+    "key": "pillars#3",
+    "feature": "pillars",
+    "label": "pillars",
+    "shape": "pillar",
+    "cells": [
+     [
+      5,
+      8
+     ]
+    ],
+    "x": 0.275,
+    "y": 0.7083333333333334,
+    "box": {
+     "x0": 0.25,
+     "y0": 0.6666666666666666,
+     "x1": 0.3,
+     "y1": 0.75
+    },
+    "labelEn": "pillars",
+    "ask": "a stone pillar",
+    "paint": "each dark grey square is a stone pillar seen from above"
+   },
+   {
+    "key": "pillars#4",
+    "feature": "pillars",
+    "label": "pillars",
+    "shape": "pillar",
+    "cells": [
+     [
+      14,
+      8
+     ]
+    ],
+    "x": 0.725,
+    "y": 0.7083333333333334,
+    "box": {
+     "x0": 0.7,
+     "y0": 0.6666666666666666,
+     "x1": 0.75,
+     "y1": 0.75
+    },
+    "labelEn": "pillars",
+    "ask": "a stone pillar",
+    "paint": "each dark grey square is a stone pillar seen from above"
+   },
+   {
+    "key": "rack#1",
+    "feature": "rack",
+    "label": "spear rack",
+    "shape": "table",
+    "cells": [
+     [
+      16,
+      5
+     ],
+     [
+      16,
+      6
+     ]
+    ],
+    "x": 0.825,
+    "y": 0.5,
+    "box": {
+     "x0": 0.8,
+     "y0": 0.4166666666666667,
+     "x1": 0.85,
+     "y1": 0.5833333333333334
+    },
+    "labelEn": "spear rack",
+    "ask": "a wooden table or counter",
+    "paint": "each light brown rounded rectangle is a wooden table or counter"
+   },
+   {
+    "key": "chest#1",
+    "feature": "chest",
+    "label": "iron-bound chest",
+    "shape": "crate",
+    "cells": [
+     [
+      18,
+      10
+     ]
+    ],
+    "x": 0.925,
+    "y": 0.875,
+    "box": {
+     "x0": 0.9,
+     "y0": 0.8333333333333334,
+     "x1": 0.95,
+     "y1": 0.9166666666666666
+    },
+    "labelEn": "iron-bound chest",
+    "ask": "a wooden crate or chest",
+    "paint": "each ochre square with a cross is a wooden crate or chest"
+   },
+   {
+    "key": "statue#1",
+    "feature": "statue",
+    "label": "statue",
+    "shape": "pillar",
+    "cells": [
+     [
+      2,
+      5
+     ]
+    ],
+    "x": 0.125,
+    "y": 0.4583333333333333,
+    "box": {
+     "x0": 0.1,
+     "y0": 0.4166666666666667,
+     "x1": 0.15,
+     "y1": 0.5
+    },
+    "labelEn": "statue",
+    "ask": "a stone pillar",
+    "paint": "each dark grey square is a stone pillar seen from above"
+   },
+   {
+    "key": "brazier#1",
+    "feature": "brazier",
+    "label": "brazier",
+    "shape": "fire",
+    "cells": [
+     [
+      10,
+      6
+     ]
+    ],
+    "x": 0.525,
+    "y": 0.5416666666666666,
+    "box": {
+     "x0": 0.5,
+     "y0": 0.5,
+     "x1": 0.55,
+     "y1": 0.5833333333333334
+    },
+    "labelEn": "brazier",
+    "ask": "a fire",
+    "paint": "each orange shape is one fire burning on what lies under it"
+   }
+  ],
+  "features": [
+   {
+    "feature": "curtain",
+    "label": "court wall",
+    "shape": "wall",
+    "cells": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      11,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      19,
+      0
+     ]
+    ],
+    "read": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      11,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      13,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      15,
+      0
+     ],
+     [
+      16,
+      0
+     ],
+     [
+      17,
+      0
+     ],
+     [
+      18,
+      0
+     ],
+     [
+      19,
+      0
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "pillars",
+    "label": "pillars",
+    "shape": "pillar",
+    "cells": [
+     [
+      5,
+      3
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      14,
+      8
+     ]
+    ],
+    "read": [
+     [
+      5,
+      3
+     ],
+     [
+      14,
+      3
+     ],
+     [
+      5,
+      8
+     ],
+     [
+      14,
+      8
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "brazier",
+    "label": "brazier",
+    "shape": "fire",
+    "cells": [
+     [
+      10,
+      6
+     ]
+    ],
+    "read": [
+     [
+      10,
+      6
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "rack",
+    "label": "spear rack",
+    "shape": "table",
+    "cells": [
+     [
+      16,
+      5
+     ],
+     [
+      16,
+      6
+     ]
+    ],
+    "read": [
+     [
+      16,
+      5
+     ],
+     [
+      16,
+      6
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "chest",
+    "label": "iron-bound chest",
+    "shape": "crate",
+    "cells": [
+     [
+      18,
+      10
+     ]
+    ],
+    "read": [
+     [
+      18,
+      10
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "stair",
+    "label": "wall stair",
+    "shape": "stairs",
+    "cells": [
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      2
+     ]
+    ],
+    "read": [
+     [
+      17,
+      1
+     ],
+     [
+      18,
+      1
+     ],
+     [
+      17,
+      2
+     ],
+     [
+      18,
+      2
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "broken",
+    "label": "broken stone",
+    "shape": "rubble",
+    "cells": [
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      10
+     ]
+    ],
+    "read": [
+     [
+      7,
+      9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8,
+      10
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   },
+   {
+    "feature": "statue",
+    "label": "statue",
+    "shape": "pillar",
+    "cells": [
+     [
+      2,
+      5
+     ]
+    ],
+    "read": [
+     [
+      2,
+      5
+     ]
+    ],
+    "hidden": [],
+    "ok": true
+   }
+  ],
+  "readbackOk": true,
+  "sketch": "docs/runs/engine-2d-3b/sketch/hall-sketch.png",
+  "padded": "docs/runs/engine-2d-3b/sketch/hall-sketch-padded.png"
+ }
+}

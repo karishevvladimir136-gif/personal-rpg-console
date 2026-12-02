@@ -30,6 +30,9 @@ uniform vec4 uTokB[${MAX_TOKENS}];
 uniform int uTokCount;
 uniform sampler2D uTiles;   // ENGINE_2D_2 Part 4: the theme's tile atlas — 4 variants across, 6 rows (ground, wall, cover, difficult, water, elevation) of 64 × 64
 uniform int uTileOn;        // 1 when the atlas is loaded; else the formula draws every material
+uniform sampler2D uPaint;   // ENGINE_2D_3B Part 1: a painting of this field from above, the whole grid edge to edge
+uniform int uPaintOn;       // 1 when the painting is loaded: it is the ground and its features; else tiles or the formula
+uniform int uGridAll;       // 1: the whole grid, faint; 0: lines only round the hero's legal moves
 out vec4 outColor;
 
 const float PX = 16.0;
@@ -150,28 +153,58 @@ void main() {
   vec2 gq = (floor(g * PX) + 0.5) / PX;
   ivec2 cell = ivec2(floor(gq));
   vec2 local = fract(gq);
+  vec2 fine = fract(g);          // the place inside the cell at the picture's own resolution (the art cell is PX wide; the picture uCell)
+  float line = 1.0 / uCell;      // one pixel of the picture: the thin lines
   ivec4 d = cellData(cell);
-  vec3 ground = surface(0, d.a & 7, gq, local, cell);
-  vec3 c = feature(d, ground, gq, local, cell);
-  if (((d.g >> 3) & 1) == 1) c = fire(c, local);
-  if (((d.g >> 4) & 1) == 1) c = lamp(c, local);
+  bool painted = uPaintOn == 1;
+  vec3 c;
+  if (painted) {
+    // The painting is decoration under the truth: it gives the ground and how the features look; everything below —
+    // fire, lamp, water's motion, light, sight, the legal moves, the tokens — is still drawn from the state, on top.
+    c = texture(uPaint, g / vec2(uGrid)).rgb;
+    if (kindOf(d) == 3 && materialOf(d) == 3) {
+      float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + fbm(g * 1.7 + uTime * 0.15) * 6.0) * 0.5 + 0.5;
+      c = c * (0.9 + 0.22 * w) + smoothstep(0.9, 1.0, w) * 0.1;
+    }
+  } else {
+    vec3 ground = surface(0, d.a & 7, gq, local, cell);
+    c = feature(d, ground, gq, local, cell);
+  }
+  bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
+  if (burning && !painted) c = fire(c, local);
+  if (lit) {
+    if (painted) { float dl = length(fine - 0.5); c += vec3(1.0, 0.85, 0.5) * 0.4 * smoothstep(0.5, 0.0, dl) * (0.85 + 0.15 * sin(uTime * 5.0)); }
+    else c = lamp(c, local);
+  }
 
-  // Light: the cells' levels blended between centres, in bands; fire flickers.
-  vec2 lc = gq - 0.5; ivec2 c0 = ivec2(floor(lc)); vec2 t = fract(lc);
+  // Light: the cells' levels blended between centres — in bands over the art pixels, smooth over a painting; fire flickers.
+  vec2 lc = (painted ? g : gq) - 0.5; ivec2 c0 = ivec2(floor(lc)); vec2 t = fract(lc);
   float L = mix(mix(lightOf(c0), lightOf(c0 + ivec2(1, 0)), t.x), mix(lightOf(c0 + ivec2(0, 1)), lightOf(c0 + ivec2(1, 1)), t.x), t.y);
-  L = floor(L * 6.0 + 0.5) / 6.0;
-  bool glowing = ((d.g >> 3) & 1) == 1 || ((d.g >> 4) & 1) == 1;
+  if (!painted) L = floor(L * 6.0 + 0.5) / 6.0;
+  bool glowing = (burning && !painted) || (lit && !painted);
   if (!glowing) c *= mix(vec3(0.13, 0.14, 0.22), vec3(1.0, 0.97, 0.9), L);
+  if (painted && burning) {
+    // Over a painting the fire is already painted: ours is its motion — a flickering glow and small tongues of flame,
+    // added after the light so the dark round it does not dim them.
+    float t2 = uTime * 2.6, dl = length(fine - vec2(0.5, 0.55));
+    float flick = 0.55 + 0.45 * fbm(vec2(g.x * 3.0 + t2 * 0.7, g.y * 3.0 - t2));
+    c += vec3(1.0, 0.52, 0.16) * 0.55 * flick * smoothstep(0.62, 0.0, dl);
+    float tongue = (0.78 - fine.y) * 1.5 - abs(fine.x - 0.5) * 3.4 + fbm(vec2(fine.x * 5.0, fine.y * 4.0 + t2)) * 0.7 - 0.62;
+    if (tongue > 0.0) c = mix(c, tongue > 0.22 ? vec3(1.0, 0.9, 0.5) : vec3(1.0, 0.6, 0.16), 0.7);
+  }
   // Sight: what the hero cannot see is greyed and veiled.
   if (((d.g >> 2) & 1) == 0) { float y = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(c, vec3(y), 0.65) * 0.55 + vec3(0.015, 0.015, 0.04); }
-  // The grid, one art pixel wide.
-  if (local.x < 1.0 / PX || local.y < 1.0 / PX) c *= 0.74;
-  // The hero's legal moves.
+  // The grid (ENGINE_2D_3B): no lines by default — only round the hero's legal moves, one picture pixel wide; the whole
+  // grid, faint, when the person asks for it.
+  if (uGridAll == 1 && (fine.x < line || fine.y < line)) c *= 0.8;
+  // The hero's legal moves: a breath of bronze and a thin outline (a line between two legal cells is drawn once).
   if ((d.b & 1) == 1) {
     bool strong = cell == uHover || cell == uPicked;
-    float edge = min(min(local.x, 1.0 - local.x), min(local.y, 1.0 - local.y));
-    c = mix(c, BRONZE, strong ? 0.42 : 0.11 + 0.04 * sin(uTime * 3.0));
-    if (edge < 1.0 / PX) c = mix(c, BRONZE * 1.15, strong ? 0.95 : 0.3);
+    c = mix(c, BRONZE, strong ? 0.4 : 0.07 + 0.03 * sin(uTime * 3.0));
+    bool edge = fine.x < line || fine.y < line
+      || (fine.x > 1.0 - line && (cellData(cell + ivec2(1, 0)).b & 1) == 0) || (fine.y > 1.0 - line && (cellData(cell + ivec2(0, 1)).b & 1) == 0);
+    float rim = min(min(fine.x, 1.0 - fine.x), min(fine.y, 1.0 - fine.y));
+    if (strong ? rim < line * 2.0 : edge) c = mix(c, BRONZE * 1.15, strong ? 0.95 : 0.6);
   }
   // Tokens (ENGINE_2D_1 Part 4): small pixel figures — party verdigris, foes rust, others grey; the hero's gold belt and
   // ring; whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet.

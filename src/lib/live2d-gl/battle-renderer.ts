@@ -53,9 +53,19 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string): WebG
   return shader;
 }
 
+/** What the ground is drawn with right now: the field's painting, the theme's tiles, or the formula. */
+export type BattleLook = "painting" | "tiles" | "formula";
+/** The picture's resolution in pixels a cell: the formula and the tiles keep their 16-pixel art cell drawn 2 × 2 (so the
+ * thin lines and the figures have half-art-pixels to work with); a painting is drawn at its own 64. */
+export const ART_PX = 32, PAINT_PX = 64;
+
 export type BattleRenderer = {
   info: string;
   setState: (state: EngineBattleState) => void;
+  /** ENGINE_2D_3B: the whole grid, faint (true), or lines only round the hero's legal moves (false, the default). */
+  setGrid: (all: boolean) => void;
+  /** What the ground of the frame last drawn was made of. */
+  look: () => BattleLook;
   setLayout: (layout: GridLayout) => void;
   setPointer: (hover: { x: number; y: number } | null, picked: { x: number; y: number } | null) => void;
   /** Draws one frame; returns the key of the state now on screen. */
@@ -75,8 +85,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made) ?? "program did not link");
     return made;
   };
-  // ENGINE_2D_1 Part 5: the map is drawn at its art resolution (16 pixels a cell — the shader already snaps every pixel
-  // to them) into a texture, then scaled up to the cells on screen; a zoom or a pan only moves that rectangle.
+  // ENGINE_2D_1 Part 5: the map is drawn at its art resolution (the shader snaps the materials to 16 art pixels a cell)
+  // into a texture, then scaled up to the cells on screen; a zoom or a pan only moves that rectangle.
   const program = link(FRAGMENT), blit = link(BLIT_FRAGMENT);
   gl.useProgram(program);
   const buffer = gl.createBuffer();
@@ -94,7 +104,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const u = (name: string) => gl.getUniformLocation(program, name);
   const loc = { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount"),
-    tiles: u("uTiles"), tileOn: u("uTileOn") };
+    tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll") };
   gl.uniform1i(loc.cells, 0);
   // ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1, loaded when the state names one; until then the formula draws.
   gl.uniform1i(loc.tiles, 1);
@@ -103,24 +113,42 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.bindTexture(gl.TEXTURE_2D, tilesTex);
   for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
-  let tilesUrl: string | null = null, tilesReady = false, tilesLoading: HTMLImageElement | null = null;
-  const loadTiles = (url: string | null) => {
-    if (url === tilesUrl) return;
-    tilesUrl = url; tilesReady = false;
-    if (tilesLoading) tilesLoading.onload = null;
-    if (!url) return;
-    const image = new Image();
-    tilesLoading = image;
-    image.onload = () => {
-      if (tilesLoading !== image) return;
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, tilesTex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
-      gl.activeTexture(gl.TEXTURE0);
-      tilesReady = true;
-    };
-    image.src = url;
+  // A picture the state names (the tile atlas, the painting) loads beside the drawing: until it is in, and if it never
+  // comes, the layer below is drawn — the map is never held up by a picture.
+  const pictureLayer = (unit: number, texture: WebGLTexture | null) => {
+    const layer = { url: null as string | null, ready: false, failed: false, loading: null as HTMLImageElement | null,
+      load: (url: string | null) => {
+        if (url === layer.url) return;
+        layer.url = url; layer.ready = false; layer.failed = false;
+        if (layer.loading) { layer.loading.onload = null; layer.loading.onerror = null; }
+        if (!url) return;
+        const image = new Image();
+        layer.loading = image;
+        image.onload = () => {
+          if (layer.loading !== image) return;
+          gl.activeTexture(gl.TEXTURE0 + unit);
+          gl.bindTexture(gl.TEXTURE_2D, texture);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+          gl.activeTexture(gl.TEXTURE0);
+          layer.ready = true;
+        };
+        image.onerror = () => { if (layer.loading === image) layer.failed = true; };
+        image.src = url;
+      },
+      /** nothing to wait for: no picture named, or it is in, or it failed */
+      settled: () => !layer.url || layer.ready || layer.failed,
+      drop: () => { if (layer.loading) { layer.loading.onload = null; layer.loading.onerror = null; } } };
+    return layer;
   };
+  const tiles = pictureLayer(1, tilesTex);
+  // ENGINE_2D_3B Part 1: the field's painting on unit 2, smooth; it replaces the ground and the drawn features once loaded.
+  gl.uniform1i(loc.paint, 2);
+  const paintTex = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE2);
+  gl.bindTexture(gl.TEXTURE_2D, paintTex);
+  for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+  const painting = pictureLayer(2, paintTex);
   const artTex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE3);
   gl.bindTexture(gl.TEXTURE_2D, artTex);
@@ -133,7 +161,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
 
   let state: EngineBattleState | null = null;
   let layout: GridLayout | null = null;
-  let dirty = true;
+  let dirty = true, gridAll = false, drawn: BattleLook = "formula";
   const tok = new Float32Array(MAX_TOKENS * 4), tokB = new Float32Array(MAX_TOKENS * 4);
   let hover: [number, number] = [-1, -1], picked: [number, number] = [-1, -1];
 
@@ -151,22 +179,31 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     gl.uniform4fv(loc.tokB, tokB);
     gl.uniform1i(loc.tokCount, tokens.length);
     gl.uniform2i(loc.grid, cols, rows);
-    if (artSize[0] !== cols * 16 || artSize[1] !== rows * 16) {
-      artSize = [cols * 16, rows * 16];
-      gl.activeTexture(gl.TEXTURE3);
-      gl.bindTexture(gl.TEXTURE_2D, artTex);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, artSize[0], artSize[1], 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      gl.activeTexture(gl.TEXTURE0);
-    }
     dirty = false;
+  };
+  /** The picture the map is drawn into: the grid at `px` pixels a cell, scaled to the canvas pixel for pixel (the art
+   * cell) or smoothly (a painting). */
+  const sizeArt = (px: number, smooth: boolean) => {
+    if (!state) return;
+    const w = state.grid.cols * px, h = state.grid.rows * px;
+    if (artSize[0] === w && artSize[1] === h) return;
+    artSize = [w, h];
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, artTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, smooth ? gl.LINEAR : gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, smooth ? gl.LINEAR : gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.activeTexture(gl.TEXTURE0);
   };
 
   return {
     info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
-    setState: (next) => { state = next; picked = [-1, -1]; dirty = true; loadTiles(next.tiles ? tileAtlasUrl(next.tiles) : null); },
+    setState: (next) => { state = next; picked = [-1, -1]; dirty = true; tiles.load(next.tiles ? tileAtlasUrl(next.tiles) : null); painting.load(next.battlePainting?.url ?? null); },
+    setGrid: (all) => { gridAll = all; },
+    look: () => drawn,
     setLayout: (next) => { layout = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h ? [h.x, h.y] : [-1, -1]; picked = p ? [p.x, p.y] : [-1, -1]; },
     frame: (seconds) => {
@@ -175,16 +212,20 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       if (dirty) upload();
+      const px = painting.ready ? PAINT_PX : ART_PX;
+      sizeArt(px, painting.ready);
       const [w, h] = artSize;
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
       gl.viewport(0, 0, w, h);
       gl.uniform2f(loc.res, w, h);
       gl.uniform2f(loc.origin, 0, 0);
-      gl.uniform1f(loc.cell, 16);
+      gl.uniform1f(loc.cell, px);
       gl.uniform1f(loc.time, seconds);
       gl.uniform2i(loc.hover, hover[0], hover[1]);
       gl.uniform2i(loc.picked, picked[0], picked[1]);
-      gl.uniform1i(loc.tileOn, tilesReady ? 1 : 0);
+      gl.uniform1i(loc.tileOn, tiles.ready ? 1 : 0);
+      gl.uniform1i(loc.paintOn, painting.ready ? 1 : 0);
+      gl.uniform1i(loc.gridAll, gridAll ? 1 : 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.useProgram(blit);
@@ -194,9 +235,11 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       gl.uniform2f(blitLoc.res, layout.width, layout.height);
       gl.uniform4f(blitLoc.rect, layout.ox, layout.oy, layout.cols * layout.cell, layout.rows * layout.cell);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      // a state that names a tile library is on screen once its atlas is (until then the formula is drawn, unacknowledged)
-      return state.tiles && !tilesReady ? null : state.key;
+      drawn = painting.ready ? "painting" : tiles.ready ? "tiles" : "formula";
+      // a state that names a painting or a tile library is on screen once that picture is in — or has failed, and the
+      // layer below stands in for good (until then the interim look is drawn, unacknowledged)
+      return painting.settled() && tiles.settled() ? state.key : null;
     },
-    destroy: () => { if (tilesLoading) tilesLoading.onload = null; gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
+    destroy: () => { tiles.drop(); painting.drop(); gl.deleteTexture(paintTex); gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
   };
 }

@@ -5,7 +5,9 @@ import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
 import { createBattleRenderer, type BattleRenderer } from "@/lib/live2d-gl/battle-renderer";
 import { cellAtPoint, cellCentreCss, gridLayout, type GridLayout } from "@/lib/live2d-gl/layout";
 import { gridView } from "@/lib/live2d-gl/view";
-import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
+import { zoomButtonsBox } from "@/lib/live2d-gl/labels";
+import { placeFeatureLabels } from "@/lib/live2d-gl/battle-labels";
+import { blockBox, cellBlocks } from "@/lib/live2d-gl/battle-shapes";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
 import s from "./gl-battle-map.module.css";
@@ -28,6 +30,9 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
   const pointer = useRef<{ hover: { x: number; y: number } | null; picked: { x: number; y: number } | null }>({ hover: null, picked: null });
   const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  // ENGINE_2D_3B: no grid but the lines round the legal moves; the button shows the whole grid, faint.
+  const [gridAll, setGridAll] = useState(false);
+  useEffect(() => { renderer.current?.setGrid(gridAll); }, [gridAll]);
   // Part 5: pinch, wheel, drag and the buttons zoom and pan the grid; a drag is never a click.
   const fit = useMemo(() => { if (!size) return null; const base = gridLayout(size.w, size.h, size.dpr, state.grid.cols, state.grid.rows); return { w: (base.cols * base.cell) / size.dpr, h: (base.rows * base.cell) / size.dpr }; }, [size, state.grid.cols, state.grid.rows]);
   const panZoom = usePanZoom(wrap, fit, `${state.grid.cols}x${state.grid.rows}`);
@@ -50,7 +55,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
       if (now - last < 32) return; // ~30 frames a second is enough for water and fire
       last = now;
       const key = made.frame((now - start) / 1000);
-      if (key && key !== acked) { acked = key; callbacks.current.onDrawn(key); }
+      if (key && key !== acked) { acked = key; if (wrap.current) wrap.current.dataset.look = made.look(); callbacks.current.onDrawn(key); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
@@ -86,12 +91,17 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
     labelled.add(at);
     return true;
   });
-  // Part 5: a feature's name goes above, below or beside its first cell — wherever it covers no token and no other name.
+  // ENGINE_2D_3B Part 1: a feature's name goes beside the feature — above, below, right or left of its block of cells,
+  // never on them, on no token and on no other name (battle-labels.ts).
   const tokenBoxes = layout ? state.tokens.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return { key: `token-${row.id}`, left: at.left - at.size / 2, top: at.top - at.size / 2 - 16, width: at.size, height: at.size + 16 }; }) : [];
-  const labels = layout && size ? placeLabels(features.map((row) => { const at = cellCentreCss(layout, row.cells[0][0], row.cells[0][1]); return { key: row.key, text: row.label, x: at.left, y: at.top, r: at.size / 2 }; }), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h })], { width: size.w, height: size.h }) : [];
+  const gridButtonBox = size ? { left: 0, top: size.h - 56, width: 56, height: 56 } : null;
+  const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
+    key: row.key, text: row.label,
+    blocks: cellBlocks(row.cells).map((block) => { const box = blockBox(block), a = cellCentreCss(layout, box.x0, box.y0); return { left: a.left - a.size / 2, top: a.top - a.size / 2, width: (box.x1 - box.x0) * a.size, height: (box.y1 - box.y0) * a.size }; }),
+  })), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h }), gridButtonBox], { width: size.w, height: size.h }) : [];
 
   return (
-    <div ref={wrap} className={s.wrap} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))}
+    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))}
       data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left), Math.round(at.top), row.intent]; })) : "[]"}>
       <canvas ref={canvas} className={s.canvas} aria-label={state.language === "ru" ? "Карта боя" : "Battle map"} data-zoomed={panZoom.view.zoom > 1.001}
         onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
@@ -123,6 +133,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
           })}
         </div>
       )}
+      <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка целиком" : "Whole grid"} aria-label={state.language === "ru" ? "Сетка целиком" : "Whole grid"} onClick={() => setGridAll((value) => !value)}>#</button>
       <ZoomControls panZoom={panZoom} ru={state.language === "ru"} />
       {failed && <div className={s.failed}>{failed}</div>}
     </div>

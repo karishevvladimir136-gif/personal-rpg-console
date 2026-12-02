@@ -1,0 +1,150 @@
+{
+ "ford": {
+  "nano": {
+   "url": "/preview/live2d/battle/ford-nano.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "6yxobt"
+  },
+  "flash": {
+   "url": "/preview/live2d/battle/ford-flash.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "6yxobt"
+  },
+  "nano2": {
+   "url": "/preview/live2d/battle/ford-nano2.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "6yxobt"
+  },
+  "nano3": {
+   "url": "/preview/live2d/battle/ford-nano3.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "6yxobt"
+  },
+  "best": "nano3",
+  "accepted": false
+ },
+ "lair": {
+  "nano": {
+   "url": "/preview/live2d/battle/lair-nano.jpg",
+   "width": 1280,
+   "height": 896,
+   "key": "b81fy5"
+  },
+  "nano2": {
+   "url": "/preview/live2d/battle/lair-nano2.jpg",
+   "width": 1280,
+   "height": 896,
+   "key": "b81fy5"
+  },
+  "nano3": {
+   "url": "/preview/live2d/battle/lair-nano3.jpg",
+   "width": 1280,
+   "height": 896,
+   "key": "b81fy5"
+  },
+  "best": "nano2",
+  "accepted": false
+ },
+ "winter": {
+  "nano": {
+   "url": "/preview/live2d/battle/winter-nano.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "499cfb"
+  },
+  "flash": {
+   "url": "/preview/live2d/battle/winter-flash.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "499cfb"
+  },
+  "nano2": {
+   "url": "/preview/live2d/battle/winter-nano2.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "499cfb"
+  },
+  "nano3": {
+   "url": "/preview/live2d/battle/winter-nano3.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "499cfb"
+  },
+  "best": "nano3",
+  "accepted": true
+ },
+ "mine": {
+  "nano": {
+   "url": "/preview/live2d/battle/mine-nano.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "1jqmmo3"
+  },
+  "nano2": {
+   "url": "/preview/live2d/battle/mine-nano2.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "1jqmmo3"
+  },
+  "best": "nano2",
+  "accepted": true
+ },
+ "village": {
+  "nano": {
+   "url": "/preview/live2d/battle/village-nano.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "zeeycf"
+  },
+  "nano2": {
+   "url": "/preview/live2d/battle/village-nano2.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "zeeycf"
+  },
+  "best": "nano2",
+  "accepted": true
+ },
+ "inn": {
+  "nano": {
+   "url": "/preview/live2d/battle/inn-nano.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "xhqr74"
+  },
+  "nano2": {
+   "url": "/preview/live2d/battle/inn-nano2.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "xhqr74"
+  },
+  "nano3": {
+   "url": "/preview/live2d/battle/inn-nano3.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "xhqr74"
+  },
+  "best": "nano2",
+  "accepted": false
+ },
+ "hall": {
+  "nano": {
+   "url": "/preview/live2d/battle/hall-nano.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "159rgth"
+  },
+  "nano2": {
+   "url": "/preview/live2d/battle/hall-nano2.jpg",
+   "width": 1280,
+   "height": 768,
+   "key": "159rgth"
+  },
+  "best": "nano2",
+  "accepted": true
+ }
+}
