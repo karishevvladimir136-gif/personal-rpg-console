@@ -5190,3 +5190,15 @@ per world, a 20-second capture of sol-week's day 3 for the show; then one embodi
 energy, 24 cycles of Opus citizens beside opus-week's own first day, moves/meetings/the words that name the way; the
 harness copied byte-identical, proofs 41 of 41 first; ceiling $12). TWO_HANDS.md §4 rewritten for the parallel run; its
 item 11 corrected (ENGINE_TOWN_0 is the agent towns, not a district tier). The price is the merge: five branches, one base.
+
+## 2026-12-01 19:0x LA — all four launched; MERGE_PLAY_2 written to wait for the reports
+
+The owner (19:00): «я запустил все наши промпты. дождёмся, как всё закончится, СОБЕРЁМ всё, и я тогда уже сам сыграю
+тест-партию, и на базе этого сделаем фиксы.» Running now: DM_LAYER_2 Part 6 (sessions 1–2 played, 24 turns, $17.32; arc
+1 ended at turn 24 and arc 2 written from a consequence — Corin paying Ned Sallis's stick in cash; the fronts moved a
+segment a session and two portents landed; the player agent's own notes: the hour missing from the status line, inventory
+noise, DC 10 everywhere, long replies, redundant out-of-game notes), ENGINE_2D_3C, TWO_HANDS_1, ENGINE_TOWN_0.
+`docs/stages/MERGE_PLAY_2.md` written: starts only when all six reports exist; merges by hand in a fixed order from
+engine-2d-3a; applies the owner's four 3B decisions and the 3C pick; makes the six player's-notes fixes on the merged
+branch; every stage's tests, the full chain; `docs/PLAY_PROMPT.md` for the owner's own test game; one paid walk-through on
+the surface ($10); the CLOUD.md rows. The owner's test game on `claude/play-2` decides the fixes after.

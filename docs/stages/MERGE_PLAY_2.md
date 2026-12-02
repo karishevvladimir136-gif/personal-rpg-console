@@ -1,0 +1,76 @@
+# MERGE_PLAY_2 — one branch for the owner's test game: the renderer, the painted layer, the content layer, the surface
+
+Owner (2026-12-01 19:00 LA): «я запустил все наши промпты. дождёмся, как всё закончится, СОБЕРЁМ всё, и я тогда уже сам
+сыграю тест-партию, и на базе этого сделаем фиксы.» Seven branches now carry the game, all from one base —
+`origin/claude/engine-2d-2` (ce66cce7 / 3b7e89e3 = play-1 + ENGINE_2D_0 C + 2D_1 + 2D_2): **`claude/engine-2d-3a`**
+(obedience, the ruler, 21 kinds, the look step, the coast campaign), **`claude/engine-2d-3b`** (the battle painting, figures,
+portrait tokens; written by Fable 5.2), **`claude/engine-2d-3c`** (three ways to paint a scene, GPT as a painter, towns by the
+water — from 3a), **`claude/two-hands-1`** (the surface, click = turn, the lifecycle with look-ahead, the walk, the repaint
+rule — from 3a), **`claude/engine-town-0`** (the agent towns replayed, distance made real — from 3a), **`claude/dm-layer-2`**
+(seeds, fronts, arcs, the villain, dispositions, the content metrics, the three-session run). This stage makes
+**`claude/play-2`** — the branch the owner plays on, and the one `docs/SANDBOX.md` points at next.
+
+**Do not start until every one of the six branches carries its report** (`docs/runs/<stage>-report.md`); if one is missing,
+stop and say which. Cloud session (`docs/CLOUD.md`, environment `rpg-console`, **Opus 5.5**, ultracode off). Report
+`docs/runs/merge-play-2-report.md`. English, briefly. Nothing to `main`. Paid calls only in step 6 (one scripted
+walk-through on the surface with real paintings: fal with `FAL_KEY` from `APP_FAL_KEY`, Anthropic via OpenRouter pinned —
+the app's own doors; **ceiling $10**, guard $8, ledger `docs/runs/merge-play-2-ledger.json`); `.env.local` never
+written; every other app, sandbox and test process with `APP_*` and `*_KEY` removed. The researcher kit untouched.
+
+## Steps
+1. **Read every report first** — all six, whole — and list in the progress log what each branch owns and where two touch
+   the same file (expected: `figures.ts` (3b additive, 3a/3c readers), `scene-state.ts` / `region-state.ts` (3a → 3c; two-hands
+   and town add exports), `gl-host.tsx` and the preview sets, `scripts/engine/*` shared helpers (`fal-ledger.mjs`), `clock.ts`
+   (dm-layer-2's `Front` re-export vs two-hands' reads), `DEV_STATUS.md`, `docs/CLOUD.md`). Then
+   `git checkout -b claude/play-2 origin/claude/engine-2d-3a` and merge in this order: `engine-2d-3b`, `engine-2d-3c`,
+   `two-hands-1`, `engine-town-0`, `dm-layer-2`. **Resolve conflicts by hand, never by taking one side whole**; every
+   conflict and its resolution in the report.
+2. **The decisions already taken by the owner** (2026-12-01), applied here, not re-asked: portrait tokens are the default
+   figure way wherever the campaign has them, the procedural figure the fallback (3B «Needs the owner» 1); the grid only round
+   the legal moves with the `#` toggle (3B 2); side colours from the campaign's look, not fixed verdigris/rust (3B 3); the three
+   battle paintings that added things stay out (3B 4); the painter per scene way as the owner picks on 3C's rows — **if he has
+   not picked by launch, the way with the best found/lost on 3C's table, named in the report**; Nano Banana Pro as the
+   painter, GPT only where 3C's table says it won a column; FLUX.2 [flash] and canny not used; the rim list and the detail
+   pass for every town (3C Part 3) on.
+3. **The player's notes from DM_LAYER_2's run**, as fixes on the merged branch (the player agent's own words in the run
+   record, sessions 1–2): the **hour or the tide-hour in the status line** (the campaign clock exists — show it, and when
+   the setting has no bells let the DM's turn carry «by the light, about …»); the **inventory diff without noise** (no
+   `+ Dagger; + Dagger; − Dagger ×2`; other people's exchanges never in the hero's changes); **journal lines say what
+   changed**, not «updated»; **out-of-game notes only when the prose did not carry it** (no restating a failed roll in
+   brackets); **a DC ladder** so that a check with a person under the floor is not «ordinary» (the rules module's
+   difficulty words, used by the DM's instructions); a **length reminder** in the DM's instructions (do not re-describe what
+   the hero just did). Each as a small change with a test or a prompt line, listed in the report; nothing else of the DM
+   loop touched.
+4. **Both sides' tests green after the merge:** every stage's own test file (engine-2d-1/2/3a/3b/3c, two-hands-1,
+   engine-town-0, dm-layer-2), the headless checks of all routes (scene a/b/painted, region, battle formula/tiles/painting,
+   the surface, the town replay), then the full chain: `pnpm install`, typecheck, zero-warning lint, build, `pnpm test`
+   (name the exact count), `pnpm check:researcher`.
+5. **The owner's play prompt**: `docs/PLAY_PROMPT.md` — one local-session prompt that folds `PLAY_PAINTED_PROMPT.md` (3A)
+   and `PLAY_CONTENT_PROMPT.md` (DM_LAYER_2) into one: on `claude/play-2`, the sandbox (ports 4432x, never his real
+   database or 3000), the wizard with his own world words and the look step, the surface as the main screen, play to the
+   first arc end; what to screenshot (every place on arrival, the region, the town, one fight, the talk window), the three
+   doors to break into, what to note where (a `docs/runs/play-2-owner-notes.md` he fills; never his dialogue into the public
+   repository — the notes file is for his words about the game, not the game's words). Both older prompts kept, pointed at
+   this one.
+6. **One scripted walk-through on the surface, paid** (two-hands-1's `two-hands-1-walk.mjs` on the merged branch): a fresh
+   synthetic campaign by the wizard with the look step, twelve turns, the content layer on (seeds at the door), the stopwatch
+   columns, screenshots desktop and phone at every step; the DM through OpenRouter pinned, paintings on Nano. The report
+   quotes the sketch-time and painting-time medians beside two-hands-1's own.
+7. `docs/CLOUD.md`: a row for `claude/play-2` in «Where the application lives» (and the play-1 / engine rows the planner
+   owes). Push `claude/play-2`.
+
+## What the report holds
+Five lines at the top: merged with N conflicts (listed) · the decisions applied (6/6 or which not) · the player's-notes
+fixes (n of 6, each named) · suite count · the paid walk-through (12/12 or the first failing step; sketch/painting medians;
+$). Then the conflicts, the fixes, the chain, the walk-through's log, `PLAY_PROMPT.md` in full, and «Needs the owner»:
+nothing to decide before he plays — only what to look at.
+
+## Launch prompt
+«Read `docs/stages/MERGE_PLAY_2.md` to the end (on `origin/claude/handoff`), then the six reports whole:
+`docs/runs/engine-2d-3a-report.md` (on `origin/claude/engine-2d-3a`), `engine-2d-3b-report.md` (3b), `engine-2d-3c-report.md`
+(3c), `two-hands-1-report.md` (two-hands-1), `engine-town-0-report.md` (engine-town-0), `dm-layer-2-report.md` (dm-layer-2)
+— if any is missing, stop and say which. Make `claude/play-2` as the stage says: merge by hand in the stage's order, apply
+the owner's decisions, make the player's-notes fixes, every stage's tests green, the full chain, `docs/PLAY_PROMPT.md`, the
+paid walk-through on the surface (ceiling $10, the app's own doors, the ledger), the CLOUD.md row. `APP_*` and `*_KEY`
+removed from every other process; never `.env.local`; the kit untouched. Write `docs/runs/merge-play-2-report.md` with the
+five lines at the top; push `claude/play-2`. Nothing to main. English, briefly.»
