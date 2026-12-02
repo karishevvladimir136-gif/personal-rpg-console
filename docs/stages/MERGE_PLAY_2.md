@@ -168,3 +168,25 @@ default; the DM_LAYER_2 player agent asked for it, 12-02), one large die face wi
 own colour. The card is the rules' record drawn, never a second roll. **The turn toast** at the picture's edge («Your turn,
 Bren») when the initiative reaches the hero. Both in the merged branch's ribbon; screenshots in the report. Not taken:
 their collapsible «Thoughts» on the DM's message — our DM's private tail and hidden layer stay hidden by the stage rule.
+
+## Amendment 10 (2026-12-01 21:5x LA, the planner, from the TWO_HANDS_1 and ENGINE_TOWN_0 reports read whole) — what the two reports hand the merge
+From **TWO_HANDS_1** (815d124f → 5c1bdf8e; written by Opus 5.5 — Fable 5.2 was not offered; $5.23): the surface works (26/26),
+click → sentence → turn 12/12, the walk, the repaint rule; the look-ahead had the sheet before the click in 2 of 4 places —
+**the other two did not exist on record until the DM created them in that turn**. Its «what the DM loop would need» list
+becomes part of step 3 (the DM-side fixes), each small, each with a test or a prompt line: (a) **the DM loop records the
+places a scene names as `known`** (not only on arrival) so the look-ahead can prepare them and the map can offer them;
+(b) **«who is present» is kept current** in the play configuration so a named person is clickable (no «talk» was possible
+in twelve turns); (c) **one hidden-layer prep in flight per campaign** (five ran at once in the first minute, $0.95);
+(d) the bookkeeper's record diff writes a new sheet revision when a feature changes (a broken barrel, a fire), so
+`changed` is reached from play; (e) the sheet writer gives each thing a rough place (left/middle/right, back/front) and
+records a person it names as an entity; (f) the region prep is written when a map first needs it, not only by the region
+painter. Also: the wizard's «Loading Worlds…» hang when «New campaign» is pressed before the library has read its list
+(finding 4) — fixed; the surface may ask for the Stage V turn frame as the text screen does — **no** (the place's painting is
+the picture; the moment picture is a later card, TWO_HANDS §7). The verbs' wording, the phone box, the speeds: as built.
+From **ENGINE_TOWN_0** (→ 15cb5990; $9.95): merged as an optional preview (amendment 2); `eslint.config.mjs` gains an ignore
+for the frozen TOWN harness (`scripts/town-*`), and `tests/anthropic-providers-1.test.mjs` an allow-line for
+`scripts/town-1/providers.mjs` (frozen, byte-identical to town-11) with a comment; `DEV_STATUS.md` one section for the
+whole merge. The embodied option stays off; its two TOWN decisions (the arrival notice; splitting a crossing) are the
+owner's, for the next TOWN week, not here.
+**EFFECTS_1** (`claude/effects-1`, Part 1 at 21:42 LA) is still running: by amendment 8 it is merged only if its report is on
+its branch when this stage starts; otherwise a second, small merge brings it onto `play-2` afterwards.
