@@ -25,10 +25,12 @@ Implementation complete; **owner acceptance pending** — his own test game (`do
   `src/lib/visual-frame/{place-painters,palette,palette-card,look}.ts`, `src/lib/gameplay/dm-loop/*` (difficulty, place
   things, roles), `src/lib/ui/{campaign-view,world-style-prefs}.ts`, `src/components/adventures/worlds.tsx`; tests
   `tests/merge-play-2*.test.mjs`. No migration.
-- **Verification:** see the report (typecheck, zero-warning lint, build, the full suite's count, `check:researcher`, the
-  headless checks of every route, the paid walk-through on the surface).
+- **Verification:** typecheck, zero-warning lint, build ✓; full suite 3,299 tests — 3,271 pass, 0 fail, 28 skipped (fresh, on
+  c0554395); `check:researcher` ✓; headless checks of every route green (scenes, region, battle looks, the town replay, the surface
+  24/24 and the walk 10/10 on the stand-in DM); the paid walk-through 12/12 turns on the surface, $4.91 (+ $0.30 fixture twins) of $10.
 - **Known issues:** the first send after the campaign's hidden-layer prep lands can be refused «Campaign records changed»
-  (one «Try again»; the prep's DM-private write bumps the play revision) — next stage; the app has no path that makes token
+  (one «Try again»; the prep's DM-private write bumps the play revision) — next stage; the hover name tip wraps narrow near
+  the picture's right edge; the app has no path that makes token
   pictures or battle paintings yet (procedural figures and tiles in play); the damage dice reach the card through the roll
   line (no schema change).
 - **Recommended next step:** the owner plays `docs/PLAY_PROMPT.md` and fills `docs/runs/play-2-owner-notes.md`; then the

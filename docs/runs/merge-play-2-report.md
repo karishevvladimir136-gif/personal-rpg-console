@@ -3,10 +3,8 @@
 - **Merged with 2 conflicts**, both `DEV_STATUS.md` (3A↔3B; 3C/3A/3B↔DM_LAYER_2 — every section kept) — `engine-2d-3a` + `engine-2d-3b`, `engine-2d-3c`, `two-hands-1`, `engine-town-0` (its report was in: amendment 2), `dm-layer-2`, in the stage's order; **`effects-1` left out** (no report on its branch: amendment 8).
 - **The owner's decisions applied: 6/6** — tokens the default figure way (procedural the fallback), the grid only round the legal moves with `#`, side colours from the campaign's palette, the three adding paintings out, the painter by task (amendment 1: **Sunburst for the scenes by 3C's Way B — the best found/lost on 3C's table, 32/35, 3 lost, 0 other — Nano Banana Pro edit for the maps**, each the other's fallback), the rim list and the detail pass for every town.
 - **The player's-notes fixes: 6 of 6** — the hour in the status line («Day 2 · morning, about 7»; «by the light, about …» in the DM's words), the change list without noise, journal lines that say what changed, out-of-game notes only when the prose did not carry it, the DC ladder, the length reminder; plus amendment 10 (a)–(f) and the wizard's «Loading Worlds…» race.
-- **Suite: {{SUITE}}**.
-- **The paid walk-through: **12/12 turns committed** on the surface in the 2D position — the app's own doors, one paying server; **sketch median 9.3 s / max 47.4 s,
-painting median 38.9 s / max 88.0 s after arrival** (n = 4 places that opened; TWO_HANDS_1: 3.7 / 16.2 and 17.0 / 45.1) — Sunburst paints a
-scene in a median 45.5 s after its sketch (Nano on TWO_HANDS_1: 17.4–22.6 s); **$4.91** of the $10 ceiling ($5.21 with the fixture twins).**
+- **Suite: 3,299 tests — 3,271 pass, 0 fail, 0 cancelled, 28 skipped** (`node --test --test-concurrency=2 tests/*.test.mjs`, fresh, on the final code c0554395); typecheck, zero-warning lint, build, `pnpm check:researcher` ✓.
+- **The paid walk-through: 12/12 turns committed** on the surface in the 2D position (the app's own doors, one paying server); **sketch median 9.3 s / max 47.4 s, painting median 38.9 s / max 88.0 s after arrival** (n = 4 places that opened; TWO_HANDS_1: 3.7 / 16.2 and 17.0 / 45.1 — Sunburst paints a scene in a median 45.5 s after its sketch, Nano on TWO_HANDS_1 17.4–22.6 s); **$4.91** of the $10 ceiling ($5.21 with the fixture twins); found and fixed on the run: the region prep paid and lost (no map could paint) — now saved, the maps painted.
 
 Branch **`claude/play-2`** from `origin/claude/engine-2d-3a` (c2ca5c57). Cloud session, Claude Opus 5.5 (the lead) with
 four workers in worktrees (Opus 5.5, no paid call of their own). 2026-12-02. Progress log: `docs/runs/merge-play-2-progress.md`.
@@ -138,7 +136,7 @@ All with `APP_*` and `*_KEY` removed (`clean.sh`), Node 24, on 4 vCPU.
   «drawing» rule the file keeps in one helper — it now asks `regionDrawDecision`). Earlier stages' base failures are gone: 3A's four
   (`fix-s3-accept-b` Б2/Б3 came fixed with ENGINE_2D_2's last commit; the two `mega-dm` history tests pass on a full clone), 3C's three
   `d2a-composition` cancels did not recur, ENGINE_TOWN_0's #115 is settled by amendment 10's allow-line.
-- **The final fresh chain** on c0554395 (the code as pushed): {{FINAL}}
+- **The final fresh chain** on c0554395 (the code as pushed): typecheck ✓ · zero-warning lint ✓ (the whole repository) · build ✓ · **the full suite: 3,299 tests — 3,271 pass, 0 fail, 0 cancelled, 28 skipped** · `pnpm check:researcher` ✓ («regression suite + company + solo», $0). `pnpm install --frozen-lockfile` ✓ (unchanged lockfile).
 
 ## Step 6 — the paid walk-through
 
@@ -175,7 +173,7 @@ layer on**: the campaign's hidden-layer prep ran **once** (amendment 10 (c)) and
 
 - Painting times from the lifecycle's own timeline (`walk/lifecycle-times.json`): the Tide Office sketch 21.9 s → painted 77.7 s
   after arrival; the beacon tower 48.2 → 88.0 s; the dues clerk's house and Chandler's Steps were sheeted and painted ahead (0 / 0);
-  look-ahead places painted 20.4–51.2 s after their sketches. **Scenes painted on Sunburst 8 of 8** (`model` on each picture row).
+  look-ahead places painted 20.4–51.2 s after their sketches. **Every scene was painted by Sunburst** (8 OpenAI image edits in the ledger, no Nano scene; the 7 ready scene pictures on the board each name `gpt-image-2.5-sunburst`).
 - **The roll card**: step 6 brought two checks — the first a natural 20 (Perception, «Critical! 23», the d20 face, «+3 Perception»,
   «20 + 3 = 23», DC 10 in the corner); the second waited for the player's die and «Onward» (the walk pressed only the first; resolved
   by the same buttons by hand, so step 6 has no DM time). **No fight happened** (the tower was empty — an empty seed held under a
