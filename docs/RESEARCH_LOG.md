@@ -5174,3 +5174,19 @@ lifecycle with **look-ahead on approach**; the walk — not in any report, the p
 projections; the dungeon as rooms; rumoured marks and portents; likeness across pictures; the repaint policy as a tested
 rule; time and money per entry ≈ $0.6–0.8 a turn; a district tier later; phone; replay) and the order: 3C → Part 6 →
 MERGE_PLAY_2 → TWO_HANDS_1 → the owner's short campaign → VIEWS_1 → ENGINE_2D_4 → ENGINE_PACKS → first person when costed.
+
+## 2026-12-01 18:5x LA — «несколькими агентами параллельно… и энджин таун тоже»: TWO_HANDS_1 and ENGINE_TOWN_0 written
+
+The owner (18:43): «так может сразу несколькими агентами параллельно фиганем и затестим уже сразу со всем? и давай энджин
+таун тоже. я ж коллегам показываю. хочу чтобы они прям охуели.» Two stages written beside ENGINE_2D_3C, all three from
+`origin/claude/engine-2d-3a` with disjoint file ownership: **TWO_HANDS_1** (`docs/stages/TWO_HANDS_1.md`; Fable 5.2 if
+offered — the coder trial continues; items 1–4, 9, 10 of TWO_HANDS.md: the surface with the docked box, hover and the
+verb row, click → sentence → the same turn, the place lifecycle keyed by revision with look-ahead on approach — the client
+draws the sketch and posts it, the server paints; the sketch as the first frame with a cross-fade; the walk with arrival by
+record; `repaintPolicy(diff)` as a tested pure function; a twelve-turn scripted walk-through with a stopwatch; ceiling
+$12) and **ENGINE_TOWN_0** (`docs/stages/ENGINE_TOWN_0.md`; Opus 5.5; the TOWN_11/TOWN_5 worlds replayed on the town
+renderer from their records — figures at their places, the citizens' words beside them, day/night by cycle, one painting
+per world, a 20-second capture of sol-week's day 3 for the show; then one embodied day: distance as a cost in cycles and
+energy, 24 cycles of Opus citizens beside opus-week's own first day, moves/meetings/the words that name the way; the
+harness copied byte-identical, proofs 41 of 41 first; ceiling $12). TWO_HANDS.md §4 rewritten for the parallel run; its
+item 11 corrected (ENGINE_TOWN_0 is the agent towns, not a district tier). The price is the merge: five branches, one base.

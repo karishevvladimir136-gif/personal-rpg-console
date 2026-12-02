@@ -66,19 +66,25 @@ already takes a click only when its text is one of the state's legal intents.)
     itself ≈ $0.45 (DM_LAYER_2's ledger). A visual campaign ≈ $0.6–0.8 a turn with look-ahead; the per-campaign ceiling and
     the «quiet» mode (sketch only, paint on demand) are settings. Measured with a stopwatch in the stage, not by eye.
 11. **Scales for a big city.** Region → town → scene exists; a **district** tier for a city larger than a village is a later
-    tier (ENGINE_TOWN_0 in the queue); until then a city is a town with more streets.
+    tier (no stage yet); until then a city is a town with more streets. (ENGINE_TOWN_0 is a different thing: the agent
+    towns of the TOWN line replayed on this renderer, and distance made real for the citizens — `docs/stages/ENGINE_TOWN_0.md`.)
 12. **Phone.** The surface at 400 px: map on top, box below, tokens with a rim; the walk and the fade-in cheap enough for a
     phone (the renderer's 17 KB budget stays).
 13. **Replay and save.** Everything is records; pictures are a derivable cache; a replay (REPLAY_EN_PROMPT) still works with
     the pictures regenerated or absent.
 
 ## 4. The order
-ENGINE_2D_3C (beauty back; GPT as a painter; towns by the water) → DM_LAYER_2 Part 6 lands → **MERGE_PLAY_2** (engine-2d-2 +
-3a + 3b + 3c + dm-layer-2 → `claude/play-2`; the 3B decisions: tokens default, grid round the legal moves, campaign colours;
-the full suite; one player-agent run) → **TWO_HANDS_1** (items 1–4, 9, 10: the surface, click = turn, the lifecycle with
-look-ahead, the walk, the repaint rule, the stopwatch) → the owner's short campaign on the surface («лучше позже, чем хуёво»)
-→ **VIEWS_1** (items 5–6: top-down ↔ scene, the dungeon as rooms) → ENGINE_2D_4 (item 7) → ENGINE_PACKS (the six looks) →
-first person when its cost is measured. CODE_AUDIT_FABLE_1 and CODER_PAIR_1 after the merge, as agreed.
+**In parallel now** (the owner, 18:43: «несколькими агентами параллельно»), four branches from two bases with disjoint files:
+ENGINE_2D_3C (beauty back; GPT as a painter; towns by the water — the scene/region/sketch files), **TWO_HANDS_1** (items 1–4,
+9, 10: the surface, click = turn, the lifecycle with look-ahead, the walk, the repaint rule, the stopwatch — new files and
+the play screen), **ENGINE_TOWN_0** (the agent towns replayed on the renderer; distance made real — its own files), and
+DM_LAYER_2 Part 6 (running). Then **MERGE_PLAY_2** (engine-2d-2 + 3a + 3b + 3c + two-hands-1 + engine-town-0 + dm-layer-2
+→ `claude/play-2`; the 3B decisions: tokens default, grid round the legal moves, campaign colours; the full suite; one
+player-agent walk-through) → the owner's short campaign on the surface («лучше позже, чем хуёво») → **VIEWS_1** (items 5–6:
+top-down ↔ scene, the dungeon as rooms) → ENGINE_2D_4 (item 7) → ENGINE_PACKS (the six looks) → first person when its cost
+is measured. CODE_AUDIT_FABLE_1 and CODER_PAIR_1 after the merge, as agreed. The price of the parallel run is the merge:
+five branches, one base, disjoint ownership written into every stage — the merge stage reads every report before it
+touches a file.
 
 ## 5. What the planner expects (recorded, not scored)
 Look-ahead is the piece that decides whether this feels like a game or a loading screen; the walk is the piece the owner
