@@ -11,6 +11,7 @@ artifacts/
 scripts/eval/out/
 
 .worktrees/
+.claude/worktrees/
 supabase/.temp/
 supabase/.branches/
 
