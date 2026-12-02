@@ -96,4 +96,25 @@ Branch `claude/engine-2d-3b` from `origin/claude/engine-2d-2` (3b7e89e3, which c
 - A slip: the construct came back on white with a magenta disc behind it; the keying now removes the key colour
   wherever it is, not only from the border.
 - The gallery: `/preview/live2d/gl?set=figures` (two states: the figures; the tokens over their procedural twins).
-- A frame-rate back-off in the battle map: where frames come late (software drawing), fewer are drawn.
+- A frame-rate back-off in the battle map: where frames come late (software drawing), fewer are drawn. (Replaced in
+  Part 3, below.)
+
+## Part 3 — proof
+
+- The headless battle check passed on the formula and the tiles (12/12 each) and stopped on the painting at its
+  sixth step: a click on the grid switch timed out. Under software GL a painted frame (64 px a cell) takes longer
+  than the 32 ms between frames, the frames queued up and the page stopped answering. Fixed in the renderer, not the
+  check: a frame is issued only when the frame before it has finished (a WebGL2 sync fence), and a state is
+  acknowledged when its frame has finished, not when it was sent. The rAF-gap back-off of Part 2 was removed.
+  That alone did not help: one painted frame takes about 3.8 s here and the page waits for it (a probe: 3 animation
+  frames in 7.5 s, a click on the button 37 s). So the renderer now also adapts: a machine that takes over 400 ms a
+  frame gets the picture at half the resolution from then on (32 px a cell under a painting, 16 otherwise), and after
+  any frame slower than 100 ms it rests three times that frame (4 s at most) before the next; a change of state, view,
+  pointer or grid is always drawn at once. The same probe after: 302 animation frames in 6 s, the click 70 ms.
+  The screenshots of Parts 1 and 2 were taken before this, at the full 64 px a cell.
+- Headless battle check on production `next start` (`scripts/engine/engine-2d-3b-check.mjs`): formula 12/12, tiles
+  12/12, painting 12/12, painting with token pictures 12/12; ENGINE_2D_0's own check 4/4; 0 off-site requests.
+- `tests/engine-2d-3b.test.mjs` 10/10; typecheck, zero-warning lint, build green; the new routes 404 without the flag.
+- Full suite, one run: 3,181 tests — 3,151 pass, 28 skip, 2 fail (both: git objects missing from the shallow cloud
+  clone; 13/13 after `git fetch --unshallow`).
+- Ledger total $4.750862 (87 lines). fal balance after: $38.14075766 (before: $47.94773166; 3A spent on the same key).

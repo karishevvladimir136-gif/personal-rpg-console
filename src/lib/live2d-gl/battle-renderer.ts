@@ -58,6 +58,11 @@ export type BattleLook = "painting" | "tiles" | "formula";
 /** The picture's resolution in pixels a cell: the formula and the tiles keep their 16-pixel art cell drawn 2 × 2 (so the
  * thin lines and the figures have half-art-pixels to work with); a painting is drawn at its own 64. */
 export const ART_PX = 32, PAINT_PX = 64;
+/** ENGINE_2D_3B Part 3: a machine that takes longer than this over one frame (software drawing) gets the picture at half
+ * the resolution from then on — 32 px a cell under a painting, the 16-pixel art cell otherwise — and, after any frame
+ * slower than SLOW_REST_MS, a rest of three times that frame (4 s at most) before the next, so the page keeps
+ * answering. A change of state, view, pointer or grid is always drawn at once. */
+export const SLOW_FRAME_MS = 400, SLOW_REST_MS = 100;
 
 export type BattleRenderer = {
   info: string;
@@ -68,9 +73,13 @@ export type BattleRenderer = {
   look: () => BattleLook;
   /** How many tokens of the frame last drawn were drawn with their picture (the rest: the procedural figure). */
   pictured: () => number;
+  /** The picture's resolution in pixels a cell, as last drawn (halved on a machine that draws slowly). */
+  px: () => number;
   setLayout: (layout: GridLayout) => void;
   setPointer: (hover: { x: number; y: number } | null, picked: { x: number; y: number } | null) => void;
-  /** Draws one frame; returns the key of the state now on screen. */
+  /** Draws one frame — unless the frame before it is still being drawn (ENGINE_2D_3B: a machine that draws slowly is
+   * never sent frames faster than it finishes them, so the page keeps answering) — and returns the key of the state
+   * whose frame has finished: the state on screen. */
   frame: (seconds: number) => string | null;
   destroy: () => void;
 };
@@ -132,9 +141,9 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
           gl.bindTexture(gl.TEXTURE_2D, texture);
           gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
           gl.activeTexture(gl.TEXTURE0);
-          layer.ready = true;
+          layer.ready = true; urgent = true;
         };
-        image.onerror = () => { if (layer.loading === image) layer.failed = true; };
+        image.onerror = () => { if (layer.loading === image) { layer.failed = true; urgent = true; } };
         image.src = url;
       },
       /** nothing to wait for: no picture named, or it is in, or it failed */
@@ -209,6 +218,9 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   let state: EngineBattleState | null = null;
   let layout: GridLayout | null = null;
   let dirty = true, gridAll = false, drawn: BattleLook = "formula";
+  // the frame in flight: a fence after its last command, the key it will show; `shown` — the key of the last frame that finished
+  let fence: WebGLSync | null = null, issued: string | null = null, shown: string | null = null;
+  let slow = false, issuedAt = 0, restUntil = 0, urgent = true, drawnPx = ART_PX;
   const tok = new Float32Array(MAX_TOKENS * 4), tokB = new Float32Array(MAX_TOKENS * 4);
   let hover: [number, number] = [-1, -1], picked: [number, number] = [-1, -1];
 
@@ -234,12 +246,14 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   const sizeArt = (px: number, smooth: boolean) => {
     if (!state) return;
     const w = state.grid.cols * px, h = state.grid.rows * px;
-    if (artSize[0] === w && artSize[1] === h) return;
-    artSize = [w, h];
     gl.activeTexture(gl.TEXTURE3);
     gl.bindTexture(gl.TEXTURE_2D, artTex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, smooth ? gl.LINEAR : gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, smooth ? gl.LINEAR : gl.NEAREST);
+    gl.activeTexture(gl.TEXTURE0);
+    if (artSize[0] === w && artSize[1] === h) return;
+    artSize = [w, h];
+    gl.activeTexture(gl.TEXTURE3);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
@@ -250,24 +264,37 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   return {
     info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
     setState: (next) => {
-      state = next; picked = [-1, -1]; dirty = true;
+      state = next; picked = [-1, -1]; dirty = true; urgent = true;
       tiles.load(next.tiles ? tileAtlasUrl(next.tiles) : null); painting.load(next.battlePainting?.url ?? null);
       for (const row of drawOrder(next)) if (row.portrait) portraitOf(row.portrait.url);
     },
     pictured: () => pictured,
-    setGrid: (all) => { gridAll = all; },
+    setGrid: (all) => { gridAll = all; urgent = true; },
+    px: () => drawnPx,
     look: () => drawn,
-    setLayout: (next) => { layout = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
-    setPointer: (h, p) => { hover = h ? [h.x, h.y] : [-1, -1]; picked = p ? [p.x, p.y] : [-1, -1]; },
+    setLayout: (next) => { layout = next; urgent = true; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
+    setPointer: (h, p) => { hover = h ? [h.x, h.y] : [-1, -1]; picked = p ? [p.x, p.y] : [-1, -1]; urgent = true; },
     frame: (seconds) => {
       if (!state || !layout) return null;
+      const now = performance.now();
+      if (fence) {
+        if (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return shown;
+        gl.deleteSync(fence); fence = null; shown = issued;
+        const took = now - issuedAt;
+        if (took > SLOW_FRAME_MS && !slow) { slow = true; urgent = true; }
+        restUntil = took > SLOW_REST_MS ? now + Math.min(4000, took * 3) : 0;
+      }
+      if (dirty) urgent = true;
+      if (now < restUntil && !urgent) return shown;
+      urgent = false;
       gl.useProgram(program);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       if (dirty) upload();
       // a painting and the token pictures are smooth pictures: with either, the map is drawn at 64 px a cell and scaled smoothly
       const smooth = painting.ready || pictured > 0;
-      const px = smooth ? PAINT_PX : ART_PX;
+      const px = (smooth ? PAINT_PX : ART_PX) / (slow ? 2 : 1);
+      drawnPx = px;
       sizeArt(px, smooth);
       const [w, h] = artSize;
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
@@ -294,8 +321,12 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       // a state that names a painting or a tile library is on screen once that picture is in — or has failed, and the
       // layer below stands in for good (until then the interim look is drawn, unacknowledged)
       const waiting = drawOrder(state).some((row) => row.portrait && portraitOf(row.portrait.url).state === "loading");
-      return painting.settled() && tiles.settled() && !waiting ? state.key : null;
+      issued = painting.settled() && tiles.settled() && !waiting ? state.key : null;
+      fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      issuedAt = performance.now();
+      return shown;
     },
-    destroy: () => { alive = false; tiles.drop(); painting.drop(); gl.deleteTexture(tokensTex); gl.deleteTexture(paintTex); gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
+    destroy: () => { alive = false; if (fence) gl.deleteSync(fence); tiles.drop(); painting.drop(); gl.deleteTexture(tokensTex); gl.deleteTexture(paintTex); gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
   };
 }

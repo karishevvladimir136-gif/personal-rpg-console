@@ -48,18 +48,14 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
     if (!made) { queueMicrotask(() => setFailed("WebGL2 is not available in this browser.")); return; }
     renderer.current = made;
     callbacks.current.onReady(made.info);
-    let frame = 0, last = 0, seen = 0, late = 0, acked: string | null = null;
+    let frame = 0, last = 0, acked: string | null = null;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
-      // ENGINE_2D_3B: where frames come late (a machine drawing in software), draw fewer of them — down to four a
-      // second — so the page keeps answering; a state not yet acknowledged is always drawn at once.
-      late = now - seen > 90 ? Math.min(7, late + 1) : Math.max(0, late - 1);
-      seen = now;
-      if (now - last < 32 * (1 + late) && acked !== null) return; // ~30 frames a second is enough for water and fire
+      if (now - last < 32) return; // ~30 frames a second is enough for water and fire (the renderer skips a frame while the last is still being drawn)
       last = now;
       const key = made.frame((now - start) / 1000);
-      if (key && key !== acked) { acked = key; if (wrap.current) { wrap.current.dataset.look = made.look(); wrap.current.dataset.pictured = String(made.pictured()); } callbacks.current.onDrawn(key); }
+      if (key && key !== acked) { acked = key; if (wrap.current) { wrap.current.dataset.look = made.look(); wrap.current.dataset.pictured = String(made.pictured()); wrap.current.dataset.px = String(made.px()); } callbacks.current.onDrawn(key); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };

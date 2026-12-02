@@ -8,6 +8,28 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## ENGINE_2D_3B — the battle as a painting, and figures — 2026-12-02
+
+Branch `claude/engine-2d-3b` from `claude/engine-2d-2` (3b7e89e3); preview stage, not the play line; ran beside
+ENGINE_2D_3A (scene and map paintings, its own branch). Implementation complete; **owner decisions pending** (the figure
+way per campaign, whether the grid is ever fully shown, the token prompt, what to do with the three paintings that add
+something). Report: `docs/runs/engine-2d-3b-report.md`.
+
+- **Battle painting:** a sketch mode for the battle map (CPU rasteriser, 22 shapes read from a feature's label and
+  kind, each feature's cells read back from the pixels), seven synthetic fields painted on Nano Banana Pro edit and
+  drawn as a layer (`EngineBattleState.battlePainting`, kept only for the field key it was painted from) under the
+  state's own light, sight, fire, water, reach and tokens. 7/7 painted; 4/7 add nothing; 3 are marked not accepted.
+  The grid is drawn only round the legal moves (a switch shows it whole); labels sit beside their features.
+- **Figures:** the procedural figure at twice the size (`figures-2x.ts`), a weapon from the class word; optional token
+  pictures (`EngineToken.portrait`) with the figure as the fallback; eight tokens made from a closed vocabulary (a class
+  or a foe kind, never a name). `figures.ts`, `glsl.ts` and the scene/region files are unchanged.
+- **Renderer:** frames are sent only when the last has finished; a machine slower than 400 ms a frame gets half the
+  resolution. Preview routes only (`/preview/live2d/gl?look=…&figures=…`, `?set=figures`, `sketch?kind=battle`) behind
+  `LIVE2D_ENGINE_PREVIEW=1`; no app screen is wired to the painting or the tokens yet.
+- **Money:** fal only, $4.75 of the $15 ceiling (`docs/runs/engine-2d-3b-ledger.json`). No DM call, no video.
+- **Verification:** see the report (typecheck, zero-warning lint, build, `tests/engine-2d-3b.test.mjs`, the headless
+  battle check on four looks on `next start`, the full suite). Not verified on a real phone or GPU.
+
 ## ENGINE_2D_1 — the three screens on our own renderer — 2026-12-01
 
 Branch `claude/engine-2d-1` from `claude/engine-2d-0-abc` (82f85a3c); preview stage, not the play line. Implementation
