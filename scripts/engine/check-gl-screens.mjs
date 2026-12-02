@@ -161,6 +161,14 @@ console.log("cold", JSON.stringify(result.cold));
   // below a phone's first screen, where a touch reaches nothing
   await page.evaluate(() => document.querySelector("[data-picks]").scrollIntoView({ block: "center" }));
   await page.waitForTimeout(300);
+  // MERGE_PLAY_2: after the phone screenshot the page can still be settling (a slow software-GL frame of the (b) scene):
+  // scroll again until the stage's centre is the stage itself (not the «ways out» row below it), then measure.
+  for (let i = 0; i < 10; i++) {
+    const onStage = await page.evaluate(() => { const w = document.querySelector("[data-picks]"); const r = w.getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!el && w.contains(el); });
+    if (onStage) break;
+    await page.evaluate(() => document.querySelector("[data-picks]").scrollIntoView({ block: "center" }));
+    await page.waitForTimeout(500);
+  }
   const s = await stage(page);
   const cx = s.left + s.width / 2, cy = s.top + s.height / 2;
   const cdp = await context.newCDPSession(page);
