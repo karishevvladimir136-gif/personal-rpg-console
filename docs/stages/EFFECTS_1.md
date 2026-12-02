@@ -97,3 +97,15 @@ files: own only the files the stage names; change scene/region/sketch files only
 process with `APP_*` and `*_KEY` removed; never write `.env.local`; synthetic fixtures only; nothing from any third-party
 engine or demo. Write `docs/runs/effects-1-report.md` with the four lines at the top and the model that wrote it; push
 with all screenshots. Nothing to main. English, briefly.»
+
+## Amendment 1 (2026-12-01 21:24 LA, the owner: «а глянь плз») — Friends & Fables' combat screen, looked at
+The planner read their public patch notes (fables.gg, «Combat V3», 2025-03-29) in the browser. Their form: **the chat is
+the surface** — narration, the player's lines, system lines («Wei Lian moves 28 feet northeast to (18, 11)») and roll
+cards inline in one wide column; **the battle map is a small panel at the top right**, the combatant list under it as
+cards with a state badge («Unscathed», «Minor Injuries») and condition chips («Blinded»), an «Edit Encounter» button; the
+AI moves tokens when told, and by their own words «only sees the positioning of the tokens + a text description of the
+map», not obstacles. Nothing of theirs is taken; what their form confirms for ours: the combatant list with state badges
+and condition chips beside the picture (our `mark` kinds, as chips in the ribbon's margin); roll cards inline (we have
+them); system lines for moves in the ribbon. Where ours differs by design: the picture is the surface and the ribbon
+beside it (TWO_HANDS §6), the rules see the whole field (cells, sight, cover — ENGINE_2D_0 C), and effects are drawn,
+not only logged. The owner, 21:21: **one key flips the two views** — confirmed as Part 3 item 6 stands.
