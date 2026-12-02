@@ -1,0 +1,58 @@
+{
+ "campaignId": "2882c637-7eb5-4d94-8953-7625bfa2b420",
+ "at": "2026-12-02T07:29:40.742Z",
+ "passed": 9,
+ "of": 10,
+ "results": [
+  {
+   "name": "a mark click writes the «go» sentence",
+   "ok": true,
+   "detail": "We go to Brine Hollow."
+  },
+  {
+   "name": "Enter sends it: the turn opens and the figure walks the route",
+   "ok": true,
+   "detail": "walking → waiting → returning → back"
+  },
+  {
+   "name": "the walk ended before the record spoke: it waited at the mark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the stand-in moved nobody: the figure walked back",
+   "ok": true,
+   "detail": "11 samples"
+  },
+  {
+   "name": "the share only grows while walking; the walk lasts about 3 s",
+   "ok": true,
+   "detail": "2 samples over 1.1 s (headless software GL draws few frames)"
+  },
+  {
+   "name": "no page errors (1)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a record move (committed) walks the figure, then Brine Hollow opens",
+   "ok": false,
+   "detail": "; view town"
+  },
+  {
+   "name": "no page errors (2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reduced motion: no walk, the Pinewood Road opens at once",
+   "ok": true,
+   "detail": "no walk; view scene"
+  },
+  {
+   "name": "no page errors (3)",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
