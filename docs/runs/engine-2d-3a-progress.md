@@ -193,3 +193,5 @@ Branch `claude/engine-2d-3a` from `origin/claude/engine-2d-2` (ce66cce7, which c
   («the fal key»). Four failures (`fix-s3-accept-b` Б2/Б3, `mega-dm-bakeoff-completion`, `mega-dm-living-smoke`) are the
   same on the base commit ce66cce7 (run there in a separate worktree). Build, zero-warning lint and typecheck re-run ✓;
   a fresh full run follows.
+- Full suite, fresh run on the final code: **3,182 tests — 3,150 passed, 4 failed (the four that fail on the base commit),
+  28 skipped**.

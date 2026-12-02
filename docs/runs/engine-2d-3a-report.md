@@ -201,7 +201,7 @@ real phone or GPU was available.
   QA boundary test (`wave1-qa-boundaries`) forbids the literal key name in client code, and the look step's error text said
   «Pictures need a FAL_KEY…»; it now says «the fal key» (fixed, that test and this stage's 14/14). The other four
   (`fix-s3-accept-b` Б2 and Б3, `mega-dm-bakeoff-completion`, `mega-dm-living-smoke`) fail identically on the base commit
-  ce66cce7 — not this stage's. A fresh full run on the final code: **SUITE2**.
+  ce66cce7 — not this stage's. A fresh full run on the final code: **3,182 tests — 3,150 passed, 4 failed (exactly those four, failing on the base too), 28 skipped**.
 - Not verified: a real phone or GPU; the look step against a real database and fal from the app (the server path is
   covered by typecheck and the request checks above; the paid path ran only through the session's scripts with the same
   prompt); how the coast pictures read to the owner.

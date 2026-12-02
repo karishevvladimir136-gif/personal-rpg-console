@@ -23,7 +23,8 @@ in the report's «Needs the owner». Report: `docs/runs/engine-2d-3a-report.md`;
   campaign style). A fresh synthetic coast campaign, painted and measured.
 - **Not yet in the game:** the sketch → painting → ruler layer runs on the preview pages only (`LIVE2D_ENGINE_PREVIEW=1`).
 - **Verification:** typecheck, zero-warning lint, build ✓; `tests/engine-2d-3a.test.mjs` 11/11 and ENGINE_2D_0–2 26/26;
-  headless checks of the six engine routes, the sound and the look step all pass; full suite in the report.
+  headless checks of the six engine routes, the sound and the look step all pass; full suite 3,150 passed, 4 failed
+  (the same four fail on the base commit ce66cce7), 28 skipped.
 
 ---
 
