@@ -1,0 +1,1104 @@
+{
+ "mine": {
+  "A-nano": {
+   "url": "/preview/live2d/greywater/3c/mine-A-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "mine-mouth": {
+     "placedBy": "ruler",
+     "x": 0.6,
+     "y": 0.57
+    },
+    "headframe": {
+     "placedBy": "ruler",
+     "x": 0.62,
+     "y": 0.22
+    },
+    "spoil-heap": {
+     "placedBy": "ruler",
+     "x": 0.38,
+     "y": 0.58
+    },
+    "lamp-shed": {
+     "placedBy": "ruler",
+     "x": 0.86,
+     "y": 0.48
+    },
+    "ore-cart": {
+     "placedBy": "ruler",
+     "x": 0.65,
+     "y": 0.78
+    },
+    "old-fence": {
+     "placedBy": "ruler",
+     "x": 0.15,
+     "y": 0.76
+    },
+    "track-down": {
+     "placedBy": "ruler",
+     "x": 0.22,
+     "y": 0.62
+    }
+   }
+  },
+  "B-nano": {
+   "url": "/preview/live2d/greywater/3c/mine-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "mine-mouth": {
+     "placedBy": "sheet",
+     "x": 0.35,
+     "y": 0.25
+    },
+    "headframe": {
+     "placedBy": "ruler",
+     "x": 0.3001,
+     "y": 0.25
+    },
+    "spoil-heap": {
+     "placedBy": "ruler",
+     "x": 0.6751,
+     "y": 0.3602
+    },
+    "lamp-shed": {
+     "placedBy": "sheet",
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "ore-cart": {
+     "placedBy": "sheet",
+     "x": 0.75,
+     "y": 0.5
+    },
+    "old-fence": {
+     "placedBy": "ruler",
+     "x": 0.3174,
+     "y": 0.7069
+    },
+    "track-down": {
+     "placedBy": "ruler",
+     "x": 0.6003,
+     "y": 0.9181
+    }
+   }
+  },
+  "A-gpt": {
+   "url": "/preview/live2d/greywater/3c/mine-A-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "mine-mouth": {
+     "placedBy": "ruler",
+     "x": 0.62,
+     "y": 0.47
+    },
+    "headframe": {
+     "placedBy": "ruler",
+     "x": 0.62,
+     "y": 0.3
+    },
+    "spoil-heap": {
+     "placedBy": "ruler",
+     "x": 0.43,
+     "y": 0.4
+    },
+    "lamp-shed": {
+     "placedBy": "ruler",
+     "x": 0.86,
+     "y": 0.42
+    },
+    "ore-cart": {
+     "placedBy": "ruler",
+     "x": 0.41,
+     "y": 0.57
+    },
+    "old-fence": {
+     "placedBy": "ruler",
+     "x": 0.85,
+     "y": 0.72
+    },
+    "track-down": {
+     "placedBy": "ruler",
+     "x": 0.25,
+     "y": 0.78
+    }
+   }
+  },
+  "B-gpt": {
+   "url": "/preview/live2d/greywater/3c/mine-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "mine-mouth": {
+     "placedBy": "ruler",
+     "x": 0.3682,
+     "y": 0.2633
+    },
+    "headframe": {
+     "placedBy": "ruler",
+     "x": 0.3001,
+     "y": 0.25
+    },
+    "spoil-heap": {
+     "placedBy": "ruler",
+     "x": 0.6751,
+     "y": 0.3466
+    },
+    "lamp-shed": {
+     "placedBy": "ruler",
+     "x": 0.8997,
+     "y": 0.43
+    },
+    "ore-cart": {
+     "placedBy": "ruler",
+     "x": 0.75,
+     "y": 0.5213
+    },
+    "old-fence": {
+     "placedBy": "ruler",
+     "x": 0.3024,
+     "y": 0.5549
+    },
+    "track-down": {
+     "placedBy": "sheet",
+     "x": 0.6,
+     "y": 0.9583
+    }
+   }
+  },
+  "C": {
+   "url": "/preview/live2d/greywater/3c/mine-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "mine-mouth": {
+     "placedBy": "sheet",
+     "x": 0.35,
+     "y": 0.25
+    },
+    "headframe": {
+     "placedBy": "ruler",
+     "x": 0.3001,
+     "y": 0.25
+    },
+    "spoil-heap": {
+     "placedBy": "ruler",
+     "x": 0.6751,
+     "y": 0.3333
+    },
+    "lamp-shed": {
+     "placedBy": "sheet",
+     "x": 0.9,
+     "y": 0.4167
+    },
+    "ore-cart": {
+     "placedBy": "sheet",
+     "x": 0.75,
+     "y": 0.5
+    },
+    "old-fence": {
+     "placedBy": "ruler",
+     "x": 0.3249,
+     "y": 0.7069
+    },
+    "track-down": {
+     "placedBy": "ruler",
+     "x": 0.6003,
+     "y": 0.9449
+    }
+   }
+  }
+ },
+ "village": {
+  "A-nano": {
+   "url": "/preview/live2d/greywater/3c/village-A-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "reeve-house": {
+     "placedBy": "ruler",
+     "x": 0.15,
+     "y": 0.4
+    },
+    "north-arch": {
+     "placedBy": "ruler",
+     "x": 0.65,
+     "y": 0.3
+    },
+    "lantern": {
+     "placedBy": "ruler",
+     "x": 0.87,
+     "y": 0.27
+    },
+    "well": {
+     "placedBy": "ruler",
+     "x": 0.5,
+     "y": 0.45
+    },
+    "crier-stage": {
+     "placedBy": "ruler",
+     "x": 0.77,
+     "y": 0.85
+    },
+    "red-stall": {
+     "placedBy": "ruler",
+     "x": 0.36,
+     "y": 0.5
+    },
+    "oil-stall": {
+     "placedBy": "ruler",
+     "x": 0.83,
+     "y": 0.5
+    }
+   }
+  },
+  "B-nano": {
+   "url": "/preview/live2d/greywater/3c/village-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "reeve-house": {
+     "placedBy": "sheet",
+     "x": 0.45,
+     "y": 0.25
+    },
+    "north-arch": {
+     "placedBy": "ruler",
+     "x": 0.9424,
+     "y": 0.25
+    },
+    "lantern": {
+     "placedBy": "sheet",
+     "x": 0.725,
+     "y": 0.3333
+    },
+    "well": {
+     "placedBy": "sheet",
+     "x": 0.4,
+     "y": 0.4167
+    },
+    "crier-stage": {
+     "placedBy": "sheet",
+     "x": 0.85,
+     "y": 0.4167
+    },
+    "red-stall": {
+     "placedBy": "ruler",
+     "x": 0.1497,
+     "y": 0.5967
+    },
+    "oil-stall": {
+     "placedBy": "sheet",
+     "x": 0.85,
+     "y": 0.75
+    }
+   }
+  },
+  "A-gpt": {
+   "url": "/preview/live2d/greywater/3c/village-A-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "reeve-house": {
+     "placedBy": "ruler",
+     "x": 0.89,
+     "y": 0.4
+    },
+    "north-arch": {
+     "placedBy": "ruler",
+     "x": 0.67,
+     "y": 0.36
+    },
+    "lantern": {
+     "placedBy": "ruler",
+     "x": 0.319,
+     "y": 0.39
+    },
+    "well": {
+     "placedBy": "ruler",
+     "x": 0.65,
+     "y": 0.58
+    },
+    "crier-stage": {
+     "placedBy": "ruler",
+     "x": 0.45,
+     "y": 0.55
+    },
+    "red-stall": {
+     "placedBy": "ruler",
+     "x": 0.11,
+     "y": 0.65
+    },
+    "oil-stall": {
+     "placedBy": "ruler",
+     "x": 0.27,
+     "y": 0.55
+    }
+   }
+  },
+  "B-gpt": {
+   "url": "/preview/live2d/greywater/3c/village-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "reeve-house": {
+     "placedBy": "ruler",
+     "x": 0.4499,
+     "y": 0.25
+    },
+    "north-arch": {
+     "placedBy": "ruler",
+     "x": 0.9424,
+     "y": 0.25
+    },
+    "lantern": {
+     "placedBy": "ruler",
+     "x": 0.7253,
+     "y": 0.3466
+    },
+    "well": {
+     "placedBy": "ruler",
+     "x": 0.3997,
+     "y": 0.43
+    },
+    "crier-stage": {
+     "placedBy": "ruler",
+     "x": 0.8503,
+     "y": 0.43
+    },
+    "red-stall": {
+     "placedBy": "ruler",
+     "x": 0.1423,
+     "y": 0.5966
+    },
+    "oil-stall": {
+     "placedBy": "ruler",
+     "x": 0.8577,
+     "y": 0.8032
+    }
+   }
+  },
+  "C": {
+   "url": "/preview/live2d/greywater/3c/village-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "reeve-house": {
+     "placedBy": "ruler",
+     "x": 0.4424,
+     "y": 0.25
+    },
+    "north-arch": {
+     "placedBy": "ruler",
+     "x": 0.9573,
+     "y": 0.2634
+    },
+    "lantern": {
+     "placedBy": "ruler",
+     "x": 0.7403,
+     "y": 0.4406
+    },
+    "well": {
+     "placedBy": "ruler",
+     "x": 0.3997,
+     "y": 0.4301
+    },
+    "crier-stage": {
+     "placedBy": "ruler",
+     "x": 0.8503,
+     "y": 0.5105
+    },
+    "red-stall": {
+     "placedBy": "ruler",
+     "x": 0.1497,
+     "y": 0.6102
+    },
+    "oil-stall": {
+     "placedBy": "sheet",
+     "x": 0.85,
+     "y": 0.75
+    }
+   }
+  }
+ },
+ "road": {
+  "A-nano": {
+   "url": "/preview/live2d/greywater/3c/road-A-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "ford": {
+     "placedBy": "ruler",
+     "x": 0.68,
+     "y": 0.6
+    },
+    "road-east": {
+     "placedBy": "ruler",
+     "x": 0.78,
+     "y": 0.3
+    },
+    "old-piles": {
+     "placedBy": "ruler",
+     "x": 0.57,
+     "y": 0.45
+    },
+    "stakes": {
+     "placedBy": "ruler",
+     "x": 0.85,
+     "y": 0.6
+    },
+    "signpost": {
+     "placedBy": "ruler",
+     "x": 0.17,
+     "y": 0.35
+    },
+    "boulders": {
+     "placedBy": "ruler",
+     "x": 0.37,
+     "y": 0.43
+    },
+    "road-west": {
+     "placedBy": "ruler",
+     "x": 0.4,
+     "y": 0.9
+    }
+   }
+  },
+  "B-nano": {
+   "url": "/preview/live2d/greywater/3c/road-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "ford": {
+     "placedBy": "ruler",
+     "x": 0.3997,
+     "y": 0.4167
+    },
+    "road-east": {
+     "placedBy": "ruler",
+     "x": 0.6123,
+     "y": 0.2945
+    },
+    "old-piles": {
+     "placedBy": "ruler",
+     "x": 0.8249,
+     "y": 0.3333
+    },
+    "stakes": {
+     "placedBy": "ruler",
+     "x": 0.625,
+     "y": 0.4301
+    },
+    "signpost": {
+     "placedBy": "ruler",
+     "x": 0.0778,
+     "y": 0.4033
+    },
+    "boulders": {
+     "placedBy": "ruler",
+     "x": 0.7253,
+     "y": 0.7083
+    },
+    "road-west": {
+     "placedBy": "ruler",
+     "x": 0.0472,
+     "y": 0.8898
+    }
+   }
+  },
+  "A-gpt": {
+   "url": "/preview/live2d/greywater/3c/road-A-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "ford": {
+     "placedBy": "ruler",
+     "x": 0.6,
+     "y": 0.62
+    },
+    "road-east": {
+     "placedBy": "ruler",
+     "x": 0.8,
+     "y": 0.35
+    },
+    "old-piles": {
+     "placedBy": "ruler",
+     "x": 0.42,
+     "y": 0.46
+    },
+    "stakes": {
+     "placedBy": "ruler",
+     "x": 0.62,
+     "y": 0.55
+    },
+    "signpost": {
+     "placedBy": "ruler",
+     "x": 0.09,
+     "y": 0.43
+    },
+    "boulders": {
+     "placedBy": "ruler",
+     "x": 0.72,
+     "y": 0.9
+    },
+    "road-west": {
+     "placedBy": "ruler",
+     "x": 0.22,
+     "y": 0.86
+    }
+   }
+  },
+  "B-gpt": {
+   "url": "/preview/live2d/greywater/3c/road-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "ford": {
+     "placedBy": "ruler",
+     "x": 0.3997,
+     "y": 0.43
+    },
+    "road-east": {
+     "placedBy": "sheet",
+     "x": 0.65,
+     "y": 0.375
+    },
+    "old-piles": {
+     "placedBy": "ruler",
+     "x": 0.8174,
+     "y": 0.3466
+    },
+    "stakes": {
+     "placedBy": "ruler",
+     "x": 0.625,
+     "y": 0.4433
+    },
+    "signpost": {
+     "placedBy": "ruler",
+     "x": 0.0973,
+     "y": 0.3767
+    },
+    "boulders": {
+     "placedBy": "ruler",
+     "x": 0.7253,
+     "y": 0.7083
+    },
+    "road-west": {
+     "placedBy": "ruler",
+     "x": 0.0472,
+     "y": 0.89
+    }
+   }
+  },
+  "C": {
+   "url": "/preview/live2d/greywater/3c/road-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "ford": {
+     "placedBy": "ruler",
+     "x": 0.3997,
+     "y": 0.4301
+    },
+    "road-east": {
+     "placedBy": "ruler",
+     "x": 0.6347,
+     "y": 0.3079
+    },
+    "old-piles": {
+     "placedBy": "ruler",
+     "x": 0.8249,
+     "y": 0.3467
+    },
+    "stakes": {
+     "placedBy": "ruler",
+     "x": 0.625,
+     "y": 0.4435
+    },
+    "signpost": {
+     "placedBy": "sheet",
+     "x": 0.075,
+     "y": 0.4167
+    },
+    "boulders": {
+     "placedBy": "ruler",
+     "x": 0.7253,
+     "y": 0.7083
+    },
+    "road-west": {
+     "placedBy": "ruler",
+     "x": 0.0322,
+     "y": 0.9301
+    }
+   }
+  }
+ },
+ "inn": {
+  "A-nano": {
+   "url": "/preview/live2d/greywater/3c/inn-A-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "chandelier": {
+     "placedBy": "ruler",
+     "x": 0.48,
+     "y": 0.13
+    },
+    "hearth": {
+     "placedBy": "ruler",
+     "x": 0.62,
+     "y": 0.55
+    },
+    "stairs": {
+     "placedBy": "ruler",
+     "x": 0.88,
+     "y": 0.6
+    },
+    "quay-door": {
+     "placedBy": "ruler",
+     "x": 0.36,
+     "y": 0.48
+    },
+    "counter": {
+     "placedBy": "ruler",
+     "x": 0.14,
+     "y": 0.64
+    },
+    "barrels": {
+     "placedBy": "ruler",
+     "x": 0.08,
+     "y": 0.4
+    },
+    "candle-table": {
+     "placedBy": "ruler",
+     "x": 0.33,
+     "y": 0.88
+    }
+   }
+  },
+  "B-nano": {
+   "url": "/preview/live2d/greywater/3c/inn-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "chandelier": {
+     "placedBy": "sheet",
+     "x": 0.45,
+     "y": 0.1667
+    },
+    "hearth": {
+     "placedBy": "ruler",
+     "x": 0.6999,
+     "y": 0.2083
+    },
+    "stairs": {
+     "placedBy": "sheet",
+     "x": 0.9,
+     "y": 0.2083
+    },
+    "quay-door": {
+     "placedBy": "sheet",
+     "x": 0.025,
+     "y": 0.4167
+    },
+    "counter": {
+     "placedBy": "sheet",
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "barrels": {
+     "placedBy": "sheet",
+     "x": 0.225,
+     "y": 0.625
+    },
+    "candle-table": {
+     "placedBy": "ruler",
+     "x": 0.875,
+     "y": 0.6935
+    }
+   }
+  },
+  "A-gpt": {
+   "url": "/preview/live2d/greywater/3c/inn-A-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "chandelier": {
+     "placedBy": "ruler",
+     "x": 0.51,
+     "y": 0.13
+    },
+    "hearth": {
+     "placedBy": "ruler",
+     "x": 0.14,
+     "y": 0.45
+    },
+    "stairs": {
+     "placedBy": "ruler",
+     "x": 0.3,
+     "y": 0.4
+    },
+    "quay-door": {
+     "placedBy": "ruler",
+     "x": 0.89,
+     "y": 0.5
+    },
+    "counter": {
+     "placedBy": "ruler",
+     "x": 0.56,
+     "y": 0.58
+    },
+    "barrels": {
+     "placedBy": "ruler",
+     "x": 0.72,
+     "y": 0.45
+    },
+    "candle-table": {
+     "placedBy": "ruler",
+     "x": 0.17,
+     "y": 0.78
+    }
+   }
+  },
+  "B-gpt": {
+   "url": "/preview/live2d/greywater/3c/inn-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "chandelier": {
+     "placedBy": "ruler",
+     "x": 0.4499,
+     "y": 0.1534
+    },
+    "hearth": {
+     "placedBy": "sheet",
+     "x": 0.7,
+     "y": 0.2083
+    },
+    "stairs": {
+     "placedBy": "ruler",
+     "x": 0.9147,
+     "y": 0.2483
+    },
+    "quay-door": {
+     "placedBy": "ruler",
+     "x": 0.0322,
+     "y": 0.4167
+    },
+    "counter": {
+     "placedBy": "ruler",
+     "x": 0.375,
+     "y": 0.4699
+    },
+    "barrels": {
+     "placedBy": "ruler",
+     "x": 0.1953,
+     "y": 0.6117
+    },
+    "candle-table": {
+     "placedBy": "ruler",
+     "x": 0.875,
+     "y": 0.6667
+    }
+   }
+  },
+  "A-gpt2": {
+   "url": "/preview/live2d/greywater/3c/inn-A-gpt2.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "chandelier": {
+     "placedBy": "ruler",
+     "x": 0.41,
+     "y": 0.1
+    },
+    "hearth": {
+     "placedBy": "ruler",
+     "x": 0.66,
+     "y": 0.62
+    },
+    "stairs": {
+     "placedBy": "ruler",
+     "x": 0.88,
+     "y": 0.42
+    },
+    "quay-door": {
+     "placedBy": "ruler",
+     "x": 0.455,
+     "y": 0.45
+    },
+    "counter": {
+     "placedBy": "ruler",
+     "x": 0.2,
+     "y": 0.6
+    },
+    "barrels": {
+     "placedBy": "ruler",
+     "x": 0.07,
+     "y": 0.72
+    },
+    "candle-table": {
+     "placedBy": "ruler",
+     "x": 0.82,
+     "y": 0.8
+    }
+   }
+  },
+  "C": {
+   "url": "/preview/live2d/greywater/3c/inn-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "chandelier": {
+     "placedBy": "ruler",
+     "x": 0.4648,
+     "y": 0.1801
+    },
+    "hearth": {
+     "placedBy": "ruler",
+     "x": 0.6999,
+     "y": 0.2217
+    },
+    "stairs": {
+     "placedBy": "ruler",
+     "x": 0.8997,
+     "y": 0.2486
+    },
+    "quay-door": {
+     "placedBy": "ruler",
+     "x": 0.0397,
+     "y": 0.4167
+    },
+    "counter": {
+     "placedBy": "sheet",
+     "x": 0.375,
+     "y": 0.4167
+    },
+    "barrels": {
+     "placedBy": "ruler",
+     "x": 0.2403,
+     "y": 0.6116
+    },
+    "candle-table": {
+     "placedBy": "ruler",
+     "x": 0.875,
+     "y": 0.7203
+    }
+   }
+  }
+ },
+ "hall": {
+  "A-nano": {
+   "url": "/preview/live2d/greywater/3c/hall-A-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "portcullis": {
+     "placedBy": "ruler",
+     "x": 0.19,
+     "y": 0.38
+    },
+    "wall-stair": {
+     "placedBy": "ruler",
+     "x": 0.86,
+     "y": 0.5
+    },
+    "wall-torch": {
+     "placedBy": "ruler",
+     "x": 0.34,
+     "y": 0.49
+    },
+    "spear-rack": {
+     "placedBy": "sheet",
+     "x": 0.725,
+     "y": 0.5
+    },
+    "guard-hatch": {
+     "placedBy": "ruler",
+     "x": 0.74,
+     "y": 0.55
+    },
+    "brazier": {
+     "placedBy": "ruler",
+     "x": 0.39,
+     "y": 0.67
+    },
+    "chest": {
+     "placedBy": "ruler",
+     "x": 0.67,
+     "y": 0.89
+    }
+   }
+  },
+  "B-nano": {
+   "url": "/preview/live2d/greywater/3c/hall-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "portcullis": {
+     "placedBy": "sheet",
+     "x": 0.25,
+     "y": 0.25
+    },
+    "wall-stair": {
+     "placedBy": "ruler",
+     "x": 0.8428,
+     "y": 0.2917
+    },
+    "wall-torch": {
+     "placedBy": "sheet",
+     "x": 0.475,
+     "y": 0.4167
+    },
+    "spear-rack": {
+     "placedBy": "ruler",
+     "x": 0.7253,
+     "y": 0.5
+    },
+    "guard-hatch": {
+     "placedBy": "sheet",
+     "x": 0.65,
+     "y": 0.5
+    },
+    "brazier": {
+     "placedBy": "sheet",
+     "x": 0.525,
+     "y": 0.5833
+    },
+    "chest": {
+     "placedBy": "ruler",
+     "x": 0.8952,
+     "y": 0.8185
+    }
+   }
+  },
+  "A-gpt": {
+   "url": "/preview/live2d/greywater/3c/hall-A-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "portcullis": {
+     "placedBy": "ruler",
+     "x": 0.4,
+     "y": 0.09
+    },
+    "wall-stair": {
+     "placedBy": "ruler",
+     "x": 0.9,
+     "y": 0.4
+    },
+    "wall-torch": {
+     "placedBy": "ruler",
+     "x": 0.25,
+     "y": 0.28
+    },
+    "spear-rack": {
+     "placedBy": "ruler",
+     "x": 0.73,
+     "y": 0.6
+    },
+    "guard-hatch": {
+     "placedBy": "ruler",
+     "x": 0.12,
+     "y": 0.37
+    },
+    "brazier": {
+     "placedBy": "ruler",
+     "x": 0.633,
+     "y": 0.6
+    },
+    "chest": {
+     "placedBy": "ruler",
+     "x": 0.145,
+     "y": 0.71
+    }
+   }
+  },
+  "B-gpt": {
+   "url": "/preview/live2d/greywater/3c/hall-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "things": {
+    "portcullis": {
+     "placedBy": "ruler",
+     "x": 0.25,
+     "y": 0.2234
+    },
+    "wall-stair": {
+     "placedBy": "ruler",
+     "x": 0.8503,
+     "y": 0.2917
+    },
+    "wall-torch": {
+     "placedBy": "ruler",
+     "x": 0.4708,
+     "y": 0.4167
+    },
+    "spear-rack": {
+     "placedBy": "ruler",
+     "x": 0.7253,
+     "y": 0.5
+    },
+    "guard-hatch": {
+     "placedBy": "ruler",
+     "x": 0.6497,
+     "y": 0.5
+    },
+    "brazier": {
+     "placedBy": "ruler",
+     "x": 0.5247,
+     "y": 0.5833
+    },
+    "chest": {
+     "placedBy": "ruler",
+     "x": 0.9251,
+     "y": 0.7917
+    }
+   }
+  },
+  "C": {
+   "url": "/preview/live2d/greywater/3c/hall-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "things": {
+    "portcullis": {
+     "placedBy": "ruler",
+     "x": 0.2575,
+     "y": 0.2634
+    },
+    "wall-stair": {
+     "placedBy": "ruler",
+     "x": 0.8503,
+     "y": 0.2917
+    },
+    "wall-torch": {
+     "placedBy": "ruler",
+     "x": 0.4783,
+     "y": 0.4167
+    },
+    "spear-rack": {
+     "placedBy": "ruler",
+     "x": 0.7328,
+     "y": 0.5
+    },
+    "guard-hatch": {
+     "placedBy": "sheet",
+     "x": 0.65,
+     "y": 0.5
+    },
+    "brazier": {
+     "placedBy": "ruler",
+     "x": 0.5247,
+     "y": 0.6048
+    },
+    "chest": {
+     "placedBy": "ruler",
+     "x": 0.9251,
+     "y": 0.7917
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "coast-town-gullhaven": {
+  "water": "coast",
+  "sketch": {
+   "max": 1.3,
+   "median": 0.1,
+   "lost": 0,
+   "other": 0,
+   "n": 8,
+   "found": 8
+  },
+  "before": {
+   "max": 100,
+   "median": 1.6,
+   "lost": 0,
+   "other": 2,
+   "n": 8,
+   "found": 6
+  },
+  "after": {
+   "max": 100,
+   "median": 1.9,
+   "lost": 1,
+   "other": 2,
+   "n": 8,
+   "found": 5
+  },
+  "kept": "coast-town-gullhaven-nano"
+ },
+ "coast-town-hollow": {
+  "water": "coast",
+  "sketch": {
+   "max": 0.9,
+   "median": 0.6,
+   "lost": 0,
+   "other": 0,
+   "n": 6,
+   "found": 6
+  },
+  "before": {
+   "max": 100,
+   "median": 1.3,
+   "lost": 0,
+   "other": 1,
+   "n": 6,
+   "found": 5
+  },
+  "after": {
+   "max": 100,
+   "median": 2.1,
+   "lost": 0,
+   "other": 2,
+   "n": 6,
+   "found": 4
+  },
+  "kept": "coast-town-hollow-nano"
+ }
+}

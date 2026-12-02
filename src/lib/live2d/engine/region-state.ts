@@ -17,8 +17,8 @@ import { placeKindOf, type PlaceKind } from "./scene-state.ts";
 
 export type RegionScale = "region" | "town";
 export type Knowledge = "known" | "visited" | "rumoured";
-export type Terrain = "moor" | "hills" | "river" | "forest" | "road";
-export const TERRAINS: Terrain[] = ["moor", "hills", "river", "forest", "road"];
+export type Terrain = "moor" | "hills" | "river" | "forest" | "road" | "coast";
+export const TERRAINS: Terrain[] = ["moor", "hills", "river", "forest", "road", "coast"];
 /** The documented map from the prep's `where`/`look` words to the renderer's terrain vocabulary (whole words). `road`
  * only says how a route is drawn (a road, not a track): it never adds a road of its own. */
 export const TERRAIN_WORDS: Record<Terrain, readonly string[]> = {
@@ -27,6 +27,9 @@ export const TERRAIN_WORDS: Record<Terrain, readonly string[]> = {
   river: ["river", "beck", "brook", "stream", "ford", "quay", "bank", "река", "реки", "реке", "ручей", "ручья", "ручью", "брод", "броду", "пристань", "пристани", "берегу"],
   forest: ["forest", "wood", "woods", "trees", "copse", "лес", "леса", "лесу", "роща", "бор"],
   road: ["road", "track", "path", "trail", "дорога", "дороги", "дорогу", "тракт", "тропа", "путь"],
+  // ENGINE_2D_3C: the sea's edge. Drawn at town scale only (the sea along the bottom of a coast town's map, in place of a
+  // river); the region map does not draw it yet.
+  coast: ["sea", "seaside", "bay", "coast", "coastal", "cove", "shore", "beach", "shingle", "море", "моря", "морю", "морем", "залив", "залива", "заливе", "бухта", "бухте", "бухты", "побережье", "взморье"],
 };
 export function terrainOf(...texts: (string | null | undefined)[]): Terrain[] {
   const words = new Set(texts.join(" ").toLocaleLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
@@ -69,14 +72,25 @@ const knowledgeOf = (status: Location["status"]): Knowledge => (status === "rumo
 export function landSeed(text: string) { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
 /** At town scale the river, when the town's words name one, runs across the lower part of the town at about this height. */
 export const townRiverY = (seed: string) => 0.8 + (landSeed(seed) - 0.5) * 0.08;
+/** ENGINE_2D_3C: at town scale a coast town's sea lies below about this height (its shore runs across the map). */
+export const townCoastY = (seed: string) => 0.86 + (landSeed(seed) - 0.5) * 0.04;
+/** The water a town's own words give it at town scale: the sea (it takes the river's place), a river, or none. */
+export type TownWater = "river" | "coast" | null;
+export const townWaterOf = (terrain: readonly Terrain[]): TownWater => (terrain.includes("coast") ? "coast" : terrain.includes("river") ? "river" : null);
 
 // ENGINE_2D_3A Part 2 item 3: the town layout. The known places of a settlement sit inside its built-up area, at the nodes
 // of its streets: the square first, then along the main streets by distance from the square, as the prep's where (and
 // role) words suggest; houses fill between them (the shader); the ways out leave from the rim. No known place sits at
 // the rim unless its record says gate, bridge, quay or mill. Lengths in the town map's art pixels (320 × 192); the
 // built-up area is a disc of about 90 px round the square (region-shader).
+// ENGINE_2D_3C: the rim list grew — a place whose role (its head noun) or where words name a thing of the water's edge
+// (`water`: lighthouse, harbour, quay, dock, pier, beach, shore, ferry, mill …) sits at the rim on the water's side (the
+// town's river bank or its shore), never at the square; gate and bridge as before. The square keeps hall, market, temple
+// and inn: their role's other words («harbour tavern») do not send them to the rim — only their where words can.
 export const TOWN_WORDS = {
   rim: ["gate", "gates", "bridge", "quay", "mill", "ворота", "мост", "пристань", "мельница"],
+  water: ["lighthouse", "harbour", "harbor", "quay", "quays", "wharf", "jetty", "dock", "docks", "pier", "piers", "beach", "shore", "shingle", "slipway", "ferry", "mill",
+    "маяк", "гавань", "гавани", "пристань", "пристани", "причал", "причале", "пляж", "пляже", "берег", "паром", "переправа", "мельница"],
   centre: ["square", "market", "marketplace", "centre", "center", "middle", "plaza", "площадь", "площади", "рынок", "рынка", "рынке", "центр", "центре"],
   far: ["edge", "outskirts", "above", "outside", "behind", "beyond", "uphill", "top", "края", "краю", "окраине", "окраина", "над", "за", "вне"],
   up: ["above", "uphill", "top", "над", "наверху"],
@@ -85,7 +99,9 @@ export const TOWN_WORDS = {
 /** Art pixels: the square's own nodes, the rings along each street, the rim; `clear`: the least distance between two places'
  * centres (a map thing is up to 24 px wide). */
 const TOWN = { width: 320, height: 192, square: 22, rings: [32, 52, 70], rim: 76, clear: 26 };
-type TownPlace = { locationId: string; words: Set<string> };
+/** `words`: the role and where words together; ENGINE_2D_3C — `where`: the where words alone, `head`: the role's head noun
+ * (when absent, `words` stands for both, as in ENGINE_2D_3A). */
+type TownPlace = { locationId: string; words: Set<string>; where?: Set<string>; head?: string | null };
 type TownWay = { locationId: string; name: string; x: number; y: number };
 const wordSet = (...texts: (string | null | undefined)[]) => new Set(texts.join(" ").toLocaleLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
 const has = (set: Set<string>, list: readonly string[]) => list.some((word) => set.has(word));
@@ -97,7 +113,9 @@ const angleOf = (point: { x: number; y: number }) => Math.atan2((point.y - 0.5) 
 
 /** Where each known place of a town sits (fractions of the town map), by the rules above. Pure: the same records give
  * the same layout. `river`: the town's words name a river (it runs at `townRiverY`). */
-export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[], seed: string, river: boolean): Map<string, { x: number; y: number }> {
+export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[], seed: string, waterOf: boolean | TownWater): Map<string, { x: number; y: number }> {
+  const water: TownWater = waterOf === true ? "river" : waterOf || null;
+  const river = water === "river";
   // the main streets: towards each way out, then filled to at least four by halving the widest gap
   const streets = ways.map(angleOf);
   if (!streets.length) streets.push(landSeed(seed) * Math.PI * 2);
@@ -108,7 +126,9 @@ export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[
     streets.push(best);
   }
   const riverPx = townRiverY(seed) * TOWN.height;
-  const wet = (point: { x: number; y: number }) => river && point.y * TOWN.height > riverPx - 14;
+  // the water's edge in art pixels: the river's middle or the shore line
+  const waterPx = water === "coast" ? townCoastY(seed) * TOWN.height : riverPx;
+  const wet = (point: { x: number; y: number }) => !!water && point.y * TOWN.height > waterPx - 14;
   type Node = { x: number; y: number; street: number; ring: number; taken: boolean };
   const nodes: Node[] = [];
   const sorted = [...streets].sort((a, b) => a - b);
@@ -122,7 +142,12 @@ export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[
   const take = (node: Node | undefined) => { if (node) node.taken = true; return node ? { x: node.x, y: node.y } : null; };
   const byStreetLoad = (a: Node, b: Node) => load(a.street) - load(b.street) || a.ring - b.ring || a.street - b.street;
   const out = new Map<string, { x: number; y: number }>();
-  const classOf = (place: TownPlace) => has(place.words, TOWN_WORDS.rim) ? 4 : has(place.words, TOWN_WORDS.centre) ? 0 : has(place.words, TOWN_WORDS.far) ? 3 : river && has(place.words, TOWN_WORDS.river) ? 2 : 1;
+  const square = (place: TownPlace) => { const kind = placeKindOf(place.head ?? null); return kind === "hall" || kind === "market" || kind === "temple" || kind === "inn"; };
+  /** A thing of the water's edge: its role's head noun names one (unless it is one of the square's own kinds), or its where words do. */
+  const watery = (place: TownPlace) => place.where
+    ? has(place.where, TOWN_WORDS.water) || (!!place.head && (TOWN_WORDS.water as readonly string[]).includes(place.head) && !square(place))
+    : has(place.words, TOWN_WORDS.water);
+  const classOf = (place: TownPlace) => has(place.words, TOWN_WORDS.rim) || watery(place) ? 4 : has(place.words, TOWN_WORDS.centre) ? 0 : has(place.words, TOWN_WORDS.far) ? 3 : river && has(place.words, TOWN_WORDS.river) ? 2 : 1;
   const order = places.map((place, index) => ({ place, index, kind: classOf(place) })).sort((a, b) => a.kind - b.kind || a.index - b.index);
   const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot((a.x - b.x) * TOWN.width, (a.y - b.y) * TOWN.height);
   // clear of every place laid out so far and of the ways out at the edge
@@ -149,9 +174,11 @@ export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[
       if (river && has(place.words, ["bridge", "мост"]) && Math.sin(down.angle) > 0.2) {
         const radius = (riverPx - TOWN.height / 2) / Math.sin(down.angle);
         spot = toFraction(down.angle, radius);
-      } else if (river && has(place.words, ["quay", "mill", "пристань", "мельница"])) {
-        const angle = down.angle + (out.size % 2 ? 0.35 : -0.35);
-        spot = toFraction(angle, Math.min(TOWN.rim, (riverPx - 16 - TOWN.height / 2) / Math.max(0.2, Math.sin(angle))));
+      } else if (water && watery(place)) {
+        // ENGINE_2D_3C: the water's side — the shore cells, a row just above the river or the sea, nearest the middle first
+        const y = (waterPx - 16) / TOWN.height;
+        const shore = [0, -30, 30, -60, 60, -90, 90, -120, 120].map((dx) => ({ x: (TOWN.width / 2 + dx) / TOWN.width, y }));
+        spot = shore.find(isClear) ?? shore[0];
       } else {
         const street = streets.map((_, index) => index).sort((a, b) => load(a) - load(b))[0];
         spot = toFraction(streets[street], TOWN.rim);
@@ -234,8 +261,11 @@ export function engineRegionState(input: {
     // ENGINE_2D_3A: the places nobody placed (no spot in the atlas) are laid out inside the town; a placed one keeps its spot.
     const placed = (id: string) => input.placements.some((row) => row.location_id === id && row.x !== null && row.y !== null);
     const inside = marks.filter((mark) => !mark.way && !placed(mark.locationId));
-    const layout = townLayout(inside.map((mark) => { const row = prepOf(mark.locationId); return { locationId: mark.locationId, words: wordSet(row?.role, row?.where) }; }),
-      marks.filter((mark) => mark.way).map((mark) => ({ locationId: mark.locationId, name: mark.name, x: mark.x, y: mark.y })), anchor.id, wordsOf(anchor.id).includes("river"));
+    const layout = townLayout(inside.map((mark) => {
+      const row = prepOf(mark.locationId);
+      const role = [...wordSet(row?.role)];
+      return { locationId: mark.locationId, words: wordSet(row?.role, row?.where), where: wordSet(row?.where), head: role.length ? role[role.length - 1] : null };
+    }), marks.filter((mark) => mark.way).map((mark) => ({ locationId: mark.locationId, name: mark.name, x: mark.x, y: mark.y })), anchor.id, townWaterOf(wordsOf(anchor.id)));
     marks = marks.map((mark) => { const at = layout.get(mark.locationId); return at ? { ...mark, x: at.x, y: at.y } : mark; });
     partyAt = marks.find((row) => row.party)?.locationId ?? (!travel && currentId === anchor.id ? anchor.id : null);
     title = anchor.name;

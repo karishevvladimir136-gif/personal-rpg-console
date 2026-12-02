@@ -1,0 +1,531 @@
+{
+ "inn-a-gpt": {
+  "tag": "inn-a-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/inn-a-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.039116,
+  "usage": {
+   "textInputTokens": 280,
+   "imageInputTokens": 672,
+   "outputTokens": 1078
+  },
+  "seconds": 53.5,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Quay door (a door, closed): A heavy door, barred; Counter (a counter): The landlady keeps behind it; Barrels (a barrel): Ale from upriver; Hearth (a hearth, lit): A fire is laid and lit; Wheel chandelier (a wheel, lit): Its candles burn; Candle table (a table, lit): A mug and a candle; Stairs (a stair): Up to the rooms.\nThe light: the hearth, the chandelier's candles, a candle on a table. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: windows on the river; musicians.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "mine-a-gpt": {
+  "tag": "mine-a-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/mine-a-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.039201,
+  "usage": {
+   "textInputTokens": 297,
+   "imageInputTokens": 672,
+   "outputTokens": 1078
+  },
+  "seconds": 58.2,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Mine mouth (a arch, closed): The entrance is boarded crosswise; Headframe (a tower): A timber headframe with a rusted wheel; Spoil heap (a stone): A heap of grey waste rock; Lamp shed (a wall, broken): Its roof has fallen in; Ore cart (a cart): An empty cart missing one side; Old fence (a wall): Its rails are down; Track to Greywater (a way in or out of the place): The cart track down the beck.\nThe light: sky light only; no lamp has burned in the lamp shed for a long time. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: rails; a forge.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "village-a-gpt": {
+  "tag": "village-a-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/village-a-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.039136,
+  "usage": {
+   "textInputTokens": 284,
+   "imageInputTokens": 672,
+   "outputTokens": 1078
+  },
+  "seconds": 56.9,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Well (a well): A well under a shingle roof; Reeve's house (a door, open): The door stands open; Greens stall (a counter): Cabbage, onions, turnips; Lamp-oil stall (a counter): Pots of lamp oil; Stall lantern (a post, lit): An oil lantern on a hook; Crier's platform: A plank platform with a rail; North arch (a arch): The track to the mine.\nThe light: a lantern by the lamp-oil stall. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: a fountain; guards on the walls.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "road-a-gpt": {
+  "tag": "road-a-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/road-a-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.039206,
+  "usage": {
+   "textInputTokens": 298,
+   "imageInputTokens": 672,
+   "outputTokens": 1078
+  },
+  "seconds": 54.9,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Signpost (a post): An arm with no words left; Ford (a ford): Knee-deep, the stones slick; Marker stakes (a post): They mark the shallows; Old piles (a bridge, broken): The burnt piles of a bridge; Boulders (a stone): Cover, if it comes to it; Road to Vell's Reach (a way in or out of the place): The ruts run south-west; Road to Greywater (a way in or out of the place): Past the ford the road climbs to the hills.\nThe light: the sky only. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: a bridge; a boat.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "hall-a-gpt": {
+  "tag": "hall-a-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/hall-a-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.039091,
+  "usage": {
+   "textInputTokens": 275,
+   "imageInputTokens": 672,
+   "outputTokens": 1078
+  },
+  "seconds": 53.7,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Portcullis (a gate, open): Raised; Brazier (a fire, lit): The coals glow; Wall torch (a post, not lit): Not lit; Spear rack (a rack): Six spears; Guard hatch (a door, closed): The shutter is closed; Wall stair (a stair): Wooden and steep; Iron-bound chest (a crate): Locked.\nThe light: a brazier by the wall; the wall torch is not lit. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: riders; a throne.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "mine-a-nano": {
+  "tag": "mine-a-nano",
+  "painter": "nano-t2i",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro",
+  "file": "docs/runs/engine-2d-3c/paint/mine-a-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 16.7,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in this style: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text.\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Mine mouth (a arch, closed): The entrance is boarded crosswise; Headframe (a tower): A timber headframe with a rusted wheel; Spoil heap (a stone): A heap of grey waste rock; Lamp shed (a wall, broken): Its roof has fallen in; Ore cart (a cart): An empty cart missing one side; Old fence (a wall): Its rails are down; Track to Greywater (a way in or out of the place): The cart track down the beck.\nThe light: sky light only; no lamp has burned in the lamp shed for a long time. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: rails; a forge.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": []
+ },
+ "village-a-nano": {
+  "tag": "village-a-nano",
+  "painter": "nano-t2i",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro",
+  "file": "docs/runs/engine-2d-3c/paint/village-a-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in this style: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text.\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Well (a well): A well under a shingle roof; Reeve's house (a door, open): The door stands open; Greens stall (a counter): Cabbage, onions, turnips; Lamp-oil stall (a counter): Pots of lamp oil; Stall lantern (a post, lit): An oil lantern on a hook; Crier's platform: A plank platform with a rail; North arch (a arch): The track to the mine.\nThe light: a lantern by the lamp-oil stall. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: a fountain; guards on the walls.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": []
+ },
+ "road-a-nano": {
+  "tag": "road-a-nano",
+  "painter": "nano-t2i",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro",
+  "file": "docs/runs/engine-2d-3c/paint/road-a-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 16.9,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in this style: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text.\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Signpost (a post): An arm with no words left; Ford (a ford): Knee-deep, the stones slick; Marker stakes (a post): They mark the shallows; Old piles (a bridge, broken): The burnt piles of a bridge; Boulders (a stone): Cover, if it comes to it; Road to Vell's Reach (a way in or out of the place): The ruts run south-west; Road to Greywater (a way in or out of the place): Past the ford the road climbs to the hills.\nThe light: the sky only. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: a bridge; a boat.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": []
+ },
+ "inn-a-nano": {
+  "tag": "inn-a-nano",
+  "painter": "nano-t2i",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro",
+  "file": "docs/runs/engine-2d-3c/paint/inn-a-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in this style: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text.\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Quay door (a door, closed): A heavy door, barred; Counter (a counter): The landlady keeps behind it; Barrels (a barrel): Ale from upriver; Hearth (a hearth, lit): A fire is laid and lit; Wheel chandelier (a wheel, lit): Its candles burn; Candle table (a table, lit): A mug and a candle; Stairs (a stair): Up to the rooms.\nThe light: the hearth, the chandelier's candles, a candle on a table. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: windows on the river; musicians.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": []
+ },
+ "hall-a-nano": {
+  "tag": "hall-a-nano",
+  "painter": "nano-t2i",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro",
+  "file": "docs/runs/engine-2d-3c/paint/hall-a-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 16.7,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in this style: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text.\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Portcullis (a gate, open): Raised; Brazier (a fire, lit): The coals glow; Wall torch (a post, not lit): Not lit; Spear rack (a rack): Six spears; Guard hatch (a door, closed): The shutter is closed; Wall stair (a stair): Wooden and steep; Iron-bound chest (a crate): Locked.\nThe light: a brazier by the wall; the wall torch is not lit. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: riders; a throne.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": []
+ },
+ "hall-a-nano-r": {
+  "tag": "hall-a-nano-r",
+  "painter": "nano-t2i",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro",
+  "file": "docs/runs/engine-2d-3c/paint/hall-a-nano-r.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 16.7,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in this style: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text.\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Portcullis (a gate, open): Raised; Brazier (a fire, lit): The coals glow; Wall torch (a post, not lit): Not lit; Spear rack (a rack): Six spears; Guard hatch (a door, closed): The shutter is closed; Wall stair (a stair): Wooden and steep; Iron-bound chest (a crate): Locked.\nThe light: a brazier by the wall; the wall torch is not lit. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: riders; a throne.\nMake sure these are clearly in the picture: Spear rack (a rack): Six spears; Guard hatch (a door, closed): The shutter is closed.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": []
+ },
+ "mine-b-nano": {
+  "tag": "mine-b-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/mine-b-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nThe things, as drawn: Mine mouth (The entrance is boarded crosswise) — middle, back; Headframe (A timber headframe with a rusted wheel) — left, back; Spoil heap (A heap of grey waste rock) — right, back; Lamp shed (Its roof has fallen in) — right, middle; Ore cart (An empty cart missing one side) — right, middle; Old fence (Its rails are down) — left, middle; Track to Greywater (The cart track down the beck) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (sky light only; no lamp has burned in the lamp shed for a long time); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: sky light only; no lamp has burned in the lamp shed for a long time. Time of day: day; weather: clear.\nMust not show: rails; a forge.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "village-b-nano": {
+  "tag": "village-b-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/village-b-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nThe things, as drawn: Well (A well under a shingle roof) — middle, middle; Reeve's house (The door stands open) — middle, back; Greens stall (Cabbage, onions, turnips) — left, middle; Lamp-oil stall (Pots of lamp oil) — right, front; Stall lantern (An oil lantern on a hook) — right, back; Crier's platform (A plank platform with a rail) — right, middle; North arch (The track to the mine) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a lantern by the lamp-oil stall); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a lantern by the lamp-oil stall. Time of day: day; weather: clear.\nMust not show: a fountain; guards on the walls.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "road-b-nano": {
+  "tag": "road-b-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/road-b-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nThe things, as drawn: Signpost (An arm with no words left) — left, middle; Ford (Knee-deep, the stones slick) — middle, middle; Marker stakes (They mark the shallows) — middle, middle; Old piles (The burnt piles of a bridge) — right, back; Boulders (Cover, if it comes to it) — right, front; Road to Vell's Reach (The ruts run south-west) — left, front; Road to Greywater (Past the ford the road climbs to the hills) — middle, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the sky only); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the sky only. Time of day: day; weather: clear.\nMust not show: a bridge; a boat.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/road-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "inn-b-nano": {
+  "tag": "inn-b-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/inn-b-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 18.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nThe things, as drawn: Quay door (A heavy door, barred) — left, middle; Counter (The landlady keeps behind it) — middle, middle; Barrels (Ale from upriver) — left, middle; Hearth (A fire is laid and lit) — right, back; Wheel chandelier (Its candles burn) — middle, back; Candle table (A mug and a candle) — right, middle; Stairs (Up to the rooms) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the hearth, the chandelier's candles, a candle on a table); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the hearth, the chandelier's candles, a candle on a table. Time of day: day; weather: clear.\nMust not show: windows on the river; musicians.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "hall-b-nano": {
+  "tag": "hall-b-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/hall-b-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 16.7,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nThe things, as drawn: Portcullis (Raised) — left, back; Brazier (The coals glow) — middle, middle; Wall torch (Not lit) — middle, middle; Spear rack (Six spears) — right, middle; Guard hatch (The shutter is closed) — middle, middle; Wall stair (Wooden and steep) — right, back; Iron-bound chest (Locked) — right, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a brazier by the wall; the wall torch is not lit); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a brazier by the wall; the wall torch is not lit. Time of day: day; weather: clear.\nMust not show: riders; a throne.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "mine-b-gpt": {
+  "tag": "mine-b-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/mine-b-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047086,
+  "usage": {
+   "textInputTokens": 402,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 35.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nThe things, as drawn: Mine mouth (The entrance is boarded crosswise) — middle, back; Headframe (A timber headframe with a rusted wheel) — left, back; Spoil heap (A heap of grey waste rock) — right, back; Lamp shed (Its roof has fallen in) — right, middle; Ore cart (An empty cart missing one side) — right, middle; Old fence (Its rails are down) — left, middle; Track to Greywater (The cart track down the beck) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (sky light only; no lamp has burned in the lamp shed for a long time); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: sky light only; no lamp has burned in the lamp shed for a long time. Time of day: day; weather: clear.\nMust not show: rails; a forge.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "village-b-gpt": {
+  "tag": "village-b-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/village-b-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047031,
+  "usage": {
+   "textInputTokens": 391,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 55.6,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nThe things, as drawn: Well (A well under a shingle roof) — middle, middle; Reeve's house (The door stands open) — middle, back; Greens stall (Cabbage, onions, turnips) — left, middle; Lamp-oil stall (Pots of lamp oil) — right, front; Stall lantern (An oil lantern on a hook) — right, back; Crier's platform (A plank platform with a rail) — right, middle; North arch (The track to the mine) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a lantern by the lamp-oil stall); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a lantern by the lamp-oil stall. Time of day: day; weather: clear.\nMust not show: a fountain; guards on the walls.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "road-b-gpt": {
+  "tag": "road-b-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/road-b-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047011,
+  "usage": {
+   "textInputTokens": 387,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 33.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nThe things, as drawn: Signpost (An arm with no words left) — left, middle; Ford (Knee-deep, the stones slick) — middle, middle; Marker stakes (They mark the shallows) — middle, middle; Old piles (The burnt piles of a bridge) — right, back; Boulders (Cover, if it comes to it) — right, front; Road to Vell's Reach (The ruts run south-west) — left, front; Road to Greywater (Past the ford the road climbs to the hills) — middle, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the sky only); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the sky only. Time of day: day; weather: clear.\nMust not show: a bridge; a boat.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/road-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "inn-b-gpt": {
+  "tag": "inn-b-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.046996,
+  "usage": {
+   "textInputTokens": 384,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 29.2,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nThe things, as drawn: Quay door (A heavy door, barred) — left, middle; Counter (The landlady keeps behind it) — middle, middle; Barrels (Ale from upriver) — left, middle; Hearth (A fire is laid and lit) — right, back; Wheel chandelier (Its candles burn) — middle, back; Candle table (A mug and a candle) — right, middle; Stairs (Up to the rooms) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the hearth, the chandelier's candles, a candle on a table); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the hearth, the chandelier's candles, a candle on a table. Time of day: day; weather: clear.\nMust not show: windows on the river; musicians.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "hall-b-gpt": {
+  "tag": "hall-b-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/hall-b-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.046971,
+  "usage": {
+   "textInputTokens": 379,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 60.4,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nThe things, as drawn: Portcullis (Raised) — left, back; Brazier (The coals glow) — middle, middle; Wall torch (Not lit) — middle, middle; Spear rack (Six spears) — right, middle; Guard hatch (The shutter is closed) — middle, middle; Wall stair (Wooden and steep) — right, back; Iron-bound chest (Locked) — right, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a brazier by the wall; the wall torch is not lit); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a brazier by the wall; the wall torch is not lit. Time of day: day; weather: clear.\nMust not show: riders; a throne.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "inn-a-gpt2": {
+  "tag": "inn-a-gpt2",
+  "painter": "gpt2",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2",
+  "file": "docs/runs/engine-2d-3c/paint/inn-a-gpt2.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.136086,
+  "usage": {
+   "textInputTokens": 270,
+   "imageInputTokens": 672,
+   "outputTokens": 4312
+  },
+  "seconds": 70.6,
+  "prompt": "A finished painting of one place in a fantasy role-playing game, in the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nEvery one of these things is in the picture, each clearly visible where a player could point at it: Quay door (a door, closed): A heavy door, barred; Counter (a counter): The landlady keeps behind it; Barrels (a barrel): Ale from upriver; Hearth (a hearth, lit): A fire is laid and lit; Wheel chandelier (a wheel, lit): Its candles burn; Candle table (a table, lit): A mug and a candle; Stairs (a stair): Up to the rooms.\nThe light: the hearth, the chandelier's candles, a candle on a table. Daytime, clear weather.\nEye level, a painter's perspective with depth; the light comes from the sources named.\nMust not show: windows on the river; musicians.\nNo people, no figures, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "region-gpt": {
+  "tag": "region-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/region-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047091,
+  "usage": {
+   "textInputTokens": 403,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 38.4,
+  "prompt": "Paint over the first image. It is a flat sketch of a region map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are roads and tracks.\nThe places on it, each a small thing at its exact spot: a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a waypoint on a road: a wooden signpost with two arms (a rutted track over the moor with a ford) — middle centre; a village: a small cluster of four cottage roofs (a huddle of slate-roofed cottages by a beck) — upper right; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame exactly: do not zoom in or crop.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/region-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "town-reach-gpt": {
+  "tag": "town-reach-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/town-reach-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047491,
+  "usage": {
+   "textInputTokens": 483,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 37.1,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: an inn: one large house under a big roof with a fenced yard beside it (a tall inn on the quay) — lower centre; a hall: a house inside a walled court with a gate in its front wall (a stone hall with a gatehouse) — upper centre; a plain cairn of grey stones (a narrow stone counting house) — middle centre; a temple: a hall-like building with a tall pointed tower (a temple with a green copper roof) — middle left; a bridge: a stone bridge crossing a stretch of river (an old stone bridge of three arches) — lower centre; a village: a small cluster of four cottage roofs (a huddle of slate-roofed cottages by a beck) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/town-reach-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "town-greywater-gpt": {
+  "tag": "town-greywater-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/town-greywater-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047251,
+  "usage": {
+   "textInputTokens": 435,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 35.9,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: a mine: a timber headframe with its wheel beside a grey spoil heap (a timber office with a weighbridge) — middle centre; a temple: a hall-like building with a tall pointed tower (a small slate chapel) — middle left; a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/town-greywater-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "region-gpt2": {
+  "tag": "region-gpt2",
+  "painter": "gpt2",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2",
+  "file": "docs/runs/engine-2d-3c/paint/region-gpt2.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.144011,
+  "usage": {
+   "textInputTokens": 383,
+   "imageInputTokens": 1592,
+   "outputTokens": 4312
+  },
+  "seconds": 93.8,
+  "prompt": "Paint over the first image. It is a flat sketch of a region map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are roads and tracks.\nThe places on it, each a small thing at its exact spot: a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a waypoint on a road: a wooden signpost with two arms (a rutted track over the moor with a ford) — middle centre; a village: a small cluster of four cottage roofs (a huddle of slate-roofed cottages by a beck) — upper right; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame exactly: do not zoom in or crop.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/region-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "coast-town-gullhaven-nano": {
+  "tag": "coast-town-gullhaven-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 21.2,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue water along the bottom is the sea with a pale strip of shore, the light brown lines are roads leaving the town.\nHouses as roofs of timber and thatch and slate seen from above, each with its yard; never a row of identical boxes.\nThe places on it, each a small thing at its exact spot: a harbour: a stone quay with a wooden pier and a moored boat on the water (a stone quay of fishing boats and drying nets) — lower centre; an inn: one large house under a big roof with a fenced yard beside it (a crooked tavern with a gull on its sign) — middle centre; a market: three stalls under striped awnings on a paved patch (a covered market of fish and salt) — middle centre; a tower: one tall round stone tower with a pointed roof (a white lighthouse on the mole) — lower centre; a plain cairn of grey stones (a tall narrow house with a weather vane) — lower centre; a gate: a gatehouse of two stone towers with an arch between, wall stubs on each side (a stone gate with a portcullis) — lower left; a waypoint on a road: a wooden signpost with two arms (a sandy track under tall pine trees) — middle right; a tower: one tall round stone tower with a pointed roof (a broken stone watchtower on the headland) — upper left.\nTurn it into a finished painted map in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3c/coast/sketch/coast-town-gullhaven-sketch-ticks.png",
+   "public/preview/live2d/coast/style.jpg"
+  ]
+ },
+ "coast-town-gullhaven-nano-detail": {
+  "tag": "coast-town-gullhaven-nano-detail",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano-detail.jpg",
+  "width": 2752,
+  "height": 1536,
+  "usd": 0.15,
+  "seconds": 21.2,
+  "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano.jpg"
+  ]
+ },
+ "coast-town-hollow-nano": {
+  "tag": "coast-town-hollow-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue water along the bottom is the sea with a pale strip of shore, the light brown lines are roads leaving the town.\nHouses as roofs of timber and thatch and slate seen from above, each with its yard; never a row of identical boxes.\nThe places on it, each a small thing at its exact spot: a plain cairn of grey stones (a long loft hung with nets) — upper right; a plain cairn of grey stones (a squat smokehouse trailing smoke) — middle centre; a temple: a hall-like building with a tall pointed tower (a little shrine of shells and driftwood) — middle left; a plain cairn of grey stones (a timber slipway into the cove) — lower centre; a waypoint on a road: a wooden signpost with two arms (a sandy track under tall pine trees) — upper centre; a camp: two canvas tents and a small campfire (lean-tos and a fire pit hidden in the dunes) — upper right.\nTurn it into a finished painted map in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3c/coast/sketch/coast-town-hollow-sketch-ticks.png",
+   "public/preview/live2d/coast/style.jpg"
+  ]
+ },
+ "coast-town-hollow-nano-detail": {
+  "tag": "coast-town-hollow-nano-detail",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano-detail.jpg",
+  "width": 2752,
+  "height": 1536,
+  "usd": 0.15,
+  "seconds": 24.2,
+  "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano.jpg"
+  ]
+ }
+}

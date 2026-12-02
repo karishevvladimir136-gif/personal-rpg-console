@@ -211,3 +211,17 @@ export function pictureLights(state: EngineSceneState, theme: PlaceTheme): Compo
     return { x: row.x!, y: row.y!, radius: burning ? 0.34 : 0.24, color: burning ? FIRE : hexRgb(own.color), strength: burning ? 1.3 : 1, flicker: burning ? 0.85 : own.flicker };
   });
 }
+
+/** ENGINE_2D_3C: the (b) layer over a painting — only the things whose hotspot the sheet placed (`placedBy: "sheet"`: the
+ * ruler did not find them on the painting), each drawn as scene (b) draws it, centred on its hotspot, so a lost thing is
+ * still there to see and click. No floor, walls, people or lights: the painting is the place. Null when nothing is lost. */
+export function overlayScene(state: EngineSceneState, theme: PlaceTheme): ComposedScene | null {
+  const lost = state.features.filter((row) => row.placedBy === "sheet" && row.x !== null && row.y !== null);
+  if (!lost.length) return null;
+  const composed = composeScene({ ...state, features: lost, people: [] }, theme);
+  const props = composed.props.map((row) => {
+    const feature = lost.find((item) => item.key === row.key)!;
+    return { ...row, x: clamp(Math.round(feature.x! * composed.cols - row.w / 2), 0, composed.cols - row.w), y: clamp(Math.round(feature.y! * composed.rows - row.h / 2), 0, composed.rows - row.h) };
+  });
+  return { ...composed, props, figures: [], lights: [], stream: null };
+}

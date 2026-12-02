@@ -2,7 +2,7 @@
 // town scale (region-shader.ts). It draws the region-state JSON it is given at the
 // map's art resolution, scales it up, reports the key it drew, and says where each
 // mark sits on screen so the caller can pick a click; the words come from the state.
-import { townRiverY, type EngineRegionState, type Terrain } from "../live2d/engine/region-state.ts";
+import { townCoastY, townRiverY, townWaterOf, type EngineRegionState, type Terrain } from "../live2d/engine/region-state.ts";
 import { MAX_MARKS, MAX_RIVER, MAX_ROUTES, REGION_FRAGMENT } from "./region-shader.ts";
 import { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 import { MAP_THEMES, paletteLut, paletteOf } from "./themes.ts";
@@ -10,7 +10,7 @@ import { mapThingOf } from "./region-things.ts";
 import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 
 export const MAP_ART = { width: 320, height: 192 } as const;
-const TERRAIN_BIT: Record<Terrain, number> = { moor: 1, hills: 2, river: 4, forest: 8, road: 16 };
+const TERRAIN_BIT: Record<Terrain, number> = { moor: 1, hills: 2, river: 4, forest: 8, road: 16, coast: 32 };
 const KNOW = { visited: 0, known: 1, rumoured: 2 } as const;
 const bits = (terrain: readonly Terrain[]) => terrain.reduce((sum, row) => sum | TERRAIN_BIT[row], 0);
 const seedOf = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
@@ -40,7 +40,8 @@ export function partyPoint(state: EngineRegionState): { x: number; y: number } |
  * It is land, unlabelled and unclickable; it never marks a place. */
 export function riverCourse(state: EngineRegionState): { x: number; y: number }[] {
   if (state.scale === "town") {
-    if (!state.terrain.includes("river")) return [];
+    // ENGINE_2D_3C: a coast town's water is the sea along the bottom (coastLine); it takes the river's place
+    if (townWaterOf(state.terrain) !== "river") return [];
     const y = townRiverY(state.seed); // the town layout keeps the places off it (region-state)
     return [{ x: -0.02, y: y - 0.03 }, { x: 0.35, y: y + 0.02 }, { x: 0.7, y: y - 0.02 }, { x: 1.02, y: y + 0.04 }];
   }
@@ -52,6 +53,9 @@ export function riverCourse(state: EngineRegionState): { x: number; y: number }[
   const dx = last.x - prev.x, dy = last.y - prev.y, k = Math.hypot(dx, dy) || 1;
   return [{ x: -0.02, y: first.y + 0.12 }, ...by, { x: last.x + (dx / k) * 0.4, y: last.y + (dy / k) * 0.4 }].slice(0, MAX_RIVER);
 }
+
+/** ENGINE_2D_3C: at town scale, the height (0..1) below which a coast town's sea lies; 0 — no sea. */
+export const coastLine = (state: EngineRegionState) => (state.scale === "town" && townWaterOf(state.terrain) === "coast" ? townCoastY(state.seed) : 0);
 
 /** A mark's box on screen (CSS pixels from the canvas's top-left). */
 export type MapPick = { key: string; left: number; top: number; width: number; height: number };
@@ -117,7 +121,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch", "uTicks", "uTaps"] as const;
+  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch", "uTicks", "uTaps", "uCoast"] as const;
   const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
@@ -140,6 +144,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     const river = riverCourse(state), riverData = new Float32Array(MAX_RIVER * 2);
     river.forEach((row, i) => riverData.set([row.x, row.y], i * 2));
     gl.uniform2fv(loc.uRiver, riverData); gl.uniform1i(loc.uRiverCount, river.length);
+    gl.uniform1f(loc.uCoast, coastLine(state));
     const party = partyPoint(state);
     gl.uniform4f(loc.uParty, party?.x ?? 0, party?.y ?? 0, party ? 1 : 0, 0);
     dirty = false;

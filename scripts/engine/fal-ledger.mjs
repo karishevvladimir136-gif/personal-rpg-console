@@ -13,9 +13,14 @@ import path from "node:path";
 export let LEDGER = "docs/runs/engine-2d-2-ledger.json";
 export let CEILING_USD = 30;
 export let GUARD_USD = 28;
-/** ENGINE_2D_3A: a later stage keeps its own ledger, ceiling and guard (its scripts call this before any paid call). */
-export function configureLedger({ ledger, ceiling, guard }) {
+/** ENGINE_2D_3A: a later stage keeps its own ledger, ceiling and guard (its scripts call this before any paid call).
+ * ENGINE_2D_3C: `lock` — the stage that locks it keeps it: a later configure (an older stage's ledger module imported by a
+ * shared script) changes nothing, so no paid call of this stage lands in another stage's ledger. */
+let locked = false;
+export function configureLedger({ ledger, ceiling, guard, lock = false }) {
+  if (locked) return;
   LEDGER = ledger; CEILING_USD = ceiling; GUARD_USD = guard;
+  if (lock) locked = true;
 }
 
 /** The licence line each model's fal page shows, quoted when it was read (2026-12-01), before the model's first call. */
@@ -103,7 +108,8 @@ export async function falCall(call) {
   if (total + estimate > GUARD_USD) throw new Stop(`guard: ${total.toFixed(4)} + ${estimate.toFixed(4)} would pass $${GUARD_USD}`);
   const first = !rows.some((row) => row.endpoint === call.endpoint);
   const started = Date.now();
-  const entry = { n: rows.length + 1, at: now(), endpoint: call.endpoint, purpose: call.purpose, input: call.inputSize, units: `${call.units} ${price.unit} (${call.unitsNote})`,
+  // ENGINE_2D_3C: every line says which door the call went through (fal here; OpenAI through openai-image.ts)
+  const entry = { n: rows.length + 1, at: now(), door: "fal", endpoint: call.endpoint, purpose: call.purpose, input: call.inputSize, units: `${call.units} ${price.unit} (${call.unitsNote})`,
     price: `$${price.unit_price} per ${price.unit.replace(/s$/, "")}`, ...(first ? { licence: licence.line, licencePage: licence.page } : {}) };
   const finish = (extra) => {
     const latest = readLedger();

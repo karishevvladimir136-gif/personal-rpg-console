@@ -206,7 +206,9 @@ export async function paintPrompt3(id, setDir = `${SET_3A}/sketch`, options = {}
     const looks = options.looks ?? (await import("./engine-2d-3a-sheets.mjs")).looksOf(id);
     return [
       `Paint over the first image. It is a flat sketch of ${town ? "a town's map" : "a region map"} for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.`,
-      MAP_LAND[town ? "town" : "region"],
+      // ENGINE_2D_3C: `land` — the legend of a coast town (the sea along the bottom); `houses` — the house words (item 9)
+      options.land ?? MAP_LAND[town ? "town" : "region"],
+      ...(options.houses ? [options.houses] : []),
       `The places on it, each a small thing at its exact spot: ${map.marks.map((row) => `${mapThingWords(row.kind)}${looks[row.key] ? ` (${looks[row.key]})` : ""} — ${whereMap(positions[id].positions[row.key])}`).join("; ")}.`,
       `Turn it into a finished painted map in the style of the second image (${style}).`,
       `${rule} Keep the river's course, every road and street, and every place at exactly its spot and about its size.`,
@@ -295,15 +297,16 @@ if (command === "prompt3") console.log(await paintPrompt3(id, flag3("--set") ?? 
 
 /** Item 6: the detail pass — the painting itself edited again at 2K (2048 px class) on Nano Banana Pro, «add detail
  * inside the lines; move nothing»; the ruler decides whether it is kept. */
+/** ENGINE_2D_3C: the detail pass's words, shared (3C makes the pass the default town step). */
+export const DETAIL_PROMPT = [
+  "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.",
+  "Move nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.",
+  "No text, no letters, no labels, no signature, no frame, no border.",
+].join("\n");
 export async function detailPass(tag) {
   const results = readResults3();
   const base = results[tag];
   if (!base) throw new Error(`no painting ${tag}`);
-  const prompt = [
-    "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.",
-    "Move nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.",
-    "No text, no letters, no labels, no signature, no frame, no border.",
-  ].join("\n");
-  return paint3(base.id, "nano", { tag: `${tag}-detail`, prompt, resolution: "2K", purpose: "Part 2 item 6 detail pass", firstFile: base.file });
+  return paint3(base.id, "nano", { tag: `${tag}-detail`, prompt: DETAIL_PROMPT, resolution: "2K", purpose: "Part 2 item 6 detail pass", firstFile: base.file });
 }
 if (command === "detail") await detailPass(id);

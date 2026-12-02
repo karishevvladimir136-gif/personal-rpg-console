@@ -1,0 +1,1163 @@
+{
+ "inn-a-gpt": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-3c/paint/inn-a-gpt.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011216,
+  "parsed": true,
+  "width": 1536,
+  "height": 864,
+  "items": [
+   {
+    "key": "quay-door",
+    "found": true,
+    "x": 0.89,
+    "y": 0.5,
+    "confidence": 0.9
+   },
+   {
+    "key": "counter",
+    "found": true,
+    "x": 0.56,
+    "y": 0.58,
+    "confidence": 0.95
+   },
+   {
+    "key": "barrels",
+    "found": true,
+    "x": 0.72,
+    "y": 0.45,
+    "confidence": 0.93
+   },
+   {
+    "key": "hearth",
+    "found": true,
+    "x": 0.14,
+    "y": 0.45,
+    "confidence": 0.96
+   },
+   {
+    "key": "chandelier",
+    "found": true,
+    "x": 0.51,
+    "y": 0.13,
+    "confidence": 0.97
+   },
+   {
+    "key": "candle-table",
+    "found": true,
+    "x": 0.17,
+    "y": 0.78,
+    "confidence": 0.93
+   },
+   {
+    "key": "stairs",
+    "found": true,
+    "x": 0.3,
+    "y": 0.4,
+    "confidence": 0.94
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "mine-a-gpt": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-3c/paint/mine-a-gpt.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007748,
+  "parsed": true,
+  "width": 1536,
+  "height": 864,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "found": true,
+    "x": 0.62,
+    "y": 0.47,
+    "confidence": 0.93
+   },
+   {
+    "key": "headframe",
+    "found": true,
+    "x": 0.62,
+    "y": 0.3,
+    "confidence": 0.95
+   },
+   {
+    "key": "spoil-heap",
+    "found": true,
+    "x": 0.43,
+    "y": 0.4,
+    "confidence": 0.93
+   },
+   {
+    "key": "lamp-shed",
+    "found": true,
+    "x": 0.86,
+    "y": 0.42,
+    "confidence": 0.9
+   },
+   {
+    "key": "ore-cart",
+    "found": true,
+    "x": 0.41,
+    "y": 0.57,
+    "confidence": 0.9
+   },
+   {
+    "key": "old-fence",
+    "found": true,
+    "x": 0.85,
+    "y": 0.72,
+    "confidence": 0.88
+   },
+   {
+    "key": "track-down",
+    "found": true,
+    "x": 0.25,
+    "y": 0.78,
+    "confidence": 0.85
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "village-a-gpt": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-3c/paint/village-a-gpt.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007638,
+  "parsed": true,
+  "width": 1536,
+  "height": 864,
+  "items": [
+   {
+    "key": "well",
+    "found": true,
+    "x": 0.65,
+    "y": 0.58,
+    "confidence": 0.97
+   },
+   {
+    "key": "reeve-house",
+    "found": true,
+    "x": 0.89,
+    "y": 0.4,
+    "confidence": 0.85
+   },
+   {
+    "key": "red-stall",
+    "found": true,
+    "x": 0.11,
+    "y": 0.65,
+    "confidence": 0.9
+   },
+   {
+    "key": "oil-stall",
+    "found": true,
+    "x": 0.27,
+    "y": 0.55,
+    "confidence": 0.8
+   },
+   {
+    "key": "lantern",
+    "found": true,
+    "x": 0.319,
+    "y": 0.39,
+    "confidence": 0.95
+   },
+   {
+    "key": "crier-stage",
+    "found": true,
+    "x": 0.45,
+    "y": 0.55,
+    "confidence": 0.93
+   },
+   {
+    "key": "north-arch",
+    "found": true,
+    "x": 0.67,
+    "y": 0.36,
+    "confidence": 0.95
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "road-a-gpt": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-3c/paint/road-a-gpt.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.008584,
+  "parsed": true,
+  "width": 1536,
+  "height": 864,
+  "items": [
+   {
+    "key": "signpost",
+    "found": true,
+    "x": 0.09,
+    "y": 0.43,
+    "confidence": 0.95
+   },
+   {
+    "key": "ford",
+    "found": true,
+    "x": 0.6,
+    "y": 0.62,
+    "confidence": 0.9
+   },
+   {
+    "key": "stakes",
+    "found": true,
+    "x": 0.62,
+    "y": 0.55,
+    "confidence": 0.92
+   },
+   {
+    "key": "old-piles",
+    "found": true,
+    "x": 0.42,
+    "y": 0.46,
+    "confidence": 0.9
+   },
+   {
+    "key": "boulders",
+    "found": true,
+    "x": 0.72,
+    "y": 0.9,
+    "confidence": 0.9
+   },
+   {
+    "key": "road-west",
+    "found": true,
+    "x": 0.22,
+    "y": 0.86,
+    "confidence": 0.85
+   },
+   {
+    "key": "road-east",
+    "found": true,
+    "x": 0.8,
+    "y": 0.35,
+    "confidence": 0.85
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [
+   {
+    "what": "second set of burnt piles",
+    "detail": "A second cluster of burnt, charred piles stands on the right bank, around x 0.9, y 0.45. The sheet mentions only one set of old bridge piles. It is probably the other abutment of the same bridge, but it is a notable extra structure."
+   }
+  ],
+  "peopleInBackground": false
+ },
+ "hall-a-gpt": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-3c/paint/hall-a-gpt.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.012292,
+  "parsed": true,
+  "width": 1536,
+  "height": 864,
+  "items": [
+   {
+    "key": "portcullis",
+    "found": true,
+    "x": 0.4,
+    "y": 0.09,
+    "confidence": 0.95
+   },
+   {
+    "key": "brazier",
+    "found": true,
+    "x": 0.633,
+    "y": 0.6,
+    "confidence": 0.93
+   },
+   {
+    "key": "wall-torch",
+    "found": true,
+    "x": 0.25,
+    "y": 0.28,
+    "confidence": 0.85
+   },
+   {
+    "key": "spear-rack",
+    "found": true,
+    "x": 0.73,
+    "y": 0.6,
+    "confidence": 0.9
+   },
+   {
+    "key": "guard-hatch",
+    "found": true,
+    "x": 0.12,
+    "y": 0.37,
+    "confidence": 0.88
+   },
+   {
+    "key": "wall-stair",
+    "found": true,
+    "x": 0.9,
+    "y": 0.4,
+    "confidence": 0.93
+   },
+   {
+    "key": "chest",
+    "found": true,
+    "x": 0.145,
+    "y": 0.71,
+    "confidence": 0.85
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [
+   {
+    "what": "Arched wooden door",
+    "detail": "An iron-banded arched door stands at the foot of the wall stair, right of centre. The sheet lists no door in the yard, only a guard hatch, so players could take it as an extra entrance."
+   }
+  ],
+  "peopleInBackground": false
+ },
+ "mine-a-nano": {
+  "id": "mine",
+  "file": "docs/runs/engine-2d-3c/paint/mine-a-nano.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011808,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "found": true,
+    "x": 0.6,
+    "y": 0.57,
+    "confidence": 0.95
+   },
+   {
+    "key": "headframe",
+    "found": true,
+    "x": 0.62,
+    "y": 0.22,
+    "confidence": 0.96
+   },
+   {
+    "key": "spoil-heap",
+    "found": true,
+    "x": 0.38,
+    "y": 0.58,
+    "confidence": 0.95
+   },
+   {
+    "key": "lamp-shed",
+    "found": true,
+    "x": 0.86,
+    "y": 0.48,
+    "confidence": 0.8
+   },
+   {
+    "key": "ore-cart",
+    "found": true,
+    "x": 0.65,
+    "y": 0.78,
+    "confidence": 0.7
+   },
+   {
+    "key": "old-fence",
+    "found": true,
+    "x": 0.15,
+    "y": 0.76,
+    "confidence": 0.75
+   },
+   {
+    "key": "track-down",
+    "found": true,
+    "x": 0.22,
+    "y": 0.62,
+    "confidence": 0.85
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "village-a-nano": {
+  "id": "village",
+  "file": "docs/runs/engine-2d-3c/paint/village-a-nano.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007028,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "items": [
+   {
+    "key": "well",
+    "found": true,
+    "x": 0.5,
+    "y": 0.45,
+    "confidence": 0.97
+   },
+   {
+    "key": "reeve-house",
+    "found": true,
+    "x": 0.15,
+    "y": 0.4,
+    "confidence": 0.9
+   },
+   {
+    "key": "red-stall",
+    "found": true,
+    "x": 0.36,
+    "y": 0.5,
+    "confidence": 0.93
+   },
+   {
+    "key": "oil-stall",
+    "found": true,
+    "x": 0.83,
+    "y": 0.5,
+    "confidence": 0.85
+   },
+   {
+    "key": "lantern",
+    "found": true,
+    "x": 0.87,
+    "y": 0.27,
+    "confidence": 0.97
+   },
+   {
+    "key": "crier-stage",
+    "found": true,
+    "x": 0.77,
+    "y": 0.85,
+    "confidence": 0.9
+   },
+   {
+    "key": "north-arch",
+    "found": true,
+    "x": 0.65,
+    "y": 0.3,
+    "confidence": 0.93
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "road-a-nano": {
+  "id": "road",
+  "file": "docs/runs/engine-2d-3c/paint/road-a-nano.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011684,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "items": [
+   {
+    "key": "signpost",
+    "found": true,
+    "x": 0.17,
+    "y": 0.35,
+    "confidence": 0.95
+   },
+   {
+    "key": "ford",
+    "found": true,
+    "x": 0.68,
+    "y": 0.6,
+    "confidence": 0.85
+   },
+   {
+    "key": "stakes",
+    "found": true,
+    "x": 0.85,
+    "y": 0.6,
+    "confidence": 0.85
+   },
+   {
+    "key": "old-piles",
+    "found": true,
+    "x": 0.57,
+    "y": 0.45,
+    "confidence": 0.9
+   },
+   {
+    "key": "boulders",
+    "found": true,
+    "x": 0.37,
+    "y": 0.43,
+    "confidence": 0.93
+   },
+   {
+    "key": "road-west",
+    "found": true,
+    "x": 0.4,
+    "y": 0.9,
+    "confidence": 0.75
+   },
+   {
+    "key": "road-east",
+    "found": true,
+    "x": 0.78,
+    "y": 0.3,
+    "confidence": 0.85
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "inn-a-nano": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-3c/paint/inn-a-nano.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.010076,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "items": [
+   {
+    "key": "quay-door",
+    "found": true,
+    "x": 0.36,
+    "y": 0.48,
+    "confidence": 0.85
+   },
+   {
+    "key": "counter",
+    "found": true,
+    "x": 0.14,
+    "y": 0.64,
+    "confidence": 0.9
+   },
+   {
+    "key": "barrels",
+    "found": true,
+    "x": 0.08,
+    "y": 0.4,
+    "confidence": 0.93
+   },
+   {
+    "key": "hearth",
+    "found": true,
+    "x": 0.62,
+    "y": 0.55,
+    "confidence": 0.96
+   },
+   {
+    "key": "chandelier",
+    "found": true,
+    "x": 0.48,
+    "y": 0.13,
+    "confidence": 0.96
+   },
+   {
+    "key": "candle-table",
+    "found": true,
+    "x": 0.33,
+    "y": 0.88,
+    "confidence": 0.93
+   },
+   {
+    "key": "stairs",
+    "found": true,
+    "x": 0.88,
+    "y": 0.6,
+    "confidence": 0.92
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "hall-a-nano": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-3c/paint/hall-a-nano.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.013102,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "items": [
+   {
+    "key": "portcullis",
+    "found": true,
+    "x": 0.16,
+    "y": 0.27,
+    "confidence": 0.95
+   },
+   {
+    "key": "brazier",
+    "found": true,
+    "x": 0.39,
+    "y": 0.72,
+    "confidence": 0.95
+   },
+   {
+    "key": "wall-torch",
+    "found": true,
+    "x": 0.33,
+    "y": 0.44,
+    "confidence": 0.85
+   },
+   {
+    "key": "spear-rack",
+    "found": false,
+    "x": null,
+    "y": null,
+    "confidence": 0.8
+   },
+   {
+    "key": "guard-hatch",
+    "found": false,
+    "x": null,
+    "y": null,
+    "confidence": 0.85
+   },
+   {
+    "key": "wall-stair",
+    "found": true,
+    "x": 0.86,
+    "y": 0.68,
+    "confidence": 0.93
+   },
+   {
+    "key": "chest",
+    "found": true,
+    "x": 0.65,
+    "y": 0.9,
+    "confidence": 0.92
+   }
+  ],
+  "n": 7,
+  "found": 5,
+  "lost": [
+   "spear-rack",
+   "guard-hatch"
+  ],
+  "contradictions": [
+   {
+    "what": "Spear rack holds five spears",
+    "detail": "The sheet calls for six spears in the rack, but only five are drawn. A further spear leans separately at the far left edge."
+   },
+   {
+    "what": "Guard hatch shutter is open",
+    "detail": "The sheet says the shutter is closed, but the upper shutter is swung wide open, showing a dark opening above the closed lower door."
+   }
+  ],
+  "peopleInBackground": false
+ },
+ "hall-a-nano-r": {
+  "id": "hall",
+  "file": "docs/runs/engine-2d-3c/paint/hall-a-nano-r.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011422,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "items": [
+   {
+    "key": "portcullis",
+    "found": true,
+    "x": 0.19,
+    "y": 0.38,
+    "confidence": 0.93
+   },
+   {
+    "key": "brazier",
+    "found": true,
+    "x": 0.39,
+    "y": 0.67,
+    "confidence": 0.93
+   },
+   {
+    "key": "wall-torch",
+    "found": true,
+    "x": 0.34,
+    "y": 0.49,
+    "confidence": 0.85
+   },
+   {
+    "key": "spear-rack",
+    "found": false,
+    "x": null,
+    "y": null,
+    "confidence": 0.8
+   },
+   {
+    "key": "guard-hatch",
+    "found": true,
+    "x": 0.74,
+    "y": 0.55,
+    "confidence": 0.9
+   },
+   {
+    "key": "wall-stair",
+    "found": true,
+    "x": 0.86,
+    "y": 0.5,
+    "confidence": 0.85
+   },
+   {
+    "key": "chest",
+    "found": true,
+    "x": 0.67,
+    "y": 0.89,
+    "confidence": 0.93
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": [
+   "spear-rack"
+  ],
+  "contradictions": [
+   {
+    "what": "Wrong number of spears",
+    "detail": "The spear rack holds five spears, not the six the sheet requires."
+   }
+  ],
+  "peopleInBackground": false
+ },
+ "mine-old": {
+  "id": "mine",
+  "file": "public/preview/live2d/greywater/mine.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.007026,
+  "parsed": true,
+  "width": 1344,
+  "height": 768,
+  "items": [
+   {
+    "key": "mine-mouth",
+    "found": true,
+    "x": 0.34,
+    "y": 0.37,
+    "confidence": 0.85
+   },
+   {
+    "key": "headframe",
+    "found": true,
+    "x": 0.34,
+    "y": 0.17,
+    "confidence": 0.9
+   },
+   {
+    "key": "spoil-heap",
+    "found": true,
+    "x": 0.72,
+    "y": 0.28,
+    "confidence": 0.85
+   },
+   {
+    "key": "lamp-shed",
+    "found": true,
+    "x": 0.88,
+    "y": 0.45,
+    "confidence": 0.85
+   },
+   {
+    "key": "ore-cart",
+    "found": true,
+    "x": 0.72,
+    "y": 0.57,
+    "confidence": 0.8
+   },
+   {
+    "key": "old-fence",
+    "found": true,
+    "x": 0.28,
+    "y": 0.73,
+    "confidence": 0.85
+   },
+   {
+    "key": "track-down",
+    "found": true,
+    "x": 0.65,
+    "y": 0.65,
+    "confidence": 0.6
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "village-old": {
+  "id": "village",
+  "file": "public/preview/live2d/greywater/village.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.016366,
+  "parsed": true,
+  "width": 1344,
+  "height": 768,
+  "items": [
+   {
+    "key": "well",
+    "found": true,
+    "x": 0.4,
+    "y": 0.4,
+    "confidence": 0.95
+   },
+   {
+    "key": "reeve-house",
+    "found": false,
+    "x": null,
+    "y": null,
+    "confidence": 0.7
+   },
+   {
+    "key": "red-stall",
+    "found": true,
+    "x": 0.17,
+    "y": 0.8,
+    "confidence": 0.9
+   },
+   {
+    "key": "oil-stall",
+    "found": true,
+    "x": 0.83,
+    "y": 0.8,
+    "confidence": 0.6
+   },
+   {
+    "key": "lantern",
+    "found": true,
+    "x": 0.71,
+    "y": 0.27,
+    "confidence": 0.55
+   },
+   {
+    "key": "crier-stage",
+    "found": true,
+    "x": 0.81,
+    "y": 0.35,
+    "confidence": 0.93
+   },
+   {
+    "key": "north-arch",
+    "found": true,
+    "x": 0.89,
+    "y": 0.17,
+    "confidence": 0.9
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": [
+   "reeve-house"
+  ],
+  "contradictions": [
+   {
+    "what": "Reeve's house door closed",
+    "detail": "The large arched wooden door of the stone building is shut, but the sheet says the reeve's door stands open."
+   },
+   {
+    "what": "Armed figure by the arch",
+    "detail": "A figure holding a spear or halberd stands at the right edge near the north arch and looks like a guard. The sheet mentions none."
+   }
+  ],
+  "peopleInBackground": true
+ },
+ "road-old": {
+  "id": "road",
+  "file": "public/preview/live2d/greywater/road.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.006872,
+  "parsed": true,
+  "width": 1344,
+  "height": 768,
+  "items": [
+   {
+    "key": "signpost",
+    "found": true,
+    "x": 0.13,
+    "y": 0.45,
+    "confidence": 0.93
+   },
+   {
+    "key": "ford",
+    "found": true,
+    "x": 0.5,
+    "y": 0.42,
+    "confidence": 0.85
+   },
+   {
+    "key": "stakes",
+    "found": true,
+    "x": 0.66,
+    "y": 0.33,
+    "confidence": 0.88
+   },
+   {
+    "key": "old-piles",
+    "found": true,
+    "x": 0.85,
+    "y": 0.22,
+    "confidence": 0.88
+   },
+   {
+    "key": "boulders",
+    "found": true,
+    "x": 0.78,
+    "y": 0.88,
+    "confidence": 0.8
+   },
+   {
+    "key": "road-west",
+    "found": true,
+    "x": 0.2,
+    "y": 0.9,
+    "confidence": 0.6
+   },
+   {
+    "key": "road-east",
+    "found": true,
+    "x": 0.68,
+    "y": 0.18,
+    "confidence": 0.6
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ },
+ "inn-old": {
+  "id": "inn",
+  "file": "public/preview/live2d/greywater/inn.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.013144,
+  "parsed": true,
+  "width": 1344,
+  "height": 768,
+  "items": [
+   {
+    "key": "quay-door",
+    "found": true,
+    "x": 0.07,
+    "y": 0.42,
+    "confidence": 0.8
+   },
+   {
+    "key": "counter",
+    "found": true,
+    "x": 0.45,
+    "y": 0.5,
+    "confidence": 0.95
+   },
+   {
+    "key": "barrels",
+    "found": true,
+    "x": 0.28,
+    "y": 0.8,
+    "confidence": 0.95
+   },
+   {
+    "key": "hearth",
+    "found": true,
+    "x": 0.7,
+    "y": 0.35,
+    "confidence": 0.95
+   },
+   {
+    "key": "chandelier",
+    "found": true,
+    "x": 0.57,
+    "y": 0.14,
+    "confidence": 0.93
+   },
+   {
+    "key": "candle-table",
+    "found": true,
+    "x": 0.92,
+    "y": 0.65,
+    "confidence": 0.9
+   },
+   {
+    "key": "stairs",
+    "found": true,
+    "x": 0.93,
+    "y": 0.22,
+    "confidence": 0.95
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [
+   {
+    "what": "Second door at the back",
+    "detail": "A heavy plank door with an iron ring handle is set in the back wall, left of the hearth. The sheet names only one door, the oak door to the wharf, so this reads as an extra exit."
+   },
+   {
+    "what": "Quay door ajar and unbarred",
+    "detail": "The wharf door on the left stands open a crack, with daylight at its edge. No bar is visible, though the sheet says the door is barred."
+   }
+  ],
+  "peopleInBackground": false
+ },
+ "hall-old": {
+  "id": "hall",
+  "file": "public/preview/live2d/greywater/hall.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.01309,
+  "parsed": true,
+  "width": 1344,
+  "height": 768,
+  "items": [
+   {
+    "key": "portcullis",
+    "found": true,
+    "x": 0.27,
+    "y": 0.27,
+    "confidence": 0.93
+   },
+   {
+    "key": "brazier",
+    "found": true,
+    "x": 0.507,
+    "y": 0.68,
+    "confidence": 0.95
+   },
+   {
+    "key": "wall-torch",
+    "found": true,
+    "x": 0.466,
+    "y": 0.45,
+    "confidence": 0.8
+   },
+   {
+    "key": "spear-rack",
+    "found": true,
+    "x": 0.745,
+    "y": 0.62,
+    "confidence": 0.6
+   },
+   {
+    "key": "guard-hatch",
+    "found": false,
+    "x": null,
+    "y": null,
+    "confidence": 0.8
+   },
+   {
+    "key": "wall-stair",
+    "found": true,
+    "x": 0.9,
+    "y": 0.4,
+    "confidence": 0.85
+   },
+   {
+    "key": "chest",
+    "found": true,
+    "x": 0.96,
+    "y": 0.82,
+    "confidence": 0.8
+   }
+  ],
+  "n": 7,
+  "found": 6,
+  "lost": [
+   "guard-hatch"
+  ],
+  "contradictions": [
+   {
+    "what": "Guard hatch shutter is open",
+    "detail": "The shutter flap hangs down open below the hatch and the wooden interior is visible. The sheet requires it closed."
+   }
+  ],
+  "peopleInBackground": false
+ },
+ "inn-a-gpt2": {
+  "id": "inn",
+  "file": "docs/runs/engine-2d-3c/paint/inn-a-gpt2.jpg",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.010916,
+  "parsed": true,
+  "width": 1536,
+  "height": 864,
+  "items": [
+   {
+    "key": "quay-door",
+    "found": true,
+    "x": 0.455,
+    "y": 0.45,
+    "confidence": 0.8
+   },
+   {
+    "key": "counter",
+    "found": true,
+    "x": 0.2,
+    "y": 0.6,
+    "confidence": 0.93
+   },
+   {
+    "key": "barrels",
+    "found": true,
+    "x": 0.07,
+    "y": 0.72,
+    "confidence": 0.95
+   },
+   {
+    "key": "hearth",
+    "found": true,
+    "x": 0.66,
+    "y": 0.62,
+    "confidence": 0.96
+   },
+   {
+    "key": "chandelier",
+    "found": true,
+    "x": 0.41,
+    "y": 0.1,
+    "confidence": 0.96
+   },
+   {
+    "key": "candle-table",
+    "found": true,
+    "x": 0.82,
+    "y": 0.8,
+    "confidence": 0.93
+   },
+   {
+    "key": "stairs",
+    "found": true,
+    "x": 0.88,
+    "y": 0.42,
+    "confidence": 0.94
+   }
+  ],
+  "n": 7,
+  "found": 7,
+  "lost": [],
+  "contradictions": [],
+  "peopleInBackground": false
+ }
+}

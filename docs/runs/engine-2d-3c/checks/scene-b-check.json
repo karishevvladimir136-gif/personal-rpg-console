@@ -1,0 +1,92 @@
+{
+  "route": "scene-b",
+  "base": "http://127.0.0.1:3107",
+  "at": "2026-12-02T03:21:54.754Z",
+  "steps": [
+    {
+      "name": "loads and draws the state it was sent",
+      "ok": true,
+      "key": "1jfc9s4"
+    },
+    {
+      "name": "a state update redraws",
+      "ok": true,
+      "from": "1jfc9s4",
+      "to": "1rts8ac"
+    },
+    {
+      "name": "a click on a hotspot yields its intent",
+      "ok": true,
+      "at": [
+        777,
+        311
+      ],
+      "expected": "Осматриваю Рудная тележка.",
+      "got": "Осматриваю Рудная тележка."
+    },
+    {
+      "name": "a click elsewhere writes nothing",
+      "ok": true,
+      "at": [
+        52,
+        560
+      ],
+      "got": ""
+    },
+    {
+      "name": "phone: every label ≥ 13 px and none covers a token",
+      "ok": true,
+      "labels": 6,
+      "small": [],
+      "covering": [],
+      "tokens": 2
+    },
+    {
+      "name": "phone: a two-finger pinch zooms",
+      "ok": true,
+      "zoom": 2.2
+    },
+    {
+      "name": "phone: zoomed, every label ≥ 13 px and none covers a token",
+      "ok": true,
+      "labels": 5,
+      "small": [],
+      "covering": [],
+      "tokens": 2
+    },
+    {
+      "name": "phone: zoomed, a tap still picks",
+      "ok": true,
+      "expected": "Осматриваю Стойка.",
+      "got": "Осматриваю Стойка."
+    },
+    {
+      "name": "phone: a one-finger drag pans and writes nothing",
+      "ok": true,
+      "from": "0,0",
+      "to": "-10,3",
+      "action": ""
+    }
+  ],
+  "errors": [],
+  "cold": [
+    {
+      "toFirstDrawMs": 6926,
+      "bytes": 692603,
+      "requests": 43
+    },
+    {
+      "toFirstDrawMs": 7605,
+      "bytes": 691279,
+      "requests": 42
+    }
+  ],
+  "offsite": [],
+  "browser": "chromium 158.0.8127.36",
+  "warm": {
+    "toFirstDrawMs": 8218,
+    "bytes": 15304,
+    "requests": 43
+  },
+  "pass": true
+}
