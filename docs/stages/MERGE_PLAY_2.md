@@ -159,3 +159,12 @@ walk-through (step 6) runs in the 2D position.
 top-down and in the room; the two-views flip) is merged after `two-hands-1` **if `docs/runs/effects-1-report.md` is on its
 branch when this stage starts**; otherwise left out and said so, like the town (amendment 2). Expected overlap: 3B's battle
 and figure files (effects-1 changes them additively) and `gl-battle*`.
+
+## Amendment 9 (2026-12-01 21:47 LA, the owner's Friends & Fables roll card: «а вот») — the roll card and the turn toast in the ribbon
+Form taken for amendment 7's ribbon cards (§6 item 2): **the roll card** — the actor's portrait, the check's name («Melee
+attack», «Stealth»), the bonuses spelled out («+5 Strength · +3 Proficiency»), the target in a corner (AC or DC — shown by
+default; the DM_LAYER_2 player agent asked for it, 12-02), one large die face with the rolled number, the sum line
+«2 + 8 = 10», the verdict word in the result colour (hit / miss / success / failure / critical); a natural 20 or 1 gets its
+own colour. The card is the rules' record drawn, never a second roll. **The turn toast** at the picture's edge («Your turn,
+Bren») when the initiative reaches the hero. Both in the merged branch's ribbon; screenshots in the report. Not taken:
+their collapsible «Thoughts» on the DM's message — our DM's private tail and hidden layer stay hidden by the stage rule.
