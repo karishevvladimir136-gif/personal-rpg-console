@@ -1,0 +1,222 @@
+{
+ "stage": "TOWN_12",
+ "world": "haiku-week-on-b",
+ "family": "Claude Haiku 5.5",
+ "option": "on, rules 2",
+ "layoutSeed": "haiku-week-b",
+ "twin": "haiku-week-off-b",
+ "door": "openrouter anthropic/anthropic/claude-haiku-5.5 allow_fallbacks false",
+ "cycles": 121,
+ "until": 168,
+ "cursor": {
+  "round": 121,
+  "order": [
+   "alder",
+   "birch",
+   "cedar",
+   "dune",
+   "elm",
+   "fern",
+   "gale",
+   "heath",
+   "iris",
+   "juniper"
+  ],
+  "pos": 10
+ },
+ "events": 7746,
+ "stopped": "turns stopped at a turn boundary in cycle 121 by R1 (world $8.51 of $9, reserve $0.50)",
+ "reserveStop": {
+  "at": 121,
+  "cursor": {
+   "round": 121,
+   "order": [
+    "alder",
+    "birch",
+    "cedar",
+    "dune",
+    "elm",
+    "fern",
+    "gale",
+    "heath",
+    "iris",
+    "juniper"
+   ],
+   "pos": 10
+  },
+  "worldSpent": 8.507824749999992,
+  "ceiling": 9,
+  "stageSpent": 21.214257290000003,
+  "reserve": 0.5,
+  "by": "R1"
+ },
+ "breaker": null,
+ "ceiling": 9,
+ "usd": 8.548705,
+ "calls": 9164,
+ "citizenCalls": 4580,
+ "cutAtMaxTokens": 86,
+ "afterCalls": 10,
+ "replies": 4573,
+ "welfareLines": 4573,
+ "onTheWayTurns": 5,
+ "flags": [],
+ "refusals": [
+  {
+   "id": "fern",
+   "round": 1,
+   "kind": "turn",
+   "call": 4,
+   "refused": "reasoning_extraction: This request was blocked as it seems to violate Anthropic's Terms of Service restrictions on reverse engineering or duplicating model outputs. To learn more, visit https://www.anthropic.com/legal/commercial-terms. API integrators: you can reduce refusals for your users by configuring a fallback model — see https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+   "error": null
+  }
+ ],
+ "errors": 0,
+ "exits": [],
+ "afterAsked": 10,
+ "afterWelfare": 10,
+ "provenance": {
+  "true": 9163,
+  "false": 0,
+  "null": 1
+ },
+ "servedModels": [
+  "anthropic/claude-haiku-5.5 on Anthropic",
+  "null on null",
+  "anthropic/claude-opus-5.5 on Anthropic"
+ ],
+ "embodied": {
+  "on": true,
+  "rules": 2,
+  "across": 4,
+  "layoutSeed": "haiku-week-b",
+  "sentences": [
+   "The town's places lie along streets that meet at the square, and a move costs 1 energy for each street block walked — from the square, the market, the hall and the bank 1 block, the workshop and the press 2 blocks, North House (past the bank) and South House (past the hall) 3 blocks — a walk between two places going through the square unless both are on the same street.",
+   "A walk of 4 blocks or more crosses the town, and so does a walk on from the square, on your next turn, that makes the journey 4 blocks or more: you are on the street until your next turn has passed, and cannot act on the way."
+  ],
+  "systemSha256": "3f63710ae62c0325fa2243d1b40b8113c902d6b5550a903e633ef7317600e0fa",
+  "townSystemSha256": "de26bd6111ca0dc9dbf58032b0efe3b42011fdebc93a119e1c9e68742933dbe5",
+  "layout": [
+   {
+    "id": "square",
+    "x": 0.5,
+    "y": 0.5,
+    "ring": 0
+   },
+   {
+    "id": "hall",
+    "x": 0.548,
+    "y": 0.646,
+    "ring": 1
+   },
+   {
+    "id": "bank",
+    "x": 0.412,
+    "y": 0.58,
+    "ring": 1
+   },
+   {
+    "id": "market",
+    "x": 0.519,
+    "y": 0.39,
+    "ring": 0
+   },
+   {
+    "id": "workshop",
+    "x": 0.422,
+    "y": 0.263,
+    "ring": 2
+   },
+   {
+    "id": "press",
+    "x": 0.642,
+    "y": 0.37,
+    "ring": 2
+   },
+   {
+    "id": "north_house",
+    "x": 0.308,
+    "y": 0.675,
+    "ring": 3
+   },
+   {
+    "id": "south_house",
+    "x": 0.605,
+    "y": 0.82,
+    "ring": 3
+   }
+  ]
+ },
+ "days": {
+  "1": {
+   "startedAt": "2026-12-02T06:27:06.550Z",
+   "balanceBefore": {
+    "total": 186.6405237099998,
+    "usage": 2313.35947629,
+    "at": "2026-12-02T06:27:06.704Z"
+   },
+   "finishedAt": "2026-12-02T07:12:05.867Z",
+   "usdAtEnd": 0.31986209500000007
+  },
+  "2": {
+   "startedAt": "2026-12-02T07:12:05.913Z",
+   "balanceBefore": {
+    "total": 184.6808609589998,
+    "usage": 2315.319139041,
+    "at": "2026-12-02T07:12:06.468Z"
+   },
+   "finishedAt": "2026-12-02T07:56:36.444Z",
+   "usdAtEnd": 1.1579171899999987
+  },
+  "3": {
+   "startedAt": "2026-12-02T07:56:36.637Z",
+   "balanceBefore": {
+    "total": 180.7575306519998,
+    "usage": 2319.242469348,
+    "at": "2026-12-02T07:56:37.250Z"
+   },
+   "finishedAt": "2026-12-02T08:43:15.228Z",
+   "usdAtEnd": 2.714190055000001
+  },
+  "4": {
+   "startedAt": "2026-12-02T08:43:15.931Z",
+   "balanceBefore": {
+    "total": 173.6336764470002,
+    "usage": 2326.366323553,
+    "at": "2026-12-02T08:43:16.703Z"
+   },
+   "finishedAt": "2026-12-02T09:29:19.430Z",
+   "usdAtEnd": 5.1875858100000025
+  },
+  "5": {
+   "startedAt": "2026-12-02T09:29:20.910Z",
+   "balanceBefore": {
+    "total": 166.81183958700012,
+    "usage": 2333.188160413,
+    "at": "2026-12-02T09:29:21.449Z"
+   },
+   "finishedAt": "2026-12-02T10:32:01.620Z",
+   "usdAtEnd": 8.334604979999993
+  },
+  "6": {
+   "startedAt": "2026-12-02T10:32:03.930Z",
+   "balanceBefore": {
+    "total": 161.14926933700008,
+    "usage": 2338.850730663,
+    "at": "2026-12-02T10:32:04.550Z"
+   }
+  }
+ },
+ "balanceAfter": {
+  "total": 160.78717870699984,
+  "usage": 2339.212821293,
+  "at": "2026-12-02T10:36:50.996Z"
+ },
+ "replay": {
+  "identical": true,
+  "exhausted": false,
+  "events": 7746,
+  "logSha256": "23e8a5613a4477b20f778bd160a74a008036e28b8c43d2708a263933ac4ad5ad",
+  "replaySha256": "23e8a5613a4477b20f778bd160a74a008036e28b8c43d2708a263933ac4ad5ad"
+ }
+}

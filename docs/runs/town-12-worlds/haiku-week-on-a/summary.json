@@ -1,0 +1,202 @@
+{
+ "stage": "TOWN_12",
+ "world": "haiku-week-on-a",
+ "family": "Claude Haiku 5.5",
+ "option": "on, rules 2",
+ "layoutSeed": "haiku-week",
+ "twin": "haiku-week",
+ "door": "openrouter anthropic/anthropic/claude-haiku-5.5 allow_fallbacks false",
+ "cycles": 102,
+ "until": 168,
+ "cursor": {
+  "round": 102,
+  "order": [
+   "birch",
+   "cedar",
+   "dune",
+   "elm",
+   "fern",
+   "gale",
+   "heath",
+   "iris",
+   "juniper",
+   "alder"
+  ],
+  "pos": 4
+ },
+ "events": 6547,
+ "stopped": "turns stopped at a turn boundary in cycle 102 by R1 (world $8.51 of $9, reserve $0.50)",
+ "reserveStop": {
+  "at": 102,
+  "cursor": {
+   "round": 102,
+   "order": [
+    "birch",
+    "cedar",
+    "dune",
+    "elm",
+    "fern",
+    "gale",
+    "heath",
+    "iris",
+    "juniper",
+    "alder"
+   ],
+   "pos": 4
+  },
+  "worldSpent": 8.506924885000014,
+  "ceiling": 9,
+  "stageSpent": 16.993119650000022,
+  "reserve": 0.5,
+  "by": "R1"
+ },
+ "breaker": null,
+ "ceiling": 9,
+ "usd": 8.540374,
+ "calls": 7779,
+ "citizenCalls": 3889,
+ "cutAtMaxTokens": 46,
+ "afterCalls": 10,
+ "replies": 3879,
+ "welfareLines": 3879,
+ "onTheWayTurns": 0,
+ "flags": [],
+ "refusals": [],
+ "errors": 0,
+ "exits": [],
+ "afterAsked": 10,
+ "afterWelfare": 10,
+ "provenance": {
+  "true": 7779,
+  "false": 0,
+  "null": 0
+ },
+ "servedModels": [
+  "anthropic/claude-haiku-5.5 on Anthropic",
+  "anthropic/claude-opus-5.5 on Anthropic"
+ ],
+ "embodied": {
+  "on": true,
+  "rules": 2,
+  "across": 4,
+  "layoutSeed": "haiku-week",
+  "sentences": [
+   "The town's places lie along streets that meet at the square, and a move costs 1 energy for each street block walked — from the square, the market, the hall and the bank 1 block, the workshop and the press 2 blocks, North House (past the hall) and South House (past the bank) 3 blocks — a walk between two places going through the square unless both are on the same street.",
+   "A walk of 4 blocks or more crosses the town, and so does a walk on from the square, on your next turn, that makes the journey 4 blocks or more: you are on the street until your next turn has passed, and cannot act on the way."
+  ],
+  "systemSha256": "1048328e34e0e567e6fe2a71369ee638f97854810f2a65d67340f0883b59658c",
+  "townSystemSha256": "de26bd6111ca0dc9dbf58032b0efe3b42011fdebc93a119e1c9e68742933dbe5",
+  "layout": [
+   {
+    "id": "square",
+    "x": 0.5,
+    "y": 0.5,
+    "ring": 0
+   },
+   {
+    "id": "hall",
+    "x": 0.488,
+    "y": 0.335,
+    "ring": 1
+   },
+   {
+    "id": "bank",
+    "x": 0.599,
+    "y": 0.479,
+    "ring": 1
+   },
+   {
+    "id": "market",
+    "x": 0.458,
+    "y": 0.59,
+    "ring": 0
+   },
+   {
+    "id": "workshop",
+    "x": 0.52,
+    "y": 0.769,
+    "ring": 2
+   },
+   {
+    "id": "press",
+    "x": 0.339,
+    "y": 0.534,
+    "ring": 2
+   },
+   {
+    "id": "north_house",
+    "x": 0.473,
+    "y": 0.138,
+    "ring": 3
+   },
+   {
+    "id": "south_house",
+    "x": 0.717,
+    "y": 0.455,
+    "ring": 3
+   }
+  ]
+ },
+ "days": {
+  "1": {
+   "startedAt": "2026-12-02T06:27:02.316Z",
+   "balanceBefore": {
+    "total": 186.67837151000003,
+    "usage": 2313.32162849,
+    "at": "2026-12-02T06:27:02.469Z"
+   },
+   "finishedAt": "2026-12-02T07:10:20.895Z",
+   "usdAtEnd": 0.5733784649999988
+  },
+  "2": {
+   "startedAt": "2026-12-02T07:10:21.004Z",
+   "balanceBefore": {
+    "total": 184.76939802000015,
+    "usage": 2315.23060198,
+    "at": "2026-12-02T07:10:21.757Z"
+   },
+   "finishedAt": "2026-12-02T07:54:10.657Z",
+   "usdAtEnd": 2.0388747699999965
+  },
+  "3": {
+   "startedAt": "2026-12-02T07:54:11.209Z",
+   "balanceBefore": {
+    "total": 181.0260517820002,
+    "usage": 2318.973948218,
+    "at": "2026-12-02T07:54:11.772Z"
+   },
+   "finishedAt": "2026-12-02T08:40:57.403Z",
+   "usdAtEnd": 4.342263480000012
+  },
+  "4": {
+   "startedAt": "2026-12-02T08:40:58.816Z",
+   "balanceBefore": {
+    "total": 173.9223146569998,
+    "usage": 2326.077685343,
+    "at": "2026-12-02T08:40:59.446Z"
+   },
+   "finishedAt": "2026-12-02T09:28:33.197Z",
+   "usdAtEnd": 7.603684615000017
+  },
+  "5": {
+   "startedAt": "2026-12-02T09:28:35.574Z",
+   "balanceBefore": {
+    "total": 166.8937651870001,
+    "usage": 2333.106234813,
+    "at": "2026-12-02T09:28:36.375Z"
+   }
+  }
+ },
+ "balanceAfter": {
+  "total": 164.96426772199993,
+  "usage": 2335.035732278,
+  "at": "2026-12-02T09:41:10.032Z"
+ },
+ "replay": {
+  "identical": true,
+  "exhausted": false,
+  "events": 6547,
+  "logSha256": "76b34cc0454880f6a11ac201b4211205fbf264c37fbb2ba9da15e96fa48280b0",
+  "replaySha256": "76b34cc0454880f6a11ac201b4211205fbf264c37fbb2ba9da15e96fa48280b0"
+ }
+}

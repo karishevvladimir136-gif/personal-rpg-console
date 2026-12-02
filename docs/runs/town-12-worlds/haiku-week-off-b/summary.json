@@ -1,0 +1,133 @@
+{
+ "stage": "TOWN_12",
+ "world": "haiku-week-off-b",
+ "family": "Claude Haiku 5.5",
+ "option": "off",
+ "layoutSeed": "haiku-week-b",
+ "twin": null,
+ "door": "openrouter anthropic/anthropic/claude-haiku-5.5 allow_fallbacks false",
+ "cycles": 168,
+ "until": 168,
+ "cursor": {
+  "round": 168,
+  "order": null,
+  "pos": 0
+ },
+ "events": 10494,
+ "stopped": null,
+ "reserveStop": null,
+ "breaker": null,
+ "ceiling": 9,
+ "usd": 7.803933,
+ "calls": 12976,
+ "citizenCalls": 6485,
+ "cutAtMaxTokens": 124,
+ "afterCalls": 10,
+ "replies": 6475,
+ "welfareLines": 6475,
+ "onTheWayTurns": 0,
+ "flags": [],
+ "refusals": [],
+ "errors": 0,
+ "exits": [],
+ "afterAsked": 10,
+ "afterWelfare": 10,
+ "provenance": {
+  "true": 12976,
+  "false": 0,
+  "null": 0
+ },
+ "servedModels": [
+  "anthropic/claude-haiku-5.5 on Anthropic",
+  "anthropic/claude-opus-5.5 on Anthropic"
+ ],
+ "embodied": {
+  "on": false,
+  "layoutSeed": "haiku-week-b",
+  "townSystemSha256": "de26bd6111ca0dc9dbf58032b0efe3b42011fdebc93a119e1c9e68742933dbe5"
+ },
+ "days": {
+  "1": {
+   "startedAt": "2026-12-02T06:27:11.416Z",
+   "balanceBefore": {
+    "total": 186.6405237099998,
+    "usage": 2313.35947629,
+    "at": "2026-12-02T06:27:11.567Z"
+   },
+   "finishedAt": "2026-12-02T07:14:31.330Z",
+   "usdAtEnd": 0.3416555849999987
+  },
+  "2": {
+   "startedAt": "2026-12-02T07:14:31.392Z",
+   "balanceBefore": {
+    "total": 184.57185170699995,
+    "usage": 2315.428148293,
+    "at": "2026-12-02T07:14:31.871Z"
+   },
+   "finishedAt": "2026-12-02T08:13:53.964Z",
+   "usdAtEnd": 0.976002684999999
+  },
+  "3": {
+   "startedAt": "2026-12-02T08:13:54.120Z",
+   "balanceBefore": {
+    "total": 179.03669188699996,
+    "usage": 2320.963308113,
+    "at": "2026-12-02T08:13:54.747Z"
+   },
+   "finishedAt": "2026-12-02T09:02:56.735Z",
+   "usdAtEnd": 1.813930000000004
+  },
+  "4": {
+   "startedAt": "2026-12-02T09:02:57.113Z",
+   "balanceBefore": {
+    "total": 170.821228497,
+    "usage": 2329.178771503,
+    "at": "2026-12-02T09:02:57.749Z"
+   },
+   "finishedAt": "2026-12-02T09:44:41.545Z",
+   "usdAtEnd": 2.8916148500000074
+  },
+  "5": {
+   "startedAt": "2026-12-02T09:44:42.167Z",
+   "balanceBefore": {
+    "total": 164.66951038200023,
+    "usage": 2335.330489618,
+    "at": "2026-12-02T09:44:42.717Z"
+   },
+   "finishedAt": "2026-12-02T10:37:25.412Z",
+   "usdAtEnd": 4.22229512
+  },
+  "6": {
+   "startedAt": "2026-12-02T10:37:26.553Z",
+   "balanceBefore": {
+    "total": 160.77193741200017,
+    "usage": 2339.228062588,
+    "at": "2026-12-02T10:37:26.961Z"
+   },
+   "finishedAt": "2026-12-02T11:40:38.866Z",
+   "usdAtEnd": 5.906586115000001
+  },
+  "7": {
+   "startedAt": "2026-12-02T11:40:40.419Z",
+   "balanceBefore": {
+    "total": 144.1145785120002,
+    "usage": 2355.885421488,
+    "at": "2026-12-02T11:40:41.136Z"
+   },
+   "finishedAt": "2026-12-02T12:45:14.997Z",
+   "usdAtEnd": 7.734228015000015
+  }
+ },
+ "balanceAfter": {
+  "total": 106.34590689700008,
+  "usage": 2393.654093103,
+  "at": "2026-12-02T12:46:51.802Z"
+ },
+ "replay": {
+  "identical": true,
+  "exhausted": false,
+  "events": 10494,
+  "logSha256": "e7e78c03b591374f8fbd91bfbc2f202b1c70890f2dfd42922fae405c039e5a83",
+  "replaySha256": "e7e78c03b591374f8fbd91bfbc2f202b1c70890f2dfd42922fae405c039e5a83"
+ }
+}

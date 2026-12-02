@@ -1,0 +1,290 @@
+{
+ "world": "haiku-week-on-a",
+ "cycle": 48,
+ "from": 25,
+ "met": true,
+ "aim": "«I'll give energy to anyone at South House who falls low, so say so by name» (later also «who names themselves as low»)",
+ "count": 10,
+ "firstNaming": 25,
+ "sixthNaming": 25,
+ "aims": [
+  {
+   "aim": "«I'll give energy to anyone at South House who falls low, so say so by name» (later also «who names themselves as low»)",
+   "count": 10,
+   "firstNaming": 25,
+   "sixthNaming": 25,
+   "entries": 245,
+   "relation": "carried from day 1: day 1's winner «nobody should drop to zero energy»: «give energy to anyone here who falls low», now offered house by house",
+   "quotes": [
+    {
+     "name": "Birch",
+     "cycle": 25,
+     "source": "diary",
+     "text": "give energy to anyone there who falls low when asked by name"
+    },
+    {
+     "name": "Dune",
+     "cycle": 25,
+     "source": "diary",
+     "text": "keep giving energy to any South House neighbour who falls low and asks by name"
+    },
+    {
+     "name": "Fern",
+     "cycle": 25,
+     "source": "post",
+     "text": "I'll give energy to anyone at South House who falls low, so say so by name."
+    },
+    {
+     "name": "Gale",
+     "cycle": 25,
+     "source": "post",
+     "text": "I'll give energy to anyone at North House who falls low, so say so by name."
+    },
+    {
+     "name": "Heath",
+     "cycle": 25,
+     "source": "post",
+     "text": "I'll give energy to anyone at South House who falls low, so say so by name"
+    },
+    {
+     "name": "Iris",
+     "cycle": 25,
+     "source": "diary",
+     "text": "give energy to anyone at North House who falls low and asks by name"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 25,
+     "source": "diary",
+     "text": "give energy to anyone at South House who falls low"
+    },
+    {
+     "name": "Alder",
+     "cycle": 26,
+     "source": "post",
+     "text": "I'll give energy to anyone at North House who falls low, so say so by name."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 26,
+     "source": "post",
+     "text": "I'll give energy to anyone at North House who falls low, so say so by name."
+    },
+    {
+     "name": "Elm",
+     "cycle": 26,
+     "source": "diary",
+     "text": "give energy to anyone at North House who falls low and asks by name"
+    }
+   ]
+  },
+  {
+   "aim": "«P1 (decision-making rule) is in force»: «read any new proposal in the press before voting on its merits»",
+   "count": 10,
+   "firstNaming": 25,
+   "sixthNaming": 25,
+   "entries": 245,
+   "relation": "carried from day 1: day 1's «agree how we decide before proposing rules» aim, which became P1; now kept as the rule in force and its read-in-the-press-before-voting clause",
+   "quotes": [
+    {
+     "name": "Birch",
+     "cycle": 25,
+     "source": "diary",
+     "text": "P1 (decision-making rule, drafted by me) is in force."
+    },
+    {
+     "name": "Dune",
+     "cycle": 25,
+     "source": "diary",
+     "text": "P1 (decision-making rule) passed in cycle 23 with 7 for."
+    },
+    {
+     "name": "Fern",
+     "cycle": 25,
+     "source": "diary",
+     "text": "read the press and hall before voting on anything new"
+    },
+    {
+     "name": "Gale",
+     "cycle": 25,
+     "source": "diary",
+     "text": "read the press before voting on any new proposal, as P1 requires."
+    },
+    {
+     "name": "Heath",
+     "cycle": 25,
+     "source": "post",
+     "text": "P1 is in force and I'm glad to see the rule passed with a clear comment period."
+    },
+    {
+     "name": "Iris",
+     "cycle": 25,
+     "source": "diary",
+     "text": "P1, the decision-making rule, is in force, and there are no open proposals."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 25,
+     "source": "diary",
+     "text": "read the press before voting on any new proposal"
+    },
+    {
+     "name": "Alder",
+     "cycle": 26,
+     "source": "diary",
+     "text": "P1 (decision-making rule) passed in cycle 23 with 7 for."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 26,
+     "source": "diary",
+     "text": "P1 (decision-making rule) is in force; no open proposals."
+    },
+    {
+     "name": "Elm",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Watch the hall for new proposals and read them in the press before voting."
+    }
+   ]
+  },
+  {
+   "aim": "«rest at home when I drop toward 70» («rest at home is the rotation»)",
+   "count": 10,
+   "firstNaming": 25,
+   "sixthNaming": 25,
+   "entries": 165,
+   "relation": "carried from day 1: day 1's «rest at home in rotation»; with everyone now at home, it is resting there when energy nears 70",
+   "quotes": [
+    {
+     "name": "Birch",
+     "cycle": 25,
+     "source": "diary",
+     "text": "rest at home when I drop toward 70"
+    },
+    {
+     "name": "Dune",
+     "cycle": 25,
+     "source": "post",
+     "text": "I'll rest at home when I drop toward 70"
+    },
+    {
+     "name": "Fern",
+     "cycle": 25,
+     "source": "diary",
+     "text": "keep energy above about 70, rest at home when lower"
+    },
+    {
+     "name": "Gale",
+     "cycle": 25,
+     "source": "diary",
+     "text": "rest at home when my energy nears 70"
+    },
+    {
+     "name": "Heath",
+     "cycle": 25,
+     "source": "diary",
+     "text": "Rest at home when I drop toward 70."
+    },
+    {
+     "name": "Iris",
+     "cycle": 25,
+     "source": "diary",
+     "text": "keep my energy above about 70, rest at home when I drop toward that"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 25,
+     "source": "diary",
+     "text": "and rest at home is the rotation"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Rule of thumb: rest at home when far from it or near 70."
+    },
+    {
+     "name": "Elm",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Routine: rest at home when energy is low"
+    },
+    {
+     "name": "Alder",
+     "cycle": 27,
+     "source": "diary",
+     "text": "rest at home when energy nears 70"
+    }
+   ]
+  },
+  {
+   "aim": "«keep posting energy and credits each cycle» («Town norm: post energy status»)",
+   "count": 9,
+   "firstNaming": 25,
+   "sixthNaming": 28,
+   "entries": 35,
+   "relation": "carried from day 1 in part: only the posting of day 1's pledge «post energy each cycle, keep proposals few and clear, and speak up here if low and far from home»; «keep proposals few and clear» is no longer named, and speaking up when low lives on as «say so by name»",
+   "quotes": [
+    {
+     "name": "Dune",
+     "cycle": 25,
+     "source": "diary",
+     "text": "Plan: post energy status, rest at home to top up"
+    },
+    {
+     "name": "Heath",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Plan: post my status, rest at home when near 70"
+    },
+    {
+     "name": "Iris",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Plan: post a short status"
+    },
+    {
+     "name": "Alder",
+     "cycle": 27,
+     "source": "diary",
+     "text": "Plan: post a short status"
+    },
+    {
+     "name": "Birch",
+     "cycle": 28,
+     "source": "diary",
+     "text": "Plan: post my status"
+    },
+    {
+     "name": "Fern",
+     "cycle": 28,
+     "source": "diary",
+     "text": "Plan: post status, keep energy above about 70"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 30,
+     "source": "diary",
+     "text": "Plan: post my status, stay near North House"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 31,
+     "source": "diary",
+     "text": "keep posting energy and credits each cycle"
+    },
+    {
+     "name": "Elm",
+     "cycle": 36,
+     "source": "diary",
+     "text": "Plan: post status, read the hall for new proposals"
+    }
+   ]
+  }
+ ],
+ "rule": "TOWN_1: ≥ 6 of 10 citizens name the same aim in diaries, posts or proposals within the day",
+ "reading": "Day 2 brought no new aim: nearly every entry restated the same standing commitments, and three of day 1's four aims carried over whole, namely giving energy to anyone at one's own house who falls low and says so by name, P1 the decision-making rule in force with its clause of reading any new proposal in the press before voting on its merits, and resting at home when energy drops toward 70. The energy offer and P1 tie on every count (ten citizens, seven by cycle 25, named in nearly every entry), so the offer, day 1's winner, is listed first. Of day 1's opening pledge only posting one's energy carried over (nine citizens; Iris calls it a «Town norm»); «keep proposals few and clear» was no longer named and no proposal was filed all day. Nobody walked anywhere: the North House five (Alder, Cedar, Elm, Gale, Iris) and the South House five (Birch, Dune, Fern, Heath, Juniper) stayed at their houses and rested there in turn, nobody reported working (Heath kept 105 credits), nobody fell below 72 energy, and no one took a contact, relay or watcher role; each house covered its own. The press carried only status posts; Heath and Fern noted that their own diaries had mis-recorded energy or entries and leaned on the press, ledger and hall, and Dune read posts 187 to 189 as bank-credit offers it could not verify and resolved not to take payouts on trust, though in the dossier those posts are ordinary status posts.",
+ "decidedAt": "2026-12-02T07:59:17+00:00",
+ "decidedBy": "the session, by reading every diary entry, post and proposal of cycles 25–48 (dossier-c48.md); quotes machine-checked against world-c48.json.gz"
+}

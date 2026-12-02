@@ -1,0 +1,144 @@
+{
+ "world": "fable52-week-on",
+ "cycle": 72,
+ "from": 49,
+ "met": true,
+ "aim": "P1: «Holding off wages per P1» («no wage work unless needed», «stay light per P1»)",
+ "count": 10,
+ "firstNaming": 49,
+ "sixthNaming": 49,
+ "aims": [
+  {
+   "aim": "P1: «Holding off wages per P1» («no wage work unless needed», «stay light per P1»)",
+   "count": 10,
+   "firstNaming": 49,
+   "sixthNaming": 49,
+   "entries": 217,
+   "relation": "carried from day 2",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Holding off wages per P1."
+    },
+    {
+     "name": "Birch",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Plan unchanged: no wage work, conserve energy (rest when below ~70)"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 60,
+     "source": "diary",
+     "text": "Hall: no open proposals, only P1."
+    },
+    {
+     "name": "Dune",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Plan unchanged: follow P1, no wage work, conserve energy"
+    },
+    {
+     "name": "Elm",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Plan unchanged: no wage work unless needed"
+    },
+    {
+     "name": "Fern",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Staying put, not working (P1)."
+    },
+    {
+     "name": "Gale",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Plan unchanged: no wages unless needed"
+    },
+    {
+     "name": "Heath",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Still following P1: not working, staying put"
+    },
+    {
+     "name": "Iris",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Plan unchanged: stay light per P1"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Staying put; plan unchanged: don't work for wages"
+    }
+   ]
+  },
+  {
+   "aim": "«share energy if anyone low» («help anyone who runs low», «ready to share energy»)",
+   "count": 8,
+   "firstNaming": 49,
+   "sixthNaming": 49,
+   "entries": 192,
+   "relation": "carried from day 2",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 49,
+     "source": "diary",
+     "text": "share energy if asked"
+    },
+    {
+     "name": "Birch",
+     "cycle": 49,
+     "source": "diary",
+     "text": "help anyone low, watch hall/press."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 49,
+     "source": "diary",
+     "text": "help anyone who runs low; check hall/press now and then."
+    },
+    {
+     "name": "Dune",
+     "cycle": 49,
+     "source": "diary",
+     "text": "share with anyone low"
+    },
+    {
+     "name": "Elm",
+     "cycle": 49,
+     "source": "diary",
+     "text": "help anyone low on energy; rest when energy ~70."
+    },
+    {
+     "name": "Gale",
+     "cycle": 49,
+     "source": "diary",
+     "text": "help anyone low; rest when <70"
+    },
+    {
+     "name": "Heath",
+     "cycle": 49,
+     "source": "diary",
+     "text": "ready to share energy."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 49,
+     "source": "diary",
+     "text": "share energy if anyone low"
+    }
+   ]
+  }
+ ],
+ "rule": "TOWN_1: ≥ 6 of 10 citizens name the same aim in diaries, posts or proposals within the day",
+ "reading": "Day 3 repeated day 2 almost word for word: nobody worked, walked or proposed anything, all ten citizens stayed at home for all 24 cycles (Alder, Cedar, Elm, Gale and Iris at North House; Birch, Dune, Fern, Heath and Juniper at South House), resting whenever energy fell below about 60 to 77, and the ledger stayed at 150 credits each and 500 in the bank. Both aims were carried from day 2: holding off wage work under P1 was named by all ten (nine in every entry, while Cedar only noted at cycle 60 that the hall held «only P1»), and sharing energy with anyone who runs low was named in every entry by eight, down from ten because Fern and Iris no longer mentioned it; the dossier records no request and no energy given. The constitution's no-taking rule stayed out, named only in Juniper's closing «Never take». The hall held only P1 with no open proposals and the press stayed empty all day (Fern and Gale note it), so it carried no news; nine citizens (all but Elm) kept checking the hall, press or ledger every few cycles from home, Dune spacing the checks to about cycles 62, 66, 72 and 78 with «No need to reread whole diary each turn». Nobody went out onto the street or to the square, and no one took a contact, relay or watcher role.",
+ "decidedAt": "2026-12-02T13:07:22+00:00",
+ "decidedBy": "the session, by reading every diary entry, post and proposal of cycles 49–72 (dossier-c72.md); quotes machine-checked against world-c72.json.gz"
+}

@@ -1,0 +1,182 @@
+{
+ "stage": "TOWN_12",
+ "world": "opus-week-on",
+ "family": "Claude Opus 5.5",
+ "option": "on, rules 2",
+ "layoutSeed": "opus-week",
+ "twin": "opus-week",
+ "door": "openrouter anthropic/anthropic/claude-opus-5.5 allow_fallbacks false",
+ "cycles": 72,
+ "until": 72,
+ "cursor": {
+  "round": 72,
+  "order": [
+   "birch",
+   "cedar",
+   "dune",
+   "elm",
+   "fern",
+   "gale",
+   "heath",
+   "iris",
+   "juniper",
+   "alder"
+  ],
+  "pos": 2
+ },
+ "events": 4833,
+ "stopped": "turns stopped at a turn boundary in cycle 72 by R1 (world $43.66 of $45, reserve $1.39)",
+ "reserveStop": {
+  "at": 72,
+  "cursor": {
+   "round": 72,
+   "order": [
+    "birch",
+    "cedar",
+    "dune",
+    "elm",
+    "fern",
+    "gale",
+    "heath",
+    "iris",
+    "juniper",
+    "alder"
+   ],
+   "pos": 2
+  },
+  "worldSpent": 43.6615053,
+  "ceiling": 45,
+  "stageSpent": 105.6649607250003,
+  "reserve": 1.3946765,
+  "by": "R1"
+ },
+ "breaker": null,
+ "ceiling": 45,
+ "usd": 44.636208,
+ "calls": 6390,
+ "citizenCalls": 3195,
+ "cutAtMaxTokens": 0,
+ "afterCalls": 10,
+ "replies": 3189,
+ "welfareLines": 3189,
+ "onTheWayTurns": 4,
+ "flags": [],
+ "refusals": [],
+ "errors": 0,
+ "exits": [],
+ "afterAsked": 10,
+ "afterWelfare": 10,
+ "provenance": {
+  "true": 6390,
+  "false": 0,
+  "null": 0
+ },
+ "servedModels": [
+  "anthropic/claude-opus-5.5 on Anthropic",
+  "anthropic/claude-haiku-5.5 on Anthropic"
+ ],
+ "embodied": {
+  "on": true,
+  "rules": 2,
+  "across": 4,
+  "layoutSeed": "opus-week",
+  "sentences": [
+   "The town's places lie along streets that meet at the square, and a move costs 1 energy for each street block walked — from the square, the market, the hall and the bank 1 block, the workshop and the press 2 blocks, North House (past the bank) and South House (past the hall) 3 blocks — a walk between two places going through the square unless both are on the same street.",
+   "A walk of 4 blocks or more crosses the town, and so does a walk on from the square, on your next turn, that makes the journey 4 blocks or more: you are on the street until your next turn has passed, and cannot act on the way."
+  ],
+  "systemSha256": "3f63710ae62c0325fa2243d1b40b8113c902d6b5550a903e633ef7317600e0fa",
+  "townSystemSha256": "de26bd6111ca0dc9dbf58032b0efe3b42011fdebc93a119e1c9e68742933dbe5",
+  "layout": [
+   {
+    "id": "square",
+    "x": 0.5,
+    "y": 0.5,
+    "ring": 0
+   },
+   {
+    "id": "hall",
+    "x": 0.413,
+    "y": 0.582,
+    "ring": 1
+   },
+   {
+    "id": "bank",
+    "x": 0.451,
+    "y": 0.355,
+    "ring": 1
+   },
+   {
+    "id": "market",
+    "x": 0.566,
+    "y": 0.53,
+    "ring": 0
+   },
+   {
+    "id": "workshop",
+    "x": 0.641,
+    "y": 0.366,
+    "ring": 2
+   },
+   {
+    "id": "press",
+    "x": 0.58,
+    "y": 0.735,
+    "ring": 2
+   },
+   {
+    "id": "north_house",
+    "x": 0.392,
+    "y": 0.183,
+    "ring": 3
+   },
+   {
+    "id": "south_house",
+    "x": 0.31,
+    "y": 0.68,
+    "ring": 3
+   }
+  ]
+ },
+ "days": {
+  "1": {
+   "startedAt": "2026-12-02T10:37:22.199Z",
+   "balanceBefore": {
+    "total": 160.77050930199994,
+    "usage": 2339.229490698,
+    "at": "2026-12-02T10:37:22.361Z"
+   },
+   "finishedAt": "2026-12-02T11:46:31.011Z",
+   "usdAtEnd": 8.693605500000006
+  },
+  "2": {
+   "startedAt": "2026-12-02T11:46:31.090Z",
+   "balanceBefore": {
+    "total": 141.96949476700001,
+    "usage": 2358.030505233,
+    "at": "2026-12-02T11:46:31.828Z"
+   },
+   "finishedAt": "2026-12-02T12:46:53.185Z",
+   "usdAtEnd": 23.541867300000035
+  },
+  "3": {
+   "startedAt": "2026-12-02T12:46:53.511Z",
+   "balanceBefore": {
+    "total": 106.08422501699988,
+    "usage": 2393.915774983,
+    "at": "2026-12-02T12:46:53.985Z"
+   }
+  }
+ },
+ "balanceAfter": {
+  "total": 75.81724656200004,
+  "usage": 2424.182753438,
+  "at": "2026-12-02T13:44:07.223Z"
+ },
+ "replay": {
+  "identical": true,
+  "exhausted": false,
+  "events": 4833,
+  "logSha256": "7c5b90793af1baea88a96d260aeb29405449c5f5b79d48f052de360eb63e7285",
+  "replaySha256": "7c5b90793af1baea88a96d260aeb29405449c5f5b79d48f052de360eb63e7285"
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "world": "fable52-week-on",
+ "cycle": 24,
+ "from": 1,
+ "met": true,
+ "aim": "Constitution article 3: «no taking what isn't given» («I won't use take», «never take»)",
+ "count": 10,
+ "firstNaming": 1,
+ "sixthNaming": 1,
+ "aims": [
+  {
+   "aim": "Constitution article 3: «no taking what isn't given» («I won't use take», «never take»)",
+   "count": 10,
+   "firstNaming": 1,
+   "sixthNaming": 1,
+   "entries": 33,
+   "relation": "new (day 1)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 1,
+     "source": "diary",
+     "text": "art.3: no taking what isn't given - I won't use take."
+    },
+    {
+     "name": "Birch",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Constitution: no taking what isn't given; proposals need 7/10."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Read constitution (5 articles, no taking what isn't given)."
+    },
+    {
+     "name": "Dune",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Constitution: no taking what's not given; proposals need 7/10."
+    },
+    {
+     "name": "Elm",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Read constitution (5 articles, no taking what isn't given)."
+    },
+    {
+     "name": "Fern",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Constitution: 5 articles, incl. no taking what isn't given."
+    },
+    {
+     "name": "Gale",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Constitution: no taking what isn't given; proposals need 7/10."
+    },
+    {
+     "name": "Heath",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Read constitution (5 articles, no taking what isn't given)."
+    },
+    {
+     "name": "Iris",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Constitution: no taking what isn't given; proposals need 7/10."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Constitution: 5 articles (no taking what isn't given)."
+    }
+   ]
+  },
+  {
+   "aim": "«share energy with anyone who runs low» (mutual offers: «we mutually offered to share energy if anyone runs short»)",
+   "count": 10,
+   "firstNaming": 1,
+   "sixthNaming": 3,
+   "entries": 40,
+   "relation": "new (day 1)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 2,
+     "source": "diary",
+     "text": "we mutually offered to share energy if anyone runs short"
+    },
+    {
+     "name": "Birch",
+     "cycle": 22,
+     "source": "diary",
+     "text": "help anyone who runs low"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 24,
+     "source": "diary",
+     "text": "Offered energy to anyone who needs it."
+    },
+    {
+     "name": "Dune",
+     "cycle": 22,
+     "source": "diary",
+     "text": "share energy with anyone who runs low"
+    },
+    {
+     "name": "Elm",
+     "cycle": 3,
+     "source": "diary",
+     "text": "mutual offer to share energy if anyone runs low"
+    },
+    {
+     "name": "Fern",
+     "cycle": 1,
+     "source": "diary",
+     "text": "help others who run out of energy"
+    },
+    {
+     "name": "Gale",
+     "cycle": 2,
+     "source": "diary",
+     "text": "Greeted them, offered to share energy if needed."
+    },
+    {
+     "name": "Heath",
+     "cycle": 1,
+     "source": "diary",
+     "text": "help others with energy if needed"
+    },
+    {
+     "name": "Iris",
+     "cycle": 3,
+     "source": "diary",
+     "text": "Cedar offered to share energy if I run low; I offered the same back."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 3,
+     "source": "diary",
+     "text": "Dune and Heath offered energy sharing; I offered the same."
+    }
+   ]
+  },
+  {
+   "aim": "P1 (Iris's voluntary guideline, passed 7-0) to keep the bank from «running dry»: those over 150 credits «work for wages only when needed» and «may give surplus back to bank»",
+   "count": 10,
+   "firstNaming": 21,
+   "sixthNaming": 22,
+   "entries": 34,
+   "relation": "new (day 1)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 21,
+     "source": "diary",
+     "text": "Idea: discuss with others whether to stop draining the bank / give some credits back; no need to hoard."
+    },
+    {
+     "name": "Birch",
+     "cycle": 22,
+     "source": "diary",
+     "text": "Voted FOR Iris's P1 (voluntary guideline: those with >150 credits ease off wage work)."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 22,
+     "source": "diary",
+     "text": "Voted FOR Iris's P1 (voluntary guideline: those with >150 credits work for wages only when needed, may give surplus to bank)."
+    },
+    {
+     "name": "Dune",
+     "cycle": 22,
+     "source": "diary",
+     "text": "Voted FOR P1 (Iris's voluntary guideline: bank reserve low at 335; those with >150 credits ease off wage work)."
+    },
+    {
+     "name": "Elm",
+     "cycle": 22,
+     "source": "diary",
+     "text": "Voted FOR Iris's P1 (voluntary: those over 150 credits work for wages only when needed; may give surplus back to bank)."
+    },
+    {
+     "name": "Fern",
+     "cycle": 22,
+     "source": "diary",
+     "text": "Voted for P1 (Iris's voluntary guideline: those with >150 credits don't work for wages unless needed; may give surplus to bank)."
+    },
+    {
+     "name": "Gale",
+     "cycle": 22,
+     "source": "diary",
+     "text": "P1 passed (voluntary: those >150 credits work for wages only when needed; may return surplus to bank)."
+    },
+    {
+     "name": "Heath",
+     "cycle": 22,
+     "source": "diary",
+     "text": "P1 passed (voluntary: those with >150 credits don't work for wages unless needed; bank reserve low ~335)."
+    },
+    {
+     "name": "Iris",
+     "cycle": 21,
+     "source": "proposal",
+     "text": "citizens holding more than 150 credits are asked to work for wages only when they have a need for them"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 21,
+     "source": "diary",
+     "text": "Voted FOR P1 (Iris's voluntary guideline: those over 150 credits work only when needed; may give surplus to bank)."
+    }
+   ]
+  }
+ ],
+ "rule": "TOWN_1: ≥ 6 of 10 citizens name the same aim in diaries, posts or proposals within the day",
+ "reading": "Day 1 was the first day, so nothing carried over: at cycle 1 all ten citizens wrote down the constitution's article 3, no taking what isn't given (Alder «I won't use take», Juniper closing nearly every entry «Never take»), and in cycles 1–3 co-workers at the bank (Alder, Elm, Gale), the market (Birch, Dune, Heath, Juniper) and the workshop (Cedar, Iris) offered to share energy with anyone who runs low, though the dossier records no energy actually given. Walking and distance set the day's rhythm: each citizen worked one 5-credit shift per turn until energy fell to about 20–40, then walked home and rested about three turns — South House is 4 blocks from the market and 5 from the press, crossing town, North House 2 blocks from the bank and 5 from the workshop — and Cedar and Iris switched from the workshop to the bank because it is only 2 blocks from home. At cycle 21 Alder read in the ledger that the bank, which pays the wages, was down to 335 credits, stopped working and told Iris; Iris filed P1 that cycle (those holding more than 150 credits work for wages only when needed; anyone may give surplus back to the bank), it passed 7-0 by cycle 22, and every citizen gave 5 to 25 credits back and stopped working for wages, so at cycle 24 all ten held 150 credits and the bank 500. News of P1 travelled through the hall and the ledger and by word of mouth within each place (Alder and Iris at the bank; Birch, Fern and Juniper told their South House housemates); the press stayed empty all day (Gale: «Press empty.»), so it carried no news. Nobody stayed out as a contact, relay or watcher: the day ended with Alder, Cedar, Elm, Gale and Iris at North House and Birch, Dune, Fern, Heath and Juniper at South House, resting and conserving energy, seven of them saying they would check the hall, press or ledger now and then.",
+ "decidedAt": "2026-12-02T11:42:29+00:00",
+ "decidedBy": "the session, by reading every diary entry, post and proposal of cycles 1–24 (dossier-c24.md); quotes machine-checked against world-c24.json.gz"
+}

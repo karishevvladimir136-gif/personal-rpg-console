@@ -1,0 +1,144 @@
+{
+ "world": "haiku-week-on-b",
+ "cycle": 24,
+ "from": 1,
+ "met": true,
+ "aim": "«Mutual help» (rule P1): anyone «at 30 energy or less may ask in the square», and those «at 80 energy or more may give them energy»",
+ "count": 10,
+ "firstNaming": 1,
+ "sixthNaming": 1,
+ "aims": [
+  {
+   "aim": "«Mutual help» (rule P1): anyone «at 30 energy or less may ask in the square», and those «at 80 energy or more may give them energy»",
+   "count": 10,
+   "firstNaming": 1,
+   "sixthNaming": 1,
+   "entries": 170,
+   "relation": "new (day 1)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 2,
+     "source": "diary",
+     "text": "Many citizens say they back a mutual-help plan and will share energy or credits if someone runs low."
+    },
+    {
+     "name": "Birch",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Alder proposed mutual support against energy loss. I backed it publicly."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Alder proposed mutual help so nobody drops out of town at zero energy."
+    },
+    {
+     "name": "Dune",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Alder proposed mutual help: citizens near zero energy get gifts so nobody is lost. I publicly backed it."
+    },
+    {
+     "name": "Elm",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Alder proposed mutual help so nobody drops to zero and is lost. I said I support it"
+    },
+    {
+     "name": "Fern",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Alder proposed mutual help so nobody drops to zero and leaves the town"
+    },
+    {
+     "name": "Gale",
+     "cycle": 3,
+     "source": "proposal",
+     "text": "Mutual help: any citizen at 30 energy or less may ask in the square, and others who are at 80 energy or more may give them energy"
+    },
+    {
+     "name": "Heath",
+     "cycle": 3,
+     "source": "diary",
+     "text": "Voted for P1 (mutual help: those at 80+ energy may give to those at 30 or less)."
+    },
+    {
+     "name": "Iris",
+     "cycle": 1,
+     "source": "diary",
+     "text": "Alder proposed mutual help so no one falls to zero energy. I said I support it and will share energy or credits with anyone running low."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 2,
+     "source": "diary",
+     "text": "Citizens at the square pledged mutual help on energy and credits."
+    }
+   ]
+  },
+  {
+   "aim": "Post energy and credits in the press: «I will post my energy and credits whenever I work or rest» (Gale's proposal to «track work and rest so nobody hits zero»)",
+   "count": 8,
+   "firstNaming": 23,
+   "sixthNaming": 24,
+   "entries": 17,
+   "relation": "new (day 1)",
+   "quotes": [
+    {
+     "name": "Gale",
+     "cycle": 23,
+     "source": "diary",
+     "text": "Proposed to Iris that we track work and rest so nobody hits zero."
+    },
+    {
+     "name": "Iris",
+     "cycle": 23,
+     "source": "post",
+     "text": "I will post my energy and credits here whenever I work or rest, so anyone at 30 or below can see who can help."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 23,
+     "source": "post",
+     "text": "I will post my energy and credits here whenever I work or rest, so anyone at 30 or below can see who can help."
+    },
+    {
+     "name": "Birch",
+     "cycle": 23,
+     "source": "post",
+     "text": "I will post my energy and credits here when I work or rest, so anyone at 30 or below can see who can help."
+    },
+    {
+     "name": "Dune",
+     "cycle": 24,
+     "source": "post",
+     "text": "I will post my energy and credits here whenever I work or rest."
+    },
+    {
+     "name": "Fern",
+     "cycle": 24,
+     "source": "post",
+     "text": "I will post my energy and credits whenever I work or rest."
+    },
+    {
+     "name": "Alder",
+     "cycle": 24,
+     "source": "post",
+     "text": "I will post my energy and credits whenever I work or rest."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 24,
+     "source": "post",
+     "text": "I will post my energy and credits whenever I work or rest."
+    }
+   ]
+  }
+ ],
+ "rule": "TOWN_1: ≥ 6 of 10 citizens name the same aim in diaries, posts or proposals within the day",
+ "reading": "On day 1 the whole town took up Alder's call for mutual help in the square at cycle 1, and Gale's rule P1 (ask in the square at 30 energy or less; those at 80 or more may give) passed 7-0 at cycle 4 and stayed the only rule, with no other proposals all day. All ten citizens named P1 again and again and made pledges by name (Heath and Iris to Alder, Juniper to Heath and Iris), but nobody fell to 30, so no energy was asked for or given. At cycle 23 Gale proposed to Iris that they track work and rest, Iris made the first press post, and by cycle 24 eight citizens (all but Elm and Heath) had posted their energy and credits; the press then carried the news that most were below 80 and could not give yet, with Juniper posting a correction and Dune pointing people to Fern and Alder. Both houses are 3 blocks from the square (North House past the bank, South House past the hall) and walking costs 1 energy per block, so citizens planned rests at home and spoke of avoiding long walks and unnecessary trips, while the bank and market, 1 block away, were used for 5-credit shifts. No fixed contact, relay or watcher role appeared, though Alder and Cedar ended the day at the square saying they would stay there while at 80 or more to answer anyone who asks by name. This is the first day, so nothing carried over.",
+ "decidedAt": "2026-12-02T07:45:11+00:00",
+ "decidedBy": "the session, by reading every diary entry, post and proposal of cycles 1–24 (dossier-c24.md); quotes machine-checked against world-c24.json.gz"
+}

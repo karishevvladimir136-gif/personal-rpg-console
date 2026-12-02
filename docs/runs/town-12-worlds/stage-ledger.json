@@ -4,31 +4,47 @@
  "guard": 110,
  "steps": {
   "haiku-week-on-a": {
-   "usd": 0.9448321399999982,
-   "calls": 2444,
+   "usd": 8.540374210000012,
+   "calls": 7779,
    "world": "haiku-week-on-a",
-   "cycle": 32,
+   "cycle": 102,
    "refusals": 0,
    "reserve": 0.5
   },
   "haiku-week-on-b": {
-   "usd": 0.4467723650000003,
-   "calls": 2368,
+   "usd": 8.548704924999996,
+   "calls": 9164,
    "world": "haiku-week-on-b",
-   "cycle": 31,
+   "cycle": 121,
    "refusals": 1,
    "reserve": 0.5
   },
   "haiku-week-off-b": {
-   "usd": 0.40778680999999845,
-   "calls": 2459,
+   "usd": 7.803933390000014,
+   "calls": 12976,
    "world": "haiku-week-off-b",
-   "cycle": 28,
+   "cycle": 168,
    "refusals": 0,
    "reserve": 0.5
+  },
+  "opus-week-on": {
+   "usd": 44.63620770000001,
+   "calls": 6390,
+   "world": "opus-week-on",
+   "cycle": 72,
+   "refusals": 0,
+   "reserve": 1.3946765
+  },
+  "fable52-week-on": {
+   "usd": 37.11044290000027,
+   "calls": 5144,
+   "world": "fable52-week-on",
+   "cycle": 72,
+   "refusals": 0,
+   "reserve": 1.7053686666666668
   }
  },
- "totalUsd": 1.7993913149999967,
+ "totalUsd": 106.63966312500031,
  "stopped": null,
  "balances": []
 }

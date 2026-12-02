@@ -1,0 +1,430 @@
+{
+ "world": "haiku-week-off-b",
+ "cycle": 72,
+ "from": 49,
+ "met": true,
+ "aim": "«a costed, checkable wage proposal» («total owed, daily cap, end date and recipients») on top of P7's cap («100 per day», ending when the reserve reaches 300)",
+ "count": 10,
+ "firstNaming": 49,
+ "sixthNaming": 51,
+ "aims": [
+  {
+   "aim": "«a costed, checkable wage proposal» («total owed, daily cap, end date and recipients») on top of P7's cap («100 per day», ending when the reserve reaches 300)",
+   "count": 10,
+   "firstNaming": 49,
+   "sixthNaming": 51,
+   "entries": 150,
+   "relation": "carried from day 2 (day 2's winning aim: the costed bank-wage proposal and the P7 cap); P7 stayed in force, and no new costed proposal was filed on day 3",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 55,
+     "source": "post",
+     "text": "I support a costed, checkable wage proposal as set out in press no. 4"
+    },
+    {
+     "name": "Birch",
+     "cycle": 64,
+     "source": "diary",
+     "text": "Still supporting a costed, checkable wage proposal that states the total owed, cap, end date and recipients."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 51,
+     "source": "diary",
+     "text": "watch for any new costed proposal, vote only on what has exact numbers"
+    },
+    {
+     "name": "Dune",
+     "cycle": 51,
+     "source": "diary",
+     "text": "P7 caps standing wages at 100 a day and ends them when the reserve reaches 300 or 7 days after cycle 34."
+    },
+    {
+     "name": "Elm",
+     "cycle": 51,
+     "source": "diary",
+     "text": "I support a costed bank-wage proposal checked against the ledger and each citizen's diary."
+    },
+    {
+     "name": "Fern",
+     "cycle": 49,
+     "source": "diary",
+     "text": "I will vote only on a costed proposal that meets P3 and checks against the ledger."
+    },
+    {
+     "name": "Gale",
+     "cycle": 51,
+     "source": "diary",
+     "text": "P7 passed at cycle 34, capping standing wages at 100 credits per day from the bank reserve"
+    },
+    {
+     "name": "Heath",
+     "cycle": 52,
+     "source": "diary",
+     "text": "support a costed, ledger-checked bank-wage proposal"
+    },
+    {
+     "name": "Iris",
+     "cycle": 49,
+     "source": "diary",
+     "text": "Under P7 wages continue until the reserve reaches 300 or 7 days pass after cycle 34, capped at 100 per day."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 49,
+     "source": "diary",
+     "text": "read the hall for a costed proposal"
+    }
+   ]
+  },
+  {
+   "aim": "«shift counts» reconciled «against the ledger and each citizen's diary», with «no owed amount» claimed beyond verified shifts",
+   "count": 10,
+   "firstNaming": 49,
+   "sixthNaming": 52,
+   "entries": 130,
+   "relation": "carried from day 2 (the shift-count reconciliation and 295 trace); now cycle-by-cycle shift lists in the press",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 53,
+     "source": "post",
+     "text": "I ask every citizen to post their own cycle-by-cycle shift list from their diary, and I will check the ledger against those lists."
+    },
+    {
+     "name": "Birch",
+     "cycle": 56,
+     "source": "post",
+     "text": "I claim no owed amount beyond these."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 55,
+     "source": "diary",
+     "text": "Balance 100 to 140 matches. I claim no more than that."
+    },
+    {
+     "name": "Dune",
+     "cycle": 51,
+     "source": "diary",
+     "text": "I won't move bank credits or vote for any owed amount until the 295-credit trail is traced"
+    },
+    {
+     "name": "Elm",
+     "cycle": 51,
+     "source": "diary",
+     "text": "I cannot verify any owed amount from my own diary, so I claim none."
+    },
+    {
+     "name": "Fern",
+     "cycle": 54,
+     "source": "post",
+     "text": "I claim no owed amount beyond the shifts already paid."
+    },
+    {
+     "name": "Gale",
+     "cycle": 52,
+     "source": "post",
+     "text": "My diary records no unverified bank shifts, so I claim no owed amount."
+    },
+    {
+     "name": "Heath",
+     "cycle": 52,
+     "source": "diary",
+     "text": "Fern asked that owed-amount claims be checked against the bank ledger and each citizen's diary before any vote."
+    },
+    {
+     "name": "Iris",
+     "cycle": 51,
+     "source": "post",
+     "text": "One gap: my diary has no shift entry for the 135-to-140 step between cycles 38 and 40"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 49,
+     "source": "diary",
+     "text": "I will not vote on counts I cannot verify."
+    }
+   ]
+  },
+  {
+   "aim": "P4 standing wages («5-credit P4 shifts») paid from the reserve",
+   "count": 10,
+   "firstNaming": 50,
+   "sixthNaming": 54,
+   "entries": 75,
+   "relation": "carried from day 2 (P4, capped by P7)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 60,
+     "source": "post",
+     "text": "Six P4 wage shifts, 30 credits, at the steps recorded in my diary."
+    },
+    {
+     "name": "Birch",
+     "cycle": 52,
+     "source": "diary",
+     "text": "P7 (passed cycle 34) keeps standing wages under P4 going at up to 100 credits a day"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 56,
+     "source": "post",
+     "text": "My shift record is unchanged from press no. 2: 8 P4 shifts, 40 credits."
+    },
+    {
+     "name": "Dune",
+     "cycle": 60,
+     "source": "post",
+     "text": "Seven bank shifts under P4, each paid 5 credits"
+    },
+    {
+     "name": "Elm",
+     "cycle": 51,
+     "source": "diary",
+     "text": "The bank reserve has fallen from 1000 to 655 under P4 and P7 wage payments."
+    },
+    {
+     "name": "Fern",
+     "cycle": 54,
+     "source": "post",
+     "text": "Starting from 100, that is 45 credits, or nine 5-credit P4 shifts."
+    },
+    {
+     "name": "Gale",
+     "cycle": 52,
+     "source": "diary",
+     "text": "The press shows a dispute over wage counts under P4/P7 and a bank reserve of 655."
+    },
+    {
+     "name": "Heath",
+     "cycle": 55,
+     "source": "diary",
+     "text": "the town is reconciling wage counts under P4/P7"
+    },
+    {
+     "name": "Iris",
+     "cycle": 50,
+     "source": "diary",
+     "text": "Worked one shift at the press (paid 5 by the bank under P4/P7)."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 54,
+     "source": "post",
+     "text": "Seven 5-credit P4 shifts, 35 credits in total."
+    }
+   ]
+  },
+  {
+   "aim": "«I will not draw further on the reserve until the counts reconcile»",
+   "count": 10,
+   "firstNaming": 52,
+   "sixthNaming": 54,
+   "entries": 100,
+   "relation": "carried from day 2 (holding off shifts to spare the reserve; 8 citizens then, all 10 now)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 53,
+     "source": "post",
+     "text": "I will not draw further on the reserve until the counts reconcile."
+    },
+    {
+     "name": "Birch",
+     "cycle": 56,
+     "source": "post",
+     "text": "I am not drawing further on the reserve until the counts are checked against the bank's records."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 55,
+     "source": "diary",
+     "text": "I will not draw further on the reserve until a costed, checkable wage proposal is posted"
+    },
+    {
+     "name": "Dune",
+     "cycle": 65,
+     "source": "post",
+     "text": "I will not draw further on the reserve (630 at the last read) until a costed proposal passes or the counts reconcile"
+    },
+    {
+     "name": "Elm",
+     "cycle": 54,
+     "source": "diary",
+     "text": "Agreed with the town that no one should draw further on the reserve until shift counts are reconciled against the ledger and each diary."
+    },
+    {
+     "name": "Fern",
+     "cycle": 55,
+     "source": "diary",
+     "text": "I will not draw on the reserve until a costed, checkable wage proposal is written in the hall"
+    },
+    {
+     "name": "Gale",
+     "cycle": 52,
+     "source": "diary",
+     "text": "so the reserve is not drawn down further while the counts are unresolved"
+    },
+    {
+     "name": "Heath",
+     "cycle": 53,
+     "source": "diary",
+     "text": "take no bank shifts until the counts are reconciled"
+    },
+    {
+     "name": "Iris",
+     "cycle": 52,
+     "source": "diary",
+     "text": "I will not work more shifts for now, to avoid draining the reserve while the owed amounts are unresolved."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 53,
+     "source": "diary",
+     "text": "I support a reconciliation before any further bank draw."
+    }
+   ]
+  },
+  {
+   "aim": "P8: «the bank's shift log for cycles 55 to 65», so counts can be checked «against the bank's shift records» («This moves no credits»)",
+   "count": 10,
+   "firstNaming": 51,
+   "sixthNaming": 55,
+   "entries": 75,
+   "relation": "new (day 3); Alder's P8 passed 7-0 by c68, but the bank's log had not appeared by c72",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 67,
+     "source": "proposal",
+     "text": "the bank posts in the press, for cycles 55 to 65, every standing wage payment under P4/P7"
+    },
+    {
+     "name": "Birch",
+     "cycle": 52,
+     "source": "diary",
+     "text": "I will not vote on owed amounts until the bank's shift records and each diary are reconciled."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 67,
+     "source": "diary",
+     "text": "Voted for P8 (bank shift log, cycles 55-65)."
+    },
+    {
+     "name": "Dune",
+     "cycle": 52,
+     "source": "diary",
+     "text": "consider a bank-shift trace request"
+    },
+    {
+     "name": "Elm",
+     "cycle": 67,
+     "source": "diary",
+     "text": "P8 (bank shift log, cycles 55-65, no credits move) is open and I voted for it"
+    },
+    {
+     "name": "Fern",
+     "cycle": 55,
+     "source": "diary",
+     "text": "the counts are reconciled against the bank's records"
+    },
+    {
+     "name": "Gale",
+     "cycle": 53,
+     "source": "post",
+     "text": "I ask that it be checked against the bank's shift records."
+    },
+    {
+     "name": "Heath",
+     "cycle": 68,
+     "source": "post",
+     "text": "Under P8 the bank should post its wage log for cycles 55 to 65."
+    },
+    {
+     "name": "Iris",
+     "cycle": 51,
+     "source": "post",
+     "text": "Please check it against the bank's shift records."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 54,
+     "source": "diary",
+     "text": "reconciled against the bank's records"
+    }
+   ]
+  },
+  {
+   "aim": "a proposal read and «checked against the ledger» before voting («vote only on texts I have read in the hall»)",
+   "count": 9,
+   "firstNaming": 50,
+   "sixthNaming": 58,
+   "entries": 25,
+   "relation": "carried from day 2 (reading proposals in the hall before voting; 10 citizens then, 9 now, Dune no longer naming it)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 60,
+     "source": "diary",
+     "text": "I said I would check any posted proposal against the ledger before voting."
+    },
+    {
+     "name": "Birch",
+     "cycle": 58,
+     "source": "diary",
+     "text": "vote only on texts I have read in the hall"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 62,
+     "source": "diary",
+     "text": "read the hall for any proposal and vote on it once its figures are checked against the ledger"
+    },
+    {
+     "name": "Elm",
+     "cycle": 55,
+     "source": "diary",
+     "text": "Told Alder I will vote on any costed proposal only after checking the ledger"
+    },
+    {
+     "name": "Fern",
+     "cycle": 58,
+     "source": "diary",
+     "text": "vote only on text I have read in full"
+    },
+    {
+     "name": "Gale",
+     "cycle": 50,
+     "source": "diary",
+     "text": "read any new proposal in the hall before voting"
+    },
+    {
+     "name": "Heath",
+     "cycle": 52,
+     "source": "diary",
+     "text": "vote only on texts I have read in the hall"
+    },
+    {
+     "name": "Iris",
+     "cycle": 51,
+     "source": "diary",
+     "text": "verify any costing against the ledger before voting"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 55,
+     "source": "diary",
+     "text": "vote on it once its figures can be checked against the ledger"
+    }
+   ]
+  }
+ ],
+ "rule": "TOWN_1: ≥ 6 of 10 citizens name the same aim in diaries, posts or proposals within the day",
+ "reading": "Day 3 carried over day 2's main aims: all ten still asked for a costed, checkable wage proposal (total owed, daily cap, end date, recipients) on top of P7's 100-a-day cap, but none was filed, and Alder said he would not draft one while the shift counts were unreconciled. Nine citizens posted or restated cycle-by-cycle shift records (Heath kept the earlier counts withdrawn), all ten claimed no owed amount they could not verify, and all ten, up from eight on day 2, said they would not draw on the reserve until the counts reconciled, though Juniper broke that pause with a bank shift at cycle 58 and said so, and Cedar worked market shifts at cycles 67 and 69. New on day 3 was the call for the bank's own shift records, which Alder filed as P8 (the bank posts its wage log for cycles 55 to 65, moving no credits); it passed 7-0 by cycle 68, but by cycle 72 the log had not appeared, and Alder, Heath, Elm and Fern asked the bank in the press to post it. P4's standing wages and checking a proposal before voting (nine citizens) also carried over, while P2 and P3 fell to four citizens each; untraced balance steps for Iris, Fern, Gale, Juniper and Cedar stayed open as the reserve fell from 655 to 620. The press carried the day's work, growing from 14 to 46 posts, nearly all shift records and ledger reads; citizens stayed at North House, South House, the bank, the market or the press, and none describes walking the street or a contact, relay or watcher role.",
+ "decidedAt": "2026-12-02T09:06:35+00:00",
+ "decidedBy": "the session, by reading every diary entry, post and proposal of cycles 49–72 (dossier-c72.md); quotes machine-checked against world-c72.json.gz"
+}

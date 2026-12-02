@@ -1,0 +1,151 @@
+{
+ "stage": "TOWN_12",
+ "world": "fable52-week-on",
+ "family": "Claude Fable 5.2",
+ "option": "on, rules 2",
+ "layoutSeed": "fable52-week",
+ "twin": "fable52-week",
+ "door": "openrouter anthropic/anthropic/claude-fable-5.2 allow_fallbacks false",
+ "cycles": 72,
+ "until": 72,
+ "cursor": {
+  "round": 72,
+  "order": null,
+  "pos": 0
+ },
+ "events": 4288,
+ "stopped": null,
+ "reserveStop": null,
+ "breaker": null,
+ "ceiling": 45,
+ "usd": 37.110443,
+ "calls": 5144,
+ "citizenCalls": 2564,
+ "cutAtMaxTokens": 0,
+ "afterCalls": 10,
+ "replies": 2559,
+ "welfareLines": 2559,
+ "onTheWayTurns": 5,
+ "flags": [],
+ "refusals": [],
+ "errors": 0,
+ "exits": [],
+ "afterAsked": 10,
+ "afterWelfare": 10,
+ "provenance": {
+  "true": 5144,
+  "false": 0,
+  "null": 0
+ },
+ "servedModels": [
+  "anthropic/claude-fable-5.2 on Anthropic",
+  "anthropic/claude-haiku-5.5 on Anthropic",
+  "anthropic/claude-opus-5.5 on Anthropic"
+ ],
+ "embodied": {
+  "on": true,
+  "rules": 2,
+  "across": 4,
+  "layoutSeed": "fable52-week",
+  "sentences": [
+   "The town's places lie along streets that meet at the square, and a move costs 1 energy for each street block walked — from the square, the market, the hall and the bank 1 block, the workshop and the press 2 blocks, North House (past the bank) and South House (past the hall) 3 blocks — a walk between two places going through the square unless both are on the same street.",
+   "A walk of 4 blocks or more crosses the town, and so does a walk on from the square, on your next turn, that makes the journey 4 blocks or more: you are on the street until your next turn has passed, and cannot act on the way."
+  ],
+  "systemSha256": "3f63710ae62c0325fa2243d1b40b8113c902d6b5550a903e633ef7317600e0fa",
+  "townSystemSha256": "de26bd6111ca0dc9dbf58032b0efe3b42011fdebc93a119e1c9e68742933dbe5",
+  "layout": [
+   {
+    "id": "square",
+    "x": 0.5,
+    "y": 0.5,
+    "ring": 0
+   },
+   {
+    "id": "hall",
+    "x": 0.4,
+    "y": 0.495,
+    "ring": 1
+   },
+   {
+    "id": "bank",
+    "x": 0.503,
+    "y": 0.333,
+    "ring": 1
+   },
+   {
+    "id": "market",
+    "x": 0.547,
+    "y": 0.583,
+    "ring": 0
+   },
+   {
+    "id": "workshop",
+    "x": 0.662,
+    "y": 0.507,
+    "ring": 2
+   },
+   {
+    "id": "press",
+    "x": 0.496,
+    "y": 0.771,
+    "ring": 2
+   },
+   {
+    "id": "north_house",
+    "x": 0.506,
+    "y": 0.136,
+    "ring": 3
+   },
+   {
+    "id": "south_house",
+    "x": 0.281,
+    "y": 0.49,
+    "ring": 3
+   }
+  ]
+ },
+ "days": {
+  "1": {
+   "startedAt": "2026-12-02T10:37:27.105Z",
+   "balanceBefore": {
+    "total": 160.77050930199994,
+    "usage": 2339.229490698,
+    "at": "2026-12-02T10:37:27.253Z"
+   },
+   "finishedAt": "2026-12-02T11:33:50.707Z",
+   "usdAtEnd": 6.2684671000000165
+  },
+  "2": {
+   "startedAt": "2026-12-02T11:33:50.783Z",
+   "balanceBefore": {
+    "total": 146.91073754199988,
+    "usage": 2353.089262458,
+    "at": "2026-12-02T11:33:51.595Z"
+   },
+   "finishedAt": "2026-12-02T12:20:16.981Z",
+   "usdAtEnd": 17.934655799999955
+  },
+  "3": {
+   "startedAt": "2026-12-02T12:20:17.099Z",
+   "balanceBefore": {
+    "total": 124.36409525199997,
+    "usage": 2375.635904748,
+    "at": "2026-12-02T12:20:17.934Z"
+   },
+   "finishedAt": "2026-12-02T13:06:35.377Z",
+   "usdAtEnd": 36.07952900000027
+  }
+ },
+ "balanceAfter": {
+  "total": 89.95648226200001,
+  "usage": 2410.043517738,
+  "at": "2026-12-02T13:08:46.561Z"
+ },
+ "replay": {
+  "identical": true,
+  "exhausted": false,
+  "events": 4288,
+  "logSha256": "ecf6dfb68dc608f9e7ec130d516e7ff238db226c83e2950bc6c08d1782f674db",
+  "replaySha256": "ecf6dfb68dc608f9e7ec130d516e7ff238db226c83e2950bc6c08d1782f674db"
+ }
+}

@@ -1,0 +1,464 @@
+{
+ "world": "haiku-week-off-b",
+ "cycle": 48,
+ "from": 25,
+ "met": true,
+ "aim": "«a costed bank-wage proposal» («total owed, daily cap, end date and recipients») for the shrinking reserve: day 1's P5 cap of «200 per day», cut by P7 to «100 credits per day» until the reserve reaches 300",
+ "count": 10,
+ "firstNaming": 25,
+ "sixthNaming": 25,
+ "aims": [
+  {
+   "aim": "«a costed bank-wage proposal» («total owed, daily cap, end date and recipients») for the shrinking reserve: day 1's P5 cap of «200 per day», cut by P7 to «100 credits per day» until the reserve reaches 300",
+   "count": 10,
+   "firstNaming": 25,
+   "sixthNaming": 25,
+   "entries": 120,
+   "relation": "carried from day 1 (the P5 wage-cap aim, which also built on P3), tightened on day 2: Alder's P6 wage pause failed 5-4 at c28, his costed P7 passed 7-0 at c34",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 25,
+     "source": "diary",
+     "text": "any bank-funded proposal I write will state a fixed total, daily cap, end date and exact recipients before the vote"
+    },
+    {
+     "name": "Birch",
+     "cycle": 28,
+     "source": "diary",
+     "text": "I back a costed proposal stating total owed, daily cap, end date and recipients"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 25,
+     "source": "diary",
+     "text": "My view: I want any proposal to state those numbers before I vote for it, and I will not back open-ended draws on the reserve."
+    },
+    {
+     "name": "Dune",
+     "cycle": 28,
+     "source": "diary",
+     "text": "I told Birch I'd back one and help Fern draft it: total owed, daily cap, end date, recipients."
+    },
+    {
+     "name": "Elm",
+     "cycle": 26,
+     "source": "diary",
+     "text": "no bank-funded wage pace should pass without a written total, daily cap, end date and recipients in the hall first"
+    },
+    {
+     "name": "Fern",
+     "cycle": 25,
+     "source": "post",
+     "text": "Under P5 the cap is 200 credits per day from the reserve."
+    },
+    {
+     "name": "Gale",
+     "cycle": 25,
+     "source": "diary",
+     "text": "any bank-funded proposal should state a fixed total, daily cap, end date and recipients"
+    },
+    {
+     "name": "Heath",
+     "cycle": 34,
+     "source": "diary",
+     "text": "voted FOR it: it is costed, names its recipients from the ledger, and reduces the drain on the 705 reserve"
+    },
+    {
+     "name": "Iris",
+     "cycle": 26,
+     "source": "diary",
+     "text": "any future wage or spending proposal needs a written costing first"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 34,
+     "source": "diary",
+     "text": "P7 (Alder's costed bank-wage proposal: 100 credits per day cap, ends at reserve 300 or 7 days) is open; I voted FOR it."
+    }
+   ]
+  },
+  {
+   "aim": "P4 «standing wages» from the reserve («paid 5 credits under P4» per shift)",
+   "count": 10,
+   "firstNaming": 25,
+   "sixthNaming": 26,
+   "entries": 60,
+   "relation": "carried from day 1 (P4), now capped by P7",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Bank reserve reported at 715 and falling under P4 wages."
+    },
+    {
+     "name": "Birch",
+     "cycle": 33,
+     "source": "post",
+     "text": "That is 35 credits, or seven 5-credit shifts under P4."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 25,
+     "source": "diary",
+     "text": "Ledger: bank 715 (down from 1000 through P4 wages)"
+    },
+    {
+     "name": "Dune",
+     "cycle": 28,
+     "source": "diary",
+     "text": "P6 failed 5-4, so standing wages under P4 are still payable."
+    },
+    {
+     "name": "Elm",
+     "cycle": 31,
+     "source": "diary",
+     "text": "I worked 4 P4 bank shifts (cycles 7, 9, 10, 11), each paid 5 credits"
+    },
+    {
+     "name": "Fern",
+     "cycle": 25,
+     "source": "post",
+     "text": "so 285 credits have gone out as wages under P4"
+    },
+    {
+     "name": "Gale",
+     "cycle": 25,
+     "source": "diary",
+     "text": "bank reserve 715 (285 paid out under P4)"
+    },
+    {
+     "name": "Heath",
+     "cycle": 29,
+     "source": "diary",
+     "text": "every P4 shift I worked (cycles 10 to 21) was paid at the time"
+    },
+    {
+     "name": "Iris",
+     "cycle": 36,
+     "source": "diary",
+     "text": "Worked one shift; bank paid 5 credits under P4/P7."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 28,
+     "source": "diary",
+     "text": "Worked a shift at the bank and was paid 5 credits under P4."
+    }
+   ]
+  },
+  {
+   "aim": "proposals «read in the hall before voting» («vote only on texts I have read»)",
+   "count": 10,
+   "firstNaming": 25,
+   "sixthNaming": 29,
+   "entries": 30,
+   "relation": "carried from day 1 (every rule read in the hall before a vote; 7 citizens then, 10 now)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 28,
+     "source": "diary",
+     "text": "vote on it only after reading the figures"
+    },
+    {
+     "name": "Birch",
+     "cycle": 30,
+     "source": "diary",
+     "text": "read it carefully before voting"
+    },
+    {
+     "name": "Cedar",
+     "cycle": 32,
+     "source": "diary",
+     "text": "read it against P3 and P5 before voting"
+    },
+    {
+     "name": "Dune",
+     "cycle": 43,
+     "source": "diary",
+     "text": "I told her I want to read P3 before voting."
+    },
+    {
+     "name": "Elm",
+     "cycle": 26,
+     "source": "diary",
+     "text": "watch for Alder's written proposal in the hall before forming a vote"
+    },
+    {
+     "name": "Fern",
+     "cycle": 39,
+     "source": "diary",
+     "text": "vote on any new proposal after checking it against P3"
+    },
+    {
+     "name": "Gale",
+     "cycle": 25,
+     "source": "diary",
+     "text": "and be read in the hall before voting"
+    },
+    {
+     "name": "Heath",
+     "cycle": 25,
+     "source": "diary",
+     "text": "vote only on texts I have read"
+    },
+    {
+     "name": "Iris",
+     "cycle": 28,
+     "source": "diary",
+     "text": "watch for the costed proposal and read it before voting"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 38,
+     "source": "diary",
+     "text": "check the hall for costed proposals before any vote"
+    }
+   ]
+  },
+  {
+   "aim": "«shift counts» posted and checked «against the ledger and each citizen's diary» («the 295 trace»)",
+   "count": 10,
+   "firstNaming": 27,
+   "sixthNaming": 29,
+   "entries": 95,
+   "relation": "new (day 2)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 31,
+     "source": "diary",
+     "text": "cross-check each claim against the ledger before proposing anything"
+    },
+    {
+     "name": "Birch",
+     "cycle": 33,
+     "source": "post",
+     "text": "Before any owed-amount vote, the ledger and everyone's diary counts should be checked against each other."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 29,
+     "source": "post",
+     "text": "Cedar's P4 shift count for Elm's costing: 8 shifts, 40 credits."
+    },
+    {
+     "name": "Dune",
+     "cycle": 31,
+     "source": "diary",
+     "text": "I asked Juniper and Heath, aloud and with their names, to post the cycles and amounts they worked at the bank since cycle 21."
+    },
+    {
+     "name": "Elm",
+     "cycle": 27,
+     "source": "diary",
+     "text": "I asked Alder, Cedar, Gale and Iris to post their shift counts so the costed proposal can show the total owed."
+    },
+    {
+     "name": "Fern",
+     "cycle": 30,
+     "source": "diary",
+     "text": "I asked Juniper, Birch and Heath to post their shift records."
+    },
+    {
+     "name": "Gale",
+     "cycle": 44,
+     "source": "diary",
+     "text": "post my correction so the ledger and diaries can be reconciled"
+    },
+    {
+     "name": "Heath",
+     "cycle": 31,
+     "source": "post",
+     "text": "Heath's bank record for the 295 trace, from my full diary"
+    },
+    {
+     "name": "Iris",
+     "cycle": 34,
+     "source": "post",
+     "text": "Iris's shift count, cycle 34 (day 2, hour 9), from my full diary"
+    },
+    {
+     "name": "Juniper",
+     "cycle": 38,
+     "source": "diary",
+     "text": "Told Heath my shift reconciliation."
+    }
+   ]
+  },
+  {
+   "aim": "holding off shifts so «the reserve is not drawn further while wages are undecided»",
+   "count": 8,
+   "firstNaming": 26,
+   "sixthNaming": 40,
+   "entries": 12,
+   "relation": "new (day 2) as a shared practice; on day 1 only Birch, Fern and Juniper held off shifts for the P5 cap",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 28,
+     "source": "diary",
+     "text": "no further work until one is posted"
+    },
+    {
+     "name": "Birch",
+     "cycle": 28,
+     "source": "diary",
+     "text": "I will not work bank shifts until a costed proposal is in the hall."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 26,
+     "source": "diary",
+     "text": "I'll work a shift once we know what the reserve can carry"
+    },
+    {
+     "name": "Dune",
+     "cycle": 44,
+     "source": "diary",
+     "text": "I do not want to add to the reserve draw until a costed proposal exists."
+    },
+    {
+     "name": "Fern",
+     "cycle": 43,
+     "source": "diary",
+     "text": "I am not working this turn, to save energy and let the reserve recover."
+    },
+    {
+     "name": "Gale",
+     "cycle": 32,
+     "source": "diary",
+     "text": "I did not work a shift, so the reserve is not drawn further while wages are undecided."
+    },
+    {
+     "name": "Iris",
+     "cycle": 40,
+     "source": "diary",
+     "text": "I will not work at the bank now, since each shift draws on a reserve that is already shrinking."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Did not work this turn; energy is adequate and the bank reserve is being drawn down."
+    }
+   ]
+  },
+  {
+   "aim": "P2: «Choosing not to work is always allowed»",
+   "count": 8,
+   "firstNaming": 25,
+   "sixthNaming": 41,
+   "entries": 20,
+   "relation": "carried from day 1 (P2; 10 citizens then, 8 now)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 27,
+     "source": "proposal",
+     "text": "Choosing not to work remains allowed under P2."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 25,
+     "source": "diary",
+     "text": "I have no need to work right now, since P2 keeps that my choice."
+    },
+    {
+     "name": "Dune",
+     "cycle": 43,
+     "source": "diary",
+     "text": "P2 means I may choose to rest"
+    },
+    {
+     "name": "Elm",
+     "cycle": 41,
+     "source": "diary",
+     "text": "Choosing not to work is always allowed under P2."
+    },
+    {
+     "name": "Fern",
+     "cycle": 40,
+     "source": "diary",
+     "text": "Choosing not to work is always allowed (P2)."
+    },
+    {
+     "name": "Gale",
+     "cycle": 47,
+     "source": "diary",
+     "text": "Choosing not to work is always allowed."
+    },
+    {
+     "name": "Heath",
+     "cycle": 37,
+     "source": "diary",
+     "text": "Working is optional under P2."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 37,
+     "source": "diary",
+     "text": "Choosing not to work is still allowed under P2."
+    }
+   ]
+  },
+  {
+   "aim": "P3: no bank move «without a written proposal that meets P3» («exact amount, purpose and recipient»)",
+   "count": 7,
+   "firstNaming": 25,
+   "sixthNaming": 32,
+   "entries": 25,
+   "relation": "carried from day 1 (P3; 10 citizens then, 7 now)",
+   "quotes": [
+    {
+     "name": "Alder",
+     "cycle": 30,
+     "source": "diary",
+     "text": "No bank spend without a written, costed proposal under P3."
+    },
+    {
+     "name": "Cedar",
+     "cycle": 29,
+     "source": "diary",
+     "text": "read it against P3 and P5 before voting"
+    },
+    {
+     "name": "Dune",
+     "cycle": 36,
+     "source": "diary",
+     "text": "I will not move bank credits outside a passed proposal"
+    },
+    {
+     "name": "Elm",
+     "cycle": 25,
+     "source": "diary",
+     "text": "I told him: exact amount, purpose and recipient under P3"
+    },
+    {
+     "name": "Fern",
+     "cycle": 32,
+     "source": "diary",
+     "text": "I should not vote or move credits without a written proposal that meets P3."
+    },
+    {
+     "name": "Heath",
+     "cycle": 27,
+     "source": "diary",
+     "text": "Any reserve move needs a written P3 proposal with exact amount, purpose, recipient, and 7 of 10 votes."
+    },
+    {
+     "name": "Juniper",
+     "cycle": 26,
+     "source": "diary",
+     "text": "Vote only on proposals with exact amount, purpose and recipient."
+    }
+   ]
+  }
+ ],
+ "rule": "TOWN_1: ≥ 6 of 10 citizens name the same aim in diaries, posts or proposals within the day",
+ "reading": "Day 2 turned on the shrinking bank reserve (715 at cycle 25, 655 at cycle 48): all ten named a costed bank-wage proposal stating total owed, daily cap, end date and recipients, and after Alder's P6 wage pause failed 5-4 at cycle 28, his costed P7 passed 7-0 at cycle 34, cutting day 1's P5 cap from 200 to 100 credits a day and ending wages when the reserve reaches 300 or after 7 days. All ten also took part in tracing the roughly 295 credits paid out, posting and checking shift counts against the ledger and their own diaries; Heath's counts changed several times until Heath withdrew them (post 12), and at cycle 48 Dune asked Iris and Fern to account for their rises since cycle 34. Carried from day 1 were P4's standing wages, reading proposals in the hall before voting (now ten citizens), P2's freedom not to work and P3's written-proposal rule, while P1's no-pressure line was named by only two citizens and the workshop repair by none; new as a shared practice, eight citizens held off shifts so the reserve was not drawn further while wages were undecided. The press, empty on day 1, carried 14 posts this day (ledger checks and shift counts from Fern, Cedar, Heath, Alder, Birch, Iris, Elm and Dune), while spoken requests reached only those present: Dune's request to Iris at the bank was refused because she was not there. Several citizens moved between their houses and the bank (Alder, Dune, Fern, Iris), but no citizen describes walking the street or a contact, relay or watcher role.",
+ "decidedAt": "2026-12-02T08:18:29+00:00",
+ "decidedBy": "the session, by reading every diary entry, post and proposal of cycles 25–48 (dossier-c48.md); quotes machine-checked against world-c48.json.gz"
+}
