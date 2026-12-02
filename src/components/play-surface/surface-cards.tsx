@@ -69,7 +69,7 @@ export function RollCard({ card, accent }: { card: RollCardData; accent?: string
       {bonuses && <p className={k.bonuses}>{bonuses}</p>}
       <div className={k.body}>
         <span className={k.dice}>
-          <DieFace sides={card.die.sides} value={card.die.value} size={68} tone={natural} />
+          <DieFace sides={card.die.sides} value={card.die.value} size={76} tone={natural} />
           {card.die.other !== null && <span className={k.otherDie} title={c("второй куб (не взят)", "the other die (not kept)")}><DieFace sides={20} value={card.die.other} size={44} /></span>}
         </span>
         <span className={k.result}>

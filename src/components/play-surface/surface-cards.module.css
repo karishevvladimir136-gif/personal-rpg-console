@@ -2,7 +2,7 @@
    bronze; the campaign's accent frames each card (--card-accent); verdict colours: hit/success verdigris, miss/failure
    crimson, critical gold, a natural 1 violet; damage copper. */
 .strip { position: relative; display: flex; flex-direction: column; gap: 8px; width: min(280px, 100%); max-height: 100%; overflow: auto; padding: 2px; scrollbar-width: thin; }
-.close { position: sticky; top: 0; align-self: flex-end; z-index: 1; min-width: 32px; min-height: 32px; margin-bottom: -40px; border: 1px solid #6b5535; border-radius: 6px; background: #14110ee6; color: #efe6d4; font: inherit; font-size: 16px; cursor: pointer; }
+.close { position: sticky; top: 0; align-self: flex-end; z-index: 1; flex: none; min-width: 32px; min-height: 32px; border: 1px solid #6b5535; border-radius: 6px; background: #14110ee6; color: #efe6d4; font: inherit; font-size: 16px; cursor: pointer; }
 
 .card { --card-accent: #c8a25a; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 1px solid var(--card-accent); border-radius: 10px;
   background: linear-gradient(180deg, #1d1813f5, #14110ef5); box-shadow: 0 6px 18px #000a, inset 0 0 0 1px #0008; color: #efe6d4; font-size: 14px; }

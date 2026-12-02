@@ -58,7 +58,7 @@ function d20(): DieGlyph {
   return {
     sides: 20, outline,
     facets: [[...tri, tri[0]], [tri[0], outline[0]], [tri[0], outline[1]], [tri[0], outline[5]], [tri[1], outline[1]], [tri[1], outline[2]], [tri[1], outline[3]], [tri[2], outline[3]], [tri[2], outline[4]], [tri[2], outline[5]]],
-    label: { x: 50, y: 62, size: 26 },
+    label: { x: 50, y: 64, size: 31 },
   };
 }
 
