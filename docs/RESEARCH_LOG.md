@@ -5110,3 +5110,17 @@ upgraded; and a measurable test (ten doors in a fresh campaign; the share of «s
 **Queued: WORLD_SEEDS_1.** The literature behind it, opened and quoted: `docs/DESIGN_LITERATURE.md` (Alexander, Shea,
 Mercer, Mulligan, Iyengar, Apocalypse World, Nintendo's BotW talks, CD Projekt's Skellige, Larian's BG3 creed, Howard,
 Avellone, Compton's oatmeal).
+
+## 2026-12-01 16:33 LA — Fabled Lands' global map, three composition points for play-2 (the owner's screenshots; nothing kept)
+The owner sent three screenshots of *Fabled Lands*' world map (the Steam game) as a composition reference. Taken as
+composition only, into the queue for the app shell (play-2) and ENGINE_2D_4: (1) **actions as banners around the party
+figure on the map** at the current place (their MINSTREL · CHEQUERS · FORTUNE TELLER · REST) — our hotspot intents shown
+where the party stands, not in a menu; (2) **no icons on the map** — towns drawn as roof clusters, a tower as a tower, the
+only label the current place in the minimap — the Skellige lesson, already in ENGINE_2D_3A's marks-as-things; (3)
+**monsters painted as hints** (a kraken in the bay, a dragon off the north coast) — unclickable, unlabelled — which is a
+front's grim portent (DM_LAYER_2 Part 2) drawn on the map: when a front's clock reaches a portent, the renderer may draw a
+sign in that area (smoke over a wood, sails off a shore, a tentacle in a bay); the portent is a record, the drawing shows
+it. **Rule restated (the owner: «как референс арт можно, не копировать»):** their screenshots are a reference for eyes
+and for *words* in a style prompt («painted map from a high vantage, soft terrain gradients, towns as clusters of roofs
+from above, no icons, no labels, monsters as small painted hints»), never an image passed to a model as a style reference
+and never a file in the repository; our style reference stays our own generated one.
