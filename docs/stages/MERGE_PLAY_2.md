@@ -200,6 +200,12 @@ its branch when this stage starts; otherwise a second, small merge brings it ont
   at the ribbon's foot: «2 damage rolls remaining · Roll all ▾ · one by one», each roll becoming its card as it lands; **one
   card per attack** on a multi-attack spell (three rays → three cards, the DM's line between saying which hit); **the
   resource line** after a cast — «Scorching Ray (level 2) · level-2 slot used ●○○» with the slot dots from the sheet.
+- *Amendment 9, continued (23:45 LA, the owner on their natural-20 card: «вот это прикольно»):* **a crit is a card state,
+  not a bigger number** — on a natural 20 (or a natural 1) the whole roll card changes: the frame and its corners light in
+  the party colour (a nat 1: the foe colour, dimmed), the die keeps its shape, the verdict line reads «CRITICAL SUCCESS» /
+  «CRITICAL FAILURE» in caps, the glow fades over a second; the pending card it came from flips to «✓ Rolled». Reduced
+  motion: the colour without the fade. The same state on the damage card when the hit was a crit (the doubled dice shown
+  as two rows).
 
 ## Amendment 11 (2026-12-01 22:19 LA, the owner on their DM asking «who should the five darts target?»: «очень хороший момент — ДМ спрашивает и уточняет») — the choice stays the player's
 On the merged branch, in step 3 (the DM-side fixes): **when an action leaves a choice that is the player's — targets,
