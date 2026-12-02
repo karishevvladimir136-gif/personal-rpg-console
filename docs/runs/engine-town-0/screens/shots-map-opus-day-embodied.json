@@ -1,0 +1,62 @@
+[
+ {
+  "file": "docs/runs/engine-town-0/screens/opus-day-embodied-c1-map.jpg",
+  "world": "opus-day-embodied",
+  "cycle": "1",
+  "ready": "yes",
+  "drawn": "lqcnrv",
+  "mode": "map",
+  "painting": "no",
+  "figures": 10,
+  "words": 1,
+  "lines": 9
+ },
+ {
+  "file": "docs/runs/engine-town-0/screens/opus-day-embodied-c6-map.jpg",
+  "world": "opus-day-embodied",
+  "cycle": "6",
+  "ready": "yes",
+  "drawn": "lqcnrv",
+  "mode": "map",
+  "painting": "no",
+  "figures": 10,
+  "words": 3,
+  "lines": 7
+ },
+ {
+  "file": "docs/runs/engine-town-0/screens/opus-day-embodied-c9-map.jpg",
+  "world": "opus-day-embodied",
+  "cycle": "9",
+  "ready": "yes",
+  "drawn": "lqcnrv",
+  "mode": "map",
+  "painting": "no",
+  "figures": 10,
+  "words": 3,
+  "lines": 9
+ },
+ {
+  "file": "docs/runs/engine-town-0/screens/opus-day-embodied-c13-map.jpg",
+  "world": "opus-day-embodied",
+  "cycle": "13",
+  "ready": "yes",
+  "drawn": "lqcnrv",
+  "mode": "map",
+  "painting": "no",
+  "figures": 10,
+  "words": 2,
+  "lines": 4
+ },
+ {
+  "file": "docs/runs/engine-town-0/screens/opus-day-embodied-c24-map.jpg",
+  "world": "opus-day-embodied",
+  "cycle": "24",
+  "ready": "yes",
+  "drawn": "lqcnrv",
+  "mode": "map",
+  "painting": "no",
+  "figures": 10,
+  "words": 0,
+  "lines": 1
+ }
+]

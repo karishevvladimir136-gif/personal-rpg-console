@@ -70,7 +70,11 @@ export function buildRoot(ref, { embodiedOff = false } = {}) {
     .filter((p) => READ_FROM_REF.some((g) => p.startsWith(g.replace("*", ""))));
   const tar = execFileSync("git", ["archive", "--format=tar", ref, "--", ...paths], { cwd: ROOT, maxBuffer: 1 << 30 });
   execFileSync("tar", ["-x", "-C", dir], { input: tar, maxBuffer: 1 << 30 });
-  if (embodiedOff) cpSync(join(ROOT, "scripts", "engine-town"), join(dir, "scripts", "engine-town"), { recursive: true });
+  if (embodiedOff) {
+    // the option and what it imports (the town layout in src/lib, and 3A's townLayout under it)
+    cpSync(join(ROOT, "scripts", "engine-town"), join(dir, "scripts", "engine-town"), { recursive: true });
+    cpSync(join(ROOT, "src"), join(dir, "src"), { recursive: true });
+  }
   return dir;
 }
 

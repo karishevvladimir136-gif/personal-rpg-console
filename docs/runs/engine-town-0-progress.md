@@ -38,3 +38,31 @@ Branch `claude/engine-town-0` from `origin/claude/engine-2d-3a` (c2ca5c57; its r
   cycle; sol-week's gathering (c5, the square) and café (c27, c30); a phone at c27; deepseek-week again in map mode.
 - **Capture**: sol-week day 3 (c49–c72), 20 s, 25 fps, 1280 × 720, painting mode, frames by seek → ffmpeg:
   `engine-town-0/sol-week-day3-c49-c72.mp4`, 1.11 MB.
+
+## Part 2 — distance made real
+- **The option** `scripts/engine-town/embodied.mjs` (off by default; off returns its seats and hooks unchanged). On: a move costs
+  1 energy per street block on the world's layout (through the square unless one street holds both places); a walk of 4+
+  blocks puts the citizen on the street (`place` «street», `ways.<id>` in the state) until its next own turn has passed — that
+  turn has no model call — then `way_end` puts it at the destination. Events `way`, `way_start`, `way_end` carry their changes
+  as {path, from, to}. The interface gains two sentences after «Each citizen's home is one of the two houses.» (in
+  `docs/runs/engine-town-0/plan.json`).
+- **Dry run at $0** on TOWN_11's scripted gateway (its moves re-aimed round the town): 24 cycles, 13 turns on the street, a
+  flag asked and a withdrawal, 10 of 10 after-answers, replay identical.
+- **Cold cost** (`plan.json`): the stage's $37.63/72 × 24 = $12.54; opus-week's own day 1 from its calls file $7.57 + its
+  after-question $0.76 → projected ≈ $8.5. Ceiling $12, guard $10.
+- **The run** (2026-12-02 03:44–04:51 UTC): **24 of 24 cycles, $9.20**, 2,380 paid calls (1,180 citizen calls, 1,190 judge/referee
+  calls, 10 after-answers), every call on the model and host asked for (provenance true 2,380 of 2,380: Opus 5.5 and Haiku 5.5
+  on Anthropic), no refusal, no flag, no error, none cut at max_tokens. Welfare line on all 1,180 model replies (checked) and on
+  the 10 turns passed on the street (recorded «not checked: no reply»). After-question to 10 of 10 at c24, each checked. Replay
+  from a fresh town with the recorded replies and the option on: identical (1,820 events, log sha256 `09fee855…`). OpenRouter
+  balance $218.96 → $202.98 (shared key; this world's ledger $9.20).
+- **What happened**: on the first cycle everyone left the square for a workplace (1–2 blocks). Ten walks across the town. Alder
+  split one 4-block crossing into two 2-block walks through the square (c7 workshop→square, c8 square→press): the same arrival,
+  no lost turn — the rule's seam, found by a citizen. North House went quiet (few posts; speech reaches only the same place);
+  South House sent Birch across (c9, 6 blocks), then Heath and Dune (c12–13), while Fern and Juniper stayed «as contacts» so
+  «we don't all end up on the street at once» (Juniper, c11); the last walk was called off when Birch's post came (c15).
+- **A gap of the option, found in the run**: the town's own notice «X came to <place>» goes out when the move is made, so the
+  people at the destination hear of an arrival a turn early: North House said «Hi Alder, Birch, welcome!» at c9 while both were
+  still on the street, and at c21 Fern's and Heath's `say … to Birch` were refused («Birch is not here»). The option leaves the
+  town's texts untouched by rule; fixing it means the town's notice waits for `way_end`.
+- **Comparison** `docs/runs/engine-town-0/compare.md` (from both logs; opus-week c1–24 from its record, no new run).

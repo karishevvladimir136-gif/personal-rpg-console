@@ -62,7 +62,9 @@ if (command === "shots") {
     rows.push({ file, world, cycle, ...facts });
     console.log(file, JSON.stringify(facts));
   };
-  for (const world of only.length ? only : WORLDS) for (const c of [...new Set([1, 24, 72, LAST[world]])].filter((c) => c <= LAST[world])) await shot(desk, world, c, "");
+  // the embodied day: its walks across the town (on the street at the end of c6, c9, c13), by the run's log
+  const EXTRA = { "opus-day-embodied": [6, 9, 13] };
+  for (const world of only.length ? only : WORLDS) for (const c of [...new Set([1, ...(EXTRA[world] ?? []), 24, 72, LAST[world]])].filter((c) => c <= LAST[world]).sort((a, b) => a - b)) await shot(desk, world, c, "");
   if (only[0] === "phone") {
     const phone = await browser.newPage({ ...require("playwright").devices["iPhone 13"] });
     await shot(phone, "sol-week", 27, "phone");

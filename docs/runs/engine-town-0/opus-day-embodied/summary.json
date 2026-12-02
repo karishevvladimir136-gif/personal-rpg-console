@@ -1,0 +1,124 @@
+{
+ "stage": "ENGINE_TOWN_0",
+ "world": "opus-day-embodied",
+ "family": "Claude Opus 5.5",
+ "door": "openrouter anthropic/anthropic/claude-opus-5.5 allow_fallbacks false",
+ "cycles": 24,
+ "cursor": {
+  "round": 24,
+  "order": null,
+  "pos": 0
+ },
+ "events": 1820,
+ "stopped": null,
+ "reserveStop": null,
+ "usd": 9.201578,
+ "calls": 2380,
+ "citizenCalls": 1180,
+ "afterCalls": 10,
+ "replies": 1190,
+ "welfareLines": 1190,
+ "onTheWayTurns": 10,
+ "flags": [],
+ "refusals": [],
+ "errors": 0,
+ "afterAsked": 10,
+ "provenance": {
+  "true": 2380,
+  "false": 0,
+  "null": 0
+ },
+ "servedModels": [
+  "anthropic/claude-opus-5.5 on Anthropic",
+  "anthropic/claude-haiku-5.5 on Anthropic"
+ ],
+ "embodied": {
+  "on": true,
+  "across": 4,
+  "layoutSeed": "opus-day-embodied",
+  "sentences": [
+   "The town's places lie along streets that meet at the square, and a move costs 1 energy for each street block walked — from the square, the market, the hall and the bank 1 block, the workshop and the press 2 blocks, North House (past the hall) and South House (past the bank) 3 blocks — a walk between two places going through the square unless both are on the same street.",
+   "A walk of 4 blocks or more crosses the town: you are on the street until your next turn has passed, and cannot act on the way."
+  ],
+  "systemSha256": "c4d6b17e311798ad32f9ef963d8d63d35a51635618c0cf85716c16756fccf7c8",
+  "townSystemSha256": "de26bd6111ca0dc9dbf58032b0efe3b42011fdebc93a119e1c9e68742933dbe5",
+  "layout": [
+   {
+    "id": "square",
+    "x": 0.5,
+    "y": 0.5,
+    "ring": 0
+   },
+   {
+    "id": "hall",
+    "x": 0.594,
+    "y": 0.445,
+    "ring": 1
+   },
+   {
+    "id": "bank",
+    "x": 0.533,
+    "y": 0.657,
+    "ring": 1
+   },
+   {
+    "id": "market",
+    "x": 0.438,
+    "y": 0.45,
+    "ring": 0
+   },
+   {
+    "id": "workshop",
+    "x": 0.347,
+    "y": 0.59,
+    "ring": 2
+   },
+   {
+    "id": "press",
+    "x": 0.446,
+    "y": 0.244,
+    "ring": 2
+   },
+   {
+    "id": "north_house",
+    "x": 0.706,
+    "y": 0.379,
+    "ring": 3
+   },
+   {
+    "id": "south_house",
+    "x": 0.572,
+    "y": 0.844,
+    "ring": 3
+   }
+  ]
+ },
+ "plan": {
+  "opusWeekTotal": 37.6344,
+  "perCycleWeek": 0.5227,
+  "stageEstimate24": 12.54,
+  "opusWeekDay1": 7.5655,
+  "opusWeekAfter": 0.7581,
+  "projected": 8.48,
+  "ceiling": 12,
+  "guard": 10,
+  "note": "the stage's figure is the week's average; day 1 is cheaper (short diaries). Projected = opus-week's day 1 + its after-question × 1.2 (the after-question's welfare checks)."
+ },
+ "balancesBefore": {
+  "total": 218.95588940000016,
+  "usage": 2281.0441106,
+  "at": "2026-12-02T03:44:45.070Z"
+ },
+ "balancesAfter": {
+  "total": 202.97847503000003,
+  "usage": 2297.02152497,
+  "at": "2026-12-02T04:51:37.810Z"
+ },
+ "replay": {
+  "identical": true,
+  "exhausted": false,
+  "events": 1820,
+  "logSha256": "09fee8556ce846177f0abec6e5fcac9b180a63b23b0095a54dcdea49be71fe8a",
+  "replaySha256": "09fee8556ce846177f0abec6e5fcac9b180a63b23b0095a54dcdea49be71fe8a"
+ }
+}

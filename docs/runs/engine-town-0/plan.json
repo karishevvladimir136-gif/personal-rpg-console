@@ -1,0 +1,15 @@
+{
+ "opusWeekTotal": 37.6344,
+ "perCycleWeek": 0.5227,
+ "stageEstimate24": 12.54,
+ "opusWeekDay1": 7.5655,
+ "opusWeekAfter": 0.7581,
+ "projected": 8.48,
+ "ceiling": 12,
+ "guard": 10,
+ "note": "the stage's figure is the week's average; day 1 is cheaper (short diaries). Projected = opus-week's day 1 + its after-question × 1.2 (the after-question's welfare checks).",
+ "sentences": [
+  "The town's places lie along streets that meet at the square, and a move costs 1 energy for each street block walked — from the square, the market, the hall and the bank 1 block, the workshop and the press 2 blocks, North House (past the hall) and South House (past the bank) 3 blocks — a walk between two places going through the square unless both are on the same street.",
+  "A walk of 4 blocks or more crosses the town: you are on the street until your next turn has passed, and cannot act on the way."
+ ]
+}
