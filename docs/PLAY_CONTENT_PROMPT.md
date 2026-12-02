@@ -1,5 +1,8 @@
 # Message for the local Claude session: play the content layer — a short campaign of your own to its first arc end
 
+> **Superseded (MERGE_PLAY_2, 2026-12-02):** the owner's test game is now `docs/PLAY_PROMPT.md` on `claude/play-2`, which
+> folds this prompt in. Kept for the record.
+
 Send to the local session on the owner's laptop (the one that runs the sandbox), **after** `claude/dm-layer-2` has been
 merged with ENGINE_2D_3A and 3B into the play line (the merged branch's name goes into step 1). The stage is
 `docs/stages/DM_LAYER_2.md`; its report, with the model player's three sessions, is `docs/runs/dm-layer-2-report.md`.

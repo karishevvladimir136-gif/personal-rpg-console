@@ -1,5 +1,8 @@
 # PLAY_PAINTED_PROMPT — the owner's play on ENGINE_2D_3A (a local session)
 
+> **Superseded (MERGE_PLAY_2, 2026-12-02):** the owner's test game is now `docs/PLAY_PROMPT.md` on `claude/play-2`, which
+> folds this prompt in. Kept for the record.
+
 For the owner, on his own computer: paste the prompt below into a Claude Code session opened in the project folder.
 It needs Docker running, Node 24 and pnpm (docs/SANDBOX.md), and in `.env.local` a key for the game master and
 **`FAL_KEY`** (pictures). The play costs the DM's turns (about $0.30–0.50 a turn on Opus 5.5, plus about $0.75 of
