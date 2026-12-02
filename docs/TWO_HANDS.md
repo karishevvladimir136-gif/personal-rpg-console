@@ -121,3 +121,8 @@ Thirteen of his screenshots (`secondroom/shots/2026-12-01/2143-ff-*.jpg`, form o
 - **The narration model picker** (credits per turn, speed/intelligence dots) — ours is the DM picker in Settings; the per-turn price beside the name is the one thing to take.
 - **The world map** (a painted world with coloured region polygons, a city map with pins, a world-building sidebar: areas, POIs, factions, monsters, items, spells). Ours: the region and town maps by record; the polygons and the «world bible» are a world-builder's tools, not the DM's — later, if ever.
 - What they do not have and we do: a playable scene (hotspots at the sketch's coordinates), the sketch → painting chain, the rules seeing the field, drawn effects, the content layer (seeds, fronts, arcs).
+- *(22:30 → 22:32)* Their map lagged the text by a turn (the party in a cavern, the panel still the coast), then a «New!»
+  point-of-interest card appeared and the panel went to an empty grid with «Generating Image…» — they create the place on
+  entry and draw it after, as we do. The owner: «походу у них тоже генерация, и это прекрасно — я бы напрягся, если бы мы
+  были первыми». The difference is the first frame: theirs is a blank grid with a caption; ours is the sketch, playable,
+  with the hotspots on it (TWO_HANDS_1: 3.7 s median to the sketch, 17 s to the painting; 0 s where the look-ahead had it).
