@@ -72,6 +72,11 @@ Each as its amendment reads (`docs/stages/MERGE_PLAY_2.md` on `origin/claude/han
    spent, the turn not advanced; choice chips in the ribbon, the same choice by click on the picture (the targets light;
    each click adds a dart; Enter sends the split as the sentence). Fixture turn: «magic missile at level 3, two foes
    present» → a question, no roll.
+   *(01:16 LA, the owner on their DM walking the hero from the alley mark down into the Guild cellar in one reply: «по
+   переулкам можно и самому пройти, а вот подвал бы я изучил»):* **the DM moves the hero's feet only through the safe and
+   the known** — a trail, a street, the way back; **at a threshold it stops and asks**: a door, a descent, a new place with
+   people in it, the first sight of a person who matters. The hero arrives at the top of the stairs, not at the desk.
+   Fixture turn: «follow the marks» → the reply ends at the cellar door, open, with the question.
 6. **Amendment 12 — the companion in the scene, and the hour line**: «Companion initiative» on by default at the middle
    setting; a companion's line carries its avatar chip before the words; the hour line from the campaign clock at the
    turn's head (the merge's «Day 2 · morning, about 7» — confirm it is the ribbon's first line); the **changes card** —
