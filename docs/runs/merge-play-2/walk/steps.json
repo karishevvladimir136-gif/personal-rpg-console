@@ -1,0 +1,103 @@
+[
+ {
+  "n": 1,
+  "verb": "go",
+  "clicked": "I go to Green Door.",
+  "sentence": "I go to Green Door.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 107.283,
+  "walk": [],
+  "arrivedS": 107.54,
+  "opened": {
+   "view": "scene",
+   "location": "62a050f4-07f4-51a3-8ba5-47d35bce9098"
+  },
+  "placeAfter": "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+  "moved": false,
+  "view": "town",
+  "stage": "",
+  "painting": "",
+  "layout": "2d",
+  "cards": {
+   "roll": 0,
+   "damage": 0,
+   "change": 0,
+   "toast": 0,
+   "page": "open"
+  },
+  "mapStage": "unknown",
+  "mapPainting": "no",
+  "sketchFromSendS": 107.54,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 107.54,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+   "The dues clerk's house"
+  ],
+  "timeline": [
+   {
+    "t": 14.749,
+    "event": "stage",
+    "place": "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 107.272,
+    "event": "stage",
+    "place": "The dues clerk's house",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 107.272,
+    "event": "map-stage",
+    "place": "map:town:62a050f4-07f4-51a3-8ba5-47d35bce9098",
+    "stage": "unknown",
+    "detail": "1acf0uf none"
+   },
+   {
+    "t": 107.272,
+    "event": "ask-sheet",
+    "place": "The dues clerk's house"
+   },
+   {
+    "t": 115.502,
+    "event": "sheet",
+    "place": "The dues clerk's house",
+    "detail": "prepared"
+   },
+   {
+    "t": 116.116,
+    "event": "stage",
+    "place": "The dues clerk's house",
+    "stage": "prepared",
+    "detail": "r1 none"
+   },
+   {
+    "t": 128.549,
+    "event": "ask-sketch",
+    "place": "The dues clerk's house",
+    "detail": "r1"
+   },
+   {
+    "t": 129.192,
+    "event": "sketch",
+    "place": "The dues clerk's house",
+    "detail": "painting"
+   },
+   {
+    "t": 129.488,
+    "event": "stage",
+    "place": "The dues clerk's house",
+    "stage": "sketched",
+    "detail": "r1 asked"
+   }
+  ]
+ }
+]
