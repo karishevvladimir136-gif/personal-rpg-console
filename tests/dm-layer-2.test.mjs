@@ -11,6 +11,8 @@ import {
 import { arcPrepBrief, arcPrepWrites, buildArcPrepRequest, buildPrepRequest, contentPrepWrites, drawPrepSeeds, parsePrep, prepWrites, seedPrepWrites } from "../src/lib/gameplay/dm-loop/hidden-layer.ts";
 import { CONTENT_LAYER_EN, CONTENT_LAYER_RU, CONTENT_LOG_KEY, contentLayer, contentLogOf, contentNow, frontsBetweenSessions } from "../src/lib/gameplay/dm-loop/content-layer.ts";
 import { estimateTokens } from "../src/lib/gameplay/dm-loop/tokens.ts";
+import { readFileSync } from "node:fs";
+import { asksAtClose, contentMetrics, hooksOf, metricsMarkdown, sceneSignature, sessionMetrics } from "../scripts/eval/lib/content-metrics.mjs";
 import { VOICE_LAYER_EN } from "../src/lib/gameplay/dm-loop/voice.ts";
 import { ACT_PLAN_KEY, ERRAND_OFFERED_KEY, actPlanOf, advanceFronts, agePortents, frontFact, frontStep, frontsOf, markFrontStance, markPortentShown, parseActPlan, parsePrepFronts, portentAt, portentLines, serializeActPlan } from "../src/lib/gameplay/dm-loop/clock.ts";
 import { ARC_KEY, TRUTH_KEY, VILLAIN_KEY, arcEndOf, arcPrepDue, arcStateOf, dispositionOf, dispositionsOf, firstArc, leastServedHook, nextArc, parseDispositionLine, parseVillain, pepperClue, serializeArc, villainBlock, villainOf } from "../src/lib/gameplay/dm-loop/arcs.ts";
@@ -465,4 +467,38 @@ test("Part 3: the content block — prose under 500 tokens in both languages, be
     assert.ok(voiceAt >= 0 && contentAt === voiceAt + VOICE_LAYER_EN.length + 2, "the content block follows the voice layer");
     assert.equal(turn.model.requests[0].system.filter((block) => block.text.includes("Content. What a place holds")).length, 1, "once, in layer 1");
   } finally { await c.f.db.close(); }
+});
+
+// --- Part 4: the measure of sagging ------------------------------------------------------------------------------------------------
+
+test("Part 4: the metrics on a fixture journal give known numbers — per session and for the campaign, and no index", () => {
+  const journal = JSON.parse(readFileSync(new URL("./fixtures/dm-layer-2-journal.json", import.meta.url), "utf8"));
+  const { sessions, campaign } = contentMetrics(journal);
+  const pick = (row) => ({ turns: row.turns, hooked: row.hooked, noHook: row.noHook, longestNoHook: row.longestNoHook, hooksPerTurn: row.hooksPerTurn, kinds: row.hooksByKind,
+    clocks: [row.clockSegmentsInPlay, row.frontSegments], portents: [row.portentsLanded, row.portentsShown], threads: [row.threadsOpened, row.threadsClosed, row.openThreads, row.openedWhileHanging],
+    consequences: [row.consequences, row.longestConsequenceGap, row.consequenceGapAtEnd], repeats: [row.repeats, row.longestRepeatRun], seeds: [row.emptySeedViolations, row.doors],
+    floating: [row.floatingReveals, row.floatingOverCap], dispositions: row.dispositionChanges });
+  assert.deepEqual(pick(sessions[0]), { turns: 6, hooked: 4, noHook: 2, longestNoHook: 2, hooksPerTurn: 0.67, kinds: { question: 1, lead: 3, threat: 1, price: 2 },
+    clocks: [2, 3], portents: [1, 0], threads: [4, 0, 4, 1], consequences: [1, 3, 2], repeats: [2, 3], seeds: [1, 2], floating: [4, 1], dispositions: 1 });
+  assert.deepEqual(pick(sessions[1]), { turns: 3, hooked: 2, noHook: 1, longestNoHook: 1, hooksPerTurn: 0.67, kinds: { question: 0, lead: 0, threat: 1, price: 1 },
+    clocks: [0, 1], portents: [1, 1], threads: [0, 1, 3, 0], consequences: [0, 5, 5], repeats: [0, 0], seeds: [0, 0], floating: [0, 0], dispositions: 1 });
+  assert.deepEqual(pick(campaign), { turns: 9, hooked: 6, noHook: 3, longestNoHook: 2, hooksPerTurn: 0.67, kinds: { question: 1, lead: 3, threat: 2, price: 3 },
+    clocks: [2, 4], portents: [2, 1], threads: [4, 1, 3, 1], consequences: [1, 5, 5], repeats: [2, 3], seeds: [1, 2], floating: [4, 1], dispositions: 2 });
+  assert.deepEqual(sessions[0].violations, [{ turn: 5, place: "Old toll house", what: "item: Key" }]);
+  assert.equal(sessions[0].noHookOverLimit, false, "two in six is one in three: at the limit, not over it");
+  assert.deepEqual([campaign.spotlight, campaign.spotlightSpread, campaign.arcs], [{ "the brother who vanished": 1, "the debt to the ferry guild": 1 }, 0, 2]);
+  // The rules, one by one.
+  assert.equal(asksAtClose("He looks up. \"Who's asking?\""), true);
+  assert.equal(asksAtClose(`"Who's asking?" ${"He says nothing more and the day goes on. ".repeat(8)}`), false, "a question long before the close is not the turn's hook");
+  assert.deepEqual(hooksOf({ narration: "Quiet.", receipts: [{ call: { name: "quest", arguments: { action: "create" } }, result: { ok: false } }], meta: {} }), [], "a rejected call opens nothing");
+  assert.deepEqual(hooksOf({ narration: "Quiet.", receipts: [], meta: { nextTension: "tense" } }), ["threat"]);
+  assert.notEqual(sceneSignature({ place: "A", present: ["x"], meta: { sceneKinds: ["quiet"] } }), sceneSignature({ place: "A", present: ["x", "y"], meta: { sceneKinds: ["quiet"] } }));
+  const over = sessionMetrics({ title: "dry", turns: [1, 2, 3].map((n) => ({ n, narration: "Rain.", place: "A", present: [], meta: { sceneKinds: ["quiet"] }, receipts: [] })) });
+  assert.deepEqual([over.row.noHook, over.row.noHookOverLimit, over.row.repeats, over.row.longestRepeatRun], [3, true, 2, 3]);
+  // The table: one row per session and the campaign's; the columns are reported, no «sag index» is computed.
+  const table = metricsMarkdown({ sessions, campaign });
+  assert.match(table, /\| 1\. The ford \| 6 \| 0\.67 \| 2 \(2\) \| 1 · 3 · 1 · 2 \| 2 · 3 \| 1 · 0 \| 4 \/ 0 \(4; 1\) \| 1 \(3; 2\) \| 2 \(3\) \| 1 \/ 2 \| 4 \/ 3 \(1 over\) \| 1 \|/);
+  assert.match(table, /\| \*\*campaign\*\* \| 9 \| 0\.67 \|/);
+  assert.match(table, /Empty-seed flags:\n- session 1, turn 5, «Old toll house»: item: Key/);
+  assert.ok(!/sag/i.test(table) && !("sagIndex" in campaign) && !Object.keys(campaign).some((key) => /index|score/i.test(key)));
 });

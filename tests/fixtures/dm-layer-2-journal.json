@@ -1,0 +1,569 @@
+{
+ "campaign": "fixture",
+ "floatingCap": 3,
+ "sessions": [
+  {
+   "id": "s1",
+   "title": "The ford",
+   "turns": [
+    {
+     "n": 1,
+     "player": "I ask the ferryman about the low water.",
+     "narration": "He spits. \"Who's asking?\"",
+     "place": "The ford",
+     "present": [
+      "Old Tam"
+     ],
+     "meta": {
+      "sceneKinds": [
+       "conversation"
+      ]
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "upsert_character",
+        "arguments": {
+         "name": "Old Tam"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "created": true
+        }
+       }
+      }
+     ],
+     "diagnostics": [
+      {
+       "kind": "content_layer",
+       "doors": [
+        "The ford"
+       ],
+       "drawn": [],
+       "violation": null
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "player": "I wait.",
+     "narration": "The river runs low and brown.",
+     "place": "The ford",
+     "present": [
+      "Old Tam"
+     ],
+     "meta": {
+      "sceneKinds": [
+       "conversation"
+      ]
+     },
+     "receipts": [],
+     "diagnostics": []
+    },
+    {
+     "n": 3,
+     "player": "I wait longer.",
+     "narration": "Nothing comes down the road.",
+     "place": "The ford",
+     "present": [
+      "Old Tam"
+     ],
+     "meta": {
+      "sceneKinds": [
+       "conversation"
+      ]
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "fact",
+         "key": "tam_mood",
+         "operation": "set",
+         "value": "sour"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      }
+     ],
+     "diagnostics": []
+    },
+    {
+     "n": 4,
+     "player": "I offer to carry his nets.",
+     "narration": "He lets you. The nets stink.",
+     "place": "The ford",
+     "present": [
+      "Old Tam"
+     ],
+     "meta": {
+      "sceneKinds": [
+       "trade"
+      ]
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "quest",
+        "arguments": {
+         "action": "create",
+         "kind": "quest",
+         "title": "Find the tallyman",
+         "reward": {
+          "amount": 5
+         }
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "consequence",
+         "key": "tam_owes",
+         "operation": "set",
+         "value": "Tam owes the hero a crossing"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "secret",
+         "operation": "set",
+         "value": "the seal is forged"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "revealedThisSession": 1
+        }
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "disposition",
+         "operation": "set",
+         "value": "Old Tam: friendly — the nets"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "disposition": "friendly",
+         "was": null
+        }
+       }
+      }
+     ],
+     "diagnostics": []
+    },
+    {
+     "n": 5,
+     "player": "I break into the toll house.",
+     "narration": "Dust. And, under the boards, a key.",
+     "place": "Old toll house",
+     "present": [],
+     "meta": {
+      "sceneKinds": [
+       "exploration"
+      ]
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "roll",
+        "arguments": {
+         "reason": "force the door"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "success": false,
+         "visibility": "player"
+        }
+       }
+      },
+      {
+       "call": {
+        "name": "item",
+        "arguments": {
+         "action": "create",
+         "name": "Key"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "clock",
+         "key": "watch",
+         "operation": "advance",
+         "amount": 2
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      }
+     ],
+     "diagnostics": [
+      {
+       "kind": "content_layer",
+       "doors": [
+        "Old toll house"
+       ],
+       "drawn": [],
+       "violation": {
+        "turn": 5,
+        "place": "Old toll house",
+        "what": "item: Key"
+       }
+      }
+     ]
+    },
+    {
+     "n": 6,
+     "player": "I ask around.",
+     "narration": "Three people want three things.",
+     "place": "The square",
+     "present": [
+      "Mira Holt"
+     ],
+     "meta": {
+      "sceneKinds": [
+       "conversation"
+      ],
+      "npcRefused": true
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "quest",
+        "arguments": {
+         "action": "create",
+         "kind": "thread",
+         "title": "A"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "quest",
+        "arguments": {
+         "action": "create",
+         "kind": "thread",
+         "title": "B"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "quest",
+        "arguments": {
+         "action": "create",
+         "kind": "debt",
+         "title": "C"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "quest",
+        "arguments": {
+         "action": "create",
+         "kind": "thread",
+         "title": "refused"
+        }
+       },
+       "result": {
+        "ok": false,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "secret",
+         "operation": "set",
+         "value": "s2"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "secret",
+         "operation": "set",
+         "value": "s3"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "secret",
+         "operation": "set",
+         "value": "s4"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      }
+     ],
+     "diagnostics": []
+    }
+   ],
+   "frontMoves": [
+    {
+     "key": "tithe_war",
+     "step": 1,
+     "filled": 1,
+     "segments": 6,
+     "landed": [],
+     "doom": null
+    },
+    {
+     "key": "ferry_debt",
+     "step": 2,
+     "filled": 2,
+     "segments": 4,
+     "landed": [
+      "A tallyman asks after the hero"
+     ],
+     "doom": null
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The tallyman",
+   "turns": [
+    {
+     "n": 7,
+     "player": "I go to the boathouse.",
+     "narration": "A man with a tally stick is asking for you.",
+     "place": "The boathouse",
+     "present": [
+      "Tallyman Pike"
+     ],
+     "meta": {
+      "sceneKinds": [
+       "conversation"
+      ]
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "portent",
+         "operation": "set",
+         "value": "ferry_debt"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "front": "ferry_debt"
+        }
+       }
+      },
+      {
+       "call": {
+        "name": "quest",
+        "arguments": {
+         "action": "complete",
+         "questRef": "Find the tallyman"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "status": "complete"
+        }
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "disposition",
+         "operation": "set",
+         "value": "Old Tam: friendly — still"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "disposition": "friendly",
+         "was": "friendly"
+        }
+       }
+      }
+     ],
+     "diagnostics": []
+    },
+    {
+     "n": 8,
+     "player": "I pay him to wait a week.",
+     "narration": "He counts it twice.",
+     "place": "The boathouse",
+     "present": [
+      "Tallyman Pike"
+     ],
+     "meta": {
+      "sceneKinds": [
+       "trade"
+      ]
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "money",
+        "arguments": {
+         "action": "transfer",
+         "amount": 10
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      },
+      {
+       "call": {
+        "name": "note_world",
+        "arguments": {
+         "kind": "content",
+         "key": "disposition",
+         "operation": "set",
+         "value": "Tallyman Pike: wary — paid, not trusted"
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {
+         "disposition": "wary",
+         "was": "hostile"
+        }
+       }
+      }
+     ],
+     "diagnostics": []
+    },
+    {
+     "n": 9,
+     "player": "I sleep.",
+     "narration": "The night passes.",
+     "place": "The boathouse",
+     "present": [],
+     "meta": {
+      "sceneKinds": [
+       "quiet"
+      ]
+     },
+     "receipts": [
+      {
+       "call": {
+        "name": "advance_time",
+        "arguments": {
+         "minutes": 480
+        }
+       },
+       "result": {
+        "ok": true,
+        "value": {}
+       }
+      }
+     ],
+     "diagnostics": []
+    }
+   ],
+   "frontMoves": [
+    {
+     "key": "tithe_war",
+     "step": 1,
+     "filled": 2,
+     "segments": 6,
+     "landed": [
+      "Riders measure the ford"
+     ],
+     "doom": null
+    },
+    {
+     "key": "ferry_debt",
+     "step": 0,
+     "filled": 2,
+     "segments": 4,
+     "landed": [],
+     "doom": null
+    }
+   ]
+  }
+ ],
+ "arc": {
+  "n": 2,
+  "hooks": {
+   "the brother who vanished": 1,
+   "the debt to the ferry guild": 1
+  }
+ }
+}
