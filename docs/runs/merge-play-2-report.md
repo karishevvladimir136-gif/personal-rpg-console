@@ -114,7 +114,31 @@ sketches offscreen in the first seconds); the surface check waits for the classi
 
 ## Step 4 — the chain
 
-{{CHAIN}}
+All with `APP_*` and `*_KEY` removed (`clean.sh`), Node 24, on 4 vCPU.
+
+- **Every stage's own test file** (engine-2d-0/1/2/3a/3b/3c, two-hands-1, engine-town-0, dm-layer-2) and the merge's five
+  (`merge-play-2`, `-dm`, `-gl`, `-pipeline`, `-surface`): green in the full suite below (right after the merge, before any of this
+  stage's work: 110/110; after integration with the neighbours they touch: 220/220).
+- **The headless checks of all routes** (`docs/runs/merge-play-2/checks/`, `next start` with `LIVE2D_ENGINE_PREVIEW=1`, software GL):
+  scene (a) 9/9 · scene (b) 9/9 · scene over the paintings 9/9 · scene over 3C's candidates 9/9 · region 10/10 · battle formula 9/9 and
+  tiles 9/9 (ENGINE_2D_1's check) · 3B's battle looks formula 12/12, tiles 12/12, painting 12/12, painting + token pictures 12/12, and
+  the refused paintings 12/12 · **the town replay 11/11** (`scripts/engine/merge-play-2-town-check.mjs`, new: ENGINE_TOWN_0 had
+  screenshots only). **The surface** on the sandbox's stand-in DM: **24/24** (desktop + phone; `two-hands-1-check.mjs`) · **the walk
+  10/10** (`two-hands-1-walkcheck.mjs`). 0 page errors, 0 off-site requests.
+  Check-side changes, each found and its cause named: the GL check's phone gestures wait until the stage's centre is the stage (the (b)
+  page could still be settling after the phone screenshot — the touch reached the «ways out» row; like 3C's scroll fix); the surface
+  checks' screenshots wait up to 120 s (software GL draws the places' and the maps' sketches offscreen in the first seconds); the
+  surface check waits for the classic screen itself, not 800 ms; the walk check records every `data-walk` change (a MutationObserver).
+  App-side fixes they found: the surface's height (the box below the fold at 1440 × 900); on a phone the picture unfolds a moment after
+  the box loses focus (a tap on the slider after typing moved the button from under the finger).
+- **The full chain, first run** on f016967a: `pnpm install` ✓ · typecheck ✓ · zero-warning lint ✓ · build ✓ · `node --test
+  --test-concurrency=2 tests/*.test.mjs`: **3,299 tests — 3,268 pass, 3 fail, 28 skipped, 0 cancelled** · `pnpm check:researcher` ✓
+  ($0). The three failures were this merge's, fixed at their causes: two in `astra-first-startup-gate` (its module map lacked the new
+  `thing-schedule` import of amendment 10 (d) — a stub added); one in `live2d-region-redraw` (`ensureRegionPrep` repeated the
+  «drawing» rule the file keeps in one helper — it now asks `regionDrawDecision`). Earlier stages' base failures are gone: 3A's four
+  (`fix-s3-accept-b` Б2/Б3 came fixed with ENGINE_2D_2's last commit; the two `mega-dm` history tests pass on a full clone), 3C's three
+  `d2a-composition` cancels did not recur, ENGINE_TOWN_0's #115 is settled by amendment 10's allow-line.
+- **The final fresh chain** on c0554395 (the code as pushed): {{FINAL}}
 
 ## Step 6 — the paid walk-through
 
