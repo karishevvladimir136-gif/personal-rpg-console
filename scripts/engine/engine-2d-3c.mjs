@@ -278,6 +278,29 @@ export async function rows1() {
   console.log("rows", made.join(" "), `${DIR}/rows/rows-all.jpg`);
 }
 
+/** Part 2: the 3A map table with the GPT columns beside Nano (the map's truth is its positions: obedience decides). */
+const MAPS = ["region", "town-reach", "town-greywater"];
+export async function table2() {
+  const { spawnSync } = await import("node:child_process");
+  const coord = readJson(`${RULER}/results.json`, {}), ruler3a = readJson("docs/runs/engine-2d-3a/ruler/results.json", {}), results = readJson(RESULTS, {});
+  const cell = (row) => (row ? `${row.max} / ${row.median} / ${row.lost} + ${row.other} of ${row.n}${row.max <= 10 && row.median <= 3 && row.lost + row.other === 0 ? " ✓" : ""}` : "—");
+  const nanoTag = (id) => (id === "town-reach" ? "3a-town-reach-nano-v2" : `3a-${id}-nano`);
+  const lines = [
+    "| map | the sketch itself (3A) | Nano Banana Pro (3A) | FLUX.2 [flash] (3A) | **GPT Image 2.5 Sunburst** | GPT Image 2 |",
+    "|---|---|---|---|---|---|",
+    ...MAPS.map((id) => `| ${id} | ${cell(ruler3a[`3a-sketch-${id}`])} | ${cell(ruler3a[nanoTag(id)])}${id === "town-reach" ? " (v2)" : ""} | ${cell(ruler3a[`3a-${id}-flash`])} | ${cell(coord[`${id}-gpt`])} | ${id === "region" ? cell(coord["region-gpt2"]) : "—"} |`),
+    "", "Each cell (the coordinate ruler): max / median displacement in % of the picture / lost + other, of the map's places; ✓ = within 3A's target (max ≤ 10 %, median ≤ 3 %, nothing lost or other). GPT: the 3A sketch route — the ticked sketch as Image 1, the style picture as Image 2, 3A Part 2's map prompt (`paintPrompt3`, ticks) — 1536 × 864, high.",
+  ];
+  writeFileSync(`${DIR}/measure-maps.md`, lines.join("\n") + "\n");
+  console.log(lines.join("\n"));
+  for (const id of MAPS) {
+    const items = [`${SKETCH_3A}/${id}-sketch.png=the sketch (3A)@coord3a:3a-sketch-${id}`, `docs/runs/engine-2d-3a/paint/${nanoTag(id).slice(3)}.jpg=Nano Banana Pro (3A)@coord3a:${nanoTag(id)}`,
+      `${results[`${id}-gpt`].file}=GPT Image 2.5 Sunburst@coord:${id}-gpt`, ...(id === "region" ? [`${results["region-gpt2"].file}=GPT Image 2@coord:region-gpt2`] : [])];
+    const done = spawnSync("python3", ["-I", "scripts/engine/engine-2d-3c-rows.py", `${DIR}/rows/maps-${id}.jpg`, "560", ...items], { encoding: "utf8" });
+    if (done.status !== 0) throw new Error(done.stderr);
+  }
+}
+
 // ---- the command line ---------------------------------------------------------------------------------------------------
 const main = !!process.argv[1] && import.meta.url.endsWith("/" + path.basename(process.argv[1]));
 const [command, id, who] = main ? process.argv.slice(2) : [];
@@ -291,6 +314,7 @@ try {
   else if (command === "placements") placements();
   else if (command === "table") table1();
   else if (command === "rows") await rows1();
+  else if (command === "table2") await table2();
   else if (command === "balance") console.log(JSON.stringify({ fal: await falBalance(), at: new Date().toISOString() }));
 } catch (error) {
   if (error instanceof Stop) { console.error("STOP:", error.message); process.exit(2); }

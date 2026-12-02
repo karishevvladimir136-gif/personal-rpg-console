@@ -381,5 +381,89 @@
   "references": [
    "public/preview/live2d/greywater/style.jpg"
   ]
+ },
+ "region-gpt": {
+  "tag": "region-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/region-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047091,
+  "usage": {
+   "textInputTokens": 403,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 38.4,
+  "prompt": "Paint over the first image. It is a flat sketch of a region map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are roads and tracks.\nThe places on it, each a small thing at its exact spot: a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a waypoint on a road: a wooden signpost with two arms (a rutted track over the moor with a ford) — middle centre; a village: a small cluster of four cottage roofs (a huddle of slate-roofed cottages by a beck) — upper right; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame exactly: do not zoom in or crop.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/region-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "town-reach-gpt": {
+  "tag": "town-reach-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/town-reach-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047491,
+  "usage": {
+   "textInputTokens": 483,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 37.1,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: an inn: one large house under a big roof with a fenced yard beside it (a tall inn on the quay) — lower centre; a hall: a house inside a walled court with a gate in its front wall (a stone hall with a gatehouse) — upper centre; a plain cairn of grey stones (a narrow stone counting house) — middle centre; a temple: a hall-like building with a tall pointed tower (a temple with a green copper roof) — middle left; a bridge: a stone bridge crossing a stretch of river (an old stone bridge of three arches) — lower centre; a village: a small cluster of four cottage roofs (a huddle of slate-roofed cottages by a beck) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/town-reach-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "town-greywater-gpt": {
+  "tag": "town-greywater-gpt",
+  "painter": "gpt",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2.5-sunburst",
+  "file": "docs/runs/engine-2d-3c/paint/town-greywater-gpt.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.047251,
+  "usage": {
+   "textInputTokens": 435,
+   "imageInputTokens": 1592,
+   "outputTokens": 1078
+  },
+  "seconds": 35.9,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: a mine: a timber headframe with its wheel beside a grey spoil heap (a timber office with a weighbridge) — middle centre; a temple: a hall-like building with a tall pointed tower (a small slate chapel) — middle left; a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/town-greywater-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
+ },
+ "region-gpt2": {
+  "tag": "region-gpt2",
+  "painter": "gpt2",
+  "door": "openai-image.ts",
+  "model": "gpt-image-2",
+  "file": "docs/runs/engine-2d-3c/paint/region-gpt2.jpg",
+  "width": 1536,
+  "height": 864,
+  "usd": 0.144011,
+  "usage": {
+   "textInputTokens": 383,
+   "imageInputTokens": 1592,
+   "outputTokens": 4312
+  },
+  "seconds": 93.8,
+  "prompt": "Paint over the first image. It is a flat sketch of a region map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe coloured areas are land: green grass, purple heather moor, tan hills, dark green woods; the blue band is a river; the light lines are roads and tracks.\nThe places on it, each a small thing at its exact spot: a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a waypoint on a road: a wooden signpost with two arms (a rutted track over the moor with a ford) — middle centre; a village: a small cluster of four cottage roofs (a huddle of slate-roofed cottages by a beck) — upper right; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame exactly: do not zoom in or crop.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3a/sketch/region-sketch-ticks.png",
+   "public/preview/live2d/greywater/style.jpg"
+  ]
  }
 }

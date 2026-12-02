@@ -73,3 +73,16 @@ every line marked by its door: `fal` or `openai-image.ts`).
   top). First try drew the overlay upside down (GL's framebuffer rows run bottom-up) — fixed by sampling at 1 − y.
 - Money after Part 1: ledger **$2.52** (49 lines: 10 GPT pictures at $0.039–0.047, the inn on `gpt-image-2` $0.136, 11 Nano
   pictures at $0.15, 26 ruler calls at $0.007–0.018).
+
+## Part 2 — GPT on the maps
+
+- The region, Vell's Reach and Greywater by 3A Part 2's sketch route (the ticked sketch as Image 1, the style picture as
+  Image 2, `paintPrompt3` with the ticks line) on `gpt-image-2.5-sunburst`, and the region also on `gpt-image-2`; 3A's
+  coordinate ruler with the map words; table `docs/runs/engine-2d-3c/measure-maps.md`, rows
+  `docs/runs/engine-2d-3c/rows/maps-<map>.jpg` (the sketch · 3A's Nano · GPT 2.5 · GPT Image 2).
+- **GPT 2.5: every place found on all three maps — region max 1.4 / median 0.5 %, Vell's Reach 1.3 / 0.5 % (6/6; 3A's
+  Nano v2 had one «other»), Greywater 1.3 / 0.7 %; all three within 3A's target** (Nano: 2 of 3). GPT Image 2 on the
+  region: 2.7 / 2.1 %, 4/4. GPT Image 2 cost $0.144 against 2.5's $0.047 for the same map.
+- By eye: GPT's maps are darker and grittier, keep the sketch's grid of house lots as tiny roofs and draw no extra tracks
+  or woods' edges where the sketch has none; Nano's (3A) read more as a painted map (roofs, fields, light) but added
+  tracks and moved one inn. No painter drew a magenta tick.
