@@ -1,0 +1,95 @@
+{
+  "route": "region",
+  "base": "http://127.0.0.1:3107",
+  "at": "2026-12-02T06:49:10.027Z",
+  "steps": [
+    {
+      "name": "loads and draws the state it was sent",
+      "ok": true,
+      "key": "zw06rv"
+    },
+    {
+      "name": "a state update redraws",
+      "ok": true,
+      "from": "zw06rv",
+      "to": "26wh23"
+    },
+    {
+      "name": "a click on a hotspot yields its intent",
+      "ok": true,
+      "at": [
+        706,
+        192
+      ],
+      "expected": "Идём в Грейуотер.",
+      "got": "Идём в Грейуотер."
+    },
+    {
+      "name": "a click elsewhere writes nothing",
+      "ok": true,
+      "at": [
+        52,
+        62
+      ],
+      "got": ""
+    },
+    {
+      "name": "a settlement's map opens from its mark; the breadcrumb leads back",
+      "ok": true,
+      "intent": "",
+      "town": "33rgcd",
+      "opened": true,
+      "back": true
+    },
+    {
+      "name": "phone: every label ≥ 13 px and none covers a token",
+      "ok": true,
+      "labels": 4,
+      "small": [],
+      "covering": [],
+      "tokens": 1
+    },
+    {
+      "name": "phone: a two-finger pinch zooms",
+      "ok": true,
+      "zoom": 2.2
+    },
+    {
+      "name": "phone: zoomed, every label ≥ 13 px and none covers a token",
+      "ok": true,
+      "labels": 3,
+      "small": [],
+      "covering": [],
+      "tokens": 1
+    },
+    {
+      "name": "phone: zoomed, a tap still picks",
+      "ok": true,
+      "expected": "Идём в Вересковая дорога.",
+      "got": "Идём в Вересковая дорога."
+    },
+    {
+      "name": "phone: a one-finger drag pans and writes nothing",
+      "ok": true,
+      "from": "0,0",
+      "to": "-10,3",
+      "action": ""
+    }
+  ],
+  "errors": [],
+  "cold": [
+    {
+      "toFirstDrawMs": 4507,
+      "bytes": 700209,
+      "requests": 45
+    }
+  ],
+  "offsite": [],
+  "browser": "chromium 158.0.8127.36",
+  "warm": {
+    "toFirstDrawMs": 4612,
+    "bytes": 10495,
+    "requests": 45
+  },
+  "pass": true
+}
