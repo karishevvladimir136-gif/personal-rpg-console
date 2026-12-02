@@ -37,7 +37,7 @@ Branch `claude/engine-town-0` from `origin/claude/engine-2d-3a` (c2ca5c57; its r
 - **Screenshots** (`engine-town-0/screens/`, desktop 1440 × 900 at 2×, painting mode): five towns at c1, c24, c72 and the last
   cycle; sol-week's gathering (c5, the square) and café (c27, c30); a phone at c27; deepseek-week again in map mode.
 - **Capture**: sol-week day 3 (c49–c72), 20 s, 25 fps, 1280 × 720, painting mode, frames by seek → ffmpeg:
-  `engine-town-0/sol-week-day3-c49-c72.mp4`, 1.11 MB.
+  `engine-town-0/sol-week-day3-c49-c72.mp4`, 1.11 MB (1.23 MB when retaken on the final code in Part 3).
 
 ## Part 2 — distance made real
 - **The option** `scripts/engine-town/embodied.mjs` (off by default; off returns its seats and hooks unchanged). On: a move costs
@@ -66,3 +66,17 @@ Branch `claude/engine-town-0` from `origin/claude/engine-2d-3a` (c2ca5c57; its r
   still on the street, and at c21 Fern's and Heath's `say … to Birch` were refused («Birch is not here»). The option leaves the
   town's texts untouched by rule; fixing it means the town's notice waits for `way_end`.
 - **Comparison** `docs/runs/engine-town-0/compare.md` (from both logs; opus-week c1–24 from its record, no new run).
+
+## Part 3 — proof
+- `tests/engine-town-0.test.mjs`: 11 of 11 (layout, adapter, light, replay vs log, option off and on, ledger).
+- Proofs with the option loaded and off: 41 of 41 (`proofs.mjs --embodied-off`; `docs/runs/engine-town-0/proofs-embodied-off.json`).
+  The first try failed 5 files for want of `src/` in the temporary root (the option imports the layout); `src/` is now copied in.
+- First full suite (during the paid run): 3,193 — 3,156 pass, 6 fail, 3 cancelled, 28 skipped. Of this stage's: the town page's
+  text under the 13 px floor (`fix-s2-f2` #947) — fixed. Not this stage's to change: #115 (the frozen harness's
+  `scripts/town-1/providers.mjs` names a host) and 3A's four base failures; the 3 cancellations in `d2a-composition` happen on
+  the base commit c2ca5c57 too (separate worktree, since removed).
+- The town page then grouped a speaker's line by where it is now, not where it was said (a citizen who then set out across
+  the town showed «on the street»): fixed. All screenshots and the capture retaken on the final code.
+- Final candidate: typecheck ✓; lint 0 warnings with `--ignore-pattern scripts/town-*/**` (19 warnings in the byte-identical
+  harness otherwise, all unused variables); build ✓; fresh full suite 3,193 — 3,157 pass, 5 fail (above), 3 cancelled
+  (above), 28 skipped.

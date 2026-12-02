@@ -5,7 +5,7 @@
 .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin-bottom: 10px; }
 .head h1 { font-size: 1.15rem; margin: 0; color: #e2b866; font-weight: normal; letter-spacing: 0.02em; }
 .worlds { display: flex; flex-wrap: wrap; gap: 6px; }
-.worlds a { color: #cdbfa8; text-decoration: none; border: 1px solid #3b342c; border-radius: 4px; padding: 3px 8px; font-size: 0.8rem; }
+.worlds a { color: #cdbfa8; text-decoration: none; border: 1px solid #3b342c; border-radius: 4px; padding: 3px 8px; font-size: 13px; }
 .worlds a[aria-current="page"] { border-color: #c9953e; color: #f3d28f; }
 .body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
 .capture .body { grid-template-columns: 1fr; }
@@ -15,11 +15,11 @@
 .painting { position: absolute; object-fit: fill; }
 .light { position: absolute; pointer-events: none; mix-blend-mode: multiply; transition: opacity 0.4s; }
 .place { position: absolute; transform: translate(-50%, 0); text-align: center; pointer-events: none; z-index: 2; white-space: nowrap; text-shadow: 0 1px 2px #000, 0 0 4px #000; }
-.place > b { display: block; font-size: 11px; font-weight: normal; color: #f3dfb8; letter-spacing: 0.04em; }
-.place > span { display: block; font-size: 10px; color: #cbbd9f; }
+.place > b { display: block; font-size: 13px; font-weight: normal; color: #f3dfb8; letter-spacing: 0.04em; }
+.place > span { display: block; font-size: 13px; color: #cbbd9f; }
 .words { position: absolute; margin: 0; padding: 5px 8px; list-style: none; text-align: left; white-space: normal; box-sizing: border-box;
-  background: rgba(24, 21, 18, 0.9); border: 1px solid #5c4a2c; border-radius: 6px; font-size: 11px; line-height: 1.27; color: #efe6d6; z-index: 4; }
-.where { color: #c9953e; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  background: rgba(24, 21, 18, 0.9); border: 1px solid #5c4a2c; border-radius: 6px; font-size: 13px; line-height: 1.25; color: #efe6d6; z-index: 4; }
+.where { color: #c9953e; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
 .leaders { position: absolute; z-index: 3; pointer-events: none; overflow: visible; }
 .leaders path { stroke: rgba(201, 149, 62, 0.55); stroke-width: 1; fill: none; }
 .words li + li { margin-top: 3px; }
@@ -33,7 +33,7 @@
 .spoke svg circle:first-child { fill: #3b2b12; }
 .left .initials { color: #8a8174; }
 .way { opacity: 0.75; }
-.corner { position: absolute; z-index: 5; font: 12px/1.35 system-ui, sans-serif; color: #efe3c9; background: rgba(18, 16, 14, 0.78); border: 1px solid #4b3d26; border-radius: 5px; padding: 5px 8px; }
+.corner { position: absolute; z-index: 5; font: 13px/1.35 system-ui, sans-serif; color: #efe3c9; background: rgba(18, 16, 14, 0.78); border: 1px solid #4b3d26; border-radius: 5px; padding: 5px 8px; }
 .corner b { color: #f3d28f; font-weight: 600; }
 .side { background: #1b1815; border: 1px solid #2e2924; border-radius: 6px; padding: 10px 12px; max-height: calc(100vh - 80px); overflow: auto; }
 .side h2 { font-size: 0.9rem; color: #e2b866; font-weight: normal; margin: 12px 0 6px; }
@@ -48,7 +48,7 @@
 .log b { color: #e2b866; font-weight: normal; }
 .log i { color: #a99a82; }
 .quiet { color: #a99a82; font-style: italic; list-style: none; margin-left: -18px; }
-.note { font-size: 12px; color: #b9ab93; line-height: 1.45; }
+.note { font-size: 14px; color: #b9ab93; line-height: 1.45; }
 .fail { color: #e8a08a; }
 @media (max-width: 860px) {
   .body { grid-template-columns: 1fr; }

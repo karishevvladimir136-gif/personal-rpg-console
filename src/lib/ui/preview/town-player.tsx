@@ -126,11 +126,8 @@ export function TownPlayer({ worlds, world, initialCycle, mode: initialMode, pla
   const figureSize = Math.max(16, Math.min(30, 7 * scale));
 
   const speakersAt = new Map<string, TownLine[]>();
-  for (const line of view?.lines ?? []) {
-    const fig = view!.figures.find((row) => row.id === line.by);
-    const key = fig?.state === "on_the_way" ? "street" : line.at;
-    speakersAt.set(key, [...(speakersAt.get(key) ?? []), line]);
-  }
+  // by where each line was said (a citizen who then set out across the town said it before it left)
+  for (const line of view?.lines ?? []) speakersAt.set(line.at, [...(speakersAt.get(line.at) ?? []), line]);
   // the blocks' real heights, measured after they are drawn, place them the second time without overlap
   const measureKey = `${k}:${words}:${box?.width ?? 0}:${[...speakersAt.keys()].join(",")}`;
   useLayoutEffect(() => {
