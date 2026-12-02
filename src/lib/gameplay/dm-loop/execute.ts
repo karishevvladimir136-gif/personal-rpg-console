@@ -20,12 +20,14 @@ import { dmLoopTools, ITEM_CATEGORIES, ITEM_RARITIES, QUEST_KINDS, RELATION_GROU
 import { allPlans, duePlans, parsePlan, planKey, serializePlan, type OffScreenPlan } from "./plans.ts";
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
-import { chip, currencyAmount, type ChipLanguage } from "./receipt-text.ts";
+import { chip, currencyAmount, newFact, type ChipLanguage } from "./receipt-text.ts";
 import { naturalHint } from "./standing-roll.ts";
 import { patchSheet, sheetChanges, type AnySheet, type CharacterSheetV2, type SheetPatch } from "../../inventory/sheet.ts";
 import { convertSpellProse, withCard } from "../../inventory/spell-records.ts";
 import type { DmLoopMeta, DmLoopReceipt, DmLoopReceiptResult, DmLoopTension, DmLoopToolCall } from "./contracts.ts";
 import { applyContentMark, isContentKey } from "./content-layer.ts";
+import { DIFFICULTY_LADDER, type DifficultyWord } from "./difficulty.ts";
+import { FEATURE_STATES, type FeatureState } from "../../live2d/contracts.ts";
 import type { EncounterParticipant } from "../contracts.ts";
 import { combatantJson, DEFAULT_GRID, defaultEconomy, fieldJson, MAX_LOG, parseCombatant, parseFeature, parseField, parsePlacement, placementJson, type Combatant, type Field, type LogLine, type Side } from "../../live2d/battle/contracts.ts";
 import { adjacentIds, cellDistance, distanceFeet, insideGrid, moveCost, sight, zoneFrom } from "../../live2d/battle/geometry.ts";
@@ -247,10 +249,10 @@ function ownerName(shadow: ShadowState, item: Item): string {
 const localKey = (value: unknown) => (value === undefined ? null : str(value));
 
 // --- roll ------------------------------------------------------------------
-export const DIFFICULTY_LADDER = { easy: 8, normal: 10, hard: 13, very_hard: 16, nearly_impossible: 19 } as const;
+// MERGE_PLAY_2 a5: the ladder is one table (difficulty.ts), read here, by the tool's schema and by the instructions.
+export { DIFFICULTY_LADDER, type DifficultyWord };
 /** Fix S3-pre B-4: the hero's Heroic Inspiration counter (one at a time, spent by a reroll). */
 export const HEROIC_INSPIRATION = "heroic_inspiration";
-export type DifficultyWord = keyof typeof DIFFICULTY_LADDER;
 /** The sum of the fiction's bonuses never exceeds this (polish group 2 (e)). */
 export const FICTION_BONUS_CAP = 6;
 
@@ -1013,7 +1015,11 @@ function upsertPlace(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopR
     if (where) values.detail = { ...(place.detail ?? {}), ...where } as unknown as JsonObject;
     if (Object.keys(values).length) shadow.apply({ family: "locations", id: place.id, expectedRevision: place.revision, values });
     if (Array.isArray(args.questRefs)) linkPlaceToQuests(shadow, place.id, args.questRefs);
-    return ok({ id: place.id, name: (values.name as string) ?? place.name }, `${(values.name as string) ?? place.name} updated`);
+    // MERGE_PLAY_2 a10: the things whose state the story changed ride on the receipt; after the commit the server writes
+    // the place's scene sheet again with them (placeThingChanges → live2d/server/scenes.ts applyThingStates).
+    const things = placeThings(args.things);
+    return ok({ id: place.id, name: (values.name as string) ?? place.name, ...(things.length ? { things } : {}) },
+      `${(values.name as string) ?? place.name} updated${things.length ? `; things: ${things.map((row) => `${row.name} ${row.state}`).join(", ")}` : ""}`);
   }
   const name = str(args.name);
   reject(name.length > 0, "A new place needs a name.");
@@ -1027,6 +1033,35 @@ function upsertPlace(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopR
   if (Array.isArray(args.questRefs)) linkPlaceToQuests(shadow, id, args.questRefs);
   return ok({ id, localKey: key, name, status: str(args.status) || "known" }, `Place recorded: ${name}${str(args.status) === "rumored" ? " (a rumour)" : ""}`,
     null, chip.place(ctx.language, name, str(args.status) === "rumored"));
+}
+
+/** MERGE_PLAY_2 a3: what a journal update changed, in words — the description's new sentences, the steps done or added,
+ * the new title; "" when none of these moved (the bare «updated» stays for that). */
+export function questFact(l: ChipLanguage, quest: Pick<Quest, "title" | "description" | "detail">, values: JsonObject): string {
+  const parts: string[] = [];
+  if (typeof values.description === "string") { const added = newFact(quest.description ?? "", values.description); if (added) parts.push(added); }
+  const was = (quest.detail as QuestDetail | undefined)?.steps ?? [];
+  const now = (values.detail as QuestDetail | undefined)?.steps;
+  if (now) {
+    const done = now.filter((step) => step.done && !was.some((old) => old.text === step.text && old.done)).map((step) => step.text);
+    const added = now.filter((step) => !step.done && !was.some((old) => old.text === step.text)).map((step) => step.text);
+    if (done.length) parts.push(`${l === "ru" ? "сделано" : "done"}: ${done.join("; ")}`);
+    if (added.length) parts.push(`${l === "ru" ? "дальше" : "next"}: ${added.join("; ")}`);
+  }
+  if (typeof values.title === "string" && values.title !== quest.title && !parts.length) parts.push(l === "ru" ? `теперь «${values.title}»` : `now “${values.title}”`);
+  const text = parts.join("; ");
+  return text.length > 160 ? `${text.slice(0, 159).trimEnd()}…` : text;
+}
+
+/** MERGE_PLAY_2 a10: upsert_place `things` — a thing of the place in words and its state now (the sheet's own states). */
+function placeThings(value: unknown): { name: string; state: FeatureState }[] {
+  if (value === undefined) return [];
+  reject(Array.isArray(value), "things: a list of {name, state}.");
+  return (value as unknown[]).flatMap((row) => {
+    const thing = row && typeof row === "object" ? row as { name?: unknown; state?: unknown } : {};
+    reject(str(thing.name).length > 0 && (FEATURE_STATES as readonly unknown[]).includes(thing.state), `things: each needs a name and a state (${FEATURE_STATES.join(", ")}).`);
+    return [{ name: str(thing.name).slice(0, 80), state: thing.state as FeatureState }];
+  }).slice(0, 6);
 }
 
 /** Polish group 9: the parent place and the whereabouts in words, for the map's own layout. */
@@ -1120,12 +1155,46 @@ function storageRefOf(shadow: ShadowState, value: unknown, what: string): Storag
   if (ref.family === "storages") return shadow.storage(ref.id)!;
   return null;
 }
-function destinationOf(shadow: ShadowState, value: unknown, what: string): { entity: Entity | null; storageId: string; label: string } {
+type Destination = { entity: Entity | null; storageId: string; label: string; storageKind?: Storage["kind"] };
+function destinationOf(shadow: ShadowState, value: unknown, what: string): Destination {
   const storage = storageRefOf(shadow, value, what);
-  if (storage) return { entity: null, storageId: storage.id, label: storage.kind === "camp" ? (shadow.snapshot.settings.values.language === "ru" ? "лагерь" : "the camp") : storage.name };
+  if (storage) return { entity: null, storageId: storage.id, label: storage.kind === "camp" ? (shadow.snapshot.settings.values.language === "ru" ? "лагерь" : "the camp") : storage.name, storageKind: storage.kind };
   const entity = entityOf(shadow, value, what);
   reject(entity.kind !== "faction", `${entity.name} is a faction; items belong to its people or a holding.`);
   return { entity, storageId: shadow.storageFor(entity).id, label: entity.name };
+}
+/** MERGE_PLAY_2 a2 (the player: «"Lusk → Marta: 2 bits" showing up in *my* changes»; «"Owyn Dray now has: Live eel"
+ * appeared before Ned told me»): the hero's side of a change — the hero, a party member, or the party's own storage
+ * (the camp, a holding). Another person's purse and things never make a line in the hero's changes. */
+function ours(shadow: ShadowState, entity: Entity | null | undefined): boolean {
+  return !entity || isHero(entity) || shadow.partyIds().includes(entity.id);
+}
+/** One side of an item's move: a person, else the storage it lies in — a pile «here» at a place is nobody's. */
+function sideOurs(shadow: ShadowState, entity: Entity | null | undefined, storageId: string | null | undefined): boolean {
+  if (entity) return ours(shadow, entity);
+  return !storageId || shadow.storage(storageId)?.kind !== "place";
+}
+/** How many of a thing (by its name) a holder has now, across its records. */
+function heldCount(shadow: ShadowState, entityId: string, name: string): number {
+  const wanted = name.trim().toLocaleLowerCase();
+  return shadow.snapshot.items.filter((row) => row.campaign_id === shadow.campaignId && row.owner_entity_id === entityId && row.quantity > 0 &&
+    row.name.trim().toLocaleLowerCase() === wanted).reduce((sum, row) => sum + row.quantity, 0);
+}
+/** MERGE_PLAY_2 a2: the line for a thing that arrives somewhere. Another person's → none; a pile «here» → «Here: …» (not
+ * «In the camp», Table session 3); a thing the holder already had (by its name) → its count, never «Gained» (the player:
+ * «"Gained: Sealed debt-letter" appeared two turns in, though I'd had it since the start»). */
+function arrivalLine(shadow: ShadowState, l: ChipLanguage, destination: Destination, name: string, quantity: number, heldBefore: number): string | null {
+  if (!destination.entity) {
+    if (destination.storageKind === "place") return chip.itemHere(l, name, quantity);
+    // The party's camp says «In the camp»; a holding (a cart, a house) says its own name.
+    const storage = shadow.storage(destination.storageId);
+    const camp = shadow.snapshot.storages.filter((row) => row.campaign_id === shadow.campaignId && row.kind === "camp").sort((a, b) => a.id.localeCompare(b.id))[0];
+    if (storage && storage.id !== camp?.id && storage.name) return chip.itemStored(l, storage.name, name, quantity);
+    return chip.itemGained(l, destination.label, false, name, quantity, true);
+  }
+  if (!ours(shadow, destination.entity)) return null;
+  if (heldBefore > 0) return chip.itemCount(l, destination.label, isHero(destination.entity), name, heldBefore, heldBefore + quantity);
+  return chip.itemGained(l, destination.label, isHero(destination.entity), name, quantity, false);
 }
 /** An accepted transfer or payment that matches an open job's issuer: the
  * receipt tells the DM the job may be complete (the one miss of every live
@@ -1196,13 +1265,16 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     const probe = { id, campaign_id: shadow.campaignId, revision: 0, updated_at: "", name, category, quantity, description: str(args.description), mechanics: str(args.properties),
       owner_entity_id: destination.entity?.id ?? null, storage_id: destination.storageId, equipped_entity_id: null, equipped_slot: null, rarity: rarity as Item["rarity"], detail } as Item;
     const stack = MECHANIC_FIELDS.some((field) => args[field] !== undefined) ? null : stackFor(shadow, probe);
+    // MERGE_PLAY_2 a2: what the holder already had of it (by name), before this record.
+    const heldBefore = destination.entity ? heldCount(shadow, destination.entity.id, name) : 0;
+    const already = heldBefore > 0 ? `; ${destination.label} already had ${heldBefore} × ${name} — if this is the same thing, nothing new was gained` : "";
     if (stack) {
       shadow.apply({ family: "items", id: stack.id, expectedRevision: stack.revision, values: { quantity: stack.quantity + quantity,
         detail: withHistory(itemDetail(stack), shadow.now, "merged", `+${quantity} ${name}`) as unknown as JsonObject } });
       shadow.bindLocalKey(key, { family: "items", id: stack.id });
       return ok({ id: stack.id, localKey: key, name: stack.name, category, quantity: stack.quantity, added: quantity, mergedInto: stack.name, owner: destination.label },
-        `${destination.label} gets ${name}${quantity > 1 ? ` ×${quantity}` : ""} (now ${stack.quantity} × ${stack.name})`,
-        null, chip.itemGained(l, destination.label, isHero(destination.entity), stack.name, quantity, destination.entity === null));
+        `${destination.label} gets ${name}${quantity > 1 ? ` ×${quantity}` : ""} (now ${stack.quantity} × ${stack.name})${already}`,
+        null, arrivalLine(shadow, l, destination, stack.name, quantity, heldBefore));
     }
     shadow.apply({ family: "items", id, expectedRevision: null, values: {
       name, category, quantity, description: str(args.description), mechanics: str(args.properties),
@@ -1210,8 +1282,8 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
       equipped_entity_id: null, equipped_slot: null, ...(rarity ? { rarity } : {}),
       detail: withHistory(detail, shadow.now, "created", str(args.description)) as unknown as JsonObject } });
     shadow.bindLocalKey(key, { family: "items", id });
-    return ok({ id, localKey: key, name, category, quantity, owner: destination.label, ...(rarity ? { rarity } : {}) }, `${destination.label} gets ${name}${quantity > 1 ? ` ×${quantity}` : ""}`,
-      null, chip.itemGained(l, destination.label, isHero(destination.entity), name, quantity, destination.entity === null));
+    return ok({ id, localKey: key, name, category, quantity, owner: destination.label, ...(rarity ? { rarity } : {}) }, `${destination.label} gets ${name}${quantity > 1 ? ` ×${quantity}` : ""}${already}`,
+      null, arrivalLine(shadow, l, destination, name, quantity, heldBefore));
   }
   let item = itemOf(shadow, args.itemRef, "itemRef");
   if (args.rarity !== undefined && action !== "modify") {
@@ -1240,6 +1312,8 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     }
     // The row object is updated in place by the applier: remember the giver first.
     const giver = item.owner_entity_id ? shadow.entity(item.owner_entity_id) ?? null : null;
+    // MERGE_PLAY_2 a2: an exchange between other people (or their pile «here») makes no line in the hero's changes.
+    const shown = sideOurs(shadow, giver, item.storage_id) || sideOurs(shadow, destination.entity, destination.storageId);
     // Fix run D (§6): the destination already holds the same thing — that stack grows; nothing is split off.
     const arriving = { ...item, owner_entity_id: destination.entity?.id ?? null, storage_id: destination.storageId, equipped_entity_id: null, equipped_slot: null,
       detail: detail.status ? {} : item.detail } as Item;
@@ -1254,7 +1328,7 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
       const hint = openJobHint(shadow, giver, destination.entity);
       return ok({ itemId: grown.id, name: item.name, quantity, to: destination.label, mergedInto: grown.name, ...hint },
         `${item.name}${quantity > 1 ? ` ×${quantity}` : ""} goes to ${destination.label} (now ${total})`,
-        null, chip.itemGiven(l, item.name, quantity, giver?.name ?? (l === "ru" ? "лагерь" : "the camp"), isHero(giver), destination.label, isHero(destination.entity), !!hint.openQuests));
+        null, shown ? chip.itemGiven(l, item.name, quantity, giver?.name ?? (l === "ru" ? "лагерь" : "the camp"), isHero(giver), destination.label, isHero(destination.entity), !!hint.openQuests) : null);
     }
     const splitId = shadow.newId(`split:${item.id}:${ctx.toolCalls}`);
     const settled = settledItemTransfer(item, quantity, destination.entity?.id ?? (null as unknown as string), destination.storageId, splitId);
@@ -1269,7 +1343,7 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     const hint = openJobHint(shadow, giver, destination.entity);
     return ok({ itemId: settled.transferredItemId, name: item.name, quantity, to: destination.label, ...hint },
       `${item.name}${quantity > 1 ? ` ×${quantity}` : ""} goes to ${destination.label}`,
-      null, chip.itemGiven(l, item.name, quantity, giver?.name ?? (l === "ru" ? "лагерь" : "the camp"), isHero(giver), destination.label, isHero(destination.entity), !!hint.openQuests));
+      null, shown ? chip.itemGiven(l, item.name, quantity, giver?.name ?? (l === "ru" ? "лагерь" : "the camp"), isHero(giver), destination.label, isHero(destination.entity), !!hint.openQuests) : null);
   }
   if (action === "consume") {
     const quantity = int(args.quantity) ?? 1;
@@ -1332,7 +1406,9 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     values.detail = withHistory(mechanicsDetail(args, itemDetail(item)), shadow.now, "modified", `${previousName}${name !== previousName ? ` → ${name}` : ""}${note ? ` — ${note}` : ""}`) as unknown as JsonObject;
     shadow.apply({ family: "items", id: item.id, expectedRevision: item.revision, values });
     return ok({ itemId: item.id, name, previousName, changed: Object.keys(values).filter((k) => k !== "detail") }, `${previousName} changed${name !== previousName ? ` → ${name}` : ""}${note ? ` (${note})` : ""}`,
-      null, chip.itemModified(l, previousName, name, note));
+      // MERGE_PLAY_2 a2 (the player: «"Changed: Bread and cheese" after I'd eaten some»): a line only when something the
+      // player can read changed — a new name, the thing's properties, or a reason in words — and only for the party's things.
+      null, sideOurs(shadow, owner, item.storage_id) && (name !== previousName || !!note || mechanics || ["mechanics", "category", "rarity"].some((key) => key in values)) ? chip.itemModified(l, previousName, name, note) : null);
   }
   if (action === "pledge" || action === "lend") {
     reject(item.owner_entity_id, `${item.name} belongs to nobody; only an owned thing can be pledged or lent.`);
@@ -1386,7 +1462,7 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     description: item.description, mechanics: item.mechanics, owner_entity_id: item.owner_entity_id, storage_id: item.storage_id,
     equipped_entity_id: null, equipped_slot: null, detail: {} } });
   shadow.bindLocalKey(key, { family: "items", id });
-  return ok({ itemId: id, localKey: key, name: item.name, quantity }, `${item.name} split: ${quantity} set aside`, null, chip.itemSplit(l, item.name, quantity));
+  return ok({ itemId: id, localKey: key, name: item.name, quantity }, `${item.name} split: ${quantity} set aside`, null, null); // MERGE_PLAY_2 a2: setting aside is bookkeeping, not a change the player reads
 }
 
 // --- money -----------------------------------------------------------------
@@ -1465,7 +1541,8 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     return ok({ currency: label, amount, from: from.name, to: to.name, fromBalance: have - amount, toBalance,
       ...(settled ? { settlesQuest: settled.title, note: `This payment counts as the reward of "${settled.title}"; it will not be paid again.` } : openJobHint(shadow, from.entity, to.entity)) },
       `${from.name} pays ${to.name} ${fmt(amount)}${settled ? ` (reward for "${settled.title}")` : ""}`,
-      null, chip.moneyPaid(ctx.language, sum, from.name, isHero(from.entity), to.name, isHero(to.entity), settled ? settled.title : null));
+      // MERGE_PLAY_2 a2: a payment between other people is no line in the hero's changes.
+      null, ours(shadow, from.entity) || ours(shadow, to.entity) ? chip.moneyPaid(ctx.language, sum, from.name, isHero(from.entity), to.name, isHero(to.entity), settled ? settled.title : null) : null);
   }
   if (action === "grant") {
     const to = holderOf(shadow, args.toRef, "toRef");
@@ -1491,7 +1568,7 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     shadow.setPrivate("fact", `${PAID_GRANT}${shadow.operationId.slice(0, 8)}_${ctx.toolCalls}`,
       JSON.stringify({ source, reason: plainText(reason), currency: label, amount, to: to.name }));
     return ok({ currency: label, amount, to: to.name, balance, reason }, `${to.name} receives ${fmt(amount)} (${reason})`,
-      null, to.entity ? chip.moneyReceived(ctx.language, sum, to.name, isHero(to.entity), reason) : chip.moneyReceived(ctx.language, sum, to.name, false, reason));
+      null, !ours(shadow, to.entity) ? null : to.entity ? chip.moneyReceived(ctx.language, sum, to.name, isHero(to.entity), reason) : chip.moneyReceived(ctx.language, sum, to.name, false, reason));
   }
   reject(action === "spend", `Unknown money action "${action}".`);
   const from = holderOf(shadow, args.fromRef, "fromRef");
@@ -1499,7 +1576,7 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   reject(have >= amount, `Not enough ${label}: ${from.name} has ${have}, this costs ${amount}.`);
   setBalance(shadow, from, label, have - amount);
   return ok({ currency: label, amount, from: from.name, balance: have - amount, reason: str(args.reason) }, `${from.name} spends ${fmt(amount)}${args.reason ? ` (${str(args.reason)})` : ""}`,
-    null, chip.moneySpent(ctx.language, sum, from.name, isHero(from.entity), str(args.reason)));
+    null, ours(shadow, from.entity) ? chip.moneySpent(ctx.language, sum, from.name, isHero(from.entity), str(args.reason)) : null);
 }
 
 // --- resource --------------------------------------------------------------
@@ -1707,9 +1784,12 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
       const terms = parseReward(shadow, args.reward, existing?.issuerId ?? null);
       if (terms) shadow.setPrivate("fact", `quest_reward_${quest.id}`, JSON.stringify(terms));
     }
+    // MERGE_PLAY_2 a3: the journal line says what changed — the new sentences of the description, a step done or added,
+    // a new title — read before the applier updates the row in place.
+    const fact = questFact(ctx.language, quest, values);
     if (Object.keys(values).length) shadow.apply({ family: "quests", id: quest.id, expectedRevision: quest.revision, values });
-    return ok({ id: quest.id, title: (values.title as string) ?? quest.title }, `${(quest.kind ?? "quest") === "quest" ? "Quest" : "Journal"} updated: ${(values.title as string) ?? quest.title}`,
-      null, Object.keys(values).length ? chip.questUpdated(ctx.language, quest.kind ?? "quest", (values.title as string) ?? quest.title) : null);
+    return ok({ id: quest.id, title: (values.title as string) ?? quest.title }, `${(quest.kind ?? "quest") === "quest" ? "Quest" : "Journal"} updated: ${(values.title as string) ?? quest.title}${fact ? ` — ${fact}` : " (no new fact in words: write it into description)"}`,
+      null, Object.keys(values).length ? chip.questUpdated(ctx.language, quest.kind ?? "quest", (values.title as string) ?? quest.title, fact) : null);
   }
   if (action === "complete" || action === "fail") {
     // complete after claim_reward in the same message: the claim already closed it (item 10).
@@ -2788,6 +2868,26 @@ export function playerMomentGate(shadow: ShadowState, ctx: ToolContext, nextTens
 /** The DM's likes note (polish item 15): about 1,200 characters, clipped with a notice instead of refusing the turn. */
 export const PLAYER_LIKES_CAP = 1200;
 
+/** MERGE_PLAY_2 a8 (TWO_HANDS_1 «Found» 2: «the play record's present list held only the hero all game», so no person
+ * on the map could be talked to): the people the turn put in focus are on the spot with the hero — finish_turn's
+ * spotlight marks them present. Not a faction, not the dead, not a person this turn marked gone (upsert_character
+ * present false), and not on a turn the party moved (the focus may lie at the place it left). Returns the ids it added. */
+export function spotlightPresence(shadow: ShadowState, spotlight: readonly string[], receipts: readonly DmLoopReceipt[]): string[] {
+  const moved = receipts.some((row) => row.call.name === "move_party" && row.result.ok);
+  if (moved || !spotlight.length) return [];
+  const gone = new Set(receipts.flatMap((row) => (row.call.name === "upsert_character" && row.result.ok && row.result.value.present === false && typeof row.result.value.id === "string" ? [row.result.value.id] : [])));
+  const config = shadow.configuration();
+  const added = spotlight.filter((id) => {
+    const entity = shadow.entity(id);
+    return !!entity && (entity.kind === "npc" || entity.kind === "companion") && !gone.has(id) && !config.presentEntityIds.includes(id) &&
+      !(entity.hp !== null && entity.hp <= 0 && entity.max_hp !== null);
+  });
+  if (!added.length) return [];
+  config.presentEntityIds = [...config.presentEntityIds, ...added];
+  shadow.setConfiguration(config);
+  return added;
+}
+
 function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result: DmLoopReceiptResult; meta: DmLoopMeta } {
   const spotlight = ((args.spotlight as unknown[]) ?? []).flatMap((ref) => {
     try { return [shadow.resolve(ref, ["entities"], "spotlight").id]; } catch { return []; }
@@ -2808,7 +2908,8 @@ function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result
   // FIX_S4 11c: the first turn that offered the errand, once (the clock line counts the lag from it).
   if (args.errandOffered === true && shadow.privateValue("fact", ERRAND_OFFERED_KEY) === null)
     shadow.setPrivate("fact", ERRAND_OFFERED_KEY, JSON.stringify({ operationId: ctx.input.operationId, worldMinutes: shadow.now }));
-  const value: JsonObject = { recorded: true, playerMoment: moment,
+  const onSpot = spotlightPresence(shadow, meta.spotlight, ctx.receipts);
+  const value: JsonObject = { recorded: true, playerMoment: moment, ...(onSpot.length ? { markedPresent: onSpot.map((id) => shadow.entity(id)?.name ?? id) } : {}),
     ...(likes.clipped ? { playerLikesClipped: `playerLikes was longer than ${PLAYER_LIKES_CAP} characters and was clipped; one or two short new lines are enough (they are appended).` } : {}),
     ...(gate && !gate.accepted ? { playerMomentRefused: `playerMoment was not accepted: ${gate.reason}. The turn is recorded without it; the player simply writes the next action.` } : {}) };
   return { result: ok(value, moment ? `Your moment: ${gate!.reason}` : gate ? `Turn recorded (player moment refused: ${gate.reason})` : "Turn recorded"), meta };

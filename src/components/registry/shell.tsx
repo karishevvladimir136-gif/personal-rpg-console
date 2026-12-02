@@ -166,7 +166,8 @@ export function CampaignShell({ children }: { children: ReactNode }) {
   const session = currentSession(data);
   const number = sessionNumber(data, session?.id);
   const place = currentPlace(data);
-  const clock = worldClock(minutes, lang, longRests ? longRests.split(",").map(Number) : []);
+  // MERGE_PLAY_2 a1: the status line carries the hour, coarse («Day 2 · morning, about 7»).
+  const clock = worldClock(minutes, lang, longRests ? longRests.split(",").map(Number) : [], { hour: true });
   const model = dmModelLabel(dm);
   const shortModel = dmModelLabel(dm, true);
   const effort = dm?.dmTurn?.reasoning;

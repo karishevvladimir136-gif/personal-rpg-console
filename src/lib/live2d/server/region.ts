@@ -66,6 +66,48 @@ export async function drawRegionMap(campaignId: string, value: unknown, schedule
   return { status: "queued", anchorId };
 }
 
+/** MERGE_PLAY_2 a12 (TWO_HANDS_1 «Needs the owner» 5: «today only the region painter writes it… this campaign had none:
+ * no routes, unkinded marks»): the region's prep is written when a map first needs it — the surface's region map, the
+ * look-ahead's routes — not only by the painter. One DM text call (the prep alone, no picture), after the response;
+ * nothing when the prep already holds every place of the region; one in flight per campaign and region, and each set of
+ * missing places asked once per server process (a prep that leaves a place out is not asked again on every read). */
+type RegionPrepProcess = { running: Set<string>; asked: Map<string, string> };
+const REGION_PREP_KEY = Symbol.for("rpg.regionPrep.v1");
+function regionPrepProcess(): RegionPrepProcess {
+  const holder = globalThis as typeof globalThis & { [REGION_PREP_KEY]?: RegionPrepProcess };
+  return holder[REGION_PREP_KEY] ??= { running: new Set(), asked: new Map() };
+}
+export type RegionPrepResult = { status: "queued" | "existing" | "empty" | "running"; anchorId: string | null };
+export async function ensureRegionPrep(campaignId: string, value: unknown, schedule: Schedule = detached): Promise<RegionPrepResult> {
+  if (!isRecord(value) || (value.anchorId !== null && !isUuid(value.anchorId))) throw new PersistenceError("validation");
+  const anchorId = value.anchorId as string | null;
+  const ctx = await live2dContext(campaignId);
+  const [snapshot, layout, board] = await Promise.all([readCampaign(campaignId), readMapLayout(campaignId), boardOf(ctx)]);
+  if (anchorId && !snapshot.locations.some((row) => row.id === anchorId && row.campaign_id === campaignId)) throw new PersistenceError("not_found");
+  const tree = withCanonParents(snapshot, board.regionMaps);
+  const view = live2dView(tree, layout.placements, "region", anchorId, snapshot.publicState.current_location_id);
+  if (!view.pins.length) return { status: "empty", anchorId };
+  const placeIds = regionPlaceIds(tree, view.pins.map((pin) => pin.locationId));
+  const existing = regionMapOf(board, anchorId);
+  const missing = missingFromPrep(existing?.prep ?? null, placeIds);
+  const key = `${campaignId}:${anchorId ?? "flat"}`, wanted = [...missing].sort().join(",");
+  const inFlight = regionPrepProcess();
+  if (!missing.length || inFlight.asked.get(key) === wanted) return { status: "existing", anchorId };
+  if (inFlight.running.has(key) || existing?.status === "drawing") return { status: "running", anchorId };
+  inFlight.running.add(key);
+  inFlight.asked.set(key, wanted);
+  const names = new Map(snapshot.locations.map((row) => [row.id, row.name]));
+  const regionName = anchorId ? snapshot.locations.find((row) => row.id === anchorId)?.name ?? "" : "";
+  schedule(async () => {
+    try {
+      const prepared = await prepareRegion(ctx, snapshot, tree, { anchorId, placeIds, existing, names, regionName });
+      log("live2d_region_prep_ahead", { campaignId, anchorId, ok: !!prepared.map, places: placeIds.length, costUsdMicros: prepared.costUsdMicros });
+    } finally { inFlight.running.delete(key); }
+  });
+  log("live2d_region_prep_queued", { campaignId, anchorId, missing: missing.length });
+  return { status: "queued", anchorId };
+}
+
 /** The paid chain of one region map: the prep (when the region or a place of it is new), the picture from it, the
  * check, one corrected picture on a first draw that missed, the markers; a failure keeps the previous picture. */
 async function paintRegion(ctx: Live2dContext, pictures: PicturesContext, campaignId: string, anchorId: string | null, options: { signature: string; force: boolean }) {

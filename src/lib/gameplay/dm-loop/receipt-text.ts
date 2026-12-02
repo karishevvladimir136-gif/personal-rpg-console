@@ -94,9 +94,34 @@ export function durationText(language: ChipLanguage, minutes: number): string {
 
 const qty = (n: number) => (n > 1 ? ` ×${n}` : "");
 
+/** MERGE_PLAY_2 a3 (the player: «Journal entries say "updated" without saying what changed»): what a journal update
+ * adds — the sentences of the new text the old one did not hold, clipped to one short line; "" when nothing new reads. */
+export function newFact(before: string, after: string, max = 140): string {
+  const sentences = (text: string) => text.split(/(?<=[.!?…])\s+|\n+/u).map((row) => row.trim()).filter(Boolean);
+  const norm = (text: string) => text.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const had = new Set(sentences(before).map(norm));
+  const added = sentences(after).filter((row) => !had.has(norm(row)) && norm(row)).join(" ");
+  return added.length > max ? `${added.slice(0, max - 1).trimEnd()}…` : added;
+}
+
 /** Templates. `hero` tells whether the subject is the player's own character
  * (the chip speaks to the player: «Получено», not «У Рэя появилось»). */
 export const chip = {
+  /** MERGE_PLAY_2 a2: a thing left lying at the place (not «In the camp», Table session 3). */
+  itemHere(l: ChipLanguage, name: string, n: number) {
+    return l === "ru" ? `Здесь: ${name}${qty(n)}` : `Here: ${name}${qty(n)}`;
+  },
+  /** MERGE_PLAY_2 a2: a thing put into one of the party's holdings (a cart, a house), by its name. */
+  itemStored(l: ChipLanguage, holding: string, name: string, n: number) {
+    void l;
+    return `${holding}: ${name}${qty(n)}`;
+  },
+  /** MERGE_PLAY_2 a2: more of a thing the holder already had — its count, never «Gained». */
+  itemCount(l: ChipLanguage, owner: string, hero: boolean, name: string, before: number, after: number) {
+    const span = `${before} → ${after}`;
+    if (hero) return `${name}: ${span}`;
+    return l === "ru" ? `${owner}: ${name} ${span}` : `${owner}: ${name} ${span}`;
+  },
   itemGained(l: ChipLanguage, owner: string, hero: boolean, name: string, n: number, toCamp: boolean) {
     if (toCamp) return l === "ru" ? `В лагере: ${name}${qty(n)}` : `In the camp: ${name}${qty(n)}`;
     if (hero) return l === "ru" ? `Получено: ${name}${qty(n)}` : `Gained: ${name}${qty(n)}`;
@@ -176,8 +201,10 @@ export const chip = {
       : { quest: "Quest", thread: "Lead", debt: "Debt", promise: "Promise", arc: "Main arc" }[kind] ?? "Journal";
     return `${noun}: ${title}${tail}`;
   },
-  questUpdated(l: ChipLanguage, kind: string, title: string) {
+  /** MERGE_PLAY_2 a3: the line names what changed (`fact`); the bare «updated» only when nothing new reads. */
+  questUpdated(l: ChipLanguage, kind: string, title: string, fact = "") {
     void kind;
+    if (fact) return l === "ru" ? `Журнал: «${title}» — ${fact}` : `Journal: “${title}” — ${fact}`;
     return l === "ru" ? `Журнал: «${title}» обновлено` : `Journal: “${title}” updated`;
   },
   questClosed(l: ChipLanguage, kind: string, title: string, failed: boolean) {

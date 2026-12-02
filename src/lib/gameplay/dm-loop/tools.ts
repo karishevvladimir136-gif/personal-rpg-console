@@ -11,6 +11,8 @@
 import type { DmObjectSchema, DmSchema, DmToolDefinition } from "../../server/dm/model/schema-compiler.ts";
 import { dmLoopLimits as L } from "./limits.ts";
 import { ITEM_KINDS } from "../../inventory/model.ts";
+import { DIFFICULTY_WORDS, LADDER_NUMBERS, LADDER_TEXT } from "./difficulty.ts";
+import { FEATURE_STATES } from "../../live2d/contracts.ts";
 
 const ref = (description: string): DmSchema => ({ type: "string", minLength: 1, maxLength: 200,
   description: `${description} Reference: an ID from the context, the local key of a record created earlier in this turn, or an exact unique name.` });
@@ -36,14 +38,14 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
     // Polish group 2 added skill, difficulty, bonuses and advantageReason: past
     // Anthropic's 24 optional strict parameters, so the roll is non-strict there.
     strict: { anthropic: false },
-    description: "Roll dice on the server with a receipt: any formula (1d20+5, 2d6, 1d100). A single d20 with a difficulty is a check. A party member's check is the player's: the card shows the reason, each bonus with its source, advantage and why, the difficulty in words; an NPC's or the world's roll stays private. Bonuses: skill (the sheet's own words; the server reads the number, or +2 / +4 / +6 for named / good / master) or modifierField; bonuses [{source, value}] from the fiction (sum capped at ±6); worn items add their own. Difficulty: easy 8, normal 10, hard 13, very_hard 16, nearly_impossible 19. A natural 20 succeeds; a natural 1 fails, no extra harm. An attack (kind attack): actorRef, targetRef, weapon (the weapon or spell — its bonus and damage come from the sheet, the gear or this fight), damage, damageType, ranged; while a fight is open the server resolves it on the battlefield — the target's armour class (dc only when none is known: the bare AC, never with cover), cover, distance, conditions, crits and resistances — takes the hit points and logs it; narrate the result.",
+    description: `Roll dice on the server with a receipt: any formula (1d20+5, 2d6, 1d100). A single d20 with a difficulty is a check. A party member's check is the player's: the card shows the reason, each bonus with its source, advantage and why, the difficulty in words; an NPC's or the world's roll stays private. Bonuses: skill (the sheet's own words; the server reads the number, or +2 / +4 / +6 for named / good / master) or modifierField; bonuses [{source, value}] from the fiction (sum capped at ±6); worn items add their own. Difficulty: ${LADDER_TEXT}; very easy is no roll, and a person who can notice or answer the attempt puts it at hard at least. A natural 20 succeeds; a natural 1 fails, no extra harm. An attack (kind attack): actorRef, targetRef, weapon (the weapon or spell — its bonus and damage come from the sheet, the gear or this fight), damage, damageType, ranged; while a fight is open the server resolves it on the battlefield — the target's armour class (dc only when none is known: the bare AC, never with cover), cover, distance, conditions, crits and resistances — takes the hit points and logs it; narrate the result.`,
     parameters: object({
       formula: str("Dice formula like 1d20+3, 2d6, 1d100. Up to 20 dice of up to 1000 sides, optional +/- modifier.", 32),
       reason: str("The moment in words, in the campaign language: the skill or approach and what is at stake (for example «Скрытность: подслушать через щель»). Shown on the player's roll card.", L.maxShortText),
       actorRef: ref("Who rolls. Use \"dm\" for a roll that belongs to nobody."),
       visibility: { type: "string", enum: ["player", "private"], description: "player: the player may see the roll; private: the DM keeps it. A check of a party member is shown regardless; an NPC's roll is private regardless." },
       dc: opt({ type: "integer", minimum: 1, maximum: 40, description: "Difficulty the total must reach (d20 checks only); prefer difficulty in words." }),
-      difficulty: opt({ type: "string", enum: ["easy", "normal", "hard", "very_hard", "nearly_impossible"], description: "Difficulty in words (8 / 10 / 13 / 16 / 19); shown to the player in words. Use it instead of dc." }),
+      difficulty: opt({ type: "string", enum: [...DIFFICULTY_WORDS], description: `Difficulty in words (${LADDER_NUMBERS}); shown to the player in words. Use it instead of dc.` }),
       skill: opt(str("The skill, trade or trait as the character's sheet names it (for example «ныряльщик», «Знание старой техники»); the server resolves the bonus from the sheet and shows its source.", 80)),
       modifierField: opt(sheetField("Name of the actor's numeric sheet stat added to the roll (for example skill, attack, stealth). Shown in the receipt.")),
       bonuses: opt({ type: "array", maxItems: 4, items: object({ source: str("Where the bonus comes from, in the campaign language (инструменты, помощь Мокея, смоляные рукавицы).", 80), value: { type: "integer", minimum: -6, maximum: 6 } }), description: "Bonuses and penalties from the fiction; each with its source, shown on the card." }),
@@ -133,6 +135,10 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       name: opt(str("Place name.", L.maxName)),
       description: opt(str("Description.", L.maxLongText)),
       status: opt({ type: "string", enum: ["rumored", "known", "visited"] }),
+      // MERGE_PLAY_2 a10: a thing of the place whose state the story changed; the server writes a new revision of the
+      // place's scene sheet after the commit (the surface repaints round that thing only).
+      things: opt({ type: "array", maxItems: 6, description: "Things of this place whose state the story changed (a barrel broken, a cart burning, a door shut): the thing in the place's own words and its state now.",
+        items: object({ name: str("The thing, as the scene names it («бочка у двери», «the hay cart»).", 80), state: { type: "string", enum: [...FEATURE_STATES] } }) }),
       questRefs: opt({ type: "array", maxItems: 8, items: ref("A quest whose goal lies here.") }),
       parentRef: opt(ref("The place this one lies in (a town for a tavern, a region for a town); the map lays it out by itself.")),
       whereabouts: opt(str("Where it sits, in words («на краю гавани», «у понтонов»).", L.maxShortText)),
