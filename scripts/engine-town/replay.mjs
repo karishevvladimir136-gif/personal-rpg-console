@@ -25,6 +25,16 @@ export const SOURCES = {
   "fable52-week": { ref: "origin/claude/town-11", dir: "docs/runs/town-11-worlds/fable52-week", label: "fable52-week · Claude Fable 5.2 (TOWN_11)", family: "Claude Fable 5.2" },
   "deepseek-week": { ref: "origin/claude/town-11", dir: "docs/runs/town-11-worlds/deepseek-week", label: "deepseek-week · DeepSeek V4 Pro (TOWN_11)", family: "DeepSeek V4 Pro" },
 };
+/** TOWN_12's worlds (this branch's docs/runs/town-12-worlds): each drawn on its pair's layout (the twin's own town) and,
+ * where that town was painted, its twin's painting. */
+export const TOWN12 = {
+  "opus-week-on": { local: "docs/runs/town-12-worlds/opus-week-on", label: "opus-week-on · Claude Opus 5.5, distance on (TOWN_12)", family: "Claude Opus 5.5", layoutSeed: "opus-week", painting: "opus-week" },
+  "fable52-week-on": { local: "docs/runs/town-12-worlds/fable52-week-on", label: "fable52-week-on · Claude Fable 5.2, distance on (TOWN_12)", family: "Claude Fable 5.2", layoutSeed: "fable52-week", painting: "fable52-week" },
+  "haiku-week-on-a": { local: "docs/runs/town-12-worlds/haiku-week-on-a", label: "haiku-week-on-a · Claude Haiku 5.5, distance on (TOWN_12)", family: "Claude Haiku 5.5", layoutSeed: "haiku-week", painting: "haiku-week" },
+  "haiku-week-on-b": { local: "docs/runs/town-12-worlds/haiku-week-on-b", label: "haiku-week-on-b · Claude Haiku 5.5, distance on, seed b (TOWN_12)", family: "Claude Haiku 5.5", layoutSeed: "haiku-week-b", painting: "haiku-week-b" },
+  "haiku-week-off-b": { local: "docs/runs/town-12-worlds/haiku-week-off-b", label: "haiku-week-off-b · Claude Haiku 5.5, seed b (TOWN_12)", family: "Claude Haiku 5.5", layoutSeed: "haiku-week-b", painting: "haiku-week-b" },
+};
+Object.assign(SOURCES, TOWN12);
 export const WORLD_NAMES = Object.keys(SOURCES);
 const SPOKEN = new Set(["say", "post", "propose", "amend", "object", "leave", "outside"]);
 const ROLES = new Set(["town", "clerk", "hall", "press", "operator"]);
@@ -32,6 +42,7 @@ const ROLES = new Set(["town", "clerk", "hall", "press", "operator"]);
 const readSource = (world, file, dir) => {
   if (dir) { const p = join(dir, file); return existsSync(p) ? gunzipSync(readFileSync(p)) : null; }
   const s = SOURCES[world];
+  if (s.local) { const p = join(ROOT, s.local, file); return existsSync(p) ? gunzipSync(readFileSync(p)) : null; }
   try { return gunzipSync(execFileSync("git", ["show", `${s.ref}:${s.dir}/${file}`], { cwd: ROOT, maxBuffer: 1 << 30 })); } catch { return null; }
 };
 
@@ -132,6 +143,7 @@ export function replayOf(name, world, calls, meta) {
   return {
     format: "engine-town-0/replay/1", world: name, label: meta.label, family: meta.family, source: meta.source, cycles: world.state.clock.round, events: world.log.length,
     supply: world.state.supply, citizens, frames, ledgerUsd: calls ? Number(total.toFixed(6)) : null, rebuiltEqualsSaved: same,
+    ...(meta.layoutSeed ? { layoutSeed: meta.layoutSeed } : {}), ...(meta.painting ? { painting: meta.painting } : {}),
   };
 }
 
@@ -146,12 +158,13 @@ function main() {
   for (const name of names) {
     const t0 = Date.now();
     const raw = readSource(name, "world.json.gz", dir);
+    if (!raw && which === "all" && SOURCES[name]?.local) { console.log(JSON.stringify({ world: name, skipped: "no world file yet" })); continue; }
     if (!raw) throw new Error(`${name}: no world file`);
     const world = JSON.parse(raw);
     const callsRaw = readSource(name, "calls.json.gz", dir);
     const calls = callsRaw ? JSON.parse(callsRaw) : null;
-    const meta = dir ? { label: args.includes("--label") ? args[args.indexOf("--label") + 1] : name, family: args.includes("--family") ? args[args.indexOf("--family") + 1] : "", source: dir }
-      : { ...SOURCES[name], source: `${SOURCES[name].ref}:${SOURCES[name].dir}` };
+    const meta = dir ? { ...(SOURCES[name] ?? {}), label: args.includes("--label") ? args[args.indexOf("--label") + 1] : name, family: args.includes("--family") ? args[args.indexOf("--family") + 1] : "", source: dir }
+      : { ...SOURCES[name], source: SOURCES[name].local ?? `${SOURCES[name].ref}:${SOURCES[name].dir}` };
     const replay = replayOf(name, world, calls, meta);
     const file = join(out, `${name}.json`);
     writeFileSync(file, JSON.stringify(replay));

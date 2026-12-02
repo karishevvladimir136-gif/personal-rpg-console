@@ -52,6 +52,10 @@ export type TownReplay = {
   supply: number;
   citizens: TownCitizen[];
   frames: TownRecordFrame[];
+  /** TOWN_12: the layout the world is drawn on when it is not its own name's (an «on» world on its twin's town). */
+  layoutSeed?: string;
+  /** TOWN_12: the world whose painting fits that layout (absent: the world's own). */
+  painting?: string;
 };
 
 export type TownLight = { hour: number; day: number; clock: string; time: "dawn" | "day" | "dusk" | "night"; tint: string; alpha: number };

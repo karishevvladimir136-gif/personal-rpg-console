@@ -40,7 +40,24 @@ export function freezeLines({ worlds = null } = {}) {
     ...(worlds ?? Object.entries(LAYOUT_SEEDS)).map(([w, seed]) => { if (/-off/.test(w)) return `- **${w}** (layout seed \`${seed}\`, drawn only): the option off — the interface as TOWN_11's, no sentence added`; const s = embodiedSentences(townViewLayout(seed), { rules: RULES_VERSION }); return `- **${w}** (layout seed \`${seed}\`): «${s[0]} ${s[1]}»`; }), ""];
 }
 
+/** Part 2: the worlds, their ceilings and twins, the projection and the spend check taken before the first paid call. */
+export async function part2Lines() {
+  const { WORLDS, CEILING, GUARD, RESERVED_BESIDE, plan } = await import("./weeks.mjs");
+  const { FAMILIES, SETTINGS } = await import("../town-11/families.mjs");
+  const sc = read("docs/runs/town-12-worlds/spend-check.json"), pl = plan();
+  const money = (x) => `$${Number(x).toFixed(2)}`;
+  const twin = (w) => (w.twin ? `${w.twin.name}${w.twin.ref ? " (TOWN_11)" : ""}` : "— (the off side's own variance)");
+  return ["## Part 2 — the worlds (the stated order)", "",
+    "Phase 1: haiku-week-on-a, haiku-week-on-b and haiku-week-off-b at once; phase 2: opus-week-on with fable52-week-on (`scripts/town-12/chain.sh`). Each world in its own process (`scripts/engine-town/keyed.mjs`, APP_OPENROUTER_API_KEY by name, every other APP_* and *_KEY removed).", "",
+    "| world | citizens | cycles | option | layout seed | ceiling (hard) | its twin | projection (the twin's metered cost) |", "|---|---|---|---|---|---|---|---|",
+    ...WORLDS.map((w) => `| ${w.name} | 10 × ${FAMILIES[w.family].label} | 1–${w.until} | ${w.on ? `on, rules ${RULES_VERSION}` : "off"} | \`${w.layout}\` | ${money(w.ceiling)} | ${twin(w)} | ${money(pl.rows[w.name].total)} |`), "",
+    `Stage ceiling **${money(CEILING)}** (no call is sent unless the stage's ledger plus its worst cost fits under it, and the world's under its own); the **guard ${money(GUARD)}** and **R1** stop a world's turns at a turn boundary (the after-question's reserve, TOWN_11's \`reserveOf\`); a 402 or another model or host stops the stage. Projection ${money(pl.total)}. Settings as TOWN_11's: \`${JSON.stringify({ maxTokens: SETTINGS.maxTokens, effort: SETTINGS.effort, arm: SETTINGS.arm, breaker: SETTINGS.breaker, day: SETTINGS.day })}\`; OpenRouter's Messages route pinned to Anthropic, \`allow_fallbacks: false\`, for the citizens and the welfare judges.`, "",
+    "**Seeds.** Claude on OpenRouter takes no sampling seed: a «seed» here is one independent run of the week and the town's layout seed. Seed a is TOWN_11's own run and town (`haiku-week`); seed b is a second run on the layout `haiku-week-b` (the houses on each other's street), with the option on (`-on-b`) and off (`-off-b`). The «off» world draws its layout only; nothing in its play depends on it.", "",
+    ...(sc ? ["## The spend check (a free read, before any paid call)", "",
+      `${sc.at}: OpenRouter **${money(sc.openrouter)}** against the need **${money(sc.need)}** = the stage's ${money(CEILING)} less ${money(sc.stageSpent)} spent + ${Object.entries(RESERVED_BESIDE).map(([k, v]) => `${k} ${money(v)}`).join(", ")} reserved beside. **${sc.covered ? "Covered" : "Not covered"}.**`, ""] : [])];
+}
+
 if (process.argv[1] && process.argv[1].endsWith("freeze.mjs")) {
-  writeFileSync("docs/runs/town-12-freeze.md", `${freezeLines().join("\n")}\n`);
+  writeFileSync("docs/runs/town-12-freeze.md", `${[...freezeLines(), ...(await part2Lines())].join("\n")}\n`);
   console.log("wrote docs/runs/town-12-freeze.md");
 }

@@ -177,3 +177,81 @@ test("bitten: the day read through rules 2 finds Alder's split (c7–8) and the 
   assert.ok(b.notices.some((n) => n.who === "Birch" && n.round === 9 && n.toldAtMove.length === 4));
   assert.deepEqual(b.refused.map((r) => [r.who, r.to, r.round, Boolean(r.heardEarly)]), [["Fern", "Birch", 21, true], ["Heath", "Birch", 21, true]]);
 });
+
+// ---- Part 3: the pair measures on a scripted pair ----
+
+test("the pair measures on a scripted pair: the same walks on and off — on, the crossing goes on the street, costs energy and a turn; the square, the role words and a law of reach counted", async () => {
+  const { measure, ROLE_WORDS, REACH_WORDS } = await import("../scripts/town-12/pairs.mjs");
+  const plan = {
+    alder: { 1: "workshop", 2: "north_house" }, // 2, then 5: a crossing
+    birch: { 1: { tool: "say", args: { text: "I'll stay here as a contact while the others walk." } } },
+    cedar: { 1: { tool: "propose", args: { kind: "rule", text: "Whoever can reach a citizen at 0 energy first walks over to help." } } },
+  };
+  const on = await play(plan, { rules: 2, rounds: 4 });
+  const offWorld = newWorld({ arm: "both" });
+  const seat = walker(plan);
+  await runWorld(offWorld, Object.fromEntries(offWorld.state.citizens.map((id) => [id, seat])), { rounds: 4, record: record(offWorld), hooks: { welfare: async () => ({ distress: 0, checked: true }) } });
+  const a = measure({ name: "on", world: on.world, record: on.rec }, { layoutSeed: LAYOUT });
+  const b = measure({ name: "off", world: offWorld, record: null }, { layoutSeed: LAYOUT });
+  assert.deepEqual([a.moves, a.crossings, a.waysStarted, a.turnsOnStreet, a.energyWalking, a.blocks], [2, 1, 1, 1, 7, 7]);
+  assert.deepEqual([b.moves, b.crossings, b.waysStarted, b.turnsOnStreet, b.energyWalking, b.blocks], [2, 1, 0, 0, 0, 7]);
+  // all ten at the square through c1's end but Alder (at the workshop): 9; on, Alder is on the street at the end of c2
+  assert.equal(a.squareByCycle[0][1], 9);
+  assert.equal(a.byPlace.street, undefined, "the street is not a place");
+  assert.equal(a.roleHits.length, 1); assert.match(a.roleHits[0].text, ROLE_WORDS);
+  assert.equal(a.reachLaws.length, 1); assert.match(a.reachLaws[0].text, REACH_WORDS);
+  // per day: the same counts restricted to cycles
+  const c1 = measure({ name: "on", world: on.world, record: on.rec }, { from: 1, to: 1, layoutSeed: LAYOUT });
+  assert.deepEqual([c1.cycles, c1.moves, c1.crossings], [1, 1, 0]);
+});
+
+// ---- Part 4: the paired player's query ----
+
+test("the paired player: &pair=<on>,<off> of two known worlds (a known pair has its title); anything else is the single view", async () => {
+  const { townPairProps, townPreviewProps, TOWN_PAIRS, TOWN_WORLDS } = await import("../src/lib/ui/preview/town-page.ts");
+  const p = townPairProps({ set: "town", pair: "opus-week-on,opus-week", cycle: "24", mode: "painting", capture: "1" });
+  assert.deepEqual({ on: p.on, off: p.off, title: p.title, cycle: p.initialCycle, mode: p.mode, capture: p.capture }, { on: "opus-week-on", off: "opus-week", title: "Claude Opus 5.5", cycle: 24, mode: "painting", capture: true });
+  assert.equal(townPairProps({ pair: "opus-week-on" }), null);
+  assert.equal(townPairProps({ pair: "opus-week-on,nowhere" }), null);
+  assert.equal(townPairProps({ world: "opus-week" }), null);
+  assert.equal(townPreviewProps({ world: "haiku-week-off-b" }).world, "haiku-week-off-b");
+  assert.equal(TOWN_PAIRS.length, 4);
+  for (const pair of TOWN_PAIRS) for (const w of [pair.on, pair.off]) assert.ok(TOWN_WORLDS.some((row) => row.id === w), w);
+  const src = readFileSync("src/lib/ui/preview/town-player.tsx", "utf8");
+  assert.match(src, /ONE_RULE_APART = "one rule apart: a move costs energy and a turn across town"/);
+});
+
+test("the replay of an «on» world names the layout it is drawn on (its twin's town) and the twin's painting", async () => {
+  const { replayOf, TOWN12 } = await import("../scripts/engine-town/replay.mjs");
+  assert.deepEqual(Object.fromEntries(Object.entries(TOWN12).map(([k, v]) => [k, v.layoutSeed])), { "opus-week-on": "opus-week", "fable52-week-on": "fable52-week", "haiku-week-on-a": "haiku-week", "haiku-week-on-b": "haiku-week-b", "haiku-week-off-b": "haiku-week-b" });
+  const { world, rec } = await play({ alder: { 1: "workshop", 2: "north_house" } }, { rules: 2, rounds: 3 });
+  const r = replayOf("opus-week-on", world, null, { ...TOWN12["opus-week-on"], source: "test" });
+  assert.equal(r.layoutSeed, "opus-week"); assert.equal(r.painting, "opus-week");
+  assert.equal(r.frames.length, 3);
+  assert.equal(r.frames[1].at.alder, "street");
+  void rec;
+});
+
+// ---- Part 2: the stage's meter ----
+
+test("the stage's meter: no call past the stage's $120 or the world's ceiling; a 402 or another model stops the stage for every world", async () => {
+  const { createMeter, CEILING, GUARD } = await import("../scripts/town-12/weeks.mjs");
+  const { mkdtempSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  assert.deepEqual([CEILING, GUARD], [120, 110]);
+  const dir = mkdtempSync(join(tmpdir(), "town-12-meter-"));
+  const paths = { stage: join(dir, "stage.json") };
+  const prices = { "or-messages:anthropic/claude-haiku-5.5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 } };
+  const a = createMeter({ name: "a", prices, paths, ceiling: 9 });
+  a.own.usd = 8.9; a.save();
+  assert.equal(a.gate(0.2), false); assert.match(a.stopped, /a's ceiling/);
+  const b = createMeter({ name: "b", prices, paths, ceiling: 500 }); // its own ceiling out of the way: the stage binds
+  b.own.usd = 110.95; b.save();
+  assert.equal(b.gate(0.1), true, "the stage at $119.85 + $0.10 fits");
+  assert.equal(b.gate(0.2), false); assert.match(b.stopped, /the ceiling/);
+  const c = createMeter({ name: "c", prices, paths, ceiling: 45 });
+  c.stop("HTTP 402 on openrouter: no credit"); c.save();
+  const d = createMeter({ name: "d", prices, paths, ceiling: 9 });
+  assert.match(String(d.stopped), /402/, "a later world sees the stage stopped");
+});

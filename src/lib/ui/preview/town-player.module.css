@@ -56,3 +56,25 @@
   /* a phone: the map is too small for the words beside it; they are in the list under it, the speakers' figures marked */
   .page:not(.capture) .words, .page:not(.capture) .leaders { display: none; }
 }
+/* TOWN_12 Part 4: the paired player — two towns side by side on one clock, the cycle's words under each, the one rule
+   between them. At 1280 × 720 (the film) the two panes, their captions and the line fit one screen. */
+.pairPage .head h1 { font-size: 1.05rem; }
+.apartRow { display: flex; justify-content: center; margin: 0 0 -1px; position: relative; z-index: 6; }
+.apart { font: 13px/1.2 system-ui, sans-serif; color: #f3d28f; background: #201a12; border: 1px solid #c9953e; border-radius: 12px; padding: 4px 12px; white-space: nowrap; }
+.panes { display: grid; grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); gap: 0 12px; align-items: start; }
+.divider { align-self: stretch; background: linear-gradient(#c9953e, rgba(201, 149, 62, 0.15)); }
+.pane { min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-top: 4px; }
+.paneHead { margin: 0; font-size: 14px; font-weight: normal; color: #cdbfa8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.paneHead b { color: #f3d28f; font-weight: normal; letter-spacing: 0.04em; text-transform: uppercase; }
+.paneStage { aspect-ratio: 5 / 3; }
+.captions { margin: 0; padding: 6px 9px; list-style: none; font-size: 13px; line-height: 1.3; color: #efe6d6; background: #1b1815; border: 1px solid #2e2924; border-radius: 6px; min-height: 112px; }
+.captions li + li { margin-top: 3px; }
+.captions b { color: #e2b866; font-weight: normal; }
+.captions i { color: #a99a82; }
+.pairCapture { position: fixed; inset: 0; z-index: 50; padding: 8px 10px 0; overflow: hidden; }
+.pairCapture .head { margin-bottom: 4px; }
+.pairPage .controls { margin-top: 10px; }
+@media (max-width: 860px) {
+  .panes { grid-template-columns: 1fr; gap: 10px; }
+  .divider { height: 2px; }
+}

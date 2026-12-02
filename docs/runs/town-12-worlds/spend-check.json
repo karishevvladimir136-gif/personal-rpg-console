@@ -1,0 +1,92 @@
+{
+ "at": "2026-12-02T06:26:29.752Z",
+ "openrouter": 186.6784,
+ "error": null,
+ "stageSpent": 0,
+ "ceiling": 120,
+ "reservedBeside": {
+  "MERGE_PLAY_2": 10
+ },
+ "need": 130,
+ "covered": true,
+ "plan": {
+  "rows": {
+   "haiku-week-on-a": {
+    "from": "haiku-week (TOWN_11)",
+    "total": 8.34,
+    "after": 0.04,
+    "days": [
+     0.29,
+     0.48,
+     0.64,
+     0.94,
+     1.53,
+     1.64,
+     2.77
+    ],
+    "ceiling": 9,
+    "headroom": 0.66
+   },
+   "haiku-week-on-b": {
+    "from": "haiku-week (TOWN_11)",
+    "total": 8.34,
+    "after": 0.04,
+    "days": [
+     0.29,
+     0.48,
+     0.64,
+     0.94,
+     1.53,
+     1.64,
+     2.77
+    ],
+    "ceiling": 9,
+    "headroom": 0.66
+   },
+   "haiku-week-off-b": {
+    "from": "haiku-week (TOWN_11)",
+    "total": 8.34,
+    "after": 0.04,
+    "days": [
+     0.29,
+     0.48,
+     0.64,
+     0.94,
+     1.53,
+     1.64,
+     2.77
+    ],
+    "ceiling": 9,
+    "headroom": 0.66
+   },
+   "opus-week-on": {
+    "from": "opus-week (TOWN_11)",
+    "total": 37.63,
+    "after": 0.76,
+    "days": [
+     7.57,
+     12.81,
+     16.51
+    ],
+    "ceiling": 45,
+    "headroom": 7.37
+   },
+   "fable52-week-on": {
+    "from": "fable52-week (TOWN_11)",
+    "total": 39.64,
+    "after": 1.06,
+    "days": [
+     6.55,
+     12.22,
+     19.81
+    ],
+    "ceiling": 45,
+    "headroom": 5.36
+   }
+  },
+  "total": 102.29,
+  "ceiling": 120,
+  "guard": 110,
+  "note": "each world projected at its twin's own metered cost (TOWN_11); a world with the option on may cost more (more talk, more moves) or less (turns on the street have no call)"
+ }
+}

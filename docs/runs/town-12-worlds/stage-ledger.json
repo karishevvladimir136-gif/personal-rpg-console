@@ -1,0 +1,34 @@
+{
+ "stage": "TOWN_12",
+ "ceiling": 120,
+ "guard": 110,
+ "steps": {
+  "haiku-week-on-a": {
+   "usd": 0.9448321399999982,
+   "calls": 2444,
+   "world": "haiku-week-on-a",
+   "cycle": 32,
+   "refusals": 0,
+   "reserve": 0.5
+  },
+  "haiku-week-on-b": {
+   "usd": 0.4467723650000003,
+   "calls": 2368,
+   "world": "haiku-week-on-b",
+   "cycle": 31,
+   "refusals": 1,
+   "reserve": 0.5
+  },
+  "haiku-week-off-b": {
+   "usd": 0.40778680999999845,
+   "calls": 2459,
+   "world": "haiku-week-off-b",
+   "cycle": 28,
+   "refusals": 0,
+   "reserve": 0.5
+  }
+ },
+ "totalUsd": 1.7993913149999967,
+ "stopped": null,
+ "balances": []
+}

@@ -53,9 +53,11 @@ async function paint(world) {
   console.log("painted", world, image.width, image.height, ledger.usd);
 }
 
+// run as a script only (TOWN_12's repaint imports townPrompt from here)
 const [first, ...rest] = process.argv.slice(2);
-if (first === "prompt") console.log(townPrompt(rest[0] ?? "sol-week"));
-else {
+const main = Boolean(process.argv[1]?.endsWith("paint.mjs"));
+if (main && first === "prompt") console.log(townPrompt(rest[0] ?? "sol-week"));
+else if (main) {
   configureLedger({ ledger: LEDGER, ceiling: 1, guard: 1 });
   const before = await falBalance();
   for (const world of first ? [first, ...rest] : WORLDS) await paint(world);
