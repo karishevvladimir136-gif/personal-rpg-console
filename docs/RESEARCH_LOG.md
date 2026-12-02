@@ -5247,3 +5247,16 @@ painting mode, then the embodied day on the map, c9–c15; (2) words one line ea
 (3) distance into the next TOWN week, with two TOWN changes — the arrival notice waits for the walker, and splitting a
 crossing through the square is **not** allowed; (4) repaint deepseek-week ($0.15) in that stage. The merge takes the
 town branch as code only (one renderer, a preview behind the flag); nothing of the TOWN line enters the owner's game.
+
+## 2026-12-01 22:0x LA — TOWN_12: the same week twice (the owner: «доведём до нормального результата… что показать-то коллегам?» → «да, давай»)
+
+`docs/stages/TOWN_12.md`, from `engine-town-0`: the two TOWN changes frozen (the arrival notice waits for the walker; a
+crossing cannot be split) with the 41 proofs byte-identical off; then the weeks TOWN_11 already played, **with the option
+on**, paired against their recorded «off» twins — opus-week-on (72, $45), fable52-week-on (72, $45), haiku-week-on ×2 seeds
+(168, $9 each) and one haiku-week-off-b (the off side's own variance); DeepSeek not run (its week stopped at R1); ceiling
+$120; the paired measure (moves, crossings, meetings by place, roles that appear, laws of reach, posts, diary lines naming
+the cost, the after-question) per day and whole, with the first sentences quoted; the paired player in the preview
+(`&pair=on,off`) and a 40-second two-pane film per pair plus a 60-second cut of the strongest pair — the thing to show;
+deepseek-week repainted ($0.15). The «Needs the owner» list is answered in the planner's room, not in the session (the
+lesson of 22:00: the owner's «yes everywhere» to the ENGINE_TOWN_0 session set it editing outside its stage; stopped at
+three uncommitted files, nothing pushed).
