@@ -22,7 +22,7 @@ import s from "./gl-battle-map.module.css";
 /** EFFECTS_1: what is under the pointer — a person, a feature, or a bare cell — for the screen's hover name and its aim. */
 export type BattleHover = { kind: "token" | "feature" | "cell"; name: string | null; x: number; y: number; tokenId: string | null };
 
-export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null }: {
+export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -38,6 +38,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   effectClock?: number | null;
   /** EFFECTS_1: reduced motion forced on or off; null: the person's system setting. */
   reducedMotion?: boolean | null;
+  /** EFFECTS_1: the map alone (a corner card): no grid switch, no zoom buttons. */
+  bare?: boolean;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -71,6 +73,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   useEffect(() => { renderer.current?.setReduced(reduced); }, [reduced]);
   // the marks whose moment has not come yet (a burning mark waits for the fireball to land), and how many effects play
   const [waitingMarks, setWaitingMarks] = useState<string>("");
+  const [walking, setWalking] = useState<string>("");
   const [playing, setPlaying] = useState(0);
   const settings = useRef({ aim, effectClock, reduced });
   useEffect(() => { settings.current = { aim, effectClock, reduced }; }, [aim, effectClock, reduced]);
@@ -83,7 +86,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     renderer.current = made;
     made.setAim(settings.current.aim); made.setEffectClock(settings.current.effectClock); made.setReduced(settings.current.reduced);
     callbacks.current.onReady(made.info);
-    let frame = 0, last = 0, acked: string | null = null, marksSeen = "", playingSeen = -1;
+    let frame = 0, last = 0, acked: string | null = null, marksSeen = "", playingSeen = -1, walkSeen = "";
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -94,6 +97,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       const fx = made.effects(), marks = fx.waitingMarks.join(" ");
       if (marks !== marksSeen) { marksSeen = marks; setWaitingMarks(marks); }
       if (fx.playing !== playingSeen) { playingSeen = fx.playing; setPlaying(fx.playing); }
+      const walks = fx.walking.join(" ");
+      if (walks !== walkSeen) { walkSeen = walks; setWalking(walks); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
@@ -155,7 +160,9 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   // EFFECTS_1: a figure's condition marks — small glyphs in a row under its initials, while the condition is on record
   // (and once its effect has reached its moment)
   const held = new Set(waitingMarks.split(" ").filter(Boolean));
-  const glyphs = layout ? state.tokens.flatMap((row, i) => (row.marks ?? []).filter((glyph) => !held.has(`${row.id}:${glyph}`)).map((glyph, n) => {
+  // a figure walking has its name held back until it arrives (the name stands at the record's cell)
+  const walkingIds = new Set(walking.split(" ").filter(Boolean));
+  const glyphs = layout ? state.tokens.flatMap((row, i) => (walkingIds.has(row.id) ? [] : row.marks ?? []).filter((glyph) => !held.has(`${row.id}:${glyph}`)).map((glyph, n) => {
     const px = 17, box = marks[i];
     return { id: row.id, glyph, size: px, left: Math.max(0, Math.min((size?.w ?? px) - px, box.left + n * (px + 1))), top: box.top + box.height + 1 };
   })) : [];
@@ -203,12 +210,13 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       {layout && (
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
-          {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13 }} title={row.name}>{row.initials}</span>)}
+          {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13,
+            visibility: walkingIds.has(row.id) ? "hidden" : undefined }} title={row.name}>{row.initials}</span>)}
           {glyphs.map((row) => <span key={`${row.id}:${row.glyph}`} className={s.glyph} data-glyph-of={row.id} data-glyph={row.glyph} style={{ left: row.left, top: row.top, width: row.size, height: row.size }}><MarkGlyphIcon glyph={row.glyph} size={row.size - 2} ru={state.language === "ru"} /></span>)}
         </div>
       )}
-      <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка целиком" : "Whole grid"} aria-label={state.language === "ru" ? "Сетка целиком" : "Whole grid"} onClick={() => setGridAll((value) => !value)}>#</button>
-      <ZoomControls panZoom={panZoom} ru={state.language === "ru"} />
+      {!bare && <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка целиком" : "Whole grid"} aria-label={state.language === "ru" ? "Сетка целиком" : "Whole grid"} onClick={() => setGridAll((value) => !value)}>#</button>}
+      {!bare && <ZoomControls panZoom={panZoom} ru={state.language === "ru"} />}
       {failed && <div className={s.failed}>{failed}</div>}
     </div>
   );

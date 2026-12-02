@@ -30,3 +30,18 @@ No paid call; every process with `APP_*` and `*_KEY` removed; `.env.local` never
 - Screenshots `docs/runs/effects-1/top-down/` (dev server, headless Chromium, software GL, the effects' clock held).
 - Tests: effects-1 8/8 + engine-2d-0/1/2/3b + stage-v-engine 47/47; typecheck ✓; lint (changed areas) ✓. One 3B test
   pins the shader's figure line by its text; the fall tween keeps that line.
+
+## Part 3 — the same effects in the room (done)
+- `src/lib/live2d-gl/effects-room.ts`: the floor projection (the grid laid on the painting's floor), `roomFrame` (pure:
+  figures walked, lunging, falling, ringed; missiles from chest to chest, smaller toward the back; bursts at the target;
+  an area's cells laid on the floor and its burst lying on it; each effect drawn at its depth among the people; lights),
+  the room's WebGL2 layer over the scene's canvas, and a colour-dodge light layer (a fireball lights the counter and the
+  faces). `scene-*` untouched; the scene renderer is used through its exports.
+- `gl-battle-room.tsx` (the scene renderer + the room layer + names and marks), `gl-battle-views.tsx` (`V` and a button
+  flip top-down ↔ room; a corner card over 1200 px with both playing; none on a phone).
+- `gl-battle-inn.ts`: the Greywater inn sheet with eight synthetic guests (two drunk by record), the party, the
+  landlady; four commits — magic missile at Tam (falls), fireball at the hearth corner (Brask and Lisle burning), Ardal
+  steps and lunges at Ottie, a heal on Brask. Guests 8 → 8, one down.
+- Route `/preview/live2d/effects?set=inn&view=grid|room`. Screenshots `docs/runs/effects-1/inn/` (production build,
+  headless Chromium, software GL, the effects' clock held): both views at each step, desktop and phone, plus reduced
+  motion, Russian, the cast aim.

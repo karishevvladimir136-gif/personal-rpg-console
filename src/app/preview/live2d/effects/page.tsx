@@ -3,12 +3,14 @@ import path from "node:path";
 import { notFound } from "next/navigation";
 import { enginePreviewEnabled } from "@/components/live2d/engine/preview-states";
 import { effectGlStates } from "@/components/live2d/engine/gl-battle-effect-states";
-import { GlBattlePreview } from "@/components/live2d/engine/gl-battle-preview";
+import { GlBattlePreview, type EffectPreviewState } from "@/components/live2d/engine/gl-battle-preview";
+import { INN_CAST, INN_PROJECTION, innSequence } from "@/components/live2d/engine/gl-battle-inn";
 import type { BattleLook, PaintingManifest, TokenManifest } from "@/components/live2d/engine/gl-battle-states";
 
 /** EFFECTS_1: the battle's effects on our WebGL2 renderer — each replayed turn of the seven fixture fights plays its
  * effects once when opened. Behind LIVE2D_ENGINE_PREVIEW=1. ?state=ford-2…hall-2 &lang=ru|en &look=formula|tiles|painting
- * &figures=procedural|tokens &t=<seconds> (hold the effects' clock there: screenshots) &reduced=1 (reduced motion). */
+ * &figures=procedural|tokens &t=<seconds> (hold the effects' clock there: screenshots) &reduced=1 (reduced motion).
+ * ?set=inn: Part 3's inn sequence (inn-0…inn-4) in both views, &view=grid|room the one it opens with (V flips). */
 export const dynamic = "force-dynamic";
 
 function manifest<T extends object>(...parts: string[]): T {
@@ -24,6 +26,16 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const look: BattleLook = query.look === "painting" ? "painting" : query.look === "tiles" ? "tiles" : "formula";
   const figures = query.figures === "tokens" ? "tokens" : "procedural";
   const clock = query.t !== undefined && Number.isFinite(Number(query.t)) ? Math.max(0, Math.min(60, Number(query.t))) : null;
+  if (query.set === "inn") {
+    const inn: EffectPreviewState[] = innSequence(language, Date.now()).map((step) => ({ id: step.id, label: step.label, state: step.battle,
+      cast: { name: INN_CAST.name[ru ? 0 : 1], rangeFeet: INN_CAST.rangeFeet, area: INN_CAST.area }, room: { scene: step.scene, people: step.people, projection: INN_PROJECTION } }));
+    return (
+      <GlBattlePreview states={inn} initial={Math.max(0, inn.findIndex((row) => row.id === query.state))} effectClock={clock} reducedMotion={query.reduced === "1" ? true : null}
+        initialView={query.view === "room" ? "room" : "grid"}
+        heading={ru ? "Трактир: два вида одного боя" : "The inn: two views of one fight"}
+        note={ru ? "Вид сверху и вид комнаты рисуют одни и те же записи эффектов; V переключает." : "The top-down view and the room draw the same effect records; V flips them."} />
+    );
+  }
   const states = effectGlStates(language, { look, figures, at: Date.now(),
     paintings: look === "painting" ? manifest<PaintingManifest>("battle", "paintings.json") : {}, tokens: figures === "tokens" ? manifest<TokenManifest>("tokens", "tokens.json") : {} });
   const initial = Math.max(0, states.findIndex((row) => row.id === query.state));

@@ -262,3 +262,153 @@ test("a replay of the seven fixture fights emits the expected records (both lang
   assert.ok(state.tokens.find((row) => row.name === "Construct 2").down);
   assert.deepEqual(extraRoundState("village", "en", false, 7_000).state.tokens.find((row) => row.name === "Bandit 2").marks, ["prone"]);
 });
+
+// --- Parts 2 and 3: what each view draws from the same records ------------------------------------------------------
+import { fxFrame } from "../src/lib/live2d-gl/battle-renderer.ts";
+import { FRAGMENT, MAX_FX } from "../src/lib/live2d-gl/battle-shader.ts";
+import { EFFECTS_GLSL, ELEMENT_CODE, KIND_CODE, PEAK_SECONDS } from "../src/lib/live2d-gl/effects-glsl.ts";
+import { GLYPHS } from "../src/lib/live2d-gl/effects-glyphs.ts";
+import { floorPoint, lightAmount, ROOM_FRAGMENT, roomFrame, roomPoint } from "../src/lib/live2d-gl/effects-room.ts";
+import { INN_GUESTS, INN_PEOPLE, INN_PROJECTION, innSequence } from "../src/components/live2d/engine/gl-battle-inn.ts";
+import { MARK_GLYPHS, TEMPLATE_SECONDS } from "../src/lib/live2d/engine/effects.ts";
+
+const ASPECT = 1344 / 768;
+/** The newest turn's effects at `seconds` into it (the renderers' held clock). */
+const at = (effects, seconds, reduced = false) => {
+  const newest = Math.max(...effects.map((row) => row.at));
+  return effects.filter((row) => row.at === newest).map((effect) => ({ effect, phase: effectPhase(effect, 0, seconds * 1000, reduced) })).filter((row) => row.phase.state !== "done");
+};
+
+test("the inn played twice: eight guests before and after, one down; each step's records as the bridge reads them", () => {
+  const steps = innSequence("en", 100_000);
+  assert.deepEqual(steps.map((row) => row.id), ["inn-0", "inn-1", "inn-2", "inn-3", "inn-4"]);
+  const guests = (step) => step.people.filter((row) => INN_PEOPLE.some((who) => INN_GUESTS.includes(who.key) && who.entityId === row.ref));
+  assert.equal(guests(steps[0]).length, 8);
+  assert.equal(guests(steps[4]).length, 8, "8 → 8");
+  assert.deepEqual(guests(steps[4]).filter((row) => row.down).map((row) => row.name), ["Tam the carter"], "one down");
+  assert.equal(steps[0].people.length, 13, "the room holds thirteen: the party, the landlady, eight guests");
+  assert.deepEqual(steps[0].people.filter((row) => row.ref && INN_PEOPLE.find((who) => who.entityId === row.ref)?.drunk).map((row) => row.name), ["Fen Dory", "Hobb"], "two drunk by their record");
+  // the missile changes one guest: the seven others stand where they stood, as they were
+  const before = new Map(guests(steps[0]).map((row) => [row.ref, row])), after = guests(steps[1]);
+  assert.deepEqual(after.filter((row) => JSON.stringify(row) !== JSON.stringify(before.get(row.ref))).map((row) => row.name), ["Tam the carter"]);
+  const newest = (step) => { const top = Math.max(...step.effects.map((row) => row.at)); return kinds(step.effects.filter((row) => row.at === top)); };
+  assert.deepEqual(newest(steps[1]), ["projectile:force:hit", "projectile:force:hit", "projectile:force:hit", "burst:force:hit", "burst:force:hit", "burst:force:hit", "fall:none:down"]);
+  assert.deepEqual(newest(steps[2]), ["projectile:fire:hit", "area:fire:hit", "mark:none/burning:-", "mark:none/burning:-"]);
+  assert.deepEqual(newest(steps[3]), ["move:none:-", "lunge:steel:hit", "burst:steel:hit"]);
+  assert.deepEqual(newest(steps[4]), ["glow:radiant:hit"]);
+  // one fireball, aimed at the hearth corner (the middle of the two it caught), its circle on the grid covering those two only
+  const fireball = steps[2].effects.find((row) => row.kind === "area");
+  assert.deepEqual(fireball.to, { cell: [15, 1] });
+  const cells = areaCells(fireball.area, null, fireball.to.cell, grid);
+  assert.deepEqual(steps[2].battle.tokens.filter((row) => cells.some(([x, y]) => x === row.x && y === row.y)).map((row) => row.name).sort(), ["Brask", "Lisle"]);
+  assert.ok(cells.some(([x, y]) => steps[2].battle.features.find((f) => f.key === "hearth").cells.some(([fx, fy]) => fx === x && fy === y)), "the hearth is in it");
+  // the floor laid on the painting: a cell's point and back
+  for (const [x, y] of [[0, 0], [7, 10], [19, 11], [13, 1]]) { const p = roomPoint(INN_PROJECTION, x + 0.5, y + 0.5), g = floorPoint(INN_PROJECTION, p.x, p.y); assert.ok(Math.abs(g.gx - x - 0.5) < 1e-9 && Math.abs(g.gy - y - 0.5) < 1e-9); }
+  // the scene's people stand where the battle's tokens stand (by the same projection), the sheet's own two at their hotspots
+  for (const row of steps[0].people) {
+    const p = INN_PEOPLE.find((who) => who.entityId === row.ref);
+    if (p.key === "ilsa" || p.key === "corwin") { assert.deepEqual(row.cell, p.cell); continue; }
+    const g = floorPoint(INN_PROJECTION, row.x, row.y);
+    assert.deepEqual([Math.floor(g.gx), Math.floor(g.gy)], row.cell, row.name);
+  }
+});
+
+test("two views, one record: the grid and the room draw each effect at the same people and cells", () => {
+  const steps = innSequence("en", 100_000);
+  const check = (step, seconds) => {
+    const phases = at(step.effects, seconds);
+    const grid = fxFrame(step.battle, phases), room = roomFrame(step.people, phases, INN_PROJECTION, ASPECT);
+    return { phases, grid, room };
+  };
+  // the darts in flight: three missiles in both; Tam falls in both
+  let { grid: g, room: r } = check(steps[1], 0.25);
+  assert.deepEqual(g.fx.map((row) => row.kind), [KIND_CODE.projectile, KIND_CODE.projectile, KIND_CODE.projectile]);
+  assert.deepEqual(r.fx.map((row) => [row.kind, row.element]), g.fx.map((row) => [row.kind, row.element]));
+  ({ grid: g, room: r } = check(steps[1], 0.9));
+  const tam = steps[1].battle.tokens.find((row) => row.name === "Tam the carter");
+  assert.ok(g.tokens.get(tam.id).fall > 0 && g.tokens.get(tam.id).fall < 1, "the grid: Tam falling");
+  assert.ok(r.figures.find((row) => row.ref === tam.entityId).fall > 0, "the room: Tam falling");
+  // the fireball: the same template cells in both, and its light in the room
+  ({ grid: g, room: r } = check(steps[2], 0.3 + TEMPLATE_SECONDS));
+  assert.equal(g.slots.length, 1);
+  assert.deepEqual(r.slots, g.slots, "the same cells laid on the grid and on the room's floor");
+  assert.equal(r.fx.find((row) => row.kind === KIND_CODE.area).element, ELEMENT_CODE.fire);
+  assert.ok(r.lights.some((row) => row.amount > 0.5), "the fireball lights the room");
+  // in the room it stands at its depth: in front of the two it caught, behind the guests before it
+  const fire = r.fx.find((row) => row.kind === KIND_CODE.area), feetOf = (name) => steps[2].people.find((row) => row.name === name).y;
+  assert.ok(feetOf("Brask") < fire.depth && feetOf("Lisle") < fire.depth, "it engulfs Brask and Lisle");
+  assert.ok(feetOf("Old Wenna") > fire.depth && feetOf("Hobb") > fire.depth, "Old Wenna and Hobb stand before it");
+  // the marks wait for the fire to land, in both views
+  ({ grid: g, room: r } = check(steps[2], 0.2));
+  assert.equal(g.waitingMarks.length, 2);
+  assert.equal(r.waitingMarks.length, 2);
+  // the lunge moves Ardal toward Ottie in both; the heal rings Brask in both
+  ({ grid: g, room: r } = check(steps[3], steps[3].effects.find((row) => row.kind === "lunge" && row.at === Math.max(...steps[3].effects.map((e) => e.at))).delay + 0.12));
+  const ardal = steps[3].battle.tokens.find((row) => row.hero);
+  assert.ok(g.tokens.get(ardal.id).x > ardal.x, "toward Ottie, on his right");
+  const fig = r.figures.find((row) => row.ref === ardal.entityId);
+  assert.ok(fig.dx > 0);
+  ({ grid: g, room: r } = check(steps[4], 0.5));
+  const brask = steps[4].battle.tokens.find((row) => row.name === "Brask");
+  assert.ok(Math.abs(g.tokens.get(brask.id).glow - 0.5) < 1e-9);
+  assert.ok(Math.abs(r.figures.find((row) => row.ref === brask.entityId).glow - 0.5) < 1e-9);
+  // the projectile in the room is smaller toward the back wall: Mira at the front, Tam at the back
+  ({ room: r } = check(steps[1], 0.1));
+  assert.ok(r.fx[0].sizeFrom > r.fx[0].sizeTo, "the dart shrinks as it flies to the back of the room");
+});
+
+test("reduced motion: in both views every effect is its final frame", () => {
+  const steps = innSequence("en", 100_000);
+  for (const step of steps.slice(1)) {
+    for (const seconds of [0.05, 0.4, 0.9]) {
+      const phases = at(step.effects, seconds, true);
+      const grid = fxFrame(step.battle, phases), room = roomFrame(step.people, phases, INN_PROJECTION, ASPECT);
+      assert.ok(!grid.fx.some((row) => row.kind === KIND_CODE.projectile) && !room.fx.some((row) => row.kind === KIND_CODE.projectile), "a missile has arrived");
+      for (const row of [...grid.fx, ...room.fx]) {
+        assert.equal(row.progress, 1);
+        const element = Object.keys(ELEMENT_CODE).find((key) => ELEMENT_CODE[key] === row.element);
+        assert.equal(row.t, row.kind === KIND_CODE.area ? TEMPLATE_SECONDS + PEAK_SECONDS[element] : PEAK_SECONDS[element], "held at its fullest frame");
+      }
+      for (const token of step.battle.tokens) {
+        const drawn = grid.tokens.get(token.id);
+        assert.deepEqual([drawn.x, drawn.y], [token.x, token.y], "no lunge, no walk: where the record has it");
+        assert.ok(drawn.fall === -1 || drawn.fall === 0, "a fall lies at once (or has not begun)");
+        if (drawn.glow >= 0) assert.equal(drawn.glow, 0.5);
+      }
+      assert.ok(room.figures.every((row) => row.dx === 0 && row.dy === 0));
+    }
+  }
+  // a walk held still: the walker stands at its end from the first frame
+  const { state } = extraRoundState("winter", "en", false, 1);
+  const ardal = state.tokens.find((row) => row.hero);
+  const held = fxFrame(state, at(state.effects, 0.01, true)).tokens.get(ardal.id);
+  assert.deepEqual([held.x, held.y], [ardal.x, ardal.y]);
+});
+
+test("the walk and the lunge on the grid: where the tween has the token, between the record's cells", () => {
+  const { state } = extraRoundState("winter", "en", false, 50_000);
+  const walk = state.effects.find((row) => row.kind === "move");
+  const ardal = state.tokens.find((row) => row.hero);
+  const frame = (seconds) => fxFrame(state, state.effects.map((effect) => ({ effect, phase: effectPhase(effect, 0, seconds * 1000) })).filter((row) => row.phase.state !== "done")).tokens.get(ardal.id);
+  assert.deepEqual([frame(0).x, frame(0).y], walk.from.cell, "it starts where it stood");
+  const mid = frame(walk.duration / 2);
+  assert.ok(mid.x > walk.from.cell[0] && mid.x < ardal.x, "between");
+  assert.deepEqual([frame(walk.duration + 0.05).x, frame(walk.duration + 0.05).y], [ardal.x, ardal.y], "and ends where the record has it");
+  const lunge = state.effects.find((row) => row.kind === "lunge");
+  const top = frame(lunge.delay + lunge.duration / 2);
+  assert.ok(Math.hypot(top.x - ardal.x, top.y - ardal.y) > 0.3, "a third of a cell toward the wolf");
+});
+
+test("the shaders: the elements, the light pass, the template, the room's layer; the glyphs are paths, not files", () => {
+  for (const name of ["fxBurst", "fxLight", "fxProjectile", "fxRing", "fxLightColor"]) assert.ok(EFFECTS_GLSL.includes(name), name);
+  assert.ok(FRAGMENT.includes(EFFECTS_GLSL) && ROOM_FRAGMENT.includes(EFFECTS_GLSL), "one formula source for both views");
+  assert.match(FRAGMENT, /fxLightAt\(painted \? g : gq\)/, "the effects' light enters the battle's light pass");
+  assert.ok(FRAGMENT.indexOf("fxLightAt(painted") < FRAGMENT.indexOf("// Sight: what the hero cannot see"), "before the sight veil");
+  assert.match(FRAGMENT, new RegExp(`uniform vec4 uFx\\[${MAX_FX}\\]`));
+  assert.ok(lightAmount("fire", 0.1, 2, 3) > 1, "a fireball's flash");
+  assert.ok(lightAmount("fire", 1.95, 2, 3) < 0.05, "gone by its end");
+  assert.ok(lightAmount("necrotic", 0.6, 1.2, 2) < 0, "necrotic darkens");
+  assert.equal(lightAmount("lightning", 0.2, 0.2, 2), 0);
+  assert.deepEqual(Object.keys(GLYPHS).sort(), [...MARK_GLYPHS].sort());
+  for (const glyph of MARK_GLYPHS) assert.ok(GLYPHS[glyph].parts.every((part) => /^M[\d.\s-]/.test(part.d) && !/\.(png|svg|jpg)/.test(part.d)), glyph);
+});

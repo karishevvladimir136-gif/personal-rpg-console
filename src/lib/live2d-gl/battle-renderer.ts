@@ -64,12 +64,14 @@ export type FxFrame = {
   slots: EffectCell[][];
   /** mark glyphs whose effect has not reached its moment yet, as `tokenId:glyph` (the page holds them back) */
   waitingMarks: string[];
+  /** tokens walking now (or about to): the page holds back their names until they arrive */
+  walking: string[];
 };
 const seedOf = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
 export function fxFrame(state: EngineBattleState, phases: readonly { effect: EngineEffect; phase: EffectPhase }[]): FxFrame {
   const tokenOf = (ref: string) => state.tokens.find((row) => row.entityId === ref || row.id === ref) ?? null;
   const at = new Map(state.tokens.map((row) => [row.id, { x: row.x, y: row.y, fall: -1, glow: -1, glowElement: 0 }]));
-  const waitingMarks: string[] = [];
+  const waitingMarks: string[] = [], walking: string[] = [];
   // the walks first: a token walking (or about to) is where its walk has it, not where the record already has it
   for (const { effect, phase } of phases) {
     if (effect.kind !== "move" || !("cell" in effect.to) || !effect.from || !("cell" in effect.from)) continue;
@@ -77,6 +79,7 @@ export function fxFrame(state: EngineBattleState, phases: readonly { effect: Eng
     if (!token) continue;
     const k = phase.state === "waiting" ? 0 : phase.progress, e = k * k * (3 - 2 * k), [fx, fy] = effect.from.cell;
     at.get(token.id)!.x = fx + (token.x - fx) * e; at.get(token.id)!.y = fy + (token.y - fy) * e;
+    if (k < 1) walking.push(token.id);
   }
   const posOf = (end: EffectEnd | null): { cell: [number, number]; token: EngineToken | null } | null => {
     if (!end) return null;
@@ -122,7 +125,7 @@ export function fxFrame(state: EngineBattleState, phases: readonly { effect: Eng
     fx.push({ kind: KIND_CODE[effect.kind], element: ELEMENT_CODE[effect.element], from: from.cell, to: to.cell, t, duration: effect.duration ?? 1, strength: effect.strength, slot,
       progress: phase.still ? 1 : phase.progress, seed: seedOf(effect.id), centre, reach, missed: effect.result === "miss" });
   }
-  return { fx, tokens: at, slots, waitingMarks };
+  return { fx, tokens: at, slots, waitingMarks, walking };
 }
 
 function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
@@ -164,7 +167,7 @@ export type BattleRenderer = {
   /** EFFECTS_1: the effects' clock held at this many seconds into the newest turn (screenshots, the owner's scrub); null: live. */
   setEffectClock: (seconds: number | null) => void;
   /** EFFECTS_1: how many effects the frame last drawn was drawing, and the marks still waiting for their moment. */
-  effects: () => { playing: number; waitingMarks: string[] };
+  effects: () => { playing: number; waitingMarks: string[]; walking: string[] };
   /** Draws one frame — unless the frame before it is still being drawn (ENGINE_2D_3B: a machine that draws slowly is
    * never sent frames faster than it finishes them, so the page keeps answering) — and returns the key of the state
    * whose frame has finished: the state on screen. */
@@ -314,7 +317,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   const fxA = new Float32Array(MAX_FX * 4), fxB = new Float32Array(MAX_FX * 4), fxC = new Float32Array(MAX_FX * 4), fxD = new Float32Array(MAX_FX * 4);
   // EFFECTS_1: when each effect id began on this screen; reduced motion; a held clock; the aim; the masks last uploaded
   const seen = new Map<string, number>();
-  let reduced = false, clock: number | null = null, aim: BattleAim | null = null, masksKey = "", lastFx: FxFrame = { fx: [], tokens: new Map(), slots: [], waitingMarks: [] };
+  let reduced = false, clock: number | null = null, aim: BattleAim | null = null, masksKey = "", lastFx: FxFrame = { fx: [], tokens: new Map(), slots: [], waitingMarks: [], walking: [] };
   const phasesNow = (now: number) => {
     if (!state?.effects?.length) return [];
     if (clock === null) return scheduleEffects(state.effects, seen, now, reduced, "pending");
@@ -403,7 +406,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     setAim: (next) => { aim = next; urgent = true; },
     setReduced: (next) => { reduced = next; urgent = true; },
     setEffectClock: (seconds) => { clock = seconds; urgent = true; },
-    effects: () => ({ playing: lastFx.fx.length + [...lastFx.tokens.values()].filter((row) => row.fall >= 0 || row.glow >= 0).length, waitingMarks: lastFx.waitingMarks }),
+    effects: () => ({ playing: lastFx.fx.length + lastFx.walking.length + [...lastFx.tokens.values()].filter((row) => row.fall >= 0 || row.glow >= 0).length, waitingMarks: lastFx.waitingMarks, walking: lastFx.walking }),
     frame: (seconds) => {
       if (!state || !layout) return null;
       const now = performance.now();

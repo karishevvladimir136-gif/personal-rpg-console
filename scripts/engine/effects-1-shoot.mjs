@@ -44,9 +44,16 @@ for (const [device, options] of Object.entries(DEVICES)) {
     }
     await page.waitForTimeout(shot.wait ?? 1500);
     const file = path.join(outDir, `${shot.name}-${device}.jpg`);
-    const target = shot.clip === "page" ? page : (await page.$(shot.selector ?? "[data-effects-total]")) ?? page;
-    await target.screenshot({ path: file, type: "jpeg", quality: 84 });
-    const facts = await page.evaluate(() => { const w = document.querySelector("[data-effects]"); return w ? { effects: w.getAttribute("data-effects"), glyphs: w.getAttribute("data-glyphs"), reduced: w.getAttribute("data-reduced") } : null; });
+    // a clip of the page (not an element shot: software drawing keeps the page busy, and an element is never «stable»)
+    const box = shot.clip === "page" ? null : await page.evaluate((selector) => { const el = document.querySelector(selector); if (!el) return null; const r = el.getBoundingClientRect(); return { x: r.left + window.scrollX, y: r.top + window.scrollY, width: r.width, height: r.height }; }, shot.selector ?? "[data-effects-total]");
+    // the page scrolls smoothly: no scrolling here — the clip is in the page's own coordinates (fullPage)
+    await page.screenshot({ path: file, type: "jpeg", quality: 84, timeout: 120_000, ...(box ? { clip: box, fullPage: true } : {}) });
+    const facts = await page.evaluate(() => {
+      const w = document.querySelector("[data-effects]"), r = document.querySelector("[data-room-figures]"), v = document.querySelector("[data-testid=battle-views]");
+      return { ...(w ? { effects: w.getAttribute("data-effects"), glyphs: w.getAttribute("data-glyphs"), reduced: w.getAttribute("data-reduced") } : {}),
+        ...(r ? { roomFigures: r.getAttribute("data-room-figures"), roomEffects: r.getAttribute("data-room-effects"), roomLights: r.getAttribute("data-room-lights"), roomGlyphs: r.getAttribute("data-room-glyphs"), roomDown: r.getAttribute("data-room-down") } : {}),
+        ...(v ? { view: v.getAttribute("data-view"), card: v.getAttribute("data-card") } : {}) };
+    });
     done.push({ name: shot.name, device, url: url.replace(base, ""), file, ms: Date.now() - t0, ...facts });
     console.log("shot", shot.name, device, Date.now() - t0, "ms", JSON.stringify(facts));
   }

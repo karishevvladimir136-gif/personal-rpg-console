@@ -88,7 +88,7 @@ export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cas
       )}
       <div className={s.stage}>
         <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={onIntent} onHover={setHover} onPick={pick} aim={aim} aiming={active !== "move"}
-          effectClock={effectClock} reducedMotion={reducedMotion} />
+          effectClock={effectClock} reducedMotion={reducedMotion} bare={compact} />
         {!compact && hover?.name && <div className={s.hover} data-testid="hover-name">{hover.name}</div>}
       </div>
       {!compact && state.heroToAct && (

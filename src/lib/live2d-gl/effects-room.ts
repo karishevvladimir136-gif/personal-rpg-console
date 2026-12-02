@@ -1,0 +1,369 @@
+// EFFECTS_1 Part 3: the same effect records drawn in the room — the scene at eye level (the painting of the place with
+// our light over it), the people as figures at their points of the sheet, the effects between them in the room's
+// perspective: a missile tweened from the caster's chest to the target's, smaller toward the back wall; a burst at the
+// target; an area's template laid on the floor (the grid's own cells, projected) and its burst above it; the lunge, the
+// glow, the fall on the figures. The painting is never repainted by an effect. The light of a burst is laid over the
+// whole picture as a colour-dodge layer — what is lit brightens, what is dark stays dark — so a fireball lights the
+// counter and the faces; the scene renderer itself (3C's) is not touched. Its own canvas, its own WebGL2 context, over
+// the scene's; transparent where nothing is drawn.
+import type { MarkGlyph } from "../live2d/engine/effects.ts";
+import { areaCells, effectPhase, scheduleEffects, TEMPLATE_SECONDS, type EffectCell, type EffectEnd, type EffectPhase, type EngineEffect } from "../live2d/engine/effects.ts";
+import { EFFECTS_GLSL, ELEMENT_CODE, KIND_CODE, LIGHT_COLOR, PEAK_SECONDS } from "./effects-glsl.ts";
+import { FIGURE2_GLSL } from "./figures-2x.ts";
+import { weaponCode } from "./figures.ts";
+import { NOISE } from "./glsl.ts";
+
+// --- the floor: the grid laid into the room --------------------------------------------------------------------------
+/** How the battle grid lies on the room's floor: the grid's far edge at `back` and its near edge at `front` (fractions of
+ * the picture's height), as wide as `backWidth` and `frontWidth` of the picture there, centred. A perspective of the
+ * plainest kind — enough for one painting whose floor it was fitted to; a scene's true top-down projection is VIEWS_1's. */
+export type FloorProjection = { cols: number; rows: number; feetPerCell: number; back: number; front: number; backWidth: number; frontWidth: number };
+/** A point of the grid (cells, continuous; a cell's centre is x + 0.5) on the picture (0..1 of its width and height). */
+export function roomPoint(p: FloorProjection, gx: number, gy: number): { x: number; y: number } {
+  const d = gy / p.rows, w = p.backWidth + (p.frontWidth - p.backWidth) * d;
+  return { x: 0.5 + (gx / p.cols - 0.5) * w, y: p.back + (p.front - p.back) * d };
+}
+/** The grid point under a point of the picture's floor (the inverse of roomPoint). */
+export function floorPoint(p: FloorProjection, x: number, y: number): { gx: number; gy: number } {
+  const d = (y - p.back) / (p.front - p.back), w = p.backWidth + (p.frontWidth - p.backWidth) * d;
+  return { gx: ((x - 0.5) / w + 0.5) * p.cols, gy: d * p.rows };
+}
+/** How far toward the viewer a floor point is: 0 at the back of the grid, 1 at its front. */
+export const depthOf = (p: FloorProjection, y: number) => Math.max(0, Math.min(1, (y - p.back) / (p.front - p.back)));
+/** A standing figure's height, in picture heights: 0.11 at the back of the grid, 0.21 at its front. */
+export const figureHeight = (p: FloorProjection, y: number) => 0.11 + 0.1 * depthOf(p, y);
+
+// --- the people and the frame -----------------------------------------------------------------------------------------
+/** A person in the room: their record (`ref`, as the effects name them), where they stand (the sheet's point, 0..1 of the
+ * picture), their cell on the grid (for a walk), and what the battle's records say of them. */
+export type RoomPerson = { ref: string | null; name: string; initials: string; side: "party" | "foe" | "other"; role: string | null; x: number; y: number; cell: EffectCell | null;
+  hero: boolean; active: boolean; down: boolean; marks: MarkGlyph[] };
+export type RoomFigure = { ref: string | null; x: number; y: number; h: number; side: number; weapon: number; seed: number; hero: boolean; active: boolean; down: boolean; fall: number; glow: number; glowElement: number; dx: number; dy: number };
+/** `depth`: the floor point (its y on the picture) the effect stands at — it is drawn in front of the people behind it
+ * and behind the people in front of it. */
+export type RoomFx = { kind: number; element: number; from: [number, number]; to: [number, number]; sizeFrom: number; sizeTo: number; radius: number; t: number; duration: number; strength: number; slot: number; progress: number; seed: number; missed: boolean; depth: number };
+export type RoomLight = { x: number; y: number; radius: number; color: [number, number, number]; amount: number };
+export type RoomFrame = { figures: RoomFigure[]; fx: RoomFx[]; slots: EffectCell[][]; lights: RoomLight[]; waitingMarks: string[]; /** people walking now, by ref */ walking: string[] };
+export const ROOM_MAX_FIGURES = 16, ROOM_MAX_FX = 8, ROOM_MAX_AREAS = 6;
+const seedOf = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+const SIDE = { party: 0, foe: 1, other: 2 } as const;
+
+/** How much light a burst throws at t of D (the GLSL fxLight, for the light layer drawn by the page). */
+export function lightAmount(element: keyof typeof ELEMENT_CODE, t: number, D: number, s: number): number {
+  const u = Math.max(0, Math.min(1, t / Math.max(D, 0.01))), k = 0.7 + 0.15 * s, sin = Math.sin(Math.PI * u);
+  switch (element) {
+    case "fire": return k * (t < 0.15 ? 1.25 : 1.25 * Math.exp(-(t - 0.15) * 1.6)) * (1 - smooth(D * 0.75, D, t)) * (0.9 + 0.1 * Math.sin(t * 37));
+    case "lightning": return 1.35 * (1 - u);
+    case "radiant": return 0.8 * sin;
+    case "force": return 0.4 * (1 - u);
+    case "cold": return 0.28 * smooth(0, 0.15, t) * (1 - u);
+    case "acid": return 0.22 * (1 - u);
+    case "necrotic": return -0.4 * sin;
+    case "poison": return 0.12 * (1 - u);
+    case "thunder": return 0.35 * (1 - u);
+    case "steel": return 0.3 * (1 - u);
+    default: return 0;
+  }
+}
+const smooth = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
+/** What the effects playing now do in the room: the figures (walked, lunging, falling, ringed), the effects with their
+ * points and sizes on the picture, the area cells laid on the floor, the lights. Pure: a test reads what is drawn. */
+export function roomFrame(people: readonly RoomPerson[], phases: readonly { effect: EngineEffect; phase: EffectPhase }[], proj: FloorProjection, aspect: number): RoomFrame {
+  const figures: RoomFigure[] = people.map((row) => ({ ref: row.ref, x: row.x, y: row.y, h: figureHeight(proj, row.y), side: SIDE[row.side], weapon: weaponCode(row.role), seed: seedOf(row.name),
+    hero: row.hero, active: row.active, down: row.down, fall: -1, glow: -1, glowElement: 0, dx: 0, dy: 0 }));
+  const byRef = (ref: string) => { const i = people.findIndex((row) => row.ref === ref); return i < 0 ? null : figures[i]; };
+  const waitingMarks: string[] = [], walking: string[] = [];
+  const cellPoint = (cell: EffectCell) => roomPoint(proj, cell[0] + 0.5, cell[1] + 0.5);
+  // the walks: a person walking (or about to) is where the walk has them
+  for (const { effect, phase } of phases) {
+    if (effect.kind !== "move" || !effect.from || !("cell" in effect.from) || !("cell" in effect.to)) continue;
+    const to = effect.to.cell;
+    const i = people.findIndex((row) => row.cell && row.cell[0] === to[0] && row.cell[1] === to[1]);
+    if (i < 0) continue;
+    const k = phase.state === "waiting" ? 0 : phase.progress, e = k * k * (3 - 2 * k), start = cellPoint(effect.from.cell);
+    figures[i].x = start.x + (people[i].x - start.x) * e; figures[i].y = start.y + (people[i].y - start.y) * e; figures[i].h = figureHeight(proj, figures[i].y);
+    if (k < 1 && people[i].ref) walking.push(people[i].ref!);
+  }
+  // a person's chest, or a cell's floor point (with the height a figure would have there)
+  const pointOf = (end: EffectEnd | null): { x: number; y: number; feet: number; h: number; figure: RoomFigure | null; cell: EffectCell | null } | null => {
+    if (!end) return null;
+    if ("cell" in end) { const p = cellPoint(end.cell); return { ...p, feet: p.y, h: figureHeight(proj, p.y), figure: null, cell: end.cell }; }
+    const figure = byRef(end.entity);
+    if (!figure) return null;
+    const person = people[figures.indexOf(figure)];
+    return { x: figure.x, y: figure.y - (figure.down ? 0.08 : 0.55) * figure.h, feet: figure.y, h: figure.h, figure, cell: person.cell };
+  };
+  const fx: RoomFx[] = [], slots: EffectCell[][] = [], lights: RoomLight[] = [];
+  for (const { effect, phase } of phases) {
+    const to = pointOf(effect.to), from = pointOf(effect.from) ?? to;
+    if (!to || !from) continue;
+    if (effect.kind === "mark") { if (phase.state === "waiting" && to.figure?.ref && effect.mark) waitingMarks.push(`${to.figure.ref}:${effect.mark}`); continue; }
+    if (effect.kind === "fall") { if (to.figure) to.figure.fall = phase.state === "waiting" ? 0 : phase.still || phase.progress >= 1 ? -1 : phase.progress; continue; }
+    if (phase.state !== "playing" || effect.kind === "move") continue;
+    if (effect.kind === "lunge") {
+      if (!from.figure || phase.still) continue;
+      const dx = (to.x - from.x) * aspect, dy = to.y - from.y, len = Math.hypot(dx, dy) || 1, push = Math.sin(Math.PI * phase.progress) * 0.35 * from.figure.h;
+      from.figure.dx += (dx / len) * push / aspect; from.figure.dy += (dy / len) * push;
+      continue;
+    }
+    if (effect.kind === "glow") { if (to.figure) { to.figure.glow = phase.still ? 0.5 : phase.progress; to.figure.glowElement = ELEMENT_CODE[effect.element]; } continue; }
+    if (effect.kind === "projectile" && phase.still) continue;
+    if (fx.length >= ROOM_MAX_FX) continue;
+    const t = phase.still ? (effect.kind === "area" ? TEMPLATE_SECONDS + PEAK_SECONDS[effect.element] : PEAK_SECONDS[effect.element]) : phase.t;
+    let slot = -1, centre: [number, number] = [to.x, to.y - (to.figure ? 0 : 0.35 * to.h)], radius = (0.34 + 0.1 * effect.strength) * to.h, depth = to.feet + 0.001;
+    if (effect.kind === "area" && effect.area && slots.length < ROOM_MAX_AREAS) {
+      const target = to.cell ?? null, origin = from.cell ?? null;
+      const cells = target ? areaCells(effect.area, effect.area.origin === "self" ? origin : null, target, { cols: proj.cols, rows: proj.rows, feetPerCell: proj.feetPerCell }) : [];
+      if (cells.length) {
+        slot = slots.length; slots.push(cells);
+        const cx = cells.reduce((sum, [x]) => sum + x + 0.5, 0) / cells.length, cy = cells.reduce((sum, [, y]) => sum + y + 0.5, 0) / cells.length;
+        const reach = Math.max(...cells.map(([x, y]) => Math.hypot(x + 0.5 - cx, y + 0.5 - cy))) + 0.5;
+        const floor = roomPoint(proj, cx, cy), w = proj.backWidth + (proj.frontWidth - proj.backWidth) * (cy / proj.rows);
+        radius = (reach * w / proj.cols) * aspect;
+        centre = [floor.x, floor.y - radius * 0.2];
+        // it engulfs the people inside it (up to a cell in front of its middle), not those standing before it
+        depth = roomPoint(proj, cx, cy + 1.2).y;
+      }
+    }
+    const kind = KIND_CODE[effect.kind], element = ELEMENT_CODE[effect.element];
+    const progress = phase.still ? 1 : phase.progress;
+    if (effect.kind === "projectile") depth = from.feet + (to.feet - from.feet) * progress + 0.001;
+    fx.push({ kind, element, from: [from.x, from.y], to: effect.kind === "projectile" ? [to.x, to.y] : centre, sizeFrom: from.h, sizeTo: to.h, radius, t, duration: effect.duration ?? 1,
+      strength: effect.strength, slot, progress, seed: seedOf(effect.id), missed: effect.result === "miss", depth });
+    // the light it throws, for the layer over the picture
+    const amount = effect.kind === "projectile" ? (effect.element === "steel" || effect.element === "none" ? 0 : 0.45)
+      : lightAmount(effect.element, effect.kind === "area" ? Math.max(0, t - TEMPLATE_SECONDS * 0.5) : t, (effect.duration ?? 1) - (effect.kind === "area" ? TEMPLATE_SECONDS * 0.5 : 0), effect.strength);
+    if (amount > 0.01) {
+      const at = effect.kind === "projectile" ? { x: from.x + (to.x - from.x) * progress, y: from.y + (to.y - from.y) * progress } : { x: centre[0], y: centre[1] };
+      lights.push({ ...at, radius: effect.kind === "projectile" ? 0.12 : effect.kind === "area" ? radius * 2 : radius * 3, color: LIGHT_COLOR[effect.element], amount });
+    }
+  }
+  return { figures, fx, slots, lights, waitingMarks, walking };
+}
+
+// --- the shader -------------------------------------------------------------------------------------------------------
+const FRAGMENT = `#version 300 es
+precision highp float;
+precision highp int;
+uniform vec2 uRes;
+uniform vec4 uRect;        // the picture on the canvas: x, y, w, h (device pixels)
+uniform float uAspect;     // the picture's width over its height
+uniform vec4 uProj;        // the floor: back, front, back width, front width
+uniform ivec2 uGrid;
+uniform highp sampler2D uMask; // a texel per cell: bits 0-5 the area slots
+uniform vec4 uFig[${ROOM_MAX_FIGURES}];  // feet x, y (0..1 of the picture), height (picture heights), side
+uniform vec4 uFigB[${ROOM_MAX_FIGURES}]; // weapon, seed, flags (1 hero, 2 acting, 4 down), fall (0..1, -1 none)
+uniform vec4 uFigC[${ROOM_MAX_FIGURES}]; // lunge dx, dy (picture units), glow (0..1, -1 none), its element
+uniform int uFigCount;
+uniform vec4 uFx[${ROOM_MAX_FX}];        // from (xy), to (zw), picture units
+uniform vec4 uFxB[${ROOM_MAX_FX}];       // kind, element, seconds, duration
+uniform vec4 uFxC[${ROOM_MAX_FX}];       // strength, area slot, progress, seed
+uniform vec4 uFxD[${ROOM_MAX_FX}];       // the figure height at its start and its end, the burst's radius (picture heights), 1 when it missed
+uniform float uFxZ[${ROOM_MAX_FX}];      // the floor depth it stands at (a y of the picture)
+uniform int uFxCount;
+uniform float uTime;
+out vec4 outColor;
+${NOISE}
+${FIGURE2_GLSL}
+${EFFECTS_GLSL}
+const float TEMPLATE = ${TEMPLATE_SECONDS.toFixed(2)};
+bool inArea(ivec2 c, int slot) {
+  if (c.x < 0 || c.y < 0 || c.x >= uGrid.x || c.y >= uGrid.y) return false;
+  return ((int(texelFetch(uMask, c, 0).r * 255.0 + 0.5) >> slot) & 1) == 1;
+}
+/** Effect i at P (picture heights both ways), premultiplied. */
+vec4 fxAt(int i, vec2 P) {
+  int kind = int(uFxB[i].x + 0.5), el = int(uFxB[i].y + 0.5);
+  float t = uFxB[i].z, D = uFxB[i].w, s = uFxC[i].x, p = uFxC[i].z, seed = uFxC[i].w;
+  vec2 A = vec2(uFx[i].x * uAspect, uFx[i].y), B = vec2(uFx[i].z * uAspect, uFx[i].w);
+  if (kind == 0) {
+    vec2 dir = normalize(B - A + vec2(1e-5, 0.0));
+    if (uFxD[i].w > 0.5) B += dir * 0.25 * uFxD[i].y + vec2(-dir.y, dir.x) * 0.06 * uFxD[i].y;
+    dir = normalize(B - A + vec2(1e-5, 0.0));
+    vec2 h = mix(A, B, p);
+    float size = mix(uFxD[i].x, uFxD[i].y, p);
+    return fxProjectile(el, P, h, dir, min(0.55 * size, length(h - A)), (el == 9 ? 0.03 : 0.045 + 0.008 * s) * size, t, seed);
+  }
+  if (kind == 1) return fxBurst(el, (P - B) / uFxD[i].z, t, D, s, seed);
+  if (kind == 2 && t > TEMPLATE * 0.5) {
+    // an area's burst lies on the floor it covers (an ellipse in the room's perspective) and rises from it
+    vec2 q = (P - B) / vec2(uFxD[i].z, uFxD[i].z * 0.62);
+    return fxBurst(el, q, t - TEMPLATE * 0.5, D - TEMPLATE * 0.5, s, seed);
+  }
+  return vec4(0.0);
+}
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 uv = (px - uRect.xy) / uRect.zw;
+  if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) { outColor = vec4(0.0); return; }
+  vec2 P = vec2(uv.x * uAspect, uv.y);   // picture heights, both ways
+  vec4 o = vec4(0.0);
+  // an area's template on the floor: the grid's own cells, projected
+  float d = (uv.y - uProj.x) / (uProj.y - uProj.x);
+  if (d >= 0.0 && d <= 1.0) {
+    float w = uProj.z + (uProj.w - uProj.z) * d;
+    vec2 g = vec2(((uv.x - 0.5) / w + 0.5) * float(uGrid.x), d * float(uGrid.y));
+    ivec2 c = ivec2(floor(g)); vec2 f = fract(g);
+    for (int i = 0; i < ${ROOM_MAX_FX}; i++) {
+      if (i >= uFxCount) break;
+      int slot = int(uFxC[i].y + 0.5);
+      if (int(uFxB[i].x + 0.5) != 2 || uFxC[i].y < -0.5 || !inArea(c, slot)) continue;
+      float t = uFxB[i].z, k = (1.0 - smoothstep(TEMPLATE * 0.7, TEMPLATE * 1.6, t)) * smoothstep(0.0, 0.08, t);
+      if (uFxC[i].z > 0.999 && t >= uFxB[i].w) k = 1.0;
+      float e = 0.06;
+      bool edge = (f.x < e && !inArea(c - ivec2(1, 0), slot)) || (f.x > 1.0 - e && !inArea(c + ivec2(1, 0), slot)) || (f.y < e * 1.5 && !inArea(c - ivec2(0, 1), slot)) || (f.y > 1.0 - e * 1.5 && !inArea(c + ivec2(0, 1), slot));
+      vec3 tint = mix(fxLightColor(int(uFxB[i].y + 0.5)), vec3(0.86, 0.66, 0.32), 0.5);
+      o = fxOver(o, vec4(tint, 1.0) * (edge ? 0.85 : 0.14) * k);
+    }
+  }
+  // the figures, back to front (the page sends them so): shadow, rings, the figure tipped over as it falls; before
+  // each, the effects that stand between it and the one behind it (a burst behind a person is hidden by them)
+  float lastFeet = -1e9;
+  for (int i = 0; i < ${ROOM_MAX_FIGURES}; i++) {
+    if (i >= uFigCount) break;
+    vec4 a = uFig[i], b = uFigB[i], e = uFigC[i];
+    for (int j = 0; j < ${ROOM_MAX_FX}; j++) { if (j >= uFxCount) break; if (uFxZ[j] > lastFeet && uFxZ[j] <= a.y) o = fxOver(o, fxAt(j, P)); }
+    lastFeet = a.y;
+    float k = a.z / 28.0;                                   // an art pixel, in picture heights
+    vec2 feet = vec2((a.x + e.x) * uAspect, a.y + e.y);
+    vec2 ap = (P - feet) / k + vec2(8.0, 28.0);
+    if (ap.x < -22.0 || ap.x > 38.0 || ap.y < -4.0 || ap.y > 34.0) continue;
+    int flags = int(b.z + 0.5);
+    bool hero = (flags & 1) == 1, acting = (flags & 2) == 2, down = (flags & 4) == 4;
+    float fall = b.w >= 0.0 ? b.w : down ? 1.0 : 0.0;
+    float r = length((ap - vec2(8.0, 28.0)) / vec2(7.5, 2.4));
+    if (r < 1.0) o = fxOver(o, vec4(0.0, 0.0, 0.0, 0.42 * (1.0 - r * 0.5)));
+    if (hero && r >= 1.0 && r < 1.22) o = fxOver(o, vec4(vec3(0.86, 0.66, 0.32) * (fall > 0.5 ? 0.4 : 1.0), fall > 0.5 ? 0.4 : 1.0));
+    if (acting && r >= 1.22 && r < 1.5) o = fxOver(o, vec4(vec3(1.0, 0.92, 0.7), 1.0) * (0.45 + 0.25 * sin(uTime * 4.0)) * (fall > 0.5 ? 0.35 : 1.0));
+    if (e.z >= 0.0) o = fxOver(o, fxRing(int(e.w + 0.5), r / 1.25, e.z));
+    float phi = -fall * FX_PI * 0.5;
+    vec2 pv = vec2(8.0, 20.0), dd = ap - pv;
+    vec2 fp = pv + vec2(cos(phi) * dd.x + sin(phi) * dd.y, -sin(phi) * dd.x + cos(phi) * dd.y);
+    vec4 col = figure2Color(ivec2(floor(fp)), int(a.w + 0.5), hero, fall > 0.99, int(b.x + 0.5), b.y);
+    if (col.a > 0.0) o = fxOver(o, vec4(col.rgb * 0.82, 1.0));
+  }
+  // the effects that stand in front of the last figure
+  for (int j = 0; j < ${ROOM_MAX_FX}; j++) { if (j >= uFxCount) break; if (uFxZ[j] > lastFeet) o = fxOver(o, fxAt(j, P)); }
+  outColor = o;
+}
+`;
+export const ROOM_FRAGMENT = FRAGMENT;
+const VERTEX = `#version 300 es
+in vec2 aPos;
+void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+`;
+
+// --- the renderer -----------------------------------------------------------------------------------------------------
+export type RoomRect = { width: number; height: number; x: number; y: number; w: number; h: number };
+export type RoomRenderer = {
+  setPeople: (people: RoomPerson[], effects: readonly EngineEffect[], projection: FloorProjection, aspect: number) => void;
+  setRect: (rect: RoomRect) => void;
+  setReduced: (reduced: boolean) => void;
+  setEffectClock: (seconds: number | null) => void;
+  /** Draws a frame of the people and the effects (and the light layer); returns what it drew. */
+  frame: (seconds: number) => { playing: number; waitingMarks: string[]; walking: string[]; figures: number; lights: number };
+  destroy: () => void;
+};
+
+export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLCanvasElement | null): RoomRenderer | null {
+  const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return null;
+  const compile = (type: number, source: string) => {
+    const shader = gl.createShader(type)!;
+    gl.shaderSource(shader, source); gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? "shader did not compile");
+    return shader;
+  };
+  const program = gl.createProgram()!;
+  gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX)); gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
+  gl.bindAttribLocation(program, 0, "aPos"); gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? "program did not link");
+  gl.useProgram(program);
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const mask = gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mask);
+  for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0]));
+  const names = ["uRes", "uRect", "uAspect", "uProj", "uGrid", "uMask", "uFig", "uFigB", "uFigC", "uFigCount", "uFx", "uFxB", "uFxC", "uFxD", "uFxZ", "uFxCount", "uTime"] as const;
+  const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
+  gl.uniform1i(loc.uMask, 0);
+  let people: RoomPerson[] = [], effects: readonly EngineEffect[] = [], proj: FloorProjection | null = null, aspect = 16 / 9, rect: RoomRect | null = null;
+  let reduced = false, clock: number | null = null, masksKey = "";
+  const seen = new Map<string, number>();
+  const light = lightCanvas?.getContext("2d") ?? null;
+  const phasesNow = (now: number) => {
+    if (!effects.length) return [];
+    if (clock === null) return scheduleEffects(effects, seen, now, reduced, "pending");
+    const newest = Math.max(...effects.map((row) => row.at));
+    return effects.filter((row) => row.at === newest).map((effect) => ({ effect, phase: effectPhase(effect, 0, clock! * 1000, reduced) })).filter((row) => row.phase.state !== "done");
+  };
+  const fig = new Float32Array(ROOM_MAX_FIGURES * 4), figB = new Float32Array(ROOM_MAX_FIGURES * 4), figC = new Float32Array(ROOM_MAX_FIGURES * 4);
+  const fx = new Float32Array(ROOM_MAX_FX * 4), fxB = new Float32Array(ROOM_MAX_FX * 4), fxC = new Float32Array(ROOM_MAX_FX * 4), fxD = new Float32Array(ROOM_MAX_FX * 4), fxZ = new Float32Array(ROOM_MAX_FX);
+  return {
+    setPeople: (next, queue, projection, nextAspect) => { people = next; effects = queue; proj = projection; aspect = nextAspect; masksKey = ""; },
+    setRect: (next) => {
+      rect = next;
+      if (canvas.width !== next.width) canvas.width = next.width;
+      if (canvas.height !== next.height) canvas.height = next.height;
+      if (lightCanvas && lightCanvas.width !== next.width) lightCanvas.width = next.width;
+      if (lightCanvas && lightCanvas.height !== next.height) lightCanvas.height = next.height;
+    },
+    setReduced: (next) => { reduced = next; },
+    setEffectClock: (seconds) => { clock = seconds; },
+    frame: (seconds) => {
+      if (!rect || !proj) return { playing: 0, waitingMarks: [], walking: [], figures: 0, lights: 0 };
+      const phases = phasesNow(performance.now());
+      const frame = roomFrame(people, phases, proj, aspect);
+      gl.useProgram(program);
+      const key = JSON.stringify(frame.slots);
+      if (key !== masksKey) {
+        masksKey = key;
+        const data = new Uint8Array(proj.cols * proj.rows);
+        frame.slots.forEach((cells, slot) => { for (const [x, y] of cells) if (x >= 0 && y >= 0 && x < proj!.cols && y < proj!.rows) data[y * proj!.cols + x] |= 1 << slot; });
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mask);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, proj.cols, proj.rows, 0, gl.RED, gl.UNSIGNED_BYTE, data);
+      }
+      // back to front
+      const order = frame.figures.map((row, i) => [row, i] as const).sort((a, b) => a[0].y - b[0].y).slice(0, ROOM_MAX_FIGURES);
+      fig.fill(0); figB.fill(0); figC.fill(0);
+      order.forEach(([row], i) => {
+        fig.set([row.x, row.y, row.h, row.side], i * 4);
+        figB.set([row.weapon, row.seed, (row.hero ? 1 : 0) | (row.active ? 2 : 0) | (row.down ? 4 : 0), row.fall], i * 4);
+        figC.set([row.dx, row.dy, row.glow, row.glowElement], i * 4);
+      });
+      fx.fill(0); fxB.fill(0); fxC.fill(0); fxD.fill(0); fxZ.fill(0);
+      frame.fx.forEach((row, i) => {
+        fxZ[i] = row.depth;
+        fx.set([...row.from, ...row.to], i * 4); fxB.set([row.kind, row.element, row.t, row.duration], i * 4);
+        fxC.set([row.strength, row.slot, row.progress, row.seed], i * 4); fxD.set([row.sizeFrom, row.sizeTo, row.radius, row.missed ? 1 : 0], i * 4);
+      });
+      gl.uniform4fv(loc.uFig, fig); gl.uniform4fv(loc.uFigB, figB); gl.uniform4fv(loc.uFigC, figC); gl.uniform1i(loc.uFigCount, order.length);
+      gl.uniform4fv(loc.uFx, fx); gl.uniform4fv(loc.uFxB, fxB); gl.uniform4fv(loc.uFxC, fxC); gl.uniform4fv(loc.uFxD, fxD); gl.uniform1fv(loc.uFxZ, fxZ); gl.uniform1i(loc.uFxCount, frame.fx.length);
+      gl.uniform2f(loc.uRes, rect.width, rect.height); gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h); gl.uniform1f(loc.uAspect, aspect);
+      gl.uniform4f(loc.uProj, proj.back, proj.front, proj.backWidth, proj.frontWidth); gl.uniform2i(loc.uGrid, proj.cols, proj.rows); gl.uniform1f(loc.uTime, seconds);
+      gl.viewport(0, 0, rect.width, rect.height);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      // the light layer: each light a soft disc of its colour, laid with colour dodge by the page (what is lit brightens)
+      if (light && lightCanvas) {
+        light.clearRect(0, 0, lightCanvas.width, lightCanvas.height);
+        light.globalCompositeOperation = "lighter";
+        for (const row of frame.lights) {
+          const cx = rect.x + row.x * rect.w, cy = rect.y + row.y * rect.h, r = row.radius * rect.h, a = Math.min(0.78, row.amount * 0.6);
+          const [cr, cg, cb] = row.color.map((v) => Math.round(v * 255));
+          const g = light.createRadialGradient(cx, cy, 0, cx, cy, r);
+          g.addColorStop(0, `rgba(${cr},${cg},${cb},${a})`); g.addColorStop(0.45, `rgba(${cr},${cg},${cb},${a * 0.45})`); g.addColorStop(1, `rgba(${cr},${cg},${cb},0)`);
+          light.fillStyle = g; light.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+        }
+      }
+      const playing = frame.fx.length + frame.figures.filter((row) => row.fall >= 0 || row.glow >= 0 || row.dx !== 0 || row.dy !== 0).length;
+      return { playing: playing + frame.walking.length, waitingMarks: frame.waitingMarks, walking: frame.walking, figures: frame.figures.length, lights: frame.lights.length };
+    },
+    destroy: () => { gl.deleteTexture(mask); gl.deleteBuffer(buffer); gl.deleteProgram(program); },
+  };
+}

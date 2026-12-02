@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { acceptIntent } from "@/lib/live2d/engine/bridge";
 import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
 import { GlBattleScreen, type CastAim } from "./gl-battle-screen";
+import { GlBattleViews, type BattleRoom, type BattleView } from "./gl-battle-views";
 import s from "./engine.module.css";
 import own from "./gl-battle-screen.module.css";
 
@@ -11,10 +12,11 @@ import own from "./gl-battle-screen.module.css";
 // opened; «again» plays it again), the screen in the middle, the box under it. A click on a legal cell is the state's own
 // words (accepted as ever); a click on the action bar or a target while aiming writes a draft. Nothing is sent.
 
-export type EffectPreviewState = { id: string; label: string; state: EngineBattleState; cast?: CastAim };
+/** `room`: the same fight in the room (EFFECTS_1 Part 3) — the views flip with V, and a wide screen shows the other as a card. */
+export type EffectPreviewState = { id: string; label: string; state: EngineBattleState; cast?: CastAim; room?: BattleRoom };
 
-export function GlBattlePreview({ heading, note, states, initial, effectClock = null, reducedMotion = null }: {
-  heading: string; note: string; states: EffectPreviewState[]; initial: number; effectClock?: number | null; reducedMotion?: boolean | null;
+export function GlBattlePreview({ heading, note, states, initial, effectClock = null, reducedMotion = null, initialView = "grid" }: {
+  heading: string; note: string; states: EffectPreviewState[]; initial: number; effectClock?: number | null; reducedMotion?: boolean | null; initialView?: BattleView;
 }) {
   const [index, setIndex] = useState(initial);
   const [replay, setReplay] = useState(0);
@@ -41,8 +43,11 @@ export function GlBattlePreview({ heading, note, states, initial, effectClock = 
           <button type="button" data-testid="replay" onClick={() => setReplay((value) => value + 1)}>{ru ? "↻ ещё раз" : "↻ again"}</button>
         </nav>
         <div className={`${s.stage} ${own.frame}`} data-effects-total={current.effects?.length ?? 0}>
-          <GlBattleScreen key={`${states[index].id}:${replay}`} state={current} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction} cast={states[index].cast}
-            effectClock={effectClock} reducedMotion={reducedMotion} />
+          {states[index].room
+            ? <GlBattleViews key={`${states[index].id}:${replay}`} battle={current} room={states[index].room!} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction}
+              cast={states[index].cast} effectClock={effectClock} reducedMotion={reducedMotion} initialView={initialView} />
+            : <GlBattleScreen key={`${states[index].id}:${replay}`} state={current} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction} cast={states[index].cast}
+              effectClock={effectClock} reducedMotion={reducedMotion} />}
         </div>
         <div className={s.status}>
           <span>{ru ? "Рендер" : "Renderer"}: <b>{ready ?? "…"}</b></span>
