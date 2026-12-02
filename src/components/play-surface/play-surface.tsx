@@ -321,7 +321,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       controlledIds: play.configuration?.controlledEntityIds?.length ? play.configuration.controlledEntityIds : hero ? [hero.id] : [] });
   }, [play, encounter, data, hero]);
   // Contract 6: the one status-line helper, in the ribbon's head.
-  const clock = worldClock(play?.worldMinutes, c.language === "ru" ? "ru" : "en", play?.restRecords);
+  const clock = worldClock(play?.worldMinutes, c.language === "ru" ? "ru" : "en", play?.restRecords, { hour: true });
   const history = useMemo(() => historyTurns(turns, topId), [turns, topId]);
   // The campaign's accent (amendment 5: «a small warm dot … the campaign's accent»): the palette's warm side colour
   // (legible on the charcoal, sideColorsOf), bronze when the campaign has no look yet.

@@ -743,7 +743,11 @@ function withDamageChip(language: ChipLanguage, rolled: string, damage: ReturnTy
   if (!damage || damage.value.hit !== true) return rolled;
   const total = Number(damage.value.total ?? 0);
   const crit = damage.value.critical === true;
-  return `${rolled} · ${language === "ru" ? `урон ${total}${crit ? " (крит, кости вдвойне)" : ""}` : `damage ${total}${crit ? " (critical, dice doubled)" : ""}`}${damage.player ? ` · ${damage.player}` : ""}`;
+  // MERGE_PLAY_2 amendment 9: the damage dice as rolled, «[2d6+3: 4, 2]» (public, like the total) — the surface's damage
+  // card draws each die in its own shape from them.
+  const dice = Array.isArray(damage.value.dice) ? damage.value.dice.filter((die): die is number => typeof die === "number") : [];
+  const rolledDice = dice.length && typeof damage.value.formula === "string" ? ` [${damage.value.formula}: ${dice.join(", ")}]` : "";
+  return `${rolled} · ${language === "ru" ? `урон ${total}${crit ? " (крит, кости вдвойне)" : ""}` : `damage ${total}${crit ? " (critical, dice doubled)" : ""}`}${rolledDice}${damage.player ? ` · ${damage.player}` : ""}`;
 }
 
 // --- recall (fix run B2) ------------------------------------------------------

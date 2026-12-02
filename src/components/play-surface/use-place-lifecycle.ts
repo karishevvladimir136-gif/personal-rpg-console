@@ -5,6 +5,7 @@ import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { MapPlacement } from "@/lib/map/placement-contracts";
 import { readJson } from "@/lib/persistence/client";
 import { sceneOf, type Live2dBoard } from "@/lib/live2d/contracts";
+import { defaultLive2dTransport } from "@/lib/live2d/client";
 import { regionAnchorOf } from "@/lib/live2d/hierarchy";
 import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
@@ -148,6 +149,23 @@ export function usePlaceLifecycle(input: {
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the map on screen by its key, not by the object's identity
   }, [placements, tree, board, language, at, toward, screenMapKey]);
+  // MERGE_PLAY_2 a10 (f): the region's prep (its kinds and routes) is written when a map first needs it — the DM worker's
+  // `region.prep` action (one DM text call, no picture), asked once per region and set of known places, never while the
+  // DM's turn is open; the board is read again when it has had time to land.
+  const prepAsked = useRef(new Set<string>());
+  useEffect(() => {
+    if (!loaded || turnOpen || !placements) return;
+    for (const row of maps.values()) {
+      if (!row.state || row.ready || !row.state.marks.some((mark) => !mark.way)) continue;
+      const anchorId = row.ref.scale === "region" ? row.ref.anchorId : regionAnchorOf(tree, placements, row.ref.anchorId);
+      const ask = `${anchorId ?? "flat"}:${row.state.marks.map((mark) => mark.locationId).sort().join(",")}`;
+      if (prepAsked.current.has(ask)) continue;
+      prepAsked.current.add(ask);
+      void defaultLive2dTransport.send("region.prep", campaignId, { anchorId: anchorId ?? null }).then(() => {
+        for (const wait of [20000, 45000, 90000]) setTimeout(() => void refreshBoard(), wait);
+      }, () => { /* no prep: the map stays its (b) render, unpainted */ });
+    }
+  }, [maps, loaded, turnOpen, placements, tree, campaignId, refreshBoard]);
   const [mapRecords, setMapRecords] = useState<ReadonlyMap<string, MapRecord>>(() => new Map());
   const mapStages = useMemo(() => new Map([...maps].map(([id, row]) => {
     const record = mapRecords.get(id);

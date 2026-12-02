@@ -6,6 +6,7 @@
 import type { PublicTurn, VisibleCheck } from "../../lib/gameplay/contracts.ts";
 import { cardState } from "../../lib/gameplay/card-state.ts";
 import { checkAddends } from "../../lib/ui/turn-timeline.ts";
+import { foldChanges } from "../../lib/ui/campaign-view.ts";
 import { parseDiceFormula } from "./dice-glyphs.ts";
 
 export type Verdict = "hit" | "miss" | "success" | "failure" | "critical";
@@ -96,9 +97,18 @@ export function damageInLine(line: string): { total: number; critical: boolean }
   return null;
 }
 
-/** The damage card of a hit: from the check's own damage when the record carries it, else the total in its line. */
+/** The dice a roll's player line carries after its damage: «damage 9 [2d6+3: 4, 2]» (MERGE_PLAY_2, the server's chip). */
+export function damageDiceInLine(line: string): { formula: string; dice: number[] } | null {
+  const match = /(?:урон|damage) \d+[^[\n·]*\[([0-9dDкК+−-]+): ([0-9, ]+)\]/u.exec(line);
+  if (!match) return null;
+  const dice = match[2].split(",").map((value) => Number(value.trim())).filter((value) => Number.isInteger(value) && value > 0);
+  return dice.length ? { formula: match[1], dice } : null;
+}
+
+/** The damage card of a hit: from the check's own damage when the record carries it, else the total and dice in its line. */
 export function damageCardOf(check: CheckWithDamage, line: string | null): DamageCardData | null {
-  const recorded = check.damage ?? null;
+  const inLine = line ? damageDiceInLine(line) : null;
+  const recorded = check.damage ?? (inLine ? { ...inLine, total: damageInLine(line ?? "")?.total ?? 0, critical: damageInLine(line ?? "")?.critical ?? false } : null);
   const fromLine = line ? damageInLine(line) : null;
   const total = recorded?.total ?? fromLine?.total ?? null;
   if (total === null || !Number.isFinite(total) || total <= 0) return null;
@@ -183,8 +193,9 @@ export function turnCards(turn: CardTurn, options: { heroId: string | null; word
     if (told) out.push({ kind: "line", key: `line:${check.id}`, text: told });
     out.push(damage);
   }
-  changes.forEach((change, index) => {
-    if (change.withdrawn || change.voided) return;
+  // Step 3 (the player's note): the hero's changes without noise — a thing got and given up in the same turn nets out, a
+  // repeated line is counted once (foldChanges, the same rule as the classic screen's list).
+  foldChanges(changes.filter((change) => !change.withdrawn && !change.voided)).forEach((change, index) => {
     const tone = changeToneOf(change);
     if (tone) out.push({ kind: "change", key: `change:${turn.id}:${index}`, tone, text: change.summary.trim() });
   });
