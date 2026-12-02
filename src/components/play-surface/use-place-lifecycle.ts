@@ -16,7 +16,7 @@ import { sceneStateOf } from "./surface-states";
 // painting landing in the records. At most three requests in flight; nothing new starts while the DM's turn is open.
 // The stopwatch: every step is stamped on `window.__twoHands.timeline` for the walk-through to read.
 
-export type LifecycleEvent = { at: number; locationId: string; event: "ask-sheet" | "sheet" | "ask-sketch" | "sketch" | "stage"; stage?: PlaceStage; detail?: string };
+export type LifecycleEvent = { at: number; locationId: string; event: "ask-sheet" | "sheet" | "ask-sketch" | "sketch" | "stage" | "ask-settle" | "settle" | "patch" | "adopt"; stage?: PlaceStage; detail?: string };
 type Stopwatch = { timeline: LifecycleEvent[] };
 declare global { interface Window { __twoHands?: Stopwatch } }
 
@@ -41,6 +41,30 @@ export function drawSketch(state: EngineSceneState): string | null {
   } finally {
     renderer.destroy();
   }
+}
+
+/** Part 4: the paste-back — the old painting everywhere, the raw patch only inside its box (a feathered edge), as a JPEG. */
+async function pasteBack(campaignId: string, base: string, raw: string, box: { x: number; y: number; w: number; h: number }): Promise<string | null> {
+  const load = (id: string) => new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => resolve(image); image.onerror = reject;
+    image.src = `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(id)}`;
+  });
+  const [old, patch] = await Promise.all([load(base), load(raw)]);
+  const w = old.naturalWidth, h = old.naturalHeight;
+  const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+  const layer = document.createElement("canvas"); layer.width = w; layer.height = h;
+  const out = canvas.getContext("2d"), cut = layer.getContext("2d");
+  if (!out || !cut) return null;
+  out.drawImage(old, 0, 0, w, h);
+  cut.drawImage(patch, 0, 0, w, h);
+  const x = box.x * w, y = box.y * h, bw = box.w * w, bh = box.h * h, feather = Math.max(2, Math.min(bw, bh) * 0.1);
+  cut.globalCompositeOperation = "destination-in";
+  cut.filter = `blur(${feather / 2}px)`;
+  cut.fillStyle = "#000";
+  cut.fillRect(x + feather, y + feather, Math.max(1, bw - 2 * feather), Math.max(1, bh - 2 * feather));
+  out.drawImage(layer, 0, 0);
+  return canvas.toDataURL("image/jpeg", 0.9);
 }
 
 const post = (action: string, campaignId: string, input: unknown) =>
@@ -91,13 +115,33 @@ export function usePlaceLifecycle(input: {
   }, [stages, stamp]);
 
   const sketchOf = useCallback((locationId: string) => sceneStateOf({ snapshot, board, locationId, presentIds, language, picture: () => null }), [snapshot, board, presentIds, language]);
-  const run = useCallback((locationId: string, step: "sheet" | "sketch") => {
+  const run = useCallback((locationId: string, step: "sheet" | "sketch" | "settle") => {
     inFlight.current.add(locationId);
     setTick((value) => value + 1);
     const done = () => { void refreshBoard().finally(() => { inFlight.current.delete(locationId); setTick((value) => value + 1); }); };
     if (step === "sheet") {
       stamp({ locationId, event: "ask-sheet" });
       void post("prepare", campaignId, { locationId }).then((result) => stamp({ locationId, event: "sheet", detail: (result as { status?: string })?.status ?? "" }), () => stamp({ locationId, event: "sheet", detail: "failed" })).finally(done);
+      return;
+    }
+    if (step === "settle") {
+      // Part 4: the sheet moved on after its painting — the repaint rule decides (server); a patch is pasted back here.
+      stamp({ locationId, event: "ask-settle" });
+      void (async () => {
+        const result = await post("settle", campaignId, { locationId, revision: stages.get(locationId)?.revision ?? 0 }) as { status?: string; revision?: number; decision?: { action: string; features?: string[] } };
+        stamp({ locationId, event: "settle", detail: `${result?.status ?? ""} ${result?.decision?.action ?? ""}` });
+        if (result?.status !== "patch" || !result.decision?.features?.length) return;
+        const scene = sketchOf(locationId);
+        const png = scene ? drawSketch(scene.sketch) : null;
+        if (!scene || !png) return;
+        const patch = await post("patch", campaignId, { locationId, revision: scene.revision, png, positions: scene.positions, features: result.decision.features }) as { status?: string; base?: string; raw?: string; box?: { x: number; y: number; w: number; h: number } };
+        stamp({ locationId, event: "patch", detail: patch?.status ?? "" });
+        if (patch?.status !== "patched" || !patch.base || !patch.raw || !patch.box) return;
+        const jpeg = await pasteBack(campaignId, patch.base, patch.raw, patch.box);
+        if (!jpeg) return;
+        const adopted = await post("adopt", campaignId, { locationId, revision: scene.revision, base: patch.base, raw: patch.raw, jpeg }) as { status?: string };
+        stamp({ locationId, event: "adopt", detail: adopted?.status ?? "" });
+      })().catch(() => stamp({ locationId, event: "settle", detail: "failed" })).finally(done);
       return;
     }
     // The sketch is drawn when the screen is next idle, then posted with the points its things stand at.
@@ -109,14 +153,14 @@ export function usePlaceLifecycle(input: {
       void post("sketch", campaignId, { locationId, revision: scene.revision, png, positions: scene.positions, paint: !quiet })
         .then((result) => stamp({ locationId, event: "sketch", detail: (result as { status?: string })?.status ?? "" }), () => stamp({ locationId, event: "sketch", detail: "failed" })).finally(done);
     });
-  }, [campaignId, quiet, refreshBoard, sketchOf, stamp]);
+  }, [campaignId, quiet, refreshBoard, sketchOf, stamp, stages]);
 
   // The queue: the waiting places in the look-ahead's order, at most three in flight, the DM's turn first.
   useEffect(() => {
     if (!loaded) return;
     const markOf = (id: string) => { const stage = stages.get(id)!; return `${nextStep(stage, quiet)}:${stage.stage}:${stage.revision}:${stage.painting}`; };
-    const waiting = targets.filter((id) => { const step = nextStep(stages.get(id)!, quiet); return (step === "sheet" || step === "sketch") && asked.current.get(id) !== markOf(id); });
-    for (const id of startNow(waiting, [...inFlight.current], turnOpen, 3)) { asked.current.set(id, markOf(id)); run(id, nextStep(stages.get(id)!, quiet) as "sheet" | "sketch"); }
+    const waiting = targets.filter((id) => { const step = nextStep(stages.get(id)!, quiet); return (step === "sheet" || step === "sketch" || step === "settle") && asked.current.get(id) !== markOf(id); });
+    for (const id of startNow(waiting, [...inFlight.current], turnOpen, 3)) { asked.current.set(id, markOf(id)); run(id, nextStep(stages.get(id)!, quiet) as "sheet" | "sketch" | "settle"); }
   });
   // While a painting is on its way (or a request runs), the records are read again every few seconds.
   const waitingForPaint = [...stages.values()].some((row) => row.painting === "asked");

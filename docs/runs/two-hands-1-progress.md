@@ -103,3 +103,23 @@ Written by Claude Opus 5.5 (the session did not offer Fable 5.2).
   share only grows. Screenshots `docs/runs/two-hands-1/part3/`.
 - Tests: `tests/two-hands-1.test.mjs` 13/13 (Part 3 adds 4: speeds and reduced motion, the arrival rule, the walk back,
   the three paths). Typecheck ✓, lint ✓.
+
+## Part 4 — the repaint rule ($0)
+
+- **`repaintPolicy(diff)`** (`lifecycle.ts`), one pure function: light / weather / time of day → the renderer's layers,
+  no repaint; a figure moved, arrived, left or changed state → the figure layer, no repaint; a feature that changed state
+  or outline, appeared or went away → one patch round all of them; a new place → the full chain; anything else — a
+  request in words included (`request`) — nothing. **`sheetDiff(before, after)`** names what the rule reads from two sheets.
+- **Wired to the `changed` stage**: the painting's own record now keeps the sheet it was made from (`shot.twoHands.sheet`);
+  `/api/place/settle` diffs it against the new revision and decides — `none` → the painting stands for the new revision
+  (`checked`); `full` → the picture is let go and the chain runs again; `patch` → the client draws the new revision's
+  sketch, `/api/place/patch` paints the changed things on the old painting (Nano Banana Pro edit: the old painting + the
+  new sketch, «repaint only that thing … leave everything else exactly as it is»), and the client pastes only the box
+  round them back into the old painting (feathered edge; outside the box the old pixels, JPEG re-encoding aside) and
+  `/api/place/adopt` makes that the place's painting. A painting from before this stage has no sheet on record: its diff
+  is unknown, nothing is repainted.
+- **What reaches `changed` today**: only a sheet saved again by the model (the old 2D screen's redraw). The DM loop never
+  writes a sheet, and an owner's sheet edit keeps the painted status (the store's rule) — so in play no turn can reach a
+  repaint at all; the bookkeeper's record diff naming a feature is listed for the owner (report, «what the DM loop would need»).
+- Tests: 5 for the rule (layers, figures, patch and full, the DM cannot order a repaint, the sheet diff); the file 18/18.
+  Typecheck ✓, lint ✓.

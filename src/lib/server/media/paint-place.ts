@@ -4,11 +4,11 @@ import { readPlay, readWorldClock } from "../gameplay-service";
 import { PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import { anthropicApiKey } from "../anthropic-endpoint";
-import { sceneOf, type SceneSheet } from "../../live2d/contracts";
+import { parseSceneSheet, sceneOf, type SceneSheet } from "../../live2d/contracts";
 import { fallbackSheet, joinConcurrentPrepare, poiCandidates, sheetSourceOf } from "../../live2d/scene";
 import { buildSheet } from "../../live2d/server/vision";
 import { boardOf, live2dContext, replacePois, saveScene, updateScene } from "../../live2d/server/store";
-import { lifecycleKey, placePaintPrompt } from "../../live2d/engine/lifecycle";
+import { lifecycleKey, placePaintPrompt, repaintPolicy, sheetDiff, whereWords, type RepaintDecision } from "../../live2d/engine/lifecycle";
 import { timeOfDay } from "../../visual-frame/prompt-compiler";
 import { activeStyle, capRemaining, styleTextFor } from "../../visual-frame/pictures";
 import { FalImageError, generateFalImage, sniffImage, type FalImageModelId, type FalReference } from "../../visual-frame/fal-image";
@@ -153,7 +153,7 @@ export async function paintPlace(campaignId: string, input: { locationId: string
     pictureId = crypto.randomUUID();
     await createPictureRow(pictures, {
       id: pictureId, kind: "anchor", subjectKind: "location", subjectId: locationId, composition: "scene", timeline: snapshot.timeline, tier: "quality", trigger: "manual",
-      model: PAINT_MODEL, styleVersionId: style?.id ?? null, shot: { twoHands: { sheetRevision: revision, sketchPath: input.sketchPath } }, prompt,
+      model: PAINT_MODEL, styleVersionId: style?.id ?? null, shot: { twoHands: { sheetRevision: revision, sketchPath: input.sketchPath, sheet: input.sheet } }, prompt,
       referenceIds: styleRefs.length && style ? [style.id] : [],
     });
     await updatePictureRow(pictures, { id: pictureId, status: "generating" });
@@ -178,15 +178,111 @@ export async function paintPlace(campaignId: string, input: { locationId: string
   }
 }
 
-/** A sheet that moved on after its painting, whose change needs no repaint (the repaint rule): the painting stands. */
-export async function settlePlace(campaignId: string, value: unknown) {
+/** Part 4: a sheet that moved on after its painting (stage «changed»). The repaint rule reads the diff between the sheet
+ * the painting was made from (kept on the painting's own record) and the new revision: no repaint → the painting stands
+ * for the new revision; a new place → the full chain again; a feature that changed → the client is told to patch it.
+ * A painting from before this stage carries no sheet: its diff is unknown, so nothing is repainted. */
+export async function settlePlace(campaignId: string, value: unknown): Promise<{ status: "stale" | "settled" | "repaint" | "patch"; locationId: string; revision: number; decision?: RepaintDecision }> {
   if (!isRecord(value) || !isUuid(value.locationId) || !Number.isSafeInteger(value.revision)) throw new PersistenceError("validation");
   const ctx = await live2dContext(campaignId);
   const scene = sceneOf(await boardOf(ctx), value.locationId);
   if (!scene) throw new PersistenceError("not_found");
-  if (scene.revision !== value.revision || !scene.pictureId || scene.status !== "draft") return { status: "stale" as const, locationId: value.locationId, revision: scene.revision };
-  await updateScene(ctx, { locationId: value.locationId, status: "checked", pictureId: scene.pictureId, error: null });
-  return { status: "settled" as const, locationId: value.locationId, revision: scene.revision };
+  if (scene.revision !== value.revision || !scene.pictureId || scene.status !== "draft") return { status: "stale", locationId: value.locationId, revision: scene.revision };
+  const painting = await privatePicture(await picturesContext(campaignId), scene.pictureId);
+  const made = isRecord(painting.shot) && isRecord(painting.shot.twoHands) ? parseSceneSheet(painting.shot.twoHands.sheet) : null;
+  const decision = made ? repaintPolicy(sheetDiff(made, scene.sheet)) : repaintPolicy({});
+  log("two_hands_repaint", { campaignId, locationId: value.locationId, revision: scene.revision, from: made ? "the painting's sheet" : "unknown", decision });
+  if (decision.action === "none") {
+    await updateScene(ctx, { locationId: value.locationId, status: "checked", pictureId: scene.pictureId, error: null });
+    return { status: "settled", locationId: value.locationId, revision: scene.revision, decision };
+  }
+  if (decision.action === "full") {
+    await updateScene(ctx, { locationId: value.locationId, status: "draft", pictureId: null, error: null });
+    return { status: "repaint", locationId: value.locationId, revision: scene.revision, decision };
+  }
+  return { status: "patch", locationId: value.locationId, revision: scene.revision, decision };
+}
+
+/** The words of a patch: only the changed things repainted at their spots, everything else as it is. */
+export function patchPrompt(placeName: string, sheet: SceneSheet, keys: readonly string[], positions: Record<string, { x: number; y: number }>) {
+  const things = keys.map((key) => {
+    const row = sheet.features.find((feature) => feature.key === key);
+    const where = positions[key] ? ` — ${whereWords(positions[key])}` : "";
+    return row ? `${row.label}${row.brief || row.description ? ` (${(row.brief || row.description).replace(/\.$/, "")})` : ""}${row.state ? `, now ${row.state}` : ""}${where}` : `the thing that is gone${where}`;
+  });
+  return [
+    `The first image is a finished painting of ${placeName}. The second image is its flat layout sketch with one change: ${things.join("; ")}.`,
+    "Repaint only that thing, at exactly its spot and size in the first image, so that it shows the change; match the painting's style, light and brushwork.",
+    "Leave everything else exactly as it is, pixel for pixel: nothing moves, nothing is added, nothing is removed. No people, no figures, no text, no letters, no frame.",
+  ].join("\n");
+}
+
+/** Part 4: the patch (after `settle` said so): the old painting and the new revision's sketch on Nano Banana Pro edit; the
+ * result is kept as it came (a raw patch) and handed back with the box round the changed things — the client pastes only
+ * that box into the old painting (ENGINE_2D_2's method: nothing outside the patch changes) and adopts the result. */
+export async function patchPlace(campaignId: string, value: unknown) {
+  if (!isRecord(value) || !isUuid(value.locationId) || !Number.isSafeInteger(value.revision) || typeof value.png !== "string" || value.png.length > 900_000 || !SKETCH_DATA_URL.test(value.png) ||
+    !isRecord(value.positions) || !Array.isArray(value.features) || !value.features.length || value.features.length > 8 || value.features.some((key) => typeof key !== "string" || key.length > 60)) throw new PersistenceError("validation");
+  const positions: Record<string, { x: number; y: number }> = {};
+  for (const [key, at] of Object.entries(value.positions)) if (isRecord(at) && unit(at.x) && unit(at.y)) positions[key] = { x: at.x as number, y: at.y as number };
+  const ctx = await live2dContext(campaignId);
+  const scene = sceneOf(await boardOf(ctx), value.locationId);
+  if (!scene || !scene.pictureId || scene.status !== "draft" || scene.revision !== value.revision) return { status: "stale" as const };
+  const pictures = await picturesContext(campaignId);
+  const base = await privatePicture(pictures, scene.pictureId);
+  const baseBytes = base.storagePath ? await pictures.storage.get(base.storagePath) : null;
+  const snapshot = await readCampaign(campaignId);
+  if (!baseBytes || !snapshot.timeline) throw new PersistenceError("not_found");
+  if (!capRemaining(await picturesBoardOf(pictures))) return { status: "cap" as const };
+  const features = value.features as string[];
+  const prompt = patchPrompt(snapshot.locations.find((row) => row.id === value.locationId)?.name ?? "the place", scene.sheet, features, positions);
+  const started = Date.now();
+  const pictureId = crypto.randomUUID();
+  await createPictureRow(pictures, { id: pictureId, kind: "anchor", subjectKind: "location", subjectId: value.locationId, composition: "scene", timeline: snapshot.timeline, tier: "quality", trigger: "redraw",
+    model: PAINT_MODEL, styleVersionId: base.styleVersionId, shot: { twoHands: { sheetRevision: scene.revision, sheet: scene.sheet, patchOf: scene.pictureId, features, raw: true } }, prompt, referenceIds: [scene.pictureId] });
+  await updatePictureRow(pictures, { id: pictureId, status: "generating" });
+  try {
+    const result = await generateFalImage(process.env.FAL_KEY ?? "", { model: PAINT_MODEL, prompt, size: "landscape_16_9", format: "jpeg", references: [baseBytes, { bytes: decodeDataUrl(value.png), contentType: "image/png" }] });
+    const storagePath = pictureStoragePath(campaignId, pictureId, result.contentType);
+    await pictures.storage.put(storagePath, result.bytes, result.contentType);
+    await updatePictureRow(pictures, { id: pictureId, status: "ready", output: { storagePath, contentType: result.contentType, width: result.width, height: result.height, bytes: result.bytes.byteLength, sha256: pictures.sha256(result.bytes) },
+      costUsdMicros: result.priceUsdMicros, requestId: result.requestId, elapsedMs: Date.now() - started, model: result.model });
+    // The box round the changed things: a square of about 12 % of the width round each, joined.
+    const points = features.map((key) => positions[key]).filter(Boolean);
+    const box = points.length ? { x: Math.max(0, Math.min(...points.map((p) => p.x)) - 0.08), y: Math.max(0, Math.min(...points.map((p) => p.y)) - 0.12), x2: Math.min(1, Math.max(...points.map((p) => p.x)) + 0.08), y2: Math.min(1, Math.max(...points.map((p) => p.y)) + 0.12) } : { x: 0, y: 0, x2: 1, y2: 1 };
+    log("two_hands_patch", { campaignId, locationId: value.locationId, revision: scene.revision, base: scene.pictureId, raw: pictureId, features, ms: Date.now() - started, costUsdMicros: result.priceUsdMicros });
+    return { status: "patched" as const, base: scene.pictureId, raw: pictureId, box: { x: box.x, y: box.y, w: box.x2 - box.x, h: box.y2 - box.y } };
+  } catch (error) {
+    await updatePictureRow(pictures, { id: pictureId, status: "failed", error: message(error), elapsedMs: Date.now() - started }).catch(() => {});
+    log("two_hands_patch", { campaignId, locationId: value.locationId, ok: false, error: message(error) });
+    return { status: "failed" as const };
+  }
+}
+
+/** The client's paste-back (the raw patch inside its box, the old painting everywhere else) becomes the place's painting
+ * for the new revision. Its cost is the patch's; this row adds none. */
+export async function adoptPatch(campaignId: string, value: unknown) {
+  if (!isRecord(value) || !isUuid(value.locationId) || !Number.isSafeInteger(value.revision) || !isUuid(value.base) || !isUuid(value.raw) || typeof value.jpeg !== "string" || value.jpeg.length > 950_000 ||
+    !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(value.jpeg)) throw new PersistenceError("validation");
+  const ctx = await live2dContext(campaignId);
+  const scene = sceneOf(await boardOf(ctx), value.locationId);
+  if (!scene || scene.pictureId !== value.base || scene.status !== "draft" || scene.revision !== value.revision) return { status: "stale" as const };
+  const pictures = await picturesContext(campaignId);
+  const raw = await privatePicture(pictures, value.raw);
+  if (!isRecord(raw.shot) || !isRecord(raw.shot.twoHands) || raw.shot.twoHands.patchOf !== value.base || raw.status !== "ready") throw new PersistenceError("validation");
+  const bytes = decodeDataUrl(value.jpeg);
+  if (sniffImage(bytes) !== "image/jpeg") throw new PersistenceError("validation");
+  const snapshot = await readCampaign(campaignId);
+  if (!snapshot.timeline) throw new PersistenceError("conflict");
+  const pictureId = crypto.randomUUID();
+  await createPictureRow(pictures, { id: pictureId, kind: "anchor", subjectKind: "location", subjectId: value.locationId, composition: "scene", timeline: snapshot.timeline, tier: "quality", trigger: "redraw",
+    model: PAINT_MODEL, styleVersionId: raw.styleVersionId, shot: { twoHands: { sheetRevision: scene.revision, sheet: scene.sheet, pastedFrom: value.raw, onto: value.base } }, prompt: "paste-back of a patch (no model call)", referenceIds: [value.base, value.raw] });
+  await updatePictureRow(pictures, { id: pictureId, status: "generating" });
+  const storagePath = pictureStoragePath(campaignId, pictureId, "image/jpeg");
+  await pictures.storage.put(storagePath, bytes, "image/jpeg");
+  await updatePictureRow(pictures, { id: pictureId, status: "ready", output: { storagePath, contentType: "image/jpeg", width: raw.width ?? 1376, height: raw.height ?? 768, bytes: bytes.byteLength, sha256: pictures.sha256(bytes) }, costUsdMicros: 0, elapsedMs: 0, model: PAINT_MODEL });
+  await updateScene(ctx, { locationId: value.locationId, status: "checked", pictureId, error: null });
+  return { status: "adopted" as const, pictureId };
 }
 
 /** A place's painting (a ready «scene» picture of one of this campaign's places), its bytes for the same-origin GET. */

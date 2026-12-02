@@ -4,12 +4,12 @@ import { errorResponse, publicJson } from "@/lib/persistence/route-response";
 import { isUuid } from "@/lib/persistence/validation";
 import { PersistenceError } from "@/lib/server/errors";
 import type { Schedule } from "@/lib/server/media/pictures-service";
-import { placePicture, preparePlace, settlePlace, sketchPlace } from "@/lib/server/media/paint-place";
+import { adoptPatch, patchPlace, placePicture, preparePlace, settlePlace, sketchPlace } from "@/lib/server/media/paint-place";
 
 // TWO_HANDS_1 Part 2: the place lifecycle's doors (src/lib/server/media/paint-place.ts) — POST only, same origin, the
 // owner's campaign: `prepare` (the sheet of a known place ahead of the party), `sketch` (the client's sketch: the hotspots
-// on record, the painting asked for, painted after the response), `settle` (a moved-on sheet the repaint rule leaves
-// unpainted). The answer carries the place's lifecycle step; never a prompt or a key. GET `picture`: a place's painting
+// on record, the painting asked for, painted after the response), `settle` (a moved-on sheet: the repaint rule decides),
+// `patch` (the changed things repainted on the old painting), `adopt` (the client's paste-back of the patch). The answer carries the place's lifecycle step; never a prompt or a key. GET `picture`: a place's painting
 // served from this origin (the renderer draws it as a WebGL texture; a redirect to the storage host would taint it).
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,6 +41,8 @@ export async function POST(request: Request, context: Context) {
       case "prepare": return publicJson(await preparePlace(value.campaignId, value.input));
       case "sketch": return publicJson(await sketchPlace(value.campaignId, value.input, schedule));
       case "settle": return publicJson(await settlePlace(value.campaignId, value.input));
+      case "patch": return publicJson(await patchPlace(value.campaignId, value.input));
+      case "adopt": return publicJson(await adoptPatch(value.campaignId, value.input));
       default: throw new PersistenceError("not_found");
     }
   } catch (cause) {

@@ -6,7 +6,7 @@
 // Every stage is read from records (the location's status, the scene row, its hotspots); keyed by (campaign, place,
 // sheet revision); nothing is painted twice for the same revision. Look-ahead: the destination and its neighbours are
 // prepared while the party walks; a queue with a cap (3 in flight), the DM's own turn always first. No I/O here.
-import type { Poi, SceneSheet, SceneStatus, SheetFeature } from "../contracts.ts";
+import type { FeatureShape, FeatureState, Poi, SceneSheet, SceneStatus, SceneWeather, SheetFeature } from "../contracts.ts";
 
 export type PlaceStage = "unvisited" | "prepared" | "sketched" | "painted" | "visited" | "changed";
 export const PLACE_STAGES: readonly PlaceStage[] = ["unvisited", "prepared", "sketched", "painted", "visited", "changed"];
@@ -126,4 +126,68 @@ export function placePaintPrompt(input: { placeName: string; sheet: Pick<SceneSh
     sheet.never.length ? `Must not show: ${sheet.never.join("; ")}.` : "",
     "No people, no figures, no text, no letters, no labels, no legend, no signature, no frame, no border.",
   ].filter(Boolean).join("\n").slice(0, 7900);
+}
+
+// ---- Part 4: the repaint rule ----
+
+/** What changed between two records of a place, as the bookkeeper's diff would name it. */
+export type PlaceDiff = {
+  /** The place had no painting before (or no sheet): a new place. */
+  newPlace?: boolean;
+  timeOfDay?: { from: string | null; to: string | null };
+  weather?: { from: SceneWeather | null; to: SceneWeather | null };
+  light?: { from: string; to: string };
+  /** A person moved, arrived, left, or changed state (down, hostile…). */
+  figures?: { name: string; change: "moved" | "arrived" | "left" | "state" }[];
+  /** A thing of the sheet: its state changed, it appeared, or it is gone. */
+  features?: { key: string; change: "state" | "shape" | "added" | "removed"; from?: FeatureState | null; to?: FeatureState | null; shape?: FeatureShape | null }[];
+  /** Anything the DM asked for in words («draw a new picture»): never a reason by itself. */
+  request?: string | null;
+};
+export type RepaintDecision =
+  | { action: "none"; layers: ("light" | "weather" | "time" | "figures")[] }
+  | { action: "patch"; features: string[]; layers: ("light" | "weather" | "time" | "figures")[] }
+  | { action: "full" };
+
+/** The repaint rule (TWO_HANDS.md §3 item 9): light, weather and time of day are the renderer's layers — never a
+ * repaint; a figure's position or state is the figure layer — never a repaint; a feature that changed state, appeared
+ * or went away gets one patch round it; a new place gets the full chain; anything else — a request in words included —
+ * changes nothing. The DM's turn cannot order a repaint: only the diff can. */
+export function repaintPolicy(diff: PlaceDiff): RepaintDecision {
+  if (diff.newPlace) return { action: "full" };
+  const layers: ("light" | "weather" | "time" | "figures")[] = [];
+  if (diff.light && diff.light.from !== diff.light.to) layers.push("light");
+  if (diff.weather && diff.weather.from !== diff.weather.to) layers.push("weather");
+  if (diff.timeOfDay && diff.timeOfDay.from !== diff.timeOfDay.to) layers.push("time");
+  if (diff.figures?.length) layers.push("figures");
+  const features = [...new Set((diff.features ?? []).filter((row) => row.change !== "state" || (row.from ?? null) !== (row.to ?? null)).map((row) => row.key))];
+  if (features.length) return { action: "patch", features, layers };
+  return { action: "none", layers };
+}
+
+/** The diff of two sheets of one place (the stored one and the new revision): what repaintPolicy reads. Light, time
+ * and weather words; each feature's state, presence and shape; the people by name and the thing they stand at. */
+export function sheetDiff(before: Pick<SceneSheet, "features" | "people" | "light" | "timeOfDay" | "weather"> | null, after: Pick<SceneSheet, "features" | "people" | "light" | "timeOfDay" | "weather">): PlaceDiff {
+  if (!before) return { newPlace: true };
+  const diff: PlaceDiff = {};
+  if ((before.timeOfDay ?? null) !== (after.timeOfDay ?? null)) diff.timeOfDay = { from: before.timeOfDay ?? null, to: after.timeOfDay ?? null };
+  if ((before.weather ?? null) !== (after.weather ?? null)) diff.weather = { from: before.weather ?? null, to: after.weather ?? null };
+  if (before.light !== after.light) diff.light = { from: before.light, to: after.light };
+  const was = new Map(before.features.map((row) => [row.key, row]));
+  const now = new Map(after.features.map((row) => [row.key, row]));
+  const features: NonNullable<PlaceDiff["features"]> = [];
+  for (const [key, row] of now) {
+    const old = was.get(key);
+    if (!old) features.push({ key, change: "added", to: row.state ?? null, shape: row.shape ?? null });
+    else if ((old.state ?? null) !== (row.state ?? null)) features.push({ key, change: "state", from: old.state ?? null, to: row.state ?? null, shape: row.shape ?? null });
+    else if ((old.shape ?? null) !== (row.shape ?? null)) features.push({ key, change: "shape", from: old.state ?? null, to: row.state ?? null, shape: row.shape ?? null });
+  }
+  for (const key of was.keys()) if (!now.has(key)) features.push({ key, change: "removed", from: was.get(key)!.state ?? null });
+  if (features.length) diff.features = features;
+  const people = new Map(before.people.map((row) => [row.name, row.at]));
+  const figures: NonNullable<PlaceDiff["figures"]> = [];
+  for (const row of after.people) { if (!people.has(row.name)) figures.push({ name: row.name, change: "arrived" }); else if (people.get(row.name) !== row.at) figures.push({ name: row.name, change: "moved" }); }
+  for (const name of people.keys()) if (!after.people.some((row) => row.name === name)) figures.push({ name, change: "left" });
+  if (figures.length) diff.figures = figures;
+  return diff;
 }

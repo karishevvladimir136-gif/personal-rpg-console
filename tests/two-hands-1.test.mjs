@@ -215,3 +215,59 @@ test("the figure's path: the route's own bend (region), via the square (town), t
   assert.deepEqual(battleCellAt(cells, 0), cells[0]);
   assert.deepEqual(battleCellAt(cells, 1), cells.at(-1));
 });
+
+// ---- Part 4: the repaint rule ----
+import { repaintPolicy, sheetDiff } from "../src/lib/live2d/engine/lifecycle.ts";
+
+test("light, weather and time of day are the renderer's layers: never a repaint", () => {
+  assert.deepEqual(repaintPolicy({ light: { from: "torches", to: "dark" } }), { action: "none", layers: ["light"] });
+  assert.deepEqual(repaintPolicy({ weather: { from: "clear", to: "rain" } }), { action: "none", layers: ["weather"] });
+  assert.deepEqual(repaintPolicy({ timeOfDay: { from: "day", to: "night" } }), { action: "none", layers: ["time"] });
+  assert.deepEqual(repaintPolicy({ light: { from: "a", to: "b" }, weather: { from: "clear", to: "fog" }, timeOfDay: { from: "dusk", to: "night" } }).action, "none");
+  assert.deepEqual(repaintPolicy({ weather: { from: "rain", to: "rain" } }), { action: "none", layers: [] }, "no change, no layer");
+});
+
+test("a figure's position or state is the figure layer: never a repaint (a cup thrown at the hostess changes her, not the room)", () => {
+  assert.deepEqual(repaintPolicy({ figures: [{ name: "the hostess", change: "state" }] }), { action: "none", layers: ["figures"] });
+  assert.deepEqual(repaintPolicy({ figures: [{ name: "Crow", change: "moved" }, { name: "Sela", change: "arrived" }, { name: "Oake", change: "left" }] }), { action: "none", layers: ["figures"] });
+});
+
+test("a feature that changed state, appeared or went away gets one patch round it; a new place the full chain", () => {
+  assert.deepEqual(repaintPolicy({ features: [{ key: "barrel", change: "state", from: null, to: "broken" }] }), { action: "patch", features: ["barrel"], layers: [] });
+  assert.deepEqual(repaintPolicy({ features: [{ key: "fire", change: "added", to: "burning" }, { key: "cart", change: "removed" }], figures: [{ name: "x", change: "moved" }] }),
+    { action: "patch", features: ["fire", "cart"], layers: ["figures"] }, "one patch for all the changed things; the figures stay a layer");
+  assert.deepEqual(repaintPolicy({ features: [{ key: "door", change: "state", from: "open", to: "open" }] }), { action: "none", layers: [] }, "the same state is no change");
+  assert.deepEqual(repaintPolicy({ features: [{ key: "door", change: "shape", from: null, to: null, shape: "gate" }] }).action, "patch", "a new outline is a patch");
+  assert.deepEqual(repaintPolicy({ newPlace: true, weather: { from: null, to: "rain" } }), { action: "full" });
+});
+
+test("the DM's turn cannot order a repaint: only the diff can; anything else changes nothing", () => {
+  assert.deepEqual(repaintPolicy({ request: "draw a new picture of the tavern" }), { action: "none", layers: [] });
+  assert.deepEqual(repaintPolicy({ request: "repaint", figures: [{ name: "the hostess", change: "moved" }] }), { action: "none", layers: ["figures"] });
+  assert.deepEqual(repaintPolicy({}), { action: "none", layers: [] });
+});
+
+test("the diff of two sheets names what the rule reads: layers, figures, and the features by key", () => {
+  const before = coastSheet("gullhaven", "en");
+  assert.deepEqual(sheetDiff(null, before), { newPlace: true });
+  assert.deepEqual(sheetDiff(before, structuredClone(before)), {}, "the same sheet: no diff");
+  const after = structuredClone(before);
+  after.weather = "rain"; after.timeOfDay = "night"; after.light = "the lamp is lit";
+  after.features.find((row) => row.key === "lamp-post").state = "lit";
+  after.features = after.features.filter((row) => row.key !== "barrels");
+  after.features.push({ key: "crate", label: "Crate", kind: "object", description: "", mustShow: false, targetLocationId: null, shape: "crate" });
+  after.people = [{ name: "Harbourmaster Oake", entityId: null, at: "sea-gate" }, { name: "Crow", entityId: null, at: null }];
+  const diff = sheetDiff(before, after);
+  assert.deepEqual(diff.weather, { from: "overcast", to: "rain" });
+  assert.deepEqual(diff.timeOfDay, { from: "day", to: "night" });
+  assert.deepEqual(diff.features.map((row) => `${row.key}:${row.change}`).sort(), ["barrels:removed", "crate:added", "lamp-post:state"]);
+  assert.deepEqual(diff.figures, [{ name: "Harbourmaster Oake", change: "moved" }, { name: "Crow", change: "arrived" }]);
+  const decision = repaintPolicy(diff);
+  assert.equal(decision.action, "patch");
+  assert.deepEqual([...decision.features].sort(), ["barrels", "crate", "lamp-post"]);
+  assert.deepEqual(decision.layers, ["light", "weather", "time", "figures"]);
+  const lightOnly = structuredClone(before);
+  lightOnly.timeOfDay = "dusk";
+  lightOnly.people = [];
+  assert.equal(repaintPolicy(sheetDiff(before, lightOnly)).action, "none", "dusk and a person gone: no repaint");
+});
