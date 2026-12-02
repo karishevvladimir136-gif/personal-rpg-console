@@ -1,0 +1,138 @@
+{
+ "campaignId": "17da5e25-64e6-4f87-b00d-16cf04706e92",
+ "at": "2026-12-02T03:18:37.074Z",
+ "passed": 26,
+ "of": 26,
+ "results": [
+  {
+   "name": "desktop: the game route mounts the surface",
+   "ok": true,
+   "detail": "scene"
+  },
+  {
+   "name": "desktop: the box is docked under the picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: a hotspot click opens the verbs that fit it",
+   "ok": true,
+   "detail": "look · use"
+  },
+  {
+   "name": "desktop: the verb writes the sentence into the box",
+   "ok": true,
+   "detail": "\"I examine Pines.\""
+  },
+  {
+   "name": "desktop: the map tab mounts the region or town map",
+   "ok": true,
+   "detail": "region"
+  },
+  {
+   "name": "desktop: a mark click writes «We go to …»",
+   "ok": true,
+   "detail": "\"We go to Brine Hollow.\""
+  },
+  {
+   "name": "desktop: a settlement's map opens from its mark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: «Text only» shows the classic screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: the surface comes back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: the journal drawer opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: a fight on record mounts the battle with the docked box",
+   "ok": true,
+   "detail": "106 legal moves"
+  },
+  {
+   "name": "desktop: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no off-site requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the game route mounts the surface",
+   "ok": true,
+   "detail": "scene"
+  },
+  {
+   "name": "phone: the box is docked under the picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a hotspot click opens the verbs that fit it",
+   "ok": true,
+   "detail": "look · use"
+  },
+  {
+   "name": "phone: the verb writes the sentence into the box",
+   "ok": true,
+   "detail": "\"I examine Pines.\""
+  },
+  {
+   "name": "phone: the map tab mounts the region or town map",
+   "ok": true,
+   "detail": "region"
+  },
+  {
+   "name": "phone: a mark click writes «We go to …»",
+   "ok": true,
+   "detail": "\"We go to Brine Hollow.\""
+  },
+  {
+   "name": "phone: a settlement's map opens from its mark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: «Text only» shows the classic screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the surface comes back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the journal drawer opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a fight on record mounts the battle with the docked box",
+   "ok": true,
+   "detail": "106 legal moves"
+  },
+  {
+   "name": "phone: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no off-site requests",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

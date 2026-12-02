@@ -1,0 +1,673 @@
+[
+ {
+  "n": 1,
+  "verb": "go",
+  "clicked": "I go to Tollhouse Door.",
+  "sentence": "I go to Tollhouse Door.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "dmTurnS": 151.111,
+  "walk": [],
+  "arrivedS": 151.111,
+  "opened": {
+   "view": "scene",
+   "location": "2ecad129-81eb-5803-8cc7-30096b5645f9"
+  },
+  "placeAfter": "The North Causeway Tollgate, Saltwick",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 151.111,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 160.11,
+  "paintFromArrivalS": 8.999,
+  "lookahead": [
+   "The North Causeway Tollgate, Saltwick"
+  ],
+  "timeline": [
+   {
+    "t": 174.498,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 180.212,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "verb": "go",
+  "clicked": "I go to North Causeway.",
+  "sentence": "I go to North Causeway.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "dmTurnS": 33.089,
+  "walk": [],
+  "arrivedS": 33.089,
+  "opened": {
+   "view": "scene",
+   "location": "2ecad129-81eb-5803-8cc7-30096b5645f9"
+  },
+  "placeAfter": "The North Causeway Tollgate, Saltwick",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 33.089,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 33.089,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "The North Causeway Tollgate, Saltwick"
+  ],
+  "timeline": [
+   {
+    "t": 38.77,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 40.473,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "verb": "take",
+  "clicked": "I examine Barrier Pole.",
+  "sentence": "I take Barrier Pole.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "dmTurnS": 21.835,
+  "walk": [],
+  "arrivedS": 21.835,
+  "opened": {
+   "view": "scene",
+   "location": "2ecad129-81eb-5803-8cc7-30096b5645f9"
+  },
+  "placeAfter": "The North Causeway Tollgate, Saltwick",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 21.835,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 21.835,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "The North Causeway Tollgate, Saltwick"
+  ],
+  "timeline": [
+   {
+    "t": 27.607,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 29.201,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "verb": "go",
+  "clicked": "I go to Hill Road.",
+  "sentence": "I go to Hill Road.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "dmTurnS": 31.351,
+  "walk": [],
+  "arrivedS": 31.351,
+  "opened": {
+   "view": "scene",
+   "location": "2ecad129-81eb-5803-8cc7-30096b5645f9"
+  },
+  "placeAfter": "Hill Road",
+  "moved": true,
+  "view": "region",
+  "stage": "",
+  "painting": "",
+  "sketchFromSendS": 31.351,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 31.351,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "Hill Road"
+  ],
+  "timeline": [
+   {
+    "t": 36.954,
+    "event": "stage",
+    "place": "Hill Road",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 38.784,
+    "event": "stage",
+    "place": "Hill Road",
+    "stage": "prepared",
+    "detail": "r1 none"
+   },
+   {
+    "t": 44.029,
+    "event": "ask-sketch",
+    "place": "Hill Road",
+    "detail": "r1"
+   },
+   {
+    "t": 52.621,
+    "event": "sketch",
+    "place": "Hill Road",
+    "detail": "painting"
+   },
+   {
+    "t": 67.328,
+    "event": "stage",
+    "place": "Hill Road",
+    "stage": "sketched",
+    "detail": "r1 asked"
+   },
+   {
+    "t": 76.463,
+    "event": "stage",
+    "place": "Hill Road",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "verb": "go",
+  "clicked": "I go to North tollgate.",
+  "sentence": "I go to North tollgate.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "dmTurnS": 33.002,
+  "walk": [],
+  "arrivedS": 33.002,
+  "opened": {
+   "view": "scene",
+   "location": "5722bc3e-2d7e-5a90-8991-caf8096cb385"
+  },
+  "placeAfter": "The North Causeway Tollgate, Saltwick",
+  "moved": true,
+  "view": "region",
+  "stage": "",
+  "painting": "",
+  "sketchFromSendS": 33.002,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 33.002,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "The North Causeway Tollgate, Saltwick"
+  ],
+  "timeline": [
+   {
+    "t": 51.956,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 54.762,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "verb": "look",
+  "clicked": "I examine Barrier Pole.",
+  "sentence": "I examine Barrier Pole.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "dmTurnS": 23.716,
+  "walk": [],
+  "arrivedS": 23.716,
+  "opened": {
+   "view": "scene",
+   "location": "2ecad129-81eb-5803-8cc7-30096b5645f9"
+  },
+  "placeAfter": "The North Causeway Tollgate, Saltwick",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 23.716,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 23.716,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "The North Causeway Tollgate, Saltwick"
+  ],
+  "timeline": [
+   {
+    "t": 29.632,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 31.243,
+    "event": "stage",
+    "place": "The North Causeway Tollgate, Saltwick",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 7,
+  "verb": "typed",
+  "clicked": null,
+  "sentence": "We take the Hill Road up into Saltwick and make for the market square.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": false,
+  "dmTurnS": 49.392,
+  "walk": [
+   "walking"
+  ],
+  "arrivedS": 53.146,
+  "opened": {
+   "view": "scene",
+   "location": "85517e65-2054-5126-84ca-8fd92400e3b7"
+  },
+  "placeAfter": "Saltwick Market Square",
+  "moved": true,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 69.365,
+  "sketchFromArrivalS": 16.219,
+  "paintFromSendS": 87.026,
+  "paintFromArrivalS": 33.88,
+  "lookahead": [
+   "Saltwick Market Square"
+  ],
+  "timeline": [
+   {
+    "t": 99.706,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 101.648,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 8,
+  "verb": "go",
+  "clicked": "I go to Chapel of the Drowned Saint.",
+  "sentence": "I go to Chapel of the Drowned Saint.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 35.634,
+  "walk": [],
+  "arrivedS": 36.357,
+  "opened": {
+   "view": "scene",
+   "location": "85517e65-2054-5126-84ca-8fd92400e3b7"
+  },
+  "placeAfter": "Saltwick Market Square",
+  "moved": false,
+  "view": "town",
+  "stage": "",
+  "painting": "",
+  "sketchFromSendS": 36.357,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 36.357,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "Saltwick Market Square",
+   "Chapel of the Drowned Saint"
+  ],
+  "timeline": [
+   {
+    "t": 42.763,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 42.763,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 44.657,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 44.657,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "prepared",
+    "detail": "r1 none"
+   },
+   {
+    "t": 52.912,
+    "event": "ask-sketch",
+    "place": "Chapel of the Drowned Saint",
+    "detail": "r1"
+   },
+   {
+    "t": 55.368,
+    "event": "sketch",
+    "place": "Chapel of the Drowned Saint",
+    "detail": "painting"
+   },
+   {
+    "t": 62.049,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "sketched",
+    "detail": "r1 asked"
+   }
+  ]
+ },
+ {
+  "n": 9,
+  "verb": "go",
+  "clicked": "We go to Chapel of the Drowned Saint.",
+  "sentence": "We go to Chapel of the Drowned Saint.",
+  "destinationId": "5b3893ec-f15a-585a-9ae8-d57b786f0535",
+  "destination": "Chapel of the Drowned Saint",
+  "sheetBeforeClick": true,
+  "status": "committed",
+  "openedSheetBeforeClick": true,
+  "dmTurnS": 27.493,
+  "walk": [
+   "walking",
+   "waiting"
+  ],
+  "arrivedS": 28.383,
+  "opened": {
+   "view": "scene",
+   "location": "5b3893ec-f15a-585a-9ae8-d57b786f0535"
+  },
+  "placeAfter": "Chapel of the Drowned Saint",
+  "moved": true,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 28.383,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 28.383,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "Chapel of the Drowned Saint",
+   "Saltwick Market Square"
+  ],
+  "timeline": [
+   {
+    "t": 33.269,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 33.269,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 34.641,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 34.641,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "verb": "go",
+  "clicked": "I go to Chapel Door.",
+  "sentence": "I go to Chapel Door.",
+  "destinationId": "85517e65-2054-5126-84ca-8fd92400e3b7",
+  "destination": "Saltwick Market Square",
+  "sheetBeforeClick": true,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 21.683,
+  "walk": [],
+  "arrivedS": 22.073,
+  "opened": {
+   "view": "scene",
+   "location": "5b3893ec-f15a-585a-9ae8-d57b786f0535"
+  },
+  "placeAfter": "Chapel of the Drowned Saint",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 22.073,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 22.073,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "Chapel of the Drowned Saint",
+   "Saltwick Market Square"
+  ],
+  "timeline": [
+   {
+    "t": 26.28,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 26.28,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 28.004,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 28.004,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "verb": "look",
+  "clicked": "I examine Altar.",
+  "sentence": "I examine Altar.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 32.029,
+  "walk": [],
+  "arrivedS": 32.627,
+  "opened": {
+   "view": "scene",
+   "location": "5b3893ec-f15a-585a-9ae8-d57b786f0535"
+  },
+  "placeAfter": "Chapel of the Drowned Saint",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 32.627,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 32.627,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "Chapel of the Drowned Saint",
+   "Saltwick Market Square"
+  ],
+  "timeline": [
+   {
+    "t": 38.1,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 38.1,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 40.065,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 40.065,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "verb": "look",
+  "clicked": "I examine Benches.",
+  "sentence": "I examine Benches.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 24.778,
+  "walk": [],
+  "arrivedS": 25.21,
+  "opened": {
+   "view": "scene",
+   "location": "5b3893ec-f15a-585a-9ae8-d57b786f0535"
+  },
+  "placeAfter": "Chapel of the Drowned Saint",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "sketchFromSendS": 25.21,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 25.21,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "Chapel of the Drowned Saint",
+   "Saltwick Market Square"
+  ],
+  "timeline": [
+   {
+    "t": 30.494,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 30.494,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 32.664,
+    "event": "stage",
+    "place": "Chapel of the Drowned Saint",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 32.664,
+    "event": "stage",
+    "place": "Saltwick Market Square",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
+ }
+]
