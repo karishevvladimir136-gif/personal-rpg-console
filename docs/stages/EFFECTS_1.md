@@ -121,3 +121,10 @@ Two forms from Friends & Fables, taken as form only:
   d20 glyph with the modifier badge and «= total», party cards in the campaign's party colour, foes in the foe colour —
   drawn from the rules' initiative record (we roll it already); shown once in the ribbon when the fight opens and
   collapsed to the turn-order row along the picture's top (Part 2 item 4) after. Reduced-motion: no dice animation.
+- *Amendment 2, continued (22:11 LA, the owner on their zoomed battle map: «клетки — точно оставляем; пунктиром радиус
+  показывается; колёсиком приближать и отдалять»):* the grid stays, always, in battle (quiet lines; the `#` toggle only
+  changes their weight); **hover on a cell or token shows «(x, y) · name»**; **the range radius** of the acting token's
+  chosen weapon or spell as a dotted circle round it (LIVE2D_1 Part 2's ring, now on the picture), the area template inside
+  it on a spell; **mouse-wheel zoom** centred on the cursor and drag-to-pan (the +/− buttons stay for touch), «fit» back to
+  the whole field; the turn-order row collapsible. The same hover and zoom on the region and town maps («(x, y)» there is
+  the mark's name only).
