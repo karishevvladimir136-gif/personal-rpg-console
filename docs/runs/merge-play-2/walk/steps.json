@@ -153,5 +153,48 @@
     "detail": "7mr9xh none"
    }
   ]
+ },
+ {
+  "n": 3,
+  "verb": "use",
+  "clicked": "I examine Ground window.",
+  "sentence": "I use Ground window.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 25.074,
+  "walk": [],
+  "arrivedS": 25.174,
+  "opened": {
+   "view": "scene",
+   "location": "20436042-941a-5ab9-91ed-a864e32d9056"
+  },
+  "placeAfter": "The dues clerk's house",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "layout": "2d",
+  "cards": {
+   "roll": 0,
+   "damage": 0,
+   "change": 0,
+   "toast": 0,
+   "page": "open"
+  },
+  "retriedAfterConflict": false,
+  "mapStage": "",
+  "mapPainting": "no",
+  "sketchFromSendS": 25.174,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 25.174,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "The dues clerk's house",
+   "Chandler's Steps, behind the Tide Office, Kestrel Quay"
+  ],
+  "timeline": []
  }
 ]
