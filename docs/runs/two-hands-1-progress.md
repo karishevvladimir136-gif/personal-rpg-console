@@ -123,3 +123,21 @@ Written by Claude Opus 5.5 (the session did not offer Fable 5.2).
   repaint at all; the bookkeeper's record diff naming a feature is listed for the owner (report, «what the DM loop would need»).
 - Tests: 5 for the rule (layers, figures, patch and full, the DM cannot order a repaint, the sheet diff); the file 18/18.
   Typecheck ✓, lint ✓.
+
+## Part 5 — the stopwatch and proof
+
+- The paying server: `env -i` with only the system basics, the proxy, the sandbox's own values, `ANTHROPIC_PROVIDER=openrouter`,
+  `OPENROUTER_API_KEY`, `FAL_KEY` and the door preload (OpenRouter pinned, the ledger, the $10 guard). The production build
+  was tried first: the wizard's world step stayed on «Loading Worlds…» (a race in the library screen when «New campaign» is
+  pressed before its world list arrives; it happened every time on `next start` here) → the walk-through ran on the dev
+  server; `next dev` after `next build` in the same checkout gave «Unexpected end of JSON input» until `.next` was removed.
+- The wizard (`two-hands-1-walk.mjs wizard`): «The Ember Fens», Ysolde Marr, Claude Opus 5.5 medium/high, three looks (the
+  first picked), the opening, Play. The first paid try stopped at the look pick (my script; $0.19 for a hero and three looks).
+- Twelve steps (`two-hands-1-walk.mjs play`): 12/12 committed; 11 clicks + 1 typed (into Saltwick — the records held only the
+  tollgate and Hill Road); no «talk» (no person on record as present). Fixed on the way: the composer holds the finished
+  turn's attempt a few seconds after the record says «committed» (the script waits for a free box); the surface looked the
+  painting up in the pictures board, which refreshes on its own schedule (now the scene record's picture id is enough); the
+  script's arrival mark (step 4 was taken while the old scene was on screen — its times come from the lifecycle timeline).
+- The patch on the real painter (synthetic «benches → broken» saved through the store's `scene.save`): settle → patch → Nano
+  edit 18 s → paste-back → adopted.
+- Ledger **$5.23** (55 calls, 0 refused, 0 stops): `docs/runs/two-hands-1-ledger.json`; stopwatch `walk/stopwatch.md`.

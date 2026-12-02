@@ -148,9 +148,11 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   const mapView = useMemo(() => mapViewOf({ tree, placements }), [tree, placements]);
 
   const pictureOf = useCallback((pictureId: string) => {
-    // Same origin (the renderer draws it as a texture): the place's painting through the lifecycle's own door.
+    // Same origin (the renderer draws it as a texture): the place's painting through the lifecycle's own door. The scene
+    // record's picture id is enough (the server sets it only on a ready painting); the pictures board, read on its own
+    // schedule, only gives the exact size when it already has the row (Nano Banana Pro's 16:9 1K otherwise).
     const picture = pictures?.board.pictures.find((row) => row.id === pictureId && row.status === "ready");
-    return picture ? { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(picture.id)}`, width: picture.width ?? 1376, height: picture.height ?? 768 } : null;
+    return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(pictureId)}`, width: picture?.width ?? 1376, height: picture?.height ?? 768 };
   }, [pictures, campaignId]);
   const scene = useMemo(() => (view.kind === "scene" ? sceneStateOf({ snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
     [view, data, board, presentIds, language, pictureOf]);
