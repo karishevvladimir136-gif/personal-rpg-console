@@ -3,7 +3,7 @@
 // (formula · tiles · painting), then one row per fight and device with the three looks
 // side by side, and one sheet per look and device.
 //   node scripts/engine/engine-2d-3b-shoot.mjs <base-url> <out-dir> looks [extra-query]
-//   node scripts/engine/engine-2d-3b-shoot.mjs <base-url> <out-dir> route <prefix> <path-and-query>   (one route: every state)
+//   node scripts/engine/engine-2d-3b-shoot.mjs <base-url> <out-dir> route <prefix> <path-and-query> [state,state…]   (one route: every state, or those named)
 // Waits for the renderer to ack each state it drew. Synthetic preview only; nothing is sent.
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -21,14 +21,14 @@ const tool = (args) => { const done = spawnSync("python3", ["-I", "scripts/engin
 const browser = await chromium.launch();
 const errors = [];
 
-async function shoot(prefix, route) {
+async function shoot(prefix, route, only = null) {
   const shots = [];
   for (const device of devices) {
     const context = await browser.newContext(device);
     const page = await context.newPage();
     page.on("pageerror", (error) => errors.push(`${prefix} ${device.name}: ${String(error).slice(0, 300)}`));
     await page.goto(`${base}/preview/live2d/${route}`, { waitUntil: "domcontentloaded" });
-    const ids = await page.$$eval("button[data-state]", (rows) => rows.map((row) => row.dataset.state));
+    const ids = (await page.$$eval("button[data-state]", (rows) => rows.map((row) => row.dataset.state))).filter((id) => !only || only.includes(id));
     for (const id of ids) {
       await page.$eval(`button[data-state="${id}"]`, (button) => button.click());
       await page.waitForFunction((want) => {
@@ -37,7 +37,7 @@ async function shoot(prefix, route) {
         return m && pressed && m.dataset.drawnKey === m.dataset.stateKey;
       }, id, { timeout: 180_000 });
       await page.waitForTimeout(350);
-      const look = await page.evaluate(() => document.querySelector("[data-look]")?.dataset.look ?? "");
+      const look = await page.evaluate(() => { const wrap = document.querySelector("[data-look]"); return wrap ? `${wrap.dataset.look}${Number(wrap.dataset.pictured) ? ` · ${wrap.dataset.pictured} pictured` : ""}` : ""; });
       const clip = await page.evaluate(() => { const r = document.querySelector("[data-reach], [data-gallery]").getBoundingClientRect(); return { x: r.x, y: r.y + window.scrollY, width: r.width, height: r.height }; });
       const file = `${prefix}-${id}-${device.name}.jpg`;
       await page.screenshot({ path: path.join(outDir, file), clip, type: "jpeg", quality: 80, fullPage: true, timeout: 120_000 });
@@ -48,14 +48,14 @@ async function shoot(prefix, route) {
   }
   for (const device of devices) {
     const rows = shots.filter((row) => row.device === device.name);
-    tool(["grid", path.join(outDir, `${prefix}-sheet-${device.name}.jpg`), "4", device.name === "desktop" ? "480" : "300", ...rows.map((row) => `${row.id}=${path.join(outDir, row.file)}`)]);
+    if (rows.length > 2) tool(["grid", path.join(outDir, `${prefix}-sheet-${device.name}.jpg`), "4", device.name === "desktop" ? "480" : "300", ...rows.map((row) => `${row.id}=${path.join(outDir, row.file)}`)]);
   }
   return shots;
 }
 
 if (mode === "route") {
-  const [prefix, route] = rest;
-  const shots = await shoot(prefix, route);
+  const [prefix, route, only] = rest;
+  const shots = await shoot(prefix, route, only ? only.split(",") : null);
   writeFileSync(path.join(outDir, `${prefix}-shots.json`), JSON.stringify(shots, null, 1) + "\n");
 } else {
   const extra = rest[0] ? `&${rest[0]}` : "";

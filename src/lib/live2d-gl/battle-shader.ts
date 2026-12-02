@@ -5,7 +5,11 @@
 // fire, lamp), light and sight from our geometry, the hero's legal moves, then the
 // tokens. No sprites, no textures but one small data texture of the cells.
 
-import { FIGURE, MATERIAL, NOISE } from "./glsl.ts";
+import { MATERIAL, NOISE } from "./glsl.ts";
+import { FIGURE2_GLSL } from "./figures-2x.ts";
+
+/** ENGINE_2D_3B Part 2: the token pictures sit in one atlas, a slot per token of the state: 8 across, 4 down. */
+export const TOKEN_ATLAS = { cols: 8, rows: 4, slot: 128 } as const;
 
 export const MAX_TOKENS = 32;
 
@@ -33,13 +37,14 @@ uniform int uTileOn;        // 1 when the atlas is loaded; else the formula draw
 uniform sampler2D uPaint;   // ENGINE_2D_3B Part 1: a painting of this field from above, the whole grid edge to edge
 uniform int uPaintOn;       // 1 when the painting is loaded: it is the ground and its features; else tiles or the formula
 uniform int uGridAll;       // 1: the whole grid, faint; 0: lines only round the hero's legal moves
+uniform sampler2D uTokens;  // ENGINE_2D_3B Part 2: the token pictures (premultiplied alpha), slot i for token i
 out vec4 outColor;
 
 const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 
 ${NOISE}
-${FIGURE}
+${FIGURE2_GLSL}
 // R: kind (bits 0-2) | its material (bits 3-5); G: light (0-2) | seen << 2 | burning << 3 | lamp << 4; B: reach; A: the ground's material.
 ivec4 cellData(ivec2 c) {
   if (c.x < 0 || c.y < 0 || c.x >= uGrid.x || c.y >= uGrid.y) return ivec4(0, 6, 0, 0);
@@ -206,21 +211,40 @@ void main() {
     float rim = min(min(fine.x, 1.0 - fine.x), min(fine.y, 1.0 - fine.y));
     if (strong ? rim < line * 2.0 : edge) c = mix(c, BRONZE * 1.15, strong ? 0.95 : 0.6);
   }
-  // Tokens (ENGINE_2D_1 Part 4): small pixel figures — party verdigris, foes rust, others grey; the hero's gold belt and
-  // ring; whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet.
+  // Tokens (ENGINE_2D_3B Part 2): figures twice ENGINE_2D_1's size — as wide as the cell, a head and three quarters of
+  // a cell tall, feet on the cell's lower edge — party verdigris, foes rust, others grey; the hero's gold belt and ring;
+  // whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet. A token that has a
+  // picture is drawn with it instead, in the cell, over the same shadow and rings. The renderer sends them back to
+  // front (by row), so a figure in front stands over the one behind it.
   for (int i = 0; i < ${MAX_TOKENS}; i++) {
     if (i >= uTokCount) break;
     vec4 a = uTok[i]; vec4 b = uTokB[i];
-    vec2 fa = floor((gq - a.xy) * PX);
-    if (fa.x < -1.0 || fa.y < -1.0 || fa.x > 16.0 || fa.y > 16.0) continue;
+    vec2 ap = (g - a.xy) * PX;                       // art pixels from the cell's corner
+    if (ap.x < -8.0 || ap.y < -14.0 || ap.x >= 24.0 || ap.y >= 21.0) continue;
+    vec2 fa = floor(ap);
+    vec2 hp = (floor(ap * 2.0) + 0.5) / 2.0;         // half art pixels: the shadow and the rings
     int side = int(a.z + 0.5), flags = int(a.w + 0.5);
-    bool hero = (flags & 1) == 1, acting = (flags & 2) == 2, down = (flags & 4) == 4;
-    float r = length((fa + 0.5 - vec2(8.0, 14.0)) / vec2(6.5, 2.4));
-    if (r < 0.8) c *= 0.55;
-    if (hero && r >= 0.8 && r < 1.05) c = BRONZE * 1.1;
-    if (acting && r >= 1.05 && r < 1.4) c = mix(c, vec3(1.0, 0.92, 0.7), 0.5 + 0.3 * sin(uTime * 4.0));
-    vec4 col = figureColor(ivec2(fa), side, hero, down, int(b.z + 0.5), b.w);
-    if (col.a > 0.0) c = col.rgb * (0.62 + 0.38 * L);
+    bool hero = (flags & 1) == 1, acting = (flags & 2) == 2, down = (flags & 4) == 4, pictured = (flags & 8) == 8;
+    float r = length((hp - vec2(8.0, 14.0)) / vec2(7.0, 2.6));
+    if (r < 0.86) c *= 0.55;
+    if (hero && r >= 0.86 && r < 1.08) c = BRONZE * 1.1;
+    if (acting && r >= 1.08 && r < 1.42) c = mix(c, vec3(1.0, 0.92, 0.7), 0.5 + 0.3 * sin(uTime * 4.0));
+    float shade = 0.62 + 0.38 * L;
+    if (pictured) {
+      // the picture's square: a cell and six tenths (TOKEN_CELLS), centred a pixel above the cell's centre — about
+      // the procedural figure's reach; lifted a little, since the pictures are painted in muted colours
+      vec2 uv = (ap - vec2(8.0 - ${(1.6 * 8).toFixed(1)}, 7.0 - ${(1.6 * 8).toFixed(1)})) / ${(1.6 * 16).toFixed(1)};
+      if (uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0) {
+        if (down) uv = vec2(uv.y, 1.0 - uv.x);
+        vec4 t = texture(uTokens, (vec2(float(i % ${TOKEN_ATLAS.cols}), float(i / ${TOKEN_ATLAS.cols})) + 0.02 + uv * 0.96) / vec2(${TOKEN_ATLAS.cols}.0, ${TOKEN_ATLAS.rows}.0));
+        if (down) t.rgb = mix(t.rgb, vec3(dot(t.rgb, vec3(0.3, 0.59, 0.11))), 0.7) * 0.8;
+        c = c * (1.0 - t.a) + min(t.rgb * 1.3, vec3(t.a)) * shade;
+      }
+    } else {
+      ivec2 q = down ? ivec2(int(fa.y), int(fa.x) + 6) : ivec2(int(fa.x), int(fa.y) + 12);
+      vec4 col = figure2Color(q, side, hero, down, int(b.z + 0.5), b.w);
+      if (col.a > 0.0) c = col.rgb * shade;
+    }
     if (b.y > 0.5 && side != 0 && fa.y == 15.0 && fa.x >= 2.0 && fa.x <= 13.0) {
       c = (fa.x - 2.0) / 12.0 < b.x ? vec3(0.82, 0.2, 0.14) : vec3(0.08, 0.06, 0.05);
     }

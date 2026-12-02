@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ford-2",
+  "device": "desktop",
+  "file": "way-tokens-ford-2-desktop.jpg",
+  "look": "painting · 3 pictured"
+ },
+ {
+  "id": "winter-1",
+  "device": "desktop",
+  "file": "way-tokens-winter-1-desktop.jpg",
+  "look": "painting · 6 pictured"
+ },
+ {
+  "id": "inn-1",
+  "device": "desktop",
+  "file": "way-tokens-inn-1-desktop.jpg",
+  "look": "painting · 6 pictured"
+ },
+ {
+  "id": "hall-1",
+  "device": "desktop",
+  "file": "way-tokens-hall-1-desktop.jpg",
+  "look": "painting · 5 pictured"
+ },
+ {
+  "id": "ford-2",
+  "device": "phone",
+  "file": "way-tokens-ford-2-phone.jpg",
+  "look": "painting · 3 pictured"
+ },
+ {
+  "id": "winter-1",
+  "device": "phone",
+  "file": "way-tokens-winter-1-phone.jpg",
+  "look": "painting · 6 pictured"
+ },
+ {
+  "id": "inn-1",
+  "device": "phone",
+  "file": "way-tokens-inn-1-phone.jpg",
+  "look": "painting · 6 pictured"
+ },
+ {
+  "id": "hall-1",
+  "device": "phone",
+  "file": "way-tokens-hall-1-phone.jpg",
+  "look": "painting · 5 pictured"
+ }
+]

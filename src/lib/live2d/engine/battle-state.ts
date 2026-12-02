@@ -22,7 +22,12 @@ export const THEMES = {
 export type EngineFeature = { key: string; kind: FeatureKind; label: string; cells: [number, number][]; cover: Cover | null; heightFeet: number | null };
 /** ENGINE_2D_1 Part 4: `role` — the class word the fighter's record holds (a character sheet's role), else null; the
  * renderer draws a weapon hint from it. */
-export type EngineToken = { id: string; name: string; initials: string; side: Side; x: number; y: number; hero: boolean; active: boolean; down: boolean; hp: { current: number; max: number } | null; role: string | null };
+export type EngineToken = { id: string; name: string; initials: string; side: Side; x: number; y: number; hero: boolean; active: boolean; down: boolean; hp: { current: number; max: number } | null; role: string | null;
+  /** ENGINE_2D_3B Part 2: a small top-down token picture drawn where the procedural figure would be (same shadow, ring
+   * and HP bar); `key` names what it was made for — campaign, entity (or foe kind) and revision. Absent or null, or a
+   * picture that does not load: the procedural figure. */
+  portrait?: TokenPortrait | null };
+export type TokenPortrait = { url: string; key: string };
 /** A legal move of the hero this turn: the cell, its cost, and the exact words for the action box. */
 export type EngineReach = { x: number; y: number; feet: number; intent: string };
 export type EngineBattleState = {
@@ -65,6 +70,16 @@ export function battleFieldKey(state: Pick<EngineBattleState, "grid" | "theme" |
 export function withBattlePainting(state: EngineBattleState, painting: BattlePainting | null | undefined): EngineBattleState {
   if (!painting || painting.key !== battleFieldKey(state)) return state;
   const { key: _old, ...body } = { ...state, battlePainting: painting };
+  void _old;
+  return { ...body, key: engineHash(JSON.stringify(body)) };
+}
+
+/** The state with token pictures attached to the tokens that have one (by token id); the others keep the procedural figure. */
+export function withTokenPortraits(state: EngineBattleState, portraitOf: (token: EngineToken) => TokenPortrait | null | undefined): EngineBattleState {
+  let any = false;
+  const tokens = state.tokens.map((row) => { const portrait = portraitOf(row); if (!portrait) return row; any = true; return { ...row, portrait }; });
+  if (!any) return state;
+  const { key: _old, ...body } = { ...state, tokens };
   void _old;
   return { ...body, key: engineHash(JSON.stringify(body)) };
 }

@@ -20,3 +20,5 @@
 /* ENGINE_2D_3B: the whole-grid switch, bottom left (the grid is otherwise drawn only round the legal moves). */
 .grid { position: absolute; left: 8px; bottom: 8px; width: 40px; height: 40px; border: 1px solid #6b5535; border-radius: 8px; background: #14110ee6; color: var(--gold); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.75; }
 .grid[aria-pressed="true"] { opacity: 1; background: #3a2c17f0; }
+/* ENGINE_2D_3B Part 2: a figure's two-letter mark beside it (the battle map; the scene keeps .mark above its people). */
+.side { position: absolute; border-radius: 3px; background: #0d0c0bcc; color: #f6efe0; font-weight: 700; text-align: center; white-space: nowrap; }

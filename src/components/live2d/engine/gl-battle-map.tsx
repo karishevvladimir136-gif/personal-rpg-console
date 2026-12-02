@@ -48,14 +48,18 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
     if (!made) { queueMicrotask(() => setFailed("WebGL2 is not available in this browser.")); return; }
     renderer.current = made;
     callbacks.current.onReady(made.info);
-    let frame = 0, last = 0, acked: string | null = null;
+    let frame = 0, last = 0, seen = 0, late = 0, acked: string | null = null;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
-      if (now - last < 32) return; // ~30 frames a second is enough for water and fire
+      // ENGINE_2D_3B: where frames come late (a machine drawing in software), draw fewer of them — down to four a
+      // second — so the page keeps answering; a state not yet acknowledged is always drawn at once.
+      late = now - seen > 90 ? Math.min(7, late + 1) : Math.max(0, late - 1);
+      seen = now;
+      if (now - last < 32 * (1 + late) && acked !== null) return; // ~30 frames a second is enough for water and fire
       last = now;
       const key = made.frame((now - start) / 1000);
-      if (key && key !== acked) { acked = key; if (wrap.current) wrap.current.dataset.look = made.look(); callbacks.current.onDrawn(key); }
+      if (key && key !== acked) { acked = key; if (wrap.current) { wrap.current.dataset.look = made.look(); wrap.current.dataset.pictured = String(made.pictured()); } callbacks.current.onDrawn(key); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
@@ -93,7 +97,24 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
   });
   // ENGINE_2D_3B Part 1: a feature's name goes beside the feature — above, below, right or left of its block of cells,
   // never on them, on no token and on no other name (battle-labels.ts).
-  const tokenBoxes = layout ? state.tokens.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return { key: `token-${row.id}`, left: at.left - at.size / 2, top: at.top - at.size / 2 - 16, width: at.size, height: at.size + 16 }; }) : [];
+  // ENGINE_2D_3B Part 2: a figure is as wide as its cell and stands three quarters of a cell above it; its two-letter
+  // mark sits beside it at head height — to the right, or to the left when another figure stands there.
+  const taken = new Set(state.tokens.map((row) => `${row.x},${row.y}`));
+  const featureCells = new Set(state.features.flatMap((row) => row.cells.map(([x, y]) => `${x},${y}`)));
+  const marks = layout ? state.tokens.map((row) => {
+    const at = cellCentreCss(layout, row.x, row.y), width = row.initials.length * 9 + 8, height = 17;
+    const blocked = (dx: number) => taken.has(`${row.x + dx},${row.y}`) || taken.has(`${row.x + dx},${row.y - 1}`);
+    const busy = (dx: number) => blocked(dx) || featureCells.has(`${row.x + dx},${row.y}`) || featureCells.has(`${row.x + dx},${row.y - 1}`);
+    // to the right unless a figure or a feature is there and the left is free; never over another figure if a side is clear
+    const right = !busy(1) || (busy(-1) && (!blocked(1) || blocked(-1)));
+    const left = right ? at.left + at.size / 2 + 1 : at.left - at.size / 2 - 1 - width;
+    return { id: row.id, name: row.name, initials: row.initials, left: Math.max(0, Math.min((size?.w ?? width) - width, left)), top: Math.max(0, at.top - at.size / 2 - (row.down || row.portrait ? 0 : at.size * 0.45) - height / 2), width, height };
+  }) : [];
+  const tokenBoxes = layout ? state.tokens.flatMap((row, i) => {
+    const at = cellCentreCss(layout, row.x, row.y), rise = row.down ? 0 : row.portrait ? at.size * 0.3 : at.size * 0.75;
+    return [{ key: `token-${row.id}`, left: at.left - at.size / 2, top: at.top - at.size / 2 - rise, width: at.size, height: at.size + rise },
+      { key: `mark-${row.id}`, left: marks[i].left, top: marks[i].top, width: marks[i].width, height: marks[i].height }];
+  }) : [];
   const gridButtonBox = size ? { left: 0, top: size.h - 56, width: 56, height: 56 } : null;
   const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
     key: row.key, text: row.label,
@@ -126,11 +147,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
       {layout && (
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
-          {state.tokens.map((row) => {
-            const at = cellCentreCss(layout, row.x, row.y);
-            // ENGINE_2D_1 Part 4: the two-letter mark rides above the figure's head, never on it.
-            return <span key={row.id} className={s.mark} style={{ left: at.left, top: at.top - at.size / 2 + 3, fontSize: 13 }} title={row.name}>{row.initials}</span>;
-          })}
+          {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13 }} title={row.name}>{row.initials}</span>)}
         </div>
       )}
       <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка целиком" : "Whole grid"} aria-label={state.language === "ru" ? "Сетка целиком" : "Whole grid"} onClick={() => setGridAll((value) => !value)}>#</button>

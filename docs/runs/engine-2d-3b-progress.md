@@ -67,3 +67,33 @@ Branch `claude/engine-2d-3b` from `origin/claude/engine-2d-2` (3b7e89e3, which c
   two legal cells drawn once); a button (bottom left, `#`) shows the whole grid, faint.
 - **Labels**: beside the feature's block of cells — above, below, right or left of it — never on its own cells, a
   token or another name (`battle-labels.ts`).
+- **Chosen per fight** (`paint/measure.md`, `public/preview/live2d/battle/paintings.json`): ford — prompt 3, lair — prompt
+  2, winter — prompt 3, mine, village, inn, hall — prompt 2. Four add nothing (winter, mine, village, hall); three are
+  shown but marked not accepted: the ford (one boulder added), the lair (the ledge painted as a slab to the corner),
+  the inn (a table added by the wall).
+- Screenshots (production `next start`, headless Chromium, software GL): 12 states × formula · tiles · painting ×
+  desktop / phone = 72, the painting drawn on 24 of 24 painted shots; `rows/battle-<state>-<device>.jpg`.
+  A painted shot took about 25 s here: the painted map is drawn at 64 px a cell and this container draws in software.
+
+## Part 2 — figures
+
+- **Procedural figures at twice the size** (`src/lib/live2d-gl/figures-2x.ts`): one list of rectangles on a 16 × 28
+  grid of art pixels (ENGINE_2D_1's body: 8 × 14) — as wide as the cell, 27 pixels tall, feet on the cell's lower edge;
+  a head of 8 × 9 with eyes, a weapon two pixels thick from the class word (sword and shield, bow and quiver, staff,
+  two daggers, mace, axe); the side's colour kept; the fallen lie across the cell, greyed; the hero's gold ring and the
+  acting figure's ring of light under the feet; the shadow two pixels wider than the feet. The shader's function and
+  the test's measurements are generated from the same list. Tokens are drawn back to front by row.
+  `figures.ts` (shared with 3A) and `glsl.ts` are unchanged: the scene and the region keep ENGINE_2D_1's figure.
+- **The two-letter mark** sits beside the figure at head height (right; left when a figure or a feature is there).
+- **Token pictures**: eight on Nano Banana Pro edit with the style reference, on flat magenta keyed out locally
+  (border flood + the key colour wherever it is + de-spill at the edge), 256 × 256 RGBA, named by cache key
+  (`greywater-<entity or kind>-r1.png`). Two trial tokens on FLUX.2 [pro] edit came back as front-view figurines with
+  cast shadows on a textured pink — not top-down, not keyable: dropped. The prompt is built from a closed table (a
+  class's armour and weapon, or a foe kind, and the side's colour): no name can enter it.
+  `EngineToken.portrait` (url, key); the renderer loads each picture once, draws them into one atlas and draws a
+  pictured token in the figure's place (a cell and six tenths square) over the same shadow, rings and HP bar; a
+  token with no picture, or whose picture fails, keeps its figure. With pictures the map is drawn at 64 px a cell.
+- A slip: the construct came back on white with a magenta disc behind it; the keying now removes the key colour
+  wherever it is, not only from the border.
+- The gallery: `/preview/live2d/gl?set=figures` (two states: the figures; the tokens over their procedural twins).
+- A frame-rate back-off in the battle map: where frames come late (software drawing), fewer are drawn.

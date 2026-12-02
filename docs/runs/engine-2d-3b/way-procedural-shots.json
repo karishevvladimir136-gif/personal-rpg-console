@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ford-2",
+  "device": "desktop",
+  "file": "way-procedural-ford-2-desktop.jpg",
+  "look": "painting"
+ },
+ {
+  "id": "winter-1",
+  "device": "desktop",
+  "file": "way-procedural-winter-1-desktop.jpg",
+  "look": "painting"
+ },
+ {
+  "id": "inn-1",
+  "device": "desktop",
+  "file": "way-procedural-inn-1-desktop.jpg",
+  "look": "painting"
+ },
+ {
+  "id": "hall-1",
+  "device": "desktop",
+  "file": "way-procedural-hall-1-desktop.jpg",
+  "look": "painting"
+ },
+ {
+  "id": "ford-2",
+  "device": "phone",
+  "file": "way-procedural-ford-2-phone.jpg",
+  "look": "painting"
+ },
+ {
+  "id": "winter-1",
+  "device": "phone",
+  "file": "way-procedural-winter-1-phone.jpg",
+  "look": "painting"
+ },
+ {
+  "id": "inn-1",
+  "device": "phone",
+  "file": "way-procedural-inn-1-phone.jpg",
+  "look": "painting"
+ },
+ {
+  "id": "hall-1",
+  "device": "phone",
+  "file": "way-procedural-hall-1-phone.jpg",
+  "look": "painting"
+ }
+]

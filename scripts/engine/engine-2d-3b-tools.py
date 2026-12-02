@@ -89,8 +89,8 @@ def overlay(src, out, cols, rows, cells):
 
 
 def key(src, out, size=256):
-    """The flat background (the colour of the picture's corners) made transparent with a soft edge; the token cut to
-    its own square with a small margin."""
+    """The flat background (the colour of the picture's corners, flooded in from the border) and the key colour
+    (magenta, wherever it is) made transparent with a soft edge; the token cut to its own square with a small margin."""
     im = Image.open(src).convert("RGB")
     w, h = im.size
     px = im.load()
@@ -116,6 +116,27 @@ def key(src, out, size=256):
         ap[x, y] = 0 if d <= lo else int(255 * (d - lo) / (hi - lo))
         if d <= lo:
             stack.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+    # the key colour itself goes wherever it is — a pocket the border flood cannot reach (inside a drawn bow), or a
+    # magenta disc the painter put on a white picture: no token holds pure magenta
+    for y in range(512):
+        for x in range(512):
+            r, g, b = sp[x, y]
+            dm = ((r - 255) ** 2 + g ** 2 + (b - 255) ** 2) ** 0.5
+            if dm < 110:
+                ap[x, y] = min(ap[x, y], 0 if dm <= 60 else int(255 * (dm - 60) / 50))
+    # the edge: one pixel of the token given up (the background's colour bleeds into it), then softened; and the
+    # background's magenta taken out of the pixels within three of the edge (where red and blue both stand over green)
+    from PIL import ImageFilter
+    alpha = alpha.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))
+    ap = alpha.load()
+    band = alpha.point(lambda v: 255 if v < 128 else 0).filter(ImageFilter.MaxFilter(7)).load()
+    for y in range(512):
+        for x in range(512):
+            if band[x, y] and ap[x, y]:
+                r, g, b = sp[x, y]
+                spill = min(r, b) - g - 24
+                if spill > 0:
+                    sp[x, y] = (r - spill, g, b - spill)
     box = alpha.point(lambda v: 255 if v > 40 else 0).getbbox()
     if not box:
         raise SystemExit("nothing left after keying")
