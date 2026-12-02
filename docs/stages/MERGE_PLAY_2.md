@@ -134,3 +134,13 @@ the campaign's accent, 60 % opacity) or nothing when the text box has focus; the
 touch-hold and on keyboard focus; a thing the DM named this turn (in «now») may pulse once. One toggle in Settings → World
 style: «Show all hotspots». The battle grid and the map marks are not changed by this. Screenshots of the same scene at
 rest and on hover in the report.
+
+## Amendment 6 (2026-12-01 21:01 LA, the owner on the walk-through's town map: «и вот тут какая-то ну такое…») — the first frame is the (b) render, and maps paint too
+The town map shown in play was the **painter's colour-coded sketch** (kind colours for the lots, land rings) — made for
+Nano, not for eyes. On the merged branch: (1) **the first frame the player sees is the (b) render** (ENGINE_2D_1's
+procedural town and region: roofs in one palette, streets, the square, the land classes as land) — the colour-coded
+sketch stays an internal PNG that only the painter receives; the same for scenes (the (b) scene, not the flat-colour
+sketch). (2) **The region map and the town map enter the place lifecycle** exactly as scenes do (if TWO_HANDS_1's report
+says they do not yet): sketch → Nano edit with the map twin of the style reference (amendment 4) → the painting fades in
+over the (b) render; prepared on approach like any place (the town when its region route is taken; the region at
+campaign start). Screenshots of a town at its first frame and after the painting in the report.
