@@ -200,3 +200,13 @@ its branch when this stage starts; otherwise a second, small merge brings it ont
   at the ribbon's foot: «2 damage rolls remaining · Roll all ▾ · one by one», each roll becoming its card as it lands; **one
   card per attack** on a multi-attack spell (three rays → three cards, the DM's line between saying which hit); **the
   resource line** after a cast — «Scorching Ray (level 2) · level-2 slot used ●○○» with the slot dots from the sheet.
+
+## Amendment 11 (2026-12-01 22:19 LA, the owner on their DM asking «who should the five darts target?»: «очень хороший момент — ДМ спрашивает и уточняет») — the choice stays the player's
+On the merged branch, in step 3 (the DM-side fixes): **when an action leaves a choice that is the player's — targets,
+how to split darts or healing, which of several doors, upcast level — the DM asks one question and does not resolve**;
+the turn is not advanced, no roll is made, the resource is not spent until the answer (theirs spends the slot first; ours
+waits). One line in the DM's instructions beside the content block, with a test on a fixture turn («magic missile at
+level 3, two foes present» → a question, no roll). On the surface (TWO_HANDS): the question carries **choice chips** in the
+ribbon, and the picture offers the same choice by click — the two cultists' tokens light as targets, each click adds a
+dart («3 · 2»), Enter sends the split as the sentence. The owner's test game looks for it: cast something with a choice
+and see whether the DM asks.
