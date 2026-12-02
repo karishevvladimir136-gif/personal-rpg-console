@@ -114,22 +114,23 @@ export async function rulerThings(id, sketchDir, words) {
   return { place: name, map: false, things: sheet.features.filter((row) => known[row.key]).map((row) => ({ key: row.key, ...known[row.key], shape: row.shape ?? null, label: row.label, description: row.description ?? "", kind: row.kind })) };
 }
 
-const RULER_RESULTS = path.join(RULER_DIR, "results.json");
-const readRuler = () => (existsSync(RULER_RESULTS) ? JSON.parse(readFileSync(RULER_RESULTS, "utf8")) : {});
+// ENGINE_2D_3C: `dir` — a later stage keeps its own ruler results and crops (default: ENGINE_2D_3A's).
+const readRuler = (dir = RULER_DIR) => { const file = path.join(dir, "results.json"); return existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {}; };
 /** The ruler on one picture; a picture already measured under the same tag is not measured again (no paid step repeats). */
 export async function ruler(id, file, options = {}) {
   const { rulerCrop, rulerRequest, parseRulerReply, rulerRows, rulerSummary } = await import("../../src/lib/live2d-gl/sketch-ruler.ts");
   const { falCall } = await import("./engine-2d-3a-ledger.mjs");
   const tag = options.tag ?? path.basename(file).replace(/\.[a-z]+$/, "");
-  const all = readRuler();
+  const dir = options.dir ?? RULER_DIR;
+  const all = readRuler(dir);
   if (all[tag] && !options.again) { console.log("measured", tag); return all[tag]; }
   const sketchDir = options.sketchDir ?? "docs/runs/engine-2d-2/sketch";
   const { place, map, things } = await rulerThings(id, sketchDir, options.words ?? "old");
   const [width, height] = sizeOf(file);
   const crops = things.map((row) => rulerCrop(row, width, height));
-  mkdirSync(path.join(RULER_DIR, "crops"), { recursive: true });
+  mkdirSync(path.join(dir, "crops"), { recursive: true });
   // a repeat pass (tag «…-rN») draws the same crops: no second sheet
-  const sheet = /-r\d+$/.test(tag) ? [] : [path.join(RULER_DIR, "crops", `${tag}.jpg`)];
+  const sheet = /-r\d+$/.test(tag) ? [] : [path.join(dir, "crops", `${tag}.jpg`)];
   const done = spawnSync("python3", ["-I", "scripts/engine/sketch-crops.py", file, JSON.stringify(crops), ...sheet], { encoding: "utf8", maxBuffer: 64 << 20 });
   if (done.status !== 0) throw new Error(done.stderr);
   const images = JSON.parse(done.stdout);
@@ -143,9 +144,9 @@ export async function ruler(id, file, options = {}) {
   const items = parseRulerReply(output, request.keys);
   const rows = items ? rulerRows(items, things, width, height) : [];
   const row = { id, file, sketchDir, words: options.words ?? "old", check: CHECK_MODEL, usd: ledger.usd, parsed: !!items, width, height, rows, ...rulerSummary(rows), ...(items ? {} : { raw: output.slice(-800) }) };
-  const latest = readRuler();
+  const latest = readRuler(dir);
   latest[tag] = row;
-  writeFileSync(RULER_RESULTS, JSON.stringify(latest, null, 1) + "\n");
+  writeFileSync(path.join(dir, "results.json"), JSON.stringify(latest, null, 1) + "\n");
   console.log("ruler", tag, `found ${row.found}/${row.n}`, "max", row.max, "median", row.median, "lost", row.lost, "other", row.other, "usd", ledger.usd);
   return row;
 }

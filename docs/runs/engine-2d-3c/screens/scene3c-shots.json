@@ -1,0 +1,312 @@
+[
+ {
+  "id": "mine-old",
+  "device": "desktop",
+  "file": "scene3c-mine-old-desktop.jpg"
+ },
+ {
+  "id": "mine-A-nano",
+  "device": "desktop",
+  "file": "scene3c-mine-A-nano-desktop.jpg"
+ },
+ {
+  "id": "mine-A-gpt",
+  "device": "desktop",
+  "file": "scene3c-mine-A-gpt-desktop.jpg"
+ },
+ {
+  "id": "mine-B-nano",
+  "device": "desktop",
+  "file": "scene3c-mine-B-nano-desktop.jpg"
+ },
+ {
+  "id": "mine-B-gpt",
+  "device": "desktop",
+  "file": "scene3c-mine-B-gpt-desktop.jpg"
+ },
+ {
+  "id": "mine-C",
+  "device": "desktop",
+  "file": "scene3c-mine-C-desktop.jpg"
+ },
+ {
+  "id": "village-old",
+  "device": "desktop",
+  "file": "scene3c-village-old-desktop.jpg"
+ },
+ {
+  "id": "village-A-nano",
+  "device": "desktop",
+  "file": "scene3c-village-A-nano-desktop.jpg"
+ },
+ {
+  "id": "village-A-gpt",
+  "device": "desktop",
+  "file": "scene3c-village-A-gpt-desktop.jpg"
+ },
+ {
+  "id": "village-B-nano",
+  "device": "desktop",
+  "file": "scene3c-village-B-nano-desktop.jpg"
+ },
+ {
+  "id": "village-B-gpt",
+  "device": "desktop",
+  "file": "scene3c-village-B-gpt-desktop.jpg"
+ },
+ {
+  "id": "village-C",
+  "device": "desktop",
+  "file": "scene3c-village-C-desktop.jpg"
+ },
+ {
+  "id": "road-old",
+  "device": "desktop",
+  "file": "scene3c-road-old-desktop.jpg"
+ },
+ {
+  "id": "road-A-nano",
+  "device": "desktop",
+  "file": "scene3c-road-A-nano-desktop.jpg"
+ },
+ {
+  "id": "road-A-gpt",
+  "device": "desktop",
+  "file": "scene3c-road-A-gpt-desktop.jpg"
+ },
+ {
+  "id": "road-B-nano",
+  "device": "desktop",
+  "file": "scene3c-road-B-nano-desktop.jpg"
+ },
+ {
+  "id": "road-B-gpt",
+  "device": "desktop",
+  "file": "scene3c-road-B-gpt-desktop.jpg"
+ },
+ {
+  "id": "road-C",
+  "device": "desktop",
+  "file": "scene3c-road-C-desktop.jpg"
+ },
+ {
+  "id": "inn-old",
+  "device": "desktop",
+  "file": "scene3c-inn-old-desktop.jpg"
+ },
+ {
+  "id": "inn-A-nano",
+  "device": "desktop",
+  "file": "scene3c-inn-A-nano-desktop.jpg"
+ },
+ {
+  "id": "inn-A-gpt",
+  "device": "desktop",
+  "file": "scene3c-inn-A-gpt-desktop.jpg"
+ },
+ {
+  "id": "inn-A-gpt2",
+  "device": "desktop",
+  "file": "scene3c-inn-A-gpt2-desktop.jpg"
+ },
+ {
+  "id": "inn-B-nano",
+  "device": "desktop",
+  "file": "scene3c-inn-B-nano-desktop.jpg"
+ },
+ {
+  "id": "inn-B-gpt",
+  "device": "desktop",
+  "file": "scene3c-inn-B-gpt-desktop.jpg"
+ },
+ {
+  "id": "inn-C",
+  "device": "desktop",
+  "file": "scene3c-inn-C-desktop.jpg"
+ },
+ {
+  "id": "hall-old",
+  "device": "desktop",
+  "file": "scene3c-hall-old-desktop.jpg"
+ },
+ {
+  "id": "hall-A-nano",
+  "device": "desktop",
+  "file": "scene3c-hall-A-nano-desktop.jpg"
+ },
+ {
+  "id": "hall-A-gpt",
+  "device": "desktop",
+  "file": "scene3c-hall-A-gpt-desktop.jpg"
+ },
+ {
+  "id": "hall-B-nano",
+  "device": "desktop",
+  "file": "scene3c-hall-B-nano-desktop.jpg"
+ },
+ {
+  "id": "hall-B-gpt",
+  "device": "desktop",
+  "file": "scene3c-hall-B-gpt-desktop.jpg"
+ },
+ {
+  "id": "hall-C",
+  "device": "desktop",
+  "file": "scene3c-hall-C-desktop.jpg"
+ },
+ {
+  "id": "mine-old",
+  "device": "phone",
+  "file": "scene3c-mine-old-phone.jpg"
+ },
+ {
+  "id": "mine-A-nano",
+  "device": "phone",
+  "file": "scene3c-mine-A-nano-phone.jpg"
+ },
+ {
+  "id": "mine-A-gpt",
+  "device": "phone",
+  "file": "scene3c-mine-A-gpt-phone.jpg"
+ },
+ {
+  "id": "mine-B-nano",
+  "device": "phone",
+  "file": "scene3c-mine-B-nano-phone.jpg"
+ },
+ {
+  "id": "mine-B-gpt",
+  "device": "phone",
+  "file": "scene3c-mine-B-gpt-phone.jpg"
+ },
+ {
+  "id": "mine-C",
+  "device": "phone",
+  "file": "scene3c-mine-C-phone.jpg"
+ },
+ {
+  "id": "village-old",
+  "device": "phone",
+  "file": "scene3c-village-old-phone.jpg"
+ },
+ {
+  "id": "village-A-nano",
+  "device": "phone",
+  "file": "scene3c-village-A-nano-phone.jpg"
+ },
+ {
+  "id": "village-A-gpt",
+  "device": "phone",
+  "file": "scene3c-village-A-gpt-phone.jpg"
+ },
+ {
+  "id": "village-B-nano",
+  "device": "phone",
+  "file": "scene3c-village-B-nano-phone.jpg"
+ },
+ {
+  "id": "village-B-gpt",
+  "device": "phone",
+  "file": "scene3c-village-B-gpt-phone.jpg"
+ },
+ {
+  "id": "village-C",
+  "device": "phone",
+  "file": "scene3c-village-C-phone.jpg"
+ },
+ {
+  "id": "road-old",
+  "device": "phone",
+  "file": "scene3c-road-old-phone.jpg"
+ },
+ {
+  "id": "road-A-nano",
+  "device": "phone",
+  "file": "scene3c-road-A-nano-phone.jpg"
+ },
+ {
+  "id": "road-A-gpt",
+  "device": "phone",
+  "file": "scene3c-road-A-gpt-phone.jpg"
+ },
+ {
+  "id": "road-B-nano",
+  "device": "phone",
+  "file": "scene3c-road-B-nano-phone.jpg"
+ },
+ {
+  "id": "road-B-gpt",
+  "device": "phone",
+  "file": "scene3c-road-B-gpt-phone.jpg"
+ },
+ {
+  "id": "road-C",
+  "device": "phone",
+  "file": "scene3c-road-C-phone.jpg"
+ },
+ {
+  "id": "inn-old",
+  "device": "phone",
+  "file": "scene3c-inn-old-phone.jpg"
+ },
+ {
+  "id": "inn-A-nano",
+  "device": "phone",
+  "file": "scene3c-inn-A-nano-phone.jpg"
+ },
+ {
+  "id": "inn-A-gpt",
+  "device": "phone",
+  "file": "scene3c-inn-A-gpt-phone.jpg"
+ },
+ {
+  "id": "inn-A-gpt2",
+  "device": "phone",
+  "file": "scene3c-inn-A-gpt2-phone.jpg"
+ },
+ {
+  "id": "inn-B-nano",
+  "device": "phone",
+  "file": "scene3c-inn-B-nano-phone.jpg"
+ },
+ {
+  "id": "inn-B-gpt",
+  "device": "phone",
+  "file": "scene3c-inn-B-gpt-phone.jpg"
+ },
+ {
+  "id": "inn-C",
+  "device": "phone",
+  "file": "scene3c-inn-C-phone.jpg"
+ },
+ {
+  "id": "hall-old",
+  "device": "phone",
+  "file": "scene3c-hall-old-phone.jpg"
+ },
+ {
+  "id": "hall-A-nano",
+  "device": "phone",
+  "file": "scene3c-hall-A-nano-phone.jpg"
+ },
+ {
+  "id": "hall-A-gpt",
+  "device": "phone",
+  "file": "scene3c-hall-A-gpt-phone.jpg"
+ },
+ {
+  "id": "hall-B-nano",
+  "device": "phone",
+  "file": "scene3c-hall-B-nano-phone.jpg"
+ },
+ {
+  "id": "hall-B-gpt",
+  "device": "phone",
+  "file": "scene3c-hall-B-gpt-phone.jpg"
+ },
+ {
+  "id": "hall-C",
+  "device": "phone",
+  "file": "scene3c-hall-C-phone.jpg"
+ }
+]

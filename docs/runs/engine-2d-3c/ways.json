@@ -1,0 +1,191 @@
+{
+ "inn-a-gpt": {
+  "tag": "inn-a-gpt",
+  "kept": "inn-a-gpt",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "mine-a-gpt": {
+  "tag": "mine-a-gpt",
+  "kept": "mine-a-gpt",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "village-a-gpt": {
+  "tag": "village-a-gpt",
+  "kept": "village-a-gpt",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "road-a-gpt": {
+  "tag": "road-a-gpt",
+  "kept": "road-a-gpt",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "hall-a-gpt": {
+  "tag": "hall-a-gpt",
+  "kept": "hall-a-gpt",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "mine-a-nano": {
+  "tag": "mine-a-nano",
+  "kept": "mine-a-nano",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "village-a-nano": {
+  "tag": "village-a-nano",
+  "kept": "village-a-nano",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "road-a-nano": {
+  "tag": "road-a-nano",
+  "kept": "road-a-nano",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "inn-a-nano": {
+  "tag": "inn-a-nano",
+  "kept": "inn-a-nano",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ },
+ "hall-a-nano": {
+  "tag": "hall-a-nano",
+  "kept": "hall-a-nano-r",
+  "repaint": {
+   "tag": "hall-a-nano-r",
+   "found": 6,
+   "lost": [
+    "spear-rack"
+   ]
+  },
+  "lostAfterRepaint": [
+   "spear-rack"
+  ],
+  "found": 6,
+  "n": 7,
+  "lost": [
+   "spear-rack"
+  ]
+ },
+ "mine-b-nano": {
+  "tag": "mine-b-nano",
+  "kept": "mine-b-nano",
+  "max": 100,
+  "median": 4.1,
+  "lost": 1,
+  "other": 2,
+  "n": 7,
+  "found": 4
+ },
+ "village-b-nano": {
+  "tag": "village-b-nano",
+  "kept": "village-b-nano",
+  "max": 100,
+  "median": 100,
+  "lost": 5,
+  "other": 0,
+  "n": 7,
+  "found": 2
+ },
+ "road-b-nano": {
+  "tag": "road-b-nano",
+  "kept": "road-b-nano",
+  "max": 8.9,
+  "median": 1.3,
+  "lost": 0,
+  "other": 0,
+  "n": 7,
+  "found": 7
+ },
+ "inn-b-nano": {
+  "tag": "inn-b-nano",
+  "kept": "inn-b-nano",
+  "max": 100,
+  "median": 100,
+  "lost": 4,
+  "other": 1,
+  "n": 7,
+  "found": 2
+ },
+ "hall-b-nano": {
+  "tag": "hall-b-nano",
+  "kept": "hall-b-nano",
+  "max": 100,
+  "median": 100,
+  "lost": 1,
+  "other": 3,
+  "n": 7,
+  "found": 3
+ },
+ "mine-b-gpt": {
+  "tag": "mine-b-gpt",
+  "kept": "mine-b-gpt",
+  "max": 100,
+  "median": 2.1,
+  "lost": 1,
+  "other": 0,
+  "n": 7,
+  "found": 6
+ },
+ "village-b-gpt": {
+  "tag": "village-b-gpt",
+  "kept": "village-b-gpt",
+  "max": 5.4,
+  "median": 1.3,
+  "lost": 0,
+  "other": 0,
+  "n": 7,
+  "found": 7
+ },
+ "road-b-gpt": {
+  "tag": "road-b-gpt",
+  "kept": "road-b-gpt",
+  "max": 100,
+  "median": 2.7,
+  "lost": 1,
+  "other": 0,
+  "n": 7,
+  "found": 6
+ },
+ "inn-b-gpt": {
+  "tag": "inn-b-gpt",
+  "kept": "inn-b-gpt",
+  "max": 100,
+  "median": 3.3,
+  "lost": 1,
+  "other": 0,
+  "n": 7,
+  "found": 6
+ },
+ "hall-b-gpt": {
+  "tag": "hall-b-gpt",
+  "kept": "hall-b-gpt",
+  "max": 2.7,
+  "median": 0,
+  "lost": 0,
+  "other": 0,
+  "n": 7,
+  "found": 7
+ },
+ "inn-a-gpt2": {
+  "tag": "inn-a-gpt2",
+  "kept": "inn-a-gpt2",
+  "found": 7,
+  "n": 7,
+  "lost": []
+ }
+}

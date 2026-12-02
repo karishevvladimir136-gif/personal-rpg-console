@@ -38,6 +38,9 @@ uniform vec4 uPropC[${MAX_PROPS}];   // ENGINE_2D_2: shape (0 none, 1.. FEATURE_
 uniform int uTower;          // ENGINE_2D_2: how the theme draws a tower: 0 a timber headframe, 1 stone
 uniform vec4 uStream;        // ENGINE_2D_2: a stream across the floor where a ford is: centre row (cells), half width (cells), on (1)
 uniform int uSketch;         // ENGINE_2D_2 Part 3: 1 — the sketch: flat colours, no light, weather, shadow or figures
+uniform int uOverlay;        // ENGINE_2D_3C: (b) 1 — the things only, clear elsewhere (drawn over a painting by (a))
+uniform sampler2D uOver;     // ENGINE_2D_3C: (a) the (b) layer of the things the ruler did not find, drawn on top
+uniform int uOverOn;         // ENGINE_2D_3C: (a) 1 when there is such a layer
 uniform int uPropCount;
 uniform vec4 uFig[${MAX_FIGURES}];   // x, y (cell), side, hot
 uniform vec4 uFigB[${MAX_FIGURES}];  // weapon, seed, 0, 0
@@ -379,14 +382,15 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
   ivec4 d = cellData(cell);
   int kind = d.r, band = d.g;
   vec3 c;
-  if (kind == 3) { sky = true; c = vec3(0.0); }
+  if (uOverlay == 1) { sky = true; c = vec3(0.0); kind = 1; } // ENGINE_2D_3C: no floor, walls or sky — the painting is the place
+  else if (kind == 3) { sky = true; c = vec3(0.0); }
   else if (kind == 0) c = drawFloor(d, g, local, cell, ap);
   else if (kind == 1 || kind == 2) c = drawWall(kind, band, g, local, cell, ap, sky);
   else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, sky);
   else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, sky, emit);
   else c = drawHorizon(d, g, local, cell, ap, sky);
   if (uSketch == 1 && !sky) { c = kind == 0 ? sketchFloor(d, g) : sketchCell(kind, band, c); emit = vec3(0.0); }
-  if (sky) { float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y); c = uSketch == 1 ? SKETCH_SKY : skyColor((pq.y - top) / max(0.01, bottom - top), ap); emit = c; c = vec3(0.0); }
+  if (sky && uOverlay == 0) { float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y); c = uSketch == 1 ? SKETCH_SKY : skyColor((pq.y - top) / max(0.01, bottom - top), ap); emit = c; c = vec3(0.0); }
   // props, back to front; each casts a short shadow on the floor. One call site of drawProp (k: the pixel, its four
   // neighbours for the outline, the shadow's offset), so the compiler inlines it once.
   for (int i = 0; i < ${MAX_PROPS}; i++) {
@@ -508,6 +512,8 @@ void main() {
 #if !COMPOSED
   {
     vec3 base = texture(uPicture, p).rgb;
+    // ENGINE_2D_3C: a thing the ruler did not find on the painting, drawn by the (b) layer on top (then graded and lit with it)
+    if (uOverOn == 1) { vec4 o = texture(uOver, vec2(p.x, 1.0 - p.y)); base = mix(base, o.rgb, o.a); } // the art framebuffer runs bottom-up
     c = gradePicture(base) + base * lightAt(p, false) * 1.05;
     c = weather(c, ap, pq, false);
     float aspect = uRect.z / uRect.w;
@@ -529,7 +535,11 @@ void main() {
   {
     vec3 emit; bool sky;
     vec3 base = composed(pq, emit, sky);
-    if (uSketch == 1) c = sky ? SKETCH_SKY : base; // flat: no light, weather or palette snap
+    if (uOverlay == 1) { // ENGINE_2D_3C: the things only, in daylight; clear where there is none
+      if (sky) { outColor = vec4(0.0); return; }
+      c = snapToPalette(uLut, base * vec3(1.0, 0.98, 0.94) + emit);
+    }
+    else if (uSketch == 1) c = sky ? SKETCH_SKY : base; // flat: no light, weather or palette snap
     else {
       c = sky ? emit : base * (ambientLight() + lightAt(pq, true)) + emit;
       c = weather(c, ap, pq, true);

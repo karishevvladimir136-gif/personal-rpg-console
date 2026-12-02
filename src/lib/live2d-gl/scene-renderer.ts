@@ -5,7 +5,7 @@
 // writes an intent: the words come from the state.
 import type { EngineSceneState } from "../live2d/engine/scene-state.ts";
 import type { Material } from "../live2d/engine/battle-state.ts";
-import { composeScene, hexRgb, LAYOUT_CODE, pictureLights, type ComposedLight, type ComposedScene } from "./scene-compose.ts";
+import { composeScene, hexRgb, LAYOUT_CODE, overlayScene, pictureLights, type ComposedLight, type ComposedScene } from "./scene-compose.ts";
 import { BLIT_FRAGMENT, MAX_FIGURES, MAX_HOTSPOTS, MAX_LIGHTS, MAX_PROPS, SCENE_VERTEX, sceneFragment } from "./scene-shader.ts";
 import { paletteLut, paletteOf, themeOf, type PlaceTheme } from "./themes.ts";
 import { gridRect, gridView, rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
@@ -19,12 +19,13 @@ const HOT_KIND = { exit: 1, person: 2 } as Record<string, number>;
 /** Where a clickable thing is on screen (CSS pixels from the canvas's top-left): its hotspot key and a box to hit. */
 export type ScenePick = { key: string; left: number; top: number; width: number; height: number };
 
-/** The scene for one state and variant: what is composed (b), the lights, the theme. */
-export function sceneModel(state: EngineSceneState, variant: SceneVariant): { theme: PlaceTheme; composed: ComposedScene | null; lights: ComposedLight[] } {
+/** The scene for one state and variant: what is composed (b), the lights, the theme; ENGINE_2D_3C: `overlay` — over a
+ * painting, the (b) layer of the things the ruler did not find on it (placedBy "sheet"), drawn on top. */
+export function sceneModel(state: EngineSceneState, variant: SceneVariant): { theme: PlaceTheme; composed: ComposedScene | null; lights: ComposedLight[]; overlay: ComposedScene | null } {
   const theme = themeOf(state.placeKind);
-  if (variant === "a" && state.picture) return { theme, composed: null, lights: pictureLights(state, theme) };
+  if (variant === "a" && state.picture) return { theme, composed: null, lights: pictureLights(state, theme), overlay: overlayScene(state, theme) };
   const composed = composeScene(state, theme);
-  return { theme, composed, lights: composed.lights };
+  return { theme, composed, lights: composed.lights, overlay: null };
 }
 
 /** Where the place sits: the painting fitted (a), or the composed grid with whole-pixel cells (b). */
@@ -120,7 +121,8 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
   const names = ["uRes", "uRect", "uGrid", "uVariant", "uTime", "uTod", "uWeather", "uLayout", "uBackRows", "uMat", "uAmbient", "uPicture", "uCells", "uLut",
-    "uProp", "uPropB", "uPropC", "uPropCount", "uTower", "uStream", "uSketch", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount"] as const;
+    "uProp", "uPropB", "uPropC", "uPropCount", "uTower", "uStream", "uSketch", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount",
+    "uOverlay", "uOver", "uOverOn"] as const;
   type Locations = Record<(typeof names)[number], WebGLUniformLocation | null>;
   // One program per variant, linked when first needed (a uniform the variant does not use has no location: a no-op).
   const programs = new Map<boolean, { program: WebGLProgram; loc: Locations }>();
@@ -130,7 +132,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
       const program = link(sceneFragment(composed));
       const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Locations;
       gl.useProgram(program);
-      gl.uniform1i(loc.uPicture, 0); gl.uniform1i(loc.uCells, 1); gl.uniform1i(loc.uLut, 2);
+      gl.uniform1i(loc.uPicture, 0); gl.uniform1i(loc.uCells, 1); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uOver, 3);
       made = { program, loc };
       programs.set(composed, made);
     }
@@ -166,6 +168,49 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     image.src = url;
   };
 
+  /** The art framebuffer at a composition's resolution (16 px a cell). */
+  const artOf = (composed: ComposedScene) => {
+    const w = composed.cols * 16, h = composed.rows * 16;
+    if (artSize[0] === w && artSize[1] === h) return;
+    artSize = [w, h];
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, artTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+  /** ENGINE_2D_3C: (a) over a painting — the things the ruler did not find, drawn by the (b) program alone into the art
+   * framebuffer (clear elsewhere); the (a) pass then reads it as uOver. */
+  const drawOverlay = (overlay: ComposedScene, theme: PlaceTheme) => {
+    const made = programOf(true), o = made.loc;
+    gl.useProgram(made.program);
+    gl.uniform1i(o.uVariant, 1); gl.uniform1i(o.uOverlay, 1); gl.uniform1i(o.uSketch, 0);
+    gl.uniform1i(o.uTod, 1); gl.uniform1i(o.uWeather, 0); gl.uniform1i(o.uLayout, LAYOUT_CODE[theme.layout]);
+    gl.uniform1iv(o.uMat, [theme.ground, theme.cover, theme.difficult, theme.wall, theme.elevation].map((row) => MATERIAL[row]));
+    gl.uniform1i(o.uTower, theme.tower === "headframe" ? 0 : 1);
+    gl.uniform4f(o.uStream, 0, 0, 0, 0);
+    gl.uniform3fv(o.uAmbient, [0, 0, 0]);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, cellsTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, overlay.cols, overlay.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, overlay.cells);
+    gl.uniform2i(o.uGrid, overlay.cols, overlay.rows);
+    gl.uniform1i(o.uBackRows, overlay.backRows);
+    gl.uniform1i(o.uLightCount, 0); gl.uniform1i(o.uFigCount, 0); gl.uniform1i(o.uHotCount, 0);
+    const prop = new Float32Array(MAX_PROPS * 4), propB = new Float32Array(MAX_PROPS * 4), propC = new Float32Array(MAX_PROPS * 4);
+    overlay.props.slice(0, MAX_PROPS).forEach((row, i) => { prop.set([row.x, row.y, row.w, row.h], i * 4); propB.set([row.type, row.state, row.seed, 0], i * 4); propC.set([row.shape, 0, 0, 0], i * 4); });
+    gl.uniform4fv(o.uProp, prop); gl.uniform4fv(o.uPropB, propB); gl.uniform4fv(o.uPropC, propC); gl.uniform1i(o.uPropCount, Math.min(MAX_PROPS, overlay.props.length));
+    artOf(overlay);
+    const [w, h] = artSize;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
+    gl.viewport(0, 0, w, h);
+    gl.uniform2f(o.uRes, w, h);
+    gl.uniform4f(o.uRect, 0, 0, w, h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, artTex);
+  };
   const upload = () => {
     if (!state || !model) return;
     const { theme, composed, lights } = model;
@@ -184,22 +229,14 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, lutTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1024, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, lut);
+    gl.uniform1i(loc.uOverlay, 0);
     if (composed) {
       gl.activeTexture(gl.TEXTURE1);
       gl.bindTexture(gl.TEXTURE_2D, cellsTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, composed.cols, composed.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, composed.cells);
       gl.uniform2i(loc.uGrid, composed.cols, composed.rows);
       gl.uniform1i(loc.uBackRows, composed.backRows);
-      const w = composed.cols * 16, h = composed.rows * 16;
-      if (artSize[0] !== w || artSize[1] !== h) {
-        artSize = [w, h];
-        gl.activeTexture(gl.TEXTURE3);
-        gl.bindTexture(gl.TEXTURE_2D, artTex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      }
+      artOf(composed);
     }
     const light = new Float32Array(MAX_LIGHTS * 4), lightC = new Float32Array(MAX_LIGHTS * 4);
     lights.slice(0, MAX_LIGHTS).forEach((row, i) => { light.set([row.x, row.y, row.radius, row.flicker], i * 4); lightC.set([...row.color, row.strength], i * 4); });
@@ -258,6 +295,8 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         return state.key;
       }
+      if (model.overlay) { drawOverlay(model.overlay, model.theme); gl.useProgram(program); }
+      gl.uniform1i(loc.uOverOn, model.overlay ? 1 : 0);
       gl.viewport(0, 0, rect.width, rect.height);
       gl.uniform2f(loc.uRes, rect.width, rect.height);
       gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h);

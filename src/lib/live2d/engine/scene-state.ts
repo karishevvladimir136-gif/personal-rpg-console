@@ -84,8 +84,12 @@ export function timeOfDayOf(text: string | null | undefined): TimeOfDay | null {
 }
 
 /** A named thing of the sheet, with its state and — when its hotspot is on screen — where it is (0..1 of the place). */
-/** ENGINE_2D_2: `shape` — the sheet's shape word (what the renderer draws); null when not recorded. */
-export type EngineSceneFeature = { key: string; label: string; kind: SheetFeatureKind; mustShow: boolean; state: FeatureState | null; shape: FeatureShape | null; x: number | null; y: number | null };
+/** ENGINE_2D_2: `shape` — the sheet's shape word (what the renderer draws); null when not recorded.
+ * ENGINE_2D_3C: `placedBy` — who put its hotspot where it is on a painting: `ruler` (found there on the painting by the
+ * ruler), `sheet` (not found: the sheet's own point, and the renderer's (b) layer draws the thing on top of the painting,
+ * so it is not lost); null — no claim (the records' hotspot as it stands). */
+export type PlacedBy = "sheet" | "ruler";
+export type EngineSceneFeature = { key: string; label: string; kind: SheetFeatureKind; mustShow: boolean; state: FeatureState | null; shape: FeatureShape | null; x: number | null; y: number | null; placedBy: PlacedBy | null };
 /** A person the sheet puts here: at their own hotspot, else at the feature they stand at, else nowhere on screen.
  * `role`: the class word their record holds (the character sheet's role), else null. `poiKey`: their own hotspot. */
 export type EngineScenePerson = { name: string; side: "party" | "other"; initials: string; role: string | null; at: string | null; poiKey: string | null; x: number | null; y: number | null };
@@ -130,9 +134,41 @@ export function placeRoleOf(board: { regionMaps: { prep: { places: { locationId:
   return null;
 }
 
+/** ENGINE_2D_3C: the ruler-placed hotspot path. A painting made without a sketch (Way A) claims no positions; the ruler
+ * says where each thing is on it. A found thing's hotspot moves to where the ruler found it (`ruler`); a lost thing keeps
+ * the sheet's point (`sheet`). A person's hotspot moves with the thing they stand at, by the same offset as on the sheet.
+ * Pure: hotspots in, hotspots and who placed each out; a hotspot the ruler was not asked about is left as it is. */
+export function rulerPlacedPois<T extends { key: string; kind: PoiKind; x: number | null; y: number | null }>(
+  pois: readonly T[], sheetPoints: Readonly<Record<string, { x: number; y: number }>>, found: Readonly<Record<string, { x: number; y: number } | null>>,
+  standsAt: Readonly<Record<string, string | null>> = {},
+): { pois: T[]; placedBy: Record<string, PlacedBy> } {
+  const placedBy: Record<string, PlacedBy> = {};
+  const at = new Map<string, { x: number; y: number }>();
+  for (const [key, point] of Object.entries(sheetPoints)) {
+    if (!(key in found)) continue;
+    const hit = found[key];
+    const ok = !!hit && Number.isFinite(hit.x) && Number.isFinite(hit.y) && hit.x >= 0 && hit.x <= 1 && hit.y >= 0 && hit.y <= 1;
+    placedBy[key] = ok ? "ruler" : "sheet";
+    at.set(key, ok ? { x: hit!.x, y: hit!.y } : point);
+  }
+  const clamp = (v: number) => Math.min(0.98, Math.max(0.02, v));
+  const out = pois.map((poi) => {
+    const own = at.get(poi.key);
+    if (own) return { ...poi, x: own.x, y: own.y };
+    const thing = poi.kind === "person" ? standsAt[poi.key] : null;
+    const moved = thing ? at.get(thing) : undefined;
+    const mine = sheetPoints[poi.key], theirs = thing ? sheetPoints[thing] : undefined;
+    if (moved && mine && theirs) return { ...poi, x: clamp(moved.x + mine.x - theirs.x), y: clamp(moved.y + mine.y - theirs.y) };
+    return mine ? { ...poi, x: mine.x, y: mine.y } : poi;
+  });
+  return { pois: out, placedBy };
+}
+
 export function engineSceneState(input: {
   snapshot: CampaignSnapshot; locationId: string; sheet: SceneSheet; pois: readonly Poi[]; role: string | null;
   presentIds?: readonly string[] | null; picture?: EngineSceneState["picture"]; language: EngineLanguage;
+  /** ENGINE_2D_3C: who placed each thing's hotspot on the painting (rulerPlacedPois); absent — no claim. */
+  placedBy?: Readonly<Record<string, PlacedBy>> | null;
 }): EngineSceneState | null {
   const { snapshot, sheet, language } = input;
   const place = snapshot.locations.find((row) => row.id === input.locationId && row.campaign_id === snapshot.campaign.id);
@@ -143,7 +179,8 @@ export function engineSceneState(input: {
   const byKey = new Map(shown.map((row) => [row.key, row]));
   const features: EngineSceneFeature[] = sheet.features.map((row) => {
     const poi = byKey.get(row.key);
-    return { key: row.key, label: row.label, kind: row.kind, mustShow: row.mustShow, state: row.state ?? null, shape: row.shape ?? null, x: poi?.x ?? null, y: poi?.y ?? null };
+    return { key: row.key, label: row.label, kind: row.kind, mustShow: row.mustShow, state: row.state ?? null, shape: row.shape ?? null, x: poi?.x ?? null, y: poi?.y ?? null,
+      placedBy: poi && input.placedBy?.[row.key] ? input.placedBy[row.key] : null };
   });
   const people: EngineScenePerson[] = sheet.people.map((row) => {
     const entity = row.entityId ? snapshot.entities.find((item) => item.id === row.entityId && item.campaign_id === snapshot.campaign.id) : null;

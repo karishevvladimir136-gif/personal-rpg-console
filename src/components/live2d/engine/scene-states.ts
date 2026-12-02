@@ -1,7 +1,9 @@
 // ENGINE_2D_1: the scene-state JSON of the five Greywater places × two times of
 // day × two weathers — built on the server from the synthetic records
 // (src/lib/ui/preview/greywater-fixture.ts) through the same builder the app uses.
-import { engineSceneState, placeRoleOf, type EngineSceneState } from "@/lib/live2d/engine/scene-state";
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { engineSceneState, placeRoleOf, rulerPlacedPois, type EngineSceneState, type PlacedBy } from "@/lib/live2d/engine/scene-state";
 import { engineHash, type EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import type { FeatureShape, FeatureState } from "@/lib/live2d/contracts";
 import { composeScene } from "@/lib/live2d-gl/scene-compose";
@@ -42,7 +44,7 @@ export function shapeGalleryStates(language: EngineLanguage): SceneStateRow[] {
       ["well", 0.3, 0.7, null, "feature"], ["wall", 0.55, 0.75, null, "feature"], ["cart", 0.8, 0.72, null, "object"], ["rack", 0.15, 0.9, null, "object"], ["stone", 0.4, 0.92, null, "feature"], ["post", 0.7, 0.92, "lit", "object"]] },
   ];
   return sets.map((set) => {
-    const features = set.rows.map(([shape, x, y, featureState, kind], i) => ({ key: `${shape}-${i}`, label: shape, kind, mustShow: false, state: featureState, shape, x, y }));
+    const features = set.rows.map(([shape, x, y, featureState, kind], i) => ({ key: `${shape}-${i}`, label: shape, kind, mustShow: false, state: featureState, shape, x, y, placedBy: null }));
     const body: Omit<EngineSceneState, "key"> = {
       kind: "scene", version: 1, language, title: set.id, placeKind: set.kind, timeOfDay: "day", weather: null, light: "", summary: "", crowded: false, picture: null,
       features, people: [], exits: [],
@@ -89,4 +91,38 @@ export function coastSceneStates(language: EngineLanguage, painted = false): Sce
     const state = engineSceneState({ ...base, pois, picture: { url: `/preview/live2d/coast/painted/${place}.jpg`, width: 1376, height: 768 } })!;
     return { id: `coast-${place}`, label: `${state.title} · ${COAST[place].role}`, state };
   });
+}
+
+/** ENGINE_2D_3C Part 1: the five places over every candidate painting — ENGINE_2D_1's old painting (its records' hotspots),
+ * Way A (free painting: hotspots where the search ruler found each thing), Way B and C (painted over the sketch: where the
+ * coordinate ruler measured each thing) — with the (a) layer on top; a thing no ruler found keeps the sheet's point and the
+ * (b) layer draws it on the painting. The placements are the session's ruler results
+ * (public/preview/live2d/greywater/3c/placements.json, written by scripts/engine/engine-2d-3c.mjs). `?set=3c&tw=day-clear`. */
+export const THREE_C_CANDIDATES = ["old", "A-nano", "A-gpt", "A-gpt2", "B-nano", "B-gpt", "C"] as const;
+type Placement = { url: string; width: number; height: number; things: Record<string, { placedBy: PlacedBy; x: number; y: number }> };
+export function threeCSceneStates(language: EngineLanguage, tw = "day-clear"): SceneStateRow[] {
+  const file = path.join(process.cwd(), "public/preview/live2d/greywater/3c/placements.json");
+  const placements: Record<string, Record<string, Placement>> = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
+  const snapshot = greywaterSnapshot(language);
+  const board = { regionMaps: [greywaterRegionMap(language)] };
+  const ru = language === "ru";
+  const [time, weather] = tw === "night-rain" ? ["night", "rain"] as const : ["day", "clear"] as const;
+  return GREYWATER_PLACES.flatMap((place) => THREE_C_CANDIDATES.flatMap((candidate) => {
+    const sheet = greywaterSheet(place, language, ru ? (time === "day" ? "день" : "ночь") : time, weather);
+    const base = { snapshot, locationId: GREYWATER_IDS[place], sheet, role: placeRoleOf(board, GREYWATER_IDS[place]), language };
+    const label = `${PLACE_WORD[place][ru ? 0 : 1]} · ${candidate}`;
+    if (candidate === "old") {
+      const state = engineSceneState({ ...base, pois: greywaterPois(place, language), picture: { url: GREYWATER[place].picture, width: 1344, height: 768 } })!;
+      return [{ id: `${place}-${candidate}`, label, state }];
+    }
+    const placed = placements[place]?.[candidate];
+    if (!placed) return [];
+    const sketch = engineSceneState({ ...base, pois: greywaterPois(place, language), picture: null })!;
+    const sheetPoints = sketchPositions(composeScene(sketch, themeOf(sketch.placeKind)));
+    const found = Object.fromEntries(Object.entries(placed.things).map(([key, row]) => [key, row.placedBy === "ruler" ? { x: row.x, y: row.y } : null]));
+    const standsAt = Object.fromEntries(GREYWATER[place].people.map((row) => [`person-${row.who}`, row.at]));
+    const { pois, placedBy } = rulerPlacedPois(greywaterPois(place, language), sheetPoints, found, standsAt);
+    const state = engineSceneState({ ...base, pois, placedBy, picture: { url: placed.url, width: placed.width, height: placed.height } })!;
+    return [{ id: `${place}-${candidate}`, label, state }];
+  }));
 }
