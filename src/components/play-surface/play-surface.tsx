@@ -12,6 +12,7 @@ import { emptyLive2dBoard, type Live2dBoard } from "@/lib/live2d/contracts";
 import { defaultLive2dTransport } from "@/lib/live2d/client";
 import { withCanonParents } from "@/lib/live2d/region-prep";
 import { acceptIntent, stateIntents, type EngineState } from "@/lib/live2d/engine/bridge";
+import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import { intentSentence, onlyVerb, thingOfIntent, verbsFor, VERB_WORDS, type SurfaceThing, type Verb } from "@/lib/live2d/engine/intent-sentence";
 import { currentSession, heroOf, inCombat, partyOf, questsOf } from "@/lib/ui/campaign-view";
@@ -28,6 +29,7 @@ import { Gauge, registry as r, useCopy } from "../registry/primitives";
 import { activeEncounter } from "../live2d/battle/battle-model";
 import { battleStateOf, defaultView, mapViewOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
 import { SurfaceBox, writeSentence } from "./surface-box";
+import { usePlaceLifecycle } from "./use-place-lifecycle";
 import s from "./play-surface.module.css";
 
 // TWO_HANDS_1 Part 1 (docs/TWO_HANDS.md §1, «one loop, two hands»): the play screen is the surface — the region or town
@@ -71,7 +73,26 @@ function SurfaceOrText({ data }: { data: CampaignSnapshot }) {
   return <PlaySurface data={data} onTextOnly={() => choose(true)} />;
 }
 
-type Picked = { thing: SurfaceThing; verbs: Verb[] };
+type Picked = { thing: SurfaceThing; verbs: Verb[]; destination: string | null };
+
+/** The place a «go» intent leads to: a map mark, a scene's way out, or the way out a scene's exit hotspot stands for. */
+function destinationOf(state: EngineState, text: string): string | null {
+  if (state.kind === "region") return state.marks.find((row) => row.intent === text)?.locationId ?? null;
+  if (state.kind !== "scene") return null;
+  const exit = state.exits.find((row) => row.intent === text);
+  if (exit) return exit.locationId;
+  const hotspot = state.hotspots.find((row) => row.intent === text && row.kind === "exit");
+  return hotspot ? state.exits.find((row) => row.poiKey === hotspot.key)?.locationId ?? null : null;
+}
+
+const QUIET_KEY = "rpg-surface-quiet-v1";
+/** «Quiet» (sketch only, paint on demand): remembered on this device. */
+function useQuietPictures() {
+  const [value, setValue] = useState(false);
+  useEffect(() => { let stored = false; try { stored = window.localStorage.getItem(QUIET_KEY) === "1"; } catch { /* default */ } if (stored) queueMicrotask(() => setValue(true)); }, []);
+  const set = (next: boolean) => { setValue(next); try { window.localStorage.setItem(QUIET_KEY, next ? "1" : "0"); } catch { /* this page only */ } };
+  return { value, set };
+}
 
 function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly: () => void }) {
   const c = useCopy();
@@ -86,8 +107,9 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   // The records the screens are drawn from: the 2D board (sheets, hotspots, the region prep) and the atlas placements.
   const [board, setBoard] = useState<Live2dBoard>(() => emptyLive2dBoard(campaignId));
   const [placements, setPlacements] = useState<MapPlacement[]>([]);
+  const [boardLoaded, setBoardLoaded] = useState(false);
   const refreshBoard = useCallback(async () => {
-    try { setBoard(await defaultLive2dTransport.board(campaignId)); } catch { /* the last board stays */ }
+    try { setBoard(await defaultLive2dTransport.board(campaignId)); setBoardLoaded(true); } catch { /* the last board stays */ }
   }, [campaignId]);
   useEffect(() => {
     let alive = true;
@@ -109,10 +131,10 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   const mapView = useMemo(() => mapViewOf({ tree, placements }), [tree, placements]);
 
   const pictureOf = useCallback((pictureId: string) => {
+    // Same origin (the renderer draws it as a texture): the place's painting through the lifecycle's own door.
     const picture = pictures?.board.pictures.find((row) => row.id === pictureId && row.status === "ready");
-    const url = picture && pictures ? pictures.urlFor(picture) : null;
-    return picture && url ? { url, width: picture.width ?? 1376, height: picture.height ?? 768 } : null;
-  }, [pictures]);
+    return picture ? { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(picture.id)}`, width: picture.width ?? 1376, height: picture.height ?? 768 } : null;
+  }, [pictures, campaignId]);
   const scene = useMemo(() => (view.kind === "scene" ? sceneStateOf({ snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
     [view, data, board, presentIds, language, pictureOf]);
   const region = useMemo(() => (view.kind === "map" ? regionStateOf({ tree, placements, board, scale: view.scale, anchorId: view.anchorId, language }) : null),
@@ -136,6 +158,26 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   const [drawer, setDrawer] = useState<"journal" | "sheet" | null>(null);
   const [drawn, setDrawn] = useState<string | null>(null);
   const [ready, setReady] = useState<string | null>(null);
+  // Part 2: where the party is heading (the place a «go» sentence names), until the records move the party.
+  const [heading, setHeading] = useState<{ id: string; basis: string } | null>(null);
+  const toward = heading && heading.basis === basis ? heading.id : null;
+  const quiet = useQuietPictures();
+  const lifecycle = usePlaceLifecycle({ campaignId, snapshot: data, tree, board, refreshBoard, turnOpen: busy, onScreen: view.kind === "scene" ? view.locationId : null,
+    toward, quiet: quiet.value, presentIds, language, loaded: boardLoaded });
+  const placeStage = view.kind === "scene" ? lifecycle.stages.get(view.locationId) ?? null : null;
+  // Part 2 item 5: the painting fades in over the sketch (≈ 1 s; reduced motion: a cut); hotspots live throughout.
+  const [fading, setFading] = useState<{ sketch: EngineSceneState; until: number } | null>(null);
+  const shownRef = useRef<EngineSceneState | null>(null);
+  useEffect(() => {
+    const previous = shownRef.current;
+    shownRef.current = scene?.state ?? null;
+    if (!previous || !scene || previous.picture || !scene.state.picture || previous.title !== scene.state.title) return;
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) return;
+    queueMicrotask(() => setFading({ sketch: previous, until: Date.now() + 1100 }));
+    const timer = setTimeout(() => setFading(null), 1100);
+    return () => clearTimeout(timer);
+  }, [scene]);
 
   const write = useCallback((text: string) => {
     setPicked(null);
@@ -154,9 +196,10 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
     const thing = thingOfIntent(state, text);
     if (!thing) { write(text); return; } // a battle cell: the legal move as it is
     const only = onlyVerb(thing);
-    if (only) write(intentSentence(thing, only, language).text);
-    else setPicked({ thing, verbs: verbsFor(thing) });
-  }, [write, language]);
+    const destination = destinationOf(state, text);
+    if (only) { write(intentSentence(thing, only, language).text); if (only === "go" && destination) setHeading({ id: destination, basis }); }
+    else setPicked({ thing, verbs: verbsFor(thing), destination });
+  }, [write, language, basis]);
   const onDrawn = useCallback((key: string) => setDrawn(key), []);
 
   const memory = useSessionMemory();
@@ -169,17 +212,20 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
 
   return (
     <div className={s.surface} data-drawer={drawer ? "open" : "closed"} data-testid="play-surface" data-view={viewName}
-      data-state-key={current?.key ?? ""} data-drawn-key={drawn ?? ""} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}>
+      data-state-key={current?.key ?? ""} data-drawn-key={drawn ?? ""} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
+      data-location={view.kind === "scene" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
+      data-picture={scene?.state.picture ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")}>
         <div className={s.picture}>
-          {scene && <div className={s.gl}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+          {scene && fading && <div className={s.gl} aria-hidden="true"><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} /></div>}
+          {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
           {region && <div className={s.gl}><GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
           {battle && <div className={s.gl}><GlBattleMap state={battle} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
           {!current && (
             <div className={s.notice} role="status" data-testid="surface-empty">
               <div>
                 <p>{view.kind === "scene"
-                  ? c("У этого места ещё нет листа сцены. Карта открыта рядом; ход можно писать как обычно.", "This place has no scene sheet yet. The map is a tab away; write your turn as usual.")
+                  ? c("Ведущий описывает это место; набросок появится, как только лист сцены будет записан. Ход можно писать как обычно.", "The DM is setting this place down; the sketch appears as soon as its scene sheet is written. Write your turn as usual.")
                   : view.kind === "battle" ? c("Бой ещё не разложен на клетки.", "The fight is not on a grid yet.")
                     : c("Записи ещё не дают карты.", "The records do not give a map yet.")}</p>
                 {view.kind !== "map" && <button type="button" className={r.btnGhost} onClick={() => choose(mapView)}>{c("Карта", "Map")}</button>}
@@ -193,6 +239,7 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
               {fighting && <button type="button" data-view-tab="battle" aria-pressed={view.kind === "battle"} onClick={() => choose({ kind: "battle" })}>{c("Бой", "Battle")}</button>}
             </div>
             <span className={s.title}>{title}</span>
+            {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
             {region && region.crumbs.length > 1 && (
               <nav className={s.crumbs} aria-label={c("Уровни карты", "Map levels")}>
                 {region.crumbs.map((row, i) => (i < region.crumbs.length - 1
@@ -214,7 +261,7 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
             <div className={s.row} role="group" aria-label={picked.thing.label} data-testid="action-row">
               <b>{picked.thing.label}</b>
               {picked.verbs.map((verb) => (
-                <button key={verb} type="button" data-verb={verb} onClick={() => write(intentSentence(picked.thing, verb, language).text)}>{VERB_WORDS[language][verb]}</button>
+                <button key={verb} type="button" data-verb={verb} onClick={() => { write(intentSentence(picked.thing, verb, language).text); if (verb === "go" && picked.destination) setHeading({ id: picked.destination, basis }); }}>{VERB_WORDS[language][verb]}</button>
               ))}
               <button type="button" className={s.close} aria-label={c("Закрыть", "Close")} onClick={() => setPicked(null)}>×</button>
             </div>
@@ -242,7 +289,15 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
             <h2>{drawer === "journal" ? c("Журнал", "Journal") : c("Лист героя", "Hero sheet")}</h2>
             <button type="button" className={r.btnGhost} onClick={() => setDrawer(null)}>{c("Закрыть", "Close")}</button>
           </div>
-          {drawer === "journal" ? <JournalDrawer data={data} /> : <SheetDrawer data={data} />}
+          {drawer === "journal" ? <JournalDrawer data={data} /> : (
+            <>
+              <SheetDrawer data={data} />
+              <label className={r.small} style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 14 }}>
+                <input type="checkbox" checked={!quiet.value} onChange={(event) => quiet.set(!event.target.checked)} data-testid="paint-places" />
+                {c("Рисовать места красками (около $0.15 за место); иначе только наброски", "Paint the places (about $0.15 a place); otherwise sketches only")}
+              </label>
+            </>
+          )}
         </aside>
       )}
     </div>

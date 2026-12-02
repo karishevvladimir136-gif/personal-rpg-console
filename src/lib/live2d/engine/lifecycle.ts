@@ -79,8 +79,9 @@ export function sheetLayout(sheet: Pick<SceneSheet, "features" | "people">, pers
 type KnownPlace = { id: string; status: string; parentId: string | null };
 /** The places to prepare ahead, nearest first: when the party is heading somewhere — the destination, the places
  * inside it, and its neighbours by the region prep's routes; when the party stands somewhere — the place itself, the
- * known places inside it (a town the party enters), its route neighbours, then the places beside it under the same
- * parent. Only known or visited places (a rumour has no sheet); at most `cap`. */
+ * known places inside it (a town the party enters), its route neighbours, then — for a building inside a town — the
+ * street it opens onto and the places beside it under the same parent. Only known or visited places (a rumour has no
+ * sheet); at most `cap`. */
 export function lookAheadTargets(input: { places: readonly KnownPlace[]; routes: readonly { from: string; to: string }[]; at: string | null; toward: string | null; cap?: number }): string[] {
   const byId = new Map(input.places.map((row) => [row.id, row]));
   const usable = (id: string | null | undefined): id is string => !!id && !!byId.get(id) && ["known", "visited"].includes(byId.get(id)!.status);
@@ -89,7 +90,9 @@ export function lookAheadTargets(input: { places: readonly KnownPlace[]; routes:
   const beside = (id: string) => { const parent = byId.get(id)?.parentId; return parent ? input.places.filter((row) => row.parentId === parent && row.id !== id).map((row) => row.id) : []; };
   const focus = input.toward ?? input.at;
   if (!focus) return [];
-  const order = input.toward ? [input.toward, ...inside(input.toward), ...neighbours(input.toward)] : [focus, ...inside(focus), ...neighbours(focus), ...beside(focus)];
+  // A building inside a town (no places inside it, no routes of its own): the street it opens onto, then its neighbours.
+  const parentOf = (id: string) => (!inside(id).length && !neighbours(id).length ? [byId.get(id)?.parentId ?? null] : []);
+  const order = input.toward ? [input.toward, ...inside(input.toward), ...neighbours(input.toward)] : [focus, ...inside(focus), ...neighbours(focus), ...parentOf(focus), ...beside(focus)];
   const out: string[] = [];
   for (const id of order) if (usable(id) && !out.includes(id)) out.push(id);
   return out.slice(0, input.cap ?? 6);

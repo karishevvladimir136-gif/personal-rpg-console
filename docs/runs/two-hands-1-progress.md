@@ -39,3 +39,44 @@ Written by Claude Opus 5.5 (the session did not offer Fable 5.2).
   fixed by reading the hierarchy's own levels (`live2dCrumbs`). The F2 font floor test caught a 12 px badge (now 13 px).
 - Tests: `tests/two-hands-1.test.mjs` 3/3 (verbs by kind, sentences EN/RU, the bridge rule); the nine test files that read
   the game route or the old game screen: 109/109 after the font fix. Typecheck ✓, lint (new files) ✓.
+
+## Part 2 — the place lifecycle with look-ahead
+
+- **`src/lib/live2d/engine/lifecycle.ts`**: the stage of a place read from its records — `unvisited` (no sheet) →
+  `prepared` (scene row, `draft`) → `sketched` (the sketch's own hotspots on record; `drawing` = painting asked; `failed`
+  = painting failed, it stays a sketch) → `painted` (picture + `checked`) → `visited` (the location's status) → `changed`
+  (a new sheet revision after a painting: the store puts it back to `draft` and keeps the picture). `nextStep`,
+  `lookAheadTargets` (heading somewhere: the destination, its places inside, its route neighbours; standing somewhere:
+  the place, its places inside, its route neighbours, the street of a building, the places beside it; never a rumour),
+  `startNow` (3 in flight, nothing new while the DM's turn is open), `placePaintPrompt` (3A's obedience prompt from the
+  sheet), `lifecycleKey`.
+- **`src/lib/server/media/paint-place.ts`** + **`/api/place/{prepare,sketch,settle}`** (POST) and `GET /api/place/picture`:
+  `prepare` writes a known place's sheet with the existing sheet writer (`sheetSourceOf` → `buildSheet` → `fallbackSheet`
+  when the model is unavailable; one in flight per place); `sketch` takes the client's PNG and the points of its things,
+  writes the hotspots as records (`poi.replace`, source `sheet`; an owner's spot is kept by the store), keeps the sketch in
+  the campaign's media (`<campaign>/sketches/<place>-r<rev>.png`, never overwritten) and asks for the painting; `paint`
+  (after the response, 3 at once) sends the sketch + the active style reference to **Nano Banana Pro edit** through the
+  app's own `generateFalImage` with the server's `FAL_KEY`, stores it as a `scene` picture of the place (cost on the row,
+  the daily cap counts it) and marks the scene `checked` only if the sheet is still that revision.
+- **Client** (`use-place-lifecycle.ts`): targets = the place on screen + the look-ahead; the queue as above; the sketch is
+  drawn offscreen when the screen is idle (sketch mode 320 × 192, scaled ×4 nearest to 1280 × 720) and posted; the board is
+  read again every 3 s while a painting is on its way; every step is stamped on `window.__twoHands.timeline` (the
+  stopwatch). The painting fades in over the sketch (≈ 1 s, CSS; reduced motion = cut); a «painting…» badge while asked,
+  nothing on failure. «Paint the places» in the sheet drawer (off = quiet: sketches only).
+- **Found and fixed on the sandbox**: (1) the queue started before the board loaded and asked a step again while the board
+  re-read was pending → it waits for the first read and remembers what it asked per record state; (2) **the painting drew
+  black**: the app's picture URL redirects to the storage host, which taints a WebGL texture (`SecurityError` on
+  `texImage2D`) → the surface reads paintings through `GET /api/place/picture` (same origin).
+- **The server process that pays** (`scripts/engine/two-hands-1-door.mjs`, loaded with `--import` into the sandbox app
+  only): pins every OpenRouter messages call to Anthropic (`provider: { order: ["anthropic"], allow_fallbacks: false }`),
+  writes one ledger line per paid call (OpenRouter usage priced at list, or OpenRouter's own cost when named; fal submits
+  at list), refuses every paid call with a 402 once the ledger reaches $10 or after any provider 402, and refuses the
+  Anthropic, OpenAI and Bedrock hosts outright. Started with `env -i` and only: the system basics, the proxy, the sandbox's
+  own Supabase values, `ANTHROPIC_PROVIDER=openrouter`, `OPENROUTER_API_KEY` (from `APP_OPENROUTER_API_KEY`), `FAL_KEY`
+  (from `APP_FAL_KEY`). Checked in `/proc/<pid>/environ`: no `APP_*` name.
+- **Paid trial** on the synthetic Gullhaven campaign (its six fallback sheets reset to `draft`): six sketches posted, six
+  paintings landed in **17.4–22.6 s** (fal 17.2–22.5 s), $0.90; plus two Opus calls ($0.35) that were the app's own
+  hidden-layer prep on the campaign's first `/play` read (the ledger's price matches the app's own `costUsd`). Ledger so
+  far **$1.25** (`docs/runs/two-hands-1/ledger-part2.jsonl`). Screenshot: `docs/runs/two-hands-1/part2/desktop-painted-gullhaven.jpg`.
+- Tests: `tests/two-hands-1.test.mjs` 9/9 (Part 2 adds 6: stages, next steps, look-ahead order, the queue, the layout,
+  the prompt); with `engine-2d-3a` and `fix-s2-f2`: 31/31. Typecheck ✓, lint ✓.
