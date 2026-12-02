@@ -153,3 +153,9 @@ fight start, > N words; N = 180 by default, a setting) opens the ribbon full wit
 flips by hand; the layout slider 2D / hybrid / classic (70/30, 50/50, 0/100), remembered per campaign — the classic
 position is the play screen as it is today. Screenshots of all three positions, desktop and phone, in the report; the
 walk-through (step 6) runs in the 2D position.
+
+## Amendment 8 (2026-12-01 21:2x LA, the owner: «эффекты — предлагаю сейчас прям доделать») — EFFECTS_1 joins the merge if its report is in
+`claude/effects-1` (from engine-2d-3b; `docs/stages/EFFECTS_1.md`: one effect record from the rules' resolved action, drawn
+top-down and in the room; the two-views flip) is merged after `two-hands-1` **if `docs/runs/effects-1-report.md` is on its
+branch when this stage starts**; otherwise left out and said so, like the town (amendment 2). Expected overlap: 3B's battle
+and figure files (effects-1 changes them additively) and `gl-battle*`.

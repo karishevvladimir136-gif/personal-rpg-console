@@ -5202,3 +5202,22 @@ noise, DC 10 everywhere, long replies, redundant out-of-game notes), ENGINE_2D_3
 engine-2d-3a; applies the owner's four 3B decisions and the 3C pick; makes the six player's-notes fixes on the merged
 branch; every stage's tests, the full chain; `docs/PLAY_PROMPT.md` for the owner's own test game; one paid walk-through on
 the surface ($10); the CLOUD.md rows. The owner's test game on `claude/play-2` decides the fixes after.
+
+## 2026-12-01 21:2x LA — the reply's home, the effects, the quiet hotspots: TWO_HANDS §6, MERGE amendments 1–8, EFFECTS_1
+
+The owner on TWO_HANDS_1's walk-through frames from his screen (21:00–21:01): «вот это уже прям ближе к теме, только эти
+кружки бросаются очень в глаза» → quiet hotspots (amendment 5); the town map shown in play was the painter's colour-coded
+sketch → the first frame is the (b) render, maps in the lifecycle (amendment 6). On «где видеть ответ ДМа — он не всегда
+выражается в рендере» → `docs/TWO_HANDS.md` §6: the ribbon beside the picture, what the picture shows by itself (speech
+lines by figures, a pulse on a named thing, cards for records and rolls), a big reply takes the stage, modes as a layout
+slider 2D / hybrid / classic, the phone (amendment 7). Earlier (20:41–20:59): the office drawn as a headframe and the bridge
+at the river's middle were the layout's lines, not the painter's (amendment 1); the painter by task — Nano for everything
+from above, Sunburst at eye level (the owner: «для таких штук Nano оч хороша», «санберст весьма хорош»); the quick style
+test on the pictures already made showed the drift is map-vs-reference (Nano maps +0.28 / +0.18 in saturation; Sunburst
+scenes within ±0.09) → the grade in the renderer, the map twin of the style reference, the palette in words (amendments
+3–4); the town optional (2). On «фаербол в таверне — как мы тут делаем?» → three speeds (instant: figures and light;
+seconds: the patch; tens of seconds: a new place) and the two missing pieces — the projectile and the table from a
+resolved action to a drawn effect → **EFFECTS_1** (`docs/stages/EFFECTS_1.md`, from engine-2d-3b, $0, Fable 5.2 if
+offered): `EffectRecord` with eight kinds, `effectsOf(resolvedAction)`, drawn top-down and in the room from the same
+record, the two-views flip with a corner card, the inn played twice (magic missile, fireball, lunge, heal); joins the merge
+if its report is in (amendment 8).
