@@ -207,7 +207,8 @@ test("A1–A8 on the app with the mocked host: eight rounds, each seat in turn",
   assert.equal(t.rounds.length, 8);
   // The build: three company campaigns, the option on, three controlled; two company layers.
   // A1: every DM request of the mode (the opening, the prep, the turns, the bookkeeper, the out-of-game answer) — no «hero».
-  assert.ok(r.audit.byKind["DM turn"] >= 8 && r.audit.byKind.bookkeeper >= 8 && r.audit.byKind.opening === 3 && r.audit.byKind.prep === 2, JSON.stringify(r.audit.byKind));
+  assert.ok(r.audit.byKind["DM turn"] >= 8 && r.audit.byKind.bookkeeper >= 8 && r.audit.byKind.opening === 3 && r.audit.byKind.prep === 4, JSON.stringify(r.audit.byKind));
+  // DM_LAYER_2 Part 1: a prep is two messages now — the layer, then what the places the table drew non-empty hold — so two company layers are four prep requests.
   assert.deepEqual(r.audit.frame, [], "no «hero» in the frame");
   assert.ok(r.audit.wizard.length > 0, "the wizard's draft of the first record (outside the mode) is read apart");
   // No fixed first seat.

@@ -115,8 +115,10 @@ export async function prepHiddenLayer(campaignId: string, ownerId: string, reaso
       try {
         let answer = "";
         let fillUsage: Parameters<typeof dmUsageCost>[1] | null = null;
-        for await (const event of model.stream({ system: asked.system, toolset: null, effort: request.effort, maxOutputTokens: DIGEST_OUTPUT_TOKENS, operationId: randomUUID(), cacheKey: campaignId,
-          messages: [...asked.messages, { role: "assistant", text, toolCalls: [], native: null }, { role: "user", text: seeds.ask }] })) {
+        // The second message in the table's own words too (a company table reads no «hero»): the whole request is rewritten.
+        const second = { system: request.system, toolset: null, messages: [...request.messages, { role: "assistant" as const, text, toolCalls: [], native: null }, { role: "user" as const, text: seeds.ask }] };
+        const fill = company ? companyRequest(second) : second;
+        for await (const event of model.stream({ ...fill, effort: request.effort, maxOutputTokens: DIGEST_OUTPUT_TOKENS, operationId: randomUUID(), cacheKey: campaignId })) {
           if (event.type === "text_delta") answer += event.text;
           else if (event.type === "usage") fillUsage = event.usage;
         }
@@ -183,7 +185,8 @@ export async function prepNextArc(campaignId: string, ownerId: string): Promise<
     }
     let fillText: string | null = null, fillCostUsd: number | null = null;
     if (writes.ask) {
-      const fill = await ask([...asked.messages, { role: "assistant", text: first.text, toolCalls: [], native: null }, { role: "user", text: writes.ask }])
+      const second = { system: request.system, toolset: null, messages: [...request.messages, { role: "assistant" as const, text: first.text, toolCalls: [], native: null }, { role: "user" as const, text: writes.ask }] };
+      const fill = await ask((company ? companyRequest(second) : second).messages)
         .catch((error) => { console.info(JSON.stringify({ event: "arc_prep_seed_fill_failed", campaignId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })); return null; });
       fillText = fill?.text ?? null;
       fillCostUsd = fill?.costUsd ?? null;
