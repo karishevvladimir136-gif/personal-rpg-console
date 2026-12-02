@@ -4,9 +4,14 @@
 // proofs read beside it (TOWN_0's interface record, TOWN_5's freeze, its check and its sol-week) are read from that
 // branch by git, not copied into this one. A temporary root holds both; the five test files run there, with every
 // APP_* and *_KEY variable removed from the process. Exit 0 only for 41 of 41.
-//   node scripts/engine-town/proofs.mjs [--ref origin/claude/town-11] [--embodied-off]
+//   node scripts/engine-town/proofs.mjs [--ref origin/claude/town-11] [--embodied-off] [--freeze new|old]
 // --embodied-off: the same run with scripts/engine-town/embodied.mjs loaded first (the option off): the proofs must
 // stay 41 of 41 and byte-identical (the stage's Part 3).
+// TOWN_12 Part 1 (docs/stages/TOWN_12.md): `scripts/town-0/world.mjs` changed once — the arrival notice's hook — as a new
+// frozen version (TOWN12_FROZEN; docs/runs/town-12-freeze.md). --freeze new (the default): the harness as it stands here,
+// and TOWN_5's freeze record in the temporary root with that one file's hash replaced by its new one (the new freeze; every
+// other hash and text as recorded). --freeze old: the same run with world.mjs as the ref has it and TOWN_5's freeze record
+// untouched (the old freeze).
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
@@ -44,6 +49,10 @@ export const FROZEN = {
   "scripts/town-11/loop.sh": "ff765e99a67242f7ff1bf605966043c2649638e3ee70a518e425970ebaf46f8b",
   "scripts/town-11/queue.sh": "7766fcfbaa1fc719b0fcd0be9aae2e8ffc8af358bb1ed2ba33137fdce407c20e",
 };
+/** TOWN_12's freeze: the one harness file it changed, with its hash before (FROZEN) and after. */
+export const TOWN12_FROZEN = {
+  "scripts/town-0/world.mjs": "b8ce40d91184a81ae6db8f6525528b7214d42cde86ede333645a0d56e8062989",
+};
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 /** The process environment with every APP_* and *_KEY variable removed (the stage's rule for every process but the paid ones). */
@@ -58,18 +67,30 @@ export function harnessIdentity(ref) {
   for (const file of listed) {
     const theirs = execFileSync("git", ["show", `${ref}:${file}`], { cwd: ROOT, maxBuffer: 1 << 28 });
     const ours = existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file)) : null;
-    rows.push({ file, same: Boolean(ours) && Buffer.compare(ours, theirs) === 0, frozen: FROZEN[file] ? sha(ours ?? "") === FROZEN[file] : null });
+    const same = Boolean(ours) && Buffer.compare(ours, theirs) === 0;
+    // a file TOWN_12 changed: its new hash is its freeze (the old one must still be the ref's)
+    const changed = !same && TOWN12_FROZEN[file] ? sha(ours ?? "") === TOWN12_FROZEN[file] && sha(theirs) === FROZEN[file] : false;
+    rows.push({ file, same, changed, frozen: FROZEN[file] ? (changed ? true : sha(ours ?? "") === FROZEN[file]) : null });
   }
   return rows;
 }
 
-export function buildRoot(ref, { embodiedOff = false } = {}) {
+export function buildRoot(ref, { embodiedOff = false, freeze = "new" } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "engine-town-proofs-"));
   for (const d of HARNESS) cpSync(join(ROOT, "scripts", d), join(dir, "scripts", d), { recursive: true });
   const paths = execFileSync("git", ["ls-tree", "--name-only", ref, "docs/runs/"], { cwd: ROOT, encoding: "utf8" }).trim().split("\n")
     .filter((p) => READ_FROM_REF.some((g) => p.startsWith(g.replace("*", ""))));
   const tar = execFileSync("git", ["archive", "--format=tar", ref, "--", ...paths], { cwd: ROOT, maxBuffer: 1 << 30 });
   execFileSync("tar", ["-x", "-C", dir], { input: tar, maxBuffer: 1 << 30 });
+  const freeze5 = join(dir, "docs", "runs", "town-5-freeze.md");
+  for (const [file, now] of Object.entries(TOWN12_FROZEN)) {
+    if (freeze === "old") writeFileSync(join(dir, file), execFileSync("git", ["show", `${ref}:${file}`], { cwd: ROOT, maxBuffer: 1 << 28 }));
+    else {
+      const text = readFileSync(freeze5, "utf8"), line = `- \`${file}\` \`${FROZEN[file]}\``;
+      if (!text.includes(line)) throw new Error(`TOWN_5's freeze has no line for ${file}`);
+      writeFileSync(freeze5, text.replace(line, `- \`${file}\` \`${now}\``));
+    }
+  }
   if (embodiedOff) {
     // the option and what it imports (the town layout in src/lib, and 3A's townLayout under it)
     cpSync(join(ROOT, "scripts", "engine-town"), join(dir, "scripts", "engine-town"), { recursive: true });
@@ -82,17 +103,19 @@ function main() {
   const args = process.argv.slice(2);
   const ref = args.includes("--ref") ? args[args.indexOf("--ref") + 1] : "origin/claude/town-11";
   const embodiedOff = args.includes("--embodied-off");
+  const freeze = args.includes("--freeze") ? args[args.indexOf("--freeze") + 1] : "new";
+  if (!["new", "old"].includes(freeze)) { console.error("--freeze new|old"); process.exit(2); }
   const identity = harnessIdentity(ref);
-  const differs = identity.filter((r) => !r.same || r.frozen === false);
-  console.log(`harness: ${identity.length} files under scripts/{${HARNESS.join(",")}}; byte-identical to ${ref}: ${identity.filter((r) => r.same).length}; frozen hashes matched: ${identity.filter((r) => r.frozen).length} of ${Object.keys(FROZEN).length}`);
+  const differs = identity.filter((r) => (!r.same && !r.changed) || r.frozen === false);
+  console.log(`harness: ${identity.length} files under scripts/{${HARNESS.join(",")}}; byte-identical to ${ref}: ${identity.filter((r) => r.same).length}; changed by TOWN_12's freeze: ${identity.filter((r) => r.changed).map((r) => r.file).join(", ") || "none"}; frozen hashes matched: ${identity.filter((r) => r.frozen).length} of ${Object.keys(FROZEN).length}; freeze ${freeze}`);
   if (differs.length) { console.error(`NOT identical: ${differs.map((r) => r.file).join(", ")}`); process.exit(2); }
-  const dir = buildRoot(ref, { embodiedOff });
+  const dir = buildRoot(ref, { embodiedOff, freeze });
   const node = ["--test", "--test-reporter=spec", ...(embodiedOff ? ["--import", join(dir, "scripts", "engine-town", "embodied.mjs")] : []), ...TESTS];
   const t0 = Date.now();
   const run = spawnSync(process.execPath, node, { cwd: dir, env: cleanEnv(), encoding: "utf8", maxBuffer: 1 << 28 });
   const out = `${run.stdout}${run.stderr}`;
   const n = (k) => Number(out.match(new RegExp(`^ℹ ${k} (\\d+)`, "m"))?.[1] ?? NaN);
-  const result = { at: new Date().toISOString(), ref, embodiedOff, tests: n("tests"), pass: n("pass"), fail: n("fail"), seconds: Math.round((Date.now() - t0) / 1000),
+  const result = { at: new Date().toISOString(), ref, embodiedOff, freeze, worldMjsSha256: sha(readFileSync(join(dir, "scripts", "town-0", "world.mjs"))), tests: n("tests"), pass: n("pass"), fail: n("fail"), seconds: Math.round((Date.now() - t0) / 1000),
     i3: out.match(/393bcc5ba798bb4f[0-9a-f]*/)?.[0] ?? null, harnessFiles: identity.length, frozenMatched: identity.filter((r) => r.frozen).length };
   const lines = out.split("\n").filter((l) => /^\s*(✔|✖)/.test(l));
   console.log(lines.join("\n"));

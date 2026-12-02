@@ -1,0 +1,250 @@
+{
+ "splits": [
+  {
+   "who": "Alder",
+   "round": 8,
+   "seq": 639,
+   "from": "square",
+   "to": "press",
+   "blocks": 2,
+   "journey": {
+    "from": "workshop",
+    "blocks": 4,
+    "leg": 578,
+    "round": 7
+   }
+  }
+ ],
+ "notices": [
+  {
+   "who": "Juniper",
+   "round": 6,
+   "seq": 494,
+   "from": "workshop",
+   "to": "south_house",
+   "blocks": 5,
+   "split": false,
+   "toldAtMove": [
+    "Fern"
+   ],
+   "arrival": {
+    "round": 7,
+    "seq": 570
+   }
+  },
+  {
+   "who": "Cedar",
+   "round": 6,
+   "seq": 525,
+   "from": "bank",
+   "to": "north_house",
+   "blocks": 4,
+   "split": false,
+   "toldAtMove": [
+    "Gale",
+    "Iris"
+   ],
+   "arrival": {
+    "round": 7,
+    "seq": 591
+   }
+  },
+  {
+   "who": "Elm",
+   "round": 6,
+   "seq": 542,
+   "from": "press",
+   "to": "north_house",
+   "blocks": 5,
+   "split": false,
+   "toldAtMove": [
+    "Gale",
+    "Iris"
+   ],
+   "arrival": {
+    "round": 7,
+    "seq": 602
+   }
+  },
+  {
+   "who": "Alder",
+   "round": 8,
+   "seq": 639,
+   "from": "square",
+   "to": "press",
+   "blocks": 4,
+   "split": true,
+   "toldAtMove": [],
+   "arrival": null
+  },
+  {
+   "who": "Alder",
+   "round": 9,
+   "seq": 711,
+   "from": "press",
+   "to": "north_house",
+   "blocks": 5,
+   "split": false,
+   "toldAtMove": [
+    "Cedar",
+    "Elm",
+    "Gale",
+    "Iris"
+   ],
+   "arrival": {
+    "round": 10,
+    "seq": 779
+   }
+  },
+  {
+   "who": "Birch",
+   "round": 9,
+   "seq": 720,
+   "from": "south_house",
+   "to": "north_house",
+   "blocks": 6,
+   "split": false,
+   "toldAtMove": [
+    "Cedar",
+    "Elm",
+    "Gale",
+    "Iris"
+   ],
+   "arrival": {
+    "round": 10,
+    "seq": 783
+   }
+  },
+  {
+   "who": "Heath",
+   "round": 12,
+   "seq": 951,
+   "from": "south_house",
+   "to": "north_house",
+   "blocks": 6,
+   "split": false,
+   "toldAtMove": [
+    "Alder",
+    "Birch",
+    "Cedar",
+    "Elm",
+    "Gale",
+    "Iris"
+   ],
+   "arrival": {
+    "round": 13,
+    "seq": 1015
+   }
+  },
+  {
+   "who": "Dune",
+   "round": 13,
+   "seq": 989,
+   "from": "south_house",
+   "to": "north_house",
+   "blocks": 6,
+   "split": false,
+   "toldAtMove": [
+    "Alder",
+    "Birch",
+    "Cedar",
+    "Elm",
+    "Gale",
+    "Iris"
+   ],
+   "arrival": {
+    "round": 14,
+    "seq": 1051
+   }
+  },
+  {
+   "who": "Heath",
+   "round": 15,
+   "seq": 1169,
+   "from": "north_house",
+   "to": "south_house",
+   "blocks": 6,
+   "split": false,
+   "toldAtMove": [
+    "Fern",
+    "Juniper"
+   ],
+   "arrival": {
+    "round": 16,
+    "seq": 1231
+   }
+  },
+  {
+   "who": "Dune",
+   "round": 15,
+   "seq": 1211,
+   "from": "north_house",
+   "to": "south_house",
+   "blocks": 6,
+   "split": false,
+   "toldAtMove": [
+    "Fern",
+    "Juniper"
+   ],
+   "arrival": {
+    "round": 16,
+    "seq": 1268
+   }
+  },
+  {
+   "who": "Birch",
+   "round": 21,
+   "seq": 1559,
+   "from": "north_house",
+   "to": "south_house",
+   "blocks": 6,
+   "split": false,
+   "toldAtMove": [
+    "Dune",
+    "Fern",
+    "Heath",
+    "Juniper"
+   ],
+   "arrival": {
+    "round": 22,
+    "seq": 1619
+   }
+  }
+ ],
+ "refused": [
+  {
+   "who": "Fern",
+   "to": "Birch",
+   "round": 21,
+   "seq": 1584,
+   "targetOnStreet": {
+    "citizen": "birch",
+    "from": "north_house",
+    "to": "south_house",
+    "blocks": 6,
+    "cycles": 1
+   },
+   "heardEarly": {
+    "round": 21,
+    "to": "south_house"
+   }
+  },
+  {
+   "who": "Heath",
+   "to": "Birch",
+   "round": 21,
+   "seq": 1597,
+   "targetOnStreet": {
+    "citizen": "birch",
+    "from": "north_house",
+    "to": "south_house",
+    "blocks": 6,
+    "cycles": 1
+   },
+   "heardEarly": {
+    "round": 21,
+    "to": "south_house"
+   }
+  }
+ ]
+}

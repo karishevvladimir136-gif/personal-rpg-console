@@ -93,6 +93,19 @@ function draft(base) {
 const notifyOne = (d, id, text) => { if (inTown(d.state, id)) d.push(["inbox", id], { round: d.state.clock.round, text }); };
 const notify = (d, ids, text) => { for (const id of ids) notifyOne(d, id, text); };
 
+// TOWN_12 Part 1 item 1 (docs/stages/TOWN_12.md): the arrival notice may wait for the walker. One hook, set by the
+// embodied option (scripts/engine-town/embodied.mjs) and by nothing else: `held(state, id, from, to)` → true when this
+// move puts the walker on the street (a walk across the town); the option then sends the same notice when the walker
+// arrives (`way_end`), to those at the place then (`arrivalNotice`). No hook — the default, and the option off — or a
+// hook that answers false: the notice goes out when the move is made, as TOWN_0 wrote it (the same events, the same bytes).
+let arrivalHeld = null;
+/** Sets the hook (a function, or null to clear it); returns the one it replaces. */
+export function setArrivalHook(hook) { const before = arrivalHeld; arrivalHeld = typeof hook === "function" ? hook : null; return before; }
+/** The arrival notice of `id` at `to`: its text, and who in the town is there to read it (the walker apart). */
+export function arrivalNotice(state, id, to) {
+  return { text: `${state.agents[id].name} came to ${PLACES[to]}.`, to: presentAt(state, to, id) };
+}
+
 // ---- argument checks (a refusal changes nothing; the refused call is still in the record) -------------------------------
 
 class Refusal extends Error {}
@@ -232,7 +245,7 @@ const TOOL_BODIES = {
     if (to === me.place) refuse(`you are already at ${PLACES[to]}`);
     const s = d.state;
     notify(d, presentAt(s, me.place, id), `${me.name} went to ${PLACES[to]}.`);
-    notify(d, presentAt(s, to, id), `${me.name} came to ${PLACES[to]}.`);
+    if (!(arrivalHeld && arrivalHeld(s, id, me.place, to) === true)) { const n = arrivalNotice(s, id, to); notify(d, n.to, n.text); }
     d.set(["agents", id, "place"], to);
     const here = presentAt(d.state, to, id);
     done(c, `You are at ${PLACES[to]}. ${here.length ? `Here: ${namesOf(d.state, here)}.` : "Nobody else is here."}`);

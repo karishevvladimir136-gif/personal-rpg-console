@@ -29,6 +29,8 @@ import { usdByCycle } from "./replay.mjs";
 
 export const WORLD = "opus-day-embodied";
 export const CEILING = 12, GUARD = 10, CYCLES = 24;
+/** The option's rules this day was played under (scripts/engine-town/embodied.mjs: version 1, before TOWN_12's two changes). */
+export const RULES = 1;
 export const SPEC = Object.freeze({ name: WORLD, families: NAMES.map(() => "opus"), until: CYCLES, ceiling: CEILING });
 const args = process.argv.slice(2);
 // --scripted: TOWN_11's scripted gateway ($0), its moves re-aimed round the town so walks cross it; everything into the work dir
@@ -162,7 +164,8 @@ async function run() {
       inTurn = false;
     },
   };
-  const option = withEmbodied({ world: WORLD, seats: base, hooks: inner, on: true, live: true });
+  const option = withEmbodied({ world: WORLD, seats: base, hooks: inner, on: true, live: true, rules: RULES });
+  option.bind(world);
   const seats = option.seats, hooks = option.hooks;
   if (world.log.length) option.resume(world);
   record.embodied = { on: true, across: ACROSS, layoutSeed: WORLD, sentences: option.sentences, systemSha256: sha256(embodiedSystem(systemTextOf(world.state), option.sentences)), townSystemSha256: sha256(systemTextOf(world.state)),
@@ -216,7 +219,8 @@ export async function replayCheck(world, record) {
   const at = world.cursor;
   const stop0 = base.stop;
   base.stop = () => stop0() || (world.cursor.order !== null && again.cursor.round === at.round && again.cursor.order !== null && again.cursor.pos === at.pos);
-  const option = withEmbodied({ world: WORLD, seats: recorded, hooks: base, on: true, live: false });
+  const option = withEmbodied({ world: WORLD, seats: recorded, hooks: base, on: true, live: false, rules: RULES });
+  option.bind(again);
   let exhausted = false;
   try { await runWorld(again, option.seats, { rounds: world.state.clock.round, hooks: option.hooks }); } catch (error) { if (/no more replies/.test(error.message)) exhausted = true; else throw error; }
   const a = JSON.stringify(world.log), b = JSON.stringify(again.log);
@@ -253,7 +257,7 @@ const command = args[0];
 if (command === "plan") {
   const { embodiedSentences } = await import("./embodied.mjs");
   const { townViewLayout } = await import("../../src/lib/town-view/layout.ts");
-  console.log(JSON.stringify({ ...plan(), sentences: embodiedSentences(townViewLayout(WORLD)) }, null, 1));
+  console.log(JSON.stringify({ ...plan(), sentences: embodiedSentences(townViewLayout(WORLD), { rules: RULES }) }, null, 1));
 } else if (command === "run") await run();
 else if (command === "replay") await finish();
 else if (command) { console.error(`unknown command ${command}`); process.exit(2); }
