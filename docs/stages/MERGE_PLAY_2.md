@@ -195,3 +195,8 @@ its branch when this stage starts; otherwise a second, small merge brings it ont
   d10, d8, d6, d4 — the sum line and «9 damage» in the damage colour; several dice (2d6) as a row of faces; the DM's one
   line of narration sits between the attack card and the damage card, as the record orders them. Procedural glyphs, no
   files; the campaign's accent for the frame.
+- *Amendment 9, continued (22:14 LA, the owner: «вот эти штуки тоже удобные весьма, хороший UX/UI, можно взять»):* **the
+  pending-rolls bar** — when a turn leaves rolls for the player (the app's own «presses»: damage per hit, saves), one bar
+  at the ribbon's foot: «2 damage rolls remaining · Roll all ▾ · one by one», each roll becoming its card as it lands; **one
+  card per attack** on a multi-attack spell (three rays → three cards, the DM's line between saying which hit); **the
+  resource line** after a cast — «Scorching Ray (level 2) · level-2 slot used ●○○» with the slot dots from the sheet.
