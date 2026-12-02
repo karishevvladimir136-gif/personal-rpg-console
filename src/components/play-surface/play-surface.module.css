@@ -2,7 +2,7 @@
    DM's reply lives in the ribbon beside the picture (desktop: right, phone: below), the box at the ribbon's foot; the
    layout slider sets the columns (2D 70/30, hybrid 50/50; classic mounts the classic screen); a big reply opens the
    page with the picture as a corner card. */
-.surface { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 72px); min-height: 520px; gap: 0; }
+.surface { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 116px); /* MERGE_PLAY_2: the shell's header and margins (≈ 113 px at desktop width) — the ribbon's foot and the box stay on screen */ min-height: 520px; gap: 0; }
 .surface[data-drawer="open"] { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); }
 .stage { position: relative; display: grid; grid-template-columns: var(--surface-columns, minmax(0, 70fr) minmax(320px, 30fr)); grid-template-rows: minmax(0, 1fr);
   min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0d0c0b; container-type: inline-size; }
