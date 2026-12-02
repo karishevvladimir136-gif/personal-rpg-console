@@ -270,7 +270,7 @@ async function play() {
     await page.evaluate(() => { window.__twoHandsMarks = { sent: Date.now() }; });
     await box.press("Enter");
     const walkPhases = new Set();
-    let committedAt = null, arrivedAt = null, sketchAt = null, paintAt = null, midShot = false, opened = null, status = null, recorded = null;
+    let committedAt = null, arrivedAt = null, sketchAt = null, paintAt = null, midShot = false, opened = null, status = null, recorded = null, retried = false;
     const deadline = sent + 420000;
     while (Date.now() < deadline) {
       await page.waitForTimeout(400);
@@ -278,6 +278,13 @@ async function play() {
       if (info?.walk) walkPhases.add(info.walk);
       if (info?.walk === "walking" && !midShot) { midShot = true; await shot(page, `step-${String(n).padStart(2, "0")}-b-walk`); }
       // a roll card or a pause: the player's «Onward»
+      // MERGE_PLAY_2 (found on the paid run): a background DM-private write (the campaign's hidden-layer prep landing after
+      // the first turn) bumps the play's revision, and the next send is refused «Campaign records changed»; the composer
+      // keeps the words — a person presses «Try again» once, and so does the walk (counted in the step's row).
+      const again = page.getByRole("button", { name: /^(Try again|Повторить)$/ }).first();
+      if (!committedAt && !retried && await page.getByText(/Campaign records changed|Записи кампании изменились/).first().isVisible().catch(() => false) && await again.isVisible().catch(() => false)) {
+        retried = true; await again.click().catch(() => {}); log(n, "conflict: pressed «Try again»");
+      }
       const onward = page.getByRole("button", { name: /^(Onward|Дальше|Roll|Бросить)/ }).first();
       if (await onward.isVisible().catch(() => false) && await onward.isEnabled().catch(() => false)) { await onward.click().catch(() => {}); log(n, "pressed", await onward.textContent().catch(() => "")); }
       // a6: a town or region map's first frame (the (b) render) — once per map, before its painting lands
@@ -325,7 +332,7 @@ async function play() {
       openedSheetBeforeClick: hereAfter !== here ? boardAtClick.scenes.some((scene) => scene.locationId === hereAfter) : null,
       dmTurnS: committedAt ? (committedAt - sent) / 1000 : null, walk: [...walkPhases], arrivedS: arrivedAt ? (arrivedAt - sent) / 1000 : null,
       opened, placeAfter: names.get(hereAfter) ?? snapAfter.locations.find((loc) => loc.id === hereAfter)?.name ?? null, moved: hereAfter !== here,
-      view: after?.view, stage: after?.stage, painting: after?.painting, layout: after?.layout, cards, mapStage: after?.mapStage, mapPainting: after?.mapPainting,
+      view: after?.view, stage: after?.stage, painting: after?.painting, layout: after?.layout, cards, retriedAfterConflict: retried, mapStage: after?.mapStage, mapPainting: after?.mapPainting,
       sketchFromSendS: sketchAt ? (sketchAt - sent) / 1000 : null, sketchFromArrivalS: sketchAt && arrivedAt ? (sketchAt - arrivedAt) / 1000 : null,
       paintFromSendS: paintAt ? (paintAt - sent) / 1000 : null, paintFromArrivalS: paintAt && arrivedAt ? (paintAt - arrivedAt) / 1000 : null,
       lookahead: after?.lookahead?.split(",").filter(Boolean).map((id) => snapAfter.locations.find((loc) => loc.id === id)?.name ?? id) ?? [],
