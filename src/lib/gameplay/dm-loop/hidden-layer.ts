@@ -14,6 +14,10 @@ import { HIDDEN_LAYER_KEY, ownerSecretsText, ownerWishesText } from "./private-n
 import { boundInnerVoice, innerVoiceWrites, INNER_VOICES_PER_CALL, peopleWithoutVoice } from "./inner-voice.ts";
 import { ACT_PLAN_KEY, parseActPlan, serializeActPlan, type ActPlan } from "./clock.ts";
 import { COMPANY_LINES_HEADER, companyOn } from "./company.ts";
+import { FLOATING_SECRETS_PER_SESSION, changedSeedFacts, currentRegion, drawSeedTable, fillSeeds, mergeSeedTable, parsePrepPlaces, parseSeedFill, seedFillAsk, seedKey, seedTableOf,
+  type Dice, type PrepPlace, type SeedDistribution, type SeedRow } from "./seeds.ts";
+
+export * from "./seeds.ts";
 
 export { HIDDEN_LAYER_KEY, hiddenLayerOf, ownerSecretsText, ownerWishesText } from "./private-notes.ts";
 /** Findings S3 §7 (the owner's decision): the dose of the DM's own notes — 24 000 characters (it was 6 000); state carries
@@ -24,7 +28,10 @@ const PREP_INSTRUCTIONS = `Your own prep before the next session. This campaign 
 {
   "truth": "the bigger truth behind the visible case — what is really going on, who is behind it and why; 3–6 sentences. Larger than the case; no single person knows all of it",
   "factions": [ { "name": "a faction or power already in the world or implied by it", "hiddenAim": "what it really wants and is doing about it" } ],
-  "secrets": [ "5–10 secrets not tied to a place: each a fact the hero can learn from people, documents or signs, wherever they go" ],
+  "secrets": [ "5–10 FLOATING secrets, not tied to a place: each a fact the hero can learn from people, documents or signs, wherever they go" ],
+  "region": "the name of the region the adventure opens in, a few words",
+  "hooks": [ "the hero's own hooks, two to four, a few words each — what in the backstory the hero would bite every time (a person sworn to, a debt, a loss, a name); for a company, each character's" ],
+  "places": [ { "name": "a place of the region — every place already on record, by its exact name, and the ones you add: 12 to 20 in all (houses, farms, a mill, a ford, ruins, a shrine, a camp, the road between)", "job": "one line: what this place does for the hero's story; «nothing — a place that is a place» is a valid job", "hook": "the hero's hook this place could speak to, as written in hooks, or null" } ],
   "clocks": [ { "key": "lowercase_key", "label": "what is advancing off screen", "segments": 6, "trigger": "what lands when it fills" } ],
   "wonder": { "thing": "magic with a history the hero can meet — an item with a strange sign, a ritual mark, a cipher, an old seal where it should not be", "history": "where it really comes from", "question": "the open question it leaves" },
   "clues": [ "three clues to the truth, each in a different place or person, ready for the next sessions" ],
@@ -36,7 +43,7 @@ const PREP_INSTRUCTIONS = `Your own prep before the next session. This campaign 
   "patronMoment": "for the next session: the one larger moment the hero's patron makes itself felt — at a temptation, not a comfort; null when the hero has none",
   "falseLead": "one clue of the next session that points the wrong way, and the ordinary truth behind it"
 }
-The act plan (FIX_S4 11c): the owner's split, movable — act 1 to about turn 15 (the errand offered), act 2 to about 40 (the middle: the people and the means; at least one «price, interest, secret» conversation a session), act 3 to about 60 (the plan and its execution), act 4 the reckoning, where «nothing is what it seems» pays off — scaled to the length; it is yours alone (the player sees only the act number), it tells you where the story should stand, never what the player must do. The mystery is balanced: for every scene that carries a hint, one that carries none (FIX_S4 11i). Two to five factions, two or three clocks (4–8 segments each), up to eight voices — every companion first, from what the records and the set-up say of them, then the people the story will meet more than once. Mystery and wonder: the clues point at the truth from several sides, each answer opens a deeper question, and the wonder is magic with a past, not an unexplainable effect.`;
+The act plan (FIX_S4 11c): the owner's split, movable — act 1 to about turn 15 (the errand offered), act 2 to about 40 (the middle: the people and the means; at least one «price, interest, secret» conversation a session), act 3 to about 60 (the plan and its execution), act 4 the reckoning, where «nothing is what it seems» pays off — scaled to the length; it is yours alone (the player sees only the act number), it tells you where the story should stand, never what the player must do. The mystery is balanced: for every scene that carries a hint, one that carries none (FIX_S4 11i). Two to five factions, two or three clocks (4–8 segments each), up to eight voices — every companion first, from what the records and the set-up say of them, then the people the story will meet more than once. Places (DM_LAYER_2): you name the region's places and the job of each, and no more — you do NOT decide which of them hold something. The table draws that by dice after you answer (about half are empty, a quarter hold a small thing, some a thread, one or two something big), and then asks you what the non-empty ones hold. So give the places their jobs as places — a mill mills — and keep the truth, the secrets and the clues free of any one house. The floating secrets are the ones you may drop wherever they fit, at most ${FLOATING_SECRETS_PER_SESSION} a session. Mystery and wonder: the clues point at the truth from several sides, each answer opens a deeper question, and the wonder is magic with a past, not an unexplainable effect.`;
 
 /** Multi-hero 1 (docs/stages/MULTI_HERO_1.md, A8): the prep of a company table is written for the company, with no one
  * at its centre — each player character the natural addressee of at least one puzzle, threat or reward and none of
@@ -66,7 +73,10 @@ export function buildPrepRequest(source: RuntimeSource, effort: DmEffort, rebuil
   // Findings S3 §6: the people on record who still need their voice (the companions first).
   const need = peopleWithoutVoice(source, source.snapshot.entities.filter((row) => row.kind === "npc" && row.public_profile?.important).map((row) => row.id));
   const voicesLine = need.length ? `\n\nPeople on record who have no voice of their own yet (write theirs first, by these names): ${need.map((row) => row.name).join("; ")}.` : "";
-  const ask = `${text}${companyOn(source.dmOptions) ? `\n\n${COMPANY_PREP}` : ""}${voicesLine}`;
+  // DM_LAYER_2: a rebuild never re-rolls — the places already on the seed table are named, and keep what was drawn for them.
+  const seeded = seedTableOf(source).filter((row) => row.state !== "returned").map((row) => row.place);
+  const placesLine = seeded.length ? `\n\nPlaces already on the seed table (list them again by these exact names; their kinds are drawn and do not change): ${seeded.join("; ")}.` : "";
+  const ask = `${text}${companyOn(source.dmOptions) ? `\n\n${COMPANY_PREP}` : ""}${voicesLine}${placesLine}`;
   const messages: DmMessage[] = [{ role: "user", text: ask }];
   return { system, messages, effort, tokens: system.reduce((sum, block) => sum + estimateTokens(block.text), 0) + estimateTokens(ask) };
 }
@@ -75,7 +85,9 @@ export type HiddenLayerPrep = { text: string; clocks: { key: string; label: stri
   /** FIX_S4 11c: the act plan with its turn budgets (DM-private), when the prep gave a length. */
   actPlan?: ActPlan | null;
   /** Findings S3 §6: the people's voice blocks, written as them (by name; the writes map a name on record to its ID). */
-  voices?: { name: string; inner: string }[] };
+  voices?: { name: string; inner: string }[];
+  /** DM_LAYER_2 Part 1: the region, the hero's hooks and the places with their jobs — the server draws the kinds. */
+  region?: string; heroHooks?: string[]; places?: PrepPlace[] };
 
 /** The model's JSON as the layer's text (bounded) and its clocks; null when it cannot be read. */
 export function parsePrep(raw: string, language: "ru" | "en", options: { company?: boolean } = {}): HiddenLayerPrep | null {
@@ -122,7 +134,8 @@ export function parsePrep(raw: string, language: "ru" | "en", options: { company
   // Findings S3 §6: the voice blocks, bounded (under 80 words each, at most eight).
   const voices = list(value.voices).slice(0, INNER_VOICES_PER_CALL).map((row) => ({ name: str((row as Record<string, unknown>)?.name, 120), inner: boundInnerVoice((row as Record<string, unknown>)?.inner) ?? "" }))
     .filter((row) => row.name && row.inner);
-  return { text, clocks, voices, actPlan };
+  const heroHooks = list(value.hooks).slice(0, 8).map((row) => str(row, 80)).filter(Boolean);
+  return { text, clocks, voices, actPlan, region: str(value.region, 80), heroHooks, places: parsePrepPlaces(value.places) };
 }
 
 /** Multi-hero 1: the layer's company lines — «- puzzle, for Sefa Marrin: …» (the A8 check reads them back). */
@@ -155,4 +168,30 @@ export function prepWrites(prep: HiddenLayerPrep, existing: Pick<RuntimeSource, 
       { kind: "clock" as const, key: clock.key, value: "0" },
       { kind: "fact" as const, key: clock.key, value: `${clock.label} — ${clock.segments}; ${clock.trigger}`.slice(0, 600) }]),
     ...(prep.voices?.length ? innerVoiceWrites(prep.voices, existing.snapshot?.entities ?? [], existing.privateState) : [])];
+}
+
+// --- DM_LAYER_2 Part 1: the seed table of a prep --------------------------------------------------------------------------
+
+/** After the prep's JSON is read: the server draws the kind of every place the prep named and of every place on record it
+ * did not name (the dice of the loop; the model chose only the places and their jobs), merges them with the table the
+ * campaign already has (a rebuild never re-rolls: an empty place stays empty) and writes the question for the second
+ * message — what the non-empty rows hold. `ask` is null when nothing is left to fill. */
+export function drawPrepSeeds(prep: HiddenLayerPrep, source: Pick<RuntimeSource, "privateState"> & Partial<Pick<RuntimeSource, "snapshot">>, random: Dice,
+  options: { dist?: SeedDistribution; ru?: boolean } = {}): { rows: SeedRow[]; drawn: SeedRow[]; ask: string | null } {
+  const existing = seedTableOf(source);
+  const have = new Set(existing.map((row) => seedKey(row.place)));
+  const named = prep.places ?? [];
+  const recorded = (source.snapshot?.locations ?? []).filter((row) => ["known", "visited", "rumored"].includes(row.status))
+    .map((row) => ({ name: row.name.slice(0, 80), job: "", hook: null })).filter((row) => !named.some((place) => seedKey(place.name) === seedKey(row.name)));
+  const fresh = [...named, ...recorded].filter((place) => seedKey(place.name) && !have.has(seedKey(place.name)));
+  const region = prep.region || currentRegion(existing) || "the region";
+  const drawn = drawSeedTable(fresh, region, random, { dist: options.dist, heroHooks: prep.heroHooks });
+  const rows = mergeSeedTable(existing, drawn);
+  const open = rows.some((row) => row.kind !== "empty" && !row.what && row.state !== "returned");
+  return { rows, drawn, ask: open ? seedFillAsk(rows, !!options.ru) : null };
+}
+/** The seed facts to write after the second message (its answer may be empty: the rows then wait for the door). */
+export function seedPrepWrites(source: Pick<RuntimeSource, "privateState">, rows: readonly SeedRow[], fillAnswer: string | null): { rows: SeedRow[]; writes: { kind: "fact"; key: string; value: string }[] } {
+  const filled = fillAnswer ? fillSeeds(rows, parseSeedFill(fillAnswer)) : [...rows];
+  return { rows: filled, writes: changedSeedFacts(seedTableOf(source), filled).map((row) => ({ kind: "fact" as const, ...row })) };
 }

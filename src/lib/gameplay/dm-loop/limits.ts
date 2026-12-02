@@ -67,7 +67,8 @@ export const turnItemCap = (limits: Pick<DmLoopTurnLimits, "itemsPerTurn">) => l
  * adds up to four of its own at the commit (the attention ledger, the metrics, the depth state, the time-words check), so
  * the DM's calls may write PRIVATE_PATCHES_FOR_CALLS; a call that would pass it is refused on its own, never the turn. */
 export const PRIVATE_PATCHES_PER_TURN = 40;
-export const SERVER_PRIVATE_PATCHES = 4;
+/** DM_LAYER_2: plus the content layer's (its log, a seed chunk or two, a front) — eight in all. */
+export const SERVER_PRIVATE_PATCHES = 8;
 export const PRIVATE_PATCHES_FOR_CALLS = PRIVATE_PATCHES_PER_TURN - SERVER_PRIVATE_PATCHES;
 
 /** Generous defaults: a campaign without its own limits plays with these. */

@@ -1,5 +1,5 @@
 import "server-only";
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { readDmSettings } from "./dm-settings";
 import { dossierService } from "./dossier";
@@ -9,7 +9,7 @@ import { dmLoopPinFromProfile, dmLoopProfile } from "../production/dm-loop-pin";
 import { dmModelSpec, dmUsageCost } from "../model-runtime/dm-models";
 import { DM_LOOP_RUNTIME } from "../gameplay/dm-loop/contracts";
 import { DIGEST_OUTPUT_TOKENS } from "../gameplay/dm-loop/digest";
-import { buildPrepRequest, hiddenLayerOf, parsePrep, prepWrites } from "../gameplay/dm-loop/hidden-layer";
+import { buildPrepRequest, drawPrepSeeds, hiddenLayerOf, parsePrep, prepWrites, seedPrepWrites } from "../gameplay/dm-loop/hidden-layer";
 import { companyOn, companyRequest } from "../gameplay/dm-loop/company";
 import { FIRST_TURN_PREP_WAIT_MS, prepDecision, type PrepTrigger } from "../gameplay/dm-loop/prep-schedule";
 import { createPrepSlots } from "../gameplay/dm-loop/prep-slots";
@@ -104,8 +104,34 @@ export async function prepHiddenLayer(campaignId: string, ownerId: string, reaso
       console.info(JSON.stringify({ event: "hidden_layer_prep_unparsed", campaignId, reason, stop, costUsd, chars: text.length }));
       return;
     }
-    await dossier.privateNotes({ set: prepWrites(prep, source), remove: [] }, source.timeline);
+    // DM_LAYER_2 Part 1: the seed table. The server draws the kind of every place by dice — the model named only the
+    // places and their jobs — and a second message asks what the non-empty ones hold. A failed second message leaves the
+    // rows drawn and unwritten (the DM writes each at its door); it never undoes the prep.
+    const ru = source.snapshot.settings.values.language === "ru";
+    const seeds = drawPrepSeeds(prep, source, randomInt, { ru });
+    let fillText: string | null = null, fillCostUsd: number | null = null;
+    if (seeds.ask) {
+      try {
+        let answer = "";
+        let fillUsage: Parameters<typeof dmUsageCost>[1] | null = null;
+        for await (const event of model.stream({ system: asked.system, toolset: null, effort: request.effort, maxOutputTokens: DIGEST_OUTPUT_TOKENS, operationId: randomUUID(), cacheKey: campaignId,
+          messages: [...asked.messages, { role: "assistant", text, toolCalls: [], native: null }, { role: "user", text: seeds.ask }] })) {
+          if (event.type === "text_delta") answer += event.text;
+          else if (event.type === "usage") fillUsage = event.usage;
+        }
+        fillText = answer;
+        fillCostUsd = fillUsage && spec ? Number(dmUsageCost(spec, fillUsage).toFixed(4)) : null;
+      } catch (error) {
+        console.info(JSON.stringify({ event: "hidden_layer_seed_fill_failed", campaignId, reason, message: error instanceof Error ? error.message.slice(0, 200) : String(error) }));
+      }
+    }
+    const seedTable = seedPrepWrites(source, seeds.rows, fillText);
+    await dossier.privateNotes({ set: [...prepWrites(prep, source), ...seedTable.writes], remove: [] }, source.timeline);
     known.add(campaignId);
+    // The table is DM-only; the log names its counts, never a row.
+    console.info(JSON.stringify({ event: "hidden_layer_seeds", campaignId, reason, places: seedTable.rows.length, drawn: seeds.drawn.length,
+      kinds: Object.fromEntries(["empty", "small", "thread", "big"].map((kind) => [kind, seedTable.rows.filter((row) => row.kind === kind).length])),
+      filled: seedTable.rows.filter((row) => row.kind !== "empty" && row.what).length, costUsd: fillCostUsd }));
     // The layer's text is DM-only; the log names its size, never its content.
     console.info(JSON.stringify({ event: "hidden_layer_prep", campaignId, reason, model: pin.modelId, requestTokens: request.tokens,
       chars: prep.text.length, clocks: prep.clocks.length, costUsd, latencyMs: Math.round(performance.now() - started) }));

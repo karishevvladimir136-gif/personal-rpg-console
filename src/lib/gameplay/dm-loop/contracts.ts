@@ -142,7 +142,9 @@ export type DmLoopDiagnostic =
   | { kind: "checks_resolved"; ids: string[] }
   | { kind: "check_withdrawn"; id: string; by: "dm" | "owner"; reason: string | null; requestId?: string; at?: string }
   | { kind: "check_voided"; id: string; by: "owner"; reason: string | null; requestId?: string; at?: string }
-  | { kind: "corrections_told"; ids: string[] };
+  | { kind: "corrections_told"; ids: string[] }
+  /** DM_LAYER_2: the content layer's step after a turn — doors read, kinds drawn for new places, an empty-seed violation. */
+  | { kind: "content_layer"; doors: string[]; drawn: { place: string; kind: string }[]; violation: { turn: number; place: string; what: string } | null };
 
 export type DmLoopSceneKind = "combat" | "conversation" | "mystery" | "exploration" | "quiet" |
   "humor" | "trade" | "travel" | "other";
