@@ -8,6 +8,28 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## ENGINE_2D_3C — three ways to paint a scene, GPT as a painter, towns by the water — 2026-12-02
+
+Branch `claude/engine-2d-3c` from `claude/engine-2d-3a` (c2ca5c57); preview stage, not the play line. Implementation
+complete; **owner decisions pending** — the way per scene by eye on the rows, GPT Image 2 against 2.5, the house words, and
+whether the detail pass stays the default town step. Report: `docs/runs/engine-2d-3c-report.md`; ledger $3.51 of $8
+(OpenAI $0.85 through `openai-image.ts`, fal $2.66).
+
+- **Three ways per Greywater scene**, measured: A (free painting; the search ruler finds 34/35 on Nano, 35/35 on GPT 2.5),
+  B (3A's sketch with depth; GPT 2.5 median 1.3 %, 32/35 found — Nano 18/35), C (3A as it stands). Rows and played screens
+  per scene for the owner's eye.
+- **`placedBy`** per scene feature and the ruler-placed hotspot path (`rulerPlacedPois`): a found thing's hotspot moves to
+  where the ruler found it; a lost thing keeps the sheet's point and the renderer's (b) layer draws it on the painting
+  (`overlayScene`). Preview `?set=3c`.
+- **GPT on the maps** (sketch route): every place found on the region and both towns, all within 3A's target.
+- **Towns by the water:** water things (lighthouse, harbour, quay, dock, pier, beach, shore, ferry, mill …) at the rim on
+  the water's side; a coast town's map has the sea along the bottom; the detail pass runs on every town (kept by the
+  ruler on neither of the two repainted). Gullhaven's lighthouse is on the shore now.
+- **Not yet in the game:** the painted layer still runs on the preview pages only (`LIVE2D_ENGINE_PREVIEW=1`).
+- **Verification:** typecheck, zero-warning lint, build ✓; `tests/engine-2d-3c.test.mjs` 8/8, ENGINE_2D_1–3A 32/32; headless checks of five scene/region routes on `next start` all pass; the full suite: see the report.
+
+---
+
 ## ENGINE_2D_3A — obedience: the painting keeps every mark — 2026-12-02
 
 Branch `claude/engine-2d-3a` from `claude/engine-2d-2` (ce66cce7); preview stage, not the play line. Implementation

@@ -124,3 +124,25 @@ every line marked by its door: `fal` or `openai-image.ts`).
 - The live town maps (our renderer, `?set=coast`): `docs/runs/engine-2d-3c/coast/screens/coast-map-*` — the sea along the
   bottom, the water things on its shore.
 - Money after Part 3: ledger $3.51 (67 lines).
+
+## Part 4 — proof
+
+- `tests/engine-2d-3c.test.mjs` (8): `placedBy` (null when the builder is told nothing; part of the state's key); the
+  ruler-placed path (a found thing moves its hotspot, a lost one keeps the sheet's point, a point off the picture is not a
+  find, a person follows their thing, pure; the hearth's light follows the found hearth); the (b) overlay (only the lost
+  thing, centred on its hotspot, no people or lights; none when nothing is lost; the shader reads it bottom-up); the 3C
+  placements agree with the rulers; the two ways' prompts; the rim list (a coast town's lighthouse on the middle shore
+  cell, a pier beside it, «harbour tavern» at the square, a mill on the river bank, a ferry with no water at a street's
+  end); Gullhaven through the app's builder (the sea, the four water things on the shore, the tavern and market at the
+  square, 26 px apart; Greywater still a river town); the ledger by door (licences at first calls, each OpenAI line's price
+  equal to its usage × the price, no key in it, NOTICE files). 8/8; ENGINE_2D_1/2/3A tests 32/32 after Part 3's change.
+- Headless on `next start` (`docs/runs/engine-2d-3c/checks/`): scene (a) 9/9, scene (b) 9/9, region 10/10, scene over
+  3A's paintings 9/9, **scene over every 3C candidate (`?set=3c`, new route) 9/9** — 0 page errors, 0 off-site requests.
+  The new route's first run failed its three phone gestures: 31 state buttons push the stage's middle below a phone's
+  first screen (stage 750–992 px on an 844 px screen) and the touches reached nothing. The check now scrolls the stage
+  into view before the gestures (root cause in the check, not the page); scene (a) and `scene-3c` re-run 9/9.
+- Without `LIVE2D_ENGINE_PREVIEW=1`: `scene-gl?set=3c`, `scene-gl`, `region-gl?set=coast`, `sketch?set=coast`,
+  `scene-gl?set=painted` all answer 404.
+- `pnpm typecheck` ✓, `pnpm lint --max-warnings 0` ✓, `pnpm build` ✓ on the final code (keys removed).
+- fal balance after: **$34.73151566** (before $38.14075766; −$3.41 against the ledger's fal door $2.66 — the key is
+  shared with the sessions running in parallel). OpenAI: no balance readable for this key (403, before and after).

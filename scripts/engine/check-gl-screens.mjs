@@ -1,7 +1,7 @@
 // ENGINE_2D_1 Part 6: the headless checks of ENGINE_2D_0 extended to our renderer's
 // new screens — the scene (a, b), the region map with its town scale — and the battle
 // map's phone behaviour (Part 5).
-//   node scripts/engine/check-gl-screens.mjs <base-url> <scene-a|scene-b|region|battle|scene-painted|battle-tiles> <out-dir> [cold-runs]
+//   node scripts/engine/check-gl-screens.mjs <base-url> <scene-a|scene-b|region|battle|scene-painted|battle-tiles|scene-3c> <out-dir> [cold-runs]
 // Desktop: the state goes in and its key comes back drawn; another state redraws; a
 // click on a hotspot puts its exact words in the action box; a click elsewhere writes
 // nothing; (region) a settlement's map opens from its mark and the breadcrumb leads
@@ -23,6 +23,8 @@ const ROUTES = {
   // ENGINE_2D_2: scene (a) over the paintings made from the sketches; the battle map drawn with the tile library
   "scene-painted": { path: "scene-gl?variant=a&set=painted&model=nano", first: "inn-night-clear", next: "mine-day-rain" },
   "battle-tiles": { path: "gl?tiles=1", first: "ford-1", next: "lair-2" },
+  // ENGINE_2D_3C: scene (a) over every candidate painting, hotspots placed by the ruler, lost things drawn by (b) on top
+  "scene-3c": { path: "scene-gl?variant=a&set=3c", first: "inn-A-gpt", next: "hall-B-nano" },
 };
 const spec = ROUTES[route];
 if (!spec) throw new Error(`unknown route ${route}`);
@@ -155,6 +157,10 @@ console.log("cold", JSON.stringify(result.cold));
   const atStart = await labelCheck();
   step("phone: every label ≥ 13 px and none covers a token", atStart.small.length === 0 && atStart.covering.length === 0, atStart);
   await page.screenshot({ path: path.join(outDir, `check-${route}-phone.jpg`), type: "jpeg", quality: 82 });
+  // ENGINE_2D_3C: the gestures need the stage on screen — a page with a long list of states (?set=3c: 31) puts its middle
+  // below a phone's first screen, where a touch reaches nothing
+  await page.evaluate(() => document.querySelector("[data-picks]").scrollIntoView({ block: "center" }));
+  await page.waitForTimeout(300);
   const s = await stage(page);
   const cx = s.left + s.width / 2, cy = s.top + s.height / 2;
   const cdp = await context.newCDPSession(page);
