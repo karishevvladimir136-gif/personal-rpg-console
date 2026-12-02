@@ -5260,3 +5260,14 @@ the cost, the after-question) per day and whole, with the first sentences quoted
 deepseek-week repainted ($0.15). The «Needs the owner» list is answered in the planner's room, not in the session (the
 lesson of 22:00: the owner's «yes everywhere» to the ENGINE_TOWN_0 session set it editing outside its stage; stopped at
 three uncommitted files, nothing pushed).
+
+## 2026-12-02 00:4x LA — EFFECTS_1 read; MERGE_PLAY_2B written
+EFFECTS_1 landed (f648c975, Opus 5.5, $0): the table 14 action kinds / 62 spells / 10 fallbacks; 8/8 top-down, 8/8 in
+the room; `V` flip + corner card; 13/13, 18/18. It knows nothing of 3C's figures or TWO_HANDS_1's walk (branched from
+3B), and no app screen builds `effects` into its battle state yet. The rules module holds no spell record — a spell
+reaches the records only as the words of a log line; the report lists what the records would need (the next rules
+stage's list). MERGE_PLAY_2 applied amendments 1–10 only (launched 21:59; 11–15 and the continuations came after).
+→ `docs/stages/MERGE_PLAY_2B.md`: effects-1 merged onto play-2 (3C's figures kept, the walk, the queue wired into the
+game's fight turn), EFFECTS amendment 2 on the grid (rulers, hover, radius, zoom, initiative card; the grid always on in
+battle by the owner's later word), MERGE amendments 11–15 + 9/14 continued, PLAY_PROMPT.md updated; ceiling $6. Waits
+on the merge report's placeholders.
