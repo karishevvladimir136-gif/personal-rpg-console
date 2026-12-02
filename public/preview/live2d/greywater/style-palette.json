@@ -1,0 +1,47 @@
+{
+ "fixture": "greywater",
+ "style": "public/preview/live2d/greywater/style.jpg",
+ "decodedAt": "512x334",
+ "words": "hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text",
+ "palette": [
+  {
+   "hex": "#60605c",
+   "share": 0.175
+  },
+  {
+   "hex": "#56524b",
+   "share": 0.162
+  },
+  {
+   "hex": "#81878f",
+   "share": 0.137
+  },
+  {
+   "hex": "#959da6",
+   "share": 0.133
+  },
+  {
+   "hex": "#48423a",
+   "share": 0.128
+  },
+  {
+   "hex": "#70706b",
+   "share": 0.12
+  },
+  {
+   "hex": "#352f2a",
+   "share": 0.082
+  },
+  {
+   "hex": "#aeb5bc",
+   "share": 0.064
+  }
+ ],
+ "saturation": 0.143,
+ "value": 0.445,
+ "paletteWords": "Only this palette: dark grey (#60605c), muted brown (#56524b), cool grey (#81878f), cool grey (#959da6), dark muted brown (#48423a), dark grey (#70706b), dark muted brown (#352f2a), cool grey (#aeb5bc); muted, dim, overcast; no bright greens, no bright blues, no bright reds.",
+ "sideColors": {
+  "party": "#59b3a7",
+  "foe": "#b38762"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "fixture": "saltreach",
+ "style": "public/preview/live2d/coast/style.jpg",
+ "decodedAt": "512x232",
+ "words": "a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book",
+ "palette": [
+  {
+   "hex": "#adb1ae",
+   "share": 0.169
+  },
+  {
+   "hex": "#989c98",
+   "share": 0.161
+  },
+  {
+   "hex": "#474a45",
+   "share": 0.139
+  },
+  {
+   "hex": "#67685e",
+   "share": 0.131
+  },
+  {
+   "hex": "#848579",
+   "share": 0.123
+  },
+  {
+   "hex": "#c5c6c1",
+   "share": 0.122
+  },
+  {
+   "hex": "#e6e4d9",
+   "share": 0.103
+  },
+  {
+   "hex": "#212423",
+   "share": 0.052
+  }
+ ],
+ "saturation": 0.085,
+ "value": 0.573,
+ "paletteWords": "Only this palette: grey (#adb1ae), grey (#989c98), charcoal (#474a45), warm dark grey (#67685e), warm dark grey (#848579), pale grey (#c5c6c1), warm off-white (#e6e4d9), near-black (#212423); muted, overcast; no bright greens, no bright blues, no bright reds.",
+ "sideColors": {
+  "party": "#59b3a7",
+  "foe": "#bf6f4d"
+ }
+}

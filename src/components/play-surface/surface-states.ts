@@ -10,15 +10,40 @@ import { regionMapOf, sceneOf, type Live2dBoard, type Poi } from "@/lib/live2d/c
 import { live2dCrumbs, regionAnchorOf } from "@/lib/live2d/hierarchy";
 import { poiCandidates, scenePois } from "@/lib/live2d/scene";
 import { engineSceneState, placeKindOf, placeRoleOf, type EngineSceneState } from "@/lib/live2d/engine/scene-state";
-import { engineRegionState, type EngineRegionState, type RegionScale } from "@/lib/live2d/engine/region-state";
-import { engineBattleState, type EngineBattleState, type EngineLanguage } from "@/lib/live2d/engine/battle-state";
-import { sheetLayout } from "@/lib/live2d/engine/lifecycle";
+import { engineRegionState, townWaterOf, type EngineRegionState, type RegionScale } from "@/lib/live2d/engine/region-state";
+import { engineBattleState, engineHash, withTokenPortraits, type EngineBattleState, type EngineLanguage, type TokenPortrait } from "@/lib/live2d/engine/battle-state";
+import { mapKey, sheetLayout } from "@/lib/live2d/engine/lifecycle";
 import { composeScene } from "@/lib/live2d-gl/scene-compose";
 import { sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { themeOf } from "@/lib/live2d-gl/themes";
+import { sideColorsOf, type StyleLook } from "@/lib/visual-frame/palette";
 import { activeEncounter, battleView, hpOf } from "../live2d/battle/battle-model";
 
 export type SurfaceView = { kind: "battle" } | { kind: "scene"; locationId: string } | { kind: "map"; scale: RegionScale; anchorId: string | null };
+
+// ---- MERGE_PLAY_2 contract 5: the grade, the side colours, the map's painting on the states ----
+
+/** Contract 1's EngineGrade (grade.ts, the GL worker's): the reference's mean saturation and value and the pull's
+ * strength. Spelled out here so this file stands on its own; the same shape. */
+export type SurfaceGrade = { saturation: number; value: number; strength: number };
+/** The campaign style's numbers the builders read (use-style-look.ts reads them from `/api/place/look`). */
+export type SurfaceLook = Pick<StyleLook, "palette" | "saturation" | "value"> | null;
+export type SurfacePainting = { url: string; width: number; height: number };
+export const DEFAULT_GRADE_STRENGTH = 0.6;
+/** The grade from the stored reference stats: null without them (no grade); the strength from Settings (default 0.6). */
+export function gradeOf(look: SurfaceLook | undefined, gradeStrength?: number): SurfaceGrade | null {
+  if (!look) return null;
+  const strength = typeof gradeStrength === "number" && Number.isFinite(gradeStrength) ? Math.min(1, Math.max(0, gradeStrength)) : DEFAULT_GRADE_STRENGTH;
+  return { saturation: look.saturation, value: look.value, strength };
+}
+/** A state with fields added and its key made again (the renderer redraws on a new key). Nothing added: the same state. */
+function withFields<T extends { key: string }, E extends Record<string, unknown>>(state: T, extra: E): T & Partial<E> {
+  const set = Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== null && v !== undefined)) as Partial<E>;
+  if (!Object.keys(set).length) return state as T & Partial<E>;
+  const { key: _old, ...body } = { ...state, ...set };
+  void _old;
+  return { ...body, key: engineHash(JSON.stringify(body)) } as T & Partial<E>;
+}
 
 /** The screen the records point at: a fight → the battle; a settlement the party stands in (the hierarchy's town or
  * district level: it has known places inside) → its town map; any other place → its scene; nowhere, or a region-level
@@ -41,12 +66,47 @@ export function mapViewOf(input: { tree: CampaignSnapshot; placements: readonly 
 }
 
 /** The region (or a town) map's state. The prep of the region holds the kinds and the routes; at town scale the
- * region's prep still does (the ways out). */
+ * region's prep still does (the ways out).
+ * MERGE_PLAY_2 a6: `paintingOf` — the map's painting for the key of what its sketch draws (the lifecycle's
+ * `mapPaintingOf`), put on the state as `painting` (the GL worker's painting layer; absent: the (b) render); contract 5:
+ * `grade` from the style's stats with `gradeStrength`. */
+export type SurfaceRegionState = EngineRegionState & { painting?: SurfacePainting | null; grade?: SurfaceGrade | null };
 export function regionStateOf(input: { tree: CampaignSnapshot; placements: readonly MapPlacement[]; board: Live2dBoard; scale: RegionScale; anchorId: string | null; language: EngineLanguage;
+  travel?: { fromId: string; toId: string; progress: number } | null;
+  paintingOf?: (scale: RegionScale, anchorId: string | null, key: string) => SurfacePainting | null; look?: SurfaceLook; gradeStrength?: number }): SurfaceRegionState | null {
+  const state = regionBaseOf(input);
+  if (!state) return null;
+  const painting = input.paintingOf?.(state.scale, state.anchorId, mapKey(state)) ?? null;
+  return withFields(state, { painting, grade: painting ? gradeOf(input.look, input.gradeStrength) : null });
+}
+/** The map's state without the painting (what the sketch draws and the lifecycle keys). */
+export function regionBaseOf(input: { tree: CampaignSnapshot; placements: readonly MapPlacement[]; board: Live2dBoard; scale: RegionScale; anchorId: string | null; language: EngineLanguage;
   travel?: { fromId: string; toId: string; progress: number } | null }): EngineRegionState | null {
   const region = input.scale === "region" ? input.anchorId : regionAnchorOf(input.tree, input.placements, input.anchorId);
   const prep = regionMapOf(input.board, region)?.prep ?? input.board.regionMaps.find((row) => row.prep)?.prep ?? null;
   return engineRegionState({ snapshot: input.tree, placements: input.placements, prep, scale: input.scale, anchorId: input.anchorId, language: input.language, travel: input.travel ?? null });
+}
+/** a6: whether a map may be painted yet — it has places, and its region's prep (the kinds and routes the sketch draws)
+ * exists, so the painting is not redone the moment the prep arrives. */
+export function mapReady(input: { tree: CampaignSnapshot; placements: readonly MapPlacement[]; board: Live2dBoard; state: EngineRegionState }): boolean {
+  const region = input.state.scale === "region" ? input.state.anchorId : regionAnchorOf(input.tree, input.placements, input.state.anchorId);
+  const prep = regionMapOf(input.board, region)?.prep ?? input.board.regionMaps.find((row) => row.prep)?.prep ?? null;
+  return !!prep && input.state.marks.some((row) => !row.way);
+}
+/** a6: the map's sketch as the painter receives it — the party, the walk and the hover state taken out — and what the
+ * server needs with it (each mark's spot, kind and way-out flag; the town's water for the legend). */
+export function mapSketchOf(state: EngineRegionState) {
+  const sketch: EngineRegionState = { ...state, party: { at: null, route: null }, marks: state.marks.map((row) => ({ ...row, party: false })), routes: state.routes.map((row) => ({ ...row, party: false })) };
+  return {
+    sketch, key: mapKey(state),
+    marks: state.marks.map((row) => ({ locationId: row.locationId, x: row.x, y: row.y, kind: row.placeKind, way: row.way })),
+    water: state.scale === "town" ? townWaterOf(state.terrain) : state.terrain.includes("river") ? "river" as const : null,
+  };
+}
+/** a6: the settlement a place lies in (the deepest town or district of its crumbs, the place itself when it is one). */
+export function townOf(input: { tree: CampaignSnapshot; placements: readonly MapPlacement[] }, placeId: string | null): string | null {
+  if (!placeId) return null;
+  return live2dCrumbs(input.tree, input.placements, placeId).filter((row) => row.level === "town" || row.level === "district").at(-1)?.anchorId ?? null;
 }
 
 export type SurfaceScene = {
@@ -61,9 +121,10 @@ export type SurfaceScene = {
   revision: number;
 };
 
-/** A place's scene state, when its sheet exists. */
+/** A place's scene state, when its sheet exists. Contract 5: the painted state carries `grade` (the style's stats,
+ * `gradeStrength`); the sketch never does. */
 export function sceneStateOf(input: { snapshot: CampaignSnapshot; board: Live2dBoard; locationId: string; presentIds: readonly string[] | null; language: EngineLanguage;
-  picture: (pictureId: string) => { url: string; width: number; height: number } | null }): SurfaceScene | null {
+  picture: (pictureId: string) => { url: string; width: number; height: number } | null; look?: SurfaceLook; gradeStrength?: number }): SurfaceScene | null {
   const { snapshot, board, locationId, presentIds, language } = input;
   const scene = sceneOf(board, locationId);
   if (!scene) return null;
@@ -90,17 +151,30 @@ export function sceneStateOf(input: { snapshot: CampaignSnapshot; board: Live2dB
   }
   const picture = scene.pictureId ? input.picture(scene.pictureId) : null;
   const sketch = engineSceneState({ ...base, pois, picture: null });
-  const state = picture ? engineSceneState({ ...base, pois, picture }) : sketch;
-  if (!state || !sketch) return null;
+  const painted = picture ? engineSceneState({ ...base, pois, picture }) : sketch;
+  if (!painted || !sketch) return null;
+  const state = picture ? withFields(painted, { grade: gradeOf(input.look, input.gradeStrength) }) : painted;
   return { state, sketch, positions, recorded, revision: scene.revision };
 }
 
 const battleTheme = (theme: EngineBattleState["theme"]): EngineBattleState["theme"] => ({ ground: theme.ground, cover: theme.cover, difficult: theme.difficult, wall: theme.wall, elevation: theme.elevation });
-/** The fight's state: the same battle view the battle screen reads. */
-export function battleStateOf(input: { play: PlaySnapshot | null; snapshot: CampaignSnapshot; board: Pick<Live2dBoard, "regionMaps">; language: EngineLanguage }): EngineBattleState | null {
+/** The fight's state: the same battle view the battle screen reads.
+ * Contract 5: `sideColors` from the campaign's palette (owner decision 3: palette.ts sideColorsOf — absent without a
+ * palette: today's verdigris and rust), `grade` from the style's stats, and token portraits (owner decision 1) where the
+ * campaign has a token picture for the fighter's record (`tokens`, by entity id — same-origin URLs); the procedural
+ * figure otherwise. */
+export type SurfaceBattleState = EngineBattleState & { sideColors?: { party: string; foe: string } | null; grade?: SurfaceGrade | null };
+export function battleStateOf(input: { play: PlaySnapshot | null; snapshot: CampaignSnapshot; board: Pick<Live2dBoard, "regionMaps">; language: EngineLanguage;
+  look?: SurfaceLook; gradeStrength?: number; tokens?: Readonly<Record<string, TokenPortrait>> | null }): SurfaceBattleState | null {
   const encounter = activeEncounter(input.play);
   if (!encounter || !input.play) return null;
   const view = battleView(input.play, input.snapshot, encounter);
+  const entityOf = new Map(view.fighters.map((row) => [row.participantId, row.entityId]));
+  const state = withTokenPortraits(battleBaseOf(input, encounter, view), (token) => { const entityId = entityOf.get(token.id); return entityId ? input.tokens?.[entityId] ?? null : null; });
+  return withFields(state, { sideColors: sideColorsOf(input.look?.palette), grade: gradeOf(input.look, input.gradeStrength) });
+}
+function battleBaseOf(input: { play: PlaySnapshot | null; snapshot: CampaignSnapshot; board: Pick<Live2dBoard, "regionMaps">; language: EngineLanguage },
+  encounter: NonNullable<ReturnType<typeof activeEncounter>>, view: ReturnType<typeof battleView>): EngineBattleState {
   return engineBattleState({
     title: encounter.public_summary, round: encounter.round, field: view.field, fighters: view.fighters,
     heroId: view.hero?.participantId ?? null, activeId: view.active?.participantId ?? null,

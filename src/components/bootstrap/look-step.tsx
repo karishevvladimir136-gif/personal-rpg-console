@@ -3,9 +3,13 @@
 // from the words (FLUX.2 [pro] on the server, about $0.09 in all), the owner picks one, and it becomes the campaign's
 // style reference: every picture of the campaign follows it. In the wizard's DM step and in Settings → World style.
 // A synthetic preview (or a test) draws nothing: it shows the fixture's three pictures.
+// MERGE_PLAY_2 a4.2 / a4.3: on «Use this look» the browser reads the picked picture's palette (eight swatches) and its mean
+// saturation and value on a canvas and sends them with the pick; the server keeps them beside the style picture and makes
+// the map twin (the same world from above, about $0.15, once). The swatches are shown under the saved line.
 import { useState } from "react";
-import { defaultPicturesTransport, type PicturesTransport } from "../../lib/ui/pictures-client";
-import { LOOK_FIXTURE_WORDS, LOOK_MAX_CHARS, LOOK_PRICE_USD_MICROS, LOOK_SEEDS, lookWords, type LookCandidates } from "../../lib/visual-frame/look";
+import { defaultPicturesTransport, lookFromImage, type PicturesTransport } from "../../lib/ui/pictures-client";
+import { LOOK_FIXTURE_WORDS, LOOK_MAX_CHARS, LOOK_PRICE_USD_MICROS, LOOK_SEEDS, MAP_TWIN_PRICE_USD_MICROS, lookWords, type LookCandidates } from "../../lib/visual-frame/look";
+import { colourName, type Swatch } from "../../lib/visual-frame/palette";
 import { registry as reg } from "../registry/primitives";
 import w from "./wizard.module.css";
 
@@ -28,8 +32,10 @@ export function LookOfWorld({ language, campaignId, preview, transport, initialW
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState<"draw" | "save" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [palette, setPalette] = useState<Swatch[] | null>(null);
   const valid = lookWords(words) !== null;
   const price = `$${((LOOK_PRICE_USD_MICROS * LOOK_SEEDS.length) / 1e6).toFixed(2)}`;
+  const twinPrice = `$${(MAP_TWIN_PRICE_USD_MICROS / 1e6).toFixed(2)}`;
   const failed = (cause: unknown) => {
     const code = String((cause as { code?: unknown } | null)?.code ?? "");
     setError(code === "not_configured"
@@ -46,9 +52,20 @@ export function LookOfWorld({ language, campaignId, preview, transport, initialW
   const save = async () => {
     if (!made || !picked || busy) return;
     setError(null);
-    if (preview || !campaignId) { setSaved(true); onSaved?.(); return; }
+    const source = made.candidates.find((row) => row.id === picked)?.dataUrl ?? null;
+    if (preview || !campaignId) {
+      // the preview reads its fixture picture's palette too (same origin), and posts nothing
+      setSaved(true); onSaved?.();
+      if (source) void lookFromImage(source).then((look) => setPalette(look?.palette ?? null));
+      return;
+    }
     setBusy("save");
-    try { await send("pictures.look.save", campaignId, { candidateId: picked, words: made.words, language }); setSaved(true); onSaved?.(); }
+    try {
+      // a4.3: the palette and the stats from the picked picture (a data URL: the canvas stays clean); none — the pick alone
+      const look = source ? await lookFromImage(source) : null;
+      await send("pictures.look.save", campaignId, { candidateId: picked, words: made.words, language, ...(look ? { look } : {}) });
+      setPalette(look?.palette ?? null); setSaved(true); onSaved?.();
+    }
     catch (cause) { failed(cause); } finally { setBusy(null); }
   };
   return (
@@ -81,6 +98,19 @@ export function LookOfWorld({ language, campaignId, preview, transport, initialW
           <button type="button" className={reg.btnMain} disabled={!picked || !!busy || saved} onClick={() => void save()}>
             {busy === "save" ? (ru ? "Сохраняю…" : "Saving…") : (ru ? "Взять этот облик" : "Use this look")}</button>
           {saved && <span className={w.help} role="status">{ru ? "Сохранено: картинки кампании рисуются в этом облике." : "Saved: this campaign's pictures follow this look."}</span>}
+        </div>
+      )}
+      {saved && palette && (
+        <div className={w.stack} style={{ gap: 4 }} data-look-palette="">
+          <span className={w.help}>{ru
+            ? `Палитра мира — её цвета получат обе кисти, а по этому облику один раз нарисуется карта мира сверху (около ${twinPrice}).`
+            : `The world's palette — both painters are given these colours, and a map of this world from above is drawn once from this look (about ${twinPrice}).`}</span>
+          <div role="list" aria-label={ru ? "Палитра мира" : "The world's palette"} style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+            {palette.map((row) => (
+              <span key={row.hex} role="listitem" title={`${colourName(row.hex)} · ${row.hex}`} aria-label={`${colourName(row.hex)} ${row.hex}`}
+                style={{ width: 28, height: 28, borderRadius: 4, background: row.hex, border: "1px solid rgba(200, 162, 90, 0.5)", display: "inline-block" }} />
+            ))}
+          </div>
         </div>
       )}
       {error && <p className={w.help} role="alert">{error}</p>}

@@ -2,21 +2,30 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
+import type { MapPlacement } from "@/lib/map/placement-contracts";
 import { readJson } from "@/lib/persistence/client";
 import { sceneOf, type Live2dBoard } from "@/lib/live2d/contracts";
+import { regionAnchorOf } from "@/lib/live2d/hierarchy";
 import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
-import { lookAheadTargets, nextStep, placeStage, startNow, type PlaceStage } from "@/lib/live2d/engine/lifecycle";
+import type { EngineRegionState, RegionScale } from "@/lib/live2d/engine/region-state";
+import { lookAheadTargets, mapLookAhead, mapNextStep, mapRefKey, mapStage, nextStep, placeStage, queueOrder, startNow, type MapRecord, type MapRef, type MapStage, type PlaceStage } from "@/lib/live2d/engine/lifecycle";
 import { createSceneRenderer } from "@/lib/live2d-gl/scene-renderer";
-import { sceneStateOf } from "./surface-states";
+import { createRegionRenderer, MAP_ART } from "@/lib/live2d-gl/region-renderer";
+import { mapReady, mapSketchOf, regionBaseOf, sceneStateOf, townOf, type SurfacePainting } from "./surface-states";
 
 // TWO_HANDS_1 Part 2: the place lifecycle on the client — which places to make ready (the place on screen, then the
 // look-ahead: where the party is heading and its neighbours, or the places inside the town it entered), each place's stage
 // read from the records, and the queue: a sheet asked for, a sketch drawn when the screen is idle and posted, the
 // painting landing in the records. At most three requests in flight; nothing new starts while the DM's turn is open.
 // The stopwatch: every step is stamped on `window.__twoHands.timeline` for the walk-through to read.
+// MERGE_PLAY_2 a6: the maps join the same queue — the map on screen, the region the party is in (from the campaign's
+// start), the town it heads for, the town it stands in: their record asked (`map`), the sketch of the (b) map drawn when
+// the screen is idle and posted (`map-sketch`), the painting read back every 3 s while it paints. `mapPaintingOf` gives
+// the painting for the key the map draws now (regionStateOf's `paintingOf`); a failed painting leaves the (b) render.
 
-export type LifecycleEvent = { at: number; locationId: string; event: "ask-sheet" | "sheet" | "ask-sketch" | "sketch" | "stage" | "ask-settle" | "settle" | "patch" | "adopt"; stage?: PlaceStage; detail?: string };
+export type LifecycleEvent = { at: number; locationId: string;
+  event: "ask-sheet" | "sheet" | "ask-sketch" | "sketch" | "stage" | "ask-settle" | "settle" | "patch" | "adopt" | "ask-map" | "map" | "ask-map-sketch" | "map-sketch" | "map-stage"; stage?: PlaceStage | MapStage; detail?: string };
 type Stopwatch = { timeline: LifecycleEvent[] };
 declare global { interface Window { __twoHands?: Stopwatch } }
 
@@ -30,6 +39,30 @@ export function drawSketch(state: EngineSceneState): string | null {
   try {
     renderer.setScene({ ...state, picture: null }, "b");
     renderer.setRect({ width: 320, height: 192, dpr: 1, x: 0, y: 0, w: 320, h: 192 });
+    renderer.frame(0);
+    const big = document.createElement("canvas");
+    big.width = 1280; big.height = 720;
+    const context = big.getContext("2d");
+    if (!context) return null;
+    context.imageSmoothingEnabled = false;
+    context.drawImage(small, 0, 0, 1280, 720);
+    return big.toDataURL("image/png");
+  } finally {
+    renderer.destroy();
+  }
+}
+
+/** MERGE_PLAY_2 a6: the sketch of a map drawn once in the region renderer's sketch mode (320 × 192: the land classes, the
+ * kind colours, no party), scaled by whole pixels to 1280 × 720 for the painter; a PNG data URL. Only the painter sees it:
+ * the player's first frame is the (b) render. */
+export function drawMapSketch(state: EngineRegionState): string | null {
+  const small = document.createElement("canvas");
+  small.width = MAP_ART.width; small.height = MAP_ART.height;
+  const renderer = createRegionRenderer(small, { sketch: true, preserve: true });
+  if (!renderer) return null;
+  try {
+    renderer.setState(state);
+    renderer.setRect({ width: MAP_ART.width, height: MAP_ART.height, dpr: 1, x: 0, y: 0, w: MAP_ART.width, h: MAP_ART.height });
     renderer.frame(0);
     const big = document.createElement("canvas");
     big.width = 1280; big.height = 720;
@@ -79,8 +112,12 @@ export function usePlaceLifecycle(input: {
   turnOpen: boolean; onScreen: string | null; toward: string | null; quiet: boolean; presentIds: readonly string[] | null; language: EngineLanguage;
   /** The board was read from the server at least once (before that, every place looks unvisited). */
   loaded: boolean;
+  /** MERGE_PLAY_2 a6: the atlas placements (the maps' layout; absent: no map is prepared) and the map on screen. */
+  placements?: readonly MapPlacement[];
+  mapOnScreen?: { scale: RegionScale; anchorId: string | null } | null;
 }) {
-  const { campaignId, snapshot, tree, board, refreshBoard, turnOpen, onScreen, toward, quiet, presentIds, language, loaded } = input;
+  const { campaignId, snapshot, tree, board, refreshBoard, turnOpen, onScreen, toward, quiet, presentIds, language, loaded, placements } = input;
+  const mapOnScreen = input.mapOnScreen ?? null;
   const at = snapshot.publicState.current_location_id ?? null;
   const regionPrep = useMemo(() => board.regionMaps.map((row) => row.prep).filter(Boolean), [board.regionMaps]);
   // The places to make ready, nearest first: the one on screen, then the look-ahead's.
@@ -96,6 +133,36 @@ export function usePlaceLifecycle(input: {
     return [id, placeStage({ status: location?.status ?? "known", scene: scene ? { revision: scene.revision, status: scene.status, pictureId: scene.pictureId } : null, pois: board.pois.filter((row) => row.locationId === id) })];
   })), [targets, snapshot.locations, board]);
 
+  // MERGE_PLAY_2 a6: the maps to make ready, nearest first (lifecycle.ts mapLookAhead), each with the state its sketch
+  // draws now, that state's key and whether it may be painted yet (places and the region's prep).
+  const screenMapKey = mapOnScreen ? mapRefKey(mapOnScreen) : null;
+  const maps = useMemo(() => {
+    if (!placements) return new Map<string, { ref: MapRef; state: EngineRegionState | null; key: string | null; ready: boolean }>();
+    const town = (id: string | null) => { const anchorId = townOf({ tree, placements }, id); return anchorId ? { scale: "town" as const, anchorId } : null; };
+    const refs = mapLookAhead({ onScreen: mapOnScreen ? { scale: mapOnScreen.scale, anchorId: mapOnScreen.anchorId } : null,
+      region: { scale: "region", anchorId: regionAnchorOf(tree, placements, at) }, towardTown: town(toward), atTown: town(at) });
+    return new Map(refs.map((ref) => {
+      const state = regionBaseOf({ tree, placements, board, scale: ref.scale, anchorId: ref.anchorId, language });
+      const sketch = state ? mapSketchOf(state) : null;
+      return [mapRefKey(ref), { ref, state, key: sketch?.key ?? null, ready: !!state && mapReady({ tree, placements, board, state }) }];
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the map on screen by its key, not by the object's identity
+  }, [placements, tree, board, language, at, toward, screenMapKey]);
+  const [mapRecords, setMapRecords] = useState<ReadonlyMap<string, MapRecord>>(() => new Map());
+  const mapStages = useMemo(() => new Map([...maps].map(([id, row]) => {
+    const record = mapRecords.get(id);
+    const stage = row.key ? mapStage(record, row.key, row.ref.scale) : "unknown";
+    return [id, { stage, step: row.key ? mapNextStep(stage, { quiet, ready: row.ready, scale: row.ref.scale, detail: record?.detail }) : "none" as const, key: row.key, detail: record?.detail ?? "none" }];
+  })), [maps, mapRecords, quiet]);
+  // While a map paints (or a town's detail pass runs), its record is asked again every 3 s.
+  const [pollTick, setPollTick] = useState(0);
+  const mapsPainting = [...mapStages.values()].some((row) => row.step === "status" && row.stage !== "unknown");
+  useEffect(() => {
+    if (!mapsPainting) return;
+    const timer = setInterval(() => setPollTick((value) => value + 1), 3000);
+    return () => clearInterval(timer);
+  }, [mapsPainting]);
+
   const inFlight = useRef(new Set<string>());
   // A step asked for one record state is not asked again until the records move (a new stage, revision or painting).
   const asked = useRef(new Map<string, string>());
@@ -105,14 +172,56 @@ export function usePlaceLifecycle(input: {
     watch.timeline.push({ at: Date.now(), ...event });
     if (watch.timeline.length > 2000) watch.timeline.splice(0, 500);
   }, []);
-  // Every stage a place passes through, once.
+  // Every stage a place (and a map) passes through, once.
   const seen = useRef(new Map<string, string>());
   useEffect(() => {
     for (const [id, stage] of stages) {
       const mark = `${stage.stage}:${stage.revision}:${stage.painting}`;
       if (seen.current.get(id) !== mark) { seen.current.set(id, mark); stamp({ locationId: id, event: "stage", stage: stage.stage, detail: `r${stage.revision ?? 0} ${stage.painting}` }); }
     }
-  }, [stages, stamp]);
+    for (const [id, row] of mapStages) {
+      const mark = `${row.stage}:${row.key}:${row.detail}`;
+      if (seen.current.get(id) !== mark) { seen.current.set(id, mark); stamp({ locationId: id, event: "map-stage", stage: row.stage, detail: `${row.key ?? "-"} ${row.detail}` }); }
+    }
+  }, [stages, mapStages, stamp]);
+
+  // a6: a map's step — its record asked, or its sketch drawn when the screen is idle and posted (the painting asked for
+  // unless quiet). The answer is the map's record for that key.
+  const runMap = useCallback((id: string, step: "status" | "sketch") => {
+    const entry = maps.get(id);
+    if (!entry?.state || !entry.key) return;
+    const { ref, key, state } = entry;
+    inFlight.current.add(id);
+    setTick((value) => value + 1);
+    const done = () => { inFlight.current.delete(id); setTick((value) => value + 1); };
+    const remember = (result: unknown) => {
+      const record = result as MapRecord | null;
+      if (record && record.key === key) setMapRecords((previous) => new Map(previous).set(id, record));
+      return record;
+    };
+    if (step === "status") {
+      stamp({ locationId: id, event: "ask-map", detail: key });
+      void post("map", campaignId, { scale: ref.scale, anchorId: ref.anchorId, key }).then(remember)
+        .then((record) => stamp({ locationId: id, event: "map", detail: `${record?.status ?? ""} ${record?.detail ?? ""}` }), () => stamp({ locationId: id, event: "map", detail: "failed" })).finally(done);
+      return;
+    }
+    idle(() => {
+      const made = mapSketchOf(state);
+      const png = drawMapSketch(made.sketch);
+      if (!png) { done(); return; }
+      stamp({ locationId: id, event: "ask-map-sketch", detail: key });
+      void post("map-sketch", campaignId, { scale: ref.scale, anchorId: ref.anchorId, key, png, marks: made.marks, water: made.water, paint: !quiet }).then(remember)
+        .then((record) => stamp({ locationId: id, event: "map-sketch", detail: record?.status ?? "" }), () => stamp({ locationId: id, event: "map-sketch", detail: "failed" })).finally(done);
+    });
+  }, [maps, campaignId, quiet, stamp]);
+
+  /** The painting of a map for the key it draws now (regionStateOf's `paintingOf`): the town's detail pass when it is
+   * ready, else the base painting; null while there is none (the (b) render). Same origin, so the texture is clean. */
+  const mapPaintingOf = useCallback((scale: RegionScale, anchorId: string | null, key: string): SurfacePainting | null => {
+    const record = mapRecords.get(mapRefKey({ scale, anchorId }));
+    if (!record || record.key !== key || record.status !== "ready" || !record.pictureId) return null;
+    return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(record.pictureId)}`, width: record.width ?? 1376, height: record.height ?? 768 };
+  }, [mapRecords, campaignId]);
 
   const sketchOf = useCallback((locationId: string) => sceneStateOf({ snapshot, board, locationId, presentIds, language, picture: () => null }), [snapshot, board, presentIds, language]);
   const run = useCallback((locationId: string, step: "sheet" | "sketch" | "settle") => {
@@ -155,12 +264,27 @@ export function usePlaceLifecycle(input: {
     });
   }, [campaignId, quiet, refreshBoard, sketchOf, stamp, stages]);
 
-  // The queue: the waiting places in the look-ahead's order, at most three in flight, the DM's turn first.
+  // The queue: what is on screen first, then the maps ahead, then the places ahead (lifecycle.ts queueOrder); at most
+  // three in flight, the DM's turn first — places and maps alike (a6).
   useEffect(() => {
     if (!loaded) return;
-    const markOf = (id: string) => { const stage = stages.get(id)!; return `${nextStep(stage, quiet)}:${stage.stage}:${stage.revision}:${stage.painting}`; };
-    const waiting = targets.filter((id) => { const step = nextStep(stages.get(id)!, quiet); return (step === "sheet" || step === "sketch" || step === "settle") && asked.current.get(id) !== markOf(id); });
-    for (const id of startNow(waiting, [...inFlight.current], turnOpen, 3)) { asked.current.set(id, markOf(id)); run(id, nextStep(stages.get(id)!, quiet) as "sheet" | "sketch" | "settle"); }
+    const placeMark = (id: string) => { const stage = stages.get(id)!; return `${nextStep(stage, quiet)}:${stage.stage}:${stage.revision}:${stage.painting}`; };
+    // a map asked again while it paints: once per poll tick
+    const mapMark = (id: string) => { const row = mapStages.get(id)!; return `${row.step}:${row.stage}:${row.key}:${row.detail}:${row.step === "status" && row.stage !== "unknown" ? pollTick : ""}`; };
+    const markOf = (id: string) => (mapStages.has(id) ? mapMark(id) : placeMark(id));
+    const order = queueOrder({ screen: screenMapKey ?? onScreen, maps: [...mapStages.keys()], places: targets });
+    const waiting = order.filter((id) => {
+      if (mapStages.has(id)) return mapStages.get(id)!.step !== "none" && asked.current.get(id) !== markOf(id);
+      const stage = stages.get(id);
+      if (!stage) return false;
+      const step = nextStep(stage, quiet);
+      return (step === "sheet" || step === "sketch" || step === "settle") && asked.current.get(id) !== markOf(id);
+    });
+    for (const id of startNow(waiting, [...inFlight.current], turnOpen, 3)) {
+      asked.current.set(id, markOf(id));
+      if (mapStages.has(id)) runMap(id, mapStages.get(id)!.step as "status" | "sketch");
+      else run(id, nextStep(stages.get(id)!, quiet) as "sheet" | "sketch" | "settle");
+    }
   });
   // While a painting is on its way (or a request runs), the records are read again every few seconds.
   const waitingForPaint = [...stages.values()].some((row) => row.painting === "asked");
@@ -169,5 +293,5 @@ export function usePlaceLifecycle(input: {
     const timer = setInterval(() => void refreshBoard(), 3000);
     return () => clearInterval(timer);
   }, [waitingForPaint, refreshBoard]);
-  return { stages, targets };
+  return { stages, targets, mapStages, mapPaintingOf };
 }
