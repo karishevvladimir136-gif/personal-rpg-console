@@ -97,3 +97,12 @@ five lines at the top; push `claude/play-2`. Nothing to main. English, briefly.�
 ## Amendment 2 (2026-12-01 20:49 LA, the owner: «а вот зачем таун енжин дождаться?») — the town is optional
 ENGINE_TOWN_0 is the research line's replay and its own files; nothing in the owner's game depends on it. The merge starts on
 the five game branches' reports; `engine-town-0` goes in only if its report is already on its branch, else later.
+
+## Amendment 3 (2026-12-01 20:54 LA, the owner: «надо будет потом потестить, чтобы всё равно был один стиль, не было разнобоя»)
+Two painters, one look: both take the same campaign style reference (Nano as the edit's reference image, Sunburst as its
+reference picture) and the same look words. The merge's paid walk-through (step 6) ends with **one strip per campaign** —
+the region map and the town (Nano) beside two scenes of the same places (Sunburst), in one row, desktop width — in the
+report under «Style drift», with the planner's palette distance (mean hue/saturation/value of each picture against the
+style reference, one number each; recorded, not scored) and the owner's eye deciding. If the strip reads as two games,
+the fallback is one painter for all, chosen by the owner on that strip; the test is repeated in the owner's own game
+(`PLAY_PROMPT.md` asks for the region, the town and a scene in one screenshot each).
