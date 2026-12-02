@@ -190,3 +190,8 @@ whole merge. The embodied option stays off; its two TOWN decisions (the arrival 
 owner's, for the next TOWN week, not here.
 **EFFECTS_1** (`claude/effects-1`, Part 1 at 21:42 LA) is still running: by amendment 8 it is merged only if its report is on
 its branch when this stage starts; otherwise a second, small merge brings it onto `play-2` afterwards.
+- *Amendment 9, continued (21:55 LA, the owner: «хорошо реализовано у них, симпатично» on the attack + damage cards):* the
+  damage roll is **its own card** after the hit, with the die drawn **in its own shape** — d20 icosahedron, d12 dodecahedron,
+  d10, d8, d6, d4 — the sum line and «9 damage» in the damage colour; several dice (2d6) as a row of faces; the DM's one
+  line of narration sits between the attack card and the damage card, as the record orders them. Procedural glyphs, no
+  files; the campaign's accent for the frame.
