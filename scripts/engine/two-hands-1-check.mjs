@@ -93,6 +93,9 @@ async function run(device) {
   }
   // Text only, and back.
   await page.locator('[data-testid="surface-toggle"]').first().click();
+  // MERGE_PLAY_2: wait for the swap itself (the slider's classic stop), not a fixed 800 ms — on a phone in software GL the
+  // main thread is busy with frames and the classic screen came later than that
+  await page.waitForFunction(() => !document.querySelector('[data-testid="play-surface"]'), null, { timeout: 60000 }).catch(() => {});
   await page.waitForTimeout(800);
   check(`${device}: «Text only» shows the classic screen`, (await surface.count()) === 0 && (await page.locator('[data-testid="surface-toggle"]').count()) === 1);
   await shot("8-text-only");
