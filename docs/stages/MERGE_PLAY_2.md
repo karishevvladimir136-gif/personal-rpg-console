@@ -247,3 +247,14 @@ avatar; «What do you do?» or a concrete prompt at the end. Exposed as one sett
 **plain**, the DM_LAYER_2 run's register being the literary one (the owner compares the two in his test game and says).
 The Russian register keeps VOICE's rules; the same length default applies.
 - *Amendment 14, continued (23:39 LA, the owner on their interrogation scene: «без метафор за метафорами… хороший и чёткий, но при этом всё равно есть описания»):* plain is not bare. What their plain register keeps, and ours keeps too: **one physical detail per beat** (a dented waterskin, the stopper pulled with the teeth, water on the face — things a camera would see, not what they are «like»); speech inline, each line with its speaker's avatar chip; the hour line first; a companion who offers two ways and asks, instead of the DM listing options. **Names in the narration are links**: a person's, place's or thing's name in the ribbon's text links to its record (the sheet, the person card, the known place) — the hover and the click the picture already has (TWO_HANDS §6), now also from the words. No metaphor stack, no second adjective where one noun does it.
+
+## Amendment 15 (2026-12-02 00:01 LA, the owner on their DM refusing «dirt in his eyes with my Mage Hand» twice by the letter: «я не вижу проблему, почему так нельзя») — a ruling, not a wall
+On the merged branch, in step 3 (the DM-side fixes), one line in the DM's instructions beside the DC ladder: **an action
+the hero could plausibly try in the world is never answered with «the rules don't allow it»; the DM rules.** The letter of
+a rule is the *ceiling* of the effect, not a refusal: Mage Hand cannot make an attack, so dirt in the eyes is not an attack
+and does no damage — it is an improvised action: a check from the DC ladder (here the hero's spellcasting ability against
+the target's Dexterity save, «hard» if the target is watching), on a success a modest, short effect (disadvantage on the
+target's next attack, or blinded until the end of its next turn), on a failure the action and the dirt spent; the cost named
+before the roll («it will take your action and the hand's turn»). The DM offers the ruling and asks (amendment 11) rather
+than listing spells instead. A test on a fixture turn: «scatter dirt in the cultist's eyes with Mage Hand» → a check is
+asked, no refusal, the effect's ceiling stated. The owner's test game looks for it: try one thing the rules don't name.
