@@ -126,5 +126,74 @@ a reason (a debt, a missing surveyor) is perceptual uniqueness — the thing pro
 8. **The measure**: break into ten houses in a fresh campaign; the share of «something» must match the table, not the
    model's mood. A model that rewards every door fails the test the way a painter that moves the headframe fails the ruler.
 
-Queued as **WORLD_SEEDS_1** (RESEARCH_LOG, 2026-12-01). Sources opened and quoted above; the GM Tips videos (Mercer) and
-Adventuring Academy (Mulligan) were not watched — only written reports of them.
+## 5. The videos themselves (read 2026-12-01 16:1x LA through the owner's browser: YouTube's own transcript panel, the
+creators' captions, not auto-generated; three videos whole, two more Adventuring Academy episodes from fan transcripts)
+
+**Adventuring Academy, «Building Your Own Campaign Setting» (Mulligan with Mercer, Dimension 20, 2019-04-03), verbatim:**
+- Mercer, on why a place exists: «If you don't have a theme, then you're kind of loosely trying to find space in the ether.
+  Like, there's a town here. Why is there a town? 'Cause I feel like there should be a town here. And that's fine! … But I
+  think for the fun and enjoyment of your players, you want there to be some sort of core, even just a subtle theme.»
+- Mercer, on logistics as a seed, not a chore: «Just on saying this place probably sells a lot of iron, so much that can
+  inspire you … there's probably gonna be a bandit presence on the outskirts of town. There also might be some sort of an
+  underground guild that is trying to control the market.» And the limit: «Let it be an inspirational point and not feel
+  like its your job to fix every problem, and dot every single I.»
+- Mercer, on how much: «when it comes to worldbuilding on a small scale, like a city, I try to keep it two pages» — a
+  paragraph of theme («What's it look like, what's it smell like?»), the people, the ruling class, «a sentence or two about
+  what are the major trades».
+- Mercer, on the macro: «you don't have to flesh out the entirety of the pantheon … Have a god of love with a name. That's
+  all you need.» «a lot of my worldbuilding, for the last campaign, especially, I only did as the players were going along.»
+- Mulligan, the bullseye: «I do try always to hit the bullseye which is exactly as much as I need to know to make
+  improvising the things I don't easy.» And the void picture: «you're just trying to raise one mountain over here, and one
+  little city over here, and a character over here until the sort of grayish spaces that are still void are borrowing enough
+  texture and illumination from the other things you've populated the world with.»
+- Mulligan, the job of a place: «Not all cities serve the same purpose in D&D … think what's the job of this part of the
+  setting? What is this on my Swiss army knife of narrative things I'm creating for how they're gonna interact with the PCs?»
+- Mercer, nothing wasted: «that thieves guild that you felt you had to throw away … can be re-skinned and introduced later
+  in the game at another place … use all the parts of the buffalo.»
+- Mercer, the prep's purpose: «The logistics of it are what are going to make you comfortable in making logical choices on a
+  reactionary basis, which is honestly, most of what you do as a Dungeon Master.»
+- Mulligan, tone as physics: in his noir city «when people took risks or make choices, we understood that almost through
+  the laws of physics, the tone of the setting's gonna manifest.»
+- Both: «plans are useless, planning is essential» (Mulligan quoting the general); Mercer: «the players will fuck
+  everything up … enough preparation to where you have things to fall back on, but you don't have to flesh everything out in
+  advance.»
+
+**GM Tips, «Improv and the Unexpected» (Mercer, Geek & Sundry), verbatim:** «loosely develop some side plots that may lead
+back to the main story» — «threads you don't need to fully flesh out, and they may never even come to fruition, but even just
+having them at the ready will help you tie them in»; «a cache of colorful characters that you can just pluck out of the
+aether» with «their disposition to the world at large … goals, fears»; «a few traps and encounters that can be pulled and
+plugged into your game at any given point»; when a place was never planned: «begin by just painting a scene … sight and
+lighting, the smells and sounds you would experience, the temperature of the very air itself»; and «Please, you need to take
+notes! … or you'll forget them in the next ten minutes. They'll just be gone, and the party will call you back».
+
+**GM Tips, «How To Create Non-Player Characters» (Mercer), verbatim:** major or minor first — «you can flesh out every
+person in the world to an extreme degree, but at the same time, that can get a little... ominous»; minor: name, sex, race,
+class-or-trade, morality, affiliations, allies and enemies — «quick notes just in case those come up»; major: «What are
+their ideals? What are their desires? What are their fears?» and «a little note on what their disposition is towards the
+players»; villains: «not all villains think they're villains»; and the note on voices: «Timmy was nine months ago … But
+they'll remember. They always remember.»
+
+**Adventuring Academy S1E6 (Mulligan with Molly Ostertag) and S2E2 (with Aabria Iyengar), fan transcripts:** Mulligan:
+«your PCs really do dictate the world»; «you won't be able to predict the lines of focus and attention and interest of your
+player characters»; «the dice are not necessarily really good writers»; «The fact that the structure kind of existed from
+the beginning allowed me to take risks.» Iyengar on lore nobody asked for: «it was never about them. If they engage with it,
+that's amazing, if they don't, that's fine too.» «do as much prep until you think you're psyching yourself out. If you're
+doing it out of fear, stop prepping.» Ostertag: «You cannot build an NPC as thoroughly as each PC is built.»
+
+**What the videos add to §4:**
+- **Every place has a job** (Mulligan's Swiss army knife; Mercer's «why is there a town?»). A seed row is not enough: each
+  keyed place carries one line of *purpose* (what it does for the hero's story) — the «thread» row's definition.
+- **Two pages per settlement, a sentence per god** (Mercer): the budget for the DM's region prep is written down —
+  settlement: theme paragraph, people, rulers, trades; region: a line per place kind; cosmology: names only. Prep deepens
+  only «as the players were going along» — lazy detail by the hero's path, which is LIVE2D_1 item 4 in the DM's own words.
+- **Nothing wasted** (Mercer's buffalo): an unvisited seed is not deleted when the region is left; it goes back to the pool
+  and may be re-skinned into the next region — the seed table has a «returned» state.
+- **A place the DM never planned** (Mercer's GM Tips): the scene sheet's first fields are his list — light, smell, sound,
+  the air's temperature — so a `other`-kind place still gets a sheet, not a blank.
+- **Notes or it is gone** (Mercer): the records are the DM's notebook; a thing said at the table that is not in a record
+  does not exist next session — our rule since October, in his words.
+- **Tone as physics** (Mulligan): the setting package (ENGINE_PACKS) is not only materials and light; it is what happens
+  when the hero takes a risk — a line in the package the DM reads.
+
+Queued as **WORLD_SEEDS_1** (RESEARCH_LOG, 2026-12-01). Every source above was opened; the three videos were read as their
+own captions through the owner's browser; the two further Adventuring Academy episodes through fan transcripts.
