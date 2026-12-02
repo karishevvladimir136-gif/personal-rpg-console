@@ -9,7 +9,8 @@ import { fallbackSheet, joinConcurrentPrepare, poiCandidates, sheetSourceOf } fr
 import { buildSheet } from "../../live2d/server/vision";
 import { boardOf, live2dContext, replacePois, saveScene, updateScene } from "../../live2d/server/store";
 import { lifecycleKey, MAP_DETAIL_PROMPT, mapPaintPrompt, mapPictureId, mapRefKey, placePaintPrompt, repaintPolicy, sheetDiff, WAY_OUT_THING, whereWords, type MapRecord, type MapRef, type RepaintDecision } from "../../live2d/engine/lifecycle";
-import { MAP_THINGS, mapThingWords } from "../../live2d-gl/region-things";
+import { MAP_THINGS, markThingWords } from "../../live2d-gl/region-things";
+import type { PlaceKind } from "../../live2d/engine/scene-state";
 import { timeOfDay } from "../../visual-frame/prompt-compiler";
 import { activeStyle, capRemaining, styleTextFor } from "../../visual-frame/pictures";
 import { FalImageError, generateFalImage, sniffImage, type FalImageModelId, type FalReference } from "../../visual-frame/fal-image";
@@ -352,7 +353,7 @@ export async function placePicture(campaignId: string, pictureId: string) {
 const MAP_KEY = /^[a-z0-9]{1,16}$/;
 /** A painting row left unfinished this long (a server restarted mid-call) reads as failed: the map keeps its (b) render. */
 const STALE_MS = 10 * 60_000;
-type MapMark = { locationId: string; x: number; y: number; kind: string | null; way: boolean };
+type MapMark = { locationId: string; x: number; y: number; kind: string | null; way: boolean; thing?: "building" };
 type Timeline = NonNullable<Awaited<ReturnType<typeof readCampaign>>["timeline"]>;
 
 function parseMapRef(value: unknown): { ref: MapRef; key: string } {
@@ -405,7 +406,8 @@ export async function sketchMap(campaignId: string, value: unknown, schedule: Sc
     if (!isRecord(row) || !isUuid(row.locationId) || !unit(row.x) || !unit(row.y) || typeof row.way !== "boolean") throw new PersistenceError("validation");
     // a kind the map things do not know is drawn (and painted) as the plain thing
     const kind = typeof row.kind === "string" && Object.hasOwn(MAP_THINGS, row.kind) ? row.kind : null;
-    marks.push({ locationId: row.locationId, x: row.x as number, y: row.y as number, kind, way: row.way });
+    // amendment 1: an office, house, hall, shop or counting house is the building thing with a sign, whatever its kind
+    marks.push({ locationId: row.locationId, x: row.x as number, y: row.y as number, kind, way: row.way, ...(row.thing === "building" ? { thing: "building" as const } : {}) });
   }
   const bytes = decodeDataUrl(value.png);
   if (sniffImage(bytes) !== "image/png") throw new PersistenceError("validation");
@@ -456,7 +458,7 @@ async function paintMap(campaignId: string, input: { ref: MapRef; key: string; m
     const lookOf = (id: string) => { for (const map of live.regionMaps) { const row = map.prep?.places.find((place) => place.locationId === id); if (row?.look) return row.look; } return null; };
     const prompt = mapPaintPrompt({ scale: ref.scale, water: input.water, styleImage, palette: paletteWords(look?.palette),
       styleWords: styleTextFor(board, snapshot.settings.values.visualStyle) || "hand-painted fantasy map art, visible brushwork",
-      marks: input.marks.map((row) => ({ thing: row.way ? WAY_OUT_THING : mapThingWords(row.kind), look: row.way ? null : lookOf(row.locationId), x: row.x, y: row.y })) });
+      marks: input.marks.map((row) => ({ thing: row.way ? WAY_OUT_THING : markThingWords({ placeKind: row.kind as PlaceKind | null, way: false, thing: row.thing }), look: row.way ? null : lookOf(row.locationId), x: row.x, y: row.y })) });
     const painters = paintersFor(PAINT_VIEW[ref.scale], painterKeys());
     if (!painters.length) throw new FalImageError("not_configured");
     await createPictureRow(pictures, { id: baseId, kind: "anchor", subjectKind: "location", subjectId: input.subjectId, composition: "region", timeline: snapshot.timeline, tier: "quality", trigger: "manual",

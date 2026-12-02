@@ -99,7 +99,7 @@ export function mapSketchOf(state: EngineRegionState) {
   const sketch: EngineRegionState = { ...state, party: { at: null, route: null }, marks: state.marks.map((row) => ({ ...row, party: false })), routes: state.routes.map((row) => ({ ...row, party: false })) };
   return {
     sketch, key: mapKey(state),
-    marks: state.marks.map((row) => ({ locationId: row.locationId, x: row.x, y: row.y, kind: row.placeKind, way: row.way })),
+    marks: state.marks.map((row) => ({ locationId: row.locationId, x: row.x, y: row.y, kind: row.placeKind, way: row.way, ...(row.thing ? { thing: row.thing } : {}) })),
     water: state.scale === "town" ? townWaterOf(state.terrain) : state.terrain.includes("river") ? "river" as const : null,
   };
 }

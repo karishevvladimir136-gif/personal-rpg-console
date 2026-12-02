@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type ComponentType, type CSSProperties, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import type { MapPlacement } from "@/lib/map/placement-contracts";
@@ -37,6 +37,9 @@ import { historyTurns, isBigReply, placeOnPicture, pulseKeysOf, speechLinesOf, t
 import { turnCards } from "./turn-cards";
 import { DEFAULT_ACCENT, SpeechLines, SurfaceCards, TurnToast } from "./surface-cards";
 import { LayoutSlider, Ribbon } from "./ribbon";
+import { useStyleLook } from "./use-style-look";
+import { activeStyle } from "@/lib/visual-frame/pictures";
+import { sideColorsOf } from "@/lib/visual-frame/palette";
 import s from "./play-surface.module.css";
 
 // TWO_HANDS_1 Part 1 (docs/TWO_HANDS.md §1, «one loop, two hands»): the play screen is the surface — the region or town
@@ -44,11 +47,8 @@ import s from "./play-surface.module.css";
 // docked under the picture; the journal and the sheet as drawers. A click is a sentence that enters the same turn as
 // typed text: hover names a thing, a click opens the verbs that fit it, the verb writes the sentence into the box, Enter
 // sends it. No state lives here that is not on record: the view tabs and drawers are navigation only.
-const GlSceneHost = dynamic(() => import("../live2d/engine/gl-scene"), { ssr: false });
-/** MERGE_PLAY_2 contract 3 (amendment 5): quiet hotspots — the GL worker adds these props to `GlScene`; until the hosts
- * meet at integration they are passed through this widened type (a host without them ignores them). */
-type QuietHotspots = { showAllHotspots?: boolean; pulse?: readonly string[]; quietFocus?: boolean; accent?: string };
-const GlScene = GlSceneHost as ComponentType<ComponentProps<typeof GlSceneHost> & QuietHotspots>;
+// MERGE_PLAY_2 contract 3 (amendment 5): the host takes `showAllHotspots`, `pulse`, `quietFocus`, `accent`.
+const GlScene = dynamic(() => import("../live2d/engine/gl-scene"), { ssr: false });
 const GlRegion = dynamic(() => import("../live2d/engine/gl-region"), { ssr: false });
 const GlBattleMap = dynamic(() => import("../live2d/engine/gl-battle-map"), { ssr: false });
 
@@ -133,7 +133,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // MERGE_PLAY_2 contract 4: Settings → World style on this device (the grade's strength, «Show all hotspots», N).
   const prefs = useWorldStylePrefs(campaignId);
   // Contract 5: the state builders fill the painting's grade from the campaign's reference at this strength.
-  const grade = useMemo(() => ({ gradeStrength: prefs.gradeStrength }), [prefs.gradeStrength]);
+  // The look (the style reference's palette and mean saturation/value; amendment 4) is read once per campaign and style.
+  const look = useStyleLook(campaignId, pictures ? activeStyle(pictures.board)?.id ?? null : null);
+  const grade = useMemo(() => ({ gradeStrength: prefs.gradeStrength, look }), [prefs.gradeStrength, look]);
 
   // The records the screens are drawn from: the 2D board (sheets, hotspots, the region prep) and the atlas placements.
   const [board, setBoard] = useState<Live2dBoard>(() => emptyLive2dBoard(campaignId));
@@ -185,13 +187,6 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   }, [pictures, campaignId]);
   const scene = useMemo(() => (view.kind === "scene" ? sceneStateOf({ ...grade, snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
     [view, data, board, presentIds, language, pictureOf, grade]);
-  const travel = walk.view ? walk.travel : null;
-  const region = useMemo(() => (view.kind === "map" ? regionStateOf({ ...grade, tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel }) : null),
-    [view, tree, placements, board, language, travel, grade]);
-  const battle = view.kind === "battle" ? walk.walkedBattle : null;
-  const current: EngineState | null = scene?.state ?? region ?? battle;
-  const currentRef = useRef(current);
-  useEffect(() => { currentRef.current = current; }, [current]);
 
   // The box: the same composer, the same draft, the same turn as the text screen.
   const dmSettings = useDmSettings(campaignId);
@@ -210,8 +205,19 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const [ready, setReady] = useState<string | null>(null);
   // Part 2: where the party is heading (`heading` above: the place a «go» sentence names), until the records move the party.
   const quiet = useQuietPictures();
+  // MERGE_PLAY_2 amendment 6: the region and town maps enter the same lifecycle (the map on screen, the region, the town ahead).
+  const mapOnScreen = useMemo(() => (view.kind === "map" ? { scale: view.scale, anchorId: view.anchorId } : null), [view]);
   const lifecycle = usePlaceLifecycle({ campaignId, snapshot: data, tree, board, refreshBoard, turnOpen: busy, onScreen: view.kind === "scene" ? view.locationId : null,
-    toward, quiet: quiet.value, presentIds, language, loaded: boardLoaded });
+    toward, quiet: quiet.value, presentIds, language, loaded: boardLoaded, placements, mapOnScreen });
+  const travel = walk.view ? walk.travel : null;
+  const paintingOf = lifecycle.mapPaintingOf;
+  const region = useMemo(() => (view.kind === "map" ? regionStateOf({ ...grade, tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel, paintingOf }) : null),
+    [view, tree, placements, board, language, travel, grade, paintingOf]);
+  const battle = view.kind === "battle" ? walk.walkedBattle : null;
+  const current: EngineState | null = scene?.state ?? region ?? battle;
+  const currentRef = useRef(current);
+  useEffect(() => { currentRef.current = current; }, [current]);
+
   const placeStage = view.kind === "scene" ? lifecycle.stages.get(view.locationId) ?? null : null;
   // Part 2 item 5: the painting fades in over the sketch (≈ 1 s; reduced motion: a cut); hotspots live throughout.
   const [fading, setFading] = useState<{ sketch: EngineSceneState; until: number } | null>(null);
@@ -317,8 +323,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // Contract 6: the one status-line helper, in the ribbon's head.
   const clock = worldClock(play?.worldMinutes, c.language === "ru" ? "ru" : "en", play?.restRecords);
   const history = useMemo(() => historyTurns(turns, topId), [turns, topId]);
-  // TODO(lead, MERGE_PLAY_2): the campaign's accent (the style reference's palette) once a worker records one; bronze until then.
-  const accent = DEFAULT_ACCENT;
+  // The campaign's accent (amendment 5: «a small warm dot … the campaign's accent»): the palette's warm side colour
+  // (legible on the charcoal, sideColorsOf), bronze when the campaign has no look yet.
+  const accent = useMemo(() => sideColorsOf(look?.palette)?.foe ?? DEFAULT_ACCENT, [look]);
   const companionRolls = dmSettings?.options?.companionRolls ?? "dm";
   const quietProps = { showAllHotspots: prefs.showAllHotspots, quietFocus: typing, accent };
 
@@ -331,7 +338,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout) } as CSSProperties}>
         <div className={s.picture} ref={pictureRef} data-testid="surface-picture">
-          {scene && fading && <div className={s.gl} aria-hidden="true"><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
+          {scene && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
           {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>}
           {region && <div className={s.gl}><GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
           {battle && <div className={s.gl}><GlBattleMap state={battle} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
