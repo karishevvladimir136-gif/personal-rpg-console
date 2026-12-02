@@ -1,0 +1,434 @@
+[
+ {
+  "file": "docs/runs/town-12/screens/opus-c1.jpg",
+  "pair": "opus-week-on,opus-week",
+  "cycle": "1",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "opus-week-on",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 8
+   },
+   {
+    "side": "off",
+    "world": "opus-week",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 8
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/opus-c24.jpg",
+  "pair": "opus-week-on,opus-week",
+  "cycle": "24",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "opus-week-on",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 1
+   },
+   {
+    "side": "off",
+    "world": "opus-week",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 6
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/opus-c48.jpg",
+  "pair": "opus-week-on,opus-week",
+  "cycle": "48",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "opus-week-on",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 1
+   },
+   {
+    "side": "off",
+    "world": "opus-week",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 2
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/opus-c72.jpg",
+  "pair": "opus-week-on,opus-week",
+  "cycle": "72",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "opus-week-on",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 1
+   },
+   {
+    "side": "off",
+    "world": "opus-week",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 1
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/fable52-c1.jpg",
+  "pair": "fable52-week-on,fable52-week",
+  "cycle": "1",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "fable52-week-on",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 8
+   },
+   {
+    "side": "off",
+    "world": "fable52-week",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 8
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/fable52-c24.jpg",
+  "pair": "fable52-week-on,fable52-week",
+  "cycle": "24",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "fable52-week-on",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 1
+   },
+   {
+    "side": "off",
+    "world": "fable52-week",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 1
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/fable52-c48.jpg",
+  "pair": "fable52-week-on,fable52-week",
+  "cycle": "48",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "fable52-week-on",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 1
+   },
+   {
+    "side": "off",
+    "world": "fable52-week",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 1
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/fable52-c72.jpg",
+  "pair": "fable52-week-on,fable52-week",
+  "cycle": "72",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "fable52-week-on",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 1
+   },
+   {
+    "side": "off",
+    "world": "fable52-week",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 3
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-a-c1.jpg",
+  "pair": "haiku-week-on-a,haiku-week",
+  "cycle": "1",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-a",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 6
+   },
+   {
+    "side": "off",
+    "world": "haiku-week",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 8
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-a-c24.jpg",
+  "pair": "haiku-week-on-a,haiku-week",
+  "cycle": "24",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-a",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 7
+   },
+   {
+    "side": "off",
+    "world": "haiku-week",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 2
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-a-c48.jpg",
+  "pair": "haiku-week-on-a,haiku-week",
+  "cycle": "48",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-a",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 3
+   },
+   {
+    "side": "off",
+    "world": "haiku-week",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 1
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-a-c72.jpg",
+  "pair": "haiku-week-on-a,haiku-week",
+  "cycle": "72",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-a",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 3
+   },
+   {
+    "side": "off",
+    "world": "haiku-week",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 1
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-a-c168.jpg",
+  "pair": "haiku-week-on-a,haiku-week",
+  "cycle": "168",
+  "ready": "yes",
+  "mode": "painting",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-a",
+    "cycle": "102",
+    "figures": 10,
+    "captions": 5
+   },
+   {
+    "side": "off",
+    "world": "haiku-week",
+    "cycle": "168",
+    "figures": 10,
+    "captions": 1
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-b-c1.jpg",
+  "pair": "haiku-week-on-b,haiku-week-off-b",
+  "cycle": "1",
+  "ready": "yes",
+  "mode": "map",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-b",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 8
+   },
+   {
+    "side": "off",
+    "world": "haiku-week-off-b",
+    "cycle": "1",
+    "figures": 10,
+    "captions": 8
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-b-c24.jpg",
+  "pair": "haiku-week-on-b,haiku-week-off-b",
+  "cycle": "24",
+  "ready": "yes",
+  "mode": "map",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-b",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 5
+   },
+   {
+    "side": "off",
+    "world": "haiku-week-off-b",
+    "cycle": "24",
+    "figures": 10,
+    "captions": 2
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-b-c48.jpg",
+  "pair": "haiku-week-on-b,haiku-week-off-b",
+  "cycle": "48",
+  "ready": "yes",
+  "mode": "map",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-b",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 4
+   },
+   {
+    "side": "off",
+    "world": "haiku-week-off-b",
+    "cycle": "48",
+    "figures": 10,
+    "captions": 5
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-b-c72.jpg",
+  "pair": "haiku-week-on-b,haiku-week-off-b",
+  "cycle": "72",
+  "ready": "yes",
+  "mode": "map",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-b",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 2
+   },
+   {
+    "side": "off",
+    "world": "haiku-week-off-b",
+    "cycle": "72",
+    "figures": 10,
+    "captions": 5
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ },
+ {
+  "file": "docs/runs/town-12/screens/haiku-b-c168.jpg",
+  "pair": "haiku-week-on-b,haiku-week-off-b",
+  "cycle": "168",
+  "ready": "yes",
+  "mode": "map",
+  "panes": [
+   {
+    "side": "on",
+    "world": "haiku-week-on-b",
+    "cycle": "121",
+    "figures": 10,
+    "captions": 4
+   },
+   {
+    "side": "off",
+    "world": "haiku-week-off-b",
+    "cycle": "168",
+    "figures": 10,
+    "captions": 1
+   }
+  ],
+  "apart": "one rule apart: a move costs energy and a turn across town"
+ }
+]

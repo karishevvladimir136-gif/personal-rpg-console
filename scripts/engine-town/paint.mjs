@@ -8,7 +8,8 @@
 //   node scripts/engine-town/keyed.mjs FAL_KEY=APP_FAL_KEY -- node scripts/engine-town/paint.mjs [world…]
 //   node scripts/engine-town/paint.mjs prompt <world>          the prompt only ($0)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { configureLedger, dataUri, falBalance, falCall, fetchMedia, readLedger } from "../engine/fal-ledger.mjs";
 import { mapThingWords } from "../../src/lib/live2d-gl/region-things.ts";
 import { townViewLayout } from "../../src/lib/town-view/layout.ts";
@@ -55,7 +56,7 @@ async function paint(world) {
 
 // run as a script only (TOWN_12's repaint imports townPrompt from here)
 const [first, ...rest] = process.argv.slice(2);
-const main = Boolean(process.argv[1]?.endsWith("paint.mjs"));
+const main = Boolean(process.argv[1]) && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (main && first === "prompt") console.log(townPrompt(rest[0] ?? "sol-week"));
 else if (main) {
   configureLedger({ ledger: LEDGER, ceiling: 1, guard: 1 });

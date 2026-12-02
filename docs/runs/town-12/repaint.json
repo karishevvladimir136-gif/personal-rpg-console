@@ -1,0 +1,17 @@
+{
+ "world": "deepseek-week",
+ "endpoint": "fal-ai/nano-banana-pro/edit",
+ "file": "public/preview/town/deepseek-week-painting-v2.jpg",
+ "sketch": "docs/runs/engine-town-0/sketch/deepseek-week-sketch.png",
+ "style": "public/preview/live2d/greywater/style.jpg",
+ "width": 1376,
+ "height": 768,
+ "usd": 0.15,
+ "seconds": 18.3,
+ "falBalanceBefore": 31.91151566,
+ "falBalanceAfter": 31.91151566,
+ "ledgerTotal": 0.15,
+ "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame \u2014 not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) \u2014 upper centre; a house inside a walled court with a gate in its front wall (the bank) \u2014 middle centre; three stalls under striped awnings on a paved patch (the market) \u2014 middle centre; one large house under a big roof with a fenced yard beside it (the workshop) \u2014 lower centre; one large house under a big roof with a fenced yard beside it (the press) \u2014 middle left; a small cluster of four cottage roofs (North House) \u2014 upper centre; a small cluster of four cottage roofs (South House) \u2014 middle right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+ "at": "2026-12-02T13:49:19.999Z",
+ "result": "by eye, beside the sketch and ENGINE_TOWN_0's painting (docs/runs/town-12/deepseek-repaint-compare.jpg: sketch \u00b7 first painting \u00b7 repaint): the repaint zoomed in again, further than the first (the town fills the frame; in the sketch it sits in the middle with fields round it). The first painting stays in use (deepseek-week-painting.jpg, the closer of the two); the repaint is kept as deepseek-week-painting-v2.jpg; map mode stays deepseek-week's faithful view."
+}

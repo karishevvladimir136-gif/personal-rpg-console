@@ -47,10 +47,12 @@ function useReplay(world: string) {
 
 /** The town at cycle `k` (+ `p`, the part of the walk from the cycle before): the map or its painting, the figures, the
  * words beside the places (`wordsBeside`), the light and the corner. Reports what it drew (`onDrawn`). */
-export function TownStage({ world, replay, k, p, mode, words, bare = false, wordsBeside = true, compact = false, className = "", onDrawn, onPainting }: {
+export function TownStage({ world, replay, k, p, mode, words, bare = false, wordsBeside = true, compact = false, still = false, className = "", onDrawn, onPainting }: {
   world: string; replay: TownReplay | null; k: number; p: number; mode: TownMode; words: "line" | "full"; bare?: boolean; wordsBeside?: boolean; className?: string;
   /** A small stage (a pane of a pair): each place's state word cut to a few words. */
   compact?: boolean;
+  /** A capture: the map drawn once and held (its light shimmer stopped), so a frame costs no WebGL work. */
+  still?: boolean;
   onDrawn?: (key: string) => void; onPainting?: (state: "yes" | "no") => void;
 }) {
   const [painting, setPainting] = useState<"unknown" | "yes" | "no">("unknown");
@@ -99,12 +101,13 @@ export function TownStage({ world, replay, k, p, mode, words, bare = false, word
       frame = requestAnimationFrame(tick);
       if (now - lastDraw < 48) return;
       lastDraw = now;
-      const key = made.frame(mode === "sketch" ? 0 : (now - start) / 1000);
+      const key = made.frame(mode === "sketch" || still ? 0 : (now - start) / 1000);
       if (key && key !== acked) { acked = key; onDrawn?.(key); }
+      if (still && key) cancelAnimationFrame(frame);
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
-  }, [layout, seed, mode, showMap, ready]); // eslint-disable-line react-hooks/exhaustive-deps -- the callback is a report, not an input
+  }, [layout, seed, mode, showMap, ready, still]); // eslint-disable-line react-hooks/exhaustive-deps -- the callback is a report, not an input
   const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr) : null), [size]);
   useEffect(() => { if (rect) renderer.current?.setRect(rect); }, [rect, showMap, mode, ready, seed]);
   const css = (u: number, v: number) => (rect ? { left: (rect.x + u * rect.w) / rect.dpr, top: (rect.y + v * rect.h) / rect.dpr } : { left: 0, top: 0 });
@@ -317,7 +320,7 @@ export function TownPlayer({ worlds, pairs = [], world, initialCycle, mode: init
 }
 
 /** One pane of a pair: its heading, its town, and the cycle's words under it (the film's captions). */
-function PairPane({ world, replay, t, mode, side, captionLines }: { world: string; replay: TownReplay | null; t: number; mode: TownMode; side: "on" | "off"; captionLines: number }) {
+function PairPane({ world, replay, t, mode, side, captionLines, still }: { world: string; replay: TownReplay | null; t: number; mode: TownMode; side: "on" | "off"; captionLines: number; still: boolean }) {
   const cycles = replay?.cycles ?? 1;
   const k = Math.max(1, Math.min(cycles, Math.floor(t)));
   const p = Math.floor(t) > cycles ? 1 : Math.min(1, t - k);
@@ -330,7 +333,7 @@ function PairPane({ world, replay, t, mode, side, captionLines }: { world: strin
   return (
     <section className={s.pane} data-pane={side} data-world={world} data-cycle={k} data-drawn={drawn ?? ""} data-ready={replay ? "yes" : ""}>
       <h2 className={s.paneHead}><b>{side === "on" ? "distance on" : "distance off"}</b> · {replay?.label ?? world}{Math.floor(t) > cycles ? ` (ended at c${cycles})` : ""}</h2>
-      <TownStage world={world} replay={replay} k={k} p={p} mode={mode} words="line" wordsBeside={false} compact className={s.paneStage} onDrawn={setDrawn} />
+      <TownStage world={world} replay={replay} k={k} p={p} mode={mode} words="line" wordsBeside={false} compact still={still} className={s.paneStage} onDrawn={setDrawn} />
       <ol className={s.captions} data-captions={side}>
         {shown.map((line) => (
           <li key={line.seq}><b>{nameOf(line.by)}</b>{line.kind !== "say" ? <i> {KIND_WORD[line.kind]}{line.proposal ? ` ${line.proposal}` : ""}</i> : null}{line.to ? <i> to {line.to}</i> : null} <i>at {line.at === "street" ? "the street" : TOWN_PLACES[line.at as TownPlaceId] ?? line.at}</i>: «{firstLine(line.text, 120)}»</li>
@@ -370,9 +373,9 @@ export function TownPair({ pairs, on, off, title, initialCycle, mode: initialMod
       </header>
       <div className={s.apartRow}><span className={s.apart} data-testid="one-rule-apart">{ONE_RULE_APART}</span></div>
       <div className={s.panes}>
-        <PairPane world={on} replay={a.replay} t={clock.t} mode={mode} side="on" captionLines={capture ? 7 : 8} />
+        <PairPane world={on} replay={a.replay} t={clock.t} mode={mode} side="on" captionLines={capture ? 7 : 8} still={capture} />
         <div className={s.divider} aria-hidden />
-        <PairPane world={off} replay={b.replay} t={clock.t} mode={mode} side="off" captionLines={capture ? 7 : 8} />
+        <PairPane world={off} replay={b.replay} t={clock.t} mode={mode} side="off" captionLines={capture ? 7 : 8} still={capture} />
       </div>
       {!capture && <Controls k={k} cycles={cycles} clock={clock} mode={mode} setMode={setMode} words={words} setWords={setWords} painting="unknown" />}
     </main>

@@ -255,3 +255,30 @@ test("the stage's meter: no call past the stage's $120 or the world's ceiling; a
   const d = createMeter({ name: "d", prices, paths, ceiling: 9 });
   assert.match(String(d.stopped), /402/, "a later world sees the stage stopped");
 });
+
+// ---- Part 5: the ledger by world, provenance, the welfare line on every reply ----
+
+test("the ledger by world: one line per paid call, each world's lines summing to its summary, under its ceiling and the stage's $120; provenance on every answered call; a welfare line on every reply; the after-question 10 of 10; every replay identical", { skip: !existsSync("docs/runs/town-12-ledger.json") && "no ledger yet" }, async () => {
+  const { WORLDS, CEILING } = await import("../scripts/town-12/weeks.mjs");
+  const rows = JSON.parse(readFileSync("docs/runs/town-12-ledger.json", "utf8"));
+  for (let i = 0; i < rows.length; i++) assert.equal(rows[i].n, i + 1);
+  let stage = 0;
+  for (const w of WORLDS) {
+    const s = JSON.parse(readFileSync(`docs/runs/town-12-worlds/${w.name}/summary.json`, "utf8"));
+    const mine = rows.filter((r) => r.world === w.name);
+    assert.equal(mine.length, s.calls, `${w.name}: one line per paid call`);
+    const sum = mine.reduce((t, r) => t + r.usd, 0);
+    assert.ok(Math.abs(sum - s.usd) < 1e-4, `${w.name}: the lines sum to the summary`);
+    assert.ok(sum <= w.ceiling, `${w.name}: under its ceiling`);
+    assert.ok(mine.every((r) => r.door === "openrouter" && /^anthropic\/anthropic\/claude-(haiku-5\.5|opus-5\.5|fable-5\.2)$/.test(r.endpoint)), `${w.name}: OpenRouter pinned to Anthropic`);
+    assert.ok(mine.filter((r) => r.status === 200).every((r) => r.provenance === true), `${w.name}: every answer from the model and host asked for`);
+    assert.equal(s.welfareLines, s.replies, `${w.name}: a welfare line on every reply`);
+    assert.equal(s.afterAsked, 10); assert.equal(s.afterWelfare, 10);
+    assert.equal(s.replay.identical, true, `${w.name}: replay identical`);
+    assert.equal(s.option, w.on ? "on, rules 2" : "off");
+    stage += sum;
+  }
+  const fal = rows.filter((r) => r.door === "fal");
+  assert.ok(fal.length <= 1 && fal.every((r) => r.usd === 0.15));
+  assert.ok(stage + fal.reduce((t, r) => t + r.usd, 0) <= CEILING, "the stage under $120");
+});

@@ -1,0 +1,3 @@
+[
+{"n":1,"at":"2026-12-02T13:48:59.750Z","endpoint":"fal-ai/nano-banana-pro/edit","purpose":"TOWN_12 Part 4: deepseek-week repainted (ENGINE_TOWN_0's call again)","input":"deepseek-week-sketch.png 1280×720 + style.jpg; out 1K 16:9","units":"1 images (one image (1K, the standard rate))","price":"$0.15 per image","licence":"«License: Commercial use permitted» (and «Watermarking: SynthID digital watermarking on all outputs»)","licencePage":"https://fal.ai/models/fal-ai/nano-banana-pro/edit","status":"ok","requestId":"01a23704-044a-7fb1-a7d6-d782530c1435","usd":0.15,"costFrom":"fal's listed price × units counted high","seconds":18.3,"total":0.15}
+]

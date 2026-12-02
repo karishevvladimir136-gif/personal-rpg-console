@@ -71,6 +71,7 @@
 .captions li + li { margin-top: 3px; }
 .captions b { color: #e2b866; font-weight: normal; }
 .captions i { color: #a99a82; }
+.captions .quiet { margin-left: 0; }
 .pairCapture { position: fixed; inset: 0; z-index: 50; padding: 8px 10px 0; overflow: hidden; }
 .pairCapture .head { margin-bottom: 4px; }
 .pairPage .controls { margin-top: 10px; }
