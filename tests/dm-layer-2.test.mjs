@@ -9,7 +9,9 @@ import {
   seedDoorLine, seedFacts, seedFillAsk, seedTableOf, seedsNamedIn,
 } from "../src/lib/gameplay/dm-loop/seeds.ts";
 import { arcPrepBrief, arcPrepWrites, buildArcPrepRequest, buildPrepRequest, contentPrepWrites, drawPrepSeeds, parsePrep, prepWrites, seedPrepWrites } from "../src/lib/gameplay/dm-loop/hidden-layer.ts";
-import { CONTENT_LOG_KEY, contentLogOf, contentNow, frontsBetweenSessions } from "../src/lib/gameplay/dm-loop/content-layer.ts";
+import { CONTENT_LAYER_EN, CONTENT_LAYER_RU, CONTENT_LOG_KEY, contentLayer, contentLogOf, contentNow, frontsBetweenSessions } from "../src/lib/gameplay/dm-loop/content-layer.ts";
+import { estimateTokens } from "../src/lib/gameplay/dm-loop/tokens.ts";
+import { VOICE_LAYER_EN } from "../src/lib/gameplay/dm-loop/voice.ts";
 import { ACT_PLAN_KEY, ERRAND_OFFERED_KEY, actPlanOf, advanceFronts, agePortents, frontFact, frontStep, frontsOf, markFrontStance, markPortentShown, parseActPlan, parsePrepFronts, portentAt, portentLines, serializeActPlan } from "../src/lib/gameplay/dm-loop/clock.ts";
 import { ARC_KEY, TRUTH_KEY, VILLAIN_KEY, arcEndOf, arcPrepDue, arcStateOf, dispositionOf, dispositionsOf, firstArc, leastServedHook, nextArc, parseDispositionLine, parseVillain, pepperClue, serializeArc, villainBlock, villainOf } from "../src/lib/gameplay/dm-loop/arcs.ts";
 import { buildDigestRequest, parseDigest, runDigest } from "../src/lib/gameplay/dm-loop/digest.ts";
@@ -430,5 +432,37 @@ test("Part 2: a disposition parses, is recorded in a turn, read by the next, and
     assert.equal(dispositionOf(after, mira.id).disposition, "friendly", "the stored disposition survives the layer's rewrite");
     assert.equal(frontsOf(after).length, 3);
     assert.ok(villainOf(after) && arcStateOf(after), "and so do the fronts, the villain and the arc");
+  } finally { await c.f.db.close(); }
+});
+
+// --- Part 3: the content block ---------------------------------------------------------------------------------------------------
+
+test("Part 3: the content block — prose under 500 tokens in both languages, beside the voice layer, only where the layer exists", async () => {
+  for (const [name, block] of [["English", CONTENT_LAYER_EN], ["Russian", CONTENT_LAYER_RU]]) {
+    assert.ok(estimateTokens(block) <= 500, `${name}: ${estimateTokens(block)} tokens`);
+    assert.ok(!/^\s*(?:[-*•]|\d+[.)])\s/m.test(block), `${name}: prose, not a list`);
+    assert.equal(block.split("\n\n").length, 5, `${name}: five paragraphs`);
+  }
+  // The eight things the stage names, each in the English block (and its twin in the Russian one).
+  for (const [en, ru] of [[/at the door you read the row — you do not write it/, /у двери ты читаешь строку, а не пишешь её/], [/Not every door pays/, /Платит не каждая дверь/],
+    [/Every place has a job/, /У каждого места есть работа/], [/portent is shown, never told/, /Знамение фронта показывают, а не рассказывают/], [/Quiet is a scene too/, /Тишина — тоже сцена/],
+    [/three roads to it/, /три дороги/], [/What is not written did not happen/, /Не записано — не было/], [/Tone is physics/, /Тон — это физика/]]) {
+    assert.match(CONTENT_LAYER_EN, en);
+    assert.match(CONTENT_LAYER_RU, ru);
+  }
+  assert.equal(contentLayer({ privateState: {} }, "English"), "");
+  assert.equal(contentLayer(stateOf([{ place: "The ford", region: "r", kind: "empty", job: "", what: "", tiedTo: null, state: "unvisited" }]), "Russian"), CONTENT_LAYER_RU);
+  const c = await loopCampaign();
+  try {
+    const bare = await c.turn("I look around.", [{ text: "The square is quiet. ", toolCalls: [finish()] }]);
+    assert.ok(!bare.model.requests[0].system[0].text.includes("Content. What a place holds"), "no layer, no block");
+    const play = await (await c.deps(null)).store.readPlay(c.cid);
+    await c.dossier("private_notes", { set: prepWrites(parsePrep(FULL_PREP(), "en"), { privateState: {} }), remove: [] }, play.timeline);
+    const turn = await c.turn("I wait.", [{ text: "Nothing stirs. ", toolCalls: [finish()] }]);
+    const first = turn.model.requests[0].system[0];
+    assert.ok(first.cache, "layer 1 is the cached layer");
+    const voiceAt = first.text.indexOf(VOICE_LAYER_EN), contentAt = first.text.indexOf(CONTENT_LAYER_EN);
+    assert.ok(voiceAt >= 0 && contentAt === voiceAt + VOICE_LAYER_EN.length + 2, "the content block follows the voice layer");
+    assert.equal(turn.model.requests[0].system.filter((block) => block.text.includes("Content. What a place holds")).length, 1, "once, in layer 1");
   } finally { await c.f.db.close(); }
 });

@@ -26,7 +26,7 @@ import { battlefield } from "./battlefield.ts";
 import { cardForRole, pinnedCraftForStage, type ContextCard } from "../dm-craft-context.ts";
 import { tableNotesOf, tableNotesText } from "./table-notes.ts";
 import { clockLine, currentActNumber } from "./clock.ts";
-import { contentNow, contentTail, isContentKey } from "./content-layer.ts";
+import { contentLayer, contentNow, contentTail, isContentKey } from "./content-layer.ts";
 import { timeCheckLine, TIME_CHECK_KEY } from "./time-words.ts";
 import { quotableLine } from "./quotable.ts";
 
@@ -753,6 +753,8 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // Game player 2: «pure simulation» — one line closes the frame (no plan, no secrets); everything else is the same.
   const roleText = role === "writer" ? writerRoleText(ru) : dmRoleText(ru);
   const howToDm = [parseDmOptions(source.dmOptions).pureSimulation ? withPureSimulation(roleText, ru) : roleText, role === "writer" ? writerTurnShape(language) : dmTurnShape(language), voice,
+    // DM_LAYER_2 Part 3: the content block beside the voice layer — only for a campaign whose prep wrote the content layer.
+    parseDmOptions(source.dmOptions).pureSimulation ? "" : contentLayer(source, language),
     ru ? campaignLanguageRu() : `Campaign language: ${language}. Narrate and voice characters in ${language}; keep established names in the campaign's spelling.`,
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
     describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null)].filter(Boolean).join("\n\n");

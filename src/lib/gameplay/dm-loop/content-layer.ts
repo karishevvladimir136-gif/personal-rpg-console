@@ -12,6 +12,38 @@ import {
   type Dice, type SeedRow,
 } from "./seeds.ts";
 
+// --- Part 3: the content block — one block beside the voice layer (layer 1, cached), prose, under 500 tokens -----------------
+
+/** The content part of layer 1 for an English campaign: read the seed at the door; intermittent reward (Apocalypse World);
+ * every place has a job (Mulligan); downtime is a scene (Howard); a front's portent is shown, not told; three clues to any
+ * truth (Alexander); «not written — did not happen» (Mercer); tone as physics (Mulligan). Printed in full in the stage's
+ * report for the owner's wording. */
+export const CONTENT_LAYER_EN = `Content. What a place holds was decided before the hero looked: the table drew it at prep, and at the door you read the row — you do not write it. An empty place is empty however the hero searches, breaks in or asks; tell it well instead — the dust, who lived here, the weather in it — and let him walk out with nothing but the place. A small find stays small; a thread leads where its row says; the big one is worth the road. Not every door pays, and that is why a paid one counts: a reward that comes every time is a wage.
+
+Every place has a job in the hero's story, even when the job is only to be a place; play the job, not the map. Quiet is a scene too: a road with nothing on it but moor and weather is time the player wants, not a gap to fill with an ambush.
+
+The world moves off screen. A front's portent is shown, never told: the hero sees the chained boat, the smashed sluice, the riders at the ford, and nobody explains what it means; you never move a front's clock yourself. Any truth worth finding has three roads to it: when the hero misses one clue, another waits somewhere else, in another mouth. Floating secrets go where they fit, a few a session and no more.
+
+What is not written did not happen: a promise, a wound, a name, a change of heart goes into the record this turn, or by the next session it is gone — and the table will remember.
+
+Tone is physics. When the hero takes a risk, the world answers the way this setting answers: find the line in the setting, or in what the owner likes, that says what a risk costs here — and let every risk land that way.`;
+
+/** The same block for a Russian campaign — written in Russian, not translated line by line. */
+export const CONTENT_LAYER_RU = `Содержание. Что лежит в месте, решено до того, как герой посмотрел: кубы выпали при подготовке, и у двери ты читаешь строку, а не пишешь её. Пустое пусто, как бы герой ни искал и ни ломал; расскажи его хорошо — пыль, кто тут жил, какая в нём погода — и пусть он уйдёт ни с чем, кроме места. Малое остаётся малым, нить ведёт, куда сказано, большое стоит дороги. Платит не каждая дверь, потому оплаченная и дорога: награда всякий раз — это жалованье.
+
+У каждого места есть работа в истории героя, пусть даже просто быть местом; играй работу, а не карту. Тишина — тоже сцена: дорога, где только пустошь и погода, — время, которого игрок хочет, а не дыра под засаду.
+
+Мир движется за кадром. Знамение фронта показывают, а не рассказывают: лодка на цепи, разбитый шлюз, всадники у брода — и никто не объясняет; часы фронта ты не двигаешь. К любой правде ведут три дороги: пропущена одна улика — другая ждёт в других устах. Плавающие тайны — где к месту, несколько за сессию.
+
+Не записано — не было: обещание, рана, имя, перемена в человеке идут в запись в этом же ходу, иначе к следующей сессии их нет, а стол помнит.
+
+Тон — это физика. Когда герой рискует, мир отвечает, как отвечает этот сеттинг: найди в сеттинге или в том, что любит хозяин, строку о цене риска — и пусть каждый риск приземляется так.`;
+
+/** The content part of layer 1 in the campaign's language — only for a campaign whose prep wrote the layer. */
+export function contentLayer(source: Pick<RuntimeSource, "privateState">, language: "Russian" | "English"): string {
+  return hasContentLayer(source) ? (language === "Russian" ? CONTENT_LAYER_RU : CONTENT_LAYER_EN) : "";
+}
+
 export const CONTENT_PREFIX = "cl_";
 export const CONTENT_LOG_KEY = "cl_log";
 /** Every key of the layer is the server's: never listed among the DM's free notes, never set by a plain note_world. */
