@@ -54,10 +54,22 @@ export function timeOfDayWord(minutes: number, lang: Lang) {
 /** Fix S4 11u′: the day turns at first light or at the end of a long rest, never at midnight (world-day.ts, the one
  * function the DM's context uses too); pass the play's rest records (or the minutes their long rests ended) so a long
  * rest counts. */
-export function worldClock(minutes: number | null | undefined, lang: Lang, rests?: readonly (number | NonNullable<Parameters<typeof longRestEnds>[0]>[number])[] | null) {
+/** MERGE_PLAY_2 a1 (the player: «I need the hour shown somewhere, even if Corin has to guess it from the light»): the
+ * hour, coarse — the nearest hour on a twelve-hour face, noon and midnight by name — so the status line never ticks
+ * minutes (polish group 6 still holds). `light`: the setting has no bells or clocks; the hero reads it from the light. */
+export function hourWords(minutes: number, lang: Lang, light = false): string {
+  const hour = Math.round((((minutes % 1440) + 1440) % 1440) / 60) % 24;
+  const face = hour === 0 ? pick(lang, "полуночи", "midnight") : hour === 12 ? pick(lang, "полудня", "noon") : String(hour % 12);
+  return light ? pick(lang, `по свету — около ${face}`, `by the light, about ${face}`) : pick(lang, `около ${face}`, `about ${face}`);
+}
+/** The status line's clock: «Day 2 · morning»; with `hour` «Day 2 · morning, about 7» (`hour: "light"` — «…, by the
+ * light, about 7»). Every status line draws the clock through here (MERGE_PLAY_2 contract 6). */
+export function worldClock(minutes: number | null | undefined, lang: Lang, rests?: readonly (number | NonNullable<Parameters<typeof longRestEnds>[0]>[number])[] | null,
+  options: { hour?: boolean | "light" } = {}) {
   if (minutes === null || minutes === undefined || !Number.isFinite(minutes) || minutes < 0) return null;
   const day = campaignDay(minutes, (rests ?? []).flatMap((row) => (typeof row === "number" ? [row] : longRestEnds([row]))));
-  return `${pick(lang, "День", "Day")} ${day} · ${timeOfDayWord(minutes, lang)}`;
+  const base = `${pick(lang, "День", "Day")} ${day} · ${timeOfDayWord(minutes, lang)}`;
+  return options.hour ? `${base}, ${hourWords(minutes, lang, options.hour === "light")}` : base;
 }
 
 /** The addressee named at the start of the player's text — «@Тамсин», «Тамсин, …», «Тамсин: …» —
@@ -77,6 +89,26 @@ const CHANGE_RANK: Record<string, number> = { item: 0, money: 1, resource: 2, qu
 export function orderChanges<T extends { name?: string; tool?: string }>(changes: T[]): T[] {
   const rank = (change: T) => CHANGE_RANK[change.name ?? change.tool ?? ""] ?? 5;
   return changes.map((change, index) => ({ change, index })).sort((a, b) => rank(a.change) - rank(b.change) || a.index - b.index).map((row) => row.change);
+}
+
+/** MERGE_PLAY_2 a2 (the player: «"+ Dagger; + Dagger; − Dagger ×2" … it's noise to read through»): the turn's changes
+ * netted per thing before the player reads them. The same line twice is one line with its count; a thing the hero both
+ * got and gave up within the turn by the same count is no change and leaves the list. Pure; the record keeps its lines. */
+const HERO_ITEM = /^(Gained|Received|Получено|Used|Lost|Given|Использовано|Потерян|Отдано): (.+?)(?: ×(\d+))?(?:(?:, | — | ← | → | \().*)?$/;
+const GAINED = new Set(["Gained", "Received", "Получено"]);
+export function foldChanges<T extends { summary: string }>(changes: readonly T[]): T[] {
+  const itemOf = (summary: string) => { const match = HERO_ITEM.exec(summary); return match ? { name: match[2].trim().toLocaleLowerCase(), delta: (GAINED.has(match[1]) ? 1 : -1) * Number(match[3] ?? 1) } : null; };
+  const net = new Map<string, number>();
+  for (const change of changes) { const item = itemOf(change.summary); if (item) net.set(item.name, (net.get(item.name) ?? 0) + item.delta); }
+  const kept: { change: T; count: number }[] = [];
+  for (const change of changes) {
+    const item = itemOf(change.summary);
+    if (item && net.get(item.name) === 0) continue;
+    const same = kept.find((row) => row.change.summary === change.summary);
+    if (same) same.count++;
+    else kept.push({ change, count: 1 });
+  }
+  return kept.map(({ change, count }) => (count > 1 ? { ...change, summary: `${change.summary} (×${count})` } : change));
 }
 
 export function heroOf(data: CampaignSnapshot, play?: PlaySnapshot | null): Entity | null {

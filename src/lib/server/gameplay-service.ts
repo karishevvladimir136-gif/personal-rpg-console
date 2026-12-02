@@ -31,6 +31,7 @@ import { checkRollsTold } from "../gameplay/dm-loop/roll-check";
 import { awaitFirstTurnPrep, prepSchedulable, schedulePrep } from "./hidden-layer-prep";
 import { scheduleFightFold } from "./note-fold";
 import { scheduleBattleBackground } from "../live2d/server/battle-schedule";
+import { scheduleThingStates } from "../live2d/server/thing-schedule";
 import { markBoostUsed, readDmSettings, type DmSettings } from "./dm-settings";
 import { dossierService } from "./dossier";
 import { digestOnEntry, entryCheckDue } from "./session-digest";
@@ -161,7 +162,7 @@ function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: Su
     rollCheck: (input) => checkRollsTold(anthropicApiKey(), input),
     // Fix S4 run 1 (item 3): the owner's void of a roll is pinned as an owner fact (the DM sees it in every turn after).
     pinCorrection: async (text) => (await dossierService(ownerId, campaignId)).pin(text),
-    afterCommit: async ({ operationId, playerLikes, ownerRule, combatEnded, combatStarted, boostUsed, playMinutes, input, source, narration }) => {
+    afterCommit: async ({ operationId, playerLikes, ownerRule, combatEnded, combatStarted, thingChanges, boostUsed, playMinutes, input, source, narration }) => {
       // Polish 3 §4: the state before this turn, with the campaign's rules of the moment, for the replay tool (never fails the turn).
       if (source && input) {
         const current = await settings().catch(() => null);
@@ -180,6 +181,8 @@ function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: Su
       if (combatEnded) scheduleFightFold(ownerId, campaignId, operationId);
       // Fix S3-pre Part 3: a fight that starts on a prepared place gets its painted top-down background, in the background.
       if (combatStarted) scheduleBattleBackground(ownerId, campaignId);
+      // MERGE_PLAY_2 a10: a thing the story changed (a broken barrel, a fire) → a new sheet revision of its place.
+      if (thingChanges?.length) scheduleThingStates(campaignId, thingChanges);
       // Polish item 21: the campaign's play time counts real minutes of play.
       if (playMinutes > 0) await dossier.playTime(playMinutes).catch(() => {});
       // The World Engine mirror of the dossier's plans (a usable World Lab basis).

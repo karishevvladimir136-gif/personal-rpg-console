@@ -3,6 +3,7 @@
 import type { SceneCheck, SceneSheet } from "../contracts.ts";
 import { checkRequest, finishSheet, locatorRequest, parseCheckReply, parseLocatorReply, parseSheetReply, sheetRequest, sheetRetryText, sheetScore, type Located, type PoiCandidate, type SheetSource } from "../scene.ts";
 import { parseRelangReply, relangRequest, type SheetLanguage } from "../scene-language.ts";
+import { linkSheetPeople } from "../../gameplay/dm-loop/place-things.ts";
 import { anthropicEndpoint } from "../../server/anthropic-endpoint.ts";
 
 // The 2D layer's model calls, all through the Anthropic Messages API directly
@@ -74,7 +75,8 @@ export async function buildSheet(apiKey: string, source: SheetSource, options: C
         if (again && sheetScore(again, source.language) >= sheetScore(sheet, source.language)) sheet = again;
       } catch { /* the first answer stands */ }
     }
-    const done = sheet ? finishSheet(sheet, source.language) : null;
+    // MERGE_PLAY_2 a11: a person the writer named without the id is tied to the person present on record by name.
+    const done = sheet ? linkSheetPeople(finishSheet(sheet, source.language), source.present).sheet : null;
     return { sheet: done, usage, costUsdMicros: costUsdMicros(SHEET_MODEL, usage), elapsedMs: Date.now() - started, error: done ? null : "unparsable", asks };
   } catch (error) {
     return { sheet: null, usage: null, costUsdMicros: 0, elapsedMs: Date.now() - started, error: String((error as Error)?.message ?? error).slice(0, 120) };

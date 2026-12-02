@@ -17,6 +17,7 @@ import {
 import { parseWorldCatalog } from "../../lib/adventures/validation";
 import { adventureText } from "./text";
 import { usePending } from "./use-pending";
+import { worldListView } from "../bootstrap/world-list";
 import styles from "./adventures.module.css";
 
 export function WorldPicker({
@@ -55,7 +56,7 @@ export function WorldPicker({
       () => injected ?? createAdventureTransport(),
       [injected],
     );
-  const [catalog, setCatalog] = useState<WorldCatalog | null>(() =>
+  const [ownCatalog, setCatalog] = useState<WorldCatalog | null>(() =>
     initial ? parseWorldCatalog(initial) : null,
   );
   const [loading, setLoading] = useState(!initial),
@@ -63,6 +64,10 @@ export function WorldPicker({
     [creating, setCreating] = useState(false);
   const [creatingBusy, setCreatingBusy] = useState(false);
   const [justCreated, setJustCreated] = useState<string | null>(null);
+  // MERGE_PLAY_2 a13: a list given after the picker mounted is used, and the read cancelled for it never holds
+  // «Loading Worlds…» (src/components/bootstrap/world-list.ts).
+  const given = useMemo(() => (initial ? parseWorldCatalog(initial) : null), [initial]);
+  const { catalog, loading: waiting } = worldListView(ownCatalog, given, loading);
   const ru = language === "ru";
   const load = useCallback(
     async (signal?: AbortSignal) => {
@@ -93,8 +98,8 @@ export function WorldPicker({
     if (catalog) onCatalog(catalog);
   }, [catalog, onCatalog]);
   useEffect(() => {
-    onBusy(loading || creatingBusy);
-  }, [loading, creatingBusy, onBusy]);
+    onBusy(waiting || creatingBusy);
+  }, [waiting, creatingBusy, onBusy]);
   useEffect(() => () => onBusy(false), [onBusy]);
   useEffect(() => {
     if (!persistPending) return;
@@ -118,7 +123,7 @@ export function WorldPicker({
   const versionTag = (w: PublicWorld) => (w.version > 1 ? (ru ? ` · версия ${w.version}` : ` · version ${w.version}`) : "");
   return (
     <div className={styles.world}>
-      {loading && <p role="status">{c.loadingWorlds}</p>}
+      {waiting && <p role="status">{c.loadingWorlds}</p>}
       {error && (
         <div className={styles.notice} role="alert">
           <p>{c.unavailable}</p>
@@ -137,7 +142,7 @@ export function WorldPicker({
           <label className={styles.field}>
             {c.world}
             <select
-              disabled={disabled || loading || creatingBusy}
+              disabled={disabled || waiting || creatingBusy}
               value={chosen?.id ?? ""}
               onChange={(e) => onSelect(e.target.value)}
             >
@@ -217,7 +222,7 @@ export function WorldPicker({
             <div className={styles.actions}>
               <button
                 type="button"
-                disabled={disabled || loading}
+                disabled={disabled || waiting}
                 onClick={() => setCreating(true)}
               >
                 {chosen ? (ru ? "Ещё один мир…" : "Another world…") : c.worldCreate}

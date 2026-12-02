@@ -7,7 +7,9 @@ export type Live2dAction =
   | "scene.prepare" | "scene.redraw" | "scene.sheet.save" | "poi.save" | "poi.redraw"
   | "region.draw" | "battle.prepare" | "settings.save"
   // Fix S3-accept Д3: the owner moves a marker of the painted region.
-  | "region.marker.save";
+  | "region.marker.save"
+  // MERGE_PLAY_2 a12: the region's prep alone, when a map first needs it (kinds and routes; no picture).
+  | "region.prep";
 export type Live2dTransport = {
   board: (campaignId: string) => Promise<Live2dBoard>;
   send: (action: Live2dAction, campaignId: string, input: unknown) => Promise<unknown>;

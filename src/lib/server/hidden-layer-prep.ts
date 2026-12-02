@@ -13,7 +13,7 @@ import { arcPrepWrites, buildArcPrepRequest, buildPrepRequest, drawPrepSeeds, hi
 import { arcPrepDue } from "../gameplay/dm-loop/arcs";
 import { companyOn, companyRequest } from "../gameplay/dm-loop/company";
 import { FIRST_TURN_PREP_WAIT_MS, prepDecision, type PrepTrigger } from "../gameplay/dm-loop/prep-schedule";
-import { createPrepSlots } from "../gameplay/dm-loop/prep-slots";
+import { prepProcessState } from "../gameplay/dm-loop/prep-slots";
 
 // Fix run B1 (key finding 2): the DM's prep — once per campaign, before its first session or, for a campaign that has
 // none yet, on the next entry. One private call of the campaign's DM model at high; the hidden layer and its clocks go
@@ -22,12 +22,10 @@ import { createPrepSlots } from "../gameplay/dm-loop/prep-slots";
 // Fix S3-pre (KF-hidden-layer): never from the Settings screen's read; rebuilt once when the owner saves «Тайны»; a
 // brand-new campaign's first turn waits for it, once (src/lib/gameplay/dm-loop/prep-schedule.ts decides).
 type PrepReason = "first" | "existing" | "secrets";
-const running = createPrepSlots();
-const failedAt = new Map<string, number>();
-/** Campaigns known to have their layer (in this process): no source read for them on later entries. */
-const known = new Set<string>();
-/** Campaigns whose first turn already waited for the prep (one wait, once). */
-const waited = new Set<string>();
+// MERGE_PLAY_2 a9: one state per server process (prep-slots.ts prepProcessState), not one per route bundle's copy of
+// this module — five copies ran five paid preps at once. `known`: campaigns known to have their layer (no source read
+// on later entries); `waited`: campaigns whose first turn already waited for the prep (one wait, once).
+const { running, failedAt, known, waited, arcRunning } = prepProcessState();
 const RETRY_AFTER_MS = 60 * 60 * 1000;
 
 const stateOf = (campaignId: string, now: number, committedTurns = 1, pureSimulation = false) => ({ hasLayer: known.has(campaignId), running: running.has(campaignId),
@@ -150,7 +148,7 @@ export async function prepHiddenLayer(campaignId: string, ownerId: string, reaso
 // the hooks not yet bitten — and writes the next arc: its truth (a facet of the campaign's, born from play), its errand,
 // its acts, its hook; a second message fills what the arc's newly drawn places hold. Exactly one per arc end: once the next
 // arc is on record nothing is due. Never throws into the digest.
-const arcRunning = new Set<string>();
+// (arcRunning: the process state above, MERGE_PLAY_2 a9.)
 export async function prepNextArc(campaignId: string, ownerId: string): Promise<boolean> {
   if (arcRunning.has(campaignId)) return false;
   arcRunning.add(campaignId);

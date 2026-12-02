@@ -63,9 +63,22 @@ const EDGES: readonly { x: number; y: number }[] = [
 const spread = (index: number, count: number, from: number, to: number) => Number((from + ((to - from) * (index + 0.5)) / Math.max(1, count)).toFixed(4));
 export function sheetLayout(sheet: Pick<SceneSheet, "features" | "people">, personKeys: readonly { key: string; at: string | null }[] = []): Record<string, { x: number; y: number }> {
   const out: Record<string, { x: number; y: number }> = {};
-  const ways = sheet.features.filter((row) => row.kind === "entrance" || row.kind === "exit");
-  const big = sheet.features.filter((row) => row.kind === "feature");
-  const small = sheet.features.filter((row) => row.kind === "object");
+  // MERGE_PLAY_2 a11: a thing the sheet writer placed (its rough place) stands there — a way out on its edge, the rest
+  // inside, several in one rough place side by side in the sheet's order; the guess below lays out the rest.
+  const across = { left: 0.18, middle: 0.5, right: 0.82 } as const, depth = { back: 0.3, middle: 0.55, front: 0.8 } as const;
+  const cells = new Map<string, SheetFeature[]>();
+  for (const row of sheet.features) if (row.place) cells.set(`${row.place.across}:${row.place.depth}`, [...(cells.get(`${row.place.across}:${row.place.depth}`) ?? []), row]);
+  const clamp = (v: number) => Number(Math.min(0.96, Math.max(0.04, v)).toFixed(4));
+  for (const rows of cells.values()) rows.forEach((row, i) => {
+    const place = row.place!, side = (row.kind === "entrance" || row.kind === "exit") && place.across !== "middle", shift = i - (rows.length - 1) / 2;
+    const bottom = (row.kind === "entrance" || row.kind === "exit") && place.across === "middle" && place.depth === "front";
+    out[row.key] = side ? { x: place.across === "left" ? 0.04 : 0.96, y: clamp(depth[place.depth] + shift * 0.1) }
+      : { x: clamp(across[place.across] + shift * 0.12), y: bottom ? 0.96 : depth[place.depth] };
+  });
+  const unplaced = sheet.features.filter((row) => !out[row.key]);
+  const ways = unplaced.filter((row) => row.kind === "entrance" || row.kind === "exit");
+  const big = unplaced.filter((row) => row.kind === "feature");
+  const small = unplaced.filter((row) => row.kind === "object");
   ways.forEach((row, i) => { out[row.key] = EDGES[i % EDGES.length]; });
   big.forEach((row, i) => { out[row.key] = { x: spread(i, big.length, 0.1, 0.9), y: 0.42 }; });
   const front = Math.ceil(small.length / 2);

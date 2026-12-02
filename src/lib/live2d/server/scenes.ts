@@ -16,6 +16,7 @@ import { buildSheet, checkScene, locateScene, type Image } from "./vision";
 import { redoSceneLanguage } from "./scene-language-job";
 import { boardOf, live2dContext, replacePois, saveScene, updateScene, type Live2dContext } from "./store";
 import { anthropicApiKey } from "../../server/anthropic-endpoint";
+import { sheetWithThings, type PlaceThingChange } from "../../gameplay/dm-loop/place-things";
 
 // The scene of a place (slice item 3 and the quality rules): the records come
 // first (the sheet), then one picture on the quality tier without people, then
@@ -161,6 +162,20 @@ export async function saveSheet(campaignId: string, value: unknown) {
   // ENGINE_2D_2: the values the owner changed (weather, a feature's shape or state) are marked as the owner's here.
   const before = sceneOf(await boardOf(ctx), value.locationId)?.sheet ?? null;
   return saveScene(ctx, { locationId: value.locationId, sheet: ownerSheet(before, sheet), source: "owner", expectedRevision: value.expectedRevision });
+}
+
+/** MERGE_PLAY_2 a10: the DM's turn changed things of a place (upsert_place `things`): the place's sheet is written again
+ * with their states as a model revision — the store sets it back to `draft` and keeps the painting, which the surface's
+ * lifecycle reads as `changed` and settles by the repaint rule (a patch round that thing). A place with no sheet yet is
+ * left alone (its sheet is written from the narration when it is first needed); an owner-set state stays. */
+export async function applyThingStates(campaignId: string, change: PlaceThingChange): Promise<"saved" | "unchanged" | "no_sheet"> {
+  const ctx = await live2dContext(campaignId);
+  const scene = sceneOf(await boardOf(ctx), change.locationId);
+  if (!scene || !scene.sheet.features.length) return "no_sheet";
+  const next = sheetWithThings(scene.sheet, change.things);
+  if (!next) return "unchanged";
+  await saveScene(ctx, { locationId: change.locationId, sheet: next, source: "model", expectedRevision: scene.revision });
+  return "saved";
 }
 
 type DrawOptions = { comment: string | null; redraws: number; extraCostUsdMicros: number };

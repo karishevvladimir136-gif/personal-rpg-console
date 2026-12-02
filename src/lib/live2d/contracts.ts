@@ -73,7 +73,18 @@ export type SheetFeature = {
   state?: FeatureState | null;
   /** ENGINE_2D_2: what it looks like, one word the renderer draws (the DM may set it, the owner may edit it); absent = null. */
   shape?: FeatureShape | null;
+  /** MERGE_PLAY_2 a11: where the sheet writer puts it, roughly (across, then depth); absent on older sheets. */
+  place?: SheetPlace | null;
 };
+/** MERGE_PLAY_2 a11: a thing's rough place in the picture — across and depth in words. */
+export type SheetPlace = { across: "left" | "middle" | "right"; depth: "back" | "middle" | "front" };
+/** «left, back», «middle front», {across, depth} → a rough place; anything else → null. */
+export function parseSheetPlace(raw: unknown): SheetPlace | null {
+  const words = isRecord(raw) ? [raw.across, raw.depth] : typeof raw === "string" ? raw.toLowerCase().split(/[\s,;/-]+/).filter(Boolean) : [];
+  if (words.length !== 2) return null;
+  const [across, depth] = words;
+  return across === "left" || across === "middle" || across === "right" ? (depth === "back" || depth === "middle" || depth === "front" ? { across, depth } : null) : null;
+}
 /** A person the story put in this place, and the feature they stand at (from the narration). */
 export type SheetPerson = { name: string; entityId: string | null; at: string | null };
 /** The scene sheet of a place: written once from the records and the narration before the place
@@ -243,7 +254,7 @@ export function parseSheetFeature(raw: unknown): SheetFeature | null {
   const brief = str(raw.brief, 240);
   return { key: String(raw.key), label, kind: raw.kind, description: str(raw.description, 240), ...(brief ? { brief } : {}), mustShow: raw.mustShow === true,
     targetLocationId: isUuid(raw.targetLocationId) ? raw.targetLocationId : null, ...(oneOf(FEATURE_STATES, raw.state) ? { state: raw.state } : {}),
-    ...(featureShapeOf(raw.shape) ? { shape: featureShapeOf(raw.shape)! } : {}) };
+    ...(featureShapeOf(raw.shape) ? { shape: featureShapeOf(raw.shape)! } : {}), ...(parseSheetPlace(raw.place) ? { place: parseSheetPlace(raw.place)! } : {}) };
 }
 /** The owner's marks, kept only for the features the sheet has; null when there are none. */
 function parseOwnerSet(raw: unknown, keys: ReadonlySet<string>): { ownerSet: SheetOwnerSet } | null {

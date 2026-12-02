@@ -11,7 +11,8 @@
 // dice are never rolled twice. Only lease/fence/revision violations and broken
 // transport fail the turn; a rejected tool call just returns its reason.
 import { createHash, randomInt } from "node:crypto";
-import { presentable, stripToolMarkup } from "./presentation.ts";
+import { dropRestatedRollAside, presentable, stripToolMarkup } from "./presentation.ts";
+import { placeThingChanges, type PlaceThingChange } from "./place-things.ts";
 import type { JsonObject as JsonObjectValue, PublicTurn, ResumeInput, TurnInput } from "../contracts.ts";
 import type { RecordedCheck, RuntimeSource, TurnClaim, TurnStore } from "../server-contracts.ts";
 import type { MemoryStore, SummaryProvider } from "../../memory/server-contracts.ts";
@@ -86,6 +87,8 @@ export type DmLoopDependencies = {
     combatEnded?: boolean;
     /** Fix S3-pre Part 3: the turn started a fight (its place's battle background is prepared in the background). */
     combatStarted?: boolean;
+    /** MERGE_PLAY_2 a10: the places whose things the story changed (upsert_place things) — a new sheet revision each. */
+    thingChanges?: PlaceThingChange[];
     /** Polish item 21: real minutes of play this turn stands for (1–30), for the campaign's play time. */
     playMinutes: number;
     /** Polish 3 §4: the turn's literal input and the runtime source it started from (the state before the turn), for the snapshot. */
@@ -756,7 +759,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       shadow.finished = false;
       await persist("generating");
     }
-    let narration = stripToolMarkup(loop.text).trim();
+    // MERGE_PLAY_2 a4: a closing aside that only restates a roll the story told is not kept.
+    let narration = dropRestatedRollAside(stripToolMarkup(loop.text).trim());
     if (!narration) {
       diagnostic({ kind: "empty_narration" });
       await persist("generating");
@@ -848,7 +852,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         .map((turn) => Date.parse(turn.updated_at)).filter((ms) => Number.isFinite(ms));
       const since = previous.length ? Math.max(...previous) : Date.parse(claim.turn.public.created_at) || Date.now();
       const playMinutes = Math.max(1, Math.min(30, Math.round((Date.now() - since) / 60000)));
-      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
+      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
       catch { /* a note or a flag never fails a committed turn */ }
     }
     return result;

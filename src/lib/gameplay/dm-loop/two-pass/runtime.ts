@@ -16,7 +16,7 @@
 // turn to this runtime or to the default loop by the campaign's choice, and a
 // resume by the turn's own pin.
 import { createHash } from "node:crypto";
-import { presentable } from "../presentation.ts";
+import { dropRestatedRollAside, presentable } from "../presentation.ts";
 import type { JsonObject as JsonObjectValue, PublicTurn, ResumeInput, TurnInput } from "../../contracts.ts";
 import type { RecordedCheck, RuntimeSource, TurnClaim } from "../../server-contracts.ts";
 import { withUnifiedMemory } from "../../../memory/unified-context.ts";
@@ -48,6 +48,7 @@ import type { DmSplit } from "../settings.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "../contracts.ts";
 import { combatEnded, combatStarted, continuation, declaredLine, dmOutputCap, executeDmLoopTurn, heroIdOf, joinText, leaseHeartbeat, narrationNames, pausesForPlayer, plainCutMessage, retriableRejection, retryClaimable, rollTextOffsets, tableCommand, type DmLoopDependencies } from "../loop.ts";
+import { placeThingChanges } from "../place-things.ts";
 
 /** Fix run A6: what the writer is sent after a request the output cap cut (the loop's CUT_BY_CAP, with the ledger). */
 export const WRITER_CUT_BY_CAP = "Your last message ran into the output limit and was cut off. Pick up exactly where it stopped — the text so far has already reached the player, so nothing needs repeating — bring the narration to its end, then close with the ledger. The limit is still close: spend little of it on thinking.";
@@ -617,7 +618,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       finished: shadow.finished });
 
     // ---- The commit: the default loop's own tail ----------------------------
-    let narration = loop.text.trim();
+    // MERGE_PLAY_2 a4: a closing aside that only restates a roll the story told is not kept.
+    let narration = dropRestatedRollAside(loop.text.trim());
     if (narration.length > L.maxNarrationChars) narration = `${narration.slice(0, L.maxNarrationChars - 1)}…`;
     const leakCheck = suspectedLiteralLeaks(informed, input, narration);
     for (const leak of leakCheck.leaks) diagnostic({ kind: "suspected_leak", detail: leak });
@@ -692,7 +694,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
         .map((turn) => Date.parse(turn.updated_at)).filter((ms) => Number.isFinite(ms));
       const since = previous.length ? Math.max(...previous) : Date.parse(claim.turn.public.created_at) || Date.now();
       const playMinutes = Math.max(1, Math.min(30, Math.round((Date.now() - since) / 60000)));
-      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
+      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
       catch { /* a note or a flag never fails a committed turn */ }
     }
     return result;

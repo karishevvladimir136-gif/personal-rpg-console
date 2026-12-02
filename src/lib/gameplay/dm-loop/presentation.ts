@@ -77,3 +77,24 @@ export async function* presentable(stream: AsyncIterable<DmModelEvent>): AsyncGe
   const held = gate.flush();
   if (held) yield { type: "text_delta", text: held } as DmModelEvent;
 }
+
+/** MERGE_PLAY_2 a4 (the player: «The out-of-game note after the natural 1 was redundant… A plain restatement in brackets,
+ * plus "it was in the paragraph about the lamp", pulled me out of the scene. Trust the prose.»): the cheap guard behind
+ * the rule. The roll check has already made sure every roll is told in the story, so a closing out-of-game aside that
+ * restates a roll's outcome «plainly» says nothing new: it is dropped from the saved narration. Only at the very end
+ * (the chips' places in the text stay true), only an aside that names a roll's outcome AND says it is a restatement —
+ * a reroll offer, a rule flagged, a question to the player stay. */
+const LAST_ASIDE = /(?:^|\n)([ \t]*[([][ \t]*(?:out of game|ooc|out-of-game|вне игры)[ \t]*[:—–-][^\n]*)$/i;
+const OUTCOME = /natural (?:1|one|20)|nat(?:ural)? ?1\b|\b(?:fail(?:ed|ure)?|miss(?:ed)?|succe(?:ss|eded))\b|натуральн|единиц|провал|неудач|не вышло|получилось/i;
+const RESTATED = /said plainly|here it is|to be clear|in plain words|plainly|in the paragraph|as (?:told|said) above|already told|сказано прямо|говорю прямо|прямо говоря|для ясности|в абзаце|уже сказано|выше сказано/i;
+export function dropRestatedRollAside(text: string): string {
+  let out = text.trimEnd();
+  for (;;) {
+    const match = LAST_ASIDE.exec(out);
+    if (!match || !OUTCOME.test(match[1]) || !RESTATED.test(match[1])) break;
+    const before = out.slice(0, match.index).trimEnd();
+    if (!before) break; // never the whole narration
+    out = before;
+  }
+  return out === text.trimEnd() ? text : out;
+}

@@ -7,7 +7,7 @@ import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import type { DmSettings } from "@/lib/gameplay/dm-settings-client";
 import { liveChanges, livePlayerMoment, liveTurnPhase, type LivePhase } from "@/lib/ui/live-turn-view";
-import { detectAddressee, orderChanges } from "@/lib/ui/campaign-view";
+import { detectAddressee, foldChanges, orderChanges } from "@/lib/ui/campaign-view";
 import { registry as r, useCopy } from "./primitives";
 import g from "./game.module.css";
 
@@ -87,7 +87,8 @@ export function useTurnAftermath({ play, live, mode, dmSettings, forceMoment = f
  * the turn, in the place where the story asked for them (stage C); the turn tells its own text and pause. */
 function LiveBlock({ view, phase, deeper = null }: { view: LiveTurnView; phase: LivePhase; deeper?: string | null }) {
   const c = useCopy();
-  const changes = orderChanges(liveChanges(view)).filter((change) => change.name !== "roll");
+  // MERGE_PLAY_2 a2: netted per thing, the same line once with its count.
+  const changes = foldChanges(orderChanges(liveChanges(view)).filter((change) => change.name !== "roll"));
   if (phase !== "saved" || (!changes.length && !deeper)) return null;
   return (
     <div className="gameplay-live-turn" role="status" aria-live="polite">
