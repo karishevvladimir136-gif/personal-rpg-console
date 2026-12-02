@@ -465,5 +465,67 @@
    "docs/runs/engine-2d-3a/sketch/region-sketch-ticks.png",
    "public/preview/live2d/greywater/style.jpg"
   ]
+ },
+ "coast-town-gullhaven-nano": {
+  "tag": "coast-town-gullhaven-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 21.2,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue water along the bottom is the sea with a pale strip of shore, the light brown lines are roads leaving the town.\nHouses as roofs of timber and thatch and slate seen from above, each with its yard; never a row of identical boxes.\nThe places on it, each a small thing at its exact spot: a harbour: a stone quay with a wooden pier and a moored boat on the water (a stone quay of fishing boats and drying nets) — lower centre; an inn: one large house under a big roof with a fenced yard beside it (a crooked tavern with a gull on its sign) — middle centre; a market: three stalls under striped awnings on a paved patch (a covered market of fish and salt) — middle centre; a tower: one tall round stone tower with a pointed roof (a white lighthouse on the mole) — lower centre; a plain cairn of grey stones (a tall narrow house with a weather vane) — lower centre; a gate: a gatehouse of two stone towers with an arch between, wall stubs on each side (a stone gate with a portcullis) — lower left; a waypoint on a road: a wooden signpost with two arms (a sandy track under tall pine trees) — middle right; a tower: one tall round stone tower with a pointed roof (a broken stone watchtower on the headland) — upper left.\nTurn it into a finished painted map in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3c/coast/sketch/coast-town-gullhaven-sketch-ticks.png",
+   "public/preview/live2d/coast/style.jpg"
+  ]
+ },
+ "coast-town-gullhaven-nano-detail": {
+  "tag": "coast-town-gullhaven-nano-detail",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano-detail.jpg",
+  "width": 2752,
+  "height": 1536,
+  "usd": 0.15,
+  "seconds": 21.2,
+  "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano.jpg"
+  ]
+ },
+ "coast-town-hollow-nano": {
+  "tag": "coast-town-hollow-nano",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue water along the bottom is the sea with a pale strip of shore, the light brown lines are roads leaving the town.\nHouses as roofs of timber and thatch and slate seen from above, each with its yard; never a row of identical boxes.\nThe places on it, each a small thing at its exact spot: a plain cairn of grey stones (a long loft hung with nets) — upper right; a plain cairn of grey stones (a squat smokehouse trailing smoke) — middle centre; a temple: a hall-like building with a tall pointed tower (a little shrine of shells and driftwood) — middle left; a plain cairn of grey stones (a timber slipway into the cove) — lower centre; a waypoint on a road: a wooden signpost with two arms (a sandy track under tall pine trees) — upper centre; a camp: two canvas tents and a small campfire (lean-tos and a fire pit hidden in the dunes) — upper right.\nTurn it into a finished painted map in the style of the second image (a cold northern coast of salt marsh, pine forest and grey sea under low cloud, painted like plates in an old travel book).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+  "references": [
+   "docs/runs/engine-2d-3c/coast/sketch/coast-town-hollow-sketch-ticks.png",
+   "public/preview/live2d/coast/style.jpg"
+  ]
+ },
+ "coast-town-hollow-nano-detail": {
+  "tag": "coast-town-hollow-nano-detail",
+  "painter": "nano-edit",
+  "door": "fal",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano-detail.jpg",
+  "width": 2752,
+  "height": 1536,
+  "usd": 0.15,
+  "seconds": 24.2,
+  "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border.",
+  "references": [
+   "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano.jpg"
+  ]
  }
 }

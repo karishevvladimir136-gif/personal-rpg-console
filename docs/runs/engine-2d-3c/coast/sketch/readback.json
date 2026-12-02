@@ -1,0 +1,17 @@
+{
+ "coast-region": {
+  "found": 6,
+  "of": 6,
+  "maxErrorPx": 0
+ },
+ "coast-town-gullhaven": {
+  "found": 8,
+  "of": 8,
+  "maxErrorPx": 0
+ },
+ "coast-town-hollow": {
+  "found": 6,
+  "of": 6,
+  "maxErrorPx": 0
+ }
+}

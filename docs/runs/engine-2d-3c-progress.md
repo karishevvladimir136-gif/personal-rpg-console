@@ -85,4 +85,42 @@ every line marked by its door: `fal` or `openai-image.ts`).
   region: 2.7 / 2.1 %, 4/4. GPT Image 2 cost $0.144 against 2.5's $0.047 for the same map.
 - By eye: GPT's maps are darker and grittier, keep the sketch's grid of house lots as tiny roofs and draw no extra tracks
   or woods' edges where the sketch has none; Nano's (3A) read more as a painted map (roofs, fields, light) but added
-  tracks and moved one inn. No painter drew a magenta tick.
+  tracks and moved one inn. No GPT map has a magenta pixel (the ticks were ignored).
+- Money after Part 2: ledger $2.84 (57 lines).
+
+## Part 3 — towns by the water; the detail pass for every town
+
+- **The rim list** (`region-state.ts`, `TOWN_WORDS.water`): lighthouse, harbour/harbor, quay(s), wharf, jetty, dock(s),
+  pier(s), beach, shore, shingle, slipway, ferry, mill (+ Russian: маяк, гавань, пристань, причал, пляж, берег, паром,
+  переправа, мельница). A place whose role's head noun or whose where words name one joins gate and bridge at the rim, on
+  the water's side — the **shore cells**: a row 16 art px above the town's water, the middle first, then 30 px steps
+  outward, each clear of the others (26 px). The square keeps hall, market, temple and inn: a role like «harbour tavern»
+  (head noun: tavern → inn) does not send it to the rim; only its where words could. Added beyond the brief's list:
+  wharf, jetty, shingle, slipway (water-edge words of the same class; the Saltreach's slipway says «on the shingle»).
+- **The coast edge.** The town's own words had no sea (3A: «no sea anywhere»). `Terrain` gains `coast` (sea, bay, coast,
+  cove, shore, beach, shingle …); at town scale a coast town gets the sea along the bottom of its map (`townCoastY`, the
+  shore uneven, a pale strip above it; region-shader `uCoast`), and it takes the river's place (Gullhaven's words name both
+  — «at the river mouth, on the shore of the bay»). The region scale does not draw the sea yet (recorded, not done).
+  Greywater's words name no coast: its maps are unchanged.
+- **Gullhaven, before → after** (the layout, `docs/runs/engine-2d-3c/coast/sketch`; read-back 8/8 and 6/6 at 0 px): the
+  Lantern Tower (lighthouse) from the square's street node to the shore; the Fish Quay, the Harbourmaster's House («above
+  the quay») and the Sea Gate («in the wall by the quay») on the shore too; the Gull and Anchor and the Saltmarket at the
+  square. Hollow: the Slipway («on the shingle») on the shore; the rest as before.
+- **The detail pass is the default town step** (`townStep`, engine-2d-3c.mjs: paint → ruler → the pass at 2752 × 1536 with
+  3A's words, now `DETAIL_PROMPT` → ruler; the pass is kept unless it loses or changes a place the base had).
+  `docs/runs/engine-2d-3c/measure-towns.md`, rows `docs/runs/engine-2d-3c/rows/town-<gullhaven|hollow>.jpg`:
+  - Gullhaven: 3A (no rim fix, no pass) 5/8 found, 3 other, median 3.3 % → **now 6/8, 2 other, median 1.6 %** → with the
+    pass 5/8, 1 lost + 2 other, median 1.9 % (it lost the Fish Quay's boat). **Kept: the base.** The two «other»: the
+    painter swapped the lighthouse and the harbourmaster's house — both on the shore, next to each other (the white
+    lighthouse drawn at the house's cell, a tall house with a weather vane at the tower's) — the look words winning over
+    the map thing, as in 3A.
+  - Hollow: 3A 5/6, 1 other → now 5/6, 1 other (the smokehouse, a kind with no map thing: drawn as a cairn, painted as a
+    smokehouse) → with the pass 4/6, 2 other. **Kept: the base.** Nano painted some of the magenta ticks this time
+    (208 magenta pixels on Hollow's base painting, 0 after its detail pass; 0 on Gullhaven's, on 3A's Hollow and on the four GPT maps).
+- **The house words** («houses as roofs of timber and thatch and slate seen from above, each with its yard; never a row of
+  identical boxes»): **the boxes went away with the words alone** — both towns' base paintings show separate cottages
+  with yards and mixed roofs where 3A's Gullhaven was rows of red boxes; the pass then added gardens, fields' texture and
+  chimneys, and moved a thing on both towns.
+- The live town maps (our renderer, `?set=coast`): `docs/runs/engine-2d-3c/coast/screens/coast-map-*` — the sea along the
+  bottom, the water things on its shore.
+- Money after Part 3: ledger $3.51 (67 lines).

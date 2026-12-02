@@ -1,0 +1,32 @@
+[
+ {
+  "id": "coast-region",
+  "device": "desktop",
+  "file": "coast-map-coast-region-desktop.jpg"
+ },
+ {
+  "id": "coast-town-gullhaven",
+  "device": "desktop",
+  "file": "coast-map-coast-town-gullhaven-desktop.jpg"
+ },
+ {
+  "id": "coast-town-hollow",
+  "device": "desktop",
+  "file": "coast-map-coast-town-hollow-desktop.jpg"
+ },
+ {
+  "id": "coast-region",
+  "device": "phone",
+  "file": "coast-map-coast-region-phone.jpg"
+ },
+ {
+  "id": "coast-town-gullhaven",
+  "device": "phone",
+  "file": "coast-map-coast-town-gullhaven-phone.jpg"
+ },
+ {
+  "id": "coast-town-hollow",
+  "device": "phone",
+  "file": "coast-map-coast-town-hollow-phone.jpg"
+ }
+]

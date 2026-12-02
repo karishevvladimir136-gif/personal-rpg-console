@@ -32,6 +32,7 @@ uniform vec4 uRouteB[${MAX_ROUTES}]; // bend x, y, road, party
 uniform int uRouteCount;
 uniform vec2 uRiver[${MAX_RIVER}];   // the river's course (region: by the river places; town: across the town)
 uniform int uRiverCount;
+uniform float uCoast;         // ENGINE_2D_3C: town scale — the sea lies below this height (0..1) along the bottom; 0 none
 uniform vec4 uParty;                 // x, y (0..1), shown, 0
 uniform int uSketch;                 // ENGINE_2D_2 Part 3: 1 — the sketch: land classes flat, marks as things (3A), routes as lines
 uniform int uTicks;                  // ENGINE_2D_3A: 1 — the sketch's magenta corner tick beside each thing
@@ -359,6 +360,9 @@ vec4 thingOrEdge(int t, vec2 d) {
 // The live map draws a thing where no icon of ENGINE_2D_1 fits: a temple, a bridge, a place no kind knows (region scale).
 bool thingIcon(int kind, bool town) { return kind >= 7 || (kind == 5 && !town); }
 
+// ENGINE_2D_3C: a coast town's shore line (art pixels from the top), a little uneven
+float shoreAt(float x) { return uCoast * uRes.y + (fbm(vec2(x * 0.04, uSeed * 7.0)) - 0.5) * 8.0; }
+
 void main() {
   vec2 ap = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y));
   vec2 pq = (ap + 0.5) / uRes;
@@ -375,6 +379,13 @@ void main() {
     else if (d < width + 1.0 && uSketch == 0) c *= 0.72;
   }
 
+  // ENGINE_2D_3C: a coast town — the sea along the bottom, a pale strip of shore above it
+  if (uScale == 1 && uCoast > 0.0) {
+    float shore = shoreAt(ap.x);
+    if (ap.y > shore) c = uSketch == 1 ? vec3(0.30, 0.47, 0.64) : mix(vec3(0.13, 0.27, 0.40), vec3(0.24, 0.42, 0.56), step(0.82, hash(floor(ap / vec2(5.0, 2.0)) + floor(uTime * 1.5))));
+    else if (ap.y > shore - 3.0) c = uSketch == 1 ? vec3(0.80, 0.74, 0.58) : mix(vec3(0.70, 0.64, 0.48), vec3(0.78, 0.72, 0.56), hash(ap));
+  }
+
   // town scale: the square in the middle, streets out to each mark and each way out, houses on the lots between
   if (uScale == 1) {
     vec2 centre = vec2(0.5, 0.5) * uRes;
@@ -389,6 +400,7 @@ void main() {
     street = min(street, length(ap - centre) - 13.0);
     bool water = false;
     if (uRiverCount > 1) { float d = 1e9; for (int i = 1; i < ${MAX_RIVER}; i++) { if (i >= uRiverCount) break; d = min(d, segDist(ap, uRiver[i - 1] * uRes, uRiver[i] * uRes)); } d += (fbm(ap * 0.08 + uSeed * 5.0) - 0.5) * 6.0; water = d < 5.5; }
+    if (uCoast > 0.0 && ap.y > shoreAt(ap.x) - 3.0) water = true; // no street or house on the shore or the sea
     if (!water) {
       if (street < 2.0) { // cobbles
         c = mix(vec3(0.46, 0.43, 0.38), vec3(0.60, 0.57, 0.50), hash(floor(ap / 2.0) + uSeed));

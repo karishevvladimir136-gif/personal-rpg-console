@@ -1320,5 +1320,623 @@
   "other": 0,
   "max": 2.7,
   "median": 2.1
+ },
+ "sketch-coast-town-gullhaven": {
+  "id": "coast-town-gullhaven",
+  "file": "docs/runs/engine-2d-3c/coast/sketch/coast-town-gullhaven-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3c/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011762,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "blue harbour with pier and boat",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.5,
+     "y": 0.7700104654828707
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "red-roofed house with fenced yard beside it",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.528,
+     "y": 0.395
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000062",
+    "answer": "yes",
+    "saw": "three striped awning stalls on a paved patch",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.563,
+     "y": 0.546
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000063",
+    "answer": "yes",
+    "saw": "tall round stone tower with pointed roof",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.40625,
+     "y": 0.7700104654828707
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000064",
+    "answer": "yes",
+    "saw": "grey cairn of stones",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.59375,
+     "y": 0.7700104654828707
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000065",
+    "answer": "yes",
+    "saw": "gatehouse with two stone towers and arch",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3125,
+     "y": 0.7700104654828707
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden signpost with two arms",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.91,
+     "y": 0.418
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "tall round stone tower with pointed roof",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.329,
+     "y": 0.09
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 8,
+  "found": 8,
+  "lost": 0,
+  "other": 0,
+  "max": 1.3,
+  "median": 0.1
+ },
+ "coast-town-gullhaven-nano": {
+  "id": "coast-town-gullhaven",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3c/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.011982,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000060",
+    "answer": "yes",
+    "saw": "stone quay with wooden pier and moored boat",
+    "cx": 0.62,
+    "cy": 0.8,
+    "point": {
+     "x": 0.5,
+     "y": 0.7700104654828707
+    },
+    "displacement": 8.2
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "large timber inn with big roof and yard beside it",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.528,
+     "y": 0.395
+    },
+    "displacement": 0.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000062",
+    "answer": "yes",
+    "saw": "three striped-awning stalls on paved ground",
+    "cx": 0.58,
+    "cy": 0.5,
+    "point": {
+     "x": 0.563,
+     "y": 0.546
+    },
+    "displacement": 1.2
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000063",
+    "answer": "other",
+    "saw": "a small tower with a weathervane (not the tall lighthouse-like tower)",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.40625,
+     "y": 0.7700104654828707
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000064",
+    "answer": "other",
+    "saw": "a white lighthouse with a pointed roof, not a cairn",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.59375,
+     "y": 0.7700104654828707
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000065",
+    "answer": "yes",
+    "saw": "gatehouse with two stone towers and arch",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.3125,
+     "y": 0.7700104654828707
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden signpost with two arms",
+    "cx": 0.53,
+    "cy": 0.5,
+    "point": {
+     "x": 0.91,
+     "y": 0.418
+    },
+    "displacement": 0.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "tall round ruined stone tower on a rocky hill",
+    "cx": 0.55,
+    "cy": 0.45,
+    "point": {
+     "x": 0.329,
+     "y": 0.09
+    },
+    "displacement": 1.6
+   }
+  ],
+  "n": 8,
+  "found": 6,
+  "lost": 0,
+  "other": 2,
+  "max": 100,
+  "median": 1.6
+ },
+ "coast-town-gullhaven-nano-detail": {
+  "id": "coast-town-gullhaven",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-gullhaven-nano-detail.jpg",
+  "sketchDir": "docs/runs/engine-2d-3c/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.012242,
+  "parsed": true,
+  "width": 2752,
+  "height": 1536,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000060",
+    "answer": "no",
+    "saw": "a quay shed with nets above a stone wall, but no boat; the pier and boat are only at the crop's bottom edge",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.5,
+     "y": 0.7700104654828707
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000061",
+    "answer": "yes",
+    "saw": "a large timber inn with a big roof and a yard beside it",
+    "cx": 0.45,
+    "cy": 0.5,
+    "point": {
+     "x": 0.528,
+     "y": 0.395
+    },
+    "displacement": 0.7
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000062",
+    "answer": "yes",
+    "saw": "three red-and-white striped market stalls on paving",
+    "cx": 0.5,
+    "cy": 0.45,
+    "point": {
+     "x": 0.563,
+     "y": 0.546
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000063",
+    "answer": "other",
+    "saw": "a slim square timber tower with a weathervane, not a round stone tower",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.40625,
+     "y": 0.7700104654828707
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000064",
+    "answer": "other",
+    "saw": "a tall white lighthouse, not a cairn",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.59375,
+     "y": 0.7700104654828707
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000065",
+    "answer": "yes",
+    "saw": "a gatehouse with two stone towers and an arch",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.3125,
+     "y": 0.7700104654828707
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "a wooden signpost with two arms",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.91,
+     "y": 0.418
+    },
+    "displacement": 1.4
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "answer": "yes",
+    "saw": "a tall round ruined stone tower on a rocky hill",
+    "cx": 0.5,
+    "cy": 0.43,
+    "point": {
+     "x": 0.329,
+     "y": 0.09
+    },
+    "displacement": 1.9
+   }
+  ],
+  "n": 8,
+  "found": 5,
+  "lost": 1,
+  "other": 2,
+  "max": 100,
+  "median": 1.9
+ },
+ "sketch-coast-town-hollow": {
+  "id": "coast-town-hollow",
+  "file": "docs/runs/engine-2d-3c/coast/sketch/coast-town-hollow-sketch.png",
+  "sketchDir": "docs/runs/engine-2d-3c/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009704,
+  "parsed": true,
+  "width": 1280,
+  "height": 720,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "grey stone cairn on a path patch",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.696,
+     "y": 0.337
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000071",
+    "answer": "yes",
+    "saw": "grey stone cairn on a path patch",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.457,
+     "y": 0.349
+    },
+    "displacement": 0.5
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000072",
+    "answer": "yes",
+    "saw": "hall with tall pointed teal-roofed tower",
+    "cx": 0.45,
+    "cy": 0.52,
+    "point": {
+     "x": 0.282,
+     "y": 0.521
+    },
+    "displacement": 0.9
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000073",
+    "answer": "yes",
+    "saw": "grey stone cairn on a path patch",
+    "cx": 0.5,
+    "cy": 0.52,
+    "point": {
+     "x": 0.5,
+     "y": 0.7701667192361007
+    },
+    "displacement": 0.6
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden two-armed signpost",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.383,
+     "y": 0.09
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "two canvas tents with a small campfire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.91,
+     "y": 0.158
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 6,
+  "lost": 0,
+  "other": 0,
+  "max": 0.9,
+  "median": 0.6
+ },
+ "coast-town-hollow-nano": {
+  "id": "coast-town-hollow",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano.jpg",
+  "sketchDir": "docs/runs/engine-2d-3c/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.016814,
+  "parsed": true,
+  "width": 1376,
+  "height": 768,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "grey stone cairn",
+    "cx": 0.55,
+    "cy": 0.57,
+    "point": {
+     "x": 0.696,
+     "y": 0.337
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000071",
+    "answer": "other",
+    "saw": "wooden smokehouse hut with smoking chimney, not a cairn",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.457,
+     "y": 0.349
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000072",
+    "answer": "yes",
+    "saw": "small chapel with a teal pointed tower",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.282,
+     "y": 0.521
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000073",
+    "answer": "yes",
+    "saw": "grey stone cairn on the shore",
+    "cx": 0.51,
+    "cy": 0.55,
+    "point": {
+     "x": 0.5,
+     "y": 0.7701667192361007
+    },
+    "displacement": 1.3
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden two-armed signpost on path",
+    "cx": 0.51,
+    "cy": 0.47,
+    "point": {
+     "x": 0.383,
+     "y": 0.09
+    },
+    "displacement": 0.8
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "tents around a small campfire",
+    "cx": 0.5,
+    "cy": 0.55,
+    "point": {
+     "x": 0.91,
+     "y": 0.158
+    },
+    "displacement": 1.3
+   }
+  ],
+  "n": 6,
+  "found": 5,
+  "lost": 0,
+  "other": 1,
+  "max": 100,
+  "median": 1.3
+ },
+ "coast-town-hollow-nano-detail": {
+  "id": "coast-town-hollow",
+  "file": "docs/runs/engine-2d-3c/paint/coast-town-hollow-nano-detail.jpg",
+  "sketchDir": "docs/runs/engine-2d-3c/coast/sketch",
+  "words": "new",
+  "check": "anthropic/claude-sonnet-5.5",
+  "usd": 0.009874,
+  "parsed": true,
+  "width": 2752,
+  "height": 1536,
+  "rows": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000070",
+    "answer": "yes",
+    "saw": "plain cairn of grey stones in the centre",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.696,
+     "y": 0.337
+    },
+    "displacement": 0
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000071",
+    "answer": "other",
+    "saw": "a smoking wooden smokehouse hut, not a stone cairn",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.457,
+     "y": 0.349
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000072",
+    "answer": "other",
+    "saw": "a small chapel with a green conical turret, not a hall with a tall pointed tower",
+    "cx": null,
+    "cy": null,
+    "point": {
+     "x": 0.282,
+     "y": 0.521
+    },
+    "displacement": 100
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000073",
+    "answer": "yes",
+    "saw": "stone cairn on the shore by the path and the pier",
+    "cx": 0.5,
+    "cy": 0.58,
+    "point": {
+     "x": 0.5,
+     "y": 0.7701667192361007
+    },
+    "displacement": 2.1
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "answer": "yes",
+    "saw": "wooden signpost with two arms on the forest road",
+    "cx": 0.5,
+    "cy": 0.43,
+    "point": {
+     "x": 0.383,
+     "y": 0.09
+    },
+    "displacement": 1.9
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "answer": "yes",
+    "saw": "three tents and a campfire",
+    "cx": 0.5,
+    "cy": 0.5,
+    "point": {
+     "x": 0.91,
+     "y": 0.158
+    },
+    "displacement": 0
+   }
+  ],
+  "n": 6,
+  "found": 4,
+  "lost": 0,
+  "other": 2,
+  "max": 100,
+  "median": 2.1
  }
 }

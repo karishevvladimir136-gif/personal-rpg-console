@@ -1,0 +1,117 @@
+{
+ "coast-region": {
+  "title": "the Saltreach",
+  "marks": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000050",
+    "name": "Gullhaven",
+    "kind": "town"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "name": "the Pinewood Road",
+    "kind": "road"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000051",
+    "name": "Brine Hollow",
+    "kind": "village"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "name": "the Old Watch",
+    "kind": "tower"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "name": "the Smugglers' Camp",
+    "kind": "camp"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000055",
+    "name": "the Drowned Bells",
+    "kind": "cave"
+   }
+  ]
+ },
+ "coast-town-gullhaven": {
+  "title": "Gullhaven",
+  "marks": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000060",
+    "name": "the Fish Quay",
+    "kind": "harbour"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000061",
+    "name": "the Gull and Anchor",
+    "kind": "inn"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000062",
+    "name": "the Saltmarket",
+    "kind": "market"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000063",
+    "name": "the Lantern Tower",
+    "kind": "tower"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000064",
+    "name": "the Harbourmaster's House",
+    "kind": "other"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000065",
+    "name": "the Sea Gate",
+    "kind": "gate"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "name": "the Pinewood Road",
+    "kind": "road"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000053",
+    "name": "the Old Watch",
+    "kind": "tower"
+   }
+  ]
+ },
+ "coast-town-hollow": {
+  "title": "Brine Hollow",
+  "marks": [
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000070",
+    "name": "the Net Loft",
+    "kind": "other"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000071",
+    "name": "the Smokehouse",
+    "kind": "other"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000072",
+    "name": "the Shrine of the Tides",
+    "kind": "temple"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000073",
+    "name": "the Slipway",
+    "kind": "other"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000052",
+    "name": "the Pinewood Road",
+    "kind": "road"
+   },
+   {
+    "key": "7c7c7c7c-0000-4000-8000-000000000054",
+    "name": "the Smugglers' Camp",
+    "kind": "camp"
+   }
+  ]
+ }
+}

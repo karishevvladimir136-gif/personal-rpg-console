@@ -12,11 +12,14 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from
 import path from "node:path";
 import { dataUri, falBalance, falCall, fetchMedia, openAIImageCall, openAIKeyPresent, Stop } from "./engine-2d-3c-ledger.mjs";
 import { CHECK_MODEL, ruler, sizeOf } from "./engine-2d-2-measure.mjs";
-import { paintPrompt3, STYLE_WORDS } from "./engine-2d-2-paint.mjs";
+import { DETAIL_PROMPT, paintPrompt3, STYLE_WORDS } from "./engine-2d-2-paint.mjs";
 import { sheetOf } from "./engine-2d-3a-sheets.mjs";
 import { checkRequest, parseCheckReply } from "../../src/lib/live2d/scene.ts";
 import { cropToPicture, rulerCrop } from "../../src/lib/live2d-gl/sketch-ruler.ts";
 import { GREYWATER } from "../../src/lib/ui/preview/greywater-fixture.ts";
+import { COAST_IDS, coastPrep } from "../../src/lib/ui/preview/coast-fixture.ts";
+import { LOOK_FIXTURE_WORDS } from "../../src/lib/visual-frame/look.ts";
+import { terrainOf, townWaterOf } from "../../src/lib/live2d/engine/region-state.ts";
 
 export const DIR = "docs/runs/engine-2d-3c";
 const PAINT = `${DIR}/paint`, RULER = `${DIR}/ruler`, SKETCH_3A = "docs/runs/engine-2d-3a/sketch";
@@ -301,6 +304,58 @@ export async function table2() {
   }
 }
 
+// ---- Part 3: towns by the water; the detail pass is the default town step -------------------------------------------
+const COAST_SKETCH = `${DIR}/coast/sketch`, COAST_STYLE = "public/preview/live2d/coast/style.jpg";
+/** Item 9: the house words, in every town prompt. */
+export const HOUSE_WORDS = "Houses as roofs of timber and thatch and slate seen from above, each with its yard; never a row of identical boxes.";
+/** A coast town's legend: the sea along the bottom takes the river's place (region-state townWaterOf). */
+export const COAST_LAND = "The light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue water along the bottom is the sea with a pale strip of shore, the light brown lines are roads leaving the town.";
+const bigCopy = async (small, big) => {
+  if (existsSync(big)) return big;
+  const { spawnSync } = await import("node:child_process");
+  const done = spawnSync("python3", ["-I", "-c", "import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).convert('RGB')\nim.resize((im.width * 4, im.height * 4), Image.NEAREST).resize((1280, 720), Image.LANCZOS).save(sys.argv[2])", small, big], { encoding: "utf8" });
+  if (done.status !== 0) throw new Error(done.stderr);
+  return big;
+};
+/** The town step: paint over the ticked sketch (Nano edit, the house words), the ruler; the detail pass at 2K (always),
+ * the ruler again; the pass is kept unless it loses or changes a place the base painting had. */
+export async function townStep(id) {
+  const place = id.replace("coast-town-", "");
+  const prep = coastPrep("en").places.find((row) => row.locationId === COAST_IDS[place]);
+  const water = townWaterOf(terrainOf(prep.where, prep.look));
+  const sketchRuler = await ruler(id, path.join(COAST_SKETCH, `${id}-sketch.png`), { tag: `sketch-${id}`, sketchDir: COAST_SKETCH, words: "new", dir: RULER, purpose: "Part 3 the new sketch itself" });
+  const prompt = await paintPrompt3(id, COAST_SKETCH, { ticks: true, styleWords: LOOK_FIXTURE_WORDS, houses: HOUSE_WORDS, ...(water === "coast" ? { land: COAST_LAND } : {}) });
+  const sketch = await bigCopy(path.join(COAST_SKETCH, `${id}-sketch-ticks-320.png`), path.join(COAST_SKETCH, `${id}-sketch-ticks.png`));
+  const base = await paintOne({ tag: `${id}-nano`, painter: "nano-edit", prompt, references: [sketch, COAST_STYLE], purpose: `Part 3 town ${id}` });
+  const before = await ruler(id, base.file, { tag: `${id}-nano`, sketchDir: COAST_SKETCH, words: "new", dir: RULER, purpose: "Part 3" });
+  const detail = await paintOne({ tag: `${id}-nano-detail`, painter: "nano-edit", prompt: DETAIL_PROMPT, references: [base.file], resolution: "2K", purpose: `Part 3 detail pass (the default town step) ${id}` });
+  const after = await ruler(id, detail.file, { tag: `${id}-nano-detail`, sketchDir: COAST_SKETCH, words: "new", dir: RULER, purpose: "Part 3" });
+  const kept = after.lost + after.other <= before.lost + before.other ? `${id}-nano-detail` : `${id}-nano`;
+  const towns = readJson(`${DIR}/towns.json`, {});
+  const cut = (row) => ({ max: row.max, median: row.median, lost: row.lost, other: row.other, n: row.n, found: row.found });
+  towns[id] = { water, sketch: cut(sketchRuler), before: cut(before), after: cut(after), kept };
+  writeJson(`${DIR}/towns.json`, towns);
+  console.log("town", id, "water", water, "before", JSON.stringify(cut(before)), "after", JSON.stringify(cut(after)), "kept", kept);
+}
+/** Part 3's table and rows: 3A's town · the new sketch · now · now + detail pass. */
+export async function table3() {
+  const { spawnSync } = await import("node:child_process");
+  const towns = readJson(`${DIR}/towns.json`, {}), coord = readJson(`${RULER}/results.json`, {}), ruler3a = readJson("docs/runs/engine-2d-3a/ruler/results.json", {}), results = readJson(RESULTS, {});
+  const cell = (row) => (row ? `${row.max} / ${row.median} / ${row.lost} + ${row.other} of ${row.n}${row.max <= 10 && row.median <= 3 && row.lost + row.other === 0 ? " ✓" : ""}` : "—");
+  const ids = Object.keys(towns);
+  const lines = ["| town | 3A sketch | 3A Nano (no rim fix, no pass) | 3C sketch (rim fix, coast) | now: Nano + house words | now + detail pass (2K) | kept |", "|---|---|---|---|---|---|---|",
+    ...ids.map((id) => `| ${id.replace("coast-town-", "")} (${towns[id].water ?? "no water"}) | ${cell(ruler3a[`3a-sketch-${id}`])} | ${cell(ruler3a[`3a-${id}-nano`])} | ${cell(coord[`sketch-${id}`])} | ${cell(coord[`${id}-nano`])} | ${cell(coord[`${id}-nano-detail`])} | ${towns[id].kept.endsWith("detail") ? "the pass" : "the base"} |`),
+    "", "Cells: the coordinate ruler — max / median displacement in % / lost + other, of the town's places; ✓ = within 3A's target."];
+  writeFileSync(`${DIR}/measure-towns.md`, lines.join("\n") + "\n");
+  console.log(lines.join("\n"));
+  for (const id of ids) {
+    const items = [`docs/runs/engine-2d-3a/coast/paint/${id}-nano.jpg=3A (before the rim fix and the pass)@coord3a:3a-${id}-nano`, `${COAST_SKETCH}/${id}-sketch.png=3C sketch (rim fix)@coord:sketch-${id}`,
+      `${results[`${id}-nano`].file}=now: Nano + house words@coord:${id}-nano`, `${results[`${id}-nano-detail`].file}=now + detail pass@coord:${id}-nano-detail`];
+    const done = spawnSync("python3", ["-I", "scripts/engine/engine-2d-3c-rows.py", `${DIR}/rows/town-${id.replace("coast-town-", "")}.jpg`, "620", ...items], { encoding: "utf8" });
+    if (done.status !== 0) throw new Error(done.stderr);
+  }
+}
+
 // ---- the command line ---------------------------------------------------------------------------------------------------
 const main = !!process.argv[1] && import.meta.url.endsWith("/" + path.basename(process.argv[1]));
 const [command, id, who] = main ? process.argv.slice(2) : [];
@@ -315,6 +370,8 @@ try {
   else if (command === "table") table1();
   else if (command === "rows") await rows1();
   else if (command === "table2") await table2();
+  else if (command === "town") await townStep(id);
+  else if (command === "table3") await table3();
   else if (command === "balance") console.log(JSON.stringify({ fal: await falBalance(), at: new Date().toISOString() }));
 } catch (error) {
   if (error instanceof Stop) { console.error("STOP:", error.message); process.exit(2); }
