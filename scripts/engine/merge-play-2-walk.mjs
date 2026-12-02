@@ -176,7 +176,7 @@ async function play() {
   await page.goto(`${base}/campaigns/${campaignId}/game`, { waitUntil: "load" });
   await page.locator('[data-testid="play-surface"]').waitFor();
   await drawnNow(page);
-  const did = { talk: steps.some((row) => row.verb === "talk"), take: steps.some((row) => row.verb === "take") };
+  const did = { talk: steps.some((row) => row.verb === "talk"), take: steps.some((row) => row.verb === "take" || row.verb === "use") };
   const visited = new Set(steps.map((row) => row.destinationId).filter(Boolean));
   const firstOfRun = steps.length + 1;
   for (let n = steps.length + 1; n <= turns; n++) {

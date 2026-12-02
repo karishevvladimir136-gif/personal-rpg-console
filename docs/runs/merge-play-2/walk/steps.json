@@ -381,6 +381,48 @@
    "The Tide Office"
   ],
   "timeline": [],
-  "note": "two checks in the turn: the walk pressed the first die only; the second die and \u00abOnward\u00bb were pressed after the window (resolve: 61 s), so the DM turn time is not on the stopwatch"
+  "note": "two checks in the turn: the walk pressed the first die only; the second die and «Onward» were pressed after the window (resolve: 61 s), so the DM turn time is not on the stopwatch"
+ },
+ {
+  "n": 7,
+  "verb": "use",
+  "clicked": "I examine Lit window.",
+  "sentence": "I use Lit window.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": null,
+  "dmTurnS": 35.75,
+  "walk": [],
+  "arrivedS": 35.842,
+  "opened": {
+   "view": "scene",
+   "location": "9247c608-d0fd-5e22-8c55-b1c3e2742c6d"
+  },
+  "placeAfter": "The Tide Office",
+  "moved": false,
+  "view": "scene",
+  "stage": "visited",
+  "painting": "ready",
+  "layout": "2d",
+  "cards": {
+   "roll": 0,
+   "damage": 0,
+   "change": 0,
+   "toast": 0,
+   "page": "open"
+  },
+  "retriedAfterConflict": false,
+  "mapStage": "",
+  "mapPainting": "no",
+  "sketchFromSendS": 35.842,
+  "sketchFromArrivalS": 0,
+  "paintFromSendS": 35.842,
+  "paintFromArrivalS": 0,
+  "lookahead": [
+   "The Tide Office"
+  ],
+  "timeline": []
  }
 ]
