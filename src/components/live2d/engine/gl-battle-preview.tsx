@@ -1,0 +1,65 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { acceptIntent } from "@/lib/live2d/engine/bridge";
+import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
+import { GlBattleScreen, type CastAim } from "./gl-battle-screen";
+import s from "./engine.module.css";
+import own from "./gl-battle-screen.module.css";
+
+// EFFECTS_1: the preview host of the battle screen with its effects — the turns above (each plays its effects once when
+// opened; «again» plays it again), the screen in the middle, the box under it. A click on a legal cell is the state's own
+// words (accepted as ever); a click on the action bar or a target while aiming writes a draft. Nothing is sent.
+
+export type EffectPreviewState = { id: string; label: string; state: EngineBattleState; cast?: CastAim };
+
+export function GlBattlePreview({ heading, note, states, initial, effectClock = null, reducedMotion = null }: {
+  heading: string; note: string; states: EffectPreviewState[]; initial: number; effectClock?: number | null; reducedMotion?: boolean | null;
+}) {
+  const [index, setIndex] = useState(initial);
+  const [replay, setReplay] = useState(0);
+  const current = states[index].state;
+  const currentRef = useRef(current);
+  const [ready, setReady] = useState<string | null>(null);
+  const [drawn, setDrawn] = useState<string | null>(null);
+  const [firstDrawMs, setFirstDrawMs] = useState<number | null>(null);
+  const [action, setAction] = useState("");
+  const [refused, setRefused] = useState(0);
+  useEffect(() => { currentRef.current = current; }, [current]);
+  const onDrawn = useCallback((key: string) => { setDrawn(key); setFirstDrawMs((value) => value ?? Math.round(performance.now())); }, []);
+  const onIntent = useCallback((message: { key: string; text: string }) => {
+    const text = acceptIntent(currentRef.current, message);
+    if (text) setAction(text); else setRefused((value) => value + 1);
+  }, []);
+  const ru = current.language === "ru";
+  return (
+    <main className={s.page} data-renderer="gl-battle-effects" data-ready={ready ?? ""} data-state-key={current.key} data-drawn-key={drawn ?? ""} data-first-draw-ms={firstDrawMs ?? ""}>
+      <div className={s.wrap}>
+        <header className={s.head}><h1>{heading}</h1><p>{note}</p></header>
+        <nav className={s.rounds} aria-label={ru ? "Ходы" : "Turns"}>
+          {states.map((row, i) => <button key={row.id} type="button" data-state={row.id} aria-pressed={i === index} onClick={() => { setIndex(i); setAction(""); }}>{row.label}</button>)}
+          <button type="button" data-testid="replay" onClick={() => setReplay((value) => value + 1)}>{ru ? "↻ ещё раз" : "↻ again"}</button>
+        </nav>
+        <div className={`${s.stage} ${own.frame}`} data-effects-total={current.effects?.length ?? 0}>
+          <GlBattleScreen key={`${states[index].id}:${replay}`} state={current} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction} cast={states[index].cast}
+            effectClock={effectClock} reducedMotion={reducedMotion} />
+        </div>
+        <div className={s.status}>
+          <span>{ru ? "Рендер" : "Renderer"}: <b>{ready ?? "…"}</b></span>
+          <span>{current.title}</span>
+          <span>{ru ? "Эффектов в очереди" : "Effects queued"}: <b>{current.effects?.length ?? 0}</b></span>
+          {effectClock !== null && <span>{ru ? "Часы эффектов" : "Effects clock"}: <b>{effectClock} s</b></span>}
+          {reducedMotion && <span>{ru ? "Без движения" : "Reduced motion"}</span>}
+          <span>{drawn === current.key ? (ru ? "перерисовано" : "redrawn") : (ru ? "рисует…" : "drawing…")}</span>
+          {refused > 0 && <span>{ru ? "Отклонено намерений" : "Intents refused"}: {refused}</span>}
+        </div>
+        <div className={s.box}>
+          <label htmlFor="action-box">{ru ? "Действие" : "Action"}</label>
+          <textarea id="action-box" data-testid="action-box" value={action} onChange={(event) => setAction(event.target.value)}
+            placeholder={ru ? "Клик по клетке, цели или кнопке впишет сюда фразу; ДМ решает." : "A click on a cell, a target or a button writes a sentence here; the DM decides."} />
+          <p className={s.note}>{ru ? "Предпросмотр: ничего не отправляется." : "Preview: nothing is sent."}</p>
+        </div>
+      </div>
+    </main>
+  );
+}

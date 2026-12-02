@@ -22,3 +22,8 @@
 .grid[aria-pressed="true"] { opacity: 1; background: #3a2c17f0; }
 /* ENGINE_2D_3B Part 2: a figure's two-letter mark beside it (the battle map; the scene keeps .mark above its people). */
 .side { position: absolute; border-radius: 3px; background: #0d0c0bcc; color: #f6efe0; font-weight: 700; text-align: center; white-space: nowrap; }
+/* EFFECTS_1: a condition mark under a figure's initials (a procedural glyph, while the condition is on record). */
+.glyph { position: absolute; display: grid; place-items: center; border-radius: 4px; background: #0d0c0bd9; box-shadow: 0 0 0 1px #6b553599; animation: glyph-in 0.35s ease-out; }
+@keyframes glyph-in { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .glyph { animation: none; } }
+.wrap[data-reduced="1"] .glyph { animation: none; }

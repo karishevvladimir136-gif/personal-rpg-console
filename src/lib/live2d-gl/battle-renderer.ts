@@ -3,8 +3,10 @@
 // small data texture with a texel per cell, the tokens as uniforms. It draws the
 // battle-state JSON it is given and reports the key it drew; clicks are mapped to
 // cells by the caller (layout.ts), which looks the intent up in the state.
-import type { EngineBattleState, Material } from "../live2d/engine/battle-state.ts";
-import { FRAGMENT, MAX_TOKENS, TOKEN_ATLAS, VERTEX } from "./battle-shader.ts";
+import type { EngineBattleState, EngineToken, Material } from "../live2d/engine/battle-state.ts";
+import { areaCells, effectPhase, scheduleEffects, TEMPLATE_SECONDS, type EffectCell, type EffectEnd, type EffectPhase, type EngineEffect } from "../live2d/engine/effects.ts";
+import { FRAGMENT, MAX_AREAS, MAX_FX, MAX_TOKENS, TOKEN_ATLAS, VERTEX } from "./battle-shader.ts";
+import { ELEMENT_CODE, KIND_CODE, PEAK_SECONDS } from "./effects-glsl.ts";
 import { BLIT_FRAGMENT } from "./glsl.ts";
 import type { GridLayout } from "./layout.ts";
 import { weaponCode } from "./figures.ts";
@@ -19,7 +21,9 @@ const seed = (text: string) => { let h = 2166136261; for (let i = 0; i < text.le
 export const TILE_THEMES = ["mine", "village", "road", "inn", "hall", "ford", "lair", "winter"] as const;
 export const tileAtlasUrl = (theme: string) => (TILE_THEMES as readonly string[]).includes(theme) ? `/preview/live2d/tiles/${theme}.png` : null;
 
-export function encodeCells(state: EngineBattleState): Uint8Array {
+/** EFFECTS_1: the cells of the area templates playing now (one slot each, bits 1–6 of B) and of the hovered template (bit 7). */
+export type AreaMasks = { slots: EffectCell[][]; aim: EffectCell[] | null };
+export function encodeCells(state: EngineBattleState, masks: AreaMasks | null = null): Uint8Array {
   const { cols, rows } = state.grid;
   const data = new Uint8Array(cols * rows * 4);
   const ground = MATERIAL[state.theme.ground];
@@ -42,7 +46,83 @@ export function encodeCells(state: EngineBattleState): Uint8Array {
     }
   }
   for (const move of state.reach) if (move.x >= 0 && move.y >= 0 && move.x < cols && move.y < rows) data[(move.y * cols + move.x) * 4 + 2] |= 1;
+  const mark = (cells: readonly EffectCell[], bit: number) => { for (const [x, y] of cells) if (x >= 0 && y >= 0 && x < cols && y < rows) data[(y * cols + x) * 4 + 2] |= 1 << bit; };
+  masks?.slots.slice(0, MAX_AREAS).forEach((cells, slot) => mark(cells, 1 + slot));
+  if (masks?.aim) mark(masks.aim, 7);
   return data;
+}
+
+/** EFFECTS_1: the hover's range ring (centre cell and radius in cells) and area template (its cells), while aiming. */
+export type BattleAim = { ring: { x: number; y: number; cells: number } | null; area: EffectCell[] | null };
+
+/** EFFECTS_1 Part 2: what the effects playing now do to the drawing — the uniforms of the effects pass, the tokens moved
+ * (a walk, a lunge), falling or ringed (a heal), the area templates' cells — computed from the queue's phases. Pure, so
+ * a test reads the same answer the renderer draws. */
+export type FxFrame = {
+  fx: { kind: number; element: number; from: [number, number]; to: [number, number]; t: number; duration: number; strength: number; slot: number; progress: number; seed: number; centre: [number, number]; reach: number; missed: boolean }[];
+  tokens: Map<string, { x: number; y: number; fall: number; glow: number; glowElement: number }>;
+  slots: EffectCell[][];
+  /** mark glyphs whose effect has not reached its moment yet, as `tokenId:glyph` (the page holds them back) */
+  waitingMarks: string[];
+};
+const seedOf = (text: string) => { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; };
+export function fxFrame(state: EngineBattleState, phases: readonly { effect: EngineEffect; phase: EffectPhase }[]): FxFrame {
+  const tokenOf = (ref: string) => state.tokens.find((row) => row.entityId === ref || row.id === ref) ?? null;
+  const at = new Map(state.tokens.map((row) => [row.id, { x: row.x, y: row.y, fall: -1, glow: -1, glowElement: 0 }]));
+  const waitingMarks: string[] = [];
+  // the walks first: a token walking (or about to) is where its walk has it, not where the record already has it
+  for (const { effect, phase } of phases) {
+    if (effect.kind !== "move" || !("cell" in effect.to) || !effect.from || !("cell" in effect.from)) continue;
+    const token = state.tokens.find((row) => row.x === (effect.to as { cell: EffectCell }).cell[0] && row.y === (effect.to as { cell: EffectCell }).cell[1]);
+    if (!token) continue;
+    const k = phase.state === "waiting" ? 0 : phase.progress, e = k * k * (3 - 2 * k), [fx, fy] = effect.from.cell;
+    at.get(token.id)!.x = fx + (token.x - fx) * e; at.get(token.id)!.y = fy + (token.y - fy) * e;
+  }
+  const posOf = (end: EffectEnd | null): { cell: [number, number]; token: EngineToken | null } | null => {
+    if (!end) return null;
+    if ("cell" in end) return { cell: [end.cell[0] + 0.5, end.cell[1] + 0.5], token: null };
+    const token = tokenOf(end.entity);
+    if (!token) return null;
+    const p = at.get(token.id)!;
+    return { cell: [p.x + 0.5, p.y + 0.5 - (token.down ? 0 : 0.3)], token };
+  };
+  const fx: FxFrame["fx"] = [];
+  const slots: EffectCell[][] = [];
+  for (const { effect, phase } of phases) {
+    const to = posOf(effect.to), from = posOf(effect.from) ?? to;
+    if (!to || !from) continue;
+    if (effect.kind === "mark") { if (phase.state === "waiting" && to.token && effect.mark) waitingMarks.push(`${to.token.id}:${effect.mark}`); continue; }
+    if (effect.kind === "fall") { if (to.token) at.get(to.token.id)!.fall = phase.state === "waiting" ? 0 : phase.still || phase.progress >= 1 ? -1 : phase.progress; continue; }
+    if (phase.state !== "playing") continue;
+    if (effect.kind === "move") continue;
+    if (effect.kind === "lunge") {
+      if (!from.token || phase.still) continue;
+      const dx = to.cell[0] - from.cell[0], dy = to.cell[1] - from.cell[1], len = Math.hypot(dx, dy) || 1, push = Math.sin(Math.PI * phase.progress) / 3;
+      const p = at.get(from.token.id)!; p.x += (dx / len) * push; p.y += (dy / len) * push;
+      continue;
+    }
+    if (effect.kind === "glow") {
+      if (to.token) { const p = at.get(to.token.id)!; p.glow = phase.still ? 0.5 : phase.progress; p.glowElement = ELEMENT_CODE[effect.element]; }
+      continue;
+    }
+    if (effect.kind === "projectile" && phase.still) continue; // reduced motion: it has arrived
+    if (fx.length >= MAX_FX) continue;
+    const peak = PEAK_SECONDS[effect.element];
+    const t = phase.still ? (effect.kind === "area" ? TEMPLATE_SECONDS + peak : peak) : phase.t;
+    let slot = -1, centre: [number, number] = to.cell, reach = 0;
+    if (effect.kind === "area" && effect.area && slots.length < MAX_AREAS) {
+      const origin: EffectCell = [Math.floor(from.cell[0]), Math.floor(from.cell[1] + 0.3)], target: EffectCell = [Math.floor(to.cell[0]), Math.floor(to.cell[1] + (to.token && !to.token.down ? 0.3 : 0))];
+      const cells = areaCells(effect.area, effect.area.origin === "self" ? origin : null, target, state.grid);
+      if (cells.length) {
+        slot = slots.length; slots.push(cells);
+        centre = [cells.reduce((sum, [x]) => sum + x + 0.5, 0) / cells.length, cells.reduce((sum, [, y]) => sum + y + 0.5, 0) / cells.length];
+        reach = Math.max(...cells.map(([x, y]) => Math.hypot(x + 0.5 - centre[0], y + 0.5 - centre[1])));
+      }
+    }
+    fx.push({ kind: KIND_CODE[effect.kind], element: ELEMENT_CODE[effect.element], from: from.cell, to: to.cell, t, duration: effect.duration ?? 1, strength: effect.strength, slot,
+      progress: phase.still ? 1 : phase.progress, seed: seedOf(effect.id), centre, reach, missed: effect.result === "miss" });
+  }
+  return { fx, tokens: at, slots, waitingMarks };
 }
 
 function compile(gl: WebGL2RenderingContext, type: number, source: string): WebGLShader {
@@ -77,6 +157,14 @@ export type BattleRenderer = {
   px: () => number;
   setLayout: (layout: GridLayout) => void;
   setPointer: (hover: { x: number; y: number } | null, picked: { x: number; y: number } | null) => void;
+  /** EFFECTS_1: the range ring and the area template while the pointer aims (null: none). */
+  setAim: (aim: BattleAim | null) => void;
+  /** EFFECTS_1: reduced motion — every effect drawn as its final frame. */
+  setReduced: (reduced: boolean) => void;
+  /** EFFECTS_1: the effects' clock held at this many seconds into the newest turn (screenshots, the owner's scrub); null: live. */
+  setEffectClock: (seconds: number | null) => void;
+  /** EFFECTS_1: how many effects the frame last drawn was drawing, and the marks still waiting for their moment. */
+  effects: () => { playing: number; waitingMarks: string[] };
   /** Draws one frame — unless the frame before it is still being drawn (ENGINE_2D_3B: a machine that draws slowly is
    * never sent frames faster than it finishes them, so the page keeps answering) — and returns the key of the state
    * whose frame has finished: the state on screen. */
@@ -115,7 +203,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   const u = (name: string) => gl.getUniformLocation(program, name);
   const loc = { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount"),
-    tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll"), tokens: u("uTokens") };
+    tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll"), tokens: u("uTokens"),
+    tokC: u("uTokC"), fx: u("uFx"), fxB: u("uFxB"), fxC: u("uFxC"), fxD: u("uFxD"), fxCount: u("uFxCount"), aim: u("uAim") };
   gl.uniform1i(loc.cells, 0);
   // ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1, loaded when the state names one; until then the formula draws.
   gl.uniform1i(loc.tiles, 1);
@@ -221,23 +310,60 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   // the frame in flight: a fence after its last command, the key it will show; `shown` — the key of the last frame that finished
   let fence: WebGLSync | null = null, issued: string | null = null, shown: string | null = null;
   let slow = false, issuedAt = 0, restUntil = 0, urgent = true, drawnPx = ART_PX;
-  const tok = new Float32Array(MAX_TOKENS * 4), tokB = new Float32Array(MAX_TOKENS * 4);
+  const tok = new Float32Array(MAX_TOKENS * 4), tokB = new Float32Array(MAX_TOKENS * 4), tokC = new Float32Array(MAX_TOKENS * 4);
+  const fxA = new Float32Array(MAX_FX * 4), fxB = new Float32Array(MAX_FX * 4), fxC = new Float32Array(MAX_FX * 4), fxD = new Float32Array(MAX_FX * 4);
+  // EFFECTS_1: when each effect id began on this screen; reduced motion; a held clock; the aim; the masks last uploaded
+  const seen = new Map<string, number>();
+  let reduced = false, clock: number | null = null, aim: BattleAim | null = null, masksKey = "", lastFx: FxFrame = { fx: [], tokens: new Map(), slots: [], waitingMarks: [] };
+  const phasesNow = (now: number) => {
+    if (!state?.effects?.length) return [];
+    if (clock === null) return scheduleEffects(state.effects, seen, now, reduced, "pending");
+    const newest = Math.max(...state.effects.map((row) => row.at));
+    return state.effects.filter((row) => row.at === newest).map((effect) => ({ effect, phase: effectPhase(effect, 0, clock! * 1000, reduced) })).filter((row) => row.phase.state !== "done");
+  };
   let hover: [number, number] = [-1, -1], picked: [number, number] = [-1, -1];
 
-  const upload = () => {
+  let pictureFlags: boolean[] = [];
+  const uploadCells = () => {
     if (!state) return;
     const { cols, rows } = state.grid;
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, encodeCells(state));
-    tok.fill(0); tokB.fill(0);
+    // while aiming, the legal moves step back: the ring and the template are what the pointer is choosing with
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, encodeCells(aim ? { ...state, reach: [] } : state, { slots: lastFx.slots, aim: aim?.area ?? null }));
+  };
+  /** The tokens' uniforms: where each stands this frame (a walk, a lunge), whether it is falling or ringed. */
+  const uploadTokens = (frameFx: FxFrame) => {
+    if (!state) return;
+    tok.fill(0); tokB.fill(0); tokC.fill(0);
     const tokens = drawOrder(state);
-    const pictures = uploadAtlas(tokens);
     tokens.forEach((row, i) => {
-      tok.set([row.x, row.y, SIDE[row.side], (row.hero ? 1 : 0) | (row.active ? 2 : 0) | (row.down ? 4 : 0) | (pictures[i] ? 8 : 0)], i * 4);
+      const moved = frameFx.tokens.get(row.id);
+      tok.set([moved?.x ?? row.x, moved?.y ?? row.y, SIDE[row.side], (row.hero ? 1 : 0) | (row.active ? 2 : 0) | (row.down ? 4 : 0) | (pictureFlags[i] ? 8 : 0)], i * 4);
       tokB.set([row.hp ? Math.max(0, Math.min(1, row.hp.current / row.hp.max)) : 0, row.hp ? 1 : 0, weaponCode(row.role), seed(row.id)], i * 4);
+      tokC.set([moved?.fall ?? -1, moved?.glow ?? -1, moved?.glowElement ?? 0, 0], i * 4);
     });
     gl.uniform4fv(loc.tok, tok);
     gl.uniform4fv(loc.tokB, tokB);
+    gl.uniform4fv(loc.tokC, tokC);
     gl.uniform1i(loc.tokCount, tokens.length);
+  };
+  const uploadFx = (frameFx: FxFrame) => {
+    fxA.fill(0); fxB.fill(0); fxC.fill(0); fxD.fill(0);
+    frameFx.fx.forEach((row, i) => {
+      fxA.set([...row.from, ...row.to], i * 4);
+      fxB.set([row.kind, row.element, row.t, row.duration], i * 4);
+      fxC.set([row.strength, row.slot, row.progress, row.seed], i * 4);
+      fxD.set([...row.centre, row.reach, row.missed ? 1 : 0], i * 4);
+    });
+    gl.uniform4fv(loc.fx, fxA); gl.uniform4fv(loc.fxB, fxB); gl.uniform4fv(loc.fxC, fxC); gl.uniform4fv(loc.fxD, fxD);
+    gl.uniform1i(loc.fxCount, frameFx.fx.length);
+    const ring = aim?.ring;
+    gl.uniform4f(loc.aim, ring ? ring.x + 0.5 : 0, ring ? ring.y + 0.5 : 0, ring?.cells ?? 0, ring ? 1 : 0);
+  };
+  const upload = () => {
+    if (!state) return;
+    const { cols, rows } = state.grid;
+    pictureFlags = uploadAtlas(drawOrder(state)).map(Boolean);
+    uploadCells();
     gl.uniform2i(loc.grid, cols, rows);
     dirty = false;
   };
@@ -274,6 +400,10 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     look: () => drawn,
     setLayout: (next) => { layout = next; urgent = true; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h ? [h.x, h.y] : [-1, -1]; picked = p ? [p.x, p.y] : [-1, -1]; urgent = true; },
+    setAim: (next) => { aim = next; urgent = true; },
+    setReduced: (next) => { reduced = next; urgent = true; },
+    setEffectClock: (seconds) => { clock = seconds; urgent = true; },
+    effects: () => ({ playing: lastFx.fx.length + [...lastFx.tokens.values()].filter((row) => row.fall >= 0 || row.glow >= 0).length, waitingMarks: lastFx.waitingMarks }),
     frame: (seconds) => {
       if (!state || !layout) return null;
       const now = performance.now();
@@ -291,6 +421,16 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       if (dirty) upload();
+      // EFFECTS_1: the effects at this moment — their uniforms, the tokens they move, the area cells they cover
+      const phases = phasesNow(now);
+      const frameFx = fxFrame(state, phases);
+      const key = JSON.stringify([frameFx.slots, aim?.area ?? null, !!aim]);
+      lastFx = frameFx;
+      if (key !== masksKey) { masksKey = key; uploadCells(); }
+      uploadTokens(frameFx);
+      uploadFx(frameFx);
+      // while anything moves, the next frame is drawn as soon as this one has finished
+      if (phases.some((row) => row.effect.kind !== "mark" || row.phase.state === "waiting")) urgent = true;
       // a painting and the token pictures are smooth pictures: with either, the map is drawn at 64 px a cell and scaled smoothly
       const smooth = painting.ready || pictured > 0;
       const px = (smooth ? PAINT_PX : ART_PX) / (slow ? 2 : 1);

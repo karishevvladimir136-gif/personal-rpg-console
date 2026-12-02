@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
-import { createBattleRenderer, type BattleRenderer } from "@/lib/live2d-gl/battle-renderer";
+import { createBattleRenderer, type BattleAim, type BattleRenderer } from "@/lib/live2d-gl/battle-renderer";
+import { featureAt } from "@/lib/live2d-gl/battle-shapes";
+import { MarkGlyphIcon } from "./gl-battle-glyph";
 import { cellAtPoint, cellCentreCss, gridLayout, type GridLayout } from "@/lib/live2d-gl/layout";
 import { gridView } from "@/lib/live2d-gl/view";
 import { zoomButtonsBox } from "@/lib/live2d-gl/labels";
@@ -17,11 +19,25 @@ import s from "./gl-battle-map.module.css";
 // selectable, translated by the page). A click on a lit cell hands back that
 // cell's intent from the state; anything else does nothing.
 
-export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
+/** EFFECTS_1: what is under the pointer — a person, a feature, or a bare cell — for the screen's hover name and its aim. */
+export type BattleHover = { kind: "token" | "feature" | "cell"; name: string | null; x: number; y: number; tokenId: string | null };
+
+export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
   onIntent: (message: { key: string; text: string }) => void;
+  /** EFFECTS_1: the thing under the pointer changed. */
+  onHover?: (hover: BattleHover | null) => void;
+  /** EFFECTS_1: a click while aiming (an attack, a spell): the cell and who stands there; a move is not made. */
+  onPick?: (hover: BattleHover) => void;
+  /** EFFECTS_1: the range ring and area template to draw while aiming. */
+  aim?: BattleAim | null;
+  aiming?: boolean;
+  /** EFFECTS_1: hold the effects' clock at this many seconds into the newest turn (screenshots); null: live. */
+  effectClock?: number | null;
+  /** EFFECTS_1: reduced motion forced on or off; null: the person's system setting. */
+  reducedMotion?: boolean | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -40,6 +56,24 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
   useEffect(() => { if (layout) renderer.current?.setLayout(layout); }, [layout]);
 
   useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
+  // EFFECTS_1: the aim, the held clock, reduced motion (the system's, unless the page forces it)
+  useEffect(() => { renderer.current?.setAim(aim); }, [aim]);
+  useEffect(() => { renderer.current?.setEffectClock(effectClock); }, [effectClock]);
+  const [systemReduced, setSystemReduced] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const read = () => setSystemReduced(query.matches);
+    read();
+    query.addEventListener("change", read);
+    return () => query.removeEventListener("change", read);
+  }, []);
+  const reduced = reducedMotion ?? systemReduced;
+  useEffect(() => { renderer.current?.setReduced(reduced); }, [reduced]);
+  // the marks whose moment has not come yet (a burning mark waits for the fireball to land), and how many effects play
+  const [waitingMarks, setWaitingMarks] = useState<string>("");
+  const [playing, setPlaying] = useState(0);
+  const settings = useRef({ aim, effectClock, reduced });
+  useEffect(() => { settings.current = { aim, effectClock, reduced }; }, [aim, effectClock, reduced]);
 
   useEffect(() => {
     if (!canvas.current) return;
@@ -47,8 +81,9 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
     try { made = createBattleRenderer(canvas.current); } catch (error) { console.error(error); }
     if (!made) { queueMicrotask(() => setFailed("WebGL2 is not available in this browser.")); return; }
     renderer.current = made;
+    made.setAim(settings.current.aim); made.setEffectClock(settings.current.effectClock); made.setReduced(settings.current.reduced);
     callbacks.current.onReady(made.info);
-    let frame = 0, last = 0, acked: string | null = null;
+    let frame = 0, last = 0, acked: string | null = null, marksSeen = "", playingSeen = -1;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -56,6 +91,9 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
       last = now;
       const key = made.frame((now - start) / 1000);
       if (key && key !== acked) { acked = key; if (wrap.current) { wrap.current.dataset.look = made.look(); wrap.current.dataset.pictured = String(made.pictured()); wrap.current.dataset.px = String(made.px()); } callbacks.current.onDrawn(key); }
+      const fx = made.effects(), marks = fx.waitingMarks.join(" ");
+      if (marks !== marksSeen) { marksSeen = marks; setWaitingMarks(marks); }
+      if (fx.playing !== playingSeen) { playingSeen = fx.playing; setPlaying(fx.playing); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
@@ -83,6 +121,14 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
     return cellAtPoint(layout, event.clientX - bounds.left, event.clientY - bounds.top);
   };
   const legal = (cell: { x: number; y: number } | null) => (cell ? state.reach.find((row) => row.x === cell.x && row.y === cell.y) ?? null : null);
+  const hoverRef = useRef<string>("");
+  const thingAt = (cell: { x: number; y: number } | null): BattleHover | null => {
+    if (!cell) return null;
+    const token = state.tokens.find((row) => row.x === cell.x && row.y === cell.y);
+    if (token) return { kind: "token", name: token.name, x: cell.x, y: cell.y, tokenId: token.id };
+    const feature = featureAt(state.features, cell.x, cell.y);
+    return { kind: feature ? "feature" : "cell", name: feature?.label ?? null, x: cell.x, y: cell.y, tokenId: null };
+  };
 
   const labelled = new Set<string>();
   const features = state.features.filter((row) => row.kind !== "light" && row.cells.length > 0).filter((row) => {
@@ -106,11 +152,18 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
     const left = right ? at.left + at.size / 2 + 1 : at.left - at.size / 2 - 1 - width;
     return { id: row.id, name: row.name, initials: row.initials, left: Math.max(0, Math.min((size?.w ?? width) - width, left)), top: Math.max(0, at.top - at.size / 2 - (row.down || row.portrait ? 0 : at.size * 0.45) - height / 2), width, height };
   }) : [];
+  // EFFECTS_1: a figure's condition marks — small glyphs in a row under its initials, while the condition is on record
+  // (and once its effect has reached its moment)
+  const held = new Set(waitingMarks.split(" ").filter(Boolean));
+  const glyphs = layout ? state.tokens.flatMap((row, i) => (row.marks ?? []).filter((glyph) => !held.has(`${row.id}:${glyph}`)).map((glyph, n) => {
+    const px = 17, box = marks[i];
+    return { id: row.id, glyph, size: px, left: Math.max(0, Math.min((size?.w ?? px) - px, box.left + n * (px + 1))), top: box.top + box.height + 1 };
+  })) : [];
   const tokenBoxes = layout ? state.tokens.flatMap((row, i) => {
     const at = cellCentreCss(layout, row.x, row.y), rise = row.down ? 0 : row.portrait ? at.size * 0.3 : at.size * 0.75;
     return [{ key: `token-${row.id}`, left: at.left - at.size / 2, top: at.top - at.size / 2 - rise, width: at.size, height: at.size + rise },
       { key: `mark-${row.id}`, left: marks[i].left, top: marks[i].top, width: marks[i].width, height: marks[i].height }];
-  }) : [];
+  }).concat(glyphs.map((row) => ({ key: `glyph-${row.id}-${row.glyph}`, left: row.left, top: row.top, width: row.size, height: row.size }))) : [];
   const gridButtonBox = size ? { left: 0, top: size.h - 56, width: 56, height: 56 } : null;
   const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
     key: row.key, text: row.label,
@@ -118,22 +171,29 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
   })), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h }), gridButtonBox], { width: size.w, height: size.h }) : [];
 
   return (
-    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))}
+    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length}
+      data-grid-box={layout ? JSON.stringify([layout.ox / layout.dpr, layout.oy / layout.dpr, layout.cell / layout.dpr]) : ""} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))}
       data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left), Math.round(at.top), row.intent]; })) : "[]"}>
       <canvas ref={canvas} className={s.canvas} aria-label={state.language === "ru" ? "Карта боя" : "Battle map"} data-zoomed={panZoom.view.zoom > 1.001}
         onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
         onPointerMove={(event) => {
           panZoom.handlers.onPointerMove(event);
-          const move = legal(cellOf(event));
+          const at = cellOf(event);
+          const thing = thingAt(at);
+          const said = thing ? `${thing.kind}:${thing.x},${thing.y}` : "";
+          if (said !== hoverRef.current) { hoverRef.current = said; onHover?.(thing); }
+          const move = aiming ? null : legal(at);
           const hover = move ? { x: move.x, y: move.y } : null;
           if (hover?.x !== pointer.current.hover?.x || hover?.y !== pointer.current.hover?.y) {
             pointer.current = { ...pointer.current, hover };
             renderer.current?.setPointer(hover, pointer.current.picked);
           }
-          event.currentTarget.style.cursor = move ? "pointer" : "default";
+          event.currentTarget.style.cursor = move || (aiming && thing) ? "pointer" : "default";
         }}
+        onPointerLeave={() => { if (hoverRef.current) { hoverRef.current = ""; onHover?.(null); } }}
         onClick={(event) => {
           if (panZoom.consumeDrag()) return;
+          if (aiming) { const thing = thingAt(cellOf(event)); if (thing) onPick?.(thing); return; }
           const move = legal(cellOf(event));
           if (!move) return;
           pointer.current = { ...pointer.current, picked: { x: move.x, y: move.y } };
@@ -144,6 +204,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
           {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13 }} title={row.name}>{row.initials}</span>)}
+          {glyphs.map((row) => <span key={`${row.id}:${row.glyph}`} className={s.glyph} data-glyph-of={row.id} data-glyph={row.glyph} style={{ left: row.left, top: row.top, width: row.size, height: row.size }}><MarkGlyphIcon glyph={row.glyph} size={row.size - 2} ru={state.language === "ru"} /></span>)}
         </div>
       )}
       <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка целиком" : "Whole grid"} aria-label={state.language === "ru" ? "Сетка целиком" : "Whole grid"} onClick={() => setGridAll((value) => !value)}>#</button>

@@ -7,11 +7,16 @@
 
 import { MATERIAL, NOISE } from "./glsl.ts";
 import { FIGURE2_GLSL } from "./figures-2x.ts";
+import { EFFECTS_GLSL } from "./effects-glsl.ts";
+import { TEMPLATE_SECONDS } from "../live2d/engine/effects.ts";
 
 /** ENGINE_2D_3B Part 2: the token pictures sit in one atlas, a slot per token of the state: 8 across, 4 down. */
 export const TOKEN_ATLAS = { cols: 8, rows: 4, slot: 128 } as const;
 
 export const MAX_TOKENS = 32;
+/** EFFECTS_1: the effects drawn at once (a turn rarely plays more than four together), and the area templates among
+ * them that have a cell mask (bits 1–6 of a cell's B byte; bit 7 is the hovered template). */
+export const MAX_FX = 8, MAX_AREAS = 6;
 
 export const VERTEX = `#version 300 es
 in vec2 aPos;
@@ -38,6 +43,13 @@ uniform sampler2D uPaint;   // ENGINE_2D_3B Part 1: a painting of this field fro
 uniform int uPaintOn;       // 1 when the painting is loaded: it is the ground and its features; else tiles or the formula
 uniform int uGridAll;       // 1: the whole grid, faint; 0: lines only round the hero's legal moves
 uniform sampler2D uTokens;  // ENGINE_2D_3B Part 2: the token pictures (premultiplied alpha), slot i for token i
+uniform vec4 uTokC[${MAX_TOKENS}];  // EFFECTS_1: x the fall (0..1, -1 none), y the glow ring (0..1, -1 none), z its element
+uniform vec4 uFx[${MAX_FX}];        // EFFECTS_1: from (xy) and to (zw), in cells (a figure's chest, a cell's centre)
+uniform vec4 uFxB[${MAX_FX}];       // kind, element, seconds since it began, its duration
+uniform vec4 uFxC[${MAX_FX}];       // strength, area slot (-1 none), progress 0..1, seed
+uniform vec4 uFxD[${MAX_FX}];       // an area's centre (xy) and reach (z) in cells; w 1 when the shot missed
+uniform int uFxCount;
+uniform vec4 uAim;                 // EFFECTS_1 Part 2: the range ring on hover — centre (xy) and radius (z) in cells, w 1 on
 out vec4 outColor;
 
 const float PX = 16.0;
@@ -45,6 +57,7 @@ const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 
 ${NOISE}
 ${FIGURE2_GLSL}
+${EFFECTS_GLSL}
 // R: kind (bits 0-2) | its material (bits 3-5); G: light (0-2) | seen << 2 | burning << 3 | lamp << 4; B: reach; A: the ground's material.
 ivec4 cellData(ivec2 c) {
   if (c.x < 0 || c.y < 0 || c.x >= uGrid.x || c.y >= uGrid.y) return ivec4(0, 6, 0, 0);
@@ -53,6 +66,22 @@ ivec4 cellData(ivec2 c) {
 int kindOf(ivec4 d) { return d.r & 7; }
 int materialOf(ivec4 d) { return (d.r >> 3) & 7; }
 float lightOf(ivec2 c) { return float(cellData(clamp(c, ivec2(0), uGrid - 1)).g & 3) / 2.0; }
+const float TEMPLATE = ${TEMPLATE_SECONDS.toFixed(2)};
+// EFFECTS_1: the light the effects throw on the field (colour-weighted; necrotic below zero). A burst lights round its
+// target, an area round its reach, a missile a little round its head as it flies.
+vec3 fxLightAt(vec2 g) {
+  vec3 sum = vec3(0.0);
+  for (int i = 0; i < ${MAX_FX}; i++) {
+    if (i >= uFxCount) break;
+    int kind = int(uFxB[i].x + 0.5), el = int(uFxB[i].y + 0.5);
+    float t = uFxB[i].z, D = uFxB[i].w, s = uFxC[i].x;
+    if (kind == 1) { float f = 1.0 - smoothstep(0.0, 2.0 + s, length(g - uFx[i].zw)); sum += fxLightColor(el) * fxLight(el, t, D, s) * f; }
+    else if (kind == 2) { float tb = max(0.0, t - TEMPLATE * 0.5); float f = 1.0 - smoothstep(0.0, uFxD[i].z + 2.5, length(g - uFxD[i].xy)); sum += fxLightColor(el) * fxLight(el, tb, D - TEMPLATE * 0.5, s) * f; }
+    else if (kind == 0 && el != 9 && el != 10) { vec2 h = mix(uFx[i].xy, uFx[i].zw, uFxC[i].z); float f = 1.0 - smoothstep(0.0, 1.6, length(g - h)); sum += fxLightColor(el) * 0.45 * f; }
+  }
+  return sum;
+}
+bool inArea(ivec2 c, int slot) { ivec4 d = cellData(c); return c.x >= 0 && c.y >= 0 && c.x < uGrid.x && c.y < uGrid.y && ((d.b >> (1 + slot)) & 1) == 1; }
 
 ${MATERIAL}
 // ENGINE_2D_2 Part 4: a cell's surface — the atlas where a tile exists, else the formula. A tile spans 4 × 4 cells pixel for
@@ -187,7 +216,11 @@ void main() {
   float L = mix(mix(lightOf(c0), lightOf(c0 + ivec2(1, 0)), t.x), mix(lightOf(c0 + ivec2(0, 1)), lightOf(c0 + ivec2(1, 1)), t.x), t.y);
   if (!painted) L = floor(L * 6.0 + 0.5) / 6.0;
   bool glowing = (burning && !painted) || (lit && !painted);
-  if (!glowing) c *= mix(vec3(0.13, 0.14, 0.22), vec3(1.0, 0.97, 0.9), L);
+  // EFFECTS_1: a burst's light reaches the light pass for its duration (a fireball lights the cave), tinted its colour
+  vec3 fxL = uFxCount > 0 ? fxLightAt(painted ? g : gq) : vec3(0.0);
+  float fxA = max(fxL.r, max(fxL.g, fxL.b)) + min(0.0, min(fxL.r, min(fxL.g, fxL.b)));
+  if (!glowing) c *= mix(vec3(0.13, 0.14, 0.22), vec3(1.0, 0.97, 0.9), clamp(L + fxA * 0.85, 0.0, 1.0)) * (vec3(1.0) + max(fxL, vec3(-0.6)) * 0.55);
+  else if (fxA > 0.0) c *= vec3(1.0) + fxL * 0.3;
   if (painted && burning) {
     // Over a painting the fire is already painted: ours is its motion — a flickering glow and small tongues of flame,
     // added after the light so the dark round it does not dim them.
@@ -211,6 +244,28 @@ void main() {
     float rim = min(min(fine.x, 1.0 - fine.x), min(fine.y, 1.0 - fine.y));
     if (strong ? rim < line * 2.0 : edge) c = mix(c, BRONZE * 1.15, strong ? 0.95 : 0.6);
   }
+  // EFFECTS_1: an area's template, drawn once at the cast — its cells tinted and outlined, then gone as the burst fills
+  // it; the hovered template (bit 7) and the range ring, bronze, while the pointer aims.
+  for (int i = 0; i < ${MAX_FX}; i++) {
+    if (i >= uFxCount) break;
+    int slot = int(uFxC[i].y + 0.5);
+    if (int(uFxB[i].x + 0.5) != 2 || uFxC[i].y < -0.5 || !inArea(cell, slot)) continue;
+    float t = uFxB[i].z, k = uFxC[i].z > 0.999 && uFxB[i].z >= uFxB[i].w ? 1.0 : (1.0 - smoothstep(TEMPLATE * 0.7, TEMPLATE * 1.3, t)) * smoothstep(0.0, 0.08, t);
+    vec3 tint = mix(fxLightColor(int(uFxB[i].y + 0.5)), BRONZE, 0.5);
+    bool edge = (fine.x < line * 2.0 && !inArea(cell - ivec2(1, 0), slot)) || (fine.x > 1.0 - line * 2.0 && !inArea(cell + ivec2(1, 0), slot))
+      || (fine.y < line * 2.0 && !inArea(cell - ivec2(0, 1), slot)) || (fine.y > 1.0 - line * 2.0 && !inArea(cell + ivec2(0, 1), slot));
+    c = mix(c, tint, (edge ? 0.85 : 0.16) * k);
+  }
+  if (((d.b >> 7) & 1) == 1) {
+    bool edge = ((cellData(cell - ivec2(1, 0)).b >> 7) & 1) == 0 && fine.x < line * 2.0 || ((cellData(cell + ivec2(1, 0)).b >> 7) & 1) == 0 && fine.x > 1.0 - line * 2.0
+      || ((cellData(cell - ivec2(0, 1)).b >> 7) & 1) == 0 && fine.y < line * 2.0 || ((cellData(cell + ivec2(0, 1)).b >> 7) & 1) == 0 && fine.y > 1.0 - line * 2.0;
+    c = mix(c, BRONZE * 1.1, edge ? 0.9 : 0.2);
+  }
+  if (uAim.w > 0.5) {
+    vec2 dv = g - uAim.xy; float rr = length(dv);
+    float dash = step(0.0, sin(atan(dv.y, dv.x) * max(8.0, floor(uAim.z * 3.0))));
+    if (abs(rr - uAim.z) < line * 2.0 && dash > 0.5) c = mix(c, BRONZE * 1.2, 0.85);
+  }
   // Tokens (ENGINE_2D_3B Part 2): figures twice ENGINE_2D_1's size — as wide as the cell, a head and three quarters of
   // a cell tall, feet on the cell's lower edge — party verdigris, foes rust, others grey; the hero's gold belt and ring;
   // whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet. A token that has a
@@ -218,17 +273,25 @@ void main() {
   // front (by row), so a figure in front stands over the one behind it.
   for (int i = 0; i < ${MAX_TOKENS}; i++) {
     if (i >= uTokCount) break;
-    vec4 a = uTok[i]; vec4 b = uTokB[i];
+    vec4 a = uTok[i]; vec4 b = uTokB[i]; vec4 e = uTokC[i];
     vec2 ap = (g - a.xy) * PX;                       // art pixels from the cell's corner
-    if (ap.x < -8.0 || ap.y < -14.0 || ap.x >= 24.0 || ap.y >= 21.0) continue;
-    vec2 fa = floor(ap);
+    // EFFECTS_1: a fall is the standing figure tipped over onto its side (the down pose at its end), round a point
+    // chosen so its last frame is the lying figure exactly
+    bool falling = e.x >= 0.0 && e.x < 1.0;
+    if (ap.x < (falling ? -16.0 : -8.0) || ap.y < -14.0 || ap.x >= (falling ? 32.0 : 24.0) || ap.y >= 21.0) continue;
     vec2 hp = (floor(ap * 2.0) + 0.5) / 2.0;         // half art pixels: the shadow and the rings
     int side = int(a.z + 0.5), flags = int(a.w + 0.5);
-    bool hero = (flags & 1) == 1, acting = (flags & 2) == 2, down = (flags & 4) == 4, pictured = (flags & 8) == 8;
+    bool hero = (flags & 1) == 1, acting = (flags & 2) == 2, down = (flags & 4) == 4 && !falling, pictured = (flags & 8) == 8;
+    float phi = -e.x * FX_PI * 0.5;
+    vec2 fp = ap;
+    if (falling) { vec2 pv = vec2(11.0, 5.0), dd = ap - pv; fp = pv + vec2(cos(phi) * dd.x + sin(phi) * dd.y, -sin(phi) * dd.x + cos(phi) * dd.y); }
+    vec2 fa = floor(fp);                             // the figure's art pixel (tipped over while it falls)
     float r = length((hp - vec2(8.0, 14.0)) / vec2(7.0, 2.6));
+    bool dim = down || (falling && e.x > 0.5);
     if (r < 0.86) c *= 0.55;
-    if (hero && r >= 0.86 && r < 1.08) c = BRONZE * 1.1;
-    if (acting && r >= 1.08 && r < 1.42) c = mix(c, vec3(1.0, 0.92, 0.7), 0.5 + 0.3 * sin(uTime * 4.0));
+    if (hero && r >= 0.86 && r < 1.08) c = dim ? mix(c, BRONZE, 0.35) : BRONZE * 1.1;
+    if (acting && r >= 1.08 && r < 1.42) c = mix(c, vec3(1.0, 0.92, 0.7), (0.5 + 0.3 * sin(uTime * 4.0)) * (dim ? 0.35 : 1.0));
+    if (e.y >= 0.0) { vec4 ring = fxRing(int(e.z + 0.5), r / 1.15, e.y); c = c * (1.0 - ring.a) + ring.rgb; }
     float shade = 0.62 + 0.38 * L;
     if (pictured) {
       // the picture's square: a cell and six tenths (TOKEN_CELLS), centred a pixel above the cell's centre — about
@@ -236,6 +299,7 @@ void main() {
       vec2 uv = (ap - vec2(8.0 - ${(1.6 * 8).toFixed(1)}, 7.0 - ${(1.6 * 8).toFixed(1)})) / ${(1.6 * 16).toFixed(1)};
       if (uv.x >= 0.0 && uv.y >= 0.0 && uv.x < 1.0 && uv.y < 1.0) {
         if (down) uv = vec2(uv.y, 1.0 - uv.x);
+        if (falling) { vec2 du = uv - 0.5; uv = 0.5 + vec2(cos(phi) * du.x + sin(phi) * du.y, -sin(phi) * du.x + cos(phi) * du.y); }
         vec4 t = texture(uTokens, (vec2(float(i % ${TOKEN_ATLAS.cols}), float(i / ${TOKEN_ATLAS.cols})) + 0.02 + uv * 0.96) / vec2(${TOKEN_ATLAS.cols}.0, ${TOKEN_ATLAS.rows}.0));
         if (down) t.rgb = mix(t.rgb, vec3(dot(t.rgb, vec3(0.3, 0.59, 0.11))), 0.7) * 0.8;
         c = c * (1.0 - t.a) + min(t.rgb * 1.3, vec3(t.a)) * shade;
@@ -248,6 +312,30 @@ void main() {
     if (b.y > 0.5 && side != 0 && fa.y == 15.0 && fa.x >= 2.0 && fa.x <= 13.0) {
       c = (fa.x - 2.0) / 12.0 < b.x ? vec3(0.82, 0.2, 0.14) : vec3(0.08, 0.06, 0.05);
     }
+  }
+  // EFFECTS_1: the effects over the figures — a missile in flight, a burst on its target, an area's burst inside its
+  // cells. Drawn from the records' phase; reduced motion holds each at its final frame (the renderer sends it so).
+  vec2 fg = painted ? g : gq;
+  for (int i = 0; i < ${MAX_FX}; i++) {
+    if (i >= uFxCount) break;
+    int kind = int(uFxB[i].x + 0.5), el = int(uFxB[i].y + 0.5);
+    float t = uFxB[i].z, D = uFxB[i].w, s = uFxC[i].x, p = uFxC[i].z, seed = uFxC[i].w;
+    vec4 o = vec4(0.0);
+    if (kind == 0) {
+      vec2 A = uFx[i].xy, B = uFx[i].zw, dir = normalize(B - A + vec2(1e-4, 0.0));
+      if (uFxD[i].w > 0.5) B += dir * 1.3 + vec2(-dir.y, dir.x) * 0.35;   // a miss flies past
+      dir = normalize(B - A + vec2(1e-4, 0.0));
+      vec2 h = mix(A, B, p);
+      o = fxProjectile(el, fg, h, dir, min(1.6, length(h - A)), el == 9 ? 0.12 : 0.15 + 0.03 * s, t, seed);
+    } else if (kind == 1) {
+      float R = 0.6 + 0.22 * s;
+      o = fxBurst(el, (fg - uFx[i].zw) / R, t, D, s, seed);
+    } else if (kind == 2 && uFxC[i].y > -0.5 && inArea(cell, int(uFxC[i].y + 0.5)) && t > TEMPLATE * 0.5) {
+      float R = max(0.8, uFxD[i].z);
+      o = fxBurst(el, (fg - uFxD[i].xy) / (R + 0.5), t - TEMPLATE * 0.5, D - TEMPLATE * 0.5, s, seed);
+      o *= 0.92;
+    }
+    c = c * (1.0 - o.a) + o.rgb;
   }
   outColor = vec4(c, 1.0);
 }

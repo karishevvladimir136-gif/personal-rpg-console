@@ -325,6 +325,7 @@ export const FALLBACKS = [
   "a condition word with no mark: nothing drawn (it stays a word in the ribbon)",
   "an attack line with no target named: the nearest person on the other side",
   "an attack line with no hit or miss word: a miss",
+  "an area spell's point, which the records do not keep: the cell nearest the middle of the creatures it caught",
 ] as const;
 
 // --- a turn's actions as a sequence --------------------------------------------------------------------------------
@@ -418,8 +419,16 @@ export function turnActions(before: FightRecords, after: FightRecords): Resolved
     const damage = Number(/(\d+)\s*(?:урона|damage)/iu.exec(row.result)?.[1] ?? 0);
     const spell = spellOf(row.what);
     if (spell) {
-      actions.push({ type: "spell", actor: refOf(actor), spell: row.what, targets: [{ ref: refOf(target), result: hit ? "hit" : spell.delivery === "projectile" ? "miss" : "save", damage }],
-        ...(spell.delivery === "area-point" ? { at: cellOf(target) } : {}) });
+      const one = { ref: refOf(target), result: (hit ? "hit" : spell.delivery === "projectile" ? "miss" : "save") as "hit" | "miss" | "save", damage };
+      // an area spell's lines (one per creature it caught) are one cast: the records do not keep the point aimed at, so
+      // the area is centred where its creatures stood (the cell nearest their middle)
+      const last = actions[actions.length - 1];
+      if ((spell.delivery === "area-point" || spell.delivery === "area-self") && last?.type === "spell" && last.actor === refOf(actor) && spellOf(last.spell)?.key === spell.key) {
+        last.targets.push(one);
+        if (spell.delivery === "area-point") last.at = middleCell(last.targets.map((row) => cellOf(after.fighters.find((f) => refOf(f) === row.ref)!)).filter((cell): cell is EffectCell => !!cell));
+        continue;
+      }
+      actions.push({ type: "spell", actor: refOf(actor), spell: row.what, targets: [one], ...(spell.delivery === "area-point" ? { at: cellOf(target) } : {}) });
       continue;
     }
     // a blow within reach at some moment of the turn (either before or after its moves) is a melee one; a natural
@@ -443,6 +452,9 @@ export function turnActions(before: FightRecords, after: FightRecords): Resolved
   return actions;
 }
 const dist = (a: EffectCell, b: EffectCell) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
+/** The cell nearest the middle of some cells. */
+const middleCell = (cells: readonly EffectCell[]): EffectCell | null => cells.length
+  ? [Math.round(cells.reduce((sum, [x]) => sum + x, 0) / cells.length - 1e-9), Math.round(cells.reduce((sum, [, y]) => sum + y, 0) / cells.length - 1e-9)] : null;
 
 // --- the queue in the battle state ------------------------------------------------------------------------------------
 /** An effect in the battle state: the record, its id, and `at` — when its turn was committed (ms since the epoch). */
@@ -483,14 +495,21 @@ export function effectPhase(effect: Pick<EffectRecord, "delay" | "duration">, st
 }
 /** The renderer's schedule: an effect id first seen starts now; ids gone from the queue are forgotten. Returns the
  * effects playing now with their phase. A screen opened after a turn plays that turn's effects once. */
-export function scheduleEffects(queue: readonly EngineEffect[], seen: Map<string, number>, nowMs: number, reduced = false): { effect: EngineEffect; phase: EffectPhase }[] {
+export function scheduleEffects(queue: readonly EngineEffect[], seen: Map<string, number>, nowMs: number, reduced = false, include: "playing" | "pending" = "playing"): { effect: EngineEffect; phase: EffectPhase }[] {
   const ids = new Set(queue.map((row) => row.id));
   for (const id of [...seen.keys()]) if (!ids.has(id)) seen.delete(id);
+  // a screen's first state plays only its newest turn: the turns before it were played (or missed) before it opened
+  const newest = queue.length ? Math.max(...queue.map((row) => row.at)) : 0;
+  const first = seen.size === 0;
   // one batch (one commit time) starts together, so its delays keep their order
   const batchStart = new Map<number, number>();
   for (const row of queue) if (seen.has(row.id)) batchStart.set(row.at, Math.min(batchStart.get(row.at) ?? Infinity, seen.get(row.id)!));
-  for (const row of queue) if (!seen.has(row.id)) { const start = batchStart.get(row.at) ?? nowMs; seen.set(row.id, start); batchStart.set(row.at, start); }
-  return queue.map((effect) => ({ effect, phase: effectPhase(effect, seen.get(effect.id)!, nowMs, reduced) })).filter((row) => row.phase.state === "playing");
+  for (const row of queue) if (!seen.has(row.id)) {
+    const start = batchStart.get(row.at) ?? (first && row.at !== newest ? nowMs - 3_600_000 : nowMs);
+    seen.set(row.id, start); batchStart.set(row.at, start);
+  }
+  return queue.map((effect) => ({ effect, phase: effectPhase(effect, seen.get(effect.id)!, nowMs, reduced) }))
+    .filter((row) => row.phase.state === "playing" || (include === "pending" && row.phase.state === "waiting"));
 }
 
 // --- area templates on the grid ----------------------------------------------------------------------------------------
