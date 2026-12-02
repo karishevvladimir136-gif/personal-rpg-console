@@ -230,7 +230,7 @@ async function play() {
       if (!verb) {
         const ways = await page.locator("[data-exit]").evaluateAll((rows) => rows.map((el) => [el.getAttribute("data-exit"), el.textContent.replace(/^→\s*/, "")]));
         const way = ways.find(([id]) => !visited.has(id) && id !== here);
-        if (way) { lastClick = async () => { await page.locator(`[data-exit="${way[0]}"]`).click(); }; await lastClick(); clicked = `→ ${way[1]}`; verb = "go"; }
+        if (way) { lastClick = async () => { await page.locator(`[data-exit="${way[0]}"]`).click({ timeout: 15000 }); }; await lastClick(); clicked = `→ ${way[1]}`; verb = "go"; }
       }
       if (!verb) {
         const words = (text) => new Set(text.toLocaleLowerCase().split(/[^\p{L}]+/u).filter((word) => word.length > 3 && !["the", "road", "door"].includes(word)));
@@ -259,7 +259,9 @@ async function play() {
     if (!sentence.trim() && lastClick) {
       // once more, a few seconds later (the box was still held by the previous turn)
       await page.waitForTimeout(5000);
-      await lastClick();
+      // MERGE_PLAY_2: a big reply may have opened the page meanwhile (it hides the exits row): flip it back first
+      await settle2d(page, `step-${String(n).padStart(2, "0")}-retry`);
+      await lastClick().catch((error) => log(n, "the second click failed:", String(error).slice(0, 120)));
       await page.waitForTimeout(600);
       sentence = await box.inputValue();
     }
