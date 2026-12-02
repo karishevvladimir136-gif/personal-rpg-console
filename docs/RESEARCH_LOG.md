@@ -5096,3 +5096,17 @@ portrait tokens from the record cached per entity; **Fable 5.2** if offered — 
   `live2d-gl`, `dm-loop` and the engine scripts and **changes nothing**; writes `docs/runs/audit-fable-1.md` — what it would
   rewrite, why, the cost, what breaks if left — by importance, with paths and lines; no commit to code. Opus then executes
   the list item by item, one commit each quoting the audit. Author stays one, reviewer another (the private-room pattern).
+
+## 2026-12-01 15:43 → 16:2x LA — «умная процедурная генерация», the seed table, the design literature
+The owner, on what the layer is: «мы фактически пишем 2D-движок процедурной генерации? или скорее рендеринга» → a renderer
+of records; then «то, что делает ДМ, — это ближе к смеси процедурной генерации и ризонинга… УМНАЯ процедурная генерация, а
+не 10 000 разных планет»; the map as input and output («я вижу дом — я могу написать, что хочу подойти и взломать дверь»);
+the balance («если в каждом заброшенном доме скрывается секретный босс — это залупа; если все заброшенные дома — просто
+дома, это приключения в Саратове… Baldur's Gate 3, акт 1 — эталон»); and «лучше потратить чуть больше времени на генерацию
+мира и получить жирную штуку». The planner's reading: the balance must be a **distribution fixed before the player looks**
+— a DM deciding at the door always rewards the door (the same mechanism as the quotable line and the plot-shaped fight);
+so a seed table at region prep (empty · small · thread · big, by dice, in the hidden layer), read at the door, never
+upgraded; and a measurable test (ten doors in a fresh campaign; the share of «something» must match the table).
+**Queued: WORLD_SEEDS_1.** The literature behind it, opened and quoted: `docs/DESIGN_LITERATURE.md` (Alexander, Shea,
+Mercer, Mulligan, Iyengar, Apocalypse World, Nintendo's BotW talks, CD Projekt's Skellige, Larian's BG3 creed, Howard,
+Avellone, Compton's oatmeal).
