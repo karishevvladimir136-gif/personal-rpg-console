@@ -1,0 +1,184 @@
+{
+ "tokens": {
+  "ardal-nano": {
+   "subject": "ardal",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/ardal-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/ardal-nano.png",
+   "background": [
+    253,
+    3,
+    251
+   ],
+   "covered": 0.314,
+   "square": 437,
+   "usd": 0.15,
+   "seconds": 16.7,
+   "prompt": "One game token for a top-down battle map: a human fighter in a mail shirt, a sword in the right hand and a round shield on the left arm, with a cloak or cloth of verdigris green.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "ardal-flux": {
+   "subject": "ardal",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/ardal-flux-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/ardal-flux.png",
+   "background": [
+    247,
+    68,
+    162
+   ],
+   "covered": 0.248,
+   "square": 404,
+   "usd": 0.06,
+   "seconds": 12.2,
+   "prompt": "One game token for a top-down battle map: a human fighter in a mail shirt, a sword in the right hand and a round shield on the left arm, with a cloak or cloth of verdigris green.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "wolf-nano": {
+   "subject": "wolf",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/wolf-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/wolf-nano.png",
+   "background": [
+    252,
+    5,
+    251
+   ],
+   "covered": 0.127,
+   "square": 493,
+   "usd": 0.15,
+   "seconds": 15.2,
+   "prompt": "One game token for a top-down battle map: a grey wolf, lean, on all four legs, tail out behind.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "wolf-flux": {
+   "subject": "wolf",
+   "model": "flux",
+   "endpoint": "fal-ai/flux-2-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/wolf-flux-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/wolf-flux.png",
+   "background": [
+    226,
+    40,
+    141
+   ],
+   "covered": 0.257,
+   "square": 487,
+   "usd": 0.06,
+   "seconds": 10.7,
+   "prompt": "One game token for a top-down battle map: a grey wolf, lean, on all four legs, tail out behind.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "corwin-nano": {
+   "subject": "corwin",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/corwin-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/corwin-nano.png",
+   "background": [
+    252,
+    3,
+    252
+   ],
+   "covered": 0.305,
+   "square": 512,
+   "usd": 0.15,
+   "seconds": 16.7,
+   "prompt": "One game token for a top-down battle map: a human ranger in a leather jerkin with the hood up, a longbow in the hands and a quiver on the back, with a cloak or cloth of verdigris green.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "bren-nano": {
+   "subject": "bren",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/bren-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/bren-nano.png",
+   "background": [
+    253,
+    5,
+    251
+   ],
+   "covered": 0.267,
+   "square": 434,
+   "usd": 0.15,
+   "seconds": 16.7,
+   "prompt": "One game token for a top-down battle map: a human cleric in a padded coat and a tabard, a mace in the right hand, with a cloak or cloth of verdigris green.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "goblin-nano": {
+   "subject": "goblin",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/goblin-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/goblin-nano.png",
+   "background": [
+    253,
+    5,
+    251
+   ],
+   "covered": 0.343,
+   "square": 436,
+   "usd": 0.15,
+   "seconds": 15.1,
+   "prompt": "One game token for a top-down battle map: a small goblin with a ragged hood and a crooked dagger, with a cloak or cloth of rust red.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "bandit-nano": {
+   "subject": "bandit",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/bandit-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/bandit-nano.png",
+   "background": [
+    252,
+    2,
+    252
+   ],
+   "covered": 0.172,
+   "square": 308,
+   "usd": 0.15,
+   "seconds": 15.2,
+   "prompt": "One game token for a top-down battle map: a bandit in boiled leather with a short sword, a scarf over the face, with a cloak or cloth of rust red.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "witch-nano": {
+   "subject": "witch",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/witch-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/witch-nano.png",
+   "background": [
+    252,
+    2,
+    250
+   ],
+   "covered": 0.474,
+   "square": 469,
+   "usd": 0.15,
+   "seconds": 16.6,
+   "prompt": "One game token for a top-down battle map: a hedge witch in a shawl and a wide hat, a gnarled staff in hand, with a cloak or cloth of rust red.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  },
+  "construct-nano": {
+   "subject": "construct",
+   "model": "nano",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "raw": "docs/runs/engine-2d-3b/tokens/construct-nano-raw.jpg",
+   "keyed": "docs/runs/engine-2d-3b/tokens/construct-nano.png",
+   "background": [
+    254,
+    254,
+    254
+   ],
+   "covered": 0.318,
+   "square": 411,
+   "usd": 0.15,
+   "seconds": 15.2,
+   "prompt": "One game token for a top-down battle map: an animated suit of old plate armour — a construct with an empty helm — holding a halberd, with a cloak or cloth of rust red.\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy map art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nThe background is one flat, plain, pure magenta (#FF00FF) with nothing on it: no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters."
+  }
+ },
+ "published": {
+  "ardal": "nano",
+  "corwin": "nano",
+  "bren": "nano",
+  "wolf": "nano",
+  "goblin": "nano",
+  "bandit": "nano",
+  "witch": "nano",
+  "construct": "nano"
+ }
+}

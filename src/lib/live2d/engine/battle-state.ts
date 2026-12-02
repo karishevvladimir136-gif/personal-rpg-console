@@ -22,7 +22,12 @@ export const THEMES = {
 export type EngineFeature = { key: string; kind: FeatureKind; label: string; cells: [number, number][]; cover: Cover | null; heightFeet: number | null };
 /** ENGINE_2D_1 Part 4: `role` — the class word the fighter's record holds (a character sheet's role), else null; the
  * renderer draws a weapon hint from it. */
-export type EngineToken = { id: string; name: string; initials: string; side: Side; x: number; y: number; hero: boolean; active: boolean; down: boolean; hp: { current: number; max: number } | null; role: string | null };
+export type EngineToken = { id: string; name: string; initials: string; side: Side; x: number; y: number; hero: boolean; active: boolean; down: boolean; hp: { current: number; max: number } | null; role: string | null;
+  /** ENGINE_2D_3B Part 2: a small top-down token picture drawn where the procedural figure would be (same shadow, ring
+   * and HP bar); `key` names what it was made for — campaign, entity (or foe kind) and revision. Absent or null, or a
+   * picture that does not load: the procedural figure. */
+  portrait?: TokenPortrait | null };
+export type TokenPortrait = { url: string; key: string };
 /** A legal move of the hero this turn: the cell, its cost, and the exact words for the action box. */
 export type EngineReach = { x: number; y: number; feet: number; intent: string };
 export type EngineBattleState = {
@@ -41,6 +46,10 @@ export type EngineBattleState = {
   theme: EngineTheme;
   /** ENGINE_2D_2 Part 4: the tile library the renderer draws the materials with (a theme's name); absent or null: the formula. */
   tiles?: string | null;
+  /** ENGINE_2D_3B Part 1: a painting of this field seen from above (made from the renderer's own sketch of it), drawn as
+   * the ground layer under the state's own light, sight, fire, water, reach and tokens. `key` is the key of the field it
+   * was painted from (battleFieldKey): a field that has changed since has no painting. Absent or null: tiles or the formula. */
+  battlePainting?: BattlePainting | null;
   features: EngineFeature[];
   /** Row-major, one per cell: 0 dark, 1 dim, 2 bright (our lightAt). */
   light: number[];
@@ -49,6 +58,31 @@ export type EngineBattleState = {
   tokens: EngineToken[];
   reach: EngineReach[];
 };
+
+export type BattlePainting = { url: string; width: number; height: number; key: string };
+/** The field's revision as a painting sees it: the grid, the materials and every feature's key, kind and cells — not
+ * the language of the labels, the round, the tokens, the light or whose turn it is. A painting is kept only for the
+ * field key it was made from. */
+export function battleFieldKey(state: Pick<EngineBattleState, "grid" | "theme" | "features">): string {
+  return engineHash(JSON.stringify({ grid: state.grid, theme: state.theme, features: state.features.map((row) => [row.key, row.kind, row.cells]) }));
+}
+/** The state with a painting attached — only when the painting was made from this very field; otherwise the state as it is. */
+export function withBattlePainting(state: EngineBattleState, painting: BattlePainting | null | undefined): EngineBattleState {
+  if (!painting || painting.key !== battleFieldKey(state)) return state;
+  const { key: _old, ...body } = { ...state, battlePainting: painting };
+  void _old;
+  return { ...body, key: engineHash(JSON.stringify(body)) };
+}
+
+/** The state with token pictures attached to the tokens that have one (by token id); the others keep the procedural figure. */
+export function withTokenPortraits(state: EngineBattleState, portraitOf: (token: EngineToken) => TokenPortrait | null | undefined): EngineBattleState {
+  let any = false;
+  const tokens = state.tokens.map((row) => { const portrait = portraitOf(row); if (!portrait) return row; any = true; return { ...row, portrait }; });
+  if (!any) return state;
+  const { key: _old, ...body } = { ...state, tokens };
+  void _old;
+  return { ...body, key: engineHash(JSON.stringify(body)) };
+}
 
 /** A two-letter mark: the first letters of the first two words, or the first two letters of a one-word name (Part 4). */
 export const engineInitials = (name: string) => {

@@ -1,0 +1,26 @@
+[
+ {
+  "id": "figures",
+  "device": "desktop",
+  "file": "figures-figures-desktop.jpg",
+  "look": "formula"
+ },
+ {
+  "id": "tokens",
+  "device": "desktop",
+  "file": "figures-tokens-desktop.jpg",
+  "look": "formula · 8 pictured"
+ },
+ {
+  "id": "figures",
+  "device": "phone",
+  "file": "figures-figures-phone.jpg",
+  "look": "formula"
+ },
+ {
+  "id": "tokens",
+  "device": "phone",
+  "file": "figures-tokens-phone.jpg",
+  "look": "formula · 8 pictured"
+ }
+]

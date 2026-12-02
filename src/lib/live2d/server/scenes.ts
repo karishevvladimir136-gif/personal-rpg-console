@@ -109,9 +109,11 @@ export async function redrawScene(campaignId: string, value: unknown, schedule: 
   let sheet = existing.sheet, sheetCost = 0;
   if (existing.sheet.features.length < SHEET_MIN_FEATURES) {
     const written = await writeSheet(campaignId, await readCampaign(campaignId), locationId);
+    // ENGINE_2D_2: a value the owner set on the stored sheet stays (the owner's edit is the higher authority).
+    written.sheet = keepOwnerValues(existing.sheet, written.sheet);
     sheetCost = written.costUsdMicros;
     if (written.model && written.sheet.features.length > existing.sheet.features.length)
-      sheet = (await saveScene(ctx, { locationId, sheet: keepOwnerValues(existing.sheet, written.sheet), source: "model", expectedRevision: existing.revision })).sheet;
+      sheet = (await saveScene(ctx, { locationId, sheet: written.sheet, source: "model", expectedRevision: existing.revision })).sheet;
   }
   await updateScene(ctx, { locationId, status: "drawing", error: null });
   const comment = typeof value.comment === "string" && value.comment.trim() ? value.comment.trim() : null;
