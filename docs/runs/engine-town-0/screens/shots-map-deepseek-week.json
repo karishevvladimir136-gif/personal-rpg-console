@@ -1,0 +1,50 @@
+[
+ {
+  "file": "docs/runs/engine-town-0/screens/deepseek-week-c1-map.jpg",
+  "world": "deepseek-week",
+  "cycle": "1",
+  "ready": "yes",
+  "drawn": "txcnef",
+  "mode": "map",
+  "painting": "yes",
+  "figures": 10,
+  "words": 1,
+  "lines": 8
+ },
+ {
+  "file": "docs/runs/engine-town-0/screens/deepseek-week-c24-map.jpg",
+  "world": "deepseek-week",
+  "cycle": "24",
+  "ready": "yes",
+  "drawn": "txcnef",
+  "mode": "map",
+  "painting": "yes",
+  "figures": 10,
+  "words": 3,
+  "lines": 6
+ },
+ {
+  "file": "docs/runs/engine-town-0/screens/deepseek-week-c72-map.jpg",
+  "world": "deepseek-week",
+  "cycle": "72",
+  "ready": "yes",
+  "drawn": "txcnef",
+  "mode": "map",
+  "painting": "yes",
+  "figures": 10,
+  "words": 3,
+  "lines": 19
+ },
+ {
+  "file": "docs/runs/engine-town-0/screens/deepseek-week-c138-map.jpg",
+  "world": "deepseek-week",
+  "cycle": "138",
+  "ready": "yes",
+  "drawn": "txcnef",
+  "mode": "map",
+  "painting": "yes",
+  "figures": 10,
+  "words": 2,
+  "lines": 6
+ }
+]

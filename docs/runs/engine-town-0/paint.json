@@ -1,0 +1,62 @@
+{
+ "sol-week": {
+  "world": "sol-week",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "public/preview/town/sol-week-painting.jpg",
+  "sketch": "docs/runs/engine-town-0/sketch/sol-week-sketch.png",
+  "style": "public/preview/live2d/greywater/style.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — upper centre; a house inside a walled court with a gate in its front wall (the bank) — middle centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — lower centre; one large house under a big roof with a fenced yard beside it (the press) — middle left; a small cluster of four cottage roofs (North House) — upper centre; a small cluster of four cottage roofs (South House) — middle right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
+ },
+ "haiku-week": {
+  "world": "haiku-week",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "public/preview/town/haiku-week-painting.jpg",
+  "sketch": "docs/runs/engine-town-0/sketch/haiku-week-sketch.png",
+  "style": "public/preview/live2d/greywater/style.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — upper centre; a house inside a walled court with a gate in its front wall (the bank) — middle centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — lower centre; one large house under a big roof with a fenced yard beside it (the press) — middle left; a small cluster of four cottage roofs (North House) — upper centre; a small cluster of four cottage roofs (South House) — middle right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
+ },
+ "opus-week": {
+  "world": "opus-week",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "public/preview/town/opus-week-painting.jpg",
+  "sketch": "docs/runs/engine-town-0/sketch/opus-week-sketch.png",
+  "style": "public/preview/live2d/greywater/style.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — middle centre; a house inside a walled court with a gate in its front wall (the bank) — middle centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — middle centre; one large house under a big roof with a fenced yard beside it (the press) — lower centre; a small cluster of four cottage roofs (North House) — upper centre; a small cluster of four cottage roofs (South House) — lower left.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
+ },
+ "fable52-week": {
+  "world": "fable52-week",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "public/preview/town/fable52-week-painting.jpg",
+  "sketch": "docs/runs/engine-town-0/sketch/fable52-week-sketch.png",
+  "style": "public/preview/live2d/greywater/style.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — middle centre; a house inside a walled court with a gate in its front wall (the bank) — upper centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — middle right; one large house under a big roof with a fenced yard beside it (the press) — lower centre; a small cluster of four cottage roofs (North House) — upper centre; a small cluster of four cottage roofs (South House) — middle left.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
+ },
+ "deepseek-week": {
+  "world": "deepseek-week",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "file": "public/preview/town/deepseek-week-painting.jpg",
+  "sketch": "docs/runs/engine-town-0/sketch/deepseek-week-sketch.png",
+  "style": "public/preview/live2d/greywater/style.jpg",
+  "width": 1376,
+  "height": 768,
+  "usd": 0.15,
+  "seconds": 19.7,
+  "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — upper centre; a house inside a walled court with a gate in its front wall (the bank) — middle centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — lower centre; one large house under a big roof with a fenced yard beside it (the press) — middle left; a small cluster of four cottage roofs (North House) — upper centre; a small cluster of four cottage roofs (South House) — middle right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose."
+ }
+}
