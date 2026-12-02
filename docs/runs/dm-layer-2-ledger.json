@@ -1,0 +1,42 @@
+{
+ "stage": "DM_LAYER_2",
+ "door": "openrouter",
+ "pinned": {
+  "order": [
+   "anthropic"
+  ],
+  "allow_fallbacks": false
+ },
+ "ceilingUsd": 40,
+ "guardUsd": 36,
+ "spentUsd": 0,
+ "stopped": null,
+ "calls": [
+  {
+   "n": 1,
+   "at": "2026-12-02T01:24:24.944Z",
+   "session": "setup",
+   "purpose": "door check",
+   "provider": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "endpoint": "/api/v1/messages",
+   "status": 200,
+   "stream": false,
+   "usage": {
+    "input_tokens": 26,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "cache_write_1h": 0,
+    "output_tokens": 4
+   },
+   "costUsd": 0.0000046,
+   "seconds": 0.8,
+   "stopReason": "end_turn",
+   "refusal": null,
+   "error": null,
+   "requestId": "gen-1796174665-nq9SiZDzAzrMRX5aXtf8",
+   "waits429": 0,
+   "upstream": "Anthropic"
+  }
+ ]
+}
