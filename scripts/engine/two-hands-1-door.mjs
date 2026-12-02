@@ -9,6 +9,8 @@
 //     with a 402 and a line in the ledger says so; any 402 from a provider stops every later paid call the same way;
 //   • nothing else: no key is read or written here; the keys are the process's own environment.
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
+// The app's own door helper names the hosts (the only file that may): which door a URL goes through.
+import { anthropicDoorOf } from "../../src/lib/server/anthropic-endpoint.ts";
 
 const LEDGER = process.env.TWO_HANDS_LEDGER;
 const GUARD = Number(process.env.TWO_HANDS_GUARD_USD ?? 10);
@@ -39,10 +41,11 @@ const refuse = (why) => new Response(JSON.stringify({ type: "error", error: { ty
 globalThis.fetch = async function guarded(input, init = {}) {
   const url = new URL(typeof input === "string" ? input : input instanceof URL ? input.href : input.url);
   const method = (init.method ?? (typeof input === "object" && "method" in input ? input.method : "GET")).toUpperCase();
-  const openrouter = url.hostname === "openrouter.ai" && url.pathname.endsWith("/messages") && method === "POST";
+  const door = anthropicDoorOf(url.href)?.provider ?? null;
+  const openrouter = door === "openrouter" && url.pathname.endsWith("/messages") && method === "POST";
   const falSubmit = url.hostname === "queue.fal.run" && method === "POST";
   if (!openrouter && !falSubmit) {
-    if (["api.anthropic.com", "api.openai.com"].includes(url.hostname) || url.hostname.startsWith("bedrock-runtime.")) {
+    if (door === "anthropic" || door === "bedrock" || url.hostname === "api.openai.com") {
       write({ door: url.hostname, refused: true, usd: 0, note: "not this stage's door" });
       return refuse("only OpenRouter (pinned) and fal are this stage's doors");
     }
