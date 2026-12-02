@@ -1,0 +1,128 @@
+{
+ "campaignId": "2882c637-7eb5-4d94-8953-7625bfa2b420",
+ "at": "2026-12-02T07:36:24.333Z",
+ "passed": 24,
+ "of": 24,
+ "results": [
+  {
+   "name": "desktop: the game route mounts the surface",
+   "ok": true,
+   "detail": "scene"
+  },
+  {
+   "name": "desktop: the box is docked under the picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: a hotspot click opens the verbs that fit it",
+   "ok": true,
+   "detail": "look · use"
+  },
+  {
+   "name": "desktop: the verb writes the sentence into the box",
+   "ok": true,
+   "detail": "\"I examine Pines.\""
+  },
+  {
+   "name": "desktop: the map tab mounts the region or town map",
+   "ok": true,
+   "detail": "region"
+  },
+  {
+   "name": "desktop: a mark click writes «We go to …»",
+   "ok": true,
+   "detail": "\"We go to Gullhaven.\""
+  },
+  {
+   "name": "desktop: «Text only» shows the classic screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: the surface comes back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: the journal drawer opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: a fight on record mounts the battle with the docked box",
+   "ok": true,
+   "detail": "106 legal moves"
+  },
+  {
+   "name": "desktop: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "desktop: no off-site requests",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the game route mounts the surface",
+   "ok": true,
+   "detail": "scene"
+  },
+  {
+   "name": "phone: the box is docked under the picture",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a hotspot click opens the verbs that fit it",
+   "ok": true,
+   "detail": "look · use"
+  },
+  {
+   "name": "phone: the verb writes the sentence into the box",
+   "ok": true,
+   "detail": "\"I examine Pines.\""
+  },
+  {
+   "name": "phone: the map tab mounts the region or town map",
+   "ok": true,
+   "detail": "region"
+  },
+  {
+   "name": "phone: a mark click writes «We go to …»",
+   "ok": true,
+   "detail": "\"We go to Gullhaven.\""
+  },
+  {
+   "name": "phone: «Text only» shows the classic screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the surface comes back",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: the journal drawer opens",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: a fight on record mounts the battle with the docked box",
+   "ok": true,
+   "detail": "106 legal moves"
+  },
+  {
+   "name": "phone: no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "phone: no off-site requests",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
