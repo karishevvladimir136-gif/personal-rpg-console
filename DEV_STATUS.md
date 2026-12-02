@@ -8,6 +8,34 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MERGE_PLAY_2 — one branch for the owner's test game (`claude/play-2`) — 2026-12-02
+
+Branch `claude/play-2` from `claude/engine-2d-3a` (c2ca5c57): `engine-2d-3b`, `engine-2d-3c`, `two-hands-1`,
+`engine-town-0`, `dm-layer-2` merged by hand (two conflicts, both this file); `effects-1` not in (no report yet).
+Implementation complete; **owner acceptance pending** — his own test game (`docs/PLAY_PROMPT.md`). Report:
+`docs/runs/merge-play-2-report.md`; progress `docs/runs/merge-play-2-progress.md`.
+
+- **Built on the merge:** the owner's six decisions (tokens default, `#` grid, side colours from the palette, the three
+  adding paintings out, Sunburst for scenes / Nano for maps, the town detail pass); the player's six notes (the hour, the
+  change list, journal facts, out-of-game notes, the DC ladder, the length line); amendment 10 (a)–(f) and the wizard's
+  «Loading Worlds…» race; the office/signpost/bridge layout lines; one look for two painters (the grade, the map twin, the
+  palette words); quiet hotspots; the (b) render first and the maps in the place lifecycle; the ribbon and the layout
+  slider; the roll card, the damage card with its dice, the turn toast.
+- **Areas:** `src/components/play-surface/*`, `src/lib/live2d-gl/*`, `src/lib/live2d/engine/*`, `src/lib/server/media/*`,
+  `src/lib/visual-frame/{place-painters,palette,palette-card,look}.ts`, `src/lib/gameplay/dm-loop/*` (difficulty, place
+  things, roles), `src/lib/ui/{campaign-view,world-style-prefs}.ts`, `src/components/adventures/worlds.tsx`; tests
+  `tests/merge-play-2*.test.mjs`. No migration.
+- **Verification:** see the report (typecheck, zero-warning lint, build, the full suite's count, `check:researcher`, the
+  headless checks of every route, the paid walk-through on the surface).
+- **Known issues:** the first send after the campaign's hidden-layer prep lands can be refused «Campaign records changed»
+  (one «Try again»; the prep's DM-private write bumps the play revision) — next stage; the app has no path that makes token
+  pictures or battle paintings yet (procedural figures and tiles in play); the damage dice reach the card through the roll
+  line (no schema change).
+- **Recommended next step:** the owner plays `docs/PLAY_PROMPT.md` and fills `docs/runs/play-2-owner-notes.md`; then the
+  fixes from his notes, and the small `effects-1` merge when its report is in.
+
+---
+
 ## ENGINE_2D_3C — three ways to paint a scene, GPT as a painter, towns by the water — 2026-12-02
 
 Branch `claude/engine-2d-3c` from `claude/engine-2d-3a` (c2ca5c57); preview stage, not the play line. Implementation
