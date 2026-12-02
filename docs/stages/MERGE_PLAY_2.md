@@ -231,3 +231,12 @@ rubble, straw, soot, chains, stains, moss, cracked flags — nothing that a hand
 checks it as before (things found / lost; a painted prop that is not on record counts as «other»). The report shows the
 seven 3B fights repainted with the clause beside the old paintings, and the owner's test game puts its first fight beside
 this reference by eye.
+
+## Amendment 14 (2026-12-01 22:42 LA, the owner on their narration: «текст у них хороший… нормальный язык, и сообщения не по 3 листа. хороший RPG-язык без выворотов») — length and register defaults
+Their plainness is a setting (their campaign's context blocks: «simple, clear language, avoid metaphors», «short
+responses, 1–2 paragraphs»). On the merged branch, step 3's length reminder becomes a **default register for English**
+beside the voice layer: a turn is one to two paragraphs unless a scene change or a fight asks for more; plain words,
+no figures of speech stacked on each other, no re-describing what the hero just did; a companion's line short, with its
+avatar; «What do you do?» or a concrete prompt at the end. Exposed as one setting, «Narration: plain · literary», default
+**plain**, the DM_LAYER_2 run's register being the literary one (the owner compares the two in his test game and says).
+The Russian register keeps VOICE's rules; the same length default applies.
