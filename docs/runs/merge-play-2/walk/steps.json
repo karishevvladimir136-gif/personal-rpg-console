@@ -561,5 +561,219 @@
     "detail": "r1 asked"
    }
   ]
+ },
+ {
+  "n": 10,
+  "verb": "typed",
+  "clicked": null,
+  "sentence": "I take the dyke road north to the ruined beacon tower, crossbow loaded, to find the wreckers who have been taking the town's salt.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": false,
+  "dmTurnS": 47.999,
+  "walk": [
+   "walking"
+  ],
+  "arrivedS": 55.292,
+  "opened": {
+   "view": "scene",
+   "location": "12b258d1-9b6f-515b-96cf-9aaedfbda499"
+  },
+  "placeAfter": "The ruined beacon tower",
+  "moved": true,
+  "view": "scene",
+  "stage": "sketched",
+  "painting": "asked",
+  "layout": "2d",
+  "cards": {
+   "roll": 0,
+   "damage": 0,
+   "change": 0,
+   "toast": 0,
+   "page": "open"
+  },
+  "retriedAfterConflict": false,
+  "mapStage": "",
+  "mapPainting": "no",
+  "sketchFromSendS": 102.644,
+  "sketchFromArrivalS": 47.352,
+  "paintFromSendS": null,
+  "paintFromArrivalS": null,
+  "lookahead": [
+   "The ruined beacon tower",
+   "The dyke road",
+   "Cobb's Waystation"
+  ],
+  "timeline": [
+   {
+    "t": 48.791,
+    "event": "stage",
+    "place": "The ruined beacon tower",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 48.791,
+    "event": "stage",
+    "place": "The dyke road",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 48.791,
+    "event": "stage",
+    "place": "Cobb's Waystation",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 48.791,
+    "event": "map-stage",
+    "place": "map:region:known",
+    "stage": "unknown",
+    "detail": "5bvbrk none"
+   },
+   {
+    "t": 48.791,
+    "event": "map-stage",
+    "place": "map:town:ba897231-9036-5228-80f1-dc97bbafb95c",
+    "stage": "unknown",
+    "detail": "1wkgsy none"
+   },
+   {
+    "t": 48.791,
+    "event": "ask-sheet",
+    "place": "The ruined beacon tower"
+   },
+   {
+    "t": 48.794,
+    "event": "ask-sheet",
+    "place": "The dyke road"
+   },
+   {
+    "t": 48.799,
+    "event": "ask-sheet",
+    "place": "Cobb's Waystation"
+   },
+   {
+    "t": 56.832,
+    "event": "sheet",
+    "place": "The dyke road",
+    "detail": "prepared"
+   },
+   {
+    "t": 56.989,
+    "event": "stage",
+    "place": "The dyke road",
+    "stage": "prepared",
+    "detail": "r1 none"
+   },
+   {
+    "t": 67.929,
+    "event": "ask-sketch",
+    "place": "The dyke road",
+    "detail": "r1"
+   },
+   {
+    "t": 67.936,
+    "event": "sheet",
+    "place": "The ruined beacon tower",
+    "detail": "prepared"
+   },
+   {
+    "t": 67.936,
+    "event": "sheet",
+    "place": "Cobb's Waystation",
+    "detail": "prepared"
+   },
+   {
+    "t": 68.346,
+    "event": "sketch",
+    "place": "The dyke road",
+    "detail": "painting"
+   },
+   {
+    "t": 68.368,
+    "event": "stage",
+    "place": "The ruined beacon tower",
+    "stage": "prepared",
+    "detail": "r1 none"
+   },
+   {
+    "t": 68.368,
+    "event": "stage",
+    "place": "Cobb's Waystation",
+    "stage": "prepared",
+    "detail": "r1 none"
+   },
+   {
+    "t": 79.125,
+    "event": "ask-sketch",
+    "place": "The ruined beacon tower",
+    "detail": "r1"
+   },
+   {
+    "t": 90.337,
+    "event": "ask-sketch",
+    "place": "Cobb's Waystation",
+    "detail": "r1"
+   },
+   {
+    "t": 90.411,
+    "event": "stage",
+    "place": "The dyke road",
+    "stage": "sketched",
+    "detail": "r1 asked"
+   },
+   {
+    "t": 90.413,
+    "event": "sketch",
+    "place": "The ruined beacon tower",
+    "detail": "painting"
+   },
+   {
+    "t": 101.556,
+    "event": "sketch",
+    "place": "Cobb's Waystation",
+    "detail": "painting"
+   },
+   {
+    "t": 103.535,
+    "event": "stage",
+    "place": "The ruined beacon tower",
+    "stage": "sketched",
+    "detail": "r1 asked"
+   },
+   {
+    "t": 105.289,
+    "event": "stage",
+    "place": "Cobb's Waystation",
+    "stage": "sketched",
+    "detail": "r1 asked"
+   },
+   {
+    "t": 110.776,
+    "event": "stage",
+    "place": "The dyke road",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 143.253,
+    "event": "stage",
+    "place": "The ruined beacon tower",
+    "stage": "visited",
+    "detail": "r1 ready"
+   },
+   {
+    "t": 156.505,
+    "event": "stage",
+    "place": "Cobb's Waystation",
+    "stage": "painted",
+    "detail": "r1 ready"
+   }
+  ]
  }
 ]
