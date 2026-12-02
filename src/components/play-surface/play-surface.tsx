@@ -412,7 +412,12 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             </>
           )}>
           <div className={s.boxWrap} onFocus={(event) => { if ((event.target as HTMLElement).tagName === "TEXTAREA") setTyping(true); }}
-            onBlur={(event) => { if ((event.target as HTMLElement).tagName === "TEXTAREA") setTyping(false); }}>
+            onBlur={(event) => {
+              if ((event.target as HTMLElement).tagName !== "TEXTAREA") return;
+              // MERGE_PLAY_2: on a phone the picture is a strip while typing; it unfolds a moment after the box loses focus,
+              // so a tap that blurred the box (the slider, «Page», a card) lands on what was under the finger
+              window.setTimeout(() => setTyping(document.activeElement?.tagName === "TEXTAREA"), 350);
+            }}>
             {note && <p className={r.note} role="status">{note}</p>}
             {runtime.error && <p role="alert" className={r.error}>{c.t(runtime.error)}</p>}
             {play?.startupPending && (

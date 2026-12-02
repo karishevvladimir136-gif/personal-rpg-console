@@ -79,6 +79,10 @@ if (!process.env.SKIP1) {
 // (2) the records move the party: the figure walks, then the place opens; (3) reduced motion: the place opens at once
 for (const [reduced, to, label] of [[false, seed.places.hollow, "Brine Hollow"], [true, seed.places.pinewood, "the Pinewood Road"]]) {
   const { context, page, errors } = await open(reduced);
+  // MERGE_PLAY_2: every change of data-walk is recorded as it happens (a MutationObserver), not only when a sample lands —
+  // with software GL's long frames a 3 s walk could fall between two samples
+  await page.evaluate(() => { const el = document.querySelector('[data-testid="play-surface"]'); window.__walks = [];
+    new MutationObserver(() => window.__walks.push(el.getAttribute("data-walk") ?? "")).observe(el, { attributes: true, attributeFilter: ["data-walk"] }); });
   const move = await page.evaluate(async ({ campaignId, to }) => {
     const play = await (await fetch(`/api/campaigns/${campaignId}/play`)).json();
     const response = await fetch(`/api/campaigns/${campaignId}/turns`, { method: "POST", headers: { "content-type": "application/json" },
@@ -90,6 +94,8 @@ for (const [reduced, to, label] of [[false, seed.places.hollow, "Brine Hollow"],
   const seen = await watch(page, 40000, (el, target) => !el.getAttribute("data-walk") && el.getAttribute("data-location") === target, to);
   await page.waitForTimeout(800);
   await page.screenshot({ path: path.join(outDir, reduced ? "walk-4-reduced.png" : "walk-3-arrived.png"), timeout: 120000 });
+  const observed = await page.evaluate(() => window.__walks ?? []);
+  for (const walk of observed) if (walk) seen.splice(-1, 0, { walk });
   const last = seen.at(-1);
   if (process.env.DEBUG) console.log(JSON.stringify(seen.filter((row, i) => i === 0 || row.walk !== seen[i - 1].walk || row.location !== seen[i - 1].location || row.view !== seen[i - 1].view)));
   if (!reduced) {
