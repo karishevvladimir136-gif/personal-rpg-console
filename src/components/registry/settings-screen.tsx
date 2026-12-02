@@ -27,6 +27,7 @@ import { MusicBlock } from "./music-settings";
 import { Panel, Plate, registry as r, Segmented, Switch, useCopy, useSubjectImage, type SubjectRef } from "./primitives";
 import { OwnerSecretsPanel } from "./owner-secrets";
 import { LookOfWorld } from "../bootstrap/look-step";
+import { WorldStyleControls } from "../play-surface/world-style-controls";
 import s from "./settings.module.css";
 
 type ProviderInfo = { fal: { configured: boolean; persistence: boolean }; openai?: { configured: boolean } } | null;
@@ -688,6 +689,8 @@ function StylePanel({ data, samples }: { data: CampaignSnapshot; samples: (Subje
               <LookOfWorld language={data.settings.values.language === "ru" ? "ru" : "en"} campaignId={data.campaign.id} preview={!!pictures?.preview}
                 initialWords={active?.styleText ?? ""} onSaved={() => void pictures?.refresh()} />
             </details>
+            {/* MERGE_PLAY_2 contract 4: the grade's strength, «Show all hotspots», the long reply's page (this device). */}
+            <WorldStyleControls campaignId={data.campaign.id} />
             {versions.length > 0 && (
               <details>
                 <summary className={r.small}>{c(`Версии стиля (${versions.length})`, `Style versions (${versions.length})`)}</summary>

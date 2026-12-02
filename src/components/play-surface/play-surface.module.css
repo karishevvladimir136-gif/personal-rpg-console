@@ -1,8 +1,12 @@
-/* TWO_HANDS_1 Part 1: the play surface — the picture fills the screen, the box docked under it, drawers at the side. */
+/* TWO_HANDS_1 Part 1: the play surface — the picture, drawers at the side. MERGE_PLAY_2 amendment 7 (TWO_HANDS §6): the
+   DM's reply lives in the ribbon beside the picture (desktop: right, phone: below), the box at the ribbon's foot; the
+   layout slider sets the columns (2D 70/30, hybrid 50/50; classic mounts the classic screen); a big reply opens the
+   page with the picture as a corner card. */
 .surface { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 72px); min-height: 520px; gap: 0; }
 .surface[data-drawer="open"] { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); }
-.stage { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0d0c0b; }
-.picture { position: relative; flex: 1 1 auto; min-height: 220px; }
+.stage { position: relative; display: grid; grid-template-columns: var(--surface-columns, minmax(0, 70fr) minmax(320px, 30fr)); grid-template-rows: minmax(0, 1fr);
+  min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #0d0c0b; container-type: inline-size; }
+.picture { position: relative; grid-column: 1; grid-row: 1; min-width: 0; min-height: 220px; overflow: hidden; }
 .gl { position: absolute; inset: 0; }
 .fadeIn { animation: two-hands-fade-in 1s ease both; }
 @keyframes two-hands-fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -36,13 +40,54 @@
 .notice { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; padding: 24px; color: #cbbfa6; text-align: center; font-size: 15px; }
 .notice p { max-width: 420px; margin: 0 auto 10px; }
 
-/* The docked box: the latest turn above one line that grows. */
-.boxWrap { flex: 0 0 auto; max-height: 40%; overflow: auto; padding: 8px 12px 10px; border-top: 1px solid var(--line); background: var(--panel, #171411); }
-.box { min-width: 0; }
-.box :global(.gameplay-channel) { display: flex; flex-direction: column; gap: 6px; }
-.box :global(.session-saved-turn) { max-height: 22vh; overflow: auto; }
-.box :global(.field > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.box textarea { min-height: 2.6em; max-height: 9em; field-sizing: content; resize: none; }
+/* The cards at the picture's edge (amendment 9): bottom right, over the picture's margin, never over the ribbon. */
+.edge { grid-column: 1; grid-row: 1; z-index: 4; align-self: end; justify-self: end; display: flex; max-height: calc(100% - 64px); margin: 0 10px 10px 0; pointer-events: none; }
+.edge > * { pointer-events: auto; }
+
+/* The ribbon: one scroll column — the head (the clock, the page flip, the slider) sticks to its top, the current turn
+   comes first, the turn's changes and notes after it, then the earlier turns; the box's form sticks to its foot. The
+   composer's own parts are laid into this column (display: contents), so one composer keeps one draft and one stream. */
+.ribbon { --pad-l: 14px; --pad-r: 14px; grid-column: 2; grid-row: 1; position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0;
+  overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--pad-r) 0 var(--pad-l); border-left: 1px solid var(--line); background: var(--panel, #171411); scrollbar-width: thin; }
+.ribbonHead { order: 0; position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad-l));
+  padding: 8px var(--pad-r) 8px var(--pad-l); border-bottom: 1px solid var(--line); background: #1a1511f5; }
+.clock { color: var(--brass-hi, #e7c47d); font-family: var(--f-display); font-size: 15px; white-space: nowrap; }
+.headButton { min-height: 32px; padding: 0 10px; border: 1px solid #6b5535; border-radius: 6px; background: #14110e; color: #efe6d4; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.headButton[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.headButton kbd { margin-left: 4px; padding: 0 5px; border: 1px solid #6b5535; border-radius: 4px; color: #cbbfa6; font-family: var(--f-mono); font-size: 13px; }
+.slider { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #6b5535; border-radius: 999px; background: #14110e; }
+.slider button { min-height: 30px; padding: 0 11px; border: 0; border-radius: 999px; background: transparent; color: #cbbfa6; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.slider button[aria-pressed="true"] { background: var(--brass, #cfa860); color: #16110d; font-weight: 600; }
+.slider button:focus-visible { outline: 2px solid var(--brass-hi, #e7c47d); outline-offset: 1px; }
+
+.boxWrap { display: contents; }
+.boxWrap > * { order: 3; }
+.box { display: contents; }
+.ribbon :global(.gameplay-channel) { display: contents; }
+.ribbon :global(.gameplay-channel) > * { order: 3; }
+.ribbon :global(.gameplay-channel) > :global(.session-saved-turn) { order: 1; padding-top: 10px; }
+.ribbon .afterTurn { order: 2; display: flex; flex-direction: column; gap: 8px; }
+.afterTurn:empty { display: none; }
+.ribbon :global(.gameplay-channel) > form { order: 5; position: sticky; bottom: 0; z-index: 3; margin: auto calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad-l));
+  padding: 8px var(--pad-r) 10px var(--pad-l); border-top: 1px solid var(--line); background: var(--panel, #171411); }
+.ribbon :global(.field > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ribbon textarea { min-height: 2.6em; max-height: 9em; field-sizing: content; resize: none; }
+.ribbon :global(.gameplay-narration .prose) { font-size: 17px; line-height: 1.6; }
+.history { order: 4; display: flex; flex-direction: column; gap: 16px; padding: 12px 0 14px; border-top: 1px dashed var(--line); }
+.historyTurn { opacity: 0.9; }
+.historyMore { align-self: flex-start; color: var(--brass, #cfa860); font-size: 14px; }
+
+/* A big reply (§6 item 3): the ribbon opens full — a turned page in a book-line column — and the picture waits as a
+   card in the corner until the next turn (a click on it, the head's button or «F» brings it back). */
+.surface[data-page="open"] .stage { --corner-w: clamp(180px, 22cqw, 300px); grid-template-columns: minmax(0, 1fr); }
+.surface[data-page="open"] .ribbon { grid-column: 1; border-left: 0; --pad-l: max(16px, calc((100cqw - 720px) / 2)); --pad-r: max(calc(var(--corner-w) + 28px), calc((100cqw - 720px) / 2)); }
+.surface[data-page="open"] .picture { position: absolute; z-index: 6; top: 56px; right: 12px; width: var(--corner-w); min-height: 0; aspect-ratio: 16 / 9;
+  border: 1px solid var(--brass-dim, #8d7142); border-radius: 10px; box-shadow: 0 10px 28px #000c; }
+.surface[data-page="open"] .picture > :not(.gl):not(.cornerBack) { display: none; }
+.surface[data-page="open"] .edge { position: absolute; z-index: 5; top: calc(68px + var(--corner-w) * 9 / 16); right: 12px; width: var(--corner-w); max-height: calc(100% - 140px - var(--corner-w) * 9 / 16); margin: 0; }
+.cornerBack { position: absolute; inset: 0; z-index: 5; display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px 8px; border: 0; background: linear-gradient(180deg, transparent 55%, #000b);
+  color: #efe6d4; font: inherit; font-size: 13px; cursor: pointer; }
+.cornerBack:focus-visible { outline: 2px solid var(--brass-hi, #e7c47d); outline-offset: -2px; }
 
 /* Drawers: the journal and the sheet at the side (desktop), a sheet from below (phone). */
 .drawer { min-width: 0; min-height: 0; overflow: auto; margin-left: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel, #171411); }
@@ -51,15 +96,24 @@
 .drawer :global(.session-saved-turn) { margin-bottom: 12px; }
 .textToggle { display: flex; justify-content: flex-end; margin: 0 0 8px; }
 
+/* Phone (§6 item 5): the picture on top (16:9), the cards under it, the ribbon under them with the box at the bottom;
+   typing (or an open page) folds the picture to a strip — the canvas keeps its size and is only clipped. */
 @media (max-width: 760px) {
-  .surface, .surface[data-drawer="open"] { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; }
-  .stage { border-radius: 8px; }
-  .picture { flex: 0 0 auto; height: 56vh; min-height: 260px; }
-  .boxWrap { max-height: none; }
+  .surface, .surface[data-drawer="open"] { grid-template-columns: minmax(0, 1fr); height: calc(100dvh - 64px); min-height: 460px; }
+  .stage, .surface[data-page="open"] .stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); border-radius: 8px; }
+  .picture, .surface[data-page="open"] .picture { position: relative; z-index: auto; top: auto; right: auto; grid-column: 1; grid-row: 1; width: auto; min-height: 0; aspect-ratio: 16 / 9;
+    border: 0; border-radius: 0; box-shadow: none; transition: height 0.18s ease; }
+  .edge, .surface[data-page="open"] .edge { position: static; grid-column: 1; grid-row: 2; align-self: stretch; justify-self: stretch; width: auto; max-height: none; margin: 0; border-bottom: 1px solid var(--line); }
+  .ribbon, .surface[data-page="open"] .ribbon { --pad-l: 12px; --pad-r: 12px; grid-column: 1; grid-row: 3; border-left: 0; }
+  .surface[data-typing="yes"] .picture, .surface[data-page="open"] .picture { aspect-ratio: auto; height: 64px; }
+  .surface[data-typing="yes"] .gl, .surface[data-page="open"] .gl { inset: auto 0; top: 50%; height: calc(100vw * 9 / 16); transform: translateY(-50%); }
+  .surface[data-typing="yes"] .picture > :not(.gl):not(.bar) { display: none; }
+  .surface[data-typing="yes"] .edge { display: none; }
   .drawer { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; max-height: 72vh; margin: 0; border-radius: 14px 14px 0 0; box-shadow: 0 -8px 24px #000c; }
   .row { bottom: 6px; max-width: calc(100% - 16px); }
-  .exits { bottom: 56px; max-width: calc(100% - 16px); }
+  .exits { bottom: 8px; max-width: calc(100% - 16px); }
   .bar { gap: 4px; }
   .title { font-size: 14px; }
+  .ribbon :global(.gameplay-narration .prose) { font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .fadeIn { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .fadeIn { animation: none; } .picture { transition: none; } }

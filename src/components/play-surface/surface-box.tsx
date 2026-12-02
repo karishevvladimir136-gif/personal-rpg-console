@@ -9,9 +9,10 @@ import type { TimelineFence } from "@/lib/saves/contracts";
 import { GameplayComposer } from "../gameplay-composer";
 import s from "./play-surface.module.css";
 
-// TWO_HANDS_1 Part 1: the text box docked at the bottom of the picture — the same composer as the text screen (the
-// same draft, the same send, the same turn). One line that grows; Enter sends, Shift+Enter breaks the line. A click on
-// the surface writes its sentence into this box's draft (replacing an untouched draft); nothing is sent by a click.
+// TWO_HANDS_1 Part 1: the text box — the same composer as the text screen (the same draft, the same send, the same
+// turn). MERGE_PLAY_2 amendment 7: it lives in the ribbon — its turn at the ribbon's top, its form at the ribbon's foot.
+// One line that grows; Enter sends, Shift+Enter breaks the line. A click on the surface writes its sentence into this
+// box's draft (replacing an untouched draft); nothing is sent by a click.
 
 /** Put a sentence into the composer's own saved draft (the composer reads it when it remounts). False while a turn is
  * in flight (its words are kept as they are) or when the draft cannot be stored. */
@@ -22,7 +23,7 @@ export function writeSentence(input: { campaignId: string; timeline: TimelineFen
   return saveJournal(storage, journalKey(input.campaignId, "game", null, input.timeline), { ...journal, timeline: input.timeline, text: input.text });
 }
 
-export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend }: {
+export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm" }: {
   play: PlaySnapshot;
   nonce: number;
   onSaved: () => Promise<void>;
@@ -34,6 +35,8 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
   focusNonce: number;
   /** The words in the box as the turn is sent (Enter or Send): the surface starts the walk of a «go» sentence. */
   onSend?: (text: string) => void;
+  /** The DM option «Броски спутников», as the text screen passes it. */
+  companionRolls?: "dm" | "player";
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -57,7 +60,8 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
         (target as HTMLTextAreaElement).form?.requestSubmit();
       }}>
       <GameplayComposer key={`surface:${nonce}`} play={play} mode="game" companionId={null} compact followLatest onSaved={onSaved}
-        onLiveView={onLiveView} showLiveView={false} beforeInput={beforeInput} resolveSend={resolveSend} onDraftText={onDraftText} turnFrames={false} />
+        onLiveView={onLiveView} showLiveView={false} beforeInput={beforeInput} resolveSend={resolveSend} onDraftText={onDraftText} turnFrames={false}
+        companionRolls={companionRolls} />
     </div>
   );
 }

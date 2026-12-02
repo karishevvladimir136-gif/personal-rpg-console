@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentProps, type ComponentType, type CSSProperties, type RefObject } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import type { MapPlacement } from "@/lib/map/placement-contracts";
@@ -15,7 +15,8 @@ import { acceptIntent, stateIntents, type EngineState } from "@/lib/live2d/engin
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import { intentSentence, onlyVerb, thingOfIntent, verbsFor, VERB_WORDS, type SurfaceThing, type Verb } from "@/lib/live2d/engine/intent-sentence";
-import { currentSession, heroOf, inCombat, partyOf, questsOf } from "@/lib/ui/campaign-view";
+import { currentSession, heroOf, inCombat, partyOf, questsOf, worldClock } from "@/lib/ui/campaign-view";
+import { layoutColumns, useSurfaceLayout, useWorldStylePrefs, type SurfaceLayout } from "@/lib/ui/world-style-prefs";
 import { RecordBoundary } from "../persistent-records";
 import { useCampaignData } from "../persistence-context";
 import { useGameplayRuntime } from "../gameplay-runtime";
@@ -27,11 +28,15 @@ import { SessionEnd } from "../registry/session-end";
 import { useSessionMemory } from "../session-memory-runtime";
 import { useChrome, useDmSettings, type CampaignScreenId } from "../registry/shell";
 import { Gauge, registry as r, useCopy } from "../registry/primitives";
-import { activeEncounter } from "../live2d/battle/battle-model";
+import { activeEncounter, battleView } from "../live2d/battle/battle-model";
 import { battleStateOf, defaultView, mapViewOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
 import { SurfaceBox, writeSentence } from "./surface-box";
 import { usePlaceLifecycle } from "./use-place-lifecycle";
 import { useWalk } from "./use-walk";
+import { historyTurns, isBigReply, placeOnPicture, pulseKeysOf, speechLinesOf, topTurnId, turnSignals, turnToastOf, wordCount, type SpeechLine } from "./ribbon-model";
+import { turnCards } from "./turn-cards";
+import { DEFAULT_ACCENT, SpeechLines, SurfaceCards, TurnToast } from "./surface-cards";
+import { LayoutSlider, Ribbon } from "./ribbon";
 import s from "./play-surface.module.css";
 
 // TWO_HANDS_1 Part 1 (docs/TWO_HANDS.md §1, «one loop, two hands»): the play screen is the surface — the region or town
@@ -39,40 +44,38 @@ import s from "./play-surface.module.css";
 // docked under the picture; the journal and the sheet as drawers. A click is a sentence that enters the same turn as
 // typed text: hover names a thing, a click opens the verbs that fit it, the verb writes the sentence into the box, Enter
 // sends it. No state lives here that is not on record: the view tabs and drawers are navigation only.
-const GlScene = dynamic(() => import("../live2d/engine/gl-scene"), { ssr: false });
+const GlSceneHost = dynamic(() => import("../live2d/engine/gl-scene"), { ssr: false });
+/** MERGE_PLAY_2 contract 3 (amendment 5): quiet hotspots — the GL worker adds these props to `GlScene`; until the hosts
+ * meet at integration they are passed through this widened type (a host without them ignores them). */
+type QuietHotspots = { showAllHotspots?: boolean; pulse?: readonly string[]; quietFocus?: boolean; accent?: string };
+const GlScene = GlSceneHost as ComponentType<ComponentProps<typeof GlSceneHost> & QuietHotspots>;
 const GlRegion = dynamic(() => import("../live2d/engine/gl-region"), { ssr: false });
 const GlBattleMap = dynamic(() => import("../live2d/engine/gl-battle-map"), { ssr: false });
 
-const TEXT_ONLY_KEY = "rpg-surface-text-only-v1";
-
-/** The «Game» route: the surface, or — the «text only» toggle, remembered on this device — the classic screen. */
+/** The «Game» route: the surface in the 2D or hybrid position, or — the slider's classic position, remembered per campaign
+ * on this device (MERGE_PLAY_2 amendment 7; TWO_HANDS_1's «Text only» became this stop) — the classic screen. */
 export function PlaySurfaceRoute() {
   return <RecordBoundary>{(data) => <SurfaceOrText key={data.campaign.id} data={data} />}</RecordBoundary>;
 }
 
 function SurfaceOrText({ data }: { data: CampaignSnapshot }) {
-  const c = useCopy();
-  const [textOnly, setTextOnly] = useState(false);
-  useEffect(() => {
-    let stored = false;
-    try { stored = window.localStorage.getItem(TEXT_ONLY_KEY) === "1"; } catch { /* the default stays */ }
-    if (stored) queueMicrotask(() => setTextOnly(true));
-  }, []);
-  const choose = (value: boolean) => {
-    setTextOnly(value);
-    try { window.localStorage.setItem(TEXT_ONLY_KEY, value ? "1" : "0"); } catch { /* the choice lasts this page only */ }
+  const { layout, setLayout } = useSurfaceLayout(data.campaign.id);
+  // The surface position the classic stop returns to (this page; 2D after a reload).
+  const [back, setBack] = useState<Exclude<SurfaceLayout, "classic">>("2d");
+  const choose = (next: SurfaceLayout) => {
+    if (layout !== "classic") setBack(layout);
+    else if (next !== "classic") setBack(next);
+    setLayout(next);
   };
-  if (textOnly) return (
+  if (layout === "classic") return (
     <>
-      <div className={s.textToggle}>
-        <button type="button" className={r.btnGhost} data-testid="surface-toggle" aria-pressed="true" onClick={() => choose(false)}>
-          {c("Карта и сцена", "Map and scene")}
-        </button>
+      <div className={s.textToggle} data-layout="classic">
+        <LayoutSlider layout="classic" onChange={choose} back={back} />
       </div>
       <RegistryGame data={data} />
     </>
   );
-  return <PlaySurface data={data} onTextOnly={() => choose(true)} />;
+  return <PlaySurface data={data} layout={layout} onLayout={choose} />;
 }
 
 type Picked = { thing: SurfaceThing; verbs: Verb[]; destination: string | null };
@@ -96,7 +99,29 @@ function useQuietPictures() {
   return { value, set };
 }
 
-function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly: () => void }) {
+/** The picture's box in CSS pixels (for the speech lines by the figures). */
+function useBoxSize(ref: RefObject<HTMLElement | null>) {
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      const box = entry?.contentRect;
+      if (box) setSize((old) => (old && old.width === Math.round(box.width) && old.height === Math.round(box.height) ? old : { width: Math.round(box.width), height: Math.round(box.height) }));
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [ref]);
+  return size;
+}
+
+/** A key pressed outside any text field (the page flip's key never fights typing). */
+const typingTarget = (target: EventTarget | null) => {
+  const element = target as HTMLElement | null;
+  return !!element && (element.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(element.tagName));
+};
+
+function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layout: Exclude<SurfaceLayout, "classic">; onLayout: (next: SurfaceLayout) => void }) {
   const c = useCopy();
   const chrome = useChrome();
   const runtime = useGameplayRuntime();
@@ -105,6 +130,10 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   const campaignId = data.campaign.id;
   const language: EngineLanguage = c.language === "ru" ? "ru" : "en";
   const href = (screen: CampaignScreenId) => chrome?.href?.(screen) ?? `/campaigns/${encodeURIComponent(campaignId)}/${screen}`;
+  // MERGE_PLAY_2 contract 4: Settings → World style on this device (the grade's strength, «Show all hotspots», N).
+  const prefs = useWorldStylePrefs(campaignId);
+  // Contract 5: the state builders fill the painting's grade from the campaign's reference at this strength.
+  const grade = useMemo(() => ({ gradeStrength: prefs.gradeStrength }), [prefs.gradeStrength]);
 
   // The records the screens are drawn from: the 2D board (sheets, hotspots, the region prep) and the atlas placements.
   const [board, setBoard] = useState<Live2dBoard>(() => emptyLive2dBoard(campaignId));
@@ -129,7 +158,7 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   const basis = `${currentId}:${fighting}`;
   const [chosen, setChosen] = useState<{ view: SurfaceView; basis: string } | null>(null);
   // Part 3: while the party walks, the map that holds both places is the view (the walk decides when the place opens).
-  const fight = useMemo(() => (fighting ? battleStateOf({ play, snapshot: data, board, language }) : null), [fighting, play, data, board, language]);
+  const fight = useMemo(() => (fighting ? battleStateOf({ ...grade, play, snapshot: data, board, language }) : null), [fighting, play, data, board, language, grade]);
   const [heading, setHeading] = useState<{ id: string; basis: string } | null>(null);
   const toward = heading && heading.basis === basis ? heading.id : null;
   const busy = !!play?.turns.some(isUnresolved);
@@ -154,11 +183,11 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
     const picture = pictures?.board.pictures.find((row) => row.id === pictureId && row.status === "ready");
     return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(pictureId)}`, width: picture?.width ?? 1376, height: picture?.height ?? 768 };
   }, [pictures, campaignId]);
-  const scene = useMemo(() => (view.kind === "scene" ? sceneStateOf({ snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
-    [view, data, board, presentIds, language, pictureOf]);
+  const scene = useMemo(() => (view.kind === "scene" ? sceneStateOf({ ...grade, snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
+    [view, data, board, presentIds, language, pictureOf, grade]);
   const travel = walk.view ? walk.travel : null;
-  const region = useMemo(() => (view.kind === "map" ? regionStateOf({ tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel }) : null),
-    [view, tree, placements, board, language, travel]);
+  const region = useMemo(() => (view.kind === "map" ? regionStateOf({ ...grade, tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel }) : null),
+    [view, tree, placements, board, language, travel, grade]);
   const battle = view.kind === "battle" ? walk.walkedBattle : null;
   const current: EngineState | null = scene?.state ?? region ?? battle;
   const currentRef = useRef(current);
@@ -229,18 +258,84 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
   const title = scene?.state.title ?? region?.title ?? battle?.title ?? data.locations.find((row) => row.id === currentId)?.name ?? data.campaign.title;
   const viewName = view.kind === "battle" ? "battle" : view.kind === "scene" ? "scene" : view.scale;
 
+  // ---- MERGE_PLAY_2 amendment 7: the ribbon, the big reply, the cards, the speech lines, the pulse ----
+  const hero = heroOf(data, play);
+  const turns = useMemo(() => play?.turns ?? [], [play]);
+  const topId = topTurnId(turns, liveView?.operationId ?? null);
+  const topTurn = turns.find((turn) => turn.id === topId) ?? null;
+  const liveTop = liveView && liveView.operationId === topId ? liveView : null;
+  // The saved story turn of the top (its narration names things and people; its record holds the rolls and changes).
+  const savedTop = topTurn?.status === "committed" ? topTurn : null;
+  const narration = savedTop?.narration ?? null;
+  // §6 item 3: a big reply this page watched arrive (never one only read back after a reload) opens the page until
+  // the next turn; the key or the head's button flips it by hand.
+  const signals = savedTop ? turnSignals(savedTop.changes) : turnSignals(liveTop?.changes);
+  const bigAuto = !!liveTop && isBigReply({ words: wordCount(liveTop.text || topTurn?.narration || ""), threshold: prefs.bigReplyWords, ...signals });
+  const [flip, setFlip] = useState<{ turnId: string | null; open: boolean } | null>(null);
+  const pageOpen = flip && flip.turnId === topId ? flip.open : bigAuto;
+  const flipPage = useCallback(() => setFlip({ turnId: topId, open: !pageOpen }), [topId, pageOpen]);
+  const flipRef = useRef(flipPage);
+  useEffect(() => { flipRef.current = flipPage; }, [flipPage]);
+  useEffect(() => {
+    // «F» (by its key position, any layout) flips picture ↔ page — only while no text field has the focus.
+    const onKey = (event: KeyboardEvent) => {
+      if (event.code !== "KeyF" || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || typingTarget(event.target)) return;
+      event.preventDefault();
+      flipRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  // §6 item 5: while the box has the focus the hotspots go quiet (contract 3), and on a phone the picture folds to a strip.
+  const [typing, setTyping] = useState(false);
+  // The cards of the top turn at the picture's edge (amendment 9), put away by the reader for that turn.
+  const cardWords = useMemo(() => ({ sheet: c("лист и снаряжение", "sheet and gear"), formula: c("формула", "formula"), cap: c("предел бонусов", "bonus cap") }), [c]);
+  const cards = useMemo(() => (topTurn ? turnCards(topTurn, { heroId: hero?.id ?? null, words: cardWords }) : []), [topTurn, hero?.id, cardWords]);
+  const [cardsGone, setCardsGone] = useState<string | null>(null);
+  const shownCards = topTurn && cardsGone !== topTurn.id ? cards : [];
+  // §6 item 2: the things the narration names pulse once; the people's lines go by their figures.
+  const hotspots = scene?.state.hotspots;
+  const pulseList = useMemo(() => (hotspots ? pulseKeysOf(narration, hotspots) : []), [narration, hotspots]);
+  const pulseKey = `${savedTop?.id ?? ""}|${pulseList.join(",")}`;
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- the same names for the same turn are the same pulse (one array)
+  const pulse = useMemo(() => pulseList, [pulseKey]);
+  const people = scene?.state.people;
+  const speech = useMemo(() => (people ? speechLinesOf(narration, people.map((row) => ({ key: row.poiKey ?? row.name, name: row.name, side: row.side, x: row.x, y: row.y }))) : []), [narration, people]);
+  const pictureRef = useRef<HTMLDivElement>(null);
+  const box = useBoxSize(pictureRef);
+  const aspect = scene?.state.picture ? scene.state.picture.width / scene.state.picture.height : 16 / 9;
+  const placeLine = useCallback((line: SpeechLine) => (box ? placeOnPicture(line, box, aspect) : null), [box, aspect]);
+  // Amendment 9: «Your turn, Bren» when the initiative reaches a character the player controls.
+  const encounter = activeEncounter(play);
+  const toast = useMemo(() => {
+    if (!play || !encounter) return null;
+    const fightView = battleView(play, data, encounter);
+    const active = fightView.active;
+    return turnToastOf({ encounterId: encounter.id, round: encounter.round, active: active ? { participantId: active.participantId, entityId: active.entityId, name: active.name } : null,
+      controlledIds: play.configuration?.controlledEntityIds?.length ? play.configuration.controlledEntityIds : hero ? [hero.id] : [] });
+  }, [play, encounter, data, hero]);
+  // Contract 6: the one status-line helper, in the ribbon's head.
+  const clock = worldClock(play?.worldMinutes, c.language === "ru" ? "ru" : "en", play?.restRecords);
+  const history = useMemo(() => historyTurns(turns, topId), [turns, topId]);
+  // TODO(lead, MERGE_PLAY_2): the campaign's accent (the style reference's palette) once a worker records one; bronze until then.
+  const accent = DEFAULT_ACCENT;
+  const companionRolls = dmSettings?.options?.companionRolls ?? "dm";
+  const quietProps = { showAllHotspots: prefs.showAllHotspots, quietFocus: typing, accent };
+
   return (
-    <div className={s.surface} data-drawer={drawer ? "open" : "closed"} data-testid="play-surface" data-view={viewName}
+    <div className={s.surface} data-drawer={drawer ? "open" : "closed"} data-testid="play-surface" data-view={viewName} data-layout={layout}
+      data-page={pageOpen ? "open" : "closed"} data-typing={typing ? "yes" : "no"}
       data-state-key={current?.key ?? ""} data-drawn-key={drawn ?? ""} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
       data-location={view.kind === "scene" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
       data-picture={scene?.state.picture ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
       data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""}>
-      <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")}>
-        <div className={s.picture}>
-          {scene && fading && <div className={s.gl} aria-hidden="true"><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} /></div>}
-          {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+      <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout) } as CSSProperties}>
+        <div className={s.picture} ref={pictureRef} data-testid="surface-picture">
+          {scene && fading && <div className={s.gl} aria-hidden="true"><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
+          {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>}
           {region && <div className={s.gl}><GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
           {battle && <div className={s.gl}><GlBattleMap state={battle} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+          {scene && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
           {!current && (
             <div className={s.notice} role="status" data-testid="surface-empty">
               <div>
@@ -270,8 +365,8 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
             <span className={s.spacer} />
             <button type="button" className={s.barButton} aria-pressed={drawer === "journal"} data-drawer-button="journal" onClick={() => setDrawer((open) => (open === "journal" ? null : "journal"))}>{c("Журнал", "Journal")}</button>
             <button type="button" className={s.barButton} aria-pressed={drawer === "sheet"} data-drawer-button="sheet" onClick={() => setDrawer((open) => (open === "sheet" ? null : "sheet"))}>{c("Лист", "Sheet")}</button>
-            <button type="button" className={s.barButton} data-testid="surface-toggle" aria-pressed="false" onClick={onTextOnly}>{c("Только текст", "Text only")}</button>
           </div>
+          <TurnToast toast={toast} />
           {scene && scene.state.exits.length > 0 && !picked && (
             <div className={s.exits} aria-label={c("Выходы", "Ways out")}>
               {scene.state.exits.map((row) => <button key={row.locationId} type="button" data-exit={row.locationId} onClick={() => onIntent({ key: scene.state.key, text: row.intent })}>→ {row.name}</button>)}
@@ -286,22 +381,43 @@ function PlaySurface({ data, onTextOnly }: { data: CampaignSnapshot; onTextOnly:
               <button type="button" className={s.close} aria-label={c("Закрыть", "Close")} onClick={() => setPicked(null)}>×</button>
             </div>
           )}
-        </div>
-        <div className={s.boxWrap}>
-          {note && <p className={r.note} role="status">{note}</p>}
-          {runtime.error && <p role="alert" className={r.error}>{c.t(runtime.error)}</p>}
-          {play?.startupPending && (
-            <div role="status" className={r.later}>
-              <span>{c("Перед первым ходом закончи вступление приключения и настройку ведущего.", "Finish the adventure opening and DM setup before the first action.")}</span>
-              <Link className={r.btn} href={href("adventures")}>{c("Проверить вступление", "Review Adventure opening")}</Link>
-            </div>
-          )}
-          {play && !play.startupPending && sessionClosed && <SessionEnd sessionId={session?.id ?? null} />}
-          {play && !play.startupPending && !sessionClosed && (
-            <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
-              beforeInput={<>{liveBlock}{moment}{addresseeChip}</>} resolveSend={resolveSend} onDraftText={setDraft} />
+          {pageOpen && (
+            // The picture as a corner card while the page is open: a click brings it back.
+            <button type="button" className={s.cornerBack} data-testid="corner-card" onClick={flipPage} aria-label={c("Вернуть картину", "Bring the picture back")}>
+              <span>{c("Картина ⤢", "Picture ⤢")}</span>
+            </button>
           )}
         </div>
+        <div className={s.edge}>
+          <SurfaceCards cards={shownCards} accent={accent} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} />
+        </div>
+        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId}
+          head={(
+            <>
+              <button type="button" className={s.headButton} data-testid="page-flip" aria-pressed={pageOpen} onClick={flipPage}
+                title={c("Страница ↔ картина (клавиша F, когда поле ввода не выбрано)", "Page ↔ picture (the F key, when the text box is not focused)")}>
+                {pageOpen ? c("Картина", "Picture") : c("Страница", "Page")} <kbd>F</kbd>
+              </button>
+              <LayoutSlider layout={layout} onChange={onLayout} />
+            </>
+          )}>
+          <div className={s.boxWrap} onFocus={(event) => { if ((event.target as HTMLElement).tagName === "TEXTAREA") setTyping(true); }}
+            onBlur={(event) => { if ((event.target as HTMLElement).tagName === "TEXTAREA") setTyping(false); }}>
+            {note && <p className={r.note} role="status">{note}</p>}
+            {runtime.error && <p role="alert" className={r.error}>{c.t(runtime.error)}</p>}
+            {play?.startupPending && (
+              <div role="status" className={r.later}>
+                <span>{c("Перед первым ходом закончи вступление приключения и настройку ведущего.", "Finish the adventure opening and DM setup before the first action.")}</span>
+                <Link className={r.btn} href={href("adventures")}>{c("Проверить вступление", "Review Adventure opening")}</Link>
+              </div>
+            )}
+            {play && !play.startupPending && sessionClosed && <SessionEnd sessionId={session?.id ?? null} />}
+            {play && !play.startupPending && !sessionClosed && (
+              <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
+                beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={setDraft} companionRolls={companionRolls} />
+            )}
+          </div>
+        </Ribbon>
       </section>
       {drawer && (
         <aside className={s.drawer} aria-label={drawer === "journal" ? c("Журнал", "Journal") : c("Лист героя", "Hero sheet")} data-testid={`drawer-${drawer}`}>
