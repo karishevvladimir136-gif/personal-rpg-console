@@ -49,6 +49,9 @@ about the game — never the game's words, never a line of dialogue.
    DM's reply; the text box at its foot). The slider at the top has three positions — 2D (picture 70 / ribbon 30), hybrid
    (50 / 50), classic (the old text screen). Play in 2D; tell me once how to switch, so I can try the other two. A click on
    a thing opens its verbs (look · take · use · talk · go) and writes the sentence; Enter sends. I can always type instead.
+   Known: in the first minutes of a new campaign the DM prepares its hidden layer in the background (about 2–3 minutes);
+   if it lands just after a turn, the next send says «Campaign records changed» — my words stay in the box: tell me to
+   press «Try again» once (nothing is lost, nothing is paid twice).
 
 5. I play. Three sittings of about twelve turns are enough; I end each with «Закончить сессию» and continue with
    «Продолжить». Remind me, at least once each:
