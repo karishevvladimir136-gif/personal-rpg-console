@@ -210,3 +210,15 @@ level 3, two foes present» → a question, no roll). On the surface (TWO_HANDS)
 ribbon, and the picture offers the same choice by click — the two cultists' tokens light as targets, each click adds a
 dart («3 · 2»), Enter sends the split as the sentence. The owner's test game looks for it: cast something with a choice
 and see whether the DM asks.
+
+## Amendment 12 (2026-12-01 22:24 LA, the owner on their companion reacting in a scene: «хорошее партийное взаимодействие — напарник участвует в сцене») — the companion in the scene, and the hour line
+The app has a **«Companion initiative»** style field (`dm-style-controls.tsx`: «Let companions pursue supported goals
+within their knowledge. Never decide for the player.») and the companion-knowledge rule in the DM's context. On the merged
+branch: (1) its default for a new campaign is **on at the middle setting** (a companion speaks or acts unprompted when the
+scene gives it a reason — a thing found, a threat, a choice — at most once a turn, never deciding for the hero); the
+walk-through (step 6) runs with a companion in the party and the report quotes the first unprompted line, or says there
+was none; the owner's play prompt asks him to take a companion and watch. (2) **The companion's line in the ribbon carries
+its avatar before it** (TWO_HANDS §6 item 2; their form). (3) **The hour line**: the DM's turn opens with «[time of day ·
+day · place]» drawn from the campaign clock (not from the model's memory) — the DM_LAYER_2 player agent's ask and the
+status-line fix of step 3, now also at the head of each turn in the ribbon. (4) **The «changes this turn» card** keeps its
+collapsed one-line form with the character's avatar («+ vial, + key …»), as the surface already draws it.
