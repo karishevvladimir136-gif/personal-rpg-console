@@ -15,3 +15,4 @@ probe pictures, not part of this notice.
 
 Style words (the owner's, for the fixture): «hand-painted fantasy map and scene art, muted northern palette, visible
 brushwork, no text». The full prompt and the other two candidates: `docs/runs/engine-2d-2/style/`.
+| `style-map.jpg` | the map twin of `style.jpg` (MERGE_PLAY_2 amendment 4.2): the same world seen from above as a painted map, the same look words and palette | Nano Banana Pro edit (`fal-ai/nano-banana-pro/edit`) | 2026-12-02 | «License: Commercial use permitted» (and «Watermarking: SynthID digital watermarking on all outputs») |
