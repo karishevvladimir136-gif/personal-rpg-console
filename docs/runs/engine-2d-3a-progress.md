@@ -188,3 +188,8 @@ Branch `claude/engine-2d-3a` from `origin/claude/engine-2d-2` (ce66cce7, which c
   its process title no longer matched `next start`; stopped, redone); the look actions answer `not_configured` before
   any paid call when there is no owner session or database.
 - fal balance after: $38.14075766 (before $47.94773166; ENGINE_2D_3B spends from the same key).
+- Full suite, first run (keys removed): 3,182 tests — 3,149 passed, 5 failed, 28 skipped. Mine: the look step's client
+  error text named the key variable, which `tests/wave1-qa-boundaries.test.mjs` forbids in client code — reworded
+  («the fal key»). Four failures (`fix-s3-accept-b` Б2/Б3, `mega-dm-bakeoff-completion`, `mega-dm-living-smoke`) are the
+  same on the base commit ce66cce7 (run there in a separate worktree). Build, zero-warning lint and typecheck re-run ✓;
+  a fresh full run follows.

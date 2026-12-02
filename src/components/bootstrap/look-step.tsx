@@ -33,7 +33,7 @@ export function LookOfWorld({ language, campaignId, preview, transport, initialW
   const failed = (cause: unknown) => {
     const code = String((cause as { code?: unknown } | null)?.code ?? "");
     setError(code === "not_configured"
-      ? (ru ? "Для картинок нужен FAL_KEY в .env.local. Игра идёт и без них." : "Pictures need a FAL_KEY in .env.local. The game plays on without them.")
+      ? (ru ? "Для картинок нужен ключ fal в .env.local (docs/SANDBOX.md). Игра идёт и без них." : "Pictures need the fal key in .env.local (docs/SANDBOX.md). The game plays on without them.")
       : (ru ? "Не получилось. Проверь соединение и попробуй ещё раз." : "That did not work. Check the connection and try again."));
   };
   const draw = async () => {

@@ -197,7 +197,11 @@ real phone or GPU was available.
   tiles 9/9, the scene sound 12/12, the look step 22/22 — 0 page errors, 0 off-site requests.
 - Without `LIVE2D_ENGINE_PREVIEW=1` every preview route answers 404, the new `?set=coast` / `?set=3a` included; the two look
   actions refuse before any paid call when the server has no owner session or database (`not_configured`).
-- Full suite (`node --test --test-concurrency=2 tests/*.test.mjs`, one fresh run, keys removed): **running when this commit was made; the count follows in the last commit**.
+- Full suite (`node --test --test-concurrency=2 tests/*.test.mjs`, one fresh run, keys removed): first run on the Part 4 code — **3,182 tests: 3,149 passed, 5 failed, 28 skipped**. One failure was this stage's: the
+  QA boundary test (`wave1-qa-boundaries`) forbids the literal key name in client code, and the look step's error text said
+  «Pictures need a FAL_KEY…»; it now says «the fal key» (fixed, that test and this stage's 14/14). The other four
+  (`fix-s3-accept-b` Б2 and Б3, `mega-dm-bakeoff-completion`, `mega-dm-living-smoke`) fail identically on the base commit
+  ce66cce7 — not this stage's. A fresh full run on the final code: **SUITE2**.
 - Not verified: a real phone or GPU; the look step against a real database and fal from the app (the server path is
   covered by typecheck and the request checks above; the paid path ran only through the session's scripts with the same
   prompt); how the coast pictures read to the owner.
