@@ -188,6 +188,9 @@ export function contentPrepWrites(prep: HiddenLayerPrep, existing: Pick<RuntimeS
   const facts = existing.privateState.fact;
   const has = (key: string) => !!facts && typeof facts === "object" && !Array.isArray(facts) && typeof (facts as Record<string, unknown>)[key] === "string";
   const out: { kind: "fact"; key: string; value: string }[] = [];
+  // A prep that carries nothing of the content layer (an answer in the older shape) writes exactly what it did before.
+  const carries = (prep.places?.length ?? 0) > 0 || (prep.fronts?.length ?? 0) > 0 || !!prep.villain || (prep.heroHooks?.length ?? 0) > 0;
+  if (!carries) return out;
   if (prep.truth && !has(TRUTH_KEY)) out.push({ kind: "fact", key: TRUTH_KEY, value: prep.truth });
   if (!frontsOf(existing).length) for (const front of prep.fronts ?? []) out.push({ kind: "fact", ...frontFact(front) });
   if (prep.villain && !has(VILLAIN_KEY)) out.push({ kind: "fact", key: VILLAIN_KEY, value: serializeVillain(pepperClue(prep.villain, 1, null)) });

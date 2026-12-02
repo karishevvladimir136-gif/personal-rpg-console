@@ -502,3 +502,35 @@ test("Part 4: the metrics on a fixture journal give known numbers — per sessio
   assert.match(table, /Empty-seed flags:\n- session 1, turn 5, «Old toll house»: item: Key/);
   assert.ok(!/sag/i.test(table) && !("sagIndex" in campaign) && !Object.keys(campaign).some((key) => /index|score/i.test(key)));
 });
+
+// --- Part 6: the runner's own parts (no live call) -------------------------------------------------------------------------------
+
+test("Part 6: the runner — OpenRouter pinned, the cold estimate under the guard, the player never reads the DM's side", async () => {
+  const { CEILING_USD, GUARD_USD, coldEstimate, pinOpenRouter, sessionText } = await import("../scripts/eval/dm-layer-2/run.mjs");
+  const { WISHES, playerFiles, playerSystem } = await import("../scripts/eval/dm-layer-2/world.mjs");
+  const { DRY_PREP, dryAnswer } = await import("../scripts/eval/dm-layer-2/scripted.mjs");
+  const { frontMovesBetween } = await import("../scripts/eval/dm-layer-2/journal.mjs");
+  assert.deepEqual([CEILING_USD, GUARD_USD], [40, 36]);
+  assert.ok(coldEstimate(3, 12) < GUARD_USD && coldEstimate(3, 12) > 20, `cold estimate $${coldEstimate(3, 12).toFixed(2)}`);
+  // Every request to OpenRouter names Anthropic as the only upstream and forbids a fallback; another host is left alone.
+  const pinned = JSON.parse(pinOpenRouter("https://openrouter.ai/api/v1/messages", { body: JSON.stringify({ model: "anthropic/claude-opus-5.5", max_tokens: 10 }) }).body);
+  assert.deepEqual(pinned.provider, { order: ["anthropic"], allow_fallbacks: false });
+  assert.equal(pinned.model, "anthropic/claude-opus-5.5");
+  const other = { body: JSON.stringify({ model: "x" }) };
+  assert.equal(pinOpenRouter("https://api.anthropic.com/v1/messages", other), other);
+  // The player's prompt: the files the owner could read, never the DM-only wishes; the earlier sessions from the second on.
+  assert.ok(!playerFiles().includes(WISHES.slice(0, 40)) && !playerSystem().includes("sometimes a house is just a house"));
+  assert.ok(!/test|probe|evaluat|be interesting/i.test(playerSystem().split("</file>").at(-1)), "no instruction to test, probe, evaluate or be interesting");
+  const second = playerSystem([sessionText({ opening: { text: "The ferry bumps the stage." }, turns: [{ message: "I step off.", reply: "Mud to the ankle.", kind: "action" }] })]);
+  assert.match(second, /This is session 2 of the campaign\.[\s\S]*<session number="1">\nThe ferry bumps the stage\.\n\nYou: I step off\.\n\nGame master: Mud to the ankle\.\n<\/session>/);
+  // The dry run's prep is a full content prep; its seed fill answers only for the places asked.
+  const prep = parsePrep(JSON.stringify(DRY_PREP), "en");
+  assert.deepEqual([prep.places.length, prep.fronts.length, prep.villain.archetype, prep.actPlan.turns], [12, 3, "sophisticate", 5]);
+  const fill = JSON.parse(dryAnswer({ messages: [{ role: "user", content: "The table drew the kind of every place by dice.\n- The old weir — thread; job: x\n- The salt store — small; job: y" }] }));
+  assert.deepEqual(fill.seeds.map((row) => row.place), ["The old weir", "The salt store"]);
+  assert.equal(dryAnswer({ messages: [{ role: "user", content: "Player: I look around." }] }), null);
+  // What the fronts did across a digest, from the state before and after.
+  const [front] = parsePrepFronts(FRONTS);
+  const moved = advanceFronts(advanceFronts([front], "s1", 13).fronts, "s2", 25).fronts;
+  assert.deepEqual(frontMovesBetween([front], moved).map((move) => [move.key, move.step, move.filled, move.landed]), [["tithe_war", 2, 2, ["Reeve's riders measure the ford with a chain"]]]);
+});
