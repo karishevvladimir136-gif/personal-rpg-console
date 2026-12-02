@@ -109,3 +109,15 @@ and condition chips beside the picture (our `mark` kinds, as chips in the ribbon
 them); system lines for moves in the ribbon. Where ours differs by design: the picture is the surface and the ribbon
 beside it (TWO_HANDS §6), the rules see the whole field (cells, sight, cover — ENGINE_2D_0 C), and effects are drawn,
 not only logged. The owner, 21:21: **one key flips the two views** — confirmed as Part 3 item 6 stands.
+
+## Amendment 2 (2026-12-01 21:46 LA, the owner: «я скорее о том, что у них как раз реализация карты с клеточками», and the «Initiative Rolled» card) — the grid's rulers and the initiative card
+Two forms from Friends & Fables, taken as form only:
+- **The grid with coordinate rulers** along the map's top and left edges (their cells are addressed «(18, 11)» in the
+  system lines), zoom buttons and a grid toggle in the map's corner. Ours already has cells, legal moves and the `#`
+  toggle (3B); Part 2 item 4 gains the rulers (numbers every cell, faint, in the map's margin, not over the painting) and
+  the same addressing in the ribbon's move lines («Bren moves 4 cells north-east to (7, 3)»), so a player can say «go to
+  (7, 3)» and the sentence is a legal intent.
+- **The initiative card** at a fight's start: one card per combatant in order — the order number, the portrait token, a
+  d20 glyph with the modifier badge and «= total», party cards in the campaign's party colour, foes in the foe colour —
+  drawn from the rules' initiative record (we roll it already); shown once in the ribbon when the fight opens and
+  collapsed to the turn-order row along the picture's top (Part 2 item 4) after. Reduced-motion: no dice animation.
