@@ -239,5 +239,108 @@
    "Chandler's Steps, behind the Tide Office, Kestrel Quay"
   ],
   "timeline": []
+ },
+ {
+  "n": 5,
+  "verb": "typed",
+  "clicked": null,
+  "sentence": "I leave the clerk's door, go back down Chandler's Steps and round to the front of the Tide Office to ask after him there.",
+  "destinationId": null,
+  "destination": null,
+  "sheetBeforeClick": null,
+  "status": "committed",
+  "openedSheetBeforeClick": false,
+  "dmTurnS": 42.459,
+  "walk": [
+   "walking"
+  ],
+  "arrivedS": 42.944,
+  "opened": {
+   "view": "scene",
+   "location": "9247c608-d0fd-5e22-8c55-b1c3e2742c6d"
+  },
+  "placeAfter": "The Tide Office",
+  "moved": true,
+  "view": "scene",
+  "stage": "sketched",
+  "painting": "asked",
+  "layout": "2d",
+  "cards": {
+   "roll": 0,
+   "damage": 0,
+   "change": 0,
+   "toast": 0,
+   "page": "open"
+  },
+  "retriedAfterConflict": false,
+  "mapStage": "",
+  "mapPainting": "no",
+  "sketchFromSendS": 61.443,
+  "sketchFromArrivalS": 18.499,
+  "paintFromSendS": null,
+  "paintFromArrivalS": null,
+  "lookahead": [
+   "The Tide Office"
+  ],
+  "timeline": [
+   {
+    "t": 37.684,
+    "event": "stage",
+    "place": "The Tide Office",
+    "stage": "unvisited",
+    "detail": "r0 none"
+   },
+   {
+    "t": 37.684,
+    "event": "map-stage",
+    "place": "map:region:known",
+    "stage": "unknown",
+    "detail": "1a6x8p4 none"
+   },
+   {
+    "t": 37.684,
+    "event": "ask-sheet",
+    "place": "The Tide Office"
+   },
+   {
+    "t": 45.487,
+    "event": "sheet",
+    "place": "The Tide Office",
+    "detail": "prepared"
+   },
+   {
+    "t": 45.576,
+    "event": "stage",
+    "place": "The Tide Office",
+    "stage": "prepared",
+    "detail": "r1 none"
+   },
+   {
+    "t": 55.083,
+    "event": "ask-sketch",
+    "place": "The Tide Office",
+    "detail": "r1"
+   },
+   {
+    "t": 61.433,
+    "event": "sketch",
+    "place": "The Tide Office",
+    "detail": "painting"
+   },
+   {
+    "t": 64.892,
+    "event": "stage",
+    "place": "The Tide Office",
+    "stage": "sketched",
+    "detail": "r1 asked"
+   },
+   {
+    "t": 120.671,
+    "event": "stage",
+    "place": "The Tide Office",
+    "stage": "visited",
+    "detail": "r1 ready"
+   }
+  ]
  }
 ]
