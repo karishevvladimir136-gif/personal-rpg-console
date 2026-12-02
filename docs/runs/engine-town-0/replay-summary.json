@@ -1,0 +1,72 @@
+[
+ {
+  "world": "sol-week",
+  "cycles": 135,
+  "frames": 135,
+  "events": 8396,
+  "lines": 1102,
+  "moves": 269,
+  "partialLast": true,
+  "ledgerUsd": 36.910234,
+  "rebuiltEqualsSaved": true,
+  "bytes": 391053,
+  "seconds": 0.7,
+  "file": "public/preview/town/sol-week.json"
+ },
+ {
+  "world": "haiku-week",
+  "cycles": 168,
+  "frames": 168,
+  "events": 10740,
+  "lines": 441,
+  "moves": 119,
+  "partialLast": false,
+  "ledgerUsd": 8.337544,
+  "rebuiltEqualsSaved": true,
+  "bytes": 295024,
+  "seconds": 0.7,
+  "file": "public/preview/town/haiku-week.json"
+ },
+ {
+  "world": "opus-week",
+  "cycles": 72,
+  "frames": 72,
+  "events": 4410,
+  "lines": 158,
+  "moves": 22,
+  "partialLast": false,
+  "ledgerUsd": 37.634427,
+  "rebuiltEqualsSaved": true,
+  "bytes": 114240,
+  "seconds": 0.2,
+  "file": "public/preview/town/opus-week.json"
+ },
+ {
+  "world": "fable52-week",
+  "cycles": 72,
+  "frames": 72,
+  "events": 4391,
+  "lines": 212,
+  "moves": 93,
+  "partialLast": false,
+  "ledgerUsd": 39.641948,
+  "rebuiltEqualsSaved": true,
+  "bytes": 100530,
+  "seconds": 0.1,
+  "file": "public/preview/town/fable52-week.json"
+ },
+ {
+  "world": "deepseek-week",
+  "cycles": 138,
+  "frames": 138,
+  "events": 12775,
+  "lines": 1341,
+  "moves": 222,
+  "partialLast": true,
+  "ledgerUsd": 59.594463,
+  "rebuiltEqualsSaved": true,
+  "bytes": 435393,
+  "seconds": 0.7,
+  "file": "public/preview/town/deepseek-week.json"
+ }
+]
