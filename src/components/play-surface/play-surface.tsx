@@ -38,6 +38,7 @@ import { turnCards } from "./turn-cards";
 import { DEFAULT_ACCENT, SpeechLines, SurfaceCards, TurnToast } from "./surface-cards";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { useStyleLook } from "./use-style-look";
+import { mapRefKey } from "@/lib/live2d/engine/lifecycle";
 import { activeStyle } from "@/lib/visual-frame/pictures";
 import { sideColorsOf } from "@/lib/visual-frame/palette";
 import s from "./play-surface.module.css";
@@ -219,6 +220,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   useEffect(() => { currentRef.current = current; }, [current]);
 
   const placeStage = view.kind === "scene" ? lifecycle.stages.get(view.locationId) ?? null : null;
+  // a6: the stage of the map on screen (unknown → unpainted → painting → painted → detailed), for the checks and the walk.
+  const mapStage = mapOnScreen ? lifecycle.mapStages.get(mapRefKey(mapOnScreen))?.stage ?? "" : "";
   // Part 2 item 5: the painting fades in over the sketch (≈ 1 s; reduced motion: a cut); hotspots live throughout.
   const [fading, setFading] = useState<{ sketch: EngineSceneState; until: number } | null>(null);
   const shownRef = useRef<EngineSceneState | null>(null);
@@ -334,7 +337,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       data-page={pageOpen ? "open" : "closed"} data-typing={typing ? "yes" : "no"}
       data-state-key={current?.key ?? ""} data-drawn-key={drawn ?? ""} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
       data-location={view.kind === "scene" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
-      data-picture={scene?.state.picture ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
+      data-picture={scene?.state.picture ? "yes" : "no"} data-map-stage={mapStage} data-map-painting={region?.painting ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
       data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout) } as CSSProperties}>
         <div className={s.picture} ref={pictureRef} data-testid="surface-picture">
