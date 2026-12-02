@@ -5221,3 +5221,14 @@ resolved action to a drawn effect → **EFFECTS_1** (`docs/stages/EFFECTS_1.md`,
 offered): `EffectRecord` with eight kinds, `effectsOf(resolvedAction)`, drawn top-down and in the room from the same
 record, the two-views flip with a corner card, the inn played twice (magic missile, fireball, lunge, heal); joins the merge
 if its report is in (amendment 8).
+
+## 2026-12-01 21:4x LA — Friends & Fables tested by the owner; TWO_HANDS §7; the model they use
+
+The owner played Friends & Fables on his own account (21:25 → 21:43; thirteen screenshots filed in the private room,
+form only): «Generate Scene» with reference subjects on **GPT Image 2.5 Flare** (recommended, 9 credits) — the model our
+`openai-image.ts` has listed since 10-17 as the fast 2.5 for live frames; the character page, item cards, the spellbook,
+the relationships card with Undo, NPC names as links with avatars, context blocks with a token meter, the model picker
+with price per turn, the world map with region polygons. What of it we have (the October `visual-frame`: anchors, scene
+frames, item art, avatars — to be checked on play-1), what we lack (the sheet's look — SHEET_LOOK_1's reference; the
+disposition card in the ribbon; the moment picture as a second kind of picture beside the navigable scene) and what they
+lack (a playable scene, the sketch chain, rules on the field, drawn effects, the content layer) — `docs/TWO_HANDS.md` §7.
