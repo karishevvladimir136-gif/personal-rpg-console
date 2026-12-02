@@ -35,6 +35,7 @@ uniform int uRiverCount;
 uniform vec4 uParty;                 // x, y (0..1), shown, 0
 uniform int uSketch;                 // ENGINE_2D_2 Part 3: 1 — the sketch: land classes flat, marks as things (3A), routes as lines
 uniform int uTicks;                  // ENGINE_2D_3A: 1 — the sketch's magenta corner tick beside each thing
+uniform int uTaps;                   // ENGINE_2D_3A: 5 — the thing and its four neighbours (its outline), see thingOrEdge
 out vec4 outColor;
 
 const vec3 BRONZE = vec3(0.88, 0.68, 0.32);
@@ -344,8 +345,16 @@ vec4 thing(int t, vec2 d) {
   if (inEllipse(d, vec2(0.0, 4.5), vec2(5.0, 2.2))) return vec4(T_STONE * 0.88, 1.0);
   return vec4(0.0);
 }
-bool thingEdge(int t, vec2 d) {
-  return thing(t, d + vec2(1.0, 0.0)).a > 0.0 || thing(t, d - vec2(1.0, 0.0)).a > 0.0 || thing(t, d + vec2(0.0, 1.0)).a > 0.0 || thing(t, d - vec2(0.0, 1.0)).a > 0.0;
+// The thing at d, else its outline (alpha 0.5: a neighbour is the thing), else nothing — one loop bounded by a uniform
+// (uTaps = 5), so the compiler keeps one copy of thing() per call site instead of five (software GL compiles it slowly).
+const vec2 TAPS[5] = vec2[5](vec2(0.0), vec2(1.0, 0.0), vec2(-1.0, 0.0), vec2(0.0, 1.0), vec2(0.0, -1.0));
+vec4 thingOrEdge(int t, vec2 d) {
+  for (int k = 0; k < 5; k++) {
+    if (k >= uTaps) break;
+    vec4 g = thing(t, d + TAPS[k]);
+    if (g.a > 0.0) return k == 0 ? g : vec4(0.0, 0.0, 0.0, 0.5);
+  }
+  return vec4(0.0);
 }
 // The live map draws a thing where no icon of ENGINE_2D_1 fits: a temple, a bridge, a place no kind knows (region scale).
 bool thingIcon(int kind, bool town) { return kind >= 7 || (kind == 5 && !town); }
@@ -445,9 +454,9 @@ void main() {
       vec2 d = ap + 0.5 - uMark[i].xy * uRes;
       int kind = int(uMark[i].z + 0.5);
       if (abs(d.x) > 16.0 || abs(d.y) > 16.0) continue; // the largest box (12) and its tick two pixels outside it
-      vec4 g = thing(kind, d);
-      if (g.a > 0.0) c = g.rgb;
-      else if (thingEdge(kind, d)) c = vec3(0.08, 0.07, 0.06);
+      vec4 g = thingOrEdge(kind, d);
+      if (g.a == 1.0) c = g.rgb;
+      else if (g.a > 0.0) c = vec3(0.08, 0.07, 0.06);
       if (uTicks == 1) {
         vec2 p = ap - floor(uMark[i].xy * uRes), k = -THING_BOX[clamp(kind, 0, ${MAP_THING_COUNT - 1})] - 2.0;
         if ((p.x == k.x && p.y >= k.y && p.y <= k.y + 2.0) || (p.y == k.y && p.x >= k.x && p.x <= k.x + 2.0)) c = vec3(1.0, 0.0, 1.0);
@@ -472,8 +481,8 @@ void main() {
     if (thingIcon(kind, uScale == 1)) { // centred where the icon's box is (four pixels above the place's point)
       vec2 dd = ap + 0.5 - m.xy * uRes + vec2(0.0, 4.0);
       if (abs(dd.x) > 14.0 || abs(dd.y) > 14.0) continue;
-      col = thing(kind, dd);
-      if (col.a == 0.0) { if (thingEdge(kind, dd)) c = mix(c, vec3(0.06, 0.05, 0.04), know == 2 ? 0.35 : 1.0); continue; }
+      col = thingOrEdge(kind, dd);
+      if (col.a < 1.0) { if (col.a > 0.0) c = mix(c, vec3(0.06, 0.05, 0.04), know == 2 ? 0.35 : 1.0); continue; }
     } else {
       if (q.x < -1 || q.y < -1 || q.x > 16 || q.y > 16) continue;
       col = icon(kind, q, uScale == 1);

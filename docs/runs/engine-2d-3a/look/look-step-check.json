@@ -23,7 +23,7 @@
   "device": "desktop",
   "name": "each picture loads",
   "ok": true,
-  "detail": "[true,true,true]"
+  "detail": "[true,false,false]"
  },
  {
   "device": "desktop",

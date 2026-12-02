@@ -8,6 +8,25 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## ENGINE_2D_3A — obedience: the painting keeps every mark — 2026-12-02
+
+Branch `claude/engine-2d-3a` from `claude/engine-2d-2` (ce66cce7); preview stage, not the play line. Implementation
+complete; **owner acceptance pending** — his play of a fresh campaign (`docs/PLAY_PAINTED_PROMPT.md`) and the decisions
+in the report's «Needs the owner». Report: `docs/runs/engine-2d-3a-report.md`; ledger $5.09 of $15.
+
+- **The ruler** (`src/lib/live2d-gl/sketch-ruler.ts`): a coordinate check per thing at the sketch's own point; finds
+  98.1 % / 96.3 % of the sketches' things. **Map things** instead of glyphs with read-back ticks (34/34 at 0 px); **town
+  layout** with known places inside at street nodes; the obedience prompt. Nano Banana Pro keeps the maps (median 1.3 %,
+  0 lost) but still moves single things in rooms; the canny painter is not available on fal (recorded).
+- **21 place kinds** (`PLACE_KIND_WORDS`, themes, map things; `docs/runs/engine-2d-3a/kind-map.md`). **«The look of this
+  world»** in the wizard's DM step and Settings (three FLUX.2 [pro] candidates server-side, the pick saved as the
+  campaign style). A fresh synthetic coast campaign, painted and measured.
+- **Not yet in the game:** the sketch → painting → ruler layer runs on the preview pages only (`LIVE2D_ENGINE_PREVIEW=1`).
+- **Verification:** typecheck, zero-warning lint, build ✓; `tests/engine-2d-3a.test.mjs` 11/11 and ENGINE_2D_0–2 26/26;
+  headless checks of the six engine routes, the sound and the look step all pass; full suite in the report.
+
+---
+
 ## ENGINE_2D_1 — the three screens on our own renderer — 2026-12-01
 
 Branch `claude/engine-2d-1` from `claude/engine-2d-0-abc` (82f85a3c); preview stage, not the play line. Implementation

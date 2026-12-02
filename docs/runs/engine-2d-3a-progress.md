@@ -133,7 +133,7 @@ Branch `claude/engine-2d-3a` from `origin/claude/engine-2d-2` (ce66cce7, which c
   errors), screenshots `docs/runs/engine-2d-3a/look/`.
   - **The prompt had to change.** FLUX.2 [pro]'s content checker refused (422, not billed) the first prompt — «A
     painting that sets the look of a fantasy role-playing world, as its owner describes it: «…»» — and every variant
-    with «the words describe» / «as its owner describes it»; five test calls ($0.15 for the four that passed) found a
+    with «the words describe» / «as its owner describes it»; six test calls (one refused; $0.15 for the five that passed) found a
     form that passes: «A hand-painted landscape of a fantasy role-playing world: <words>.» + the subject + «No text…».
     The server makes one plain re-submit («A hand-painted landscape: <words>.») after a refusal, never a loop.
 - **The fresh campaign** (item 9): `src/lib/ui/preview/coast-fixture.ts` — «the Saltreach», written from kinds only: six
@@ -168,3 +168,23 @@ Branch `claude/engine-2d-3a` from `origin/claude/engine-2d-2` (ce66cce7, which c
   place written in `docs/runs/engine-2d-3a-play/notes.md` on a new branch. It says plainly that the obedient painted
   layer is not in the game yet (preview pages only).
 - Ledger after Part 3: **$5.09** (190 lines).
+
+## Part 4 — proof
+
+- `tests/engine-2d-3a.test.mjs` (11): the ruler's crop, words, reply and summary, its ≥ 95 % on record; the map things
+  (codes, shader branches, boxes, the tick's inverse), the read-back on record; the town layout (inside, 26 px apart, the
+  square, the bridge on the river, the ways at the edge, a placed place kept, pure); the kind map (21 kinds, words,
+  themes, the building-noun rule, the ford agreeing with the battle map); the look step's pure parts and wiring; the coast
+  campaign through the app's builders; this stage's ledger. ENGINE_2D_1/2 tests updated where they pinned the old kinds,
+  the glyph and the 7 % edge. 11/11 and 26/26.
+- `pnpm typecheck` ✓, `pnpm lint --max-warnings 0` ✓, `pnpm build` ✓ (keys removed).
+- **The region map's first draw** on `next start` went from 1.94 s (ENGINE_2D_2) to 6.4–6.9 s: the 21 things were
+  inlined about ten times into the shader and software GL compiled them slowly. The thing and its four neighbours (its
+  outline) are now drawn in one loop bounded by a uniform (`uTaps`): **2.6–2.8 s**; the coast sketches drawn after the
+  change are pixel-identical to the committed ones (12 of 12) and read back the same.
+- Headless on `next start` (`docs/runs/engine-2d-3a/checks/`): scene (a) 9/9, scene (b) 9/9, region 10/10, battle 9/9,
+  scene over the paintings 9/9, battle with tiles 9/9, the scene sound 12/12; the look step 22/22. Without the preview
+  flag every preview route is 404 (the first try of this check hit a leftover `next-server` started with the flag —
+  its process title no longer matched `next start`; stopped, redone); the look actions answer `not_configured` before
+  any paid call when there is no owner session or database.
+- fal balance after: $38.14075766 (before $47.94773166; ENGINE_2D_3B spends from the same key).
