@@ -6,16 +6,17 @@
 //
 // The curve, per channel (S and V of HSV; hue untouched), from the picture's mean P to the target T = P + strength·(R − P):
 //   T ≤ P (pull down): x · T/P — the mean lands exactly on T, black and grey stay where they are;
-//   T > P (pull up):   value — 1 − (1 − x)·(1 − T)/(1 − P) (a lift, exact on the mean);
-//                      saturation — min(1, x · T/P), the factor capped at 4 (a grey pixel is never given a hue).
+//   T > P (pull up):   the odds of x multiplied by g = odds(T) / odds(P) (capped at 4): x' = g·x / (1 + (g − 1)·x) —
+//                      0 stays 0 (no black is lifted into fog, no grey is given a hue), 1 stays 1 (nothing clips), P goes
+//                      to T; the mean of a spread picture lands a little under T (the curve bends).
 import { engineHash } from "./battle-state.ts";
 
 /** The campaign style reference's mean HSV saturation and value (0–1) and the pull strength (0–1, default 0.6). */
 export type EngineGrade = { saturation: number; value: number; strength: number };
 export type SatVal = { saturation: number; value: number };
 export const DEFAULT_GRADE_STRENGTH = 0.6;
-/** The most a saturation is multiplied by when the picture is pulled up (see the curve above). */
-export const MAX_SAT_GAIN = 4;
+/** The most the odds of a channel are multiplied by when the picture is pulled up (see the curve above). */
+export const MAX_GAIN = 4;
 
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : Number.isFinite(x) ? x : 0);
 
@@ -65,12 +66,13 @@ export function gradeTargets(pictureMean: SatVal, grade: EngineGrade): SatVal {
   };
 }
 
-/** One channel through the curve (see the file's head). `lift`: the pull-up form for value; else the capped gain. */
-export function toneCurve(x: number, from: number, to: number, lift: boolean): number {
+/** One channel through the curve (see the file's head). */
+export function toneCurve(x: number, from: number, to: number): number {
   if (Math.abs(to - from) < 1e-6) return x;
   if (to < from) return from > 0 ? x * (to / from) : x;
-  if (lift) return from < 1 ? 1 - (1 - x) * ((1 - to) / (1 - from)) : x;
-  return Math.min(1, x * Math.min(MAX_SAT_GAIN, to / Math.max(from, 1e-6)));
+  const odds = (v: number) => v / Math.max(1e-6, 1 - v);
+  const g = Math.min(MAX_GAIN, odds(to) / Math.max(1e-6, odds(from)));
+  return (g * x) / (1 + (g - 1) * x);
 }
 
 /** A colour (RGB 0–1) of a picture whose mean is `pictureMean`, graded towards the reference — the shader's math. */
@@ -78,7 +80,7 @@ export function gradeRgb(rgb: readonly [number, number, number], pictureMean: Sa
   if (!grade) return [rgb[0], rgb[1], rgb[2]];
   const target = gradeTargets(pictureMean, grade);
   const { h, s, v } = rgbToHsv(rgb[0], rgb[1], rgb[2]);
-  return hsvToRgb(h, toneCurve(s, pictureMean.saturation, target.saturation, false), toneCurve(v, pictureMean.value, target.value, true));
+  return hsvToRgb(h, toneCurve(s, pictureMean.saturation, target.saturation), toneCurve(v, pictureMean.value, target.value));
 }
 
 /** A whole RGBA picture graded (bytes in, bytes out; alpha kept) — for tests and offline checks. */

@@ -2,7 +2,7 @@
 // the battle painting). The same curve as gradeRgb (src/lib/live2d/engine/grade.ts): the renderer measures the painting's
 // own mean once when its texture loads (a 64-pixel downsampled read), works out the targets on the CPU, and the shader
 // pulls each painting pixel by the curve. uGrade = (picture S, picture V, target S, target V); uGradeOn 0 = untouched.
-import { gradeActive, gradeTargets, MAX_SAT_GAIN, meanSatVal, type EngineGrade, type SatVal } from "../live2d/engine/grade.ts";
+import { gradeActive, gradeTargets, MAX_GAIN, meanSatVal, type EngineGrade, type SatVal } from "../live2d/engine/grade.ts";
 
 export const GRADE_GLSL = `
 uniform vec4 uGrade;   // MERGE_PLAY_2 a4.1: the painting's mean S, V and the targets S, V
@@ -21,16 +21,17 @@ vec3 gradeHsv2Rgb(vec3 c) {
   vec3 k = mod(vec3(5.0, 3.0, 1.0) + c.x * 6.0, 6.0);
   return c.z - c.z * c.y * max(vec3(0.0), min(min(k, 4.0 - k), vec3(1.0)));
 }
-float gradeTone(float x, float from, float to, bool lift) {
+float gradeOdds(float v) { return v / max(1e-6, 1.0 - v); }
+float gradeTone(float x, float from, float to) {
   if (abs(to - from) < 1e-6) return x;
   if (to < from) return from > 0.0 ? x * (to / from) : x;
-  if (lift) return from < 1.0 ? 1.0 - (1.0 - x) * ((1.0 - to) / (1.0 - from)) : x;
-  return min(1.0, x * min(${MAX_SAT_GAIN.toFixed(1)}, to / max(from, 1e-6)));
+  float g = min(${MAX_GAIN.toFixed(1)}, gradeOdds(to) / max(1e-6, gradeOdds(from)));
+  return (g * x) / (1.0 + (g - 1.0) * x);
 }
 vec3 gradePainting(vec3 c) {
   if (uGradeOn == 0) return c;
   vec3 h = gradeRgb2Hsv(clamp(c, 0.0, 1.0));
-  return gradeHsv2Rgb(vec3(h.x, gradeTone(h.y, uGrade.x, uGrade.z, false), gradeTone(h.z, uGrade.y, uGrade.w, true)));
+  return gradeHsv2Rgb(vec3(h.x, gradeTone(h.y, uGrade.x, uGrade.z), gradeTone(h.z, uGrade.y, uGrade.w)));
 }
 `;
 

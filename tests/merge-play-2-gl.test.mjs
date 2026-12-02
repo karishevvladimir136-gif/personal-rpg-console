@@ -70,7 +70,10 @@ test("the grade: hue kept, grey stays grey, a dull picture is pulled up; no grad
   assert.ok(Math.abs(grey[0] - grey[1]) < 1e-9 && Math.abs(grey[1] - grey[2]) < 1e-9, "a grey pixel is never given a hue");
   const w = 32, h = 32, dull = picture(w, h, { sat: [0.0, 0.1], val: [0.1, 0.3] }, 3);
   const lifted = meanSatVal(gradePixels(dull, w, h, { saturation: 0.15, value: 0.5, strength: 1 }), w, h);
-  assert.ok(Math.abs(lifted.value - 0.5) <= 0.01, `the value is lifted exactly on the mean: ${lifted.value}`);
+  assert.ok(lifted.value <= 0.5 + 1e-9 && 0.5 - lifted.value <= 0.05, `the value is lifted to just under the mean: ${lifted.value}`);
+  // the pull-up curve keeps black black and white white (no fog, no clipping)
+  assert.deepEqual(gradeRgb([0, 0, 0], { saturation: 0.1, value: 0.2 }, { saturation: 0.1, value: 0.6, strength: 1 }), [0, 0, 0]);
+  assert.deepEqual(gradeRgb([1, 1, 1], { saturation: 0.1, value: 0.2 }, { saturation: 0.1, value: 0.6, strength: 1 }), [1, 1, 1]);
   assert.ok(Math.abs(lifted.saturation - 0.15) <= 0.10, `the saturation follows: ${lifted.saturation}`);
   assert.deepEqual(gradeRgb([0.2, 0.4, 0.6], mean, null), [0.2, 0.4, 0.6]);
   assert.ok(!gradeActive({ ...REFERENCE, strength: 0 }) && !gradeActive(null) && gradeActive({ ...REFERENCE, strength: 0.6 }));
@@ -80,7 +83,8 @@ test("the grade: hue kept, grey stays grey, a dull picture is pulled up; no grad
 
 test("the grade in the renderer: the painting layers only — scene (a), the battle painting, the map's painting — never the sketch, (b), hotspots or figures", () => {
   assert.match(GRADE_GLSL, /vec3 gradePainting\(vec3 c\)/);
-  assert.match(GRADE_GLSL, /min\(4\.0, to \/ max\(from, 1e-6\)\)/, "the shader's cap is the helper's MAX_SAT_GAIN");
+  assert.match(GRADE_GLSL, /float g = min\(4\.0, gradeOdds\(to\) \/ max\(1e-6, gradeOdds\(from\)\)\);/, "the shader's cap is the helper's MAX_GAIN");
+  assert.match(GRADE_GLSL, /return \(g \* x\) \/ \(1\.0 \+ \(g - 1\.0\) \* x\);/, "the same odds curve");
   // scene: once, on the painting's texture, inside the (a) program only
   assert.equal((SCENE_FRAGMENT.match(/gradePainting\(/g) ?? []).length, 2, "defined once, called once");
   assert.match(SCENE_FRAGMENT, /vec3 base = gradePainting\(texture\(uPicture, p\)\.rgb\);/);
