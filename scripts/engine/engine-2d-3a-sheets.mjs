@@ -1,6 +1,6 @@
 // ENGINE_2D_3A: the scene sheets the painter and the ruler read, by sketch id — the Greywater places (ENGINE_2D_2's
 // synthetic fixture) and, from Part 3, the fresh campaign's places (`coast-<place>`). Synthetic records only.
-import { GREYWATER, GREYWATER_IDS, greywaterSheet, greywaterSnapshot } from "../../src/lib/ui/preview/greywater-fixture.ts";
+import { GREYWATER, GREYWATER_IDS, greywaterPrep, greywaterSheet, greywaterSnapshot } from "../../src/lib/ui/preview/greywater-fixture.ts";
 
 export const GREYWATER_PLACES = ["mine", "village", "road", "inn", "hall"];
 
@@ -12,4 +12,10 @@ export function sheetOf(id) {
     return { sheet, name, summary: GREYWATER[id].summary[1], never: GREYWATER[id].never.map((row) => row[1]) };
   }
   throw new Error(`no sheet for ${id}`);
+}
+
+/** A map's look words per place (the prep's `look`), by location id. */
+export function looksOf(mapId) {
+  if (["region", "town-reach", "town-greywater"].includes(mapId)) return Object.fromEntries(greywaterPrep("en").places.map((row) => [row.locationId, row.look]));
+  return {};
 }

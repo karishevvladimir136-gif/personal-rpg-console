@@ -1,0 +1,17 @@
+{
+ "region": {
+  "found": 4,
+  "of": 4,
+  "maxErrorPx": 0
+ },
+ "town-reach": {
+  "found": 6,
+  "of": 6,
+  "maxErrorPx": 0
+ },
+ "town-greywater": {
+  "found": 4,
+  "of": 4,
+  "maxErrorPx": 0
+ }
+}

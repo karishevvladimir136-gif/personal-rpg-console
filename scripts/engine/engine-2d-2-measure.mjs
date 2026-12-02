@@ -182,3 +182,36 @@ function table3() {
   console.log(lines.join("\n"));
 }
 if (command === "table3") table3();
+
+/** `table4`: ENGINE_2D_3A Part 2 — the new sketches and their paintings under the ruler, per picture and pooled per painter
+ * (scenes, maps), against the recorded target (median ≤ 3 %, max ≤ 10 %, 0 lost). Writes paint/measure.md (3A). */
+function table4(prefix = "3a-", out = "docs/runs/engine-2d-3a/paint/measure.md", scenes = ["mine", "village", "road", "inn", "hall"], maps = ["region", "town-reach", "town-greywater"], painters = { nano: "Nano Banana Pro", flash: "FLUX.2 [flash] edit g4" }) {
+  const ruler = readRuler();
+  const cell = (key) => { const row = ruler[key]; return row ? `${row.max} / ${row.median} / ${row.lost} + ${row.other} of ${row.n}${row.max <= 10 && row.median <= 3 && row.lost + row.other === 0 ? " ✓" : ""}` : "—"; };
+  const pool = (keys) => {
+    const rows = keys.flatMap((key) => ruler[key]?.rows ?? []);
+    const values = rows.map((row) => row.displacement).sort((a, b) => a - b);
+    return { n: rows.length, lost: rows.filter((row) => row.answer === "no").length, other: rows.filter((row) => row.answer === "other").length,
+      median: values.length ? values[Math.floor(values.length / 2)] : null, max: values.length ? values[values.length - 1] : null,
+      within: keys.filter((key) => ruler[key] && ruler[key].max <= 10 && ruler[key].median <= 3 && ruler[key].lost + ruler[key].other === 0).length };
+  };
+  const pooled = (label, keys) => { const p = pool(keys); return `| ${label} | ${p.max} / ${p.median} / ${p.lost} + ${p.other} of ${p.n} | ${p.within} of ${keys.length} |`; };
+  const extra = Object.keys(ruler).filter((key) => key.startsWith(prefix) && /-(v\d|detail)$/.test(key));
+  const lines = [
+    `| picture | the sketch itself | ${Object.values(painters).join(" | ")} |`,
+    `|---|---|${Object.keys(painters).map(() => "---|").join("")}`,
+    ...[...scenes, ...maps].map((id) => `| ${id}${maps.includes(id) ? " (map)" : ""} | ${cell(`${prefix}sketch-${id}`)} | ${Object.keys(painters).map((p) => cell(`${prefix}${id}-${p}`)).join(" | ")} |`),
+    ...extra.map((key) => `| ${key.slice(prefix.length)} | — | ${cell(key)} |`),
+    "",
+    "Each cell (the ruler): displacement max / median in % of the picture / things lost («no») + something else at the point («other»), of the things measured; ✓ = within the recorded target (max ≤ 10 %, median ≤ 3 %, nothing lost or other).",
+    "",
+    "| pooled | max / median / lost + other | pictures within the target |",
+    "|---|---|---|",
+    ...Object.entries(painters).flatMap(([p, label]) => [pooled(`${label} — scenes`, scenes.map((id) => `${prefix}${id}-${p}`)), pooled(`${label} — maps`, maps.map((id) => `${prefix}${id}-${p}`))]),
+    ...(ruler[`${prefix}town-reach-nano-v2`] ? [pooled("Nano Banana Pro — maps, Vell's Reach on prompt v2", maps.map((id) => `${prefix}${id}-nano${id === "town-reach" ? "-v2" : ""}`))] : []),
+    pooled("the sketches themselves — scenes", scenes.map((id) => `${prefix}sketch-${id}`)), pooled("the sketches themselves — maps", maps.map((id) => `${prefix}sketch-${id}`)),
+  ];
+  writeFileSync(out, lines.join("\n") + "\n");
+  console.log(lines.join("\n"));
+}
+if (command === "table4") table4();

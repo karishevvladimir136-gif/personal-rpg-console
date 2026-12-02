@@ -2,15 +2,14 @@
 // town scale (region-shader.ts). It draws the region-state JSON it is given at the
 // map's art resolution, scales it up, reports the key it drew, and says where each
 // mark sits on screen so the caller can pick a click; the words come from the state.
-import type { EngineRegionState, Terrain } from "../live2d/engine/region-state.ts";
-import type { PlaceKind } from "../live2d/engine/scene-state.ts";
+import { townRiverY, type EngineRegionState, type Terrain } from "../live2d/engine/region-state.ts";
 import { MAX_MARKS, MAX_RIVER, MAX_ROUTES, REGION_FRAGMENT } from "./region-shader.ts";
 import { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 import { MAP_THEMES, paletteLut, paletteOf } from "./themes.ts";
+import { mapThingOf } from "./region-things.ts";
 import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 
 export const MAP_ART = { width: 320, height: 192 } as const;
-const KIND: Record<PlaceKind, number> = { mine: 0, village: 1, road: 2, inn: 3, hall: 4, other: 5 };
 const TERRAIN_BIT: Record<Terrain, number> = { moor: 1, hills: 2, river: 4, forest: 8, road: 16 };
 const KNOW = { visited: 0, known: 1, rumoured: 2 } as const;
 const bits = (terrain: readonly Terrain[]) => terrain.reduce((sum, row) => sum | TERRAIN_BIT[row], 0);
@@ -40,10 +39,9 @@ export function partyPoint(state: EngineRegionState): { x: number; y: number } |
 /** The river the land invents: past the places whose words name water (region), or across the town (town); none else.
  * It is land, unlabelled and unclickable; it never marks a place. */
 export function riverCourse(state: EngineRegionState): { x: number; y: number }[] {
-  const seed = seedOf(state.seed);
   if (state.scale === "town") {
     if (!state.terrain.includes("river")) return [];
-    const y = 0.8 + (seed - 0.5) * 0.08;
+    const y = townRiverY(state.seed); // the town layout keeps the places off it (region-state)
     return [{ x: -0.02, y: y - 0.03 }, { x: 0.35, y: y + 0.02 }, { x: 0.7, y: y - 0.02 }, { x: 1.02, y: y + 0.04 }];
   }
   const wet = state.marks.filter((row) => row.terrain.includes("river")).sort((a, b) => a.x - b.x);
@@ -84,8 +82,9 @@ export type RegionRenderer = {
   destroy: () => void;
 };
 
-/** ENGINE_2D_2 Part 3: `sketch` — the flat map an image model paints over; `preserve` — keep the buffer for read-back. */
-export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketch?: boolean; preserve?: boolean } = {}): RegionRenderer | null {
+/** ENGINE_2D_2 Part 3: `sketch` — the flat map an image model paints over; `preserve` — keep the buffer for read-back.
+ * ENGINE_2D_3A: `ticks` — in the sketch, each thing's magenta corner tick (the read-back finds the things by it). */
+export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketch?: boolean; preserve?: boolean; ticks?: boolean } = {}): RegionRenderer | null {
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, preserveDrawingBuffer: !!options.preserve });
   if (!gl) return null;
   const link = (fragment: string) => {
@@ -118,11 +117,11 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch"] as const;
+  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch", "uTicks"] as const;
   const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
-  gl.useProgram(program); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0);
+  gl.useProgram(program); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0); gl.uniform1i(loc.uTicks, options.ticks ? 1 : 0);
 
   let state: EngineRegionState | null = null, rect: RectLayout | null = null, dirty = true;
   let hover: string | null = null, picked: string | null = null;
@@ -149,7 +148,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     if (!state) return;
     const mark = new Float32Array(MAX_MARKS * 4), markB = new Float32Array(MAX_MARKS * 4);
     state.marks.slice(0, MAX_MARKS).forEach((row, i) => {
-      mark.set([row.x, row.y, KIND[row.placeKind ?? "other"], KNOW[row.knowledge] | (row.way ? 4 : 0)], i * 4);
+      mark.set([row.x, row.y, mapThingOf(row.placeKind).code, KNOW[row.knowledge] | (row.way ? 4 : 0)], i * 4);
       markB.set([bits(row.terrain), row.locationId === picked ? 2 : row.locationId === hover ? 1 : 0, 0, 0], i * 4);
     });
     gl.uniform4fv(loc.uMark, mark); gl.uniform4fv(loc.uMarkB, markB); gl.uniform1i(loc.uMarkCount, Math.min(MAX_MARKS, state.marks.length));

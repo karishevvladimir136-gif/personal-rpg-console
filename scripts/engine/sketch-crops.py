@@ -3,6 +3,7 @@ computes them), scaled to 256 px, written as JPEG data URIs (one JSON list on st
 at most 1280 px wide, first. Local files only; nothing is sent.
 
     python3 -I scripts/engine/sketch-crops.py <picture> '<json [{"left":..,"top":..,"side":..}, ...]>' [sheet.jpg]
+    python3 -I scripts/engine/sketch-crops.py edges <sketch-320.png> <edges-1280.png>   (the canny painter's high-contrast sketch)
 
 With a third argument, also writes a contact sheet of the crops (for reading the ruler's answers by eye).
 """
@@ -34,5 +35,26 @@ def main(argv):
         sheet.save(argv[2], quality=85)
 
 
+def edges(small_path, out_path):
+    """ENGINE_2D_3A Part 2: the sketch in high contrast for the canny painter — white where two flat colours meet (any
+    channel differing by more than 12 levels from the right or lower neighbour), black elsewhere, at the art resolution,
+    then scaled up pixel for pixel to 1280 × 720 (the lines 4 px wide)."""
+    im = Image.open(small_path).convert("RGB")
+    w, h = im.size
+    px = im.load()
+    out = Image.new("L", (w, h), 0)
+    o = out.load()
+    for y in range(h):
+        for x in range(w):
+            a = px[x, y]
+            for nx, ny in ((x + 1, y), (x, y + 1)):
+                if nx < w and ny < h and max(abs(a[i] - px[nx, ny][i]) for i in range(3)) > 12:
+                    o[x, y] = 255
+    out.resize((w * 4, h * 4), Image.NEAREST).resize((1280, 720), Image.NEAREST).convert("RGB").save(out_path)
+
+
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    if sys.argv[1] == "edges":
+        edges(sys.argv[2], sys.argv[3])
+    else:
+        main(sys.argv[1:])

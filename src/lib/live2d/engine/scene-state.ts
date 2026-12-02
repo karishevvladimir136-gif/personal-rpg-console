@@ -11,9 +11,10 @@ import { placeIntent, poiIntent } from "../intents.ts";
 import { scenePois, sheetSourceOf } from "../scene.ts";
 import { engineHash, engineInitials, type EngineLanguage } from "./battle-state.ts";
 
-/** The five Greywater place kinds the renderer has themes for, and `other`. */
-export type PlaceKind = "mine" | "village" | "road" | "inn" | "hall" | "other";
-export const PLACE_KINDS: PlaceKind[] = ["mine", "village", "road", "inn", "hall", "other"];
+/** The place kinds the renderer has themes and map things for (the five Greywater kinds; ENGINE_2D_3A: town, temple,
+ * bridge for the town maps), and `other`. */
+export type PlaceKind = "mine" | "village" | "road" | "inn" | "hall" | "town" | "temple" | "bridge" | "other";
+export const PLACE_KINDS: PlaceKind[] = ["mine", "village", "road", "inn", "hall", "town", "temple", "bridge", "other"];
 export type TimeOfDay = "dawn" | "day" | "dusk" | "night";
 export const TIMES_OF_DAY: TimeOfDay[] = ["dawn", "day", "dusk", "night"];
 
@@ -26,6 +27,9 @@ export const PLACE_KIND_WORDS: Record<Exclude<PlaceKind, "other">, readonly stri
   road: ["road", "track", "highway", "trail", "дорога", "тракт", "тропа"],
   inn: ["inn", "tavern", "alehouse", "taproom", "трактир", "таверна", "корчма"],
   hall: ["hall", "manor", "keep", "castle", "зал", "усадьба", "замок", "палаты", "чертог"],
+  town: ["town", "city", "borough", "город", "городок"],
+  temple: ["temple", "chapel", "shrine", "church", "sanctuary", "храм", "часовня", "святилище", "церковь"],
+  bridge: ["bridge", "мост"],
 };
 /** The documented map from the sheet's `timeOfDay` words to the four times; whole words, the first that matches. */
 export const TIME_OF_DAY_WORDS: Record<TimeOfDay, readonly string[]> = {

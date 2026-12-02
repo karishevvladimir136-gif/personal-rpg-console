@@ -5,8 +5,9 @@ import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import { createSceneRenderer, sceneModel, sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { createRegionRenderer } from "@/lib/live2d-gl/region-renderer";
+import { tickToCentre } from "@/lib/live2d-gl/region-things";
 
-// ENGINE_2D_2 Part 3: the sketches an image model paints over — each scene (b) and
+// ENGINE_2D_2 Part 3 (ENGINE_2D_3A: maps carry things and a tick-read copy): the sketches an image model paints over — each scene (b) and
 // each map drawn once in the renderer's sketch mode at its art resolution (320 × 192,
 // labels off, flat colours, no light, weather or figures), read back as PNG with the
 // positions of its things, known by construction. For the session's scripts; the
@@ -14,7 +15,10 @@ import { createRegionRenderer } from "@/lib/live2d-gl/region-renderer";
 export type SketchInput = { id: string; state: EngineSceneState | EngineRegionState };
 export type SketchOutput = { id: string; kind: "scene" | "region"; title: string; width: number; height: number; png: string; positions: Record<string, { x: number; y: number }>;
   /** A map's marks: key (the location id), name, place kind — what the painter's prompt and the check read. */
-  marks?: { key: string; name: string; kind: string }[] };
+  marks?: { key: string; name: string; kind: string }[];
+  /** ENGINE_2D_3A: a map drawn again with each thing's magenta corner tick, and the things found from the ticks alone
+   * (art pixels) against the record: how many, and the largest distance. `png` stays tick-free (what the painter gets). */
+  pngTicks?: string; readback?: { found: number; of: number; maxErrorPx: number | null } };
 
 const WIDTH = 320, HEIGHT = 192;
 
@@ -33,15 +37,46 @@ function draw(input: SketchInput): SketchOutput | null {
     renderer.destroy();
     return { id: input.id, kind: "scene", title: input.state.title, width: WIDTH, height: HEIGHT, png, positions: sketchPositions(composed) };
   }
-  const renderer = createRegionRenderer(canvas, { sketch: true, preserve: true });
-  if (!renderer) return null;
-  renderer.setState(input.state);
-  renderer.setRect(rect);
-  renderer.frame(0);
-  const png = canvas.toDataURL("image/png");
-  renderer.destroy();
-  return { id: input.id, kind: "region", title: input.state.title, width: WIDTH, height: HEIGHT, png, positions: Object.fromEntries(input.state.marks.map((row) => [row.locationId, { x: row.x, y: row.y }])),
-    marks: input.state.marks.map((row) => ({ key: row.locationId, name: row.name, kind: row.placeKind ?? "other" })) };
+  const state = input.state;
+  const drawMap = (ticks: boolean) => {
+    const renderer = createRegionRenderer(canvas, { sketch: true, preserve: true, ticks });
+    if (!renderer) return null;
+    renderer.setState(state);
+    renderer.setRect(rect);
+    renderer.frame(0);
+    const png = canvas.toDataURL("image/png");
+    const pixels = ticks ? readPixels(canvas) : null;
+    renderer.destroy();
+    return { png, pixels };
+  };
+  const plain = drawMap(false), ticked = drawMap(true);
+  if (!plain || !ticked) return null;
+  return { id: input.id, kind: "region", title: state.title, width: WIDTH, height: HEIGHT, png: plain.png, pngTicks: ticked.png, readback: readBack(ticked.pixels!, state),
+    positions: Object.fromEntries(state.marks.map((row) => [row.locationId, { x: row.x, y: row.y }])),
+    marks: state.marks.map((row) => ({ key: row.locationId, name: row.name, kind: row.placeKind ?? "other" })) };
+}
+
+function readPixels(canvas: HTMLCanvasElement): ImageData {
+  const copy = document.createElement("canvas");
+  copy.width = WIDTH; copy.height = HEIGHT;
+  const context = copy.getContext("2d")!;
+  context.drawImage(canvas, 0, 0);
+  return context.getImageData(0, 0, WIDTH, HEIGHT);
+}
+/** The things found from the ticks alone: each tick's corner (a magenta pixel with magenta right and below it) is matched
+ * to the nearest mark of the record, its centre worked out from the thing's box; the largest distance in art pixels. */
+function readBack(image: ImageData, state: EngineRegionState) {
+  const magenta = (x: number, y: number) => { if (x < 0 || y < 0 || x >= WIDTH || y >= HEIGHT) return false; const at = (y * WIDTH + x) * 4; return image.data[at] > 240 && image.data[at + 1] < 16 && image.data[at + 2] > 240; };
+  const corners: { x: number; y: number }[] = [];
+  for (let y = 0; y < HEIGHT; y++) for (let x = 0; x < WIDTH; x++)
+    if (magenta(x, y) && magenta(x + 1, y) && magenta(x, y + 1) && !magenta(x - 1, y) && !magenta(x, y - 1)) corners.push({ x, y });
+  let found = 0, maxErrorPx: number | null = null;
+  for (const mark of state.marks) {
+    const want = { x: Math.floor(mark.x * WIDTH), y: Math.floor(mark.y * HEIGHT) };
+    const best = corners.map((corner) => tickToCentre(corner, mark.placeKind)).map((centre) => Math.hypot(centre.x - want.x, centre.y - want.y)).sort((a, b) => a - b)[0];
+    if (best !== undefined && best <= 2) { found++; maxErrorPx = Math.max(maxErrorPx ?? 0, best); }
+  }
+  return { found, of: state.marks.length, maxErrorPx };
 }
 
 export function SketchExport({ inputs }: { inputs: SketchInput[] }) {
@@ -62,7 +97,7 @@ export function SketchExport({ inputs }: { inputs: SketchInput[] }) {
   }, [inputs]);
   return (
     <main style={{ padding: 12, background: "#111", color: "#ddd", font: "13px sans-serif" }} data-sketches={out ? out.length : ""}>
-      <h1 style={{ fontSize: 16 }}>Sketches · ENGINE_2D_2</h1>
+      <h1 style={{ fontSize: 16 }}>Sketches · ENGINE_2D_2 / 3A</h1>
       {!out && <p>Drawing…</p>}
       {out && (
         <>

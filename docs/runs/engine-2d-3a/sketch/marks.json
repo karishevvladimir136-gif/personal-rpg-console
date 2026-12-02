@@ -1,0 +1,87 @@
+{
+ "region": {
+  "title": "Vell's Moor",
+  "marks": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "name": "Vell's Reach",
+    "kind": "town"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000053",
+    "name": "the Moor Road",
+    "kind": "road"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "name": "Greywater",
+    "kind": "village"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "name": "Greywater Mine",
+    "kind": "mine"
+   }
+  ]
+ },
+ "town-reach": {
+  "title": "Vell's Reach",
+  "marks": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000054",
+    "name": "The Drowned Lantern",
+    "kind": "inn"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000055",
+    "name": "Vell Hall",
+    "kind": "hall"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000057",
+    "name": "the Counting House",
+    "kind": "other"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000058",
+    "name": "the Tide Temple",
+    "kind": "temple"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000059",
+    "name": "the Old Bridge",
+    "kind": "bridge"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000051",
+    "name": "Greywater",
+    "kind": "village"
+   }
+  ]
+ },
+ "town-greywater": {
+  "title": "Greywater",
+  "marks": [
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000060",
+    "name": "the Mine Office",
+    "kind": "mine"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000061",
+    "name": "the Chapel",
+    "kind": "temple"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000050",
+    "name": "Vell's Reach",
+    "kind": "town"
+   },
+   {
+    "key": "6e6e6e6e-0000-4000-8000-000000000052",
+    "name": "Greywater Mine",
+    "kind": "mine"
+   }
+  ]
+ }
+}

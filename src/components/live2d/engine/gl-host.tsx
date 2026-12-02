@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { acceptIntent, stateIntents, type EngineState } from "@/lib/live2d/engine/bridge";
-import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
+import type { EngineSceneState, PlaceKind } from "@/lib/live2d/engine/scene-state";
 import type { SceneVariant } from "@/lib/live2d-gl/scene-renderer";
 import { composeScene } from "@/lib/live2d-gl/scene-compose";
 import { themeOf } from "@/lib/live2d-gl/themes";
@@ -98,7 +98,7 @@ export function GlHost({ heading, note, states, initial, variant = "a", links }:
 
 const TOD_RU = { dawn: "рассвет", day: "день", dusk: "сумерки", night: "ночь" } as const;
 const WEATHER_RU = { clear: "ясно", overcast: "пасмурно", rain: "дождь", snow: "снег", fog: "туман" } as const;
-const KIND_RU = { mine: "шахта", village: "деревня", road: "дорога", inn: "трактир", hall: "зал", other: "другое" } as const;
+const KIND_RU: Record<PlaceKind, string> = { mine: "шахта", village: "деревня", road: "дорога", inn: "трактир", hall: "зал", town: "город", temple: "храм", bridge: "мост", other: "другое" };
 
 /** What the records say about the scene, in words: kind, time, weather, light; what is not on screen. */
 function SceneFacts({ scene, variant }: { scene: EngineSceneState; variant: SceneVariant }) {

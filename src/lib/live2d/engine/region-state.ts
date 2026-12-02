@@ -65,6 +65,100 @@ export type EngineRegionState = {
 
 const knowledgeOf = (status: Location["status"]): Knowledge => (status === "rumored" ? "rumoured" : status);
 
+/** The seed of a map's invented land (the anchor's id) as a number 0..1 (FNV-1a). */
+export function landSeed(text: string) { let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
+/** At town scale the river, when the town's words name one, runs across the lower part of the town at about this height. */
+export const townRiverY = (seed: string) => 0.8 + (landSeed(seed) - 0.5) * 0.08;
+
+// ENGINE_2D_3A Part 2 item 3: the town layout. The known places of a settlement sit inside its built-up area, at the nodes
+// of its streets: the square first, then along the main streets by distance from the square, as the prep's where (and
+// role) words suggest; houses fill between them (the shader); the ways out leave from the rim. No known place sits at
+// the rim unless its record says gate, bridge, quay or mill. Lengths in the town map's art pixels (320 × 192); the
+// built-up area is a disc of about 90 px round the square (region-shader).
+export const TOWN_WORDS = {
+  rim: ["gate", "gates", "bridge", "quay", "mill", "ворота", "мост", "пристань", "мельница"],
+  centre: ["square", "market", "marketplace", "centre", "center", "middle", "plaza", "площадь", "площади", "рынок", "рынка", "рынке", "центр", "центре"],
+  far: ["edge", "outskirts", "above", "outside", "behind", "beyond", "uphill", "top", "края", "краю", "окраине", "окраина", "над", "за", "вне"],
+  up: ["above", "uphill", "top", "над", "наверху"],
+  river: ["river", "riverside", "bank", "water", "waterside", "beck", "brook", "stream", "quay", "река", "реки", "реке", "берегу", "ручей"],
+} as const;
+const TOWN = { width: 320, height: 192, square: 22, rings: [30, 50, 68], rim: 76 };
+type TownPlace = { locationId: string; words: Set<string> };
+type TownWay = { locationId: string; name: string; x: number; y: number };
+const wordSet = (...texts: (string | null | undefined)[]) => new Set(texts.join(" ").toLocaleLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
+const has = (set: Set<string>, list: readonly string[]) => list.some((word) => set.has(word));
+const toFraction = (angle: number, radius: number) => ({
+  x: Number(((TOWN.width / 2 + Math.cos(angle) * radius) / TOWN.width).toFixed(3)),
+  y: Number(((TOWN.height / 2 + Math.sin(angle) * radius) / TOWN.height).toFixed(3)),
+});
+const angleOf = (point: { x: number; y: number }) => Math.atan2((point.y - 0.5) * TOWN.height, (point.x - 0.5) * TOWN.width);
+
+/** Where each known place of a town sits (fractions of the town map), by the rules above. Pure: the same records give
+ * the same layout. `river`: the town's words name a river (it runs at `townRiverY`). */
+export function townLayout(places: readonly TownPlace[], ways: readonly TownWay[], seed: string, river: boolean): Map<string, { x: number; y: number }> {
+  // the main streets: towards each way out, then filled to at least four by halving the widest gap
+  const streets = ways.map(angleOf);
+  if (!streets.length) streets.push(landSeed(seed) * Math.PI * 2);
+  while (streets.length < 4) {
+    const sorted = [...streets].sort((a, b) => a - b);
+    let best = 0, gap = -1;
+    sorted.forEach((angle, i) => { const next = i + 1 < sorted.length ? sorted[i + 1] : sorted[0] + Math.PI * 2; if (next - angle > gap) { gap = next - angle; best = angle + (next - angle) / 2; } });
+    streets.push(best);
+  }
+  const riverPx = townRiverY(seed) * TOWN.height;
+  const wet = (point: { x: number; y: number }) => river && point.y * TOWN.height > riverPx - 14;
+  type Node = { x: number; y: number; street: number; ring: number; taken: boolean };
+  const nodes: Node[] = [];
+  const sorted = [...streets].sort((a, b) => a - b);
+  sorted.forEach((angle, i) => { // the square's own nodes, between two streets
+    const next = i + 1 < sorted.length ? sorted[i + 1] : sorted[0] + Math.PI * 2;
+    nodes.push({ ...toFraction((angle + next) / 2, TOWN.square), street: -1, ring: 0, taken: false });
+  });
+  streets.forEach((angle, street) => TOWN.rings.forEach((radius, ring) => nodes.push({ ...toFraction(angle, radius), street, ring: ring + 1, taken: false })));
+  const usable = nodes.filter((node) => !wet(node));
+  const load = (street: number) => usable.filter((node) => node.taken && node.street === street).length;
+  const take = (node: Node | undefined) => { if (node) node.taken = true; return node ? { x: node.x, y: node.y } : null; };
+  const byStreetLoad = (a: Node, b: Node) => load(a.street) - load(b.street) || a.ring - b.ring || a.street - b.street;
+  const out = new Map<string, { x: number; y: number }>();
+  const classOf = (place: TownPlace) => has(place.words, TOWN_WORDS.rim) ? 4 : has(place.words, TOWN_WORDS.centre) ? 0 : has(place.words, TOWN_WORDS.far) ? 3 : river && has(place.words, TOWN_WORDS.river) ? 2 : 1;
+  const order = places.map((place, index) => ({ place, index, kind: classOf(place) })).sort((a, b) => a.kind - b.kind || a.index - b.index);
+  for (const { place, kind } of order) {
+    const free = usable.filter((node) => !node.taken);
+    let spot: { x: number; y: number } | null = null;
+    if (kind === 0) spot = take(free.find((node) => node.ring === 0) ?? free.filter((node) => node.ring === 1).sort(byStreetLoad)[0]);
+    else if (kind === 1) {
+      // a street the words point along: a way out whose name shares a word with them («by the track to the mine»)
+      const toward = ways.findIndex((way) => [...wordSet(way.name)].some((word) => word.length >= 4 && place.words.has(word)));
+      const along = toward >= 0 ? free.filter((node) => node.street === toward && node.ring >= 1).sort((a, b) => a.ring - b.ring)[0] : undefined;
+      spot = take(along ?? free.filter((node) => node.ring >= 1 && node.ring <= 2).sort(byStreetLoad)[0] ?? free.sort(byStreetLoad)[0]);
+    } else if (kind === 2) spot = take(free.filter((node) => node.ring >= 1).sort((a, b) => b.y - a.y || a.ring - b.ring)[0]);
+    else if (kind === 3) {
+      const outer = free.filter((node) => node.ring >= 2);
+      spot = take((has(place.words, TOWN_WORDS.up) ? outer.sort((a, b) => a.y - b.y) : outer.sort((a, b) => b.ring - a.ring || byStreetLoad(a, b)))[0] ?? free.sort(byStreetLoad)[0]);
+    } else {
+      // the rim: a bridge on the river where the most downward street meets it, a quay or a mill beside the river, a gate at
+      // the end of a street
+      const down = streets.map((angle, street) => ({ angle, street })).sort((a, b) => Math.sin(b.angle) - Math.sin(a.angle))[0];
+      if (river && has(place.words, ["bridge", "мост"]) && Math.sin(down.angle) > 0.2) {
+        const radius = (riverPx - TOWN.height / 2) / Math.sin(down.angle);
+        spot = toFraction(down.angle, radius);
+      } else if (river && has(place.words, ["quay", "mill", "пристань", "мельница"])) {
+        const angle = down.angle + (out.size % 2 ? 0.35 : -0.35);
+        spot = toFraction(angle, Math.min(TOWN.rim, (riverPx - 16 - TOWN.height / 2) / Math.max(0.2, Math.sin(angle))));
+      } else {
+        const street = streets.map((_, index) => index).sort((a, b) => load(a) - load(b))[0];
+        spot = toFraction(streets[street], TOWN.rim);
+      }
+    }
+    // never on top of another place: nudge round the square until 18 px clear
+    let point = spot ?? toFraction(out.size * 1.1, TOWN.rings[1]);
+    for (let tries = 0; tries < 12 && [...out.values()].some((other) => Math.hypot((other.x - point.x) * TOWN.width, (other.y - point.y) * TOWN.height) < 18); tries++)
+      point = toFraction(angleOf(point) + 0.3, Math.hypot((point.x - 0.5) * TOWN.width, (point.y - 0.5) * TOWN.height));
+    out.set(place.locationId, point);
+  }
+  return out;
+}
+
 /** The point where a ray from the middle of the town towards (dx, dy) leaves the town's square sheet (with a margin). */
 export function edgePoint(dx: number, dy: number, margin = 0.07): { x: number; y: number } {
   const length = Math.hypot(dx, dy) || 1, ux = dx / length, uy = dy / length;
@@ -129,6 +223,12 @@ export function engineRegionState(input: {
         approximate: false, way: true, opens: false, party: false, terrain: wordsOf(place.id), intent: placeIntent(place.name, language) });
       routes.push({ ...routeOf(row), from: anchor.id, to: other });
     }
+    // ENGINE_2D_3A: the places nobody placed (no spot in the atlas) are laid out inside the town; a placed one keeps its spot.
+    const placed = (id: string) => input.placements.some((row) => row.location_id === id && row.x !== null && row.y !== null);
+    const inside = marks.filter((mark) => !mark.way && !placed(mark.locationId));
+    const layout = townLayout(inside.map((mark) => { const row = prepOf(mark.locationId); return { locationId: mark.locationId, words: wordSet(row?.role, row?.where) }; }),
+      marks.filter((mark) => mark.way).map((mark) => ({ locationId: mark.locationId, name: mark.name, x: mark.x, y: mark.y })), anchor.id, wordsOf(anchor.id).includes("river"));
+    marks = marks.map((mark) => { const at = layout.get(mark.locationId); return at ? { ...mark, x: at.x, y: at.y } : mark; });
     partyAt = marks.find((row) => row.party)?.locationId ?? (!travel && currentId === anchor.id ? anchor.id : null);
     title = anchor.name;
     crumbs = [{ scale: "region", anchorId: region?.anchorId ?? null, name: region?.name || (language === "ru" ? "Известный край" : "The known region") }, { scale: "town", anchorId: anchor.id, name: anchor.name }];

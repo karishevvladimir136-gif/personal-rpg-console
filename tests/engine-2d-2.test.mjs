@@ -133,7 +133,7 @@ test("the sketch: both shaders have a flat sketch mode; the positions of its thi
   for (const name of ["SKETCH_SKY", "sketchShape(", "sketchFloor("]) assert.ok(scene.includes(name), name);
   assert.match(scene, /if \(uSketch == 1\) c = sky \? SKETCH_SKY : base;/, "no light, weather or palette snap in the sketch");
   assert.match(REGION_FRAGMENT, /uniform int uSketch;/);
-  assert.match(REGION_FRAGMENT, /vec4 glyph\(int kind, vec2 d\)/);
+  assert.match(REGION_FRAGMENT, /vec4 thing\(int t, vec2 d\)/); // ENGINE_2D_3A: things, not glyphs
   const mine = greywaterState("mine");
   const composed = composeScene(mine, themeOf(mine.placeKind));
   const at = sketchPositions(composed);

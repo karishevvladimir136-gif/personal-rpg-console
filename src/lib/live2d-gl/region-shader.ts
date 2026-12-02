@@ -7,6 +7,11 @@
 // where/look words), fog over what nobody has seen; at town scale the houses, the
 // square and the streets that join the marks to it. Snapped to the scale's palette.
 import { FIGURE, NOISE, SNAP } from "./glsl.ts";
+import { MAP_THING_COUNT, thingBoxesGlsl } from "./region-things.ts";
+// ENGINE_2D_3A Part 2: in the sketch a place is a thing (region-things.ts), not a glyph — roofs, a headframe and heap, a
+// signpost, an inn with its yard, a walled court, a temple's tower, a bridge, a cairn — with a 1-px magenta corner tick
+// outside its box (uTicks) for the read-back; the live map draws the same things for the kinds that have no icon.
+// At town scale the streets run straight from the square, so places laid out along a street share it.
 
 export const MAX_MARKS = 16, MAX_ROUTES = 8, MAX_RIVER = 8;
 
@@ -28,7 +33,8 @@ uniform int uRouteCount;
 uniform vec2 uRiver[${MAX_RIVER}];   // the river's course (region: by the river places; town: across the town)
 uniform int uRiverCount;
 uniform vec4 uParty;                 // x, y (0..1), shown, 0
-uniform int uSketch;                 // ENGINE_2D_2 Part 3: 1 — the sketch: land classes flat, marks as plain glyphs, routes as lines
+uniform int uSketch;                 // ENGINE_2D_2 Part 3: 1 — the sketch: land classes flat, marks as things (3A), routes as lines
+uniform int uTicks;                  // ENGINE_2D_3A: 1 — the sketch's magenta corner tick beside each thing
 out vec4 outColor;
 
 const vec3 BRONZE = vec3(0.88, 0.68, 0.32);
@@ -94,7 +100,7 @@ vec4 icon(int kind, ivec2 q, bool town) {
     if (y >= 0 && y <= 1 && x >= 9 && x <= 11) return vec4(vec3(0.75, 0.18, 0.16), 1.0);
     return vec4(0.0);
   }
-  if (!town) { // another place: a walled town
+  if (kind == 6 || !town) { // a town (ENGINE_2D_3A: its own kind; ENGINE_2D_1 drew every other place so): a walled town
     if ((x == 1 || x == 14) && y >= 5 && y <= 15) return vec4(stone, 1.0);
     if ((y == 15) && x >= 1 && x <= 14) return vec4(stone, 1.0);
     if (y >= 3 && y <= 4 && (x <= 2 || x >= 13)) return vec4(stone * 0.9, 1.0);
@@ -161,20 +167,98 @@ vec3 landSketch(vec2 pq, vec2 ap) {
   if (forest > 0.1 && fbm(sp * 3.0 + 5.0) > 0.62 - forest * 0.25) c = vec3(0.26, 0.42, 0.25);
   return c;
 }
-// A mark as a plain glyph (y down, from its centre, art pixels): a mound (mine), a square (village), a diamond (road),
-// a house (inn), a tower (hall), a disc (another place). Its fill, or alpha 0.
-vec4 glyph(int kind, vec2 d) {
-  bool in_ = false;
-  if (kind == 0) in_ = d.y < 5.0 && d.y > -5.0 && abs(d.x) < (d.y + 5.0) * 0.75;
-  else if (kind == 1) in_ = max(abs(d.x), abs(d.y)) < 5.0;
-  else if (kind == 2) in_ = abs(d.x) + abs(d.y) < 6.0;
-  else if (kind == 3) in_ = (abs(d.x) < 5.0 && d.y > -1.0 && d.y < 5.0) || (d.y <= -1.0 && d.y > -6.0 && abs(d.x) < 6.0 + d.y + 1.0);
-  else if (kind == 4) in_ = abs(d.x) < 3.5 && abs(d.y) < 6.0;
-  else in_ = length(d) < 5.5;
-  if (!in_) return vec4(0.0);
-  vec3 c = kind == 0 ? vec3(0.36, 0.31, 0.28) : kind == 1 ? vec3(0.82, 0.56, 0.36) : kind == 2 ? vec3(0.88, 0.78, 0.48) : kind == 3 ? vec3(0.76, 0.34, 0.26) : kind == 4 ? vec3(0.56, 0.60, 0.68) : vec3(0.88, 0.85, 0.78);
-  return vec4(c, 1.0);
+// ENGINE_2D_3A Part 2: a place as a thing (y down, from its centre, art pixels), flat colours; its fill, or alpha 0.
+${thingBoxesGlsl()}
+const vec3 T_ROOF = vec3(0.66, 0.32, 0.24), T_SLATE = vec3(0.42, 0.45, 0.52), T_WALL = vec3(0.86, 0.80, 0.66), T_DARK = vec3(0.12, 0.10, 0.08);
+const vec3 T_TIMBER = vec3(0.52, 0.34, 0.18), T_STONE = vec3(0.64, 0.62, 0.58), T_HEAP = vec3(0.50, 0.48, 0.45), T_COPPER = vec3(0.36, 0.62, 0.52);
+const vec3 T_WATER = vec3(0.30, 0.47, 0.64), T_EARTH = vec3(0.70, 0.60, 0.42), T_PAVE = vec3(0.76, 0.72, 0.64);
+// A house seen from the front and a little above: its wall [x0, x0 + w) up from the base line yb by hw, its roof hr
+// above it. 0 nothing, 1 roof, 2 wall, 3 door.
+int house(vec2 d, float x0, float yb, float w, float hw, float hr) {
+  float cx = x0 + w * 0.5;
+  if (d.x >= x0 && d.x < x0 + w && d.y >= yb - hw && d.y < yb) return (abs(d.x - cx) < 1.0 && d.y >= yb - min(2.0, hw)) ? 3 : 2;
+  float top = yb - hw - hr;
+  if (d.y >= top && d.y < yb - hw && abs(d.x - cx) < (w * 0.5 + 1.0) * (d.y - top + 1.0) / hr) return 1;
+  return 0;
 }
+vec4 houseColor(int h, vec3 roof) { return vec4(h == 1 ? roof : h == 2 ? T_WALL : T_DARK, 1.0); }
+bool inEllipse(vec2 d, vec2 c, vec2 r) { vec2 q = (d - c) / r; return dot(q, q) < 1.0; }
+vec4 thing(int t, vec2 d) {
+  if (t == 0) { // a mine: a timber headframe with its wheel over a dark mouth, a grey spoil heap beside it
+    if (d.y >= -6.0 && d.y < 7.0) {
+      float k = (7.0 - d.y) / 13.0;
+      if (abs(d.x - (-8.0 + 3.0 * k)) < 0.8 || abs(d.x - (-2.0 - 3.0 * k)) < 0.8) return vec4(T_TIMBER, 1.0);
+      if ((abs(d.y - 1.0) < 0.6 || abs(d.y + 3.0) < 0.6) && d.x > -8.0 + 3.0 * k && d.x < -2.0 - 3.0 * k) return vec4(T_TIMBER, 1.0);
+    }
+    if (abs(length(d - vec2(-5.0, -7.0)) - 2.0) < 0.75) return vec4(T_DARK, 1.0);
+    if (d.x >= -6.5 && d.x < -3.5 && d.y >= 4.0 && d.y < 7.0) return vec4(T_DARK, 1.0);
+    if (d.y < 7.0 && inEllipse(d, vec2(4.0, 7.0), vec2(5.5, 7.5))) return vec4(T_HEAP, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 1) { // a village: four cottages, front ones first
+    int h = house(d, 3.0, 6.0, 5.0, 2.0, 2.0); if (h > 0) return houseColor(h, T_ROOF);
+    h = house(d, -5.0, 5.0, 5.0, 2.0, 2.0); if (h > 0) return houseColor(h, T_ROOF);
+    h = house(d, -8.0, -1.0, 5.0, 2.0, 2.0); if (h > 0) return houseColor(h, T_SLATE);
+    h = house(d, 1.0, -2.0, 5.0, 2.0, 2.0); if (h > 0) return houseColor(h, T_ROOF);
+    return vec4(0.0);
+  }
+  if (t == 6) { // a town: nine roofs in three rows, front row first
+    for (int r = 0; r < 3; r++) for (int i = 0; i < 3; i++) {
+      float yb = 7.0 - float(r) * 5.0, x0 = -11.0 + float(i) * 8.0 + (r == 1 ? 1.0 : 0.0);
+      int h = house(d, x0, yb, 6.0, 2.0, 2.0);
+      if (h > 0) return houseColor(h, (r + i) % 3 == 1 ? T_SLATE : T_ROOF);
+    }
+    return vec4(0.0);
+  }
+  if (t == 2) { // a waypoint: a signpost with two arms on a few stones
+    if (inEllipse(d, vec2(0.0, 6.5), vec2(3.5, 1.5))) return vec4(T_STONE, 1.0);
+    if (abs(d.x) < 1.0 && d.y >= -7.0 && d.y < 6.0) return vec4(T_TIMBER, 1.0);
+    if (d.y >= -6.0 && d.y < -4.0 && d.x >= 1.0 && d.x < 6.0 + (abs(d.y + 5.0) < 0.6 ? 1.0 : 0.0)) return vec4(T_TIMBER * 1.25, 1.0);
+    if (d.y >= -2.0 && d.y < 0.0 && d.x >= -6.0 - (abs(d.y + 1.0) < 0.6 ? 1.0 : 0.0) && d.x < -1.0) return vec4(T_TIMBER * 1.25, 1.0);
+    return vec4(0.0);
+  }
+  if (t == 3) { // an inn: one large house under a big roof, a fenced yard beside it
+    int h = house(d, -11.0, 6.0, 13.0, 5.0, 5.0);
+    if (h == 2 && abs(d.y - 2.5) < 1.0 && (abs(d.x + 8.0) < 1.0 || abs(d.x + 1.0) < 1.0)) return vec4(1.0, 0.8, 0.4, 1.0);
+    if (h > 0) return houseColor(h, T_ROOF);
+    if (d.x >= 3.0 && d.x < 11.0 && d.y >= -1.0 && d.y < 6.0) {
+      bool gap = d.x >= 6.0 && d.x < 8.0 && d.y >= 5.0;
+      return vec4(!gap && (d.x < 4.0 || d.x >= 10.0 || d.y < 0.0 || d.y >= 5.0) ? T_TIMBER : T_EARTH, 1.0);
+    }
+    return vec4(0.0);
+  }
+  if (t == 4) { // a hall: a house inside a walled court, a gate in the front wall
+    if (d.x < -10.0 || d.x >= 10.0 || d.y < -7.0 || d.y >= 8.0) return vec4(0.0);
+    if (abs(d.x) < 2.0 && d.y >= 6.5) return vec4(T_DARK, 1.0);
+    if (d.x < -8.5 || d.x >= 8.5 || d.y < -5.5 || d.y >= 6.5) return vec4(T_STONE, 1.0);
+    int h = house(d, -6.0, 2.0, 12.0, 4.0, 3.0);
+    if (h > 0) return houseColor(h, T_SLATE);
+    return vec4(T_PAVE, 1.0);
+  }
+  if (t == 7) { // a temple: a nave and a tall tower with a pointed spire
+    if (d.x >= 2.0 && d.x < 7.0 && d.y >= -3.0 && d.y < 6.0) return vec4((d.x >= 4.0 && d.x < 5.0 && (abs(d.y) < 1.0 || d.y >= 4.0)) ? T_DARK : T_WALL, 1.0);
+    if (d.y >= -10.0 && d.y < -3.0 && abs(d.x - 4.5) < 3.5 * (d.y + 11.0) / 8.0) return vec4(T_COPPER, 1.0);
+    int h = house(d, -9.0, 6.0, 10.0, 4.0, 4.0);
+    if (h > 0) return houseColor(h, T_COPPER);
+    return vec4(0.0);
+  }
+  if (t == 8) { // a bridge: a stone deck with its parapets over a stretch of river
+    if (abs(d.x) < 3.0 && abs(d.y) < 7.0) return vec4(abs(d.x) >= 2.0 ? T_STONE * 0.78 : T_STONE, 1.0);
+    if (abs(d.y) < 3.5 && abs(d.x) < 10.0) return vec4(T_WATER, 1.0);
+    return vec4(0.0);
+  }
+  // another place: a plain cairn of stones
+  if (inEllipse(d, vec2(0.0, -5.2), vec2(1.5, 1.2))) return vec4(T_STONE * 1.05, 1.0);
+  if (inEllipse(d, vec2(0.0, -2.4), vec2(2.7, 1.7))) return vec4(T_STONE * 0.95, 1.0);
+  if (inEllipse(d, vec2(0.0, 1.0), vec2(3.8, 1.9))) return vec4(T_STONE, 1.0);
+  if (inEllipse(d, vec2(0.0, 4.5), vec2(5.0, 2.2))) return vec4(T_STONE * 0.88, 1.0);
+  return vec4(0.0);
+}
+bool thingEdge(int t, vec2 d) {
+  return thing(t, d + vec2(1.0, 0.0)).a > 0.0 || thing(t, d - vec2(1.0, 0.0)).a > 0.0 || thing(t, d + vec2(0.0, 1.0)).a > 0.0 || thing(t, d - vec2(0.0, 1.0)).a > 0.0;
+}
+// The live map draws a thing where no icon of ENGINE_2D_1 fits: a temple, a bridge, a place no kind knows (region scale).
+bool thingIcon(int kind, bool town) { return kind >= 7 || (kind == 5 && !town); }
 
 void main() {
   vec2 ap = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y));
@@ -200,8 +284,7 @@ void main() {
     for (int i = 0; i < ${MAX_MARKS}; i++) {
       if (i >= uMarkCount) break;
       vec2 m = uMark[i].xy * uRes;
-      vec2 bend = mix(centre, m, 0.5) + vec2(sin(uSeed * 31.0 + float(i)) * 8.0, cos(uSeed * 17.0 + float(i)) * 6.0);
-      street = min(street, min(segDist(ap, centre, bend), segDist(ap, bend, m)));
+      street = min(street, segDist(ap, centre, m)); // ENGINE_2D_3A: straight, so places along one street share it
       street = min(street, length(ap - m) - 7.0);
     }
     street = min(street, length(ap - centre) - 13.0);
@@ -216,7 +299,8 @@ void main() {
         vec2 lot = floor(ap / vec2(7.0, 6.0)); vec2 f = ap - lot * vec2(7.0, 6.0);
         float h = hash(lot + uSeed * 3.0);
         float lotStreet = street + (hash(lot + 7.7) - 0.5) * 4.0;
-        bool house = h > 0.22 && lotStreet > 2.5 && lotStreet < 12.0 + 6.0 * (1.0 - town);
+        // ENGINE_2D_3A: houses fill the lots between the streets near the square, thinning to the streets' sides further out
+        bool house = h > 0.22 && lotStreet > 2.5 && lotStreet < 12.0 + 6.0 * (1.0 - town) + 34.0 * max(0.0, 0.8 - town);
         if (uSketch == 1) c = house && f.x >= 1.0 && f.x <= 5.0 && f.y >= 1.0 && f.y <= 4.0 ? vec3(0.64, 0.40, 0.32) : house ? vec3(0.60, 0.56, 0.46) : vec3(0.46, 0.58, 0.34);
         else if (!house) { c = mix(c, vec3(0.36, 0.48, 0.24), 0.5); if ((f.x == 0.0 && h > 0.55) || (f.y == 0.0 && h < 0.3)) c *= 0.85; }
         else if (f.x >= 1.0 && f.x <= 5.0 && f.y >= 1.0 && f.y <= 4.0) {
@@ -263,15 +347,21 @@ void main() {
   fog = floor(fog * 4.0 + 0.5) / 4.0;
   if (uSketch == 0) c = mix(c, vec3(0.80, 0.77, 0.68), fog * 0.85);
 
-  // the sketch: each mark a plain glyph at its exact place, outlined; no party, no vignette, no palette snap
+  // the sketch: each mark a thing at its exact place, outlined (ENGINE_2D_3A; ENGINE_2D_2 drew plain glyphs), and with
+  // uTicks a 1-px magenta tick two pixels outside the thing's box at its top-left; no party, no vignette, no palette snap
   if (uSketch == 1) {
     for (int i = 0; i < ${MAX_MARKS}; i++) {
       if (i >= uMarkCount) break;
       vec2 d = ap + 0.5 - uMark[i].xy * uRes;
       int kind = int(uMark[i].z + 0.5);
-      vec4 g = glyph(kind, d);
+      if (abs(d.x) > 14.0 || abs(d.y) > 14.0) continue;
+      vec4 g = thing(kind, d);
       if (g.a > 0.0) c = g.rgb;
-      else if (glyph(kind, d + vec2(1.0, 0.0)).a > 0.0 || glyph(kind, d - vec2(1.0, 0.0)).a > 0.0 || glyph(kind, d + vec2(0.0, 1.0)).a > 0.0 || glyph(kind, d - vec2(0.0, 1.0)).a > 0.0) c = vec3(0.08, 0.07, 0.06);
+      else if (thingEdge(kind, d)) c = vec3(0.08, 0.07, 0.06);
+      if (uTicks == 1) {
+        vec2 p = ap - floor(uMark[i].xy * uRes), k = -THING_BOX[clamp(kind, 0, ${MAP_THING_COUNT - 1})] - 2.0;
+        if ((p.x == k.x && p.y >= k.y && p.y <= k.y + 2.0) || (p.y == k.y && p.x >= k.x && p.x <= k.x + 2.0)) c = vec3(1.0, 0.0, 1.0);
+      }
     }
     outColor = vec4(c, 1.0);
     return;
@@ -288,13 +378,21 @@ void main() {
     float d = length(ap - (o + vec2(8.0, 8.0)));
     if (hot > 0 && abs(d - 11.0) < 1.0) c = BRONZE * (hot == 2 ? 1.2 : 1.0);
     if (way && d < 10.0 && d > 8.5 && mod(atan(ap.y - o.y - 8.0, ap.x - o.x - 8.0) * 6.0, 2.0) < 1.0) c = vec3(0.85, 0.80, 0.66);
-    if (q.x < -1 || q.y < -1 || q.x > 16 || q.y > 16) continue;
-    vec4 col = icon(kind, q, uScale == 1);
-    if (col.a == 0.0) {
-      bool edge = icon(kind, q + ivec2(1, 0), uScale == 1).a > 0.0 || icon(kind, q - ivec2(1, 0), uScale == 1).a > 0.0 ||
-                  icon(kind, q + ivec2(0, 1), uScale == 1).a > 0.0 || icon(kind, q - ivec2(0, 1), uScale == 1).a > 0.0;
-      if (edge) c = mix(c, vec3(0.06, 0.05, 0.04), know == 2 ? 0.35 : 1.0);
-      continue;
+    vec4 col;
+    if (thingIcon(kind, uScale == 1)) { // centred where the icon's box is (four pixels above the place's point)
+      vec2 dd = ap + 0.5 - m.xy * uRes + vec2(0.0, 4.0);
+      if (abs(dd.x) > 14.0 || abs(dd.y) > 14.0) continue;
+      col = thing(kind, dd);
+      if (col.a == 0.0) { if (thingEdge(kind, dd)) c = mix(c, vec3(0.06, 0.05, 0.04), know == 2 ? 0.35 : 1.0); continue; }
+    } else {
+      if (q.x < -1 || q.y < -1 || q.x > 16 || q.y > 16) continue;
+      col = icon(kind, q, uScale == 1);
+      if (col.a == 0.0) {
+        bool edge = icon(kind, q + ivec2(1, 0), uScale == 1).a > 0.0 || icon(kind, q - ivec2(1, 0), uScale == 1).a > 0.0 ||
+                    icon(kind, q + ivec2(0, 1), uScale == 1).a > 0.0 || icon(kind, q - ivec2(0, 1), uScale == 1).a > 0.0;
+        if (edge) c = mix(c, vec3(0.06, 0.05, 0.04), know == 2 ? 0.35 : 1.0);
+        continue;
+      }
     }
     vec3 ic = col.rgb;
     if (know == 1) ic = mix(ic, vec3(dot(ic, vec3(0.3, 0.59, 0.11))), 0.45) * 0.9;

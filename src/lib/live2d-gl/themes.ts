@@ -5,6 +5,7 @@
 // place looks. Extends ENGINE_2D_0's battle THEMES (ford, lair, winter).
 import { THEMES as BATTLE_THEMES, type EngineTheme } from "../live2d/engine/battle-state.ts";
 import type { PlaceKind } from "../live2d/engine/scene-state.ts";
+import { MORE_SCENE_THEMES } from "./scene-kinds.ts";
 
 /** How the procedural scene (variant b) composes the place: walls on three sides under a roof (inside) or under the sky
  * (a court), a rock face or house fronts at the back under a sky (a yard, a street), or open land to the horizon (a
@@ -81,6 +82,8 @@ export const SCENE_THEMES: Record<PlaceKind, PlaceTheme> = {
     ],
     lights: [{ name: "lantern", color: "#ffc870", flicker: 0.2, use: "feature" }],
   },
+  // ENGINE_2D_3A: the kinds added after the five (scene-kinds.ts).
+  ...MORE_SCENE_THEMES,
 };
 
 /** ENGINE_2D_0's battle themes, extended with the five Greywater kinds (and `other`). */

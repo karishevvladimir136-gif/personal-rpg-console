@@ -19,6 +19,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const cairn = { ...region.marks[0], locationId: "6e6e6e6e-0000-4000-8000-000000000070", name: "the Cairn", placeKind: "other" as const, knowledge: "known" as const,
     x: 0.3, y: 0.3, approximate: false, way: false, opens: false, party: false, terrain: ["moor" as const], intent: "We go to the Cairn." };
   const plus = { id: "region-plus", state: { ...region, marks: [...region.marks, cairn], key: `${region.key}-plus` } };
-  const inputs: SketchInput[] = [...scenes, ...maps, plus];
+  // ENGINE_2D_3A: `?set=3a` — the five places and the three maps only (the maps with things, the towns laid out inside).
+  const inputs: SketchInput[] = query.set === "3a" ? [...scenes, ...maps] : [...scenes, ...maps, plus];
   return <SketchExport inputs={inputs} />;
 }

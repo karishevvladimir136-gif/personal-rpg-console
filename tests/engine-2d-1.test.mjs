@@ -54,7 +54,8 @@ test("place kind and time of day come from the records' words by a documented ma
   assert.equal(placeKindOf("river-quay inn"), "inn");
   assert.equal(placeKindOf("baron's hall"), "hall");
   assert.equal(placeKindOf("lord's hall"), "hall");
-  assert.equal(placeKindOf("river town"), "other");
+  assert.equal(placeKindOf("river town"), "town"); // ENGINE_2D_3A: town, temple and bridge are kinds of their own
+  assert.equal(placeKindOf("counting house"), "other");
   assert.equal(placeKindOf(""), null);
   assert.equal(placeKindOf(null), null);
   assert.equal(timeOfDayOf("late evening"), "dusk");
@@ -136,7 +137,7 @@ test("region state: four marks and two routes, all records; kind from the prep's
   assert.equal(s.kind, "region");
   assert.equal(s.scale, "region");
   assert.deepEqual(s.marks.map((row) => [row.name, row.placeKind, row.knowledge, row.opens, row.party]), [
-    ["Vell's Reach", "other", "visited", true, false], ["the Moor Road", "road", "visited", false, false],
+    ["Vell's Reach", "town", "visited", true, false], ["the Moor Road", "road", "visited", false, false],
     ["Greywater", "village", "visited", true, true], ["Greywater Mine", "mine", "known", false, false],
   ]);
   assert.deepEqual(s.marks.map((row) => row.intent), ["We go to Vell's Reach.", "We go to the Moor Road.", "We go to Greywater.", "We go to Greywater Mine."]);
@@ -158,7 +159,7 @@ test("town scale: the settlement's own places, its ways out at the edge, the bre
   assert.equal(reach.scale, "town");
   assert.deepEqual(reach.crumbs.map((row) => [row.scale, row.name]), [["region", "Vell's Moor"], ["town", "Vell's Reach"]]);
   assert.deepEqual(reach.marks.filter((row) => !row.way).map((row) => [row.name, row.placeKind]).sort(), [
-    ["The Drowned Lantern", "inn"], ["Vell Hall", "hall"], ["the Counting House", "other"], ["the Old Bridge", "other"], ["the Tide Temple", "other"],
+    ["The Drowned Lantern", "inn"], ["Vell Hall", "hall"], ["the Counting House", "other"], ["the Old Bridge", "bridge"], ["the Tide Temple", "temple"],
   ]);
   const ways = reach.marks.filter((row) => row.way);
   assert.deepEqual(ways.map((row) => row.name), ["Greywater"], "the one route that leaves Vell's Reach");
