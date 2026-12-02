@@ -222,3 +222,12 @@ its avatar before it** (TWO_HANDS §6 item 2; their form). (3) **The hour line**
 day · place]» drawn from the campaign clock (not from the model's memory) — the DM_LAYER_2 player agent's ask and the
 status-line fix of step 3, now also at the head of each turn in the ribbon. (4) **The «changes this turn» card** keeps its
 collapsed one-line form with the character's avatar («+ vial, + key …»), as the surface already draws it.
+
+## Amendment 13 (2026-12-01 22:33 LA, the owner on their generated dungeon chamber: «но сделано хорошо. у нас должно быть не хуже») — density as texture, truth as things
+Their room is dense because the painter invents props the rules never see; ours is true because the sketch holds only
+what is on record — and therefore sparser. On the merged branch the battle and scene painting prompts gain one clause
+(3B's rule kept: a painting may never add a wall, a pit or a door): **«fill the floor and walls with texture, not things —
+rubble, straw, soot, chains, stains, moss, cracked flags — nothing that a hand could pick up or hide behind»**; the ruler
+checks it as before (things found / lost; a painted prop that is not on record counts as «other»). The report shows the
+seven 3B fights repainted with the clause beside the old paintings, and the owner's test game puts its first fight beside
+this reference by eye.
