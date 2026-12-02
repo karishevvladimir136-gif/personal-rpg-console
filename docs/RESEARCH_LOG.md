@@ -5232,3 +5232,18 @@ with price per turn, the world map with region polygons. What of it we have (the
 frames, item art, avatars — to be checked on play-1), what we lack (the sheet's look — SHEET_LOOK_1's reference; the
 disposition card in the ribbon; the moment picture as a second kind of picture beside the navigable scene) and what they
 lack (a playable scene, the sketch chain, rules on the field, drawn effects, the content layer) — `docs/TWO_HANDS.md` §7.
+
+## 2026-12-01 21:58 LA — ENGINE_TOWN_0 read whole; the owner's four decisions for the TOWN line (not the merge)
+
+ENGINE_TOWN_0 (`claude/engine-town-0`, 15cb5990, $9.95): five weeks replayed (frames = cycles; sol 135, haiku 168, opus 72,
+fable52 72, deepseek 138; the rebuilt state equals the saved one), five paintings ($0.75; deepseek's zoomed in), sol-week's
+day 3 in 20 s; the embodied option (distance as energy and a turn on the street for 4+ blocks) off = 41/41 proofs; one
+Opus 5.5 day with it on, 24/24, $9.20, no refusal, no flag — against the planner's expectation: **more** moves (31 vs 20),
+the square empty (2 vs 14 citizen-cycles), meetings moved to the houses, two citizens made themselves «contacts» so «we
+don't all end up on the street at once», the first law of the day about «the first citizen able to reach them»; the
+arrival notice goes out a turn early (a TOWN_0 `move` seam); Alder split a crossing through the square and lost no turn.
+**The owner (21:58, «согласен со всем»), for the next TOWN stage, not for MERGE_PLAY_2:** (1) show sol-week first in
+painting mode, then the embodied day on the map, c9–c15; (2) words one line each beside the map, in full in the list;
+(3) distance into the next TOWN week, with two TOWN changes — the arrival notice waits for the walker, and splitting a
+crossing through the square is **not** allowed; (4) repaint deepseek-week ($0.15) in that stage. The merge takes the
+town branch as code only (one renderer, a preview behind the flag); nothing of the TOWN line enters the owner's game.
