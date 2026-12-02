@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-02",
+ "command": "pnpm test (every APP_* and *_KEY removed)",
+ "tests": 3208,
+ "pass": 3175,
+ "fail": 5,
+ "cancelled": 0,
+ "skipped": 28,
+ "failing": [
+  {
+   "file": "tests/anthropic-providers-1.test.mjs",
+   "test": "no hard-coded endpoint: only the helper names a door's host (Console, Bedrock, OpenRouter); every Claude key is read thr"
+  },
+  {
+   "file": "tests/fix-s3-accept-b.test.mjs",
+   "test": "Б2: the generator's prompt and output language — the player's hotspot text in Russian, the illustrator's clause in Engli"
+  },
+  {
+   "file": "tests/fix-s3-accept-b.test.mjs",
+   "test": "Б3: 5–8 hotspots — the rule with its minimum in the prompt, a short sheet asked again once, the better answer kept, more"
+  },
+  {
+   "file": "tests/mega-dm-bakeoff-completion.test.mjs",
+   "test": "new fixture rejects the completed repair probe and preserves frozen v4 and Mega DM semantics (6.083591ms)"
+  },
+  {
+   "file": "tests/mega-dm-living-smoke.test.mjs",
+   "test": "corrected smoke fixture grounds each arm in the same structured current location and observable food (49.733039ms)"
+  }
+ ]
+}
