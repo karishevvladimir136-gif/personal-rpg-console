@@ -207,6 +207,11 @@ test("the side colours come from the palette: the party a cool swatch, the foes 
   const ph = hsvOf(...rgbOfHex(coast.party)).h, fh = hsvOf(...rgbOfHex(coast.foe)).h;
   assert.ok(ph >= 150 && ph < 270, "the party takes the coast's cool slate");
   assert.ok(fh < 70 || fh >= 330, "the foes the coast's warm ochre");
+  const greys = sideColorsOf(palettes.greys);
+  assert.ok(Math.abs(hsvOf(...rgbOfHex(greys.party)).h - 172) < 3 && Math.abs(hsvOf(...rgbOfHex(greys.foe)).h - 18) < 3, "a palette with no colour keeps today's hues, made legible");
+  const browns = sideColorsOf(palettes.browns);
+  assert.ok(Math.abs(hsvOf(...rgbOfHex(browns.party)).h - 172) < 3, "no cool colour: the party keeps verdigris");
+  assert.ok(Math.abs(hsvOf(...rgbOfHex(browns.foe)).h - hsvOf(0x5a, 0x46, 0x32).h) < 4, "the foes take the palette's brown");
   assert.equal(sideColorsOf(null), null, "no palette: today's verdigris and rust");
   assert.equal(sideColorsOf([]), null);
 });

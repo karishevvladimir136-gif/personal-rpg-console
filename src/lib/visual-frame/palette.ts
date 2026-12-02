@@ -164,8 +164,9 @@ export function paletteMood(palette: readonly Swatch[]): { mood: string[]; never
   const weight = rows.reduce((sum, row) => sum + row.share, 0) || 1;
   const S = rows.reduce((sum, row) => sum + row.s * row.share, 0) / weight;
   const V = rows.reduce((sum, row) => sum + row.v * row.share, 0) / weight;
-  const warm = rows.filter((row) => row.s >= 0.12 && warmHue(row.h)).reduce((sum, row) => sum + row.share, 0) / weight;
-  const cool = rows.filter((row) => row.s >= 0.12 && coolHue(row.h)).reduce((sum, row) => sum + row.share, 0) / weight;
+  // a tint counts from 6 % saturation (a cool grey is cool), as colourName tints its greys
+  const warm = rows.filter((row) => row.s >= 0.06 && warmHue(row.h)).reduce((sum, row) => sum + row.share, 0) / weight;
+  const cool = rows.filter((row) => row.s >= 0.06 && coolHue(row.h)).reduce((sum, row) => sum + row.share, 0) / weight;
   const mood: string[] = [];
   if (S < 0.18) mood.push("muted"); else if (S < 0.32) mood.push("subdued"); else if (S > 0.5) mood.push("rich");
   if (V < 0.3) mood.push("dark"); else if (V < 0.45) mood.push("dim"); else if (V > 0.72) mood.push("light");
@@ -207,15 +208,19 @@ function legibleSide(h: number, s: number, v: number): string {
   return hexOf(rgbOfHsv(h, sat, val));
 }
 
-/** The party's and the foes' colours from the palette: the party takes the palette's most saturated cool swatch (the
- * most saturated of all when it has no cool one; verdigris's hue when the palette is all greys), the foes the most
- * saturated warm swatch at least 90° of hue away (else the party's hue turned half round); both made legible on the
- * dark ground. Null without a palette (the renderer keeps today's verdigris and rust). */
+/** Today's hues: the party's verdigris, the foes' rust. */
+const VERDIGRIS_HUE = 172, RUST_HUE = 18;
+/** The party's and the foes' colours from the palette (the rule of owner decision 3): the party takes the palette's
+ * most saturated cool swatch, the foes its most saturated warm swatch at least 90° of hue away — a swatch counts as a
+ * colour from 15 % saturation; where the palette has no such colour, that side keeps today's hue (verdigris, rust; the
+ * rust turned half round from the party when it would sit too close). Both are made legible on the dark ground
+ * (saturation 0.45–0.8, raised to ≥ 3.2 : 1). Null without a palette (the renderer keeps today's colours as they are). */
 export function sideColorsOf(palette: readonly Swatch[] | null | undefined): { party: string; foe: string } | null {
   if (!palette?.length) return null;
-  const rows = palette.map((row) => ({ ...hsvOf(...(rgbOfHex(row.hex) ?? [0, 0, 0])), share: row.share })).filter((row) => row.s >= 0.08 && row.v >= 0.12);
+  const rows = palette.map((row) => ({ ...hsvOf(...(rgbOfHex(row.hex) ?? [0, 0, 0])), share: row.share })).filter((row) => row.s >= 0.15 && row.v >= 0.12);
   const most = (list: typeof rows) => [...list].sort((a, b) => b.s - a.s || b.share - a.share)[0] ?? null;
-  const party = most(rows.filter((row) => coolHue(row.h))) ?? most(rows) ?? { h: 172, s: 0.5, v: 0.6, share: 0 };
-  const foe = most(rows.filter((row) => warmHue(row.h) && hueDistance(row.h, party.h) >= 90)) ?? { h: (party.h + 180) % 360, s: party.s, v: party.v, share: 0 };
+  const party = most(rows.filter((row) => coolHue(row.h))) ?? { h: VERDIGRIS_HUE, s: 0.5, v: 0.7, share: 0 };
+  const foe = most(rows.filter((row) => warmHue(row.h) && hueDistance(row.h, party.h) >= 90))
+    ?? { h: hueDistance(RUST_HUE, party.h) >= 90 ? RUST_HUE : (party.h + 180) % 360, s: 0.6, v: 0.75, share: 0 };
   return { party: legibleSide(party.h, party.s, party.v), foe: legibleSide(foe.h, foe.s, foe.v) };
 }
