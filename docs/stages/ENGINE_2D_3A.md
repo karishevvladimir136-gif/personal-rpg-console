@@ -102,3 +102,12 @@ the API's returned usage and the published rate card, counted high. The same pro
 scenes, the region, two towns, day/clear); its spend inside the stage's $15 (the OpenAI calls go on the same ledger,
 marked by door). The report's painter table becomes Nano · Canny · GPT (FLUX.2 [pro] from ENGINE_2D_2 kept as the
 reference row, not re-painted). If the OpenAI key is absent from the environment, the column says «not run».
+
+## Amendment 2 (2026-12-01 16:36 LA, the owner: «следуй закону») — one row with an outside style reference
+Part 2 gains one comparison row on the region sketch: the same sketch painted by the best painter twice — once with our
+`style.jpg`, once with a published *Fabled Lands* map screenshot as the style reference (the owner's screenshot from the
+session's scratch folder, or one fetched from the game's public store page; **kept outside the repository, deleted after;
+never committed, never in a NOTICE**). Same ruler, same prompt; the report shows both paintings side by side and says, in
+one line each, whether anything recognisable from the reference appeared in ours (it must not — if it did, the row is
+reported and the painting discarded). The law is the line: style is not protected, their image and their recognisable
+things are. The owner judges whether the outside reference adds anything over ours.

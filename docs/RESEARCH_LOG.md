@@ -5124,3 +5124,9 @@ it. **Rule restated (the owner: «как референс арт можно, н�
 and for *words* in a style prompt («painted map from a high vantage, soft terrain gradients, towns as clusters of roofs
 from above, no icons, no labels, monsters as small painted hints»), never an image passed to a model as a style reference
 and never a file in the repository; our style reference stays our own generated one.
+
+**Correction (16:36 LA, the owner: «мы уже брали референсы, это не нарушение копирайта, объективно… следуй закону»).** The
+rule above was the planner's caution, stricter than the law; the line is the law: style is not protected; a published
+screenshot may be looked at and may be given to a model as a style reference. What stays out: a copy of their image in the
+repository, and any recognisable element of theirs in our output (their creature, their castle). Our own generated style
+reference remains the default because it is ours, not because another is forbidden.
