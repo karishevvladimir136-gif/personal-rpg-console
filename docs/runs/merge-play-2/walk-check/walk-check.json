@@ -1,7 +1,7 @@
 {
- "campaignId": "2882c637-7eb5-4d94-8953-7625bfa2b420",
- "at": "2026-12-02T07:29:40.742Z",
- "passed": 9,
+ "campaignId": "0db68826-c5e2-4ce8-b602-b3b7ba0ccf85",
+ "at": "2026-12-02T07:41:51.439Z",
+ "passed": 10,
  "of": 10,
  "results": [
   {
@@ -22,12 +22,12 @@
   {
    "name": "the stand-in moved nobody: the figure walked back",
    "ok": true,
-   "detail": "11 samples"
+   "detail": "19 samples"
   },
   {
    "name": "the share only grows while walking; the walk lasts about 3 s",
    "ok": true,
-   "detail": "2 samples over 1.1 s (headless software GL draws few frames)"
+   "detail": "2 samples over 0.9 s (headless software GL draws few frames)"
   },
   {
    "name": "no page errors (1)",
@@ -36,8 +36,8 @@
   },
   {
    "name": "a record move (committed) walks the figure, then Brine Hollow opens",
-   "ok": false,
-   "detail": "; view town"
+   "ok": true,
+   "detail": "walking → arrived; view town"
   },
   {
    "name": "no page errors (2)",
@@ -47,7 +47,7 @@
   {
    "name": "reduced motion: no walk, the Pinewood Road opens at once",
    "ok": true,
-   "detail": "no walk; view scene"
+   "detail": "arrived; view scene"
   },
   {
    "name": "no page errors (3)",
