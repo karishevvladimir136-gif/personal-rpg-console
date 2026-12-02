@@ -82,6 +82,13 @@ Each as its amendment reads (`docs/stages/MERGE_PLAY_2.md` on `origin/claude/han
    (name, a property, «+1», a damage type) on the holder's record, the companion's included, and the changes card shows
    it («Karlach's greataxe: Hellblood-tempered, +1»). Fixture turn: «temper her axe with the fluid» → an Arcana check →
    on a success the axe's record carries the property; the DM's next attack line for her uses it.
+   *(00:57 LA, their record arrived — an item page, art, «Magical · Uncommon» — with Base Damage 1d12 unchanged, and
+   before it «I tried to update the inventory but there was an error, please do it manually in the UI»):* **a thing's
+   revision carries its rule, not only its words** — the damage die, the bonus, a damage type, a property the rules read;
+   a revision that names a magical change with no rules field is refused by the record (the DM is told, and asks the
+   player what the axe does, by amendment 11); the changes card names the mechanical change («+1, +1d4 fire»). **A failed
+   record write is never handed to the player**: it is retried, then queued and shown as «not recorded yet» on the card,
+   never «please update it in the UI».
 7. **Amendment 13 — density as texture**: the clause in both painters' prompts («crowd as texture, not things»; «no
    object the sheet does not name») — the merge's style strip re-run on the inn and the square (two paintings, $0.10
    on the fal door if the fixtures' paintings are repainted; else recorded as pending).
