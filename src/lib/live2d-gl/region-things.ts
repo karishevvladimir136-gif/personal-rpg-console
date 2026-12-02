@@ -6,6 +6,7 @@
 // from the tick). The renderer's invention, like the themes: the records say what a
 // place is (placeKind); this says how such a place looks from above.
 import type { PlaceKind } from "../live2d/engine/scene-state.ts";
+import type { EngineRegionMark } from "../live2d/engine/region-state.ts";
 
 export type MapThing = { code: number; words: string; box: [number, number] };
 
@@ -33,17 +34,30 @@ export const MAP_THINGS: Record<PlaceKind, MapThing> = {
   dungeon: { code: 20, words: "a dungeon entrance: a dark stairway going down into the ground inside a stone frame", box: [7, 7] },
 };
 
+/** MERGE_PLAY_2 a1: a building of some trade (an office, a house, a shop, a counting house…) — a house with a sign, whatever
+ * kind its role's other words name (EngineRegionMark.thing). */
+export const BUILDING_THING: MapThing = { code: 21, words: "a house with a sign: a timber-framed house with a painted sign board hanging over its door", box: [10, 7] };
+/** MERGE_PLAY_2 a1: the way out towards a place is a signpost, never the destination's thing. */
+export const SIGNPOST_THING: MapThing = MAP_THINGS.road;
+
 export const mapThingOf = (kind: PlaceKind | null): MapThing => MAP_THINGS[kind ?? "other"];
+/** MERGE_PLAY_2 a1: the thing a map draws for a mark — a way out's signpost, a trade building's house with a sign, else its
+ * kind's thing. The renderer, the sketch, its read-back and the painter's words all take it from here. */
+export const markThing = (mark: Pick<EngineRegionMark, "placeKind" | "way" | "thing">): MapThing =>
+  mark.way ? SIGNPOST_THING : mark.thing === "building" ? BUILDING_THING : mapThingOf(mark.placeKind);
+/** The words of a mark's thing (the painter's prompt and the ruler's question). */
+export const markThingWords = (mark: Pick<EngineRegionMark, "placeKind" | "way" | "thing">) => markThing(mark).words;
 /** The words of a mark's thing (the painter's prompt and the ruler's question). */
 export const mapThingWords = (kind: PlaceKind | string | null) => (MAP_THINGS[(kind ?? "other") as PlaceKind] ?? MAP_THINGS.other).words;
 /** GLSL: the box half-sizes by code, for the tick (one vec2 per code, in code order). */
 export function thingBoxesGlsl(): string {
-  const rows = Object.values(MAP_THINGS).sort((a, b) => a.code - b.code);
+  const rows = [...Object.values(MAP_THINGS), BUILDING_THING].sort((a, b) => a.code - b.code);
   return `const vec2 THING_BOX[${rows.length}] = vec2[${rows.length}](${rows.map((row) => `vec2(${row.box[0]}.0, ${row.box[1]}.0)`).join(", ")});`;
 }
-export const MAP_THING_COUNT = Object.keys(MAP_THINGS).length;
-/** The read-back: from a tick's corner pixel (art pixels) to the thing's centre pixel. */
-export const tickToCentre = (corner: { x: number; y: number }, kind: PlaceKind | null) => {
-  const [hx, hy] = mapThingOf(kind).box;
+export const MAP_THING_COUNT = Object.keys(MAP_THINGS).length + 1;
+/** The read-back: from a tick's corner pixel (art pixels) to the thing's centre pixel (`kind`: a place kind, or the mark —
+ * MERGE_PLAY_2 a1: a way's signpost, a trade building). */
+export const tickToCentre = (corner: { x: number; y: number }, kind: PlaceKind | null | Pick<EngineRegionMark, "placeKind" | "way" | "thing">) => {
+  const [hx, hy] = (kind && typeof kind === "object" ? markThing(kind) : mapThingOf(kind)).box;
   return { x: corner.x + hx + 2, y: corner.y + hy + 2 };
 };

@@ -8,6 +8,7 @@
 // square and the streets that join the marks to it. Snapped to the scale's palette.
 import { FIGURE, NOISE, SNAP } from "./glsl.ts";
 import { MAP_THING_COUNT, thingBoxesGlsl } from "./region-things.ts";
+import { GRADE_GLSL } from "./grade-gl.ts";
 // ENGINE_2D_3A Part 2: in the sketch a place is a thing (region-things.ts), not a glyph — roofs, a headframe and heap, a
 // signpost, an inn with its yard, a walled court, a temple's tower, a bridge, a cairn — with a 1-px magenta corner tick
 // outside its box (uTicks) for the read-back; the live map draws the same things for the kinds that have no icon.
@@ -24,7 +25,7 @@ uniform float uSeed;
 uniform int uTerrain;        // the state's terrain words: bit 0 moor, 1 hills, 2 river, 3 forest, 4 road
 uniform float uTime;
 uniform sampler2D uLut;
-uniform vec4 uMark[${MAX_MARKS}];   // x, y (0..1), kind (0 mine, 1 village, 2 road, 3 inn, 4 hall, 5 other), flags
+uniform vec4 uMark[${MAX_MARKS}];   // x, y (0..1), thing code (region-things.ts), flags (knowledge 0-1, way 4, crossing 8)
 uniform vec4 uMarkB[${MAX_MARKS}];  // terrain bits, hot (0, 1 hover, 2 picked), 0, 0
 uniform int uMarkCount;
 uniform vec4 uRoute[${MAX_ROUTES}];  // from x, y, to x, y
@@ -37,6 +38,7 @@ uniform vec4 uParty;                 // x, y (0..1), shown, 0
 uniform int uSketch;                 // ENGINE_2D_2 Part 3: 1 — the sketch: land classes flat, marks as things (3A), routes as lines
 uniform int uTicks;                  // ENGINE_2D_3A: 1 — the sketch's magenta corner tick beside each thing
 uniform int uTaps;                   // ENGINE_2D_3A: 5 — the thing and its four neighbours (its outline), see thingOrEdge
+uniform int uLayer;                  // MERGE_PLAY_2 a6: 0 the whole map; 1 over a painting — only the party and the active place's ring (alpha elsewhere)
 out vec4 outColor;
 
 const vec3 BRONZE = vec3(0.88, 0.68, 0.32);
@@ -339,6 +341,14 @@ vec4 thing(int t, vec2 d) {
     if (d.x >= -4.0 && d.x < 4.0 && d.y >= -2.0 && d.y < 5.0) return vec4(mod(floor(d.y), 2.0) < 1.0 ? T_DARK : vec3(0.24, 0.21, 0.19), 1.0);
     return vec4(T_STONE * 0.9, 1.0);
   }
+  if (t == 21) { // MERGE_PLAY_2 a1: a house with a sign — a timber-framed house, a painted board hung from a bracket by its door
+    if (d.y >= 1.0 && d.y < 2.0 && d.x >= 3.0 && d.x < 9.0) return vec4(T_DARK, 1.0);
+    if (d.x >= 5.0 && d.x < 9.0 && d.y >= 2.0 && d.y < 6.0) return vec4((d.x < 5.5 || d.x >= 8.5 || d.y < 2.5 || d.y >= 5.5) ? T_DARK : vec3(0.86, 0.66, 0.30), 1.0);
+    int h = house(d, -9.0, 6.0, 12.0, 5.0, 5.0);
+    if (h == 2 && (abs(d.x + 6.5) < 0.5 || abs(d.x - 0.5) < 0.5)) return vec4(T_TIMBER, 1.0);
+    if (h > 0) return houseColor(h, T_ROOF);
+    return vec4(0.0);
+  }
   // another place: a plain cairn of stones
   if (inEllipse(d, vec2(0.0, -5.2), vec2(1.5, 1.2))) return vec4(T_STONE * 1.05, 1.0);
   if (inEllipse(d, vec2(0.0, -2.4), vec2(2.7, 1.7))) return vec4(T_STONE * 0.95, 1.0);
@@ -363,10 +373,36 @@ bool thingIcon(int kind, bool town) { return kind >= 7 || (kind == 5 && !town); 
 // ENGINE_2D_3C: a coast town's shore line (art pixels from the top), a little uneven
 float shoreAt(float x) { return uCoast * uRes.y + (fbm(vec2(x * 0.04, uSeed * 7.0)) - 0.5) * 8.0; }
 
+// MERGE_PLAY_2 a6: the party figure (with its bronze base) over c; a = alpha of what was drawn (0 none)
+vec4 partyOver(vec2 ap) {
+  if (uParty.z < 0.5) return vec4(0.0);
+  vec2 o = floor(uParty.xy * uRes) - vec2(2.0, 15.0);
+  vec2 a = ap - o;
+  if (a.x < -1.0 || a.y < -1.0 || a.x > 16.0 || a.y > 16.0) return vec4(0.0);
+  vec4 f = figureColor(ivec2(a), 0, true, false, 1, 0.3);
+  if (f.a > 0.0) return vec4(f.rgb, 1.0);
+  if (a.y >= 14.0 && a.y <= 15.0 && abs(a.x - 7.5) < 5.0) return vec4(BRONZE, 0.85);
+  return vec4(0.0);
+}
+
 void main() {
   vec2 ap = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y));
   vec2 pq = (ap + 0.5) / uRes;
   float aspect = uRes.x / uRes.y;
+  if (uLayer == 1) { // MERGE_PLAY_2 a6: over a painting, the records it cannot carry — the hovered or picked place's ring, the party
+    vec4 o = vec4(0.0);
+    for (int i = 0; i < ${MAX_MARKS}; i++) {
+      if (i >= uMarkCount) break;
+      int hot = int(uMarkB[i].y + 0.5);
+      if (hot == 0) continue;
+      vec2 at = floor(uMark[i].xy * uRes) - vec2(0.0, 4.0);
+      if (abs(length(ap - at) - 11.0) < 1.0) o = vec4(BRONZE * (hot == 2 ? 1.2 : 1.0), 1.0);
+    }
+    vec4 f = partyOver(ap);
+    if (f.a > 0.0) o = f;
+    outColor = o;
+    return;
+  }
   vec3 c = uSketch == 1 ? landSketch(pq, ap) : land(pq, ap);
 
   // the river: a course by the river places (or across the town), meandering, lighter mid-stream
@@ -395,6 +431,8 @@ void main() {
       if (i >= uMarkCount) break;
       vec2 m = uMark[i].xy * uRes;
       street = min(street, segDist(ap, centre, m)); // ENGINE_2D_3A: straight, so places along one street share it
+      // MERGE_PLAY_2 a1: a crossing (a bridge, a ford, a ferry): the street leads onto it and runs on over the far bank
+      if ((int(uMark[i].w + 0.5) & 8) != 0 && length(m - centre) > 1.0) street = min(street, segDist(ap, m, m + normalize(m - centre) * 400.0));
       street = min(street, length(ap - m) - 7.0);
     }
     street = min(street, length(ap - centre) - 13.0);
@@ -490,8 +528,8 @@ void main() {
     if (hot > 0 && abs(d - 11.0) < 1.0) c = BRONZE * (hot == 2 ? 1.2 : 1.0);
     if (way && d < 10.0 && d > 8.5 && mod(atan(ap.y - o.y - 8.0, ap.x - o.x - 8.0) * 6.0, 2.0) < 1.0) c = vec3(0.85, 0.80, 0.66);
     vec4 col;
-    if (thingIcon(kind, uScale == 1)) { // centred where the icon's box is (four pixels above the place's point)
-      vec2 dd = ap + 0.5 - m.xy * uRes + vec2(0.0, 4.0);
+    if (thingIcon(kind, uScale == 1)) { // centred where the icon's box is (four pixels above the place's point; a crossing on it)
+      vec2 dd = ap + 0.5 - m.xy * uRes + vec2(0.0, (flags & 8) != 0 ? 0.0 : 4.0);
       if (abs(dd.x) > 14.0 || abs(dd.y) > 14.0) continue;
       col = thingOrEdge(kind, dd);
       if (col.a < 1.0) { if (col.a > 0.0) c = mix(c, vec3(0.06, 0.05, 0.04), know == 2 ? 0.35 : 1.0); continue; }
@@ -512,16 +550,36 @@ void main() {
   }
 
   // the party: one figure where the records put it
-  if (uParty.z > 0.5) {
-    vec2 o = floor(uParty.xy * uRes) - vec2(2.0, 15.0);
-    vec2 a = ap - o;
-    if (a.x >= -1.0 && a.y >= -1.0 && a.x <= 16.0 && a.y <= 16.0) {
-      if (a.y >= 14.0 && a.y <= 15.0 && abs(a.x - 7.5) < 5.0) c = mix(c, BRONZE, 0.85);
-      vec4 f = figureColor(ivec2(a), 0, true, false, 1, 0.3);
-      if (f.a > 0.0) c = f.rgb;
-    }
-  }
+  { vec4 f = partyOver(ap); if (f.a > 0.0) c = mix(c, f.rgb, f.a); }
   c *= 1.0 - 0.25 * pow(length(pq - 0.5) * 1.3, 3.0);
   outColor = vec4(snapToPalette(uLut, c), 1.0);
+}
+`;
+
+/** MERGE_PLAY_2 a6: the map's last pass — the (b) render (uArt, the art framebuffer, pixel for pixel) with, once it has
+ * loaded, the map's painting over it (uPaint, smooth, stretched to the map's frame), graded towards the campaign
+ * reference and faded in by uFade; then the records the painting cannot carry (uOver: the party, the active ring). */
+export const MAP_PAINT_FRAGMENT = `#version 300 es
+precision highp float;
+uniform vec2 uRes;
+uniform vec4 uRect;
+uniform sampler2D uArt;
+uniform sampler2D uPaint;
+uniform sampler2D uOver;
+uniform float uFade;
+${GRADE_GLSL}
+out vec4 outColor;
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 p = (px - uRect.xy) / uRect.zw;
+  if (p.x < 0.0 || p.y < 0.0 || p.x >= 1.0 || p.y >= 1.0) {
+    vec2 uv = px / uRes - 0.5;
+    outColor = vec4(vec3(0.07, 0.063, 0.055) * (1.0 - dot(uv, uv) * 0.6), 1.0);
+    return;
+  }
+  vec2 up = vec2(p.x, 1.0 - p.y); // the art framebuffers run bottom-up
+  vec3 c = mix(texture(uArt, up).rgb, gradePainting(texture(uPaint, p).rgb), uFade);
+  vec4 o = texture(uOver, up);
+  outColor = vec4(mix(c, o.rgb, o.a), 1.0);
 }
 `;

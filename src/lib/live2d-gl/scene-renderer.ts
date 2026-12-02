@@ -9,6 +9,8 @@ import { composeScene, hexRgb, LAYOUT_CODE, overlayScene, pictureLights, type Co
 import { BLIT_FRAGMENT, MAX_FIGURES, MAX_HOTSPOTS, MAX_LIGHTS, MAX_PROPS, SCENE_VERTEX, sceneFragment } from "./scene-shader.ts";
 import { paletteLut, paletteOf, themeOf, type PlaceTheme } from "./themes.ts";
 import { gridRect, gridView, rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
+import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
+import type { SatVal } from "../live2d/engine/grade.ts";
 
 export type SceneVariant = "a" | "b";
 const MATERIAL: Record<Material, number> = { earth: 0, stone: 1, wood: 2, water: 3, snow: 4 };
@@ -85,8 +87,11 @@ export type SceneRenderer = {
   info: string;
   setScene: (state: EngineSceneState, variant: SceneVariant) => void;
   setRect: (rect: RectLayout) => void;
-  /** The hotspot under the pointer and the one clicked last, by key. */
+  /** The hotspot under the pointer (or focused by the keyboard, or held by a finger) and the one clicked last, by key. */
   setPointer: (hover: string | null, picked: string | null) => void;
+  /** MERGE_PLAY_2 a5: every hotspot's ring at rest (true), or only the active one's (false, the default: the page draws a
+   * small dot at rest). */
+  setShowAll: (all: boolean) => void;
   /** Draws one frame; returns the key of the state now on screen (null while its picture is still loading). */
   frame: (seconds: number) => string | null;
   destroy: () => void;
@@ -122,7 +127,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
   const names = ["uRes", "uRect", "uGrid", "uVariant", "uTime", "uTod", "uWeather", "uLayout", "uBackRows", "uMat", "uAmbient", "uPicture", "uCells", "uLut",
     "uProp", "uPropB", "uPropC", "uPropCount", "uTower", "uStream", "uSketch", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount",
-    "uOverlay", "uOver", "uOverOn"] as const;
+    "uOverlay", "uOver", "uOverOn", "uGrade", "uGradeOn"] as const;
   type Locations = Record<(typeof names)[number], WebGLUniformLocation | null>;
   // One program per variant, linked when first needed (a uniform the variant does not use has no location: a no-op).
   const programs = new Map<boolean, { program: WebGLProgram; loc: Locations }>();
@@ -147,12 +152,14 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
   let rect: RectLayout | null = null;
   let dirty = true;
   let pictureUrl: string | null = null, pictureReady = false, loading: HTMLImageElement | null = null;
-  let hover: string | null = null, picked: string | null = null;
+  let hover: string | null = null, picked: string | null = null, showAll = false;
+  // MERGE_PLAY_2 a4.1: the painting's own mean saturation and value, measured once when it loads (null: not graded)
+  let pictureMean: SatVal | null = null;
   const lutCache = new Map<PlaceTheme, Uint8Array>();
 
   const loadPicture = (url: string | null) => {
     if (url === pictureUrl) return;
-    pictureUrl = url; pictureReady = !url;
+    pictureUrl = url; pictureReady = !url; pictureMean = null;
     if (loading) loading.onload = null;
     if (!url) return;
     const image = new Image();
@@ -163,6 +170,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, pictureTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
+      pictureMean = measurePicture(image);
       pictureReady = true;
     };
     image.src = url;
@@ -245,7 +253,8 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
   };
   const pointerUniforms = () => {
     if (!state || !model) return;
-    const hotOf = (key: string | null) => (!key ? 0 : key === hover || key === picked ? 2 : 1);
+    // MERGE_PLAY_2 a5: 0 quiet (a dot drawn by the page), 1 its ring shown (every hotspot shown), 2 active
+    const hotOf = (key: string | null) => (!key ? 0 : key === hover || key === picked ? 2 : showAll ? 1 : 0);
     const composed = model.composed;
     if (composed) {
       const prop = new Float32Array(MAX_PROPS * 4), propB = new Float32Array(MAX_PROPS * 4), propC = new Float32Array(MAX_PROPS * 4);
@@ -272,6 +281,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     },
     setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h; picked = p; },
+    setShowAll: (all) => { showAll = all; },
     frame: (seconds) => {
       if (!state || !rect || !model || !program) return null;
       gl.useProgram(program);
@@ -297,6 +307,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
       }
       if (model.overlay) { drawOverlay(model.overlay, model.theme); gl.useProgram(program); }
       gl.uniform1i(loc.uOverOn, model.overlay ? 1 : 0);
+      setGradeUniforms(gl, { grade: loc.uGrade, gradeOn: loc.uGradeOn }, pictureMean, state.grade);
       gl.viewport(0, 0, rect.width, rect.height);
       gl.uniform2f(loc.uRes, rect.width, rect.height);
       gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h);

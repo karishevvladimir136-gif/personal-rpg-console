@@ -8,6 +8,7 @@
 import type { Ambient, Cover, Feature, FeatureKind, Field, Side } from "../battle/contracts.ts";
 import type { Fighter } from "../battle/battlefield.ts";
 import { lightAt, moveCost, sight, type Cell } from "../battle/geometry.ts";
+import type { EngineGrade } from "./grade.ts";
 
 export type EngineLanguage = "ru" | "en";
 /** The renderer's invention, chosen per place kind: which procedural material each kind of cell is drawn with. */
@@ -50,6 +51,12 @@ export type EngineBattleState = {
    * the ground layer under the state's own light, sight, fire, water, reach and tokens. `key` is the key of the field it
    * was painted from (battleFieldKey): a field that has changed since has no painting. Absent or null: tiles or the formula. */
   battlePainting?: BattlePainting | null;
+  /** MERGE_PLAY_2 a4.1: the campaign reference's grade, applied to the battle painting only (tiles, the formula and the
+   * figures untouched); absent or null — as painted. Attach with `withGrade` (grade.ts). */
+  grade?: EngineGrade | null;
+  /** MERGE_PLAY_2 (owner decision 3): the sides' colours from the campaign's look (CSS hex) — the procedural figures'
+   * cloth, the token pictures' rims and the marks; absent or null — party verdigris, foes rust. */
+  sideColors?: SideColors | null;
   features: EngineFeature[];
   /** Row-major, one per cell: 0 dark, 1 dim, 2 bright (our lightAt). */
   light: number[];
@@ -60,6 +67,27 @@ export type EngineBattleState = {
 };
 
 export type BattlePainting = { url: string; width: number; height: number; key: string };
+/** MERGE_PLAY_2: the two sides' colours (CSS hex, #rgb or #rrggbb). */
+export type SideColors = { party: string; foe: string };
+/** Today's colours, kept when the campaign gives none: party verdigris, foes rust (figures-2x.ts). */
+export const DEFAULT_SIDE_COLORS: SideColors = { party: "#338c85", foe: "#b33829" };
+/** A side colour as 0–1 RGB; an unreadable one falls back to the default for that side. */
+export function sideRgb(colors: SideColors | null | undefined, side: keyof SideColors): [number, number, number] {
+  const parse = (text: string | undefined) => {
+    const hex = (text ?? "").trim().replace(/^#/, "");
+    const full = /^[0-9a-f]{3}$/i.test(hex) ? hex.split("").map((ch) => ch + ch).join("") : hex;
+    if (!/^[0-9a-f]{6}$/i.test(full)) return null;
+    return [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16) / 255) as [number, number, number];
+  };
+  return parse(colors?.[side]) ?? parse(DEFAULT_SIDE_COLORS[side])!;
+}
+/** The state with the campaign's side colours attached (null: today's); the key changes with them. */
+export function withSideColors(state: EngineBattleState, colors: SideColors | null | undefined): EngineBattleState {
+  const { key: _old, sideColors: _was, ...rest } = state;
+  void _old; void _was;
+  const body = colors ? { ...rest, sideColors: { party: colors.party, foe: colors.foe } } : rest;
+  return { ...body, key: engineHash(JSON.stringify(body)) };
+}
 /** The field's revision as a painting sees it: the grid, the materials and every feature's key, kind and cells — not
  * the language of the labels, the round, the tokens, the light or whose turn it is. A painting is kept only for the
  * field key it was made from. */

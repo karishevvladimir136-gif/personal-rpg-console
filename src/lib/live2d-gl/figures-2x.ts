@@ -4,7 +4,7 @@
 // (8 × 9, with eyes) and the weapon (two pixels thick, with a guard or a head of steel) read at phone width.
 // The figure is data: a list of rectangles, first match wins, from which both the shader's function and the
 // measurements in the tests are made — one source, no sprite file. Parts are colours the shader fills by side
-// (party verdigris, foes rust, others grey), by seed (hair, skin) and by state (the fallen greyed).
+// (party verdigris, foes rust — or the campaign's own side colours, MERGE_PLAY_2 — others grey), by seed (hair, skin) and by state (the fallen greyed).
 import type { Weapon } from "./figures.ts";
 
 export const FIGURE2_W = 16, FIGURE2_H = 28;
@@ -63,6 +63,7 @@ export function figure2Box(weapon: Weapon | null = null): { x0: number; y0: numb
 /** The shader's side of the same list. `figure2Color` gives the colour at a pixel of the figure's grid (with a dark
  * outline one pixel round), or alpha 0. side: 0 party, 1 foe, 2 other; hair and skin vary by seed. */
 export const FIGURE2_GLSL = `
+uniform vec3 uSideParty, uSideFoe;
 int figure2Part(ivec2 q, int weapon) {
   int x = q.x, y = q.y;
   if (x < 0 || y < 0 || x >= ${FIGURE2_W} || y >= ${FIGURE2_H}) return 0;
@@ -76,7 +77,9 @@ vec4 figure2Color(ivec2 q, int side, bool hero, bool down, int weapon, float see
                 figure2Part(q + ivec2(0, 1), weapon) != 0 || figure2Part(q - ivec2(0, 1), weapon) != 0;
     return edge ? vec4(0.06, 0.05, 0.05, 1.0) : vec4(0.0);
   }
-  vec3 body = side == 0 ? vec3(0.20, 0.55, 0.52) : (side == 1 ? vec3(0.70, 0.22, 0.16) : vec3(0.56, 0.50, 0.40));
+  // MERGE_PLAY_2 (owner decision 3): the sides' cloth from the campaign's look (uSideParty / uSideFoe, set by the renderer;
+  // verdigris and rust when the campaign gives none)
+  vec3 body = side == 0 ? uSideParty : (side == 1 ? uSideFoe : vec3(0.56, 0.50, 0.40));
   vec3 hair = mix(vec3(0.16, 0.10, 0.06), vec3(0.66, 0.50, 0.24), fract(seed * 7.13));
   vec3 skin = mix(vec3(0.62, 0.44, 0.32), vec3(0.90, 0.70, 0.54), fract(seed * 3.71));
   vec3 c = part == ${PART.skin} ? skin : part == ${PART.skinShade} ? skin * 0.78 : part == ${PART.hair} ? hair : part == ${PART.hairShade} ? hair * 0.7 :

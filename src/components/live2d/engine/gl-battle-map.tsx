@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
+import { DEFAULT_SIDE_COLORS, type EngineBattleState } from "@/lib/live2d/engine/battle-state";
 import { createBattleRenderer, type BattleRenderer } from "@/lib/live2d-gl/battle-renderer";
 import { cellAtPoint, cellCentreCss, gridLayout, type GridLayout } from "@/lib/live2d-gl/layout";
 import { gridView } from "@/lib/live2d-gl/view";
@@ -104,7 +104,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
     // to the right unless a figure or a feature is there and the left is free; never over another figure if a side is clear
     const right = !busy(1) || (busy(-1) && (!blocked(1) || blocked(-1)));
     const left = right ? at.left + at.size / 2 + 1 : at.left - at.size / 2 - 1 - width;
-    return { id: row.id, name: row.name, initials: row.initials, left: Math.max(0, Math.min((size?.w ?? width) - width, left)), top: Math.max(0, at.top - at.size / 2 - (row.down || row.portrait ? 0 : at.size * 0.45) - height / 2), width, height };
+    return { id: row.id, name: row.name, initials: row.initials, side: row.side, left: Math.max(0, Math.min((size?.w ?? width) - width, left)), top: Math.max(0, at.top - at.size / 2 - (row.down || row.portrait ? 0 : at.size * 0.45) - height / 2), width, height };
   }) : [];
   const tokenBoxes = layout ? state.tokens.flatMap((row, i) => {
     const at = cellCentreCss(layout, row.x, row.y), rise = row.down ? 0 : row.portrait ? at.size * 0.3 : at.size * 0.75;
@@ -143,7 +143,9 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent }: {
       {layout && (
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
-          {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13 }} title={row.name}>{row.initials}</span>)}
+          {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13,
+            // MERGE_PLAY_2 (owner decision 3): the mark's edge in its side's colour, the campaign's when it gives them
+            ...(row.side === "party" || row.side === "foe" ? { boxShadow: `inset 0 -2px 0 ${(state.sideColors ?? DEFAULT_SIDE_COLORS)[row.side]}` } : {}) }} title={row.name}>{row.initials}</span>)}
         </div>
       )}
       <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка целиком" : "Whole grid"} aria-label={state.language === "ru" ? "Сетка целиком" : "Whole grid"} onClick={() => setGridAll((value) => !value)}>#</button>

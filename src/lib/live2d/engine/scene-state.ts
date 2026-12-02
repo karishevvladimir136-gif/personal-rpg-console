@@ -10,6 +10,7 @@ import type { FeatureShape, FeatureState, Poi, PoiKind, SceneSheet, SceneWeather
 import { placeIntent, poiIntent } from "../intents.ts";
 import { scenePois, sheetSourceOf } from "../scene.ts";
 import { engineHash, engineInitials, type EngineLanguage } from "./battle-state.ts";
+import type { EngineGrade } from "./grade.ts";
 
 /** The place kinds the renderer has themes and map things for — ENGINE_2D_1's five Greywater kinds and, from ENGINE_2D_3A,
  * fifteen more so any campaign's places draw as what they are — and `other`: the honest grey theme and a plain cairn for
@@ -75,6 +76,21 @@ export function placeKindOf(role: string | null | undefined): PlaceKind | null {
   }
   return "other";
 }
+/** MERGE_PLAY_2 a1: does the role name a building of some trade — an office, a house, a shop, a counting house, a
+ * warehouse… (a head noun of BUILDING_NOUNS, or a compound of one: «smokehouse», «guildhall»), whatever noun comes with it?
+ * Then its map thing is a house with a sign, never the thing of the kind its modifier names («mine office» is no headframe).
+ * A kind that is itself a building (inn, hall, temple, market, gate, tower, farm) keeps its own thing («manor house» → hall,
+ * «lighthouse» → tower, «alehouse» → inn). */
+export function placeIsBuilding(role: string | null | undefined): boolean {
+  const list = words(role ?? "");
+  if (!list.length) return false;
+  const kind = placeKindOf(role);
+  if (kind && BUILDING_KINDS.includes(kind)) return false;
+  const head = list[list.length - 1];
+  if (BUILDING_NOUNS.includes(head)) return true;
+  const kindWord = (Object.values(PLACE_KIND_WORDS) as readonly (readonly string[])[]).some((row) => row.includes(head));
+  return !kindWord && /(house|hall|shop|office|store)$/u.test(head) && head.length > 5;
+}
 export function timeOfDayOf(text: string | null | undefined): TimeOfDay | null {
   for (const word of words(text ?? "")) {
     const time = TIMES_OF_DAY.find((row) => TIME_OF_DAY_WORDS[row].includes(word));
@@ -121,6 +137,9 @@ export type EngineSceneState = {
   people: EngineScenePerson[];
   hotspots: EngineHotspot[];
   exits: EngineExit[];
+  /** MERGE_PLAY_2 a4.1: the campaign reference's grade, applied to the painting (variant a) only; absent or null — as
+   * painted. Attach with `withGrade` (grade.ts), which re-keys the state. */
+  grade?: EngineGrade | null;
 };
 
 export { engineInitials as sceneInitials } from "./battle-state.ts";

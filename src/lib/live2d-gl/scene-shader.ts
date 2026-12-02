@@ -10,6 +10,7 @@
 // compiles lazily, on the first draw; under software GL the whole of (b) took seconds).
 import { FIGURE, MATERIAL, NOISE, SNAP } from "./glsl.ts";
 import { SHAPES } from "./shapes-glsl.ts";
+import { GRADE_GLSL } from "./grade-gl.ts";
 export { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 
 export const MAX_PROPS = 16, MAX_FIGURES = 12, MAX_LIGHTS = 12, MAX_HOTSPOTS = 16;
@@ -48,7 +49,7 @@ uniform int uFigCount;
 uniform vec4 uLight[${MAX_LIGHTS}];  // x, y (0..1 of the place), radius (of the place's height), flicker
 uniform vec4 uLightC[${MAX_LIGHTS}]; // rgb, strength
 uniform int uLightCount;
-uniform vec4 uHot[${MAX_HOTSPOTS}];  // (a) x, y (0..1), kind (0 thing, 1 exit, 2 person), hot (1, 2)
+uniform vec4 uHot[${MAX_HOTSPOTS}];  // (a) x, y (0..1), kind (0 thing, 1 exit, 2 person), hot (0 quiet, 1 shown, 2 active)
 uniform int uHotCount;
 out vec4 outColor;
 
@@ -488,6 +489,7 @@ vec3 weather(vec3 c, vec2 ap, vec2 pq, bool banded) {
 }
 
 #if !COMPOSED
+${GRADE_GLSL}
 vec3 gradePicture(vec3 c) {
   float y = luma(c);
   if (uTod == 0) return mix(c, vec3(y), 0.1) * vec3(1.02, 0.88, 0.84) * 0.88;
@@ -511,7 +513,9 @@ void main() {
   vec3 c;
 #if !COMPOSED
   {
-    vec3 base = texture(uPicture, p).rgb;
+    // MERGE_PLAY_2 a4.1: the painting pulled towards the campaign reference's mean saturation and value (the (b) layer on
+    // top, the light, the weather and the hotspots are not graded)
+    vec3 base = gradePainting(texture(uPicture, p).rgb);
     // ENGINE_2D_3C: a thing the ruler did not find on the painting, drawn by the (b) layer on top (then graded and lit with it)
     if (uOverOn == 1) { vec4 o = texture(uOver, vec2(p.x, 1.0 - p.y)); base = mix(base, o.rgb, o.a); } // the art framebuffer runs bottom-up
     c = gradePicture(base) + base * lightAt(p, false) * 1.05;
@@ -522,6 +526,7 @@ void main() {
       vec4 h = uHot[i];
       float d = length((p - h.xy) * vec2(aspect, 1.0));
       int kind = int(h.z + 0.5), hot = int(h.w + 0.5);
+      if (hot == 0) continue; // MERGE_PLAY_2 a5: at rest no ring (the page draws a small dot); 1 every ring shown, 2 hovered, focused or picked
       float r = kind == 2 ? 0.03 : 0.036;
       float pulse = 0.5 + 0.5 * sin(uTime * 2.6 + float(i));
       vec3 ring = kind == 1 ? vec3(0.95, 0.86, 0.55) : kind == 2 ? vec3(0.55, 0.85, 0.80) : BRONZE;
