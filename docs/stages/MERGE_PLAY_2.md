@@ -106,3 +106,24 @@ report under «Style drift», with the planner's palette distance (mean hue/satu
 style reference, one number each; recorded, not scored) and the owner's eye deciding. If the strip reads as two games,
 the fallback is one painter for all, chosen by the owner on that strip; the test is repeated in the owner's own game
 (`PLAY_PROMPT.md` asks for the region, the town and a scene in one screenshot each).
+
+## Amendment 4 (2026-12-01 20:59 LA, the owner: «да, согласен») — one look for two painters: the grade, the map twin, the palette words
+The quick test on the pictures already made (the planner, 20:5x; the strip on the owner's page): against Greywater's style
+reference the Sunburst scenes sit within ±0.09 in mean saturation and value, the Nano maps are +0.28 / +0.18 in saturation
+— the drift is between **map and reference**, not between the painters: the one reference is an eye-level landscape and
+the map painter never sees «this world from above». Three changes, in this order:
+1. **The grade in the renderer ($0, every painter, every old painting).** The GL layer's light/weather pass gains a tone
+   step: each painting is pulled towards the campaign reference's mean saturation and value (two numbers per campaign,
+   computed once from the reference, stored with the campaign's media; a strength 0–1, default 0.6, in Settings → World
+   style). Deterministic, instant; the sketch, the hotspots and the figures are untouched. A test with a synthetic
+   over-saturated picture: after the grade its |Δsat| and |Δval| to the reference ≤ 0.10.
+2. **The map twin of the reference.** The look step («The look of this world») makes, for the chosen look, a second
+   reference — the same world seen from above as a painted map, the same look words and palette, one picture
+   ($0.03–0.15, once per campaign; FLUX.2 [pro] or Nano as the look step already uses); stored beside `style.jpg` as
+   `style-map.jpg`. The map painter (Nano, everything from above) takes the twin; the scene painter (Sunburst, eye level)
+   takes the landscape. The fixtures (Greywater, the Saltreach) get their twins in this stage.
+3. **The palette in words.** Eight swatches drawn from the reference (k-means on the picture, once) go into both painters'
+   prompts as words («only this palette: …; muted, overcast; no bright greens») beside the look words.
+The measure, in the report's «Style drift» (amendment 3): for every picture of the walk-through campaign, |Δsat| and
+|Δval| to the campaign reference, target ≤ 0.10 each (recorded, not scored; the owner's eye on the strip decides); the
+hue number is dropped — a mean hue over a picture with water and roofs means nothing.
