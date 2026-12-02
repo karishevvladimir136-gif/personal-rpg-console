@@ -54,3 +54,12 @@ settings). Shared names: `docs/runs/merge-play-2/contracts.md`.
 Written: one local-session prompt folding `PLAY_PAINTED_PROMPT.md` and `PLAY_CONTENT_PROMPT.md` (both kept, each with a
 «superseded» line pointing at it). Screenshots go to a folder outside the repository; only `docs/runs/play-2-owner-notes.md`
 (the owner's words about the game) is committed, on its own branch.
+
+## Integration, checks, the paid walk-through, the chain
+
+The four workers' branches merged without conflicts; the lead wired the contracts (the style look and grade into the state
+builders, the maps in the lifecycle, the accent, the region prep call, the clock, the damage dice in the public line). Headless checks
+of every route, the surface and the walk on the stand-in DM; the paid walk-through (12/12, $4.91 + $0.30 twins); found on the run and
+fixed at the root: the region prep paid and lost (no map could paint); the full suite's three failures (two module-map stubs, one
+helper rule). Final fresh chain on c0554395: 3,299 tests — 3,271 pass, 0 fail, 28 skipped; typecheck, lint, build,
+`check:researcher` ✓. Everything in `docs/runs/merge-play-2-report.md`.
