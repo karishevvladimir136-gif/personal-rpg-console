@@ -230,7 +230,8 @@ async function play() {
       if (!verb) {
         const ways = await page.locator("[data-exit]").evaluateAll((rows) => rows.map((el) => [el.getAttribute("data-exit"), el.textContent.replace(/^→\s*/, "")]));
         const way = ways.find(([id]) => !visited.has(id) && id !== here);
-        if (way) { lastClick = async () => { await page.locator(`[data-exit="${way[0]}"]`).click({ timeout: 15000 }); }; await lastClick(); clicked = `→ ${way[1]}`; verb = "go"; }
+        // a way out opens the verbs that fit it (look · go), as any way out does: «go» writes the sentence
+        if (way) { lastClick = async () => { await page.locator(`[data-exit="${way[0]}"]`).click({ timeout: 15000 }); const go = page.locator('[data-testid="action-row"] [data-verb="go"]'); if (await go.count()) await go.click(); }; await lastClick(); clicked = `→ ${way[1]}`; verb = "go"; }
       }
       if (!verb) {
         const words = (text) => new Set(text.toLocaleLowerCase().split(/[^\p{L}]+/u).filter((word) => word.length > 3 && !["the", "road", "door"].includes(word)));
