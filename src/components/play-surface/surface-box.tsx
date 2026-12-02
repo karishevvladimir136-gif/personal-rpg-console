@@ -1,0 +1,60 @@
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+import type { PlaySnapshot } from "@/lib/gameplay/contracts";
+import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
+import { journalKey, loadJournal, saveJournal } from "@/lib/gameplay/client-state";
+import { draftStorage } from "@/lib/ui/composer-draft";
+import type { TimelineFence } from "@/lib/saves/contracts";
+import { GameplayComposer } from "../gameplay-composer";
+import s from "./play-surface.module.css";
+
+// TWO_HANDS_1 Part 1: the text box docked at the bottom of the picture — the same composer as the text screen (the
+// same draft, the same send, the same turn). One line that grows; Enter sends, Shift+Enter breaks the line. A click on
+// the surface writes its sentence into this box's draft (replacing an untouched draft); nothing is sent by a click.
+
+/** Put a sentence into the composer's own saved draft (the composer reads it when it remounts). False while a turn is
+ * in flight (its words are kept as they are) or when the draft cannot be stored. */
+export function writeSentence(input: { campaignId: string; timeline: TimelineFence | undefined; text: string }): boolean {
+  const storage = draftStorage();
+  const journal = loadJournal(storage, input.campaignId, "game", null, input.timeline);
+  if (journal.attempt || journal.command) return false;
+  return saveJournal(storage, journalKey(input.campaignId, "game", null, input.timeline), { ...journal, timeline: input.timeline, text: input.text });
+}
+
+export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce }: {
+  play: PlaySnapshot;
+  nonce: number;
+  onSaved: () => Promise<void>;
+  onLiveView: (view: LiveTurnView) => void;
+  beforeInput?: ReactNode;
+  resolveSend?: (text: string) => { mode: "game" | "companion"; companionId: string | null } | null;
+  onDraftText?: (text: string) => void;
+  /** Changes when a click wrote a sentence: the box takes the focus with the caret at its end. */
+  focusNonce: number;
+}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!focusNonce) return;
+    const frame = requestAnimationFrame(() => {
+      const area = wrap.current?.querySelector("textarea");
+      if (!area || area.disabled) return;
+      area.focus();
+      area.setSelectionRange(area.value.length, area.value.length);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [focusNonce, nonce]);
+  return (
+    <div ref={wrap} className={s.box} data-testid="surface-box"
+      onKeyDownCapture={(event) => {
+        // Enter sends the sentence as the turn (the composer's own submit); Shift+Enter is a new line.
+        const target = event.target as HTMLElement;
+        if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing || target.tagName !== "TEXTAREA") return;
+        event.preventDefault();
+        (target as HTMLTextAreaElement).form?.requestSubmit();
+      }}>
+      <GameplayComposer key={`surface:${nonce}`} play={play} mode="game" companionId={null} compact followLatest onSaved={onSaved}
+        onLiveView={onLiveView} showLiveView={false} beforeInput={beforeInput} resolveSend={resolveSend} onDraftText={onDraftText} turnFrames={false} />
+    </div>
+  );
+}

@@ -1,9 +1,6 @@
 import { notFound } from "next/navigation";
 import { PersistentLibrary } from "@/components/persistent-documents";
-import {
-  PersistentGame,
-  PersistentSupporting,
-} from "@/components/persistent-game";
+import { PersistentSupporting } from "@/components/persistent-game";
 import { PersistentDmChat } from "@/components/persistent-dm-chat";
 import { PersistentSaves } from "@/components/persistent-saves";
 import { PersistentWorldLab } from "@/components/persistent-world-lab";
@@ -23,6 +20,7 @@ import {
 } from "@/components/registry/routes";
 import { ChronicleRoute } from "@/components/registry/chronicle";
 import { LiveRoute, MapRoute } from "@/components/live2d/route";
+import { PlaySurfaceRoute } from "@/components/play-surface/play-surface";
 
 export default async function Page({
   params,
@@ -54,8 +52,10 @@ export default async function Page({
       return <PersistentSaves />;
     case "dm-chat":
       return <PersistentDmChat />;
+    // TWO_HANDS_1: the play screen is the surface (map / scene / battle with the docked box); «Text only» keeps the
+    // classic screen (PersistentGame's live layout) on the same composer and the same turn.
     case "game":
-      return <PersistentGame />;
+      return <PlaySurfaceRoute />;
     case "character":
       return <CharacterRoute tab="char" />;
     case "inventory":
