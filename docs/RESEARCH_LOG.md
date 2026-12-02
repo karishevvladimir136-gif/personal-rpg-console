@@ -5130,3 +5130,32 @@ rule above was the planner's caution, stricter than the law; the line is the law
 screenshot may be looked at and may be given to a model as a style reference. What stays out: a copy of their image in the
 repository, and any recognisable element of theirs in our output (their creature, their castle). Our own generated style
 reference remains the default because it is ours, not because another is forbidden.
+
+## 2026-12-01 18:2x LA — the three branches read; ENGINE_2D_3C queued (beauty back, GPT as a painter, towns by the water)
+
+Read on their branches: **ENGINE_2D_3A** 815d124f (Opus 5.5, $5.09 of $15): the coordinate ruler finds 98.1 % / 96.3 % of
+the sketches' own things; Nano Banana Pro scenes median 2 % (max 100, 3 lost of 35), maps median 1.3 % (region max 0.1 %);
+the detail pass at 2752 × 1536 kept on Greywater; 21 place kinds; the wizard's «The look of this world»; a fresh coast
+campaign (the Saltreach: 6 scenes, a region, two towns; 4 of 16 roles → `other`); `fal-ai/flux-pro/v1/canny` has no model
+page, price or licence (404) and was not called; `z-image/turbo/controlnet` ignores its control image; FLUX.2 [flash] stood
+in as the second painter and adds people and lettering (inn: 4 of 7 lost). **Amendment 1 (GPT Image 2, pushed 15:25:20) is
+not in the report, the progress log or the ledger — not even «not run»**: the session was launched about a minute later and
+read the stage file before the amendment landed; the planner's timing, recorded. **ENGINE_2D_3B** f286839e (**Fable 5.2**,
+$4.75): 7/7 battle paintings, median 0.7 % / max 11.1 % / 0 lost; the layer keeps light, sight and clicks (12/12); figures
+1.93×; 8/8 portrait tokens on Nano ($0.15 each). **DM_LAYER_2** 36cbdac2 (Opus 5.5): Parts 1–5 done, the full suite 3,186 →
+3,158 pass / 0 fail / 28 skipped; Part 6 running — prep 19 places (11 empty / 4 small / 2 thread / 2 big), 4 fronts, a
+villain, a 20-turn act plan; session 1 of 3 played, 12 turns, $7.55 (DM side ≈ $0.45 a turn with two Opus calls a turn;
+the digest $0.72; the player agent $0.02 a turn).
+
+**The owner's verdicts on the pictures** (18:11 → 18:20, on the gallery page): tokens over procedural figures («ряд сверху
+сильно более симпатичный»); Vell's Reach very good; Gullhaven «странно выглядит, и маяк посередине»; the inn and the hall
+— **the old free paintings of ENGINE_2D_1 beat the sketch-painted ones by far** («прям сильно лучше»); GPT Image 2 to be
+tested. **The finding:** obedience was bought with beauty — the (b) sketch is a flat side view, so the painter paints flat.
+For a map the position is the truth; for a scene it is decoration (the hotspot must sit on the hearth; where the hearth
+stands the painter may decide, if every thing of the sheet is there). Queued as **ENGINE_2D_3C** (`docs/stages/ENGINE_2D_3C.md`,
+from engine-2d-3a): three ways per scene — free painting with hotspots placed by the ruler (`placedBy: ruler`), the sketch
+with depth, 3A as the reference row — on Nano and on GPT (`gpt-image-2.5-sunburst` by the app's own 10-17 record,
+`gpt-image-2` on two pictures); GPT on the maps by the sketch route; a rim list for water things (lighthouse, harbour, quay,
+dock, pier, beach, shore, ferry, mill) and the detail pass on every town; ceiling $8. Decisions for the merge (not 3C):
+portrait tokens the default with the procedural figure as the fallback; grid only round the legal moves with `#`; side
+colours from the campaign; the three battle paintings that added things stay out.
