@@ -144,3 +144,12 @@ sketch). (2) **The region map and the town map enter the place lifecycle** exact
 says they do not yet): sketch → Nano edit with the map twin of the style reference (amendment 4) → the painting fades in
 over the (b) render; prepared on approach like any place (the town when its region route is taken; the region at
 campaign start). Screenshots of a town at its first frame and after the painting in the report.
+
+## Amendment 7 (2026-12-01 21:08 LA, the owner: two modes, and «где видеть ответ ДМа») — the ribbon and the slider
+`docs/TWO_HANDS.md` §6, built on the merged branch: the DM's reply in a ribbon beside the picture (desktop right, phone
+below), the text box at the ribbon's foot; NPC lines as speech lines by their figures with the full line in the ribbon;
+a named thing's hotspot pulses once; record changes and rolls as cards at the picture's edge; a big reply (scene change,
+fight start, > N words; N = 180 by default, a setting) opens the ribbon full with the picture as a corner card, one key
+flips by hand; the layout slider 2D / hybrid / classic (70/30, 50/50, 0/100), remembered per campaign — the classic
+position is the play screen as it is today. Screenshots of all three positions, desktop and phone, in the report; the
+walk-through (step 6) runs in the 2D position.

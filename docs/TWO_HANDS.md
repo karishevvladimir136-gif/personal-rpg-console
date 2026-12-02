@@ -90,3 +90,24 @@ touches a file.
 Look-ahead is the piece that decides whether this feels like a game or a loading screen; the walk is the piece the owner
 notices first; the repaint rule is the one a DM session breaks first (it will ask for a new picture when a figure moved);
 the dungeon-as-rooms is where the top-down view earns its keep and the scene view does not; first person is a year away.
+
+## 6. The reply's home (2026-12-01 21:08 LA — the owner: «нужно где-то ещё видеть ответ ДМа… ответ не всегда выражается в визуальном рендере»)
+Not two modes, one screen with a slider; the DM's reply lives in a **ribbon**, never in the picture.
+1. **The ribbon.** Beside the picture (desktop: right; phone: below), a column one book-line wide. The current turn's
+   reply streams in at its top, history scrolls down; the picture is never covered and the text never hidden; the text
+   box docks at the ribbon's foot. (The form: a world on one side, the words on the other — the way Disco Elysium's
+   dialogue ribbon does it; Fabled Lands' scroll over the map covers the world and is the worse form.)
+2. **What the reply can show, it shows; the rest stays words.** The reply's layers are already separate (narration, lines,
+   records, rolls): an NPC's line → a short speech line by its figure on the picture (as the agent-town replay shows), the
+   full line in the ribbon; narration that names a thing on record → its hotspot pulses once; the party moves → the walk;
+   a record changes (gained, lost, hurt) → a small card at the picture's edge, as the sheet's; a roll → a roll card there.
+   Narration itself is only in the ribbon; nothing tries to «draw» it.
+3. **A big reply takes the stage.** A scene change, a fight's start, a reveal, or a reply over N words: the picture shrinks
+   to a card in a corner and the ribbon opens full — a turned page — and returns on the next turn. Picture-first by
+   default; text-first when the turn carries a scene change or exceeds N; one key flips it by hand. If it jars in the
+   owner's game, this is the first thing switched off — the ribbon alone stands.
+4. **Modes are a slider position.** 2D (picture 70 / ribbon 30), hybrid (50 / 50), classic (0 / 100 — the play screen as
+   it is). One DM loop; a mode is a layout, remembered per campaign; a «third mode» later is another position, not
+   another screen.
+5. **Phone.** Picture on top (16:9), ribbon under it, the box at the bottom; typing folds the picture to a strip, release
+   unfolds it.
