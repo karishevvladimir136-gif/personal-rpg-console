@@ -93,7 +93,8 @@ export async function ensureRegionPrep(campaignId: string, value: unknown, sched
   const key = `${campaignId}:${anchorId ?? "flat"}`, wanted = [...missing].sort().join(",");
   const inFlight = regionPrepProcess();
   if (!missing.length || inFlight.asked.get(key) === wanted) return { status: "existing", anchorId };
-  if (inFlight.running.has(key) || existing?.status === "drawing") return { status: "running", anchorId };
+  // one rule for «a draw is in progress», in the helper (live2d-region-redraw's pin)
+  if (inFlight.running.has(key) || (existing && regionDrawDecision(existing, existing.signature, true) === "drawing")) return { status: "running", anchorId };
   inFlight.running.add(key);
   inFlight.asked.set(key, wanted);
   const names = new Map(snapshot.locations.map((row) => [row.id, row.name]));

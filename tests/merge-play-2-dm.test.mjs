@@ -282,7 +282,8 @@ test("a12: «region.prep» writes the region's prep alone (no picture), once per
   const region = src("src/lib/live2d/server/region.ts");
   const ensure = region.slice(region.indexOf("export async function ensureRegionPrep"), region.indexOf("/** The paid chain of one region map"));
   assert.match(ensure, /if \(!missing\.length \|\| inFlight\.asked\.get\(key\) === wanted\) return \{ status: "existing", anchorId \};/);
-  assert.match(ensure, /if \(inFlight\.running\.has\(key\) \|\| existing\?\.status === "drawing"\) return \{ status: "running", anchorId \};/);
+  // MERGE_PLAY_2 (the full suite): «a draw in progress» is the helper's one rule (tests/live2d-region-redraw.test.mjs)
+  assert.match(ensure, /if \(inFlight\.running\.has\(key\) \|\| \(existing && regionDrawDecision\(existing, existing\.signature, true\) === "drawing"\)\) return \{ status: "running", anchorId \};/);
   assert.match(ensure, /await prepareRegion\(ctx, snapshot, tree, \{ anchorId, placeIds, existing, names, regionName \}\)/);
   assert.doesNotMatch(ensure, /drawRegionOnce|createPictureRow|runPictureJob/, "no picture is painted here");
 });
