@@ -103,6 +103,12 @@ Each as its amendment reads (`docs/stages/MERGE_PLAY_2.md` on `origin/claude/han
 10. **Amendment 9, continued — a crit is a card state**: natural 20 / 1 → the whole card's frame and corners light in the
     party colour (a nat 1 in the foe colour, dimmed), the verdict in caps, the glow fading over a second; the pending
     card flips to «✓ Rolled»; the damage card on a crit shows the doubled dice as two rows.
+    *(01:10 LA, the owner on their natural 1 — «читается, что прям хуёво; но реальных последствий нет: трактирщик сказал —
+    10 золотых или зову стражу»):* **a critical failure costs something on record, a critical success earns something on
+    record** — beside the card, the DM names the cost or the gain and it lands: a disposition («Joren: wary → hostile»), a
+    demand with a clock (a front segment: «the Watch, if the token is seen again»), a price, a thing lost or found —
+    shown on the changes card. Prose alone («patrons stare») is not a consequence. Fixture turn: a forced natural 1 on a
+    persuasion → the DM's reply carries one record change.
 The four DM-side items (5, 6, 8, 9) are proven on fixture turns through the real DM model (≤ 12 turns, the ledger in the
 report); the surface items on the stand-in DM and the headless check.
 
