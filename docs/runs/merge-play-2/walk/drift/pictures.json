@@ -1,0 +1,86 @@
+[
+ {
+  "file": "reference.jpg",
+  "role": "reference"
+ },
+ {
+  "file": "scene-f0c57b38.jpg",
+  "role": "scene",
+  "model": "gpt-image-2.5-sunburst",
+  "place": "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "scene-c472fa4c.jpg",
+  "role": "scene",
+  "model": "gpt-image-2.5-sunburst",
+  "place": "The dues clerk's house",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "scene-9d55d147.jpg",
+  "role": "scene",
+  "model": "gpt-image-2.5-sunburst",
+  "place": "The Tide Office",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "scene-828687a7.jpg",
+  "role": "scene",
+  "model": "gpt-image-2.5-sunburst",
+  "place": "Tide Office back yard",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "scene-393eaec9.jpg",
+  "role": "scene",
+  "model": "gpt-image-2.5-sunburst",
+  "place": "The dyke road",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "scene-f229c186.jpg",
+  "role": "scene",
+  "model": "gpt-image-2.5-sunburst",
+  "place": "The ruined beacon tower",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "scene-4da5bf41.jpg",
+  "role": "scene",
+  "model": "gpt-image-2.5-sunburst",
+  "place": "Cobb's Waystation",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "region-a115bde1.jpg",
+  "role": "region",
+  "model": "fal-ai/nano-banana-pro",
+  "place": "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "region-d385359b.jpg",
+  "role": "region",
+  "model": "fal-ai/nano-banana-pro",
+  "place": "The dyke road",
+  "map": null,
+  "detail": false
+ },
+ {
+  "file": "region-65ee4806.jpg",
+  "role": "region",
+  "model": "fal-ai/nano-banana-pro",
+  "place": "Chandler's Steps, behind the Tide Office, Kestrel Quay",
+  "map": null,
+  "detail": false
+ }
+]
