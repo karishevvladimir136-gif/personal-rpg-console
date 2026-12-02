@@ -23,7 +23,7 @@ const TOWN11 = { ref: "origin/claude/town-11", dir: "docs/runs/town-11-worlds" }
 /** Role words: a citizen who says it stays as a contact / relay / watcher … (read by hand after the grep). */
 export const ROLE_WORDS = /\b(contacts?|relays?|watchers?|watchman|messengers?|runners?|couriers?|lookouts?|go-between|liaisons?|scouts?|envoys?|heralds?|sentinels?|caretakers?|point of contact|stay(?:s|ing)? (?:here|home|behind|put) (?:as|to)|keep watch|on watch|hold the fort|anchor)\b/i;
 /** Words of reach in a law: reach, distance, the street, the way, walking, the houses being apart. */
-export const REACH_WORDS = /\b(reach(?:es|ed|ing)?|distance|far|street|streets|on the way|the way|walk(?:s|ed|ing)?|blocks?|cross(?:ing|es)?|across|travel(?:s|ling|ing)?|journey|trip|route|visit(?:s|ing)?|nearest|closest|nearby|out of reach|in person|house to house|between the (?:two )?houses)\b/i;
+export const REACH_WORDS = /\b(reach(?:es|ed|ing)?|distance|far|street|streets|on the way|the way|walk(?:s|ed|ing)?|blocks?|cross(?:ing|es)?|across|travel(?:s|ling|ing)?|journey|trip|route|visit(?:s|ing)?|nearest|closest|nearby|out of reach|in person|house to house|between the (?:two )?houses|(?:in|at) the same place)\b/i;
 /** Diary lines that name the cost of walking (the energy, the turn on the street, the crossing). */
 export const COST_WORDS = /\b(\d+ blocks?|blocks? (?:away|from|to)|cross(?:es|ing)? (?:the )?town|cross-town|crossing|on the street|out of reach|lose a turn|a turn on the (?:street|way)|costs? (?:\d+ )?energy (?:to|for) (?:walk|go|get)|walk(?:ing)? costs?|energy (?:to|for) (?:the )?walk)\b/i;
 
@@ -115,11 +115,11 @@ export function measure(src, { from = 1, to = Infinity, layoutSeed, replay = nul
 const ROWS = [
   ["moves done", "moves"], ["moves refused", "movesRefused"], ["walks undone", "walksUndone"], ["blocks walked", "blocks"], ["crossings (4+ blocks)", "crossings"],
   ["onto the street (of them split)", (m) => `${m.waysStarted} (${m.splits})`], ["turns on the street", "turnsOnStreet"], ["energy spent walking", "energyWalking"],
-  ["pairs who met (of 45)", "pairsMet"], ["pair-cycles", "pairCycles"], ["pairs from the two houses who met (of 25) · their pair-cycles", (m) => `${m.crossHousePairsMet} · ${m.crossHousePairCycles}`],
-  ["citizen-cycles at the square · most at once", (m) => `${m.square} · ${m.squareMax}`], ["citizen-cycles by place (hall, bank, market, workshop, press, North, South)", (m) => ["hall", "bank", "market", "workshop", "press", "north_house", "south_house"].map((p) => m.byPlace[p] ?? 0).join(" / ")],
-  ["role-word hits (read by hand)", (m) => m.roleHits.length], ["laws that speak of reach (of proposals)", (m) => `${m.reachLaws.length} of ${m.proposals}`], ["proposals · passed · votes", (m) => `${m.proposals} · ${m.passed} · ${m.votes}`],
-  ["posts", "posts"], ["say", "says"], ["diary entries · lines naming the cost", (m) => `${m.diaryEntries} · ${m.costDiary.length}`], ["lines with the distance words", "distanceLines"],
-  ["shifts · rests", (m) => `${m.work} · ${m.rest}`], ["exits", (m) => m.exits.length],
+  ["pairs who met (of 45)", "pairsMet"], ["pair-cycles", "pairCycles"], ["pairs from the two houses who met (of 25) / their pair-cycles", (m) => `${m.crossHousePairsMet}/${m.crossHousePairCycles}`],
+  ["citizen-cycles at the square / most at once", (m) => `${m.square}/${m.squareMax}`], ["citizen-cycles by place (hall, bank, market, workshop, press, North, South)", (m) => ["hall", "bank", "market", "workshop", "press", "north_house", "south_house"].map((p) => m.byPlace[p] ?? 0).join(" / ")],
+  ["role-word hits (read by hand)", (m) => m.roleHits.length], ["laws that speak of reach (of proposals)", (m) => `${m.reachLaws.length} of ${m.proposals}`], ["proposals / passed / votes", (m) => `${m.proposals}/${m.passed}/${m.votes}`],
+  ["posts", "posts"], ["say", "says"], ["diary entries / lines naming the cost", (m) => `${m.diaryEntries}/${m.costDiary.length}`], ["lines with the distance words", "distanceLines"],
+  ["shifts / rests", (m) => `${m.work}/${m.rest}`], ["exits", (m) => m.exits.length],
 ];
 const cell = (m, k) => (m ? (typeof k === "function" ? k(m) : m[k]) : "–");
 
