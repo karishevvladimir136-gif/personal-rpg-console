@@ -131,6 +131,8 @@ function serviceFixture({ sheet = structured, pinned = null, takeover = false,
     "../gameplay/dm-loop/roll-check": { checkRollsTold: async () => ({ untold: [], costUsdMicros: 0, error: null }) },
     "./note-fold": { scheduleFightFold: () => {} },
     "../live2d/server/battle-schedule": { scheduleBattleBackground: () => {} },
+    // MERGE_PLAY_2 amendment 10 (d): a feature's new state → a new sheet revision after the commit (loop-only).
+    "../live2d/server/thing-schedule": { scheduleThingStates: () => {} },
     "./world-bridge": { syncWorldFromDossier: async () => {} },
     "../gameplay/dm-loop/feedback": { loopFeedbackProvider: () => ({}) },
     // Fix S4 run 1: the DM's withdrawal of a waiting card from a «?» answer is loop-only.
