@@ -3,62 +3,62 @@
  "ceilingUsd": 10,
  "guardUsd": 8,
  "doors": "OpenRouter messages pinned to Anthropic (provider.order [anthropic], allow_fallbacks false), fal queue submits and the OpenAI image door (gpt-image-2.5-sunburst), from the one sandbox server process; prices: OpenRouter usage at list unless OpenRouter names a cost, fal at list, OpenAI from the reply's usage × OPENAI_IMAGE_PRICE",
- "totalUsd": 4.272615,
- "calls": 60,
+ "totalUsd": 4.907269,
+ "calls": 66,
  "refused": 0,
  "stops": 0,
  "byDoor": {
   "openrouter": {
-   "calls": 49,
-   "usd": 3.699414
+   "calls": 51,
+   "usd": 3.83623
   },
   "fal": {
-   "calls": 4,
-   "usd": 0.24
+   "calls": 7,
+   "usd": 0.69
   },
   "openai": {
-   "calls": 7,
-   "usd": 0.333201
+   "calls": 8,
+   "usd": 0.381039
   }
  },
  "byEndpoint": {
   "/api/v1/messages": {
-   "calls": 49,
-   "usd": 3.699414
+   "calls": 51,
+   "usd": 3.83623
   },
   "fal-ai/flux-2-pro": {
    "calls": 3,
    "usd": 0.09
   },
   "fal-ai/nano-banana-pro/edit": {
-   "calls": 1,
-   "usd": 0.15
+   "calls": 4,
+   "usd": 0.6
   },
   "/v1/images/edits": {
-   "calls": 7,
-   "usd": 0.333201
+   "calls": 8,
+   "usd": 0.381039
   }
  },
  "byModel": {
   "anthropic/claude-opus-5.5": {
-   "calls": 27,
-   "usd": 3.594652
+   "calls": 28,
+   "usd": 3.712824
   },
   "fal-ai/flux-2-pro": {
    "calls": 3,
    "usd": 0.09
   },
   "fal-ai/nano-banana-pro/edit": {
-   "calls": 1,
-   "usd": 0.15
+   "calls": 4,
+   "usd": 0.6
   },
   "anthropic/claude-sonnet-5.5": {
-   "calls": 7,
-   "usd": 0.103096
+   "calls": 8,
+   "usd": 0.12174
   },
   "/v1/images/edits": {
-   "calls": 7,
-   "usd": 0.333201
+   "calls": 8,
+   "usd": 0.381039
   },
   "anthropic/claude-haiku-5.5": {
    "calls": 15,
@@ -72,9 +72,14 @@
    "calls": 7
   },
   "walk": {
-   "what": "twelve turns on the surface, the look-ahead, the region preps, the paintings",
+   "what": "twelve turns on the surface, the look-ahead, the region preps (lost before the fix), the scene paintings",
    "usd": 3.89152,
    "calls": 53
+  },
+  "maps": {
+   "what": "after the region-prep fix: the prep saved, the town map + its detail pass, the region map",
+   "usd": 0.634654,
+   "calls": 6
   }
  },
  "lines": [
@@ -2558,6 +2563,162 @@
    "usd": 0.000057,
    "priced": "openrouter",
    "total": 4.272615
+  },
+  {
+   "n": 61,
+   "part": "maps",
+   "at": "2026-12-02T08:47:20.960Z",
+   "door": "openrouter",
+   "endpoint": "/api/v1/messages",
+   "model": "anthropic/claude-opus-5.5",
+   "stream": true,
+   "effort": "medium",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 30301,
+   "usage": {
+    "input_tokens": 11788,
+    "output_tokens": 3551,
+    "output_tokens_details": {
+     "thinking_tokens": 1040
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.118172,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.118172,
+     "upstream_inference_prompt_cost": 0.047152,
+     "upstream_inference_completions_cost": 0.07102
+    }
+   },
+   "provider": "Anthropic",
+   "usd": 0.118172,
+   "priced": "openrouter",
+   "total": 4.390787
+  },
+  {
+   "n": 62,
+   "part": "maps",
+   "at": "2026-12-02T08:47:50.230Z",
+   "door": "fal",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "status": 200,
+   "ms": 251,
+   "usd": 0.15,
+   "priced": "list",
+   "note": "submitted",
+   "total": 4.540787
+  },
+  {
+   "n": 63,
+   "part": "maps",
+   "at": "2026-12-02T08:47:50.581Z",
+   "door": "openrouter",
+   "endpoint": "/api/v1/messages",
+   "model": "anthropic/claude-sonnet-5.5",
+   "stream": false,
+   "effort": "low",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 9435,
+   "usage": {
+    "input_tokens": 2932,
+    "output_tokens": 1278,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.018644,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.018644,
+     "upstream_inference_prompt_cost": 0.005864,
+     "upstream_inference_completions_cost": 0.01278
+    }
+   },
+   "provider": "Anthropic",
+   "usd": 0.018644,
+   "priced": "openrouter",
+   "total": 4.559431
+  },
+  {
+   "n": 64,
+   "part": "maps",
+   "at": "2026-12-02T08:47:54.988Z",
+   "door": "fal",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "status": 200,
+   "ms": 28,
+   "usd": 0.15,
+   "priced": "list",
+   "note": "submitted",
+   "total": 4.709431
+  },
+  {
+   "n": 65,
+   "part": "maps",
+   "at": "2026-12-02T08:48:11.336Z",
+   "door": "fal",
+   "endpoint": "fal-ai/nano-banana-pro/edit",
+   "status": 200,
+   "ms": 54,
+   "usd": 0.15,
+   "priced": "list",
+   "note": "submitted",
+   "total": 4.859431
+  },
+  {
+   "n": 66,
+   "part": "maps",
+   "at": "2026-12-02T08:49:14.912Z",
+   "door": "openai",
+   "endpoint": "/v1/images/edits",
+   "status": 200,
+   "ms": 64519,
+   "usage": {
+    "input_tokens": 2202,
+    "input_tokens_details": {
+     "image_tokens": 1496,
+     "text_tokens": 706
+    },
+    "output_tokens": 1078,
+    "output_tokens_details": {
+     "image_tokens": 1078,
+     "text_tokens": 0
+    },
+    "total_tokens": 3280
+   },
+   "usd": 0.047838,
+   "priced": "the reply's usage × OPENAI_IMAGE_PRICE (5 / 8 / 30 per million)",
+   "total": 4.907269
   }
  ]
 }
