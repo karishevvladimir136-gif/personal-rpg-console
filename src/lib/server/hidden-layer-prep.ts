@@ -9,7 +9,8 @@ import { dmLoopPinFromProfile, dmLoopProfile } from "../production/dm-loop-pin";
 import { dmModelSpec, dmUsageCost } from "../model-runtime/dm-models";
 import { DM_LOOP_RUNTIME } from "../gameplay/dm-loop/contracts";
 import { DIGEST_OUTPUT_TOKENS } from "../gameplay/dm-loop/digest";
-import { buildPrepRequest, drawPrepSeeds, hiddenLayerOf, parsePrep, prepWrites, seedPrepWrites } from "../gameplay/dm-loop/hidden-layer";
+import { arcPrepWrites, buildArcPrepRequest, buildPrepRequest, drawPrepSeeds, hiddenLayerOf, parsePrep, prepWrites, seedPrepWrites } from "../gameplay/dm-loop/hidden-layer";
+import { arcPrepDue } from "../gameplay/dm-loop/arcs";
 import { companyOn, companyRequest } from "../gameplay/dm-loop/company";
 import { FIRST_TURN_PREP_WAIT_MS, prepDecision, type PrepTrigger } from "../gameplay/dm-loop/prep-schedule";
 import { createPrepSlots } from "../gameplay/dm-loop/prep-slots";
@@ -139,4 +140,59 @@ export async function prepHiddenLayer(campaignId: string, ownerId: string, reaso
     failedAt.set(campaignId, Date.now());
     console.info(JSON.stringify({ event: "hidden_layer_prep_failed", campaignId, reason, message: error instanceof Error ? error.message.slice(0, 200) : String(error) }));
   }
+}
+
+// DM_LAYER_2 Part 2 (item 6): an arc's end is an event. The digest calls this once the closed session is written: when the
+// arc on record has ended (the act plan's turns are played out, or the DM marked the account given) the prep runs AGAIN —
+// one call of the campaign's DM model at high, with the consequences on record, the fronts' state, the returned seeds and
+// the hooks not yet bitten — and writes the next arc: its truth (a facet of the campaign's, born from play), its errand,
+// its acts, its hook; a second message fills what the arc's newly drawn places hold. Exactly one per arc end: once the next
+// arc is on record nothing is due. Never throws into the digest.
+const arcRunning = new Set<string>();
+export async function prepNextArc(campaignId: string, ownerId: string): Promise<boolean> {
+  if (arcRunning.has(campaignId)) return false;
+  arcRunning.add(campaignId);
+  const started = performance.now();
+  try {
+    const settings = await readDmSettings(campaignId);
+    if (settings.runtime !== DM_LOOP_RUNTIME || settings.options.pureSimulation) return false;
+    const dossier = await dossierService(ownerId, campaignId);
+    const source = await dossier.source();
+    if (!arcPrepDue(source)) return false;
+    const production = await readProductionSettings(campaignId);
+    const pin = dmLoopPinFromProfile(dmLoopProfile(production.runtimePolicy, settings.split?.writer ?? settings.dmTurn));
+    const request = buildArcPrepRequest(source, "high");
+    const model = createDmModel(pin);
+    const spec = dmModelSpec(pin.providerId, pin.modelId);
+    const company = companyOn(source.dmOptions);
+    const asked = company ? companyRequest({ system: request.system, messages: request.messages, toolset: null }) : { system: request.system, messages: request.messages, toolset: null };
+    const ask = async (messages: typeof asked.messages) => {
+      let text = "";
+      let usage: Parameters<typeof dmUsageCost>[1] | null = null;
+      for await (const event of model.stream({ system: asked.system, toolset: null, messages, effort: request.effort, maxOutputTokens: DIGEST_OUTPUT_TOKENS, operationId: randomUUID(), cacheKey: campaignId })) {
+        if (event.type === "text_delta") text += event.text;
+        else if (event.type === "usage") usage = event.usage;
+      }
+      return { text, costUsd: usage && spec ? Number(dmUsageCost(spec, usage).toFixed(4)) : null };
+    };
+    const first = await ask(asked.messages);
+    const writes = arcPrepWrites(source, first.text, randomInt);
+    if (!writes) {
+      console.info(JSON.stringify({ event: "arc_prep_unparsed", campaignId, costUsd: first.costUsd, chars: first.text.length }));
+      return false;
+    }
+    let fillText: string | null = null, fillCostUsd: number | null = null;
+    if (writes.ask) {
+      const fill = await ask([...asked.messages, { role: "assistant", text: first.text, toolCalls: [], native: null }, { role: "user", text: writes.ask }])
+        .catch((error) => { console.info(JSON.stringify({ event: "arc_prep_seed_fill_failed", campaignId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })); return null; });
+      fillText = fill?.text ?? null;
+      fillCostUsd = fill?.costUsd ?? null;
+    }
+    const seedTable = seedPrepWrites(source, writes.rows, fillText);
+    await dossier.privateNotes({ set: [...writes.set, ...seedTable.writes], remove: writes.remove }, source.timeline);
+    // The arc is DM-only; the log names its number and its sizes, never its text.
+    console.info(JSON.stringify({ event: "arc_prep", campaignId, arc: writes.arc, model: pin.modelId, requestTokens: request.tokens, hasPlan: !!writes.prep.actPlan, forHook: !!writes.prep.forHook,
+      bornFromChars: writes.prep.bornFrom.length, places: seedTable.rows.length, costUsd: first.costUsd, fillCostUsd, latencyMs: Math.round(performance.now() - started) }));
+    return true;
+  } finally { arcRunning.delete(campaignId); }
 }

@@ -8,6 +8,9 @@
 // campaign has no prep and so no plan and no line: Table C is the control. Pure: no server imports.
 import type { RuntimeSource } from "../server-contracts.ts";
 
+// DM_LAYER_2 Part 2: the campaign's fronts — clocks that advance between sessions, never in a turn (fronts.ts).
+export * from "./fronts.ts";
+
 export const ACT_PLAN_KEY = "act_plan";
 export const ERRAND_OFFERED_KEY = "act_errand_offered";
 /** «About 7 hours of play» ≈ 70 turns at a human pace (the owner, 2026-10-25 01:49). */

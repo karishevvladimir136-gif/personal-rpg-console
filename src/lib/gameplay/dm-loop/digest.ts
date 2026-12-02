@@ -19,6 +19,8 @@ import type { SessionEnding } from "../../persistence/contracts.ts";
 import { nameStems } from "../../visual-frame/shot.ts";
 import { tableNotesForNotebook, tableNotesOf } from "./table-notes.ts";
 import { companyOn, companyRequest } from "./company.ts";
+import { dispositionOf, dispositionWord, type DispositionWord } from "./arcs.ts";
+import { frontMovesText, type FrontMove } from "./fronts.ts";
 
 export type SessionDigest = {
   recap: string;
@@ -36,6 +38,8 @@ export type SessionDigest = {
   ending: SessionEnding;
   /** Findings S3 §6: the voice blocks of the people the request named (a companion or a person who recurs, without one yet). */
   voices: { entityId: string; inner: string }[];
+  /** DM_LAYER_2 Part 2: the dispositions of the session's people toward the hero, kept across sessions. */
+  dispositions: { entityId: string; disposition: DispositionWord; reason: string }[];
 };
 
 export type DigestSession = { id: string; title: string; scenes: { role: string; body: string }[]; startWorldMinutes: number | null; endWorldMinutes: number;
@@ -72,7 +76,7 @@ const ENDING_FIELDS = {
  * whole digest at once (stop «refusal», no text; docs/runs/findings-s3-digest-bisect-*.json) — the same meaning in other
  * words passes: «your plans with the reasons behind them» (docs/RESEARCH_LOG.md, the filter observation). The owner's
  * dose: aim for 15 000–20 000 characters of the layer when the session gives that much material. */
-function digestInstructions(form: SessionEnding["form"], voices = false) {
+function digestInstructions(form: SessionEnding["form"], voices = false, dispositions = false) {
   return `Between sessions. The session below has just ended. Write your notes between sessions in one pass: the player's parts (recap, title, the ending, threads, stinger) for the owner to read, and your own private parts (notebook, plans, hiddenLayer, playerLikes) the way a game master writes for themself — ${DM_NOTES_VOICE} Answer with a single JSON object (the server reads only the JSON):
 {
   "recap": "«Previously in…» in your own voice, in the campaign language, for the player: three or four sentences looking forward — where the hero is now, what is at stake, what comes next; not a list of facts, no minor details; nothing the hero does not know, no spoilers",
@@ -86,7 +90,8 @@ ${ENDING_FIELDS[form]}
   "folds": [ { "keys": ["kind:key of two or more CLOSED private notes about one finished matter (a fight's rounds, a search's steps)"], "line": "one line that keeps what still matters of them, in the campaign language" } ],
   "stinger": "«Meanwhile…»: 2–4 sentences in the campaign language — news that travels through the world and could reach the hero or the people around them: a guard's report to the captain, a rumour in the market, a letter, a messenger. Not an all-seeing camera: only what that channel could carry. It moves the story and may deepen an open question; it never answers a question the hero was left with, never names a hidden fact, never decides an outcome; written as story, no headings; empty string when nothing fits",
   "channel": "how the «Meanwhile» news travels, a few words in the campaign language (a report to the captain of the guard; a rumour on the market); empty with an empty stinger"${voices ? `,
-  "voices": [ { "entityId": "<ID from PEOPLE WITHOUT A VOICE OF THEIR OWN>", "inner": "that person in their own first-person words, three or four lines under 80 words, in the campaign language: what I want, what I fear, what I know and what I hide, how I talk — from their records and from how they spoke and acted so far" } ]` : ""}
+  "voices": [ { "entityId": "<ID from PEOPLE WITHOUT A VOICE OF THEIR OWN>", "inner": "that person in their own first-person words, three or four lines under 80 words, in the campaign language: what I want, what I fear, what I know and what I hide, how I talk — from their records and from how they spoke and acted so far" } ]` : ""}${dispositions ? `,
+  "dispositions": [ { "entityId": "<ID from DISPOSITIONS>", "disposition": "hostile | wary | indifferent | friendly | devoted", "reason": "one line: why this person stands so toward the hero after this session" } ]` : ""}
 }
 Rules: fold only notes marked closed, never an open one, never the hidden layer; leave out "folds" when nothing is worth folding. Advance the off-screen plans only for the game time that passed in this session (from its first to its last scene); the player's real-world absence moves nothing. Keep each person consistent with their Character Model. Plans you do not change may be omitted. Never put a secret into recap, title, ${form === "cards" ? "cards" : "lines"}, threads or stinger. End the session on a clear beat: the recap says where things stand and what comes next, the stinger shows the world moving.`;
 }
@@ -105,8 +110,10 @@ export function firstPersonPer100(text: string): number {
   return Math.round((count / words) * 1000) / 10;
 }
 
-export function buildDigestRequest(source: RuntimeSource, session: DigestSession, effort: DmEffort): { system: DmSystemBlock[]; messages: DmMessage[]; effort: DmEffort; tokens: number;
+export function buildDigestRequest(source: RuntimeSource, session: DigestSession, effort: DmEffort, content: { frontMoves?: readonly FrontMove[] } = {}): { system: DmSystemBlock[]; messages: DmMessage[]; effort: DmEffort; tokens: number;
   shape: SessionShape; people: { id: string; name: string }[]; voicesFor: { id: string; name: string }[];
+  /** DM_LAYER_2: the people whose disposition the digest may write (the session's named NPCs). */
+  dispositionsFor: { id: string; name: string }[];
   /** FIX_S4 item 1: the session's out-of-game exchanges, carried into the next session's notebook whatever the model writes. */
   tableNotes: string } {
   // The same cached layers a turn uses (how to run, the world, the dossier); the
@@ -127,6 +134,9 @@ export function buildDigestRequest(source: RuntimeSource, session: DigestSession
   const earlier = source.snapshot.scenes.filter((row) => row.session_id !== session.id).map((row) => ({ role: row.role, body: row.body }));
   const before = new Set(sessionPeople(source, earlier).map((row) => row.id));
   const voicesFor = peopleWithoutVoice(source, sessionPeople(source, session.scenes).filter((row) => before.has(row.id)).map((row) => row.id));
+  // DM_LAYER_2: the session's named NPCs (never a faction, never a companion's own voice): their dispositions are kept.
+  const npcIds = new Set(source.snapshot.entities.filter((row) => row.kind === "npc").map((row) => row.id));
+  const dispositionsFor = source.privateState.fact && Object.keys(source.privateState.fact).some((key) => key.startsWith("cl_")) ? sessionPeople(source, session.scenes).filter((row) => npcIds.has(row.id)).slice(0, 16) : [];
   const now = [`The session «${session.title}» (${session.id}) just ended. Game time it covered: ${span}. Current game time: ${worldDay(session.endWorldMinutes)} (minute ${session.endWorldMinutes}).`,
     `It was a ${shape.form === "cards" ? "long" : "short"} session: ${shape.turns} turns, about ${Math.max(1, Math.round(shape.playMinutes / 60 * 10) / 10)} hours of play. ${shape.form === "cards"
       ? "Close it with the ending cards: one card per person or group the hero met this session."
@@ -134,12 +144,14 @@ export function buildDigestRequest(source: RuntimeSource, session: DigestSession
     shape.form === "cards" ? `PEOPLE OF THIS SESSION (ID — name): ${people.length ? people.map((row) => `${row.id} — ${row.name}`).join("; ") : "(none on record; cards for groups only)"}.` : "",
     openPlans.length ? `Open plans with their keys and due minutes: ${openPlans.map((p) => `${p.key} (actor ${p.actorId ?? "none"}, due minute ${p.dueWorldMinutes})`).join("; ")}.` : "No open plans yet; create a plan for every important antagonist and faction that has a goal.",
     voicesFor.length ? `PEOPLE WITHOUT A VOICE OF THEIR OWN (ID — name; write each one's voice block): ${voicesFor.map((row) => `${row.id} — ${row.name}`).join("; ")}.` : "",
+    dispositionsFor.length ? `DISPOSITIONS (ID — name — toward the hero as on record; write each one's disposition as it stands after this session, with its reason — every named person gets one, and it is kept for the sessions to come): ${dispositionsFor.map((row) => { const d = dispositionOf(source, row.id); return `${row.id} — ${row.name} — ${d ? `${d.disposition}${d.reason ? ` (${d.reason})` : ""}` : "none yet"}`; }).join("; ")}.` : "",
+    frontMovesText(content.frontMoves ?? []),
     `Scenes of the session (oldest first):\n${scenes || "(no scenes)"}`,
     tableNotes ? `${tableNotes}\n(These were settled with the owner out of game; your notebook keeps every agreement among them, one line each.)` : ""].filter(Boolean).join("\n\n");
-  const instructions = digestInstructions(shape.form, voicesFor.length > 0);
+  const instructions = digestInstructions(shape.form, voicesFor.length > 0, dispositionsFor.length > 0);
   const system: DmSystemBlock[] = [...prefix, { text: now, cache: false }];
   const messages: DmMessage[] = [{ role: "user", text: instructions }];
-  return { system, messages, effort, shape, people, voicesFor, tableNotes, tokens: system.reduce((sum, block) => sum + estimateTokens(block.text), 0) + estimateTokens(instructions) };
+  return { system, messages, effort, shape, people, voicesFor, dispositionsFor, tableNotes, tokens: system.reduce((sum, block) => sum + estimateTokens(block.text), 0) + estimateTokens(instructions) };
 }
 
 /** Fix S3-pre A-17: the parse repair of a digest answer — trailing commas dropped, and an answer cut mid-way (the output
@@ -184,7 +196,7 @@ export function repairDigestJson(text: string): Record<string, unknown> | null {
 /** The model's JSON, validated and bounded; a malformed answer is repaired once (A-17) and otherwise yields null (the
  * digest is retried on the next entry). */
 export function parseDigest(text: string, source: RuntimeSource, nowMinutes: number, shape?: SessionShape, people?: { id: string; name: string }[],
-  voicesFor: { id: string }[] = []): SessionDigest | null {
+  voicesFor: { id: string }[] = [], dispositionsFor: { id: string }[] = []): SessionDigest | null {
   const repaired = repairDigestJson(text);
   if (!repaired) return null;
   const value: Record<string, unknown> = repaired;
@@ -244,7 +256,14 @@ export function parseDigest(text: string, source: RuntimeSource, nowMinutes: num
     const inner = boundInnerVoice(v.inner);
     return typeof v.entityId === "string" && asked.has(v.entityId) && inner ? [{ entityId: v.entityId, inner }] : [];
   });
-  return { voices, recap, title, notebook, plans, playerLikes: typeof value.playerLikes === "string" && value.playerLikes.trim() ? value.playerLikes.trim().slice(0, 2000) : null,
+  // DM_LAYER_2: a disposition only for a person the request named, one of the five words.
+  const named = new Set(dispositionsFor.map((row) => row.id));
+  const dispositions = (Array.isArray(value.dispositions) ? value.dispositions.slice(0, 24) : []).flatMap((raw) => {
+    const d = raw && typeof raw === "object" ? raw as Record<string, unknown> : {};
+    const word = dispositionWord(d.disposition);
+    return typeof d.entityId === "string" && named.has(d.entityId) && word ? [{ entityId: d.entityId, disposition: word, reason: str(d.reason, 240).replace(/\s+/g, " ") }] : [];
+  });
+  return { dispositions, voices, recap, title, notebook, plans, playerLikes: typeof value.playerLikes === "string" && value.playerLikes.trim() ? value.playerLikes.trim().slice(0, 2000) : null,
     stinger, hiddenLayer: layer, folds, ending };
 }
 
@@ -277,7 +296,7 @@ export async function runDigest(model: DmModel, request: ReturnType<typeof build
     else if (event.type === "usage") usage = event.usage;
     else if (event.type === "stop") stop = event.reason;
   }
-  const digest = parseDigest(text, source, nowMinutes, request.shape, request.people, request.voicesFor);
+  const digest = parseDigest(text, source, nowMinutes, request.shape, request.people, request.voicesFor, request.dispositionsFor);
   // FIX_S4 item 1: the session's table notes ride in the notebook whatever the model wrote of them.
   // The notebook's SQL ceiling is 6 000 characters: the model's part gives way, the record does not.
   if (digest && request.tableNotes && !digest.notebook.includes(request.tableNotes))

@@ -8,8 +8,12 @@ import {
   DEFAULT_SEED_DISTRIBUTION, FLOATING_SECRETS_PER_SESSION, drawSeedKind, drawSeedTable, fillSeeds, findSeed, leaveRegion, mergeSeedTable, parseSeedFill, returnedSeeds,
   seedDoorLine, seedFacts, seedFillAsk, seedTableOf, seedsNamedIn,
 } from "../src/lib/gameplay/dm-loop/seeds.ts";
-import { buildPrepRequest, drawPrepSeeds, parsePrep, seedPrepWrites } from "../src/lib/gameplay/dm-loop/hidden-layer.ts";
-import { CONTENT_LOG_KEY, contentLogOf, contentNow } from "../src/lib/gameplay/dm-loop/content-layer.ts";
+import { arcPrepBrief, arcPrepWrites, buildArcPrepRequest, buildPrepRequest, contentPrepWrites, drawPrepSeeds, parsePrep, prepWrites, seedPrepWrites } from "../src/lib/gameplay/dm-loop/hidden-layer.ts";
+import { CONTENT_LOG_KEY, contentLogOf, contentNow, frontsBetweenSessions } from "../src/lib/gameplay/dm-loop/content-layer.ts";
+import { ACT_PLAN_KEY, ERRAND_OFFERED_KEY, actPlanOf, advanceFronts, agePortents, frontFact, frontStep, frontsOf, markFrontStance, markPortentShown, parseActPlan, parsePrepFronts, portentAt, portentLines, serializeActPlan } from "../src/lib/gameplay/dm-loop/clock.ts";
+import { ARC_KEY, TRUTH_KEY, VILLAIN_KEY, arcEndOf, arcPrepDue, arcStateOf, dispositionOf, dispositionsOf, firstArc, leastServedHook, nextArc, parseDispositionLine, parseVillain, pepperClue, serializeArc, villainBlock, villainOf } from "../src/lib/gameplay/dm-loop/arcs.ts";
+import { buildDigestRequest, parseDigest, runDigest } from "../src/lib/gameplay/dm-loop/digest.ts";
+import { createScriptedDmModel } from "../src/lib/gameplay/dm-loop/scripted-model.ts";
 import { buildDmLoopContext } from "../src/lib/gameplay/dm-loop/context.ts";
 
 const finish = (extra = {}) => ({ name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false, ...extra } });
@@ -195,5 +199,236 @@ test("Part 1: a campaign without a seed table, and a pure simulation, read nothi
     assert.equal(state.dmState.fact?.[CONTENT_LOG_KEY], undefined);
     assert.equal(contentNow({ privateState: {}, snapshot: { publicState: {}, locations: [] } }, "", false), "");
     void buildPrepRequest; void buildDmLoopContext;
+  } finally { await c.f.db.close(); }
+});
+
+// --- Part 2: fronts, arcs, the villain, dispositions --------------------------------------------------------------------------
+
+const FRONTS = [
+  { key: "tithe_war", threat: "The reeve's men take the valley's water by force", impendingDoom: "The mill race is dammed and the lower farms dry out", segments: 6,
+    grimPortents: ["Reeve's riders measure the ford with a chain", "A farmer's sluice is found smashed", "Armed men sleep at the mill"], people: ["Reeve Aldous Kern", "Sergeant Voss"] },
+  { key: "ferry_debt", threat: "The ferry guild calls in the hero's family debt", impendingDoom: "The family boat is seized and sold downriver", segments: 4,
+    grimPortents: ["A guild tallyman asks after the hero by name", "A lien notice is nailed to the boathouse", "The boat is chained"], people: ["Guildmistress Orla"] },
+  { key: "drowned_bell", threat: "Something under the chapel wakes with the low water", impendingDoom: "The bell rings and the valley's dead walk to it", segments: 8,
+    grimPortents: ["Fish float belly-up at the chapel pool", "The shrine's candles burn green", "A drowned man is seen on the road", "The bell is heard at noon"], people: [] },
+];
+const VILLAIN = { name: "Guildmistress Orla Venn", archetype: "sophisticate", selfView: "I keep the river honest; debts are how a valley stays a valley.",
+  network: [{ name: "Tallyman Pike", role: "collects" }, { name: "Sergeant Voss", role: "sells the reeve's plans" }],
+  reveal: { truth: "Orla is the man who does not exist: she buys the water in a dead brother's name.", clues: ["A seal ring too small for a man's hand", "The dead brother's signature, fresh ink", "A ledger in two hands", "The boat that sank was hers"] } };
+const FULL_PREP = (extra = {}) => PREP_JSON({ fronts: FRONTS, villain: VILLAIN, forHook: "the debt to the ferry guild", length: { hours: 2, turns: 20 }, errand: "find who is buying the water", ...extra });
+const withFacts = (rows, extra = {}) => ({ privateState: { fact: { ...Object.fromEntries(rows.map((row) => [row.key, row.value])), ...extra } } });
+const turns = (n) => ({ turns: Array.from({ length: n }, (_, index) => ({ id: `t${index}`, mode: "game", status: "committed", created_at: `2026-12-01T10:${String(index).padStart(2, "0")}:00Z` })) });
+
+test("Part 2: the prep writes three to five fronts, one villain and the first arc — each once", () => {
+  const prep = parsePrep(FULL_PREP(), "en");
+  assert.equal(prep.fronts.length, 3);
+  assert.deepEqual(prep.fronts.map((front) => [front.key, front.segments, front.portents.length, front.filled]), [["tithe_war", 6, 3, 0], ["ferry_debt", 4, 3, 0], ["drowned_bell", 8, 4, 0]]);
+  assert.equal(prep.villain.archetype, "sophisticate");
+  assert.equal(prep.villain.clues.length, 4);
+  assert.equal(prep.forHook, "the debt to the ferry guild");
+  const writes = prepWrites(prep, { privateState: {} });
+  const keys = writes.map((row) => row.key);
+  for (const key of [TRUTH_KEY, VILLAIN_KEY, ARC_KEY, "cl_front_tithe_war", "cl_front_ferry_debt", "cl_front_drowned_bell", ACT_PLAN_KEY]) assert.ok(keys.includes(key), key);
+  const source = withFacts(writes);
+  const arc = arcStateOf(source);
+  assert.deepEqual([arc.n, arc.forHook, arc.hooks], [1, "the debt to the ferry guild", { "the brother who vanished": 0, "the debt to the ferry guild": 1 }]);
+  assert.equal(villainOf(source).clues[0].arc, 1, "the first arc peppers the first clue");
+  assert.match(villainBlock(villainOf(source), 1, false), /Guildmistress Orla Venn — sophisticate\. How he sees himself: I keep the river honest/);
+  // A rebuild (the owner's new secrets) rewrites the layer's text; the truth, the fronts, the villain and the arc stay.
+  const rebuilt = parsePrep(FULL_PREP({ truth: "A different truth.", villain: { ...VILLAIN, name: "Someone Else" }, fronts: [{ ...FRONTS[0], key: "other" }, FRONTS[1], FRONTS[2]] }), "en");
+  assert.deepEqual(contentPrepWrites(rebuilt, source), []);
+  // Mercer's five archetypes; anything else reads as a schemer.
+  assert.equal(parseVillain({ name: "X", archetype: "Misguided Fool" }).archetype, "misguided fool");
+  assert.equal(parseVillain({ name: "X", archetype: "a kind of tyrant" }).archetype, "tyrant");
+  assert.equal(parseVillain({ name: "X", archetype: "bureaucrat" }).archetype, "schemer");
+  assert.equal(pepperClue(pepperClue(villainOf(source), 2, 3), 2, 4).clues.filter((clue) => clue.arc === 2).length, 1, "one clue an arc");
+});
+
+test("Part 2: a front's clock — one segment a session, two when the hero knew and left it, none while he acts against it; portents land in order", () => {
+  const [tithe] = parsePrepFronts(FRONTS);
+  assert.deepEqual([0, 1, 2].map((index) => portentAt(tithe, index)), [2, 3, 5]);
+  assert.equal(frontStep(tithe, "s1"), 1, "unknown to the hero: one");
+  const one = advanceFronts([tithe], "s1", 13);
+  assert.deepEqual([one.fronts[0].filled, one.fronts[0].landed, one.fronts[0].pending.length], [1, 0, 0]);
+  const two = advanceFronts(one.fronts, "s2", 25);
+  assert.deepEqual([two.fronts[0].filled, two.fronts[0].landed], [2, 1]);
+  assert.deepEqual(two.moves[0].landed, ["Reeve's riders measure the ford with a chain"]);
+  assert.deepEqual(two.fronts[0].pending, [{ index: 0, sinceTurn: 25, late: false }]);
+  // The line the DM must show, within three turns.
+  assert.match(portentLines(two.fronts, 25, false)[0], /A portent landed between sessions \(tithe_war\): «Reeve's riders measure the ford with a chain»\. Show it in the world — a visible sign, never a retelling — within three turns \(this is turn 1 of 3\)/);
+  assert.match(portentLines(two.fronts, 28, false)[0], /now: its three turns have passed/);
+  // Shown on its second turn: on time. Not shown by the end of the third: counted late, once.
+  const shown = markPortentShown(two.fronts[0], 26);
+  assert.deepEqual([shown.front.pending.length, shown.front.shown, shown.front.late], [0, 1, 0]);
+  assert.equal(agePortents(two.fronts[0], 26).late, 0);
+  const aged = agePortents(agePortents(two.fronts[0], 27), 28);
+  assert.deepEqual([aged.late, aged.pending[0].late], [1, true]);
+  assert.equal(markPortentShown(aged, 30).front.late, 1, "a late portent is counted once");
+  // Known (a portent shown) and untouched: two. Touched: one. Acted against: none.
+  assert.equal(frontStep(shown.front, "s3"), 2);
+  assert.equal(frontStep(markFrontStance(shown.front, "s3", "touched"), "s3"), 1);
+  assert.equal(frontStep(markFrontStance(shown.front, "s3", "against"), "s3"), 0);
+  assert.equal(frontStep(markFrontStance(shown.front, "s2", "against"), "s3"), 2, "a stance is the session's");
+  // The doom: the clock fills, the last portents and the doom land together.
+  let fronts = [shown.front];
+  for (const session of ["s3", "s4"]) fronts = advanceFronts(fronts, session, 40).fronts;
+  assert.deepEqual([fronts[0].filled, fronts[0].done, fronts[0].pending.map((row) => row.index)], [6, true, [1, 2, -1]]);
+  assert.equal(frontStep(fronts[0], "s5"), 0);
+});
+
+test("Part 2: a front advances only between sessions — never in a turn, once per session", async () => {
+  const c = await loopCampaign();
+  try {
+    await c.turn("I look around.", [{ text: "The square is quiet. ", toolCalls: [finish()] }]);
+    const play = await (await c.deps(null)).store.readPlay(c.cid);
+    const prep = parsePrep(FULL_PREP(), "en");
+    await c.dossier("private_notes", { set: prepWrites(prep, { privateState: {} }), remove: [] }, play.timeline);
+    const turn = await c.turn("I ask the ferryman who is asking after me.", [{ text: "He names a tallyman. ", toolCalls: [
+      { name: "note_world", arguments: { kind: "clock", key: "cl_front_ferry_debt", operation: "advance", amount: 2 } },
+      { name: "note_world", arguments: { kind: "fact", key: "cl_front_ferry_debt", operation: "set", value: "{}" } },
+      { name: "note_world", arguments: { kind: "content", key: "portent", operation: "set", value: "ferry_debt" } },
+      { name: "note_world", arguments: { kind: "content", key: "touched", operation: "set", value: "ferry_debt" } },
+      { name: "note_world", arguments: { kind: "content", key: "against", operation: "set", value: "tithe_war — he warns the lower farms" } },
+      finish()] }]);
+    assert.equal(turn.result.status, "committed", JSON.stringify(c.errors));
+    const receipts = (await c.row(turn.input.operationId)).checkpoint.dmLoop.receipts.filter((row) => row.call.name === "note_world");
+    assert.deepEqual(receipts.map((row) => row.result.ok), [false, false, false, true, true]);
+    assert.match(receipts[0].result.reason, /belongs to the content layer/);
+    assert.match(receipts[2].result.reason, /No portent of ferry_debt is waiting/);
+    // What the DM read: the fronts with their clocks, the villain, the arc, and how to mark them.
+    const prompt = systemText(turn.model.requests[0]);
+    assert.match(prompt, /Fronts \(yours alone; their clocks move between sessions/);
+    assert.match(prompt, /- ferry_debt: The ferry guild calls in the hero's family debt — clock 0\/4\./);
+    assert.match(prompt, /The campaign's villain \(one for the whole campaign/);
+    assert.match(prompt, /Arc 1 \(for the hero's hook: the debt to the ferry guild\)/);
+    assert.match(prompt, /Marks on the content layer — note_world kind content/);
+    const source = (await c.f.one("select public.rpg_dossier($1,$2,'source','{}'::jsonb,null) result", [c.owner, c.cid])).result;
+    assert.deepEqual(frontsOf(source).map((front) => front.filled), [0, 0, 0], "no clock moved in the turn");
+    assert.equal(source.privateState.clock?.cl_front_ferry_debt, undefined);
+    const sessionId = source.snapshot.publicState.current_session_id;
+    // Between sessions: touched → one; acted against → none; unknown → one.
+    const between = frontsBetweenSessions(source, sessionId);
+    assert.deepEqual(between.moves.map((move) => [move.key, move.step]), [["drowned_bell", 1], ["ferry_debt", 1], ["tithe_war", 0]]);
+    assert.deepEqual(between.moves.find((move) => move.key === "ferry_debt").landed, ["A guild tallyman asks after the hero by name"]);
+    await c.dossier("private_notes", { set: between.writes, remove: [] }, play.timeline);
+    const after = (await c.f.one("select public.rpg_dossier($1,$2,'source','{}'::jsonb,null) result", [c.owner, c.cid])).result;
+    assert.deepEqual(frontsOf(after).map((front) => [front.key, front.filled]), [["drowned_bell", 1], ["ferry_debt", 1], ["tithe_war", 0]]);
+    const again = frontsBetweenSessions(after, sessionId);
+    assert.deepEqual([again.writes.length, again.moves.length], [0, 0], "a second digest of the same session moves nothing");
+    // The digest's request carries what moved; the next turn shows the landed portent as a line to show, and the mark clears it.
+    const session = { id: sessionId, title: "The ferry", scenes: after.snapshot.scenes.map((row) => ({ role: row.role, body: row.body })), startWorldMinutes: null, endWorldMinutes: after.runtime.worldMinutes, shape: { turns: 2, playMinutes: 10, form: "short" } };
+    assert.match(buildDigestRequest(source, session, "high", { frontMoves: between.moves }).system.at(-1).text, /Between the sessions the fronts moved[\s\S]*- ferry_debt \(The ferry guild calls in the hero's family debt\): \+1, now 1\/4; portent landed: «A guild tallyman asks after the hero by name»[\s\S]*- tithe_war[^\n]*held — the hero is acting against it/);
+    const next = await c.turn("I go down to the boathouse.", [{ text: "A man with a tally stick is asking for you by name. ", toolCalls: [
+      { name: "note_world", arguments: { kind: "content", key: "portent", operation: "set", value: "ferry_debt" } }, finish()] }]);
+    assert.equal(next.result.status, "committed", JSON.stringify(c.errors));
+    assert.match(systemText(next.model.requests[0]), /A portent landed between sessions \(ferry_debt\): «A guild tallyman asks after the hero by name»/);
+    const last = await c.state();
+    const debt = frontsOf({ privateState: last.dmState }).find((front) => front.key === "ferry_debt");
+    assert.deepEqual([debt.pending.length, debt.shown, debt.late, debt.filled], [0, 1, 0, 1]);
+    assert.equal(Object.values(contentLogOf({ privateState: last.dmState }).portents).reduce((a, b) => a + b, 0), 1);
+  } finally { await c.f.db.close(); }
+});
+
+test("Part 2: an arc end triggers exactly one prep — the next arc is born from the campaign's truth and from play", () => {
+  const prep = parsePrep(FULL_PREP(), "en");
+  const seeds = seedPrepWrites({ privateState: {} }, drawPrepSeeds(prep, { privateState: {} }, seededRandom("arc")).rows, null);
+  const facts = Object.fromEntries([...prepWrites(prep, { privateState: {} }), ...seeds.writes].map((row) => [row.key, row.value]));
+  facts[ERRAND_OFFERED_KEY] = JSON.stringify({ operationId: "t3", worldMinutes: 100 });
+  const snapshot = { campaign: { id: "c", title: "Low Marrow" }, settings: { values: { language: "en" } }, sessions: [{ id: "s1", title: "The ford", recap: "The hero let Sergeant Voss ride on." }], quests: [], entities: [], locations: [], scenes: [], documents: [], publicState: {} };
+  const source = (played, extra = {}) => ({ privateState: { fact: { ...facts, ...extra }, consequence: { voss_spared: "The hero let Sergeant Voss go; Voss told the guild who asked the questions." } }, runtime: turns(played), snapshot });
+  // Not due while the plan runs; due when its turns are played out, or when the DM marked the account given.
+  assert.equal(actPlanOf(source(12)).turns, 20);
+  assert.equal(arcPrepDue(source(12)), false);
+  assert.equal(arcPrepDue(source(20)), true);
+  assert.deepEqual(arcEndOf(source(24)), { turn: 24, how: "the act plan's turns are played out" });
+  const marked = source(9, { [ARC_KEY]: serializeArc({ ...arcStateOf(source(9)), ended: { turn: 9, how: "he told the reeve everything" } }) });
+  assert.equal(arcEndOf(marked).how, "he told the reeve everything");
+  // The brief names what the arc is born from: the consequence, the fronts, the hooks.
+  const brief = arcPrepBrief(source(24));
+  assert.match(brief, /THE CAMPAIGN'S TRUTH \(fixed\): The reeve sells the valley's water rights to a man who does not exist\./);
+  assert.match(brief, /CONSEQUENCES ON RECORD[\s\S]*voss_spared: The hero let Sergeant Voss go/);
+  assert.match(brief, /Least served: the brother who vanished\./);
+  const answer = JSON.stringify({ arcTruth: "Voss sold the hero's questions to the guild; the brother's boat was sunk to hide the first sale.", bornFrom: "voss_spared — the man the hero let go carried his name to Orla",
+    forHook: "the brother who vanished", errand: "raise the boat at the ford", length: { hours: 1.5, turns: 15 }, acts: [{ untilTurn: 4, aim: "the errand offered", converge: "" }, { untilTurn: 15, aim: "the boat raised", converge: "" }],
+    region: "High Marrow", places: [{ name: "Salt gate", job: "the way in", hook: null }, { name: "The assay house", job: "where papers are made true", hook: "the brother who vanished" }], villainClue: 3 });
+  const writes = arcPrepWrites(source(24), answer, seededRandom("arc two"));
+  assert.equal(writes.arc, 2);
+  assert.deepEqual(writes.remove, [{ kind: "fact", key: ERRAND_OFFERED_KEY }], "the new arc's errand is not offered yet");
+  const next = source(24, Object.fromEntries([...writes.set, ...seedPrepWrites(source(24), writes.rows, null).writes].map((row) => [row.key, row.value])));
+  delete next.privateState.fact[ERRAND_OFFERED_KEY];
+  const arc = arcStateOf(next);
+  assert.deepEqual([arc.n, arc.forHook, arc.startedTurn, arc.ended], [2, "the brother who vanished", 25, null]);
+  assert.deepEqual(arc.hooks, { "the brother who vanished": 1, "the debt to the ferry guild": 1 }, "the spotlight: the least-served hook is served");
+  assert.match(arc.bornFrom, /voss_spared/);
+  assert.deepEqual(arc.history.map((row) => [row.n, row.how]), [[1, "the act plan's turns are played out"]]);
+  assert.deepEqual([actPlanOf(next).turns, actPlanOf(next).acts.map((act) => act.untilTurn)], [39, [28, 39]], "the arc's budgets on the campaign's turn count");
+  assert.equal(next.privateState.fact[TRUTH_KEY], "The reeve sells the valley's water rights to a man who does not exist.", "the campaign's truth is fixed");
+  assert.match(next.privateState.fact.hidden_layer, /Arc 2 \(written between sessions, after arc 1 ended[\s\S]*This arc's truth: Voss sold the hero's questions/);
+  assert.deepEqual(villainOf(next).clues.map((clue) => clue.arc), [1, null, 2, null]);
+  // The region changed: the unreached threads and big seeds returned, the new places drawn (one or two big).
+  const table = seedTableOf(next);
+  const old = table.filter((row) => row.region === "Low Marrow");
+  assert.ok(old.filter((row) => row.kind === "thread" || row.kind === "big").every((row) => row.state === "returned"));
+  assert.ok(old.filter((row) => row.kind === "empty" || row.kind === "small").every((row) => row.state === "unvisited"));
+  assert.deepEqual(table.filter((row) => row.region === "High Marrow").map((row) => row.place), ["Salt gate", "The assay house"]);
+  // Exactly one: with the next arc on record nothing is due, and a second prep writes nothing.
+  assert.equal(arcPrepDue(next), false);
+  assert.equal(arcPrepWrites(next, answer, seededRandom("again")), null);
+  // A prep that gives no length still closes the end: the new arc gets a plan as long as the last one.
+  const bare = arcPrepWrites(source(24), JSON.stringify({ arcTruth: "x", bornFrom: "y" }), seededRandom("bare"));
+  assert.equal(parseActPlan(JSON.parse(bare.set.find((row) => row.key === ACT_PLAN_KEY).value)).turns, 44);
+  assert.equal(arcStateOf({ privateState: { fact: Object.fromEntries(bare.set.map((row) => [row.key, row.value])) } }).forHook, "the brother who vanished", "no hook named: the least served");
+  assert.equal(arcPrepWrites(source(24), "no json", seededRandom("x")), null);
+  assert.equal(leastServedHook({ a: 2, b: 1, c: 1 }), "b");
+  assert.equal(nextArc(firstArc({ truth: "t", heroHooks: ["a", "b"], forHook: "a" }), { turn: 5, how: "h" }, { truth: "u", bornFrom: "", forHook: null }, 6).forHook, "b");
+  void buildArcPrepRequest; void serializeActPlan; void frontFact;
+});
+
+test("Part 2: a disposition parses, is recorded in a turn, read by the next, and survives the digest", async () => {
+  assert.deepEqual(parseDispositionLine("Mira Holt: wary — she saw him pocket the seal"), { name: "Mira Holt", disposition: "wary", reason: "she saw him pocket the seal" });
+  assert.deepEqual(parseDispositionLine("Old Tam → friendly (he carried the nets)"), { name: "Old Tam", disposition: "friendly", reason: "he carried the nets" });
+  assert.deepEqual(parseDispositionLine("Сержант Восс: враждебен — герой назвал его вором"), { name: "Сержант Восс", disposition: "hostile", reason: "герой назвал его вором" });
+  assert.equal(parseDispositionLine("Mira Holt: grumpy — no reason"), null);
+  const c = await loopCampaign();
+  try {
+    await c.turn("I look around.", [{ text: "The square is quiet. ", toolCalls: [finish()] }]);
+    const play = await (await c.deps(null)).store.readPlay(c.cid);
+    await c.dossier("private_notes", { set: prepWrites(parsePrep(FULL_PREP(), "en"), { privateState: {} }), remove: [] }, play.timeline);
+    const met = await c.turn("I greet the woman at the well.", [{ text: "Mira Holt looks you over and keeps her bucket between you. ", toolCalls: [
+      { name: "upsert_character", arguments: { localKey: "mira", name: "Mira Holt", kind: "npc", description: "A woman at the well.", present: true } },
+      { name: "note_world", arguments: { kind: "content", key: "disposition", operation: "set", value: "Mira Holt: wary — a stranger asking about the water" } },
+      { name: "note_world", arguments: { kind: "content", key: "disposition", operation: "set", value: "Nobody Atall: friendly — no such person" } },
+      finish()] }]);
+    assert.equal(met.result.status, "committed", JSON.stringify(c.errors));
+    const state = await c.state();
+    const mira = state.entities.find((row) => row.name === "Mira Holt");
+    assert.deepEqual(dispositionOf({ privateState: state.dmState }, mira.id), { disposition: "wary", reason: "a stranger asking about the water", turn: 2 });
+    assert.equal(Object.keys(dispositionsOf({ privateState: state.dmState })).length, 1);
+    const again = await c.turn("I help her carry the bucket.", [{ text: "She lets you take the handle. ", toolCalls: [
+      { name: "note_world", arguments: { kind: "content", key: "disposition", operation: "set", value: "Mira Holt: friendly — he carried the water without being asked" } }, finish()] }]);
+    assert.equal(again.result.status, "committed", JSON.stringify(c.errors));
+    const source = (await c.f.one("select public.rpg_dossier($1,$2,'source','{}'::jsonb,null) result", [c.owner, c.cid])).result;
+    if ((source.runtime.configuration?.presentEntityIds ?? []).includes(mira.id))
+      assert.match(systemText(again.model.requests[0]), /Disposition toward the hero of those present[^\n]*Mira Holt — wary \(a stranger asking about the water\)/);
+    assert.equal(dispositionOf(source, mira.id).disposition, "friendly");
+    const sessionId = source.snapshot.publicState.current_session_id;
+    assert.equal(contentLogOf(source).dispositions[sessionId], 2, "two changes this session");
+    // The digest: the request names the session's people with what is on record; the answer's dispositions are read for
+    // them only; the layer rewritten whole does not touch the stored ones.
+    const session = { id: sessionId, title: "The well", scenes: source.snapshot.scenes.map((row) => ({ role: row.role, body: row.body })), startWorldMinutes: null, endWorldMinutes: source.runtime.worldMinutes, shape: { turns: 3, playMinutes: 10, form: "short" } };
+    const request = buildDigestRequest(source, session, "high");
+    assert.ok(request.dispositionsFor.some((row) => row.name === "Mira Holt") && request.dispositionsFor.every((row) => row.id !== c.hero), "the session's named NPCs, never the hero");
+    assert.ok(request.system.at(-1).text.includes(`${mira.id} — Mira Holt — friendly (he carried the water without being asked)`));
+    assert.match(request.messages[0].text, /"dispositions": \[ \{ "entityId": "<ID from DISPOSITIONS>"/);
+    const digested = await runDigest(createScriptedDmModel([{ text: JSON.stringify({ recap: "The hero came to the well.", title: "The well", notebook: "I met Mira.", plans: [], hiddenLayer: "The layer, rewritten whole.",
+      dispositions: [{ entityId: mira.id, disposition: "devoted", reason: "he stood between her and the reeve's man" }, { entityId: c.hero, disposition: "hostile", reason: "not a person the request named" }, { entityId: mira.id, disposition: "smitten", reason: "not one of the five" }] }) }]),
+      request, source, source.runtime.worldMinutes);
+    assert.deepEqual(digested.digest.dispositions, [{ entityId: mira.id, disposition: "devoted", reason: "he stood between her and the reeve's man" }]);
+    assert.equal(parseDigest(JSON.stringify({ recap: "r", title: "t" }), source, 0).dispositions.length, 0);
+    await c.dossier("private_notes", { set: [{ kind: "fact", key: "hidden_layer", value: digested.digest.hiddenLayer }], remove: [] }, play.timeline);
+    const after = (await c.f.one("select public.rpg_dossier($1,$2,'source','{}'::jsonb,null) result", [c.owner, c.cid])).result;
+    assert.equal(dispositionOf(after, mira.id).disposition, "friendly", "the stored disposition survives the layer's rewrite");
+    assert.equal(frontsOf(after).length, 3);
+    assert.ok(villainOf(after) && arcStateOf(after), "and so do the fronts, the villain and the arc");
   } finally { await c.f.db.close(); }
 });

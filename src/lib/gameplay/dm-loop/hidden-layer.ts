@@ -12,9 +12,13 @@ import type { DmMessage, DmSystemBlock } from "../../server/dm/model/contracts.t
 import { buildDmLoopContext, estimateTokens } from "./context.ts";
 import { HIDDEN_LAYER_KEY, ownerSecretsText, ownerWishesText } from "./private-notes.ts";
 import { boundInnerVoice, innerVoiceWrites, INNER_VOICES_PER_CALL, peopleWithoutVoice } from "./inner-voice.ts";
-import { ACT_PLAN_KEY, parseActPlan, serializeActPlan, type ActPlan } from "./clock.ts";
+import { ACT_PLAN_KEY, ERRAND_OFFERED_KEY, actPlanOf, parseActPlan, serializeActPlan, type ActPlan } from "./clock.ts";
+import { ARC_KEY, TRUTH_KEY, VILLAIN_KEY, arcEndOf, arcStateOf, campaignTruthOf, firstArc, gameTurns, leastServedHook, nextArc, parseArcPrep, parseVillain, pepperClue, serializeArc, serializeVillain, villainOf,
+  type ArcPrep, type Villain } from "./arcs.ts";
+import { frontFact, frontMovesText, frontsOf, parsePrepFronts, type Front } from "./fronts.ts";
+import { HIDDEN_LAYER_KEY as LAYER_KEY, hiddenLayerOf as layerOf, privateNotes } from "./private-notes.ts";
 import { COMPANY_LINES_HEADER, companyOn } from "./company.ts";
-import { FLOATING_SECRETS_PER_SESSION, changedSeedFacts, currentRegion, drawSeedTable, fillSeeds, mergeSeedTable, parsePrepPlaces, parseSeedFill, seedFillAsk, seedKey, seedTableOf,
+import { FLOATING_SECRETS_PER_SESSION, SEED_ROWS_MAX, changedSeedFacts, currentRegion, drawSeedTable, fillSeeds, leaveRegion, mergeSeedTable, parsePrepPlaces, parseSeedFill, returnedSeeds, seedFillAsk, seedKey, seedTableOf,
   type Dice, type PrepPlace, type SeedDistribution, type SeedRow } from "./seeds.ts";
 
 export * from "./seeds.ts";
@@ -33,6 +37,9 @@ const PREP_INSTRUCTIONS = `Your own prep before the next session. This campaign 
   "hooks": [ "the hero's own hooks, two to four, a few words each — what in the backstory the hero would bite every time (a person sworn to, a debt, a loss, a name); for a company, each character's" ],
   "places": [ { "name": "a place of the region — every place already on record, by its exact name, and the ones you add: 12 to 20 in all (houses, farms, a mill, a ford, ruins, a shrine, a camp, the road between)", "job": "one line: what this place does for the hero's story; «nothing — a place that is a place» is a valid job", "hook": "the hero's hook this place could speak to, as written in hooks, or null" } ],
   "clocks": [ { "key": "lowercase_key", "label": "what is advancing off screen", "segments": 6, "trigger": "what lands when it fills" } ],
+  "fronts": [ { "key": "lowercase_key", "threat": "a danger of the campaign in one line — a faction's move, a creeping harm, a rival, a debt coming due", "impendingDoom": "what happens if nobody acts", "segments": 6, "grimPortents": [ "3–4 steps toward the doom, in order, each a VISIBLE SIGN in the world the hero could see or hear of — never an explanation" ], "people": [ "the one to three named people behind it" ] } ],
+  "villain": { "name": "the campaign's one villain", "archetype": "schemer | tyrant | sophisticate | misguided fool | monster", "selfView": "how the villain honestly sees themself — not all villains think they are villains", "network": [ { "name": "two or three named people who work for or with them", "role": "what each does" } ], "reveal": { "truth": "who the villain really is and what they did — the long reveal", "clues": [ "3–4 clues to it, to be peppered one an arc across the campaign" ] } },
+  "forHook": "the hero's hook (from hooks) this first arc is for",
   "wonder": { "thing": "magic with a history the hero can meet — an item with a strange sign, a ritual mark, a cipher, an old seal where it should not be", "history": "where it really comes from", "question": "the open question it leaves" },
   "clues": [ "three clues to the truth, each in a different place or person, ready for the next sessions" ],
   "voices": [ { "name": "a companion, or a named person of the set-up, the records or this layer who will recur — the name exactly as it is written there", "inner": "that person in their own first-person words, three or four lines under 80 words, in the campaign language: what I want, what I fear, what I know and what I hide, how I talk" } ],
@@ -43,7 +50,7 @@ const PREP_INSTRUCTIONS = `Your own prep before the next session. This campaign 
   "patronMoment": "for the next session: the one larger moment the hero's patron makes itself felt — at a temptation, not a comfort; null when the hero has none",
   "falseLead": "one clue of the next session that points the wrong way, and the ordinary truth behind it"
 }
-The act plan (FIX_S4 11c): the owner's split, movable — act 1 to about turn 15 (the errand offered), act 2 to about 40 (the middle: the people and the means; at least one «price, interest, secret» conversation a session), act 3 to about 60 (the plan and its execution), act 4 the reckoning, where «nothing is what it seems» pays off — scaled to the length; it is yours alone (the player sees only the act number), it tells you where the story should stand, never what the player must do. The mystery is balanced: for every scene that carries a hint, one that carries none (FIX_S4 11i). Two to five factions, two or three clocks (4–8 segments each), up to eight voices — every companion first, from what the records and the set-up say of them, then the people the story will meet more than once. Places (DM_LAYER_2): you name the region's places and the job of each, and no more — you do NOT decide which of them hold something. The table draws that by dice after you answer (about half are empty, a quarter hold a small thing, some a thread, one or two something big), and then asks you what the non-empty ones hold. So give the places their jobs as places — a mill mills — and keep the truth, the secrets and the clues free of any one house. The floating secrets are the ones you may drop wherever they fit, at most ${FLOATING_SECRETS_PER_SESSION} a session. Mystery and wonder: the clues point at the truth from several sides, each answer opens a deeper question, and the wonder is magic with a past, not an unexplainable effect.`;
+The act plan (FIX_S4 11c): the owner's split, movable — act 1 to about turn 15 (the errand offered), act 2 to about 40 (the middle: the people and the means; at least one «price, interest, secret» conversation a session), act 3 to about 60 (the plan and its execution), act 4 the reckoning, where «nothing is what it seems» pays off — scaled to the length; it is yours alone (the player sees only the act number), it tells you where the story should stand, never what the player must do. The mystery is balanced: for every scene that carries a hint, one that carries none (FIX_S4 11i). Two to five factions, two or three clocks (4–8 segments each), up to eight voices — every companion first, from what the records and the set-up say of them, then the people the story will meet more than once. Fronts and the villain (DM_LAYER_2): three to five fronts, each a clock of 4–8 segments the server advances between sessions (never you, never in a turn) — the world moves while the hero sleeps; their portents are what the hero SEES of them. One villain for the whole campaign, behind at least one front, with a reveal long enough for several arcs. The act plan above is this campaign's FIRST ARC; when it ends you will write the next one from this truth and from what play did. Places (DM_LAYER_2): you name the region's places and the job of each, and no more — you do NOT decide which of them hold something. The table draws that by dice after you answer (about half are empty, a quarter hold a small thing, some a thread, one or two something big), and then asks you what the non-empty ones hold. So give the places their jobs as places — a mill mills — and keep the truth, the secrets and the clues free of any one house. The floating secrets are the ones you may drop wherever they fit, at most ${FLOATING_SECRETS_PER_SESSION} a session. Mystery and wonder: the clues point at the truth from several sides, each answer opens a deeper question, and the wonder is magic with a past, not an unexplainable effect.`;
 
 /** Multi-hero 1 (docs/stages/MULTI_HERO_1.md, A8): the prep of a company table is written for the company, with no one
  * at its centre — each player character the natural addressee of at least one puzzle, threat or reward and none of
@@ -87,7 +94,9 @@ export type HiddenLayerPrep = { text: string; clocks: { key: string; label: stri
   /** Findings S3 §6: the people's voice blocks, written as them (by name; the writes map a name on record to its ID). */
   voices?: { name: string; inner: string }[];
   /** DM_LAYER_2 Part 1: the region, the hero's hooks and the places with their jobs — the server draws the kinds. */
-  region?: string; heroHooks?: string[]; places?: PrepPlace[] };
+  region?: string; heroHooks?: string[]; places?: PrepPlace[];
+  /** DM_LAYER_2 Part 2: the campaign's truth as written (fixed from the first prep), the fronts, the villain, the first arc's hook. */
+  truth?: string; fronts?: Front[]; villain?: Villain | null; forHook?: string | null };
 
 /** The model's JSON as the layer's text (bounded) and its clocks; null when it cannot be read. */
 export function parsePrep(raw: string, language: "ru" | "en", options: { company?: boolean } = {}): HiddenLayerPrep | null {
@@ -135,7 +144,8 @@ export function parsePrep(raw: string, language: "ru" | "en", options: { company
   const voices = list(value.voices).slice(0, INNER_VOICES_PER_CALL).map((row) => ({ name: str((row as Record<string, unknown>)?.name, 120), inner: boundInnerVoice((row as Record<string, unknown>)?.inner) ?? "" }))
     .filter((row) => row.name && row.inner);
   const heroHooks = list(value.hooks).slice(0, 8).map((row) => str(row, 80)).filter(Boolean);
-  return { text, clocks, voices, actPlan, region: str(value.region, 80), heroHooks, places: parsePrepPlaces(value.places) };
+  return { text, clocks, voices, actPlan, region: str(value.region, 80), heroHooks, places: parsePrepPlaces(value.places),
+    truth, fronts: parsePrepFronts(value.fronts), villain: parseVillain(value.villain), forHook: str(value.forHook, 80) || null };
 }
 
 /** Multi-hero 1: the layer's company lines — «- puzzle, for Sefa Marrin: …» (the A8 check reads them back). */
@@ -167,7 +177,22 @@ export function prepWrites(prep: HiddenLayerPrep, existing: Pick<RuntimeSource, 
     ...prep.clocks.filter((clock) => !has(clock.key)).flatMap((clock) => [
       { kind: "clock" as const, key: clock.key, value: "0" },
       { kind: "fact" as const, key: clock.key, value: `${clock.label} — ${clock.segments}; ${clock.trigger}`.slice(0, 600) }]),
-    ...(prep.voices?.length ? innerVoiceWrites(prep.voices, existing.snapshot?.entities ?? [], existing.privateState) : [])];
+    ...(prep.voices?.length ? innerVoiceWrites(prep.voices, existing.snapshot?.entities ?? [], existing.privateState) : []),
+    ...contentPrepWrites(prep, existing)];
+}
+
+/** DM_LAYER_2 Part 2: what a prep writes of the content layer besides the seeds — each once. A rebuild (the owner's new
+ * «Тайны») rewrites the layer's text, never these: the campaign's truth is fixed, a front keeps its clock, the villain
+ * lives across arcs, and an arc is replaced only by its end. */
+export function contentPrepWrites(prep: HiddenLayerPrep, existing: Pick<RuntimeSource, "privateState">): { kind: "fact"; key: string; value: string }[] {
+  const facts = existing.privateState.fact;
+  const has = (key: string) => !!facts && typeof facts === "object" && !Array.isArray(facts) && typeof (facts as Record<string, unknown>)[key] === "string";
+  const out: { kind: "fact"; key: string; value: string }[] = [];
+  if (prep.truth && !has(TRUTH_KEY)) out.push({ kind: "fact", key: TRUTH_KEY, value: prep.truth });
+  if (!frontsOf(existing).length) for (const front of prep.fronts ?? []) out.push({ kind: "fact", ...frontFact(front) });
+  if (prep.villain && !has(VILLAIN_KEY)) out.push({ kind: "fact", key: VILLAIN_KEY, value: serializeVillain(pepperClue(prep.villain, 1, null)) });
+  if (prep.truth && !has(ARC_KEY) && ((prep.heroHooks?.length ?? 0) > 0 || prep.actPlan)) out.push({ kind: "fact", key: ARC_KEY, value: serializeArc(firstArc({ truth: prep.truth, heroHooks: prep.heroHooks ?? [], forHook: prep.forHook ?? null })) });
+  return out;
 }
 
 // --- DM_LAYER_2 Part 1: the seed table of a prep --------------------------------------------------------------------------
@@ -195,3 +220,107 @@ export function seedPrepWrites(source: Pick<RuntimeSource, "privateState">, rows
   const filled = fillAnswer ? fillSeeds(rows, parseSeedFill(fillAnswer)) : [...rows];
   return { rows: filled, writes: changedSeedFacts(seedTableOf(source), filled).map((row) => ({ kind: "fact" as const, ...row })) };
 }
+
+// --- DM_LAYER_2 Part 2: an arc's end is an event — the prep runs again ----------------------------------------------------
+
+const ARC_INSTRUCTIONS = `Your prep between arcs. An arc of this campaign has just ended, and the next one is yours to write — in the first person, as your own notes. The campaign's truth does not change: the next arc is one more facet of it, and it is BORN FROM PLAY — from a consequence on record of what the hero did or left undone, never from your taste for a new story (the consequences, the fronts as they stand, the seeds the hero walked past and the hooks not yet bitten are listed above). Answer with one JSON object, every text in the campaign language (the server reads only the JSON):
+{
+  "arcTruth": "what this arc is really about, 2–4 sentences — a facet of the campaign's truth that a consequence of the last arc brings into the open",
+  "bornFrom": "the consequence on record this arc grows from — quote or name it exactly, and say in one line how it leads here",
+  "forHook": "the hero's hook this arc is for — the least-served one named above unless play makes another unavoidable",
+  "errand": "the arc's call in one line — what the hero is to be offered; private",
+  "length": { "hours": <hours of play this arc should take, as the last one did unless the story asks otherwise>, "turns": <about ten turns an hour> },
+  "acts": [ { "untilTurn": <the turn OF THIS ARC, counted from 1, this act should be done by>, "aim": "what this act must have done by then — act 1: the errand offered, never forced", "converge": "how any thread the player may pick leads toward the errand" } ],
+  "region": "the region this arc plays in — the same name as now when the hero stays, a new name when the arc takes him elsewhere",
+  "places": [ { "name": "only NEW places this arc needs (none when it plays among the places already on the table)", "job": "what the place does for the hero's story", "hook": "the hero's hook it could speak to, or null" } ],
+  "villainClue": <which of the villain's clues (1–4, one not yet given) this arc peppers in>,
+  "falseLead": "one clue of this arc that points the wrong way, and the ordinary truth behind it",
+  "banTest": "one moment where the hero's weakness or ban is tested for a reason; null when the hero has none"
+}
+You name places and their jobs; the table draws what each new one holds by dice, as before. The returned seeds are material: re-skin one into this arc where it fits (say so in arcTruth or in a place's job). The villain stays the villain; a dead villain stays dead and the network carries on.`;
+
+/** What the next arc is born from, for the arc prep's request (DM-only): the arc that ended, the campaign's truth, the
+ * consequences on record, the fronts, the returned seeds, the spotlight. */
+export function arcPrepBrief(source: RuntimeSource): string {
+  const arc = arcStateOf(source), end = arcEndOf(source);
+  const consequences = privateNotes(source.privateState).filter((note) => note.kind === "consequence").slice(-24).map((note) => `- ${note.key}: ${note.text.slice(0, 400)}`);
+  const recaps = source.snapshot.sessions.filter((row) => row.recap?.trim()).slice(-4).map((row) => `- ${row.title}: ${row.recap.replace(/\s+/g, " ").slice(0, 600)}`);
+  const threads = source.snapshot.quests.filter((row) => row.status === "open").slice(0, 16).map((row) => `- ${row.title}${row.description ? `: ${row.description.replace(/\s+/g, " ").slice(0, 200)}` : ""}`);
+  const done = source.snapshot.quests.filter((row) => row.status !== "open").slice(-8).map((row) => `- ${row.title} (${row.status})`);
+  const fronts = frontsOf(source).map((front) => `- ${front.key}: ${front.threat} — ${front.filled}/${front.segments}${front.done ? ", the doom has landed" : ""}; portents shown to the hero: ${front.shown} of ${front.landed} landed`);
+  const returned = returnedSeeds(seedTableOf(source)).map((row) => `- ${row.kind}: ${row.what}${row.tiedTo ? ` → ${row.tiedTo}` : ""}`);
+  const unvisited = seedTableOf(source).filter((row) => row.state === "unvisited" && (row.kind === "thread" || row.kind === "big")).map((row) => `- ${row.place} (${row.kind}): ${row.what}`);
+  const villain = villainOf(source);
+  return [
+    `THE ARC THAT ENDED: arc ${arc?.n ?? 1}${arc?.forHook ? `, for the hook «${arc.forHook}»` : ""} — ${end?.how ?? "ended"} (turn ${end?.turn ?? gameTurns(source)}).`,
+    `THE CAMPAIGN'S TRUTH (fixed): ${campaignTruthOf(source) || "(in the hidden layer above)"}`,
+    `CONSEQUENCES ON RECORD (your own consequence notes):\n${consequences.join("\n") || "(none noted — read the sessions below for what the hero did and left undone)"}`,
+    recaps.length ? `THE SESSIONS SO FAR:\n${recaps.join("\n")}` : "",
+    threads.length ? `OPEN THREADS THE HERO KNOWS:\n${threads.join("\n")}` : "",
+    done.length ? `CLOSED:\n${done.join("\n")}` : "",
+    fronts.length ? `THE FRONTS AS THEY STAND:\n${fronts.join("\n")}` : "",
+    returned.length ? `SEEDS RETURNED TO THE POOL (re-skin them):\n${returned.join("\n")}` : "",
+    unvisited.length ? `THREADS AND BIG SEEDS THE HERO HAS NOT REACHED (if the arc leaves this region they return to the pool):\n${unvisited.join("\n")}` : "",
+    arc ? `THE HERO'S HOOKS AND THE ARCS THAT SERVED EACH: ${Object.entries(arc.hooks).map(([name, count]) => `${name} — ${count}`).join("; ") || "(none on record)"}. Least served: ${leastServedHook(arc.hooks) ?? "—"}.` : "",
+    villain ? `THE VILLAIN: ${villain.name}${villain.alive ? "" : ` (dead: ${villain.fate})`}; clues not yet given: ${villain.clues.map((clue, index) => (clue.arc === null ? `${index + 1}) ${clue.text}` : "")).filter(Boolean).join(" ") || "none"}.` : "",
+  ].filter(Boolean).join("\n\n");
+}
+
+/** The arc prep's request: the same cached layers as the first prep (the hidden layer rides in the private notes), the
+ * brief of what play left, the instructions. */
+export function buildArcPrepRequest(source: RuntimeSource, effort: DmEffort): { system: DmSystemBlock[]; messages: DmMessage[]; effort: DmEffort; tokens: number } {
+  const input: TurnInput = { operationId: "00000000-0000-4000-8000-000000000000", campaignId: source.snapshot.campaign.id,
+    timeline: source.snapshot.timeline ?? source.runtime.timeline, expectedRevision: source.runtime.revision, mode: "game",
+    input: "", companionId: null, listenerIds: [], mechanic: null };
+  const context = buildDmLoopContext(source, input);
+  const system: DmSystemBlock[] = [...context.system.slice(0, -1), { text: arcPrepBrief(source), cache: false }];
+  const messages: DmMessage[] = [{ role: "user", text: ARC_INSTRUCTIONS }];
+  return { system, messages, effort, tokens: system.reduce((sum, block) => sum + estimateTokens(block.text), 0) + estimateTokens(ARC_INSTRUCTIONS) };
+}
+
+export type ArcPrepWrites = { arc: number; prep: ArcPrep; set: { kind: "fact"; key: string; value: string }[]; remove: { kind: "fact"; key: string }[];
+  /** The seed rows after the region change and the draw of the arc's new places; `ask`: what to ask the model to fill. */
+  rows: SeedRow[]; ask: string | null };
+
+/** The writes of an arc prep — exactly one per arc end: null when no arc has ended (a second prep for the same end finds
+ * the next arc already on record and writes nothing). The ended arc goes to the history; the new one takes its hook; the
+ * act plan is the new arc's (its budgets moved to the campaign's turn count); the errand is not offered yet; the arc's
+ * section joins the hidden layer's text; a region left returns its unreached threads and big seeds; new places are drawn. */
+export function arcPrepWrites(source: RuntimeSource, answer: string, random: Dice, options: { dist?: SeedDistribution } = {}): ArcPrepWrites | null {
+  const arc = arcStateOf(source), end = arcEndOf(source);
+  if (!arc || !end) return null;
+  const ru = source.snapshot.settings.values.language === "ru";
+  const startTurn = gameTurns(source) + 1;
+  const prep = parseArcPrep(answer, startTurn, ru ? "ru" : "en");
+  if (!prep) return null;
+  const next = nextArc(arc, end, prep, startTurn);
+  const set: ArcPrepWrites["set"] = [{ kind: "fact", key: ARC_KEY, value: serializeArc(next) }];
+  // The new arc always has a plan of its own (else the old one, played out, would read as one more end): the prep's, or
+  // one as long as the arc that ended.
+  const old = actPlanOf(source);
+  const span = Math.max(5, old ? old.turns - (arc.startedTurn - 1) : 20);
+  const fallback = parseActPlan({ length: { hours: span / 10, turns: span }, errand: prep.errand })!;
+  const plan = prep.actPlan ?? { ...fallback, turns: fallback.turns + startTurn - 1, acts: fallback.acts.map((act) => ({ ...act, untilTurn: act.untilTurn + startTurn - 1 })) };
+  set.push({ kind: "fact", key: ACT_PLAN_KEY, value: serializeActPlan(plan) });
+  const villain = villainOf(source);
+  if (villain) { const peppered = pepperClue(villain, next.n, prep.villainClue); if (serializeVillain(peppered) !== serializeVillain(villain)) set.push({ kind: "fact", key: VILLAIN_KEY, value: serializeVillain(peppered) }); }
+  const layer = layerOf(source);
+  if (layer) {
+    const head = ru ? `Арка ${next.n} (написана между сессиями, после конца арки ${arc.n}: ${end.how})` : `Arc ${next.n} (written between sessions, after arc ${arc.n} ended: ${end.how})`;
+    set.push({ kind: "fact", key: LAYER_KEY, value: `${layer}\n\n${head}:\n${prep.text}`.slice(0, HIDDEN_LAYER_MAX_CHARS) });
+  }
+  // The region: a new name means the hero leaves — the unreached threads and big seeds go back to the pool.
+  const before = seedTableOf(source), region = currentRegion(before);
+  const moved = !!prep.region && !!region && seedKey(prep.region) !== seedKey(region);
+  const kept = moved ? leaveRegion(before, region) : before;
+  const fresh = parsePrepPlaces(prep.value.places).filter((place) => !kept.some((row) => row.state !== "returned" && seedKey(row.place) === seedKey(place.name)));
+  const drawn = drawSeedTable(fresh, prep.region || region || "the region", random, { dist: options.dist, heroHooks: Object.keys(next.hooks) });
+  const rows = [...kept, ...drawn].slice(0, SEED_ROWS_MAX);
+  const open = rows.some((row) => row.kind !== "empty" && !row.what && row.state !== "returned");
+  const material = returnedSeeds(rows);
+  const ask = open ? `${seedFillAsk(rows, ru)}${material.length ? `\nSeeds returned to the pool — re-skin them into the places above where they fit (the same thing in a new coat):\n${material.map((row) => `- ${row.kind}: ${row.what}`).join("\n")}` : ""}` : null;
+  const facts = source.privateState.fact;
+  const offered = !!facts && typeof facts === "object" && !Array.isArray(facts) && ERRAND_OFFERED_KEY in facts;
+  return { arc: next.n, prep, set, remove: offered ? [{ kind: "fact", key: ERRAND_OFFERED_KEY }] : [], rows, ask };
+}
+export { frontMovesText };
