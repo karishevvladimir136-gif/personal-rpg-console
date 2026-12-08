@@ -9,7 +9,7 @@ import type { DmModelEvent } from "../../server/dm/model/contracts.ts";
 /** The blocks a model may write as text when it means a tool call; each is dropped from its opening to its closing tag. */
 const BLOCKS = ["function_calls", "invoke", "antml:invoke", "antml:function_calls", "tool_use", "tool_call"] as const;
 const OPENERS = BLOCKS.map((name) => `<${name}`);
-const TOOL_NAMES = ["recall", "roll", "query_state", "note_world", "note_character", "upsert_character", "upsert_place", "advance_time", "move_party", "finish_turn", "money", "item", "quest", "resource", "rest", "combat"];
+const TOOL_NAMES = ["recall", "world_page", "roll", "query_state", "note_world", "note_character", "upsert_character", "upsert_place", "advance_time", "move_party", "finish_turn", "money", "item", "quest", "resource", "rest", "combat"];
 const BACKTICKED = new RegExp("`(" + TOOL_NAMES.join("|") + ")(\\([^`]*\\))?`", "g");
 
 /** The final text without tool-call markup (whole blocks, an unclosed one to the end) and without backticked tool names. */

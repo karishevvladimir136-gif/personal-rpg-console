@@ -69,7 +69,7 @@ const PAGE_CHARS = 5200;
 /** The pages the tool serves: the overview (powers, legends, every realm in a line) and one per realm. DM-private. */
 export function worldPages(sheet: WorldSheet): WorldPageRecord[] {
   const overview: WorldPageRecord = {
-    key: `${WORLD_FACT_PREFIX}overview`, title: `${sheet.name} — the world`, names: [sheet.name, "world", "powers", "gods", "legends", "мир", "боги", "легенды", ...sheet.powers.map((row) => row.name), ...sheet.legends.map((row) => row.title)],
+    key: `${WORLD_FACT_PREFIX}overview`, title: `${sheet.name} — the world`, names: [sheet.name, "overview", "world", "powers", "gods", "legends", "обзор", "мир", "боги", "легенды", ...sheet.powers.map((row) => row.name), ...sheet.legends.map((row) => row.title)],
     text: [
       `${sheet.name}. ${sheet.summary}`,
       `Realms: ${sheet.realms.map((realm) => `${realm.name} (capital ${realm.capital}; ${realm.peril})`).join("; ")}.`,
@@ -123,7 +123,10 @@ export function worldPage(facts: unknown, query: string): { found: boolean; titl
 }
 /** A page as a private fact's value: a JSON header line (title and the names it answers to), then the text. */
 export const pageFactValue = (page: WorldPageRecord) => `${JSON.stringify({ title: page.title, names: page.names.slice(0, 60) })}\n${page.text}`.slice(0, 5900);
-function readPage(key: string, value: string): WorldPageRecord | null {
+function readPage(key: string, stored: string): WorldPageRecord | null {
+  // a note kept with its validity (private-notes.ts's envelope) carries the page in «v»
+  let value = stored;
+  if (stored.startsWith("{\"v\":")) { try { const note = JSON.parse(stored) as { v?: unknown }; if (typeof note.v === "string") value = note.v; } catch { /* a plain page */ } }
   const cut = value.indexOf("\n");
   if (cut < 0) return null;
   try {

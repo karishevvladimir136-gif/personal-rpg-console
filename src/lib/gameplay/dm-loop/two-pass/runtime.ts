@@ -77,7 +77,7 @@ export type TwoPassDependencies = DmLoopDependencies & {
 
 /** The writer's one tool and the bookkeeper's fifteen. */
 /** The writer's tools: the dice, and (fix run B2) recall — a read of the private notes, nothing recorded. */
-export const isWriterTool = (name: string) => name === "roll" || name === "recall";
+export const isWriterTool = (name: string) => name === "roll" || name === "recall" || name === "world_page";
 export const writerToolset = compileToolset(dmLoopTools.filter((tool) => isWriterTool(tool.name)));
 export const bookkeeperToolset = compileToolset(dmLoopTools.filter((tool) => tool.name !== "roll"));
 

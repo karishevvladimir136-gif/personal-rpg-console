@@ -9,7 +9,7 @@ import { authoringFixture, approveInput, id, packSave } from "./wave2-library-fi
 import { packFacts } from "../src/lib/world/pack-facts.ts";
 import { syntheticSheet } from "../src/lib/world/synthetic.ts";
 import { sheetIssues } from "../src/lib/world/assemble.ts";
-import { publicWorld } from "../src/lib/world/public.ts";
+import { publicWorld } from "../src/lib/world/sheet-public.ts";
 import { worldDigest } from "../src/lib/world/digest.ts";
 
 const dir = new URL("./fixtures/world-1/", import.meta.url);

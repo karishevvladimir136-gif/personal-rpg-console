@@ -26,6 +26,7 @@ import { useAutopilot } from "./visual-autopilot";
 import { MusicBlock } from "./music-settings";
 import { Panel, Plate, registry as r, Segmented, Switch, useCopy, useSubjectImage, type SubjectRef } from "./primitives";
 import { OwnerSecretsPanel } from "./owner-secrets";
+import { BuildWorldPanel } from "../live2d/world/build-world-panel";
 import { LookOfWorld } from "../bootstrap/look-step";
 import { WorldStyleControls } from "../play-surface/world-style-controls";
 import s from "./settings.module.css";
@@ -426,6 +427,8 @@ export function RegistrySettings({ data, more, preview }: {
             </div>
           </Panel>
           <OwnerSecretsPanel campaignId={data.campaign.id} preview={!!preview} />
+          {/* WORLD_1: «Build the world» for a campaign already in play (a new one gets its world at «Play»). */}
+          <BuildWorldPanel campaignId={data.campaign.id} preview={!!preview} />
           {/* Fix run after session 2 (items 26, 39): the campaign's rules in words with the way to the DM guide, and
               the checks and dice that act in play — shown for every rules system, never hidden behind «Логика мира».
               The per-turn record limits are guards on the server, not something the owner plays with. */}

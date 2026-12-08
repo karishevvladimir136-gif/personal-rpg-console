@@ -267,7 +267,7 @@ export function workOf(names: string[]): DmLoopWork[] {
   const kinds = new Set<DmLoopWork>();
   for (const name of names) {
     if (name === "roll") kinds.add("roll");
-    else if (name === "query_state" || name === "recall") kinds.add("lookup");
+    else if (name === "query_state" || name === "recall" || name === "world_page") kinds.add("lookup");
     else if (name !== "finish_turn" && name !== "advance_time") kinds.add("record");
   }
   return [...kinds];

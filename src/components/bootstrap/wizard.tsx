@@ -4,6 +4,7 @@
 // 3 Приключение (what we play, the pace, who goes with the hero; the whole text reaches every turn),
 // 4 Ведущий (model, depth range, «Что мне нравится», voice samples), 5 Первая сцена (the DM proposes the opening from
 // all of it; its people become records; the owner's answers reach them; «Играть»).
+import { fanSettingLine, knownSettingNamed } from "@/lib/world/known-setting";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AdventureCatalog, AdventurePacing, PublicWorld, WorldCatalog } from "../../lib/adventures/contracts";
@@ -295,6 +296,8 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
             <div><span>{ru ? "Правила" : "Rules"}</span><span>{!world ? "—" : namedRules ? `${namedRules.label} · ${ru ? "из описания мира" : "from the world's description"}` : ru ? "логика мира" : "World Logic"}</span></div>
             <div><span>{ru ? "Картинки" : "Pictures"}</span><span>{ru ? "стиль мира" : "world style"}</span></div>
           </div>
+          {/* WORLD_1: a published setting named in the world's words is played as a fan setting — one line says so. */}
+          {world && knownSettingNamed(`${world.title}\n${world.premise}`) && <span className={w.help} data-fan-setting>{fanSettingLine(ru ? "ru" : "en")}</span>}
           <span className={w.help}>{ru ? "Всё, кроме мира, можно поменять потом в настройках кампании." : "Everything but the world can change later in campaign settings."}</span>
         </aside>
       </div>

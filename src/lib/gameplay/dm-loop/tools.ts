@@ -82,6 +82,12 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
     }),
   },
   {
+    // WORLD_1: the world sheet's pages (the overview, one page a realm) — the canon's digest names the realms.
+    name: "world_page",
+    description: "A page of the world sheet in your private notes: a realm by its name or its capital's (people, faith, fears, places, roads), or overview (gods, legends, every realm). Read-only.",
+    parameters: object({ name: str("Realm, capital, or overview.", 80) }),
+  },
+  {
     name: "upsert_character",
     description: "Create or update a non-player character, companion or faction when the story needs one: name, description, presence, a stat block with its gear and sheet. party: true makes a companion join. The hero changes here only through sheet with a reason (level up, prepared spells, a changed line). A name close to an existing one returns that ID as a hint. Public knowledge of the hero: relation (as the hero sees it), important (worth a Character Model and a portrait), attitude (a companion's observable attitude), factionRef, homeRef. A faction: kind faction, its public note as description.",
     strict: { anthropic: false },

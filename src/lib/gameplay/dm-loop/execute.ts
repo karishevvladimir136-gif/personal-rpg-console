@@ -32,6 +32,7 @@ import type { EncounterParticipant } from "../contracts.ts";
 import { combatantJson, DEFAULT_GRID, defaultEconomy, fieldJson, MAX_LOG, parseCombatant, parseFeature, parseField, parsePlacement, placementJson, type Combatant, type Field, type LogLine, type Side } from "../../live2d/battle/contracts.ts";
 import { adjacentIds, cellDistance, distanceFeet, insideGrid, moveCost, sight, zoneFrom } from "../../live2d/battle/geometry.ts";
 import { moveLine } from "../../live2d/engine/cell-address.ts";
+import { worldPage } from "../../world/digest.ts";
 import { fightCard, type Fighter as BattleFighter } from "../../live2d/battle/battlefield.ts";
 import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRule } from "../../live2d/battle/rules.ts";
 import { conditionsText } from "../../live2d/battle/words.ts";
@@ -765,6 +766,12 @@ function recall(shadow: ShadowState, args: Args): DmLoopReceiptResult {
   return ok({ query, at, notes: found.map((note) => ({ kind: note.kind, key: note.key, text: note.text.slice(0, 1200),
     since: note.since === null ? null : worldDay(note.since), until: note.until === null ? null : worldDay(note.until), open: note.until === null })) },
     found.length ? `Recalled ${found.length} private note${found.length === 1 ? "" : "s"}` : "Nothing recalled");
+}
+
+/** WORLD_1: a page of the world sheet (the overview or one realm) out of the DM's private facts; read-only. */
+function worldPageOf(shadow: ShadowState, args: Args): DmLoopReceiptResult {
+  const found = worldPage((shadow.source.privateState as Record<string, unknown>).fact, str(args.name));
+  return ok({ ...found }, found.found ? `Opened the world page «${found.title}»` : "No such world page");
 }
 
 // --- query_state -----------------------------------------------------------
@@ -3020,6 +3027,7 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "roll": executed = { result: roll(candidate, args, ctx) }; break;
       case "query_state": executed = { result: queryState(candidate, args) }; break;
       case "recall": executed = { result: recall(candidate, args) }; break;
+      case "world_page": executed = { result: worldPageOf(candidate, args) }; break;
       case "upsert_character": executed = { result: upsertCharacter(candidate, args, ctx) }; break;
       case "upsert_place": executed = { result: upsertPlace(candidate, args, ctx) }; break;
       case "move_party": executed = { result: moveParty(candidate, args, ctx) }; break;

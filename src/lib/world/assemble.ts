@@ -21,7 +21,9 @@ export type WorldFixed = {
   partyAt: WorldCell | null;
 };
 export const NOTHING_FIXED: WorldFixed = { realms: [], places: [], rivers: [], powers: [], legends: [], disputes: [], partyAt: null };
-export type AssembleOptions = { language: "en" | "ru"; seed: string; source: WorldSheet["source"]; fixed?: WorldFixed };
+export type AssembleOptions = { language: "en" | "ru"; seed: string; source: WorldSheet["source"]; fixed?: WorldFixed;
+  /** The last round: a river of the model's own that cannot flow is left off the sheet and said so, not asked again. */
+  lenient?: boolean };
 
 const same = (a: string, b: string) => a.trim().toLocaleLowerCase() === b.trim().toLocaleLowerCase();
 const PERILS: readonly WorldPeril[] = ["calm", "uneasy", "dangerous"];
@@ -159,7 +161,12 @@ export function assembleSheet(draft: WorldDraft, options: AssembleOptions): { sh
   for (const realm of draft.realms) {
     const capital = placed.find((place) => same(place.name, realm.capital));
     if (!realm.capital || !capital) { issue("capital.missing", `Realm «${realm.name}» names the capital «${realm.capital}», but no place of that name is on the sheet.`); continue; }
-    if (capital.realm !== realm.id) issue("capital.realm", `«${capital.name}», capital of «${realm.name}» (${realm.id}), stands at [${capital.at.c},${capital.at.r}] where realmMap says ${capital.realm ?? "no realm"}.`);
+    if (capital.realm !== realm.id) {
+      // a cell or two off the border is a slip of counting, not a contradiction: the capital steps into its own realm
+      const home = nearestCell(capital.at, coarse, 3, (cell) => landCoarse(cell) && realmAt(coarse, cell) === realm.id && !placed.some((other) => other !== capital && sameCell(other.at, cell)));
+      if (!home) issue("capital.realm", `«${capital.name}», capital of «${realm.name}» (${realm.id}), stands at [${capital.at.c},${capital.at.r}] where realmMap says ${capital.realm ?? "no realm"}.`);
+      else { settled.push(`«${capital.name}» stood at [${capital.at.c},${capital.at.r}], outside «${realm.name}», and was moved into it at [${home.c},${home.r}].`); capital.at = home; capital.realm = realm.id; }
+    }
   }
 
   // the party: on land, inside a realm, where the owner's map has it
@@ -172,6 +179,10 @@ export function assembleSheet(draft: WorldDraft, options: AssembleOptions): { sh
       else issue("party.water", `The party's place at [${draft.party.at}] is on water.`);
     }
     partyRealm = realmAt(coarse, partyAt);
+    if (partyRealm === WILD && !fixed.partyAt) {
+      const inside = nearestCell(partyAt, coarse, 2, (cell) => landCoarse(cell) && realmAt(coarse, cell) !== WILD);
+      if (inside) { settled.push(`The party's region stood on unclaimed land at [${partyAt.c},${partyAt.r}] and was moved inside a realm at [${inside.c},${inside.r}].`); partyAt = inside; partyRealm = realmAt(coarse, inside); }
+    }
     if (partyRealm === WILD) issue("party.realm", `The party's region at [${partyAt.c},${partyAt.r}] lies inside no realm on realmMap.`);
     if (fixed.partyAt && Math.max(Math.abs(fixed.partyAt.c - partyAt.c), Math.abs(fixed.partyAt.r - partyAt.r)) > 1)
       issue("party.placed", `The owner's map places the party's region at [${fixed.partyAt.c},${fixed.partyAt.r}]; the draft has it at [${partyAt.c},${partyAt.r}].`);
@@ -227,17 +238,22 @@ export function assembleSheet(draft: WorldDraft, options: AssembleOptions): { sh
   const rankCoarse = (cell: WorldCell) => TERRAIN_RANK[terrainAt(coarse, cell)];
   const waterCoarse = (cell: WorldCell) => isWater(terrainAt(coarse, cell));
   for (const river of draft.rivers) {
-    if (!river.name) { issue("river.name", "A river has no name."); continue; }
+    // a river of the owner's sources is always asked for; the model's own, on the last round, is left off and said so
+    const riverIssue = (code: string, message: string) => {
+      if (options.lenient && !fixed.rivers.some((name) => same(name, river.name))) settled.push(`${message} It was left off the sheet.`);
+      else issue(code, message);
+    };
+    if (!river.name) { riverIssue("river.name", "A river has no name."); continue; }
     const way = river.course.map(([c, r]) => ({ c, r }));
-    if (way.length < 2 || way.some((cell) => !inGrid(cell, coarse))) { issue("river.course", `River «${river.name}» needs a course of two or more cells inside the grid.`); continue; }
-    if (waterCoarse(way[0])) { issue("river.source", `River «${river.name}» starts at [${way[0].c},${way[0].r}], which is water.`); continue; }
+    if (way.length < 2 || way.some((cell) => !inGrid(cell, coarse))) { riverIssue("river.course", `River «${river.name}» needs a course of two or more cells inside the grid.`); continue; }
+    if (waterCoarse(way[0])) { riverIssue("river.source", `River «${river.name}» starts at [${way[0].c},${way[0].r}], which is water.`); continue; }
     const path: WorldCell[] = [way[0]];
     let broken = false;
     for (let i = 1; i < way.length && !broken; i++) {
       const goal = way[i], last = i === way.length - 1, from = path[path.length - 1];
       if (waterCoarse(from)) break;
       const leg = routePath(coarse, from, goal, (a, b) => (rankCoarse(b) > rankCoarse(a) ? null : terrainAt(coarse, b) === "sea" && !(last && sameCell(b, goal)) ? null : 1));
-      if (!leg) { issue("river.uphill", `River «${river.name}» cannot run downhill from [${from.c},${from.r}] to [${goal.c},${goal.r}]: the ground rises between them (mountain › hills › lowland › water).`); broken = true; }
+      if (!leg) { riverIssue("river.uphill", `River «${river.name}» cannot run downhill from [${from.c},${from.r}] to [${goal.c},${goal.r}]: the ground rises between them (mountain › hills › lowland › water).`); broken = true; }
       else path.push(...leg.slice(1));
     }
     if (broken) continue;
@@ -247,11 +263,11 @@ export function assembleSheet(draft: WorldDraft, options: AssembleOptions): { sh
     const end = course[course.length - 1];
     if (!waterCoarse(end) && !riverCoarse.has(cellKey(end))) {
       const into = neighbours(end, coarse).find(waterCoarse) ?? neighbours(end, coarse).find((cell) => riverCoarse.has(cellKey(cell)) && rankCoarse(cell) <= rankCoarse(end));
-      if (!into) { issue("river.mouth", `River «${river.name}» ends at [${end.c},${end.r}], which is neither the sea, a lake nor another river.`); continue; }
+      if (!into) { riverIssue("river.mouth", `River «${river.name}» ends at [${end.c},${end.r}], which is neither the sea, a lake nor another river.`); continue; }
       course.push(into);
     }
     const rises = rankCoarse(course[0]) >= 2 || !!nearestCell(course[0], coarse, 1, (cell) => rankCoarse(cell) >= 2 || terrainAt(coarse, cell) === "lake");
-    if (!rises) { issue("river.source", `River «${river.name}» rises at [${way[0].c},${way[0].r}], away from any hills, mountains or lake.`); continue; }
+    if (!rises) { riverIssue("river.source", `River «${river.name}» rises at [${way[0].c},${way[0].r}], away from any hills, mountains or lake.`); continue; }
     course.forEach((cell) => riverCoarse.add(cellKey(cell)));
     // on the sheet: through the middle of each draft cell, two steps a cell; the bed keeps the draft cell's ground
     const bed: WorldCell[] = [{ c: course[0].c * DRAFT_SCALE + 1, r: course[0].r * DRAFT_SCALE + 1 }];
