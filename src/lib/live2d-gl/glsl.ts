@@ -3,19 +3,26 @@
 // materials (earth, stone, wood, water, snow) moved here unchanged; the palette
 // snap and the pixel figure are new.
 
-/** Value noise and three-octave fbm (ENGINE_2D_0). */
-export const NOISE = `float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+/** Value noise and three-octave fbm (ENGINE_2D_0). SHADER_DIET_1: ROLL — 0 at run time, but not to the compiler (a
+ * program defines it from one of its own uniforms, e.g. \`min(uPropCount, 0)\`; 0 when it does not) — keeps a loop bounded
+ * by N + ROLL a loop: the Direct3D 11 compiler inlines every call and unrolls short loops, so fbm's three octaves were
+ * three copies of noise at every one of its calls. The octaves and their order are unchanged. */
+export const NOISE = `#ifndef ROLL
+#define ROLL 0
+#endif
+float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
 }
-float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 3; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
+float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 3 + ROLL; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
 `;
 
-/** The five procedural materials at 16 art pixels a cell (ENGINE_2D_0); needs `PX` and `uTime`. */
+/** The five procedural materials at 16 art pixels a cell (ENGINE_2D_0); needs `PX` and `uTime`. SHADER_DIET_1: one fbm
+ * (water's own noise or the others' grain), so each copy of material() holds one. */
 export const MATERIAL = `vec3 material(int m, vec2 g, vec2 local, ivec2 cell) {
   vec2 ap = floor(g * PX);
-  float n = fbm(g * 2.7);
+  float n = fbm(m == 3 ? g * 1.7 + uTime * 0.15 : g * 2.7);
   if (m == 0) {
     vec3 c = mix(vec3(0.27, 0.21, 0.14), vec3(0.38, 0.30, 0.19), n);
     c = mix(c, vec3(0.28, 0.36, 0.16), step(0.88, hash(ap)) * 0.75);
@@ -39,7 +46,7 @@ export const MATERIAL = `vec3 material(int m, vec2 g, vec2 local, ivec2 cell) {
     return c;
   }
   if (m == 3) {
-    float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + fbm(g * 1.7 + uTime * 0.15) * 6.0) * 0.5 + 0.5;
+    float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + n * 6.0) * 0.5 + 0.5;
     vec3 c = mix(vec3(0.08, 0.21, 0.30), vec3(0.16, 0.35, 0.46), floor(w * 4.0) / 4.0);
     c += step(0.93, w) * step(0.55, hash(ap + floor(uTime * 3.0))) * 0.2;
     return c;
@@ -90,13 +97,15 @@ int figurePart(ivec2 a, int weapon, bool down) {
   return 0;
 }
 // The figure's colour at art pixel q of its cell (with a dark outline one pixel round), or alpha 0. side: 0 party, 1 foe, 2 other; hair varies by seed.
+// SHADER_DIET_1: the pixel and its four neighbours in one loop (5 + ROLL, see NOISE): one figurePart in the program.
 vec4 figureColor(ivec2 q, int side, bool hero, bool down, int weapon, float seed) {
-  int part = figurePart(q, weapon, down);
-  if (part == 0) {
-    bool edge = figurePart(q + ivec2(1, 0), weapon, down) != 0 || figurePart(q - ivec2(1, 0), weapon, down) != 0 ||
-                figurePart(q + ivec2(0, 1), weapon, down) != 0 || figurePart(q - ivec2(0, 1), weapon, down) != 0;
-    return edge ? vec4(0.06, 0.05, 0.05, 1.0) : vec4(0.0);
+  int part = 0; bool edge = false;
+  for (int k = 0; k < 5 + ROLL; k++) {
+    if (k > 0 && (part != 0 || edge)) continue;
+    int at = figurePart(q + (k == 0 ? ivec2(0) : k == 1 ? ivec2(1, 0) : k == 2 ? ivec2(-1, 0) : k == 3 ? ivec2(0, 1) : ivec2(0, -1)), weapon, down);
+    if (k == 0) part = at; else edge = at != 0;
   }
+  if (part == 0) return edge ? vec4(0.06, 0.05, 0.05, 1.0) : vec4(0.0);
   vec3 body = side == 0 ? vec3(0.20, 0.55, 0.52) : (side == 1 ? vec3(0.70, 0.22, 0.16) : vec3(0.56, 0.50, 0.40));
   vec3 hair = mix(vec3(0.16, 0.10, 0.06), vec3(0.62, 0.46, 0.22), fract(seed * 7.13));
   vec3 c = part == 1 ? vec3(0.86, 0.66, 0.50) : part == 2 ? hair : part == 3 ? body : part == 4 ? body * 0.72 :

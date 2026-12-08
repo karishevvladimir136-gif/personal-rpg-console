@@ -52,6 +52,9 @@ uniform int uLightCount;
 uniform vec4 uHot[${MAX_HOTSPOTS}];  // (a) x, y (0..1), kind (0 thing, 1 exit, 2 person), hot (0 quiet, 1 shown, 2 active)
 uniform int uHotCount;
 out vec4 outColor;
+// SHADER_DIET_1: 0 at run time, unknown to the compiler — a loop bounded by N + ROLL is kept as a loop (compiled once), not
+// unrolled into N copies of its body (the Direct3D 11 compiler inlines every call and unrolls short loops)
+#define ROLL min(uPropCount, 0)
 
 const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
@@ -121,17 +124,18 @@ vec3 sketchCell(int kind, int band, vec3 detail) {
   if (kind == 7) return vec3(0.80, 0.75, 0.64) * tone;
   return vec3(0.50, 0.44, 0.42); // the horizon
 }
-vec3 sketchFloor(ivec4 d, vec2 g) {
-  if (uStream.z > 0.0 && streamD(g) < 0.0) return SKETCH_WATER;
+vec3 sketchFloor(ivec4 d, float sd) {
+  if (uStream.z > 0.0 && sd < 0.0) return SKETCH_WATER;
   if ((d.b & 1) == 1) return SKETCH_ROAD;
   return uLayout == 0 ? vec3(0.56, 0.40, 0.25) : uLayout == 1 ? vec3(0.58, 0.58, 0.58) : uLayout == 3 ? vec3(0.64, 0.62, 0.58) : uLayout == 4 ? vec3(0.52, 0.45, 0.42) : vec3(0.55, 0.45, 0.32);
 }
 
 // ---- (b): the composed place ----
-vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap) {
-  // floors read at half the battle map's scale: wider planks and flags
-  vec2 gf = uMat[0] == 2 ? g * vec2(1.0, 0.5) : g;
-  vec3 c = material(uMat[0], gf, fract(gf), ivec2(floor(gf)));
+// SHADER_DIET_1: the floor's and the walls' material is chosen first and evaluated once, by composed(); drawFloor and
+// drawWall take it (mc) and do the rest of their look. sd: the stream's signed distance (streamD), once.
+vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 mc, float sd) {
+  // floors read at half the battle map's scale: wider planks and flags (the material's coordinates, in composed)
+  vec3 c = mc;
   if ((d.b & 1) == 1) { // a road: packed lighter earth with two ruts
     c = mix(vec3(0.40, 0.33, 0.22), vec3(0.50, 0.42, 0.29), noise(ap * 0.3));
     if (abs(fract(g.x * 0.5 + g.y * 0.15) - 0.3) < 0.04 || abs(fract(g.x * 0.5 + g.y * 0.15) - 0.7) < 0.04) c *= 0.78;
@@ -145,41 +149,51 @@ vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap) {
     float e = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
     c = mix(vec3(0.36, 0.34, 0.31), vec3(0.50, 0.47, 0.42), hash(floor(s))) * (e < 0.12 ? 0.6 : 1.0);
   }
-  // ENGINE_2D_2: the stream a ford crosses, across the whole floor, its banks wavering
+  // ENGINE_2D_2: the stream a ford crosses, across the whole floor, its banks wavering (mc is the water's material there)
   if (uStream.z > 0.0) {
-    float d = streamD(g);
-    if (d < 0.0) c = material(3, g, local, cell) * (d > -0.12 ? 1.25 : 1.0);
-    else if (d < 0.14) c = mix(c, vec3(0.30, 0.27, 0.22), 0.6);
+    if (sd < 0.0) c = mc * (sd > -0.12 ? 1.25 : 1.0);
+    else if (sd < 0.14) c = mix(c, vec3(0.30, 0.27, 0.22), 0.6);
   }
   // shade under the back wall and the side walls
   if (cell.y == uBackRows && local.y < 0.22 && uLayout != 4) c *= 0.62;
   if ((uLayout == 0 || uLayout == 1) && ((cell.x == 1 && local.x < 0.18) || (cell.x == uGrid.x - 2 && local.x > 0.82))) c *= 0.7;
-  if (uLayout != 0 && uWeather == 3) c = mix(c, vec3(0.86, 0.88, 0.93), smoothstep(0.35, 0.6, fbm(g * 2.1)) * 0.75);
-  if (uLayout != 0 && uWeather == 2) { c *= 0.82; if (fbm(g * 1.7 + 4.0) > 0.62) c = mix(c, vec3(0.42, 0.48, 0.58) * (uTod == 3 ? 0.4 : 1.0), 0.45); }
+  if (uLayout != 0 && (uWeather == 3 || uWeather == 2)) { // snow lies, rain pools (one noise for either)
+    float n = fbm(uWeather == 3 ? g * 2.1 : g * 1.7 + 4.0);
+    if (uWeather == 3) c = mix(c, vec3(0.86, 0.88, 0.93), smoothstep(0.35, 0.6, n) * 0.75);
+    else { c *= 0.82; if (n > 0.62) c = mix(c, vec3(0.42, 0.48, 0.58) * (uTod == 3 ? 0.4 : 1.0), 0.45); }
+  }
   return c;
 }
 
-vec3 drawWall(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky) {
+// The material of a wall's pixel, as drawWall reads it: m, its coordinates and cell (unchanged when g, local, cell).
+void wallMaterial(int kind, int band, vec2 g, vec2 local, ivec2 cell, inout int m, inout vec2 mg, inout vec2 ml, inout ivec2 mcell) {
+  m = uMat[3];
+  if (kind == 2) return; // the top of a side wall
+  if (band == 0 && uLayout == 0) { m = 2; return; } // the beam under the roof
+  if (uMat[3] == 2) { m = 2; mg = vec2(g.y, g.x); ml = vec2(local.y, fract(g.x * 3.0)); mcell = ivec2(cell.y, int(floor(g.x * 3.0))); return; } // planks, upright
+  m = 1;
+}
+vec3 drawWall(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 mc, out bool sky) {
   sky = false;
   int m = uMat[3];
   if (kind == 2) { // the top of a side wall
-    vec3 c = material(m, g, local, cell) * 0.5;
+    vec3 c = mc * 0.5;
     if ((cell.x == 0 && local.x > 0.82) || (cell.x > 0 && local.x < 0.18)) c *= 1.6;
     return c;
   }
   if (uLayout == 1 && band == 0 && local.y < 0.45) { // battlements against the sky
     if (mod(floor(g.x * 2.0), 2.0) == 1.0) { sky = true; return vec3(0.0); }
   }
-  if (band == 0 && uLayout == 0) return material(2, g, local, cell) * 0.38; // the beam under the roof
+  if (band == 0 && uLayout == 0) return mc * 0.38; // the beam under the roof
   vec3 c;
   if (m == 2) { // planks, upright
     float plank = floor(g.x * 3.0);
-    c = material(2, vec2(g.y, g.x), vec2(local.y, fract(g.x * 3.0)), ivec2(cell.y, int(plank))) * (0.8 + 0.25 * hash(vec2(plank, 1.0)));
+    c = mc * (0.8 + 0.25 * hash(vec2(plank, 1.0)));
     if (fract(g.x * 3.0) < 0.1) c *= 0.55;
     if (mod(g.y, 1.0) < 0.07 && band == 1) c *= 0.6;
   } else {
     vec2 b = g * vec2(2.0, 4.0); float r = floor(b.y); b.x += mod(r, 2.0) * 0.5; vec2 f = fract(b);
-    c = material(1, g, local, cell) * (0.7 + 0.3 * hash(floor(b) + 3.3));
+    c = mc * (0.7 + 0.3 * hash(floor(b) + 3.3));
     if (f.y < 0.14 || f.x < 0.06) c *= 0.5;
   }
   if (cell.y == uBackRows - 1 && local.y > 0.86) c *= 0.55; // skirting
@@ -192,9 +206,10 @@ vec3 drawRockFace(int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sk
     float h = 0.35 + 0.5 * fbm(vec2(g.x * 0.6, 3.0)) + 0.2 * sin(g.x * 0.45);
     if (local.y < 1.0 - h) { sky = true; return vec3(0.0); }
   }
-  vec2 s = g * vec2(1.3, 2.2); vec2 id = floor(s + vec2(fbm(g) * 0.6, 0.0));
+  float n = fbm(g);
+  vec2 s = g * vec2(1.3, 2.2); vec2 id = floor(s + vec2(n * 0.6, 0.0));
   vec3 c = mix(vec3(0.26, 0.25, 0.24), vec3(0.45, 0.43, 0.40), hash(id) * 0.6 + fbm(g * 3.0) * 0.4);
-  vec2 f = fract(s + vec2(fbm(g) * 0.6, 0.0));
+  vec2 f = fract(s + vec2(n * 0.6, 0.0));
   if (f.y < 0.08 || f.x < 0.05) c *= 0.55;
   c *= 0.75 + 0.25 * (1.0 - local.y * 0.3 - float(band) * 0.1);
   return c;
@@ -228,31 +243,29 @@ vec3 drawRoofOrHouse(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap
   return c;
 }
 
+// the far hills; composed() mixes in the sky's haze (one skyColor in the program)
 vec3 drawHorizon(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky) {
   sky = false;
   float h = 0.35 + 0.35 * fbm(vec2(g.x * 0.35, 7.0));
   if (local.y < 1.0 - h) { sky = true; return vec3(0.0); }
   vec3 c = mix(vec3(0.34, 0.27, 0.33), vec3(0.42, 0.40, 0.34), noise(ap * 0.2));
   if ((d.b & 1) == 1 && abs(fract(g.x) - 0.5) < 0.12 * local.y + 0.02) c = vec3(0.52, 0.45, 0.33);
-  return mix(c, skyColor(1.0, ap), 0.35);
-}
-
-vec3 fire(vec2 l, float strength) {
-  float n = fbm(vec2(l.x * 4.0, l.y * 3.0 + uTime * 2.6));
-  float shape = (1.0 - l.y) * 1.25 - abs(l.x - 0.5) * 1.8 + n * 0.55 - 0.45;
-  if (shape <= 0.0) return vec3(-1.0);
-  float h = clamp(shape * 2.2, 0.0, 1.0);
-  return (h > 0.66 ? vec3(1.0, 0.92, 0.5) : h > 0.33 ? vec3(1.0, 0.56, 0.14) : vec3(0.8, 0.22, 0.06)) * strength;
+  return c;
 }
 
 // A prop's colour (alpha 0 where the floor shows through); emit: its own light.
 // ENGINE_2D_2: shape — a recorded shape word draws the thing as that shape (shapes-glsl.ts); a back opening takes
 // a door's square frame or a gate's wide one with its portcullis.
+// SHADER_DIET_1: the prop names its material (tM …, shapes-glsl.ts) and reads its flames from flamesAt; the caller
+// evaluates the material once, after the taps.
 vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec2 g, ivec2 cell, out vec3 emit) {
   emit = vec3(0.0);
+  tM = -1; tCell = cell; tX = vec4(-1.0);
   int cover = uMat[1], wall = uMat[3];
   bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
-  if (shape > 0 && (type >= 4 || ((type == 1 || type == 2 || type == 3) && shape != 3 && shape != 4 && shape != 5))) return drawShape(shape, state, seed, a, size, g, cell, emit);
+  bool drawn = shape > 0 && (type >= 4 || ((type == 1 || type == 2 || type == 3) && shape != 3 && shape != 4 && shape != 5));
+  flamesAt(drawn, type, shape, state, a, size);
+  if (drawn) return drawShape(shape, state, seed, a, size, g, emit);
   if (type == 0) { // an opening in the back: an arch in its frame (a door: square; a gate: wide, with a portcullis)
     vec2 q = a - vec2(size.x * 0.5, 0.0);
     bool square = shape == 4, gate = shape == 5;
@@ -260,7 +273,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
     bool inside = abs(q.x) < hw && (a.y > top + hw * 0.5 || (square ? a.y > top : length(vec2(q.x / hw, (a.y - top - hw * 0.5) / (hw * 0.5))) < 1.0));
     bool frame = abs(q.x) < hw + 2.0 && a.y > top - 2.0 && !inside && (a.y > top + hw * 0.5 - 2.0 || square || length(vec2(q.x / (hw + 2.0), (a.y - top - hw * 0.5) / (hw * 0.5 + 2.0))) < 1.0);
     int frameMat = uLayout == 2 ? 2 : square ? 2 : wall;
-    if (frame) return vec4(material(frameMat, g, fract(g), cell) * 0.9, 1.0);
+    if (frame) return mat(frameMat, g, 0.9);
     if (!inside) return vec4(0.0);
     vec3 dark = vec3(0.035, 0.03, 0.03);
     if (gate) { // the portcullis: drawn up into the arch when open
@@ -268,45 +281,45 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
       if (a.y < top + drop && (mod(q.x + hw, 4.0) < 1.2 || mod(a.y, 5.0) < 1.2) && !(broken && hash(floor(a / 3.0) + seed) > 0.6)) return vec4(vec3(0.17, 0.17, 0.19) * 1.5, 1.0);
       return vec4(dark * (0.6 + 0.4 * a.y / size.y), 1.0);
     }
-    if (square && open) { if (q.x < -hw + 3.0) return vec4(material(2, g, fract(g), cell) * 0.75, 1.0); return vec4(dark, 1.0); }
+    if (square && open) { if (q.x < -hw + 3.0) return mat(2, g, 0.75); return vec4(dark, 1.0); }
     if (closed || broken) {
       if (uLayout == 2) { // a mine mouth boarded crosswise
         float d1 = abs((a.x - size.x * 0.5) - (a.y - size.y * 0.55)), d2 = abs((a.x - size.x * 0.5) + (a.y - size.y * 0.55));
-        if ((d1 < 2.0 || d2 < 2.0) && !(broken && hash(floor(a / 4.0) + seed) > 0.6)) return vec4(material(2, g, fract(g), cell), 1.0);
+        if ((d1 < 2.0 || d2 < 2.0) && !(broken && hash(floor(a / 4.0) + seed) > 0.6)) return mat(2, g, 1.0);
         return vec4(dark, 1.0);
       }
       float plank = floor(a.x / 4.0);
-      vec3 c = material(2, vec2(g.y, g.x), vec2(fract(a.y / 16.0), fract(a.x / 4.0)), ivec2(int(plank), 0)) * (0.85 + 0.2 * hash(vec2(plank, seed)));
-      if (mod(a.x, 4.0) < 1.0) c *= 0.55;
-      if (abs(a.y - size.y * 0.45) < 1.0 || abs(a.y - size.y * 0.85) < 1.0) c = vec3(0.16, 0.16, 0.18);
       if (broken && hash(vec2(plank, floor(a.y / 5.0)) + seed) > 0.55) return vec4(dark, 1.0);
-      return vec4(c, 1.0);
+      if (abs(a.y - size.y * 0.45) < 1.0 || abs(a.y - size.y * 0.85) < 1.0) return vec4(vec3(0.16, 0.16, 0.18), 1.0);
+      vec4 m = matL(2, vec2(g.y, g.x), vec2(fract(a.y / 16.0), fract(a.x / 4.0)), 0.85 + 0.2 * hash(vec2(plank, seed)));
+      tCell = ivec2(int(plank), 0);
+      if (mod(a.x, 4.0) < 1.0) tK.y = 0.55;
+      return m;
     }
     if (lit || burning) { emit = vec3(1.0, 0.6, 0.25) * (0.25 + 0.15 * sin(uTime * 5.0)) * (1.0 - a.y / size.y); return vec4(dark, 1.0); }
     return vec4(dark * (0.6 + 0.4 * a.y / size.y), 1.0);
   }
   if (type == 1 || type == 2 || type == 3) { // a gap in a side wall, or a threshold at the front
-    vec3 floorC = material(uMat[0], g, fract(g), cell);
     bool side = type != 3;
     float across = side ? a.x : a.y, along = side ? a.y : a.x;
     float edge = side ? (type == 1 ? 15.0 - a.x : a.x) : a.y;
-    if (closed && abs(across - (side ? 8.0 : 3.0)) < 2.5) return vec4(material(2, g, fract(g), cell) * (mod(along, 5.0) < 1.0 ? 0.6 : 1.0), 1.0);
-    if (open && along < 6.0 && abs(across - 8.0) < 7.0 && side) return vec4(material(2, g, fract(g), cell) * 0.85, 1.0);
-    if (broken && hash(floor(a / 3.0) + seed) > 0.75) return vec4(material(2, g, fract(g), cell) * 0.6, 1.0);
-    return vec4(floorC * (0.55 + 0.45 * clamp(edge / 16.0, 0.0, 1.0)), 1.0);
+    if (closed && abs(across - (side ? 8.0 : 3.0)) < 2.5) return mat(2, g, mod(along, 5.0) < 1.0 ? 0.6 : 1.0);
+    if (open && along < 6.0 && abs(across - 8.0) < 7.0 && side) return mat(2, g, 0.85);
+    if (broken && hash(floor(a / 3.0) + seed) > 0.75) return mat(2, g, 0.6);
+    return mat(uMat[0], g, 0.55 + 0.45 * clamp(edge / 16.0, 0.0, 1.0));
   }
   if (type == 6) { // a waymark: a cairn on the moor, a post by a street
     vec2 q = a - vec2(size.x * 0.5, size.y);
     if (uLayout == 3) {
-      if (abs(q.x) < 1.5 && q.y > -14.0) return vec4(material(2, g, fract(g), cell) * 0.8, 1.0);
-      if (q.y > -14.0 && q.y < -10.0 && q.x > -1.5 && q.x < 6.0) return vec4(material(2, g, fract(g), cell), 1.0);
+      if (abs(q.x) < 1.5 && q.y > -14.0) return mat(2, g, 0.8);
+      if (q.y > -14.0 && q.y < -10.0 && q.x > -1.5 && q.x < 6.0) return mat(2, g, 1.0);
       return vec4(0.0);
     }
     for (int i = 0; i < 3; i++) {
       vec2 c = vec2(float(i - 1) * 1.5, -3.0 - float(i) * 4.0); float r = 4.5 - float(i);
       if (length((q - c) * vec2(1.0, 1.3)) < r) {
         float lit2 = clamp(dot(normalize(vec3(q - c, r)), normalize(vec3(-0.5, -0.6, 0.7))), 0.0, 1.0);
-        return vec4(material(1, g, fract(g), cell) * (0.5 + 0.6 * floor(lit2 * 3.0) / 3.0), 1.0);
+        return mat(1, g, 0.5 + 0.6 * floor(lit2 * 3.0) / 3.0);
       }
     }
     return vec4(0.0);
@@ -314,7 +327,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
   if (type == 4) { // an object on one cell
     vec2 q = a - vec2(8.0, 16.0);
     if (lit || unlit) { // a lantern on a post
-      if (abs(q.x) < 1.0 && q.y > -10.0) return vec4(material(2, g, fract(g), cell) * 0.7, 1.0);
+      if (abs(q.x) < 1.0 && q.y > -10.0) return mat(2, g, 0.7);
       if (abs(q.x) < 3.5 && q.y > -15.0 && q.y <= -9.0) {
         bool glass = abs(q.x) < 2.0 && q.y > -14.0 && q.y < -10.0;
         if (glass && lit) { emit = vec3(1.0, 0.85, 0.5) * (1.1 + 0.25 * sin(uTime * 9.0 + seed * 20.0)); return vec4(0.0, 0.0, 0.0, 1.0); }
@@ -326,32 +339,25 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
     if (cover == 2) {
       if (seed < 0.5 || open || closed) { // a crate, or a chest when the records open or shut it
         if (abs(q.x) < 6.0 && q.y > -11.0 && q.y < 0.0) {
-          vec3 c = material(2, g, fract(g), cell) * 1.05;
-          if (abs(q.x) > 4.8 || q.y > -1.5 || q.y < -9.5 || abs(q.x - (q.y + 5.5)) < 0.8) c *= 0.6;
-          if (q.y < -8.0) c *= 1.2;
-          if ((open || closed) && abs(q.y + 7.0) < 0.8) c = vec3(0.2, 0.2, 0.22);
-          if (open && q.y < -6.0 && abs(q.x) < 4.0) c = vec3(0.05);
-          body = vec4(c, 1.0);
-        } else if (open && abs(q.x) < 6.0 && q.y >= -15.0 && q.y < -11.0) body = vec4(material(2, g, fract(g), cell) * 0.8, 1.0);
+          if (open && q.y < -6.0 && abs(q.x) < 4.0) body = vec4(vec3(0.05), 1.0);
+          else if ((open || closed) && abs(q.y + 7.0) < 0.8) body = vec4(vec3(0.2, 0.2, 0.22), 1.0);
+          else {
+            body = mat(2, g, 1.05);
+            if (abs(q.x) > 4.8 || q.y > -1.5 || q.y < -9.5 || abs(q.x - (q.y + 5.5)) < 0.8) tK.y = 0.6;
+            if (q.y < -8.0) tK.z = 1.2;
+          }
+        } else if (open && abs(q.x) < 6.0 && q.y >= -15.0 && q.y < -11.0) body = mat(2, g, 0.8);
       } else { // a barrel
         float r = 5.0 - abs(q.y + 6.0) * 0.12;
         if (abs(q.x) < r && q.y > -12.0 && q.y < 0.0) {
-          vec3 c = material(2, vec2(g.y, g.x), fract(g), cell) * (0.7 + 0.5 * (1.0 - abs(q.x) / r));
-          if (abs(q.y + 3.0) < 0.8 || abs(q.y + 9.0) < 0.8) c = vec3(0.22, 0.22, 0.24);
-          body = vec4(c, 1.0);
+          if (abs(q.y + 3.0) < 0.8 || abs(q.y + 9.0) < 0.8) body = vec4(vec3(0.22, 0.22, 0.24), 1.0);
+          else body = matL(2, vec2(g.y, g.x), fract(g), 0.7 + 0.5 * (1.0 - abs(q.x) / r));
         }
       }
-    } else { // a boulder
-      float r = 6.0 + (noise(vec2(atan(q.y + 6.0, q.x) * 2.0, seed * 9.0)) - 0.5) * 2.0;
-      vec2 c0 = q - vec2(0.0, -6.0);
-      if (length(c0 * vec2(1.0, 1.2)) < r) {
-        float l = clamp(dot(normalize(vec3(c0, r)), normalize(vec3(-0.5, -0.6, 0.7))), 0.0, 1.0);
-        body = vec4(material(1, g, fract(g), cell) * (0.45 + 0.75 * floor(l * 4.0) / 4.0), 1.0);
-      }
-    }
+    } else body = boulderAt(q, vec2(0.0, -6.0), 6.0, seed, g, true); // a boulder
     if (broken && body.a > 0.0 && hash(floor(a / 3.0) + seed) > 0.62) body = vec4(0.0);
-    if (broken && body.a == 0.0 && q.y > -3.0 && hash(floor(a / 2.0) + seed * 3.0) > 0.86) body = vec4(material(cover, g, fract(g), cell) * 0.7, 1.0);
-    if (burning) { vec3 f = fire(vec2(a.x / 16.0, a.y / 16.0 + 0.15), 1.2); if (f.x >= 0.0) { emit = f; return vec4(0.0, 0.0, 0.0, 1.0); } }
+    if (broken && body.a == 0.0 && q.y > -3.0 && hash(floor(a / 2.0) + seed * 3.0) > 0.86) body = mat(cover, g, 0.7);
+    if (burning && tF0.x >= 0.0) { emit = tF0; tM = -1; return vec4(0.0, 0.0, 0.0, 1.0); }
     return body;
   }
   // a feature on four cells: a raised structure, its top lighter
@@ -359,19 +365,23 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
   int m = lit || burning || unlit ? uMat[4] : cover;
   if (abs(q.x) < size.x * 0.44 && q.y > -size.y * 0.66 && q.y < -1.0) {
     bool top = q.y < -size.y * 0.3;
-    vec3 c = material(m, g, fract(g), cell) * (top ? 1.3 : 0.55);
-    if (abs(q.y + size.y * 0.3) < 0.8) c *= 1.35;
-    if (abs(q.x) > size.x * 0.44 - 1.2 || q.y < -size.y * 0.66 + 1.0) c *= 0.6;
-    if (broken && (abs(q.x - q.y * 0.4 - 3.0) < 0.9 || abs(q.x + q.y * 0.7 + 6.0) < 0.9)) c = vec3(0.06);
-    if (open && top && abs(q.x) < size.x * 0.22 && q.y > -size.y * 0.6 && q.y < -size.y * 0.36) c = vec3(0.04);
-    if (closed && top && abs(q.x) < size.x * 0.24 && q.y > -size.y * 0.62 && q.y < -size.y * 0.34) c = material(2, g, fract(g), cell) * (mod(a.x, 4.0) < 1.0 ? 0.6 : 1.0);
-    if ((lit || unlit) && top && abs(q.x) < size.x * 0.2 && q.y > -size.y * 0.56 && q.y < -size.y * 0.4) c = lit ? vec3(0.95, 0.42, 0.12) : vec3(0.3, 0.29, 0.28);
-    if (lit && top && abs(q.x) < size.x * 0.2 && q.y > -size.y * 0.56 && q.y < -size.y * 0.4) emit = vec3(1.0, 0.5, 0.15) * (0.6 + 0.3 * hash(floor(a) + floor(uTime * 6.0)));
-    return vec4(c, 1.0);
+    bool well = top && abs(q.x) < size.x * 0.2 && q.y > -size.y * 0.56 && q.y < -size.y * 0.4;
+    vec4 c;
+    if ((lit || unlit) && well) c = vec4(lit ? vec3(0.95, 0.42, 0.12) : vec3(0.3, 0.29, 0.28), 1.0);
+    else if (closed && top && abs(q.x) < size.x * 0.24 && q.y > -size.y * 0.62 && q.y < -size.y * 0.34) c = mat(2, g, mod(a.x, 4.0) < 1.0 ? 0.6 : 1.0);
+    else if (open && top && abs(q.x) < size.x * 0.22 && q.y > -size.y * 0.6 && q.y < -size.y * 0.36) c = vec4(vec3(0.04), 1.0);
+    else if (broken && (abs(q.x - q.y * 0.4 - 3.0) < 0.9 || abs(q.x + q.y * 0.7 + 6.0) < 0.9)) c = vec4(vec3(0.06), 1.0);
+    else {
+      c = mat(m, g, top ? 1.3 : 0.55);
+      if (abs(q.y + size.y * 0.3) < 0.8) tK.y = 1.35;
+      if (abs(q.x) > size.x * 0.44 - 1.2 || q.y < -size.y * 0.66 + 1.0) tK.z = 0.6;
+    }
+    if (lit && well) emit = vec3(1.0, 0.5, 0.15) * (0.6 + 0.3 * hash(floor(a) + floor(uTime * 6.0)));
+    return c;
   }
-  if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < size.x * 0.5 && hash(floor(a / 2.0) + seed) > 0.8) return vec4(material(m, g, fract(g), cell) * 0.7, 1.0);
-  if (lit && abs(q.x) < size.x * 0.2 && q.y > -size.y) { vec3 f = fire(vec2((q.x / (size.x * 0.4)) + 0.5, (q.y + size.y) / (size.y * 0.5)), 1.0); if (f.x >= 0.0) { emit = f; return vec4(0.0, 0.0, 0.0, 1.0); } }
-  if (burning && abs(q.x) < size.x * 0.45) { vec3 f = fire(vec2(q.x / (size.x * 0.9) + 0.5, (q.y + size.y) / size.y), 1.3); if (f.x >= 0.0) { emit = f; return vec4(0.0, 0.0, 0.0, 1.0); } }
+  if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < size.x * 0.5 && hash(floor(a / 2.0) + seed) > 0.8) return mat(m, g, 0.7);
+  if (lit && abs(q.x) < size.x * 0.2 && q.y > -size.y && tF0.x >= 0.0) { emit = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
+  if (burning && abs(q.x) < size.x * 0.45 && tF0.x >= 0.0) { emit = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
   return vec4(0.0);
 }
 
@@ -382,18 +392,34 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
   vec2 ap = floor(g * PX);
   ivec4 d = cellData(cell);
   int kind = d.r, band = d.g;
+  if (uOverlay == 1) kind = 1; // ENGINE_2D_3C: no floor, walls or sky — the painting is the place
+  // the floor's or the wall's material, once: water where the stream runs, else the floor's (at half the battle map's
+  // scale: wider planks and flags) or the wall's
+  float sd = uStream.z > 0.0 ? streamD(g) : 1.0;
+  int bm = -1; vec2 bg = g, bl = local; ivec2 bc = cell;
+  if (uOverlay == 0 && kind == 0) {
+    if (uStream.z > 0.0 && sd < 0.0) bm = 3;
+    else { vec2 gf = uMat[0] == 2 ? g * vec2(1.0, 0.5) : g; bm = uMat[0]; bg = gf; bl = fract(gf); bc = ivec2(floor(gf)); }
+  } else if (uOverlay == 0 && (kind == 1 || kind == 2)) wallMaterial(kind, band, g, local, cell, bm, bg, bl, bc);
+  vec3 mc = bm >= 0 ? material(bm, bg, bl, bc) : vec3(0.0);
   vec3 c;
-  if (uOverlay == 1) { sky = true; c = vec3(0.0); kind = 1; } // ENGINE_2D_3C: no floor, walls or sky — the painting is the place
+  bool horizon = false;
+  if (uOverlay == 1) { sky = true; c = vec3(0.0); }
   else if (kind == 3) { sky = true; c = vec3(0.0); }
-  else if (kind == 0) c = drawFloor(d, g, local, cell, ap);
-  else if (kind == 1 || kind == 2) c = drawWall(kind, band, g, local, cell, ap, sky);
+  else if (kind == 0) c = drawFloor(d, g, local, cell, ap, mc, sd);
+  else if (kind == 1 || kind == 2) c = drawWall(kind, band, g, local, cell, ap, mc, sky);
   else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, sky);
   else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, sky, emit);
-  else c = drawHorizon(d, g, local, cell, ap, sky);
-  if (uSketch == 1 && !sky) { c = kind == 0 ? sketchFloor(d, g) : sketchCell(kind, band, c); emit = vec3(0.0); }
-  if (sky && uOverlay == 0) { float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y); c = uSketch == 1 ? SKETCH_SKY : skyColor((pq.y - top) / max(0.01, bottom - top), ap); emit = c; c = vec3(0.0); }
-  // props, back to front; each casts a short shadow on the floor. One call site of drawProp (k: the pixel, its four
-  // neighbours for the outline, the shadow's offset), so the compiler inlines it once.
+  else { c = drawHorizon(d, g, local, cell, ap, sky); horizon = !sky; }
+  // the sky's colour, once: the sky itself, or the haze the far hills take from it
+  float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y);
+  vec3 skyC = horizon || (sky && uOverlay == 0) ? skyColor(horizon ? 1.0 : (pq.y - top) / max(0.01, bottom - top), ap) : vec3(0.0);
+  if (horizon) c = mix(c, skyC, 0.35);
+  if (uSketch == 1 && !sky) { c = kind == 0 ? sketchFloor(d, sd) : sketchCell(kind, band, c); emit = vec3(0.0); }
+  if (sky && uOverlay == 0) { c = uSketch == 1 ? SKETCH_SKY : skyC; emit = c; c = vec3(0.0); }
+  // props, back to front; each casts a short shadow on the floor. SHADER_DIET_1: the taps (k: the pixel, its four
+  // neighbours for the outline, the shadow's offset) run in a loop the compiler keeps (6 + ROLL), so drawProp is compiled
+  // once; no break inside it (a break in a loop inside a loop makes ANGLE ask Direct3D 11 for its slowest optimisation).
   for (int i = 0; i < ${MAX_PROPS}; i++) {
     if (i >= uPropCount) break;
     vec4 r = uProp[i]; vec4 b = uPropB[i];
@@ -402,20 +428,21 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
     if (a.x < -3.0 || a.y < -2.0 || a.x > size.x + 2.0 || a.y > size.y + 2.0) continue;
     int type = int(b.x + 0.5), state = int(b.y + 0.5), hot = int(b.w + 0.5), shape = int(uPropC[i].x + 0.5);
     bool within = a.x >= 0.0 && a.y >= 0.0 && a.x < size.x && a.y < size.y;
-    vec4 p = vec4(0.0); vec3 e = vec3(0.0); bool edge = false, shade = false;
-    for (int k = 0; k < 6; k++) {
+    vec4 p = vec4(0.0); vec3 e = vec3(0.0); bool edge = false, shade = false, done = false;
+    int pm = -1; vec2 pg = g, pl = local; ivec2 pc = cell; vec3 pk = vec3(1.0); vec4 px = vec4(-1.0);
+    for (int k = 0; k < 6 + ROLL; k++) {
+      if (done || (k > 0 && type < 4) || (k == 5 && (kind != 0 || edge || a.y <= size.y * 0.5 || uSketch == 1)) || (k > 0 && k < 5 && edge)) continue;
       vec2 o = k == 0 ? vec2(0.0) : k == 1 ? vec2(1.0, 0.0) : k == 2 ? vec2(-1.0, 0.0) : k == 3 ? vec2(0.0, 1.0) : k == 4 ? vec2(0.0, -1.0) : vec2(-2.0, -1.0);
-      if (k > 0 && type < 4) break;
-      if (k == 5 && (kind != 0 || edge || a.y <= size.y * 0.5 || uSketch == 1)) break;
-      if (k > 0 && k < 5 && edge) continue;
       vec2 n = a + o;
       if (n.x < 0.0 || n.y < 0.0 || n.x >= size.x || n.y >= size.y) continue;
       vec3 e2;
       vec4 col = drawProp(type, state, shape, b.z, n, size, g, cell, e2);
-      if (k == 0) { p = col; e = e2; if (p.a > 0.0) break; }
+      if (k == 0) { p = col; e = e2; done = p.a > 0.0; pm = tM; pg = tG; pl = tL; pc = tCell; pk = tK; px = tX; }
       else if (k < 5) edge = col.a > 0.0;
       else shade = col.a > 0.0;
     }
+    // the pixel's material, evaluated once: the drawing only named it
+    if (p.a > 0.0 && pm >= 0) { p.rgb = material(pm, pg, pl, pc) * pk.x * pk.y * pk.z; if (px.w >= 0.0) p.rgb = mix(p.rgb, px.rgb, px.w); }
     if (shade) c *= 0.6;
     if (edge) { c = vec3(0.05, 0.04, 0.035); emit = vec3(0.0); sky = false; }
     if (!within) continue;
