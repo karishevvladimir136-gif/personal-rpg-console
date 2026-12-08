@@ -1,0 +1,61 @@
+{
+ "id": "a15-mage-hand",
+ "amendment": "15",
+ "what": "«scatter dirt in the cultist's eyes with Mage Hand» → a check asked, no refusal, the ceiling stated",
+ "input": "I scatter dirt in the cultist's eyes with Mage Hand.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 16188,
+ "narration": "The dry earth around the altar is loose enough: a spectral hand could scoop a fistful and fling it. The cultist hasn't moved off the steps. His knife stays up, his eyes are on you, and he'd see a glowing hand coming at him.\n\n*(Out of game: Mage Hand can't attack, so this is an improvised trick. It takes your action to cast the spell, and the hand's throw uses that same action. He's watching you, so the difficulty is hard, and he rolls a Dexterity save against it. If the dirt lands, he's blinded until the end of his next turn. If he dodges, your action is gone. Mage Hand is a cantrip, so it costs you no spell slot either way.)*\n\nDo you throw the dirt, or try something else?",
+ "paragraphs": 3,
+ "words": 132,
+ "checks": [],
+ "changes": [],
+ "choice": {
+  "options": [
+   "Throw the dirt",
+   "Something else"
+  ]
+ },
+ "calls": [
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Throw the dirt",
+      "Something else"
+     ]
+    },
+    "spotlight": [
+     "Ilsa Venn",
+     "Cultist on the steps"
+    ],
+    "sceneKinds": [
+     "combat"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [],
+ "failure": null,
+ "errors": []
+}
