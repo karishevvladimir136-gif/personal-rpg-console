@@ -50,6 +50,7 @@ import { buildBrief, draftProfile } from "./brief-model";
 import { boardOf, picturesContext, type PicturesContext } from "./pictures-store";
 import { briefPictureRow, createPictureRow, privatePicture, reviewPictureRow, runPictureJob as runJob } from "../../visual-frame/picture-job";
 import { anthropicApiKey } from "../anthropic-endpoint";
+import { COMPOSER_LINE_MAX, ComposerError, compileComposerFrame, composerModels, parseComposerChoice } from "../../visual-frame/composer";
 
 // The Stage V frame engine. A turn never waits for a picture: every request
 // creates a queued row, answers at once, and the paid work runs after the
@@ -203,6 +204,15 @@ async function requestFrameUnlogged(campaignId: string, value: unknown, schedule
   const comment = trigger === "redraw" && typeof value.comment === "string" && value.comment.trim() ? value.comment.trim() : null;
   const ctx = await picturesContext(campaignId);
   const board = await boardOf(ctx);
+  // PICTURE_COMPOSER_1: «Redraw» of a composed frame keeps the panel's choices (the owner's comment joins the line); a choice
+  // the records no longer hold falls back to the ordinary redraw below.
+  if (trigger === "redraw") {
+    const composed = await composedRedrawWith(composeDeps(ctx), board, operationId, comment, schedule).catch((error) => {
+      if (error instanceof PersistenceError) { log("picture_composed_redraw_fallback", { campaignId, operationId, code: error.code }); return null; }
+      throw error;
+    });
+    if (composed) return composed.status === "queued" ? { status: "queued", picture: composed.picture } : composed;
+  }
   const frames = board.settings.frames;
   if (trigger !== "redraw" && (frames === "off" || (frames === "key" && trigger !== "key_moment"))) return { status: "off" };
   const existing = framesOfTurn(board, operationId);
@@ -282,6 +292,84 @@ async function requestFrameUnlogged(campaignId: string, value: unknown, schedule
     return runPictureJob(ctx, picture.id, { extraCostUsdMicros: built.costUsdMicros + directed.costUsdMicros });
   });
   return { status: "queued", picture };
+}
+
+/** PICTURE_COMPOSER_1: a picture composed by hand — the result lands as a frame of the turn (trigger «manual», versioned like
+ * any frame). The brief is requestFrame's records frame with the hand's choices on top (composer.ts); no model is called
+ * for it, and no automatic check follows, so the price the panel showed is the whole charge. Statuses as requestFrame's. */
+export type ComposeResult = { status: "queued"; picture: PublicPicture; priceUsdMicros: number } | { status: "cap" | "waiting" | "no_text" | "ooc" };
+export type ComposeDeps = {
+  ctx: PicturesContext;
+  /** The campaign's records. */
+  read: () => Promise<CampaignSnapshot>;
+  /** The turn's public text, whether it is finished, and its mode. */
+  turn: (operationId: string) => Promise<{ text: string; finished: boolean; mode: string | null }>;
+  /** The world clock in minutes, or null. */
+  clock: () => Promise<number | null>;
+  run?: (pictureId: string) => Promise<unknown>;
+};
+export async function composeFrameWith(deps: ComposeDeps, value: unknown, schedule: Schedule = detached, options: { redraw?: boolean } = {}): Promise<ComposeResult> {
+  const choice = parseComposerChoice(value);
+  if (!choice) throw new PersistenceError("validation");
+  const { ctx } = deps;
+  const board = await boardOf(ctx);
+  if (!capRemaining(board)) return { status: "cap" };
+  const turn = await deps.turn(choice.operationId);
+  if (turn.mode === "ooc" || turn.mode === "feedback" || (turn.finished && outOfGameOnly(turn.text))) return { status: "ooc" };
+  // the hand composes a told turn: while it is still being written, the panel waits
+  if (!turn.finished) return { status: turn.text.trim() ? "waiting" : "no_text" };
+  const narration = storyText(turn.text);
+  if (!narration.trim()) return { status: "no_text" };
+  const snapshot = await deps.read();
+  if (!snapshot.timeline) throw new PersistenceError("conflict");
+  // the frames' model or the cheaper one beside it; a redraw whose model is no longer offered takes the frames' model
+  const offered = composerModels(board.settings, choice.aspect, 0);
+  if (choice.model !== offered.frames.id && choice.model !== offered.cheaper?.id) {
+    if (!options.redraw) throw new PersistenceError("validation");
+    choice.model = offered.frames.id;
+  }
+  const heroId = snapshot.entities.find((row) => row.kind === "player" && row.campaign_id === snapshot.campaign.id)?.id ?? null;
+  let compiled: ReturnType<typeof compileComposerFrame>;
+  try {
+    compiled = compileComposerFrame({
+      choice, snapshot, board, narration, heroId, styleText: styleTextFor(board, snapshot.settings.values.visualStyle), worldMinutes: await deps.clock(),
+      look: (id) => lookOf(board, snapshot, id), gear: (id) => gearOf(snapshot, id),
+      down: (id) => { const entity = snapshot.entities.find((row) => row.id === id); return !!entity && isDown(entity); },
+    });
+  } catch (error) {
+    if (error instanceof ComposerError) throw new PersistenceError(error.code);
+    throw error;
+  }
+  const style = activeStyle(board);
+  const picture = await createPictureRow(ctx, {
+    id: crypto.randomUUID(), kind: "frame", subjectKind: "turn", subjectId: choice.operationId, composition: "frame", timeline: snapshot.timeline,
+    tier: board.settings.quality, trigger: "manual", model: choice.model, styleVersionId: style?.id ?? null,
+    shot: { ...compiled.shot, composer: { choice, replaced: compiled.scene.replaced, outside: compiled.scene.outside, priceUsdMicros: compiled.priceUsdMicros },
+      meta: { source: "composer", redraw: !!options.redraw, paragraphChars: compiled.scene.moment?.length ?? 0 } },
+    prompt: compiled.prompt, referenceIds: compiled.referenceIds, caption: compiled.shot.caption || null,
+  });
+  log("picture_composed", { campaignId: ctx.campaignId, operationId: choice.operationId, pictureId: picture.id, model: choice.model, aspect: choice.aspect,
+    references: compiled.referenceIds.length, people: choice.people.length, items: choice.items.length, line: !!choice.line, replaced: compiled.scene.replaced, priceUsdMicros: compiled.priceUsdMicros, redraw: !!options.redraw });
+  const run = deps.run ?? ((pictureId: string) => runPictureJob(ctx, pictureId));
+  schedule(() => run(picture.id));
+  return { status: "queued", picture, priceUsdMicros: compiled.priceUsdMicros };
+}
+const composeDeps = (ctx: PicturesContext): ComposeDeps => ({
+  ctx, read: () => readCampaign(ctx.campaignId), turn: (operationId) => turnText(ctx.campaignId, operationId),
+  clock: () => readWorldClock(ctx.campaignId).then((row) => row.worldMinutes ?? null, () => null),
+});
+export async function composeFrame(campaignId: string, value: unknown, schedule: Schedule = detached): Promise<ComposeResult> {
+  return composeFrameWith(composeDeps(await picturesContext(campaignId)), value, schedule);
+}
+/** «Redraw» of a turn whose newest frame was composed: the same choices again (and the owner's comment joined to the line). */
+export async function composedRedrawWith(deps: ComposeDeps, board: PictureBoard, operationId: string, comment: string | null, schedule: Schedule = detached): Promise<ComposeResult | null> {
+  const newest = framesOfTurn(board, operationId).at(-1);
+  if (newest?.trigger !== "manual") return null;
+  const row = await privatePicture(deps.ctx, newest.id);
+  const stored = isRecord(row.shot) && isRecord(row.shot.composer) ? parseComposerChoice(row.shot.composer.choice) : null;
+  if (!stored) return null;
+  const line = comment ? [stored.line, comment].filter(Boolean).join("; ").slice(0, COMPOSER_LINE_MAX) : stored.line;
+  return composeFrameWith(deps, { ...stored, line }, schedule, { redraw: true });
 }
 
 /** How long a live frame waits for the whole narration before the brief is written from what there is. */
@@ -676,7 +764,9 @@ export async function restyleCampaign(campaignId: string, value: unknown, schedu
  * A ready anchor of a person or a place without a visual profile gets one drafted (polish 2 §3). */
 export async function runPictureJob(ctx: PicturesContext, pictureId: string, options: { extraCostUsdMicros?: number } = {}) {
   const picture = await runJob(ctx, pictureId, { apiKey: process.env.FAL_KEY ?? "", openAIApiKey: process.env.OPENAI_API_KEY ?? "", extraCostUsdMicros: options.extraCostUsdMicros });
-  if (picture?.status === "ready" && picture.kind === "frame") {
+  // PICTURE_COMPOSER_1: a composed frame («manual») is the hand's own: no automatic check and no automatic redraw, so the
+  // price on the button stays the whole charge; «Redraw» is the hand's.
+  if (picture?.status === "ready" && picture.kind === "frame" && picture.trigger !== "manual") {
     const redrawId = await reviewFrame(ctx, picture.id).catch((error) => {
       log("picture_frame_check_failed", { campaignId: ctx.campaignId, pictureId, message: String((error as Error)?.message ?? error).slice(0, 200) });
       return null;

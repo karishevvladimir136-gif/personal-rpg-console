@@ -23,7 +23,7 @@ import {
   signedStyleReferenceUrl,
 } from "@/lib/server/media/pictures-store";
 import { lookCandidates, saveLook } from "@/lib/server/media/look";
-import { autopilotStep, draftVisualProfile, queueFatePortraits, queueOpeningBatch, requestAnchor, requestFrame, restyleCampaign, type Schedule } from "@/lib/server/media/pictures-service";
+import { autopilotStep, composeFrame, draftVisualProfile, queueFatePortraits, queueOpeningBatch, requestAnchor, requestFrame, restyleCampaign, type Schedule } from "@/lib/server/media/pictures-service";
 import { publicJson, errorResponse } from "@/lib/persistence/route-response";
 import { exactKeys } from "@/lib/visual-frame/real-frame";
 import { PersistenceError } from "@/lib/server/errors";
@@ -106,6 +106,8 @@ const schedule: Schedule = (work) => after(() => work().catch((error) => console
 async function picturesAction(action: string, campaignId: string, input: unknown) {
   switch (action) {
     case "pictures.frame": return requestFrame(campaignId, input, schedule);
+    // PICTURE_COMPOSER_1: a picture composed by hand, landing as a frame of the current turn.
+    case "pictures.compose": return composeFrame(campaignId, input, schedule);
     case "pictures.anchor": return requestAnchor(campaignId, input, schedule);
     case "pictures.autopilot": return autopilotStep(campaignId, schedule);
     case "pictures.fates": return queueFatePortraits(campaignId, input, schedule);
