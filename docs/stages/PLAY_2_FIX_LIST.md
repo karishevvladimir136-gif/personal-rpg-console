@@ -384,6 +384,18 @@ copied); Part 2 a road-first growth layout in `town-plan.ts`, seeded and determi
 a port both; Part 3 the painter on the grown plans with 3C's measure (a bent street is a new test of sketch-holding);
 ≤ $4. After round 2 merges, from the merge branch.
 
+### K-add 2, 12-08 12:41 — the dungeon, seen as far as the torch reaches → `DUNGEON_1.md` (round 3)
+The owner: the dungeon is the classic of the table; the party moves cell by cell, meets dangers, forks, a boss; **you
+see what the heroes see** — two cells of light, the rest under fog that lifts as they walk; the DM lays the level
+whole or grows it, both fine; the whole map at once «убивает интригу» (F&F shows the whole cave). The next game puts
+the two heroes into the mines — dungeon, heroes, battle tested at once. The planner looked on play-3: the battle map
+already measures line of sight and light from the hero (`geometry.ts`), has walls, light sources, tokens and the drag
+that writes a move; exits between locations and a `dungeon` scene kind exist; fog over the unseen exists only at
+region scale. Missing: a level (rooms + passages + doors as one grid), exploration state in the records (unseen /
+seen / remembered — the unseen part never sent to the client), walking cell by cell outside combat, the DM's level
+output (whole or growing), the painter's battle-map style cut by the fog. Published battle maps: looked at for the
+style, never copied; buying packs not needed. ≤ $6, after round 2 merges.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
