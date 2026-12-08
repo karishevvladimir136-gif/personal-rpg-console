@@ -133,15 +133,15 @@ vec3 sketchFloor(ivec4 d, float sd) {
 // ---- (b): the composed place ----
 // SHADER_DIET_1: the floor's and the walls' material is chosen first and evaluated once, by composed(); drawFloor and
 // drawWall take it (mc) and do the rest of their look. sd: the stream's signed distance (streamD), once.
-vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 mc, float sd) {
+vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 mc, float sd, vec3 bf, float bn) {
   // floors read at half the battle map's scale: wider planks and flags (the material's coordinates, in composed)
   vec3 c = mc;
   if ((d.b & 1) == 1) { // a road: packed lighter earth with two ruts
-    c = mix(vec3(0.40, 0.33, 0.22), vec3(0.50, 0.42, 0.29), noise(ap * 0.3));
+    c = mix(vec3(0.40, 0.33, 0.22), vec3(0.50, 0.42, 0.29), bn);
     if (abs(fract(g.x * 0.5 + g.y * 0.15) - 0.3) < 0.04 || abs(fract(g.x * 0.5 + g.y * 0.15) - 0.7) < 0.04) c *= 0.78;
     c *= 0.95 + 0.1 * step(0.9, hash(ap));
   } else if (uLayout == 4) { // the moor: heather and tussock over the earth
-    float n = fbm(g * 1.3);
+    float n = bf.x;
     c = mix(c, vec3(0.36, 0.22, 0.32), smoothstep(0.45, 0.7, n) * 0.8);
     c = mix(c, vec3(0.34, 0.38, 0.20), step(0.86, hash(ap)) * 0.7);
   } else if (uLayout == 3) { // a street: cobbles
@@ -158,7 +158,7 @@ vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 mc, float 
   if (cell.y == uBackRows && local.y < 0.22 && uLayout != 4) c *= 0.62;
   if ((uLayout == 0 || uLayout == 1) && ((cell.x == 1 && local.x < 0.18) || (cell.x == uGrid.x - 2 && local.x > 0.82))) c *= 0.7;
   if (uLayout != 0 && (uWeather == 3 || uWeather == 2)) { // snow lies, rain pools (one noise for either)
-    float n = fbm(uWeather == 3 ? g * 2.1 : g * 1.7 + 4.0);
+    float n = bf.y;
     if (uWeather == 3) c = mix(c, vec3(0.86, 0.88, 0.93), smoothstep(0.35, 0.6, n) * 0.75);
     else { c *= 0.82; if (n > 0.62) c = mix(c, vec3(0.42, 0.48, 0.58) * (uTod == 3 ? 0.4 : 1.0), 0.45); }
   }
@@ -200,34 +200,34 @@ vec3 drawWall(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 
   return c;
 }
 
-vec3 drawRockFace(int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky) {
+vec3 drawRockFace(int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 bf, out bool sky) {
   sky = false;
   if (band == 0) {
-    float h = 0.35 + 0.5 * fbm(vec2(g.x * 0.6, 3.0)) + 0.2 * sin(g.x * 0.45);
+    float h = 0.35 + 0.5 * bf.x + 0.2 * sin(g.x * 0.45);
     if (local.y < 1.0 - h) { sky = true; return vec3(0.0); }
   }
-  float n = fbm(g);
+  float n = bf.y;
   vec2 s = g * vec2(1.3, 2.2); vec2 id = floor(s + vec2(n * 0.6, 0.0));
-  vec3 c = mix(vec3(0.26, 0.25, 0.24), vec3(0.45, 0.43, 0.40), hash(id) * 0.6 + fbm(g * 3.0) * 0.4);
+  vec3 c = mix(vec3(0.26, 0.25, 0.24), vec3(0.45, 0.43, 0.40), hash(id) * 0.6 + bf.z * 0.4);
   vec2 f = fract(s + vec2(n * 0.6, 0.0));
   if (f.y < 0.08 || f.x < 0.05) c *= 0.55;
   c *= 0.75 + 0.25 * (1.0 - local.y * 0.3 - float(band) * 0.1);
   return c;
 }
 
-vec3 drawRoofOrHouse(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky, out vec3 emit) {
+vec3 drawRoofOrHouse(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, float bn, out bool sky, out vec3 emit) {
   sky = false; emit = vec3(0.0);
   float house = floor(g.x / 4.0); float hx = fract(g.x / 4.0);
   float tint = hash(vec2(house, 9.0));
   if (kind == 6) { // a pitched roof against the sky
     float ridge = 1.0 - abs(hx - 0.5) * 2.0;
     if (local.y < 1.0 - ridge * 0.85 - 0.12) { sky = true; return vec3(0.0); }
-    vec3 c = mix(vec3(0.50, 0.40, 0.20), vec3(0.66, 0.54, 0.28), noise(vec2(ap.x * 0.5, ap.y * 2.0)));
+    vec3 c = mix(vec3(0.50, 0.40, 0.20), vec3(0.66, 0.54, 0.28), bn);
     if (tint > 0.6) c = mix(vec3(0.24, 0.25, 0.28), vec3(0.34, 0.35, 0.38), hash(floor(ap * vec2(0.25, 0.5)))); // slate
     if (mod(ap.y, 3.0) < 1.0) c *= 0.8;
     return c;
   }
-  vec3 plaster = mix(vec3(0.70, 0.64, 0.52), vec3(0.62, 0.58, 0.50), tint) * (0.92 + 0.08 * noise(ap * 0.4));
+  vec3 plaster = mix(vec3(0.70, 0.64, 0.52), vec3(0.62, 0.58, 0.50), tint) * (0.92 + 0.08 * bn);
   vec3 c = plaster;
   if (hx < 0.04 || hx > 0.96 || (band == 0 && local.y > 0.92)) c = vec3(0.26, 0.17, 0.10); // timbers
   // a window on the upper floor, two to a house
@@ -244,11 +244,11 @@ vec3 drawRoofOrHouse(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap
 }
 
 // the far hills; composed() mixes in the sky's haze (one skyColor in the program)
-vec3 drawHorizon(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, out bool sky) {
+vec3 drawHorizon(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 bf, float bn, out bool sky) {
   sky = false;
-  float h = 0.35 + 0.35 * fbm(vec2(g.x * 0.35, 7.0));
+  float h = 0.35 + 0.35 * bf.x;
   if (local.y < 1.0 - h) { sky = true; return vec3(0.0); }
-  vec3 c = mix(vec3(0.34, 0.27, 0.33), vec3(0.42, 0.40, 0.34), noise(ap * 0.2));
+  vec3 c = mix(vec3(0.34, 0.27, 0.33), vec3(0.42, 0.40, 0.34), bn);
   if ((d.b & 1) == 1 && abs(fract(g.x) - 0.5) < 0.12 * local.y + 0.02) c = vec3(0.52, 0.45, 0.33);
   return c;
 }
@@ -265,7 +265,8 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
   bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
   bool drawn = shape > 0 && (type >= 4 || ((type == 1 || type == 2 || type == 3) && shape != 3 && shape != 4 && shape != 5));
   flamesAt(drawn, type, shape, state, a, size);
-  if (drawn) return drawShape(shape, state, seed, a, size, g, emit);
+  float h2 = hash(floor(a / 2.0) + seed), h3 = hash(floor(a / 3.0) + seed);
+  if (drawn) return drawShape(shape, state, seed, a, size, g, h2, h3, emit);
   if (type == 0) { // an opening in the back: an arch in its frame (a door: square; a gate: wide, with a portcullis)
     vec2 q = a - vec2(size.x * 0.5, 0.0);
     bool square = shape == 4, gate = shape == 5;
@@ -278,7 +279,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
     vec3 dark = vec3(0.035, 0.03, 0.03);
     if (gate) { // the portcullis: drawn up into the arch when open
       float drop = open ? (size.y - top) * 0.3 : size.y;
-      if (a.y < top + drop && (mod(q.x + hw, 4.0) < 1.2 || mod(a.y, 5.0) < 1.2) && !(broken && hash(floor(a / 3.0) + seed) > 0.6)) return vec4(vec3(0.17, 0.17, 0.19) * 1.5, 1.0);
+      if (a.y < top + drop && (mod(q.x + hw, 4.0) < 1.2 || mod(a.y, 5.0) < 1.2) && !(broken && h3 > 0.6)) return vec4(vec3(0.17, 0.17, 0.19) * 1.5, 1.0);
       return vec4(dark * (0.6 + 0.4 * a.y / size.y), 1.0);
     }
     if (square && open) { if (q.x < -hw + 3.0) return mat(2, g, 0.75); return vec4(dark, 1.0); }
@@ -305,7 +306,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
     float edge = side ? (type == 1 ? 15.0 - a.x : a.x) : a.y;
     if (closed && abs(across - (side ? 8.0 : 3.0)) < 2.5) return mat(2, g, mod(along, 5.0) < 1.0 ? 0.6 : 1.0);
     if (open && along < 6.0 && abs(across - 8.0) < 7.0 && side) return mat(2, g, 0.85);
-    if (broken && hash(floor(a / 3.0) + seed) > 0.75) return mat(2, g, 0.6);
+    if (broken && h3 > 0.75) return mat(2, g, 0.6);
     return mat(uMat[0], g, 0.55 + 0.45 * clamp(edge / 16.0, 0.0, 1.0));
   }
   if (type == 6) { // a waymark: a cairn on the moor, a post by a street
@@ -315,7 +316,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
       if (q.y > -14.0 && q.y < -10.0 && q.x > -1.5 && q.x < 6.0) return mat(2, g, 1.0);
       return vec4(0.0);
     }
-    for (int i = 0; i < 3; i++) {
+    for (int i = 0; i < 3 + ROLL; i++) {
       vec2 c = vec2(float(i - 1) * 1.5, -3.0 - float(i) * 4.0); float r = 4.5 - float(i);
       if (length((q - c) * vec2(1.0, 1.3)) < r) {
         float lit2 = clamp(dot(normalize(vec3(q - c, r)), normalize(vec3(-0.5, -0.6, 0.7))), 0.0, 1.0);
@@ -355,7 +356,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
         }
       }
     } else body = boulderAt(q, vec2(0.0, -6.0), 6.0, seed, g, true); // a boulder
-    if (broken && body.a > 0.0 && hash(floor(a / 3.0) + seed) > 0.62) body = vec4(0.0);
+    if (broken && body.a > 0.0 && h3 > 0.62) body = vec4(0.0);
     if (broken && body.a == 0.0 && q.y > -3.0 && hash(floor(a / 2.0) + seed * 3.0) > 0.86) body = mat(cover, g, 0.7);
     if (burning && tF0.x >= 0.0) { emit = tF0; tM = -1; return vec4(0.0, 0.0, 0.0, 1.0); }
     return body;
@@ -379,7 +380,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
     if (lit && well) emit = vec3(1.0, 0.5, 0.15) * (0.6 + 0.3 * hash(floor(a) + floor(uTime * 6.0)));
     return c;
   }
-  if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < size.x * 0.5 && hash(floor(a / 2.0) + seed) > 0.8) return mat(m, g, 0.7);
+  if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < size.x * 0.5 && h2 > 0.8) return mat(m, g, 0.7);
   if (lit && abs(q.x) < size.x * 0.2 && q.y > -size.y && tF0.x >= 0.0) { emit = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
   if (burning && abs(q.x) < size.x * 0.45 && tF0.x >= 0.0) { emit = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
   return vec4(0.0);
@@ -402,15 +403,26 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
     else { vec2 gf = uMat[0] == 2 ? g * vec2(1.0, 0.5) : g; bm = uMat[0]; bg = gf; bl = fract(gf); bc = ivec2(floor(gf)); }
   } else if (uOverlay == 0 && (kind == 1 || kind == 2)) wallMaterial(kind, band, g, local, cell, bm, bg, bl, bc);
   vec3 mc = bm >= 0 ? material(bm, bg, bl, bc) : vec3(0.0);
+  // the base's noise, once: up to three fbm values and one noise the cell's kind reads — the floor's heather and its snow
+  // or puddles, its road; the rock face's skyline, grain and seams; a roof's or a house front's; the far hills' line
+  bool hills = kind == 4 || kind > 7;
+  int need = kind == 5 ? 3 : kind == 0 ? 2 : hills ? 1 : 0;
+  vec3 bf = vec3(0.0);
+  for (int j = 0; j < 3 + ROLL; j++) {
+    if (j >= need) continue;
+    float v = fbm(kind == 5 ? (j == 0 ? vec2(g.x * 0.6, 3.0) : j == 1 ? g : g * 3.0) : kind == 0 ? (j == 0 ? g * 1.3 : uWeather == 3 ? g * 2.1 : g * 1.7 + 4.0) : vec2(g.x * 0.35, 7.0));
+    if (j == 0) bf.x = v; else if (j == 1) bf.y = v; else bf.z = v;
+  }
+  float bn = kind == 0 || kind == 6 || kind == 7 || hills ? noise(kind == 0 ? ap * 0.3 : kind == 6 ? vec2(ap.x * 0.5, ap.y * 2.0) : kind == 7 ? ap * 0.4 : ap * 0.2) : 0.0;
   vec3 c;
   bool horizon = false;
   if (uOverlay == 1) { sky = true; c = vec3(0.0); }
   else if (kind == 3) { sky = true; c = vec3(0.0); }
-  else if (kind == 0) c = drawFloor(d, g, local, cell, ap, mc, sd);
+  else if (kind == 0) c = drawFloor(d, g, local, cell, ap, mc, sd, bf, bn);
   else if (kind == 1 || kind == 2) c = drawWall(kind, band, g, local, cell, ap, mc, sky);
-  else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, sky);
-  else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, sky, emit);
-  else { c = drawHorizon(d, g, local, cell, ap, sky); horizon = !sky; }
+  else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, bf, sky);
+  else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, bn, sky, emit);
+  else { c = drawHorizon(d, g, local, cell, ap, bf, bn, sky); horizon = !sky; }
   // the sky's colour, once: the sky itself, or the haze the far hills take from it
   float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y);
   vec3 skyC = horizon || (sky && uOverlay == 0) ? skyColor(horizon ? 1.0 : (pq.y - top) / max(0.01, bottom - top), ap) : vec3(0.0);

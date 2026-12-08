@@ -108,14 +108,15 @@ vec4 boulderAt(vec2 q, vec2 c, float r, float seed, vec2 g, bool prop) {
   return vec4(0.0);
 }
 
-vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out vec3 e) {
+// h2, h3: h2 and h3, which many shapes read (the caller's, once)
+vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, float h2, float h3, out vec3 e) {
   e = vec3(0.0);
   bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
   vec2 q = a - vec2(size.x * 0.5, size.y);
   float hw = size.x * 0.5;
   int cover = uMat[1], wallM = uMat[3];
   bool inside = uLayout == 0;
-  if (burning && tF0.x >= 0.0 && hash(floor(a / 2.0) + seed) > 0.25) { e = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
+  if (burning && tF0.x >= 0.0 && h2 > 0.25) { e = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
 
   if (shape == 1) { // tower
     if (uTower == 0) { // a timber headframe: raking legs, braces, a sheave wheel at the head
@@ -133,7 +134,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
       bool leg = (abs(q.x + lx) < 1.5 || abs(q.x - lx) < 1.5) && q.y < 0.0 && q.y > top;
       bool deck = abs(q.x) < 9.0 && q.y > top - 1.0 && q.y < top + 2.0;
       bool beam = false, brace = false;
-      for (int k = 0; k < 3; k++) {
+      for (int k = 0; k < 3 + ROLL; k++) {
         float y0 = -6.0 - float(k) * (-top - 6.0) / 3.0, y1 = y0 - (-top - 6.0) / 3.0;
         float x0 = mix(hw - 3.0, 5.0, clamp(y0 / top, 0.0, 1.0)), x1 = mix(hw - 3.0, 5.0, clamp(y1 / top, 0.0, 1.0));
         if (abs(q.y - y0) < 1.0 && abs(q.x) < x0) beam = true;
@@ -150,11 +151,11 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
     float w = mix(12.0, 10.0, clamp(-q.y / size.y, 0.0, 1.0));
     if (abs(q.x) < w && q.y < 0.0 && q.y > -size.y + 8.0) {
       if (abs(q.x) < 1.5 && q.y > -size.y * 0.66 && q.y < -size.y * 0.5) { if (lit) { e = vec3(1.0, 0.75, 0.4); return vec4(0.0, 0.0, 0.0, 1.0); } return vec4(HOLE, 1.0); }
-      if (broken && q.y < -size.y + 18.0 && hash(floor(a / 3.0) + seed) > 0.55) return vec4(0.0);
+      if (broken && q.y < -size.y + 18.0 && h3 > 0.55) return vec4(0.0);
       return mat(wallM == 2 ? 1 : wallM, g * vec2(1.0, 1.4), q.x > w * 0.35 ? 0.7 : 1.0);
     }
     if (abs(q.x) < 13.0 && q.y <= -size.y + 8.0 && q.y > -size.y + 1.0 && (q.y > -size.y + 5.0 || mod(floor((q.x + 13.0) / 4.0), 2.0) == 0.0)) {
-      if (broken && hash(floor(a / 3.0) + seed) > 0.5) return vec4(0.0);
+      if (broken && h3 > 0.5) return vec4(0.0);
       return mat(1, g, 1.1);
     }
     return vec4(0.0);
@@ -192,7 +193,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
     }
     if (open) { if (q.x < -ow + 3.0) return mat(2, g, 0.7); return vec4(HOLE, 1.0); }
     if (shape == 3 && !closed) return vec4(HOLE, 1.0);
-    if (broken && hash(floor(a / 3.0) + seed) > 0.6) return vec4(HOLE, 1.0);
+    if (broken && h3 > 0.6) return vec4(HOLE, 1.0);
     if (abs(q.y + oh * 0.3) < 0.9 || abs(q.y + oh * 0.75) < 0.9) return vec4(IRON * 1.3, 1.0);
     return mat(2, vec2(g.y, g.x), mod(q.x, 4.0) < 1.0 ? 0.6 : 1.0);
   }
@@ -247,7 +248,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
       return vec4(HOLE, 1.0);
     }
     if (abs(q.y + oh + 3.0) < 1.5 && abs(q.x) < hw - 1.0) return mat(2, g, 0.9); // the mantel
-    if (broken && q.y < -size.y * 0.7 && hash(floor(a / 3.0) + seed) > 0.5) return vec4(0.0);
+    if (broken && q.y < -size.y * 0.7 && h3 > 0.5) return vec4(0.0);
     return mat(1, g * vec2(1.0, 1.3), q.y < -size.y * 0.55 ? 0.8 : 1.0);
   }
   if (shape == 10) { // a table with a candle (lit or not) and a mug
@@ -266,13 +267,13 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
     if (inside) {
       if (abs(q.x) < tw + 1.0 && q.y > -16.0 && q.y < -13.0) return mat(2, g, 1.3);
       if (abs(q.x) < tw && q.y >= -13.0 && q.y < 0.0) { vec4 m = mat(2, vec2(g.y, g.x), 0.75); if (mod(q.x + tw, 8.0) < 1.0) tK.y = 0.6; return m; }
-      for (int k = 0; k < 3; k++) { float x = -tw + 5.0 + float(k) * tw * 0.7; if (abs(q.x - x) < 1.5 && q.y < -16.0 && q.y > -20.0) return vec4(vec3(0.42, 0.33, 0.24) * (1.0 + float(k) * 0.1), 1.0); }
+      for (int k = 0; k < 3 + ROLL; k++) { float x = -tw + 5.0 + float(k) * tw * 0.7; if (abs(q.x - x) < 1.5 && q.y < -16.0 && q.y > -20.0) return vec4(vec3(0.42, 0.33, 0.24) * (1.0 + float(k) * 0.1), 1.0); }
       return vec4(0.0);
     }
     float top = -size.y + 2.0;
     if ((abs(q.x + tw) < 1.0 || abs(q.x - tw) < 1.0) && q.y < 0.0 && q.y > top) return mat(2, g, 0.7);
     if (abs(q.x) < tw + 2.0 - (q.y - top) * 0.15 && q.y >= top && q.y < top + 8.0) {
-      if (broken && hash(floor(a / 3.0) + seed) > 0.55) return vec4(0.0);
+      if (broken && h3 > 0.55) return vec4(0.0);
       bool stripe = mod(floor((q.x + tw) / 4.0), 2.0) == 0.0;
       vec3 cloth = seed > 0.5 ? vec3(0.62, 0.22, 0.18) : vec3(0.24, 0.40, 0.30);
       return vec4((stripe ? cloth : vec3(0.82, 0.78, 0.66)) * (q.y > top + 6.0 ? 0.7 : 1.0), 1.0);
@@ -291,15 +292,15 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
       if (b.a > 0.0 || (k > 0 && size.x <= 20.0)) continue;
       b = barrelAt(k == 2 ? q + vec2(0.0, 8.0) : q, size.x > 20.0 ? (k == 0 ? -6.0 : k == 1 ? 6.0 : 0.0) : 0.0, g);
     }
-    if (broken && b.a > 0.0 && hash(floor(a / 3.0) + seed) > 0.65) return vec4(0.0);
+    if (broken && b.a > 0.0 && h3 > 0.65) return vec4(0.0);
     return b;
   }
   if (shape == 13) { // a crate or an iron-bound chest; a larger one is two stacked
-    for (int k = 0; k < 2; k++) {
+    for (int k = 0; k < 2 + ROLL; k++) {
       if (k == 1 && size.x < 20.0) break;
       vec2 p = k == 0 ? q - vec2(size.x > 20.0 ? -5.0 : 0.0, 0.0) : q - vec2(6.0, -9.0);
       if (abs(p.x) < 6.0 && p.y > -10.0 && p.y < 0.0) {
-        if (broken && hash(floor(a / 3.0) + seed) > 0.6) return vec4(0.0);
+        if (broken && h3 > 0.6) return vec4(0.0);
         if (open && p.y < -5.0 && abs(p.x) < 4.0) return vec4(HOLE, 1.0);
         if (abs(p.y + 6.5) < 0.7) return vec4(IRON, 1.0);
         if (abs(p.x) > 4.8 || p.y > -1.2 || p.y < -8.8) return vec4(IRON * 1.4, 1.0);
@@ -329,7 +330,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
   }
   if (shape == 15) { // a post: a lantern or a torch when lit or unlit, a signpost alone, a row of stakes when large
     if (size.x > 20.0) {
-      for (int k = 0; k < 4; k++) {
+      for (int k = 0; k < 4 + ROLL; k++) {
         float x = -hw + 6.0 + float(k) * (size.x - 12.0) / 3.0;
         float h = 12.0 + hash(vec2(float(k), seed)) * 8.0;
         float lean = (hash(vec2(seed, float(k))) - 0.5) * 0.3;
@@ -354,14 +355,14 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
     if (abs(q.x - 2.0) < 0.5 && q.y > -20.0 && q.y < -14.0) return vec4(0.2, 0.18, 0.16, 1.0);
     float rt = -size.y + 1.0;
     if (q.y >= rt && q.y < rt + 6.0 && abs(q.x) < rx + 4.0 - (rt + 6.0 - q.y) * 1.2) {
-      if (broken && hash(floor(a / 3.0) + seed) > 0.5) return vec4(0.0);
+      if (broken && h3 > 0.5) return vec4(0.0);
       return mat(2, g * vec2(2.0, 1.0), mod(q.y, 2.0) < 1.0 ? 0.75 : 0.95);
     }
     return vec4(0.0);
   }
   if (shape == 17) { // a bridge: a plank deck on piles with a rail; broken, only the (charred) piles stand
     float dw = hw - 1.0;
-    for (int k = 0; k < 4; k++) {
+    for (int k = 0; k < 4 + ROLL; k++) {
       float x = -dw + 3.0 + float(k) * (2.0 * dw - 6.0) / 3.0;
       float h = broken ? 7.0 + hash(vec2(float(k), seed)) * 9.0 : 12.0;
       if (abs(q.x - x) < 1.6 && q.y < 0.0 && q.y > -h) return mat(2, vec2(g.y, g.x), broken ? 0.32 : 0.7);
@@ -373,7 +374,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
     return vec4(0.0);
   }
   if (shape == 18) { // a ford: flat stones across the water (the stream is the floor's), stakes marking the shallows
-    for (int k = 0; k < 6; k++) {
+    for (int k = 0; k < 6 + ROLL; k++) {
       float x = -hw + 6.0 + float(k) * (size.x - 12.0) / 5.0;
       float y = -size.y * 0.45 + sin(float(k) * 1.7 + seed * 6.0) * 2.5;
       vec2 d = (q - vec2(x, y)) / vec2(4.2, 2.3);
@@ -384,7 +385,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
         return m;
       }
     }
-    for (int k = 0; k < 2; k++) {
+    for (int k = 0; k < 2 + ROLL; k++) {
       float x = k == 0 ? -hw + 2.0 : hw - 2.0;
       if (abs(q.x - x) < 1.0 && q.y < -size.y * 0.3 && q.y > -size.y * 0.3 - 13.0) return mat(2, vec2(g.y, g.x), 0.65);
     }
@@ -427,7 +428,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
     if (body && door) return vec4(HOLE, 1.0);
     if (body) return mat(wallM, g, q.x > hw * 0.5 ? 0.7 : 0.95);
     if (!broken && q.y <= top && q.y > top - 5.0 && abs(q.x) < hw - (top - q.y) * 1.5) return mat(2, g * vec2(2.0, 1.0), 0.8);
-    if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < hw && hash(floor(a / 2.0) + seed) > 0.6) return mat(2, g, 0.5);
+    if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < hw && h2 > 0.6) return mat(2, g, 0.5);
     return vec4(0.0);
   }
   if (shape == 21) { // a cart, side on: a box on its one big wheel, the shafts out to the right
@@ -448,7 +449,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
   if (shape == 22) { // a rack of spears
     if ((abs(q.x + hw + 3.0) < 1.0 || abs(q.x - hw + 3.0) < 1.0) && q.y < 0.0 && q.y > -16.0) return mat(2, g, 0.7);
     if ((abs(q.y + 14.0) < 0.8 || abs(q.y + 4.0) < 0.8) && abs(q.x) < hw - 2.0) return mat(2, g, 0.85);
-    for (int k = 0; k < 4; k++) {
+    for (int k = 0; k < 4 + ROLL; k++) {
       float x = -hw + 4.5 + float(k) * (size.x - 9.0) / 3.0;
       if (broken && hash(vec2(float(k), seed)) > 0.5) continue;
       if (abs(q.x - x) < 0.6 && q.y < -1.0 && q.y > -size.y + 5.0) return mat(2, vec2(g.y, g.x), 0.9);
@@ -458,11 +459,11 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
   }
   if (shape == 23) { // an altar: a stone block, a cloth, two candles
     if (abs(q.x) < hw - 4.0 && q.y < 0.0 && q.y > -14.0) {
-      if (broken && hash(floor(a / 3.0) + seed) > 0.6) return vec4(0.0);
+      if (broken && h3 > 0.6) return vec4(0.0);
       if (abs(q.x) < hw * 0.35 && q.y < -6.0) return vec4(vec3(0.55, 0.16, 0.20) * (q.y < -12.0 ? 1.2 : 1.0), 1.0);
       return mat(1, g, q.y < -12.0 ? 1.25 : 0.85);
     }
-    for (int k = 0; k < 2; k++) {
+    for (int k = 0; k < 2 + ROLL; k++) {
       float x = k == 0 ? -hw + 7.0 : hw - 7.0;
       if (abs(q.x - x) < 0.9 && q.y <= -14.0 && q.y > -19.0) return vec4(0.92, 0.88, 0.78, 1.0);
       vec3 f = k == 0 ? tF0 : tF1;
@@ -474,7 +475,7 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, out 
     float bw = hw - 1.0;
     if (abs(q.x) < bw && q.y > -9.0 && q.y < -2.0) {
       if (q.x < -bw + 6.0 && q.y < -5.0) return vec4(0.86, 0.84, 0.78, 1.0);
-      if (broken && hash(floor(a / 3.0) + seed) > 0.65) return vec4(0.0);
+      if (broken && h3 > 0.65) return vec4(0.0);
       if (q.x > -bw + 6.0 && q.y < -4.0) return vec4(vec3(0.48, 0.24, 0.20) * (0.85 + 0.15 * hash(floor(a / 2.0))), 1.0);
       return mat(2, g, 0.8);
     }
