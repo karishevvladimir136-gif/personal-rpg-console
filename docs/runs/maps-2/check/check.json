@@ -1,0 +1,383 @@
+{
+  "base": "http://127.0.0.1:3311",
+  "viewport": "1440x900",
+  "at": "2026-12-08T20:43:47.681Z",
+  "pass": true,
+  "results": [
+    {
+      "part": "setup",
+      "name": "the game route mounts the play surface on the synthetic campaign",
+      "ok": true,
+      "detail": "first view: scene"
+    },
+    {
+      "part": "1",
+      "name": "Pins: every thing the pass found surely stands on the pass's point, not the sketch's",
+      "ok": true,
+      "detail": "5/5 on the known answer (quay-door, hearth, chandelier, candle-table, stairs)"
+    },
+    {
+      "part": "1",
+      "name": "Pins: one found unsure and one not found keep the sketch's point and are «approx.»",
+      "ok": true,
+      "detail": "counter: (0.38, 0.47) approx=1; barrels: (0.22, 0.65) approx=1"
+    },
+    {
+      "part": "2",
+      "name": "Scene tab: every person present carries a portrait disc (the NPC's drawn on demand)",
+      "ok": true,
+      "detail": "Landlady Ilsa (portrait), Corwin Hale (portrait), Ardal (portrait)"
+    },
+    {
+      "part": "2",
+      "name": "Map tab: every person present a portrait disc, 40 px",
+      "ok": true,
+      "detail": "Landlady Ilsa (6, 2) portrait; Corwin Hale (16, 7) portrait; Ardal (15, 7) portrait"
+    },
+    {
+      "part": "3",
+      "name": "In sight: the real DM's list of turn 7 drawn on the place from above",
+      "ok": true,
+      "detail": "unlit flat lighter [boat] (15, 0) water:own · 200 ft; man at the lighter's stern, watching the quay [person] (14, 0) · 200 ft; second man aboard the lighter [person] (16, 0) · 195 ft; two lightermen at the far bollard [person] (19, 7) · 60 ft"
+    },
+    {
+      "part": "3",
+      "name": "In sight: the lighter on the water at the grid's top edge, 200 ft up",
+      "ok": true,
+      "detail": "cell (15, 0), water own, 200 ft"
+    },
+    {
+      "part": "3",
+      "name": "In sight: each marker named, the far ones with the arrow and the distance",
+      "ok": true,
+      "detail": "unlit flat lighter · ↑ 200 ft | man at the lighter's stern, watching the quay · ↑ 200 ft | second man aboard the lighter · ↑ 195 ft | two lightermen at the far bollard · → 60 ft"
+    },
+    {
+      "part": "3",
+      "name": "In sight: things side by side (the lighter and the men aboard) — no name covers another",
+      "ok": true,
+      "detail": "4 names apart"
+    },
+    {
+      "part": "3",
+      "name": "In sight: the hover names the thing on its cell",
+      "ok": true,
+      "detail": "hover «unlit flat lighter»"
+    },
+    {
+      "part": "2",
+      "name": "Town tab: the hero's and the companion's portrait discs on the stop, 32 px",
+      "ok": true,
+      "detail": "hero 32 px; companions: Corwin Hale"
+    },
+    {
+      "part": "4",
+      "name": "Town tab: the walker's figure is not drawn where the discs stand",
+      "ok": true,
+      "detail": "data-walker=0"
+    },
+    {
+      "part": "2",
+      "name": "Story rail: the place from above with every person a portrait disc",
+      "ok": true,
+      "detail": "3 discs"
+    },
+    {
+      "part": "3",
+      "name": "Story rail: the things in sight on the rail's map too",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "1",
+      "name": "Story rail: the thumbnail's markers stand on the pass's points",
+      "ok": true,
+      "detail": "5 of 7 markers on moved things; approx: counter, barrels"
+    },
+    {
+      "part": "3",
+      "name": "After the beat: the lighter is gone (the next turn's list, the real DM's)",
+      "ok": true,
+      "detail": "now: two lightermen at the far bollard [person]; lightermen's skiff tied at the bollard [boat]; sound of a pole knocking, moving away up the reach [object]"
+    },
+    {
+      "part": "3",
+      "name": "A turn with nothing in sight leaves the place from above without markers",
+      "ok": true,
+      "detail": "0 things"
+    },
+    {
+      "part": "2",
+      "name": "Fight: the hero's and the companion's portraits as discs",
+      "ok": true,
+      "detail": "view=battle; 5 token pictures"
+    },
+    {
+      "part": "2",
+      "name": "Fight: a foe-kind token — both dock hands carry the dock hand's token, the constable his kind's",
+      "ok": true,
+      "detail": "Dock hand 1 → dock hand token; Constable Harl → constable token"
+    },
+    {
+      "part": "2",
+      "name": "Fight: a kind with no token yet keeps the figure and is asked for once",
+      "ok": true,
+      "detail": "Silt (cutthroat): figure; asked 1×"
+    },
+    {
+      "part": "2",
+      "name": "Fight: the token pictures were loaded by the renderer",
+      "ok": true,
+      "detail": "7 pictures served"
+    },
+    {
+      "part": "6",
+      "name": "No page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "6",
+      "name": "Nothing left the machine",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "6",
+      "name": "Every request answered by the stand-in",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pins": {
+    "answer": {
+      "quay-door": {
+        "x": 0.1,
+        "y": 0.39
+      },
+      "hearth": {
+        "x": 0.74,
+        "y": 0.35
+      },
+      "chandelier": {
+        "x": 0.47,
+        "y": 0.12
+      },
+      "candle-table": {
+        "x": 0.92,
+        "y": 0.66
+      },
+      "stairs": {
+        "x": 0.97,
+        "y": 0.29
+      }
+    },
+    "unsure": "counter",
+    "notFound": "barrels",
+    "step": {
+      "dx": 0.04,
+      "dy": -0.03
+    },
+    "points": {
+      "quay-door": {
+        "x": 0.1,
+        "y": 0.39,
+        "approx": 0
+      },
+      "counter": {
+        "x": 0.38,
+        "y": 0.47,
+        "approx": 1
+      },
+      "barrels": {
+        "x": 0.22,
+        "y": 0.65,
+        "approx": 1
+      },
+      "hearth": {
+        "x": 0.74,
+        "y": 0.35,
+        "approx": 0
+      },
+      "chandelier": {
+        "x": 0.47,
+        "y": 0.12,
+        "approx": 0
+      },
+      "candle-table": {
+        "x": 0.92,
+        "y": 0.66,
+        "approx": 0
+      },
+      "stairs": {
+        "x": 0.97,
+        "y": 0.29,
+        "approx": 0
+      },
+      "person-ilsa": {
+        "x": 0.31,
+        "y": 0.4,
+        "approx": 0
+      },
+      "person-corwin": {
+        "x": 0.8,
+        "y": 0.8,
+        "approx": 0
+      }
+    }
+  },
+  "inSight": {
+    "t7": [
+      {
+        "name": "unlit flat lighter",
+        "kind": "boat",
+        "bearing": {
+          "direction": "n",
+          "feet": 200
+        }
+      },
+      {
+        "name": "man at the lighter's stern, watching the quay",
+        "kind": "person",
+        "bearing": {
+          "direction": "n",
+          "feet": 200
+        }
+      },
+      {
+        "name": "second man aboard the lighter",
+        "kind": "person",
+        "bearing": {
+          "direction": "n",
+          "feet": 195
+        }
+      },
+      {
+        "name": "two lightermen at the far bollard",
+        "kind": "person",
+        "bearing": {
+          "direction": "e",
+          "feet": 60
+        }
+      }
+    ],
+    "leave": [
+      {
+        "name": "two lightermen at the far bollard",
+        "kind": "person",
+        "bearing": {
+          "direction": "e",
+          "feet": 60
+        }
+      },
+      {
+        "name": "lightermen's skiff tied at the bollard",
+        "kind": "boat",
+        "bearing": {
+          "direction": "e",
+          "feet": 60
+        }
+      },
+      {
+        "name": "sound of a pole knocking, moving away up the reach",
+        "kind": "object",
+        "bearing": {
+          "direction": "n",
+          "feet": 220
+        },
+        "moving": true
+      }
+    ],
+    "drawn": [
+      [
+        "unlit flat lighter",
+        "boat",
+        15,
+        0,
+        "own",
+        200,
+        0
+      ],
+      [
+        "man at the lighter's stern, watching the quay",
+        "person",
+        14,
+        0,
+        "",
+        200,
+        0
+      ],
+      [
+        "second man aboard the lighter",
+        "person",
+        16,
+        0,
+        "",
+        195,
+        0
+      ],
+      [
+        "two lightermen at the far bollard",
+        "person",
+        19,
+        7,
+        "",
+        60,
+        0
+      ]
+    ],
+    "after": [
+      [
+        "two lightermen at the far bollard",
+        "person",
+        19,
+        7
+      ],
+      [
+        "lightermen's skiff tied at the bollard",
+        "boat",
+        19,
+        6
+      ],
+      [
+        "sound of a pole knocking, moving away up the reach",
+        "object",
+        15,
+        0
+      ]
+    ]
+  },
+  "api": {
+    "requests": 162,
+    "kindsAsked": [
+      "fight"
+    ],
+    "byEndpoint": {
+      "GET /api/campaigns/{id}/play": 5,
+      "GET /api/place/look": 10,
+      "GET /api/campaigns/{id}/map-layout": 5,
+      "GET /api/campaigns/{id}/dm-settings": 10,
+      "GET /api/campaigns/{id}/memory": 10,
+      "GET /api/music state": 5,
+      "GET /api/music scene": 8,
+      "GET /api/campaigns/{id}/live2d": 30,
+      "GET /api/visual-frame pictures": 11,
+      "GET /api/campaigns/{id}": 5,
+      "GET /api/visual-frame picture": 16,
+      "POST /api/place/map": 10,
+      "POST /api/place/prepare": 20,
+      "POST /api/visual-frame pictures.autopilot": 5,
+      "GET /api/place/picture": 6,
+      "POST /api/place/sketch": 5,
+      "POST /api/visual-frame pictures.kinds": 1
+    }
+  },
+  "screenshots": [
+    "maps-2-scene-pins-1440.png",
+    "maps-2-map-in-sight-1440.png",
+    "maps-2-town-1440.png",
+    "maps-2-story-1440.png",
+    "maps-2-map-after-1440.png",
+    "maps-2-fight-1440.png"
+  ]
+}

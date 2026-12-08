@@ -237,12 +237,30 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   for (const row of discBoxes) tokenBoxes.push({ key: `disc-${row.ref}`, left: row.left, top: row.top, width: row.size, height: row.size });
   // MAPS_2 Part 3: each thing in sight on its cell — a marker of its kind (a boat on water), its name under it, and for a
   // thing past the grid's edge the arrow and the distance; never under a feature's name
-  const thingBoxes = layout && things ? things.map((row) => {
-    const at = cellCentreCss(layout, row.x, row.y), px = Math.round(Math.max(18, Math.min(40, at.size * 0.92)));
-    const text = row.beyond ? `${row.name} · ${COMPASS_ARROW[row.beyond.direction]} ${row.beyond.feet} ${state.language === "ru" ? "фт" : "ft"}` : row.name;
-    const width = Math.min(220, Math.max(px, Math.round(text.length * 6.4 + 10))), height = 16;
-    return { ...row, text, size: px, left: at.left - px / 2, top: at.top - px / 2, label: { left: Math.max(0, Math.min((size?.w ?? width) - width, at.left - width / 2)), top: at.top + px / 2 + 1, width, height } };
-  }) : [];
+  // Each thing's name under its marker; things side by side (a boat and the people aboard) take turns above and below,
+  // a row further out when both are taken, so no name hides another or a marker.
+  const thingBoxes = (() => {
+    if (!layout || !things) return [];
+    const marks = things.map((row) => {
+      const at = cellCentreCss(layout, row.x, row.y), px = Math.round(Math.max(18, Math.min(40, at.size * 0.92)));
+      return { row, at, px, box: { left: at.left - px / 2, top: at.top - px / 2, width: px, height: px } };
+    });
+    type Box = { left: number; top: number; width: number; height: number };
+    const hit = (a: Box, b: Box) => a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
+    const taken: Box[] = [];
+    return marks.map(({ row, at, px, box }) => {
+      const text = row.beyond ? `${row.name} · ${COMPASS_ARROW[row.beyond.direction]} ${row.beyond.feet} ${state.language === "ru" ? "фт" : "ft"}` : row.name;
+      const width = Math.min(220, Math.max(px, Math.round(text.length * 6.4 + 10))), height = 16;
+      const left = Math.max(0, Math.min((size?.w ?? width) - width, at.left - width / 2));
+      const below = at.top + px / 2 + 1, above = at.top - px / 2 - 1 - height;
+      const tops = [below, above, below + height + 1, above - height - 1, below + 2 * (height + 1), above - 2 * (height + 1)]
+        .filter((top) => top >= 0 && top + height <= (size?.h ?? Infinity));
+      const label = tops.map((top) => ({ left, top, width, height })).find((cand) => !taken.some((was) => hit(cand, was)) && !marks.some((mark) => hit(cand, mark.box)))
+        ?? { left, top: below, width, height };
+      taken.push(label);
+      return { ...row, text, size: px, left: box.left, top: box.top, label };
+    });
+  })();
   for (const row of thingBoxes) tokenBoxes.push({ key: `thing-${row.key}`, left: row.left, top: row.top, width: row.size, height: row.size }, { key: `thing-label-${row.key}`, ...row.label });
   const gridButtonBox = size ? { left: 0, top: size.h - 56, width: 56, height: 56 } : null;
   const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
@@ -251,7 +269,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   })), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h }), gridButtonBox], { width: size.w, height: size.h }) : [];
 
   return (
-    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-begun={begun} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length} data-things={JSON.stringify(thingBoxes.map((row) => [row.name, row.kind, row.x, row.y, row.water ?? "", row.beyond ? row.beyond.feet : 0, row.moving ? 1 : 0]))}
+    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-begun={begun} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length} data-portraits={JSON.stringify(state.tokens.filter((row) => row.portrait).map((row) => [row.id, row.portrait!.key, row.portrait!.shape ?? ""]))} data-things={JSON.stringify(thingBoxes.map((row) => [row.name, row.kind, row.x, row.y, row.water ?? "", row.beyond ? row.beyond.feet : 0, row.moving ? 1 : 0]))}
       data-marked={markedKey} data-rulers={ruler ? "1" : "0"}
       data-discs={JSON.stringify(discBoxes.map((row) => [row.ref, row.x, row.y, Math.round(row.left + row.size / 2 + ruler), Math.round(row.top + row.size / 2 + ruler), row.portrait ? 1 : 0]))}
       data-hotspot-cells={hotspots ? JSON.stringify(hotspots.map((row) => [row.key, row.cells.map(([x, y]) => `${x},${y}`).join(" ")])) : undefined}
