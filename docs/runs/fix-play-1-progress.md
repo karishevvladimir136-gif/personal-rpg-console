@@ -33,4 +33,5 @@ touches `src/components/live2d/engine/*`, not only live2d-gl and the place lifec
 - The answer to a refused `finish_turn` thinks at the turn's depth (fix run A3's rule kept; found by the full suite).
 - The interface-line case: the stand-in DM's «[stand-in: untold roll by <name>]», a PGlite loop test, the opt-in
   Game-screen test (skips here: no Docker), and `scripts/engine/fix-play-1-check.mjs` on the synthetic turn preview.
-- Gates: see the report.
+- Gates on 096f6a74: typecheck pass; lint 0/0; full suite 3,343 pass, 0 fail, 28 skipped; build pass; headless 10/10.
+- Stopped here, as the task says: the report is written; next is the owner's read and the «Needs the owner» answers.

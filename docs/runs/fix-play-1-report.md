@@ -1,7 +1,7 @@
 # FIX_PLAY_1 — the DM layer after the first real game — report
 
-1. **Branch `claude/fix-play-1`, commit `@@COMMIT@@`**, from `origin/claude/play-2b` (527cbc80). `origin/claude/play-2b-hotfix` was **not merged**: it also touches `src/components/live2d/engine/*`, not only live2d-gl and the place lifecycle.
-2. **Part 1 pass · Part 2 pass, turn 7 partial · Part 3 partial ((d) ran on 2 of 4 turns — budget) · Part 4 @@GATES@@.** Every Part 3 roll turn first ended on the card (10 of 10) and the structural check caught each one; 7 stayed untold after the old retry, of which Haiku saw 1. On the real DM the refused `finish_turn` now gets the outcome told.
+1. **Branch `claude/fix-play-1`, code at commit `096f6a74`** (every gate ran on it; the commits after it change documents only), from `origin/claude/play-2b` (527cbc80). `origin/claude/play-2b-hotfix` was **not merged**: it also touches `src/components/live2d/engine/*`, not only live2d-gl and the place lifecycle.
+2. **Part 1 pass · Part 2 pass, turn 7 partial · Part 3 partial ((d) ran on 2 of 4 turns — budget) · Part 4 pass (turn 7 partial): typecheck, zero-warning lint, full suite 3,343 pass / 0 fail / 28 skipped, build, headless 10/10.** Every Part 3 roll turn first ended on the card (10 of 10) and the structural check caught each one; 7 stayed untold after the old retry, of which Haiku saw 1. On the real DM the refused `finish_turn` now gets the outcome told.
 3. **Part 3: no single cause** (table below). Fragments in speech appear in (a), (b) and (c) alike (6, 5, 6); turning the voice layer off (b) or the detail rule off (c) does not clearly fix lines 1–3. The likely driver is the companion's «terse» profile read as fragments, which also travels in the Character Model, so (b) still carried it. The amended layer (d): 0 fragments, 0 idiom, 0 dialect in the turns it ran. On its two Part 3 turns nobody spoke, so it is not yet proven on the same four turns.
 4. **Cost ledger: $4.81 of $8** — Part 3 $4.08 (cap $4: the last call in flight crossed the guard by $0.08), Part 4 $0.72 (cap $1), Parts 1–2 $0. 71 calls, all through OpenRouter pinned to Anthropic, no fallbacks; 2 calls refused by the guard.
 5. **Written by Claude Opus 5.5** (the session's configured and last-served model, as the session itself reports; Fable 5.2 was not the session's model).
@@ -58,7 +58,7 @@ Totals on the four turns: fragments **a 6 · b 5 · c 6 · d 0** (d: no speech o
 - **Amendment 16:** the threshold rule holds in time (roles.ts, EN and RU). A beat ends the moment something the hero could act on comes into perception, and «I wait» is not leave to live out minutes. **Turn 7 on the real DM («i wait»): partial.** The DM passed one minute and stopped at the boat with the figure at the stern looking at the hero. But it carried the boat one step further (it «slides off the bank» into the fog; the fixture's plan note says they cast off) before Bess's two options and the choice chips. The stage expected the turn to end at «…at the quay, at you. What do you do?».
 - **Out-of-game text** is taken out of the prose and shown under it as a grey, labelled «Out of game» line.
 
-## Part 4 — proof (≤ $1) — @@GATES_SHORT@@
+## Part 4 — proof (≤ $1) — pass; turn 7 partial
 - **Real-model proofs** (`docs/runs/fix-play-1/proof/`): turn 7 (partial, above), turn 8 (15-cont pass), and the Part 1 retry path. Before the refusal, the outcome stayed untold even after the ask (`d-tr-before-refusal.json`). After it, the DM wrote after the card «The failed search stands: by lantern light in this fog the ground near the gap tells you nothing more than the empty space itself.» It was told, so no interface line, and the «Outcome:» line mirrors it (`d-tr.json`).
 - **Found by the first full suite run** (4 older tests failed; all four now pass, and the fixes are in the loop, not only in the tests):
   - The request that answers the refused `finish_turn` ran at the lighter continuation depth. That undid fix run A3 («narrate the outcome» thinks at the turn's own depth). Now the refusal counts as that ask (0eb3399f).
@@ -68,7 +68,12 @@ Totals on the four turns: fragments **a 6 · b 5 · c 6 · d 0** (d: no speech o
   - The stand-in DM gains one hook: «[stand-in: untold roll by <name>]» in the player's words makes it roll for that character and tell nothing after the card. A PGlite test plays that turn through the real loop: the card waits for the die, the first `finish_turn` is refused, the second is accepted and the card is marked.
   - `tests/game-screen-headless.test.mjs` now plays that turn on a sandbox and asserts the line under the card. In this container it skips: there is no Docker daemon, so no sandbox.
   - To check the rendering here anyway, the synthetic turn preview gained an untold card, a ruled card with its «Outcome:» line, and the game screen's timeline with an out-of-game note. `scripts/engine/fix-play-1-check.mjs` checks them headless on a production build: **10 of 10 pass**: the line on the card and in the timeline, none on a told card, the ruling's three lines, «Outcome:», the out-of-game note under the prose, Russian, a phone, no page errors and nothing sent off the server. In the preview the timeline's card sits above the prose only because the synthetic turn carries no text position for it (`docs/runs/fix-play-1/checks/`).
-- **Gates on the final code:** @@GATE_LINES@@
+- **Gates on the final code** (096f6a74; every process with the APP_* and *_KEY variables removed, no `.env.local`):
+  - `pnpm typecheck`: pass.
+  - `eslint . --max-warnings 0`: 0 errors, 0 warnings.
+  - `node --test --test-concurrency=2 tests/*.test.mjs`: **3,371 tests — 3,343 pass, 0 fail, 28 skipped** (30 min). The skips: 26 HTTP tests that need `PREVIEW_URL`, 1 opt-in live Supabase test, and the Game-screen test that needs a sandbox.
+  - `pnpm build`: pass.
+  - `scripts/engine/fix-play-1-check.mjs` on that build (`next start` on 127.0.0.1:3118, `LIVE2D_ENGINE_PREVIEW=1`): 10 of 10.
 
 ## Needs the owner — answered in the main room
 1. **The play-2b hotfix is not merged.** `origin/claude/play-2b-hotfix` also changes `src/components/live2d/engine/*`, beyond live2d-gl and the place lifecycle, so the stage rule kept it out. Merge it in its own step, or tell me it is safe to fold in.

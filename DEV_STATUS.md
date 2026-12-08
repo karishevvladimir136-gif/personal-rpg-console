@@ -29,7 +29,8 @@ components too).
   DM's «[stand-in: untold roll by <name>]» for the opt-in Game-screen test; `scripts/engine/fix-play-1-check.mjs`
   10/10 on a production build.
 - **Paid calls:** $4.81 of $8, OpenRouter pinned to Anthropic.
-- **Verification:** @@DEV_GATES@@
+- **Verification** (096f6a74): typecheck pass; lint 0 errors, 0 warnings; full suite 3,371 tests — 3,343 pass, 0 fail,
+  28 skipped (26 need `PREVIEW_URL`, 1 live Supabase, 1 Game-screen sandbox); build pass; headless check 10/10.
 
 ## MERGE_PLAY_2B — effects into the play branch, and the late amendments (`claude/play-2b`) — 2026-12-08
 
