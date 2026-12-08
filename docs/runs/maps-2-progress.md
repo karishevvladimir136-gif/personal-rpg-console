@@ -51,3 +51,21 @@ $4 guard). Synthetic fixtures only. `docs/runs/merge-round-1-report.md` does not
      figure at the stern looking at the hero, then «What do you do?».
    - The leaving turn ($0.135): the fog closes and the lighter leaves the list. The DM also listed a sound as an object.
    - Tests: `tests/maps-2-sight.test.mjs` (7).
+5. **Part 4 — proof.**
+   - `scripts/maps-2/check.mjs` runs on the VIEWS_1 preview page with the same stand-in, plus MAPS_2's records:
+     - a pins pass with a known answer on the inn's painting;
+     - a portrait for every person present;
+     - two foe kinds with tokens and one without;
+     - the real DM's in-sight lists from Part 3, then a turn with an empty list, then a fight.
+   - Result: **24/24** at 1440 × 900, with no page errors, nothing offsite and every request known (the music endpoint is
+     answered as «no music»).
+   - The check found the lighter's name hidden under the names of the men aboard. Names of things side by side now take
+     turns below and above their markers.
+   - Two read-only attributes help the check: `data-hotspot-points` on the painted scene and `data-portraits` on the
+     fight map.
+   - Earlier checks against the same build:
+     - VIEWS_1: 46/46;
+     - FIX_PLAY_1: 10/10;
+     - MERGE_PLAY_2 town: 11/11;
+     - MERGE_PLAY_2B: 41/43. The two misses are VIEWS_1's deliberate square in the town and region hover.
+   - Gates: typecheck 0 errors, lint 0 warnings, build ok, full suite still running at this push (172 of 415 files passed, none failed; the final count follows in the next commit). Code at 58859b2b.

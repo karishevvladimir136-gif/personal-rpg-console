@@ -8,6 +8,30 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MAPS_2 — pins by the painting, faces on the discs, things in sight (`claude/maps-2`) — 2026-12-08
+
+Branch `claude/maps-2` from `origin/claude/play-3` at 26d79826 (MERGE_ROUND_1's later commits are not merged). Parts
+1–4 of `docs/stages/MAPS_2.md` are done; **owner acceptance pending**. Report `docs/runs/maps-2-report.md`; progress
+`docs/runs/maps-2-progress.md`. Spent ≈ $0.76 of $4.
+
+- **Pins by the painting.**
+  - One Haiku vision call per painting version moves each hotspot onto its thing in the picture.
+  - A thing the pass is unsure of keeps its sketch point and says «approx.».
+  - The Scene tab's rings and the Story rail's thumbnail markers follow.
+  - On 21 paintings, pins on their thing went from 109 to 135 of 142.
+- **Faces on the discs.**
+  - Every disc carries its portrait on all four maps; missing portraits of the people present are drawn first.
+  - Foes get one token picture per kind (constable, dock hand…), drawn once per campaign.
+  - The town walker figure is gone. Discs are 32 px on the Town tab and 40 px on the place from above.
+- **Things in sight.**
+  - The DM ends each turn with what the hero sees that is not a record: a boat, a stranger, a light, with a compass
+    bearing and distance.
+  - The place from above draws them, far ones on the edge with an arrow, until a later turn drops them.
+  - The real DM's turn 7 put the lighter 200 ft north and stopped on the man at its stern.
+- **Proof:** the new screen check scores 24/24; typecheck, lint and build are clean; full suite still running at this push (172 of 415 files passed, none failed; the final count follows in the next commit).
+- **Needs the owner:** apply two additive migrations (`202612090201`, `202612090211`), plus the questions at the end
+  of the report.
+
 ## VIEWS_1 — the three views of the game screen (`claude/views-1`) — 2026-12-08
 
 Branch `claude/views-1` from `origin/claude/play-2b`, with hotfix f528635e (fast-forward). Implementation complete
