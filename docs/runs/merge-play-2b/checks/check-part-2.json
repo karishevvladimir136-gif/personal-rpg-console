@@ -1,0 +1,122 @@
+{
+ "base": "http://127.0.0.1:3118",
+ "at": "2026-12-08T03:02:22.908Z",
+ "part": "2",
+ "steps": [
+  {
+   "name": "initiative: one card per combatant in order — the d20, the modifier badge, «= total», party and foe by side",
+   "ok": true,
+   "cards": [
+    "party 15→17",
+    "foe 14→15",
+    "party 9→12",
+    "foe 7→9",
+    "foe 6→6"
+   ]
+  },
+  {
+   "name": "initiative: folded, the fight's order stays as the turn-order row along the picture's top",
+   "ok": true
+  },
+  {
+   "name": "rulers: a number every cell along the top (20) and the left (12), faint, in the margin outside the canvas",
+   "ok": true,
+   "cols": 20,
+   "rows": 12,
+   "firstTop": "0",
+   "firstLeft": "0",
+   "outside": true,
+   "opacity": "rgba(232, 220, 196, 0.44)"
+  },
+  {
+   "name": "hover: «(x, y) · name» on a token, «(x, y)» on a bare cell",
+   "ok": true,
+   "hoverToken": "(5, 8) · Ярвен",
+   "hoverCell": "(1, 10)",
+   "tokens": 5
+  },
+  {
+   "name": "address: «go to (x, y)» typed in the box marks that legal cell; an unreachable one marks nothing",
+   "ok": true,
+   "marked": "0,2",
+   "far": "",
+   "typed": "go to (0, 2)"
+  },
+  {
+   "name": "grid: on by default (quiet); # makes it heavier and back",
+   "ok": true,
+   "before": "reach",
+   "after": "all"
+  },
+  {
+   "name": "radius: the dotted ring in attack and cast mode, the template under the pointer, held while aiming",
+   "ok": true,
+   "attackMode": "attack",
+   "castMode": "cast",
+   "stillCast": "cast"
+  },
+  {
+   "name": "zoom: the wheel zooms about the cursor (the cell under it stays under it)",
+   "ok": true,
+   "zoom": 1.82,
+   "under0": {
+    "x": 14,
+    "y": 3
+   },
+   "under1": {
+    "x": 14,
+    "y": 3
+   }
+  },
+  {
+   "name": "zoom: a drag pans the zoomed field; the rulers follow (fewer numbers on show)",
+   "ok": true,
+   "from": "-178,99",
+   "to": "-198,92",
+   "rulersZoomed": 14
+  },
+  {
+   "name": "zoom: «fit» goes back to the whole field; + zooms in for touch",
+   "ok": true,
+   "fitted": 1,
+   "plus": 1.5
+  },
+  {
+   "name": "phone: the rulers number every cell; + zooms, «fit» comes back",
+   "ok": true,
+   "cols": 20,
+   "rows": 12,
+   "zoom": 1.5
+  },
+  {
+   "name": "region: the hover names the mark (no cell address); the wheel zooms, «fit» comes back",
+   "ok": true,
+   "hover": "Vell's Reach · visited",
+   "zoom": 1.82,
+   "back": 1
+  },
+  {
+   "name": "town: the hover names the mark (no cell address); the wheel zooms, «fit» comes back",
+   "ok": true,
+   "hover": "the Mine Office · known",
+   "zoom": 1.82,
+   "back": 1
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "no request leaves the site",
+   "ok": true,
+   "offsite": []
+  }
+ ],
+ "errors": [],
+ "offsite": [],
+ "browser": "chromium 159.0.8154.6",
+ "passed": 15,
+ "total": 15,
+ "firstFailing": null
+}

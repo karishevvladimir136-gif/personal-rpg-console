@@ -5,6 +5,9 @@ import { acceptIntent } from "@/lib/live2d/engine/bridge";
 import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
 import { GlBattleScreen, type CastAim } from "./gl-battle-screen";
 import { GlBattleViews, type BattleRoom, type BattleView } from "./gl-battle-views";
+import { addressIntent } from "@/lib/live2d/engine/cell-address";
+import { InitiativeCard } from "@/components/play-surface/initiative-card";
+import type { InitiativeEntry } from "@/components/play-surface/initiative-cards";
 import s from "./engine.module.css";
 import own from "./gl-battle-screen.module.css";
 
@@ -13,7 +16,9 @@ import own from "./gl-battle-screen.module.css";
 // words (accepted as ever); a click on the action bar or a target while aiming writes a draft. Nothing is sent.
 
 /** `room`: the same fight in the room (EFFECTS_1 Part 3) — the views flip with V, and a wide screen shows the other as a card. */
-export type EffectPreviewState = { id: string; label: string; state: EngineBattleState; cast?: CastAim; room?: BattleRoom };
+export type EffectPreviewState = { id: string; label: string; state: EngineBattleState; cast?: CastAim; room?: BattleRoom;
+  /** MERGE_PLAY_2B: the initiative card of the turn that opened the fight (the surface shows it in the ribbon, once). */
+  initiative?: InitiativeEntry[] };
 
 export function GlBattlePreview({ heading, note, states, initial, effectClock = null, reducedMotion = null, initialView = "grid" }: {
   heading: string; note: string; states: EffectPreviewState[]; initial: number; effectClock?: number | null; reducedMotion?: boolean | null; initialView?: BattleView;
@@ -34,6 +39,10 @@ export function GlBattlePreview({ heading, note, states, initial, effectClock = 
     if (text) setAction(text); else setRefused((value) => value + 1);
   }, []);
   const ru = current.language === "ru";
+  // MERGE_PLAY_2B: «go to (7, 3)» typed in the box marks its cell (the bridge takes a cell by its address)
+  const markedCell = addressIntent(current.reach, action)?.cell ?? null;
+  const [folded, setFolded] = useState<string | null>(null);
+  const initiative = states[index].initiative;
   return (
     <main className={s.page} data-renderer="gl-battle-effects" data-ready={ready ?? ""} data-state-key={current.key} data-drawn-key={drawn ?? ""} data-first-draw-ms={firstDrawMs ?? ""}>
       <div className={s.wrap}>
@@ -42,10 +51,11 @@ export function GlBattlePreview({ heading, note, states, initial, effectClock = 
           {states.map((row, i) => <button key={row.id} type="button" data-state={row.id} aria-pressed={i === index} onClick={() => { setIndex(i); setAction(""); }}>{row.label}</button>)}
           <button type="button" data-testid="replay" onClick={() => setReplay((value) => value + 1)}>{ru ? "↻ ещё раз" : "↻ again"}</button>
         </nav>
+        {initiative && folded !== states[index].id && <InitiativeCard entries={initiative} sideColors={current.sideColors ?? null} reduced={!!reducedMotion} ru={ru} onFold={() => setFolded(states[index].id)} />}
         <div className={`${s.stage} ${own.frame}`} data-effects-total={current.effects?.length ?? 0}>
           {states[index].room
             ? <GlBattleViews key={`${states[index].id}:${replay}`} battle={current} room={states[index].room!} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction}
-              cast={states[index].cast} effectClock={effectClock} reducedMotion={reducedMotion} initialView={initialView} />
+              cast={states[index].cast} effectClock={effectClock} reducedMotion={reducedMotion} initialView={initialView} markedCell={markedCell} />
             : <GlBattleScreen key={`${states[index].id}:${replay}`} state={current} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction} cast={states[index].cast}
               effectClock={effectClock} reducedMotion={reducedMotion} />}
         </div>

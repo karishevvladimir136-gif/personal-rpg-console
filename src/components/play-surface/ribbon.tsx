@@ -14,8 +14,10 @@ import s from "./play-surface.module.css";
 // picture is never covered and the text never hidden. The order is CSS (play-surface.module.css): the composer's own
 // parts are laid into the ribbon's column, so one composer keeps one draft, one send and one stream.
 
-export function Ribbon({ clock, head, history, children, campaignId, companionRolls, topKey }: {
+export function Ribbon({ clock, head, lead, history, children, campaignId, companionRolls, topKey }: {
   clock: string | null;
+  /** MERGE_PLAY_2B: what the ribbon shows first under its head (the initiative card at a fight's start). */
+  lead?: ReactNode;
   /** The ribbon head's controls (the page flip, the layout slider). */
   head?: ReactNode;
   history: readonly PublicTurn[];
@@ -36,6 +38,7 @@ export function Ribbon({ clock, head, history, children, campaignId, companionRo
         <span className={s.spacer} />
         {head}
       </div>
+      {lead}
       {children}
       {history.length > 0 && (
         <div className={s.history} data-testid="ribbon-history" role="log" aria-label={c("Ходы раньше", "Earlier turns")}>

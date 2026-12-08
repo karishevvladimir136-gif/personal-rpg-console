@@ -4,6 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
+import type { VisibleCheck } from "@/lib/gameplay/contracts";
 import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import type { MapPlacement } from "@/lib/map/placement-contracts";
 import { isUnresolved } from "@/lib/gameplay/client-state";
@@ -29,7 +30,9 @@ import { useSessionMemory } from "../session-memory-runtime";
 import { useChrome, useDmSettings, type CampaignScreenId } from "../registry/shell";
 import { Gauge, registry as r, useCopy } from "../registry/primitives";
 import { activeEncounter, battleView } from "../live2d/battle/battle-model";
-import { battleStateOf, defaultView, mapViewOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
+import { battleStateOf, defaultView, initiativeOfFight, mapViewOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
+import { addressIntent } from "@/lib/live2d/engine/cell-address";
+import { InitiativeCard } from "./initiative-card";
 import type { BattleRoom } from "../live2d/engine/gl-battle-views";
 import { defaultProjection, roomPeopleOf } from "@/lib/live2d-gl/room-people";
 import { SurfaceBox, writeSentence } from "./surface-box";
@@ -196,6 +199,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const dmSettings = useDmSettings(campaignId);
   const present = partyOf(data, play).filter((row) => row.present);
   const { resolveSend, chip: addresseeChip, setDraft } = useAddressee({ present: present.map((row) => row.entity), combat: inCombat(play) });
+  // MERGE_PLAY_2B: the words in the box — «go to (7, 3)» names a cell, marked on the grid as a click would mark it
+  const [draftText, setDraftText] = useState("");
+  const onDraftText = useCallback((text: string) => { setDraft(text); setDraftText(text); }, [setDraft]);
   const [liveView, setLiveView] = useState<LiveTurnView | null>(null);
   const { liveBlock, moment } = useTurnAftermath({ play, live: liveView, mode: "game", dmSettings });
   const [nonce, setNonce] = useState(0);
@@ -218,6 +224,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const region = useMemo(() => (view.kind === "map" ? regionStateOf({ ...grade, tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel, paintingOf }) : null),
     [view, tree, placements, board, language, travel, grade, paintingOf]);
   const battle = view.kind === "battle" ? walk.walkedBattle : null;
+  const markedCell = useMemo(() => (battle ? addressIntent(battle.reach, draftText)?.cell ?? null : null), [battle, draftText]);
   // MERGE_PLAY_2B: the room the fight stands in — the place's own scene (its sheet, its painting) with the fight's people
   // matched by record; none while the place has no sheet (the grid alone, no flip)
   const fightScene = useMemo(() => (battle && currentId ? sceneStateOf({ ...grade, snapshot: data, board, locationId: currentId, presentIds, language, picture: pictureOf }) : null),
@@ -291,6 +298,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // §6 item 3: a big reply this page watched arrive (never one only read back after a reload) opens the page until
   // the next turn; the key or the head's button flips it by hand.
   const signals = savedTop ? turnSignals(savedTop.changes) : turnSignals(liveTop?.changes);
+  const fightStarted = signals.fightStarted;
   const bigAuto = !!liveTop && isBigReply({ words: wordCount(liveTop.text || topTurn?.narration || ""), threshold: prefs.bigReplyWords, ...signals });
   const [flip, setFlip] = useState<{ turnId: string | null; open: boolean } | null>(null);
   const pageOpen = flip && flip.turnId === topId ? flip.open : bigAuto;
@@ -335,6 +343,12 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
     return turnToastOf({ encounterId: encounter.id, round: encounter.round, active: active ? { participantId: active.participantId, entityId: active.entityId, name: active.name } : null,
       controlledIds: play.configuration?.controlledEntityIds?.length ? play.configuration.controlledEntityIds : hero ? [hero.id] : [] });
   }, [play, encounter, data, hero]);
+  // MERGE_PLAY_2B Part 2 item 4: the initiative card, once, on the turn that opened the fight; folded, the order stays as
+  // the turn-order row along the picture's top
+  const encounterId = encounter?.id ?? null;
+  // (initiativeShowKey's rule, written inline: a call taking topId would cost the React Compiler the memos above)
+  const initiativeKey = fightStarted && encounterId && topId ? `${encounterId}:${topId}` : null;
+  const initiativeCard = initiativeKey ? <FightInitiative key={initiativeKey} play={play} data={data} fight={fight} topTurn={topTurn} ru={c.language === "ru"} /> : null;
   // Contract 6: the one status-line helper, in the ribbon's head.
   const clock = worldClock(play?.worldMinutes, c.language === "ru" ? "ru" : "en", play?.restRecords, { hour: true });
   const history = useMemo(() => historyTurns(turns, topId), [turns, topId]);
@@ -356,7 +370,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           {scene && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
           {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>}
           {region && <div className={s.gl}><GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
-          {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} /></div>}
+          {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} /></div>}
           {scene && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
           {!current && (
             <div className={s.notice} role="status" data-testid="surface-empty">
@@ -413,7 +427,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         <div className={s.edge}>
           <SurfaceCards cards={shownCards} accent={accent} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} />
         </div>
-        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId}
+        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={initiativeCard}
           head={(
             <>
               <button type="button" className={s.headButton} data-testid="page-flip" aria-pressed={pageOpen} onClick={flipPage}
@@ -441,7 +455,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             {play && !play.startupPending && sessionClosed && <SessionEnd sessionId={session?.id ?? null} />}
             {play && !play.startupPending && !sessionClosed && (
               <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
-                beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={setDraft} companionRolls={companionRolls} />
+                beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls} />
             )}
           </div>
         </Ribbon>
@@ -465,6 +479,15 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       )}
     </div>
   );
+}
+
+/** MERGE_PLAY_2B Part 2 item 4: the fight's initiative card in the ribbon, on the turn that opened the fight, until folded
+ * (keyed by that fight and turn: it shows once). */
+function FightInitiative({ play, data, fight, topTurn, ru }: { play: ReturnType<typeof useGameplayRuntime>["play"]; data: CampaignSnapshot; fight: ReturnType<typeof battleStateOf>; topTurn: { checks: readonly VisibleCheck[] } | null; ru: boolean }) {
+  const [folded, setFolded] = useState(false);
+  const entries = useMemo(() => initiativeOfFight({ play, snapshot: data, battle: fight, checks: topTurn?.checks }), [play, data, fight, topTurn]);
+  if (folded || !entries.length) return null;
+  return <InitiativeCard entries={entries} sideColors={fight?.sideColors ?? null} ru={ru} onFold={() => setFolded(true)} />;
 }
 
 /** The journal drawer: the story so far (the saved turns, newest last) and the current goal. */

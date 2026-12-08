@@ -122,8 +122,9 @@ test("the shader: the painting is the ground only — light, sight, fire, water,
   assert.match(main, /painted\) \{[\s\S]*?kindOf\(d\) == 3 && materialOf\(d\) == 3/, "water keeps its motion over a painting");
   assert.match(main, /if \(painted && burning\)/, "fire keeps its motion over a painting");
   assert.match(main, /else \{\s*vec3 ground = surface\(/, "without a painting: the tiles, else the formula");
-  // the grid: no whole-grid lines unless asked; a line of one picture pixel round the legal cells
-  assert.match(main, /if \(uGridAll == 1 && \(fine\.x < line \|\| fine\.y < line\)\)/);
+  // the grid: a line of one picture pixel. MERGE_PLAY_2B (EFFECTS_1 amendment 2, the owner's later word) supersedes 3B's
+  // «no whole-grid lines unless asked»: the grid is always on in battle, quiet; the # switch only makes it heavier.
+  assert.match(main, /if \(fine\.x < line \* \(uGridAll == 1 \? 1\.6 : 1\.0\) \|\| fine\.y < line \* \(uGridAll == 1 \? 1\.6 : 1\.0\)\) c \*= uGridAll == 1 \? 0\.7 : 0\.88;/);
   assert.match(main, /float line = 1\.0 \/ uCell;/);
   assert.doesNotMatch(main, /local\.x < 1\.0 \/ PX \|\| local\.y < 1\.0 \/ PX\) c \*= 0\.74/, "ENGINE_2D_0's whole grid is gone");
   assert.deepEqual([ART_PX, PAINT_PX], [32, 64]);

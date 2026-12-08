@@ -150,8 +150,9 @@ test("decisions 1, 2, 4 — token pictures by default, the whole grid only by th
   const page = read("src/app/preview/live2d/gl/page.tsx");
   assert.match(page, /const figures = query\.figures === "procedural" \? "procedural" : "tokens";/);
   assert.match(read("src/lib/live2d-gl/battle-renderer.ts"), /row\.portrait && portraitOf\(row\.portrait\.url\)\.state === "ready"/, "only a loaded picture replaces the figure");
-  // 2: the grid is drawn only round the legal moves unless the # button asks for all of it — the only setGrid caller
-  assert.match(BATTLE_FRAGMENT, /if \(uGridAll == 1 && \(fine\.x < line \|\| fine\.y < line\)\) c \*= 0\.8;/);
+  // 2: superseded by MERGE_PLAY_2B (EFFECTS_1 amendment 2, «клетки точно оставляем»): the grid stays, always, in battle —
+  // quiet lines; the # button (the only setGrid caller) only changes their weight
+  assert.match(BATTLE_FRAGMENT, /if \(fine\.x < line \* \(uGridAll == 1 \? 1\.6 : 1\.0\) \|\| fine\.y < line \* \(uGridAll == 1 \? 1\.6 : 1\.0\)\) c \*= uGridAll == 1 \? 0\.7 : 0\.88;/);
   const map = read("src/components/live2d/engine/gl-battle-map.tsx");
   assert.match(map, /const \[gridAll, setGridAll\] = useState\(false\);/);
   assert.equal((map.match(/setGridAll\(/g) ?? []).length, 1, "one way to change it: the button");

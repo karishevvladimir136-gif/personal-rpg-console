@@ -19,6 +19,8 @@ import { sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { themeOf } from "@/lib/live2d-gl/themes";
 import { sideColorsOf, type StyleLook } from "@/lib/visual-frame/palette";
 import { activeEncounter, battleView, hpOf } from "../live2d/battle/battle-model";
+import type { VisibleCheck } from "@/lib/gameplay/contracts";
+import { initiativeEntries, initiativeModifierOf, type InitiativeEntry } from "./initiative-cards";
 
 export type SurfaceView = { kind: "battle" } | { kind: "scene"; locationId: string } | { kind: "map"; scale: RegionScale; anchorId: string | null };
 
@@ -185,5 +187,20 @@ function battleBaseOf(input: { play: PlaySnapshot | null; snapshot: CampaignSnap
     roleOf: (fighter) => input.snapshot.entities.find((row) => row.id === fighter.entityId)?.character_sheet?.role ?? null,
     // MERGE_PLAY_2B: the effects the server kept with the encounter at each fight turn's commit (EFFECTS_1's queue)
     effects: parseEffectQueue((encounter.public_field as { effects?: unknown } | undefined)?.effects),
+  });
+}
+
+/** MERGE_PLAY_2B Part 2 item 4: the open fight's initiative card, from the record — each fighter's total as the combat
+ * tool recorded it, the die and modifier from the turn's recorded initiative rolls when there are any, else the sheet's
+ * Dexterity; the portraits the battle state already carries. Empty when no fight is open. */
+export function initiativeOfFight(input: { play: PlaySnapshot | null | undefined; snapshot: CampaignSnapshot; battle: EngineBattleState | null; checks?: readonly VisibleCheck[] }): InitiativeEntry[] {
+  const encounter = input.play ? activeEncounter(input.play) : null;
+  if (!input.play || !encounter) return [];
+  const view = battleView(input.play, input.snapshot, encounter);
+  const portraits = new Map((input.battle?.tokens ?? []).filter((row) => row.entityId && row.portrait).map((row) => [row.entityId!, row.portrait!.url]));
+  const sheets = new Map(input.snapshot.entities.map((row) => [row.id, row.character_sheet as Record<string, unknown> | null]));
+  return initiativeEntries({
+    fighters: view.fighters.filter((row) => !row.combatant.withdrawn).map((row) => ({ participantId: row.participantId, entityId: row.entityId, name: row.name, side: row.combatant.side, initiative: row.combatant.initiative, turnOrder: row.turnOrder })),
+    heroId: view.hero?.entityId ?? null, portraitOf: (id) => portraits.get(id) ?? null, modifierOf: (id) => initiativeModifierOf(sheets.get(id)), checks: input.checks,
   });
 }

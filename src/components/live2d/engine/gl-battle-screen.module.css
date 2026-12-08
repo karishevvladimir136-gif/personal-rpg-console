@@ -11,7 +11,7 @@
 .chipMark { position: absolute; bottom: -5px; right: -6px; display: grid; place-items: center; width: 13px; height: 13px; border-radius: 3px; background: #0d0c0b; }
 .chipMark + .chipMark { right: 8px; }
 .stage { position: relative; min-height: 0; }
-.hover { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); padding: 3px 10px; border: 1px solid #6b5535; border-radius: 999px; background: #14110ee6; color: var(--gold); font-size: 13px; white-space: nowrap; pointer-events: none; }
+.hover { position: absolute; left: 50%; top: 24px; transform: translateX(-50%); padding: 3px 10px; border: 1px solid #6b5535; border-radius: 999px; background: #14110ee6; color: var(--gold); font-size: 13px; white-space: nowrap; pointer-events: none; }
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; background: #12100ef0; border-top: 1px solid #3a3027; }
 .bar button { min-height: 36px; padding: 0 12px; border: 1px solid #4a3c2c; border-radius: 6px; background: #17130f; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
 .bar button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: #2a2016; }

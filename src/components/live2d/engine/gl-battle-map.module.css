@@ -38,3 +38,11 @@
 @keyframes glyph-in { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .glyph { animation: none; } }
 .wrap[data-reduced="1"] .glyph { animation: none; }
+/* MERGE_PLAY_2B (EFFECTS_1 amendment 2): the canvas inside the rulers' margin; the rulers' numbers, faint, every cell. */
+.field { position: absolute; right: 0; bottom: 0; }
+.rulerTop, .rulerLeft { position: absolute; overflow: hidden; pointer-events: none; color: #e8dcc470; font-variant-numeric: tabular-nums; line-height: 1; user-select: none; }
+.rulerTop { top: 0; right: 0; }
+.rulerLeft { left: 0; bottom: 0; }
+.rulerTop span { position: absolute; bottom: 4px; transform: translateX(-50%); }
+.rulerLeft span { position: absolute; right: 4px; transform: translateY(-50%); }
+.zoom button.fit { width: auto; padding: 0 10px; font-size: 13px; }

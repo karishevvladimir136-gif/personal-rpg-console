@@ -31,6 +31,7 @@ import { FEATURE_STATES, type FeatureState } from "../../live2d/contracts.ts";
 import type { EncounterParticipant } from "../contracts.ts";
 import { combatantJson, DEFAULT_GRID, defaultEconomy, fieldJson, MAX_LOG, parseCombatant, parseFeature, parseField, parsePlacement, placementJson, type Combatant, type Field, type LogLine, type Side } from "../../live2d/battle/contracts.ts";
 import { adjacentIds, cellDistance, distanceFeet, insideGrid, moveCost, sight, zoneFrom } from "../../live2d/battle/geometry.ts";
+import { moveLine } from "../../live2d/engine/cell-address.ts";
 import { fightCard, type Fighter as BattleFighter } from "../../live2d/battle/battlefield.ts";
 import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRule } from "../../live2d/battle/rules.ts";
 import { conditionsText } from "../../live2d/battle/words.ts";
@@ -2434,7 +2435,8 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
     saveFighter(fighter);
     deriveZones(field, fighters);
     const crossed = cost.crossed.filter((row) => row.kind === "burning" || row.kind === "difficult").map((row) => row.label);
-    const player = l === "ru" ? `${entity.name} → (${x}, ${y}), ${cost.feet} фт` : `${entity.name} → (${x}, ${y}), ${cost.feet} ft`;
+    // MERGE_PLAY_2B: the ribbon's move line says how far and which way («Bren moves 4 cells north-east to (7, 3)»)
+    const player = moveLine(entity.name, from, { x: x!, y: y! }, l === "ru" ? "ru" : "en");
     return ok({ actor: entity.name, from, to: { x, y }, feet: cost.feet, movementLeft: fighter.combatant.economy.moveFeet, crossed, opportunityAttacks: opportunity },
       `${entity.name} moves to (${x}, ${y}): ${cost.feet} ft${free ? " (forced)" : `, ${fighter.combatant.economy.moveFeet} ft left`}${crossed.length ? `; crosses ${crossed.join(", ")}` : ""}${opportunity.length ? `; leaves the reach of ${opportunity.join(", ")} — they may take an opportunity attack (roll it if they do)` : ""}`,
       null, partyIds.has(entity.id) ? player : null);

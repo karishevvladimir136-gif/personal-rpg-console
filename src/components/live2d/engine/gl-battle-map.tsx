@@ -12,6 +12,7 @@ import { placeFeatureLabels } from "@/lib/live2d-gl/battle-labels";
 import { blockBox, cellBlocks } from "@/lib/live2d-gl/battle-shapes";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
+import type { CellXY } from "@/lib/live2d/engine/cell-address";
 import s from "./gl-battle-map.module.css";
 
 // ENGINE_2D_0 Part C: the battle map on our own WebGL2 renderer, inside the page.
@@ -22,7 +23,10 @@ import s from "./gl-battle-map.module.css";
 /** EFFECTS_1: what is under the pointer — a person, a feature, or a bare cell — for the screen's hover name and its aim. */
 export type BattleHover = { kind: "token" | "feature" | "cell"; name: string | null; x: number; y: number; tokenId: string | null };
 
-export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false }: {
+/** MERGE_PLAY_2B: the rulers' margin along the map's top and left edges, CSS pixels (none on the corner card). */
+export const RULER_PX = 18;
+
+export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -40,20 +44,25 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   reducedMotion?: boolean | null;
   /** EFFECTS_1: the map alone (a corner card): no grid switch, no zoom buttons. */
   bare?: boolean;
+  /** MERGE_PLAY_2B: the cell the box names by its address («go to (7, 3)»), marked as a click would mark it. */
+  markedCell?: CellXY | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
+  // MERGE_PLAY_2B: the canvas sits inside the rulers' margin (the numbers are never over the painting)
+  const field = useRef<HTMLDivElement>(null);
+  const ruler = bare ? 0 : RULER_PX;
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<BattleRenderer | null>(null);
   const callbacks = useRef({ onReady, onDrawn, onIntent });
   const pointer = useRef<{ hover: { x: number; y: number } | null; picked: { x: number; y: number } | null }>({ hover: null, picked: null });
   const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
-  // ENGINE_2D_3B: no grid but the lines round the legal moves; the button shows the whole grid, faint.
+  // MERGE_PLAY_2B: the grid is always on in battle (quiet lines); the # button only makes the lines heavier.
   const [gridAll, setGridAll] = useState(false);
   useEffect(() => { renderer.current?.setGrid(gridAll); }, [gridAll]);
   // Part 5: pinch, wheel, drag and the buttons zoom and pan the grid; a drag is never a click.
   const fit = useMemo(() => { if (!size) return null; const base = gridLayout(size.w, size.h, size.dpr, state.grid.cols, state.grid.rows); return { w: (base.cols * base.cell) / size.dpr, h: (base.rows * base.cell) / size.dpr }; }, [size, state.grid.cols, state.grid.rows]);
-  const panZoom = usePanZoom(wrap, fit, `${state.grid.cols}x${state.grid.rows}`);
+  const panZoom = usePanZoom(field, fit, `${state.grid.cols}x${state.grid.rows}`);
   const layout: GridLayout | null = useMemo(() => (size ? gridView(size.w, size.h, size.dpr, state.grid.cols, state.grid.rows, panZoom.view) : null), [size, state.grid.cols, state.grid.rows, panZoom.view]);
   useEffect(() => { if (layout) renderer.current?.setLayout(layout); }, [layout]);
 
@@ -111,9 +120,16 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     renderer.current?.setState(state);
     renderer.current?.setPointer(null, null);
   }, [state]);
+  // MERGE_PLAY_2B: a typed address marks its cell (a click's own mark); clearing the box clears it
+  const markedKey = markedCell ? `${markedCell.x},${markedCell.y}` : "";
+  useEffect(() => {
+    const [x, y] = markedKey ? markedKey.split(",").map(Number) : [NaN, NaN];
+    pointer.current = { ...pointer.current, picked: markedKey ? { x, y } : null };
+    renderer.current?.setPointer(pointer.current.hover, pointer.current.picked);
+  }, [markedKey, state]);
 
   useEffect(() => {
-    const element = wrap.current;
+    const element = field.current;
     if (!element) return;
     const measure = () => setSize({ w: element.clientWidth, h: element.clientHeight, dpr: window.devicePixelRatio || 1 });
     measure();
@@ -181,8 +197,11 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
 
   return (
     <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-begun={begun} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length}
-      data-grid-box={layout ? JSON.stringify([layout.ox / layout.dpr, layout.oy / layout.dpr, layout.cell / layout.dpr]) : ""} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))}
-      data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left), Math.round(at.top), row.intent]; })) : "[]"}>
+      data-marked={markedKey} data-rulers={ruler ? "1" : "0"}
+      data-grid-box={layout ? JSON.stringify([layout.ox / layout.dpr + ruler, layout.oy / layout.dpr + ruler, layout.cell / layout.dpr]) : ""} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left + ruler), Math.round(row.top + ruler), Math.round(row.width), Math.round(row.height)]))}
+      data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left + ruler), Math.round(at.top + ruler), row.intent]; })) : "[]"}>
+      {ruler > 0 && layout && size && <Rulers layout={layout} size={size} ruler={ruler} cols={state.grid.cols} rows={state.grid.rows} />}
+      <div ref={field} className={s.field} style={{ left: ruler, top: ruler }}>
       <canvas ref={canvas} className={s.canvas} aria-label={state.language === "ru" ? "Карта боя" : "Battle map"} data-zoomed={panZoom.view.zoom > 1.001}
         onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
         onPointerMove={(event) => {
@@ -219,9 +238,30 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
           {glyphs.map((row) => <span key={`${row.id}:${row.glyph}`} className={s.glyph} data-glyph-of={row.id} data-glyph={row.glyph} style={{ left: row.left, top: row.top, width: row.size, height: row.size }}><MarkGlyphIcon glyph={row.glyph} size={row.size - 2} ru={state.language === "ru"} /></span>)}
         </div>
       )}
-      {!bare && <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка целиком" : "Whole grid"} aria-label={state.language === "ru" ? "Сетка целиком" : "Whole grid"} onClick={() => setGridAll((value) => !value)}>#</button>}
+      </div>
+      {!bare && <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка ярче" : "Heavier grid"} aria-label={state.language === "ru" ? "Сетка ярче" : "Heavier grid"} onClick={() => setGridAll((value) => !value)}>#</button>}
       {!bare && <ZoomControls panZoom={panZoom} ru={state.language === "ru"} />}
       {failed && <div className={s.failed}>{failed}</div>}
     </div>
+  );
+}
+
+/** MERGE_PLAY_2B (EFFECTS_1 amendment 2): numbers every cell along the top and left edges, faint, in the map's margin —
+ * the same numbers the hover shows, the combat tool takes and the box accepts («go to (7, 3)»); they follow the zoom. */
+function Rulers({ layout, size, ruler, cols, rows }: { layout: GridLayout; size: { w: number; h: number }; ruler: number; cols: number; rows: number }) {
+  const cell = layout.cell / layout.dpr;
+  const fontSize = Math.max(7, Math.min(10, Math.round(cell * 0.5)));
+  const inside = (at: number, end: number) => at > -cell && at < end + cell;
+  const xs = Array.from({ length: cols }, (_, x) => ({ x, at: cellCentreCss(layout, x, 0).left })).filter((row) => inside(row.at, size.w));
+  const ys = Array.from({ length: rows }, (_, y) => ({ y, at: cellCentreCss(layout, 0, y).top })).filter((row) => inside(row.at, size.h));
+  return (
+    <>
+      <div className={s.rulerTop} style={{ left: ruler, height: ruler, fontSize }} data-testid="ruler-top" data-ruler-cells={xs.length} aria-hidden="true">
+        {xs.map((row) => <span key={row.x} style={{ left: row.at }}>{row.x}</span>)}
+      </div>
+      <div className={s.rulerLeft} style={{ top: ruler, width: ruler, fontSize }} data-testid="ruler-left" data-ruler-cells={ys.length} aria-hidden="true">
+        {ys.map((row) => <span key={row.y} style={{ top: row.at }}>{row.y}</span>)}
+      </div>
+    </>
   );
 }

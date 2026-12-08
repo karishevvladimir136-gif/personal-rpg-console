@@ -42,7 +42,7 @@ uniform sampler2D uTiles;   // ENGINE_2D_2 Part 4: the theme's tile atlas — 4 
 uniform int uTileOn;        // 1 when the atlas is loaded; else the formula draws every material
 uniform sampler2D uPaint;   // ENGINE_2D_3B Part 1: a painting of this field from above, the whole grid edge to edge
 uniform int uPaintOn;       // 1 when the painting is loaded: it is the ground and its features; else tiles or the formula
-uniform int uGridAll;       // 1: the whole grid, faint; 0: lines only round the hero's legal moves
+uniform int uGridAll;       // MERGE_PLAY_2B: the grid is always drawn in battle, quiet; 1 (the # switch): heavier lines
 uniform sampler2D uTokens;  // ENGINE_2D_3B Part 2: the token pictures (premultiplied alpha), slot i for token i
 uniform vec4 uTokC[${MAX_TOKENS}];  // EFFECTS_1: x the fall (0..1, -1 none), y the glow ring (0..1, -1 none), z its element
 uniform vec4 uFx[${MAX_FX}];        // EFFECTS_1: from (xy) and to (zw), in cells (a figure's chest, a cell's centre)
@@ -234,9 +234,9 @@ void main() {
   }
   // Sight: what the hero cannot see is greyed and veiled.
   if (((d.g >> 2) & 1) == 0) { float y = dot(c, vec3(0.3, 0.59, 0.11)); c = mix(c, vec3(y), 0.65) * 0.55 + vec3(0.015, 0.015, 0.04); }
-  // The grid (ENGINE_2D_3B): no lines by default — only round the hero's legal moves, one picture pixel wide; the whole
-  // grid, faint, when the person asks for it.
-  if (uGridAll == 1 && (fine.x < line || fine.y < line)) c *= 0.8;
+  // The grid (MERGE_PLAY_2B, EFFECTS_1 amendment 2 — the owner's later word supersedes ENGINE_2D_3B's «lines only round
+  // the legal moves»): always on in battle, quiet lines one picture pixel wide; the # switch only makes them heavier.
+  if (fine.x < line * (uGridAll == 1 ? 1.6 : 1.0) || fine.y < line * (uGridAll == 1 ? 1.6 : 1.0)) c *= uGridAll == 1 ? 0.7 : 0.88;
   // The hero's legal moves: a breath of bronze and a thin outline (a line between two legal cells is drawn once).
   if ((d.b & 1) == 1) {
     bool strong = cell == uHover || cell == uPicked;
@@ -264,9 +264,12 @@ void main() {
     c = mix(c, BRONZE * 1.1, edge ? 0.9 : 0.2);
   }
   if (uAim.w > 0.5) {
+    // MERGE_PLAY_2B: the range radius, dotted — round dots about three to a cell along the circle, held while aiming
     vec2 dv = g - uAim.xy; float rr = length(dv);
-    float dash = step(0.0, sin(atan(dv.y, dv.x) * max(8.0, floor(uAim.z * 3.0))));
-    if (abs(rr - uAim.z) < line * 2.0 && dash > 0.5) c = mix(c, BRONZE * 1.2, 0.85);
+    float n = max(12.0, floor(uAim.z * 6.2832 * 3.0));
+    float along = fract(atan(dv.y, dv.x) / 6.2832 * n) - 0.5;
+    float dd = length(vec2(along * 6.2832 * uAim.z / n, rr - uAim.z));
+    if (dd < line * 2.2) c = mix(c, BRONZE * 1.25, 0.9);
   }
   // Tokens (ENGINE_2D_3B Part 2): figures twice ENGINE_2D_1's size — as wide as the cell, a head and three quarters of
   // a cell tall, feet on the cell's lower edge — party verdigris, foes rust (or the campaign's sideColors), others grey; the hero's gold belt and ring;

@@ -113,7 +113,8 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px`, opacity: byId.get(row.key)?.knowledge === "rumoured" ? 0.75 : 1 }}>{row.text}</span>)}
           {tip && !chosen && (() => { const box = picks.find((row) => row.key === tip.locationId)!; return (
-            <span className={s.tip} style={{ left: Math.min(Math.max(90, box.left + box.width / 2), (size?.w ?? 0) - 90), top: box.top + box.height + 20 }}>
+            // MERGE_PLAY_2B: the region's and the town's hover is the mark's name only (no cell address off the battle grid)
+            <span className={s.tip} data-testid="map-hover" data-mark={tip.locationId} style={{ left: Math.min(Math.max(90, box.left + box.width / 2), (size?.w ?? 0) - 90), top: box.top + box.height + 20 }}>
               <b>{tip.name}</b> · {known[tip.knowledge]}{tip.approximate ? (ru ? " · положение примерное" : " · position approximate") : ""}
             </span>
           ); })()}

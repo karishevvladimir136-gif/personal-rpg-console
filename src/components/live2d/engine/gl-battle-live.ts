@@ -11,7 +11,7 @@ import type { RuntimeSource } from "@/lib/gameplay/server-contracts";
 import type { EngineLanguage } from "@/lib/live2d/engine/battle-state";
 import type { Live2dBoard, SceneSheet } from "@/lib/live2d/contracts";
 import { defaultProjection, roomPeopleOf } from "@/lib/live2d-gl/room-people";
-import { battleStateOf, sceneStateOf } from "@/components/play-surface/surface-states";
+import { battleStateOf, initiativeOfFight, sceneStateOf } from "@/components/play-surface/surface-states";
 import type { EffectPreviewState } from "./gl-battle-preview";
 
 /** The ford has no scene in the 2D fixture; a synthetic one (no picture: 3C's composed scene draws the fight's people). */
@@ -29,6 +29,11 @@ const withFordScene = (board: Live2dBoard, locationId: string, ru: boolean): Liv
 };
 
 type Round = ReturnType<typeof battlePreview>;
+
+/** Dexterity on the synthetic sheets (the fixture's have none), so the initiative card can show each die and modifier. */
+const DEX: Record<string, number> = { "Ярвен": 14, "Хват": 12, "Тобин": 16, "Косой": 14, "Рябой": 10 };
+const withDex = (snapshot: Round["snapshot"]): Round["snapshot"] => ({ ...snapshot, entities: snapshot.entities.map((row) => (DEX[row.name]
+  ? { ...row, character_sheet: { ...((row.character_sheet ?? {}) as Record<string, unknown>), attributes: { dexterity: DEX[row.name] } } as never } : row)) });
 type Committed = { play: Round["play"]; snapshot: Round["snapshot"] };
 
 /** One fight turn committed as the DM loop commits it: the tools' writes on a shadow of the prior records (each fighter's
@@ -62,7 +67,9 @@ export function liveFightStates(language: EngineLanguage, at: number): EffectPre
     const locationId = snapshot.publicState.current_location_id ?? "";
     const scene = sceneStateOf({ snapshot, board: withFordScene(r3.board, locationId, ru), locationId, presentIds: p.configuration?.presentEntityIds ?? null, language, picture: pictureOf });
     const projection = defaultProjection(battle.grid);
-    rows.push({ id, label, state: battle, ...(scene ? { room: { scene: scene.state, people: roomPeopleOf(battle, scene.state, projection), projection } } : {}) });
+    // the fight opens on turn 1: its initiative card (the ribbon's, once)
+    const initiative = id === "live-1" ? initiativeOfFight({ play: p, snapshot: withDex(snapshot), battle }) : undefined;
+    rows.push({ id, label, state: battle, ...(initiative?.length ? { initiative } : {}), ...(scene ? { room: { scene: scene.state, people: roomPeopleOf(battle, scene.state, projection), projection } } : {}) });
   }
   return rows;
 }

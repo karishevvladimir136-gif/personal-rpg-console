@@ -6,6 +6,7 @@
 import type { EngineBattleState } from "./battle-state.ts";
 import type { EngineRegionState } from "./region-state.ts";
 import { sceneIntents, type EngineSceneState } from "./scene-state.ts";
+import { addressIntent } from "./cell-address.ts";
 
 export const ENGINE_CHANNEL = "rpg-live2d-engine";
 /** ENGINE_2D_1: every screen's state goes through the same bridge; `kind` tells them apart. */
@@ -45,8 +46,11 @@ export function stateIntents(state: EngineState): string[] {
   }
 }
 
-/** The intent the action box takes: only one of the state's own intents, of the state on screen, word for word. */
+/** The intent the action box takes: only one of the state's own intents, of the state on screen, word for word — or, on
+ * the battle map, a cell by its address (MERGE_PLAY_2B: «go to (7, 3)»), which is that cell's legal move in the state's
+ * own words when the hero can reach it. */
 export function acceptIntent(state: EngineState, message: { key: string; text: string }): string | null {
   if (message.key !== state.key) return null;
-  return stateIntents(state).includes(message.text) ? message.text : null;
+  if (stateIntents(state).includes(message.text)) return message.text;
+  return state.kind === "battle-map" ? addressIntent(state.reach, message.text)?.intent ?? null : null;
 }

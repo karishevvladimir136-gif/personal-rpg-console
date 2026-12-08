@@ -8,6 +8,7 @@ import type { BattleAim } from "@/lib/live2d-gl/battle-renderer";
 import { weaponOf } from "@/lib/live2d-gl/figures";
 import type { BattleHover } from "./gl-battle-map";
 import { MarkGlyphIcon } from "./gl-battle-glyph";
+import type { CellXY } from "@/lib/live2d/engine/cell-address";
 import s from "./gl-battle-screen.module.css";
 
 const GlBattleMap = dynamic(() => import("./gl-battle-map"), { ssr: false });
@@ -26,7 +27,7 @@ const SIDE_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#8f8573" } as co
 /** The range of the hero's attack by the weapon the class word gives (a bow 80 ft; a blade, a staff, an axe: reach 5 ft). */
 const attackFeet = (hero: EngineToken | undefined) => (weaponOf(hero?.role) === "bow" ? 80 : 5);
 
-export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cast, effectClock = null, reducedMotion = null, compact = false }: {
+export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cast, effectClock = null, reducedMotion = null, compact = false, markedCell = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -38,6 +39,8 @@ export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cas
   reducedMotion?: boolean | null;
   /** The corner card: the map alone, no bars. */
   compact?: boolean;
+  /** MERGE_PLAY_2B: the cell the box names by its address. */
+  markedCell?: CellXY | null;
 }) {
   const ru = state.language === "ru";
   const [mode, setMode] = useState<Mode>("move");
@@ -88,8 +91,9 @@ export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cas
       )}
       <div className={s.stage}>
         <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={onIntent} onHover={setHover} onPick={pick} aim={aim} aiming={active !== "move"}
-          effectClock={effectClock} reducedMotion={reducedMotion} bare={compact} />
-        {!compact && hover?.name && <div className={s.hover} data-testid="hover-name">{hover.name}</div>}
+          effectClock={effectClock} reducedMotion={reducedMotion} bare={compact} markedCell={markedCell} />
+        {/* MERGE_PLAY_2B (EFFECTS_1 amendment 2): the hover says the cell's address and what stands there — «(x, y) · name» */}
+        {!compact && hover && <div className={s.hover} data-testid="hover-cell" data-cell={`${hover.x},${hover.y}`}>({hover.x}, {hover.y}){hover.name && <> · <span data-testid="hover-name">{hover.name}</span></>}</div>}
       </div>
       {!compact && state.heroToAct && (
         <div className={s.bar} role="toolbar" aria-label={ru ? "Действия героя" : "The hero's actions"} data-testid="action-bar">

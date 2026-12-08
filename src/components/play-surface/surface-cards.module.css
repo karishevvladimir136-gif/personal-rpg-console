@@ -84,3 +84,23 @@
   .toast { animation: none; }
   .speech { animation: none; }
 }
+/* MERGE_PLAY_2B Part 2 item 4: the initiative card at a fight's start (the ribbon, once). Party and foe colours by side;
+   the dice roll in one after another; reduced motion: no roll. */
+.initiative { display: flex; flex-direction: column; gap: 6px; margin: 0 0 10px; padding: 8px 10px; border: 1px solid #6b5535; border-radius: 10px; background: #15110de8; }
+.initHead { display: flex; align-items: center; gap: 8px; color: var(--gold, #c8a25a); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.initFold { margin-left: auto; min-width: 28px; min-height: 28px; border: 1px solid #6b5535; border-radius: 6px; background: transparent; color: var(--gold, #c8a25a); cursor: pointer; }
+.initList { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.initRow { display: grid; grid-template-columns: 18px 34px 1fr auto auto; align-items: center; gap: 8px; padding: 3px 6px; border-left: 3px solid var(--init-side); border-radius: 6px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--init-side) 22%, transparent), transparent 70%); }
+.initRow[data-hero="1"] .initName { color: var(--gold, #c8a25a); }
+.initOrder { color: #e8dcc4aa; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+.initToken { display: grid; place-items: center; width: 34px; height: 38px; }
+.initToken img { width: 32px; height: 32px; border: 2px solid var(--init-side); border-radius: 50%; object-fit: cover; }
+.initFigure { display: block; }
+.initName { overflow: hidden; color: #f3ead8; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
+.initDie { position: relative; display: inline-grid; animation: init-roll 0.7s cubic-bezier(.2,.8,.3,1) both; animation-delay: var(--init-delay); }
+.initBadge { position: absolute; right: -8px; bottom: -4px; min-width: 20px; padding: 1px 4px; border-radius: 999px; background: var(--init-side); color: #fff; font-size: 10px; font-style: normal; font-weight: 700; text-align: center; box-shadow: 0 1px 3px #0009; }
+.initTotal { min-width: 40px; color: #f3ead8; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; }
+@keyframes init-roll { 0% { opacity: 0; transform: rotate(-200deg) scale(0.4); } 70% { opacity: 1; transform: rotate(12deg) scale(1.08); } 100% { opacity: 1; transform: none; } }
+.initiative[data-reduced="1"] .initDie { animation: none; }
+@media (prefers-reduced-motion: reduce) { .initDie { animation: none; } }
