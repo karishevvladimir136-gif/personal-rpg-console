@@ -252,6 +252,19 @@ machine (RTX 5070, Edge):
   check is rolled in the same turn and the ruling's three lines (check, cost, ceiling) appear on the roll card;
   «Void this roll» is the player's way back. A question is allowed only when the cost is a resource (a slot, a
   daily use, an item), and then as a two-button chip under the prose, never a paragraph in it. Fixture: this turn.
+- **Turn 9 (23:38), the Arcana roll — Success 26, and nothing after the card.** Third time in nine turns. The owner
+  stopped the game here: «начать раунд правок, ибо это уже слегка раздражает и выбивает из процесса».
+
+## H. The owner's cut for round 1 (23:38 LA, 2026-12-07)
+
+Game stopped at turn 9 (the constables two sidings off, the boat gone north, the ledger with the companion). His
+order of irritation: (1) the roll's outcome untold — «очень базовая штука»; (2) pictures drawn where he did not ask
+(frames every turn after one press); (3) the language — «читаемо хуже, чем Plain Astra или Plain Opus … Тамсин
+говорит как аутист … мы что-то недавно перемудрили, раньше было лучше»; (4) the map on top of the game screen.
+Two stages, launched in parallel on branches from `claude/play-2b`: **FIX_PLAY_1** (the DM layer: F's lines, with
+the language treated as a regression to be measured, not guessed) and **VIEWS_1** (§0, the frame button, the
+opening batch). The rest of the list waits for round 2. The campaign stays as it is; the game resumes on the merged
+result.
 
 ## G. Order after the game
 

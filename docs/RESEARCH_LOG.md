@@ -5284,3 +5284,18 @@ has moved rather than the prompt. **Queued, after the owner's game and before CO
 every layer-1 rule in one table (rule → source amendment → the fixture turn that proves it), duplicates and restatements
 removed, a target near 7k, the guards put back, proven on the same twelve fixture turns (same quotes, same record changes;
 ≤ $3). The owner's test item 10 (is a roll's outcome told in words?) is the live measure of what the long rule text costs.
+
+## 2026-12-07 23:5x LA — the owner's first real game stopped at turn 9; round 1 cut: FIX_PLAY_1 + VIEWS_1
+Nine turns of «Coal and Thunder» on `claude/play-2b` (Opus 5.5 high/high, English, a real GPU for the first time).
+The record is `docs/stages/PLAY_2_FIX_LIST.md`. What stopped the game: a roll's outcome untold three times in nine
+turns (the app's Haiku check passing each), a frame drawn every turn after one press, the language («worse than plain
+Astra or plain Opus»; the companion's clipped fragments; period idiom), and the Map tab opening a ring town for a river
+port. What held: the records → sketch → painting path, the portraits and the full figures from the visual profiles, the
+handover of items into records, NPCs with their own stakes, a ruling with a cost and a ceiling for an improvised
+action. Two findings go to the rules: the threshold rule needs its time half (a beat ends when something the player can
+act on appears — «i wait» was played through a boat and a constable's arrival), and a ruling is applied, not offered.
+On the real GPU the scene shader did not link on D3D11 and its overlay pass drew tiles and no figures on GL — the owner
+chose a still scene with DOM tokens, which removes the overlay from painted places altogether. Round 1 launches
+**FIX_PLAY_1** (the DM layer, with the language measured as a regression across layer variants) and **VIEWS_1** (Map =
+the place from above, Scene still with tokens, Town apart, the picture buttons) in parallel from `play-2b`; the rest of
+the list is round 2; the game resumes on the merge.
