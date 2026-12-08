@@ -55,6 +55,16 @@ machine (RTX 5070, Edge):
 - (9) The hotspot tooltip is clipped at the right edge (known from the 2B report: «hover tip wraps narrow near the right
   edge»). Flip the card to the left of the point when it would overflow.
 - Layout idea from the owner, to try, not decided: map on the right, text in the middle (he will say after playing).
+- **Map pins land on the wrong objects of the painting** (the office pin in the canal, the stack pin on the viaduct;
+  the Map page, 22:53): pins keep the sketch's grid cells, the painter moves things — the 3C finding again (Sunburst
+  strays from the sketch). Fix — its own small stage **[PINS_1]**, after SHADER_DIET_1, before the show, ≤ $1: after
+  a painting lands, a vision pass (Haiku, one call, ~$0.01) locates each hotspot by name in the painting and moves
+  its pin; a pin the pass cannot find stays on the sketch cell and is marked «approx.»; the same pass moves the game
+  screen's rings; proven on the twelve paintings of ENGINE_2D_3C/MERGE_PLAY_2 plus the owner's. The other way —
+  higher structure strength at painting time — costs quality on Sunburst (3C); the pass over the painting is
+  cheaper and honest.
+- The painting itself is clean on the Map page (no overlay pass there): the breakage of A(7) is the GL overlay on
+  the game screen only, not the painting.
 
 ## D. Hero screen, doll and inventory — [SHEET_LOOK_1 or WIZARD_POLISH_1]
 
@@ -68,6 +78,12 @@ machine (RTX 5070, Edge):
   «cropped». A line «full figure not drawn yet» under it, and see E for why it was not drawn.
 - The full figure itself, when drawn, followed the visual profile exactly (goggles on the brow, rod at the hip, scar on
   the hand) — keep that path as it is; it is a show frame.
+- Companion sheet (22:50): the fifth stat tile breaks its label inside the word («PERCEPTIO / N») — labels
+  `white-space: nowrap`, tiles wrap to a second row; the tile reads «PERCEPTION 4» — if it is passive perception it
+  must be 14 (10 + 4), if it is the skill bonus it duplicates «Perception +4» below (which it is: not checked);
+  the subtitle says «Level 7» with no class where the hero's says «Wizard, 10th level».
+- The companion's full figure was drawn before her visual profile existed («No profile yet» in the redraw panel) —
+  the next picture of her can drift. The opening batch (E) drafts every person's profile first, then draws.
 
 ## E. Picture autopilot — [WIZARD_POLISH_1]
 
@@ -93,6 +109,6 @@ machine (RTX 5070, Edge):
 
 ## G. Order after the game
 
-1. Read the owner's notes and the hotfix branch whole. 2. SHADER_DIET_1 (blocks the show). 3. WIZARD_POLISH_1 +
+1. Read the owner's notes and the hotfix branch whole. 2. SHADER_DIET_1 (blocks the show). 2b. PINS_1. 3. WIZARD_POLISH_1 +
 GAME_SCREEN_POLISH_1 (B, C, D, E — one stage if small). 4. TOKENS_1. 5. DM_PROMPT_DIET_1. 6. CODE_AUDIT_FABLE_1 on a
 frozen branch, last before the show. VIEWS_1 after the show.
