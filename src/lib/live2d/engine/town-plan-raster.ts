@@ -110,6 +110,17 @@ export function rasterTownPlan(plan: TownPlan, options: PlanRasterOptions = {}):
       }
     }
   }
+  // A landmark that stands alone is drawn where its lot is, so the map (and a painter over it) shows it there and nowhere
+  // else: a lighthouse — a white round tower with a red band — on its rock.
+  if (!options.overlayOnly) for (const lot of plan.lots) {
+    if (lot.kind !== "lighthouse") continue;
+    const cx = lot.at.x * width, cy = lot.at.y * height, r = px * 0.85;
+    for (let y = Math.floor(cy - r - 2); y <= cy + r + 2; y++) for (let x = Math.floor(cx - r - 2); x <= cx + r + 2; x++) {
+      const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+      if (d < r) put(x, y, d < r * 0.45 ? hex("#c0392b") : d < r * 0.7 ? hex("#f4f1e8") : hex("#d8d2c2"));
+      else if (d < r + Math.max(1, px / 8)) put(x, y, hex("#3b3530"));
+    }
+  }
   const s = px / 4; // marks and the walker keep their size in map art pixels
   for (const mark of options.marks ?? []) {
     const cx = mark.x * width, cy = mark.y * height;
