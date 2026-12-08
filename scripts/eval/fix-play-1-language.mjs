@@ -190,7 +190,12 @@ for (const variantId of variants) {
           calls: Array.isArray(entry.toolCalls) ? entry.toolCalls.map((call) => call.name) : undefined,
           // Part 4: the deciding calls' arguments (the roll's ruling, finish_turn's choice), for the report's reading
           args: Array.isArray(entry.toolCalls) ? entry.toolCalls.filter((call) => ["roll", "finish_turn", "advance_time"].includes(call.name))
-            .map((call) => ({ name: call.name, arguments: String(call.arguments ?? "").slice(0, 1500) })) : undefined })),
+            .map((call) => ({ name: call.name, arguments: String(call.arguments ?? "").slice(0, 1500) })) : undefined,
+          // Part 4: the reply's own content blocks as the provider sent them (types and sizes; text blocks quoted), to see
+          // whether a reply carried text the loop did not keep
+          blocks: Array.isArray(entry.native?.items) ? entry.native.items.map((block) => ({ type: block.type,
+            chars: String(block.text ?? block.thinking ?? block.data ?? JSON.stringify(block.input ?? "")).length,
+            ...(block.type === "text" ? { text: String(block.text).slice(0, 800) } : {}), ...(block.type === "tool_use" ? { name: block.name } : {}) })) : undefined })),
         diagnostics: dm.diagnostics ?? [],
         prompt: firstSystem === null ? null : { chars: firstSystem.length, voiceProse: firstSystem.includes("Voice. People speak to get something"),
           voiceReminder: firstSystem.includes("Before a line: what does this person want"), speechProfiles: firstSystem.includes("Speech profiles of the people in the scene"),

@@ -52,7 +52,10 @@ export function createScriptedDmModel(initial: ScriptedRound[] = [],
     // Polish 3: a script without an answer to the server's «rejected calls» message (§3) or to the
     // writer's missing-ledger request (§2) answers with nothing — a live model resends the fixed
     // calls or the ledger; a script has none to send, and the turn closes with what was accepted.
-    const round = rounds.shift() ?? (last?.role === "user" && /not closed/.test(last.text)
+    // FIX_PLAY_1 Part 4: a finish_turn the server refused for an untold card — a script with nothing more to tell closes
+    // again (the server then accepts it with the interface line).
+    const refusedFinish = last?.role === "tool_results" && last.results.some((row) => row.isError && /The roll's outcome is not told|Исход броска не рассказан/.test(row.output));
+    const round = rounds.shift() ?? (refusedFinish || (last?.role === "user" && /not closed/.test(last.text))
       ? { text: "", toolCalls: [{ name: "finish_turn", arguments: { sceneKinds: ["other"], spotlight: [], playerMoment: false } }] }
       : last?.role === "user" && (/^The server rejected /.test(last.text) || /the ledger is missing/.test(last.text) ||
         // FIX_PLAY_1 Part 1: the structural retry («the roll's outcome is not told») — a script has nothing more to tell.

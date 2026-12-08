@@ -119,20 +119,25 @@ test("Part 1 (loop): a card left last gets one retry; the stand-in's told outcom
   try {
     const played = await c.turn("I look along the gap with the lantern.", [
       { text: "You hold the lantern low and look along the gap.", toolCalls: [roll(c.hero, "Investigation: look along the gap")] },
+      // the bookkeeping and finish_turn with no outcome: the server refuses finish_turn with the reason (Part 4: the real DM
+      // answered a note after its finish_turn with finish_turn alone; a refused call it fixes)
       { text: "", toolCalls: [finish()] },
-      // the loop's in-turn nudge («the player saw the roll but not what came of it») answered with no outcome
-      { text: "Bess watches the gate. What do you do?", toolCalls: [finish()] },
-      // the structural retry's answer
+      // the retry's answer
       { text: "In the gap you find three scraped squares where crates stood, and drag marks to the quay lip.", toolCalls: [finish()] },
     ], { dice: [15], deps: { rollCheck: noCheck } });
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     const row = await c.row(played.input.operationId);
     const kinds = row.checkpoint.dmLoop.diagnostics.map((d) => d.kind);
     assert.ok(kinds.includes("outcome_retry"), kinds.join(","));
-    assert.ok(!kinds.includes("outcome_untold"));
-    const notes = played.model.requests.flatMap((r) => r.messages.filter((m) => m.role === "user").map((m) => m.text));
-    assert.ok(notes.some((text) => /^The roll's outcome is not told — continue after the card/.test(text)), "the reason goes to the DM");
-    assert.match(row.narration, /look along the gap\.[\s\S]*What do you do\?[\s\S]*three scraped squares/, "the retry's prose comes after the card");
+    assert.equal(row.checkpoint.dmLoop.diagnostics.find((d) => d.kind === "outcome_retry").refused, true, "the retry went back as finish_turn refused");
+    assert.ok(!kinds.includes("outcome_untold") && !kinds.includes("outcome_asked"), kinds.join(","));
+    const refused = row.checkpoint.dmLoop.receipts.filter((r) => r.call.name === "finish_turn");
+    assert.deepEqual(refused.map((r) => r.result.ok), [false, true], "the first finish_turn refused, the second accepted");
+    assert.match(refused[0].result.reason, /^The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register\.$/);
+    assert.match(refused[0].result.hint, /The story ends on the card \(1\) Rowan rolls 1d20: 15 vs 10 — success\) and the player reads nothing after it/);
+    const outputs = played.model.requests.at(-1).messages.filter((m) => m.role === "tool_results").flatMap((m) => m.results.map((r) => r.output));
+    assert.ok(outputs.some((text) => /"ok":false,"reason":"The roll's outcome is not told/.test(text)), "the reason goes to the DM as the call's result");
+    assert.match(row.narration, /look along the gap\.[\s\S]*three scraped squares/, "the retry's prose comes after the card");
     const id = played.result.checks[0].id;
     assert.match(played.result.cardLines.outcome[id], /^In the gap you find three scraped squares/, "the card's «Outcome:» line, from the public turn");
     assert.equal(played.result.cardLines.untold, undefined);
@@ -145,8 +150,8 @@ test("Part 1 (loop): the retry also ends on the card — accepted with the inter
     const played = await c.turn("I feel for magic in the air.", [
       { text: "You close your eyes and reach for the weave of the yard.", toolCalls: [roll(c.hero, "Arcana: feel for magic in the yard's air")] },
       { text: "", toolCalls: [finish()] },
+      // finish_turn refused; the answer still does not tell it — accepted, and the loop's own ask gets nothing more
       { text: "The clerk looks up from his ledger. What do you do?", toolCalls: [finish()] },
-      // the structural retry: the script has nothing more to tell (the stand-in answers with nothing)
     ], { dice: [20], deps: { rollCheck: noCheck } });
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     const row = await c.row(played.input.operationId);

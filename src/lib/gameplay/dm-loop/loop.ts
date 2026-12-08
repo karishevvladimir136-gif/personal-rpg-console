@@ -31,7 +31,7 @@ import { buildCouncilContext, buildDmLoopContext, COUNCIL_TOOLS, instructionsRu,
 import { parseDmOptions } from "./options.ts";
 import { NUDGES_RU } from "./roles-ru.ts";
 import { declaresAction, untoldRollsMessage, visibleRolls, type RollCheckInput, type RollCheckResult } from "./roll-check.ts";
-import { cardTextOffsets, outcomeRetryMessage, outcomeVerdicts, withoutOutOfGame, type OutcomeCard, type OutcomeVerdict } from "./roll-outcome.ts";
+import { cardTextOffsets, outcomeRefusal, outcomeRetryMessage, outcomeVerdicts, withoutOutOfGame, type OutcomeCard, type OutcomeVerdict } from "./roll-outcome.ts";
 import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KEY } from "./time-words.ts";
 import { advanceLedger, parseLedger, serializeLedger } from "./ledger.ts";
 import { advanceMetrics, parseMetrics, serializeMetrics } from "./metrics.ts";
@@ -570,8 +570,17 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         const toolCall = { id: call.id, name: call.name, arguments: parseArguments(call) as DmLoopReceipt["call"]["arguments"] };
         // Time passing is written first; the other calls keep the minute they had in the model's order.
         shadow.recordAt = storyMinuteOf(call, calls, loop.receipts, shadow.worldMinutes);
-        const executed = executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
-          narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc });
+        // FIX_PLAY_1 Part 4: the one retry of Part 1 as a refused finish_turn — while a card the player sees stands with no
+        // sentence after it that tells it, the turn does not close (once a turn; a second miss is accepted with the line).
+        const untold = call.name === "finish_turn" && loop.text.trim() && !loop.diagnostics.some((row) => row.kind === "outcome_retry" || row.kind === "model_refusal")
+          ? (() => { const { cards, lines } = outcomeCardsOf(source, loop, checkpoint.checks);
+            const rows = outcomeVerdicts(stripToolMarkup(loop.text), cards, language).filter((row) => !row.told);
+            return rows.length ? { rows, lines } : null; })() : null;
+        if (untold) diagnostic({ kind: "outcome_retry", cards: untold.rows.map((row) => row.checkId), last: untold.rows.filter((row) => row.last).length, refused: true });
+        const refusal = untold ? outcomeRefusal(instructionsRu(source) ? "ru" : "en", untold.rows.map((row) => untold.lines.get(row.checkId) ?? "")) : null;
+        const executed = refusal ? { result: { ok: false as const, ...refusal, summary: "finish_turn: the roll's outcome is not told" } }
+          : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
+            narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc });
         shadow.recordAt = null;
         const receipt = await recordDmTool(lease, loop.receipts.length, toolCall, executed.result);
         loop.receipts.push(receipt);

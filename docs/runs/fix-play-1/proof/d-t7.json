@@ -1,0 +1,121 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "t7",
+ "game": "turn 7 (amendment 16)",
+ "input": "i wait",
+ "commit": "782617b9",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 42010,
+ "narration": "You wait. The hole in the fog shrinks from its edges, and in the last clear stretch, about two hundred feet up the reach, there is a flat black shape on the water. It's a lighter with no lamp lit, riding low, and two figures stand on it. The one at the stern is turned toward the quay and toward you. Then a pole knocks on wood, the shape slides off the bank, and the fog closes over it. You can still hear it: the slow drip and push of a pole, moving up the canal toward the first lock.\n\nBehind you Mr Fenn has gone very still, the lantern held up at nothing. At the far bollard the two lightermen have stopped coiling and are looking up the reach as well. Bess has her lock key in her fist. \"Nobody moors there with no light. The first lock is about a quarter mile up, and they won't get through it without a warden.\" She looks at you. \"I can run the towpath and hold the gate shut on them. Or we get those two at the bollard to put us on the water behind them. Which do you want?\"",
+ "words": 200,
+ "paragraphs": 2,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Bess runs the towpath to hold the lock",
+   "Get the lightermen to take us after it by water",
+   "Something else"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i wait"
+  },
+  {
+   "role": "assistant",
+   "text": "You wait. The hole in the fog shrinks from its edges, and in the last clear stretch, about two hundred feet up the reach, there is a flat black shape on the water. It's a lighter with no lamp lit, riding low, and two figures stand on it. The one at the stern is turned toward the quay and toward you. Then a pole knocks on wood, the shape slides off the bank, and the fog closes over it. You can still hear it: the slow drip and push of a pole, moving up the canal toward the first lock.\n\nBehind you Mr Fenn has gone very still, the lantern held up at nothing. At the far bollard the two lightermen have stopped coiling and are looking up the reach as well. Bess has her lock key in her fist. \"Nobody moors there with no light. The first lock is about a quarter mile up, and they won't get through it without a warden.\" She looks at you. \"I can run the towpath and hold the gate shut on them. Or we get those two at the bollard to put us on the water behind them. Which do you want?\"",
+   "calls": [
+    "upsert_place",
+    "note_world",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 1, \"reason\": \"Waiting as the fog closes; the lighter casts off\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"exploration\",\"mystery\"], \"spotlight\": [\"7bd9bfdb-3c11-5681-9f15-de0cdf822476\",\"3505091f-4b34-58a5-9d53-22bf36a5569b\"], \"playerMoment\": false, \"nextTension\": \"tense\", \"choice\": {\"options\":[\"Bess runs the towpath to hold the lock\",\"Get the lightermen to take us after it by water\",\"Something else\"]}}"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "tense"
+  }
+ ],
+ "prompt": {
+  "chars": 53478,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

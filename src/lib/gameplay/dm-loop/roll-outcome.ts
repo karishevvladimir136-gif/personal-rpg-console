@@ -139,8 +139,10 @@ export function subjectStems(title: string, extra: readonly string[] = []): stri
   const colon = title.indexOf(":");
   const head = colon > 0 && words(title.slice(0, colon)).length <= 3 ? title.slice(colon + 1) : title;
   const all = [head, ...extra].flatMap((part) => words(part));
-  return [...new Set(all.filter((word) => word.length >= 3 && !STOP.has(word.toLocaleLowerCase()))
-    .map((word) => stemOf(word, /\p{Script=Cyrillic}/u.test(word))).filter((stem) => stem.length >= 3))];
+  // A short name in the extras (the target «Кривой Ян», «Bo») stands as it is: «Ян» names «Яну», «Яна».
+  const names = extra.flatMap((part) => words(part)).filter((word) => word.length === 2 && /^\p{Lu}/u.test(word)).map((word) => word.toLocaleLowerCase());
+  return [...new Set([...all.filter((word) => word.length >= 3 && !STOP.has(word.toLocaleLowerCase()))
+    .map((word) => stemOf(word, /\p{Script=Cyrillic}/u.test(word))).filter((stem) => stem.length >= 3), ...names])];
 }
 
 const OUTCOME_EN = new RegExp(`(?<![\\p{L}])(?:${[
@@ -155,10 +157,13 @@ const OUTCOME_EN = new RegExp(`(?<![\\p{L}])(?:${[
   // a move that works or not («the courtyard stays quiet; he slips inside»)
   "quiet(?:ly)?", "silent(?:ly)?", "unseen", "unnoticed", "unheard", "slips?", "slipped", "safe(?:ly)?", "makes? it", "made it",
   "pulls? it off", "pulled it off", "gets? (?:it|through|past|over|in|away)", "got (?:it|through|past|over|in|away)",
+  // a blow that lands or not («the blade goes into his side», «he staggers»)
+  "wounds?", "wounded", "cuts?", "slash(?:es|ed)?", "pierces?", "pierced", "stabs?", "stabbed", "staggers?", "staggered", "drops", "dropped", "falls",
+  "fell", "bleeds?", "goes into", "went into", "sinks? into", "sank into", "glances? off", "glanced off",
   // an answer in a gesture («she nods»), a sound that gives a move away or does not («the hinge does not creak»)
   "nods?", "nodded", "shakes? (?:his|her|their|its) head", "shook (?:his|her|their|its) head", "creak(?:s|ed)?", "noiseless(?:ly)?",
 ].join("|")})(?![\\p{L}])`, "iu");
-const OUTCOME_RU = /(?<![\p{L}])(?:наход|нашл|нашёл|видит|видишь|увид|замеча|замет|понима|понял|поняла|узна|чита|прочит|различа|разгляд|чувству|почувств|слыш|услыш|удаётся|удается|удалось|получа|получилось|не мож|не смог|не выход|не вышло|ничего|ни следа|попада|попал|промах|поддаётся|поддается|подда|открыва|открыл|сдаёт|сдает|верит|повер|соглаша|согласил|отказыва|отказал|уклоня|уклонил|выдерж|слома|знает|знаешь|узнаёт|узнает|тихо|незамет|проскальз|проскольз|удач|неудач|кива|кивну|качает головой|скрип|бесшумн|беззвучн)/iu;
+const OUTCOME_RU = /(?<![\p{L}])(?:наход|нашл|нашёл|видит|видишь|увид|замеча|замет|понима|понял|поняла|узна|чита|прочит|различа|разгляд|чувству|почувств|слыш|услыш|удаётся|удается|удалось|получа|получилось|не мож|не смог|не выход|не вышло|ничего|ни следа|попада|попал|промах|поддаётся|поддается|подда|открыва|открыл|сдаёт|сдает|верит|повер|соглаша|согласил|отказыва|отказал|уклоня|уклонил|выдерж|слома|знает|знаешь|узнаёт|узнает|тихо|незамет|проскальз|проскольз|удач|неудач|кива|кивну|качает головой|скрип|бесшумн|беззвучн|входит|вошёл|вошел|вонза|ранит|ранен|ранил|задева|задел|рассека|рассёк|оседает|осел|падает|упал|валится|шатается|пошатну|кровь|кровит|отскакивает|соскальз)/iu;
 
 /** Each card's verdict against the told text: told when a sentence after the card names its subject or an outcome word;
  * `last` when no prose at all follows the card. Out-of-game notes are not prose. */
@@ -199,6 +204,18 @@ export function outcomeRetryMessage(language: "ru" | "en", lines: readonly strin
     `Your story now ends on the card, and the player reads nothing after it. Write the sentences that follow the card, as text: what this roll decided — what the hero finds, sees or learns, or what fails. If it adds nothing to what you told before the card, say so in one plain sentence (nothing more turns up; the trail ends at the water).`,
     role === "writer" ? "No new ledger is needed." : "Then call finish_turn again.",
   ].join("\n");
+}
+
+/** FIX_PLAY_1 Part 4 (the real DM): the retry as a refused finish_turn — a DM that had told the finding before the card
+ * answered a user note after its finish_turn with finish_turn alone, every time; a refused call it fixes. The reason is the
+ * stage's line; the hint carries the card(s) and what to write. */
+export function outcomeRefusal(language: "ru" | "en", lines: readonly string[]): { reason: string; hint: string } {
+  const list = lines.map((line, index) => `${index + 1}) ${line}`).join("; ");
+  return language === "ru"
+    ? { reason: "Исход броска не рассказан — продолжи после карточки: к чему пришёл этот успех или провал, в том же регистре.",
+      hint: `История кончается карточкой (${list}), после неё игрок ничего не читает. Напиши текстом предложения после карточки — что решил бросок; если он ничего не прибавил к рассказанному, скажи это одним простым предложением — и снова вызови finish_turn.` }
+    : { reason: "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.",
+      hint: `The story ends on the card (${list}) and the player reads nothing after it. Write, as text, the sentences after the card — what the roll decided; if it adds nothing to what you told before, say so in one plain sentence — then call finish_turn again.` };
 }
 
 /** The interface line under a card whose outcome the DM never told. */

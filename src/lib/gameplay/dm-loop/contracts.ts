@@ -131,7 +131,7 @@ export type DmLoopDiagnostic =
       /** FIX_PLAY_1: the Haiku check is a second opinion — the rolls it called untold that the structural check found told. */
       disagreed?: number }
   /** FIX_PLAY_1 Part 1 (roll-outcome.ts): a roll card with no told outcome after it — the one retry asked, with the cards. */
-  | { kind: "outcome_retry"; cards: string[]; last: number }
+  | { kind: "outcome_retry"; cards: string[]; last: number; /** the retry went back as finish_turn refused (single loop) */ refused?: true }
   /** FIX_PLAY_1 Part 1: the retry also left these cards untold — the turn is accepted with the interface line under each. */
   | { kind: "outcome_untold"; cards: string[] }
   | { kind: "ledger_checked"; misses: string[]; costUsd: number; error: string | null }
