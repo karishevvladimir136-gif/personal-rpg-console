@@ -71,7 +71,8 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
   const discs = useDiscWalks(place);
   const hotspots: MapHotspot[] = place.hotspots;
   return (
-    <div className={s.screen} data-compact="0" data-mode="place" data-testid="place-map" data-place-key={place.key} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}>
+    // one row (no initiative row above, no bar below): the grid takes the whole pane
+    <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}>
       <div className={s.stage}>
         <GlBattleMap state={place.state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} hotspots={hotspots} extraLabels={place.labels}
           onHotspot={(spot) => onIntent({ key: sceneKey, text: spot.intent })} />
