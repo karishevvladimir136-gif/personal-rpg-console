@@ -1,0 +1,26 @@
+{
+ "part0-t2i-1k": {
+  "tag": "part0-t2i-1k",
+  "endpoint": "google/nano-banana-3",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/part0/part0-t2i-1k.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.054045,
+  "seconds": 18.8,
+  "ledger": 1,
+  "input": {
+   "prompt": "A small northern river village at dawn: grey slate roofs, a stone bridge over a cold river, a mill wheel, wet cobbles, smoke from two chimneys.\nHand-painted fantasy illustration, muted northern palette, visible brushwork, eye level with depth.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  }
+ }
+}
