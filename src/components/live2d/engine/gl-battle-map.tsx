@@ -27,7 +27,15 @@ export type BattleHover = { kind: "token" | "feature" | "cell"; name: string | n
 /** MERGE_PLAY_2B: the rulers' margin along the map's top and left edges, CSS pixels (none on the corner card). */
 export const RULER_PX = 18;
 
-export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null, darts = null }: {
+/** VIEWS_1 Part 1: a person on the place's top-down — a disc on their cell (a portrait disc, or the initial in the side's
+ * colour), drawn over the canvas so it follows the zoom; `walking` while TWO_HANDS_1's walk carries it cell by cell. */
+export type MapDisc = { ref: string; name: string; initials: string; side: "party" | "other" | "foe"; hero: boolean; x: number; y: number; portrait: string | null; walking?: boolean };
+/** VIEWS_1 Part 1: a hotspot of the place on the grid — the cells a click on it takes and the scene's own words for it. */
+export type MapHotspot = { key: string; label: string; intent: string; cells: readonly (readonly [number, number])[] };
+const DISC_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#a08a5e" } as const;
+
+export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null, darts = null,
+  discs = null, hotspots = null, onHotspot, extraLabels = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -49,6 +57,13 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   markedCell?: CellXY | null;
   /** MERGE_PLAY_2B amendment 11: a split picked on the grid — each figure's count and whether an option names it (lit). */
   darts?: Record<string, { count: number; lit: boolean }> | null;
+  /** VIEWS_1 Part 1: the people as discs over the grid (the place's top-down; the state itself then carries no tokens). */
+  discs?: readonly MapDisc[] | null;
+  /** VIEWS_1 Part 1: the place's hotspots on their cells — a click on one is the scene's own intent (`onHotspot`). */
+  hotspots?: readonly MapHotspot[] | null;
+  onHotspot?: (hotspot: MapHotspot) => void;
+  /** VIEWS_1 Part 1: names of things with no feature of their own on the grid (an opening in a wall), beside their cells. */
+  extraLabels?: readonly { key: string; text: string; cells: readonly (readonly [number, number])[] }[] | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   // MERGE_PLAY_2B: the canvas sits inside the rulers' margin (the numbers are never over the painting)
@@ -152,16 +167,25 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   };
   const legal = (cell: { x: number; y: number } | null) => (cell ? state.reach.find((row) => row.x === cell.x && row.y === cell.y) ?? null : null);
   const hoverRef = useRef<string>("");
+  /** VIEWS_1: the hotspot whose cells hold this cell (a person's own cell first). */
+  const hotspotAt = (cell: { x: number; y: number } | null) => (cell && hotspots?.length
+    ? hotspots.find((row) => row.cells.length === 1 && row.cells[0][0] === cell.x && row.cells[0][1] === cell.y)
+      ?? hotspots.find((row) => row.cells.some(([x, y]) => x === cell.x && y === cell.y)) ?? null
+    : null);
   const thingAt = (cell: { x: number; y: number } | null): BattleHover | null => {
     if (!cell) return null;
     const token = state.tokens.find((row) => row.x === cell.x && row.y === cell.y);
     if (token) return { kind: "token", name: token.name, x: cell.x, y: cell.y, tokenId: token.id };
+    const disc = discs?.find((row) => row.x === cell.x && row.y === cell.y);
+    if (disc) return { kind: "token", name: disc.name, x: cell.x, y: cell.y, tokenId: disc.ref };
+    const spot = hotspotAt(cell);
+    if (spot) return { kind: "feature", name: spot.label, x: cell.x, y: cell.y, tokenId: null };
     const feature = featureAt(state.features, cell.x, cell.y);
     return { kind: feature ? "feature" : "cell", name: feature?.label ?? null, x: cell.x, y: cell.y, tokenId: null };
   };
 
   const labelled = new Set<string>();
-  const features = state.features.filter((row) => row.kind !== "light" && row.cells.length > 0).filter((row) => {
+  const features = [...state.features.filter((row) => row.kind !== "light" && row.cells.length > 0 && row.label), ...(extraLabels ?? []).map((row) => ({ key: row.key, label: row.text, cells: row.cells }))].filter((row) => {
     const at = `${row.cells[0][0]},${row.cells[0][1]}`;
     if (labelled.has(at)) return false;
     labelled.add(at);
@@ -171,7 +195,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   // never on them, on no token and on no other name (battle-labels.ts).
   // ENGINE_2D_3B Part 2: a figure is as wide as its cell and stands three quarters of a cell above it; its two-letter
   // mark sits beside it at head height — to the right, or to the left when another figure stands there.
-  const taken = new Set(state.tokens.map((row) => `${row.x},${row.y}`));
+  const taken = new Set([...state.tokens, ...(discs ?? [])].map((row) => `${row.x},${row.y}`));
   const featureCells = new Set(state.features.flatMap((row) => row.cells.map(([x, y]) => `${x},${y}`)));
   const marks = layout ? state.tokens.map((row) => {
     const at = cellCentreCss(layout, row.x, row.y), width = row.initials.length * 9 + 8, height = 17;
@@ -196,6 +220,12 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     return [{ key: `token-${row.id}`, left: at.left - at.size / 2, top: at.top - at.size / 2 - rise, width: at.size, height: at.size + rise },
       { key: `mark-${row.id}`, left: marks[i].left, top: marks[i].top, width: marks[i].width, height: marks[i].height }];
   }).concat(glyphs.map((row) => ({ key: `glyph-${row.id}-${row.glyph}`, left: row.left, top: row.top, width: row.size, height: row.size }))) : [];
+  // VIEWS_1 Part 1: each disc on its cell — the cell's size, a little inset; never under a name
+  const discBoxes = layout && discs ? discs.map((row) => {
+    const at = cellCentreCss(layout, row.x, row.y), size = Math.max(14, Math.round(at.size * 0.84));
+    return { ...row, left: at.left - size / 2, top: at.top - size / 2, size };
+  }) : [];
+  for (const row of discBoxes) tokenBoxes.push({ key: `disc-${row.ref}`, left: row.left, top: row.top, width: row.size, height: row.size });
   const gridButtonBox = size ? { left: 0, top: size.h - 56, width: 56, height: 56 } : null;
   const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
     key: row.key, text: row.label,
@@ -205,6 +235,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   return (
     <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-begun={begun} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length}
       data-marked={markedKey} data-rulers={ruler ? "1" : "0"}
+      data-discs={JSON.stringify(discBoxes.map((row) => [row.ref, row.x, row.y, Math.round(row.left + row.size / 2 + ruler), Math.round(row.top + row.size / 2 + ruler), row.portrait ? 1 : 0]))}
+      data-hotspot-cells={hotspots ? JSON.stringify(hotspots.map((row) => [row.key, row.cells.map(([x, y]) => `${x},${y}`).join(" ")])) : undefined}
       data-grid-box={layout ? JSON.stringify([layout.ox / layout.dpr + ruler, layout.oy / layout.dpr + ruler, layout.cell / layout.dpr]) : ""} data-tokens={JSON.stringify(tokenBoxes.map((row) => [Math.round(row.left + ruler), Math.round(row.top + ruler), Math.round(row.width), Math.round(row.height)]))}
       data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left + ruler), Math.round(at.top + ruler), row.intent]; })) : "[]"}>
       {ruler > 0 && layout && size && <Rulers layout={layout} size={size} ruler={ruler} cols={state.grid.cols} rows={state.grid.rows} />}
@@ -223,20 +255,38 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
             pointer.current = { ...pointer.current, hover };
             renderer.current?.setPointer(hover, pointer.current.picked);
           }
-          event.currentTarget.style.cursor = move || (aiming && thing) ? "pointer" : "default";
+          event.currentTarget.style.cursor = move || (aiming && thing) || (!aiming && hotspotAt(at)) ? "pointer" : "default";
         }}
         onPointerLeave={() => { if (hoverRef.current) { hoverRef.current = ""; onHover?.(null); } }}
         onClick={(event) => {
           if (panZoom.consumeDrag()) return;
           if (aiming) { const thing = thingAt(cellOf(event)); if (thing) onPick?.(thing); return; }
-          const move = legal(cellOf(event));
-          if (!move) return;
+          const cell = cellOf(event);
+          const move = legal(cell);
+          if (!move) {
+            // VIEWS_1: a hotspot's cell is the hotspot — the same words as a click on it in the scene
+            const spot = hotspotAt(cell);
+            if (spot && cell) {
+              pointer.current = { ...pointer.current, picked: { x: cell.x, y: cell.y } };
+              renderer.current?.setPointer(pointer.current.hover, pointer.current.picked);
+              onHotspot?.(spot);
+            }
+            return;
+          }
           pointer.current = { ...pointer.current, picked: { x: move.x, y: move.y } };
           renderer.current?.setPointer(pointer.current.hover, pointer.current.picked);
           callbacks.current.onIntent({ key: state.key, text: move.intent });
         }} />
       {layout && (
         <div className={s.overlay} aria-hidden="true">
+          {discBoxes.map((row) => (
+            <span key={`disc-${row.ref}`} className={s.disc} data-disc={row.ref} data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
+              style={{ left: row.left, top: row.top, width: row.size, height: row.size, fontSize: Math.max(13, Math.round(row.size * 0.5)),
+                borderColor: row.hero ? "#d9b45a" : row.side === "party" || row.side === "foe" ? (state.sideColors ?? DEFAULT_SIDE_COLORS)[row.side] : DISC_COLOUR.other,
+                background: row.portrait ? `center / cover no-repeat url(${JSON.stringify(row.portrait)})` : DISC_COLOUR[row.side] }}>
+              {!row.portrait && row.initials}
+            </span>
+          ))}
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
           {darts && marks.map((row) => darts[row.id] ? (
             <span key={`dart-${row.id}`} className={s.dart} data-dart-of={row.id} data-lit={darts[row.id].lit ? "1" : "0"} data-count={darts[row.id].count}

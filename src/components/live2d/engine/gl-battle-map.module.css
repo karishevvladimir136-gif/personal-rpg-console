@@ -50,3 +50,9 @@
 .rulerTop span { position: absolute; bottom: 4px; transform: translateX(-50%); }
 .rulerLeft span { position: absolute; right: 4px; transform: translateY(-50%); }
 .zoom button.fit { width: auto; padding: 0 10px; font-size: 13px; }
+/* VIEWS_1 Part 1: a person on the place's top-down — a disc on their cell: a portrait in a ring of the side's colour, or the
+   initial on the side's colour; the hero's ring gold. */
+.disc { position: absolute; display: grid; place-items: center; box-sizing: border-box; border: 2px solid; border-radius: 50%; color: #f6efe0; font-weight: 700; line-height: 1; text-shadow: 0 1px 0 #0009; box-shadow: 0 2px 5px #000a; }
+/* VIEWS_1 Part 2: the still painting's hotspot ring (the GL ring's place and size, drawn in the DOM) and its pointer surface. */
+.ring { position: absolute; box-sizing: border-box; border: 2px solid; border-radius: 50%; box-shadow: 0 0 0 1px #0008, inset 0 0 0 1px #0006; }
+.surface { position: absolute; inset: 0; }

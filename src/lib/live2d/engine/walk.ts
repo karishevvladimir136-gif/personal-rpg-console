@@ -108,7 +108,7 @@ export function gridPath(grid: { cols: number; rows: number }, blocked: (x: numb
 }
 
 /** The cells a battle walk passes (the hero's previous cell to the recorded one), walls and the other tokens in the way. */
-export function battleWalkCells(state: Pick<EngineBattleState, "grid" | "features" | "tokens">, heroId: string, from: { x: number; y: number }, to: { x: number; y: number }) {
+export function battleWalkCells(state: Pick<EngineBattleState, "grid" | "features"> & { tokens: readonly { id: string; x: number; y: number }[] }, heroId: string, from: { x: number; y: number }, to: { x: number; y: number }) {
   const walls = new Set(state.features.filter((row) => row.kind === "wall").flatMap((row) => row.cells.map(([x, y]) => `${x},${y}`)));
   const others = new Set(state.tokens.filter((row) => row.id !== heroId).map((row) => `${row.x},${row.y}`));
   return gridPath(state.grid, (x, y) => walls.has(`${x},${y}`) || others.has(`${x},${y}`), from, to) ?? [from, to];
