@@ -63,6 +63,18 @@ machine (RTX 5070, Edge):
   screen's rings; proven on the twelve paintings of ENGINE_2D_3C/MERGE_PLAY_2 plus the owner's. The other way —
   higher structure strength at painting time — costs quality on Sunburst (3C); the pass over the painting is
   cheaper and honest.
+- **The game screen's Map tab shows a ring village for a river port** (22:58). The tab opens the settlement the
+  party stands in (`surface-states.ts:64-68`, the town level) → the TOWN generator: a ring of houses round a plaza
+  with a river — built in TOWN_1–12 for villages. A 19th-century river port with a viaduct, a canal basin, a goods
+  yard and a lighthouse is outside what it knows, and it hinders rather than helps (the owner's own verdict on the
+  F&F map, now ours). Three more on the same screen: the yard's hotspots («Yard Office», «Quay Stack») appear as
+  town stops with house icons — wrong tier, they are inside the yard, the yard itself should be the stop; the
+  hero sprite stands on the plaza, not at the yard; the grey washed base with the grid showing through is the
+  sketch state (whether the town's detail pass paints over it later: not checked). **For the show:** the Map tab of
+  a place opens the place's painting with its pins (the Map page's illustration, after PINS_1); the town ring moves
+  behind a «Town» button and is off by default until **VIEWS_1** teaches the generator the themes a port needs
+  (street grid, quays, rails, industrial blocks) and the tiers (world → region → town → district → place) with one
+  coordinate frame. The map also sits letterboxed with black bands above and below — it should fill the pane.
 - The painting itself is clean on the Map page (no overlay pass there): the breakage of A(7) is the GL overlay on
   the game screen only, not the painting.
 
