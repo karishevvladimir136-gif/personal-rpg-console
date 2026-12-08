@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
 import { createRegionRenderer, MAP_ART, partyPoint, regionPicks, regionRect, type RegionRenderer } from "@/lib/live2d-gl/region-renderer";
-import { pickAt } from "@/lib/live2d-gl/view";
+import { coverZoom, pickAt } from "@/lib/live2d-gl/view";
 import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
 import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
 import { usePanZoom } from "./use-pan-zoom";
@@ -18,8 +18,15 @@ import s from "./gl-battle-map.module.css";
 // map's painting, it fades in over the (b) render once loaded (1 s; reduced motion: cut). The colour-coded sketch is never
 // shown here — only the offscreen sketch export draws it, for the painter.
 
-export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: {
+/** VIEWS_1 Part 3: the hero on the town or region map — a disc at the party's point (a portrait, or the initial). */
+export type RegionHeroDisc = { name: string; initials: string; portrait: string | null };
+
+export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fill = false, hero = null }: {
   state: EngineRegionState;
+  /** VIEWS_1 Part 3 item 8: the map covers its pane (no bands); a drag reaches the edges, «fit» shows it whole. */
+  fill?: boolean;
+  /** VIEWS_1 Part 3 item 7: the hero's token on the stop the party stands at. */
+  hero?: RegionHeroDisc | null;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
   onIntent: (message: { key: string; text: string }) => void;
@@ -37,9 +44,11 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
   const [unlinked, setUnlinked] = useState(false);
   useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
   // Part 5: pinch, wheel, drag and the buttons zoom and pan the map; a drag is never a click.
-  const fit = useMemo(() => { if (!size) return null; const r = regionRect(size.w, size.h, size.dpr); return { w: r.w / size.dpr, h: r.h / size.dpr }; }, [size]);
+  // VIEWS_1 Part 3 item 8: with `fill`, zoom 1 is the map covering the pane (the art's aspect kept; the overflow is a drag away)
+  const cover = size && fill ? coverZoom(size.w, size.h, MAP_ART.width / MAP_ART.height) : 1;
+  const fit = useMemo(() => { if (!size) return null; const r = regionRect(size.w, size.h, size.dpr); return { w: (r.w / size.dpr) * cover, h: (r.h / size.dpr) * cover }; }, [size, cover]);
   const panZoom = usePanZoom(wrap, fit, state.anchorId);
-  const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr, panZoom.view) : null), [size, panZoom.view]);
+  const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr, { ...panZoom.view, zoom: panZoom.view.zoom * cover }) : null), [size, panZoom.view, cover]);
   const picks = useMemo(() => (rect ? regionPicks(state, rect) : []), [rect, state]);
   const byId = useMemo(() => new Map(state.marks.map((row) => [row.locationId, row])), [state]);
 
@@ -91,6 +100,10 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
   const party = rect ? partyPoint(state) : null;
   const scale = rect ? rect.w / MAP_ART.width / rect.dpr : 1;
   const partyBox = rect && party ? [{ key: "party", left: (rect.x + party.x * rect.w) / rect.dpr - 3 * scale, top: (rect.y + party.y * rect.h) / rect.dpr - 16 * scale, width: 14 * scale, height: 16 * scale }] : [];
+  // VIEWS_1 Part 3: the hero's disc stands on the party's point (over the walker figure), a little above the stop's mark
+  const heroPx = 30;
+  const heroBox = rect && party && hero ? { left: (rect.x + party.x * rect.w) / rect.dpr - heroPx / 2, top: (rect.y + party.y * rect.h) / rect.dpr - heroPx - 6 * scale, size: heroPx } : null;
+  if (heroBox) partyBox.push({ key: "hero", left: heroBox.left, top: heroBox.top, width: heroPx, height: heroPx });
   const labels = size ? placeLabels(picks.map((row) => {
     const mark = byId.get(row.key)!;
     return { key: row.key, text: `${mark.way ? "→ " : ""}${mark.name}${mark.knowledge === "rumoured" ? " ?" : ""}`, x: row.left + row.width / 2, y: row.top + row.height / 2, r: row.height / 2 };
@@ -101,7 +114,7 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
   const known = { visited: ru ? "посещено" : "visited", known: ru ? "известно" : "known", rumoured: ru ? "слух" : "rumoured" };
 
   return (
-    <div ref={wrap} className={s.wrap} data-tokens={JSON.stringify(partyBox.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
+    <div ref={wrap} className={s.wrap} data-fill={fill ? "1" : "0"} data-cover={cover.toFixed(3)} data-party-at={state.party.at ?? ""} data-hero-disc={heroBox ? JSON.stringify([Math.round(heroBox.left + heroPx / 2), Math.round(heroBox.top + heroPx / 2)]) : ""} data-tokens={JSON.stringify(partyBox.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
       <canvas ref={canvas} className={s.canvas} aria-label={state.title} data-zoomed={panZoom.view.zoom > 1.001}
         onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
         onPointerMove={(event) => { panZoom.handlers.onPointerMove(event); const key = at(event); if (key !== hover) setHover(key); event.currentTarget.style.cursor = key ? "pointer" : "default"; }}
@@ -117,6 +130,10 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
       {rect && (
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px`, opacity: byId.get(row.key)?.knowledge === "rumoured" ? 0.75 : 1 }}>{row.text}</span>)}
+          {heroBox && hero && (
+            <span className={s.disc} data-testid="region-hero" title={hero.name} style={{ left: heroBox.left, top: heroBox.top, width: heroPx, height: heroPx, fontSize: 15, borderColor: "#d9b45a",
+              background: hero.portrait ? `center / cover no-repeat url(${JSON.stringify(hero.portrait)})` : "#3a9b93" }}>{!hero.portrait && hero.initials}</span>
+          )}
           {tip && !chosen && (() => { const box = picks.find((row) => row.key === tip.locationId)!; return (
             // MERGE_PLAY_2B: the region's and the town's hover is the mark's name only (no cell address off the battle grid)
             <span className={s.tip} data-testid="map-hover" data-mark={tip.locationId} style={{ left: Math.min(Math.max(90, box.left + box.width / 2), (size?.w ?? 0) - 90), top: box.top + box.height + 20 }}>

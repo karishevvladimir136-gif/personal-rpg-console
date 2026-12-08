@@ -23,6 +23,7 @@ import { useCampaignData } from "../persistence-context";
 import { useGameplayRuntime } from "../gameplay-runtime";
 import { GameplayTurn } from "../gameplay-turn";
 import { usePictures } from "../registry/live-frames";
+import { OpeningBatchLine } from "../registry/frames-switch";
 import { RegistryGame, heroLine, heroSummary } from "../registry/game-screen";
 import { useAddressee, useTurnAftermath } from "../registry/turn-aftermath";
 import { SessionEnd } from "../registry/session-end";
@@ -30,7 +31,10 @@ import { useSessionMemory } from "../session-memory-runtime";
 import { useChrome, useDmSettings, type CampaignScreenId } from "../registry/shell";
 import { Gauge, registry as r, useCopy } from "../registry/primitives";
 import { activeEncounter, battleView } from "../live2d/battle/battle-model";
-import { battleStateOf, defaultView, initiativeOfFight, mapViewOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
+import { battleStateOf, defaultView, initiativeOfFight, mapViewOf, presentPeopleOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
+import { placeTopDown } from "@/lib/live2d-gl/place-top-down";
+import { anchorFor } from "@/lib/visual-frame/pictures";
+import { createGameViewModel } from "../persistent-game";
 import { addressIntent } from "@/lib/live2d/engine/cell-address";
 import { InitiativeCard } from "./initiative-card";
 import type { BattleRoom } from "../live2d/engine/gl-battle-views";
@@ -59,6 +63,10 @@ import s from "./play-surface.module.css";
 // MERGE_PLAY_2 contract 3 (amendment 5): the host takes `showAllHotspots`, `pulse`, `quietFocus`, `accent`.
 const GlScene = dynamic(() => import("../live2d/engine/gl-scene"), { ssr: false });
 const GlRegion = dynamic(() => import("../live2d/engine/gl-region"), { ssr: false });
+// VIEWS_1: the Map tab is the place from above (the fight's top-down renderer, discs for the people); the Scene tab, once
+// the place is painted, is the painting still — an <img> with DOM rings and tokens, no GL.
+const GlPlaceMap = dynamic(() => import("../live2d/engine/gl-place-map"), { ssr: false });
+const PaintedScene = dynamic(() => import("../live2d/engine/painted-scene"), { ssr: false });
 // MERGE_PLAY_2B: the fight is EFFECTS_1's two views (top-down first; `V` flips to the room; the corner card on wide screens)
 const GlBattleViews = dynamic(() => import("../live2d/engine/gl-battle-views").then((module) => module.GlBattleViews), { ssr: false });
 
@@ -187,6 +195,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const view = walk.view ?? (chosen && chosen.basis === basis ? chosen.view : auto);
   const choose = (next: SurfaceView) => { setChosen({ view: next, basis }); setPicked(null); };
   const mapView = useMemo(() => mapViewOf({ tree, placements }), [tree, placements]);
+  // VIEWS_1 Part 3: the third tab is «Town» in a settlement, «Region» outside one
+  const townWord = mapView.kind === "map" && mapView.scale === "town" ? c("Город", "Town") : c("Край", "Region");
 
   const pictureOf = useCallback((pictureId: string) => {
     // Same origin (the renderer draws it as a texture): the place's painting through the lifecycle's own door. The scene
@@ -195,8 +205,24 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
     const picture = pictures?.board.pictures.find((row) => row.id === pictureId && row.status === "ready");
     return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(pictureId)}`, width: picture?.width ?? 1376, height: picture?.height ?? 768 };
   }, [pictures, campaignId]);
-  const scene = useMemo(() => (view.kind === "scene" ? sceneStateOf({ ...grade, snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
+  const scene = useMemo(() => (view.kind === "scene" || view.kind === "place" ? sceneStateOf({ ...grade, snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
     [view, data, board, presentIds, language, pictureOf, grade]);
+  // VIEWS_1 Part 1: everyone present — the hero, the companions present, the others the turn names — with their portraits
+  const portraitOf = useCallback((entityId: string) => {
+    if (!pictures) return null;
+    const picture = anchorFor(pictures.board, { kind: "entity", id: entityId }, "portrait").picture;
+    return picture ? pictures.urlFor(picture) : null;
+  }, [pictures]);
+  const heroId = heroOf(data, play)?.id ?? null;
+  const companionIds = useMemo(() => partyOf(data, play).filter((row) => row.present).map((row) => row.entity.id), [data, play]);
+  const presentPeople = useMemo(() => presentPeopleOf({ snapshot: data, heroId, companionIds, presentIds, portraitOf }), [data, heroId, companionIds, presentIds, portraitOf]);
+  // the place from above (the Map tab), and the same cells as points on the painting (the Scene tab's tokens)
+  const topDown = useMemo(() => (scene ? placeTopDown({ scene: scene.sketch, present: presentPeople, language }) : null), [scene, presentPeople, language]);
+  const sceneTokens = useMemo(() => {
+    if (!topDown || !scene) return [];
+    // a person with their own hotspot stands where the painting's hotspot is (the records, the ruler's), the rest by their cell
+    return topDown.tokens.map((row) => { const own = row.hotspot ? scene.state.hotspots.find((item) => item.key === row.hotspot) : undefined; return own ? { ...row, point: { x: own.x, y: own.y } } : row; });
+  }, [topDown, scene]);
 
   // The box: the same composer, the same draft, the same turn as the text screen.
   const dmSettings = useDmSettings(campaignId);
@@ -220,9 +246,13 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const quiet = useQuietPictures();
   // MERGE_PLAY_2 amendment 6: the region and town maps enter the same lifecycle (the map on screen, the region, the town ahead).
   const mapOnScreen = useMemo(() => (view.kind === "map" ? { scale: view.scale, anchorId: view.anchorId } : null), [view]);
-  const lifecycle = usePlaceLifecycle({ campaignId, snapshot: data, tree, board, refreshBoard, turnOpen: busy, onScreen: view.kind === "scene" ? view.locationId : null,
+  const lifecycle = usePlaceLifecycle({ campaignId, snapshot: data, tree, board, refreshBoard, turnOpen: busy, onScreen: view.kind === "scene" || view.kind === "place" ? view.locationId : null,
     toward, quiet: quiet.value, presentIds, language, loaded: boardLoaded, placements, mapOnScreen });
   const travel = walk.view ? walk.travel : null;
+  // VIEWS_1 Part 3: the hero's token on the town or region map (the portrait, else the initial)
+  const heroEntity = heroOf(data, play);
+  const heroPortrait = heroEntity ? portraitOf(heroEntity.id) : null;
+  const heroDisc = useMemo(() => (heroEntity ? { name: heroEntity.name, initials: (heroEntity.name.trim()[0] ?? "?").toLocaleUpperCase(), portrait: heroPortrait } : null), [heroEntity, heroPortrait]);
   const paintingOf = lifecycle.mapPaintingOf;
   const region = useMemo(() => (view.kind === "map" ? regionStateOf({ ...grade, tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel, paintingOf }) : null),
     [view, tree, placements, board, language, travel, grade, paintingOf]);
@@ -241,7 +271,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const currentRef = useRef(current);
   useEffect(() => { currentRef.current = current; }, [current]);
 
-  const placeStage = view.kind === "scene" ? lifecycle.stages.get(view.locationId) ?? null : null;
+  const placeStage = view.kind === "scene" || view.kind === "place" ? lifecycle.stages.get(view.locationId) ?? null : null;
   // a6: the stage of the map on screen (unknown → unpainted → painting → painted → detailed), for the checks and the walk.
   const mapStage = mapOnScreen ? lifecycle.mapStages.get(mapRefKey(mapOnScreen))?.stage ?? "" : "";
   // Part 2 item 5: the painting fades in over the sketch (≈ 1 s; reduced motion: a cut); hotspots live throughout.
@@ -287,7 +317,10 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const loopRuntime = !dmSettings || dmSettings.runtime === "dm-loop-v1";
   const sessionClosed = loopRuntime && !!session && (session.status === "closed" || (boundary?.sessionId === session.id && boundary.state !== "continued"));
   const title = scene?.state.title ?? region?.title ?? battle?.title ?? data.locations.find((row) => row.id === currentId)?.name ?? data.campaign.title;
-  const viewName = view.kind === "battle" ? "battle" : view.kind === "scene" ? "scene" : view.scale;
+  const viewName = view.kind === "battle" ? "battle" : view.kind === "scene" ? "scene" : view.kind === "place" ? "place" : view.scale;
+  // VIEWS_1: what the screen draws and acknowledges — the place's grid on the Map tab, else the state itself
+  const stateKey = view.kind === "place" ? topDown?.state.key ?? "" : current?.key ?? "";
+  const painted = view.kind === "scene" && !!scene?.state.picture;
 
   // ---- MERGE_PLAY_2 amendment 7: the ribbon, the big reply, the cards, the speech lines, the pulse ----
   const hero = heroOf(data, play);
@@ -337,7 +370,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the same names for the same turn are the same pulse (one array)
   const pulse = useMemo(() => pulseList, [pulseKey]);
   const people = scene?.state.people;
-  const speech = useMemo(() => (people ? speechLinesOf(narration, people.map((row) => ({ key: row.poiKey ?? row.name, name: row.name, side: row.side, x: row.x, y: row.y }))) : []), [narration, people]);
+  const speech = useMemo(() => (people && view.kind === "scene" ? speechLinesOf(narration, people.map((row) => ({ key: row.poiKey ?? row.name, name: row.name, side: row.side, x: row.x, y: row.y }))) : []), [narration, people, view.kind]);
   const pictureRef = useRef<HTMLDivElement>(null);
   const box = useBoxSize(pictureRef);
   const aspect = scene?.state.picture ? scene.state.picture.width / scene.state.picture.height : 16 / 9;
@@ -360,6 +393,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // Contract 6: the one status-line helper, in the ribbon's head.
   const clock = worldClock(play?.worldMinutes, c.language === "ru" ? "ru" : "en", play?.restRecords, { hour: true });
   const history = useMemo(() => historyTurns(turns, topId), [turns, topId]);
+  // VIEWS_1 (bug 8): the approved opening is the ribbon's first entry, as Classic shows it above the story
+  const gameView = useMemo(() => createGameViewModel(data, play), [data, play]);
+  const openingText = gameView.showOpening && gameView.story ? gameView.story : null;
   // The campaign's accent (amendment 5: «a small warm dot … the campaign's accent»): the palette's warm side colour
   // (legible on the charcoal, sideColorsOf), bronze when the campaign has no look yet.
   const sides = useMemo(() => sideColorsOf(look?.palette), [look]);
@@ -370,32 +406,41 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   return (
     <div className={s.surface} data-drawer={drawer ? "open" : "closed"} data-testid="play-surface" data-view={viewName} data-layout={layout}
       data-page={pageOpen ? "open" : "closed"} data-typing={typing ? "yes" : "no"}
-      data-state-key={current?.key ?? ""} data-drawn-key={drawn ?? ""} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
-      data-location={view.kind === "scene" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
+      data-state-key={stateKey} data-drawn-key={drawn ?? ""} data-still={painted ? "1" : "0"} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
+      data-location={view.kind === "scene" || view.kind === "place" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
       data-picture={scene?.state.picture ? "yes" : "no"} data-map-stage={mapStage} data-map-painting={region?.painting ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
       data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout) } as CSSProperties}>
         <div className={s.picture} ref={pictureRef} data-testid="surface-picture">
-          {scene && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
-          {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>}
-          {region && <div className={s.gl}><GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
+          {scene && view.kind === "scene" && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
+          {/* VIEWS_1 Part 2: a painted place is its painting, still — no GL pass over it; before the painting lands, the sketch */}
+          {scene && view.kind === "scene" && (scene.state.picture
+            ? <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><PaintedScene state={{ ...scene.state, picture: scene.state.picture }} tokens={sceneTokens} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>
+            : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>)}
+          {/* VIEWS_1 Part 1: the Map tab — the place from above, everyone present on their cells */}
+          {scene && topDown && view.kind === "place" && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+          {region && <div className={s.gl}><GlRegion state={region} fill hero={heroDisc} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
           {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
-          {scene && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
+          {scene && view.kind === "scene" && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
           {!current && (
             <div className={s.notice} role="status" data-testid="surface-empty">
               <div>
-                <p>{view.kind === "scene"
+                <p>{view.kind === "scene" || view.kind === "place"
                   ? c("Ведущий описывает это место; набросок появится, как только лист сцены будет записан. Ход можно писать как обычно.", "The DM is setting this place down; the sketch appears as soon as its scene sheet is written. Write your turn as usual.")
                   : view.kind === "battle" ? c("Бой ещё не разложен на клетки.", "The fight is not on a grid yet.")
                     : c("Записи ещё не дают карты.", "The records do not give a map yet.")}</p>
-                {view.kind !== "map" && <button type="button" className={r.btnGhost} onClick={() => choose(mapView)}>{c("Карта", "Map")}</button>}
+                {view.kind !== "map" && <button type="button" className={r.btnGhost} onClick={() => choose(mapView)}>{townWord}</button>}
               </div>
             </div>
           )}
           <div className={s.bar}>
             <div className={s.tabs} role="group" aria-label={c("Вид", "View")}>
-              <button type="button" data-view-tab="map" aria-pressed={view.kind === "map"} onClick={() => choose(mapView)}>{c("Карта", "Map")}</button>
-              <button type="button" data-view-tab="scene" aria-pressed={view.kind === "scene"} disabled={!currentId} onClick={() => currentId && choose({ kind: "scene", locationId: currentId })}>{c("Сцена", "Scene")}</button>
+              <button type="button" data-view-tab="map" aria-pressed={view.kind === "place"} disabled={!currentId} onClick={() => currentId && choose({ kind: "place", locationId: currentId })}
+                title={c("Это место сверху, по клеткам", "This place from above, on the grid")}>{c("Карта", "Map")}</button>
+              <button type="button" data-view-tab="scene" aria-pressed={view.kind === "scene"} disabled={!currentId} onClick={() => currentId && choose({ kind: "scene", locationId: currentId })}
+                title={c("Картина этого места", "The painting of this place")}>{c("Сцена", "Scene")}</button>
+              <button type="button" data-view-tab="town" aria-pressed={view.kind === "map"} onClick={() => choose(mapView)}
+                title={mapView.kind === "map" && mapView.scale === "town" ? c("Поселение, где вы сейчас", "The settlement you are in") : c("Край вокруг", "The region around")}>{townWord}</button>
               {fighting && <button type="button" data-view-tab="battle" aria-pressed={view.kind === "battle"} onClick={() => choose({ kind: "battle" })}>{c("Бой", "Battle")}</button>}
             </div>
             <span className={s.title}>{title}</span>
@@ -412,7 +457,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             <button type="button" className={s.barButton} aria-pressed={drawer === "sheet"} data-drawer-button="sheet" onClick={() => setDrawer((open) => (open === "sheet" ? null : "sheet"))}>{c("Лист", "Sheet")}</button>
           </div>
           <TurnToast toast={toast} />
-          {scene && scene.state.exits.length > 0 && !picked && (
+          {scene && (view.kind === "scene" || view.kind === "place") && scene.state.exits.length > 0 && !picked && (
             <div className={s.exits} aria-label={c("Выходы", "Ways out")}>
               {scene.state.exits.map((row) => <button key={row.locationId} type="button" data-exit={row.locationId} onClick={() => onIntent({ key: scene.state.key, text: row.intent })}>→ {row.name}</button>)}
             </div>
@@ -437,7 +482,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           <EdgeCards cards={shownCards} accent={accent} sides={sides} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} data={data} worldMinutes={play?.worldMinutes ?? 0} />
         </div>
         <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
-        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{turnChoice.chips}</>}
+        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={initiativeCard || turnChoice.chips ? <>{initiativeCard}{turnChoice.chips}</> : null}
+          opening={openingText}
           head={(
             <>
               <button type="button" className={s.headButton} data-testid="page-flip" aria-pressed={pageOpen} onClick={flipPage}
@@ -455,6 +501,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
               window.setTimeout(() => setTyping(document.activeElement?.tagName === "TEXTAREA"), 350);
             }}>
             {note && <p className={r.note} role="status">{note}</p>}
+            {/* VIEWS_1 item 10: the starting set's batch line (and its one ask) on this screen too. */}
+            <OpeningBatchLine data={data} play={play} />
             {runtime.error && <p role="alert" className={r.error}>{c.t(runtime.error)}</p>}
             {play?.startupPending && (
               <div role="status" className={r.later}>

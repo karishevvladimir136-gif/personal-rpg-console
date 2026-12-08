@@ -15,6 +15,7 @@ import { engineBattleState, engineHash, withTokenPortraits, type EngineBattleSta
 import { mapKey, sheetLayout } from "@/lib/live2d/engine/lifecycle";
 import { parseEffectQueue } from "@/lib/live2d/engine/effects";
 import { composeScene } from "@/lib/live2d-gl/scene-compose";
+import type { PresentPerson } from "@/lib/live2d-gl/place-top-down";
 import { sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { themeOf } from "@/lib/live2d-gl/themes";
 import { sideColorsOf, type StyleLook } from "@/lib/visual-frame/palette";
@@ -22,7 +23,9 @@ import { activeEncounter, battleView, hpOf } from "../live2d/battle/battle-model
 import type { VisibleCheck } from "@/lib/gameplay/contracts";
 import { initiativeEntries, initiativeModifierOf, type InitiativeEntry } from "./initiative-cards";
 
-export type SurfaceView = { kind: "battle" } | { kind: "scene"; locationId: string } | { kind: "map"; scale: RegionScale; anchorId: string | null };
+/** VIEWS_1: the game screen's views — `place` the Map tab (the place from above), `scene` the Scene tab (its painting,
+ * still), `map` the Town / Region tab (the settlement, or the region one tier up), `battle` a fight. */
+export type SurfaceView = { kind: "battle" } | { kind: "place"; locationId: string } | { kind: "scene"; locationId: string } | { kind: "map"; scale: RegionScale; anchorId: string | null };
 
 // ---- MERGE_PLAY_2 contract 5: the grade, the side colours, the map's painting on the states ----
 
@@ -61,7 +64,8 @@ export function defaultView(input: { tree: CampaignSnapshot; placements: readonl
   return { kind: "scene", locationId: at };
 }
 
-/** The map the «Map» tab opens: the settlement the party is in (the deepest town or district level), else its region. */
+/** VIEWS_1 Part 3: the map the «Town» / «Region» tab opens — the settlement the party is in (the deepest town or district
+ * level), else its region. (Before VIEWS_1 this was the «Map» tab's; the Map tab is now the place from above.) */
 export function mapViewOf(input: { tree: CampaignSnapshot; placements: readonly MapPlacement[] }): SurfaceView {
   const at = input.tree.publicState.current_location_id ?? null;
   const town = live2dCrumbs(input.tree, input.placements, at).filter((row) => row.level === "town" || row.level === "district").at(-1);
@@ -87,7 +91,58 @@ export function regionBaseOf(input: { tree: CampaignSnapshot; placements: readon
   travel?: { fromId: string; toId: string; progress: number } | null }): EngineRegionState | null {
   const region = input.scale === "region" ? input.anchorId : regionAnchorOf(input.tree, input.placements, input.anchorId);
   const prep = regionMapOf(input.board, region)?.prep ?? input.board.regionMaps.find((row) => row.prep)?.prep ?? null;
-  return engineRegionState({ snapshot: input.tree, placements: input.placements, prep, scale: input.scale, anchorId: input.anchorId, language: input.language, travel: input.travel ?? null });
+  const state = engineRegionState({ snapshot: input.tree, placements: input.placements, prep, scale: input.scale, anchorId: input.anchorId, language: input.language, travel: input.travel ?? null });
+  return state && state.scale === "town" ? withoutPlaceThings(state, placeThingsOf(input.tree, input.board, state.marks.map((row) => row.locationId))) : state;
+}
+
+const sameName = (a: string, b: string) => a.trim().toLocaleLowerCase().replace(/\s+/g, " ") === b.trim().toLocaleLowerCase().replace(/\s+/g, " ");
+/** VIEWS_1 Part 1 item 2: a place's own things never stand on the town tier. A stop of the town is the thing of another
+ * place when that place's scene names it — a thing of its sheet (an object or a feature, not a way out) by the stop's name,
+ * or a hotspot of it that is no way out and leads to the stop. Returns stop → the place it belongs to (the stop the
+ * party stands at when it is inside the thing). Pure. */
+export function placeThingsOf(tree: CampaignSnapshot, board: Pick<Live2dBoard, "scenes" | "pois">, stops: readonly string[]): Map<string, string> {
+  const out = new Map<string, string>();
+  const names = new Map(tree.locations.map((row) => [row.id, row.name]));
+  for (const stop of stops) {
+    const name = names.get(stop);
+    if (!name) continue;
+    for (const scene of board.scenes) {
+      if (scene.locationId === stop || out.has(stop)) continue;
+      const named = scene.sheet.features.some((row) => (row.kind === "object" || row.kind === "feature") && sameName(row.label, name));
+      const led = board.pois.some((row) => row.locationId === scene.locationId && row.kind !== "exit" && row.kind !== "person" && row.targetLocationId === stop);
+      if (named || led) out.set(stop, scene.locationId);
+    }
+  }
+  // a thing of a thing belongs to the outer place
+  for (const [stop, owner] of out) { let at = owner; for (let i = 0; i < 8 && out.has(at); i++) at = out.get(at)!; out.set(stop, at); }
+  return out;
+}
+/** The town map without the place things (`placeThingsOf`): their marks and routes gone; the party inside one stands at
+ * the place it belongs to. The same state when there is nothing to take out. */
+export function withoutPlaceThings(state: EngineRegionState, things: ReadonlyMap<string, string>): EngineRegionState {
+  if (!things.size || !state.marks.some((row) => things.has(row.locationId))) return state;
+  const partyIn = state.marks.find((row) => row.party && things.has(row.locationId));
+  const ownerOf = (id: string | null) => (id && things.has(id) ? things.get(id)! : id);
+  const marks = state.marks.filter((row) => !things.has(row.locationId)).map((row) => (partyIn && row.locationId === things.get(partyIn.locationId) ? { ...row, party: true } : row));
+  const routes = state.routes.filter((row) => !things.has(row.from) && !things.has(row.to));
+  const party = { ...state.party, at: ownerOf(state.party.at) };
+  const { key: _old, ...body } = { ...state, marks, routes, party };
+  void _old;
+  return { ...body, key: engineHash(JSON.stringify(body)) };
+}
+
+/** VIEWS_1 Part 1: who is present at the place, from the records — the hero, the companions present, the others the
+ * turn names as present — each with their portrait when one is drawn. */
+export function presentPeopleOf(input: { snapshot: CampaignSnapshot; heroId: string | null; companionIds: readonly string[]; presentIds: readonly string[] | null;
+  portraitOf?: (entityId: string) => string | null }): PresentPerson[] {
+  const { snapshot } = input;
+  const ids = [...new Set([...(input.heroId ? [input.heroId] : []), ...input.companionIds, ...(input.presentIds ?? [])])];
+  return ids.flatMap((id) => {
+    const entity = snapshot.entities.find((row) => row.id === id && row.campaign_id === snapshot.campaign.id);
+    if (!entity) return [];
+    const party = entity.kind === "player" || entity.kind === "companion";
+    return [{ entityId: entity.id, name: entity.name, side: party ? "party" as const : "other" as const, hero: entity.id === input.heroId, portrait: input.portraitOf?.(entity.id) ?? null }];
+  });
 }
 /** a6: whether a map may be painted yet — it has places, and its region's prep (the kinds and routes the sketch draws)
  * exists, so the painting is not redone the moment the prep arrives. */

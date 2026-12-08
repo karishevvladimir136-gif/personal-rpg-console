@@ -24,6 +24,12 @@ export function rectView(widthCss: number, heightCss: number, dpr: number, aspec
   const h = Math.round(fit * view.zoom), w = Math.round(fit * aspect * view.zoom);
   return { width, height, dpr, w, h, x: Math.round((width - w) / 2 + view.panX * dpr), y: Math.round((height - h) / 2 + view.panY * dpr) };
 }
+/** VIEWS_1 Part 3 item 8: how much a contained picture of this aspect must grow to cover a box (1 when it already fits
+ * exactly): the larger of the two ratios of the box's aspect and the picture's. */
+export function coverZoom(widthCss: number, heightCss: number, aspect: number): number {
+  const box = Math.max(1e-6, widthCss) / Math.max(1e-6, heightCss);
+  return Math.max(box / aspect, aspect / box);
+}
 export const gridRect = (layout: GridLayout): RectLayout => ({ width: layout.width, height: layout.height, dpr: layout.dpr, x: layout.ox, y: layout.oy, w: layout.cols * layout.cell, h: layout.rows * layout.cell });
 
 /** A point of the place (0..1) in CSS pixels from the canvas's top-left. */
