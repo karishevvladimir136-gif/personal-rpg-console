@@ -108,6 +108,11 @@ machine (RTX 5070, Edge):
   line, no detail; a visit lights it (amendment 5's rule, the law of reach kept); the current place is the stop the
   hero's token stands on; a place's own hotspots never rise to the town tier. (b) **TOKENS_1** also covers the map:
   the hero's and companions' town-map sprite is the portrait token at 32 px, not the TOWN walker's generic pixel figure.
+- 23:42, a second detail pass of the town: a market square, and by the water the yard's crates under tarpaulin and its
+  office — the pass is prompted with the stops' names and paints them, so the yard is painted on the town tier. «Симпатично
+  нарисовано, но непонятно что». Goes with §0: the place's things belong to the place's view; the town's pass is prompted
+  with the town's places only. A new stop «Watchman's hut» appeared from the turn — the DM made a place record; the town
+  seed will work through the same path.
 - The ribbon's foot: «Changes this turn · 1» overlaps the «DESCRIBE YOUR ACTION» label (23:12) — two lines on one
   baseline.
 - **The address chip's label is a cipher** (23:18; corrected 23:22 — the mode is not sticky: `detectAddressee`,
