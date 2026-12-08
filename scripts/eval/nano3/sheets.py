@@ -209,7 +209,7 @@ def layers(place, out, files, tile=480):
             cx, cy = box[4] * s, box[5] * s
             d.line([cx - 10, cy, cx + 10, cy], fill=(0, 200, 255), width=3)
             d.line([cx, cy - 10, cx, cy + 10], fill=(0, 200, 255), width=3)
-        tiles.append((t, f"L{i}" + (" (background)" if i == 0 else "")))
+        tiles.append((t, f"L{i}" + (" (opaque: the background)" if opaque > 0.99 else f" (alpha {round(100 * (1 - clear), 1)} %)")))
     head = 30
     h = max(t.size[1] for t, _ in tiles)
     cols = min(3, len(tiles))

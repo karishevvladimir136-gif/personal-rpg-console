@@ -136,3 +136,31 @@ owner, not a stop.
 - **Part A's money: $1.259 — over its $1 line by $0.26** (the masked edits cost twice the plain ones; my estimate for the
   guard was the plain edit's). Ledger $1.313 of $3; Parts B and C keep their own lines ($0.8, $0.6), so the stage stays
   under $3.
+
+## Part B — layers from 3C's Sunburst paintings ($0.719 of its $0.8)
+
+- **Input.** 3C's Way B Sunburst painting of the place (`public/preview/live2d/greywater/3c/<id>-B-gpt.jpg`), `resolution`
+  1K, 16:9, and `layers` = the clean background + the first five things of the place by name («<label> — only this one thing,
+  everything else transparent»; the endpoint's limit is 6 layers, so 5 things a call). Inn and road — the two places 3C's
+  ruler found hardest. MAPS_2 is not on the remote (no `origin/claude/maps-2*`), so the comparison is 3C's own ruler point.
+- **#19 inn $0.377 (102 s), #20 road $0.341 (81 s)** — `x-fal-billable-units`. Six full-canvas RGBA PNGs each; the reply
+  carries **no names** (the only label is the order asked), and **the opaque background comes last**, not first as the
+  schema says. Measured by `scripts/eval/nano3/pins.py` (box, centre, largest blob, distance to the sketch pin in % of the
+  width, inside = within the ruler's 15 % square); sheets `sheets/b-inn-named.jpg`, `sheets/b-road-named.jpg`.
+
+| place · thing | layer | blob → pin | inside the square | what came back |
+|---|---|---|---|---|
+| inn · quay door | L0 | 5.3 | yes | the door alone, clean |
+| inn · counter | L1 | 8.4 | yes | the counter alone, clean |
+| inn · barrels | L2 | 1.5 | yes | two barrels, clean |
+| inn · hearth | L3 | 9.4 | centre no, the layer touches the square | the whole hearth and chimney — **3C's ruler lost this one** |
+| inn · wheel chandelier | L4 | 1.3 | yes | the chandelier, clean |
+| road · signpost | L0 | 3.4 | yes | clean |
+| road · ford | L1 | 17.4 | no | **the whole river** — the background came back without water |
+| road · stakes | L2 | 3.2 | yes | stakes plus stray posts (largest blob 20 % of the layer) |
+| road · old piles | L3 | 7.9 (centre 1.0) | centre yes | the piles in two clumps |
+| road · boulders | L4 | 3.8 | yes | every stone of the picture in one layer |
+
+- **Reading:** 9/10 things come back as a layer that sits on its pin; 6/10 are one clean thing. A thing that is a part of
+  the land (a ford, «boulders», «stakes») comes back as every instance or as the whole river. **Pins from layers: partly.**
+  Cost $0.34–0.38 a call for five things (3C's vision ruler: ~$0.011 a picture); no names in the reply.

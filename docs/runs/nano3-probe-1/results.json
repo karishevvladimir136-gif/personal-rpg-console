@@ -503,5 +503,115 @@
    "num_images": 1,
    "seed": 1
   }
+ },
+ "b-inn-named": {
+  "tag": "b-inn-named",
+  "endpoint": "google/nano-banana-3/layer-decomposition",
+  "painting": "public/preview/live2d/greywater/3c/inn-B-gpt.jpg",
+  "asked": [
+   "the clean background: the place with every named thing below removed and the space behind it filled in",
+   "Quay door — only this one thing, everything else transparent",
+   "Counter — only this one thing, everything else transparent",
+   "Barrels — only this one thing, everything else transparent",
+   "Hearth — only this one thing, everything else transparent",
+   "Wheel chandelier — only this one thing, everything else transparent"
+  ],
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-inn-named-L0.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-inn-named-L1.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-inn-named-L2.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-inn-named-L3.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-inn-named-L4.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-inn-named-L5.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.377378,
+  "seconds": 141.6,
+  "ledger": 19
+ },
+ "b-road-named": {
+  "tag": "b-road-named",
+  "endpoint": "google/nano-banana-3/layer-decomposition",
+  "painting": "public/preview/live2d/greywater/3c/road-B-gpt.jpg",
+  "asked": [
+   "the clean background: the place with every named thing below removed and the space behind it filled in",
+   "Signpost — only this one thing, everything else transparent",
+   "Ford — only this one thing, everything else transparent",
+   "Marker stakes — only this one thing, everything else transparent",
+   "Old piles — only this one thing, everything else transparent",
+   "Boulders — only this one thing, everything else transparent"
+  ],
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-road-named-L0.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-road-named-L1.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-road-named-L2.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-road-named-L3.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-road-named-L4.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/nano3-probe-1/b/b-road-named-L5.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.341249,
+  "seconds": 81.3,
+  "ledger": 20
  }
 }

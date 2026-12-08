@@ -1,0 +1,191 @@
+{
+ "place": "road",
+ "tag": "b-road-named",
+ "background": [
+  "docs/runs/nano3-probe-1/b/b-road-named-L5.png"
+ ],
+ "layersReturned": 6,
+ "namesInReply": false,
+ "rows": [
+  {
+   "key": "signpost",
+   "label": "Signpost",
+   "layer": "docs/runs/nano3-probe-1/b/b-road-named-L0.png",
+   "share": 0.0039,
+   "box": [
+    0.072,
+    0.272,
+    0.117,
+    0.467
+   ],
+   "boxWidth": 0.045,
+   "centre": [
+    0.085,
+    0.359
+   ],
+   "blob": [
+    0.085,
+    0.358
+   ],
+   "blobShareOfLayer": 0.97,
+   "pin": [
+    0.075,
+    0.4167
+   ],
+   "centreToPin": 3.4,
+   "blobToPin": 3.4,
+   "centreInside": true,
+   "blobInside": true,
+   "rulerPoint": [
+    0.098,
+    0.377
+   ],
+   "blobToRuler": 1.6,
+   "rulerToPin": 3.2
+  },
+  {
+   "key": "ford",
+   "label": "Ford",
+   "layer": "docs/runs/nano3-probe-1/b/b-road-named-L1.png",
+   "share": 0.1507,
+   "box": [
+    0.0,
+    0.339,
+    0.999,
+    0.644
+   ],
+   "boxWidth": 0.999,
+   "centre": [
+    0.56,
+    0.477
+   ],
+   "blob": [
+    0.57,
+    0.478
+   ],
+   "blobShareOfLayer": 0.98,
+   "pin": [
+    0.4,
+    0.4167
+   ],
+   "centreToPin": 16.4,
+   "blobToPin": 17.4,
+   "centreInside": false,
+   "blobInside": false,
+   "rulerPoint": [
+    0.4,
+    0.43
+   ],
+   "blobToRuler": 17.3,
+   "rulerToPin": 0.7
+  },
+  {
+   "key": "stakes",
+   "label": "Marker stakes",
+   "layer": "docs/runs/nano3-probe-1/b/b-road-named-L2.png",
+   "share": 0.0083,
+   "box": [
+    0.26,
+    0.392,
+    0.696,
+    0.53
+   ],
+   "boxWidth": 0.436,
+   "centre": [
+    0.561,
+    0.461
+   ],
+   "blob": [
+    0.604,
+    0.459
+   ],
+   "blobShareOfLayer": 0.2,
+   "pin": [
+    0.625,
+    0.4167
+   ],
+   "centreToPin": 6.9,
+   "blobToPin": 3.2,
+   "centreInside": true,
+   "blobInside": true,
+   "rulerPoint": [
+    0.625,
+    0.443
+   ],
+   "blobToRuler": 2.2,
+   "rulerToPin": 1.5
+  },
+  {
+   "key": "old-piles",
+   "label": "Old piles",
+   "layer": "docs/runs/nano3-probe-1/b/b-road-named-L3.png",
+   "share": 0.009,
+   "box": [
+    0.751,
+    0.258,
+    0.917,
+    0.396
+   ],
+   "boxWidth": 0.165,
+   "centre": [
+    0.835,
+    0.335
+   ],
+   "blob": [
+    0.904,
+    0.338
+   ],
+   "blobShareOfLayer": 0.29,
+   "pin": [
+    0.825,
+    0.3333
+   ],
+   "centreToPin": 1.0,
+   "blobToPin": 7.9,
+   "centreInside": true,
+   "blobInside": false,
+   "rulerPoint": [
+    0.818,
+    0.347
+   ],
+   "blobToRuler": 8.7,
+   "rulerToPin": 1.1
+  },
+  {
+   "key": "boulders",
+   "label": "Boulders",
+   "layer": "docs/runs/nano3-probe-1/b/b-road-named-L4.png",
+   "share": 0.0681,
+   "box": [
+    0.039,
+    0.351,
+    0.977,
+    0.999
+   ],
+   "boxWidth": 0.938,
+   "centre": [
+    0.627,
+    0.672
+   ],
+   "blob": [
+    0.762,
+    0.72
+   ],
+   "blobShareOfLayer": 0.41,
+   "pin": [
+    0.725,
+    0.7083
+   ],
+   "centreToPin": 10.0,
+   "blobToPin": 3.8,
+   "centreInside": false,
+   "blobInside": true,
+   "rulerPoint": [
+    0.725,
+    0.708
+   ],
+   "blobToRuler": 3.8,
+   "rulerToPin": 0.0
+  }
+ ]
+}

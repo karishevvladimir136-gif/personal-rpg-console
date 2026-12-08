@@ -1,0 +1,188 @@
+{
+ "place": "inn",
+ "tag": "b-inn-named",
+ "background": [
+  "docs/runs/nano3-probe-1/b/b-inn-named-L5.png"
+ ],
+ "layersReturned": 6,
+ "namesInReply": false,
+ "rows": [
+  {
+   "key": "quay-door",
+   "label": "Quay door",
+   "layer": "docs/runs/nano3-probe-1/b/b-inn-named-L0.png",
+   "share": 0.0533,
+   "box": [
+    0.031,
+    0.099,
+    0.13,
+    0.729
+   ],
+   "boxWidth": 0.1,
+   "centre": [
+    0.078,
+    0.414
+   ],
+   "blob": [
+    0.078,
+    0.415
+   ],
+   "blobShareOfLayer": 1.0,
+   "pin": [
+    0.025,
+    0.4167
+   ],
+   "centreToPin": 5.3,
+   "blobToPin": 5.3,
+   "centreInside": true,
+   "blobInside": true,
+   "rulerPoint": [
+    0.033,
+    0.417
+   ],
+   "blobToRuler": 4.6,
+   "rulerToPin": 0.8
+  },
+  {
+   "key": "counter",
+   "label": "Counter",
+   "layer": "docs/runs/nano3-probe-1/b/b-inn-named-L1.png",
+   "share": 0.0736,
+   "box": [
+    0.249,
+    0.38,
+    0.602,
+    0.652
+   ],
+   "boxWidth": 0.353,
+   "centre": [
+    0.427,
+    0.533
+   ],
+   "blob": [
+    0.427,
+    0.534
+   ],
+   "blobShareOfLayer": 1.0,
+   "pin": [
+    0.375,
+    0.4167
+   ],
+   "centreToPin": 8.4,
+   "blobToPin": 8.4,
+   "centreInside": true,
+   "blobInside": true,
+   "rulerPoint": [
+    0.375,
+    0.47
+   ],
+   "blobToRuler": 6.3,
+   "rulerToPin": 3.0
+  },
+  {
+   "key": "barrels",
+   "label": "Barrels",
+   "layer": "docs/runs/nano3-probe-1/b/b-inn-named-L2.png",
+   "share": 0.0311,
+   "box": [
+    0.147,
+    0.485,
+    0.323,
+    0.713
+   ],
+   "boxWidth": 0.176,
+   "centre": [
+    0.227,
+    0.599
+   ],
+   "blob": [
+    0.227,
+    0.599
+   ],
+   "blobShareOfLayer": 1.0,
+   "pin": [
+    0.225,
+    0.625
+   ],
+   "centreToPin": 1.5,
+   "blobToPin": 1.5,
+   "centreInside": true,
+   "blobInside": true,
+   "rulerPoint": [
+    0.195,
+    0.612
+   ],
+   "blobToRuler": 3.3,
+   "rulerToPin": 3.1
+  },
+  {
+   "key": "hearth",
+   "label": "Hearth",
+   "layer": "docs/runs/nano3-probe-1/b/b-inn-named-L3.png",
+   "share": 0.0708,
+   "box": [
+    0.614,
+    0.127,
+    0.819,
+    0.575
+   ],
+   "boxWidth": 0.205,
+   "centre": [
+    0.727,
+    0.369
+   ],
+   "blob": [
+    0.727,
+    0.369
+   ],
+   "blobShareOfLayer": 1.0,
+   "pin": [
+    0.7,
+    0.2083
+   ],
+   "centreToPin": 9.4,
+   "blobToPin": 9.4,
+   "centreInside": false,
+   "blobInside": false,
+   "rulerPoint": null,
+   "blobToRuler": null,
+   "rulerToPin": null
+  },
+  {
+   "key": "chandelier",
+   "label": "Wheel chandelier",
+   "layer": "docs/runs/nano3-probe-1/b/b-inn-named-L4.png",
+   "share": 0.0092,
+   "box": [
+    0.394,
+    0.0,
+    0.524,
+    0.192
+   ],
+   "boxWidth": 0.13,
+   "centre": [
+    0.459,
+    0.138
+   ],
+   "blob": [
+    0.459,
+    0.15
+   ],
+   "blobShareOfLayer": 0.89,
+   "pin": [
+    0.45,
+    0.1667
+   ],
+   "centreToPin": 1.8,
+   "blobToPin": 1.3,
+   "centreInside": true,
+   "blobInside": true,
+   "rulerPoint": [
+    0.45,
+    0.153
+   ],
+   "blobToRuler": 0.9,
+   "rulerToPin": 0.8
+  }
+ ]
+}
