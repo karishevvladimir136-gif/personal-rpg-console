@@ -82,6 +82,9 @@ machine (RTX 5070, Edge):
   `white-space: nowrap`, tiles wrap to a second row; the tile reads «PERCEPTION 4» — if it is passive perception it
   must be 14 (10 + 4), if it is the skill bonus it duplicates «Perception +4» below (which it is: not checked);
   the subtitle says «Level 7» with no class where the hero's says «Wizard, 10th level».
+- Spells page: «MORE THAN THE SHEET ALLOWS (15)» is a label only — 17 stay prepared; the guard should refuse the
+  16th tick (with the number) rather than warn. The spell card's value column is too narrow: «1 / action», «120 /
+  feet», «V, / S», «Ranged / spell / attack / +11» break one word per line — give the column its width.
 - The companion's full figure was drawn before her visual profile existed («No profile yet» in the redraw panel) —
   the next picture of her can drift. The opening batch (E) drafts every person's profile first, then draws.
 
@@ -95,6 +98,10 @@ machine (RTX 5070, Edge):
   `queueFatePortraits` pattern in `pictures-service.ts`); spells stay one per turn; setting `autopilot.openingBatch`,
   default on; a panel line «drawing the starting set: N of M». Per-turn pacing after that: limit 2. Cost of the
   owner's starting set: ~17 pictures ≈ $0.70 at $0.04.
+- **Spells have no pictures at all** (22:57, the Spells page: 5 cantrips + 17 prepared, every tile the same wand
+  glyph). The plan already lists spells after items (`spellSubjects`, one picture per spell id), but at one per turn
+  they never come. The opening batch includes the spells of the hero and the companions, after the items — ≈ 22
+  more pictures ≈ $0.90 for this hero; under the daily cap, so the cap setting is shown beside the batch line.
 
 ## F. The DM layer — [DM_PROMPT_DIET_1 first, then ROLL_CHECK_1]
 
