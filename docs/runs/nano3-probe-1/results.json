@@ -613,5 +613,172 @@
   "usd": 0.341249,
   "seconds": 81.3,
   "ledger": 20
+ },
+ "c-constable": {
+  "tag": "c-constable",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/c/c-constable.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.061514,
+  "seconds": 24.9,
+  "ledger": 21,
+  "input": {
+   "prompt": "One game token for a top-down battle map, from this record: «Constable of Greywater — a stout watchman in a grey wool coat and a leather cap, a cudgel at his belt and a lantern in his left hand».\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nA transparent background: nothing around the figure — no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters.",
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "c-dock-hand": {
+  "tag": "c-dock-hand",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/c/c-dock-hand.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.058348,
+  "seconds": 22.9,
+  "ledger": 22,
+  "input": {
+   "prompt": "One game token for a top-down battle map, from this record: «Dock hand — a lean labourer in a tarred canvas smock, sleeves rolled, a boat hook over one shoulder».\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nA transparent background: nothing around the figure — no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters.",
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "c-wolf": {
+  "tag": "c-wolf",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/c/c-wolf.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.05244,
+  "seconds": 12.8,
+  "ledger": 23,
+  "input": {
+   "prompt": "One game token for a top-down battle map, from this record: «Wolf — a grey wolf, lean, on all four legs, tail out behind».\nSeen from directly above — a bird's-eye view, looking straight down on the top of the head and the shoulders (an animal: on its back) — the whole figure inside the picture, centred, heading towards the top of the picture, filling about three quarters of it. One figure only.\nPainted in the style of the reference image (hand-painted fantasy art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nA transparent background: nothing around the figure — no ground, no cast shadow, no base, no ring, no frame, no border, no text, no letters.",
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "c-crates": {
+  "tag": "c-crates",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/c/c-crates.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.058512,
+  "seconds": 18.9,
+  "ledger": 24,
+  "input": {
+   "prompt": "One prop for a top-down battle map, from this record: «A stack of crates — three wooden crates, two side by side and one on top, rope-bound».\nSeen from directly above — a bird's-eye view — the whole thing inside the picture, centred, filling about three quarters of it. Only this thing.\nPainted in the style of the reference image (hand-painted fantasy art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nA transparent background: nothing around it — no ground, no water, no cast shadow, no frame, no border, no text, no letters.",
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "c-boat": {
+  "tag": "c-boat",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/c/c-boat.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.047933,
+  "seconds": 10.9,
+  "ledger": 25,
+  "input": {
+   "prompt": "One prop for a top-down battle map, from this record: «A boat — a small clinker-built rowing boat with two oars shipped inside».\nSeen from directly above — a bird's-eye view — the whole thing inside the picture, centred, filling about three quarters of it. Only this thing.\nPainted in the style of the reference image (hand-painted fantasy art, muted northern palette, visible brushwork): its palette and brushwork only, not its scene.\nA transparent background: nothing around it — no ground, no water, no cast shadow, no frame, no border, no text, no letters.",
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "background": "transparent",
+   "output_format": "png",
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "c-edit": {
+  "tag": "c-edit",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/c/c-edit.png",
+    "width": 1318,
+    "height": 736,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.053589,
+  "seconds": 17,
+  "ledger": 26,
+  "input": {
+   "prompt": "the three crates at the water's edge are gone; scraped squares where they stood",
+   "image_urls": [
+    "data:… (345 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "auto",
+   "output_format": "png",
+   "num_images": 1,
+   "seed": 1
+  }
  }
 }

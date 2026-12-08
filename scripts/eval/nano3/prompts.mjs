@@ -60,6 +60,15 @@ const c = {
 };
 for (const row of Object.values(c)) row.prompt = row.kind === "token" ? token(row.record) : prop(row.record);
 
+// The one object edit: the stage's words, on the one painting of the synthetic fixtures with crates by the water — 3A's
+// coast camp (Nano Pro; 3C's coast sketch pins «crates» at 0.775, 0.458). No Greywater picture has crates at the water.
+// `box` = the three crates by eye (fractions of the picture) with a small margin: the diff counts inside and outside it.
+const edit = {
+  painting: "docs/runs/engine-2d-3a/coast/paint/coast-camp-nano.jpg",
+  prompt: "the three crates at the water's edge are gone; scraped squares where they stood",
+  box: [0.65, 0.49, 0.85, 0.73],
+};
+
 mkdirSync(OUT, { recursive: true });
-writeFileSync(`${OUT}/prompts.json`, JSON.stringify({ a, b, c }, null, 1) + "\n");
+writeFileSync(`${OUT}/prompts.json`, JSON.stringify({ a, b, c, edit }, null, 1) + "\n");
 console.log("prompts", Object.keys(a).join(" "), "|", Object.keys(b).join(" "), "|", Object.keys(c).join(" "));

@@ -321,6 +321,15 @@ def diff(before, after, mask_out, sheet_out, box_json=None):
         result["outsideShareOfChange"] = round(float(over[~inside].sum()) / max(1, int(over.sum())), 4)
     # a looser view: the mean absolute difference outside the box (a global shift of tone shows here even under 8/255)
     result["meanAbsDiff"] = round(float(np.abs(A - B).mean()), 2)
+    if resized:
+        # the floor the resize alone makes: the before picture taken to the reply's size and back, by the same rule
+        size_b = Image.open(after).size
+        F = np.asarray(a.resize(size_b, Image.LANCZOS).resize(a.size, Image.LANCZOS)).astype(np.int16)
+        floor = (np.abs(A - F) > 8).any(axis=2)
+        result["resizeFloor"] = round(float(floor.mean()), 4)
+        if box_json:
+            result["resizeFloorOutsideBox"] = round(float(floor[~inside].mean()), 4)
+            result["changedOutsideBoxAboveFloor"] = round(float((over & ~floor)[~inside].mean()), 4)
     tile = 640
     t1, t2 = fit(a, tile), fit(b, tile)
     m = Image.fromarray((over * 255).astype(np.uint8)).convert("RGB")

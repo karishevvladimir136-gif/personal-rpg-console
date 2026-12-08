@@ -1,0 +1,128 @@
+[
+ {
+  "file": "docs/runs/nano3-probe-1/c/c-constable.png",
+  "mode": "RGBA",
+  "size": [
+   1024,
+   1024
+  ],
+  "hasAlpha": true,
+  "clear": 0.6466,
+  "opaque": 0.3473,
+  "partial": 0.0061,
+  "partialPerEdgePx": 1.23,
+  "box": [
+   0.119,
+   0.083,
+   0.838,
+   0.942
+  ],
+  "fill": 0.566,
+  "straySolidPx": 0
+ },
+ {
+  "file": "docs/runs/nano3-probe-1/c/c-dock-hand.png",
+  "mode": "RGBA",
+  "size": [
+   1024,
+   1024
+  ],
+  "hasAlpha": true,
+  "clear": 0.7776,
+  "opaque": 0.2163,
+  "partial": 0.006,
+  "partialPerEdgePx": 1.21,
+  "box": [
+   0.215,
+   0.065,
+   0.865,
+   0.918
+  ],
+  "fill": 0.395,
+  "straySolidPx": 0
+ },
+ {
+  "file": "docs/runs/nano3-probe-1/c/c-wolf.png",
+  "mode": "RGBA",
+  "size": [
+   1024,
+   1024
+  ],
+  "hasAlpha": true,
+  "clear": 0.8619,
+  "opaque": 0.1323,
+  "partial": 0.0058,
+  "partialPerEdgePx": 1.86,
+  "box": [
+   0.357,
+   0.075,
+   0.646,
+   0.93
+  ],
+  "fill": 0.546,
+  "straySolidPx": 0
+ },
+ {
+  "file": "docs/runs/nano3-probe-1/c/c-crates.png",
+  "mode": "RGBA",
+  "size": [
+   1024,
+   1024
+  ],
+  "hasAlpha": true,
+  "clear": 0.6749,
+  "opaque": 0.321,
+  "partial": 0.004,
+  "partialPerEdgePx": 1.48,
+  "box": [
+   0.132,
+   0.24,
+   0.867,
+   0.762
+  ],
+  "fill": 0.84,
+  "straySolidPx": 0
+ },
+ {
+  "file": "docs/runs/nano3-probe-1/c/c-boat.png",
+  "mode": "RGBA",
+  "size": [
+   1024,
+   1024
+  ],
+  "hasAlpha": true,
+  "clear": 0.7245,
+  "opaque": 0.2725,
+  "partial": 0.003,
+  "partialPerEdgePx": 1.35,
+  "box": [
+   0.07,
+   0.294,
+   0.928,
+   0.705
+  ],
+  "fill": 0.775,
+  "straySolidPx": 0
+ },
+ {
+  "file": "docs/runs/engine-2d-3b/tokens/wolf-nano.png",
+  "mode": "RGBA",
+  "size": [
+   256,
+   256
+  ],
+  "hasAlpha": true,
+  "clear": 0.8596,
+  "opaque": 0.1276,
+  "partial": 0.0127,
+  "partialPerEdgePx": 1.45,
+  "box": [
+   0.387,
+   0.031,
+   0.613,
+   0.965
+  ],
+  "fill": 0.622,
+  "straySolidPx": 0
+ }
+]

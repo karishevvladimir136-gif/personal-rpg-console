@@ -117,8 +117,8 @@ async function partC(subject) {
 async function partEdit() {
   const p = PROMPTS().edit;
   return images({ tag: "c-edit", dir: "c", endpoint: "google/nano-banana-3/edit",
-    input: { prompt: p.prompt, image_urls: [dataUri(readFileSync(p.painting), typeOf(p.painting))], resolution: "1K", aspect_ratio: "16:9", output_format: "png", num_images: 1, seed: 1 },
-    purpose: "Part C the one object edit", inputSize: `${path.basename(p.painting)}; ${p.prompt.length} chars; out 1K 16:9 png`, estimate: estimateUsd({ images: 1, inputImages: 1 }) });
+    input: { prompt: p.prompt, image_urls: [dataUri(readFileSync(p.painting), typeOf(p.painting))], resolution: "1K", aspect_ratio: "auto", output_format: "png", num_images: 1, seed: 1 },
+    purpose: "Part C the one object edit", inputSize: `${path.basename(p.painting)}; ${p.prompt.length} chars; out 1K auto (the input's own shape) png`, estimate: estimateUsd({ images: 1, inputImages: 1 }) });
 }
 
 const [command, ...args] = process.argv.slice(2);

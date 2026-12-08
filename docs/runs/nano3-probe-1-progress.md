@@ -164,3 +164,31 @@ owner, not a stop.
 - **Reading:** 9/10 things come back as a layer that sits on its pin; 6/10 are one clean thing. A thing that is a part of
   the land (a ford, «boulders», «stakes») comes back as every instance or as the whole river. **Pins from layers: partly.**
   Cost $0.34–0.38 a call for five things (3C's vision ruler: ~$0.011 a picture); no names in the reply.
+
+## Part C — cut-outs and one edit ($0.333 of its $0.6)
+
+- **Five cut-outs, #21–#25: $0.048–0.062 each, $0.279.** `edit` with the style picture as the only image, `background:
+  "transparent"`, png, 1K 1:1, seed 1; the prompt = the record line + «seen from directly above» + the style's words + «a
+  transparent background: nothing around it» (`prompts.json` → `c`). 1024 × 1024 RGBA each.
+- **Alphas** (`sheets.py alpha` → `c/c-alpha.json`): true RGBA, not a keyed colour — 0.3–0.6 % of pixels half-clear, an edge
+  1.2–1.9 px soft, **no stray opaque pixels** away from the thing. 3B's keyed wolf (Nano Pro on flat magenta, $0.15):
+  1.3 % half-clear, 1.45 px. **Clean.**
+- **At 40 px on 3B's top-down ford** (`sheets/c-cutouts.jpg`, 40 px and 80 px = 40 px at 2×, 3B's wolf last): the boat, the
+  crates, the wolf and the dock hand read straight down; the constable is a steep three-quarter view (cap, shoulders and
+  boots), still a man with a lantern at 40 px. The wolf's front paws show their pads — a small anatomy slip, invisible at
+  40 px. All five read as what they are. **Usable.**
+- **The edit, #26: $0.054, 17 s.** Painting: 3A's coast camp (Nano Pro) — the only picture in the synthetic fixtures with
+  crates by the water (three crates under a tarp, the sea behind; Greywater has none). Prompt, the stage's words alone:
+  «the three crates at the water's edge are gone; scraped squares where they stood»; `aspect_ratio: "auto"`. The reply came
+  back at 1318 × 736 (the painting is 1376 × 768) — taken back to the painting's size for the diff, and the floor that
+  resize alone makes measured the same way (`sheets.py diff` → `c/c-edit-diff.json`, `sheets/c-edit.jpg`).
+
+| measure (> 8/255 in any channel) | value |
+|---|---|
+| inside the crates' box (20 % × 24 % of the picture) | 64.8 % moved |
+| outside the box | 4.7 % moved — the resize alone moves 2.1 %; **2.9 % above that floor** |
+| whole picture, mean absolute difference | 4.0 / 255 |
+
+  By eye: the three crates are gone and three scraped, darker squares sit where they stood; the five barrels, the tarp, its
+  poles, the fire and the lean-to stay; what moved outside the box is fine line work (twigs, grass, the tarp's edge), no
+  object added or lost. **The edit: clean.**
