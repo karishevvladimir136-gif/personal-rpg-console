@@ -1,0 +1,143 @@
+{
+ "id": "a14-literary",
+ "amendment": "14 (literary)",
+ "what": "the same line in the literary register",
+ "input": "I ask Joren who has been bringing crates in at night.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "literary"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 54174,
+ "narration": "Joren's rag stops on the wet ring it's been circling for a while. He looks at Karlach first, at the horns and the axe, then at you, and drops his voice under the noise of the rain.\n\n\"Who says anyone has?\"\n\nHe doesn't wait for an answer. \"Harrow's. Wick Harrow, the chandler on Tarpaulin Row. He rents the back of my cellar for stock. Rope, pitch, lamp oil. Pays on the nail. Brings it after dark 'cause the harbour reeve takes his cut off anything that moves by daylight.\" His shrug is a little too small. \"That's no crime. That's Saltreach.\"\n\nHis eyes go once to the trapdoor behind the bar. Someone has wrapped its iron ring in sacking so it won't clank. He sees you notice it and picks up a cup that's already clean.\n\n\"I don't open his crates. Don't want to. You drinking, or asking?\"\n\nKarlach leans her elbows on the bar, and the engine in her chest ticks warm against the wood. \"I hauled for chandlers a whole summer,\" she says to you, not quietly enough. \"Rope comes on the dawn cart. Nobody pays a man to carry rope at midnight.\"\n\nJoren keeps polishing.",
+ "paragraphs": 7,
+ "words": 198,
+ "checks": [],
+ "changes": [
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  },
+  {
+   "tool": "upsert_character",
+   "summary": "Joren: none → neutral"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "New place: Cellar of the Drowned Bell"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "A rumour of a place: Harrow's chandlery, Tarpaulin Row"
+  },
+  {
+   "tool": "quest",
+   "summary": "Quest: Crates in the night"
+  },
+  {
+   "tool": "meet",
+   "summary": "New person: Wick Harrow"
+  }
+ ],
+ "choice": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Joren",
+    "present": true,
+    "relation": {
+     "note": "Innkeeper of the Drowned Bell; claims the night crates are a chandler's stock, and avoids looking at the cellar trapdoor.",
+     "group": "neutral"
+    },
+    "important": true,
+    "description": "Innkeeper of the Drowned Bell, a dockside inn. Heavy-handed, grey stubble, always wiping the bar. Says a chandler named Wick Harrow rents part of his cellar."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "kind": "npc",
+    "name": "Wick Harrow",
+    "present": false,
+    "localKey": "harrow",
+    "statblock": "Commoner-ish merchant, 9 HP, AC 10. Middleman: paid by the chapel cult to move the crates and house them; thinks it's salvage smuggling. Knows the man who pays him only as 'the Sexton'.",
+    "description": "A chandler on Tarpaulin Row. According to Joren, he rents the back of the Drowned Bell's cellar and brings stock in after dark."
+   }
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Joren",
+     "Karlach"
+    ],
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "threadRefs": [
+     "crates"
+    ],
+    "nextTension": "calm",
+    "playerMoment": false,
+    "errandOffered": true
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [
+  {
+   "name": "Greataxe",
+   "mechanics": "1d12+4 slashing, heavy, two-handed"
+  }
+ ],
+ "failure": null,
+ "errors": []
+}
