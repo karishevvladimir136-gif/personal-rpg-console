@@ -50,7 +50,7 @@
 .ribbon { --pad-l: 14px; --pad-r: 14px; grid-column: 2; grid-row: 1; position: relative; display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0;
   overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--pad-r) 0 var(--pad-l); border-left: 1px solid var(--line); background: var(--panel, #171411); scrollbar-width: thin; }
 .ribbonHead { order: 0; position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad-l));
-  padding: 8px var(--pad-r) 8px var(--pad-l); border-bottom: 1px solid var(--line); background: #1a1511f5; }
+  padding: 8px var(--pad-r) 8px var(--pad-l); border-bottom: 1px solid var(--line); background: #1a1511; }
 .clock { color: var(--brass-hi, #e7c47d); font-family: var(--f-display); font-size: 15px; white-space: nowrap; }
 .headButton { min-height: 32px; padding: 0 10px; border: 1px solid #6b5535; border-radius: 6px; background: #14110e; color: #efe6d4; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
 .headButton[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
