@@ -192,6 +192,13 @@ machine (RTX 5070, Edge):
   glyph). The plan already lists spells after items (`spellSubjects`, one picture per spell id), but at one per turn
   they never come. The opening batch includes the spells of the hero and the companions, after the items — ≈ 22
   more pictures ≈ $0.90 for this hero; under the daily cap, so the cap setting is shown beside the batch line.
+- **Round 2 — PICTURE_COMPOSER_1** (the owner, 00:19, on a competitor's panel: «это тоже можно взять»): a panel on
+  the game screen to compose a picture by hand over the machinery we have (`requestFrame`, the anchors, the identity
+  locks of Stage V/3C): the scene's records listed with a toggle each — the place, the people present, items — each
+  showing its anchor (portrait, full figure, the place's painting) and one line of its record as the reference;
+  style = the campaign's (no upload); the model and its price before the button; the aspect (the ones the fal model
+  takes); one free line for mood or composition; «Draw · $0.04». The turn frame keeps composing itself; this is the
+  same path with a hand on it.
 - The «draw a frame» button at the ribbon's foot switched the frames setting to «every» instead of drawing one
   frame (23:28: «я нажал один раз, и оно теперь каждый ход генерит»). The button is a one-off; the setting is a
   labelled control beside it («Frames: every turn / on request»), never changed by the button.
