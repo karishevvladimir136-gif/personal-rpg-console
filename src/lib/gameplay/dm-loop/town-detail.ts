@@ -21,7 +21,9 @@ export type TownDistrict = { key: string; name: string; side: TownSide };
 /** `detail.town` of a settlement. */
 export type SettlementTown = { v: 1; theme: TownTheme; size: TownSize; districts: TownDistrict[]; seed: string };
 /** `detail.town` of a place in a seeded settlement; `basis` says why the hero may know it. */
-export type PlaceTown = { v: 1; district: string; kind: PlaceKind; near?: string; basis: "landmark" | "story" | "current" };
+export type PlaceTown = { v: 1; district: string; kind: PlaceKind; near?: string; basis: "landmark" | "story" | "current";
+  /** The place's turn in the plan's lots (the seed's order; a later place comes after): a lot taken is never moved. */
+  n?: number };
 /** `detail.town` of a place the seed read and found outside any settlement (never asked again). */
 export type NoTown = { v: 1; none: true; seed: string };
 export type TownDetail = SettlementTown | PlaceTown | NoTown;
@@ -75,4 +77,29 @@ export function currentSettlement(snapshot: Pick<CampaignSnapshot, "locations" |
     if (isSettlement(town)) return { ...row, town };
   }
   return null;
+}
+
+const KIND_WORDS: [PlaceKind, RegExp][] = [
+  ["lighthouse", /lighthouse|light ?house|маяк/u], ["inn", /\b(inn|tavern|alehouse|pub|hostel|lodging)|трактир|таверн|корчм|постоял/u],
+  ["temple", /chapel|church|temple|shrine|abbey|cathedral|bethel|часовн|церк|храм|собор|монастыр/u], ["bridge", /bridge|мост/u],
+  ["market", /market|exchange|bazaar|рынок|базар|ярмар/u], ["square", /square|plaza|green|площад/u], ["basin", /basin|harbour|harbor|бассейн|гавань/u],
+  ["quay", /quay|wharf|pier|jetty|пристан|причал|набережн/u], ["dock", /dock|slip|верф|док/u], ["warehouse", /warehouse|store ?house|склад|амбар/u],
+  ["office", /office|counting|контор|бюро|управлени/u], ["station", /station|halt|вокзал|станци/u], ["gate", /gate|ворот/u],
+  ["road", /\b(road|track|lane out|way to)|дорог|тракт/u], ["mill", /mill|мельниц/u], ["mine", /\b(mine|pit|colliery)|шахт|рудник/u],
+  ["guild", /guild|union|гильди|цех/u], ["hall", /\bhall\b|institute|ратуш|зал/u], ["bank", /bank|банк/u], ["school", /school|academy|школ|училищ/u],
+  ["hospital", /hospital|infirmary|больниц|госпитал/u], ["prison", /prison|gaol|jail|тюрьм|острог/u], ["barracks", /barracks|garrison|казарм/u],
+  ["works", /works|foundry|factory|furnace|завод|фабрик|литейн/u], ["smithy", /smithy|forge|кузн/u], ["workshop", /workshop|tannery|мастерск|кожевн/u],
+  ["castle", /castle|keep|citadel|замок|крепост|кремл/u], ["manor", /manor|hall house|усадьб|поместь/u], ["tower", /tower|башн/u],
+  ["park", /park|garden|сад|парк/u], ["yard", /\byard|staithe|двор/u], ["shop", /shop|store|лавк|магазин/u], ["house", /house|lodgings|cottage|дом|изба/u],
+];
+/** A place's kind from its name (a place the DM added without the seed): the first word that names a kind; else a building. */
+export function kindFromName(name: string): PlaceKind {
+  const lower = name.toLocaleLowerCase();
+  return KIND_WORDS.find(([, words]) => words.test(lower))?.[0] ?? "building";
+}
+/** A place's district from its whereabouts in words: the district whose name it says; else the settlement's first. */
+export function districtFromWords(town: SettlementTown, words: string | null | undefined): string {
+  const lower = (words ?? "").toLocaleLowerCase();
+  return town.districts.find((d) => lower && lower.includes(d.name.toLocaleLowerCase()))?.key
+    ?? town.districts.find((d) => d.side === "centre")?.key ?? town.districts[0]?.key ?? "a";
 }

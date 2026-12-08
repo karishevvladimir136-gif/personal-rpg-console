@@ -11,10 +11,11 @@ import type { ShadowState } from "./shadow.ts";
 import { executeDmLoopTool, type ToolContext } from "./execute.ts";
 
 export {
-  PLACE_KINDS, SEED_MAX_PLACES, SEED_MIN_PLACES, TOWN_SIDES, TOWN_SIZES, TOWN_THEMES, currentSettlement, isSeededPlace, isSettlement, placeChain, placeKnowledge, townOf,
+  PLACE_KINDS, SEED_MAX_PLACES, SEED_MIN_PLACES, TOWN_SIDES, TOWN_SIZES, TOWN_THEMES, currentSettlement, districtFromWords, isSeededPlace, isSettlement, kindFromName,
+  placeChain, placeKnowledge, townOf,
 } from "./town-detail.ts";
 export type { SeedPlace, TownSeed, NoTown, PlaceKind, PlaceKnowledge, PlaceTown, SettlementTown, TownDetail, TownDistrict, TownSide, TownSize, TownTheme } from "./town-detail.ts";
-import { PLACE_KINDS, SEED_MAX_PLACES, TOWN_SIDES, TOWN_SIZES, TOWN_THEMES, isSeededPlace, isSettlement, parentOf, placeChain, townOf,
+import { districtFromWords, kindFromName, PLACE_KINDS, SEED_MAX_PLACES, TOWN_SIDES, TOWN_SIZES, TOWN_THEMES, isSeededPlace, isSettlement, parentOf, placeChain, townOf,
   type NoTown, type SeedPlace, type TownSeed, type PlaceTown, type SettlementTown, type TownDistrict, type TownSize, type TownTheme } from "./town-detail.ts";
 
 /** Whether the place the hero stands in still waits for the seed's reading: none of it or its parents is a seeded
@@ -200,17 +201,39 @@ export function applyTownSeed(shadow: ShadowState, seed: TownSeed, target: { cur
     const placed = call(shadow, ctx, { ref: current.id, ...(parentOf(shadow.location(current.id)) === settlement.id ? {} : { parentRef: settlement.id }),
       whereabouts: districtName(seed.current.district) || undefined });
     if (!placed.ok) report.refused.push({ name: current.name, reason: placed.reason });
-    mergeDetail(shadow, current.id, { town: { v: 1, district: seed.current.district, kind: seed.current.kind, basis: "current" } satisfies PlaceTown });
+    mergeDetail(shadow, current.id, { town: { v: 1, district: seed.current.district, kind: seed.current.kind, basis: "current", n: -1 } satisfies PlaceTown });
   }
   seed.places.forEach((place, index) => {
     const made = call(shadow, ctx, { name: place.name, description: place.line, status: "rumored", parentRef: settlement.id,
       whereabouts: districtName(place.district) || undefined, localKey: `town-seed-${index}` });
     if (!made.ok) { report.refused.push({ name: place.name, reason: made.reason }); return; }
-    mergeDetail(shadow, String(made.value.id), { town: { v: 1, district: place.district, kind: place.kind, ...(place.near ? { near: place.near } : {}), basis: place.basis } satisfies PlaceTown });
+    mergeDetail(shadow, String(made.value.id), { town: { v: 1, district: place.district, kind: place.kind, ...(place.near ? { near: place.near } : {}), basis: place.basis, n: index } satisfies PlaceTown });
     report.places.push(place.name);
   });
   Object.assign(report, { settlement: settlement.name, settlementId: settlement.id, theme: s.theme, size: s.size });
   return report;
+}
+
+// --- a place added later to a seeded settlement ------------------------------------------------------------------------
+
+/** After a turn: every place the DM put in a seeded settlement without the seed gets its kind (from its name), its
+ * district (from its whereabouts) and the next turn in the plan's lots — so the plan lays it out without moving any
+ * earlier lot. Returns the places adopted. */
+export function adoptTownPlaces(shadow: ShadowState): string[] {
+  const adopted: string[] = [];
+  for (const settlement of shadow.snapshot.locations) {
+    const town = townOf(settlement);
+    if (!isSettlement(town)) continue;
+    const children = shadow.snapshot.locations.filter((row) => parentOf(row) === settlement.id);
+    let next = Math.max(-1, ...children.map((row) => { const own = townOf(row); return isSeededPlace(own) ? own.n ?? -1 : -1; })) + 1;
+    for (const child of children) {
+      if (townOf(child)) continue;
+      const whereabouts = (child.detail as { whereabouts?: string } | undefined)?.whereabouts;
+      mergeDetail(shadow, child.id, { town: { v: 1, district: districtFromWords(town, whereabouts), kind: kindFromName(child.name), basis: "story", n: next++ } satisfies PlaceTown });
+      adopted.push(child.name);
+    }
+  }
+  return adopted;
 }
 
 // --- «named»: a heard-of place the story names --------------------------------------------------------------------------
@@ -273,9 +296,9 @@ export function openingTownSeed(seed: TownSeed, requestId: string): OpeningTownS
   return {
     v: 1,
     settlement: own ? null : { name: s.name, description: s.line, detail: { town } },
-    opening: own ? { whereabouts: null, town } : { whereabouts: districtName(seed.current!.district), town: { v: 1, district: seed.current!.district, kind: seed.current!.kind, basis: "current" } },
-    places: seed.places.map((place) => ({ name: place.name, description: place.line, whereabouts: districtName(place.district),
-      town: { v: 1, district: place.district, kind: place.kind, ...(place.near ? { near: place.near } : {}), basis: place.basis } })),
+    opening: own ? { whereabouts: null, town } : { whereabouts: districtName(seed.current!.district), town: { v: 1, district: seed.current!.district, kind: seed.current!.kind, basis: "current", n: -1 } },
+    places: seed.places.map((place, index) => ({ name: place.name, description: place.line, whereabouts: districtName(place.district),
+      town: { v: 1, district: place.district, kind: place.kind, ...(place.near ? { near: place.near } : {}), basis: place.basis, n: index } })),
   };
 }
 
@@ -303,21 +326,21 @@ const within = (answer: Promise<TownSeedAnswer>, ms: number) => Promise.race([an
   new Promise<TownSeedAnswer>((resolve) => { const timer = setTimeout(() => resolve(failed("timeout")), ms); (timer as { unref?: () => void }).unref?.(); })]);
 
 export type TownSeedDiagnostic = { kind: "town_seed"; settlement: string | null; theme: string | null; places: string[]; refused: string[];
-  named: string[]; costUsd: number; error: string | null };
+  named: string[]; adopted?: string[]; costUsd: number; error: string | null };
 
 /**
  * Before the commit, after the DM's records are in the shadow: the place the turn ended at, when it waits for the seed,
  * is read (the request started with the turn when the hero did not move; a new one, bounded, when he did) and the seed
  * written; then every heard-of place the narration names lights as «named». Null when nothing happened. Never throws.
  */
-export async function townSeedAfterTurn(args: { provider: TownSeedProvider; started: TownSeedStart | null; shadow: ShadowState;
+export async function townSeedAfterTurn(args: { provider: TownSeedProvider | null; started: TownSeedStart | null; shadow: ShadowState;
   before: Pick<CampaignSnapshot, "locations">; narration: string; ctx: ToolContext; operationId: string; language: "ru" | "en";
   waitMs?: number }): Promise<TownSeedDiagnostic | null> {
   const { shadow } = args;
   let report: TownSeedReport | null = null, costUsd = 0, error: string | null = null;
   try {
-    const target = seedTarget(shadow.snapshot);
-    if (target) {
+    const target = args.provider ? seedTarget(shadow.snapshot) : null;
+    if (target && args.provider) {
       const answer = await within(args.started && args.started.targetId === target.current.id ? args.started.answer
         : args.provider(townSeedRequest(shadow.snapshot, target, `${townSeedStory(shadow.snapshot)}\n\n${args.narration}`.trim(), args.language)),
         args.waitMs ?? 15_000);
@@ -328,11 +351,13 @@ export async function townSeedAfterTurn(args: { provider: TownSeedProvider; star
   } catch (caught) {
     error = String((caught as Error)?.message ?? caught).slice(0, 120);
   }
+  let adopted: string[] = [];
+  try { adopted = adoptTownPlaces(shadow); } catch { adopted = []; }
   const named = lightNamedPlaces(shadow, args.before, args.narration, new Set(report?.places.length ? shadow.snapshot.locations
     .filter((row) => report!.places.includes(row.name) && isSeededPlace(townOf(row))).map((row) => row.id) : []));
-  if (!report && !named.length && !error) return null;
+  if (!report && !named.length && !adopted.length && !error) return null;
   return { kind: "town_seed", settlement: report?.settlement ?? null, theme: report?.theme ?? null, places: report?.places ?? [],
-    refused: (report?.refused ?? []).map((row) => `${row.name}: ${row.reason}`.slice(0, 200)), named, costUsd, error };
+    refused: (report?.refused ?? []).map((row) => `${row.name}: ${row.reason}`.slice(0, 200)), named, ...(adopted.length ? { adopted } : {}), costUsd, error };
 }
 
 /** The seed request of an opening, from what the opening's DM saw in public (the world, the hero) and the reviewed

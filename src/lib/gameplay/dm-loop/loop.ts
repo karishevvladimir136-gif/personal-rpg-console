@@ -888,10 +888,11 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const metrics = advanceMetrics(parseMetrics(source.privateState), loop.receipts, loop.meta, partyNames,
       shadow.snapshot.entities.filter((row) => row.kind === "player" || controlledIds.has(row.id)).map((row) => ({ hp: row.hp, maxHp: row.max_hp })));
     shadow.setPrivate("fact", "metrics", serializeMetrics(metrics.metrics));
-    // TOWN_SEED_1: the town seed of the place the turn ended at, and the heard-of places the narration named (before the
-    // content layer's step, so a seeded place gets its kind drawn with the rest). Never fails the turn.
-    if (deps.townSeed && !parseDmOptions(source.dmOptions).pureSimulation) {
-      const seeded = await townSeedAfterTurn({ provider: deps.townSeed, started: townSeedStart, shadow, before: source.snapshot, narration, operationId, language,
+    // TOWN_SEED_1: the town seed of the place the turn ended at (with a seed provider), a place added to a seeded town
+    // given its turn in the plan, and the heard-of places the narration named (before the content layer's step, so a
+    // seeded place gets its kind drawn with the rest). Never fails the turn.
+    if (!parseDmOptions(source.dmOptions).pureSimulation) {
+      const seeded = await townSeedAfterTurn({ provider: deps.townSeed ?? null, started: townSeedStart, shadow, before: source.snapshot, narration, operationId, language,
         ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: 0, limits, language, tension: turnTension, receipts: [], showDc } });
       if (seeded) diagnostic(seeded);
     }
