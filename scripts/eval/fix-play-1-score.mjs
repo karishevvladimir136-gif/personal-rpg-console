@@ -30,9 +30,9 @@ const dry = args.includes("--dry");
 export const EXEMPLAR = readFileSync(path.join(here, "fixtures/merge-round-1-exemplar.txt"), "utf8").trim();
 
 export const RUBRIC = `You read one turn of a role-playing game's narration in English and quote what you find. Quote exactly, word for word; do not judge anything else.
-1. "complex": every sentence that is NOT a simple sentence — a simple sentence has one subject and one main verb phrase (one action, possibly with an object, a place and one short participle or "and" between two verbs of the same subject). Quote sentences with a subordinate clause (when, while, as, because, which, that, where, if…), two independent clauses joined by a comma, a semicolon, a dash or "and/but", or a chain of three or more actions.
-2. "narrationFragments": sentences OUTSIDE quotation marks that are not whole sentences (no subject or no verb: «Three clean squares.», «Nothing on the water.»).
-3. "speechFragments": lines of SPEECH (inside quotation marks) that are not whole sentences — a sentence with no subject or no verb that a reader must complete («Might keep them off.», «Ties off to a ring.», «Edge is two feet behind you.» with the article dropped, «You done?»). A bare name in address, «Yes.», «No.», «Thank you.» and a question of one or two words that is ordinary English («Which one?») are not faults.
+1. "complex": the sentences that are NOT simple. Most sentences of a plain turn are simple — do not list them. Simple: one subject with one verb or two verbs joined by "and" («His boots slap and skid.», «He drops his coil of rope and takes a step forward.», «The older one does not laugh.»), an imperative («Mind the ledger.»), a speech line with its tag («"Put that lamp down, mister," he calls.»). NOT simple — quote these only: a sentence with a subordinate or relative clause (when, while, as, because, if, until, though, which, who, that, where…), two independent clauses joined by a comma, a semicolon, a dash, "and", "but" or "so" («The lantern swings in one hand and the ledger flaps in the other, and the light sweeps over the water.»), or a chain of three or more actions. Give each as {"quote": "...", "why": "the clause or join that makes it not simple"}.
+2. "narrationFragments": sentences OUTSIDE quotation marks with no subject or no main verb («Three clean squares.», «Nothing on the water.»). Give each as {"quote": "...", "why": "what is missing"}.
+3. "speechFragments": sentences of SPEECH (inside quotation marks) with no subject or no main verb, or with the article dropped from the subject, that a reader must complete («Might keep them off.», «Ties off to a ring.», «Edge is two feet behind you.», «Stones are wet.» for "The stones are wet", «You done?»). Whole sentences are not faults: an imperative («Mind the ledger.», «Put that lamp down.»), a sentence with its subject and verb («It is the only copy.»), a bare name in address («Mr Wren.»), «Yes.», «No.», «Please.», «Thank you.» and a question of one or two words that is ordinary English («Which one?»). Give each as {"quote": "...", "why": "what is missing"}.
 4. "visual": adjective phrases of material, colour, size or sound on a concrete noun («heavy metal stamp», «black ink», «red wax», «a loud click», «wet stone steps»). Quote the phrase only.
 5. "figurative": metaphor, simile, personification and other figurative phrasing («the fog swallows the lamps», «like a held breath»), and inversion of the normal English word order («Down the steps goes Bess»). Quote each.
 6. "things": the particular things, people and places the turn names — proper names and the specific objects, marks and spots of this scene («Mr Fenn», «the ledger», «three crates», «the knot», «the chalked mark», «the quay»); not generic scenery or the hero («you»). Quote each once, as a short noun phrase.
@@ -44,7 +44,7 @@ The anchor, a turn the table's owner would have written himself:
 ${EXEMPLAR}
 """
 What the anchor does: one action per sentence with one visible detail; concrete verbs (slides, pulls, unlocks, swings open, taps, steps down); adjectives of material, colour and sound; no metaphor, no inversion, no fragment; the companion acts rather than comments.
-Answer with JSON only: {"complex": [...], "narrationFragments": [...], "speechFragments": [...], "visual": [...], "figurative": [...], "things": [...], "idiom": [...], "dialect": [...], "form": 0-10, "formWhy": "..."}.`;
+Answer with JSON only: {"complex": [{"quote": "...", "why": "..."}], "narrationFragments": [{"quote": "...", "why": "..."}], "speechFragments": [{"quote": "...", "why": "..."}], "visual": [...], "figurative": [...], "things": [...], "idiom": [...], "dialect": [...], "form": 0-10, "formWhy": "..."}.`;
 
 const LISTS = ["complex", "narrationFragments", "speechFragments", "visual", "figurative", "things", "idiom", "dialect"];
 
@@ -52,9 +52,12 @@ export function parse(text) {
   const found = /\{[\s\S]*\}/u.exec(text ?? "");
   try {
     const value = JSON.parse(found?.[0] ?? "{}");
-    const list = (key) => (Array.isArray(value[key]) ? [...new Set(value[key].filter((row) => typeof row === "string" && row.trim()).map((row) => row.trim()))] : []);
+    // an item is a quote, or {quote, why} for the three lines that give a reason (the reason is kept beside it)
+    const text = (row) => (typeof row === "string" ? row : row && typeof row === "object" && typeof row.quote === "string" ? row.quote : "").trim();
+    const list = (key) => (Array.isArray(value[key]) ? [...new Set(value[key].map(text).filter(Boolean))] : []);
+    const why = (key) => (Array.isArray(value[key]) ? value[key].filter((row) => row && typeof row === "object" && typeof row.quote === "string").map((row) => ({ quote: row.quote.trim(), why: String(row.why ?? "") })) : []);
     const form = Number(value.form);
-    return { ...Object.fromEntries(LISTS.map((key) => [key, list(key)])), form: Number.isFinite(form) ? Math.max(0, Math.min(10, form)) : null, formWhy: typeof value.formWhy === "string" ? value.formWhy : "" };
+    return { ...Object.fromEntries(LISTS.map((key) => [key, list(key)])), reasons: { complex: why("complex"), narrationFragments: why("narrationFragments"), speechFragments: why("speechFragments") }, form: Number.isFinite(form) ? Math.max(0, Math.min(10, form)) : null, formWhy: typeof value.formWhy === "string" ? value.formWhy : "" };
   } catch { return null; }
 }
 
@@ -84,8 +87,9 @@ export function recordWords(request) {
 async function haiku(narration) {
   const door = anthropicEndpoint();
   const response = await fetch(door.messagesUrl, { method: "POST", headers: door.headers(anthropicApiKey()),
-    body: JSON.stringify({ model: door.modelId(QUOTABLE_MODEL), max_tokens: 2500, thinking: { type: "disabled" }, output_config: { effort: "low" },
-      system: RUBRIC, messages: [{ role: "user", content: `The turn:\n\n${narration}` }] }), signal: AbortSignal.timeout(60_000) });
+    // adaptive thinking at «medium»: without it the pass quoted every sentence as «not simple» and stopped answering mid-list
+    body: JSON.stringify({ model: door.modelId(QUOTABLE_MODEL), max_tokens: 12000, thinking: { type: "adaptive" }, output_config: { effort: "medium" },
+      system: RUBRIC, messages: [{ role: "user", content: `The turn:\n\n${narration}` }] }), signal: AbortSignal.timeout(180_000) });
   const value = await response.json().catch(() => null);
   if (!response.ok || !value) return { error: `HTTP ${response.status}`, usd: 0 };
   const text = (value.content ?? []).filter((block) => block.type === "text").map((block) => block.text).join("\n");
@@ -134,7 +138,8 @@ if (isMain) {
   for (const name of files) {
     const record = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
     if (!record.narration) { scores.push({ variant: record.variant, turn: record.turn, error: record.error ?? "no narration" }); continue; }
-    const dump = recordsDir && [`d-${record.turn}.request.json`, `${variantOf(name)}-${record.turn}.request.json`].map((file) => path.join(recordsDir, file)).find(existsSync);
+    // one source per turn for every variant (the story blocks are the same synthetic scene in each): d's dump, else e's, else b′'s
+    const dump = recordsDir && ["d", "e", "bp"].map((own) => path.join(recordsDir, `${own}-${record.turn}.request.json`)).find(existsSync);
     const records = dump ? recordWords(JSON.parse(readFileSync(dump, "utf8"))) : null;
     const model = dry ? null : await haiku(record.narration);
     scores.push({ variant: record.variant, turn: record.turn, lines: lines(record, model, records), haiku: model, recordsFrom: dump ? path.basename(dump) : null });

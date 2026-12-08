@@ -9,12 +9,25 @@
 //   • the guard: once the ledger reaches TWO_HANDS_GUARD_USD (10), no new paid call leaves — the request is answered here
 //     with a 402 and a line in the ledger says so; any 402 from a provider stops every later paid call the same way;
 //   • nothing else: no key is read or written here; the keys are the process's own environment.
+// MERGE_ROUND_1 (eval runs only): MERGE_PLAY_2_CACHE_5M=1 sends every cache breakpoint with the default five-minute
+// lifetime instead of the app's hour (`ttl` dropped) — the same prompt, the same cache hits within a run, half the write
+// price; the ledger row says so (`cache5m`).
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
 // The app's own door helper names the hosts (the only file that may): which door a URL goes through.
 import { anthropicDoorOf } from "../../src/lib/server/anthropic-endpoint.ts";
 
 const LEDGER = process.env.MERGE_PLAY_2_LEDGER;
 const GUARD = Number(process.env.MERGE_PLAY_2_GUARD_USD ?? 8);
+const CACHE_5M = process.env.MERGE_PLAY_2_CACHE_5M === "1";
+/** Drops `ttl` from every cache_control in the body (system blocks, tools, message parts). */
+const fiveMinutes = (value) => {
+  if (Array.isArray(value)) { value.forEach(fiveMinutes); return value; }
+  if (value && typeof value === "object") {
+    if (value.cache_control && typeof value.cache_control === "object") delete value.cache_control.ttl;
+    for (const key of Object.keys(value)) if (key !== "cache_control") fiveMinutes(value[key]);
+  }
+  return value;
+};
 if (!LEDGER) throw new Error("MERGE_PLAY_2_LEDGER is not set");
 const original = globalThis.fetch;
 const lines = () => (existsSync(LEDGER) ? readFileSync(LEDGER, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : []);
@@ -79,8 +92,9 @@ globalThis.fetch = async function guarded(input, init = {}) {
   if (openrouter) {
     const body = JSON.parse(typeof init.body === "string" ? init.body : new TextDecoder().decode(init.body));
     body.provider = { order: ["anthropic"], allow_fallbacks: false };
+    if (CACHE_5M) { fiveMinutes(body.system); fiveMinutes(body.tools); fiveMinutes(body.messages); }
     const response = await original(input, { ...init, body: JSON.stringify(body) });
-    const base = { door: "openrouter", endpoint: url.pathname, model: body.model, stream: !!body.stream, effort: body.output_config?.effort ?? null, pinned: body.provider, status: response.status };
+    const base = { door: "openrouter", endpoint: url.pathname, model: body.model, stream: !!body.stream, effort: body.output_config?.effort ?? null, pinned: body.provider, status: response.status, ...(CACHE_5M ? { cache5m: true } : {}) };
     if (response.status === 402) { stopped = true; write({ ...base, usd: 0, stop: true, note: "402 from OpenRouter" }); return response; }
     if (!response.ok || !response.body) { write({ ...base, usd: 0, ms: Date.now() - started, note: "no reply body" }); return response; }
     if (!body.stream) {
