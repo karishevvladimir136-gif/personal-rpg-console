@@ -110,6 +110,11 @@ machine (RTX 5070, Edge):
   the hero's and companions' town-map sprite is the portrait token at 32 px, not the TOWN walker's generic pixel figure.
 - The ribbon's foot: «Changes this turn · 1» overlaps the «DESCRIBE YOUR ACTION» label (23:12) — two lines on one
   baseline.
+- **The talk mode is sticky and its label is a cipher** (23:18). After one message routed to the companion, the
+  input stays addressed to her: a line «Tamsin Reed will answer — a scene in the world: time passes and the
+  companion remembers» with a button «I speak to the world». The owner: «тоже странно». Fix: after each companion
+  exchange the input returns to the world by itself (talking to her is an exception, not a state); the address is a
+  chip on the input — «To: the world» / «To: Tamsin» — toggled by a click, no sentence of mechanics.
 - The painting itself is clean on the Map page (no overlay pass there): the breakage of A(7) is the GL overlay on
   the game screen only, not the painting.
 
