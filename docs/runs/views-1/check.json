@@ -1,0 +1,247 @@
+{
+  "base": "http://127.0.0.1:3311",
+  "viewport": "1440x900",
+  "at": "2026-12-08T08:47:17.852Z",
+  "pass": true,
+  "results": [
+    {
+      "part": "setup",
+      "name": "the game route mounts the play surface on the synthetic campaign",
+      "ok": true,
+      "detail": "first view: scene"
+    },
+    {
+      "part": "2",
+      "name": "Scene tab: the place's painting is a still <img>",
+      "ok": true,
+      "detail": "1344×768"
+    },
+    {
+      "part": "2",
+      "name": "Scene tab: no canvas in the painted scene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "2",
+      "name": "Scene tab: every person present is a DOM token disc",
+      "ok": true,
+      "detail": "Landlady Ilsa (initial), Corwin Hale (portrait), Ardal (portrait)"
+    },
+    {
+      "part": "2",
+      "name": "Scene tab: a hotspot's ring is drawn in the DOM on hover",
+      "ok": true,
+      "detail": "9 hotspots; hovered «stairs»"
+    },
+    {
+      "part": "2",
+      "name": "Scene tab: the tooltip at the right edge flips left",
+      "ok": true,
+      "detail": "side=left"
+    },
+    {
+      "part": "2",
+      "name": "Scene tab: no GL program for the composed scene linked on the page",
+      "ok": true,
+      "detail": "on the page: 0; off the page (the painter's sketch): 1"
+    },
+    {
+      "part": "1",
+      "name": "Map tab: the place's top-down with every person present as a disc",
+      "ok": true,
+      "detail": "Landlady Ilsa (6, 2) by sheet; Corwin Hale (16, 7) by sheet; Ardal (15, 7) by free"
+    },
+    {
+      "part": "1",
+      "name": "Map tab: Landlady Ilsa's disc stands on cell (6, 2)",
+      "ok": true,
+      "detail": "hover reads (6,2) «Landlady Ilsa»; initial disc"
+    },
+    {
+      "part": "1",
+      "name": "Map tab: Corwin Hale's disc stands on cell (16, 7)",
+      "ok": true,
+      "detail": "hover reads (16,7) «Corwin Hale»; portrait disc"
+    },
+    {
+      "part": "1",
+      "name": "Map tab: Ardal's disc stands on cell (15, 7)",
+      "ok": true,
+      "detail": "hover reads (15,7) «Ardal»; portrait disc"
+    },
+    {
+      "part": "1",
+      "name": "Map tab: the place's hotspots are on the grid",
+      "ok": true,
+      "detail": "quay-door, counter, barrels, hearth, chandelier, candle-table, stairs, person-ilsa, person-corwin"
+    },
+    {
+      "part": "1",
+      "name": "Map tab: no initiative row",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "3",
+      "name": "Town tab: the settlement's map",
+      "ok": true,
+      "detail": "view=town; map stage detailed; painting yes"
+    },
+    {
+      "part": "3",
+      "name": "Town tab: the current place is the marked stop",
+      "ok": true,
+      "detail": "party at The Drowned Lantern"
+    },
+    {
+      "part": "3",
+      "name": "Town tab: the hero's disc on the stop",
+      "ok": true,
+      "detail": "hero disc at [440,512]"
+    },
+    {
+      "part": "3",
+      "name": "Town tab: the map fills its pane",
+      "ok": true,
+      "detail": "fill=1, cover=1.631, 799×782 in a 1144-wide stage"
+    },
+    {
+      "part": "2",
+      "name": "All three tabs: still no composed-scene program on the page",
+      "ok": true,
+      "detail": "on the page: 0"
+    },
+    {
+      "part": "2",
+      "name": "Off the page, the composed-scene program linked only for the painter's sketch of an unpainted neighbour, never the painted place",
+      "ok": true,
+      "detail": "1 off-page link(s); sketches posted for: Vell Hall"
+    },
+    {
+      "part": "4",
+      "name": "Frames: the labelled control beside the button says «on request»",
+      "ok": true,
+      "detail": "data-frames=off; «Frames:every turnon request»"
+    },
+    {
+      "part": "4",
+      "name": "Frames: one press asks for exactly one frame (redraw)",
+      "ok": true,
+      "detail": "[{\"turnId\":\"6e6e6e6e-0000-4000-8000-000000000711\",\"trigger\":\"redraw\"}]"
+    },
+    {
+      "part": "4",
+      "name": "Frames: the press saves no setting",
+      "ok": true,
+      "detail": "pictures.settings requests: 0"
+    },
+    {
+      "part": "4",
+      "name": "Frames: the control and the panel still say «on request»",
+      "ok": true,
+      "detail": "«Frames: on request — «Draw a frame» draws this turn's frame.»"
+    },
+    {
+      "part": "5",
+      "name": "No page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "5",
+      "name": "Nothing left the machine",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "sketches": [
+    "Vell Hall"
+  ],
+  "gl": {
+    "links": 7,
+    "byKind": {
+      "other": 4,
+      "scene": 1,
+      "battle": 1,
+      "region": 1
+    },
+    "sceneProgramLinks": 1,
+    "timeline": [
+      {
+        "kind": "other",
+        "connected": false,
+        "phase": "scene",
+        "t": 466
+      },
+      {
+        "kind": "scene",
+        "connected": false,
+        "phase": "scene",
+        "t": 472
+      },
+      {
+        "kind": "battle",
+        "connected": true,
+        "phase": "map",
+        "t": 10795
+      },
+      {
+        "kind": "other",
+        "connected": true,
+        "phase": "map",
+        "t": 10816
+      },
+      {
+        "kind": "region",
+        "connected": true,
+        "phase": "town",
+        "t": 17016
+      },
+      {
+        "kind": "other",
+        "connected": true,
+        "phase": "town",
+        "t": 17032
+      },
+      {
+        "kind": "other",
+        "connected": true,
+        "phase": "town",
+        "t": 17051
+      }
+    ]
+  },
+  "api": {
+    "requests": 44,
+    "unknown": [
+      "GET /api/music (state)",
+      "GET /api/music (scene)"
+    ],
+    "byEndpoint": {
+      "GET /api/campaigns/{id}/play": 2,
+      "GET /api/place/look": 2,
+      "GET /api/campaigns/{id}/map-layout": 1,
+      "GET /api/campaigns/{id}/dm-settings": 4,
+      "GET /api/campaigns/{id}/memory": 3,
+      "GET /api/music state": 1,
+      "GET /api/music scene": 5,
+      "GET /api/campaigns/{id}/live2d": 6,
+      "GET /api/visual-frame pictures": 4,
+      "GET /api/campaigns/{id}": 1,
+      "GET /api/visual-frame picture": 3,
+      "POST /api/place/map": 2,
+      "POST /api/place/prepare": 4,
+      "POST /api/visual-frame pictures.autopilot": 2,
+      "GET /api/place/picture": 2,
+      "POST /api/place/sketch": 1,
+      "POST /api/visual-frame pictures.frame": 1
+    }
+  },
+  "screenshots": [
+    "views-1-map-1440.png",
+    "views-1-scene-1440.png",
+    "views-1-town-1440.png",
+    "views-1-frames-1440.png"
+  ]
+}

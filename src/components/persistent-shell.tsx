@@ -28,6 +28,8 @@ export function ApplicationFrame({ children }: { children: ReactNode }) {
     return children;
   // Stage 5 previews bring their own registry shells.
   if (pathname.startsWith("/preview/stage-5")) return children;
+  // VIEWS_1 Part 5: the game route on synthetic records mounts the live campaign shell itself.
+  if (pathname.startsWith("/preview/live2d/views-1")) return children;
   if (pathname.startsWith("/preview")) return <Shell>{children}</Shell>;
   if (/^\/campaigns\/[^/]+/.test(pathname)) return children;
   if (pathname === "/login" || pathname === "/setup")

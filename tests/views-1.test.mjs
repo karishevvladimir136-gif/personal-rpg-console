@@ -88,6 +88,10 @@ test("Part 1: the Map tab's view — GlPlaceMap on the battle renderer with rule
   assert.match(surface, /data-view-tab="map"/);
   assert.match(surface, /view\.kind === "place"/);
   assert.match(surface, /<GlPlaceMap /);
+  // Part 5 found it: the place map has no initiative row and no bar, so its screen is one row (three would fold the grid
+  // into the first, auto-sized row: a pane with nothing drawn in it)
+  assert.match(map, /className=\{s\.screen\} data-compact="1" data-mode="place"/);
+  assert.match(src("src/components/live2d/engine/gl-battle-screen.module.css"), /\.screen\[data-compact="1"\] \{ grid-template-rows: minmax\(0, 1fr\); \}/);
 });
 
 // --- Part 2 ---------------------------------------------------------------------------------------------------------
@@ -278,4 +282,31 @@ test("Part 4 item 10: the database takes the autopilot's «openingBatch» switch
     await assert.rejects(call("settings.save", { ...base, expectedRevision: again.revision, autopilot: { ...again.autopilot, openingBatch: "yes" } }), /rpg_validation/);
     await assert.rejects(call("settings.save", { ...base, expectedRevision: again.revision, autopilot: { ...again.autopilot, somethingElse: true } }), /rpg_validation/, "still no other key");
   } finally { await f.db.close(); }
+});
+
+// --- Part 5 ---------------------------------------------------------------------------------------------------------
+test("Part 5: the headless check's synthetic campaign — the live shell and surface on Greywater records the app's parsers accept, the inn painted, frames on request", async () => {
+  const { parseLive2dBoard } = await import("../src/lib/live2d/contracts.ts");
+  const { GREYWATER_IDS } = await import("../src/lib/ui/preview/greywater-fixture.ts");
+  const { VIEWS_1_FILES, VIEWS_1_IDS, views1Board, views1Pictures, views1Play, views1Snapshot } = await import("../src/lib/ui/preview/views-1-fixture.ts");
+  const snapshot = views1Snapshot();
+  assert.equal(snapshot.publicState.current_location_id, GREYWATER_IDS.inn);
+  assert.equal(snapshot.scenes.find((row) => row.id === snapshot.publicState.current_scene_id)?.session_id, snapshot.publicState.current_session_id);
+  const board = parseLive2dBoard(JSON.parse(JSON.stringify(views1Board())));
+  assert.ok(board, "the 2D board parses");
+  assert.equal(board.scenes.find((row) => row.locationId === GREYWATER_IDS.inn)?.pictureId, VIEWS_1_IDS.picInn);
+  const pictures = parsePictureBoard(JSON.parse(JSON.stringify(views1Pictures([{ turnId: VIEWS_1_IDS.turnTwo }]))));
+  assert.ok(pictures, "the pictures board parses");
+  assert.equal(pictures.settings.frames, "off");
+  assert.equal(pictures.pictures.filter((row) => row.kind === "frame").length, 1);
+  assert.deepEqual(views1Play().configuration.presentEntityIds, [GREYWATER_IDS.hero, GREYWATER_IDS.corwin, GREYWATER_IDS.ilsa]);
+  for (const entry of Object.values(VIEWS_1_FILES)) assert.ok(existsSync(new URL(`../${entry.path}`, import.meta.url)), entry.path);
+  const page = src("src/app/preview/live2d/views-1/game/page.tsx");
+  assert.match(page, /if \(!enginePreviewEnabled\(\)\) notFound\(\);/, "behind LIVE2D_ENGINE_PREVIEW=1");
+  assert.match(page, /<CampaignDataProvider campaignId=\{VIEWS_1_CAMPAIGN_ID\} initialData=\{views1Snapshot\(\)\}>/);
+  assert.match(page, /<PersistentShell><PlaySurfaceRoute \/><\/PersistentShell>/, "the live shell and surface, no preview stand-ins");
+  assert.match(src("src/components/persistent-shell.tsx"), /pathname\.startsWith\("\/preview\/live2d\/views-1"\)\) return children;/);
+  const check = src("scripts/views-1/check.mjs");
+  assert.match(check, /requirePreviewBase\(\)/, "never the owner's port");
+  for (const name of ["views-1-map-1440.png", "views-1-scene-1440.png", "views-1-town-1440.png"]) assert.match(check, new RegExp(name.replaceAll(".", "\\.")));
 });
