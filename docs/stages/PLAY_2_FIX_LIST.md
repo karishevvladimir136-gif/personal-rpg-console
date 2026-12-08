@@ -116,6 +116,9 @@ machine (RTX 5070, Edge):
   world»: a sentence of mechanics where an address belongs. Fix: a chip on the input — «To: the world» / «To:
   Tamsin» — toggled by a click; detection stays for a pure address («Name, …» with no action), and a draft with an
   action verb («I go», «I ask him», «I take») is a story turn whatever name it opens with.
+- **The player's line is attributed to the companion** (23:22): in companion mode the player's bubble carries the
+  companion's name and avatar as its author («Tamsin Reed: tamsin, what should we do next?»). The author is the hero;
+  the addressee is a sub-label — «Aldous Penhallow → Tamsin».
 - The painting itself is clean on the Map page (no overlay pass there): the breakage of A(7) is the GL overlay on
   the game screen only, not the painting.
 
