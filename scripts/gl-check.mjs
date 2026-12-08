@@ -17,10 +17,13 @@
 //   --timeout   per program, in seconds (default 120): a link still running then is reported as "> N s" and its browser
 //               closed (a program still compiling cannot be deleted without waiting for it).
 //   --proxy-only  print the proxy table only (no browser).
+//   --png       write every frame as a PNG (and each pass's state), and per program a contact sheet: before | after |
+//               the diff mask per frame, then each pass; the count of pixels with a channel off by more than 8/255 is
+//               printed and listed in <folder>/sheets.md (SHADER_DIET_2 Part 3).
 //
 // The owner's run (the stage is closed by it): on the Windows machine with the RTX 5070, in the repository folder,
-//   node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-2b-hotfix
-// The budget: every program links in under 2 s on Direct3D 11.
+//   node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-3 --png C:\Dev\rpg-exports\gl-png
+// The budget: every program and every pass links in under 2 s on Direct3D 11.
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -604,7 +607,21 @@ async function inPage({ vertex, fragment, passes, plan, stateUnit, stateTextures
   };
   const hash = (h, bytes) => { for (let i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619) >>> 0; } return h; };
   let h = 2166136261, firstFrameMs = null, samples = null;
-  const kept = [];
+  const kept = [], keptPasses = {};
+  // --png: a state pass's first state texture read back (RGBA32UI, the float bits of its colour) as 8-bit RGBA, bottom-up
+  const toBase64 = (bytes) => { let text = ""; for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(text); };
+  const readState = (w, hgt) => {
+    const words = new Uint32Array(w * hgt * 4);
+    gl.readBuffer(gl.COLOR_ATTACHMENT0);
+    gl.readPixels(0, 0, w, hgt, gl.RGBA_INTEGER, gl.UNSIGNED_INT, words);
+    const floats = new Float32Array(words.buffer), bytes = new Uint8Array(w * hgt * 4);
+    for (let i = 0; i < bytes.length; i += 4) {
+      for (let c = 0; c < 3; c++) { const v = floats[i + c]; bytes[i + c] = v > 0 ? Math.round(Math.min(v, 1) * 255) : 0; }
+      bytes[i + 3] = 255;
+    }
+    return toBase64(bytes);
+  };
+  let readMs = 0;
   const textures = [];
   // the chain's state: three sets of RGBA32UI textures (passes.ts stateTargets), each set on one framebuffer
   const pairs = passes ? [0, 1, 2].map(() => ({ textures: Array.from({ length: stateTextures }, () => gl.createTexture()), framebuffer: gl.createFramebuffer() })) : [];
@@ -658,21 +675,26 @@ async function inPage({ vertex, fragment, passes, plan, stateUnit, stateTextures
       gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? null : pairs[step.target].framebuffer);
       if (step.target === null) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (keep && passes && step.target !== null) {
+        const r0 = performance.now();
+        (keptPasses[passes[i].id] ??= []).push({ w, h: hgt, rgba: readState(w, hgt) });
+        readMs += performance.now() - r0;
+      }
     }
     if (passes) bindStates([null, null, null, null]);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     const pixels = new Uint8Array(w * hgt * 4);
     gl.readPixels(0, 0, w, hgt, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
     if (index === 0) {
-      firstFrameMs = performance.now() - f0;
+      firstFrameMs = performance.now() - f0 - readMs; // the passes' --png readbacks are not the frame's time
       samples = frame.samples.map(([x, y]) => { const i = ((hgt - 1 - y) * w + x) * 4; return [x, y, ...pixels.slice(i, i + 4)]; });
     }
     h = hash(h, pixels);
-    if (keep) { let text = ""; for (let i = 0; i < pixels.length; i += 0x8000) text += String.fromCharCode(...pixels.subarray(i, i + 0x8000)); kept.push({ w, h: hgt, rgba: btoa(text) }); }
+    if (keep) kept.push({ w, h: hgt, rgba: toBase64(pixels) });
   }
   for (const t of textures) gl.deleteTexture(t);
   for (const pair of pairs) { gl.deleteFramebuffer(pair.framebuffer); for (const t of pair.textures) gl.deleteTexture(t); }
-  return { renderer, linkMs, firstFrameMs, parallel: !!parallel, translated: debug ? translated : null, hash: h.toString(16).padStart(8, "0"), samples, ...(passes ? { passes: progress.passes } : {}), ...(keep ? { kept } : {}) };
+  return { renderer, linkMs, firstFrameMs, parallel: !!parallel, translated: debug ? translated : null, hash: h.toString(16).padStart(8, "0"), samples, ...(passes ? { passes: progress.passes } : {}), ...(keep ? { kept, keptPasses } : {}) };
 }
 
 // ---- the browser -----------------------------------------------------------------------------------------------------
@@ -767,15 +789,94 @@ function exportRef(ref) {
   return folder;
 }
 
-/** A PNG of a frame read back bottom-up (for --png: to look at the fixtures, and at what differs). */
-function writePng(file, w, h, rgba) {
+/** A PNG of a frame read back bottom-up (for --png: to look at the fixtures, and at what differs); `topDown` for an
+ * image already in reading order (the contact sheets). */
+function writePng(file, w, h, rgba, { topDown = false } = {}) {
   const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
   const crc = (bytes) => { let c = 0xffffffff; for (const b of bytes) c = crcTable[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
   const chunk = (type, data) => { const out = Buffer.alloc(12 + data.length); out.writeUInt32BE(data.length, 0); out.write(type, 4, "ascii"); data.copy(out, 8); out.writeUInt32BE(crc(out.subarray(4, 8 + data.length)), 8 + data.length); return out; };
   const raw = Buffer.alloc((w * 4 + 1) * h);
-  for (let y = 0; y < h; y++) { raw[y * (w * 4 + 1)] = 0; rgba.copy(raw, y * (w * 4 + 1) + 1, (h - 1 - y) * w * 4, (h - y) * w * 4); }
+  for (let y = 0; y < h; y++) { const row = topDown ? y : h - 1 - y; raw[y * (w * 4 + 1)] = 0; rgba.copy(raw, y * (w * 4 + 1) + 1, row * w * 4, (row + 1) * w * 4); }
   const head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 6;
   writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]));
+}
+
+// ---- the contact sheets (--png) ----------------------------------------------------------------------------------------
+// SHADER_DIET_2 Part 3: per program, one sheet — a row per frame: before | after | the diff mask (red: a channel off by
+// more than DIFF_LIMIT/255, amber: off by 1..DIFF_LIMIT, the after dimmed where equal); then a row per pass of the
+// chain: its first state texture per frame (before | after | mask where both runs have that pass, else the run's own).
+// A thin bar over each cell says what it is: blue before, green after, red the mask, grey a pass. Images bottom-up (as
+// read back); the sheet top-down.
+export const DIFF_LIMIT = 8;
+const BAR = { before: [70, 130, 220], after: [70, 180, 100], mask: [220, 70, 60], pass: [150, 150, 150] };
+/** The diff of two same-size RGBA images (bottom-up): its mask (bottom-up), the pixels with a channel off by more than
+ * DIFF_LIMIT, the pixels that differ at all, and the largest difference. Null when the sizes differ. */
+export function diffImages(a, b) {
+  if (!a || !b || a.w !== b.w || a.h !== b.h) return null;
+  const mask = Buffer.alloc(a.w * a.h * 4);
+  let over = 0, changed = 0, max = 0;
+  for (let i = 0; i < mask.length; i += 4) {
+    let d = 0;
+    for (let c = 0; c < 4; c++) d = Math.max(d, Math.abs(a.rgba[i + c] - b.rgba[i + c]));
+    max = Math.max(max, d);
+    if (d > 0) changed++;
+    if (d > DIFF_LIMIT) { over++; mask.set([255, 40, 40, 255], i); }
+    else if (d > 0) mask.set([255, 190, 60, 255], i);
+    else mask.set([b.rgba[i] >> 2, b.rgba[i + 1] >> 2, b.rgba[i + 2] >> 2, 255], i);
+  }
+  return { w: a.w, h: a.h, rgba: mask, over, changed, max, pixels: a.w * a.h };
+}
+/** Rows of cells ({ w, h, rgba bottom-up, bar } or null for an empty slot) laid out top-down on a dark ground. */
+export function contactSheet(rows, { gap = 4, bar = 3 } = {}) {
+  const widths = rows.map((row) => row.reduce((sum, cell) => sum + (cell?.w ?? 0) + gap, gap));
+  const heights = rows.map((row) => Math.max(0, ...row.map((cell) => cell?.h ?? 0)) + bar + gap);
+  const w = Math.max(1, ...widths), h = Math.max(1, heights.reduce((sum, v) => sum + v, gap));
+  const out = Buffer.alloc(w * h * 4);
+  for (let i = 0; i < out.length; i += 4) out.set([24, 24, 28, 255], i);
+  let y0 = gap;
+  rows.forEach((row, r) => {
+    let x0 = gap;
+    for (const cell of row) {
+      if (!cell) continue;
+      for (let y = 0; y < bar; y++) for (let x = 0; x < cell.w; x++) out.set([...(BAR[cell.bar] ?? BAR.pass), 255], ((y0 + y) * w + x0 + x) * 4);
+      for (let y = 0; y < cell.h; y++) cell.rgba.copy(out, ((y0 + bar + y) * w + x0) * 4, (cell.h - 1 - y) * cell.w * 4, (cell.h - y) * cell.w * 4);
+      x0 += cell.w + gap;
+    }
+    y0 += heights[r];
+  });
+  return { w, h, rgba: out };
+}
+const image = (frame) => (frame ? { w: frame.w, h: frame.h, rgba: Buffer.isBuffer(frame.rgba) ? frame.rgba : Buffer.from(frame.rgba, "base64") } : null);
+/** One program's sheet and its counts, from the runs' kept pictures ({ frames, passes } per run; `before` may be null). */
+export function programSheet(before, after) {
+  const rows = [], counts = { frames: null, passes: {} };
+  const pair = (a, b) => {
+    const d = diffImages(a, b);
+    return { cells: a ? [{ ...a, bar: "before" }, b && { ...b, bar: "after" }, d && { ...d, bar: "mask" }] : [b && { ...b, bar: "after" }], diff: d };
+  };
+  const frames = Math.max(before?.frames?.length ?? 0, after?.frames?.length ?? 0);
+  let total = null;
+  for (let i = 0; i < frames; i++) {
+    const { cells, diff } = pair(image(before?.frames?.[i]), image(after?.frames?.[i]));
+    rows.push(cells);
+    if (diff) total = { over: (total?.over ?? 0) + diff.over, changed: (total?.changed ?? 0) + diff.changed, pixels: (total?.pixels ?? 0) + diff.pixels, max: Math.max(total?.max ?? 0, diff.max) };
+  }
+  counts.frames = total;
+  const ids = [...new Set([...Object.keys(after?.passes ?? {}), ...Object.keys(before?.passes ?? {})])];
+  for (const id of ids) {
+    const a = before?.passes?.[id] ?? [], b = after?.passes?.[id] ?? [];
+    const row = [];
+    let sum = null;
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const left = image(a[i]), right = image(b[i]), d = diffImages(left, right);
+      if (left && right) { row.push({ ...left, bar: "before" }, { ...right, bar: "pass" }, d && { ...d, bar: "mask" }); }
+      else row.push({ ...(left ?? right), bar: "pass" });
+      if (d) sum = { over: (sum?.over ?? 0) + d.over, changed: (sum?.changed ?? 0) + d.changed, pixels: (sum?.pixels ?? 0) + d.pixels, max: Math.max(sum?.max ?? 0, d.max) };
+    }
+    rows.push(row);
+    counts.passes[id] = sum;
+  }
+  return { sheet: contactSheet(rows), counts };
 }
 
 // ---- the stored look -------------------------------------------------------------------------------------------------
@@ -869,7 +970,7 @@ function parseArgs(argv) {
   return options;
 }
 
-async function measure(srcRoot, options, label) {
+async function measure(srcRoot, options, label, pictures = null) {
   const programs = (await loadPrograms(srcRoot)).filter((row) => !options.only || options.only.includes(row.id));
   const rows = [];
   for (const program of programs) {
@@ -884,11 +985,40 @@ async function measure(srcRoot, options, label) {
     if (result.kept) {
       mkdirSync(options.png, { recursive: true });
       result.kept.forEach((frame, i) => writePng(path.join(options.png, `${label}-${program.id}-${i}.png`), frame.w, frame.h, Buffer.from(frame.rgba, "base64")));
+      for (const [pass, list] of Object.entries(result.keptPasses ?? {})) list.forEach((frame, i) => writePng(path.join(options.png, `${label}-${program.id}-${pass}-${i}.png`), frame.w, frame.h, Buffer.from(frame.rgba, "base64")));
+      pictures?.set(program.id, { frames: result.kept, passes: result.keptPasses ?? {} });
       delete result.kept;
+      delete result.keptPasses;
     }
     rows.push({ ...base, ...result, timeout: options.timeout, verdict: readbackVerdict(program.id, result, options.backend) });
   }
   return rows;
+}
+
+/** --png: a contact sheet per program (programSheet), the counts printed and listed in sheets.md beside them. */
+function writeSheets(options, labels, pictures, rows) {
+  const [before, after] = pictures.length === 2 ? pictures : [null, pictures[0]];
+  const pct = (c) => (c ? `${c.over} of ${c.pixels} over ${DIFF_LIMIT}/255 (${((100 * c.over) / c.pixels).toFixed(2)} %; ${c.changed} differ at all, max ${c.max})` : "—");
+  const lines = [`# gl-check contact sheets · ${options.backend} · ${new Date().toISOString()}`, "",
+    `${labels.join(" → ")}. Each sheet: a row per frame — ${before ? "before | after | the diff mask (red: a channel off by more than " + DIFF_LIMIT + "/255, amber: 1–" + DIFF_LIMIT + ", the after dimmed where equal)" : "the picture"}; then a row per pass (its first state texture per frame; before | after | mask where both runs have the pass). Bars: blue before, green after, red the mask, grey a pass.`, "",
+    "| program | sheet | frames: pixels over 8/255 | passes |", "|---|---|---|---|"];
+  const counts = {};
+  console.log(`\n--png ${options.png}: contact sheets (pixels with a channel off by more than ${DIFF_LIMIT}/255)`);
+  for (const row of rows) {
+    const b = before?.get(row.id) ?? null, a = after.get(row.id) ?? null;
+    if (!a && !b) { lines.push(`| ${row.id} | — | — (no picture: ${row.timedOut ? `> ${row.timeout} s` : row.error ? "error" : "—"}) | |`); continue; }
+    const { sheet, counts: c } = programSheet(b, a);
+    const file = `sheet-${row.id}.png`;
+    writePng(path.join(options.png, file), sheet.w, sheet.h, sheet.rgba, { topDown: true });
+    const missing = before && !b ? " (before: no picture)" : "";
+    const both = Object.values(c.passes).some(Boolean);
+    const passes = both ? Object.entries(c.passes).map(([id, n]) => `${id} ${n ? n.over : "(one run)"}`).join(", ") : Object.keys(c.passes).length ? `${Object.keys(c.passes).join(", ")} (one run only: shown, not compared)` : "";
+    lines.push(`| ${row.id} | ${file} | ${pct(c.frames)}${missing} | ${passes || "—"} |`);
+    console.log(`  ${row.id.padEnd(10)} ${pct(c.frames)}${missing}${passes ? ` · passes: ${passes}` : ""}`);
+    counts[row.id] = c;
+  }
+  writeFileSync(path.join(options.png, "sheets.md"), `${lines.join("\n")}\n`);
+  return counts;
 }
 
 async function main() {
@@ -910,10 +1040,11 @@ async function main() {
   const runs = [];
   if (options.compare) runs.push([`before (${options.compare})`, options.compare]);
   runs.push([options.ref ? `at ${options.ref}` : "after (working tree)", options.ref]);
-  for (const [label, ref] of runs) {
+  const pictures = runs.map(() => new Map());
+  for (const [n, [label, ref]] of runs.entries()) {
     const folder = ref ? exportRef(ref) : ROOT;
     try {
-      const rows = await measure(folder, options, label.split(" ")[0]);
+      const rows = await measure(folder, options, label.split(" ")[0], options.png ? pictures[n] : null);
       out.runs[label] = rows;
       printTable(rows, `${label} · ${options.backend}${rows[0]?.renderer ? ` · ${rows[0].renderer}` : ""}`);
     } finally {
@@ -929,6 +1060,7 @@ async function main() {
       console.log(`  ${row.id.padEnd(10)} ${same}`);
     }
   }
+  if (options.png) out.png = writeSheets(options, runs.map(([label]) => label), pictures, Object.values(out.runs).at(-1) ?? []);
   if (options.printExpect) {
     const rows = Object.values(out.runs).at(0);
     console.log(JSON.stringify(Object.fromEntries(rows.filter((r) => r.hash).map((r) => [r.id, { hash: r.hash, samples: r.samples }]))));

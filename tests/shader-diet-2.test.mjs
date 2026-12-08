@@ -226,3 +226,31 @@ test("SHADER_DIET_2 Part 2: the owner's measured sources — the scene and the r
     }
   }
 });
+
+// Part 3: gl-check --png — the contact sheet and the count of pixels over 8/255
+test("SHADER_DIET_2 Part 3: the diff mask counts pixels with a channel off by more than 8/255; the sheet lays out the cells", async () => {
+  const { contactSheet, diffImages, DIFF_LIMIT, programSheet } = await import("../scripts/gl-check.mjs");
+  assert.equal(DIFF_LIMIT, 8);
+  const img = (w, h, f) => ({ w, h, rgba: Buffer.from(Array.from({ length: w * h }, (_, i) => f(i)).flat()) });
+  const a = img(4, 2, () => [100, 100, 100, 255]);
+  const b = img(4, 2, (i) => (i === 0 ? [109, 100, 100, 255] : i === 1 ? [104, 100, 100, 255] : i === 2 ? [100, 100, 100, 246] : [100, 100, 100, 255]));
+  const d = diffImages(a, b);
+  assert.deepEqual([d.over, d.changed, d.max, d.pixels], [2, 3, 9, 8], "9 and 9 (alpha) over 8; 4 within; five equal");
+  assert.deepEqual([...d.rgba.subarray(0, 4)], [255, 40, 40, 255], "red over the limit");
+  assert.deepEqual([...d.rgba.subarray(4, 8)], [255, 190, 60, 255], "amber within it");
+  assert.deepEqual([...d.rgba.subarray(12, 16)], [25, 25, 25, 255], "the after dimmed where equal");
+  assert.equal(diffImages(a, img(2, 2, () => [0, 0, 0, 0])), null, "another size: no diff");
+  // the sheet: rows top-down, each image flipped from the readback's bottom-up
+  const up = img(1, 2, (i) => (i === 0 ? [1, 2, 3, 255] : [4, 5, 6, 255])); // bottom row first
+  const sheet = contactSheet([[{ ...up, bar: "after" }]], { gap: 1, bar: 1 });
+  assert.deepEqual([sheet.w, sheet.h], [3, 5]);
+  const px = (x, y) => [...sheet.rgba.subarray((y * sheet.w + x) * 4, (y * sheet.w + x) * 4 + 4)];
+  assert.deepEqual(px(1, 1), [70, 180, 100, 255], "the after's green bar");
+  assert.deepEqual(px(1, 2), [4, 5, 6, 255], "the image's top row first");
+  assert.deepEqual(px(1, 3), [1, 2, 3, 255]);
+  // a program: the frames compared, the passes shown (compared only where both runs have them)
+  const enc = (image) => ({ w: image.w, h: image.h, rgba: image.rgba.toString("base64") });
+  const { counts } = programSheet({ frames: [enc(a)], passes: {} }, { frames: [enc(b)], passes: { ground: [enc(a)] } });
+  assert.equal(counts.frames.over, 2);
+  assert.deepEqual(counts.passes, { ground: null });
+});
