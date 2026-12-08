@@ -113,12 +113,16 @@ function Difficulty({ check }: { check: VisibleCheck }) {
   );
 }
 
-export function GameplayCheck({ check, ready = check.interactive, footer = null }: {
+export function GameplayCheck({ check, ready = check.interactive, footer = null, outcome = null, ruling = null }: {
   check: VisibleCheck;
   /** The die waits for the player's tap (the turn waits for the player); a saved card shows its result. */
   ready?: boolean;
   /** A small action under the card (the allowed reroll). */
   footer?: ReactNode;
+  /** FIX_PLAY_1 Part 1: the first sentence the DM told after the card — the card's «Outcome:» line. */
+  outcome?: string | null;
+  /** FIX_PLAY_1 Part 2 (amendment 15-cont): a ruling's three lines on the card — the check, its cost, its ceiling. */
+  ruling?: { check: string; cost: string; ceiling: string } | null;
 }) {
   const { t, language } = useLanguage();
   const [phase, setPhase] = useState<PlaybackPhase>(ready ? "ready" : "revealed");
@@ -171,6 +175,16 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null 
           </div>
         </div>
       </div>
+      {ruling && (ruling.check || ruling.cost || ruling.ceiling) && (
+        <dl className="moment-ruling" data-testid="card-ruling">
+          {ruling.check && <><dt>{language === "ru" ? "Проверка" : "Check"}</dt><dd>{ruling.check}</dd></>}
+          {ruling.cost && <><dt>{language === "ru" ? "Цена" : "Cost"}</dt><dd>{ruling.cost}</dd></>}
+          {ruling.ceiling && <><dt>{language === "ru" ? "Предел" : "Ceiling"}</dt><dd>{ruling.ceiling}</dd></>}
+        </dl>
+      )}
+      {revealed && outcome && (
+        <p className="moment-outcome" data-testid="card-outcome"><b>{language === "ru" ? "Исход:" : "Outcome:"}</b> {outcome}</p>
+      )}
       {!revealed && phase === "ready" && (
         <Button primary onClick={() => reveal()}>{t("Roll the die")}</Button>
       )}

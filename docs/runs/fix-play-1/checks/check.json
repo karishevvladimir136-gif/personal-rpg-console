@@ -1,0 +1,98 @@
+{
+  "base": "http://127.0.0.1:3118",
+  "at": "2026-12-08T10:01:25.185Z",
+  "steps": [
+    {
+      "name": "untold: the interface line under the card — «The DM did not say what came of this roll», a note, the card's last line",
+      "ok": true,
+      "untold": "The DM did not say what came of this roll",
+      "untoldRole": "note",
+      "untoldLast": true,
+      "toldCards": 0,
+      "ruling": [
+        "Check=Arcana, normal: no Detect Magic in the book",
+        "Cost=a minute standing still; the constable keeps walking",
+        "Ceiling=where it is and how strong, not what it is"
+      ],
+      "outcome": "Outcome: Something pulls under the third pile, like a cold current.",
+      "timelineUntold": "The DM did not say what came of this roll",
+      "oog": {
+        "label": "Out of game",
+        "notes": [
+          "(Out of game: I rolled for you — the dice are the server's.)"
+        ],
+        "role": "note",
+        "afterProse": true,
+        "inProse": false
+      }
+    },
+    {
+      "name": "a told card carries no such line (the crit, the ruled card)",
+      "ok": true,
+      "toldCards": 0
+    },
+    {
+      "name": "the ruling's three lines on the card: Check, Cost, Ceiling",
+      "ok": true,
+      "ruling": [
+        "Check=Arcana, normal: no Detect Magic in the book",
+        "Cost=a minute standing still; the constable keeps walking",
+        "Ceiling=where it is and how strong, not what it is"
+      ]
+    },
+    {
+      "name": "the card's «Outcome:» line mirrors the told outcome",
+      "ok": true,
+      "outcome": "Outcome: Something pulls under the third pile, like a cold current."
+    },
+    {
+      "name": "the game screen's timeline: the same interface line under the untold card",
+      "ok": true,
+      "timelineUntold": "The DM did not say what came of this roll"
+    },
+    {
+      "name": "out of game: a labelled grey note under the prose, not in it",
+      "ok": true,
+      "label": "Out of game",
+      "notes": [
+        "(Out of game: I rolled for you — the dice are the server's.)"
+      ],
+      "role": "note",
+      "afterProse": true,
+      "inProse": false
+    },
+    {
+      "name": "Russian: «Ведущий не сказал, чем кончился этот бросок» on the card and in the timeline",
+      "ok": true,
+      "untold": "Ведущий не сказал, чем кончился этот бросок",
+      "timeline": "Ведущий не сказал, чем кончился этот бросок"
+    },
+    {
+      "name": "Russian: «Проверка», «Цена», «Предел», «Исход:», «Вне игры»",
+      "ok": true,
+      "ruling": [
+        "Проверка=Магия, обычная: «Обнаружения магии» нет в книге",
+        "Цена=минута неподвижности; констебль идёт дальше",
+        "Предел=где и насколько сильно, но не что это"
+      ],
+      "outcome": "Исход: Под третьей сваей что-то тянет, как холодный ток.",
+      "oog": "Вне игры"
+    },
+    {
+      "name": "phone: the untold line and the ruling show and fit the width",
+      "ok": true,
+      "fits": true
+    },
+    {
+      "name": "no page errors; nothing left this server",
+      "ok": true,
+      "errors": [],
+      "offsite": []
+    }
+  ],
+  "errors": [],
+  "offsite": [],
+  "browser": "chromium 159.0.8154.6",
+  "passed": 10,
+  "total": 10
+}

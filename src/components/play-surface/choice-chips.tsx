@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useCopy } from "../registry/primitives";
-import { choiceOf, optionOfToken, splitAdd, splitLine, splitSentence, splitUsed, targetOfToken, type SplitCounts, type TurnChoice } from "./choice-model";
+import { askAnswer, choiceOf, optionOfToken, splitAdd, splitLine, splitSentence, splitUsed, targetOfToken, type SplitCounts, type TurnChoice } from "./choice-model";
 import type { BattleSplit } from "../live2d/engine/gl-battle-screen";
 import s from "./play-surface.module.css";
 
@@ -32,7 +32,7 @@ export function useTurnChoice(turn: { id: string; status: string; choice?: unkno
     countOf: (token) => counts[targetOfToken(choice, token)] ?? 0,
     add: (token) => add(targetOfToken(choice, token)),
   } : null;
-  const chips = choice ? <ChoiceChips choice={choice} counts={counts} onPick={(option) => (total ? add(option) : onWrite(option))} onSend={send} /> : null;
+  const chips = choice ? <ChoiceChips choice={choice} counts={counts} onPick={(option) => (total ? add(option) : onWrite(choice.ask ? askAnswer(choice.ask, option) : option))} onSend={send} /> : null;
   return { choice, split, chips };
 }
 
@@ -41,7 +41,9 @@ export function ChoiceChips({ choice, counts, onPick, onSend }: { choice: TurnCh
   const total = choice.split ?? 0;
   const used = splitUsed(counts);
   return (
-    <div className={s.choice} role="group" aria-label={c("Твой выбор", "Your choice")} data-testid="choice-chips" data-split={total || ""}>
+    <div className={s.choice} role="group" aria-label={choice.ask ?? c("Твой выбор", "Your choice")} data-testid="choice-chips" data-split={total || ""} data-ask={choice.ask ? "yes-no" : undefined}>
+      {/* FIX_PLAY_1 (amendment 15-cont): the question before a roll whose cost is a resource — the action named, yes / no */}
+      {choice.ask && <span className={s.choiceAsk} data-testid="choice-ask">{choice.ask}</span>}
       {choice.options.map((option) => (
         <button key={option} type="button" className={s.choiceChip} data-testid="choice-chip" data-option={option} onClick={() => onPick(option)}
           disabled={total > 0 && used >= total}>

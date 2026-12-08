@@ -47,7 +47,8 @@ import { dmLoopTools } from "../tools.ts";
 import type { DmSplit } from "../settings.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "../contracts.ts";
-import { combatEnded, combatStarted, continuation, declaredLine, dmOutputCap, executeDmLoopTurn, heroIdOf, joinText, leaseHeartbeat, narrationNames, pausesForPlayer, plainCutMessage, retriableRejection, retryClaimable, rollTextOffsets, tableCommand, type DmLoopDependencies } from "../loop.ts";
+import { cardLinesOf, combatEnded, combatStarted, continuation, declaredLine, dmOutputCap, executeDmLoopTurn, heroIdOf, joinText, leaseHeartbeat, narrationNames, outcomeCardsOf, pausesForPlayer, plainCutMessage, retriableRejection, retryClaimable, rollTextOffsets, shiftedOffsets, tableCommand, type DmLoopDependencies } from "../loop.ts";
+import { outcomeRetryMessage, outcomeVerdicts, withoutOutOfGame } from "../roll-outcome.ts";
 import { placeThingChanges } from "../place-things.ts";
 
 /** Fix run A6: what the writer is sent after a request the output cap cut (the loop's CUT_BY_CAP, with the ledger). */
@@ -496,8 +497,21 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             await persist("generating");
             continue;
           }
+          // FIX_PLAY_1 Part 1: the structural check decides (roll-outcome.ts) — a card the story does not tell after it
+          // gets one continuation carrying the reason (no new ledger); a second miss is the interface line at the commit.
+          if (!asked("outcome_retry") && !asked("model_refusal") && writerRequests + 1 < limits.modelRequestsPerTurn) {
+            const { cards, lines } = outcomeCardsOf(source, loop, checkpoint.checks);
+            const untold = outcomeVerdicts(splitLedger(soFar).narration, cards, language).filter((row) => !row.told);
+            if (untold.length) {
+              diagnostic({ kind: "outcome_retry", cards: untold.map((row) => row.checkId), last: untold.filter((row) => row.last).length });
+              loop.transcript.push({ role: "user", text: outcomeRetryMessage(instructionsRu(source) ? "ru" : "en", untold.map((row) => lines.get(row.checkId) ?? ""), "writer") });
+              await persist("generating");
+              continue;
+            }
+          }
           // Fix run B3 (item 60): every roll the player saw is told — checked in code before the bookkeeper; one
-          // continuation (no new ledger) when the story skipped one.
+          // continuation (no new ledger) when the story skipped one. FIX_PLAY_1: a second opinion now — only the declared
+          // actions it finds go back; its untold rolls are recorded.
           if (deps.rollCheck && !asked("rolls_checked") && writerRequests + 1 < limits.modelRequestsPerTurn) {
             // Fix S3-pre 2: the fight's attacks count, the hero's own rolls are marked, the player's declared actions are read.
             const rolls = visibleRolls(standingReceipts(loop.receipts, loop.diagnostics), heroIdOf(source), checkpoint.checks, loop.diagnostics);
@@ -507,10 +521,14 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
                 heroRolls: rolls.flatMap((roll, index) => (roll.hero ? [index + 1] : [])) })
                 .catch((error: unknown): RollCheckResult => ({ untold: [], undeclared: [], costUsdMicros: 0, error: String((error as Error)?.message ?? error).slice(0, 120) }));
               const undeclared = check.undeclared ?? [];
-              diagnostic({ kind: "rolls_checked", rolls: rolls.length, untold: check.untold.length, undeclared: undeclared.length, costUsd: check.costUsdMicros / 1_000_000, error: check.error });
+              const standing = standingReceipts(loop.receipts, loop.diagnostics);
+              const toldIds = new Set(outcomeVerdicts(splitLedger(soFar).narration, outcomeCardsOf(source, loop, checkpoint.checks).cards, language).filter((row) => row.told).map((row) => row.checkId));
+              const disagreed = check.untold.filter((n) => { const receipt = standing.find((row) => row.position === rolls[n - 1]?.position); return !!receipt && receipt.result.ok && !!receipt.result.check && toldIds.has(receipt.result.check.id); }).length;
+              diagnostic({ kind: "rolls_checked", rolls: rolls.length, untold: check.untold.length, undeclared: undeclared.length, costUsd: check.costUsdMicros / 1_000_000, error: check.error,
+                ...(disagreed ? { disagreed } : {}) });
               await persist("generating");
-              if (check.untold.length || undeclared.length) {
-                loop.transcript.push({ role: "user", text: untoldRollsMessage(instructionsRu(source) ? "ru" : "en", check.untold.map((n) => rolls[n - 1].line), "writer", undeclared) });
+              if (undeclared.length) {
+                loop.transcript.push({ role: "user", text: untoldRollsMessage(instructionsRu(source) ? "ru" : "en", [], "writer", undeclared) });
                 await persist("generating");
                 continue;
               }
@@ -621,7 +639,14 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     // ---- The commit: the default loop's own tail ----------------------------
     // MERGE_PLAY_2 a4: a closing aside that only restates a roll the story told is not kept.
     let narration = dropRestatedRollAside(loop.text.trim());
+    // FIX_PLAY_1 Part 2 item 6: an out-of-game note leaves the narration for an interface line under it.
+    const offTable = withoutOutOfGame(narration);
+    const moved = offTable.notes.length > 0 && !!offTable.text.trim();
+    if (moved) narration = offTable.text;
     if (narration.length > L.maxNarrationChars) narration = `${narration.slice(0, L.maxNarrationChars - 1)}…`;
+    // FIX_PLAY_1 Part 1: each told card's «Outcome:» line, each untold one's interface line, each ruling's three lines.
+    const cardLines = cardLinesOf(outcomeVerdicts(loop.text, outcomeCardsOf(source, loop, checkpoint.checks).cards, language), standingReceipts(loop.receipts, loop.diagnostics));
+    if (cardLines?.untold?.length) diagnostic({ kind: "outcome_untold", cards: cardLines.untold });
     const leakCheck = suspectedLiteralLeaks(informed, input, narration);
     for (const leak of leakCheck.leaks) diagnostic({ kind: "suspected_leak", detail: leak });
     for (const detail of leakCheck.selfDisclosures) diagnostic({ kind: "self_disclosure", detail });
@@ -671,8 +696,10 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       for (const person of met) live({ type: "tool", name: "meet", ok: true, summary: person.player });
     }
     // Stage C: each of the writer's rolls in its place in the told text (the writer's messages; the ledger comes last).
-    const textAt = rollTextOffsets(loop.transcript, loop.receipts);
+    const textAt = shiftedOffsets(rollTextOffsets(loop.transcript, loop.receipts), moved ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
+    if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
+    if (moved) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
     await persist("generating");
     // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
     try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }

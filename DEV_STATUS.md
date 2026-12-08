@@ -52,6 +52,30 @@ pending**. Report `docs/runs/views-1-report.md`; progress `docs/runs/views-1-pro
   - Paid: 19 pictures, $0.323 of $2.
   - The GL check in the container ran on SwiftShader only; the owner's real-GPU run is listed in the report.
 
+## FIX_PLAY_1 — the DM layer after the first real game (`claude/fix-play-1`) — 2026-12-08
+
+Branch `claude/fix-play-1` from `origin/claude/play-2b` (527cbc80). Parts 1–4 of `docs/stages/FIX_PLAY_1.md` done
+within the budget; Part 3 partial (budget). **Owner acceptance pending.** Report `docs/runs/fix-play-1-report.md`;
+progress `docs/runs/fix-play-1-progress.md`. `origin/claude/play-2b-hotfix` not merged (it touches the engine
+components too).
+
+- **Part 1 — the roll's outcome is told:** a structural check (`dm-loop/roll-outcome.ts`). A roll card with no told
+  outcome after it makes the DM's `finish_turn` refused once with the reason. A second miss is accepted with
+  «The DM did not say what came of this roll» under the card. The card carries an «Outcome:» line. Haiku is a second
+  opinion only. Additive migration for the public turn's `cardLines` and `outOfGame`.
+- **Part 2:** an improvised action's ruling is rolled in the same turn with Check / Cost / Ceiling on the card; a
+  yes/no chip only when the cost is a resource. The threshold rule holds in time («I wait» stops at the first thing to
+  act on). Out-of-game notes move under the prose as a labelled grey line.
+- **Part 3 — language (item 9):** «terse is not elliptical», neutral English, and «Period British» as a separate
+  Settings switch, off by default; dialect voice samples travel only with it on. Measured a/b/c on four turns, d on
+  two: no single cause for the fragments; the amended layer had none.
+- **Part 4:** real-model proofs (turn 8 pass, turn 7 partial, the retry path told after the refusal); the stand-in
+  DM's «[stand-in: untold roll by <name>]» for the opt-in Game-screen test; `scripts/engine/fix-play-1-check.mjs`
+  10/10 on a production build.
+- **Paid calls:** $4.81 of $8, OpenRouter pinned to Anthropic.
+- **Verification** (096f6a74): typecheck pass; lint 0 errors, 0 warnings; full suite 3,371 tests — 3,343 pass, 0 fail,
+  28 skipped (26 need `PREVIEW_URL`, 1 live Supabase, 1 Game-screen sandbox); build pass; headless check 10/10.
+
 ## MERGE_PLAY_2B — effects into the play branch, and the late amendments (`claude/play-2b`) — 2026-12-08
 
 Branch `claude/play-2b` from `origin/claude/play-2`. Implementation complete (Parts 1–4 of

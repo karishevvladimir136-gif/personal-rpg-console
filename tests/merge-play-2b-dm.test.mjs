@@ -73,7 +73,8 @@ test("the tools: item takes a rule; finish_turn takes the player's choice (optio
   const item = dmLoopTools.find((tool) => tool.name === "item");
   assert.deepEqual(Object.keys(item.parameters.properties.rule.properties), ["bonus", "damage", "damageType", "property"]);
   const finishTool = dmLoopTools.find((tool) => tool.name === "finish_turn");
-  assert.deepEqual(Object.keys(finishTool.parameters.properties.choice.properties), ["options", "split"]);
+  // FIX_PLAY_1 Amendment 15-cont: the yes/no chip before a roll whose cost is a resource.
+  assert.deepEqual(Object.keys(finishTool.parameters.properties.choice.properties), ["options", "split", "ask"]);
   assert.equal(itemRuleOf({ bonus: 1, damage: "1d4", damageType: "fire" }) !== null, true);
   assert.equal(ruleLine({ bonus: 1, damage: "1d4", damageType: "fire" }), "+1, +1d4 fire");
   assert.equal(ruleLine({ bonus: 1, damage: "1d4", damageType: "огонь" }, "ru"), "+1, +1к4 огонь");
@@ -192,7 +193,10 @@ test("found on the fixture turns: a roll's untold outcome asked in the same roun
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     const row = await c.row(played.input.operationId);
     const notes = played.model.requests[2].messages.filter((m) => m.role === "user").map((m) => m.text);
-    assert.ok(notes.some((text) => /saw the roll but not what came of it/.test(text)), "the outcome is asked");
+    // FIX_PLAY_1: the outcome is asked by the refused finish_turn of the same round (its result goes back as an error).
+    const refused = played.model.requests[2].messages.flatMap((m) => m.role === "tool_results" ? m.results : [])
+      .filter((r) => r.isError && /The roll's outcome is not told/.test(r.output));
+    assert.equal(refused.length, 1, "the outcome is asked");
     const retry = notes.find((text) => /The server rejected/.test(text));
     assert.ok(retry, "the refused call goes back");
     assert.doesNotMatch(retry, /no more narration text/, "the retry does not overrule the ask");

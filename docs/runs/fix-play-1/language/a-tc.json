@@ -1,0 +1,98 @@
+{
+ "variant": "a",
+ "variantWhat": "the layer as on play-2b",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 23991,
+ "narration": "Bess doesn't answer right away. She looks past you at the black water, where the scrape on the stone ends at the lip of the quay.\n\n\"No cart took them. A lighter did.\" She turns the lock key on its cord. \"There's two ways I'd go. Walk the towpath up to my lock. Nothing on this reach gets through without me working the gates, and I keep a tally of every boat that does. If a lighter came through after six, it's in my tally. Or you stay here and lean on Fenn about that chalk. O.H.P. isn't in his book, so somebody wrote it in his yard without telling him. Or maybe they did tell him.\" She nods at the office, where the lantern-light has gone. \"My tally's not going anywhere. He might. Which one?\"",
+ "words": 136,
+ "paragraphs": 2,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the towpath to Bess's lock and check her tally",
+   "Stay and press Fenn about the O.H.P. chalk"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (e590f1ad-60e7-5630-a957-75cb9dddfff2). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess doesn't answer right away. She looks past you at the black water, where the scrape on the stone ends at the lip of the quay.\n\n\"No cart took them. A lighter did.\" She turns the lock key on its cord. \"There's two ways I'd go. Walk the towpath up to my lock. Nothing on this reach gets through without me working the gates, and I keep a tally of every boat that does. If a lighter came through after six, it's in my tally. Or you stay here and lean on Fenn about that chalk. O.H.P. isn't in his book, so somebody wrote it in his yard without telling him. Or maybe they did tell him.\" She nods at the office, where the lantern-light has gone. \"My tally's not going anywhere. He might. Which one?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "suspected_leak",
+   "detail": "turns the lock key on its cord"
+  }
+ ],
+ "prompt": {
+  "chars": 42352,
+  "voiceProse": true,
+  "voiceReminder": false,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

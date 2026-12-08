@@ -86,8 +86,13 @@ export function rollToolOutput(receipt: DmLoopReceipt, checks: readonly Recorded
   if (!result.ok) return JSON.stringify({ ok: false, reason: result.reason, ...(result.hint ? { hint: result.hint } : {}) });
   const check = result.check ? checks.find((row) => row.id === result.check!.id) ?? result.check : null;
   const value = check ? standingRollValue(result.value, check, rerollHistory(check.id, check, diagnostics, result.check), heroId) : result.value;
-  return JSON.stringify({ ok: true, ...value });
+  // FIX_PLAY_1 Part 1 (found on the real DM): a skill check's result carried only the numbers, and the turn stopped at the
+  // card; an attack's says «Narrate it». A card the player sees gets the same plain note.
+  const shown = !!check && check.visibility === "player" && receipt.call.name === "roll";
+  return JSON.stringify({ ok: true, ...value, ...(shown ? { story: ROLL_STORY_NOTE } : {}) });
 }
+/** The note on a player-visible roll's result: the story goes on after the card. */
+export const ROLL_STORY_NOTE = "The player sees this card now and the story goes on after it: tell what came of it as text, then the bookkeeping.";
 
 // --- the player's line ----------------------------------------------------------------------------------------------
 const VERDICTS = { ru: { crit: "крит", fumble: "провал на единице", success: "получилось", failure: "не вышло" },

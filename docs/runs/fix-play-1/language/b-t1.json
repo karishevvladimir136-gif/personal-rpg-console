@@ -1,0 +1,216 @@
+{
+ "variant": "b",
+ "variantWhat": "the voice layer off (voice prose, reminder, speech profiles)",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 88129,
+ "narration": "Down at the quay the fog sits low on the water, and the lantern only reaches a yard or two into it. The stack is two rows deep under the tarpaulin. Where the water-side row should end, there is a gap three crates wide, right at the coping stones. The rope runs from the tarpaulin's eyelet down over the edge of the quay, and the knot is tied around the iron mooring ring below the lip, not around anything in the yard.\n\nBess crouches beside you and looks at it without touching it. \"Lighterman's slip. Ties off to a ring. One pull from a boat and it lets go.\" She turns the lock key on its cord. \"Nobody ties that from up here.\"\n\nYou bring the lantern down to the cobbles and look over the gap properly.",
+ "words": 137,
+ "paragraphs": 3,
+ "checks": [
+  {
+   "reason": "Investigation: reading the gap in the water-side row and the quay edge",
+   "actor": "Aldous Wren",
+   "total": 10,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "untold": [
+   "893bc221-f0f4-5702-b793-fa15d33f14fe"
+  ]
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "Down at the quay the fog sits low on the water, and the lantern only reaches a yard or two into it. The stack is two rows deep under the tarpaulin. Where the water-side row should end, there is a gap three crates wide, right at the coping stones. The rope runs from the tarpaulin's eyelet down over the edge of the quay, and the knot is tied around the iron mooring ring below the lip, not around anything in the yard.\n\nBess crouches beside you and looks at it without touching it. \"Lighterman's slip. Ties off to a ring. One pull from a boat and it lets go.\" She turns the lock key on its cord. \"Nobody ties that from up here.\"\n\nYou bring the lantern down to the cobbles and look over the gap properly.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "item",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.\nThe card:\n1) Aldous Wren rolls 1d20 (Investigation +7, Mr Fenn's lantern +1): 10 vs 10 — success\nWrite it as text now, a sentence about the outcome itself (what the hero finds, sees, learns — or what fails), without repeating what is already told.\nThen call finish_turn again."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "893bc221-f0f4-5702-b793-fa15d33f14fe"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_asked"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "893bc221-f0f4-5702-b793-fa15d33f14fe"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000088,
+   "undeclared": 0
+  },
+  {
+   "kind": "outcome_untold",
+   "cards": [
+    "893bc221-f0f4-5702-b793-fa15d33f14fe"
+   ]
+  },
+  {
+   "kind": "suspected_leak",
+   "detail": "turns the lock key on its cord"
+  }
+ ],
+ "prompt": {
+  "chars": 49096,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

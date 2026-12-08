@@ -1,0 +1,202 @@
+{
+ "variant": "c",
+ "variantWhat": "amendment 14-cont removed (one physical detail per beat), voice on",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 81972,
+ "narration": "Under the tarpaulin the stack is three crates high and four along. The water-side row, the one nearest the edge, has a hole in its middle like a pulled tooth. The fog comes in off the canal and wets everything the lantern touches.",
+ "words": 43,
+ "paragraphs": 1,
+ "checks": [
+  {
+   "reason": "Investigation: reading the gap in the stack and the quay around it by lantern, in the fog",
+   "actor": "Aldous Wren",
+   "total": 11,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "untold": [
+   "06011679-770f-5483-ad19-e3bfd9c68ad2"
+  ]
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "Under the tarpaulin the stack is three crates high and four along. The water-side row, the one nearest the edge, has a hole in its middle like a pulled tooth. The fog comes in off the canal and wets everything the lantern touches.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "item",
+    "note_world",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.\nThe card:\n1) Aldous Wren rolls 1d20 (Investigation +7): 11 vs 10 — success\nWrite it as text now, a sentence about the outcome itself (what the hero finds, sees, learns — or what fails), without repeating what is already told.\nThen call finish_turn again."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "06011679-770f-5483-ad19-e3bfd9c68ad2"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_asked"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "06011679-770f-5483-ad19-e3bfd9c68ad2"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 1,
+   "costUsd": 0.000104,
+   "undeclared": 0
+  },
+  {
+   "kind": "outcome_untold",
+   "cards": [
+    "06011679-770f-5483-ad19-e3bfd9c68ad2"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 51805,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": false,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

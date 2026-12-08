@@ -54,7 +54,10 @@ export function createSnapshotTurnStore(payload: TurnSnapshotPayload): SnapshotT
       ...(committed ? { changes: committed.receipts.filter((r) => r.result.ok && r.result.player).map((r) => ({ tool: r.call.name, ok: true as const, summary: r.result.ok ? r.result.player ?? "" : "" })),
         sceneKinds: committed.packet.dmLoop?.meta?.sceneKinds ?? [], playerMoment: committed.packet.dmLoop?.meta?.playerMoment ?? false,
         nextTension: committed.packet.dmLoop?.meta?.nextTension ?? null, committedRevision: source.runtime.revision + 1,
-        ...(committed.packet.dmLoop?.meta?.choice ? { choice: committed.packet.dmLoop.meta.choice } : {}) } : {}) };
+        ...(committed.packet.dmLoop?.meta?.choice ? { choice: committed.packet.dmLoop.meta.choice } : {}),
+        // FIX_PLAY_1 (migration 202612090101): the cards' lines and the out-of-game notes, as the projection carries them
+        ...(committed.packet.dmLoop?.meta?.cardLines ? { cardLines: committed.packet.dmLoop.meta.cardLines } : {}),
+        ...(committed.packet.dmLoop?.meta?.outOfGame?.length ? { outOfGame: committed.packet.dmLoop.meta.outOfGame } : {}) } : {}) };
   };
   const guard = (given: TurnLease) => {
     if (!lease || !turn || given.operationId !== turn.input.operationId || given.token !== lease.token) throw new Error("replay: a stale lease");

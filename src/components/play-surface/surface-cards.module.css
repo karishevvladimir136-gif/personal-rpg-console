@@ -132,3 +132,35 @@
 @keyframes init-roll { 0% { opacity: 0; transform: rotate(-200deg) scale(0.4); } 70% { opacity: 1; transform: rotate(12deg) scale(1.08); } 100% { opacity: 1; transform: none; } }
 .initiative[data-reduced="1"] .initDie { animation: none; }
 @media (prefers-reduced-motion: reduce) { .initDie { animation: none; } }
+
+/* FIX_PLAY_1: the card's «Outcome:» line, a ruling's three lines, the DM's silence on the roll. */
+.outcome {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.outcome b {
+  margin-right: 4px;
+  color: var(--card-accent);
+}
+.ruling {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 8px;
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.ruling dt {
+  opacity: 0.7;
+}
+.ruling dd {
+  margin: 0;
+}
+.untold {
+  margin: 6px 0 0;
+  padding-left: 8px;
+  border-left: 2px solid var(--crit-foe);
+  font-size: 13px;
+  opacity: 0.8;
+}

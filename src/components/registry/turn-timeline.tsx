@@ -15,6 +15,7 @@ import {
   type TurnPause,
 } from "@/lib/ui/turn-timeline";
 import { GameplayCheck } from "../gameplay-dice";
+import { untoldLine } from "@/lib/gameplay/dm-loop/roll-outcome";
 import { useCopy } from "./primitives";
 import t from "./turn.module.css";
 
@@ -145,7 +146,19 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
         {c("Отменить этот бросок (поправка владельца)", "Void this roll (owner's correction)")}
       </button>
     ) : null;
-    return <GameplayCheck key={key} check={check} ready={live && check.interactive} footer={footer} />;
+    // FIX_PLAY_1 Part 1: the card's «Outcome:» line, its ruling, and — when the DM never told what came of it — the
+    // interface line under it (never a silent pass).
+    const lines = turn.cardLines ?? null;
+    const untold = state === "resolved" && !!lines?.untold?.includes(check.id);
+    const shownCard = <GameplayCheck key={key} check={check} ready={live && check.interactive} footer={footer}
+      outcome={state === "resolved" ? lines?.outcome?.[check.id] ?? null : null} ruling={lines?.ruling?.[check.id] ?? null} />;
+    if (!untold) return shownCard;
+    return (
+      <div key={key} className={t.cardWithNote}>
+        {shownCard}
+        <p className={t.untold} role="note" data-testid="roll-untold">{untoldLine(c.ru)}</p>
+      </div>
+    );
   };
   const render = (item: TimelineItem) => {
     switch (item.kind) {
@@ -174,6 +187,13 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
       <span className="eyebrow">{label}</span>
       <div className={t.timeline}>
         {items.map(render)}
+        {/* FIX_PLAY_1 Part 2 item 6: the DM's out-of-game notes are not prose — an interface line under it, grey, labelled. */}
+        {!!turn.outOfGame?.length && (
+          <div className={t.offTable} role="note" data-testid="out-of-game">
+            <span className={t.offTableLabel}>{c("Вне игры", "Out of game")}</span>
+            {turn.outOfGame.map((note, index) => <span key={index} className={t.offTableNote}>{note}</span>)}
+          </div>
+        )}
         {pause && (
           <TurnPauseLine pause={pause} action={awaiting ? continueAction : null}
             note={withdrawnOnly ? c("Проверку сняли — «Дальше» продолжит ход без неё.", "The check was withdrawn — «Onward» goes on without it.")

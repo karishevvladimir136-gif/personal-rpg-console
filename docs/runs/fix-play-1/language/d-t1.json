@@ -1,0 +1,265 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "b1ad1f39",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 87704,
+ "narration": "The stack stands at the quay's edge, under a tarpaulin gone stiff with soot. The water-side row is the end nearest the canal, and when you lift the corner of the canvas the gap is plain: three crates are gone from the bottom tier. Whoever took them pulled the tarpaulin back down over the hole, so from the office the stack still looks whole. Where the crates stood, three pale, dry squares show on stones that are wet everywhere else with fog. Bess crouches at the knot while you hold the lantern low over the stones and the edge of the quay.",
+ "words": 102,
+ "paragraphs": 1,
+ "checks": [
+  {
+   "reason": "Investigation: reading the gap and the quay edge for how the three crates left",
+   "actor": "Aldous Wren",
+   "total": 10,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "untold": [
+   "8715387c-94ff-5015-b950-78a9cbf0de45"
+  ]
+ },
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Go to the tide lock and Abel Marsh",
+   "Watch the stack in the dark",
+   "Read the ledger first"
+  ]
+ },
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The stack stands at the quay's edge, under a tarpaulin gone stiff with soot. The water-side row is the end nearest the canal, and when you lift the corner of the canvas the gap is plain: three crates are gone from the bottom tier. Whoever took them pulled the tarpaulin back down over the hole, so from the office the stack still looks whole. Where the crates stood, three pale, dry squares show on stones that are wet everywhere else with fog. Bess crouches at the knot while you hold the lantern low over the stones and the edge of the quay.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "upsert_place",
+    "upsert_place",
+    "upsert_place",
+    "upsert_character",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_world",
+    "note_character",
+    "item",
+    "item",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, tell the outcome of the roll as text, as asked above, then finish_turn again:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.\nThe card:\n1) Aldous Wren rolls 1d20 (Investigation +7, Mr Fenn's lantern held low +1): 10 vs 10 — success\nWrite it as text now, a sentence about the outcome itself (what the hero finds, sees, learns — or what fails), without repeating what is already told.\nThen call finish_turn again."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "8715387c-94ff-5015-b950-78a9cbf0de45"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_asked"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "8715387c-94ff-5015-b950-78a9cbf0de45"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000087,
+   "undeclared": 0
+  },
+  {
+   "kind": "outcome_untold",
+   "cards": [
+    "8715387c-94ff-5015-b950-78a9cbf0de45"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 53230,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

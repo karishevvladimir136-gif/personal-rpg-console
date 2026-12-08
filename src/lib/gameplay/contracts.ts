@@ -216,8 +216,14 @@ export type PublicTurn = {
   spotlight?: string[];
   threads?: string[];
   nextTension?: "calm" | "tense" | "climax" | null;
-  /** MERGE_PLAY_2B amendment 11: the player's choice this turn ended on (migration 202612080901). */
-  choice?: { options: string[]; split?: number } | null;
+  /** MERGE_PLAY_2B amendment 11: the player's choice this turn ended on (migration 202612080901). FIX_PLAY_1: `ask` — a
+   * question before a roll whose cost is a resource (the action named; the options «yes» / «no»). */
+  choice?: { options: string[]; split?: number; ask?: string } | null;
+  /** FIX_PLAY_1 (migration 202612090101): by check id — the card's «Outcome:» line (the first sentence told after it), the
+   * cards whose outcome the DM never told (an interface line under each), a ruling's three lines (amendment 15-cont). */
+  cardLines?: { outcome?: Record<string, string>; untold?: string[]; ruling?: Record<string, { check: string; cost: string; ceiling: string }> } | null;
+  /** FIX_PLAY_1 Part 2 item 6: the DM's out-of-game notes, out of the narration — an interface line under the prose. */
+  outOfGame?: string[] | null;
   /** Owner-facing numbers of the turn (UI_DATA_NEEDS #5); no private content. */
   stats?: { requests: number; latencyMs: number; firstTextMs: number | null; costUsd: number; cacheReadShare: number | null; rejectedCalls: number; effort: string | null;
     /** Polish items 13–14: the first word from the player's send; the depth chosen and why. */

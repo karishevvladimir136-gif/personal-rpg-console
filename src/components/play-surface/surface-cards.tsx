@@ -86,6 +86,16 @@ export function RollCard({ card, accent, sides }: { card: RollCardData; accent?:
           {card.natural === "crit" && <span className={k.small}>{c("чистая двадцатка", "a natural 20")}</span>}
         </span>
       </div>
+      {/* FIX_PLAY_1: a ruling's three lines, the card's «Outcome:» line, or the DM's silence on it — never a silent pass. */}
+      {card.ruling && (card.ruling.check || card.ruling.cost || card.ruling.ceiling) && (
+        <dl className={k.ruling} data-testid="card-ruling">
+          {card.ruling.check && <><dt>{c("Проверка", "Check")}</dt><dd>{card.ruling.check}</dd></>}
+          {card.ruling.cost && <><dt>{c("Цена", "Cost")}</dt><dd>{card.ruling.cost}</dd></>}
+          {card.ruling.ceiling && <><dt>{c("Предел", "Ceiling")}</dt><dd>{card.ruling.ceiling}</dd></>}
+        </dl>
+      )}
+      {card.outcome && <p className={k.outcome} data-testid="card-outcome"><b>{c("Исход:", "Outcome:")}</b> {card.outcome}</p>}
+      {card.untold && <p className={k.untold} role="note" data-testid="roll-untold">{c("Ведущий не сказал, чем кончился этот бросок", "The DM did not say what came of this roll")}</p>}
     </section>
   );
 }

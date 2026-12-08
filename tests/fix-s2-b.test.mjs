@@ -186,7 +186,10 @@ test("B4: Russian instructions give a Russian campaign the native role, headers,
       { text: "Штифты поддаются один за другим.", toolCalls: [finish()] },
     ]);
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
-    assert.match(played.model.requests[2].messages.at(-1).text, /^Игрок видел бросок, но не видел, что из него вышло/);
+    // FIX_PLAY_1 Part 4: the ask is now finish_turn refused with the reason — in Russian.
+    const refusal = played.model.requests[2].messages.at(-1);
+    assert.equal(refusal.role, "tool_results");
+    assert.ok(refusal.results.some((r) => r.isError && /"reason":"Исход броска не рассказан — продолжи после карточки/.test(r.output)), JSON.stringify(refusal));
   } finally { await c.f.db.close(); }
 });
 
@@ -239,6 +242,8 @@ test("B3: one rest call refills the rest-based counters — the named ones, and 
   } finally { await c.f.db.close(); }
 });
 
+// FIX_PLAY_1 Part 1: the structural check decides (one retry with the reason); the Haiku check is a second opinion
+// that is recorded and never sends a continuation on its own.
 test("B3 (item 60): a roll the player saw but the story did not tell gets one continuation, in both modes; a told one gets none", async () => {
   const { parseUntold, untoldRollsMessage, visibleRolls } = await import("../src/lib/gameplay/dm-loop/roll-check.ts");
   assert.deepEqual(parseUntold('{"untold":[2, 2, 9, "1"]}', 3), [1, 2]);
@@ -256,7 +261,9 @@ test("B3 (item 60): a roll the player saw but the story did not tell gets one co
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     assert.equal(seen.length, 1, "checked once");
     assert.equal(seen[0].rolls.length, 1);
-    assert.match(played.model.requests[2].messages.at(-1).text, /^Эти броски игрок видел, а в рассказе их исхода нет|^The player saw these rolls/);
+    // FIX_PLAY_1 Part 4: the retry goes back as finish_turn refused, with the reason as the call's result.
+    assert.ok(played.model.requests[2].messages.at(-1).results.some((r) => r.isError && /The roll's outcome is not told|Исход броска не рассказан/.test(r.output)));
+    assert.equal(played.model.requests.length, 3, "the Haiku untold after a told retry sends nothing back");
     assert.match(played.result.narration, /Молния бьёт Серого в плечо/);
     const kinds = (await c.row(played.input.operationId)).checkpoint.dmLoop.diagnostics.filter((d) => d.kind === "rolls_checked");
     assert.deepEqual(kinds.map((d) => d.untold), [1]);

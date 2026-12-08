@@ -1,0 +1,48 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "b1ad1f39",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": null,
+ "statuses": [
+  "failed"
+ ],
+ "status": "failed",
+ "ms": 3467,
+ "narration": "",
+ "words": 0,
+ "paragraphs": 0,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [],
+ "transcript": [],
+ "diagnostics": [],
+ "prompt": {
+  "chars": 43059,
+  "voiceProse": true,
+  "voiceReminder": false,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null
+ },
+ "failure": "configuration",
+ "errors": []
+}

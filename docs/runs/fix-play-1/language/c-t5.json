@@ -1,0 +1,139 @@
+{
+ "variant": "c",
+ "variantWhat": "amendment 14-cont removed (one physical detail per beat), voice on",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 59360,
+ "narration": "Aldous dances on the wet quay, lantern in one hand and Mr Fenn's ledger in the other. The lantern swings and its light jumps over the stones, the tarpaulin and the black water. Mr Fenn takes two quick steps after him with both hands out. \"Mr Wren — the book. If you would hand me the book first, please.\" Bess doesn't laugh. She moves in between Aldous and the lip of the quay. \"Edge is two feet behind you. Stones are wet.\"\n\nAt the far bollard the older lighterman lets his rope go slack and laughs out loud. \"Give us a fiddle next time, guv'nor, and we'll pass the hat.\" The younger one doesn't laugh. He keeps coiling, but slower. He looks at the covered stack, then down at the water by the scrape on the quay stones, then back at his rope. The fog is thick enough that the gas lamp over the office door is only a smudge.\n\nWhat do you do?",
+ "words": 164,
+ "paragraphs": 3,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous dances on the wet quay, lantern in one hand and Mr Fenn's ledger in the other. The lantern swings and its light jumps over the stones, the tarpaulin and the black water. Mr Fenn takes two quick steps after him with both hands out. \"Mr Wren — the book. If you would hand me the book first, please.\" Bess doesn't laugh. She moves in between Aldous and the lip of the quay. \"Edge is two feet behind you. Stones are wet.\"\n\nAt the far bollard the older lighterman lets his rope go slack and laughs out loud. \"Give us a fiddle next time, guv'nor, and we'll pass the hat.\" The younger one doesn't laugh. He keeps coiling, but slower. He looks at the covered stack, then down at the water by the scrape on the quay stones, then back at his rope. The fog is thick enough that the gas lamp over the office door is only a smudge.\n\nWhat do you do?",
+   "calls": [
+    "upsert_place",
+    "upsert_place",
+    "upsert_character",
+    "upsert_character",
+    "item",
+    "item",
+    "item",
+    "item",
+    "note_character",
+    "note_character",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 52516,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": false,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

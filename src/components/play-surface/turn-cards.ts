@@ -27,6 +27,11 @@ export type RollCardData = {
   sumLine: string;
   verdict: Verdict;
   natural: "crit" | "fumble" | null;
+  /** FIX_PLAY_1: the card's «Outcome:» line (the first sentence the DM told after it), the DM's silence on it (the
+   * interface line), a ruling's three lines (amendment 15-cont). Absent on turns before the stage. */
+  outcome?: string | null;
+  untold?: boolean;
+  ruling?: { check: string; cost: string; ceiling: string } | null;
 };
 export type DieFace = { sides: number | null; value: number | null };
 export type DamageCardData = {
@@ -50,7 +55,8 @@ export type TurnCard = RollCardData | DamageCardData | LineItem | ChangeCardData
  * the record today names only the total in the roll's line, which this reads otherwise. */
 export type PublicDamage = { formula?: string | null; dice?: readonly number[] | null; modifier?: number | null; total: number; critical?: boolean | null; type?: string | null };
 type CheckWithDamage = VisibleCheck & { damage?: PublicDamage | null };
-type CardTurn = Pick<PublicTurn, "id" | "status" | "narration" | "checks" | "changes"> & { stats?: { unrecorded?: string[] } | null };
+type CardTurn = Pick<PublicTurn, "id" | "status" | "narration" | "checks" | "changes"> & { stats?: { unrecorded?: string[] } | null;
+  cardLines?: PublicTurn["cardLines"] };
 
 export const initialsOf = (name: string) => name.split(/\s+/).map((word) => word[0] ?? "").join("").slice(0, 2).toUpperCase() || "?";
 const signed = (value: number) => `${value >= 0 ? "+" : "−"}${Math.abs(value)}`;
@@ -198,7 +204,9 @@ export function turnCards(turn: CardTurn, options: { heroId: string | null; word
   const used = new Set<number>();
   for (const check of turn.checks as CheckWithDamage[]) {
     if (cardState(turn, check) !== "resolved") continue;
-    out.push(rollCardOf(check, options.heroId, options.words));
+    const lines = turn.cardLines ?? null;
+    out.push({ ...rollCardOf(check, options.heroId, options.words), outcome: lines?.outcome?.[check.id] ?? null,
+      untold: !!lines?.untold?.includes(check.id), ruling: lines?.ruling?.[check.id] ?? null });
     const at = lineIndexOf(check, changes, used, options.heroId);
     if (at >= 0) used.add(at);
     const change = at >= 0 ? changes[at] : null;

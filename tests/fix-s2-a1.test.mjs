@@ -354,7 +354,8 @@ test("A3: on the lighter continuation, the request that answers «narrate the ou
     ]);
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     const row = await c.row(played.input.operationId);
-    assert.ok(row.checkpoint.dmLoop.diagnostics.some((d) => d.kind === "outcome_asked"));
+    // FIX_PLAY_1: the ask is now the refused finish_turn («the roll's outcome is not told»); its answer thinks as deep.
+    assert.ok(row.checkpoint.dmLoop.diagnostics.some((d) => d.kind === "outcome_retry" && d.refused));
     const pin = row.checkpoint.dmLoop.pin;
     assert.equal(played.model.requests[1].effort, pin.continuationEffort, "the plain continuation is lighter");
     assert.equal(played.model.requests[2].effort, pin.effort, "the outcome is narrated at the turn's depth");

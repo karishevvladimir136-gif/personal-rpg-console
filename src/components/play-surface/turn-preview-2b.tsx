@@ -7,6 +7,7 @@ import { useLanguage } from "../language-context";
 import { GameplayCheck } from "../gameplay-dice";
 import { NarrationNamesValue, StoryText, type NarrationNames } from "../narration-names";
 import { useCopy } from "../registry/primitives";
+import { TurnTimeline } from "../registry/turn-timeline";
 import { ChoiceChips } from "./choice-chips";
 import { splitAdd, splitSentence, type SplitCounts, type TurnChoice } from "./choice-model";
 import { Ribbon } from "./ribbon";
@@ -16,8 +17,9 @@ import { turnCards, type ChangeCardData } from "./turn-cards";
 // MERGE_PLAY_2B Part 3: the surface items of amendments 9 (continued), 11, 12 and 14 on synthetic turns, as the stand-in
 // DM would leave them — the crit cards in the sides' colours and the doubled dice in two rows, the changes card (a thing's
 // revision with its undo, a disposition, a place, a write not recorded yet), the choice chips, the ribbon's hour line,
-// names linked and a companion's line with its chip, the tapped card's «✓ Rolled». Behind LIVE2D_ENGINE_PREVIEW=1;
-// nothing is sent.
+// names linked and a companion's line with its chip, the tapped card's «✓ Rolled». FIX_PLAY_1: a roll the DM left untold
+// (the interface line under the card, on the surface and in the game screen's timeline), a ruling's three lines with the
+// card's «Outcome:» line, and an out-of-game note under the prose. Behind LIVE2D_ENGINE_PREVIEW=1; nothing is sent.
 
 const HERO = "preview-bren";
 const SIDES = { party: "#5fae9c", foe: "#d0633f" };
@@ -44,7 +46,27 @@ function turnsOf(ru: boolean): PublicTurn[] {
       { tool: "upsert_place", ok: true, summary: ru ? "Новое место: Погреб Колокола" : "New place: The Bell's cellar" },
       { tool: "item", ok: true, summary: ru ? "Получено: Ключ от погреба" : "Gained: Cellar key" }],
       stats: { requests: 2, latencyMs: 0, firstTextMs: null, costUsd: 0, cacheReadShare: null, rejectedCalls: 1, effort: null, unrecorded: [ru ? "не записано: фляга с кровью" : "not recorded: the vial of hellblood"] } }),
+    // FIX_PLAY_1 Part 1: the DM never told what came of this roll — the interface line under the card.
+    turn("untold", { checks: [plain("c3", ru ? "Анализ: щель у причала" : "Investigation: the gap by the quay", 9, 3, 10)], cardLines: { untold: ["c3"] } }),
+    // FIX_PLAY_1 Part 2 (amendment 15-cont): an improvised action's ruling on the card, and the card's «Outcome:» line.
+    turn("ruled", { checks: [plain("c4", ru ? "Магия: почуять волшебство" : "Arcana: feel for magic", 14, 3, 13)], cardLines: {
+      ruling: { c4: ru ? { check: "Магия, обычная: «Обнаружения магии» нет в книге", cost: "минута неподвижности; констебль идёт дальше", ceiling: "где и насколько сильно, но не что это" }
+        : { check: "Arcana, normal: no Detect Magic in the book", cost: "a minute standing still; the constable keeps walking", ceiling: "where it is and how strong, not what it is" } },
+      outcome: { c4: ru ? "Под третьей сваей что-то тянет, как холодный ток." : "Something pulls under the third pile, like a cold current." } } }),
   ];
+}
+
+/** A plain skill card (no crit): the die, the bonus, the difficulty. */
+function plain(id: string, reason: string, die: number, modifier: number, dc: number): VisibleCheck {
+  return check({ id, kind: "skill", dice: [die], kept: die, modifier, total: die + modifier, dc, success: die + modifier >= dc, natural: null, reason,
+    addends: [{ source: "Intelligence", value: modifier, kind: "sheet" }] });
+}
+
+/** FIX_PLAY_1: the game screen's timeline for one turn — the prose, the untold card with its line, the out-of-game note. */
+function timelineTurn(ru: boolean): PublicTurn {
+  return turn("timeline", { narration: ru ? "Ты обходишь штабель и смотришь вдоль щели к воде." : "You walk round the stack and look along the gap to the water.",
+    checks: [plain("c5", ru ? "Анализ: щель у причала" : "Investigation: the gap by the quay", 6, 3, 10)], cardLines: { untold: ["c5"] },
+    outOfGame: [ru ? "(Вне игры: бросок за тебя — кубики на сервере.)" : "(Out of game: I rolled for you — the dice are the server's.)"] });
 }
 
 export function TurnPreview2b({ lang }: { lang: "ru" | "en" }) {
@@ -74,6 +96,9 @@ export function TurnPreview2b({ lang }: { lang: "ru" | "en" }) {
         {turns.map((row) => <div key={row.id} style={{ width: 290 }} data-preview-turn={row.id}><SurfaceCards cards={turnCards(row, { heroId: HERO })} sides={SIDES} undoOf={undoOf} /></div>)}
         <div style={{ width: 360 }} data-testid="pending-card"><GameplayCheck check={check({ id: "p1", kind: "skill", dice: [14], kept: 14, natural: null, modifier: 3, total: 17, dc: 15, reason: ru ? "Магия" : "Arcana", interactive: true })} ready /></div>
       </section>
+      <div style={{ width: 420 }} data-testid="timeline-preview">
+        <TurnTimeline turn={timelineTurn(ru)} trace={null} label={c("Ведущий", "DM")} heroId={HERO} party={[HERO]} busy={false} onCommand={() => {}} />
+      </div>
       <div style={{ width: 380, height: 560, display: "flex" }} data-testid="ribbon-preview">
         <Ribbon clock={clock} history={[]} campaignId="preview" companionRolls="dm" topKey="t" lead={(
           <>

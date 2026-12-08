@@ -1,0 +1,98 @@
+{
+ "variant": "b",
+ "variantWhat": "the voice layer off (voice prose, reminder, speech profiles)",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 15037,
+ "narration": "Bess turns the lock key on its cord and looks out at the black water instead of at you. \"A lighter took them. Hitch says so, scrape says so. Nobody carried anything out that gate.\" She nods upriver. \"Way I see it, two ways. First: we walk the towpath to my lock. Anything heavier than a skiff goes through it or stays in the Basin, and I know every hull tied up between here and there. Second: we go back to Fenn about that chalk. I don't know 'O.H.P.' If he doesn't either, somebody put that crate in his row without asking him.\" She lets the key drop against her coat. \"Water first or the clerk first?\"",
+ "words": 117,
+ "paragraphs": 1,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the towpath to Bess's lock",
+   "Ask Mr Fenn about the O.H.P. chalk"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (5af1fff7-17fd-56cf-8df7-c34c6f328ed8). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess turns the lock key on its cord and looks out at the black water instead of at you. \"A lighter took them. Hitch says so, scrape says so. Nobody carried anything out that gate.\" She nods upriver. \"Way I see it, two ways. First: we walk the towpath to my lock. Anything heavier than a skiff goes through it or stays in the Basin, and I know every hull tied up between here and there. Second: we go back to Fenn about that chalk. I don't know 'O.H.P.' If he doesn't either, somebody put that crate in his row without asking him.\" She lets the key drop against her coat. \"Water first or the clerk first?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "suspected_leak",
+   "detail": "turns the lock key on its cord"
+  }
+ ],
+ "prompt": {
+  "chars": 39399,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

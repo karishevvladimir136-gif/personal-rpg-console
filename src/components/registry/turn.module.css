@@ -207,3 +207,38 @@
     animation: none;
   }
 }
+
+/* FIX_PLAY_1 Part 1: a roll card whose outcome the DM never told carries an interface line under it. */
+.cardWithNote {
+  display: grid;
+  gap: 6px;
+}
+.untold {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border-left: 2px solid var(--crimson);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+/* FIX_PLAY_1 Part 2 item 6: the DM's out-of-game notes, under the prose — grey, labelled, never italic story text. */
+.offTable {
+  display: grid;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  font-family: var(--f-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+.offTableLabel {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.offTableNote {
+  font-style: normal;
+}

@@ -1,0 +1,335 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "tr",
+ "game": "turn 2's shape (the Part 1 retry path)",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "cba4aea4",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 77622,
+ "narration": "The fog is thicker at the water's edge. Your lantern makes a yellow circle on wet stone and not much more. The stack stands under its tarpaulin, two crates high, five along. At the water-side end there is a gap three crates wide, and you can see it plainly: the tarpaulin sags into the space, and the stone under it is a paler square where something stood all day and kept the damp off. Bess crouches by the rope before you reach it.\n\nThe failed search stands: by lantern light in this fog the ground near the gap tells you nothing more than the empty space itself.",
+ "words": 107,
+ "paragraphs": 2,
+ "checks": [
+  {
+   "reason": "Investigation: reading the stack, the gap and the stone around it",
+   "actor": "Aldous Wren",
+   "total": 9,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "5a1ac5ee-41a6-5428-81ec-86c25160eae4": "The failed search stands: by lantern light in this fog the ground near the gap tells you nothing more than the empty space itself."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The fog is thicker at the water's edge. Your lantern makes a yellow circle on wet stone and not much more. The stack stands under its tarpaulin, two crates high, five along. At the water-side end there is a gap three crates wide, and you can see it plainly: the tarpaulin sags into the space, and the stone under it is a paler square where something stood all day and kept the damp off. Bess crouches by the rope before you reach it.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: reading the stack, the gap and the stone around it\", \"actorRef\": \"289b57b1-f4eb-5109-8d40-06e153e3deb1\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1248
+    },
+    {
+     "type": "text",
+     "chars": 433,
+     "text": "The fog is thicker at the water's edge. Your lantern makes a yellow circle on wet stone and not much more. The stack stands under its tarpaulin, two crates high, five along. At the water-side end there is a gap three crates wide, and you can see it plainly: the tarpaulin sags into the space, and the stone under it is a paler square where something stood all day and kept the damp off. Bess crouches by the rope before you reach it."
+    },
+    {
+     "type": "tool_use",
+     "chars": 228,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "item",
+    "item"
+   ],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 497
+    },
+    {
+     "type": "thinking",
+     "chars": 248
+    },
+    {
+     "type": "tool_use",
+     "chars": 256,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 259,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 136,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 151,
+     "name": "item"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"looking over the stack and the gap by lantern light\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\",\"exploration\"], \"spotlight\": [\"883760c1-1010-576c-ad6a-6a4b6205050b\",\"289b57b1-f4eb-5109-8d40-06e153e3deb1\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 368,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 256,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 492,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 577,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 456,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 376,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 77,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 198,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "The failed search stands: by lantern light in this fog the ground near the gap tells you nothing more than the empty space itself.",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"883760c1-1010-576c-ad6a-6a4b6205050b\", \"289b57b1-f4eb-5109-8d40-06e153e3deb1\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 107
+    },
+    {
+     "type": "text",
+     "chars": 130,
+     "text": "The failed search stands: by lantern light in this fog the ground near the gap tells you nothing more than the empty space itself."
+    },
+    {
+     "type": "tool_use",
+     "chars": 198,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "5a1ac5ee-41a6-5428-81ec-86c25160eae4"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "5a1ac5ee-41a6-5428-81ec-86c25160eae4"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000088,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 53230,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

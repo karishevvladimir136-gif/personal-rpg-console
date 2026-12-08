@@ -35,6 +35,10 @@ export type DmOptions = {
   companyStart?: 0 | 1 | 2;
   /** MERGE_PLAY_2B amendment 14: the narration's register. */
   narration: DmNarration;
+  /** FIX_PLAY_1 item 9: «period British» — the dialect axis beside the register, off by default (absent = off): plain
+   * is neutral English; with the switch on, speakers may carry a few period British marks and the voice samples that
+   * are dialect travel. */
+  periodBritish?: boolean;
 };
 export type DmNarration = "plain" | "literary";
 export type DmMemoryPreset = "compact" | "standard" | "wide";
@@ -49,7 +53,7 @@ export const MEMORY_PRESETS: Readonly<Record<DmMemoryPreset, { history: number; 
 });
 export const DM_OPTION_DEFAULTS: DmOptions = Object.freeze({ continuation: "same", instructions: "ru", companionRolls: "dm", secretsVisible: false, memory: "standard", pureSimulation: false, narration: "plain" });
 export const DM_OPTION_VALUES: { readonly [K in keyof DmOptions]: readonly DmOptions[K][] } = {
-  continuation: ["same", "lighter"], instructions: ["ru", "en"], companionRolls: ["dm", "player"], secretsVisible: [true, false], memory: ["compact", "standard", "wide"], pureSimulation: [true, false], company: [true, false], companyStart: [0, 1, 2], narration: ["plain", "literary"],
+  continuation: ["same", "lighter"], instructions: ["ru", "en"], companionRolls: ["dm", "player"], secretsVisible: [true, false], memory: ["compact", "standard", "wide"], pureSimulation: [true, false], company: [true, false], companyStart: [0, 1, 2], narration: ["plain", "literary"], periodBritish: [true, false],
 };
 
 /** The stored options with the defaults filled in; an unknown key or value (a newer or older row) is ignored. */

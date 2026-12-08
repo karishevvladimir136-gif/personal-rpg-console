@@ -277,7 +277,10 @@ test("part 1 (2): the split — the ford turn 4 shape (the hero's crit told only
     assert.deepEqual(seen[0].heroRolls, [1], "the hero's critical shot is marked as the hero's own");
     assert.match(seen[0].rolls[0], /crit/);
     assert.equal(seen[0].playerInput, FORD.finish);
-    assert.match(played.writer.requests[2].messages.at(-1).text, /^The player saw these rolls but the story does not tell their outcome:[\s\S]*No new ledger is needed\.$/);
+    // FIX_PLAY_1 Part 1: the structural check asks first (the companion's line names neither the target nor an outcome);
+    // the Haiku verdict on the told continuation is a second opinion and sends nothing more.
+    assert.match(played.writer.requests[2].messages.at(-1).text, /^The roll's outcome is not told[\s\S]*No new ledger is needed\.$/);
+    assert.equal(played.writer.requests.length, 3);
     assert.match((await c.row(played.input.operationId)).narration, /Стрела пробивает Пузо руку/);
   } finally { await c.f.db.close(); }
 });

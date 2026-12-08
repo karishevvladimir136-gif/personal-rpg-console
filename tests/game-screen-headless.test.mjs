@@ -1,6 +1,8 @@
 // PLAY_PACKAGE_1 item 8: the test that would have caught the 2026-10-20 hang («Loading saved turns…» forever under
 // `next dev`). Against a running sandbox on the stand-in DM it creates an empty campaign and a wizard campaign, opens
-// Game for each, and asserts the composer is visible and enabled within 5 s.
+// Game for each, and asserts the composer is visible and enabled within 5 s. FIX_PLAY_1 Part 4: on the wizard campaign
+// it then plays one turn where the stand-in rolls for the hero and leaves the outcome untold («[stand-in: untold roll by
+// …]»), and asserts the interface line under the card: «The DM did not say what came of this roll».
 //
 // Opt-in, never automatic: GAME_SCREEN_URL names the server, e.g. after `node scripts/sandbox-start.mjs --fake`:
 //   GAME_SCREEN_URL=http://127.0.0.1:3100 node --test tests/game-screen-headless.test.mjs
@@ -53,7 +55,7 @@ async function composerReady(page, base, campaignId) {
   return ms;
 }
 
-test("Game shows the composer, visible and enabled within 5 s, for an empty campaign and a wizard campaign", { skip: found.skip || false, timeout: 300000 }, async () => {
+test("Game shows the composer, visible and enabled within 5 s, for an empty campaign and a wizard campaign; an untold roll shows the interface line", { skip: found.skip || false, timeout: 300000 }, async () => {
   const { base, chromium } = found;
   const browser = await chromium.launch();
   try {
@@ -99,7 +101,23 @@ test("Game shows the composer, visible and enabled within 5 s, for an empty camp
     const wizardId = decodeURIComponent(page.url().match(/\/campaigns\/([^/]+)\/game/)[1]);
     const wizardMs = await composerReady(page, base, wizardId);
 
-    console.log(JSON.stringify({ event: "game_screen_headless", emptyMs, wizardMs }));
+    // 3. FIX_PLAY_1 Part 4: the interface line. The stand-in rolls for the hero and tells nothing after the card; the
+    // loop refuses its finish_turn once, accepts the second and marks the card. A waiting card is rolled and continued.
+    await page.getByPlaceholder("What do you do next?").fill("I look around the harbour. [stand-in: untold roll by Ilsa Brand]");
+    await page.getByRole("button", { name: "Send", exact: true }).click();
+    const untold = page.locator('[data-testid="roll-untold"]').first();
+    const deadline = Date.now() + 90000;
+    while (!(await untold.isVisible().catch(() => false))) {
+      assert.ok(Date.now() < deadline, "the interface line under the untold card shows within 90 s");
+      const die = page.locator(".moment-die").first();
+      if (await die.isVisible().catch(() => false)) await die.click().catch(() => {});
+      const onward = page.getByRole("button", { name: "Onward", exact: true }).first();
+      if (await onward.isVisible().catch(() => false) && await onward.isEnabled().catch(() => false)) await onward.click().catch(() => {});
+      await page.waitForTimeout(500);
+    }
+    assert.equal((await untold.textContent()).trim(), "The DM did not say what came of this roll");
+
+    console.log(JSON.stringify({ event: "game_screen_headless", emptyMs, wizardMs, untoldLine: true }));
   } finally {
     await browser.close();
   }
