@@ -111,8 +111,9 @@ vec3 surface(int slot, int m, vec2 g, vec2 local, ivec2 cell) {
 }
 // SHADER_DIET_1: a cell's look names the surface it shows — the ground's (slot 0, the cell's ground material) or its
 // feature's (slot, material) — and the factors on it, applied in order; surface() is evaluated once, at the end (the
-// Direct3D 11 compiler inlines every call: eight surface() calls were eight copies of material()).
-vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
+// Direct3D 11 compiler inlines every call: eight surface() calls were eight copies of material()). SHADER_DIET_2: rim is
+// the boulder's noise, taken by the ground pass in the field's noise loop.
+vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell, float rim) {
   int k = kindOf(d), m = materialOf(d);
   int slot = 0, sm = d.a & 7; vec3 f = vec3(1.0);
   // the neighbours' kinds — above, left, below, right — read once, in a loop of four
@@ -139,7 +140,7 @@ vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
         if (abs(q.x) > 0.29 || abs(q.y) > 0.29 || abs(q.x - q.y) < 0.05) f.y = 0.55;
       }
     } else {
-      float r = 0.36 + (noise(vec2(atan(q.y, q.x) * 2.0, float(cell.x))) - 0.5) * 0.12;
+      float r = 0.36 + (rim - 0.5) * 0.12;
       if (length(q) < r) {
         vec3 nrm = normalize(vec3(q, sqrt(max(0.0, r * r - dot(q, q)))));
         float lit = clamp(dot(nrm, normalize(vec3(-0.5, -0.6, 0.65))), 0.0, 1.0);
@@ -228,14 +229,26 @@ export type BattlePass = PassSpec & { label: string; fragment: string };
 export function battlePasses(): BattlePass[] {
   return [
     { id: "ground", label: "the ground: the painting or the surface and feature, fire, lamp", kind: "state", fragment: `${stateHead}${PRELUDE(true)}  // SHADER_DIET_1: the field's own noise, once (one fbm in a loop of three): a formula cell's flame (fire) or a
-  // painting's water; over a painting, the fire's flicker and its tongues
+  // painting's water; over a painting, the fire's flicker and its tongues. SHADER_DIET_2: and the boulder's rim (the
+  // feature's one noise) — one noise in one octave loop: step i is field i / 3's octave i % 3 (fbm's own sum, in its
+  // order); step 9 the boulder's
   float t2 = uTime * 2.6;
   vec3 fn = vec3(0.0);
-  for (int j = 0; j < 3 + ROLL; j++) {
-    if (j == 0 ? !(water || (burning && !painted)) : !(painted && burning)) continue;
-    float v = fbm(j == 0 ? (painted ? g * 1.7 + uTime * 0.15 : vec2(local.x * 4.0, local.y * 3.0 + t2))
-      : j == 1 ? vec2(g.x * 3.0 + t2 * 0.7, g.y * 3.0 - t2) : vec2(fine.x * 5.0, fine.y * 4.0 + t2));
-    if (j == 0) fn.x = v; else if (j == 1) fn.y = v; else fn.z = v;
+  float fv = 0.0, fa = 0.0, rim = 0.0;
+  vec2 fp = vec2(0.0), bq = local - 0.5;
+  bool boulder = !painted && kindOf(d) == 2 && materialOf(d) != 2;
+  for (int i = 0; i < 10 + ROLL; i++) {
+    int j = i / 3, o = i - j * 3;
+    if (j == 3 ? !boulder : j == 0 ? !(water || (burning && !painted)) : !(painted && burning)) continue;
+    if (o == 0 && j < 3) {
+      fv = 0.0; fa = 0.5;
+      fp = j == 0 ? (painted ? g * 1.7 + uTime * 0.15 : vec2(local.x * 4.0, local.y * 3.0 + t2))
+        : j == 1 ? vec2(g.x * 3.0 + t2 * 0.7, g.y * 3.0 - t2) : vec2(fine.x * 5.0, fine.y * 4.0 + t2);
+    }
+    float v = noise(j == 3 ? vec2(atan(bq.y, bq.x) * 2.0, float(cell.x)) : fp);
+    if (j == 3) { rim = v; continue; }
+    fv += fa * v; fp *= 2.03; fa *= 0.5;
+    if (o == 2) { if (j == 0) fn.x = fv; else if (j == 1) fn.y = fv; else fn.z = fv; }
   }
   if (painted) {
     // The painting is decoration under the truth: it gives the ground and how the features look; everything below —
@@ -246,7 +259,7 @@ export function battlePasses(): BattlePass[] {
       c = c * (0.9 + 0.22 * w) + smoothstep(0.9, 1.0, w) * 0.1;
     }
   } else {
-    c = feature(d, gq, local, cell); // the ground, or the feature on it (one surface() — see feature)
+    c = feature(d, gq, local, cell, rim); // the ground, or the feature on it (one surface() — see feature)
   }
   if (burning && !painted) c = fire(c, local, fn.x);
   if (lit) {

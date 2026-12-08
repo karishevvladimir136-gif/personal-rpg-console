@@ -138,3 +138,25 @@ test("SHADER_DIET_2 Part 2: the renderers chain their passes through passes.ts",
     assert.ok(source.includes("stateTargets(gl"), `${file}: its state textures`);
   }
 });
+
+test("SHADER_DIET_2 Part 2: the named cuts — one noise in one octave loop (the burst with lightning, the field with the boulder, the land with the water)", () => {
+  const body = (source, head) => { const at = source.indexOf(head); assert.ok(at >= 0, head); return source.slice(at, source.indexOf("\n}\n", at)); };
+  const count = (text, re) => (text.match(re) ?? []).length;
+  const effects = views.battle.find((pass) => pass.id === "effects").fragment;
+  const burst = body(effects, "vec4 fxBurst(");
+  assert.equal(count(burst, /\bnoise\(/g), 1, "fxBurst: one noise");
+  assert.equal(count(burst, /\bfbm\(/g), 0, "fxBurst: no fbm of its own");
+  assert.match(burst, /for \(int i = 0; i < 6 \+ ROLL; i\+\+\) \{/);
+  const ground = views.battle.find((pass) => pass.id === "ground").fragment;
+  assert.equal(count(body(ground, "vec3 feature("), /\bnoise\(/g), 0, "feature: the boulder's noise comes from the ground pass");
+  const groundMain = ground.slice(ground.indexOf("void main() {"));
+  assert.equal(count(groundMain, /\bnoise\(/g), 1, "the ground pass: one noise");
+  assert.equal(count(groundMain, /\bfbm\(/g), 0);
+  assert.match(groundMain, /for \(int i = 0; i < 10 \+ ROLL; i\+\+\) \{/);
+  const landPass = views.region[0].fragment, land = body(landPass, "vec3 land(");
+  assert.equal(count(land, /\bnoise\(/g), 1, "land: one noise");
+  assert.equal(count(land, /\bfbm\(/g), 0);
+  assert.match(land, /for \(int i = 0; i < 32 \+ ROLL; i\+\+\) \{/);
+  const landMain = landPass.slice(landPass.indexOf("void main() {"));
+  assert.equal(count(landMain, /\b(noise|fbm)\(/g), 0, "the land pass's water noise is the land's loop's");
+});

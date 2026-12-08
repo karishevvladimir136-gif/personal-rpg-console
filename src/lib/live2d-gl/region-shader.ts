@@ -128,7 +128,8 @@ vec4 icon(int kind, ivec2 q, bool town) {
 
 // ENGINE_2D_2 Part 3: in the sketch (uSketch) the land is each class one flat colour (grass, moor, hills, forest), as
 // the map weighs them. SHADER_DIET_1: the map and the sketch share one weighing and one fbm (in a loop of six).
-vec3 land(vec2 pq, vec2 ap) {
+// SHADER_DIET_2: mn is the map's other noise (the water's), taken here in the land's octave loop — see below.
+vec3 land(vec2 pq, vec2 ap, out vec4 mn) {
   bool sketch = uSketch == 1;
   float aspect = uRes.x / uRes.y;
   // the land's words near each mark weigh how it looks there; the state's words everywhere a little
@@ -144,12 +145,30 @@ vec3 land(vec2 pq, vec2 ap) {
   }
   vec2 sp = pq * vec2(aspect, 1.0) * 4.0 + uSeed * 17.0;
   bool rise = hills > 0.05, trees = forest > 0.1;
-  // the noise: 0 the grass, 1 the moor, 2 the height, 3 and 4 the height a pixel east and south (its light), 5 the trees
+  // the noise: 0 the grass, 1 the moor, 2 the height, 3 and 4 the height a pixel east and south (its light), 5 the trees;
+  // SHADER_DIET_2: then the water's (mn: 6 the river's meander, 7 a coast town's shore, 8 the town's edge, 9 the fog),
+  // the moor's tone and the town's grain — one noise in one octave loop: step i is field i / 3's octave i % 3 (fbm's
+  // own sum, in its order); steps 30 and 31 the two single noises
   float fb[6] = float[6](0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-  for (int j = 0; j < 6 + ROLL; j++) {
-    if ((j == 0 && sketch) || (j >= 2 && j <= 4 && !rise) || (j >= 3 && j <= 4 && sketch) || (j == 5 && !trees)) continue;
-    fb[j] = fbm(j == 0 ? sp : j == 1 ? sp * 1.7 + 3.0 : j == 2 ? sp * 1.3 + 9.0 : j == 5 ? sp * 3.0 + 5.0
-      : (pq + (j == 3 ? vec2(1.0 / uRes.x, 0.0) : vec2(0.0, 1.0 / uRes.y))) * vec2(aspect, 1.0) * 5.2 + uSeed * 17.0 * 1.3 + 9.0);
+  mn = vec4(0.0);
+  float tone = 0.0, grain = 0.0, fv = 0.0, fa = 0.0;
+  vec2 fp = vec2(0.0);
+  bool coast = uScale == 1 && uCoast > 0.0;
+  for (int i = 0; i < 32 + ROLL; i++) {
+    int j = i / 3, o = i - j * 3;
+    if (j < 6 ? (j == 0 && sketch) || (j >= 2 && j <= 4 && !rise) || (j >= 3 && j <= 4 && sketch) || (j == 5 && !trees)
+      : j < 10 ? (j == 6 && uRiverCount <= 1) || (j == 7 && !coast) || (j == 8 && uScale != 1)
+      : sketch || (i == 31 && !((uTerrain & 2) != 0 && uScale == 1))) continue;
+    if (o == 0 && j < 10) {
+      fv = 0.0; fa = 0.5;
+      fp = j == 0 ? sp : j == 1 ? sp * 1.7 + 3.0 : j == 2 ? sp * 1.3 + 9.0 : j == 5 ? sp * 3.0 + 5.0
+        : j < 5 ? (pq + (j == 3 ? vec2(1.0 / uRes.x, 0.0) : vec2(0.0, 1.0 / uRes.y))) * vec2(aspect, 1.0) * 5.2 + uSeed * 17.0 * 1.3 + 9.0
+        : j == 6 ? ap * 0.08 + uSeed * 5.0 : j == 7 ? vec2(ap.x * 0.04, uSeed * 7.0) : j == 8 ? ap * 0.03 + uSeed * 3.0 : pq * 6.0 + uTime * 0.02;
+    }
+    float v = noise(i == 30 ? ap * 0.35 : i == 31 ? ap * 0.2 : fp);
+    if (i >= 30) { if (i == 30) tone = v; else grain = v; continue; }
+    fv += fa * v; fp *= 2.03; fa *= 0.5;
+    if (o == 2) { if (j < 6) fb[j] = fv; else mn[j - 6] = fv; }
   }
   if (sketch) {
     vec3 c = vec3(0.56, 0.64, 0.40);
@@ -160,7 +179,7 @@ vec3 land(vec2 pq, vec2 ap) {
   }
   float n = fb[0];
   vec3 c = mix(vec3(0.42, 0.52, 0.27), vec3(0.52, 0.58, 0.32), n);
-  c = mix(c, mix(vec3(0.46, 0.33, 0.42), vec3(0.40, 0.36, 0.26), noise(ap * 0.35)), clamp(moor * 1.2, 0.0, 1.0) * smoothstep(0.3, 0.6, fb[1] + moor * 0.3));
+  c = mix(c, mix(vec3(0.46, 0.33, 0.42), vec3(0.40, 0.36, 0.26), tone), clamp(moor * 1.2, 0.0, 1.0) * smoothstep(0.3, 0.6, fb[1] + moor * 0.3));
   if (rise) { // relief: a height, lit from the north-west, with contour lines
     float h = fb[2] * hills;
     float hx = fb[3] * hills;
@@ -173,7 +192,7 @@ vec3 land(vec2 pq, vec2 ap) {
     vec2 cell = floor(ap / 3.0); vec2 f = ap - cell * 3.0;
     if (hash(cell + uSeed) > 0.3) c = (f.x < 1.0 && f.y < 1.0) ? vec3(0.32, 0.48, 0.24) : vec3(0.14, 0.26, 0.14);
   }
-  if ((uTerrain & 2) != 0 && uScale == 1) c *= 0.95 + 0.1 * noise(ap * 0.2);
+  if ((uTerrain & 2) != 0 && uScale == 1) c *= 0.95 + 0.1 * grain;
   return c;
 }
 
@@ -476,15 +495,11 @@ export function regionPasses(): RegionPass[] {
   vec2 pq = (ap + 0.5) / uRes;
   float aspect = uRes.x / uRes.y;
   if (uLayer == 1) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
-  vec3 c = land(pq, ap);
-  // SHADER_DIET_1: the map's other noise, once (one fbm in a loop of four): the river's meander, a coast town's shore,
-  // the town's edge, the fog
+  // SHADER_DIET_1: the map's other noise, once: the river's meander, a coast town's shore, the town's edge, the fog
+  // (SHADER_DIET_2: taken in the land's octave loop)
+  vec4 mn;
+  vec3 c = land(pq, ap, mn);
   bool coast = uScale == 1 && uCoast > 0.0;
-  vec4 mn = vec4(0.0);
-  for (int j = 0; j < 4 + ROLL; j++) {
-    if ((j == 0 && uRiverCount <= 1) || (j == 1 && !coast) || (j == 2 && uScale != 1)) continue;
-    mn[j] = fbm(j == 0 ? ap * 0.08 + uSeed * 5.0 : j == 1 ? vec2(ap.x * 0.04, uSeed * 7.0) : j == 2 ? ap * 0.03 + uSeed * 3.0 : pq * 6.0 + uTime * 0.02);
-  }
   // the river's distance (its course, meandering), once for the river and the town's streets
   float river = 1e9;
   if (uRiverCount > 1) {

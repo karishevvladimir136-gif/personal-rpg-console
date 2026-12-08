@@ -37,13 +37,24 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
   if (r > 1.6) return vec4(0.0);
   float u = clamp(t / max(D, 0.01), 0.0, 1.0);
   // SHADER_DIET_1: the burst's noise, once (the Direct3D 11 compiler inlines every call): fire's flame and its smoke,
-  // the frost, the acid's rim, the wisps, the cloud — one fbm in a loop of two (2 + ROLL, see glsl.ts NOISE)
-  float n1 = 0.0, n2 = 0.0;
-  for (int j = 0; j < 2 + ROLL; j++) {
-    if ((j == 1 && el != 0) || (el != 0 && el != 1 && el != 3 && el != 6 && el != 7)) continue;
-    float v = fbm(el == 0 ? (j == 0 ? q * 2.6 + vec2(seed * 7.0, t * 2.4) : q * 1.9 + vec2(seed * 3.0, t * 0.9)) : el == 1 ? q * 5.0 + seed * 9.0
-      : el == 3 ? vec2(a * 2.0, seed) : el == 6 ? vec2(a * 1.6 + r * 3.0 - t * 2.0, r * 2.5 - t * 1.2) + seed : q * 2.2 + vec2(seed * 4.0, -t * 0.4));
-    if (j == 0) n1 = v; else n2 = v;
+  // the frost, the acid's rim, the wisps, the cloud — fbm's three octaves for each of two fields (2 + ROLL, see glsl.ts
+  // NOISE). SHADER_DIET_2: and lightning's two octaves of jag — one noise in one octave loop: step i is field i / 3's
+  // octave i % 3 (fbm's own sum, in its order), or for lightning (no field) its jag's octave i
+  float n1 = 0.0, n2 = 0.0, jag = 0.0, kj = floor(t * 40.0), fa = 0.0, fv = 0.0;
+  vec2 fp = vec2(0.0);
+  bool field = el == 0 || el == 1 || el == 3 || el == 6 || el == 7;
+  for (int i = 0; i < 6 + ROLL; i++) {
+    int j = i / 3, o = i - j * 3;
+    if (field ? j == 1 && el != 0 : el != 2 || i > 1) continue;
+    if (o == 0) {
+      fv = 0.0; fa = 0.5;
+      fp = el == 0 ? (j == 0 ? q * 2.6 + vec2(seed * 7.0, t * 2.4) : q * 1.9 + vec2(seed * 3.0, t * 0.9)) : el == 1 ? q * 5.0 + seed * 9.0
+        : el == 3 ? vec2(a * 2.0, seed) : el == 6 ? vec2(a * 1.6 + r * 3.0 - t * 2.0, r * 2.5 - t * 1.2) + seed : q * 2.2 + vec2(seed * 4.0, -t * 0.4);
+    }
+    float v = noise(field ? fp : i == 0 ? vec2(q.y * 2.5, seed * 13.0 + kj) : vec2(q.y * 7.0, seed * 5.0 + kj));
+    if (!field) { jag += (v - 0.5) * (i == 0 ? 0.9 : 0.3); continue; }
+    fv += fa * v; fp *= 2.03; fa *= 0.5;
+    if (o == 2) { if (j == 0) n1 = fv; else n2 = fv; }
   }
   // cold's sparkle (two hashes) and acid's bubbles (three): one hash in a loop of three, the same cells
   vec2 hc = floor(el == 1 ? q * 9.0 : q * 4.0 + vec2(0.0, t * 1.5));
@@ -76,9 +87,7 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
     float env = 1.0 - u;
     float bolt = 0.0;
     if (q.y < 0.1 && q.y > -4.0) {
-      float k = floor(t * 40.0);
-      float x = 0.0; // two octaves of jag, one noise in a loop
-      for (int j = 0; j < 2 + ROLL; j++) x += (noise(j == 0 ? vec2(q.y * 2.5, seed * 13.0 + k) : vec2(q.y * 7.0, seed * 5.0 + k)) - 0.5) * (j == 0 ? 0.9 : 0.3);
+      float x = jag; // two octaves of jag, in the burst's octave loop above
       x *= smoothstep(0.1, -0.4, q.y);
       float d = abs(q.x - x);
       bolt = smoothstep(0.08, 0.02, d) + exp(-d * 9.0) * 0.5;
