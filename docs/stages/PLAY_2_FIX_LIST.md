@@ -382,3 +382,13 @@ player's turn-by-turn notes, its closing feedback, and apart from it a Haiku tal
 language lines, so the player's feel sits beside the numbers. Ceiling ≈ $15 (50 DM turns + 50 player turns + the
 tally) — said in advance. Its findings join the owner's from his first fight in round 3.
 
+## M. NANO3_PROBE_1 (12-08 12:10–12:15)
+
+Google's Nano Banana 3 shipped on 12-08 (layers, object-level edits, transparent backgrounds, multi-reference
+consistency, SVG out; $0.034 a 1K picture; no structure control announced). The owner: «абсолютно разъебная
+контролабилити» → the planner's reading: three of its features land on our open problems — layers for the pins'
+positions, cut-outs for tokens and props, an object edit for a lasting change of a place — and the open question is
+whether it holds the plan better than Sunburst. «Поддерживаю» → `docs/stages/NANO3_PROBE_1.md`: a measuring stage,
+≤ $3, the key `APP_GEMINI_KEY` set by the owner, the terms quoted before the first call, no product code changed. If
+Parts A and B hold, PINS (MAPS_2) and the town's detail pass (TOWN_SEED_1) change their path in round 3.
+
