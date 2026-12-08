@@ -44,6 +44,9 @@ function serverFixture({ replay = false } = {}) {
     "./dm-settings": { readDmSettings: async () => ({ dmTurn: null }) },
     "./campaign-rules-system": { applyWorldRulesSystem: async () => {} },
     "./sheet-companions": { applySheetCompanions: async () => {} },
+    // WIZARD_POLISH_1 Part 4: the journal's first page after the opening's commit (src/lib/server/journal-seed.ts)
+    "./journal-seed": { scheduleOpeningJournal: () => {} },
+    "./repository": { readCampaign: async () => ({}) },
   };
   const source = readFileSync(new URL("../src/lib/server/adventure-bootstrap.ts", import.meta.url), "utf8");
   const output = ts.transpileModule(source, { compilerOptions: {
