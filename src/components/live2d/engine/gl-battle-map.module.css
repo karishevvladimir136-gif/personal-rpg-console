@@ -49,6 +49,10 @@
 .rulerLeft { left: 0; bottom: 0; }
 .rulerTop span { position: absolute; bottom: 4px; transform: translateX(-50%); }
 .rulerLeft span { position: absolute; right: 4px; transform: translateY(-50%); }
+/* VIEWS_1 Part 5: the town and region map's rulers sit over the painting's edges — on a dark band, so the numbers read */
+.rulerBand { background: #0d0c0bb8; color: #e8dcc4b0; }
+.cellReadout { position: absolute; left: 26px; bottom: 10px; padding: 3px 10px; border: 1px solid #6b5535; border-radius: 999px; background: #14110ee6; color: var(--gold); font-size: 13px;
+  font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; }
 .zoom button.fit { width: auto; padding: 0 10px; font-size: 13px; }
 /* VIEWS_1 Part 1: a person on the place's top-down — a disc on their cell: a portrait in a ring of the side's colour, or the
    initial on the side's colour; the hero's ring gold. */

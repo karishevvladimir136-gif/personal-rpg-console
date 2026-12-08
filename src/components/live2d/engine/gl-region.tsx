@@ -6,6 +6,7 @@ import { createRegionRenderer, MAP_ART, partyPoint, regionPicks, regionRect, typ
 import { coverZoom, pickAt } from "@/lib/live2d-gl/view";
 import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
 import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
+import { REGION_GRID, regionCellAt, regionRulers } from "@/lib/live2d/engine/region-grid";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
 import s from "./gl-battle-map.module.css";
@@ -17,6 +18,8 @@ import s from "./gl-battle-map.module.css";
 // MERGE_PLAY_2 a6: what the player sees is the (b) render (roofs, streets, the square, the land); when the state carries the
 // map's painting, it fades in over the (b) render once loaded (1 s; reduced motion: cut). The colour-coded sketch is never
 // shown here — only the offscreen sketch export draws it, for the painter.
+// VIEWS_1 Part 5: the battle grid's rulers along the top and left edges here too — the map's 20 × 12 squares, numbered,
+// following the pan and zoom; the hover says the square, «(x, y)» (region-grid.ts: a reading aid, not on record).
 
 /** VIEWS_1 Part 3: the hero on the town or region map — a disc at the party's point (a portrait, or the initial). */
 export type RegionHeroDisc = { name: string; initials: string; portrait: string | null };
@@ -38,6 +41,7 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
   const callbacks = useRef({ onReady, onDrawn, onIntent });
   const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
   const [hover, setHover] = useState<string | null>(null);
+  const [cell, setCell] = useState<{ x: number; y: number } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
   // HOTFIX: the map's program is slow to link on this device (or failed): the fallback frame, until it draws
@@ -107,18 +111,28 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
   const labels = size ? placeLabels(picks.map((row) => {
     const mark = byId.get(row.key)!;
     return { key: row.key, text: `${mark.way ? "→ " : ""}${mark.name}${mark.knowledge === "rumoured" ? " ?" : ""}`, x: row.left + row.width / 2, y: row.top + row.height / 2, r: row.height / 2 };
-  }), [...picks, ...partyBox, zoomButtonsBox({ width: size.w, height: size.h })], { width: size.w, height: size.h }) : [];
+  }), [...picks, ...partyBox, zoomButtonsBox({ width: size.w, height: size.h }),
+    // VIEWS_1 Part 5: the rulers' bands along the top and left edges
+    { key: "ruler-top", left: 0, top: 0, width: size.w, height: 18 }, { key: "ruler-left", left: 0, top: 0, width: 18, height: size.h }], { width: size.w, height: size.h }) : [];
   const chosen = picked ? byId.get(picked) : undefined;
   const chosenBox = picked ? picks.find((row) => row.key === picked) : undefined;
   const tip = hover ? byId.get(hover) : undefined;
   const known = { visited: ru ? "посещено" : "visited", known: ru ? "известно" : "known", rumoured: ru ? "слух" : "rumoured" };
+  const rulers = rect && size ? regionRulers(rect, size) : null;
+  const tipBox = tip ? picks.find((row) => row.key === tip.locationId) : undefined;
+  const tipCell = rect && tipBox ? regionCellAt(rect, tipBox.left + tipBox.width / 2, tipBox.top + tipBox.height / 2) : null;
 
   return (
-    <div ref={wrap} className={s.wrap} data-fill={fill ? "1" : "0"} data-cover={cover.toFixed(3)} data-party-at={state.party.at ?? ""} data-hero-disc={heroBox ? JSON.stringify([Math.round(heroBox.left + heroPx / 2), Math.round(heroBox.top + heroPx / 2)]) : ""} data-tokens={JSON.stringify(partyBox.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
+    <div ref={wrap} className={s.wrap} data-fill={fill ? "1" : "0"} data-rulers={rulers ? `${REGION_GRID.cols}x${REGION_GRID.rows}` : ""} data-cover={cover.toFixed(3)} data-party-at={state.party.at ?? ""} data-hero-disc={heroBox ? JSON.stringify([Math.round(heroBox.left + heroPx / 2), Math.round(heroBox.top + heroPx / 2)]) : ""} data-tokens={JSON.stringify(partyBox.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
       <canvas ref={canvas} className={s.canvas} aria-label={state.title} data-zoomed={panZoom.view.zoom > 1.001}
         onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
-        onPointerMove={(event) => { panZoom.handlers.onPointerMove(event); const key = at(event); if (key !== hover) setHover(key); event.currentTarget.style.cursor = key ? "pointer" : "default"; }}
-        onPointerLeave={() => setHover(null)}
+        onPointerMove={(event) => {
+          panZoom.handlers.onPointerMove(event); const key = at(event); if (key !== hover) setHover(key); event.currentTarget.style.cursor = key ? "pointer" : "default";
+          const bounds = event.currentTarget.getBoundingClientRect();
+          const next = rect ? regionCellAt(rect, event.clientX - bounds.left, event.clientY - bounds.top) : null;
+          if (next?.x !== cell?.x || next?.y !== cell?.y) setCell(next);
+        }}
+        onPointerLeave={() => { setHover(null); setCell(null); }}
         onClick={(event) => {
           if (panZoom.consumeDrag()) return;
           const key = at(event);
@@ -134,12 +148,14 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
             <span className={s.disc} data-testid="region-hero" title={hero.name} style={{ left: heroBox.left, top: heroBox.top, width: heroPx, height: heroPx, fontSize: 15, borderColor: "#d9b45a",
               background: hero.portrait ? `center / cover no-repeat url(${JSON.stringify(hero.portrait)})` : "#3a9b93" }}>{!hero.portrait && hero.initials}</span>
           )}
-          {tip && !chosen && (() => { const box = picks.find((row) => row.key === tip.locationId)!; return (
-            // MERGE_PLAY_2B: the region's and the town's hover is the mark's name only (no cell address off the battle grid)
-            <span className={s.tip} data-testid="map-hover" data-mark={tip.locationId} style={{ left: Math.min(Math.max(90, box.left + box.width / 2), (size?.w ?? 0) - 90), top: box.top + box.height + 20 }}>
-              <b>{tip.name}</b> · {known[tip.knowledge]}{tip.approximate ? (ru ? " · положение примерное" : " · position approximate") : ""}
+          {rulers && <RegionRulerStrips rulers={rulers} />}
+          {tip && tipBox && !chosen && (
+            // MERGE_PLAY_2B: the mark's name on hover; VIEWS_1 Part 5: with its square, as the rulers number it
+            <span className={s.tip} data-testid="map-hover" data-mark={tip.locationId} data-cell={tipCell ? `${tipCell.x},${tipCell.y}` : ""} style={{ left: Math.min(Math.max(90, tipBox.left + tipBox.width / 2), (size?.w ?? 0) - 90), top: tipBox.top + tipBox.height + 20 }}>
+              <b>{tip.name}</b>{tipCell ? ` · (${tipCell.x}, ${tipCell.y})` : ""} · {known[tip.knowledge]}{tip.approximate ? (ru ? " · положение примерное" : " · position approximate") : ""}
             </span>
-          ); })()}
+          )}
+          {cell && !tip && <span className={s.cellReadout} data-testid="map-cell" data-cell={`${cell.x},${cell.y}`}>({cell.x}, {cell.y})</span>}
         </div>
       )}
       {chosen?.opens && chosenBox && (
@@ -151,5 +167,22 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
       {failed && <div className={s.failed}>{failed}</div>}
       {!failed && unlinked && <div className={s.failed} data-fallback="link">{linkFallbackNote(ru)}</div>}
     </div>
+  );
+}
+
+/** The rulers' strips over the map's top and left edges (the numbers on a dark band, never under a mark's name: the
+ * labels avoid the edges' boxes as they avoid the zoom buttons). */
+function RegionRulerStrips({ rulers }: { rulers: ReturnType<typeof regionRulers> }) {
+  const band = 18;
+  const fontSize = Math.max(7, Math.min(10, Math.round(rulers.cell * 0.5)));
+  return (
+    <>
+      <div className={`${s.rulerTop} ${s.rulerBand}`} style={{ left: 0, height: band, fontSize }} data-testid="region-ruler-top" data-ruler-cells={rulers.xs.length}>
+        {rulers.xs.map((row) => <span key={row.x} style={{ left: row.at }}>{row.x}</span>)}
+      </div>
+      <div className={`${s.rulerLeft} ${s.rulerBand}`} style={{ top: band, width: band, fontSize }} data-testid="region-ruler-left" data-ruler-cells={rulers.ys.length}>
+        {rulers.ys.map((row) => <span key={row.y} style={{ top: row.at - band }}>{row.y}</span>)}
+      </div>
+    </>
   );
 }
