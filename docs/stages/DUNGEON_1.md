@@ -48,14 +48,26 @@ database never.
    **no map switch**: the battle map *is* the level's grid around the party.
 
 ## Part 2 — the DM lays the dungeon ($0 + a few model turns)
-4. **Two ways, both supported, the DM's choice per dungeon**: *whole* — at the first step down the DM emits the level
-   (rooms, passages, doors, contents, the boss's room, the way out) as one structured output, validated like the
-   battlefield's; *growing* — the DM emits the entered room and the passages off it, and the next room when a passage
-   is taken; either way the output is the same room-and-passage grammar — *growing* is *whole* handed over in pieces, the
-   engine keeps what has been given and sends what is seen — and a growing level is checked for consistency
-   (passages that promised a room get one). **The two mix**: the skeleton whole (the shaft, where the boss is, the way
-   out), the rooms as the party reaches them — the owner's reading of 12:53, and the likeliest way a mine is run. Seeded from the location record and the campaign's secrets
-   (the mines' seed of PLAY_2: what is down there is already in the DM-only notes).
+4. **The graph whole, the rooms as reached — one mechanism, a dial.** Settled with the owner 12:54–12:56. At the first
+   step down the DM emits the level's **graph**: the rooms as nodes (a name, a role, a rough size and bearing from
+   the entrance), the passages between them with their loops and short cuts, doors with their state, the stairs and
+   the way out, and where the story's beats sit (the guardian, the setback, the boss, the reward) — *what the story
+   already knows and has promised*, which for the mines is already in the DM-only notes; the DM lays it out, it does
+   not invent it. **What a room holds, who is in it now and its exact geometry are emitted when the party reaches it**,
+   in the same DM turn that narrates the arrival — no extra call, no wait — so the level answers what the party does
+   (they took the left drift, the encounter is there; they asked about the water, the flooded working is round the
+   bend). Why not whole: one structured output of a whole level is tens of seconds at the first step and fixes rooms
+   nobody will see. Why not growing alone: loops and short cuts cannot be planned locally (a passage can only return
+   to a hall the graph already has), and a level improvised room by room forgets its own premise — a second boss, the
+   thing they came for lost. **The dial is how much the story already knows**: a crypt under the churchyard (four
+   chambers, a coffin, two skeletons) is a graph that *is* the whole dungeon and growing adds only the detail on
+   entry; a goblin warren is a graph of six nodes (the gate and its guard, the fork, the chief's hall, the flooded way
+   out, two loops) and twenty rooms that grow. The DM is free to say either — «this crypt is all of it» or «I know
+   the gate and the chief; the rest as they go». Two promises the engine keeps for the DM: **what the DM has told the
+   player becomes part of the graph** (a draught, a sound from the dark, light under a door — the consistency check
+   sees that a room was promised there), and **what has been seen never changes**. The validator checks consistency
+   only: every passage leads to a node, every door sits between two cells, stairs land on the next level, the party's
+   room exists; a node reached without contents gets them from the DM, never from a generator.
 4a. **The map follows the DM's design, never the other way round.** The owner (12:50): «карта данжена следует из
    замысла DM, а не наоборот… чтобы мы не упёрлись в deterministic engine» — a model in a bare chat harness ran him a
    good dungeon with no engine at all; the engine's job is to carry that onto the grid, not to fence it. So: the
@@ -67,7 +79,7 @@ database never.
    could lead, and be reluctant to take control from the table — the level has to stay open to what the party does.
    **The craft, as notes for the DM's layer and the report's eye, not as checks.** The planner read the design
    literature on 12-08 (the Alexandrian's «Jaquaying the dungeon», Sly Flourish's short checklist, the five-room
-   formula) and these are what the layer's lines point the DM at, whole or growing: (i) *non-linear* — loops, more than one
+   formula) and these are what the layer's lines point the DM at: (i) *non-linear* — loops, more than one
    path from entrance to climax, at least one short cut or secret way that skips or loops back, a second entrance
    where the story allows (a flooded shaft, a collapsed gallery that can be dug); (ii) *five beats, not five rooms* —
    entrance and guardian (why the place is still dangerous), a puzzle or talk (another pace), a setback (a choice, a
