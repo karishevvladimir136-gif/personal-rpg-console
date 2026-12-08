@@ -1,0 +1,362 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "tr",
+ "game": "turn 2's shape (the Part 1 retry path)",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "782617b9",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 106404,
+ "narration": "The tarpaulin is tarred canvas, stiff with the damp. From the yard side the stack looks whole: four crates wide, three high, the Basin Carrying Company's stencil on every face. The knot holds the tarpaulin's corner to a ring bolt in the quay. It isn't the yard's usual pair of half hitches. It's a fat, neat turn doubled back on itself, with the loose end tucked under so that a single tug from below would undo it. When you lift the canvas on the water side and raise the lantern, you find the gap. The back row of the middle tier is gone: three crates' worth of empty space, and dark wet patches on the planks where they stood.\n\nBess crouches by the ring bolt without touching it and turns the lock key on its cord. \"That's a lighterman's knot,\" she says. \"River men tie it, the ones on the tidal water below the sea lock. Canal men don't use it. You tie it from a boat and slip it from a boat.\"\n\nThe ledger is open in your other hand. You crouch to read the planks and the edge of the quay.",
+ "words": 193,
+ "paragraphs": 3,
+ "checks": [
+  {
+   "reason": "Investigation: how did three crates leave the stack?",
+   "actor": "Aldous Wren",
+   "total": 10,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "untold": [
+   "48b2da94-dc91-553c-81b3-3a644c5634db"
+  ]
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The tarpaulin is tarred canvas, stiff with the damp. From the yard side the stack looks whole: four crates wide, three high, the Basin Carrying Company's stencil on every face. The knot holds the tarpaulin's corner to a ring bolt in the quay. It isn't the yard's usual pair of half hitches. It's a fat, neat turn doubled back on itself, with the loose end tucked under so that a single tug from below would undo it. When you lift the canvas on the water side and raise the lantern, you find the gap. The back row of the middle tier is gone: three crates' worth of empty space, and dark wet patches on the planks where they stood.\n\nBess crouches by the ring bolt without touching it and turns the lock key on its cord. \"That's a lighterman's knot,\" she says. \"River men tie it, the ones on the tidal water below the sea lock. Canal men don't use it. You tie it from a boat and slip it from a boat.\"\n\nThe ledger is open in your other hand. You crouch to read the planks and the edge of the quay.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: how did three crates leave the stack?\", \"actorRef\": \"33d8aa4e-d233-548e-ac3f-9e0a56218c09\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"bonuses\": [{\"source\": \"Fenn's lantern held close\", \"value\": 1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2363
+    },
+    {
+     "type": "text",
+     "chars": 993,
+     "text": "The tarpaulin is tarred canvas, stiff with the damp. From the yard side the stack looks whole: four crates wide, three high, the Basin Carrying Company's stencil on every face. The knot holds the tarpaulin's corner to a ring bolt in the quay. It isn't the yard's usual pair of half hitches. It's a fat, neat turn doubled back on itself, with the loose end tucked under so that a single tug from below would undo it. When you lift the canvas on the water side and raise the lantern, you find the gap. The back row of the middle tier is gone: three crates' worth of empty space, and dark wet patches on the planks where they stood.\n\nBess crouches by the ring bolt without touching it and turns the lock key on its cord. \"That's a lighterman's knot,\" she says. \"River men tie it, the ones on the tidal w"
+    },
+    {
+     "type": "tool_use",
+     "chars": 261,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "item",
+    "item",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Examining the stack, the knot and the gap by lantern light\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"33d8aa4e-d233-548e-ac3f-9e0a56218c09\", \"9a6000c8-bc9f-5da2-a8c9-945d9bbaf8bd\", \"4b4e5ed6-4dc4-5d2b-b77f-b316d06ef509\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"missing_crates\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 842
+    },
+    {
+     "type": "thinking",
+     "chars": 315
+    },
+    {
+     "type": "tool_use",
+     "chars": 456,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 335,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 719,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 391,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 185,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 763,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 426,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 267,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 223,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 84,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 245,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"33d8aa4e-d233-548e-ac3f-9e0a56218c09\", \"9a6000c8-bc9f-5da2-a8c9-945d9bbaf8bd\", \"4b4e5ed6-4dc4-5d2b-b77f-b316d06ef509\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"91dcfe52-f100-548a-a94f-4e8648209259\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 141
+    },
+    {
+     "type": "thinking",
+     "chars": 373
+    },
+    {
+     "type": "tool_use",
+     "chars": 267,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.\nThe card:\n1) Aldous Wren rolls 1d20 (Investigation +7, Fenn's lantern held close +1): 10 vs 10 — success\nYour story now ends on the card, and the player reads nothing after it. Write the sentences that follow the card, as text: what this roll decided — what the hero finds, sees or learns, or what fails. If it adds nothing to what you told before the card, say so in one plain sentence (nothing more turns up; the trail ends at the water).\nThen call finish_turn again."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"33d8aa4e-d233-548e-ac3f-9e0a56218c09\", \"9a6000c8-bc9f-5da2-a8c9-945d9bbaf8bd\", \"4b4e5ed6-4dc4-5d2b-b77f-b316d06ef509\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"91dcfe52-f100-548a-a94f-4e8648209259\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 323
+    },
+    {
+     "type": "tool_use",
+     "chars": 267,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "48b2da94-dc91-553c-81b3-3a644c5634db"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_asked"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "48b2da94-dc91-553c-81b3-3a644c5634db"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 1,
+   "costUsd": 0.000096,
+   "undeclared": 0
+  },
+  {
+   "kind": "outcome_untold",
+   "cards": [
+    "48b2da94-dc91-553c-81b3-3a644c5634db"
+   ]
+  },
+  {
+   "kind": "suspected_leak",
+   "detail": "turns the lock key on its cord"
+  }
+ ],
+ "prompt": {
+  "chars": 53230,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}
