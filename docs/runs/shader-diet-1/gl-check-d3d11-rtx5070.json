@@ -1,0 +1,660 @@
+{
+ "at": "2026-12-08T09:34:12.543Z",
+ "backend": "d3d11",
+ "options": {
+  "backend": "d3d11",
+  "timeout": 120,
+  "headed": false,
+  "channel": "msedge",
+  "executable": null,
+  "ref": null,
+  "compare": "origin/claude/play-2b-hotfix",
+  "only": null,
+  "json": "C:\\Dev\\rpg-exports\\gl-check-d3d11.json",
+  "png": null,
+  "proxyOnly": false,
+  "printExpect": false
+ },
+ "runs": {
+  "before (origin/claude/play-2b-hotfix)": [
+   {
+    "id": "scene",
+    "label": "the composed scene (b)",
+    "note": null,
+    "bytes": 62442,
+    "tokens": 1931062,
+    "d3d11": 9303.26158735471,
+    "timedOut": true,
+    "timeout": 120,
+    "verdict": "—"
+   },
+   {
+    "id": "sketch",
+    "label": "the sketch (b, flat)",
+    "note": "the composed program, uSketch 1",
+    "bytes": 62442,
+    "tokens": 1931062,
+    "d3d11": 9303.26158735471,
+    "timedOut": true,
+    "timeout": 120,
+    "verdict": "—"
+   },
+   {
+    "id": "battle",
+    "label": "the battle top-down",
+    "note": null,
+    "bytes": 38186,
+    "tokens": 60428,
+    "d3d11": 22.731123797529,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 20931.799999952316,
+    "firstFrameMs": 544.1000000238419,
+    "parallel": true,
+    "translated": 140974,
+    "hash": "70b8dc60",
+    "samples": [
+     [
+      30,
+      100,
+      80,
+      61,
+      36,
+      255
+     ],
+     [
+      140,
+      60,
+      71,
+      52,
+      29,
+      255
+     ],
+     [
+      270,
+      170,
+      67,
+      67,
+      76,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "room",
+    "label": "the battle room",
+    "note": null,
+    "bytes": 22260,
+    "tokens": 45334,
+    "d3d11": 13.801778660579808,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 19787.899999976158,
+    "firstFrameMs": 402.7000000476837,
+    "parallel": true,
+    "translated": 89640,
+    "hash": "cdf3f988",
+    "samples": [
+     [
+      96,
+      100,
+      13,
+      10,
+      10,
+      255
+     ],
+     [
+      160,
+      130,
+      0,
+      0,
+      0,
+      75
+     ],
+     [
+      220,
+      160,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "region",
+    "label": "the region",
+    "note": null,
+    "bytes": 36090,
+    "tokens": 125483,
+    "d3d11": 80.82694599260944,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 26436,
+    "firstFrameMs": 459.2000000476837,
+    "parallel": true,
+    "translated": 141134,
+    "hash": "fb2b28b8",
+    "samples": [
+     [
+      20,
+      20,
+      104,
+      84,
+      55,
+      255
+     ],
+     [
+      100,
+      80,
+      123,
+      148,
+      88,
+      255
+     ],
+     [
+      250,
+      150,
+      95,
+      91,
+      80,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "town",
+    "label": "the town",
+    "note": "the region program, uScale 1",
+    "bytes": 36090,
+    "tokens": 125483,
+    "d3d11": 80.82694599260944,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 25774.200000047684,
+    "firstFrameMs": 4.799999952316284,
+    "parallel": true,
+    "translated": 141134,
+    "hash": "0bc2d378",
+    "samples": [
+     [
+      20,
+      20,
+      79,
+      97,
+      57,
+      255
+     ],
+     [
+      160,
+      96,
+      196,
+      190,
+      178,
+      255
+     ],
+     [
+      300,
+      180,
+      49,
+      70,
+      87,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "painting",
+    "label": "the painted scene (a)",
+    "note": null,
+    "bytes": 62442,
+    "tokens": 2953,
+    "d3d11": 0.12041487408781995,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 101.5,
+    "firstFrameMs": 3.1999999284744263,
+    "parallel": true,
+    "translated": 25064,
+    "hash": "74a57fd5",
+    "samples": [
+     [
+      40,
+      40,
+      60,
+      58,
+      52,
+      255
+     ],
+     [
+      160,
+      90,
+      123,
+      116,
+      81,
+      255
+     ],
+     [
+      290,
+      160,
+      94,
+      47,
+      47,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "map-paint",
+    "label": "the map's painting pass",
+    "note": null,
+    "bytes": 1910,
+    "tokens": 720,
+    "d3d11": 0.010389403139512672,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 42.5,
+    "firstFrameMs": 3.799999952316284,
+    "parallel": true,
+    "translated": 9692,
+    "hash": "4582642d",
+    "samples": [
+     [
+      8,
+      8,
+      13,
+      12,
+      10,
+      255
+     ],
+     [
+      160,
+      96,
+      85,
+      114,
+      95,
+      255
+     ],
+     [
+      300,
+      180,
+      117,
+      53,
+      79,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "blit",
+    "label": "the blit",
+    "note": null,
+    "bytes": 487,
+    "tokens": 151,
+    "d3d11": 0.0006901119347186628,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 35.39999997615814,
+    "firstFrameMs": 2.399999976158142,
+    "parallel": true,
+    "translated": 4710,
+    "hash": "9ebda474",
+    "samples": [
+     [
+      8,
+      8,
+      13,
+      12,
+      10,
+      255
+     ],
+     [
+      160,
+      96,
+      95,
+      107,
+      99,
+      255
+     ],
+     [
+      300,
+      180,
+      70,
+      78,
+      79,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   }
+  ],
+  "after (working tree)": [
+   {
+    "id": "scene",
+    "label": "the composed scene (b)",
+    "note": null,
+    "bytes": 67544,
+    "tokens": 28873,
+    "d3d11": 6.306430954062187,
+    "timedOut": true,
+    "timeout": 120,
+    "verdict": "—"
+   },
+   {
+    "id": "sketch",
+    "label": "the sketch (b, flat)",
+    "note": "the composed program, uSketch 1",
+    "bytes": 67544,
+    "tokens": 28873,
+    "d3d11": 6.306430954062187,
+    "timedOut": true,
+    "timeout": 120,
+    "verdict": "—"
+   },
+   {
+    "id": "battle",
+    "label": "the battle top-down",
+    "note": null,
+    "bytes": 41409,
+    "tokens": 12987,
+    "d3d11": 1.575424497258828,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 3543.8000000715256,
+    "firstFrameMs": 146.30000007152557,
+    "parallel": true,
+    "translated": 156292,
+    "hash": "0a110765",
+    "samples": [
+     [
+      30,
+      100,
+      80,
+      61,
+      36,
+      255
+     ],
+     [
+      140,
+      60,
+      71,
+      52,
+      29,
+      255
+     ],
+     [
+      270,
+      170,
+      67,
+      67,
+      76,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "room",
+    "label": "the battle room",
+    "note": null,
+    "bytes": 23679,
+    "tokens": 21615,
+    "d3d11": 3.8150153534669715,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 13439.200000047684,
+    "firstFrameMs": 273.39999997615814,
+    "parallel": true,
+    "translated": 96394,
+    "hash": "cdf3f988",
+    "samples": [
+     [
+      96,
+      100,
+      13,
+      10,
+      10,
+      255
+     ],
+     [
+      160,
+      130,
+      0,
+      0,
+      0,
+      75
+     ],
+     [
+      220,
+      160,
+      0,
+      0,
+      0,
+      0
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "region",
+    "label": "the region",
+    "note": null,
+    "bytes": 38311,
+    "tokens": 12676,
+    "d3d11": 1.5105068120289729,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 3884.7999999523163,
+    "firstFrameMs": 181.69999992847443,
+    "parallel": true,
+    "translated": 145880,
+    "hash": "020d43d2",
+    "samples": [
+     [
+      20,
+      20,
+      104,
+      84,
+      55,
+      255
+     ],
+     [
+      100,
+      80,
+      123,
+      148,
+      88,
+      255
+     ],
+     [
+      250,
+      150,
+      95,
+      91,
+      80,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "town",
+    "label": "the town",
+    "note": "the region program, uScale 1",
+    "bytes": 38311,
+    "tokens": 12676,
+    "d3d11": 1.5105068120289729,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 3985,
+    "firstFrameMs": 3.5,
+    "parallel": true,
+    "translated": 145880,
+    "hash": "0bc2d378",
+    "samples": [
+     [
+      20,
+      20,
+      79,
+      97,
+      57,
+      255
+     ],
+     [
+      160,
+      96,
+      196,
+      190,
+      178,
+      255
+     ],
+     [
+      300,
+      180,
+      49,
+      70,
+      87,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "painting",
+    "label": "the painted scene (a)",
+    "note": null,
+    "bytes": 67544,
+    "tokens": 2327,
+    "d3d11": 0.07962589438324501,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 199,
+    "firstFrameMs": 10.5,
+    "parallel": true,
+    "translated": 27216,
+    "hash": "74a57fd5",
+    "samples": [
+     [
+      40,
+      40,
+      60,
+      58,
+      52,
+      255
+     ],
+     [
+      160,
+      90,
+      123,
+      116,
+      81,
+      255
+     ],
+     [
+      290,
+      160,
+      94,
+      47,
+      47,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "map-paint",
+    "label": "the map's painting pass",
+    "note": null,
+    "bytes": 1910,
+    "tokens": 720,
+    "d3d11": 0.010389403139512672,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 35,
+    "firstFrameMs": 3.600000023841858,
+    "parallel": true,
+    "translated": 9692,
+    "hash": "4582642d",
+    "samples": [
+     [
+      8,
+      8,
+      13,
+      12,
+      10,
+      255
+     ],
+     [
+      160,
+      96,
+      85,
+      114,
+      95,
+      255
+     ],
+     [
+      300,
+      180,
+      117,
+      53,
+      79,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   },
+   {
+    "id": "blit",
+    "label": "the blit",
+    "note": null,
+    "bytes": 487,
+    "tokens": 151,
+    "d3d11": 0.0006901119347186628,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "linkMs": 37.39999997615814,
+    "firstFrameMs": 3.5,
+    "parallel": true,
+    "translated": 4710,
+    "hash": "9ebda474",
+    "samples": [
+     [
+      8,
+      8,
+      13,
+      12,
+      10,
+      255
+     ],
+     [
+      160,
+      96,
+      95,
+      107,
+      99,
+      255
+     ],
+     [
+      300,
+      180,
+      70,
+      78,
+      79,
+      255
+     ]
+    ],
+    "timeout": 120,
+    "verdict": "samples ≈ stored (8/255)"
+   }
+  ]
+ },
+ "gpu": {
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.7290)",
+  "display": "ANGLE_D3D11"
+ }
+}

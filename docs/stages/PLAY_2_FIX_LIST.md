@@ -82,6 +82,11 @@ machine (RTX 5070, Edge):
   (WARP); the tiles and the missing figure were seen on WARP, not on the GPU. Edge now runs on Vulkan; whether the
   overlay pass draws right there is **the one thing to check on the owner's screen** (the Scene tab: tiles? the
   clerk's figure?). SHADER_DIET_1 is back as its own stage with a budget: every program links in < 2 s on D3D11.
+- **SHADER_DIET_1's result on the GPU (01:44, `docs/runs/shader-diet-1/owner-d3d11.md`):** battle 20.9 → 3.54 s,
+  region 26.4 → 3.88 s, town 25.8 → 3.98 s (×6–7, not under 2 s); room 19.8 → 13.4 s (patch not applied); the
+  composed scene and the sketch **still > 120 s** (the proxy said ~6 s). Battle and region hashes differ on the GPU
+  (samples within 8/255) — a PNG comparison owed. → SHADER_DIET_2 after VIEWS_1 merges; for the show, Edge on
+  `--use-angle=vulkan` until D3D11 is within budget.
 
 ## B. The campaign wizard — [WIZARD_POLISH_1]
 
