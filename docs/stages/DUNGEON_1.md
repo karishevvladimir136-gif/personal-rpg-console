@@ -21,7 +21,10 @@ contents placed; the painter's battle-map style for a level; foes drawn only whe
 
 Cloud session (`docs/CLOUD.md`, environment `rpg-console`, Fable 5.2 if offered — else Opus 5.5, and the report says
 which; ultracode off; autocompact threshold to the maximum before the first message), branch **`claude/dungeon-1` from
-the round-2 merge branch the planner names at launch**. Report `docs/runs/dungeon-1-report.md`; progress
+`origin/claude/play-3`** (launched 12-08 while round 2 runs, at the owner's word; MERGE_ROUND_2 takes it as its
+sixth branch — so **new code lives in new files** under `src/lib/live2d/dungeon/` and `src/components/live2d/dungeon/`,
+and a hook into an existing file is a few lines, named in the report, so that the merge stays light; MAPS_2 and
+SHADER_DIET_2 are editing the engine's tokens and the room view at the same time). Report `docs/runs/dungeon-1-report.md`; progress
 `-progress.md`. English, briefly. Nothing to `main`; no force-push. **Ceiling $6** (Part 3's paintings and Part 4's
 model turns). Keys by name, never printed; every process with `APP_*` and `*_KEY` removed except the one that calls;
 synthetic fixtures only; `.env.local` never written. Migrations only as the repository's convention; the owner's real
@@ -51,6 +54,19 @@ database never.
    is taken; either way the output is the same room-and-passage grammar, and a growing level is checked for
    consistency (passages that promised a room get one). Seeded from the location record and the campaign's secrets
    (the mines' seed of PLAY_2: what is down there is already in the DM-only notes).
+4a. **The level's grammar carries the table's craft, not a random generator's.** The planner read the design
+   literature on 12-08 (the Alexandrian's «Jaquaying the dungeon», Sly Flourish's short checklist, the five-room
+   formula) and the DM's output is validated against it, whole or growing: (i) *non-linear* — loops, more than one
+   path from entrance to climax, at least one short cut or secret way that skips or loops back, a second entrance
+   where the story allows (a flooded shaft, a collapsed gallery that can be dug); (ii) *five beats, not five rooms* —
+   entrance and guardian (why the place is still dangerous), a puzzle or talk (another pace), a setback (a choice, a
+   clock), the climax (the boss, with more than one way to win), the reward or the turn (what this changes upstairs);
+   the beats are placed on the graph, the DM improvises the rest; (iii) *a reason for the shape* — a mine is galleries
+   off a main drift with the works where the ore was, a crypt is a plan, a cave is water's work; the DM names the
+   reason and the layout follows it; (iv) *landmarks* — a room the party will recognise coming back (the remembered
+   map needs it); (v) *level connections* — stairs, a shaft, a chimney, not always where the party arrived; the next
+   level is a child location. The map's own conventions at 5 ft: doors drawn with their state, stairs with up/down,
+   what is not needed left out (the one thing every map-maker in the threads agrees on).
 5. The DM's prompt layer for dungeons stays lean (the terse rule): what the party sees in the light, the sounds from
    the dark, the fork; the map's words come from `battlefield.ts`-style measurement («the passage runs 30 ft north
    then turns; a door on the east wall; light under it»), not from the model's imagination of the grid.
@@ -79,9 +95,9 @@ database never.
    decisions left to the owner («Needs the owner») — then stop.
 
 ## Launch prompt
-(The planner writes the branch when round 2 has merged.)
 Read `docs/stages/DUNGEON_1.md` and `docs/CLOUD.md` on `origin/claude/handoff`; `src/lib/live2d/battle/` and
-`src/lib/live2d/engine/scene-state.ts` on the merge branch for what exists. Branch `claude/dungeon-1` from
-`<round-2 merge branch>`. Parts 1–5 in order; ceiling $6; keys by name, never printed; every other process with
+`src/lib/live2d/engine/scene-state.ts` on `origin/claude/play-3` for what exists. Branch `claude/dungeon-1` from
+`origin/claude/play-3`; new code in new files under `src/lib/live2d/dungeon/` and `src/components/live2d/dungeon/`,
+hooks into existing files a few lines each and named in the report. Parts 1–5 in order; ceiling $6; keys by name, never printed; every other process with
 `APP_*` and `*_KEY` removed; synthetic fixtures only; published battle maps looked at, never copied. Write
 `docs/runs/dungeon-1-report.md`; «Needs the owner» at the end — then stop.
