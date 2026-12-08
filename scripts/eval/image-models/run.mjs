@@ -9,7 +9,7 @@
 //   pay.sh edit <model>                       Part D: the one object edit
 //   pay.sh balance
 // <model>: gpt25s, gpt26s, gpt26f, nano3, seedream55, flux3. Prompts and marks are made with no key (prompts.mjs).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { dataUri, falBalance, falCall, falPricing, fetchMedia, ledgerTotal, openAICall, openAIModels, OUT, readJson, Stop, withLock, writeJson } from "./ledger.mjs";
 import { sniffImage } from "../../../src/lib/visual-frame/fal-image.ts";
@@ -91,7 +91,7 @@ export async function paint(job) {
   else if (job.model === "flux3") input = { prompt: job.prompt, ...(images.length ? { image_urls: images } : {}), resolution: "1k", aspect_ratio: job.square ? "1:1" : "16:9", output_format: job.transparent ? "png" : "jpeg" };
   Object.assign(input, job.fal ?? {});
   const { value, ledger } = await falCall({ part: job.part, endpoint, input, purpose: job.purpose, estimate: estimate(job.model, { refs: refs.length, square: job.square }),
-    inputSize: `${sizes}; ${job.prompt.length} chars; ${JSON.stringify({ ...input, prompt: undefined, image_urls: undefined })}` });
+    inputSize: `${sizes}; ${job.prompt.length} chars; ${JSON.stringify(shortInput({ ...input, prompt: undefined, image_urls: undefined }))}` });
   const list = value.images ?? (value.image ? [value.image] : []);
   return keep(job.tag, job.dir, { part: job.part, model: job.model, door: "fal", endpoint, usd: ledger.usd, seconds: ledger.seconds, ledger: ledger.n, requestId: ledger.requestId,
     description: String(value.description ?? "").slice(0, 2000), prompt: job.prompt, references: refs, input: shortInput({ ...input, prompt: undefined }) },

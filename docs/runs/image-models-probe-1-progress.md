@@ -113,3 +113,7 @@ Edits first (1280 × 720, the stage's 1K, to fit the ceiling; Nano returned the 
 time. **17 calls, all ok, $0.8672.** The fifth Seedream cut-out (the boat) was refused by the guard: it would have taken Part D
 to $0.909, past the brief's $0.9. Guard: $5.85 until Part C, then $5.98 (every estimate is at or above the price seen;
 the last calls ran one at a time). **Stage total $5.9394 of $6, 120 calls, no failure, no refusal.**
+
+Note on the ledger: line #108 (Nano 3's edit) holds the edit's mask inline: the 3 KB PNG `d/edit-mask.png`, black with a
+white box, because the ledger's input summary did not shorten `mask_image_url`. It is a synthetic picture, not a key. The
+line is kept as written; `run.mjs` now shortens every inline image in that summary, as `results.json` always did.

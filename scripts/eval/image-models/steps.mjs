@@ -74,7 +74,7 @@ async function edit({ paint, dataUri }, model) {
 }
 
 // ---- Part C: Nano Banana 3's layers of 3C's Sunburst paintings ---------------------------------------------------------
-async function layers({ falCall, fetchMedia, dataUri, keepFiles }, place, mode = "named") {
+async function layers({ falCall, dataUri, keepFiles }, place, mode = "named") {
   const P = PROMPTS();
   const p = P.places[place];
   const tag = `c-${place}-${mode}`;
