@@ -15,7 +15,7 @@ report says which**; ultracode off; **set the autocompact threshold to the maxim
 turn runs the button is blocked), branch **`claude/fix-play-1` from `origin/claude/play-2b`** (527cbc80 or later; if
 `origin/claude/play-2b-hotfix` exists, read its commits first and merge it when it touches only `live2d-gl` and the place
 lifecycle — otherwise leave it and say so). Report `docs/runs/fix-play-1-report.md`; progress `-progress.md`. English,
-briefly. Nothing to `main`; no force-push; no rewriting pushed commits. **Ceiling $9** — $0 for everything but the fixture
+briefly. Nothing to `main`; no force-push; no rewriting pushed commits. **Ceiling $10** — $0 for everything but the fixture
 turns of Parts 3 and 4 (the campaign's DM model through **OpenRouter pinned**, `allow_fallbacks: false`, keys by name from
 the environment, never printed, never logged; 402 stops the part; a refusal is quoted verbatim); every app, build, test
 and browser process with `APP_*` and `*_KEY` removed; `.env.local` never written; synthetic fixtures only — the owner's
@@ -52,7 +52,7 @@ campaign is not in this environment and is not to be reconstructed; nothing from
 6. **Out-of-game text is never prose.** Any `*(Out of game: …)*` the DM writes is moved out of the ribbon's prose into
    an interface line under it (grey, labelled), and the layer-1 prompt says where such notes go. Tests on both.
 
-## Part 3 — the language, measured ($≤ 5)
+## Part 3 — the language, measured ($≤ 6)
 The owner's claim is a regression: «раньше было лучше». Do not argue it; measure it.
 7. **Three layer variants on the same four turns**, the campaign's DM model (Opus 5.5 via OpenRouter), a synthetic
    campaign shaped like the game (a 19th-century river port, a wizard with a rod, a terse companion who is a canal
@@ -65,7 +65,11 @@ The owner's claim is a regression: «раньше было лучше». Do not 
    in our own words** — plain, clear language anyone can follow; no metaphors, idioms or flourishes; direct
    statements of what the hero sees, hears and does; short sentences; speech in whole sentences; numbers on the card,
    never in the prose. Everything else of the layer (records, the threshold rule, the ruling rule, the roll rule)
-   stays. 16 calls ≈ $3.3. Nothing of the competitor's text is copied — the instruction is written here.
+   stays. 16 calls ≈ $3.3. Nothing of the competitor's text is copied — the instruction is written here. **(f)** —
+   only if the owner pastes it into the session: the competitor's plain-language instruction **verbatim** in place of
+   the register and voice blocks, the same four turns, scored the same way; the text is used for the run and **never
+   committed** (not in the report, not in a fixture) — the table holds its scores only. 4 calls ≈ $0.9. (e) against
+   (f) tells whether the words matter or only the brevity.
 8. **Score each answer** on five lines, by the stage's own reading and by one Haiku pass with the rubric (≈ $0.2):
    whole sentences in speech (no fragment runs: «Might keep them off. Might bring them in to look.»); no invented
    idiom (a phrase a dictionary does not hold: «it's my name on the next line»); no dialect contractions («I'll
