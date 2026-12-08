@@ -87,8 +87,11 @@ stop.
     line, the input under it; **a right rail with its own scroll**, independent of the story's — the Map (Part 1's
     top-down of the place, with the grid rulers and coordinates of MERGE_PLAY_2B Part 2 along its edges), a thumbnail
     of the Scene that opens it, the party's cards (HP, the companion's state). Nothing else on the screen. The rulers
-    and coordinates also go on the Town tab's map. An experiment: the other three layouts stay; the setting remembers
-    the choice.
+    and coordinates also go on the Town tab's map. The input is a card inside the story column, the same width as the
+    prose, with its small toolbar under it (the DM model chip, the register chip, «Continue») — not a separate zone of
+    the screen; the roll cards sit inline in the column as they do now. An experiment: the other three layouts stay;
+    the setting remembers the choice. (The owner, 00:18: «глаз не отъезжает туда-сюда… концентрация на самом важном в
+    текстовой РПГ — на истории».)
 
 ## Part 6 — proof ($0)
 12. The headless check of the game screen gains: Map tab = the place's top-down with the party's tokens on their
