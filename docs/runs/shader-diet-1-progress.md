@@ -33,22 +33,22 @@ Every step kept the container's readback hash bit for bit (SwiftShader); the pro
 
 - Shared (`glsl.ts`, `effects-glsl.ts`): `ROLL`, an opaque zero each program defines from a uniform, so a loop bounded by
   `N + ROLL` stays a loop; fbm's octaves, the burst's noise, lightning's jag, steel's sparks and a missile's trail
-  noise in rolled loops; `figure2Rolled` draws the 2× figure's outline in one loop of five; the effects' colours as
+  noise in rolled loops; noise's four corner hashes in a loop; material()'s grain and hashes in short loops; `figure2Rolled` draws the 2× figure's outline in one loop of five; the effects' colours as
   tables (`FX_LIGHT`, `FX_MOTE`).
 - Scene (b) and the sketch (`scene-shader.ts`, `shapes-glsl.ts`): a shape names its material (tM …) and the caller
   evaluates `material()` once after the outline taps; the flames are computed once (`flamesAt`) before the drawing;
   `drawProp` / `drawShape` one body each; the taps (6), the base fbm (3), the flames (2) and the shapes' short loops
-  rolled; the base's noise and two shared hashes once; three nested breaks removed. 1931k → 30.6k tokens.
+  rolled; the base's noise and two shared hashes once; three nested breaks removed. 1931k → 28.9k tokens.
 - Battle (`battle-shader.ts`): one `surface()` (a cell names its surface and factors), one `fxBurst`, one `fxLight`,
   the figure's outline in a loop, the field's noise in one loop of three, the light's corners and the outlines'
-  neighbours read once. 60.4k → 14.2k.
+  neighbours and the rubble's hashes read once. 60.4k → 13.0k.
 - Region and town (`region-shader.ts`): the outline taps rolled; the sketch and the live map share one marks loop, so
   `thing()` and `icon()` are each in the program once; a thing's houses are a table of twenty tested in one loop; the
   land and its sketch share one weighing and one fbm loop; the river, shore, town edge and fog share another; the party
-  once. 125.5k → 13.0k.
-- Room: its fragment is in `effects-room.ts`, outside this stage's files. The shared code took it 45.3k → 22.8k; the
+  once. 125.5k → 12.7k.
+- Room: its fragment is in `effects-room.ts`, outside this stage's files. The shared code took it 45.3k → 21.6k; the
   rest is `docs/runs/shader-diet-1-room.patch` (one `fxAt`, one `fxBurst`, the figure's outline rolled, no nested
-  break): 8.1k, same pixels — not applied here.
+  break): 7.8k, same pixels — not applied here.
 - No passes: they are the renderers' work (VIEWS_1's files). See the report's «Needs the owner».
 - `gl-check`: a farm joins the town's frames (its two houses were not covered; the hotfix and this branch both read
   043cb02f with it); `nestedBreaks()` and `callSites()` for the tests; a compile error shows the shader's own log.

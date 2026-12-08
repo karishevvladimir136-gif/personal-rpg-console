@@ -1,0 +1,74 @@
+diff --git a/src/lib/live2d-gl/effects-room.ts b/src/lib/live2d-gl/effects-room.ts
+index 95fc36ab..509696ac 100644
+--- a/src/lib/live2d-gl/effects-room.ts
++++ b/src/lib/live2d-gl/effects-room.ts
+@@ -11,7 +11,7 @@ import { areaCells, effectPhase, effectsBegun, moveAt, pendingEffects, scheduleE
+ import { EFFECTS_GLSL, ELEMENT_CODE, KIND_CODE, LIGHT_COLOR, PEAK_SECONDS } from "./effects-glsl.ts";
+ import { FIGURE2_GLSL } from "./figures-2x.ts";
+ import { weaponCode } from "./figures.ts";
+-import { NOISE } from "./glsl.ts";
++import { figure2Rolled, NOISE } from "./glsl.ts";
+ import { startLink, type LinkState } from "./link-guard.ts";
+ 
+ // --- the floor: the grid laid into the room --------------------------------------------------------------------------
+@@ -172,8 +172,10 @@ uniform float uFxZ[${ROOM_MAX_FX}];      // the floor depth it stands at (a y of
+ uniform int uFxCount;
+ uniform float uTime;
+ out vec4 outColor;
++// SHADER_DIET_1: an opaque zero, so a loop bounded by N + ROLL stays a loop for the compiler (see glsl.ts NOISE)
++#define ROLL min(uFigCount, 0)
+ ${NOISE}
+-${FIGURE2_GLSL}
++${figure2Rolled(FIGURE2_GLSL)}
+ ${EFFECTS_GLSL}
+ const float TEMPLATE = ${TEMPLATE_SECONDS.toFixed(2)};
+ bool inArea(ivec2 c, int slot) {
+@@ -193,11 +195,12 @@ vec4 fxAt(int i, vec2 P) {
+     float size = mix(uFxD[i].x, uFxD[i].y, p);
+     return fxProjectile(el, P, h, dir, min(0.55 * size, length(h - A)), (el == 9 ? 0.03 : 0.045 + 0.008 * s) * size, t, seed);
+   }
+-  if (kind == 1) return fxBurst(el, (P - B) / uFxD[i].z, t, D, s, seed);
+-  if (kind == 2 && t > TEMPLATE * 0.5) {
+-    // an area's burst lies on the floor it covers (an ellipse in the room's perspective) and rises from it
+-    vec2 q = (P - B) / vec2(uFxD[i].z, uFxD[i].z * 0.62);
+-    return fxBurst(el, q, t - TEMPLATE * 0.5, D - TEMPLATE * 0.5, s, seed);
++  if (kind == 1 || (kind == 2 && t > TEMPLATE * 0.5)) {
++    // a burst on its target; an area's lies on the floor it covers (an ellipse in the room's perspective) and rises
++    // from it. SHADER_DIET_1: one fxBurst in the program.
++    bool area = kind == 2;
++    vec2 q = area ? (P - B) / vec2(uFxD[i].z, uFxD[i].z * 0.62) : (P - B) / uFxD[i].z;
++    return fxBurst(el, q, area ? t - TEMPLATE * 0.5 : t, area ? D - TEMPLATE * 0.5 : D, s, seed);
+   }
+   return vec4(0.0);
+ }
+@@ -226,12 +229,16 @@ void main() {
+     }
+   }
+   // the figures, back to front (the page sends them so): shadow, rings, the figure tipped over as it falls; before
+-  // each, the effects that stand between it and the one behind it (a burst behind a person is hidden by them)
++  // each, the effects that stand between it and the one behind it (a burst behind a person is hidden by them).
++  // SHADER_DIET_1: one more turn after the last figure draws the effects in front of it, so fxAt is in the program once.
+   float lastFeet = -1e9;
+-  for (int i = 0; i < ${ROOM_MAX_FIGURES}; i++) {
+-    if (i >= uFigCount) break;
+-    vec4 a = uFig[i], b = uFigB[i], e = uFigC[i];
+-    for (int j = 0; j < ${ROOM_MAX_FX}; j++) { if (j >= uFxCount) break; if (uFxZ[j] > lastFeet && uFxZ[j] <= a.y) o = fxOver(o, fxAt(j, P)); }
++  for (int i = 0; i < ${ROOM_MAX_FIGURES + 1} + ROLL; i++) {
++    if (i > uFigCount) break;
++    bool front = i == uFigCount;
++    int at = min(i, ${ROOM_MAX_FIGURES - 1});
++    vec4 a = uFig[at], b = uFigB[at], e = uFigC[at];
++    for (int j = 0; j < ${ROOM_MAX_FX} + ROLL; j++) { if (j >= uFxCount) continue; if (uFxZ[j] > lastFeet && (front || uFxZ[j] <= a.y)) o = fxOver(o, fxAt(j, P)); }
++    if (front) continue;
+     lastFeet = a.y;
+     float k = a.z / 28.0;                                   // an art pixel, in picture heights
+     vec2 feet = vec2((a.x + e.x) * uAspect, a.y + e.y);
+@@ -252,8 +259,6 @@ void main() {
+     vec4 col = figure2Color(ivec2(floor(fp)), int(a.w + 0.5), hero, fall > 0.99, int(b.x + 0.5), b.y);
+     if (col.a > 0.0) o = fxOver(o, vec4(col.rgb * 0.82, 1.0));
+   }
+-  // the effects that stand in front of the last figure
+-  for (int j = 0; j < ${ROOM_MAX_FX}; j++) { if (j >= uFxCount) break; if (uFxZ[j] > lastFeet) o = fxOver(o, fxAt(j, P)); }
+   outColor = o;
+ }
+ `;
