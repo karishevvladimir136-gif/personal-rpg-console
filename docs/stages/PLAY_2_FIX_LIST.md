@@ -103,6 +103,9 @@ machine (RTX 5070, Edge):
 - (9) The hotspot tooltip is clipped at the right edge (known from the 2B report: «hover tip wraps narrow near the right
   edge»). Flip the card to the left of the point when it would overflow.
 - Layout idea from the owner, to try, not decided: map on the right, text in the middle (he will say after playing).
+  **Said (00:10):** the story column centred and unobstructed, the left nav as icons, a right rail with its own
+  scroll (the place's top-down with coordinate rulers, a scene thumbnail, the party) — the F&F form, which he called
+  clean and unburdened. A fourth layout «Story» → VIEWS_1 Part 5.
 - **Map pins land on the wrong objects of the painting** (the office pin in the canal, the stack pin on the viaduct;
   the Map page, 22:53): pins keep the sketch's grid cells, the painter moves things — the 3C finding again (Sunburst
   strays from the sketch). Fix — its own small stage **[PINS_1]**, after SHADER_DIET_1, before the show, ≤ $1: after

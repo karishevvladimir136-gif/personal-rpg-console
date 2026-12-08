@@ -81,7 +81,16 @@ stop.
     One check with the cheap model on a synthetic campaign (≤ 20 pictures).
 11. The doll's frame says «full figure not drawn yet» under the portrait until the figure lands.
 
-## Part 5 — proof ($0)
+## Part 5 — a fourth layout, «Story» ($0)
+12a. Beside 2D / Hybrid / Classic, a layout the owner asked to try (00:10: «очень чёткий фокус на тексте… у нас лента
+    зажата»): the left navigation collapsed to icons; **the story column centred and unobstructed**, ~70 characters a
+    line, the input under it; **a right rail with its own scroll**, independent of the story's — the Map (Part 1's
+    top-down of the place, with the grid rulers and coordinates of MERGE_PLAY_2B Part 2 along its edges), a thumbnail
+    of the Scene that opens it, the party's cards (HP, the companion's state). Nothing else on the screen. The rulers
+    and coordinates also go on the Town tab's map. An experiment: the other three layouts stay; the setting remembers
+    the choice.
+
+## Part 6 — proof ($0)
 12. The headless check of the game screen gains: Map tab = the place's top-down with the party's tokens on their
     cells (a cell asserted per token); Scene tab = a still image with tokens and rings, no GL program linked for the
     composed scene; Town tab = the settlement map with the current stop marked; the frame button draws once and the
@@ -97,6 +106,6 @@ hotfix branch changed that this stage overrode.
 ## Launch prompt
 Read `docs/stages/VIEWS_1.md`, `docs/stages/PLAY_2_FIX_LIST.md` (§0, A, C, E, H) and `docs/CLOUD.md` on
 `origin/claude/handoff`; `docs/runs/merge-play-2b-report.md` and `docs/runs/effects-1-report.md` on their branches;
-`origin/claude/play-2b-hotfix` if it exists. Branch `claude/views-1` from `origin/claude/play-2b`. Parts 1–5 in order;
+`origin/claude/play-2b-hotfix` if it exists. Branch `claude/views-1` from `origin/claude/play-2b`. Parts 1–6 in order;
 ceiling $2; every process with `APP_*` and `*_KEY` removed; synthetic fixtures only. Write `docs/runs/views-1-report.md`
 with the five lines at the top and the three screenshots; the «Needs the owner» list at the end — then stop.
