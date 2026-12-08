@@ -6,7 +6,7 @@
   - Part 1 (the panel on the game screen): **pass**.
   - Part 2 (the brief): **pass**.
   - Part 3 (proof): **pass**. Headless 24/24 at 1440×900. On 2497cf7f: typecheck 0 errors, lint 0 warnings, build ok;
-    full suite still running when this commit was made (the next commit fills in the numbers).
+    full suite 3,390 passed, 0 failed, 28 skipped (3,418 tests).
 - **Proof:** two compositions on FLUX.2 [klein] 9B, the cheaper model beside the frames' model.
   - The hero and the clerk at the desk, with the ledger toggled (4:3, «tense», 4 references).
   - The companion alone at the water (3:4, «watching», 2 references).
@@ -163,7 +163,7 @@ check tests the screen, not the drawing.
 - On the code at 2497cf7f:
   - typecheck: 0 errors;
   - lint (`eslint .`): 0 warnings;
-  - full suite (`node --test --test-concurrency=2 tests/*.test.mjs`): still running when this commit was made (the next commit fills in the numbers);
+  - full suite (`node --test --test-concurrency=2 tests/*.test.mjs`): 3,390 passed, 0 failed, 28 skipped (3,418 tests);
   - build: ok.
 
 ## What was changed outside the panel

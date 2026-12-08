@@ -37,4 +37,5 @@ by name, through `scripts/engine-town/keyed.mjs`. `.env.local` was never read or
      it opens. The music player's `/api/music` was not in the stand-in, so it was added.
    - Second run 23/24. A record with no description showed an empty line; it now reads «No description on record.».
    - Third run 24/24. Commit 2497cf7f.
-5. **The gate on the final code:** typecheck, lint (0 warnings), the full suite, the build. The numbers are in the report.
+5. **The gate on the code at 2497cf7f:** typecheck 0 errors; lint 0 warnings; build ok; full suite
+   (`node --test --test-concurrency=2 tests/*.test.mjs`) 3,390 passed, 0 failed, 28 skipped (3,418 tests).
