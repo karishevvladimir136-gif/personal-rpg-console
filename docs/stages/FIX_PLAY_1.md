@@ -135,6 +135,8 @@ idiom — but the table decides. Turn 7's fix is one sentence in the threshold r
 Read `docs/stages/FIX_PLAY_1.md`, `docs/stages/PLAY_2_FIX_LIST.md` (sections F and H whole) and `docs/CLOUD.md` on
 `origin/claude/handoff`; `docs/stages/MERGE_PLAY_2.md` amendments 14-cont, 15 and the threshold rule (1d7c0532), and
 `docs/runs/merge-play-2b-report.md` on `origin/claude/play-2b`. Branch `claude/fix-play-1` from `origin/claude/play-2b`.
-Parts 1–4 in order; ceiling $8 through OpenRouter pinned, keys by name, never printed; every process with `APP_*` and
+Parts 1–4 in order; ceiling $10 through OpenRouter pinned, keys by name, never printed; every process with `APP_*` and
 `*_KEY` removed; synthetic fixtures only. Write `docs/runs/fix-play-1-report.md` with the five lines at the top and the
 Part 3 table; the «Needs the owner» list at the end — then stop.
+
+*Note (12-08 11:2x): the session launched on this file as of 23:41 (12d43ea7); items 7's variants (e) and (f), the instruction-mass column, the exemplar anchor and the eight lines were added 23:59–00:33 and did not reach it — (e) is carried by MERGE_ROUND_1 Part 3.*

@@ -13,7 +13,7 @@ decisions are Part 2 below, verbatim in effect.
 Cloud session (`docs/CLOUD.md`, environment `rpg-console`, **Fable 5.2 if the session offers it — else Opus 5.5, and the
 report says which**; ultracode off; **set the autocompact threshold to the maximum before the first message**), branch
 **`claude/play-3` from `origin/claude/views-1`** (817f2e2c). Report `docs/runs/merge-round-1-report.md`; progress
-`-progress.md`. English, briefly. Nothing to `main`; no force-push; no rewriting pushed commits. **Ceiling $4** — $0 for
+`-progress.md`. English, briefly. Nothing to `main`; no force-push; no rewriting pushed commits. **Ceiling $5** — $0 for
 Parts 1, 2 and 4's checks; Part 3 and Part 4's real-DM proofs through **OpenRouter pinned** (`allow_fallbacks: false`),
 keys by name from the environment, never printed; 402 stops the part; a refusal is quoted verbatim; every app, build,
 test and browser process with `APP_*` and `*_KEY` removed; `.env.local` never written; synthetic fixtures only — the
@@ -54,13 +54,24 @@ Each is one change with a test; the owner's words are in PLAY_2_FIX_LIST §J.
 12. **The threshold rule gains**: *what appears does not act further until the hero answers* (turn 7's boat slid one
     beat past the stop).
 
-## Part 3 — the language, finished (≤ $2)
+## Part 3 — the language, finished (≤ $3)
 13. **(d) on t5 and tc** (FIX_PLAY_1's fixtures and harness, `scripts/eval/`), so (d) stands on the same four turns as
     (a), (b), (c) — ≈ $0.6.
 14. **The Haiku scoring pass** over every record of Part 3 (`scripts/eval/fix-play-1-score.mjs` is ready): the eight
     lines and the form score against the owner's exemplar — ≈ $0.05. The table in the report gets its scored column.
 15. **(b′)** — the cleaner (b): the voice layer off *and* speech dropped from the Character Model — on the four turns,
     ≈ $0.6. It answers whether the fragments live in the profile text or in the model's reading of «terse».
+15a. **(e) — the lean layer, never run** (FIX_PLAY_1 launched on the stage file of 23:41; the (e) variant, the
+    instruction-mass column, the exemplar anchor and the eight scoring lines were added to that file 23:59–00:33 and
+    did not reach the session): the register block and the voice layer replaced by one instruction of ≈ 60 words in
+    our own words — plain, clear language anyone can follow; no metaphors, idioms or flourishes; direct statements of
+    what the hero sees, hears and does; short sentences; speech in whole sentences; numbers on the card, never in the
+    prose; everything else of the layer stays. On the four turns, ≈ $0.9. **This is the owner's hypothesis** («может,
+    мы просто перегружаем DM-модель»), and its row is the one the table is for. Every variant's row carries **the
+    instruction mass in tokens** (the system blocks before the story, measured), and the report plots readability
+    against mass. The scoring (item 14) uses FIX_PLAY_1.md's eight lines and the owner's exemplar of form as the
+    rubric's anchor (that file on `origin/claude/handoff`, Part 3 items 7–9 as they stand now, not as the session
+    read them).
 16. **(f)** only if `scripts/eval/fixtures/fix-play-1-variant-f.txt` exists on `origin/claude/handoff` with real text
     (the owner pastes it to the planner, who commits it); a placeholder is refused. ≈ $1. If it is absent, skip and say
     so.
@@ -83,6 +94,6 @@ database (the exact files), anything the merge could not reconcile, and the GL c
 Read `docs/stages/MERGE_ROUND_1.md`, `docs/stages/PLAY_2_FIX_LIST.md` (§H–§J) and `docs/CLOUD.md` on
 `origin/claude/handoff`; `docs/runs/views-1-report.md`, `docs/runs/fix-play-1-report.md` and
 `docs/runs/shader-diet-1-report.md` on their branches, whole. Branch `claude/play-3` from `origin/claude/views-1`.
-Parts 1–4 in order; ceiling $4 through OpenRouter pinned, keys by name, never printed; every process with `APP_*` and
+Parts 1–4 in order; ceiling $5 through OpenRouter pinned, keys by name, never printed; every process with `APP_*` and
 `*_KEY` removed; synthetic fixtures only. Write `docs/runs/merge-round-1-report.md` with the five lines at the top and
 the completed Part 3 table; the «Needs the owner» list at the end — then stop.
