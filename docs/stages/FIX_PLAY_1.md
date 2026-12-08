@@ -67,9 +67,9 @@ The owner's claim is a regression: «раньше было лучше». Do not 
    never in the prose. Everything else of the layer (records, the threshold rule, the ruling rule, the roll rule)
    stays. 16 calls ≈ $3.3. Nothing of the competitor's text is copied — the instruction is written here. **(f)** —
    only if the owner pastes it into the session: the competitor's plain-language instruction **verbatim** in place of
-   the register and voice blocks, the same four turns, scored the same way; the text is used for the run and **never
-   committed** (not in the report, not in a fixture) — the table holds its scores only. 4 calls ≈ $0.9. (e) against
-   (f) tells whether the words matter or only the brevity.
+   the register and voice blocks, the same four turns, scored the same way; the text goes into the fixture and the
+   report as the owner pasted it (his call, 00:02: «это же инструкция просто»). 4 calls ≈ $0.9. (e) against (f) tells
+   whether the words matter or only the brevity.
 8. **Score each answer** on five lines, by the stage's own reading and by one Haiku pass with the rubric (≈ $0.2):
    whole sentences in speech (no fragment runs: «Might keep them off. Might bring them in to look.»); no invented
    idiom (a phrase a dictionary does not hold: «it's my name on the next line»); no dialect contractions («I'll
