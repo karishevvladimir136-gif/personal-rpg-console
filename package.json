@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node --test tests/*.test.mjs",
+    "gl:check": "node scripts/views-1/gl-check.mjs",
     "doctor": "node scripts/researcher-doctor.mjs",
     "check:researcher": "node scripts/researcher-verify.mjs",
     "smoke": "node --experimental-transform-types scripts/researcher-smoke.mjs",

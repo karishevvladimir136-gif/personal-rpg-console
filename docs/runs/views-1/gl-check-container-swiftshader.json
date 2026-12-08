@@ -1,0 +1,133 @@
+{
+  "at": "2026-12-08T08:17:16.096Z",
+  "machine": {
+    "platform": "linux",
+    "release": "6.18.44-fc-v1362",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz"
+  },
+  "browser": "chromium 159.0.8154.6",
+  "angle": "default",
+  "backend": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "parallelCompile": false,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "capSeconds": 240,
+  "giveUpSeconds": 10,
+  "programs": [
+    {
+      "program": "battle",
+      "what": "the fight's top-down (battle program)",
+      "ok": true,
+      "status": "linked",
+      "createdMs": 26,
+      "linkMs": 27,
+      "fallbackShown": false,
+      "firstFrameMs": 3890,
+      "pixels": {
+        "width": 640,
+        "height": 400,
+        "drawnShare": 1,
+        "colours": 107,
+        "mean": [
+          66,
+          44,
+          26
+        ]
+      },
+      "errors": []
+    },
+    {
+      "program": "place-map",
+      "what": "the Map tab: the place from above (battle program, its own canvas)",
+      "ok": true,
+      "status": "linked",
+      "createdMs": 12,
+      "linkMs": 13,
+      "fallbackShown": false,
+      "firstFrameMs": 2917,
+      "pixels": {
+        "width": 640,
+        "height": 400,
+        "drawnShare": 1,
+        "colours": 48,
+        "mean": [
+          59,
+          48,
+          31
+        ]
+      },
+      "errors": []
+    },
+    {
+      "program": "room",
+      "what": "the fight's room view (room program)",
+      "ok": true,
+      "status": "linked",
+      "createdMs": 19,
+      "linkMs": 20,
+      "fallbackShown": false,
+      "firstFrameMs": 21,
+      "pixels": {
+        "width": 640,
+        "height": 400,
+        "drawnShare": 0.078,
+        "colours": 53,
+        "mean": [
+          5,
+          4,
+          3
+        ]
+      },
+      "errors": []
+    },
+    {
+      "program": "region",
+      "what": "the Town / Region tab's map (region program)",
+      "ok": true,
+      "status": "linked",
+      "createdMs": 61,
+      "linkMs": 61,
+      "fallbackShown": false,
+      "firstFrameMs": 62,
+      "pixels": {
+        "width": 640,
+        "height": 400,
+        "drawnShare": 1,
+        "colours": 33,
+        "mean": [
+          121,
+          126,
+          96
+        ]
+      },
+      "errors": []
+    },
+    {
+      "program": "sketch",
+      "what": "the scene's sketch before the painting lands (composed scene program, scene (b))",
+      "ok": true,
+      "status": "linked",
+      "createdMs": 48,
+      "linkMs": 49,
+      "fallbackShown": false,
+      "firstFrameMs": 72,
+      "pixels": {
+        "width": 640,
+        "height": 400,
+        "drawnShare": 1,
+        "colours": 28,
+        "mean": [
+          85,
+          72,
+          59
+        ]
+      },
+      "errors": []
+    }
+  ],
+  "ok": true
+}
