@@ -1,0 +1,50 @@
+{
+ "google/nano-banana-3": {
+  "endpoint_id": "google/nano-banana-3",
+  "unit_price": 1,
+  "unit": "units",
+  "currency": "USD"
+ },
+ "google/nano-banana-3/edit": {
+  "endpoint_id": "google/nano-banana-3/edit",
+  "unit_price": 1,
+  "unit": "units",
+  "currency": "USD"
+ },
+ "bytedance/seedream/v5.5/text-to-image": {
+  "endpoint_id": "bytedance/seedream/v5.5/text-to-image",
+  "unit_price": 0.03,
+  "unit": "units",
+  "currency": "USD"
+ },
+ "bytedance/seedream/v5.5/edit": {
+  "endpoint_id": "bytedance/seedream/v5.5/edit",
+  "unit_price": 0.03,
+  "unit": "units",
+  "currency": "USD"
+ },
+ "blackforestlabs/flux-3/text-to-image": {
+  "endpoint_id": "blackforestlabs/flux-3/text-to-image",
+  "unit_price": 0.048,
+  "unit": "images",
+  "currency": "USD"
+ },
+ "blackforestlabs/flux-3/edit-image": {
+  "endpoint_id": "blackforestlabs/flux-3/edit-image",
+  "unit_price": 0.048,
+  "unit": "images",
+  "currency": "USD"
+ },
+ "google/nano-banana-3/layer-decomposition": {
+  "endpoint_id": "google/nano-banana-3/layer-decomposition",
+  "unit_price": 1,
+  "unit": "units",
+  "currency": "USD"
+ },
+ "google/nano-banana-3/segment": {
+  "endpoint_id": "google/nano-banana-3/segment",
+  "unit_price": 1,
+  "unit": "units",
+  "currency": "USD"
+ }
+}

@@ -1,0 +1,172 @@
+{
+ "part0-gpt25s": {
+  "tag": "part0-gpt25s",
+  "part": "0",
+  "model": "gpt25s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.5-sunburst",
+  "endpoint": "/v1/images/generations",
+  "usd": 0.028805,
+  "seconds": 28.6,
+  "usage": {
+   "textInputTokens": 79,
+   "imageInputTokens": 0,
+   "outputTokens": 947
+  },
+  "ledger": 1,
+  "prompt": "A small northern river village at dawn: grey slate roofs, a stone bridge over a cold river, a mill wheel, wet cobbles, smoke from two chimneys.\nHand-painted fantasy illustration, muted northern palette, visible brushwork, eye level with depth.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [],
+  "markup": null,
+  "fields": {},
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/part0/part0-gpt25s.jpg",
+    "width": 1280,
+    "height": 720,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "part0-gpt26s": {
+  "tag": "part0-gpt26s",
+  "part": "0",
+  "model": "gpt26s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-sunburst",
+  "endpoint": "/v1/images/generations",
+  "usd": 0.028805,
+  "seconds": 34.7,
+  "usage": {
+   "textInputTokens": 79,
+   "imageInputTokens": 0,
+   "outputTokens": 947
+  },
+  "ledger": 2,
+  "prompt": "A small northern river village at dawn: grey slate roofs, a stone bridge over a cold river, a mill wheel, wet cobbles, smoke from two chimneys.\nHand-painted fantasy illustration, muted northern palette, visible brushwork, eye level with depth.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [],
+  "markup": null,
+  "fields": {},
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/part0/part0-gpt26s.jpg",
+    "width": 1280,
+    "height": 720,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "part0-gpt26f": {
+  "tag": "part0-gpt26f",
+  "part": "0",
+  "model": "gpt26f",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-flare",
+  "endpoint": "/v1/images/generations",
+  "usd": 0.028835,
+  "seconds": 7.8,
+  "usage": {
+   "textInputTokens": 79,
+   "imageInputTokens": 0,
+   "outputTokens": 948
+  },
+  "ledger": 3,
+  "prompt": "A small northern river village at dawn: grey slate roofs, a stone bridge over a cold river, a mill wheel, wet cobbles, smoke from two chimneys.\nHand-painted fantasy illustration, muted northern palette, visible brushwork, eye level with depth.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [],
+  "markup": null,
+  "fields": {},
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/part0/part0-gpt26f.jpg",
+    "width": 1280,
+    "height": 720,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "part0-nano3": {
+  "tag": "part0-nano3",
+  "part": "0",
+  "model": "nano3",
+  "door": "fal",
+  "endpoint": "google/nano-banana-3",
+  "usd": 0.04921,
+  "seconds": 10.1,
+  "ledger": 4,
+  "requestId": "01a25765-9707-7213-be42-e148511fbdda",
+  "description": "",
+  "prompt": "A small northern river village at dawn: grey slate roofs, a stone bridge over a cold river, a mill wheel, wet cobbles, smoke from two chimneys.\nHand-painted fantasy illustration, muted northern palette, visible brushwork, eye level with depth.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [],
+  "input": {
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/part0/part0-nano3.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "part0-seedream55": {
+  "tag": "part0-seedream55",
+  "part": "0",
+  "model": "seedream55",
+  "door": "fal",
+  "endpoint": "bytedance/seedream/v5.5/text-to-image",
+  "usd": 0.03,
+  "seconds": 24.2,
+  "ledger": 5,
+  "requestId": "01a25765-de58-75f3-9277-73980f10a7e1",
+  "description": "",
+  "prompt": "A small northern river village at dawn: grey slate roofs, a stone bridge over a cold river, a mill wheel, wet cobbles, smoke from two chimneys.\nHand-painted fantasy illustration, muted northern palette, visible brushwork, eye level with depth.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [],
+  "input": {
+   "image_size": {
+    "width": 1280,
+    "height": 720
+   },
+   "output_format": "jpeg",
+   "num_images": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/part0/part0-seedream55.jpg",
+    "width": null,
+    "height": null,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "part0-flux3": {
+  "tag": "part0-flux3",
+  "part": "0",
+  "model": "flux3",
+  "door": "fal",
+  "endpoint": "blackforestlabs/flux-3/text-to-image",
+  "usd": 0.048,
+  "seconds": 20.2,
+  "ledger": 6,
+  "requestId": "01a25766-5dd7-7eb0-90ca-d5f6a7d60d31",
+  "description": "",
+  "prompt": "A small northern river village at dawn: grey slate roofs, a stone bridge over a cold river, a mill wheel, wet cobbles, smoke from two chimneys.\nHand-painted fantasy illustration, muted northern palette, visible brushwork, eye level with depth.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+  "references": [],
+  "input": {
+   "resolution": "1k",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/part0/part0-flux3.jpg",
+    "width": 1360,
+    "height": 768,
+    "contentType": "image/jpeg"
+   }
+  ]
+ }
+}

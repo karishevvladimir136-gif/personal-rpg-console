@@ -1,0 +1,307 @@
+{
+ "read": "2026-12-08 ~20:35 UTC",
+ "source": "https://api.fal.ai/v1/models?q=<name> and ?endpoint_id=<id>&expand=openapi-3.0 (no key); fal pricing API with the key; OpenAI GET /v1/models with the key",
+ "fal": [
+  {
+   "endpoint_id": "blackforestlabs/flux-3/edit-image",
+   "display_name": "Flux 3 Image",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-10-01T09:42:05.751Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "aspect_ratio",
+    "bounding_boxes",
+    "enable_prompt_expansion",
+    "image_urls",
+    "output_format",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "sync_mode",
+    "version"
+   ]
+  },
+  {
+   "endpoint_id": "blackforestlabs/flux-3/text-to-image",
+   "display_name": "Flux 3 Image",
+   "category": "text-to-image",
+   "status": "active",
+   "date": "2026-10-01T09:42:01.969Z",
+   "license_type": "commercial",
+   "reference_images": false,
+   "inputs": [
+    "aspect_ratio",
+    "bounding_boxes",
+    "enable_prompt_expansion",
+    "output_format",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "sync_mode",
+    "version"
+   ]
+  },
+  {
+   "endpoint_id": "bytedance/seedream/v5.5/edit",
+   "display_name": "Seedream 5.5 Edit",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-11-11T10:00:51.569Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "background",
+    "enable_safety_checker",
+    "image_size",
+    "image_urls",
+    "num_images",
+    "output_format",
+    "prompt",
+    "sync_mode",
+    "watermark"
+   ]
+  },
+  {
+   "endpoint_id": "bytedance/seedream/v5.5/layerize",
+   "display_name": "Seedream 5.5 Layerize",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-11-11T10:02:42.087Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "enable_safety_checker",
+    "enable_text_recognition",
+    "image_size",
+    "image_url",
+    "max_images",
+    "output_format",
+    "prompt",
+    "sync_mode",
+    "watermark"
+   ]
+  },
+  {
+   "endpoint_id": "bytedance/seedream/v5.5/text-to-image",
+   "display_name": "Seedream 5.5 Text to Image",
+   "category": "text-to-image",
+   "status": "active",
+   "date": "2026-11-11T09:58:52.419Z",
+   "license_type": "commercial",
+   "reference_images": false,
+   "inputs": [
+    "background",
+    "enable_safety_checker",
+    "image_size",
+    "num_images",
+    "output_format",
+    "prompt",
+    "sync_mode",
+    "watermark"
+   ]
+  },
+  {
+   "endpoint_id": "google/nano-banana-3",
+   "display_name": "Nano Banana 3",
+   "category": "text-to-image",
+   "status": "active",
+   "date": "2026-12-08T17:21:32.299Z",
+   "license_type": "commercial",
+   "reference_images": false,
+   "inputs": [
+    "aspect_ratio",
+    "background",
+    "enable_image_search",
+    "enable_web_search",
+    "limit_generations",
+    "num_images",
+    "output_format",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "seed",
+    "sync_mode",
+    "system_prompt",
+    "thinking_level"
+   ]
+  },
+  {
+   "endpoint_id": "google/nano-banana-3/dense-perception",
+   "display_name": "Nano Banana 3",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-12-08T17:54:22.217Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "aspect_ratio",
+    "image_url",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "seed",
+    "sync_mode",
+    "target",
+    "task",
+    "thinking_level"
+   ]
+  },
+  {
+   "endpoint_id": "google/nano-banana-3/edit",
+   "display_name": "Nano Banana 3 Edit",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-12-08T17:24:19.175Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "aspect_ratio",
+    "background",
+    "enable_image_search",
+    "enable_web_search",
+    "image_urls",
+    "limit_generations",
+    "mask_image_url",
+    "num_images",
+    "output_format",
+    "pdf_url",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "seed",
+    "sync_mode",
+    "system_prompt",
+    "thinking_level",
+    "video_url"
+   ]
+  },
+  {
+   "endpoint_id": "google/nano-banana-3/layer-decomposition",
+   "display_name": "Nano Banana 3",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-12-08T17:52:39.096Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "aspect_ratio",
+    "image_url",
+    "layers",
+    "num_layers",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "seed",
+    "sync_mode",
+    "thinking_level"
+   ]
+  },
+  {
+   "endpoint_id": "google/nano-banana-3/segment",
+   "display_name": "Nano Banana 3",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-12-08T17:53:36.420Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "aspect_ratio",
+    "image_url",
+    "marked_image_url",
+    "objects",
+    "placement",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "seed",
+    "sync_mode",
+    "thinking_level"
+   ]
+  },
+  {
+   "endpoint_id": "google/nano-banana-3/svg-layering",
+   "display_name": "Nano Banana 3 SVG Layering",
+   "category": "image-to-image",
+   "status": "active",
+   "date": "2026-12-08T17:49:43.529Z",
+   "license_type": "commercial",
+   "reference_images": true,
+   "inputs": [
+    "aspect_ratio",
+    "image_urls",
+    "prompt",
+    "resolution",
+    "safety_tolerance",
+    "seed",
+    "sync_mode",
+    "system_prompt",
+    "thinking_level"
+   ]
+  }
+ ],
+ "openai": {
+  "status": 200,
+  "imageModels": [
+   "gpt-image-2",
+   "gpt-image-2-2026-04-21",
+   "gpt-image-2.5-flare",
+   "gpt-image-2.5-flare-2026-09-08",
+   "gpt-image-2.5-sunburst",
+   "gpt-image-2.5-sunburst-2026-09-08",
+   "gpt-image-2.6-flare",
+   "gpt-image-2.6-sunburst"
+  ]
+ },
+ "falPricing": {
+  "google/nano-banana-3": {
+   "endpoint_id": "google/nano-banana-3",
+   "unit_price": 1,
+   "unit": "units",
+   "currency": "USD"
+  },
+  "google/nano-banana-3/edit": {
+   "endpoint_id": "google/nano-banana-3/edit",
+   "unit_price": 1,
+   "unit": "units",
+   "currency": "USD"
+  },
+  "bytedance/seedream/v5.5/text-to-image": {
+   "endpoint_id": "bytedance/seedream/v5.5/text-to-image",
+   "unit_price": 0.03,
+   "unit": "units",
+   "currency": "USD"
+  },
+  "bytedance/seedream/v5.5/edit": {
+   "endpoint_id": "bytedance/seedream/v5.5/edit",
+   "unit_price": 0.03,
+   "unit": "units",
+   "currency": "USD"
+  },
+  "blackforestlabs/flux-3/text-to-image": {
+   "endpoint_id": "blackforestlabs/flux-3/text-to-image",
+   "unit_price": 0.048,
+   "unit": "images",
+   "currency": "USD"
+  },
+  "blackforestlabs/flux-3/edit-image": {
+   "endpoint_id": "blackforestlabs/flux-3/edit-image",
+   "unit_price": 0.048,
+   "unit": "images",
+   "currency": "USD"
+  },
+  "google/nano-banana-3/layer-decomposition": {
+   "endpoint_id": "google/nano-banana-3/layer-decomposition",
+   "unit_price": 1,
+   "unit": "units",
+   "currency": "USD"
+  },
+  "google/nano-banana-3/segment": {
+   "endpoint_id": "google/nano-banana-3/segment",
+   "unit_price": 1,
+   "unit": "units",
+   "currency": "USD"
+  }
+ }
+}
