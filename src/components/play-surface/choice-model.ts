@@ -2,7 +2,9 @@
 // healing) clicked on the picture, each click one more to that target («3 · 2»), Enter sends the split as the sentence.
 // Pure; tested in tests/merge-play-2b-dm.test.mjs.
 
-export type TurnChoice = { options: readonly string[]; split?: number };
+export type TurnChoice = { options: readonly string[]; split?: number;
+  /** FIX_PLAY_1 (amendment 15-cont): a yes/no before a roll whose cost is a resource — the action and its cost, named. */
+  ask?: string };
 /** How many of the split each option holds so far (by the option's own words). */
 export type SplitCounts = Readonly<Record<string, number>>;
 
@@ -14,7 +16,15 @@ export function choiceOf(value: unknown): TurnChoice | null {
     .map((option) => option.trim()).filter(Boolean))].slice(0, 6);
   if (options.length < 2) return null;
   const split = typeof row.split === "number" && Number.isInteger(row.split) && row.split >= 2 && row.split <= 12 ? row.split : undefined;
-  return split ? { options, split } : { options };
+  const ask = typeof (row as { ask?: unknown }).ask === "string" ? ((row as { ask: string }).ask).replace(/\s+/gu, " ").trim().slice(0, 160) : "";
+  return { options, ...(split ? { split } : {}), ...(ask && !split ? { ask } : {}) };
+}
+
+/** FIX_PLAY_1: what a yes/no chip puts in the box — the answer with the action it answers («Yes — spend the rod's daily
+ * fireball on the boat?» reads as the player's line «Yes: spend the rod's daily fireball on the boat.»). */
+export function askAnswer(ask: string, option: string): string {
+  const action = ask.replace(/\?+\s*$/u, "").trim();
+  return action ? `${option}: ${action.charAt(0).toLocaleLowerCase()}${action.slice(1)}.` : option;
 }
 
 export const splitUsed = (counts: SplitCounts) => Object.values(counts).reduce((sum, value) => sum + value, 0);

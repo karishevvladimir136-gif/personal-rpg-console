@@ -2933,7 +2933,9 @@ function choiceOf(value: unknown): { choice?: NonNullable<DmLoopMeta["choice"]> 
   const options = [...new Set((Array.isArray(row.options) ? row.options : []).map((option) => str(option).trim()).filter(Boolean))].slice(0, 6);
   if (options.length < 2) return {};
   const split = int(row.split);
-  return { choice: { options, ...(split !== null && split >= 2 && split <= 12 ? { split } : {}) } };
+  // FIX_PLAY_1 (amendment 15-cont): a question before a roll whose cost is a resource — the action and its cost, named.
+  const ask = str((value as { ask?: unknown }).ask).replace(/\s+/gu, " ").trim().slice(0, 160);
+  return { choice: { options, ...(split !== null && split >= 2 && split <= 12 ? { split } : {}), ...(ask ? { ask } : {}) } };
 }
 
 function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result: DmLoopReceiptResult; meta: DmLoopMeta } {

@@ -73,7 +73,8 @@ test("the tools: item takes a rule; finish_turn takes the player's choice (optio
   const item = dmLoopTools.find((tool) => tool.name === "item");
   assert.deepEqual(Object.keys(item.parameters.properties.rule.properties), ["bonus", "damage", "damageType", "property"]);
   const finishTool = dmLoopTools.find((tool) => tool.name === "finish_turn");
-  assert.deepEqual(Object.keys(finishTool.parameters.properties.choice.properties), ["options", "split"]);
+  // FIX_PLAY_1 Amendment 15-cont: the yes/no chip before a roll whose cost is a resource.
+  assert.deepEqual(Object.keys(finishTool.parameters.properties.choice.properties), ["options", "split", "ask"]);
   assert.equal(itemRuleOf({ bonus: 1, damage: "1d4", damageType: "fire" }) !== null, true);
   assert.equal(ruleLine({ bonus: 1, damage: "1d4", damageType: "fire" }), "+1, +1d4 fire");
   assert.equal(ruleLine({ bonus: 1, damage: "1d4", damageType: "огонь" }, "ru"), "+1, +1к4 огонь");

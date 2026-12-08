@@ -60,6 +60,8 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       damageType: opt(str("kind attack: the damage type (огонь, рубящий, fire) for resistances.", 40)),
       ranged: opt({ type: "boolean", description: "kind attack: a ranged weapon or spell attack." }),
       heroicInspiration: opt({ type: "boolean", description: "The player spends the hero's Heroic Inspiration: this roll rerolls that die of the hero's; the server spends it." }),
+      ruling: opt({ ...object({ check: str("The check and why («Arcana, normal: no Detect Magic in the book»).", 160), cost: str("What it costs («your full attention until the constable reaches the lamp»).", 160),
+        ceiling: str("The most it can give («where, not what»).", 160) }), description: "An improvised action's ruling, shown on the card instead of the prose." }),
     }),
   },
   {
@@ -411,6 +413,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       choice: opt({ ...object({
         options: { type: "array", minItems: 2, maxItems: 6, items: str("One option in the player's words («the cultist by the door», «the left door»).", 60) },
         split: opt({ type: "integer", minimum: 2, maximum: 12, description: "When the choice is a split (darts, healing): how many to split." }),
+        ask: opt(str("A yes/no before a roll whose cost is a resource: the action and its cost («Spend the rod's daily fireball on the boat?»); options [\"Yes\",\"No\"].", 160)),
       }), description: "Only when the turn ends on a choice that is the player's (targets, a split, a door, a slot level): its options." }),
     }),
   },
