@@ -79,9 +79,13 @@ The owner's claim is a regression: «раньше было лучше». Do not 
    subject-verb-object, present tense, one sensory detail per sentence, a companion line that offers two concrete
    actions, no idiom, no fragment — with **our** content (the three scraped squares, the chalked destination, the
    knot named: things from the records, which their text never has). «Their form, our matter.»
-8. **Score each answer** on seven lines, by the stage's own reading and by one Haiku pass with the rubric (≈ $0.2):
-   **sentence shape** (mean length ≤ 16 words, ≥ 80 % simple sentences, 0 fragments); **specificity** (named things
-   that resolve to a record — so a lean variant cannot win by going generic);
+8. **Score each answer** on eight lines, by the stage's own reading and by one Haiku pass with the rubric (≈ $0.2):
+   **sentence shape** (mean length ≤ 16 words, ≥ 80 % simple sentences, 0 fragments); **visual concreteness** —
+   adjectives of material, colour and size on concrete nouns («heavy metal stamp», «black ink», «red wax») count
+   **for** a turn (the owner, 00:26: «они очень визуально говорят, мне это нравится… иногда таверна есть
+   таверна»), figurative phrasing and inversion count against; **specificity** (named things that resolve to a
+   record — so a lean variant cannot win by going generic, and the two lines together say: plain visual words,
+   and our things);
    whole sentences in speech (no fragment runs: «Might keep them off. Might bring them in to look.»); no invented
    idiom (a phrase a dictionary does not hold: «it's my name on the next line»); no dialect contractions («I'll
    not», «half seven»); words per turn; a told outcome where there was a roll. The table goes in the report. Where (b), (c) or (e) is clearly better on the first three lines, that is the regression and the report names it; if (e) wins outright, the layer's register and voice blocks are the thing to cut, and DM_PROMPT_DIET_1 starts from (e).
