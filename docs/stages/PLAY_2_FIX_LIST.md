@@ -190,6 +190,14 @@ machine (RTX 5070, Edge):
   named, never visited: item 5's candidate), the knot named by the companion in two words. Plain done right, ~230
   words for a direct question. So the outcome **existed** on turn 1 and the turn stopped at the card: the
   server-side check returning «tell what came of the roll» will get it without a second player turn.
+- **Turn 3 (23:14) — a mixed message routed to companion talk.** «Tamsin, keep the yard book for now. I go back up
+  to Pryce … and ask him two things» went to the companion channel (the ribbon header shows the companion's name
+  and avatar, not the hero's): she took the book (the record moved — item 6 is set up), answered in character, and
+  the layer appended «*(Out of game: you walk up to Pryce and his answers come in the next story turn.)*». Graceful,
+  and a stop for the player: one action sent, half of it done plus an instruction. Fix in the router: a message
+  with an action beyond speaking («I go», «I ask him», «I take») is a **story turn**, and the story DM voices the
+  companion's reply inside it; only a pure address with no action goes to the talk channel. And an out-of-game
+  note is an interface line under the prose, never italic text inside it.
 
 ## G. Order after the game
 
