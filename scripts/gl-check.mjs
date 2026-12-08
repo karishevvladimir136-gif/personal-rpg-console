@@ -168,6 +168,27 @@ export function expandedSize(source, { defines = {}, limit = UNROLL_LIMIT } = {}
   return { tokens: tokens.length, total: outside + costOf("main"), functions: perFunction };
 }
 
+/** Every `break` inside a loop that is itself inside another loop of the same function: ANGLE compiles such a shader
+ * for Direct3D 11 at the slowest optimisation level. The text round each, for the message. */
+export function nestedBreaks(source) {
+  const tokens = tokenize(preprocess(source));
+  const loops = [];
+  for (let i = 0; i < tokens.length; i++) {
+    if ((tokens[i] === "for" || tokens[i] === "while") && tokens[i + 1] === "(") loops.push([i, statementEnd(tokens, closing(tokens, i + 1, "(", ")") + 1)]);
+  }
+  const found = [];
+  tokens.forEach((token, i) => {
+    if (token === "break" && loops.filter(([from, to]) => from < i && i <= to).length >= 2) found.push(tokens.slice(Math.max(0, i - 12), i + 2).join(" "));
+  });
+  return found;
+}
+const TYPES = new Set(["void", "bool", "int", "uint", "float", "vec2", "vec3", "vec4", "ivec2", "ivec3", "ivec4", "uvec2", "uvec3", "uvec4", "bvec2", "bvec3", "bvec4", "mat2", "mat3", "mat4"]);
+/** How many places in the program call `name` (its definition aside): each is one more inlined copy on Direct3D 11. */
+export function callSites(source, name) {
+  const tokens = tokenize(preprocess(source));
+  return tokens.filter((token, i) => token === name && tokens[i + 1] === "(" && !TYPES.has(tokens[i - 1]) && tokens[i - 1] !== ".").length;
+}
+
 // ---- the programs and their frames -----------------------------------------------------------------------------------
 // A frame: the canvas size, the uniforms (as the renderers set them), the textures (synthetic, made in the page by a
 // seeded formula, or given as bytes), and where to sample three pixels (from the top-left). Every program gets frames
