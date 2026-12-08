@@ -152,6 +152,8 @@ const OUTCOME_EN = new RegExp(`(?<![\\p{L}])(?:${[
   "nothing", "manage(?:s|d)?", "succeed(?:s|ed)?", "works", "worked", "hits?", "miss(?:es|ed)?", "lands?", "landed", "connects?", "connected",
   "opens?", "opened", "gives? way", "gave way", "clicks?", "comes? up", "turns? up", "reveals?", "revealed", "convinc(?:e|es|ed)", "believes?",
   "refuses?", "refused", "agrees?", "agreed", "resists?", "resisted", "dodges?", "dodged", "breaks?", "broke", "knows?", "knew",
+  // an evasion told by its motion («ducks under the oar», «the blade goes wide»)
+  "ducks?", "ducked", "sidesteps?", "sidestepped", "evades?", "evaded", "goes wide", "went wide", "slips? (?:under|past|aside)", "slipped (?:under|past|aside)",
   // a finding told as a state of things («three crates are gone», «the shelf is empty»)
   "gone", "missing", "empty", "nobody", "no one",
   // a move that works or not («the courtyard stays quiet; he slips inside»)
@@ -163,7 +165,7 @@ const OUTCOME_EN = new RegExp(`(?<![\\p{L}])(?:${[
   // an answer in a gesture («she nods»), a sound that gives a move away or does not («the hinge does not creak»)
   "nods?", "nodded", "shakes? (?:his|her|their|its) head", "shook (?:his|her|their|its) head", "creak(?:s|ed)?", "noiseless(?:ly)?",
 ].join("|")})(?![\\p{L}])`, "iu");
-const OUTCOME_RU = /(?<![\p{L}])(?:наход|нашл|нашёл|видит|видишь|увид|замеча|замет|понима|понял|поняла|узна|чита|прочит|различа|разгляд|чувству|почувств|слыш|услыш|удаётся|удается|удалось|получа|получилось|не мож|не смог|не выход|не вышло|ничего|ни следа|попада|попал|промах|поддаётся|поддается|подда|открыва|открыл|сдаёт|сдает|верит|повер|соглаша|согласил|отказыва|отказал|уклоня|уклонил|выдерж|слома|знает|знаешь|узнаёт|узнает|тихо|незамет|проскальз|проскольз|удач|неудач|кива|кивну|качает головой|скрип|бесшумн|беззвучн|входит|вошёл|вошел|вонза|ранит|ранен|ранил|задева|задел|рассека|рассёк|оседает|осел|падает|упал|валится|шатается|пошатну|кровь|кровит|отскакивает|соскальз)/iu;
+const OUTCOME_RU = /(?<![\p{L}])(?:наход|нашл|нашёл|видит|видишь|увид|замеча|замет|понима|понял|поняла|узна|чита|прочит|различа|разгляд|чувству|почувств|слыш|услыш|удаётся|удается|удалось|получа|получилось|не мож|не смог|не выход|не вышло|ничего|ни следа|попада|попал|промах|поддаётся|поддается|подда|открыва|открыл|сдаёт|сдает|верит|повер|соглаша|согласил|отказыва|отказал|уклоня|уклонил|выдерж|слома|знает|знаешь|узнаёт|узнает|тихо|незамет|проскальз|проскольз|удач|неудач|кива|кивну|качает головой|скрип|бесшумн|беззвучн|входит|вошёл|вошел|вонза|ранит|ранен|ранил|задева|задел|рассека|рассёк|оседает|осел|падает|упал|валится|шатается|пошатну|кровь|кровит|отскакивает|соскальз|уходит под|уходит от|ушёл под|ушел под|ушёл от|ушел от|уворач|увернул|пригиба|пригнул|ныряет под|нырнул под)/iu;
 
 /** Each card's verdict against the told text: told when a sentence after the card names its subject or an outcome word;
  * `last` when no prose at all follows the card. Out-of-game notes are not prose. */

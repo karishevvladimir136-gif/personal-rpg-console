@@ -129,9 +129,11 @@ test("the model that ends on a roll without narrating its outcome is asked once;
     const row = await c.row(played.input.operationId);
     assert.match(row.narration, /Ворот скрипит/);
     assert.equal(played.model.requests.length, 3);
-    const asked = played.model.requests[2].messages.filter((m) => m.role === "user" && /saw the roll/.test(m.text));
+    // FIX_PLAY_1: the ask is the refused finish_turn («the roll's outcome is not told»), sent back once as its result.
+    const asked = played.model.requests[2].messages.flatMap((m) => m.role === "tool_results" ? m.results : [])
+      .filter((r) => r.isError && /The roll's outcome is not told/.test(r.output));
     assert.equal(asked.length, 1, "asked once");
-    assert.ok(row.checkpoint.dmLoop.diagnostics.some((row) => row.kind === "outcome_asked"));
+    assert.ok(row.checkpoint.dmLoop.diagnostics.some((row) => row.kind === "outcome_retry" && row.refused));
   } finally { await c.f.db.close(); }
 });
 

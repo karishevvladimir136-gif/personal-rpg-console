@@ -88,6 +88,16 @@ test("Part 1: Russian — the subject by its stem, an outcome word", () => {
   assert.equal(outcomeVerdicts("Ты закрываешь глаза.", [{ checkId: "x", at: 20, title: "Магия: почувствовать чары" }], "ru")[0].told, false);
 });
 
+test("Part 1: an evasion told by its motion is a told outcome (EN and RU); a bare movement is not", () => {
+  const card = (title, at) => [{ checkId: "e", at, title }];
+  const ru = "Весло свистит над шлемом. Рэй уходит под удар.";
+  assert.equal(outcomeVerdicts(ru, card("увернуться от весла", "Весло свистит над шлемом.".length), "ru")[0].told, true);
+  const en = "The oar whistles over the helmet. Rowan ducks under the swing.";
+  assert.equal(outcomeVerdicts(en, card("Dexterity save: the oar", "The oar whistles over the helmet.".length), "en")[0].told, true);
+  assert.equal(outcomeVerdicts("The cutlass flashes. It goes wide by a hand.", card("Attack: the cutlass", "The cutlass flashes.".length), "en")[0].told, true);
+  assert.equal(outcomeVerdicts("The oar swings. Rowan steps to the rail.", card("Dexterity save: the oar", "The oar swings.".length), "en")[0].told, false);
+});
+
 test("Part 1: the retry's note carries the reason and the card, in the campaign's instructions language", () => {
   const en = outcomeRetryMessage("en", ["Investigation: look along the gap: 15 vs DC 10 — success"], "dm");
   assert.match(en, /^The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register\./);

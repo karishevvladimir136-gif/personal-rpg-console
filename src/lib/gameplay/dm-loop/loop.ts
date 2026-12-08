@@ -656,7 +656,10 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             });
             if (rejected.length) {
               diagnostic({ kind: "records_retry_asked", calls: rejected.map((row) => row.name) });
-              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow }) });
+              // FIX_PLAY_1: a finish_turn refused in this round for an untold roll is the same ask as «narrate the outcome»,
+              // so the note must not forbid the text either.
+              const outcomeRefusedNow = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === OUTCOME_REFUSED));
+              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow || outcomeRefusedNow }) });
               shadow.finished = false;
             }
           }
