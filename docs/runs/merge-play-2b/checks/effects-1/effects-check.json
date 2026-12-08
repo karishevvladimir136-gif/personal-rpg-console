@@ -1,11 +1,11 @@
 {
  "base": "http://127.0.0.1:3118",
- "at": "2026-12-08T04:11:57.980Z",
+ "at": "2026-12-08T04:25:40.574Z",
  "steps": [
   {
    "name": "desktop: the turn's state goes in and comes back drawn",
    "ok": true,
-   "ms": 4821,
+   "ms": 4389,
    "effectsQueued": 9
   },
   {

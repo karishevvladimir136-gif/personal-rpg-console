@@ -81,7 +81,7 @@
 .changesList { display: flex; flex-direction: column; gap: 6px; }
 .changesPeek { color: #cbbfa6; font-size: 13px; }
 .changeText { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.pendingWord { color: #e0b56a; font-size: 12px; letter-spacing: 0.02em; }
+.pendingWord { color: #e0b56a; font-size: 13px; letter-spacing: 0.02em; }
 .change[data-tone="changed"] .changeMark { background: #c8a25a33; color: var(--brass-hi, #e7c47d); }
 .change[data-tone="pending"] { border-style: dashed; border-color: #e0b56a88; }
 .change[data-tone="pending"] .changeMark { background: #e0b56a22; color: #e0b56a; }
@@ -121,13 +121,13 @@
 .initRow { display: grid; grid-template-columns: 18px 34px 1fr auto auto; align-items: center; gap: 8px; padding: 3px 6px; border-left: 3px solid var(--init-side); border-radius: 6px;
   background: linear-gradient(90deg, color-mix(in srgb, var(--init-side) 22%, transparent), transparent 70%); }
 .initRow[data-hero="1"] .initName { color: var(--gold, #c8a25a); }
-.initOrder { color: #e8dcc4aa; font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+.initOrder { color: #e8dcc4aa; font-size: 13px; font-variant-numeric: tabular-nums; text-align: center; }
 .initToken { display: grid; place-items: center; width: 34px; height: 38px; }
 .initToken img { width: 32px; height: 32px; border: 2px solid var(--init-side); border-radius: 50%; object-fit: cover; }
 .initFigure { display: block; }
 .initName { overflow: hidden; color: #f3ead8; font-size: 14px; white-space: nowrap; text-overflow: ellipsis; }
 .initDie { position: relative; display: inline-grid; animation: init-roll 0.7s cubic-bezier(.2,.8,.3,1) both; animation-delay: var(--init-delay); }
-.initBadge { position: absolute; right: -8px; bottom: -4px; min-width: 20px; padding: 1px 4px; border-radius: 999px; background: var(--init-side); color: #fff; font-size: 10px; font-style: normal; font-weight: 700; text-align: center; box-shadow: 0 1px 3px #0009; }
+.initBadge { position: absolute; right: -10px; bottom: -5px; min-width: 22px; padding: 0 4px; border-radius: 999px; background: var(--init-side); color: #fff; font-size: 13px; font-style: normal; font-weight: 700; text-align: center; box-shadow: 0 1px 3px #0009; }
 .initTotal { min-width: 40px; color: #f3ead8; font-size: 15px; font-variant-numeric: tabular-nums; text-align: right; }
 @keyframes init-roll { 0% { opacity: 0; transform: rotate(-200deg) scale(0.4); } 70% { opacity: 1; transform: rotate(12deg) scale(1.08); } 100% { opacity: 1; transform: none; } }
 .initiative[data-reduced="1"] .initDie { animation: none; }

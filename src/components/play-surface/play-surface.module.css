@@ -122,7 +122,7 @@
 .choiceChip { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid #c8a25a99; border-radius: 999px; background: #1d1813; color: #f3ead8; font: inherit; font-size: 14px; cursor: pointer; }
 .choiceChip:hover:not(:disabled) { border-color: #e7c47d; }
 .choiceChip:disabled { opacity: 0.55; cursor: default; }
-.choiceCount { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #e7c47d; color: #14110e; font-size: 12px; }
+.choiceCount { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: #e7c47d; color: #14110e; font-size: 13px; }
 .choiceSplit { display: inline-flex; align-items: center; gap: 8px; color: #e7c47d; font-size: 14px; }
 .choiceSplit small { color: #cbbfa6; }
 .choiceSend { min-height: 30px; padding: 2px 12px; border: 1px solid #e7c47d; border-radius: 6px; background: #e7c47d22; color: #f3ead8; font: inherit; cursor: pointer; }
@@ -130,5 +130,5 @@
 /* MERGE_PLAY_2B: names in the ribbon link to their records; a companion's line carries its avatar chip. */
 .nameLink { color: inherit; text-decoration: underline dotted #c8a25a99; text-underline-offset: 3px; }
 .nameLink:hover { color: #e7c47d; }
-.speaker { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-right: 6px; overflow: hidden; vertical-align: -5px; border: 1px solid #64a998; border-radius: 50%; background: #23302c; color: #cfe6dd; font-size: 11px; font-weight: 700; }
+.speaker { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 6px; overflow: hidden; vertical-align: -6px; border: 1px solid #64a998; border-radius: 50%; background: #23302c; color: #cfe6dd; font-size: 13px; font-weight: 700; }
 .speaker img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
