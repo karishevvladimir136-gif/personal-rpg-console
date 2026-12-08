@@ -30,6 +30,7 @@ import { Plate, registry as r, useCopy } from "../registry/primitives";
 import s from "./live2d.module.css";
 import { SceneFrame, ScenePlay } from "./scene-play";
 import { SceneMismatches } from "./scene-mismatches";
+import { useWorldSheet, withWorldCrumb, WorldLevel } from "./world/world-level";
 
 // The 2D Live screen (docs/stages/LIVE2D_1.md): the painted region with the party
 // marker and travel, the town with its districts, the scene with hotspots. The
@@ -151,7 +152,9 @@ export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2
   const opening = useMemo(() => (entry === "map" ? live2dMapOpening : live2dOpeningLevel)(tree, placements, currentId), [entry, tree, placements, currentId]);
   const level = position?.level ?? opening.level;
   const focusId = position ? position.focusId : currentId;
-  const crumbs = useMemo(() => live2dCrumbs(tree, placements, focusId), [tree, placements, focusId]);
+  // WORLD_1: with a world sheet the map has a world level — the engine's world and one zoom down from it
+  const world = useWorldSheet(campaignId, !!preview, snapshot.publicState.revision);
+  const crumbs = useMemo(() => withWorldCrumb(live2dCrumbs(tree, placements, focusId), world), [tree, placements, focusId, world]);
   const anchorId = level === "scene" ? focusId : crumbs.find((row) => row.level === level)?.anchorId ?? null;
   const view = useMemo(() => live2dView(tree, placements, level, anchorId, focusId), [tree, placements, level, anchorId, focusId]);
   const tracked = useMemo(() => trackedPlaceIds(snapshot), [snapshot]);
@@ -294,7 +297,8 @@ export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2
   };
 
   let body: React.ReactNode;
-  if (level === "world" || level === "region") {
+  if (level === "world" && world) body = <WorldLevel world={world} tree={tree} placements={placements} board={board} currentId={currentId} language={language} onIntent={intent} />;
+  else if (level === "world" || level === "region") {
     const regionMap = level === "region" ? regionMapOf(board, view.anchorId) : null;
     const art = level === "region" ? urlFor(regionMap?.pictureId ?? null) : view.anchorId ? anchorUrl({ kind: "location", id: view.anchorId }, "location") : null;
     const marks = level === "region" ? regionMarks : { pins: view.pins, inner: [] as MapMarker[] };
