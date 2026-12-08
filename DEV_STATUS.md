@@ -8,6 +8,50 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## VIEWS_1 — the three views of the game screen (`claude/views-1`) — 2026-12-08
+
+Branch `claude/views-1` from `origin/claude/play-2b`, with hotfix f528635e (fast-forward). Implementation complete
+(Parts 1–6 of `docs/stages/VIEWS_1.md`, with the amendments of 23:59, 00:11, 00:18 and 00:22); **owner acceptance
+pending**. Report `docs/runs/views-1-report.md`; progress `docs/runs/views-1-progress.md`.
+
+- **Map tab: the place from above.**
+  - Built from the place's composition, on the battle renderer, with rulers, hover, hotspots and the walk.
+  - Every person present is a disc on their cell: a portrait disc, or the initial in the side's colour.
+- **Scene tab: the painting, still.**
+  - The image has no GL. Tokens and hotspot rings are page elements; the tooltip flips at the right edge.
+  - The ribbon runs in time order.
+  - The place repaints only on a new hour band or a change of weather.
+- **Town tab.**
+  - The settlement map fills its pane, with the hero's disc on the current stop.
+  - It has 20 × 12 rulers, and the hover names the square.
+  - A place's own things stay off the town tier.
+- **Pictures.**
+  - «Draw a frame» draws once and changes no setting; «Frames: every turn / on request» sits beside it.
+  - The opening batch (profiles first, one at a time, within the cap) is on by default.
+  - Spells are round emblems.
+  - The turn frame takes the «item» reference role.
+  - One additive migration: `202612080911_views_1_opening_batch.sql`.
+- **«Story», a fourth layout.**
+  - The menu folds to icons; a centred 504 px story column; the input as a card with the model, register and
+    «Continue» chips.
+  - A 360 px rail: the place from above, the scene's thumbnail, the party's cards.
+- **`npm run gl:check`** measures each remaining GL program's link time in the owner's own browser.
+- **Areas:**
+  - `src/lib/live2d-gl/{place-top-down,tip-place}.ts`
+  - `src/lib/live2d/engine/region-grid.ts`
+  - `src/components/live2d/engine/{gl-place-map,gl-region}.tsx`
+  - `src/components/play-surface/*`
+  - `src/components/registry/{shell,game-screen,live-frames,frames-switch}.tsx`
+  - `src/lib/visual-frame/*`
+  - `scripts/views-1/*`
+  - tests: `tests/views-1.test.mjs`
+- **Verification:**
+  - Headless 46/46 at 1440×900 on a synthetic campaign.
+  - Typecheck, zero-warning lint and build pass.
+  - Full suite on ba226921: result in the report.
+  - Paid: 19 pictures, $0.323 of $2.
+  - The GL check in the container ran on SwiftShader only; the owner's real-GPU run is listed in the report.
+
 ## MERGE_PLAY_2B — effects into the play branch, and the late amendments (`claude/play-2b`) — 2026-12-08
 
 Branch `claude/play-2b` from `origin/claude/play-2`. Implementation complete (Parts 1–4 of
