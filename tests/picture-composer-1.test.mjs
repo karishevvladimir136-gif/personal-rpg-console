@@ -101,3 +101,32 @@ test("Part 2: the server wiring — the action, no automatic check, the aspect i
   const compose = service.slice(service.indexOf("export async function composeFrameWith"), service.indexOf("const composeDeps"));
   assert.doesNotMatch(compose, /anthropicApiKey|buildShot|buildBrief|directFrame/);
 });
+
+test("Part 1: the panel on the game screen — the Classic turn tools, the Story toolbar, the picture panel; its rows, style, model, aspect, line, the priced button", () => {
+  const panel = src("src/components/registry/picture-composer.tsx");
+  for (const id of ["compose-open", "picture-composer", "compose-row", "compose-style", "compose-model", "compose-aspect", "compose-line", "compose-hint", "compose-draw", "compose-budget"])
+    assert.match(panel, new RegExp(`data-testid="${id}"`), `the panel has ${id}`);
+  // the rows from the records, the defaults and the budget of the model chosen; the style card always on, never uploaded here
+  assert.match(panel, /composerRows\(\{ snapshot: data, board, peopleIds, heroId, narration, model: pickedId \}\)/);
+  assert.match(panel, /<input type="checkbox" checked disabled aria-label=\{c\("Стиль кампании — всегда", "The campaign's style — always"\)\} \/>/);
+  assert.doesNotMatch(panel, /type="file"/, "no upload in the panel");
+  // the frames' model and a cheaper one beside it, priced before the button; the button carries the live price
+  assert.match(panel, /\[offer\.frames, \.\.\.\(offer\.cheaper \? \[offer\.cheaper\] : \[\]\)\]\.map/);
+  assert.match(panel, /data-testid="compose-draw" data-price-micros=\{model\.priceUsdMicros\}/);
+  assert.match(panel, /`Draw · \$\{priceLabel\(model\.priceUsdMicros, model\.exact\)\}`/);
+  assert.match(panel, /COMPOSER_ASPECTS\.map/);
+  assert.match(panel, /maxLength=\{COMPOSER_LINE_MAX\}/);
+  // the hand's choice goes as pictures.compose for the current turn; a toggled row's anchor is the reference
+  assert.match(panel, /pictures\.send\("pictures\.compose", choice\)/);
+  assert.match(panel, /const choice = \{ operationId: turnId, people: peopleOn\.map\(\(row\) => row\.id\), placeId: rows\.place && isOn\(rows\.place\) \? rows\.place\.id : null,/);
+  // the three openers
+  assert.match(src("src/components/registry/game-screen.tsx"), /<PictureComposer data=\{data\} play=\{play\} live=\{live\} where="tools" \/>/);
+  assert.match(src("src/components/registry/live-frames.tsx"), /<PictureComposer data=\{data\} play=\{play\} live=\{live\} where="panel" \/>/);
+  const surface = src("src/components/play-surface/play-surface.tsx");
+  assert.match(surface, /<PictureComposer data=\{data\} play=\{play\} live=\{liveView\} where="story" className=\{s\.toolChip\} onQueued=/);
+  assert.match(surface, /<StoryTools [^>]*composer=\{storyComposer\}/);
+  assert.match(src("src/components/play-surface/story-rail.tsx"), /\{composer\}\n {4}<\/span>/);
+  // Story: the picture opens over the story as the scene does
+  assert.match(surface, /\{story && composed && <ComposedOverlay composed=\{composed\} onClose=\{\(\) => setComposed\(null\)\} \/>\}/);
+  assert.match(surface, /className=\{s\.sceneOverlay\} role="dialog" aria-modal="true" aria-label=\{c\("Составленный кадр", "The composed picture"\)\} data-testid="story-composed"/);
+});

@@ -1,0 +1,162 @@
+/* PICTURE_COMPOSER_1: «Compose a picture» — a dialog over the game screen. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(10, 7, 5, 0.78);
+}
+.card {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  width: min(720px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--panel, #171411);
+  box-shadow: 0 16px 40px #000c;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.head h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 20px;
+}
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.count {
+  margin-left: 6px;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: auto 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.row[data-on="1"] {
+  border-color: var(--brass-dim, #8d7142);
+  background: var(--leather-3, #221c16);
+}
+.row input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brass, #c9a25a);
+}
+.thumb,
+.thumbBlank {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+.thumbBlank {
+  display: grid;
+  place-items: center;
+  background: #0e0a08;
+  color: var(--muted);
+  font-family: var(--f-display);
+  font-size: 18px;
+}
+.rowText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.rowName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+.tag,
+.role {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tag {
+  color: var(--brass, #c9a25a);
+}
+.rowLine {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 14px;
+}
+.empty {
+  margin: 0;
+  padding: 2px 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.choices button {
+  gap: 6px;
+}
+.aspectBox {
+  display: inline-block;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+.line {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #0e0a08;
+  color: var(--text);
+  font: inherit;
+}
+.hint {
+  color: var(--muted);
+  font-size: 14px;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+}
+.blocked {
+  flex: 1 1 240px;
+  color: var(--muted);
+  font-size: 14px;
+}

@@ -33,6 +33,7 @@ import { GameplayCombat } from "../gameplay-combat";
 import { SessionPendingCompanion } from "../session-memory";
 import { currentFrameTurnId, FramesPanel, useOpeningFrame, usePictures } from "./live-frames";
 import { FramesSwitch, OpeningBatchLine } from "./frames-switch";
+import { PictureComposer } from "./picture-composer";
 import { SessionEnd } from "./session-end";
 import { useAddressee, useTurnAftermath } from "./turn-aftermath";
 import { useSessionMemory } from "../session-memory-runtime";
@@ -238,6 +239,8 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
         }}>
         <ImageIcon size={18} aria-hidden="true" />
       </button>
+      {/* PICTURE_COMPOSER_1: a picture composed by hand from the scene's records — a frame of this turn. */}
+      <PictureComposer data={data} play={play} live={live} where="tools" />
       {!preview && <FramesSwitch />}
       {(dmSettings?.depth || preview) && (
         // FIX_S4 item 6: the toggle says plainly whether it is on.

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { CampaignSnapshot, Entity } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import type { DmNarration } from "@/lib/gameplay/dm-loop/options";
@@ -74,13 +74,15 @@ export function StoryPartyCards({ data, play, portraitOf }: { data: CampaignSnap
 }
 
 /** The toolbar under the input: the DM model chip (to the settings), the register chip (plain ↔ literary, saved as the
- * DM option), «Continue» (sends «Continue.» as the turn). */
-export function StoryTools({ campaignId, dmSettings, settingsHref, canSend, onContinue }: {
+ * DM option), «Continue» (sends «Continue.» as the turn), and «Compose a picture» (PICTURE_COMPOSER_1). */
+export function StoryTools({ campaignId, dmSettings, settingsHref, canSend, onContinue, composer }: {
   campaignId: string;
   dmSettings: DmSettings | null;
   settingsHref: string;
   canSend: boolean;
   onContinue: () => void;
+  /** PICTURE_COMPOSER_1: «Compose a picture» (its chip; the picture opens over the story as the scene does). */
+  composer?: ReactNode;
 }) {
   const c = useCopy();
   const [register, setRegister] = useState<DmNarration | null>(null);
@@ -115,6 +117,7 @@ export function StoryTools({ campaignId, dmSettings, settingsHref, canSend, onCo
         title={c("Отправить «Продолжай.» как ход", "Send «Continue.» as the turn")}>
         {c("Продолжай", "Continue")} ↵
       </button>
+      {composer}
     </span>
   );
 }
