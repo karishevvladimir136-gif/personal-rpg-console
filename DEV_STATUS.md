@@ -12,7 +12,7 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 Branch `claude/wizard-polish-1` from `origin/claude/play-3` at 26d79826. Parts 1–5 of `docs/stages/WIZARD_POLISH_1.md`
 done; **owner acceptance pending**. Report `docs/runs/wizard-polish-1-report.md`; progress `-progress.md`.
-Spend $0.862 of $1.5.
+Spend $0.862 of $1.5. On c1e3f468: typecheck 0, lint 0 warnings, build ok, full suite 3,411 passed, 0 failed, 28 skipped.
 
 - **The wizard:**
   - the title is asked once;

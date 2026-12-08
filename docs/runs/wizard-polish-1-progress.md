@@ -32,3 +32,7 @@ not merged here; the planner merges after.
     **missed** ($0.442; the mark went to private notes only; `lead-turn-run1-missed.json`). Fix: the layer-1 line for
     leads in MAP_RECORDS (+ RU twin), shared by the single DM and the bookkeeper. Re-run ($0.418): thread
     **«O.H.P.» on the Crates** written in the same turn (`lead-turn.json`). Tests `tests/wizard-polish-1-journal.test.mjs` 6/6.
+- **Part 5 (proof) — done.** On c1e3f468: typecheck 0 errors, lint 0 warnings, build ok, full suite 3,411 passed, 0 failed,
+  28 skipped (3,439). Headless: wizard walk 27/27, sheet and inventory 15/15, face chip 17/17. Screenshots at 2x in
+  `docs/runs/wizard-polish-1/`. Two names matching the owner's game record were replaced (Abel Thorne, Brenna Holt).
+  Report `docs/runs/wizard-polish-1-report.md`. Stopped: the «Needs the owner» list is for the planner's room.

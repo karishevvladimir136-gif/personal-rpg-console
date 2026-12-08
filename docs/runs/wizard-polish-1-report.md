@@ -6,7 +6,7 @@
   journal's first page **pass** (item 13 missed on the first real turn; the layer-1 line for leads fixed it, proven on
   a second turn) · 5 proof **pass**.
 - **Checks:** wizard walk 27/27 · sheet and inventory 15/15 · face chip 17/17 in 2D, hybrid, classic, story · typecheck 0
-  errors · lint 0 warnings · build ok · full suite SUITE_RESULT.
+  errors · lint 0 warnings · build ok · full suite 3,411 passed, 0 failed, 28 skipped (3,439).
 - **Money: $0.862 of the $1.5 ceiling** (Part 4 only; 13 calls through OpenRouter pinned to Anthropic, no fallbacks).
   Ledger `docs/runs/wizard-polish-1/ledger.jsonl`.
 - **Model:** Claude Opus 5.5 (`claude-opus-5-5`), the model this session ran on. Fable 5.2 was not offered.
@@ -155,7 +155,7 @@ the 38k-token prompt (about $0.31). Prices are OpenRouter's own figures, from th
 - Tests per item: `tests/wizard-polish-1-{wizard,sheet,face,journal}.test.mjs`. Older tests that pin source text
   (i18n, views-1, three wizard ones, `astra-first-creation-review`'s list of stubbed imports) follow the new shape;
   nothing was skipped.
-- Typecheck 0 errors; lint 0 warnings; build ok; full suite SUITE_RESULT on c1e3f468.
+- Typecheck 0 errors; lint 0 warnings; build ok; full suite 3,411 passed, 0 failed, 28 skipped (3,439) on c1e3f468.
 
 **The wizard's hero step** (`wizard-hero-step-1440.png`):
 
