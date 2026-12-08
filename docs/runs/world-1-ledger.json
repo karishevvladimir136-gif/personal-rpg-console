@@ -1,0 +1,244 @@
+{
+ "ceilingUsd": 6,
+ "guardUsd": 5.5,
+ "totalUsd": 1.838236,
+ "byPart": {
+  "Part 2": 0.637908,
+  "Part 4": 1.200328,
+  "Parts 1, 3, 5": 0
+ },
+ "calls": [
+  {
+   "at": "2026-12-08T22:40:31.183Z",
+   "what": "Part 2: the world build, first reply cut at the output limit",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 144287,
+   "inputTokens": 3850,
+   "outputTokens": 16000,
+   "cacheWrite": 0,
+   "cacheRead": 0,
+   "usd": 0.3354,
+   "priced": "openrouter",
+   "total": 0.3354
+  },
+  {
+   "at": "2026-12-08T22:42:34.213Z",
+   "what": "Part 2: the world build, second request (held)",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 123033,
+   "inputTokens": 3927,
+   "outputTokens": 14340,
+   "cacheWrite": 0,
+   "cacheRead": 0,
+   "usd": 0.302508,
+   "priced": "openrouter",
+   "total": 0.637908
+  },
+  {
+   "at": "2026-12-08T23:09:06.753Z",
+   "what": "Part 4: painting, seed 1",
+   "door": "fal",
+   "model": "fal-ai/nano-banana-pro/edit",
+   "provider": null,
+   "pinned": null,
+   "status": 200,
+   "ms": 329,
+   "inputTokens": null,
+   "outputTokens": null,
+   "cacheWrite": null,
+   "cacheRead": null,
+   "usd": 0.15,
+   "priced": "list",
+   "total": 0.787908
+  },
+  {
+   "at": "2026-12-08T23:09:33.914Z",
+   "what": "Part 4: painting, seed 2",
+   "door": "fal",
+   "model": "fal-ai/nano-banana-pro/edit",
+   "provider": null,
+   "pinned": null,
+   "status": 200,
+   "ms": 369,
+   "inputTokens": null,
+   "outputTokens": null,
+   "cacheWrite": null,
+   "cacheRead": null,
+   "usd": 0.15,
+   "priced": "list",
+   "total": 0.937908
+  },
+  {
+   "at": "2026-12-08T23:10:16.861Z",
+   "what": "Part 4: pins pass, seed 1",
+   "door": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 6887,
+   "inputTokens": 2041,
+   "outputTokens": 1125,
+   "cacheWrite": 0,
+   "cacheRead": 0,
+   "usd": 0.000767,
+   "priced": "openrouter",
+   "total": 0.938675
+  },
+  {
+   "at": "2026-12-08T23:10:22.250Z",
+   "what": "Part 4: pins pass, seed 2",
+   "door": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 5261,
+   "inputTokens": 2041,
+   "outputTokens": 885,
+   "cacheWrite": 0,
+   "cacheRead": 0,
+   "usd": 0.000647,
+   "priced": "openrouter",
+   "total": 0.939322
+  },
+  {
+   "at": "2026-12-08T23:15:23.758Z",
+   "what": "Part 4 show: the wizard builds the hero",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 27580,
+   "inputTokens": 346,
+   "outputTokens": 3011,
+   "cacheWrite": 1567,
+   "cacheRead": 0,
+   "usd": 0.069439,
+   "priced": "openrouter",
+   "total": 1.008761
+  },
+  {
+   "at": "2026-12-08T23:15:48.589Z",
+   "what": "Part 4 show: the wizard proposes the opening",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 20298,
+   "inputTokens": 4467,
+   "outputTokens": 1350,
+   "cacheWrite": 0,
+   "cacheRead": 0,
+   "usd": 0.044868,
+   "priced": "openrouter",
+   "total": 1.053629
+  },
+  {
+   "at": "2026-12-08T23:18:20.857Z",
+   "what": "Part 4 show: the world build (Oloray)",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 150561,
+   "inputTokens": 2152,
+   "outputTokens": 16323,
+   "cacheWrite": 0,
+   "cacheRead": 0,
+   "usd": 0.335068,
+   "priced": "openrouter",
+   "total": 1.388697
+  },
+  {
+   "at": "2026-12-08T23:18:20.989Z",
+   "what": "Part 4 show: the app's own hidden-layer prep on the campaign's first play",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 128548,
+   "inputTokens": 3642,
+   "outputTokens": 11471,
+   "cacheWrite": 12457,
+   "cacheRead": 0,
+   "usd": 0.343644,
+   "priced": "openrouter",
+   "total": 1.732341
+  },
+  {
+   "at": "2026-12-08T23:18:52.207Z",
+   "what": "Part 4 show: the app's own hidden-layer seeds",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "provider": "Anthropic",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "ms": 31219,
+   "inputTokens": 11666,
+   "outputTokens": 2837,
+   "cacheWrite": 0,
+   "cacheRead": 12457,
+   "usd": 0.105895,
+   "priced": "openrouter",
+   "total": 1.838236
+  }
+ ]
+}

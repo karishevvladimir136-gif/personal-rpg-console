@@ -1,0 +1,70 @@
+{
+ "world": "Oloray",
+ "hero": "Oswin Tarrow",
+ "startedAt": "2026-12-08T23:14:44.891Z",
+ "pane": "1440x900",
+ "gl": "SwiftShader (headless)",
+ "wizardMs": 64051,
+ "campaignId": "e699def7-afe0-4473-a477-30bcbb9373c9",
+ "gameMs": 8818,
+ "statuses": [
+  {
+   "status": "building",
+   "ms": 34942
+  },
+  {
+   "status": "ready",
+   "ms": 154450
+  }
+ ],
+ "readyMs": 154451,
+ "job": {
+  "ms": 150946,
+  "costUsdMicros": 335068,
+  "model": "claude-opus-5-5",
+  "error": null,
+  "issues": [],
+  "standIn": false
+ },
+ "status": "ready",
+ "firstPictureMs": 155349,
+ "worldName": "Oloray",
+ "counts": {
+  "realms": 3,
+  "places": 13,
+  "legends": 3
+ },
+ "levels": {
+  "deepest": "region",
+  "shots": [
+   {
+    "level": "region",
+    "file": "level-region.png",
+    "ms": 2146,
+    "z": "1.00",
+    "settled": "1",
+    "max": "1",
+    "world": "e699def7-afe0-4473-a477-30bcbb9373c9:1656wc3",
+    "region": "cmyp7z",
+    "town": "",
+    "firstMs": "3806",
+    "inset": "region:world"
+   },
+   {
+    "level": "world",
+    "file": "level-world.png",
+    "ms": 1976,
+    "z": "0.00",
+    "settled": "1",
+    "max": "1",
+    "world": "e699def7-afe0-4473-a477-30bcbb9373c9:1656wc3",
+    "region": "cmyp7z",
+    "town": "",
+    "firstMs": "3806",
+    "inset": "world:region"
+   }
+  ]
+ },
+ "pageErrors": [],
+ "reopenMs": 3593
+}

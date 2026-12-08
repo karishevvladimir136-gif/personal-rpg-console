@@ -100,21 +100,24 @@ or marked wild, every realm has a capital, every capital has a road or a note th
 | 1 coast first, shelf band | pass `world-land`: the sea field, a paler shelf band from the distance-to-coast field, the coast line darkest |
 | 2 chains | mountains drawn as rows of peaks along the grid's mountain cells; hills as foothills beside them |
 | 3 rivers | the sheet's river paths, thin, widening to the mouth, in the water colour; lakes as water |
-| 4 forests, desert, marsh | class textures with a scalloped edge, darker than the plain |
+| 4 forests, desert, marsh | a texture per kind of ground (forest dotted and darker than the plain, marsh dashed, desert sand); the edge follows the grid's cells, softened — not a drawn scallop |
 | 6–7 realms | pass `world-realms`: a faint tint per realm, a border line where two realms meet |
 | 8–9 capitals, roads | roads between capitals in the road colour (not the water colour), under the marks |
-| 10–12 marks, lettering | pass `world-marks`: marks by rank (capital ringed, town a dot); names as text by rank — realm wide-spaced capitals across its land, sea italic, capital larger than town — on a light ground |
-| 13 the sheet | the frame line; the compass rose in the emptiest sea corner; the title in the opposite corner |
-| 14 beyond the edge | on the region map: what lies a day's ride each way, named at the frame |
+| 10–12 marks, lettering | pass `world-marks`: marks by rank (capital ringed, town a dot); names as text by rank — a realm's name in wide-spaced capitals across its land, rivers italic, a capital's name larger than a town's — each with a dark halo so it reads over any ground; seas are not named |
+| 13 the sheet | **not drawn**: the engine's world fills its pane — no frame line, compass rose or cartouche; the world's name is on the Map page's crumb |
+| 14 beyond the edge | at town scale only (as before this stage): a way out is a mark at the edge named «→ place»; the world and region levels do not name what lies beyond |
 | 15 the unknown | fog over what nobody knows; rumoured places fainter, their names with a question mark |
 | 17 the grid | the sheet's grid is the record; the painting is laid over it and never moves it |
 | the inset (ours) | the world in the corner of the region, the region in the corner of the town; the party's region a box on the world |
 
 ## What the painter is told (Part 4)
 
-In its prompt, in these words' spirit: a map seen from straight above, north up; keep the coastline exactly — it is
-the darkest line, with a pale shelf of shallow water along it; mountains as chains of peaks where the sketch has
-them, foothills at their sides; rivers thin and blue from the mountains to the sea, never splitting; forests as dark
-scalloped masses; realms told apart only by a faint tint of the ground; roads as thin red-brown lines between the
-cities; one neat frame line with aged paper outside it and a compass rose in the empty sea; **no lettering at all**
-(the engine writes the names); nothing moved, added or removed.
+The prompt as sent is `docs/runs/world-1/paint/prompt.txt` (built by `src/lib/world/paint.ts`). In it, from the list
+above: a map seen from straight above, north up (5); the coast first and darkest, exactly where the sketch has it, with
+the pale shelf along it and the sea one calm field (1); mountains as chains of side-on peaks lit from the west with
+foothills at their sides, along the sketch's ranges (2); rivers thin, from the mountains to the sea or a lake, widening
+to the mouth (3); forests as dark scalloped masses with a tree texture (4); each realm's ground faintly its own tint (7);
+every town a small cluster of roofs and every capital a small walled city at the exact spot of its mark (10); roads as
+thin red-brown lines between them (9); **no lettering at all** (the engine writes the names); nothing moved, added or
+removed. The sheet's furniture (13) is refused on purpose — no frame, no compass rose, no ships or sea-beasts — because
+the picture must lie exactly over the grid.

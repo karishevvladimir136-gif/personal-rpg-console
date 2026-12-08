@@ -23,9 +23,18 @@ export function useWorldSheet(campaignId: string, off: boolean, revision: number
   const [world, setWorld] = useState<PublicWorld | null>(null);
   useEffect(() => {
     if (off) return;
-    let alive = true;
-    void readWorld(campaignId).then((view) => { if (alive) setWorld(view.world); }, () => {});
-    return () => { alive = false; };
+    let alive = true, timer = 0;
+    const since = Date.now();
+    // While the build runs (it starts a little after «Play»), the page asks again, so the world lands on an open map
+    // by itself; a campaign with no build yet is asked a few more times in its first minutes, then left alone.
+    const read = () => void readWorld(campaignId).then((view) => {
+      if (!alive) return;
+      setWorld(view.world);
+      if (view.status === "building") timer = window.setTimeout(read, 5000);
+      else if (view.status === "none" && Date.now() - since < 180_000) timer = window.setTimeout(read, 15_000);
+    }, () => {});
+    read();
+    return () => { alive = false; window.clearTimeout(timer); };
   }, [campaignId, off, revision]);
   return world;
 }
