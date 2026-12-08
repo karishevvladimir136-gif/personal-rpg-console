@@ -1,7 +1,7 @@
 import "server-only";
-import { anthropicApiKey, anthropicEndpoint } from "./anthropic-endpoint";
-import { QUOTABLE_MODEL, QUOTABLE_PRICE_PER_MILLION } from "../gameplay/dm-loop/quotable";
-import { fakeDmModelEnabled } from "./dm/model/fake";
+import { anthropicApiKey, anthropicEndpoint } from "./anthropic-endpoint.ts";
+import { QUOTABLE_MODEL, QUOTABLE_PRICE_PER_MILLION } from "../gameplay/dm-loop/quotable.ts";
+import { fakeDmModelEnabled } from "./dm/model/fake.ts";
 
 // WIZARD_POLISH_1: one small Haiku 5.5 call with a JSON answer (the opening's hour when no word names it; the journal's
 // first page at the opening). The same door, model and price as the quotable-line and roll checks; no thinking, low

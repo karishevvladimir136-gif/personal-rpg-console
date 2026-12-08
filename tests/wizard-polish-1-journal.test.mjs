@@ -9,20 +9,9 @@ import { readFileSync } from "node:fs";
 import { journalSeedInputOf, journalSeedRequest, openingTextOf, parseJournalSeed, seedOpeningJournal } from "../src/lib/adventures/journal-seed.ts";
 import { journalOf, questsOf } from "../src/lib/ui/campaign-view.ts";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
+import { YARD } from "../test-fixtures/wizard-polish-1/journal.mjs";
 
 const source = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-/** A synthetic opening shaped like the owner's first game (a clerk, a ledger, a knot) — nothing from the owner's records. */
-export const YARD = {
-  world: { title: "Greywater", premise: "A canal town of coal barges, steam cranes and fog, where the Combine's constables keep the locks and every crate is counted twice." },
-  name: "Edric Vane",
-  description: "Edric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.",
-  caps: ["a wizard of the tenth level", "a former tally clerk of the Combine yards"], limits: ["frail in a brawl"], item: "brass goggles",
-  adventure: "The Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation.",
-  location: "The Combine coal yard",
-  situation: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water.",
-  npc: "Abel Thorne",
-  narration: "Fog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?",
-};
 const ANSWER = {
   quest: { title: "Three crates of coal", text: "The Combine pays you to find where three crates of the yard's coal went, before the constables do." },
   leads: [
@@ -127,4 +116,14 @@ test("wired: after the opening's commit, with the catalog; the call after the re
   assert.match(seed, /try \{ after\(safe\); \} catch \{ void safe\(\); \}/u);
   assert.match(seed, /ask: \(request\) => haikuJson\(request\)/u);
   assert.doesNotMatch(seed, /outcome\.entries\.map\(\(row\) => row\.title/u, "the log carries counts and cost, never the texts");
+});
+
+test("item 13: the layer-1 line for leads — a lead named in prose is a thread in the same turn (both languages; the single DM and the bookkeeper)", async () => {
+  const { MAP_RECORDS, MAP_RECORDS_RU, DM_ROLE, BOOKKEEPER_ROLE, dmRoleText } = await import("../src/lib/gameplay/dm-loop/roles.ts");
+  // the real-DM turn without it (docs/runs/wizard-polish-1/lead-turn-run1-missed.json) put «O.H.P.» in its private notes only
+  assert.match(MAP_RECORDS, /A lead the hero now holds — a name, a mark, a word chalked on a crate, a place named but not yet reached — is a thread in the journal in the same turn \(quest create, kind thread\)/u);
+  assert.match(MAP_RECORDS, /saying only what the hero saw or heard; what it means stays in your notes; a lead already in the journal is updated, never written twice/u);
+  assert.match(MAP_RECORDS_RU, /Зацепка, которая теперь есть у героя, — имя, знак, слово мелом на ящике, место, названное, но ещё не достигнутое, — это нить в журнале в том же ходу \(quest create, kind thread\)/u);
+  for (const text of [DM_ROLE, BOOKKEEPER_ROLE]) assert.ok(text.includes(MAP_RECORDS));
+  assert.ok(dmRoleText(true).includes(MAP_RECORDS_RU));
 });

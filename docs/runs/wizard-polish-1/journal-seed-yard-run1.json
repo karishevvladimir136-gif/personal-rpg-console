@@ -1,0 +1,226 @@
+{
+ "id": "yard",
+ "what": "the owner-shaped fixture (a clerk, a ledger, a knot)",
+ "dry": false,
+ "input": {
+  "language": "en",
+  "hero": {
+   "name": "Edric Vane",
+   "sheet": "Edric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles"
+  },
+  "premise": {
+   "title": "First Adventure",
+   "text": "The Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation."
+  },
+  "opening": "Fog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?"
+ },
+ "request": {
+  "system": "You open the journal of a tabletop role-playing campaign — the hero's own notebook — at the moment the first scene is approved. From three texts — the hero's sheet (the player's own words about the hero), the adventure's premise (what the table agreed to play) and the opening scene (what the hero has just seen and heard) — write the journal's first page:\n1. quest: ONE open quest — the adventure's premise as the hero's task, as the hero knows it: a short title (2–6 words) and one or two plain sentences: what the hero is to do, for whom, and what is at stake. Null when there is no premise.\n2. leads: at most 6 open leads the hero can pull, each a short title (2–6 words) and one plain sentence:\n   - from the sheet: each hook the sheet itself names — a letter, a debt, a name, a promise, someone the hero is looking for or who is looking for the hero — one lead each; only hooks the sheet states;\n   - from the opening: each thing the opening shows that is unresolved or does not add up — a count that comes up short, a knot nobody here would tie, a stranger watching, a door that should be locked — one lead each.\nRules: only what the hero knows from these texts. A lead says what was seen or owed and why it is open — never what it means, who did it, or any answer, culprit, secret or motive the texts do not state. Nothing the three texts do not contain; no rules or game terms; no item lists; nothing about the hero's spells or gear unless the sheet makes it a hook. Every lead differs from the quest and from the other leads. Write the titles and sentences in English.\nAnswer with one JSON object only: {\"quest\": {\"title\": \"…\", \"text\": \"…\"} or null, \"leads\": [{\"title\": \"…\", \"text\": \"…\", \"from\": \"sheet\" or \"opening\"}]}",
+  "user": "HERO: Edric Vane\n\nTHE HERO'S SHEET (the player's words):\nEdric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles\n\nTHE ADVENTURE'S PREMISE («First Adventure»):\nThe Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation.\n\nTHE OPENING SCENE:\nFog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?",
+  "maxTokens": 900
+ },
+ "answer": [
+  {
+   "text": "{\"quest\": {\"title\": \"Find the Missing Coal\", \"text\": \"The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.\"}, \"leads\": [{\"title\": \"Unanswered Letter from Saltmarsh\", \"text\": \"A letter from Edric's sister in Saltmarsh remains unanswered in his coat, and its contents are not yet known to him.\", \"from\": \"sheet\"}, {\"title\": \"Forty Crowns to Mother Gale\", \"text\": \"Edric owes forty crowns to Mother Gale, the pawnbroker on Lock Street, a debt that is still outstanding.\", \"from\": \"sheet\"}, {\"title\": \"Ambrose Kell, the Foreman\", \"text\": \"Edric is looking for Ambrose Kell, the foreman who signed his dismissal, and has not yet found him.\", \"from\": \"sheet\"}, {\"title\": \"Three Crates Short\", \"text\": \"Abel Thorne's ledger counts three crates fewer than it should, and he has counted twice without explaining the gap.\", \"from\": \"opening\"}, {\"title\": \"Rope Not Tied Like a Railwayman's\", \"text\": \"The rope on the last stack is knotted in a way no railwayman would tie, and nobody has accounted for it.\", \"from\": \"opening\"}, {\"title\": \"Watchers at the Change of Shift\", \"text\": \"The notice bell rang for the change of shift as the fog lifted, and the quay's comings and goings at that hour are unexplained.\", \"from\": \"opening\"}]}",
+   "usage": {
+    "inputTokens": 967,
+    "outputTokens": 529
+   },
+   "costUsdMicros": 361,
+   "error": null,
+   "elapsedMs": 2504
+  }
+ ],
+ "outcome": {
+  "status": "written",
+  "reason": null,
+  "entries": [
+   {
+    "title": "Find the Missing Coal",
+    "description": "The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
+    "kind": "quest",
+    "from": "premise"
+   },
+   {
+    "title": "Unanswered Letter from Saltmarsh",
+    "description": "A letter from Edric's sister in Saltmarsh remains unanswered in his coat, and its contents are not yet known to him.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Forty Crowns to Mother Gale",
+    "description": "Edric owes forty crowns to Mother Gale, the pawnbroker on Lock Street, a debt that is still outstanding.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Ambrose Kell, the Foreman",
+    "description": "Edric is looking for Ambrose Kell, the foreman who signed his dismissal, and has not yet found him.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Three Crates Short",
+    "description": "Abel Thorne's ledger counts three crates fewer than it should, and he has counted twice without explaining the gap.",
+    "kind": "thread",
+    "from": "opening"
+   },
+   {
+    "title": "Rope Not Tied Like a Railwayman's",
+    "description": "The rope on the last stack is knotted in a way no railwayman would tie, and nobody has accounted for it.",
+    "kind": "thread",
+    "from": "opening"
+   },
+   {
+    "title": "Watchers at the Change of Shift",
+    "description": "The notice bell rang for the change of shift as the fog lifted, and the quay's comings and goings at that hour are unexplained.",
+    "kind": "thread",
+    "from": "opening"
+   }
+  ],
+  "questIds": [
+   "d2427100-a2e7-42f5-b180-f7804a4f9660",
+   "42aac111-95cd-4511-8447-d83b5a4f4b09",
+   "1d8d7dcc-0b2f-4939-a2d8-9c06ba26c420",
+   "a0bbe077-35f3-4236-b1fc-ba3a9c85c324",
+   "da74f5ac-5026-4c6d-838a-0e742f058788",
+   "66afaaa7-98c9-477e-8de1-845f2c02acfb",
+   "68652bde-9ccf-4275-b1c1-5a887e0e447d"
+  ],
+  "costUsdMicros": 361,
+  "usage": {
+   "inputTokens": 967,
+   "outputTokens": 529
+  }
+ },
+ "rows": [
+  {
+   "id": "1d8d7dcc-0b2f-4939-a2d8-9c06ba26c420",
+   "kind": "thread",
+   "status": "open",
+   "title": "Forty Crowns to Mother Gale",
+   "description": "Edric owes forty crowns to Mother Gale, the pawnbroker on Lock Street, a debt that is still outstanding.",
+   "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
+  },
+  {
+   "id": "42aac111-95cd-4511-8447-d83b5a4f4b09",
+   "kind": "thread",
+   "status": "open",
+   "title": "Unanswered Letter from Saltmarsh",
+   "description": "A letter from Edric's sister in Saltmarsh remains unanswered in his coat, and its contents are not yet known to him.",
+   "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
+  },
+  {
+   "id": "66afaaa7-98c9-477e-8de1-845f2c02acfb",
+   "kind": "thread",
+   "status": "open",
+   "title": "Rope Not Tied Like a Railwayman's",
+   "description": "The rope on the last stack is knotted in a way no railwayman would tie, and nobody has accounted for it.",
+   "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
+  },
+  {
+   "id": "68652bde-9ccf-4275-b1c1-5a887e0e447d",
+   "kind": "thread",
+   "status": "open",
+   "title": "Watchers at the Change of Shift",
+   "description": "The notice bell rang for the change of shift as the fog lifted, and the quay's comings and goings at that hour are unexplained.",
+   "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
+  },
+  {
+   "id": "a0bbe077-35f3-4236-b1fc-ba3a9c85c324",
+   "kind": "thread",
+   "status": "open",
+   "title": "Ambrose Kell, the Foreman",
+   "description": "Edric is looking for Ambrose Kell, the foreman who signed his dismissal, and has not yet found him.",
+   "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
+  },
+  {
+   "id": "d2427100-a2e7-42f5-b180-f7804a4f9660",
+   "kind": "quest",
+   "status": "open",
+   "title": "Find the Missing Coal",
+   "description": "The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
+   "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
+  },
+  {
+   "id": "da74f5ac-5026-4c6d-838a-0e742f058788",
+   "kind": "thread",
+   "status": "open",
+   "title": "Three Crates Short",
+   "description": "Abel Thorne's ledger counts three crates fewer than it should, and he has counted twice without explaining the gap.",
+   "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
+  }
+ ],
+ "pins": [
+  {
+   "text": "Find the Missing Coal: The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
+   "source": {
+    "id": "d2427100-a2e7-42f5-b180-f7804a4f9660",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Unanswered Letter from Saltmarsh: A letter from Edric's sister in Saltmarsh remains unanswered in his coat, and its contents are not yet known to him.",
+   "source": {
+    "id": "42aac111-95cd-4511-8447-d83b5a4f4b09",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Forty Crowns to Mother Gale: Edric owes forty crowns to Mother Gale, the pawnbroker on Lock Street, a debt that is still outstanding.",
+   "source": {
+    "id": "1d8d7dcc-0b2f-4939-a2d8-9c06ba26c420",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Ambrose Kell, the Foreman: Edric is looking for Ambrose Kell, the foreman who signed his dismissal, and has not yet found him.",
+   "source": {
+    "id": "a0bbe077-35f3-4236-b1fc-ba3a9c85c324",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Three Crates Short: Abel Thorne's ledger counts three crates fewer than it should, and he has counted twice without explaining the gap.",
+   "source": {
+    "id": "da74f5ac-5026-4c6d-838a-0e742f058788",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Rope Not Tied Like a Railwayman's: The rope on the last stack is knotted in a way no railwayman would tie, and nobody has accounted for it.",
+   "source": {
+    "id": "66afaaa7-98c9-477e-8de1-845f2c02acfb",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Watchers at the Change of Shift: The notice bell rang for the change of shift as the fog lifted, and the quay's comings and goings at that hour are unexplained.",
+   "source": {
+    "id": "68652bde-9ccf-4275-b1c1-5a887e0e447d",
+    "kind": "quest"
+   }
+  }
+ ],
+ "page": {
+  "quests": [
+   "Find the Missing Coal"
+  ],
+  "leads": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "checks": {
+  "oneCall": true,
+  "written": true,
+  "oneOpenQuest": true,
+  "leadsAreThreads": true,
+  "everyEntryPinned": true,
+  "datedToTheSession": true
+ }
+}

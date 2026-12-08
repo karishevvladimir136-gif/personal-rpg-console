@@ -1,0 +1,203 @@
+{
+ "id": "saltreach",
+ "what": "the synthetic campaign's opening (a wizard at a dockside inn; a letter, a debt, a name on the sheet)",
+ "dry": false,
+ "input": {
+  "language": "en",
+  "hero": {
+   "name": "Ilsa Venn",
+   "sheet": "Ilsa Venn, a wizard of the fifth level (Intelligence 18). I know arcana and old scripts. My old master, Oswin Hale, wrote that he would meet me at the Drowned Bell; his letter is in my spellbook, and he has not come. I owe twelve silver to Marta the net-mender. I am frail in a brawl. I carry a spellbook.\nCarries: spellbook"
+  },
+  "premise": {
+   "title": "First Adventure",
+   "text": "Find out who has been dragging crates into the Drowned Bell at night. Open choices; no fixed explanation."
+  },
+  "opening": "Rain on the shutters of the Drowned Bell. Joren, the innkeeper, wipes the bar and watches the door. The cellar door behind him has fresh tar on its hinges, though he swears nobody has been down there since spring. You can ask about the crates, look around, or order a drink."
+ },
+ "request": {
+  "system": "You open the journal of a tabletop role-playing campaign — the hero's own notebook — at the moment the first scene is approved. From three texts — the hero's sheet (the player's own words about the hero), the adventure's premise (what the table agreed to play) and the opening scene (what the hero has just seen and heard) — write the journal's first page:\n1. quest: ONE open quest — the adventure's premise as the hero's task, as the hero knows it: a short title (2–6 words) and one or two plain sentences: what the hero is to do, for whom, and what is at stake. Null when there is no premise.\n2. leads: at most 6 open leads the hero can pull, each a short title (2–6 words) and one plain sentence:\n   - from the sheet: each hook the sheet itself names — a letter, a debt, a name, a promise, someone the hero is looking for or who is looking for the hero — one lead each; only hooks the sheet states;\n   - from the opening: each thing the opening shows that is unresolved or does not add up — a count that comes up short, a knot nobody here would tie, a stranger watching, a door that should be locked — one lead each.\nRules: only what the hero knows from these texts. A lead says what was seen or owed and why it is open — never what it means, who did it, or any answer, culprit, secret or motive the texts do not state. Nothing the three texts do not contain; no rules or game terms; no item lists; nothing about the hero's spells or gear unless the sheet makes it a hook. Every lead differs from the quest and from the other leads. Write the titles and sentences in English.\nAnswer with one JSON object only: {\"quest\": {\"title\": \"…\", \"text\": \"…\"} or null, \"leads\": [{\"title\": \"…\", \"text\": \"…\", \"from\": \"sheet\" or \"opening\"}]}",
+  "user": "HERO: Ilsa Venn\n\nTHE HERO'S SHEET (the player's words):\nIlsa Venn, a wizard of the fifth level (Intelligence 18). I know arcana and old scripts. My old master, Oswin Hale, wrote that he would meet me at the Drowned Bell; his letter is in my spellbook, and he has not come. I owe twelve silver to Marta the net-mender. I am frail in a brawl. I carry a spellbook.\nCarries: spellbook\n\nTHE ADVENTURE'S PREMISE («First Adventure»):\nFind out who has been dragging crates into the Drowned Bell at night. Open choices; no fixed explanation.\n\nTHE OPENING SCENE:\nRain on the shutters of the Drowned Bell. Joren, the innkeeper, wipes the bar and watches the door. The cellar door behind him has fresh tar on its hinges, though he swears nobody has been down there since spring. You can ask about the crates, look around, or order a drink.",
+  "maxTokens": 900
+ },
+ "answer": [
+  {
+   "text": "{\"quest\": {\"title\": \"Who Moves the Crates\", \"text\": \"Find out who has been dragging crates into the Drowned Bell at night. The answer is still open, and the work is yours to uncover.\"}, \"leads\": [{\"title\": \"Oswin Hale's Missing Meeting\", \"text\": \"Your old master Oswin Hale wrote that he would meet you at the Drowned Bell, and his letter is in your spellbook, but he has not come.\", \"from\": \"sheet\"}, {\"title\": \"Marta's Twelve Silver\", \"text\": \"You owe twelve silver to Marta the net-mender, a debt you have not yet paid.\", \"from\": \"sheet\"}, {\"title\": \"Fresh Tar on the Cellar Hinges\", \"text\": \"The cellar door behind Joren has fresh tar on its hinges, though he swears no one has been down there since spring.\", \"from\": \"opening\"}, {\"title\": \"Crates Arriving at Night\", \"text\": \"Crates are being dragged into the Drowned Bell after dark, and nobody has said yet where they go or who brings them.\", \"from\": \"opening\"}, {\"title\": \"Joren Watching the Door\", \"text\": \"Joren, the innkeeper, keeps his eyes on the door while he wipes the bar, as if he expects someone or fears someone.\", \"from\": \"opening\"}]}",
+   "usage": {
+    "inputTokens": 921,
+    "outputTokens": 433
+   },
+   "costUsdMicros": 309,
+   "error": null,
+   "elapsedMs": 2225
+  }
+ ],
+ "outcome": {
+  "status": "written",
+  "reason": null,
+  "entries": [
+   {
+    "title": "Who Moves the Crates",
+    "description": "Find out who has been dragging crates into the Drowned Bell at night. The answer is still open, and the work is yours to uncover.",
+    "kind": "quest",
+    "from": "premise"
+   },
+   {
+    "title": "Oswin Hale's Missing Meeting",
+    "description": "Your old master Oswin Hale wrote that he would meet you at the Drowned Bell, and his letter is in your spellbook, but he has not come.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Marta's Twelve Silver",
+    "description": "You owe twelve silver to Marta the net-mender, a debt you have not yet paid.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Fresh Tar on the Cellar Hinges",
+    "description": "The cellar door behind Joren has fresh tar on its hinges, though he swears no one has been down there since spring.",
+    "kind": "thread",
+    "from": "opening"
+   },
+   {
+    "title": "Crates Arriving at Night",
+    "description": "Crates are being dragged into the Drowned Bell after dark, and nobody has said yet where they go or who brings them.",
+    "kind": "thread",
+    "from": "opening"
+   },
+   {
+    "title": "Joren Watching the Door",
+    "description": "Joren, the innkeeper, keeps his eyes on the door while he wipes the bar, as if he expects someone or fears someone.",
+    "kind": "thread",
+    "from": "opening"
+   }
+  ],
+  "questIds": [
+   "3127d5e7-bc9c-4ece-b13b-0f0f58a3a61e",
+   "06ae018d-43f0-4198-a5f0-9dfd1a5cd4a0",
+   "ea20f556-763d-400f-9941-25ba8f5e625d",
+   "30657b38-5884-449e-b9f8-d94639911094",
+   "e48735c1-321c-45d4-8781-0850c7cbccd6",
+   "11f0342d-a8d5-4f04-a883-86269ccc48b3"
+  ],
+  "costUsdMicros": 309,
+  "usage": {
+   "inputTokens": 921,
+   "outputTokens": 433
+  }
+ },
+ "rows": [
+  {
+   "id": "06ae018d-43f0-4198-a5f0-9dfd1a5cd4a0",
+   "kind": "thread",
+   "status": "open",
+   "title": "Oswin Hale's Missing Meeting",
+   "description": "Your old master Oswin Hale wrote that he would meet you at the Drowned Bell, and his letter is in your spellbook, but he has not come.",
+   "sinceSessionId": "aa0f7307-79f6-574b-ae43-d7834100ec75"
+  },
+  {
+   "id": "11f0342d-a8d5-4f04-a883-86269ccc48b3",
+   "kind": "thread",
+   "status": "open",
+   "title": "Joren Watching the Door",
+   "description": "Joren, the innkeeper, keeps his eyes on the door while he wipes the bar, as if he expects someone or fears someone.",
+   "sinceSessionId": "aa0f7307-79f6-574b-ae43-d7834100ec75"
+  },
+  {
+   "id": "30657b38-5884-449e-b9f8-d94639911094",
+   "kind": "thread",
+   "status": "open",
+   "title": "Fresh Tar on the Cellar Hinges",
+   "description": "The cellar door behind Joren has fresh tar on its hinges, though he swears no one has been down there since spring.",
+   "sinceSessionId": "aa0f7307-79f6-574b-ae43-d7834100ec75"
+  },
+  {
+   "id": "3127d5e7-bc9c-4ece-b13b-0f0f58a3a61e",
+   "kind": "quest",
+   "status": "open",
+   "title": "Who Moves the Crates",
+   "description": "Find out who has been dragging crates into the Drowned Bell at night. The answer is still open, and the work is yours to uncover.",
+   "sinceSessionId": "aa0f7307-79f6-574b-ae43-d7834100ec75"
+  },
+  {
+   "id": "e48735c1-321c-45d4-8781-0850c7cbccd6",
+   "kind": "thread",
+   "status": "open",
+   "title": "Crates Arriving at Night",
+   "description": "Crates are being dragged into the Drowned Bell after dark, and nobody has said yet where they go or who brings them.",
+   "sinceSessionId": "aa0f7307-79f6-574b-ae43-d7834100ec75"
+  },
+  {
+   "id": "ea20f556-763d-400f-9941-25ba8f5e625d",
+   "kind": "thread",
+   "status": "open",
+   "title": "Marta's Twelve Silver",
+   "description": "You owe twelve silver to Marta the net-mender, a debt you have not yet paid.",
+   "sinceSessionId": "aa0f7307-79f6-574b-ae43-d7834100ec75"
+  }
+ ],
+ "pins": [
+  {
+   "text": "Who Moves the Crates: Find out who has been dragging crates into the Drowned Bell at night. The answer is still open, and the work is yours to uncover.",
+   "source": {
+    "id": "3127d5e7-bc9c-4ece-b13b-0f0f58a3a61e",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Oswin Hale's Missing Meeting: Your old master Oswin Hale wrote that he would meet you at the Drowned Bell, and his letter is in your spellbook, but he has not come.",
+   "source": {
+    "id": "06ae018d-43f0-4198-a5f0-9dfd1a5cd4a0",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Marta's Twelve Silver: You owe twelve silver to Marta the net-mender, a debt you have not yet paid.",
+   "source": {
+    "id": "ea20f556-763d-400f-9941-25ba8f5e625d",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Fresh Tar on the Cellar Hinges: The cellar door behind Joren has fresh tar on its hinges, though he swears no one has been down there since spring.",
+   "source": {
+    "id": "30657b38-5884-449e-b9f8-d94639911094",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Crates Arriving at Night: Crates are being dragged into the Drowned Bell after dark, and nobody has said yet where they go or who brings them.",
+   "source": {
+    "id": "e48735c1-321c-45d4-8781-0850c7cbccd6",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Joren Watching the Door: Joren, the innkeeper, keeps his eyes on the door while he wipes the bar, as if he expects someone or fears someone.",
+   "source": {
+    "id": "11f0342d-a8d5-4f04-a883-86269ccc48b3",
+    "kind": "quest"
+   }
+  }
+ ],
+ "page": {
+  "quests": [
+   "Who Moves the Crates"
+  ],
+  "leads": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "checks": {
+  "oneCall": true,
+  "written": true,
+  "oneOpenQuest": true,
+  "leadsAreThreads": true,
+  "everyEntryPinned": true,
+  "datedToTheSession": true
+ }
+}

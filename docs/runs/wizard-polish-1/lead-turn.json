@@ -1,0 +1,191 @@
+{
+ "what": "item 13: a lead named in prose («O.H.P.» chalked on a crate) is in the journal after the DM's turn",
+ "dry": false,
+ "input": "I crouch by the crates, copy the chalk letters into my notebook, and check whether any of the lids has been opened.",
+ "journalBefore": [
+  {
+   "id": "02d0cdae-cce3-4882-bfc6-05acb7956419",
+   "kind": "thread",
+   "title": "Oswin Hale's Letter"
+  },
+  {
+   "id": "43512d22-1549-42bb-b910-5998ed449899",
+   "kind": "thread",
+   "title": "Joren's Watchful Eye"
+  },
+  {
+   "id": "78607041-c5b9-4359-843b-8a1b8d6c9ad2",
+   "kind": "quest",
+   "title": "Who Drags the Crates"
+  },
+  {
+   "id": "b2af33c7-6185-442c-83f3-97d2519d2e23",
+   "kind": "thread",
+   "title": "Twelve Silver to Marta"
+  },
+  {
+   "id": "b99dacf5-ab84-4eb1-8fd1-031f56b53a15",
+   "kind": "thread",
+   "title": "Fresh Tar on the Cellar Door"
+  }
+ ],
+ "markBefore": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "instructions": "ru"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 51533,
+ "narration": "Ilsa's pencil scratches in the cold. The letters are easy to copy: O, H, P, each followed by a firm dot, the chalk pressed hard enough to crumble on the pine. The lids are harder to read in this light.\n\nIlsa looked, but not well enough to know whether anyone has opened those crates. As far as she can tell, nobody has touched the lids since they were nailed down.",
+ "proseNamesTheMark": true,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Investigation: has any of the three lids been opened?",
+   "total": 6,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Investigation: has any of the three lids been opened?: 6 vs 10 — failure"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  },
+  {
+   "tool": "item",
+   "summary": "Gained: notebook"
+  },
+  {
+   "tool": "quest",
+   "summary": "Lead: «O.H.P.» on the Crates"
+  }
+ ],
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true,
+   "arguments": {
+    "ref": "The Drowned Bell's cellar",
+    "parentRef": "The Drowned Bell",
+    "description": "A cold cellar under the taproom that smells of tar and seawater. Against the far wall stand three new crates of pale pine, nailed shut. Each lid has «O.H.P.» chalked on it in a quick hand.",
+    "whereabouts": "below the taproom, through the door behind the bar"
+   }
+  },
+  {
+   "name": "quest",
+   "ok": true,
+   "arguments": {
+    "kind": "thread",
+    "title": "«O.H.P.» on the Crates",
+    "action": "create",
+    "description": "Three new pine crates stand in the cellar of the Drowned Bell. Each lid has «O.H.P.» chalked on it in a quick, practised hand, with a dot after each letter. Ilsa copied the mark into her notebook. To her eye, the lids look as if they have not been opened.",
+    "locationRefs": [
+     "The Drowned Bell's cellar"
+    ]
+   }
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.",
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Joren"
+    ],
+    "sceneKinds": [
+     "exploration",
+     "mystery"
+    ],
+    "threadRefs": [
+     "Who Drags the Crates",
+     "Fresh Tar on the Cellar Door",
+     "Joren's Watchful Eye"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Joren"
+    ],
+    "sceneKinds": [
+     "exploration",
+     "mystery"
+    ],
+    "threadRefs": [
+     "Who Drags the Crates",
+     "Fresh Tar on the Cellar Door",
+     "Joren's Watchful Eye"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "added": [
+  {
+   "kind": "thread",
+   "status": "open",
+   "title": "«O.H.P.» on the Crates",
+   "description": "Three new pine crates stand in the cellar of the Drowned Bell. Each lid has «O.H.P.» chalked on it in a quick, practised hand, with a dot after each letter. Ilsa copied the mark into her notebook. To her eye, the lids look as if they have not been opened."
+  }
+ ],
+ "journalNamesTheMark": [
+  {
+   "kind": "thread",
+   "title": "«O.H.P.» on the Crates",
+   "description": "Three new pine crates stand in the cellar of the Drowned Bell. Each lid has «O.H.P.» chalked on it in a quick, practised hand, with a dot after each letter. Ilsa copied the mark into her notebook. To her eye, the lids look as if they have not been opened."
+  }
+ ],
+ "verdict": "in the journal",
+ "failure": null,
+ "errors": []
+}
