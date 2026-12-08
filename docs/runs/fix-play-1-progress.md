@@ -17,3 +17,20 @@ touches `src/components/live2d/engine/*`, not only live2d-gl and the place lifec
 - `roll.ruling {check, cost, ceiling}` on the card; `finish_turn.choice.ask` → a yes/no chip naming the action.
 - Layer 1 (EN/RU): the ruling is applied in the same turn; a question only when the cost is a resource;
   the threshold rule holds in time (Amendment 16); out-of-game notes go on their own line and move under the story.
+
+## Part 3 — language measured (cap $4; spent $4.08)
+- Harness `scripts/eval/fix-play-1-language.mjs` (eval-only `promptVariant`, never stored) and scorer
+  `scripts/eval/fix-play-1-score.mjs`; records under `docs/runs/fix-play-1/language/`.
+- (a), (b), (c) ran on all four turns; (d) on t1 and t2. The guard stopped (d) t5 and tc: the call in flight crossed
+  $4 by $0.08. The Haiku scoring pass did not run. The table is in the report, by own reading.
+- Item 9 done: «terse is not elliptical», neutral English, «Period British» a separate switch (off by default), dialect
+  voice samples only with the switch on.
+
+## Part 4 — proof (cap $1; spent $0.72) and gates
+- Turn 7 (partial: stopped at the boat but carried it one step on), turn 8 (15-cont pass), the retry path: before the
+  change the real DM answered the outcome ask with a bare `finish_turn`; the retry is now a refused `finish_turn`, and
+  after it the outcome was told. Records under `docs/runs/fix-play-1/proof/`.
+- The answer to a refused `finish_turn` thinks at the turn's depth (fix run A3's rule kept; found by the full suite).
+- The interface-line case: the stand-in DM's «[stand-in: untold roll by <name>]», a PGlite loop test, the opt-in
+  Game-screen test (skips here: no Docker), and `scripts/engine/fix-play-1-check.mjs` on the synthetic turn preview.
+- Gates: see the report.

@@ -60,6 +60,7 @@ Totals on the four turns: fragments **a 6 · b 5 · c 6 · d 0** (d: no speech o
 
 ## Part 4 — proof (≤ $1) — @@GATES_SHORT@@
 - **Real-model proofs** (`docs/runs/fix-play-1/proof/`): turn 7 (partial, above), turn 8 (15-cont pass), and the Part 1 retry path. Before the refusal, the outcome stayed untold even after the ask (`d-tr-before-refusal.json`). After it, the DM wrote after the card «The failed search stands: by lantern light in this fog the ground near the gap tells you nothing more than the empty space itself.» It was told, so no interface line, and the «Outcome:» line mirrors it (`d-tr.json`).
+- **Found by the full suite:** the request that answers the refused `finish_turn` ran at the lighter continuation depth, which undid fix run A3 («narrate the outcome» thinks at the turn's own depth). Fixed: the refusal counts as that ask (0eb3399f).
 - **The interface-line case on the game screen.**
   - The stand-in DM gains one hook: «[stand-in: untold roll by <name>]» in the player's words makes it roll for that character and tell nothing after the card. A PGlite test plays that turn through the real loop: the card waits for the die, the first `finish_turn` is refused, the second is accepted and the card is marked.
   - `tests/game-screen-headless.test.mjs` now plays that turn on a sandbox and asserts the line under the card. In this container it skips: there is no Docker daemon, so no sandbox.
