@@ -19,10 +19,9 @@ const vec3 = (rgb: [number, number, number]) => `vec3(${rgb.map((v) => v.toFixed
 
 export const EFFECTS_GLSL = `
 const float FX_PI = 3.14159265;
-vec3 fxLightColor(int el) {
-${EFFECT_ELEMENTS.map((row, i) => `  if (el == ${i}) return ${vec3(LIGHT_COLOR[row])};`).join("\n")}
-  return vec3(1.0);
-}
+// SHADER_DIET_1: the colours as a table (a chain of ifs was a copy of every colour at each call site on Direct3D 11)
+const vec3 FX_LIGHT[${EFFECT_ELEMENTS.length}] = vec3[${EFFECT_ELEMENTS.length}](${EFFECT_ELEMENTS.map((row) => vec3(LIGHT_COLOR[row])).join(", ")});
+vec3 fxLightColor(int el) { return el >= 0 && el < ${EFFECT_ELEMENTS.length} ? FX_LIGHT[el] : vec3(1.0); }
 float fxPeak(int el) {
 ${EFFECT_ELEMENTS.map((row, i) => `  if (el == ${i}) return ${PEAK_SECONDS[row].toFixed(3)};`).join("\n")}
   return 0.2;
@@ -37,24 +36,40 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
   float r = length(q), a = atan(q.y, q.x);
   if (r > 1.6) return vec4(0.0);
   float u = clamp(t / max(D, 0.01), 0.0, 1.0);
+  // SHADER_DIET_1: the burst's noise, once (the Direct3D 11 compiler inlines every call): fire's flame and its smoke,
+  // the frost, the acid's rim, the wisps, the cloud — one fbm in a loop of two (2 + ROLL, see glsl.ts NOISE)
+  float n1 = 0.0, n2 = 0.0;
+  for (int j = 0; j < 2 + ROLL; j++) {
+    if ((j == 1 && el != 0) || (el != 0 && el != 1 && el != 3 && el != 6 && el != 7)) continue;
+    float v = fbm(el == 0 ? (j == 0 ? q * 2.6 + vec2(seed * 7.0, t * 2.4) : q * 1.9 + vec2(seed * 3.0, t * 0.9)) : el == 1 ? q * 5.0 + seed * 9.0
+      : el == 3 ? vec2(a * 2.0, seed) : el == 6 ? vec2(a * 1.6 + r * 3.0 - t * 2.0, r * 2.5 - t * 1.2) + seed : q * 2.2 + vec2(seed * 4.0, -t * 0.4));
+    if (j == 0) n1 = v; else n2 = v;
+  }
+  // cold's sparkle (two hashes) and acid's bubbles (three): one hash in a loop of three, the same cells
+  vec2 hc = floor(el == 1 ? q * 9.0 : q * 4.0 + vec2(0.0, t * 1.5));
+  vec3 hb = vec3(0.0);
+  for (int j = 0; j < 3 + ROLL; j++) {
+    if ((el != 1 && el != 3) || (el == 1 && j == 2)) continue;
+    hb[j] = hash(j == 0 ? hc + seed : j == 1 ? hc : hc + 3.7);
+  }
   if (el == 0) { // fire: a ball that opens fast, ragged flames that rise and die down, smoke that lingers and drifts up
     float grow = smoothstep(0.0, 0.18, t), energy = 1.0 - smoothstep(0.25, D * 0.72, t);
-    float n = fbm(q * 2.6 + vec2(seed * 7.0, t * 2.4));
+    float n = n1;
     float heat = clamp((mix(0.3, 1.0, grow) - r + (n - 0.5) * 0.75 - max(0.0, -q.y) * 0.15) * 2.6, 0.0, 1.0) * energy;
     vec4 flame = vec4(fxHeat(heat + 0.2 * (1.0 - grow)), 1.0) * smoothstep(0.02, 0.1, heat);
     float sm = smoothstep(0.35, 0.9, t) * (1.0 - smoothstep(D * 0.55, D, t));
     vec2 sq = q + vec2(0.0, t * 0.3);
-    float smoke = sm * smoothstep(0.42, 0.7, fbm(q * 1.9 + vec2(seed * 3.0, t * 0.9))) * (1.0 - smoothstep(0.55, 1.25, length(sq)));
+    float smoke = sm * smoothstep(0.42, 0.7, n2) * (1.0 - smoothstep(0.55, 1.25, length(sq)));
     return fxOver(vec4(vec3(0.15, 0.14, 0.13) * smoke * 0.8, smoke * 0.8), flame);
   }
   if (el == 1) { // cold: frost crystals in six spikes, pale and sparkling, lingering, then gone
     float env = smoothstep(0.0, 0.15, t) * (1.0 - smoothstep(D * 0.55, D, t));
     float spikes = pow(abs(cos(a * 3.0 + seed * 6.283)), 10.0);
     float crystal = (1.0 - smoothstep(0.25, 1.0, r)) + spikes * (1.0 - smoothstep(0.3, 1.1, r)) * 0.9;
-    float frost = fbm(q * 5.0 + seed * 9.0);
+    float frost = n1;
     float cov = smoothstep(0.35, 0.55, crystal * (0.55 + 0.7 * frost)) * env;
     vec3 col = mix(vec3(0.5, 0.74, 0.95), vec3(0.94, 0.98, 1.0), clamp(spikes + (1.0 - r) * 0.5, 0.0, 1.0));
-    if (hash(floor(q * 9.0) + seed) > 0.95 && sin(t * 14.0 + hash(floor(q * 9.0)) * 30.0) > 0.4) col = vec3(1.0);
+    if (hb.x > 0.95 && sin(t * 14.0 + hb.y * 30.0) > 0.4) col = vec3(1.0);
     return vec4(col, 1.0) * cov * 0.9;
   }
   if (el == 2) { // lightning: a jagged bolt from above to the target, and a white flash — a fifth of a second
@@ -62,7 +77,8 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
     float bolt = 0.0;
     if (q.y < 0.1 && q.y > -4.0) {
       float k = floor(t * 40.0);
-      float x = (noise(vec2(q.y * 2.5, seed * 13.0 + k)) - 0.5) * 0.9 + (noise(vec2(q.y * 7.0, seed * 5.0 + k)) - 0.5) * 0.3;
+      float x = 0.0; // two octaves of jag, one noise in a loop
+      for (int j = 0; j < 2 + ROLL; j++) x += (noise(j == 0 ? vec2(q.y * 2.5, seed * 13.0 + k) : vec2(q.y * 7.0, seed * 5.0 + k)) - 0.5) * (j == 0 ? 0.9 : 0.3);
       x *= smoothstep(0.1, -0.4, q.y);
       float d = abs(q.x - x);
       bolt = smoothstep(0.08, 0.02, d) + exp(-d * 9.0) * 0.5;
@@ -73,11 +89,11 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
   }
   if (el == 3) { // acid: a green splash, bubbling and popping, eating away
     float env = smoothstep(0.0, 0.1, t) * (1.0 - smoothstep(D * 0.5, D, t));
-    float edge = 0.75 + (fbm(vec2(a * 2.0, seed)) - 0.5) * 0.5;
+    float edge = 0.75 + (n1 - 0.5) * 0.5;
     float pool = 1.0 - smoothstep(edge - 0.08, edge, r);
     vec2 bq = q * 4.0 + vec2(0.0, t * 1.5); vec2 id = floor(bq); vec2 f = fract(bq) - 0.5;
-    float br = hash(id + seed) * 0.35 * (0.5 + 0.5 * sin(t * 6.0 + hash(id) * 20.0));
-    float bubble = (1.0 - smoothstep(br - 0.06, br, length(f))) * step(0.5, hash(id + 3.7)) * pool;
+    float br = hb.x * 0.35 * (0.5 + 0.5 * sin(t * 6.0 + hb.y * 20.0));
+    float bubble = (1.0 - smoothstep(br - 0.06, br, length(f))) * step(0.5, hb.z) * pool;
     vec3 col = mix(vec3(0.22, 0.48, 0.06), vec3(0.62, 0.95, 0.2), bubble + 0.3 * (1.0 - r));
     return vec4(col, 1.0) * max(pool * 0.8, bubble) * env;
   }
@@ -96,14 +112,14 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
   }
   if (el == 6) { // necrotic: dark violet wisps that wind inward
     float env = sin(FX_PI * u);
-    float wisps = smoothstep(0.5, 0.78, fbm(vec2(a * 1.6 + r * 3.0 - t * 2.0, r * 2.5 - t * 1.2) + seed));
+    float wisps = smoothstep(0.5, 0.78, n1);
     float inside = 1.0 - smoothstep(mix(1.0, 0.45, u), mix(1.1, 0.55, u), r);
     vec3 col = mix(vec3(0.08, 0.02, 0.1), vec3(0.45, 0.14, 0.55), wisps);
     return vec4(col, 1.0) * clamp(wisps * 0.9 + (1.0 - smoothstep(0.0, 0.5, r)) * 0.5, 0.0, 1.0) * inside * env;
   }
   if (el == 7) { // poison: a sickly cloud, slow to clear
     float env = smoothstep(0.0, 0.3, t) * (1.0 - smoothstep(D * 0.5, D, t));
-    float puff = smoothstep(0.38, 0.62, fbm(q * 2.2 + vec2(seed * 4.0, -t * 0.4))) * (1.0 - smoothstep(0.6, 1.15, r));
+    float puff = smoothstep(0.38, 0.62, n1) * (1.0 - smoothstep(0.6, 1.15, r));
     return vec4(mix(vec3(0.38, 0.55, 0.12), vec3(0.72, 0.85, 0.3), puff), 1.0) * puff * 0.7 * env;
   }
   if (el == 8) { // thunder: two pale shock rings, gone in half a second
@@ -117,7 +133,7 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
     float along = dot(q, dir), across = abs(q.x * dir.y - q.y * dir.x);
     float slash = (1.0 - smoothstep(0.03, 0.09, across)) * (1.0 - smoothstep(len - 0.1, len, abs(along)));
     float sparks = 0.0;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 4 + ROLL; i++) {
       float sa = ang + 1.3 + float(i) * 1.7 + hash(vec2(seed, float(i))) * 0.8;
       vec2 sp = vec2(cos(sa), sin(sa)) * (0.15 + u * 0.9);
       sparks += 1.0 - smoothstep(0.03, 0.07, length(q - sp));
@@ -145,6 +161,9 @@ float fxLight(int el, float t, float D, float s) {
   return 0.0;
 }
 
+// a missile's mote, by element (fire … poison; the rest pale)
+const vec3 FX_MOTE[8] = vec3[8](vec3(1.0, 0.6, 0.18), vec3(0.7, 0.88, 1.0), vec3(0.85, 0.9, 1.0), vec3(0.55, 0.95, 0.25),
+  vec3(0.82, 0.74, 1.0), vec3(1.0, 0.9, 0.55), vec3(0.45, 0.15, 0.55), vec3(0.62, 0.82, 0.25));
 /** A missile in flight: its head at h, flying along dir (unit), with a trail behind it of length trail; size its head's
  * radius; p, h in the same units. Steel is an arrow (a shaft, a bright tip); the rest are lit motes with a trail. */
 vec4 fxProjectile(int el, vec2 p, vec2 h, vec2 dir, float trail, float size, float t, float seed) {
@@ -160,15 +179,18 @@ vec4 fxProjectile(int el, vec2 p, vec2 h, vec2 dir, float trail, float size, flo
     o = fxOver(o, vec4(vec3(0.82, 0.8, 0.76), 1.0) * fletch);
     return fxOver(o, vec4(vec3(1.0, 0.97, 0.85), 1.0) * tip);
   }
-  vec3 col = el == 0 ? vec3(1.0, 0.6, 0.18) : el == 1 ? vec3(0.7, 0.88, 1.0) : el == 2 ? vec3(0.85, 0.9, 1.0) : el == 3 ? vec3(0.55, 0.95, 0.25)
-    : el == 4 ? vec3(0.82, 0.74, 1.0) : el == 5 ? vec3(1.0, 0.9, 0.55) : el == 6 ? vec3(0.45, 0.15, 0.55) : el == 7 ? vec3(0.62, 0.82, 0.25) : vec3(0.9, 0.9, 0.9);
+  vec3 col = el >= 0 && el < 8 ? FX_MOTE[el] : vec3(0.9, 0.9, 0.9);
   float r = length(d) / size;
   float core = 1.0 - smoothstep(0.35, 0.75, r);
   float halo = exp(-r * 1.7) * 0.75;
   float tail = 0.0;
   if (behind > 0.0 && behind < trail) {
     float k = 1.0 - behind / trail, w = size * (0.25 + 0.6 * k);
-    float jag = el == 0 ? (fbm(vec2(behind * 6.0 - t * 8.0, seed)) - 0.5) * size * 0.8 : el == 2 ? (noise(vec2(behind * 9.0, seed + floor(t * 30.0))) - 0.5) * size * 1.4 : 0.0;
+    // fire's trail wavers by an fbm, lightning's by one noise: the same octave loop for both (one noise in the program)
+    float v = 0.0, a = el == 0 ? 0.5 : 1.0;
+    vec2 np = el == 0 ? vec2(behind * 6.0 - t * 8.0, seed) : vec2(behind * 9.0, seed + floor(t * 30.0));
+    for (int i = 0; i < 3 + ROLL; i++) { if (el != 0 && (el != 2 || i > 0)) continue; v += a * noise(np); np *= 2.03; a *= 0.5; }
+    float jag = el == 0 ? (v - 0.5) * size * 0.8 : el == 2 ? (v - 0.5) * size * 1.4 : 0.0;
     tail = (1.0 - smoothstep(w * 0.4, w, abs(d.x * dir.y - d.y * dir.x + jag))) * k * 0.85;
   }
   vec4 o = vec4(col, 1.0) * clamp(max(tail, halo), 0.0, 1.0);
