@@ -1,0 +1,98 @@
+# PLAY_2_FIX_LIST — what the owner's first real game found, and what we fix after it
+
+Opened 2026-12-07 22:47 LA, during the owner's test game on `claude/play-2b` (campaign «Coal and Thunder», a wizard 10
+with a companion, DM Opus 5.5, English). This is a **living list**: lines are added while the game runs; nothing here
+is launched until the game is over and the owner says so. After the game the list is cut into stages (the names in
+brackets); the owner's own notes file (`docs/runs/play-2-owner-notes.md`, branch `claude/play-2-owner-notes`) and the
+hotfix branch (`claude/play-2b-hotfix`) are read whole first, and anything they add lands here before a stage is written.
+
+Numbering follows the owner's bug numbers from the game. **Not every line is a bug**: some are UX, some are rules of
+the plan. Each line names the file it was traced to on `claude/play-2b` where it was traced; «not checked» means read
+from the owner's screen only.
+
+## A. Rendering on a real GPU — [SHADER_DIET_1], mandatory before the show
+
+The scene fragment shader (`src/lib/live2d-gl/scene-shader.ts`, ~560 lines; ENGINE_2D_3C figures + light, grade, the
+EFFECTS pass) grew by accretion across stages and was only ever run on SwiftShader in the cloud. On the owner's
+machine (RTX 5070, Edge):
+
+- **(6) D3D11/ANGLE: `link()` takes minutes → page hang → «The campaign store could not be reached — no save is
+  confirmed»**. `scene-renderer.ts:112` throws when `LINK_STATUS` is false; stack `usePlaceLifecycle.run → drawSketch →
+  setScene → programOf → link(BLIT_FRAGMENT)`. The owner's local session bisected four variants: it is compile time
+  of the whole program, not one line. Workaround that worked: `msedge --use-angle=gl`.
+- **(7) OpenGL/ANGLE: the overlay pass draws rectangular tiles with hard seams over the painting — and draws no
+  figures or props.** Figures are drawn in the same shader (`scene-shader.ts` ~431–439, `uFig` loop) inside the
+  overlay pass (`uOverlay == 1`, ~386 and ~543: «the things only, clear elsewhere, drawn over a painting»). On the
+  owner's screen the yard's NPC had his hotspot ring and card (`scene-renderer.ts:63` — the ring comes from
+  `composed.figures`, so the composition placed him) but no figure. So the pass is broken as a whole on GL, not
+  «ugly fog». Not checked by pixel readback — the local session will.
+- Both have one root: a monolithic shader. The stage: split into passes (light, effects, grade) composed by
+  textures; loop bounds as constants; the overlay pass proven on a real GPU with a pixel readback test, not only
+  SwiftShader. **Rule for every GL stage from now on: the check runs on a real Chromium with a GPU too** (the owner's
+  machine or a cloud GPU runner), and the report says which backend (D3D11 / GL / Vulkan) it ran on.
+- Also to answer before the first fight: is `battle-shader.ts` the same kind of monolith? (The local session was
+  asked; answer goes here.)
+- Lifecycle: a shader link that throws or runs long must never hang the page — a 10 s link timeout with a fallback
+  frame (the hotfix branch adds this; check it landed and is tested).
+
+## B. The campaign wizard — [WIZARD_POLISH_1]
+
+- (1) «Campaign title» is asked twice.
+- (2) No way back to the hero after «Build the hero» — steps 3–5 have «←» links, step 2 does not. Enter in a field
+  submits the step (3), so an accidental Enter loses the hero screen. Every step gets «←»; Enter inside a text field
+  never submits.
+- (4) The three looks are not kept on going back — $0.09 redrawn each time. Keep the drawn looks in the draft and show
+  them again.
+- (5) The scene hour was read as «Morning 8:00» for an evening opening; fixed by hand to Evening 19:00. The opening
+  text names the hour — read it (a Haiku pass or a word table), and show the hour line for confirmation.
+- Hero sheet at creation: prepared spells over the class maximum (16–17 vs 15 for a wizard 10 INT 20) — a guard with
+  the number shown; charge counters from item text («1/day», «max 3 charges», «7 charges») become counters
+  automatically (the Furnace Heart's daily fireball got one; the wand of lightning bolts did not).
+
+## C. The game screen — [GAME_SCREEN_POLISH_1]
+
+- (8) The ribbon is empty at the start — the opening text is not shown in it. The opening is the first entry.
+- (9) The hotspot tooltip is clipped at the right edge (known from the 2B report: «hover tip wraps narrow near the right
+  edge»). Flip the card to the left of the point when it would overflow.
+- Layout idea from the owner, to try, not decided: map on the right, text in the middle (he will say after playing).
+
+## D. Hero screen, doll and inventory — [SHEET_LOOK_1 or WIZARD_POLISH_1]
+
+- **Item kinds and slots.** There is no `focus` kind, and `Head` takes only armor/clothing (`src/lib/inventory/model.ts`
+  36–46). So the legendary rod (an arcane focus) was filed as `accessory` and could only go to Amulet / Gloves / Belt,
+  and goggles (`accessory`) landed on Gloves. Fix: new kind **`focus`** (rod, wand, staff, orb) accepted by Main hand
+  and Off hand; **Head accepts accessory and jewelry** too (goggles, monocle, circlet); the hero-draft categoriser and
+  the DM layer file rods/wands/staves as `focus` and goggles/spectacles as `accessory` with a head hint; the Carried
+  filter gets «Focus» beside Weapons. (Workaround used in the game: Kind… → tool / clothing.)
+- The doll's frame shows the wizard's half-length portrait until the full figure is drawn, with no caption — reads as
+  «cropped». A line «full figure not drawn yet» under it, and see E for why it was not drawn.
+- The full figure itself, when drawn, followed the visual profile exactly (goggles on the brow, rod at the hip, scar on
+  the hand) — keep that path as it is; it is a show frame.
+
+## E. Picture autopilot — [WIZARD_POLISH_1]
+
+- `planAutopilot(..., limit = 1)` (`src/lib/visual-frame/pictures.ts` ~453) queues **one anchor per committed
+  snapshot** and none while one is drawing. The plan's order is right (hero portrait → hero figure → companions →
+  places → items by type → spells), but at one per turn the starting set takes ~15 turns; the owner clicked «Draw» on
+  every item himself. Fix: **an opening batch** — after the opening is approved (or on the first open of the game
+  screen), queue the whole starting anchor set in one batch within the daily cap and run it one after another (the
+  `queueFatePortraits` pattern in `pictures-service.ts`); spells stay one per turn; setting `autopilot.openingBatch`,
+  default on; a panel line «drawing the starting set: N of M». Per-turn pacing after that: limit 2. Cost of the
+  owner's starting set: ~17 pictures ≈ $0.70 at $0.04.
+
+## F. The DM layer — [DM_PROMPT_DIET_1 first, then ROLL_CHECK_1]
+
+- From the 2B report, not from the game: the roll outcome was untold twice in 8 fixture turns; the app's Haiku
+  «every roll told» check missed both; the plain register ran long (124 words / 4 paragraphs). The server-side
+  checker: refuse a turn whose roll has no outcome sentence, one retry with the reason, then a visible note.
+- DM_PROMPT_DIET_1 as queued in RESEARCH_LOG (ae2c76ce): every layer-1 rule in a table, duplicates removed, ≈7k
+  target, guards put back, proven on the same 12 fixture turns.
+- Game findings on the DM itself go here as the owner plays (the ten test items: knockout, a loud act, «stand
+  between», a correction, a named-never-visited thing, an item handed to the companion, an improvised action, a
+  change by check → inventory and the next damage roll, natural 1/20 on record, every roll's outcome told).
+
+## G. Order after the game
+
+1. Read the owner's notes and the hotfix branch whole. 2. SHADER_DIET_1 (blocks the show). 3. WIZARD_POLISH_1 +
+GAME_SCREEN_POLISH_1 (B, C, D, E — one stage if small). 4. TOKENS_1. 5. DM_PROMPT_DIET_1. 6. CODE_AUDIT_FABLE_1 on a
+frozen branch, last before the show. VIEWS_1 after the show.
