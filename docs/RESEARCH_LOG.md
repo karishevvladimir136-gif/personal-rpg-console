@@ -5299,3 +5299,16 @@ chose a still scene with DOM tokens, which removes the overlay from painted plac
 **FIX_PLAY_1** (the DM layer, with the language measured as a regression across layer variants) and **VIEWS_1** (Map =
 the place from above, Scene still with tokens, Town apart, the picture buttons) in parallel from `play-2b`; the rest of
 the list is round 2; the game resumes on the merge.
+
+## 2026-12-08 11:1x LA — round 1 read; the merge stage written
+FIX_PLAY_1: the roll's outcome was untold on 10 of 10 roll turns with the real DM — the structural check caught every
+one; a retry sent as a player message failed (the model answered with a bare `finish_turn`), so the retry became a
+refused tool call with the reason, and the outcome followed. The cause, found the same night: the DM tells its findings
+first and rolls last. The language table says «no single cause»: the companion's «terse» profile travels in the
+Character Model too, so switching the voice layer off did not remove the fragments; the amended rules («terse is not
+elliptical», plain = neutral English, «period British» a switch off by default) gave 0 fragments, 0 idiom, 0 dialect on
+every turn where anyone spoke, not yet on all four fixture turns. VIEWS_1 built the three views and the Story layout at
+$0.32. SHADER_DIET_1 measured on the owner's GPU: ×6–7 on the battle, region and town, the scene still unlinked on
+D3D11. MERGE_ROUND_1 merges the three, applies the owner's nine decisions and finishes Part 3; the game resumes on
+`claude/play-3`.
+

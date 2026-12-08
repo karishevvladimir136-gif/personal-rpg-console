@@ -338,3 +338,24 @@ we take from them is form only: the story column unobstructed with a right rail 
 grid on the map so moves read by cell. The order of work stays as §H: nothing is shown before FIX_PLAY_1, VIEWS_1 and
 SHADER_DIET_1 are merged and the game resumed.
 
+## J. Round 1's results and the owner's decisions (2026-12-08 11:03–11:06 LA)
+
+All three stages closed overnight (UTC 09:52–10:32), **$5.13**: FIX_PLAY_1 $4.81 (Parts 1, 2, 4 pass; Part 3 partial —
+«no single cause»: fragments a 6 · b 5 · c 6 · d 0 (d on the turns it ran); the retry became a refused `finish_turn`
+and the outcome is told after it; all 10 roll turns put the card last — the cause; (f) did not run: the pasted line
+carried the placeholder), VIEWS_1 $0.32 (six parts pass, 46/46, the Story layout built, the hotfix inside),
+SHADER_DIET_1 $0 (the owner's D3D11 table in the report; the budget not met). The owner («поддерживаю», 11:06) on the
+planner's reading of the three «Needs the owner» lists:
+1. The frames setting applies in every layout; a new campaign starts on «on request».
+2. The opening batch stays on by default, with its count and cost shown before it runs.
+3. Town «fit» shows the whole map with bands; the filled view is a zoom step.
+4. Story drops the shell's header.
+5. The yes / no chip sends at once.
+6. Time and exposure are not resources: named, never asked.
+7. (f) runs only when the owner pastes the text; otherwise skipped.
+8. The repaint rule: hour band, weather, **and a lasting change of the place's record**.
+9. «Roll first, then tell what the roll found» — the cause of the untold outcomes, one sentence in layer-1.
+→ **MERGE_ROUND_1** (`docs/stages/MERGE_ROUND_1.md`): the three branches into `claude/play-3`, the room patch applied,
+the nine decisions, Part 3 finished ((d) on t5/tc, the Haiku scoring, (b′), (f) if present), turn 7 and item 9
+re-proven; ≤ $4. The game resumes on `play-3` after the two migrations reach the owner's database.
+
