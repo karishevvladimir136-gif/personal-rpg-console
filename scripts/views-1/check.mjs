@@ -141,7 +141,7 @@ check("2", "Scene tab: the place's painting is a still <img>", (await surface.ge
 check("2", "Scene tab: no canvas in the painted scene", (await painted.locator("canvas").count()) === 0);
 const sceneTokens = JSON.parse(await painted.getAttribute("data-scene-tokens"));
 const tokenDiscs = await painted.locator("[data-scene-token]").evaluateAll((rows) => rows.map((el) => [el.getAttribute("data-scene-token"), el.getAttribute("title"), /url\(/.test(el.style.backgroundImage) ? "portrait" : "initial"]));
-check("2", "Scene tab: every person present is a DOM token disc", tokenDiscs.length === 3 && Object.values(names).every((name) => tokenDiscs.some((row) => row[1] === name)), tokenDiscs.map((row) => `${row[1]} (${row[2]})`).join(", "));
+check("2", "Scene tab: every person present is a DOM token disc", sceneTokens.length === 3 && tokenDiscs.length === 3 && Object.values(names).every((name) => tokenDiscs.some((row) => row[1] === name)), tokenDiscs.map((row) => `${row[1]} (${row[2]})`).join(", "));
 // a ring in the DOM: hover the rightmost hotspot (its tooltip flips left at the right edge, bug 9)
 const hotspots = await painted.locator("[data-hotspot]").evaluateAll((rows) => rows.map((el) => { const box = el.getBoundingClientRect(); return { key: el.getAttribute("data-hotspot"), x: box.left + box.width / 2, y: box.top + box.height / 2 }; }));
 const rightmost = hotspots.reduce((best, row) => (!best || row.x > best.x ? row : best), null);
