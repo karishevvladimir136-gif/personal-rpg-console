@@ -20,6 +20,7 @@ import { paletteWords } from "../../visual-frame/palette";
 import { boardOf as picturesBoardOf, createPictureRow, decodeDataUrl, loadReferences, pictureStoragePath, picturesContext, privatePicture, updatePictureRow, type PicturesContext } from "./pictures-store";
 import type { Schedule } from "./pictures-service";
 import { mapTwinOf, styleLookOf } from "./style-look";
+import { runPinPass } from "./place-pins";
 
 // TWO_HANDS_1 Part 2: the server half of the place lifecycle (src/lib/live2d/engine/lifecycle.ts).
 //   prepare — the sheet of a known place ahead of the party, by the existing sheet writer (scene.ts sheetRequest through
@@ -217,6 +218,8 @@ export async function paintPlace(campaignId: string, input: { locationId: string
     if (now && now.revision === revision) await updateScene(ctx, { locationId, status: "checked", pictureId, error: null });
     log("two_hands_paint", { campaignId, locationId, revision, pictureId, ok: true, ms: Date.now() - started, waitedMs, providerMs: result.elapsedMs, endpoint: result.endpoint, references: 1 + styleRefs.length, costUsdMicros, stale: !now || now.revision !== revision,
       painter: result.painter, fallback: result.fallback, tried: result.tried, palette: !!look });
+    // MAPS_2 Part 1: the pins by the painting — once, for this painting (a failure leaves the pins on the sketch)
+    if (now && now.revision === revision) await runPinPass(campaignId, locationId).catch((error) => log("maps2_pins", { campaignId, locationId, pictureId, ok: false, error: message(error) }));
   } catch (error) {
     const reason = error instanceof FalImageError ? `${error.code}${error.detail ? `: ${error.detail}` : ""}` : message(error);
     if (pictureId) await updatePictureRow(await picturesContext(campaignId), { id: pictureId, status: "failed", error: reason.slice(0, 200), costUsdMicros, elapsedMs: Date.now() - started }).catch(() => {});

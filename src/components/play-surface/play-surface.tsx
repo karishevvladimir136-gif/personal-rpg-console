@@ -9,7 +9,7 @@ import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import type { MapPlacement } from "@/lib/map/placement-contracts";
 import { isUnresolved } from "@/lib/gameplay/client-state";
 import { loadMapLayout } from "@/lib/map/placement-client";
-import { emptyLive2dBoard, type Live2dBoard } from "@/lib/live2d/contracts";
+import { emptyLive2dBoard, sceneOf, type Live2dBoard } from "@/lib/live2d/contracts";
 import { defaultLive2dTransport } from "@/lib/live2d/client";
 import { withCanonParents } from "@/lib/live2d/region-prep";
 import { acceptIntent, stateIntents, type EngineState } from "@/lib/live2d/engine/bridge";
@@ -31,7 +31,8 @@ import { useSessionMemory } from "../session-memory-runtime";
 import { useChrome, useDmSettings, type CampaignScreenId } from "../registry/shell";
 import { Gauge, registry as r, useCopy } from "../registry/primitives";
 import { activeEncounter, battleView } from "../live2d/battle/battle-model";
-import { battleStateOf, defaultView, initiativeOfFight, mapViewOf, presentPeopleOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
+import { battleStateOf, defaultView, initiativeOfFight, mapViewOf, presentPeopleOf, regionStateOf, sceneStateOf, type SurfacePicture, type SurfaceView } from "./surface-states";
+import { usePaintingPins } from "./use-painting-pins";
 import { placeTopDown } from "@/lib/live2d-gl/place-top-down";
 import { anchorFor } from "@/lib/visual-frame/pictures";
 import { createGameViewModel } from "../persistent-game";
@@ -207,13 +208,19 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // VIEWS_1 Part 3: the third tab is «Town» in a settlement, «Region» outside one
   const townWord = mapView.kind === "map" && mapView.scale === "town" ? c("Город", "Town") : c("Край", "Region");
 
-  const pictureOf = useCallback((pictureId: string) => {
+  // MAPS_2 Part 1: the pins pass of the place's painting — from the painting's row when the board has it, else asked once
+  const viewPlaceId = view.kind === "scene" || view.kind === "place" ? view.locationId : null;
+  const viewPictureId = viewPlaceId ? sceneOf(board, viewPlaceId)?.pictureId ?? null : null;
+  const viewPictureRow = viewPictureId ? pictures?.board.pictures.find((row) => row.id === viewPictureId) ?? null : null;
+  const askedPins = usePaintingPins({ campaignId, locationId: viewPlaceId, pictureId: viewPictureId, known: !!viewPictureRow?.review?.pins || (!!viewPictureRow && viewPictureRow.status !== "ready") });
+  const pictureOf = useCallback((pictureId: string): SurfacePicture => {
     // Same origin (the renderer draws it as a texture): the place's painting through the lifecycle's own door. The scene
     // record's picture id is enough (the server sets it only on a ready painting); the pictures board, read on its own
     // schedule, only gives the exact size when it already has the row (Nano Banana Pro's 16:9 1K otherwise).
     const picture = pictures?.board.pictures.find((row) => row.id === pictureId && row.status === "ready");
-    return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(pictureId)}`, width: picture?.width ?? 1376, height: picture?.height ?? 768 };
-  }, [pictures, campaignId]);
+    return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(pictureId)}`, width: picture?.width ?? 1376, height: picture?.height ?? 768,
+      pins: picture?.review?.pins ?? askedPins(pictureId) };
+  }, [pictures, campaignId, askedPins]);
   const scene = useMemo(() => (view.kind === "scene" || view.kind === "place" ? sceneStateOf({ ...grade, snapshot: data, board, locationId: view.locationId, presentIds, language, picture: pictureOf }) : null),
     [view, data, board, presentIds, language, pictureOf, grade]);
   // VIEWS_1 Part 1: everyone present — the hero, the companions present, the others the turn names — with their portraits
@@ -556,7 +563,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
               {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
             </h3>
             {pictureBox}
-            {scene && <SceneThumb picture={scene.state.picture ?? null} title={scene.state.title} painting={placeStage?.painting === "asked"} disabled={false} onOpen={() => setSceneOpen(true)} />}
+            {scene && <SceneThumb picture={scene.state.picture ?? null} title={scene.state.title} painting={placeStage?.painting === "asked"} disabled={false} onOpen={() => setSceneOpen(true)}
+              markers={scene.state.picture ? scene.state.hotspots.filter((row) => row.kind !== "person").map((row) => ({ key: row.key, label: row.label, x: row.x, y: row.y, approximate: row.approximate })) : []} />}
             <StoryPartyCards data={data} play={play} portraitOf={portraitOf} />
           </aside>
         )}

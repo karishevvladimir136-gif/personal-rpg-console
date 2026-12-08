@@ -148,8 +148,9 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
         <div className={s.overlay} aria-hidden="true" data-hotspots={showAllHotspots ? "all" : quietFocus ? "none" : "dots"}>
           {picks.map((row) => {
             const c = centre(row);
-            if (ringed(row.key)) return <span key={row.key} className={s.ring} data-ring={row.key} style={{ left: c.x - ringR, top: c.y - ringR, width: 2 * ringR, height: 2 * ringR, borderColor: accent }} />;
-            return quietFocus ? null : <span key={row.key} className={s.dot} data-dot={row.key} style={{ left: c.x, top: c.y, background: accent }} />;
+            const approx = byKey.get(row.key)?.approximate ? "1" : "0";
+            if (ringed(row.key)) return <span key={row.key} className={s.ring} data-ring={row.key} data-approx={approx} style={{ left: c.x - ringR, top: c.y - ringR, width: 2 * ringR, height: 2 * ringR, borderColor: accent, borderStyle: approx === "1" ? "dashed" : undefined }} />;
+            return quietFocus ? null : <span key={row.key} className={s.dot} data-dot={row.key} data-approx={approx} style={{ left: c.x, top: c.y, background: accent }} />;
           })}
           {pulsing.keys.map((key) => {
             const row = picks.find((item) => item.key === key);
@@ -167,7 +168,7 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
           {tip && tipAt && (
             <span className={s.tip} data-tip-side={tipAt.side} style={{ left: tipAt.left, right: tipAt.right, top: tipAt.top, transform: tipAt.transform }}>
-              <b>{tip.label}</b>{tip.note ? ` — ${tip.note}` : ""}{tip.approximate ? " · ≈" : ""}
+              <b>{tip.label}</b>{tip.note ? ` — ${tip.note}` : ""}{tip.approximate ? <i data-approx="1">{state.language === "ru" ? " · примерно" : " · approx."}</i> : ""}
             </span>
           )}
         </div>

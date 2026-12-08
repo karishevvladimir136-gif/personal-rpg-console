@@ -16,7 +16,9 @@ import { defaultLive2dTransport, type Live2dAction, type Live2dTransport } from 
 import { live2dCrumbs, live2dMapOpening, live2dOpeningLevel, live2dView, parentChain, type Live2dLevel, type Live2dPin } from "@/lib/live2d/hierarchy";
 import { markerLabel, trackedPlaceIds, visiblePins } from "@/lib/live2d/markers";
 import { placeIntent, poiIntent } from "@/lib/live2d/intents";
-import { scenePois } from "@/lib/live2d/scene";
+import { poiCandidates, scenePois } from "@/lib/live2d/scene";
+import { pinnedPois, standsAtOf } from "@/lib/live2d/pins";
+import { usePaintingPins } from "../play-surface/use-painting-pins";
 import { newPlacesSince, regionDrawInput } from "@/lib/live2d/region";
 import { withCanonParents } from "@/lib/live2d/region-prep";
 import { regionMapMarkers, type MapMarker } from "@/lib/live2d/region-marks";
@@ -415,7 +417,18 @@ function SceneLevel({ snapshot, play, board, locationId, urlFor, anchorUrl, send
   const location = snapshot.locations.find((row) => row.id === locationId) ?? null;
   const scene = locationId ? sceneOf(board, locationId) : null;
   const presentIds = play?.configuration?.presentEntityIds ?? null;
-  const pois = useMemo(() => (locationId ? scenePois(board.pois, snapshot, locationId, { presentIds, includeHidden: editing }) : []), [board.pois, snapshot, locationId, presentIds, editing]);
+  // MAPS_2 Part 1: over the place's painting, the pins where the pins pass found each thing (the sketch's point and
+  // «approx.» where it did not); while the owner edits the markers, his records as they are
+  const paintingRow = scene?.pictureId ? pictures?.board.pictures.find((row) => row.id === scene.pictureId) ?? null : null;
+  const askedPins = usePaintingPins({ campaignId: snapshot.campaign.id, locationId: scene?.pictureId ? locationId : null, pictureId: scene?.pictureId ?? null,
+    known: !!paintingRow?.review?.pins || (!!paintingRow && paintingRow.status !== "ready") });
+  const pass = scene?.pictureId ? paintingRow?.review?.pins ?? askedPins(scene.pictureId) : null;
+  const pois = useMemo(() => {
+    if (!locationId) return [];
+    const shown = scenePois(board.pois, snapshot, locationId, { presentIds, includeHidden: editing });
+    if (!pass || editing || !scene) return shown;
+    return pinnedPois(shown, pass, standsAtOf(poiCandidates(scene.sheet, snapshot, locationId, presentIds))).pois;
+  }, [board.pois, snapshot, locationId, presentIds, editing, pass, scene]);
   const art = urlFor(scene?.pictureId ?? null) ?? (locationId ? anchorUrl({ kind: "location", id: locationId }, "location") : null);
   const [comment, setComment] = useState("");
   const [sheetDraft, setSheetDraft] = useState<SheetDraft | null>(null);

@@ -18,13 +18,15 @@ import s from "./play-surface.module.css";
 // as the player's own words.
 
 /** The scene's thumbnail: the painting when the place has one, else a word that the sketch opens. */
-export function SceneThumb({ picture, title, painting, disabled, onOpen }: {
+export function SceneThumb({ picture, title, painting, disabled, onOpen, markers = [] }: {
   picture: { url: string; width: number; height: number } | null;
   title: string;
   /** The painting was asked and has not landed yet. */
   painting: boolean;
   disabled: boolean;
   onOpen: () => void;
+  /** MAPS_2 Part 1: the place's things on the painting, where the pins pass found them (a hollow mark: «approx.»). */
+  markers?: readonly { key: string; label: string; x: number; y: number; approximate: boolean }[];
 }) {
   const c = useCopy();
   return (
@@ -34,6 +36,10 @@ export function SceneThumb({ picture, title, painting, disabled, onOpen }: {
         // eslint-disable-next-line @next/next/no-img-element -- the place's painting through the lifecycle's own door
         ? <img src={picture.url} alt="" draggable={false} />
         : <span className={s.thumbWait}>{painting ? c("Картина рисуется — пока набросок", "The painting is on its way — the sketch for now") : c("Набросок места", "The place's sketch")}</span>}
+      {picture && markers.map((row) => (
+        <span key={row.key} className={s.thumbMark} data-thumb-mark={row.key} data-approx={row.approximate ? "1" : "0"} title={row.approximate ? `${row.label} · ${c("примерно", "approx.")}` : row.label}
+          style={{ left: `${(row.x * 100).toFixed(2)}%`, top: `${(row.y * 100).toFixed(2)}%` }} aria-hidden="true" />
+      ))}
       <span className={s.thumbLabel}>{c("Сцена", "Scene")} ⤢</span>
     </button>
   );

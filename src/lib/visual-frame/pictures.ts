@@ -20,6 +20,7 @@ import {
 } from "./fal-image.ts";
 import { OPENAI_IMAGE_MODELS, openAIImageModel, openAIImageTypicalUsdMicros, type OpenAIImageModelId } from "./openai-image.ts";
 import { creatureOfEntity } from "./creature.ts";
+import { parsePinPass, type PinPass } from "../live2d/pins.ts";
 
 export type PictureKind = "frame" | "anchor";
 // Fix S3-accept В1: «spell» — a spell on a person's sheet, drawn like a thing (its sigil or its effect).
@@ -65,6 +66,8 @@ export type PictureReview = {
   redrawId: string | null;
   gaze: { key: string; looksAt: string }[];
   checkedAt: string;
+  /** MAPS_2 Part 1: on a place's painting, the pins pass (where each hotspot is in the painting); absent elsewhere. */
+  pins?: PinPass | null;
 };
 export type PictureStyle = {
   id: string;
@@ -213,6 +216,7 @@ export function parsePictureReview(raw: unknown): PictureReview | null {
     redrawId: isUuid(raw.redrawId) ? raw.redrawId : null,
     gaze: Array.isArray(raw.gaze) ? raw.gaze.filter(isRecord).map((row) => ({ key: text(row.key, 80), looksAt: text(row.looksAt, 80) })).filter((row) => row.key && row.looksAt).slice(0, 6) : [],
     checkedAt: typeof raw.checkedAt === "string" ? raw.checkedAt : "",
+    ...(raw.pins !== undefined ? { pins: parsePinPass(raw.pins) } : {}),
   };
 }
 export function parsePicture(raw: unknown): PublicPicture | null {

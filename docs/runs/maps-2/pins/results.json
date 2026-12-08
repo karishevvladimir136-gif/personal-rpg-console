@@ -1,0 +1,3700 @@
+{
+ "stage": "MAPS_2 Part 1",
+ "commit": "26d79826",
+ "model": "claude-haiku-5-5",
+ "rows": [
+  {
+   "id": "mine-B-gpt",
+   "set": "ENGINE_2D_3C",
+   "painter": "GPT Image 2.5 Sunburst over the sketch (Way B)",
+   "place": "Greywater Mine",
+   "file": "public/preview/live2d/greywater/3c/mine-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 2194,
+    "outputTokens": 685
+   },
+   "costUsdMicros": 562,
+   "ms": 3990,
+   "asked": 7,
+   "found": 7,
+   "moved": 5,
+   "kept": 1,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "mine-mouth",
+     "label": "Mine mouth",
+     "before": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.387,
+      "y": 0.301
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.387,
+      "y": 0.301
+     },
+     "ruler": {
+      "x": 0.3682,
+      "y": 0.2633
+     },
+     "afterVsRulerPct": 4.2,
+     "beforeVsRulerPct": 2.3
+    },
+    {
+     "key": "headframe",
+     "label": "Headframe",
+     "before": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.298,
+      "y": 0.226
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.298,
+      "y": 0.226
+     },
+     "ruler": {
+      "x": 0.3001,
+      "y": 0.25
+     },
+     "afterVsRulerPct": 2.4,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "spoil-heap",
+     "label": "Spoil heap",
+     "before": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.684,
+      "y": 0.347
+     },
+     "outcome": "kept",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.684,
+      "y": 0.347
+     },
+     "ruler": {
+      "x": 0.6751,
+      "y": 0.3466
+     },
+     "afterVsRulerPct": 0.9,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "lamp-shed",
+     "label": "Lamp shed",
+     "before": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.898,
+      "y": 0.463
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.898,
+      "y": 0.463
+     },
+     "ruler": {
+      "x": 0.8997,
+      "y": 0.43
+     },
+     "afterVsRulerPct": 3.3,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "ore-cart",
+     "label": "Ore cart",
+     "before": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.739,
+      "y": 0.535
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.739,
+      "y": 0.535
+     },
+     "ruler": {
+      "x": 0.75,
+      "y": 0.5213
+     },
+     "afterVsRulerPct": 1.8,
+     "beforeVsRulerPct": 2.1
+    },
+    {
+     "key": "old-fence",
+     "label": "Old fence",
+     "before": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.26,
+      "y": 0.509
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.26,
+      "y": 0.509
+     },
+     "ruler": {
+      "x": 0.3024,
+      "y": 0.5549
+     },
+     "afterVsRulerPct": 6.2,
+     "beforeVsRulerPct": 11.4
+    },
+    {
+     "key": "track-down",
+     "label": "Track to Greywater",
+     "before": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "after": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "outcome": "approx",
+     "confidence": 0.55,
+     "found": {
+      "x": 0.423,
+      "y": 0.694
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.3,
+    "after": 2.4
+   }
+  },
+  {
+   "id": "mine-B-nano",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (Way B)",
+   "place": "Greywater Mine",
+   "file": "public/preview/live2d/greywater/3c/mine-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1889,
+    "outputTokens": 274
+   },
+   "costUsdMicros": 326,
+   "ms": 1722,
+   "asked": 7,
+   "found": 7,
+   "moved": 7,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "mine-mouth",
+     "label": "Mine mouth",
+     "before": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.37,
+      "y": 0.56
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.37,
+      "y": 0.56
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "headframe",
+     "label": "Headframe",
+     "before": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.36,
+      "y": 0.27
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.36,
+      "y": 0.27
+     },
+     "ruler": {
+      "x": 0.3001,
+      "y": 0.25
+     },
+     "afterVsRulerPct": 6.3,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "spoil-heap",
+     "label": "Spoil heap",
+     "before": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.73,
+      "y": 0.38
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.73,
+      "y": 0.38
+     },
+     "ruler": {
+      "x": 0.6751,
+      "y": 0.3602
+     },
+     "afterVsRulerPct": 5.8,
+     "beforeVsRulerPct": 2.7
+    },
+    {
+     "key": "lamp-shed",
+     "label": "Lamp shed",
+     "before": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.66,
+      "y": 0.56
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.66,
+      "y": 0.56
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "ore-cart",
+     "label": "Ore cart",
+     "before": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.85,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.85,
+      "y": 0.7
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "old-fence",
+     "label": "Old fence",
+     "before": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.2,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.2,
+      "y": 0.7
+     },
+     "ruler": {
+      "x": 0.3174,
+      "y": 0.7069
+     },
+     "afterVsRulerPct": 11.8,
+     "beforeVsRulerPct": 4.1
+    },
+    {
+     "key": "track-down",
+     "label": "Track to Greywater",
+     "before": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.88
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.5,
+      "y": 0.88
+     },
+     "ruler": {
+      "x": 0.6003,
+      "y": 0.9181
+     },
+     "afterVsRulerPct": 10.7,
+     "beforeVsRulerPct": 4
+    }
+   ],
+   "rulerMedian": {
+    "before": 2.7,
+    "after": 6.3
+   }
+  },
+  {
+   "id": "mine-C",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (3A's, C)",
+   "place": "Greywater Mine",
+   "file": "public/preview/live2d/greywater/3c/mine-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1889,
+    "outputTokens": 597
+   },
+   "costUsdMicros": 487,
+   "ms": 3310,
+   "asked": 7,
+   "found": 7,
+   "moved": 7,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "mine-mouth",
+     "label": "Mine mouth",
+     "before": {
+      "x": 0.35,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.459,
+      "y": 0.417
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.459,
+      "y": 0.417
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "headframe",
+     "label": "Headframe",
+     "before": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.298,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.298,
+      "y": 0.3
+     },
+     "ruler": {
+      "x": 0.3001,
+      "y": 0.25
+     },
+     "afterVsRulerPct": 5,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "spoil-heap",
+     "label": "Spoil heap",
+     "before": {
+      "x": 0.675,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.69,
+      "y": 0.39
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.69,
+      "y": 0.39
+     },
+     "ruler": {
+      "x": 0.6751,
+      "y": 0.3333
+     },
+     "afterVsRulerPct": 5.9,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "lamp-shed",
+     "label": "Lamp shed",
+     "before": {
+      "x": 0.9,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.734,
+      "y": 0.61
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.734,
+      "y": 0.61
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "ore-cart",
+     "label": "Ore cart",
+     "before": {
+      "x": 0.75,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.868,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.868,
+      "y": 0.7
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "old-fence",
+     "label": "Old fence",
+     "before": {
+      "x": 0.325,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.218,
+      "y": 0.69
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.218,
+      "y": 0.69
+     },
+     "ruler": {
+      "x": 0.3249,
+      "y": 0.7069
+     },
+     "afterVsRulerPct": 10.8,
+     "beforeVsRulerPct": 4
+    },
+    {
+     "key": "track-down",
+     "label": "Track to Greywater",
+     "before": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "after": {
+      "x": 0.472,
+      "y": 0.78
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.472,
+      "y": 0.78
+     },
+     "ruler": {
+      "x": 0.6003,
+      "y": 0.9449
+     },
+     "afterVsRulerPct": 20.9,
+     "beforeVsRulerPct": 1.3
+    }
+   ],
+   "rulerMedian": {
+    "before": 0,
+    "after": 5.9
+   }
+  },
+  {
+   "id": "village-B-gpt",
+   "set": "ENGINE_2D_3C",
+   "painter": "GPT Image 2.5 Sunburst over the sketch (Way B)",
+   "place": "Greywater",
+   "file": "public/preview/live2d/greywater/3c/village-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 2176,
+    "outputTokens": 268
+   },
+   "costUsdMicros": 352,
+   "ms": 1949,
+   "asked": 7,
+   "found": 7,
+   "moved": 7,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "well",
+     "label": "Well",
+     "before": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.45,
+      "y": 0.45
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.45,
+      "y": 0.45
+     },
+     "ruler": {
+      "x": 0.3997,
+      "y": 0.43
+     },
+     "afterVsRulerPct": 5.4,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "reeve-house",
+     "label": "Reeve's house",
+     "before": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.45,
+      "y": 0.4
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.45,
+      "y": 0.4
+     },
+     "ruler": {
+      "x": 0.4499,
+      "y": 0.25
+     },
+     "afterVsRulerPct": 15,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "red-stall",
+     "label": "Greens stall",
+     "before": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.09,
+      "y": 0.55
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.09,
+      "y": 0.55
+     },
+     "ruler": {
+      "x": 0.1423,
+      "y": 0.5966
+     },
+     "afterVsRulerPct": 7,
+     "beforeVsRulerPct": 1.5
+    },
+    {
+     "key": "oil-stall",
+     "label": "Lamp-oil stall",
+     "before": {
+      "x": 0.85,
+      "y": 0.75
+     },
+     "after": {
+      "x": 0.93,
+      "y": 0.73
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.93,
+      "y": 0.73
+     },
+     "ruler": {
+      "x": 0.8577,
+      "y": 0.8032
+     },
+     "afterVsRulerPct": 10.3,
+     "beforeVsRulerPct": 5.4
+    },
+    {
+     "key": "lantern",
+     "label": "Stall lantern",
+     "before": {
+      "x": 0.725,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.83,
+      "y": 0.65
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.83,
+      "y": 0.65
+     },
+     "ruler": {
+      "x": 0.7253,
+      "y": 0.3466
+     },
+     "afterVsRulerPct": 32.1,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "crier-stage",
+     "label": "Crier's platform",
+     "before": {
+      "x": 0.85,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.86,
+      "y": 0.46
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.86,
+      "y": 0.46
+     },
+     "ruler": {
+      "x": 0.8503,
+      "y": 0.43
+     },
+     "afterVsRulerPct": 3.2,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "north-arch",
+     "label": "North arch",
+     "before": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.93,
+      "y": 0.35
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.93,
+      "y": 0.35
+     },
+     "ruler": {
+      "x": 0.9424,
+      "y": 0.25
+     },
+     "afterVsRulerPct": 10.1,
+     "beforeVsRulerPct": 0.8
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.3,
+    "after": 10.1
+   }
+  },
+  {
+   "id": "village-B-nano",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (Way B)",
+   "place": "Greywater",
+   "file": "public/preview/live2d/greywater/3c/village-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1871,
+    "outputTokens": 268
+   },
+   "costUsdMicros": 321,
+   "ms": 1681,
+   "asked": 7,
+   "found": 7,
+   "moved": 7,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "well",
+     "label": "Well",
+     "before": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.58,
+      "y": 0.55
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.58,
+      "y": 0.55
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "reeve-house",
+     "label": "Reeve's house",
+     "before": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.34,
+      "y": 0.43
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.34,
+      "y": 0.43
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "red-stall",
+     "label": "Greens stall",
+     "before": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.2,
+      "y": 0.52
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.2,
+      "y": 0.52
+     },
+     "ruler": {
+      "x": 0.1497,
+      "y": 0.5967
+     },
+     "afterVsRulerPct": 9.2,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "oil-stall",
+     "label": "Lamp-oil stall",
+     "before": {
+      "x": 0.85,
+      "y": 0.75
+     },
+     "after": {
+      "x": 0.85,
+      "y": 0.8
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.85,
+      "y": 0.8
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "lantern",
+     "label": "Stall lantern",
+     "before": {
+      "x": 0.725,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.69,
+      "y": 0.67
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.69,
+      "y": 0.67
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "crier-stage",
+     "label": "Crier's platform",
+     "before": {
+      "x": 0.85,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.73,
+      "y": 0.44
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.73,
+      "y": 0.44
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "north-arch",
+     "label": "North arch",
+     "before": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.89,
+      "y": 0.4
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.89,
+      "y": 0.4
+     },
+     "ruler": {
+      "x": 0.9424,
+      "y": 0.25
+     },
+     "afterVsRulerPct": 15.9,
+     "beforeVsRulerPct": 0.8
+    }
+   ],
+   "rulerMedian": {
+    "before": 0.8,
+    "after": 9.2
+   }
+  },
+  {
+   "id": "village-C",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (3A's, C)",
+   "place": "Greywater",
+   "file": "public/preview/live2d/greywater/3c/village-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1871,
+    "outputTokens": 808
+   },
+   "costUsdMicros": 591,
+   "ms": 4573,
+   "asked": 7,
+   "found": 7,
+   "moved": 4,
+   "kept": 1,
+   "approx": 2,
+   "owner": 0,
+   "things": [
+    {
+     "key": "well",
+     "label": "Well",
+     "before": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.396,
+      "y": 0.47
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.396,
+      "y": 0.47
+     },
+     "ruler": {
+      "x": 0.3997,
+      "y": 0.4301
+     },
+     "afterVsRulerPct": 4,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "reeve-house",
+     "label": "Reeve's house",
+     "before": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "outcome": "approx",
+     "confidence": 0.5,
+     "found": {
+      "x": 0.447,
+      "y": 0.27
+     },
+     "ruler": {
+      "x": 0.4424,
+      "y": 0.25
+     },
+     "afterVsRulerPct": 0.8,
+     "beforeVsRulerPct": 0.8
+    },
+    {
+     "key": "red-stall",
+     "label": "Greens stall",
+     "before": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "outcome": "approx",
+     "confidence": 0.55,
+     "found": {
+      "x": 0.11,
+      "y": 0.63
+     },
+     "ruler": {
+      "x": 0.1497,
+      "y": 0.6102
+     },
+     "afterVsRulerPct": 2.7,
+     "beforeVsRulerPct": 2.7
+    },
+    {
+     "key": "oil-stall",
+     "label": "Lamp-oil stall",
+     "before": {
+      "x": 0.85,
+      "y": 0.75
+     },
+     "after": {
+      "x": 0.665,
+      "y": 0.81
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.665,
+      "y": 0.81
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "lantern",
+     "label": "Stall lantern",
+     "before": {
+      "x": 0.725,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.729,
+      "y": 0.475
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.729,
+      "y": 0.475
+     },
+     "ruler": {
+      "x": 0.7403,
+      "y": 0.4406
+     },
+     "afterVsRulerPct": 3.6,
+     "beforeVsRulerPct": 10.8
+    },
+    {
+     "key": "crier-stage",
+     "label": "Crier's platform",
+     "before": {
+      "x": 0.85,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.886,
+      "y": 0.57
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.886,
+      "y": 0.57
+     },
+     "ruler": {
+      "x": 0.8503,
+      "y": 0.5105
+     },
+     "afterVsRulerPct": 6.9,
+     "beforeVsRulerPct": 9.4
+    },
+    {
+     "key": "north-arch",
+     "label": "North arch",
+     "before": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.951,
+      "y": 0.25
+     },
+     "outcome": "kept",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.951,
+      "y": 0.25
+     },
+     "ruler": {
+      "x": 0.9573,
+      "y": 0.2634
+     },
+     "afterVsRulerPct": 1.5,
+     "beforeVsRulerPct": 1.5
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.5,
+    "after": 2.7
+   }
+  },
+  {
+   "id": "road-B-gpt",
+   "set": "ENGINE_2D_3C",
+   "painter": "GPT Image 2.5 Sunburst over the sketch (Way B)",
+   "place": "the Moor Road",
+   "file": "public/preview/live2d/greywater/3c/road-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 2182,
+    "outputTokens": 678
+   },
+   "costUsdMicros": 557,
+   "ms": 4231,
+   "asked": 7,
+   "found": 7,
+   "moved": 6,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "signpost",
+     "label": "Signpost",
+     "before": {
+      "x": 0.075,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.12,
+      "y": 0.37
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.12,
+      "y": 0.37
+     },
+     "ruler": {
+      "x": 0.0973,
+      "y": 0.3767
+     },
+     "afterVsRulerPct": 2.4,
+     "beforeVsRulerPct": 4.6
+    },
+    {
+     "key": "ford",
+     "label": "Ford",
+     "before": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.46,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.46,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.3997,
+      "y": 0.43
+     },
+     "afterVsRulerPct": 6.1,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "stakes",
+     "label": "Marker stakes",
+     "before": {
+      "x": 0.625,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.6,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.6,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.625,
+      "y": 0.4433
+     },
+     "afterVsRulerPct": 3.4,
+     "beforeVsRulerPct": 2.7
+    },
+    {
+     "key": "old-piles",
+     "label": "Old piles",
+     "before": {
+      "x": 0.825,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.83,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.83,
+      "y": 0.3
+     },
+     "ruler": {
+      "x": 0.8174,
+      "y": 0.3466
+     },
+     "afterVsRulerPct": 4.8,
+     "beforeVsRulerPct": 1.5
+    },
+    {
+     "key": "boulders",
+     "label": "Boulders",
+     "before": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "after": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "outcome": "approx",
+     "confidence": 0.5,
+     "found": {
+      "x": 0.75,
+      "y": 0.72
+     },
+     "ruler": {
+      "x": 0.7253,
+      "y": 0.7083
+     },
+     "afterVsRulerPct": 0,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "road-west",
+     "label": "Road to Vell's Reach",
+     "before": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "after": {
+      "x": 0.25,
+      "y": 0.8
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.25,
+      "y": 0.8
+     },
+     "ruler": {
+      "x": 0.0472,
+      "y": 0.89
+     },
+     "afterVsRulerPct": 22.2,
+     "beforeVsRulerPct": 3.5
+    },
+    {
+     "key": "road-east",
+     "label": "Road to Greywater",
+     "before": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.65,
+     "found": {
+      "x": 0.5,
+      "y": 0.3
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.5,
+    "after": 3.4
+   }
+  },
+  {
+   "id": "road-B-nano",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (Way B)",
+   "place": "the Moor Road",
+   "file": "public/preview/live2d/greywater/3c/road-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1877,
+    "outputTokens": 262
+   },
+   "costUsdMicros": 319,
+   "ms": 1860,
+   "asked": 7,
+   "found": 7,
+   "moved": 5,
+   "kept": 0,
+   "approx": 2,
+   "owner": 0,
+   "things": [
+    {
+     "key": "signpost",
+     "label": "Signpost",
+     "before": {
+      "x": 0.075,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.2,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.2,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.0778,
+      "y": 0.4033
+     },
+     "afterVsRulerPct": 12.3,
+     "beforeVsRulerPct": 1.4
+    },
+    {
+     "key": "ford",
+     "label": "Ford",
+     "before": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.55
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.5,
+      "y": 0.55
+     },
+     "ruler": {
+      "x": 0.3997,
+      "y": 0.4167
+     },
+     "afterVsRulerPct": 16.7,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "stakes",
+     "label": "Marker stakes",
+     "before": {
+      "x": 0.625,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.6,
+      "y": 0.47
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.6,
+      "y": 0.47
+     },
+     "ruler": {
+      "x": 0.625,
+      "y": 0.4301
+     },
+     "afterVsRulerPct": 4.7,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "old-piles",
+     "label": "Old piles",
+     "before": {
+      "x": 0.825,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.8,
+      "y": 0.38
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.8,
+      "y": 0.38
+     },
+     "ruler": {
+      "x": 0.8249,
+      "y": 0.3333
+     },
+     "afterVsRulerPct": 5.3,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "boulders",
+     "label": "Boulders",
+     "before": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "after": {
+      "x": 0.32,
+      "y": 0.6
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.32,
+      "y": 0.6
+     },
+     "ruler": {
+      "x": 0.7253,
+      "y": 0.7083
+     },
+     "afterVsRulerPct": 42,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "road-west",
+     "label": "Road to Vell's Reach",
+     "before": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "after": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "outcome": "approx",
+     "confidence": 0.5,
+     "found": {
+      "x": 0.4,
+      "y": 0.82
+     },
+     "ruler": {
+      "x": 0.0472,
+      "y": 0.8898
+     },
+     "afterVsRulerPct": 3.5,
+     "beforeVsRulerPct": 3.5
+    },
+    {
+     "key": "road-east",
+     "label": "Road to Greywater",
+     "before": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "after": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "outcome": "approx",
+     "confidence": 0.5,
+     "found": {
+      "x": 0.62,
+      "y": 0.3
+     },
+     "ruler": {
+      "x": 0.6123,
+      "y": 0.2945
+     },
+     "afterVsRulerPct": 8.9,
+     "beforeVsRulerPct": 8.9
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.3,
+    "after": 8.9
+   }
+  },
+  {
+   "id": "road-C",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (3A's, C)",
+   "place": "the Moor Road",
+   "file": "public/preview/live2d/greywater/3c/road-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1877,
+    "outputTokens": 262
+   },
+   "costUsdMicros": 319,
+   "ms": 1786,
+   "asked": 7,
+   "found": 7,
+   "moved": 7,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "signpost",
+     "label": "Signpost",
+     "before": {
+      "x": 0.075,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.22,
+      "y": 0.35
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.22,
+      "y": 0.35
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "ford",
+     "label": "Ford",
+     "before": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.46,
+      "y": 0.5
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.46,
+      "y": 0.5
+     },
+     "ruler": {
+      "x": 0.3997,
+      "y": 0.4301
+     },
+     "afterVsRulerPct": 9.2,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "stakes",
+     "label": "Marker stakes",
+     "before": {
+      "x": 0.625,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.45
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.5,
+      "y": 0.45
+     },
+     "ruler": {
+      "x": 0.625,
+      "y": 0.4435
+     },
+     "afterVsRulerPct": 12.5,
+     "beforeVsRulerPct": 2.7
+    },
+    {
+     "key": "old-piles",
+     "label": "Old piles",
+     "before": {
+      "x": 0.825,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.85,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.85,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.8249,
+      "y": 0.3467
+     },
+     "afterVsRulerPct": 7.7,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "boulders",
+     "label": "Boulders",
+     "before": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "after": {
+      "x": 0.72,
+      "y": 0.75
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.72,
+      "y": 0.75
+     },
+     "ruler": {
+      "x": 0.7253,
+      "y": 0.7083
+     },
+     "afterVsRulerPct": 4.2,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "road-west",
+     "label": "Road to Vell's Reach",
+     "before": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "after": {
+      "x": 0.35,
+      "y": 0.8
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.35,
+      "y": 0.8
+     },
+     "ruler": {
+      "x": 0.0322,
+      "y": 0.9301
+     },
+     "afterVsRulerPct": 34.3,
+     "beforeVsRulerPct": 1.5
+    },
+    {
+     "key": "road-east",
+     "label": "Road to Greywater",
+     "before": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "after": {
+      "x": 0.6,
+      "y": 0.33
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.6,
+      "y": 0.33
+     },
+     "ruler": {
+      "x": 0.6347,
+      "y": 0.3079
+     },
+     "afterVsRulerPct": 4.1,
+     "beforeVsRulerPct": 6.9
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.3,
+    "after": 7.7
+   }
+  },
+  {
+   "id": "inn-B-gpt",
+   "set": "ENGINE_2D_3C",
+   "painter": "GPT Image 2.5 Sunburst over the sketch (Way B)",
+   "place": "The Drowned Lantern",
+   "file": "public/preview/live2d/greywater/3c/inn-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 2165,
+    "outputTokens": 264
+   },
+   "costUsdMicros": 349,
+   "ms": 2047,
+   "asked": 7,
+   "found": 7,
+   "moved": 6,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "quay-door",
+     "label": "Quay door",
+     "before": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.12,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.12,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.0322,
+      "y": 0.4167
+     },
+     "afterVsRulerPct": 8.8,
+     "beforeVsRulerPct": 0.7
+    },
+    {
+     "key": "counter",
+     "label": "Counter",
+     "before": {
+      "x": 0.375,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.42,
+      "y": 0.52
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.42,
+      "y": 0.52
+     },
+     "ruler": {
+      "x": 0.375,
+      "y": 0.4699
+     },
+     "afterVsRulerPct": 6.7,
+     "beforeVsRulerPct": 5.3
+    },
+    {
+     "key": "barrels",
+     "label": "Barrels",
+     "before": {
+      "x": 0.225,
+      "y": 0.625
+     },
+     "after": {
+      "x": 0.27,
+      "y": 0.62
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.27,
+      "y": 0.62
+     },
+     "ruler": {
+      "x": 0.1953,
+      "y": 0.6117
+     },
+     "afterVsRulerPct": 7.5,
+     "beforeVsRulerPct": 3.3
+    },
+    {
+     "key": "hearth",
+     "label": "Hearth",
+     "before": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "outcome": "approx",
+     "confidence": 0.4,
+     "found": {
+      "x": 0.12,
+      "y": 0.5
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "chandelier",
+     "label": "Wheel chandelier",
+     "before": {
+      "x": 0.45,
+      "y": 0.1667
+     },
+     "after": {
+      "x": 0.47,
+      "y": 0.12
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.47,
+      "y": 0.12
+     },
+     "ruler": {
+      "x": 0.4499,
+      "y": 0.1534
+     },
+     "afterVsRulerPct": 3.9,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "candle-table",
+     "label": "Candle table",
+     "before": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.92,
+      "y": 0.64
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.92,
+      "y": 0.64
+     },
+     "ruler": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "afterVsRulerPct": 5.2,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "stairs",
+     "label": "Stairs",
+     "before": {
+      "x": 0.9,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.92,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.92,
+      "y": 0.3
+     },
+     "ruler": {
+      "x": 0.9147,
+      "y": 0.2483
+     },
+     "afterVsRulerPct": 5.2,
+     "beforeVsRulerPct": 4.3
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.3,
+    "after": 5.2
+   }
+  },
+  {
+   "id": "inn-B-nano",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (Way B)",
+   "place": "The Drowned Lantern",
+   "file": "public/preview/live2d/greywater/3c/inn-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1860,
+    "outputTokens": 264
+   },
+   "costUsdMicros": 318,
+   "ms": 1803,
+   "asked": 7,
+   "found": 7,
+   "moved": 6,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "quay-door",
+     "label": "Quay door",
+     "before": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.23,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.23,
+      "y": 0.42
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "counter",
+     "label": "Counter",
+     "before": {
+      "x": 0.375,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.66
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.5,
+      "y": 0.66
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "barrels",
+     "label": "Barrels",
+     "before": {
+      "x": 0.225,
+      "y": 0.625
+     },
+     "after": {
+      "x": 0.1,
+      "y": 0.75
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.1,
+      "y": 0.75
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "hearth",
+     "label": "Hearth",
+     "before": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "outcome": "approx",
+     "confidence": 0.4,
+     "found": {
+      "x": 0.97,
+      "y": 0.6
+     },
+     "ruler": {
+      "x": 0.6999,
+      "y": 0.2083
+     },
+     "afterVsRulerPct": 0,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "chandelier",
+     "label": "Wheel chandelier",
+     "before": {
+      "x": 0.45,
+      "y": 0.1667
+     },
+     "after": {
+      "x": 0.67,
+      "y": 0.13
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.67,
+      "y": 0.13
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "candle-table",
+     "label": "Candle table",
+     "before": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.89,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.89,
+      "y": 0.7
+     },
+     "ruler": {
+      "x": 0.875,
+      "y": 0.6935
+     },
+     "afterVsRulerPct": 1.6,
+     "beforeVsRulerPct": 2.7
+    },
+    {
+     "key": "stairs",
+     "label": "Stairs",
+     "before": {
+      "x": 0.9,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.89,
+      "y": 0.45
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.89,
+      "y": 0.45
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    }
+   ],
+   "rulerMedian": {
+    "before": 0,
+    "after": 0
+   }
+  },
+  {
+   "id": "inn-C",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (3A's, C)",
+   "place": "The Drowned Lantern",
+   "file": "public/preview/live2d/greywater/3c/inn-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1860,
+    "outputTokens": 648
+   },
+   "costUsdMicros": 510,
+   "ms": 3871,
+   "asked": 7,
+   "found": 7,
+   "moved": 6,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "quay-door",
+     "label": "Quay door",
+     "before": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "outcome": "approx",
+     "confidence": 0.45,
+     "found": {
+      "x": 0.08,
+      "y": 0.45
+     },
+     "ruler": {
+      "x": 0.0397,
+      "y": 0.4167
+     },
+     "afterVsRulerPct": 1.5,
+     "beforeVsRulerPct": 1.5
+    },
+    {
+     "key": "counter",
+     "label": "Counter",
+     "before": {
+      "x": 0.375,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.48,
+      "y": 0.57
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.48,
+      "y": 0.57
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "barrels",
+     "label": "Barrels",
+     "before": {
+      "x": 0.225,
+      "y": 0.625
+     },
+     "after": {
+      "x": 0.3,
+      "y": 0.6
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.3,
+      "y": 0.6
+     },
+     "ruler": {
+      "x": 0.2403,
+      "y": 0.6116
+     },
+     "afterVsRulerPct": 6.1,
+     "beforeVsRulerPct": 2
+    },
+    {
+     "key": "hearth",
+     "label": "Hearth",
+     "before": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.75,
+      "y": 0.56
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.75,
+      "y": 0.56
+     },
+     "ruler": {
+      "x": 0.6999,
+      "y": 0.2217
+     },
+     "afterVsRulerPct": 34.2,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "chandelier",
+     "label": "Wheel chandelier",
+     "before": {
+      "x": 0.45,
+      "y": 0.1667
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.12
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.5,
+      "y": 0.12
+     },
+     "ruler": {
+      "x": 0.4648,
+      "y": 0.1801
+     },
+     "afterVsRulerPct": 7,
+     "beforeVsRulerPct": 2
+    },
+    {
+     "key": "candle-table",
+     "label": "Candle table",
+     "before": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.85,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.85,
+      "y": 0.7
+     },
+     "ruler": {
+      "x": 0.875,
+      "y": 0.7203
+     },
+     "afterVsRulerPct": 3.2,
+     "beforeVsRulerPct": 5.4
+    },
+    {
+     "key": "stairs",
+     "label": "Stairs",
+     "before": {
+      "x": 0.9,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.9,
+      "y": 0.4
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.9,
+      "y": 0.4
+     },
+     "ruler": {
+      "x": 0.8997,
+      "y": 0.2486
+     },
+     "afterVsRulerPct": 15.1,
+     "beforeVsRulerPct": 4
+    }
+   ],
+   "rulerMedian": {
+    "before": 2,
+    "after": 6.1
+   }
+  },
+  {
+   "id": "hall-B-gpt",
+   "set": "ENGINE_2D_3C",
+   "painter": "GPT Image 2.5 Sunburst over the sketch (Way B)",
+   "place": "Vell Hall",
+   "file": "public/preview/live2d/greywater/3c/hall-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 2155,
+    "outputTokens": 271
+   },
+   "costUsdMicros": 351,
+   "ms": 1749,
+   "asked": 7,
+   "found": 7,
+   "moved": 7,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "portcullis",
+     "label": "Portcullis",
+     "before": {
+      "x": 0.25,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.245,
+      "y": 0.19
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.245,
+      "y": 0.19
+     },
+     "ruler": {
+      "x": 0.25,
+      "y": 0.2234
+     },
+     "afterVsRulerPct": 3.4,
+     "beforeVsRulerPct": 2.7
+    },
+    {
+     "key": "brazier",
+     "label": "Brazier",
+     "before": {
+      "x": 0.525,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.8,
+      "y": 0.53
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.8,
+      "y": 0.53
+     },
+     "ruler": {
+      "x": 0.5247,
+      "y": 0.5833
+     },
+     "afterVsRulerPct": 28,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "wall-torch",
+     "label": "Wall torch",
+     "before": {
+      "x": 0.475,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.465,
+      "y": 0.37
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.465,
+      "y": 0.37
+     },
+     "ruler": {
+      "x": 0.4708,
+      "y": 0.4167
+     },
+     "afterVsRulerPct": 4.7,
+     "beforeVsRulerPct": 0.4
+    },
+    {
+     "key": "spear-rack",
+     "label": "Spear rack",
+     "before": {
+      "x": 0.725,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.74,
+      "y": 0.44
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.74,
+      "y": 0.44
+     },
+     "ruler": {
+      "x": 0.7253,
+      "y": 0.5
+     },
+     "afterVsRulerPct": 6.2,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "guard-hatch",
+     "label": "Guard hatch",
+     "before": {
+      "x": 0.65,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.6,
+      "y": 0.47
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.6,
+      "y": 0.47
+     },
+     "ruler": {
+      "x": 0.6497,
+      "y": 0.5
+     },
+     "afterVsRulerPct": 5.8,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "wall-stair",
+     "label": "Wall stair",
+     "before": {
+      "x": 0.85,
+      "y": 0.2917
+     },
+     "after": {
+      "x": 0.89,
+      "y": 0.33
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.89,
+      "y": 0.33
+     },
+     "ruler": {
+      "x": 0.8503,
+      "y": 0.2917
+     },
+     "afterVsRulerPct": 5.5,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "chest",
+     "label": "Iron-bound chest",
+     "before": {
+      "x": 0.925,
+      "y": 0.7917
+     },
+     "after": {
+      "x": 0.91,
+      "y": 0.75
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.91,
+      "y": 0.75
+     },
+     "ruler": {
+      "x": 0.9251,
+      "y": 0.7917
+     },
+     "afterVsRulerPct": 4.4,
+     "beforeVsRulerPct": 0
+    }
+   ],
+   "rulerMedian": {
+    "before": 0,
+    "after": 5.5
+   }
+  },
+  {
+   "id": "hall-B-nano",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (Way B)",
+   "place": "Vell Hall",
+   "file": "public/preview/live2d/greywater/3c/hall-B-nano.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1850,
+    "outputTokens": 271
+   },
+   "costUsdMicros": 321,
+   "ms": 1643,
+   "asked": 7,
+   "found": 7,
+   "moved": 7,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "portcullis",
+     "label": "Portcullis",
+     "before": {
+      "x": 0.25,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.27,
+      "y": 0.44
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.27,
+      "y": 0.44
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "brazier",
+     "label": "Brazier",
+     "before": {
+      "x": 0.525,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.37,
+      "y": 0.8
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.37,
+      "y": 0.8
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "wall-torch",
+     "label": "Wall torch",
+     "before": {
+      "x": 0.475,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.37,
+      "y": 0.44
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.37,
+      "y": 0.44
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "spear-rack",
+     "label": "Spear rack",
+     "before": {
+      "x": 0.725,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.68,
+      "y": 0.6
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.68,
+      "y": 0.6
+     },
+     "ruler": {
+      "x": 0.7253,
+      "y": 0.5
+     },
+     "afterVsRulerPct": 11,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "guard-hatch",
+     "label": "Guard hatch",
+     "before": {
+      "x": 0.65,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.46,
+      "y": 0.55
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.46,
+      "y": 0.55
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "wall-stair",
+     "label": "Wall stair",
+     "before": {
+      "x": 0.85,
+      "y": 0.2917
+     },
+     "after": {
+      "x": 0.89,
+      "y": 0.45
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.89,
+      "y": 0.45
+     },
+     "ruler": {
+      "x": 0.8428,
+      "y": 0.2917
+     },
+     "afterVsRulerPct": 16.5,
+     "beforeVsRulerPct": 0.7
+    },
+    {
+     "key": "chest",
+     "label": "Iron-bound chest",
+     "before": {
+      "x": 0.925,
+      "y": 0.7917
+     },
+     "after": {
+      "x": 0.86,
+      "y": 0.8
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.86,
+      "y": 0.8
+     },
+     "ruler": {
+      "x": 0.8952,
+      "y": 0.8185
+     },
+     "afterVsRulerPct": 4,
+     "beforeVsRulerPct": 4
+    }
+   ],
+   "rulerMedian": {
+    "before": 0.7,
+    "after": 11
+   }
+  },
+  {
+   "id": "hall-C",
+   "set": "ENGINE_2D_3C",
+   "painter": "Nano Banana Pro edit over the sketch (3A's, C)",
+   "place": "Vell Hall",
+   "file": "public/preview/live2d/greywater/3c/hall-C.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1850,
+    "outputTokens": 723
+   },
+   "costUsdMicros": 547,
+   "ms": 3780,
+   "asked": 7,
+   "found": 7,
+   "moved": 5,
+   "kept": 2,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "portcullis",
+     "label": "Portcullis",
+     "before": {
+      "x": 0.25,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.251,
+      "y": 0.247
+     },
+     "outcome": "kept",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.251,
+      "y": 0.247
+     },
+     "ruler": {
+      "x": 0.2575,
+      "y": 0.2634
+     },
+     "afterVsRulerPct": 1.8,
+     "beforeVsRulerPct": 1.5
+    },
+    {
+     "key": "brazier",
+     "label": "Brazier",
+     "before": {
+      "x": 0.525,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.528,
+      "y": 0.605
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.528,
+      "y": 0.605
+     },
+     "ruler": {
+      "x": 0.5247,
+      "y": 0.6048
+     },
+     "afterVsRulerPct": 0.3,
+     "beforeVsRulerPct": 2.2
+    },
+    {
+     "key": "wall-torch",
+     "label": "Wall torch",
+     "before": {
+      "x": 0.475,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.474,
+      "y": 0.417
+     },
+     "outcome": "kept",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.474,
+      "y": 0.417
+     },
+     "ruler": {
+      "x": 0.4783,
+      "y": 0.4167
+     },
+     "afterVsRulerPct": 0.4,
+     "beforeVsRulerPct": 0.3
+    },
+    {
+     "key": "spear-rack",
+     "label": "Spear rack",
+     "before": {
+      "x": 0.725,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.67,
+      "y": 0.482
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.67,
+      "y": 0.482
+     },
+     "ruler": {
+      "x": 0.7328,
+      "y": 0.5
+     },
+     "afterVsRulerPct": 6.5,
+     "beforeVsRulerPct": 0.8
+    },
+    {
+     "key": "guard-hatch",
+     "label": "Guard hatch",
+     "before": {
+      "x": 0.65,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.839,
+      "y": 0.518
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.839,
+      "y": 0.518
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "wall-stair",
+     "label": "Wall stair",
+     "before": {
+      "x": 0.85,
+      "y": 0.2917
+     },
+     "after": {
+      "x": 0.825,
+      "y": 0.28
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.825,
+      "y": 0.28
+     },
+     "ruler": {
+      "x": 0.8503,
+      "y": 0.2917
+     },
+     "afterVsRulerPct": 2.8,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "chest",
+     "label": "Iron-bound chest",
+     "before": {
+      "x": 0.925,
+      "y": 0.7917
+     },
+     "after": {
+      "x": 0.912,
+      "y": 0.762
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.912,
+      "y": 0.762
+     },
+     "ruler": {
+      "x": 0.9251,
+      "y": 0.7917
+     },
+     "afterVsRulerPct": 3.2,
+     "beforeVsRulerPct": 0
+    }
+   ],
+   "rulerMedian": {
+    "before": 0.3,
+    "after": 1.8
+   }
+  },
+  {
+   "id": "coast-gullhaven",
+   "set": "ENGINE_2D_3A coast",
+   "painter": "Nano Banana Pro edit over the sketch",
+   "place": "Gullhaven",
+   "file": "public/preview/live2d/coast/painted/gullhaven.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1856,
+    "outputTokens": 234
+   },
+   "costUsdMicros": 303,
+   "ms": 1802,
+   "asked": 6,
+   "found": 6,
+   "moved": 6,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "sea-gate",
+     "label": "Sea Gate",
+     "before": {
+      "x": 0.2,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.24,
+      "y": 0.32
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.24,
+      "y": 0.32
+     }
+    },
+    {
+     "key": "fish-stall",
+     "label": "Fish stall",
+     "before": {
+      "x": 0.45,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.52
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.5,
+      "y": 0.52
+     }
+    },
+    {
+     "key": "barrels",
+     "label": "Salt barrels",
+     "before": {
+      "x": 0.675,
+      "y": 0.625
+     },
+     "after": {
+      "x": 0.84,
+      "y": 0.66
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.84,
+      "y": 0.66
+     }
+    },
+    {
+     "key": "lamp-post",
+     "label": "Lamp post",
+     "before": {
+      "x": 0.325,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.32,
+      "y": 0.44
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.32,
+      "y": 0.44
+     }
+    },
+    {
+     "key": "net-rack",
+     "label": "Net rack",
+     "before": {
+      "x": 0.8,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.89,
+      "y": 0.36
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.89,
+      "y": 0.36
+     }
+    },
+    {
+     "key": "water-steps",
+     "label": "Steps to the water",
+     "before": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.85
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.5,
+      "y": 0.85
+     }
+    }
+   ],
+   "rulerMedian": null
+  },
+  {
+   "id": "coast-hollow",
+   "set": "ENGINE_2D_3A coast",
+   "painter": "Nano Banana Pro edit over the sketch",
+   "place": "Brine Hollow",
+   "file": "public/preview/live2d/coast/painted/hollow.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1855,
+    "outputTokens": 235
+   },
+   "costUsdMicros": 303,
+   "ms": 1846,
+   "asked": 6,
+   "found": 6,
+   "moved": 5,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "cottage-door",
+     "label": "Wenna's door",
+     "before": {
+      "x": 0.3,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.3,
+      "y": 0.28
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.3,
+      "y": 0.28
+     }
+    },
+    {
+     "key": "net-racks",
+     "label": "Net racks",
+     "before": {
+      "x": 0.7,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.73,
+      "y": 0.33
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.73,
+      "y": 0.33
+     }
+    },
+    {
+     "key": "cauldron-fire",
+     "label": "Cauldron fire",
+     "before": {
+      "x": 0.475,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.47
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.5,
+      "y": 0.47
+     }
+    },
+    {
+     "key": "well",
+     "label": "Well",
+     "before": {
+      "x": 0.15,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.19,
+      "y": 0.56
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.19,
+      "y": 0.56
+     }
+    },
+    {
+     "key": "upturned-boat",
+     "label": "Upturned boat",
+     "before": {
+      "x": 0.825,
+      "y": 0.7083
+     },
+     "after": {
+      "x": 0.73,
+      "y": 0.66
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.73,
+      "y": 0.66
+     }
+    },
+    {
+     "key": "dune-track",
+     "label": "Track over the dunes",
+     "before": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.95,
+      "y": 0.25
+     },
+     "outcome": "approx",
+     "confidence": 0.55,
+     "found": {
+      "x": 0.88,
+      "y": 0.45
+     }
+    }
+   ],
+   "rulerMedian": null
+  },
+  {
+   "id": "coast-pinewood",
+   "set": "ENGINE_2D_3A coast",
+   "painter": "Nano Banana Pro edit over the sketch",
+   "place": "the Pinewood Road",
+   "file": "public/preview/live2d/coast/painted/pinewood.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1867,
+    "outputTokens": 772
+   },
+   "costUsdMicros": 573,
+   "ms": 4494,
+   "asked": 7,
+   "found": 6,
+   "moved": 4,
+   "kept": 0,
+   "approx": 3,
+   "owner": 0,
+   "things": [
+    {
+     "key": "pines",
+     "label": "Pines",
+     "before": {
+      "x": 0.15,
+      "y": 0.2917
+     },
+     "after": {
+      "x": 0.27,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.27,
+      "y": 0.3
+     }
+    },
+    {
+     "key": "milestone",
+     "label": "Milestone",
+     "before": {
+      "x": 0.425,
+      "y": 0.625
+     },
+     "after": {
+      "x": 0.425,
+      "y": 0.625
+     },
+     "outcome": "approx",
+     "confidence": null,
+     "found": null
+    },
+    {
+     "key": "fallen-trunk",
+     "label": "Fallen trunk",
+     "before": {
+      "x": 0.725,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.82,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.82,
+      "y": 0.7
+     }
+    },
+    {
+     "key": "woodcart",
+     "label": "Woodcutter's cart",
+     "before": {
+      "x": 0.85,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.85,
+      "y": 0.46
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.85,
+      "y": 0.46
+     }
+    },
+    {
+     "key": "signpost",
+     "label": "Signpost",
+     "before": {
+      "x": 0.575,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.57,
+      "y": 0.46
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.57,
+      "y": 0.46
+     }
+    },
+    {
+     "key": "road-harbour",
+     "label": "Road to the harbour",
+     "before": {
+      "x": 0.025,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.025,
+      "y": 0.6667
+     },
+     "outcome": "approx",
+     "confidence": 0.35,
+     "found": {
+      "x": 0.33,
+      "y": 0.63
+     }
+    },
+    {
+     "key": "track-cove",
+     "label": "Track to the cove",
+     "before": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "after": {
+      "x": 0.6,
+      "y": 0.9583
+     },
+     "outcome": "approx",
+     "confidence": 0.35,
+     "found": {
+      "x": 0.6,
+      "y": 0.85
+     }
+    }
+   ],
+   "rulerMedian": null
+  },
+  {
+   "id": "coast-watch",
+   "set": "ENGINE_2D_3A coast",
+   "painter": "Nano Banana Pro edit over the sketch",
+   "place": "the Old Watch",
+   "file": "public/preview/live2d/coast/painted/watch.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1855,
+    "outputTokens": 740
+   },
+   "costUsdMicros": 556,
+   "ms": 4179,
+   "asked": 6,
+   "found": 6,
+   "moved": 4,
+   "kept": 0,
+   "approx": 2,
+   "owner": 0,
+   "things": [
+    {
+     "key": "tower-door",
+     "label": "Tower doorway",
+     "before": {
+      "x": 0.45,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.44,
+      "y": 0.31
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.44,
+      "y": 0.31
+     }
+    },
+    {
+     "key": "broken-stair",
+     "label": "Broken stair",
+     "before": {
+      "x": 0.8,
+      "y": 0.2917
+     },
+     "after": {
+      "x": 0.81,
+      "y": 0.33
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.81,
+      "y": 0.33
+     }
+    },
+    {
+     "key": "beacon",
+     "label": "Beacon basket",
+     "before": {
+      "x": 0.625,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.56,
+      "y": 0.32
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.56,
+      "y": 0.32
+     }
+    },
+    {
+     "key": "fallen-stones",
+     "label": "Fallen stones",
+     "before": {
+      "x": 0.225,
+      "y": 0.5833
+     },
+     "after": {
+      "x": 0.3,
+      "y": 0.56
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.3,
+      "y": 0.56
+     }
+    },
+    {
+     "key": "slit-wall",
+     "label": "Wall with arrow slits",
+     "before": {
+      "x": 0.125,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.125,
+      "y": 0.3333
+     },
+     "outcome": "approx",
+     "confidence": 0.55,
+     "found": {
+      "x": 0.5,
+      "y": 0.12
+     }
+    },
+    {
+     "key": "cliff-path",
+     "label": "Cliff path",
+     "before": {
+      "x": 0.5,
+      "y": 0.9583
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.9583
+     },
+     "outcome": "approx",
+     "confidence": 0.4,
+     "found": {
+      "x": 0.55,
+      "y": 0.85
+     }
+    }
+   ],
+   "rulerMedian": null
+  },
+  {
+   "id": "coast-camp",
+   "set": "ENGINE_2D_3A coast",
+   "painter": "Nano Banana Pro edit over the sketch",
+   "place": "the Smugglers' Camp",
+   "file": "public/preview/live2d/coast/painted/camp.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1856,
+    "outputTokens": 229
+   },
+   "costUsdMicros": 300,
+   "ms": 1661,
+   "asked": 6,
+   "found": 6,
+   "moved": 6,
+   "kept": 0,
+   "approx": 0,
+   "owner": 0,
+   "things": [
+    {
+     "key": "fire-pit",
+     "label": "Fire pit",
+     "before": {
+      "x": 0.5,
+      "y": 0.5
+     },
+     "after": {
+      "x": 0.53,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.53,
+      "y": 0.7
+     }
+    },
+    {
+     "key": "crates",
+     "label": "Crates under sailcloth",
+     "before": {
+      "x": 0.775,
+      "y": 0.4583
+     },
+     "after": {
+      "x": 0.73,
+      "y": 0.62
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.73,
+      "y": 0.62
+     }
+    },
+    {
+     "key": "kegs",
+     "label": "Kegs",
+     "before": {
+      "x": 0.875,
+      "y": 0.625
+     },
+     "after": {
+      "x": 0.82,
+      "y": 0.67
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.82,
+      "y": 0.67
+     }
+    },
+    {
+     "key": "lean-to",
+     "label": "Driftwood lean-to",
+     "before": {
+      "x": 0.225,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.28,
+      "y": 0.55
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.28,
+      "y": 0.55
+     }
+    },
+    {
+     "key": "lookout",
+     "label": "Lookout pole",
+     "before": {
+      "x": 0.625,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.36
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.5,
+      "y": 0.36
+     }
+    },
+    {
+     "key": "dune-path",
+     "label": "Path to the Hollow",
+     "before": {
+      "x": 0.025,
+      "y": 0.8333
+     },
+     "after": {
+      "x": 0.12,
+      "y": 0.72
+     },
+     "outcome": "moved",
+     "confidence": 0.6,
+     "found": {
+      "x": 0.12,
+      "y": 0.72
+     }
+    }
+   ],
+   "rulerMedian": null
+  },
+  {
+   "id": "coast-bells",
+   "set": "ENGINE_2D_3A coast",
+   "painter": "Nano Banana Pro edit over the sketch",
+   "place": "the Drowned Bells",
+   "file": "public/preview/live2d/coast/painted/bells.jpg",
+   "width": 1376,
+   "height": 768,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 1862,
+    "outputTokens": 241
+   },
+   "costUsdMicros": 307,
+   "ms": 1906,
+   "asked": 6,
+   "found": 6,
+   "moved": 5,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "sea-mouth",
+     "label": "Mouth to the sea",
+     "before": {
+      "x": 0.1,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.19,
+      "y": 0.4
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.19,
+      "y": 0.4
+     }
+    },
+    {
+     "key": "tide-pool",
+     "label": "Tide pool",
+     "before": {
+      "x": 0.35,
+      "y": 0.7083
+     },
+     "after": {
+      "x": 0.36,
+      "y": 0.75
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.36,
+      "y": 0.75
+     }
+    },
+    {
+     "key": "bell-frame",
+     "label": "Bell frame",
+     "before": {
+      "x": 0.6,
+      "y": 0.25
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.37
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.5,
+      "y": 0.37
+     }
+    },
+    {
+     "key": "wet-rocks",
+     "label": "Wet rocks",
+     "before": {
+      "x": 0.775,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.775,
+      "y": 0.6667
+     },
+     "outcome": "approx",
+     "confidence": 0.55,
+     "found": {
+      "x": 0.66,
+      "y": 0.52
+     }
+    },
+    {
+     "key": "ledge-chest",
+     "label": "Chest on the ledge",
+     "before": {
+      "x": 0.875,
+      "y": 0.375
+     },
+     "after": {
+      "x": 0.86,
+      "y": 0.43
+     },
+     "outcome": "moved",
+     "confidence": 0.9,
+     "found": {
+      "x": 0.86,
+      "y": 0.43
+     }
+    },
+    {
+     "key": "rock-steps",
+     "label": "Steps cut in the rock",
+     "before": {
+      "x": 0.95,
+      "y": 0.4583
+     },
+     "after": {
+      "x": 0.9,
+      "y": 0.7
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.9,
+      "y": 0.7
+     }
+    }
+   ],
+   "rulerMedian": null
+  }
+ ]
+}

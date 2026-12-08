@@ -1,0 +1,28 @@
+{
+  "what": "MAPS_2 Part 1: the session's own reading of the pins' contact sheet (docs/runs/maps-2/pins-sheet.jpg) — for each painting, how many of its things have a pin on the named thing before the pass (the sketch's point) and after it (moved by the pass, or left «approx.» on the sketch's point). Read by eye at 760 px a painting; a pin on the edge of its thing counts as on it; marginal calls are named. The 3C ruler's points are drawn too, but they are not the yardstick: the 3C coordinate ruler checked each thing at its sketch point first, so it favours the sketch by construction.",
+  "reader": "the session (Claude Opus 5.5), by eye, no model call",
+  "rows": [
+    { "id": "mine-B-gpt", "things": 7, "before": 5, "after": 7, "notes": "mine mouth and old fence off their things before; track to Greywater approx. (on the path)" },
+    { "id": "mine-B-nano", "things": 7, "before": 4, "after": 7, "notes": "mine mouth, lamp shed, ore cart off before" },
+    { "id": "mine-C", "things": 7, "before": 4, "after": 7, "notes": "mine mouth, lamp shed, ore cart off before" },
+    { "id": "village-B-gpt", "things": 7, "before": 7, "after": 6, "worse": ["lantern: moved from the post's lantern to the lamp-oil stall's hanging lantern"] },
+    { "id": "village-B-nano", "things": 7, "before": 4, "after": 7, "notes": "well, stall lantern (sky), crier's platform off before" },
+    { "id": "village-C", "things": 7, "before": 6, "after": 7, "notes": "lamp-oil stall off before; Reeve's house and greens stall approx. and on their things" },
+    { "id": "road-B-gpt", "things": 7, "before": 6, "after": 7, "notes": "road east (in the river) off before; boulders approx. on the boulder" },
+    { "id": "road-B-nano", "things": 7, "before": 6, "after": 4, "worse": ["signpost: moved off the post into the water", "boulders: moved from the large rocks to the stepping stones (marginal)"], "notes": "road east approx. and still in the river" },
+    { "id": "road-C", "things": 7, "before": 5, "after": 7, "notes": "signpost and road east off before" },
+    { "id": "inn-B-gpt", "things": 7, "before": 7, "after": 7, "notes": "hearth approx. (the pass answered 0.40 elsewhere): stays on the chimney breast; counter before marginal" },
+    { "id": "inn-B-nano", "things": 7, "before": 4, "after": 7, "notes": "quay door, chandelier, counter off before; hearth approx." },
+    { "id": "inn-C", "things": 7, "before": 6, "after": 7, "notes": "counter off before; quay door approx. on the barred door-window (marginal)" },
+    { "id": "hall-B-gpt", "things": 7, "before": 7, "after": 6, "worse": ["brazier: moved off the brazier to the ground by the spear rack"] },
+    { "id": "hall-B-nano", "things": 7, "before": 3, "after": 7, "notes": "portcullis, wall torch, guard hatch, brazier off before" },
+    { "id": "hall-C", "things": 7, "before": 6, "after": 7, "notes": "guard hatch off before" },
+    { "id": "coast-gullhaven", "things": 6, "before": 5, "after": 5, "worse": ["salt barrels: moved past the barrels onto the paving (marginal)"], "notes": "steps to the water off before (in the water), on them after" },
+    { "id": "coast-hollow", "things": 6, "before": 6, "after": 6, "notes": "track approx. at the track's mouth" },
+    { "id": "coast-pinewood", "things": 7, "before": 5, "after": 6, "notes": "pines off before; road to the harbour approx. and off (left edge); milestone and track to the cove approx. (marginal, on)" },
+    { "id": "coast-watch", "things": 6, "before": 5, "after": 6, "notes": "beacon basket off before; wall and cliff path approx. (marginal, on)" },
+    { "id": "coast-camp", "things": 6, "before": 4, "after": 6, "notes": "fire pit and lookout pole off before (the rings are close together: read with care)" },
+    { "id": "coast-bells", "things": 6, "before": 4, "after": 6, "notes": "bell frame and steps off before; wet rocks approx. on the rocks" }
+  ],
+  "total": { "things": 142, "before": 109, "after": 135, "worse": 5 }
+}
