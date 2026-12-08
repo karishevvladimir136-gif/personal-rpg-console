@@ -49,6 +49,10 @@ campaign is not in this environment and is not to be reconstructed; nothing from
    light — and the turn ends there with the question; «I wait», «I watch», «I stay» are not leave to live out
    minutes.* The DM may pass time only until the first such thing, and says how much passed. Fixture: the game's
    turn 7 — the right answer ends at «looking straight down the reach at the quay, at you. What do you do?».
+5a. **One question, one voice; a companion with a reason.** A turn ends with one question from one voice — not
+   the companion's «what do we do?» and then the DM's «do you … or …?»; a companion who has nothing to add is
+   silent, and one who speaks has her own reason, never «it is your choice, I will follow your lead» (the owner's
+   reading of a competitor's turn, 00:30, against his own companion's «where she can watch the water»).
 6. **Out-of-game text is never prose.** Any `*(Out of game: …)*` the DM writes is moved out of the ribbon's prose into
    an interface line under it (grey, labelled), and the layer-1 prompt says where such notes go. Tests on both.
 

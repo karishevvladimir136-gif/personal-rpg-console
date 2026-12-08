@@ -142,6 +142,11 @@ machine (RTX 5070, Edge):
   seed will work through the same path.
 - The ribbon's foot: «Changes this turn · 1» overlaps the «DESCRIBE YOUR ACTION» label (23:12) — two lines on one
   baseline.
+- Round 2, the ribbon: a small face chip of the speaker before each line of speech (a competitor's form the owner
+  showed at 00:30) — reads faster than the name; the name stays linked to the record.
+- A rule for FIX_PLAY_1's layer, from the same screen: the turn ends with **one** question, from one voice — never the
+  companion's «What do we do?» and then the DM's «What do you decide? Do you … or …?»; and the companion never
+  abdicates («it is your choice, I will follow your lead») — she has a reason of her own, as Tamsin had at the water.
 - In the 2D / Hybrid layouts the ribbon lists turns newest first while the input sits at the bottom (23:45) — it reads
   bottom-up. Chronological, scrolled to the latest, as Classic. → VIEWS_1 Part 2.
 - **The address chip's label is a cipher** (23:18; corrected 23:22 — the mode is not sticky: `detectAddressee`,
