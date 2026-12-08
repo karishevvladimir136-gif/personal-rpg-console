@@ -28,6 +28,8 @@ export type Exploration = {
   thingsSeen: string[];
   lastWalk: { cells: Cell[]; stop: StopReason } | null;
   revision: number;
+  /** The last fight on this level whose end positions the walkers took (a fight is synced once). */
+  fightSynced?: string;
 };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -51,7 +53,8 @@ export function parseExploration(raw: unknown): Exploration | null {
   const strings = (v: unknown) => (Array.isArray(v) ? v.filter((row): row is string => typeof row === "string").slice(0, 200) : []);
   const last = isRecord(raw.lastWalk) && Array.isArray(raw.lastWalk.cells) ? { cells: raw.lastWalk.cells.filter(isCell).slice(0, 200) as Cell[], stop: (["arrived", "foes", "no-way", "not-known", "blocked"].includes(raw.lastWalk.stop as string) ? raw.lastWalk.stop : "arrived") as StopReason } : null;
   return { version: 1, locationId: raw.locationId, party, known: typeof raw.known === "string" ? raw.known : "", doorsSeen, lockedKnown: strings(raw.lockedKnown), thingsSeen: strings(raw.thingsSeen),
-    lastWalk: last, revision: typeof raw.revision === "number" ? Math.max(0, Math.round(raw.revision)) : 0 };
+    lastWalk: last, revision: typeof raw.revision === "number" ? Math.max(0, Math.round(raw.revision)) : 0,
+    ...(typeof raw.fightSynced === "string" ? { fightSynced: raw.fightSynced.slice(0, 80) } : {}) };
 }
 export const explorationJson = (row: Exploration) => structuredClone(row) as unknown as Record<string, unknown>;
 export function emptyExploration(locationId: string): Exploration {

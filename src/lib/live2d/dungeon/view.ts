@@ -116,3 +116,25 @@ export function viewWalkable(view: Pick<DungeonView, "grid" | "cells" | "party" 
     return (ch === "." || ch === "~" || ch === ":" || ch === "/" || ch === "=") && !taken.has(`${x},${y}`);
   };
 }
+
+/** The player's dungeon payload: the level the party stands on (`here`), and every level they have walked, remembered
+ * (opened by `levels[].locationId`; read only — no intents from a level they are not on). */
+export type DungeonLevelsView = { here: DungeonView | null; levels: { locationId: string; title: string; depth: number; view: DungeonView }[] };
+export function dungeonLevelsView(base: { levels: readonly Level[]; explorations: readonly Exploration[] }, locationId: string | null, language: EngineLanguage): DungeonLevelsView {
+  const levels = base.explorations.flatMap((exploration) => {
+    const level = base.levels.find((row) => row.locationId === exploration.locationId);
+    if (!level || !exploration.known) return [];
+    const view = dungeonView(level, exploration, language);
+    // a level the party has left keeps its map, not its people: nobody stands on a remembered level, nothing is lit now
+    const remembered = exploration.locationId === locationId ? view : rememberedOnly(view);
+    return [{ locationId: level.locationId, title: level.name, depth: level.depth, view: remembered }];
+  }).sort((a, b) => a.depth - b.depth);
+  return { here: levels.find((row) => row.locationId === locationId && row.view.party.length)?.view ?? null, levels };
+}
+/** A level seen from elsewhere: every cell remembered, no light, no party, no foes; doors and things as last seen. */
+function rememberedOnly(view: DungeonView): DungeonView {
+  const body = { ...view, fog: view.fog.replace(/2/g, "1"), light: "0".repeat(view.light.length), lamps: [], party: [], foes: [],
+    doors: view.doors.map((row) => ({ ...row, seen: false })), things: view.things.map((row) => ({ ...row, seen: false })), lastWalk: null,
+    counts: { ...view.counts, seen: 0, remembered: view.counts.known } };
+  return { ...body, key: engineHash(JSON.stringify({ ...body, key: "" })) };
+}

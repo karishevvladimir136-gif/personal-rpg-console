@@ -57,6 +57,7 @@ import { mapRefKey } from "@/lib/live2d/engine/lifecycle";
 import { activeStyle } from "@/lib/visual-frame/pictures";
 import { sideColorsOf } from "@/lib/visual-frame/palette";
 import s from "./play-surface.module.css";
+import { useDungeonView } from "../live2d/dungeon/use-dungeon-view";
 
 // TWO_HANDS_1 Part 1 (docs/TWO_HANDS.md §1, «one loop, two hands»): the play screen is the surface — the region or town
 // map, the scene, or the battle, mounted by where the records put the party and whether a fight is on; the text box
@@ -69,6 +70,8 @@ const GlRegion = dynamic(() => import("../live2d/engine/gl-region"), { ssr: fals
 // VIEWS_1: the Map tab is the place from above (the fight's top-down renderer, discs for the people); the Scene tab, once
 // the place is painted, is the painting still — an <img> with DOM rings and tokens, no GL.
 const GlPlaceMap = dynamic(() => import("../live2d/engine/gl-place-map"), { ssr: false });
+// DUNGEON_1: the dungeon level as far as the torch reaches (canvas 2D, src/components/live2d/dungeon).
+const DungeonMap = dynamic(() => import("../live2d/dungeon/dungeon-map"), { ssr: false });
 const PaintedScene = dynamic(() => import("../live2d/engine/painted-scene"), { ssr: false });
 // MERGE_PLAY_2B: the fight is EFFECTS_1's two views (top-down first; `V` flips to the room; the corner card on wide screens)
 const GlBattleViews = dynamic(() => import("../live2d/engine/gl-battle-views").then((module) => module.GlBattleViews), { ssr: false });
@@ -355,6 +358,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const liveTop = liveView && liveView.operationId === topId ? liveView : null;
   // The saved story turn of the top (its narration names things and people; its record holds the rolls and changes).
   const savedTop = topTurn?.status === "committed" ? topTurn : null;
+  const dungeon = useDungeonView(campaignId, currentId, language, savedTop?.id ?? null);
   const narration = savedTop?.narration ?? null;
   // MERGE_PLAY_2B amendment 11: the choice the top turn ends on — chips in the ribbon; a split is also clicked on the grid,
   // and Enter (or «Send») sends it as the sentence.
@@ -446,7 +450,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         ? <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><PaintedScene state={{ ...scene.state, picture: scene.state.picture }} tokens={sceneTokens} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>
         : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>)}
       {/* VIEWS_1 Part 1: the Map tab — the place from above, everyone present on their cells */}
-      {scene && topDown && view.kind === "place" && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+      {view.kind === "place" && dungeon.here && <div className={s.gl}><DungeonMap levels={dungeon} onDraft={write} onReady={setReady} onDrawn={onDrawn} /></div>}
+      {scene && topDown && view.kind === "place" && !dungeon.here && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
       {region && <div className={s.gl}><GlRegion state={region} fill hero={heroDisc} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
       {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
       {scene && view.kind === "scene" && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}

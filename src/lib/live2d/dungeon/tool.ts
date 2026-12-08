@@ -9,6 +9,8 @@ import { emptyLevel, type Cell, type Level, type LightKind } from "./level.ts";
 import { carried, doorAct, enterLevel, remember, setCarried, walkParty, type DoorAct, type Exploration, type Walker } from "./explore.ts";
 import { applyPlace, applyPlan, applyPromise, applyRoom, cellArg, levelProblems, type Locations } from "./plan.ts";
 import { whatTheySee } from "./words.ts";
+import { parseField, parsePlacement } from "../battle/contracts.ts";
+import { cellIndex, walkable } from "./sight.ts";
 import { foesInSight, fogOf, fogCounts } from "./explore.ts";
 
 export type DungeonBase = { levels: Level[]; explorations: Exploration[];
@@ -16,13 +18,20 @@ export type DungeonBase = { levels: Level[]; explorations: Exploration[];
   revisions?: { levels: Record<string, number>; explorations: Record<string, number> } };
 export type DungeonState = { levels: Record<string, Level>; explorations: Record<string, Exploration> };
 /** What a call resolved through the shadow (so a replay needs no shadow). */
-export type Resolved = { level: string; parent: string | null; name: string; depth: number; refs?: Record<string, string>; walkers?: Omit<Walker, "cell">[]; checked?: boolean; actor?: string };
+export type Resolved = { level: string; parent: string | null; name: string; depth: number; refs?: Record<string, string>; walkers?: Omit<Walker, "cell">[]; checked?: boolean; actor?: string;
+  /** A fight on this level ended since the walkers last moved: where the party stood at its end (taken once). */
+  fight?: { id: string; cells: Record<string, Cell> };
+  /** enter: the last fight on the level so far (older fights never move the party). */
+  synced?: string };
 type Receipt = { call: { name: string; arguments: unknown }; result: { ok: boolean; value?: unknown } };
 type Args = Record<string, unknown>;
 /** The few things of the turn's shadow state the tool reads. */
 export type DungeonShadow = {
   snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; name: string; campaign_id: string; detail?: { parentId?: string } | null }[];
     entities: readonly { id: string; name: string }[] };
+  /** The fights (DUNGEON_1: after a fight the walkers stand where the fight left them). */
+  runtime?: { encounters: readonly { id: string; status: string; updated_at?: string; public_field?: unknown }[];
+    participants: readonly { encounter_id: string; entity_id: string | null; public_position: unknown }[] };
   resolve(value: unknown, families: ("locations" | "entities")[], what: string): { id: string };
   partyIds(): string[];
 };
@@ -46,6 +55,15 @@ export function applyDungeon(state: DungeonState, args: Args, resolved: Resolved
   let level = before;
   let exploration = state.explorations[resolved.level] ?? null;
   let said = "";
+  // after a fight on this level: the walkers stand where the fight left them (on open floor of this level only)
+  if (resolved.fight && exploration && exploration.fightSynced !== resolved.fight.id) {
+    const raster = fogOf(before, exploration).raster;
+    const moved = exploration.party.map((row) => {
+      const cell = resolved.fight!.cells[row.ref];
+      return cell && walkable(raster, cellIndex(raster, cell[0], cell[1])) ? { ...row, cell: [cell[0], cell[1]] as Cell } : row;
+    });
+    exploration = remember(before, { ...exploration, party: moved, fightSynced: resolved.fight.id });
+  }
   switch (args.action) {
     case "plan": level = applyPlan(before, args, (ref) => resolved.refs?.[ref] ?? null); said = `The graph of ${level.name || "the level"}: ${level.nodes.length} nodes, ${level.links.length} ways.`; break;
     case "room": level = applyRoom(before, args); said = `Laid: ${typeof args.node === "string" ? args.node : "the room"}.`; break;
@@ -57,6 +75,7 @@ export function applyDungeon(state: DungeonState, args: Args, resolved: Resolved
       const entered = enterLevel(before, exploration, resolved.walkers ?? [], cell!);
       if ("error" in entered) fail(entered.error);
       exploration = (entered as { exploration: Exploration }).exploration;
+      if (resolved.synced) exploration = { ...exploration, fightSynced: resolved.synced };
       said = `The party stands at (${cell![0]}, ${cell![1]}).`;
       break;
     }
@@ -132,6 +151,22 @@ export function dungeonSave(base: DungeonBase | null | undefined, receipts: read
   return after ? { before: base, after } : null;
 }
 
+/** The latest fight on a level (active first, else the last one ended) and where each person stood in it. */
+function lastFight(shadow: Pick<DungeonShadow, "runtime">, levelId: string): { id: string; active: boolean; cells: Record<string, Cell> } | null {
+  const runtime = shadow.runtime;
+  if (!runtime) return null;
+  const here = runtime.encounters.filter((row) => (row.status === "active" || row.status === "ended") && parseField(row.public_field).locationId === levelId);
+  const pick = here.find((row) => row.status === "active") ?? [...here].sort((a, b) => (b.updated_at ?? "\uffff").localeCompare(a.updated_at ?? "\uffff"))[0];
+  if (!pick) return null;
+  const cells: Record<string, Cell> = {};
+  for (const row of runtime.participants) {
+    if (row.encounter_id !== pick.id || !row.entity_id) continue;
+    const at = parsePlacement(row.public_position);
+    if (at.x !== null && at.y !== null) cells[row.entity_id] = [at.x, at.y];
+  }
+  return { id: pick.id, active: pick.status === "active", cells };
+}
+
 /** The locations as the validator needs them (exists, parent). */
 export function locationsOf(shadow: Pick<DungeonShadow, "snapshot">): Locations {
   const byId = new Map(shadow.snapshot.locations.map((row) => [row.id, row]));
@@ -161,6 +196,10 @@ export function dungeonTool(shadow: DungeonShadow, args: Args, ctx: { dungeon?: 
     });
   }
   if (args.action === "door") resolved.checked = ctx.checks.some((row) => row.success);
+  const fight = lastFight(shadow, levelId!);
+  if (fight?.active && (args.action === "walk" || args.action === "enter")) fail("A fight is on here: the party moves with combat move until it ends.");
+  if (args.action === "enter") { if (fight) resolved.synced = fight.id; }
+  else if (fight && fight.id !== state.explorations[levelId!]?.fightSynced) resolved.fight = { id: fight.id, cells: fight.cells };
   if (args.action === "light" && typeof args.actorRef === "string") resolved.actor = shadow.resolve(args.actorRef, ["entities"], "actorRef").id;
   const before = state.levels[levelId!] ?? null;
   const applied = applyDungeon(state, args, resolved);
