@@ -31,4 +31,4 @@ not merged here; the planner merges after.
   - Item 13: one real-DM turn (Opus 5.5, high) after a scripted turn whose prose shows «O.H.P.» chalked on a crate —
     **missed** ($0.442; the mark went to private notes only; `lead-turn-run1-missed.json`). Fix: the layer-1 line for
     leads in MAP_RECORDS (+ RU twin), shared by the single DM and the bookkeeper. Re-run ($0.418): thread
-    «"O.H.P." on the Crates» written in the same turn (`lead-turn.json`). Tests `tests/wizard-polish-1-journal.test.mjs` 6/6.
+    **«O.H.P.» on the Crates** written in the same turn (`lead-turn.json`). Tests `tests/wizard-polish-1-journal.test.mjs` 6/6.
