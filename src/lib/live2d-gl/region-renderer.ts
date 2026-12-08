@@ -87,6 +87,8 @@ export type RegionRenderer = {
   setReducedMotion: (reduced: boolean) => void;
   setRect: (rect: RectLayout) => void;
   setPointer: (hover: string | null, picked: string | null) => void;
+  /** MAPS_2 Part 2 item 6: whether the party's walker figure is drawn (not when the page draws the party's discs). */
+  setFigure: (shown: boolean) => void;
   /** Draws one frame; the key drawn (null while the map's program links). */
   frame: (seconds: number) => string | null;
   /** HOTFIX: the map's program — linking, linked, slow (show the fallback; it may still link) or failed (link-guard.ts). */
@@ -184,7 +186,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     image.src = url;
   };
 
-  let state: EngineRegionState | null = null, rect: RectLayout | null = null, dirty = true;
+  let state: EngineRegionState | null = null, rect: RectLayout | null = null, dirty = true, figure = true;
   let hover: string | null = null, picked: string | null = null;
   const upload = () => {
     if (!state) return;
@@ -203,7 +205,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     gl.uniform2fv(loc.uRiver, riverData); gl.uniform1i(loc.uRiverCount, river.length);
     gl.uniform1f(loc.uCoast, coastLine(state));
     const party = partyPoint(state);
-    gl.uniform4f(loc.uParty, party?.x ?? 0, party?.y ?? 0, party ? 1 : 0, 0);
+    gl.uniform4f(loc.uParty, party?.x ?? 0, party?.y ?? 0, party && figure ? 1 : 0, 0);
     dirty = false;
   };
   const marks = () => {
@@ -223,6 +225,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     setReducedMotion: (next) => { reduced = next; },
     setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h; picked = p; },
+    setFigure: (shown) => { if (shown !== figure) { figure = shown; dirty = true; } },
     frame: (seconds) => {
       const main = programOf();
       if (!state || !rect || !main) return null;

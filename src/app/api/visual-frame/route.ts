@@ -23,7 +23,7 @@ import {
   signedStyleReferenceUrl,
 } from "@/lib/server/media/pictures-store";
 import { lookCandidates, saveLook } from "@/lib/server/media/look";
-import { autopilotStep, draftVisualProfile, queueFatePortraits, queueOpeningBatch, requestAnchor, requestFrame, restyleCampaign, type Schedule } from "@/lib/server/media/pictures-service";
+import { autopilotStep, draftVisualProfile, queueFatePortraits, queueKindTokens, queueOpeningBatch, requestAnchor, requestFrame, restyleCampaign, type Schedule } from "@/lib/server/media/pictures-service";
 import { publicJson, errorResponse } from "@/lib/persistence/route-response";
 import { exactKeys } from "@/lib/visual-frame/real-frame";
 import { PersistenceError } from "@/lib/server/errors";
@@ -111,6 +111,8 @@ async function picturesAction(action: string, campaignId: string, input: unknown
     case "pictures.fates": return queueFatePortraits(campaignId, input, schedule);
     // VIEWS_1 item 10: the starting set in one batch, once the opening shows.
     case "pictures.opening": return queueOpeningBatch(campaignId, schedule);
+    // MAPS_2 Part 2 item 5: the open fight's foe kinds without a token, at the cheap model, cached by kind.
+    case "pictures.kinds": return queueKindTokens(campaignId, schedule);
     case "pictures.restyle": return restyleCampaign(campaignId, input, schedule);
     case "pictures.settings": return savePictureSettings(campaignId, input);
     case "pictures.style.save": return savePictureStyle(campaignId, input);

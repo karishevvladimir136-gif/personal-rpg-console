@@ -25,7 +25,7 @@ import { parsePinPass, type PinPass } from "../live2d/pins.ts";
 export type PictureKind = "frame" | "anchor";
 // Fix S3-accept В1: «spell» — a spell on a person's sheet, drawn like a thing (its sigil or its effect).
 export type PictureSubjectKind = "turn" | "entity" | "item" | "location" | "spell";
-export type PictureComposition = "frame" | "portrait" | "figure" | "item" | "location" | "holding" | "atlas" | "scene" | "region" | "battle" | "spell";
+export type PictureComposition = "frame" | "portrait" | "figure" | "item" | "location" | "holding" | "atlas" | "scene" | "region" | "battle" | "spell" | "token";
 export type PictureTier = "fast" | "quality";
 export type PictureTrigger = "live" | "committed" | "key_moment" | "redraw" | "autopilot" | "restyle" | "manual";
 export type PictureStatus = "queued" | "generating" | "ready" | "failed";
@@ -173,7 +173,7 @@ export function parsePictureModels(raw: unknown): PictureSettings["models"] {
 const KINDS: PictureKind[] = ["frame", "anchor"];
 const SUBJECT_KINDS: PictureSubjectKind[] = ["turn", "entity", "item", "location", "spell"];
 // 2D Live (docs/stages/LIVE2D_1.md): «scene» — a place's clickable scene, «region» — the painted region map, «battle» — the top-down battle background.
-export const COMPOSITIONS: PictureComposition[] = ["frame", "portrait", "figure", "item", "location", "holding", "atlas", "scene", "region", "battle", "spell"];
+export const COMPOSITIONS: PictureComposition[] = ["frame", "portrait", "figure", "item", "location", "holding", "atlas", "scene", "region", "battle", "spell", "token"];
 const TIERS: PictureTier[] = ["fast", "quality"];
 const TRIGGERS: PictureTrigger[] = ["live", "committed", "key_moment", "redraw", "autopilot", "restyle", "manual"];
 const STATUSES: PictureStatus[] = ["queued", "generating", "ready", "failed"];
@@ -489,28 +489,46 @@ function untried(board: PictureBoard, snapshot: CampaignSnapshot, { subject, com
 /** VIEWS_1 item 10 (fix list E): the autopilot's pace per committed snapshot once the starting set is drawn — two
  * anchors, drawn one after the other (it was one: the starting set took ~15 turns). */
 export const AUTOPILOT_TURN_LIMIT = 2;
-/** What the autopilot queues next: anchors nobody has drawn or tried, within the cap, `limit` per call. */
-export function planAutopilot(snapshot: CampaignSnapshot, board: PictureBoard, limit = AUTOPILOT_TURN_LIMIT): AnchorPlan {
+/** MAPS_2 Part 2 item 4: the portraits of the people present — the hero, the companions, then the others in the order
+ * the play names them (people only: no mount, vehicle or faction) — so a disc's initial is the state for a turn or two,
+ * not for the game. Under the autopilot's portraits switch; nobody's portrait twice (`untried` drops the drawn). */
+export function presentPortraits(snapshot: CampaignSnapshot, autopilot: Pick<PictureAutopilot, "portraits">, present: readonly string[]): AnchorPlan {
+  if (!autopilot.portraits || !present.length) return [];
+  const cid = snapshot.campaign.id;
+  const rank = (kind: string) => (kind === "player" ? 0 : kind === "companion" ? 1 : 2);
+  const people = [...new Set(present)].flatMap((id) => snapshot.entities.filter((row) => row.id === id && row.campaign_id === cid && ["player", "companion", "npc"].includes(row.kind)));
+  return people.map((row, index) => ({ row, index })).sort((a, b) => rank(a.row.kind) - rank(b.row.kind) || a.index - b.index)
+    .map(({ row }) => ({ subject: { kind: "entity" as const, id: row.id }, composition: "portrait" as const, name: row.name, description: row.details, reason: "portrait" as const }));
+}
+/** What the autopilot queues next: anchors nobody has drawn or tried, within the cap, `limit` per call — MAPS_2: the
+ * portraits of the people present first. */
+export function planAutopilot(snapshot: CampaignSnapshot, board: PictureBoard, limit = AUTOPILOT_TURN_LIMIT, present: readonly string[] = []): AnchorPlan {
   const autopilot = board.settings.autopilot;
   if (!autopilot.enabled || autopilot.provider !== "fal") return [];
   const remaining = capRemaining(board);
   if (!remaining) return [];
   if (board.pictures.some((row) => row.kind === "anchor" && (row.status === "queued" || row.status === "generating"))) return [];
-  const next = anchorSet(snapshot, autopilot).filter((row) => untried(board, snapshot, row));
+  const seen = new Set<string>();
+  const next = [...presentPortraits(snapshot, autopilot, present), ...anchorSet(snapshot, autopilot)]
+    .filter((row) => { const key = batchKey(row); if (seen.has(key)) return false; seen.add(key); return true; })
+    .filter((row) => untried(board, snapshot, row));
   return next.slice(0, Math.min(limit, remaining));
 }
 
 /** VIEWS_1 item 10: the starting set in the batch's order — the hero's portrait and figure, each companion's portrait and
  * figure, the starting place (the one the opening stands in; the rest come turn by turn), the holdings, one picture per
  * item type, then the spells of the hero and the companions. */
-export function openingSet(snapshot: CampaignSnapshot, autopilot: Pick<PictureAutopilot, "items" | "portraits" | "figures" | "places" | "holdings">): AnchorPlan {
+export function openingSet(snapshot: CampaignSnapshot, autopilot: Pick<PictureAutopilot, "items" | "portraits" | "figures" | "places" | "holdings">, present: readonly string[] = []): AnchorPlan {
   const cid = snapshot.campaign.id;
   const heroId = snapshot.entities.find((row) => row.campaign_id === cid && row.kind === "player")?.id ?? null;
   const startId = snapshot.publicState.current_location_id;
-  const all = anchorSet(snapshot, { ...autopilot, places: false });
+  // MAPS_2 Part 2 item 4: the others present at the opening get their portraits right after the party's
+  const others = presentPortraits(snapshot, autopilot, present).filter((row) => snapshot.entities.find((entity) => entity.id === row.subject.id)?.kind === "npc");
+  const all = [...anchorSet(snapshot, { ...autopilot, places: false }), ...others];
+  const npc = new Set(others.map((row) => row.subject.id));
   const start = autopilot.places && startId ? snapshot.locations.find((row) => row.id === startId && row.campaign_id === cid && (row.status === "visited" || row.status === "known")) ?? null : null;
   const place: AnchorPlan = start ? [{ subject: { kind: "location", id: start.id }, composition: "location", name: start.name, description: start.description, reason: "place" }] : [];
-  const rank = (row: AnchorPlan[number]) => (row.reason === "portrait" || row.reason === "figure" ? (row.subject.id === heroId ? 0 : 1)
+  const rank = (row: AnchorPlan[number]) => (row.reason === "portrait" || row.reason === "figure" ? (row.subject.id === heroId ? 0 : npc.has(row.subject.id) ? 1.5 : 1)
     : row.reason === "place" ? 2 : row.reason === "holding" ? 3 : row.reason === "item" ? 4 : 5);
   // a stable sort keeps each person's portrait before their figure and the items' newest-first order
   return [...all, ...place].sort((a, b) => rank(a) - rank(b));
@@ -525,10 +543,10 @@ export type OpeningBatchPlan = {
 };
 /** VIEWS_1 item 10: the opening batch — the starting set nobody has drawn or tried, within the daily cap. Empty when the
  * autopilot is off, the batch setting is off, or the provider is not fal. */
-export function openingBatchPlan(snapshot: CampaignSnapshot, board: PictureBoard): OpeningBatchPlan {
+export function openingBatchPlan(snapshot: CampaignSnapshot, board: PictureBoard, present: readonly string[] = []): OpeningBatchPlan {
   const autopilot = board.settings.autopilot;
   if (!autopilot.enabled || !autopilot.openingBatch || autopilot.provider !== "fal") return { plan: [], profiles: [], leftOut: 0 };
-  const open = openingSet(snapshot, autopilot).filter((row) => untried(board, snapshot, row));
+  const open = openingSet(snapshot, autopilot, present).filter((row) => untried(board, snapshot, row));
   // one picture per item type: the set already names one item per type
   const plan = open.slice(0, capRemaining(board));
   const people = [...new Set(plan.filter((row) => row.subject.kind === "entity" && (row.reason === "portrait" || row.reason === "figure")).map((row) => row.subject.id))];

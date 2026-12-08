@@ -13,3 +13,21 @@ $4 guard). Synthetic fixtures only. `docs/runs/merge-round-1-report.md` does not
    Scene (rings, tokens, card «approx.»), the Story rail's thumbnail markers and the Map page's pins read it; the sketch
    and the top-down keep the plan. Proof on 21 paintings (15 ENGINE_2D_3C Greywater over the sketch + 6 coast): $0.0086;
    by eye 109 → 135 of 142 pins on their thing, 5 made worse. Tests `tests/maps-2.test.mjs` (7).
+3. **Part 2 — TOKENS.**
+   - One additive migration (`202612090201_maps_2_kind_tokens.sql`) adds the picture composition `token`.
+   - The combat tool's stat block rows take an optional public `kind`. Without one, the kind is the fighter's name
+     without its count.
+   - `foe-kinds.ts`: a kind's token is drawn once per campaign at the fast tier, from the kind's record line in the
+     campaign's style, and cached by kind (the caption).
+   - `queueKindTokens` / `pictures.kinds` (the screen asks once).
+   - The autopilot draws the portraits of the people present first; the opening batch draws the others right after
+     the party.
+   - Fight tokens carry the portraits and kind tokens, cut to a disc.
+   - Discs are 40 px on the place from above (the rail's copy is 22–40 px) and 32 px on the Town tab, with the
+     companions beside the hero. The walker is not drawn under them.
+   - Paid check on PGlite (FLUX.2 [klein] 9B edit, style reference):
+     - 3 portraits, present first;
+     - 4 kind tokens — the first try drew three people with animal heads; the framing was fixed and the four drawn
+       again.
+     - $0.242 at fal's page price.
+   - Tests: `tests/maps-2-tokens.test.mjs` (8).

@@ -334,7 +334,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       opening: opt({ type: "string", enum: ["party"] }),
       hp: opt({ type: "array", maxItems: 20, items: object({ actorRef: ref("An enemy or animal."), current: { type: "integer", minimum: 0, maximum: 5000 }, max: { type: "integer", minimum: 1, maximum: 5000 },
         ac: opt({ type: "integer", minimum: 1, maximum: 40 }), resist: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }), immune: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }), vulnerable: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }),
-        moveMaxFeet: opt({ type: "integer", minimum: 0, maximum: 300 }) }), description: "start: stat blocks of enemies and animals." }),
+        moveMaxFeet: opt({ type: "integer", minimum: 0, maximum: 300 }), kind: opt(str("The stat block's name as the hero would name what they see (constable, dock hand, wolf); public.", 40)) }), description: "start: stat blocks of enemies and animals." }),
       rules: opt({ type: "boolean", description: "start: the rules module (default: on for 5e-like systems)." }),
       targetRef: opt(ref("attack, reaction.")),
       attackBonus: opt({ type: "integer", minimum: -10, maximum: 30 }),

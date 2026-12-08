@@ -231,6 +231,18 @@ export async function readWorldClock(campaignId: string): Promise<{ worldMinutes
   const play = await store.readPlay(campaignId);
   return { worldMinutes: Number.isFinite(play.worldMinutes) ? play.worldMinutes : null };
 }
+/** MAPS_2 Part 2: who is present and the fight on record, without side effects (no digest, no prep) — for the picture
+ * path's on-demand portraits and foe-kind tokens. */
+export async function readPresence(campaignId: string): Promise<{ presentIds: string[]; participants: { entityId: string | null; name: string; encounterId: string; resources: unknown }[]; activeEncounterId: string | null }> {
+  const { store } = await authorizedStore(campaignId);
+  const play = await store.readPlay(campaignId);
+  const active = play.encounters.find((row) => row.status === "active") ?? null;
+  return {
+    presentIds: [...(play.configuration?.presentEntityIds ?? [])],
+    participants: play.participants.map((row) => ({ entityId: row.entity_id, name: row.public_name, encounterId: row.encounter_id, resources: row.public_resources })),
+    activeEncounterId: active?.id ?? null,
+  };
+}
 /** `prep: false` — the Settings screen's read never schedules the DM's prep (fix S3-pre, KF-hidden-layer). */
 export async function readPlay(campaignId: string, options: { prep?: boolean } = {}) {
   const { store, owner, timeline } = await authorizedStore(campaignId);

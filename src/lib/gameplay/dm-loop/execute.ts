@@ -2324,8 +2324,10 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       log: opened?.field.log ?? [], features: [], pendingReaction: null,
       rules: typeof args.rules === "boolean" ? args.rules : opened?.field.rules ?? rulesOnByDefault(`${shadow.snapshot.settings.values.rulesSystem?.label ?? ""} ${shadow.snapshot.settings.values.rulesSystem?.id ?? ""}`) };
     const surprised = new Set(((args.surprisedRefs as unknown[] | undefined) ?? []).map((ref) => entityOf(shadow, ref, "surprisedRefs").id));
-    const hpRows = new Map(((args.hp as { actorRef: unknown; current: unknown; max: unknown; ac?: unknown; resist?: unknown; immune?: unknown; vulnerable?: unknown; moveMaxFeet?: unknown }[] | undefined) ?? [])
-      .map((row) => [entityOf(shadow, row.actorRef, "hp.actorRef").id, { current: int(row.current) ?? 0, max: int(row.max) ?? 1, ac: int(row.ac), resist: wordList(row.resist), immune: wordList(row.immune), vulnerable: wordList(row.vulnerable), moveMaxFeet: int(row.moveMaxFeet) }]));
+    const hpRows = new Map(((args.hp as { actorRef: unknown; current: unknown; max: unknown; ac?: unknown; resist?: unknown; immune?: unknown; vulnerable?: unknown; moveMaxFeet?: unknown; kind?: unknown }[] | undefined) ?? [])
+      .map((row) => [entityOf(shadow, row.actorRef, "hp.actorRef").id, { current: int(row.current) ?? 0, max: int(row.max) ?? 1, ac: int(row.ac), resist: wordList(row.resist), immune: wordList(row.immune), vulnerable: wordList(row.vulnerable), moveMaxFeet: int(row.moveMaxFeet),
+        // MAPS_2 Part 2: the stat block's name, public (the kind's token picture)
+        kind: typeof row.kind === "string" ? row.kind.normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 40) : "" }]));
     const initiativeOf = new Map(placed.map((row) => [row.entity.id, row.initiative]));
     // Order: initiative totals when given (party first on ties), else the party first as before.
     const ordered = [...participants].sort((a, b) => ((initiativeOf.get(b.id) ?? -99) - (initiativeOf.get(a.id) ?? -99)) || (Number(partyIds.has(b.id)) - Number(partyIds.has(a.id))));
@@ -2351,6 +2353,7 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       const combatant: Combatant = { initiative: initiativeOf.get(entity.id) ?? null, active: index === 0, side, economy, conditions, deathSaves: prior?.combatant.deathSaves ?? null, hp,
         known: prior?.combatant.known ?? [], intent: prior?.combatant.intent ?? null, ...(prior?.combatant.attacks ? { attacks: prior.combatant.attacks } : {}),
         ...(!given && prior?.combatant.pendingDamage ? { pendingDamage: prior.combatant.pendingDamage } : {}),
+        ...(given?.kind ? { kind: given.kind } : prior?.combatant.kind ? { kind: prior.combatant.kind } : {}),
         ac: given?.ac ?? prior?.combatant.ac ?? null, resist: given?.resist ?? prior?.combatant.resist ?? [], immune: given?.immune ?? prior?.combatant.immune ?? [],
         vulnerable: given?.vulnerable ?? prior?.combatant.vulnerable ?? [], defending: false, withdrawn: false };
       const participantId = prior?.participantId ?? stableGameplayId(ctx.input.operationId, `dm-loop:participant:${id}:${entity.id}`);

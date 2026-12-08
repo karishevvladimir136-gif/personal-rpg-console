@@ -1,0 +1,227 @@
+{
+  "kindsOnly": true,
+  "note": "the tokens again with the corrected framing; the portraits are the first run's (tokens.json)",
+  "at": "2026-12-08T19:57:26.108Z",
+  "model": "fal-ai/flux-2/klein/9b (edit, with the style reference)",
+  "licence": {
+    "fal-ai/flux-2/klein/9b/edit": {
+      "page": "https://fal.ai/models/fal-ai/flux-2/klein/9b/edit",
+      "read": "2026-12-08",
+      "line": "«Commercial use» (page badge; licenseType \"commercial\"); «Requests cost $0.011 per megapixel of input and output. Input images will be resized to 1MP.»"
+    }
+  },
+  "guardUsd": 0.4,
+  "minutes": 0.19,
+  "presentFirst": {
+    "present": [
+      "hero",
+      "Tamsin Vale (companion)",
+      "Edda Marsh (harbour clerk, npc)"
+    ],
+    "plan": [
+      "Rowan",
+      "Tamsin Vale"
+    ],
+    "steps": []
+  },
+  "kinds": {
+    "foes": [
+      {
+        "name": "Constable Harl",
+        "kindOnRecord": "constable"
+      },
+      {
+        "name": "Constable Bree",
+        "kindOnRecord": "constable"
+      },
+      {
+        "name": "Dock hand 2",
+        "kindOnRecord": null
+      },
+      {
+        "name": "Silt",
+        "kindOnRecord": "cutthroat"
+      },
+      {
+        "name": "Grey wolf",
+        "kindOnRecord": "wolf"
+      }
+    ],
+    "plan": [
+      {
+        "kind": "constable",
+        "line": "A town constable in a dented kettle helm and a long blue-grey coat, a cudgel at his belt."
+      },
+      {
+        "kind": "dock hand",
+        "line": "A broad dock hand in a sweat-dark smock with a cargo hook."
+      },
+      {
+        "kind": "cutthroat",
+        "line": "A thin cutthroat in a hooded coat, a long knife held low."
+      },
+      {
+        "kind": "wolf",
+        "line": "A lean grey wolf with a torn ear and frost on its fur."
+      }
+    ],
+    "answer": "queued",
+    "queued": [
+      "constable",
+      "dock hand",
+      "cutthroat",
+      "wolf"
+    ],
+    "askedAgain": "idle",
+    "cached": [
+      "constable",
+      "dock hand",
+      "cutthroat",
+      "wolf"
+    ]
+  },
+  "spentUsd": 0.088,
+  "priced": "fal's page: $0.011 per megapixel of input and output — a 1024² picture with the 1 MP style reference is $0.022",
+  "runs": [
+    {
+      "pictureId": "522952b0-0e09-47db-a72a-b0ff9c366142",
+      "subject": "Constable Harl",
+      "composition": "token",
+      "caption": "constable",
+      "status": "ready",
+      "error": null,
+      "appCostUsd": 0.017,
+      "pageCostUsd": 0.022,
+      "seconds": 2.577,
+      "references": null
+    },
+    {
+      "pictureId": "a6c8d634-2e1d-4b84-9b22-2ca798f6e41b",
+      "subject": "Dock hand 2",
+      "composition": "token",
+      "caption": "dock hand",
+      "status": "ready",
+      "error": null,
+      "appCostUsd": 0.017,
+      "pageCostUsd": 0.022,
+      "seconds": 3.019,
+      "references": null
+    },
+    {
+      "pictureId": "41c757c2-7106-425b-ab21-744d7ff35b65",
+      "subject": "Silt",
+      "composition": "token",
+      "caption": "cutthroat",
+      "status": "ready",
+      "error": null,
+      "appCostUsd": 0.017,
+      "pageCostUsd": 0.022,
+      "seconds": 2.65,
+      "references": null
+    },
+    {
+      "pictureId": "d71e8b20-0512-4d9a-b6d3-f0c3d59f5db7",
+      "subject": "Grey wolf",
+      "composition": "token",
+      "caption": "wolf",
+      "status": "ready",
+      "error": null,
+      "appCostUsd": 0.017,
+      "pageCostUsd": 0.022,
+      "seconds": 2.84,
+      "references": null
+    }
+  ],
+  "files": [
+    {
+      "file": "token-constable.jpg",
+      "composition": "token",
+      "of": "constable",
+      "model": "fal-ai/flux-2/klein/9b",
+      "prompt": "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; a plain flat dark ground right to the edges, no frame, no rim, no border, no white edge.\nSubject: constable.\nDescription: A town constable in a dented kettle helm and a long blue-grey coat, a cudgel at his belt.\nArt style: Hand-painted fantasy illustration of a cold northern canal town: muted slate, verdigris and rust, soft lamp light, visible brushwork and thin ink outlines.\nNo text, letters, captions, watermarks or UI elements in the image.\nReferences: the first reference image sets the art style.",
+      "references": 1,
+      "readyAt": "2026-12-08T19:57:17.537+00:00"
+    },
+    {
+      "file": "token-dock-hand.jpg",
+      "composition": "token",
+      "of": "dock hand",
+      "model": "fal-ai/flux-2/klein/9b",
+      "prompt": "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; a plain flat dark ground right to the edges, no frame, no rim, no border, no white edge.\nSubject: dock hand.\nDescription: A broad dock hand in a sweat-dark smock with a cargo hook.\nArt style: Hand-painted fantasy illustration of a cold northern canal town: muted slate, verdigris and rust, soft lamp light, visible brushwork and thin ink outlines.\nNo text, letters, captions, watermarks or UI elements in the image.\nReferences: the first reference image sets the art style.",
+      "references": 1,
+      "readyAt": "2026-12-08T19:57:20.558+00:00"
+    },
+    {
+      "file": "token-cutthroat.jpg",
+      "composition": "token",
+      "of": "cutthroat",
+      "model": "fal-ai/flux-2/klein/9b",
+      "prompt": "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; a plain flat dark ground right to the edges, no frame, no rim, no border, no white edge.\nSubject: cutthroat.\nDescription: A thin cutthroat in a hooded coat, a long knife held low.\nArt style: Hand-painted fantasy illustration of a cold northern canal town: muted slate, verdigris and rust, soft lamp light, visible brushwork and thin ink outlines.\nNo text, letters, captions, watermarks or UI elements in the image.\nReferences: the first reference image sets the art style.",
+      "references": 1,
+      "readyAt": "2026-12-08T19:57:23.212+00:00"
+    },
+    {
+      "file": "token-wolf.jpg",
+      "composition": "token",
+      "of": "wolf",
+      "model": "fal-ai/flux-2/klein/9b",
+      "prompt": "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; a plain flat dark ground right to the edges, no frame, no rim, no border, no white edge.\nSubject: wolf.\nDescription: A lean grey wolf with a torn ear and frost on its fur.\nArt style: Hand-painted fantasy illustration of a cold northern canal town: muted slate, verdigris and rust, soft lamp light, visible brushwork and thin ink outlines.\nNo text, letters, captions, watermarks or UI elements in the image.\nReferences: the first reference image sets the art style.",
+      "references": 1,
+      "readyAt": "2026-12-08T19:57:26.052+00:00"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-08T19:57:17.541Z",
+      "event": "picture_ready",
+      "campaignId": "115b14fa-148c-4adc-885f-6f7171ec58d6",
+      "pictureId": "522952b0-0e09-47db-a72a-b0ff9c366142",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b/edit",
+      "references": 1,
+      "ms": 2576,
+      "providerMs": 2556,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T19:57:20.563Z",
+      "event": "picture_ready",
+      "campaignId": "115b14fa-148c-4adc-885f-6f7171ec58d6",
+      "pictureId": "a6c8d634-2e1d-4b84-9b22-2ca798f6e41b",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b/edit",
+      "references": 1,
+      "ms": 3019,
+      "providerMs": 2999,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T19:57:23.215Z",
+      "event": "picture_ready",
+      "campaignId": "115b14fa-148c-4adc-885f-6f7171ec58d6",
+      "pictureId": "41c757c2-7106-425b-ab21-744d7ff35b65",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b/edit",
+      "references": 1,
+      "ms": 2650,
+      "providerMs": 2633,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T19:57:26.057Z",
+      "event": "picture_ready",
+      "campaignId": "115b14fa-148c-4adc-885f-6f7171ec58d6",
+      "pictureId": "d71e8b20-0512-4d9a-b6d3-f0c3d59f5db7",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b/edit",
+      "references": 1,
+      "ms": 2840,
+      "providerMs": 2822,
+      "costUsdMicros": 17000
+    }
+  ]
+}

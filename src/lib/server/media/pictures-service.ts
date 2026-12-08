@@ -1,6 +1,8 @@
 import "server-only";
 import { readCampaign } from "../repository";
-import { readTurn, readWorldClock } from "../gameplay-service";
+import { readPresence, readTurn, readWorldClock } from "../gameplay-service";
+import { parseCombatant } from "../../live2d/battle/contracts";
+import { kindTokenPlan, type KindFoe } from "../../visual-frame/foe-kinds";
 import { readMapLayout } from "../map-layout";
 import { atlasLevelView, atlasOpeningLevel, projectAtlas, type AtlasLevel } from "../../map/atlas-view";
 import { liveTurnFinished, liveTurnLedger, subscribeLiveTurn } from "../dm/live-turns";
@@ -542,9 +544,16 @@ async function atlasPrompt(campaignId: string, snapshot: CampaignSnapshot, subje
 export async function autopilotStep(campaignId: string, schedule: Schedule = detached) {
   if (openingBatches.has(campaignId)) return { status: "busy" as const };
   const ctx = await picturesContext(campaignId);
+  return autopilotStepWith({ ctx, read: () => readCampaign(campaignId), present: () => presentIdsOf(campaignId) }, schedule);
+}
+/** The step itself, over a given context and records (the paid check and the tests run it on a disposable database). */
+export async function autopilotStepWith(deps: { ctx: PicturesContext; read: () => Promise<CampaignSnapshot>; present?: () => Promise<readonly string[]>; run?: (pictureId: string) => Promise<unknown> }, schedule: Schedule = detached) {
+  const { ctx } = deps;
+  const runPicture = deps.run ?? ((pictureId: string) => runPictureJob(ctx, pictureId));
   const board = await boardOf(ctx);
-  const snapshot = await readCampaign(campaignId);
-  const plan = planAutopilot(snapshot, board);
+  const snapshot = await deps.read();
+  // MAPS_2 Part 2 item 4: the people present without a portrait come first (their discs carry the initial till then)
+  const plan = planAutopilot(snapshot, board, undefined, await (deps.present?.().catch(() => []) ?? Promise.resolve([])));
   if (!plan.length) return { status: "idle" as const };
   const queued: PublicPicture[] = [];
   let remaining = capRemaining(board);
@@ -556,7 +565,7 @@ export async function autopilotStep(campaignId: string, schedule: Schedule = det
     remaining -= 1;
   }
   if (!queued.length) return { status: "cap" as const };
-  schedule(async () => { for (const picture of queued) await runPictureJob(ctx, picture.id); });
+  schedule(async () => { for (const picture of queued) await runPicture(picture.id); });
   return { status: "queued" as const, picture: queued[0], queued, label: plan[0].name };
 }
 
@@ -573,6 +582,8 @@ export type OpeningBatchDeps = {
   ctx: PicturesContext;
   /** The campaign's records as the batch starts and again before each anchor (a turn may land meanwhile). */
   read: () => Promise<CampaignSnapshot>;
+  /** MAPS_2 Part 2: who is present at the opening (the others' portraits follow the party's); none when not given. */
+  present?: () => Promise<readonly string[]>;
   draft?: (subject: { kind: "entity"; id: string }, board: PictureBoard, snapshot: CampaignSnapshot) => Promise<unknown>;
   run?: (pictureId: string) => Promise<unknown>;
 };
@@ -580,10 +591,10 @@ export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedul
   const { ctx } = deps;
   const running = openingBatches.get(ctx.campaignId);
   if (running) return { status: "busy", total: running.keys.length, keys: running.keys, leftOut: running.leftOut };
-  const [board, snapshot] = await Promise.all([boardOf(ctx), deps.read()]);
+  const [board, snapshot, present] = await Promise.all([boardOf(ctx), deps.read(), deps.present?.().catch(() => []) ?? Promise.resolve([] as readonly string[])]);
   const autopilot = board.settings.autopilot;
   if (!autopilot.enabled || !autopilot.openingBatch || autopilot.provider !== "fal") return { status: "off", total: 0, keys: [] };
-  const { plan, profiles, leftOut } = openingBatchPlan(snapshot, board);
+  const { plan, profiles, leftOut } = openingBatchPlan(snapshot, board, present);
   if (!plan.length) return { status: leftOut ? "cap" : "idle", total: 0, keys: [] };
   const keys = plan.map(batchKey);
   openingBatches.set(ctx.campaignId, { keys, leftOut });
@@ -600,7 +611,7 @@ export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedul
         const [now, records] = await Promise.all([boardOf(ctx), deps.read()]);
         if (!capRemaining(now)) break;
         // drawn meanwhile (a second tab, the opening's own frame) or gone from the records: the next one
-        if (!openingBatchPlan(records, now).plan.some((next) => batchKey(next) === batchKey(row))) continue;
+        if (!openingBatchPlan(records, now, present).plan.some((next) => batchKey(next) === batchKey(row))) continue;
         const picture = await queueAnchor(ctx, now, records, row.subject, row.composition, "autopilot", null).catch(() => null);
         if (!picture) continue;
         await run(picture.id);
@@ -613,8 +624,74 @@ export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedul
 }
 export async function queueOpeningBatch(campaignId: string, schedule: Schedule = detached) {
   const ctx = await picturesContext(campaignId);
-  return openingBatchWith({ ctx, read: () => readCampaign(campaignId) }, schedule);
+  return openingBatchWith({ ctx, read: () => readCampaign(campaignId), present: () => presentIdsOf(campaignId) }, schedule);
 }
+
+/** Who is present now (the play configuration), or nobody when it cannot be read. */
+async function presentIdsOf(campaignId: string): Promise<string[]> {
+  return readPresence(campaignId).then((row) => row.presentIds).catch(() => []);
+}
+
+/** MAPS_2 Part 2 item 5: the open fight's foes, by record — each with the kind the DM gave its stat block (else the
+ * public name without its count) and the public description of its record. */
+export function fightFoesOf(presence: Awaited<ReturnType<typeof readPresence>>, snapshot: CampaignSnapshot): KindFoe[] {
+  const party = new Set(snapshot.entities.filter((row) => row.kind === "player" || row.kind === "companion").map((row) => row.id));
+  return presence.participants.filter((row) => row.encounterId === presence.activeEncounterId && row.entityId).flatMap((row) => {
+    const combatant = parseCombatant(row.resources, { side: party.has(row.entityId!) ? "party" : "foe" });
+    const entity = snapshot.entities.find((item) => item.id === row.entityId);
+    if (combatant.side !== "foe" || !entity) return [];
+    return [{ entityId: entity.id, name: row.name, kind: combatant.kind ?? null, details: entity.details }];
+  });
+}
+
+/** MAPS_2 Part 2 item 5: the token pictures of the open fight's foe kinds that have none — one per kind per campaign,
+ * at the cheap model (the fast tier), from the kind's record line in the campaign's style, cached by kind (the
+ * picture's caption); under the autopilot (on, fal) and the daily cap, drawn one after another after the response.
+ * One batch per campaign at a time, as the fates' portraits. */
+const kindBatches = new Set<string>();
+export async function queueKindTokens(campaignId: string, schedule: Schedule = detached) {
+  if (kindBatches.has(campaignId)) return { status: "busy" as const, queued: [] as PublicPicture[], kinds: [] as string[] };
+  const ctx = await picturesContext(campaignId);
+  return kindTokensWith({ ctx, read: () => readCampaign(campaignId), foes: async (snapshot) => fightFoesOf(await readPresence(campaignId), snapshot) }, schedule);
+}
+/** The kinds' batch over a given context, records and foes (the paid check and the tests run it on a disposable database). */
+export async function kindTokensWith(deps: { ctx: PicturesContext; read: () => Promise<CampaignSnapshot>; foes: (snapshot: CampaignSnapshot) => Promise<KindFoe[]>; run?: (pictureId: string) => Promise<unknown> }, schedule: Schedule = detached) {
+  const { ctx } = deps;
+  const campaignId = ctx.campaignId;
+  if (kindBatches.has(campaignId)) return { status: "busy" as const, queued: [] as PublicPicture[], kinds: [] as string[] };
+  kindBatches.add(campaignId);
+  const runPicture = deps.run ?? ((pictureId: string) => runPictureJob(ctx, pictureId));
+  try {
+    const [board, snapshot] = await Promise.all([boardOf(ctx), deps.read()]);
+    const autopilot = board.settings.autopilot;
+    if (!autopilot.enabled || autopilot.provider !== "fal") return { status: "off" as const, queued: [] as PublicPicture[], kinds: [] as string[] };
+    if (!snapshot.timeline) throw new PersistenceError("conflict");
+    const style = activeStyle(board);
+    const plan = kindTokenPlan({ foes: await deps.foes(snapshot), board, styleId: style?.id ?? null });
+    const queued: PublicPicture[] = [];
+    let remaining = capRemaining(board);
+    const model = modelForTier("fast", board.settings);
+    const styleText = styleTextFor(board, snapshot.settings.values.visualStyle);
+    for (const row of plan) {
+      if (remaining <= 0) break;
+      const referenceIds = referencesForAnchor(board, { kind: "entity", id: row.entityId }, "token", model);
+      const prompt = falSubjectPrompt({ composition: "token", name: row.kind, description: row.line, style: styleText }) +
+        (referenceIds.length ? "\nReferences: the first reference image sets the art style." : "");
+      const picture = await createPictureRow(ctx, {
+        id: crypto.randomUUID(), kind: "anchor", subjectKind: "entity", subjectId: row.entityId, composition: "token", timeline: snapshot.timeline,
+        tier: "fast", trigger: "autopilot", model, styleVersionId: style?.id ?? null, shot: null, prompt, referenceIds, caption: row.kind,
+      });
+      queued.push(picture);
+      remaining -= 1;
+    }
+    log("picture_kind_tokens_queued", { campaignId, kinds: plan.length, queued: queued.length });
+    if (queued.length) schedule(async () => { for (const picture of queued) await runPicture(picture.id); });
+    return { status: queued.length ? "queued" as const : plan.length ? "cap" as const : "idle" as const, queued, kinds: plan.map((row) => row.kind) };
+  } finally {
+    kindBatches.delete(campaignId);
+  }
+}
+
 
 /** Fix S3-accept Е1: the portraits the chapter's «Судьбы» cards still need, in one batch — at the close (the digest) and
  * when the closed chapter is shown — each person once, within the cap; drawn one after another after the response. One

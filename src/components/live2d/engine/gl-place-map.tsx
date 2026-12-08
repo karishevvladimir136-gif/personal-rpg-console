@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import type { PlaceTopDown } from "@/lib/live2d-gl/place-top-down";
+import { placeDiscPx, type PlaceTopDown } from "@/lib/live2d-gl/place-top-down";
 import { battleCellAt, battleWalkCells, startWalk, walkAt, type Walk } from "@/lib/live2d/engine/walk";
 import type { BattleHover, MapDisc, MapHotspot } from "./gl-battle-map";
 import s from "./gl-battle-screen.module.css";
@@ -58,8 +58,10 @@ function useDiscWalks(place: PlaceTopDown): MapDisc[] {
   }), [place.tokens, walks, now]);
 }
 
-export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent }: {
+export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false }: {
   place: PlaceTopDown;
+  /** The Story rail's copy: smaller discs (placeDiscPx). */
+  compact?: boolean;
   /** The scene state's key: a hotspot click is that state's intent (the surface accepts it against the scene). */
   sceneKey: string;
   onReady: (renderer: string) => void;
@@ -74,7 +76,7 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
     // one row (no initiative row above, no bar below): the grid takes the whole pane
     <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}>
       <div className={s.stage}>
-        <GlBattleMap state={place.state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} hotspots={hotspots} extraLabels={place.labels}
+        <GlBattleMap state={place.state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} discPx={placeDiscPx(compact)} hotspots={hotspots} extraLabels={place.labels}
           onHotspot={(spot) => onIntent({ key: sceneKey, text: spot.intent })} />
         {hover && <div className={s.hover} data-testid="hover-cell" data-cell={`${hover.x},${hover.y}`}>({hover.x}, {hover.y}){hover.name && <> · <span data-testid="hover-name">{hover.name}</span></>}</div>}
         {!place.tokens.length && <div className={s.splitNote} role="status">{ru ? "Здесь никого нет." : "Nobody here."}</div>}

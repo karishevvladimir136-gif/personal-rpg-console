@@ -23,13 +23,21 @@ import s from "./gl-battle-map.module.css";
 
 /** VIEWS_1 Part 3: the hero on the town or region map — a disc at the party's point (a portrait, or the initial). */
 export type RegionHeroDisc = { name: string; initials: string; portrait: string | null };
+/** MAPS_2 Part 2 items 6–7: the discs on the current stop are 32 px, side by side (the hero in the middle); the hero's
+ * ring is gold, a companion's the party's colour. */
+export const REGION_DISC_PX = 32;
+const PARTY_RING = "#3a9b93", HERO_RING = "#d9b45a";
 
-export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fill = false, hero = null }: {
+export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fill = false, hero = null, companions = null, sideColor = null }: {
   state: EngineRegionState;
   /** VIEWS_1 Part 3 item 8: the map covers its pane (no bands); a drag reaches the edges; «fit» returns to that cover view (the zoom never goes below it). */
   fill?: boolean;
   /** VIEWS_1 Part 3 item 7: the hero's token on the stop the party stands at. */
   hero?: RegionHeroDisc | null;
+  /** MAPS_2 Part 2 item 6: the companions present, beside the hero on the stop. */
+  companions?: readonly RegionHeroDisc[] | null;
+  /** The party's colour from the campaign's palette (the companions' rings), when it gives one. */
+  sideColor?: string | null;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
   onIntent: (message: { key: string; text: string }) => void;
@@ -104,10 +112,18 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
   const party = rect ? partyPoint(state) : null;
   const scale = rect ? rect.w / MAP_ART.width / rect.dpr : 1;
   const partyBox = rect && party ? [{ key: "party", left: (rect.x + party.x * rect.w) / rect.dpr - 3 * scale, top: (rect.y + party.y * rect.h) / rect.dpr - 16 * scale, width: 14 * scale, height: 16 * scale }] : [];
-  // VIEWS_1 Part 3: the hero's disc stands on the party's point (over the walker figure), a little above the stop's mark
-  const heroPx = 30;
+  // VIEWS_1 Part 3: the hero's disc stands on the party's point, a little above the stop's mark; MAPS_2 Part 2: 32 px,
+  // the companions present beside it (alternately right and left), and the walker figure is not drawn under them
+  const heroPx = REGION_DISC_PX;
   const heroBox = rect && party && hero ? { left: (rect.x + party.x * rect.w) / rect.dpr - heroPx / 2, top: (rect.y + party.y * rect.h) / rect.dpr - heroPx - 6 * scale, size: heroPx } : null;
   if (heroBox) partyBox.push({ key: "hero", left: heroBox.left, top: heroBox.top, width: heroPx, height: heroPx });
+  const companionBoxes = heroBox ? (companions ?? []).slice(0, 6).map((row, i) => {
+    const step = Math.floor(i / 2) + 1, side = i % 2 === 0 ? 1 : -1;
+    return { row, left: heroBox.left + side * step * (heroPx + 2), top: heroBox.top };
+  }) : [];
+  for (const [i, box] of companionBoxes.entries()) partyBox.push({ key: `companion-${i}`, left: box.left, top: box.top, width: heroPx, height: heroPx });
+  const discsShown = !!heroBox;
+  useEffect(() => { renderer.current?.setFigure(!discsShown); }, [discsShown]);
   const labels = size ? placeLabels(picks.map((row) => {
     const mark = byId.get(row.key)!;
     return { key: row.key, text: `${mark.way ? "→ " : ""}${mark.name}${mark.knowledge === "rumoured" ? " ?" : ""}`, x: row.left + row.width / 2, y: row.top + row.height / 2, r: row.height / 2 };
@@ -123,7 +139,7 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
   const tipCell = rect && tipBox ? regionCellAt(rect, tipBox.left + tipBox.width / 2, tipBox.top + tipBox.height / 2) : null;
 
   return (
-    <div ref={wrap} className={s.wrap} data-fill={fill ? "1" : "0"} data-rulers={rulers ? `${REGION_GRID.cols}x${REGION_GRID.rows}` : ""} data-cover={cover.toFixed(3)} data-party-at={state.party.at ?? ""} data-hero-disc={heroBox ? JSON.stringify([Math.round(heroBox.left + heroPx / 2), Math.round(heroBox.top + heroPx / 2)]) : ""} data-tokens={JSON.stringify(partyBox.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
+    <div ref={wrap} className={s.wrap} data-fill={fill ? "1" : "0"} data-rulers={rulers ? `${REGION_GRID.cols}x${REGION_GRID.rows}` : ""} data-cover={cover.toFixed(3)} data-party-at={state.party.at ?? ""} data-hero-disc={heroBox ? JSON.stringify([Math.round(heroBox.left + heroPx / 2), Math.round(heroBox.top + heroPx / 2)]) : ""} data-walker={discsShown ? "0" : "1"} data-disc-px={heroPx} data-tokens={JSON.stringify(partyBox.map((row) => [Math.round(row.left), Math.round(row.top), Math.round(row.width), Math.round(row.height)]))} data-picks={JSON.stringify(picks.map((row) => [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), byId.get(row.key)?.intent ?? ""]))}>
       <canvas ref={canvas} className={s.canvas} aria-label={state.title} data-zoomed={panZoom.view.zoom > 1.001}
         onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
         onPointerMove={(event) => {
@@ -145,9 +161,13 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px`, opacity: byId.get(row.key)?.knowledge === "rumoured" ? 0.75 : 1 }}>{row.text}</span>)}
           {heroBox && hero && (
-            <span className={s.disc} data-testid="region-hero" title={hero.name} style={{ left: heroBox.left, top: heroBox.top, width: heroPx, height: heroPx, fontSize: 15, borderColor: "#d9b45a",
-              background: hero.portrait ? `center / cover no-repeat url(${JSON.stringify(hero.portrait)})` : "#3a9b93" }}>{!hero.portrait && hero.initials}</span>
+            <span className={s.disc} data-testid="region-hero" data-portrait={hero.portrait ? "1" : "0"} title={hero.name} style={{ left: heroBox.left, top: heroBox.top, width: heroPx, height: heroPx, fontSize: 15, borderColor: HERO_RING,
+              background: hero.portrait ? `center / cover no-repeat url(${JSON.stringify(hero.portrait)})` : PARTY_RING }}>{!hero.portrait && hero.initials}</span>
           )}
+          {companionBoxes.map(({ row, left, top }, i) => (
+            <span key={`companion-${i}`} className={s.disc} data-testid="region-companion" data-portrait={row.portrait ? "1" : "0"} title={row.name} style={{ left, top, width: heroPx, height: heroPx, fontSize: 15, borderColor: sideColor ?? PARTY_RING,
+              background: row.portrait ? `center / cover no-repeat url(${JSON.stringify(row.portrait)})` : PARTY_RING }}>{!row.portrait && row.initials}</span>
+          ))}
           {rulers && <RegionRulerStrips rulers={rulers} />}
           {tip && tipBox && !chosen && (
             // MERGE_PLAY_2B: the mark's name on hover; VIEWS_1 Part 5: with its square, as the rulers number it

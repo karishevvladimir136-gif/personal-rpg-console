@@ -173,7 +173,7 @@ export const DEFAULT_FAL_IMAGE_MODEL: FalImageModelId = "fal-ai/flux-2-pro";
 /** Picked in Stage V by measured speed, cost and consistency (docs/runs/stage-v). */
 export const FAST_FAL_IMAGE_MODEL: FalImageModelId = "fal-ai/flux-2/klein/9b";
 
-export type FalComposition = "portrait" | "item" | "location" | "holding" | "figure" | "atlas" | "frame" | "scene" | "region" | "battle" | "spell";
+export type FalComposition = "portrait" | "item" | "location" | "holding" | "figure" | "atlas" | "frame" | "scene" | "region" | "battle" | "spell" | "token";
 export const FAL_SIZES = {
   square_hd: [1024, 1024],
   portrait_4_3: [768, 1024],
@@ -201,6 +201,8 @@ export const COMPOSITION_SIZE: Record<FalComposition, FalSizePreset> = {
   battle: "landscape_4_3",
   // Fix S3-accept В1: a spell's sigil is square, like a thing.
   spell: "square_hd",
+  // MAPS_2 Part 2: a foe kind's token (a bust on a plain ground, shown in a round disc), square like a portrait.
+  token: "square_hd",
 };
 
 export type FalImageErrorCode = "not_configured" | "validation" | "unavailable" | "failed" | "timeout";
@@ -496,6 +498,11 @@ export function falSubjectPrompt(input: {
     // across the list. No «sigil traced in lines»: the cheap model wrote the spell's name into it (LIGHT, MAGE HAND). No
     // list of sample effects either: the paid check's first emblems drew the whole list (a flame, a crystal and a ring in
     // «Light» and in «Shield»); the motif is the one effect the spell's own description names.
+    // MAPS_2 Part 2: a foe kind's token — the kind (constable, dock hand, wolf) as one typical member, not a named
+    // person; shown cut to a disc on every map, so the head sits in the middle and the ground stays plain. The paid
+    // check's first tokens drew a constable, a cutthroat and a dock hand with animal heads (the framing named «an
+    // animal» as a case): the framing now says what the description says, a person as a human, an animal as that animal.
+    token: "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; a plain flat dark ground right to the edges, no frame, no rim, no border, no white edge.",
     spell: "A round emblem of the spell: one motif only — the single visible effect the spell's description names, drawn once, nothing else added beside it — inside a single circular medallion with a plain smooth rim, the medallion centred and filling four fifths of the square frame, the same framing as every other spell emblem of the set; a plain dark ground outside the circle; no caster, no people, smooth unmarked surfaces.",
   };
   return [

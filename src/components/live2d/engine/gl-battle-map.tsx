@@ -35,7 +35,7 @@ export type MapHotspot = { key: string; label: string; intent: string; cells: re
 const DISC_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#a08a5e" } as const;
 
 export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null, darts = null,
-  discs = null, hotspots = null, onHotspot, extraLabels = null }: {
+  discs = null, discPx = null, hotspots = null, onHotspot, extraLabels = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -59,6 +59,9 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   darts?: Record<string, { count: number; lit: boolean }> | null;
   /** VIEWS_1 Part 1: the people as discs over the grid (the place's top-down; the state itself then carries no tokens). */
   discs?: readonly MapDisc[] | null;
+  /** MAPS_2 Part 2 item 7: a disc's size in CSS pixels from the cell's (40 px on the place from above); absent: the cell's,
+   * a little inset. */
+  discPx?: ((cell: number) => number) | null;
   /** VIEWS_1 Part 1: the place's hotspots on their cells — a click on one is the scene's own intent (`onHotspot`). */
   hotspots?: readonly MapHotspot[] | null;
   onHotspot?: (hotspot: MapHotspot) => void;
@@ -222,7 +225,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   }).concat(glyphs.map((row) => ({ key: `glyph-${row.id}-${row.glyph}`, left: row.left, top: row.top, width: row.size, height: row.size }))) : [];
   // VIEWS_1 Part 1: each disc on its cell — the cell's size, a little inset; never under a name
   const discBoxes = layout && discs ? discs.map((row) => {
-    const at = cellCentreCss(layout, row.x, row.y), size = Math.max(14, Math.round(at.size * 0.84));
+    const at = cellCentreCss(layout, row.x, row.y), size = discPx ? Math.round(discPx(at.size)) : Math.max(14, Math.round(at.size * 0.84));
     return { ...row, left: at.left - size / 2, top: at.top - size / 2, size };
   }) : [];
   for (const row of discBoxes) tokenBoxes.push({ key: `disc-${row.ref}`, left: row.left, top: row.top, width: row.size, height: row.size });
