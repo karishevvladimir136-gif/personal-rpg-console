@@ -80,6 +80,11 @@ stop.
     «drawing the starting set: N of M»; `autopilot.openingBatch` on by default; per-turn pacing afterwards: limit 2.
     One check with the cheap model on a synthetic campaign (≤ 20 pictures).
 11. The doll's frame says «full figure not drawn yet» under the portrait until the figure lands.
+11a. **An `item` reference role** for the turn frame (`prompt-compiler.ts:34` has face / figure / person / place /
+    style and no item): the anchors of the items the turn's narration names — at most two, ordered after the place
+    and before the style — go in as references with the rule «this object, exactly». The owner saw the effect in a
+    competitor's frame (00:21): a guild token's mark repeated on a banner and on the passes because the token's
+    picture was a reference. Ours draws the people exactly for the same reason; the objects should follow.
 
 ## Part 5 — a fourth layout, «Story» ($0)
 12a. Beside 2D / Hybrid / Classic, a layout the owner asked to try (00:10: «очень чёткий фокус на тексте… у нас лента
