@@ -391,17 +391,17 @@ async function readLimited(response: Response, limit: number) {
   return bytes;
 }
 
-/** Submit → poll → fetch one image. Never retries a submit (no double charge). */
-export async function generateFalImage(
-  apiKey: string,
-  input: FalImageInput,
-  options: { fetcher?: typeof fetch; pollMs?: number; timeoutMs?: number; sleep?: (ms: number) => Promise<void> } = {},
-): Promise<FalImageResult> {
+/** What one fal queue request gave back: the first image, fetched, and its size when fal says it. */
+export type FalQueueImage = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "image/webp"; width: number | null; height: number | null; requestId: string; elapsedMs: number };
+export type FalQueueOptions = { fetcher?: typeof fetch; pollMs?: number; timeoutMs?: number; sleep?: (ms: number) => Promise<void> };
+
+/** One fal queue request: submit the body to the endpoint → poll its status at the queue root → fetch the first image
+ * from fal's media host. Never retries a submit (no double charge). Shared by generateFalImage and the town plan's
+ * painter (TOWN_SEED_1 Part 3, src/lib/server/media/plan-painter.ts). */
+export async function runFalQueue(apiKey: string, request: { endpoint: string; root: string; body: unknown }, options: FalQueueOptions = {}): Promise<FalQueueImage> {
   if (!apiKey) throw new FalImageError("not_configured");
   const fetcher = options.fetcher ?? fetch;
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
-  const body = falRequestBody(input);
-  const endpoint = falEndpoint(input);
   const started = Date.now();
   const json = async (url: string, init: RequestInit = {}) => {
     let response: Response;
@@ -432,10 +432,10 @@ export async function generateFalImage(
       throw new FalImageError("unavailable");
     }
   };
-  const submitted = await json("https://queue.fal.run/" + endpoint, { method: "POST", body: JSON.stringify(body) });
+  const submitted = await json("https://queue.fal.run/" + request.endpoint, { method: "POST", body: JSON.stringify(request.body) });
   const requestId = submitted?.request_id;
   if (typeof requestId !== "string" || !/^[\w-]{8,80}$/.test(requestId)) throw new FalImageError("unavailable");
-  const root = falQueueRoot(input.model) + "/requests/" + requestId;
+  const root = request.root + "/requests/" + requestId;
   const deadline = Date.now() + (options.timeoutMs ?? 180_000);
   for (;;) {
     const status = await json(root + "/status?logs=0");
@@ -466,11 +466,21 @@ export async function generateFalImage(
   const bytes = await readLimited(response, MAX_IMAGE_BYTES);
   const contentType = sniffImage(bytes);
   if (!contentType) throw new FalImageError("unavailable");
+  return { bytes, contentType, width: Number.isSafeInteger(image.width) ? image.width : null, height: Number.isSafeInteger(image.height) ? image.height : null,
+    requestId, elapsedMs: Date.now() - started };
+}
+
+/** Submit → poll → fetch one image. Never retries a submit (no double charge). */
+export async function generateFalImage(apiKey: string, input: FalImageInput, options: FalQueueOptions = {}): Promise<FalImageResult> {
+  if (!apiKey) throw new FalImageError("not_configured");
+  const body = falRequestBody(input);
+  const endpoint = falEndpoint(input);
+  const made = await runFalQueue(apiKey, { endpoint, root: falQueueRoot(input.model), body }, options);
   const [fallbackWidth, fallbackHeight] = FAL_SIZES[input.size];
-  const width = Number.isSafeInteger(image.width) ? image.width : fallbackWidth;
-  const height = Number.isSafeInteger(image.height) ? image.height : fallbackHeight;
-  return { bytes, contentType, width, height, requestId, model: input.model, endpoint,
-    priceUsdMicros: falImagePriceUsdMicros(input.model, width, height, input.references?.length ?? 0), elapsedMs: Date.now() - started };
+  const width = made.width ?? fallbackWidth;
+  const height = made.height ?? fallbackHeight;
+  return { bytes: made.bytes, contentType: made.contentType, width, height, requestId: made.requestId, model: input.model, endpoint,
+    priceUsdMicros: falImagePriceUsdMicros(input.model, width, height, input.references?.length ?? 0), elapsedMs: made.elapsedMs };
 }
 
 /** Prompt for one subject image in the campaign's style (its Visual Bible / visual style text). */

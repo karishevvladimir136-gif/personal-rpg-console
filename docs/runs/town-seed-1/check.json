@@ -1,0 +1,755 @@
+{
+ "at": "2026-12-08T20:35:35.656Z",
+ "base": "PREVIEW_URL (isolated)",
+ "passed": 37,
+ "failed": 0,
+ "results": [
+  {
+   "part": "village",
+   "name": "the map is drawn from the town's plan",
+   "ok": true,
+   "detail": "village"
+  },
+  {
+   "part": "village",
+   "name": "the rulers read the plan's grid",
+   "ok": true,
+   "detail": "20x12"
+  },
+  {
+   "part": "village",
+   "name": "every place of the town is a stop",
+   "ok": true,
+   "detail": "7 lots, 7 stops"
+  },
+  {
+   "part": "village",
+   "name": "the hover names each stop with its lot's square and what the hero knows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "village",
+   "name": "the places heard of say so on hover",
+   "ok": true,
+   "detail": "6 heard of"
+  },
+  {
+   "part": "village",
+   "name": "the hero's disc stands on the stop the party is in",
+   "ok": true,
+   "detail": "The Plough at 10,6; disc 41 px from the stop"
+  },
+  {
+   "part": "village",
+   "name": "the walker walks the plan's streets",
+   "ok": true,
+   "detail": "halfway to The Green: tile «#», the disc 71 px from the stop"
+  },
+  {
+   "part": "village",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "village",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "market",
+   "name": "the map is drawn from the town's plan",
+   "ok": true,
+   "detail": "market_town"
+  },
+  {
+   "part": "market",
+   "name": "the rulers read the plan's grid",
+   "ok": true,
+   "detail": "20x12"
+  },
+  {
+   "part": "market",
+   "name": "every place of the town is a stop",
+   "ok": true,
+   "detail": "8 lots, 8 stops"
+  },
+  {
+   "part": "market",
+   "name": "the hover names each stop with its lot's square and what the hero knows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "market",
+   "name": "the places heard of say so on hover",
+   "ok": true,
+   "detail": "7 heard of"
+  },
+  {
+   "part": "market",
+   "name": "the hero's disc stands on the stop the party is in",
+   "ok": true,
+   "detail": "The Wheatsheaf at 9,6; disc 41 px from the stop"
+  },
+  {
+   "part": "market",
+   "name": "the walker walks the plan's streets",
+   "ok": true,
+   "detail": "halfway to Market Square: tile «#», the disc 86 px from the stop"
+  },
+  {
+   "part": "market",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "market",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "port",
+   "name": "the map is drawn from the town's plan",
+   "ok": true,
+   "detail": "river_port"
+  },
+  {
+   "part": "port",
+   "name": "the rulers read the plan's grid",
+   "ok": true,
+   "detail": "20x12"
+  },
+  {
+   "part": "port",
+   "name": "every place of the town is a stop",
+   "ok": true,
+   "detail": "9 lots, 9 stops"
+  },
+  {
+   "part": "port",
+   "name": "the hover names each stop with its lot's square and what the hero knows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "port",
+   "name": "the places heard of say so on hover",
+   "ok": true,
+   "detail": "8 heard of"
+  },
+  {
+   "part": "port",
+   "name": "the hero's disc stands on the stop the party is in",
+   "ok": true,
+   "detail": "Number Four Yard at 3,6; disc 41 px from the stop"
+  },
+  {
+   "part": "port",
+   "name": "the walker walks the plan's streets",
+   "ok": true,
+   "detail": "halfway to The Combine Office: tile «=», the disc 200 px from the stop"
+  },
+  {
+   "part": "port",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "port",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "industrial",
+   "name": "the map is drawn from the town's plan",
+   "ok": true,
+   "detail": "industrial_town"
+  },
+  {
+   "part": "industrial",
+   "name": "the rulers read the plan's grid",
+   "ok": true,
+   "detail": "20x12"
+  },
+  {
+   "part": "industrial",
+   "name": "every place of the town is a stop",
+   "ok": true,
+   "detail": "9 lots, 9 stops"
+  },
+  {
+   "part": "industrial",
+   "name": "the hover names each stop with its lot's square and what the hero knows",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "industrial",
+   "name": "the places heard of say so on hover",
+   "ok": true,
+   "detail": "8 heard of"
+  },
+  {
+   "part": "industrial",
+   "name": "the hero's disc stands on the stop the party is in",
+   "ok": true,
+   "detail": "Pit Lane Lodgings at 4,0; disc 40 px from the stop"
+  },
+  {
+   "part": "industrial",
+   "name": "the walker walks the plan's streets",
+   "ok": true,
+   "detail": "halfway to Cindersby Ironworks: tile «=», the disc 321 px from the stop"
+  },
+  {
+   "part": "industrial",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "industrial",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "part": "page",
+   "name": "no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "towns": {
+  "village": {
+   "theme": "village",
+   "lots": [
+    [
+     "The Plough",
+     10,
+     6,
+     "visited",
+     "inn"
+    ],
+    [
+     "The Green",
+     10,
+     7,
+     "heard_of",
+     "square"
+    ],
+    [
+     "St Ebba's Chapel",
+     10,
+     1,
+     "heard_of",
+     "temple"
+    ],
+    [
+     "Hobb's Mill",
+     1,
+     6,
+     "heard_of",
+     "mill"
+    ],
+    [
+     "The Smithy",
+     11,
+     7,
+     "heard_of",
+     "smithy"
+    ],
+    [
+     "Brook Bridge",
+     10,
+     9,
+     "heard_of",
+     "bridge"
+    ],
+    [
+     "The Moor Track",
+     10,
+     0,
+     "heard_of",
+     "road"
+    ]
+   ],
+   "hovers": [
+    {
+     "name": "The Plough",
+     "cell": "10,6",
+     "lotCell": "10,6",
+     "knowledge": "visited",
+     "text": "The Plough · (10, 6) · visited",
+     "ok": true
+    },
+    {
+     "name": "The Green",
+     "cell": "10,7",
+     "lotCell": "10,7",
+     "knowledge": "heard_of",
+     "text": "The Green · (10, 7) · heard of",
+     "ok": true
+    },
+    {
+     "name": "St Ebba's Chapel",
+     "cell": "10,1",
+     "lotCell": "10,1",
+     "knowledge": "heard_of",
+     "text": "St Ebba's Chapel · (10, 1) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Hobb's Mill",
+     "cell": "1,6",
+     "lotCell": "1,6",
+     "knowledge": "heard_of",
+     "text": "Hobb's Mill · (1, 6) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Smithy",
+     "cell": "11,7",
+     "lotCell": "11,7",
+     "knowledge": "heard_of",
+     "text": "The Smithy · (11, 7) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Brook Bridge",
+     "cell": "10,9",
+     "lotCell": "10,9",
+     "knowledge": "heard_of",
+     "text": "Brook Bridge · (10, 9) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Moor Track",
+     "cell": "10,0",
+     "lotCell": "10,0",
+     "knowledge": "heard_of",
+     "text": "The Moor Track · (10, 0) · heard of",
+     "ok": true
+    }
+   ]
+  },
+  "market": {
+   "theme": "market_town",
+   "lots": [
+    [
+     "The Wheatsheaf",
+     9,
+     6,
+     "visited",
+     "inn"
+    ],
+    [
+     "Market Square",
+     9,
+     5,
+     "heard_of",
+     "market"
+    ],
+    [
+     "The Guildhall",
+     10,
+     6,
+     "heard_of",
+     "guild"
+    ],
+    [
+     "Kettleby Abbey",
+     9,
+     1,
+     "heard_of",
+     "temple"
+    ],
+    [
+     "The Tannery",
+     13,
+     2,
+     "heard_of",
+     "workshop"
+    ],
+    [
+     "Corn Exchange",
+     10,
+     3,
+     "heard_of",
+     "hall"
+    ],
+    [
+     "Wool Bridge",
+     13,
+     9,
+     "heard_of",
+     "bridge"
+    ],
+    [
+     "The North Road",
+     9,
+     0,
+     "heard_of",
+     "road"
+    ]
+   ],
+   "hovers": [
+    {
+     "name": "The Wheatsheaf",
+     "cell": "9,6",
+     "lotCell": "9,6",
+     "knowledge": "visited",
+     "text": "The Wheatsheaf · (9, 6) · visited",
+     "ok": true
+    },
+    {
+     "name": "Market Square",
+     "cell": "9,5",
+     "lotCell": "9,5",
+     "knowledge": "heard_of",
+     "text": "Market Square · (9, 5) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Guildhall",
+     "cell": "10,6",
+     "lotCell": "10,6",
+     "knowledge": "heard_of",
+     "text": "The Guildhall · (10, 6) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Kettleby Abbey",
+     "cell": "9,1",
+     "lotCell": "9,1",
+     "knowledge": "heard_of",
+     "text": "Kettleby Abbey · (9, 1) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Tannery",
+     "cell": "13,2",
+     "lotCell": "13,2",
+     "knowledge": "heard_of",
+     "text": "The Tannery · (13, 2) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Corn Exchange",
+     "cell": "10,3",
+     "lotCell": "10,3",
+     "knowledge": "heard_of",
+     "text": "Corn Exchange · (10, 3) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Wool Bridge",
+     "cell": "13,9",
+     "lotCell": "13,9",
+     "knowledge": "heard_of",
+     "text": "Wool Bridge · (13, 9) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The North Road",
+     "cell": "9,0",
+     "lotCell": "9,0",
+     "knowledge": "heard_of",
+     "text": "The North Road · (9, 0) · heard of",
+     "ok": true
+    }
+   ]
+  },
+  "port": {
+   "theme": "river_port",
+   "lots": [
+    [
+     "Number Four Yard",
+     3,
+     6,
+     "visited",
+     "yard"
+    ],
+    [
+     "The Combine Office",
+     1,
+     7,
+     "heard_of",
+     "office"
+    ],
+    [
+     "The Canal Basin",
+     6,
+     6,
+     "heard_of",
+     "basin"
+    ],
+    [
+     "Gull Rock Lighthouse",
+     19,
+     8,
+     "heard_of",
+     "lighthouse"
+    ],
+    [
+     "The Iron Bridge",
+     14,
+     8,
+     "heard_of",
+     "bridge"
+    ],
+    [
+     "The Lamp and Anchor",
+     12,
+     5,
+     "heard_of",
+     "inn"
+    ],
+    [
+     "Coal Market",
+     12,
+     3,
+     "heard_of",
+     "market"
+    ],
+    [
+     "Bargemen's Guild Hall",
+     9,
+     5,
+     "heard_of",
+     "guild"
+    ],
+    [
+     "The Mines Road",
+     11,
+     0,
+     "heard_of",
+     "road"
+    ]
+   ],
+   "hovers": [
+    {
+     "name": "Number Four Yard",
+     "cell": "3,6",
+     "lotCell": "3,6",
+     "knowledge": "visited",
+     "text": "Number Four Yard · (3, 6) · visited",
+     "ok": true
+    },
+    {
+     "name": "The Combine Office",
+     "cell": "1,7",
+     "lotCell": "1,7",
+     "knowledge": "heard_of",
+     "text": "The Combine Office · (1, 7) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Canal Basin",
+     "cell": "6,6",
+     "lotCell": "6,6",
+     "knowledge": "heard_of",
+     "text": "The Canal Basin · (6, 6) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Gull Rock Lighthouse",
+     "cell": "19,8",
+     "lotCell": "19,8",
+     "knowledge": "heard_of",
+     "text": "Gull Rock Lighthouse · (19, 8) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Iron Bridge",
+     "cell": "14,8",
+     "lotCell": "14,8",
+     "knowledge": "heard_of",
+     "text": "The Iron Bridge · (14, 8) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Lamp and Anchor",
+     "cell": "12,5",
+     "lotCell": "12,5",
+     "knowledge": "heard_of",
+     "text": "The Lamp and Anchor · (12, 5) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Coal Market",
+     "cell": "12,3",
+     "lotCell": "12,3",
+     "knowledge": "heard_of",
+     "text": "Coal Market · (12, 3) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Bargemen's Guild Hall",
+     "cell": "9,5",
+     "lotCell": "9,5",
+     "knowledge": "heard_of",
+     "text": "Bargemen's Guild Hall · (9, 5) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Mines Road",
+     "cell": "11,0",
+     "lotCell": "11,0",
+     "knowledge": "heard_of",
+     "text": "The Mines Road · (11, 0) · heard of",
+     "ok": true
+    }
+   ]
+  },
+  "industrial": {
+   "theme": "industrial_town",
+   "lots": [
+    [
+     "Pit Lane Lodgings",
+     4,
+     0,
+     "visited",
+     "house"
+    ],
+    [
+     "Cindersby Ironworks",
+     2,
+     9,
+     "heard_of",
+     "works"
+    ],
+    [
+     "Cindersby Station",
+     19,
+     8,
+     "heard_of",
+     "station"
+    ],
+    [
+     "The Company Office",
+     7,
+     6,
+     "heard_of",
+     "office"
+    ],
+    [
+     "Miners' Institute",
+     11,
+     4,
+     "heard_of",
+     "hall"
+    ],
+    [
+     "The Red Lion",
+     8,
+     4,
+     "heard_of",
+     "inn"
+    ],
+    [
+     "Bethel Chapel",
+     11,
+     0,
+     "heard_of",
+     "temple"
+    ],
+    [
+     "The Coal Staithes",
+     2,
+     7,
+     "heard_of",
+     "yard"
+    ],
+    [
+     "Pit Road",
+     19,
+     3,
+     "heard_of",
+     "road"
+    ]
+   ],
+   "hovers": [
+    {
+     "name": "Pit Lane Lodgings",
+     "cell": "4,0",
+     "lotCell": "4,0",
+     "knowledge": "visited",
+     "text": "Pit Lane Lodgings · (4, 0) · visited",
+     "ok": true
+    },
+    {
+     "name": "Cindersby Ironworks",
+     "cell": "2,9",
+     "lotCell": "2,9",
+     "knowledge": "heard_of",
+     "text": "Cindersby Ironworks · (2, 9) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Cindersby Station",
+     "cell": "19,8",
+     "lotCell": "19,8",
+     "knowledge": "heard_of",
+     "text": "Cindersby Station · (19, 8) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Company Office",
+     "cell": "7,6",
+     "lotCell": "7,6",
+     "knowledge": "heard_of",
+     "text": "The Company Office · (7, 6) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Miners' Institute",
+     "cell": "11,4",
+     "lotCell": "11,4",
+     "knowledge": "heard_of",
+     "text": "Miners' Institute · (11, 4) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Red Lion",
+     "cell": "8,4",
+     "lotCell": "8,4",
+     "knowledge": "heard_of",
+     "text": "The Red Lion · (8, 4) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Bethel Chapel",
+     "cell": "11,0",
+     "lotCell": "11,0",
+     "knowledge": "heard_of",
+     "text": "Bethel Chapel · (11, 0) · heard of",
+     "ok": true
+    },
+    {
+     "name": "The Coal Staithes",
+     "cell": "2,7",
+     "lotCell": "2,7",
+     "knowledge": "heard_of",
+     "text": "The Coal Staithes · (2, 7) · heard of",
+     "ok": true
+    },
+    {
+     "name": "Pit Road",
+     "cell": "19,3",
+     "lotCell": "19,3",
+     "knowledge": "heard_of",
+     "text": "Pit Road · (19, 3) · heard of",
+     "ok": true
+    }
+   ]
+  }
+ }
+}

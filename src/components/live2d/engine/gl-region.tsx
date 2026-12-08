@@ -136,7 +136,9 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
   const chosen = picked ? byId.get(picked) : undefined;
   const chosenBox = picked ? picks.find((row) => row.key === picked) : undefined;
   const tip = hover ? byId.get(hover) : undefined;
-  const known = { visited: ru ? "посещено" : "visited", known: ru ? "известно" : "known", rumoured: ru ? "слух" : "rumoured" };
+  const known = { visited: ru ? "посещено" : "visited", known: ru ? "известно" : "known", rumoured: ru ? "слух" : "rumoured",
+    // TOWN_SEED_1: a place of the town seed — heard of, or named in the story since
+    heard_of: ru ? "слышал" : "heard of", named: ru ? "названо" : "named" };
   const rulers = rect && size ? regionRulers(rect, size) : null;
   const tipBox = tip ? picks.find((row) => row.key === tip.locationId) : undefined;
   const tipCell = rect && tipBox ? regionCellAt(rect, tipBox.left + tipBox.width / 2, tipBox.top + tipBox.height / 2) : null;
@@ -174,8 +176,8 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
           {rulers && <RegionRulerStrips rulers={rulers} />}
           {tip && tipBox && !chosen && (
             // MERGE_PLAY_2B: the mark's name on hover; VIEWS_1 Part 5: with its square, as the rulers number it
-            <span className={s.tip} data-testid="map-hover" data-mark={tip.locationId} data-cell={tipCell ? `${tipCell.x},${tipCell.y}` : ""} style={{ left: Math.min(Math.max(90, tipBox.left + tipBox.width / 2), (size?.w ?? 0) - 90), top: tipBox.top + tipBox.height + 20 }}>
-              <b>{tip.name}</b>{tipCell ? ` · (${tipCell.x}, ${tipCell.y})` : ""} · {known[tip.knowledge]}{tip.approximate ? (ru ? " · положение примерное" : " · position approximate") : ""}
+            <span className={s.tip} data-testid="map-hover" data-mark={tip.locationId} data-cell={tipCell ? `${tipCell.x},${tipCell.y}` : ""} data-knowledge={tip.seeded ?? tip.knowledge} style={{ left: Math.min(Math.max(90, tipBox.left + tipBox.width / 2), (size?.w ?? 0) - 90), top: tipBox.top + tipBox.height + 20 }}>
+              <b>{tip.name}</b>{tipCell ? ` · (${tipCell.x}, ${tipCell.y})` : ""} · {known[tip.seeded ?? tip.knowledge]}{tip.approximate ? (ru ? " · положение примерное" : " · position approximate") : ""}
             </span>
           )}
           {cell && !tip && <span className={s.cellReadout} data-testid="map-cell" data-cell={`${cell.x},${cell.y}`}>({cell.x}, {cell.y})</span>}

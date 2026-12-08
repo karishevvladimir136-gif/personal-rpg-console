@@ -8,7 +8,7 @@ import { parseSceneSheet, sceneOf, type SceneSheet } from "../../live2d/contract
 import { fallbackSheet, joinConcurrentPrepare, poiCandidates, sheetSourceOf, withRecordLasting } from "../../live2d/scene";
 import { buildSheet } from "../../live2d/server/vision";
 import { boardOf, live2dContext, replacePois, saveScene, updateScene } from "../../live2d/server/store";
-import { lifecycleKey, MAP_DETAIL_PROMPT, mapPaintPrompt, mapPictureId, mapRefKey, placePaintPrompt, repaintPolicy, sheetDiff, WAY_OUT_THING, whereWords, type MapRecord, type MapRef, type RepaintDecision } from "../../live2d/engine/lifecycle";
+import { lifecycleKey, MAP_DETAIL_PROMPT, mapKey, mapPaintPrompt, mapPictureId, mapRefKey, placePaintPrompt, repaintPolicy, sheetDiff, WAY_OUT_THING, whereWords, type MapRecord, type MapRef, type RepaintDecision } from "../../live2d/engine/lifecycle";
 import { MAP_THINGS, markThingWords } from "../../live2d-gl/region-things";
 import type { PlaceKind } from "../../live2d/engine/scene-state";
 import { timeOfDay } from "../../visual-frame/prompt-compiler";
@@ -21,6 +21,10 @@ import { boardOf as picturesBoardOf, createPictureRow, decodeDataUrl, loadRefere
 import type { Schedule } from "./pictures-service";
 import { mapTwinOf, styleLookOf } from "./style-look";
 import { runPinPass } from "./place-pins";
+import { townPlanOf } from "../../live2d/engine/town-plan-records";
+import type { TownPlan } from "../../live2d/engine/town-plan";
+import { PLAN_PAINTER, planPaintPrompt } from "../../live2d/engine/town-plan-paint";
+import { paintTownPlan } from "./plan-painter";
 
 // TWO_HANDS_1 Part 2: the server half of the place lifecycle (src/lib/live2d/engine/lifecycle.ts).
 //   prepare — the sheet of a known place ahead of the party, by the existing sheet writer (scene.ts sheetRequest through
@@ -41,6 +45,9 @@ import { runPinPass } from "./place-pins";
 // → the painting over the (b) render, with the style's map twin as the reference (a4.2); a town's painting gets the 2K
 // detail pass (owner decision 6), kept, the base painting on record. A map's paintings are picture rows whose ids come
 // from (campaign, map, sketch key) — `map` reads them back.
+// TOWN_SEED_1 Part 3: a seeded settlement's map is painted over its plan instead (plan-painter.ts: the plan rendered here
+// from the records, the theme and the town's places in the prompt, fal's Z-Image Turbo image-to-image at the strength the
+// stage's check set) — one painting, the base row, no detail pass. Without FAL_KEY the town keeps the painters above.
 
 export const PAINT_MODEL: FalImageModelId = "fal-ai/nano-banana-pro";
 /** The keys this server holds, by name and presence only (never sent anywhere but to their own provider). */
@@ -380,8 +387,10 @@ async function mapRecordOf(ctx: PicturesContext, campaignId: string, ref: MapRef
   if (!base) return painting.has(flight) ? { ...none, status: "painting" } : none;
   if (unfinished(base)) return { ...none, status: staleRow(base) && !painting.has(flight) ? "failed" : "painting" };
   if (base.status !== "ready" || !base.storagePath) return { ...none, status: "failed" };
-  const done: MapRecord = { key, status: "ready", detail: "none", pictureId: base.id, width: base.width, height: base.height, painter: painterOfModel(base.model) };
-  if (ref.scale !== "town") return done;
+  const done: MapRecord = { key, status: "ready", detail: "none", pictureId: base.id, width: base.width, height: base.height,
+    painter: painterOfModel(base.model) ?? (base.model === PLAN_PAINTER.endpoint ? "plan" : null) };
+  // a town painted over its plan has no detail pass
+  if (ref.scale !== "town" || base.model === PLAN_PAINTER.endpoint) return done;
   const inFlight = painting.has(`${flight}:detail`);
   const detail = await pictureOrNull(ctx, mapPictureId(campaignId, ref, key, "detail"));
   if (!detail) return { ...done, detail: inFlight ? "painting" : "none" };
@@ -429,11 +438,67 @@ export async function sketchMap(campaignId: string, value: unknown, schedule: Sc
   // The painting's subject: the map's own place; the flat known region — its first known place (as the region painter does).
   const subjectId = known(ref.anchorId) ? ref.anchorId : own.map((row) => row.locationId).sort().find(known) ?? null;
   if (!subjectId || !own.length) return record;
+  // TOWN_SEED_1 Part 3: a seeded settlement is painted over its plan — the plan the client drew (its key), rebuilt here
+  // from the records; records that moved on since the sketch paint nothing (the client's next key asks again)
+  const water = value.water as "river" | "coast" | null;
+  const seeded = ref.scale === "town" && ref.anchorId && process.env.FAL_KEY ? townPlanOf(snapshot, ref.anchorId, water) : null;
+  const plan = seeded && ref.anchorId ? planOfKey(snapshot, ref.anchorId, key, water) : null;
+  if (seeded && !plan) { log("town_plan_paint", { campaignId, map: mapRefKey(ref), key, ok: false, error: "stale_key" }); return record; }
   const flight = mapFlight(campaignId, ref, key);
   if (painting.has(flight)) return { ...record, status: "painting" };
   painting.add(flight);
-  schedule(() => paintMap(campaignId, { ref, key, marks: own, water: value.water as "river" | "coast" | null, subjectId, sketchPath, sketch: { bytes, contentType: "image/png" } }).finally(() => painting.delete(flight)));
+  schedule(() => (plan ? paintPlanMap(campaignId, { ref, key, plan, subjectId, sketchPath })
+    : paintMap(campaignId, { ref, key, marks: own, water, subjectId, sketchPath, sketch: { bytes, contentType: "image/png" } })).finally(() => painting.delete(flight)));
   return { ...record, status: "painting" };
+}
+
+/** The plan of a seeded settlement whose key is the one the client's sketch was drawn for: the water the client gave
+ * first (a plan takes the water words only when its theme and its places give none), then the others. */
+function planOfKey(snapshot: Awaited<ReturnType<typeof readCampaign>>, anchorId: string, key: string, water: "river" | "coast" | null): TownPlan | null {
+  for (const each of [...new Set([water, null, "river", "coast"] as const)]) {
+    const plan = townPlanOf(snapshot, anchorId, each);
+    if (plan && mapKey({ scale: "town", anchorId, seed: "", terrain: [], marks: [], routes: [], plan }) === key) return plan;
+  }
+  return null;
+}
+
+/** TOWN_SEED_1 Part 3: a seeded settlement's painting (after the response) — the plan painted (plan-painter.ts), the
+ * campaign's style and palette in words, stored as the map's base row; no detail pass. A failure leaves the plan's render. */
+async function paintPlanMap(campaignId: string, input: { ref: MapRef; key: string; plan: TownPlan; subjectId: string; sketchPath: string }) {
+  const started = Date.now();
+  const { ref, key } = input;
+  const baseId = mapPictureId(campaignId, ref, key, "base");
+  let created = false, pictures: PicturesContext | null = null;
+  await paintSlot();
+  const waitedMs = Date.now() - started;
+  try {
+    pictures = await picturesContext(campaignId);
+    const board = await picturesBoardOf(pictures);
+    if (!capRemaining(board)) throw new Error("cap");
+    const snapshot = await readCampaign(campaignId);
+    if (!snapshot.timeline) throw new PersistenceError("conflict");
+    const style = activeStyle(board);
+    const look = style ? await styleLookOf(pictures, style).catch(() => null) : null;
+    const prompt = planPaintPrompt({ plan: input.plan, styleWords: styleTextFor(board, snapshot.settings.values.visualStyle) || undefined, palette: paletteWords(look?.palette) });
+    await createPictureRow(pictures, { id: baseId, kind: "anchor", subjectKind: "location", subjectId: input.subjectId, composition: "region", timeline: snapshot.timeline, tier: "quality", trigger: "manual",
+      model: PLAN_PAINTER.endpoint, styleVersionId: style?.id ?? null, prompt, referenceIds: [],
+      shot: { twoHands: { map: { scale: ref.scale, anchorId: ref.anchorId, key }, sketchPath: input.sketchPath, plan: { theme: input.plan.theme, size: input.plan.size, strength: PLAN_PAINTER.strength } } } });
+    created = true;
+    await updatePictureRow(pictures, { id: baseId, status: "generating" });
+    const result = await paintTownPlan(process.env.FAL_KEY ?? "", { plan: input.plan, seedText: key, prompt });
+    const storagePath = pictureStoragePath(campaignId, baseId, result.contentType);
+    await pictures.storage.put(storagePath, result.bytes, result.contentType);
+    await updatePictureRow(pictures, { id: baseId, status: "ready", output: { storagePath, contentType: result.contentType, width: result.width, height: result.height, bytes: result.bytes.byteLength,
+      sha256: pictures.sha256(result.bytes) }, costUsdMicros: result.priceUsdMicros, requestId: result.requestId, elapsedMs: Date.now() - started, model: result.model });
+    log("town_plan_paint", { campaignId, map: mapRefKey(ref), key, pictureId: baseId, ok: true, ms: Date.now() - started, waitedMs, providerMs: result.elapsedMs,
+      costUsdMicros: result.priceUsdMicros, theme: input.plan.theme, lots: input.plan.lots.length, strength: PLAN_PAINTER.strength });
+  } catch (error) {
+    const reason = reasonOf(error);
+    if (created && pictures) await updatePictureRow(pictures, { id: baseId, status: "failed", error: reason, elapsedMs: Date.now() - started }).catch(() => {});
+    log("town_plan_paint", { campaignId, map: mapRefKey(ref), key, ok: false, ms: Date.now() - started, waitedMs, error: reason });
+  } finally {
+    paintDone();
+  }
 }
 
 /** The painting of a map (after the response): the sketch first, the map twin (else the landscape) second, the map

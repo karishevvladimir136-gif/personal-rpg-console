@@ -15,6 +15,9 @@ import { placeIntent } from "../intents.ts";
 import { engineHash, type EngineLanguage } from "./battle-state.ts";
 import type { EngineGrade } from "./grade.ts";
 import { placeIsBuilding, placeKindOf, type PlaceKind } from "./scene-state.ts";
+import { placeKnowledge } from "../../gameplay/dm-loop/town-detail.ts";
+import { lotOf, type TownPlan } from "./town-plan.ts";
+import { townPlanOf } from "./town-plan-records.ts";
 
 export type RegionScale = "region" | "town";
 export type Knowledge = "known" | "visited" | "rumoured";
@@ -50,6 +53,9 @@ export type EngineRegionMark = {
   /** MERGE_PLAY_2 a1: at town scale, a bridge, ford or ferry that stands where a way crosses the river: the street leads
    * onto it and continues on the far bank. */
   crossing?: true;
+  /** TOWN_SEED_1: a place of the town seed the hero has only heard of («heard of»), or one the story has named since
+   * («named»); absent for any other place (and once visited). */
+  seeded?: "heard_of" | "named";
 };
 /** A route of the prep between two marks (at town scale: from the settlement's square to a way out). */
 export type EngineRegionRoute = { from: string; to: string; way: string; days: number | null; road: boolean; party: boolean };
@@ -78,6 +84,9 @@ export type EngineRegionState = {
   painting?: RegionPainting | null;
   /** MERGE_PLAY_2 a4.1: the campaign reference's grade, applied to the painting only; absent or null — as painted. */
   grade?: EngineGrade | null;
+  /** TOWN_SEED_1 Part 2: a seeded settlement's street plan (town-plan.ts) — the map draws it, every stop of the town stands
+   * on its lot, the walker walks its streets. Absent: the invented town (the ENGINE_2D layout and shader). */
+  plan?: TownPlan;
 };
 export type RegionPainting = { url: string; width: number; height: number };
 
@@ -297,6 +306,7 @@ export function engineRegionState(input: {
 
   let marks: EngineRegionMark[], routes: EngineRegionRoute[], crumbs: EngineRegionState["crumbs"], terrain: Terrain[], title: string;
   let partyAt: string | null = null;
+  let plan: TownPlan | undefined;
   if (input.scale === "region") {
     const view = live2dView(snapshot, input.placements, "region", input.anchorId, currentId);
     marks = view.pins.map((pin) => ({
@@ -349,15 +359,27 @@ export function engineRegionState(input: {
     // MERGE_PLAY_2 a1: a crossing laid at the river (the renderer runs its street on over the far bank)
     const crossings = new Set(water === "river" ? townPlaces.filter(townCrossing).map((row) => row.locationId) : []);
     marks = marks.map((mark) => { const at = layout.get(mark.locationId); return at ? { ...mark, x: at.x, y: at.y, ...(crossings.has(mark.locationId) ? { crossing: true as const } : {}) } : mark; });
+    // TOWN_SEED_1 Part 2: a seeded settlement is drawn from its plan — every place of the town on its lot (placed or not)
+    plan = townPlanOf(snapshot, anchor.id, water) ?? undefined;
+    if (plan) {
+      const own = plan;
+      marks = marks.map((mark) => { const lot = mark.way ? null : lotOf(own, mark.locationId); return lot ? { ...mark, x: lot.at.x, y: lot.at.y, approximate: false } : mark; });
+    }
     partyAt = marks.find((row) => row.party)?.locationId ?? (!travel && currentId === anchor.id ? anchor.id : null);
     title = anchor.name;
     crumbs = [{ scale: "region", anchorId: region?.anchorId ?? null, name: region?.name || (language === "ru" ? "Известный край" : "The known region") }, { scale: "town", anchorId: anchor.id, name: anchor.name }];
     terrain = wordsOf(anchor.id);
   }
+  // TOWN_SEED_1: «heard of» and «named» for the places of the town seed
+  marks = marks.map((mark) => {
+    const row = locations.get(mark.locationId), knows = row ? placeKnowledge(row) : null;
+    return knows === "heard_of" || knows === "named" ? { ...mark, seeded: knows } : mark;
+  });
   const body = {
     kind: "region" as const, version: 1 as const, language, title, scale: input.scale, anchorId: input.anchorId, seed: input.anchorId ?? snapshot.campaign.id,
     crumbs, terrain, marks, routes,
     party: { at: partyAt, route: travel ? { from: travel.fromId, to: travel.toId, progress: Math.max(0, Math.min(1, travel.progress)) } : null },
+    ...(plan ? { plan } : {}),
   };
   return { ...body, key: engineHash(JSON.stringify(body)) };
 }

@@ -12,6 +12,8 @@ import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
 import type { LinkState } from "./link-guard.ts";
 import { bindStates, chainPlan, linkPasses, STATE_SAMPLERS, STATE_UNIT, stateInputs, stateTargets, uniformSetter, type UniformValue } from "./passes.ts";
+import { lotOf, pathPoint, planPath, type TownPlan } from "../live2d/engine/town-plan.ts";
+import { flipRows, rasterTownPlan, type PlanRasterMark } from "../live2d/engine/town-plan-raster.ts";
 
 export { routeBend };
 /** MERGE_PLAY_2 a6: how long a map's painting takes to fade in over the (b) render (reduced motion: at once). */
@@ -25,6 +27,7 @@ const seedOf = (text: string) => { let h = 2166136261; for (let i = 0; i < text.
 
 /** Where the party figure stands: beside its mark, at the square of the town, or along its route. */
 export function partyPoint(state: EngineRegionState): { x: number; y: number } | null {
+  if (state.plan) { const at = planPartyPoint(state, state.plan); if (at) return at; }
   const mark = (id: string) => state.marks.find((row) => row.locationId === id) ?? null;
   const route = state.party.route;
   if (route) {
@@ -39,6 +42,27 @@ export function partyPoint(state: EngineRegionState): { x: number; y: number } |
   const at = mark(state.party.at);
   return at ? { x: at.x + 10 / MAP_ART.width, y: at.y + 3 / MAP_ART.height } : null;
 }
+/** TOWN_SEED_1 Part 2: on a seeded settlement's plan the party stands on its stop's lot (the settlement itself: its
+ * square) and walks the plan's streets between them (the walk's legs run from the square, walk.ts `townTravel`). Null when
+ * the plan does not hold the place (a way out at the town's edge): the ordinary point then. */
+function planPartyPoint(state: EngineRegionState, plan: TownPlan): { x: number; y: number } | null {
+  const stop = (id: string) => (id === state.anchorId ? null : id);
+  const known = (id: string) => id === state.anchorId || !!lotOf(plan, id);
+  const route = state.party.route;
+  if (route) {
+    if (!known(route.from) || !known(route.to)) return null;
+    const path = planPath(plan, stop(route.from), stop(route.to));
+    return path ? pathPoint(plan, path, route.progress) : null;
+  }
+  if (!state.party.at) return null;
+  if (state.party.at === state.anchorId) return { x: (plan.square.x + 0.5) / plan.cols, y: (plan.square.y + 0.5) / plan.rows };
+  return lotOf(plan, state.party.at)?.at ?? null;
+}
+/** TOWN_SEED_1 Part 2: the plan's stops as the raster draws them (a ring on hover and on the picked one; a rumour dimmer). */
+export function planMarks(state: EngineRegionState, hover: string | null, picked: string | null): PlanRasterMark[] {
+  return state.marks.map((row) => ({ x: row.x, y: row.y, ring: row.locationId === picked ? 2 : row.locationId === hover ? 1 : 0, dim: row.knowledge === "rumoured" }));
+}
+
 /** The river the land invents: past the places whose words name water (region), or across the town (town); none else.
  * It is land, unlabelled and unclickable; it never marks a place. */
 export function riverCourse(state: EngineRegionState): { x: number; y: number }[] {
@@ -65,7 +89,8 @@ export function regionPicks(state: EngineRegionState, rect: RectLayout): MapPick
   const scale = rect.w / MAP_ART.width / rect.dpr;
   const half = Math.max(16, 11 * scale);
   return state.marks.map((row) => {
-    const cx = (rect.x + row.x * rect.w) / rect.dpr, cy = (rect.y + row.y * rect.h) / rect.dpr - 4 * scale;
+    // a thing of the shader stands above its point; a stop on the plan is a dot at its lot's centre (TOWN_SEED_1)
+    const cx = (rect.x + row.x * rect.w) / rect.dpr, cy = (rect.y + row.y * rect.h) / rect.dpr - (state.plan ? 0 : 4 * scale);
     return { key: row.locationId, left: cx - half, top: cy - half, width: 2 * half, height: 2 * half };
   });
 }
@@ -204,6 +229,47 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
 
   let state: EngineRegionState | null = null, rect: RectLayout | null = null, dirty = true, figure = true;
   let hover: string | null = null, picked: string | null = null;
+  // TOWN_SEED_1 Part 2: what the plan's raster last drew (the state, the pointer), so a still map is drawn once
+  let planDrawn = "";
+  const uploadRaster = (unit: number, texture: WebGLTexture, pixels: Uint8Array) => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, MAP_ART.width, MAP_ART.height, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+  };
+  /** The plan at the map's art resolution (4 pixels a tile), its stops and the walker; over a painting, the stops and the
+   * walker on their own layer. The sketch for the painter: the plan alone, flat, no stops (the painter is never shown a mark). */
+  const framePlan = (now: EngineRegionState, plan: TownPlan, at: RectLayout): string => {
+    const drawn = `${now.key}|${hover}|${picked}|${figure}`;
+    if (drawn !== planDrawn) {
+      planDrawn = drawn;
+      const stops = options.sketch ? [] : planMarks(now, hover, picked), party = options.sketch || !figure ? null : partyPoint(now); // MERGE_ROUND_2: no walker where discs stand (MAPS_2)
+      uploadRaster(3, artTex, flipRows(rasterTownPlan(plan, { px: 4, style: options.sketch ? "sketch" : "map", marks: stops, party })));
+      if (overTex) uploadRaster(5, overTex, flipRows(rasterTownPlan(plan, { px: 4, marks: stops, party, overlayOnly: true })));
+    }
+    if (paint && paintLoc && painting.ready) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.useProgram(paint);
+      gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, artTex);
+      gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, paintTex);
+      gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, overTex);
+      gl.viewport(0, 0, at.width, at.height);
+      gl.uniform2f(paintLoc.res, at.width, at.height);
+      gl.uniform4f(paintLoc.rect, at.x, at.y, at.w, at.h);
+      gl.uniform1f(paintLoc.fade, reduced ? 1 : Math.min(1, (performance.now() - painting.at) / MAP_FADE_MS));
+      setGradeUniforms(gl, paintLoc, painting.mean, now.grade);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      return now.key;
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.useProgram(blit);
+    gl.activeTexture(gl.TEXTURE3);
+    gl.bindTexture(gl.TEXTURE_2D, artTex);
+    gl.viewport(0, 0, at.width, at.height);
+    gl.uniform2f(blitLoc.res, at.width, at.height);
+    gl.uniform4f(blitLoc.rect, at.x, at.y, at.w, at.h);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    return now.key;
+  };
   const upload = () => {
     if (!state) return;
     gl.activeTexture(gl.TEXTURE2);
@@ -243,6 +309,8 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     setPointer: (h, p) => { hover = h; picked = p; },
     setFigure: (shown) => { if (shown !== figure) { figure = shown; dirty = true; } },
     frame: (seconds) => {
+      // TOWN_SEED_1 Part 2: a seeded settlement is its plan's picture — no map program needed
+      if (state?.plan && rect) return framePlan(state, state.plan, rect);
       const programs = programOf();
       if (!state || !rect || !programs) return null;
       if (dirty) upload();
@@ -277,7 +345,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return state.key;
     },
-    status: () => regionLink.state(),
+    status: () => (state?.plan ? "linked" : regionLink.state()),
     destroy: () => {
       if (painting.loading) { painting.loading.onload = null; painting.loading.onerror = null; }
       // HOTFIX: the map's program released to the guard (held, not deleted, while it still compiles)

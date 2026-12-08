@@ -7,6 +7,7 @@
 import type { CampaignSnapshot, Location } from "../persistence/contracts.ts";
 import type { RegionMap, RegionPrep, RegionPrepPlace, RegionPrepRoute } from "./contracts.ts";
 import { parseRegionPrep } from "./contracts.ts";
+import { placeKnowledge } from "../gameplay/dm-loop/town-detail.ts";
 
 export type RegionPrepSourcePlace = { id: string; name: string; status: Location["status"]; description: string; parentId: string | null; whereabouts: string };
 /** What the DM reads before designing a region. `hidden` is DM-private (the hidden layer, the owner's secrets): the
@@ -27,9 +28,11 @@ export type RegionPrepDraft = { prep: RegionPrep; hidden: string };
 const flat = (value: string, max: number) => value.replace(/\s+/g, " ").trim().slice(0, max);
 const known = (snapshot: CampaignSnapshot) => snapshot.locations.filter((row) => row.campaign_id === snapshot.campaign.id && ["known", "visited", "rumored"].includes(row.status));
 
-/** The places of a region the prep designs: the region's own places and every place inside them (the tree). */
+/** The places of a region the prep designs: the region's own places and every place inside them (the tree).
+ * TOWN_SEED_1: never a place of the town seed the hero has only heard of — the settlement's plan gives it its lot, and a
+ * seed's eight names would otherwise send the DM a paid amendment of the region; once named or visited it joins. */
 export function regionPlaceIds(snapshot: CampaignSnapshot, topIds: readonly string[]): string[] {
-  const rows = known(snapshot);
+  const rows = known(snapshot).filter((row) => placeKnowledge(row) !== "heard_of");
   const out = new Set(topIds.filter((id) => rows.some((row) => row.id === id)));
   for (let pass = 0; pass < 4; pass++) for (const row of rows) if (row.detail?.parentId && out.has(row.detail.parentId)) out.add(row.id);
   return [...out];
