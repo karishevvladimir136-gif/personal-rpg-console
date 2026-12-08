@@ -1,7 +1,7 @@
 {
- "at": "2026-12-08T20:16:05.111Z",
+ "at": "2026-12-08T20:35:35.656Z",
  "base": "PREVIEW_URL (isolated)",
- "passed": 29,
+ "passed": 37,
  "failed": 0,
  "results": [
   {
@@ -47,6 +47,18 @@
    "detail": "halfway to The Green: tile «#», the disc 71 px from the stop"
   },
   {
+   "part": "village",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "village",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "part": "market",
    "name": "the map is drawn from the town's plan",
    "ok": true,
@@ -87,6 +99,18 @@
    "name": "the walker walks the plan's streets",
    "ok": true,
    "detail": "halfway to Market Square: tile «#», the disc 86 px from the stop"
+  },
+  {
+   "part": "market",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "market",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
   },
   {
    "part": "port",
@@ -131,6 +155,18 @@
    "detail": "halfway to The Combine Office: tile «=», the disc 200 px from the stop"
   },
   {
+   "part": "port",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "port",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "part": "industrial",
    "name": "the map is drawn from the town's plan",
    "ok": true,
@@ -171,6 +207,18 @@
    "name": "the walker walks the plan's streets",
    "ok": true,
    "detail": "halfway to Cindersby Ironworks: tile «=», the disc 321 px from the stop"
+  },
+  {
+   "part": "industrial",
+   "name": "the painting over the plan is shown",
+   "ok": true,
+   "detail": "painting"
+  },
+  {
+   "part": "industrial",
+   "name": "over the painting the hover still names each stop on its lot",
+   "ok": true,
+   "detail": ""
   },
   {
    "part": "page",

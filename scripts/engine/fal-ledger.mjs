@@ -36,6 +36,8 @@ export const LICENCES = {
   // ENGINE_2D_3A: the third painter (FLUX.1 [pro] Canny, fal-ai/flux-pro/v1/canny, has no page, price or licence on fal
   // any more — read 2026-12-01: 404 — so the live edge-controlled endpoint with fal's own canny preprocessing stands in).
   "fal-ai/z-image/turbo/controlnet": { page: "https://fal.ai/models/fal-ai/z-image/turbo/controlnet", line: "«License: Commercial use permitted» (page table; badge «Commercial use»); «Your request will cost $0.0065 per megapixel.»" },
+  // TOWN_SEED_1 Part 3 (read 2026-12-08, before its first call): the painter over the town plan.
+  "fal-ai/z-image/turbo/image-to-image": { page: "https://fal.ai/models/fal-ai/z-image/turbo/image-to-image", line: "«License | Commercial use enabled» (page table; licenseType \"commercial\"; meta: «Transform images with Z-Image Turbo, Tongyi-MAI's fast 6B model. Text + image editing, commercial use. $0.005/MP. Free preview.»)" },
   "elevenlabs/sound-effects/v3": { page: "https://fal.ai/models/elevenlabs/sound-effects/v3", line: "«Commercial use» (page badge); «Generate sound effects up to 30 seconds from a text prompt with ElevenLabs SFX v3, with optional seamless looping.»" },
 };
 

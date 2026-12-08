@@ -6,7 +6,7 @@
 //             hero knows of it («heard of», «named», visited);
 //   hero    — the hero's disc stands on the stop of the place the party is in;
 //   walker  — on the way to another stop the walker stands on a street of the plan (checked against the plan itself);
-//   painting— with --paintings=<dir>, each town again with its painting over the plan (<dir>/<town>.jpg), the same hovers.
+//   painting— with --paintings=<dir>, each town again with its painting over the plan (<dir>/<town><--painted suffix>.jpg), the same hovers.
 // With --records=<file> the page reads the records from that file (the Part 4 proof's) instead of the fixture town.
 // Screenshots and the results go to the output folder (<out>/check.json).
 //   PREVIEW_URL=http://localhost:3317 node scripts/town-seed-1/check.mjs [--out=docs/runs/town-seed-1] [--towns=port,village]
@@ -27,6 +27,7 @@ const flag = (name, fallback) => process.argv.find((arg) => arg.startsWith(`--${
 const outDir = path.resolve(root, flag("out", "docs/runs/town-seed-1"));
 const towns = flag("towns", "village,market,port,industrial").split(",");
 const paintings = flag("paintings", "");
+const paintedAs = flag("painted", ""); // the chosen painting's suffix, e.g. -s0.5-v2 (<dir>/<town><suffix>.jpg)
 const recordsFile = flag("records", "");
 const base = requirePreviewBase();
 mkdirSync(outDir, { recursive: true });
@@ -42,8 +43,8 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, dev
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 await page.route("**/preview/town-seed-1/painting/*", (route) => {
-  const name = path.basename(new URL(route.request().url()).pathname);
-  const file = path.resolve(root, paintings, name);
+  const name = path.basename(new URL(route.request().url()).pathname, ".jpg");
+  const file = path.resolve(root, paintings, `${name}${paintedAs}.jpg`);
   return existsSync(file) ? route.fulfill({ status: 200, contentType: "image/jpeg", body: readFileSync(file) }) : route.fulfill({ status: 404, body: "" });
 });
 if (recordsFile) await page.route("**/preview/town-seed-1/records.json", (route) => route.fulfill({ status: 200, contentType: "application/json", body: readFileSync(path.resolve(root, recordsFile)) }));
@@ -117,7 +118,7 @@ for (const key of keys) {
   const moved = walkView.disc && view.disc ? Math.hypot(walkView.disc[0] - view.disc[0], walkView.disc[1] - view.disc[1]) : 0;
   check(key, "the walker walks the plan's streets", WALK.has(tile) && moved > 20, `halfway to ${target.name}: tile «${tile}», the disc ${Math.round(moved)} px from the stop`);
   await page.screenshot({ path: path.join(outDir, `town-${key}-walk.jpg`), type: "jpeg", quality: 85 });
-  if (paintings && existsSync(path.resolve(root, paintings, `${key}.jpg`))) {
+  if (paintings && existsSync(path.resolve(root, paintings, `${key}${paintedAs}.jpg`))) {
     const painted = await onPage(await open(`town=${key}&painting=${encodeURIComponent(`/preview/town-seed-1/painting/${key}.jpg`)}`));
     await page.waitForFunction(() => document.querySelector("[data-picks]")?.dataset.look === "painting", null, { timeout: 30_000 }).catch(() => {});
     await page.waitForTimeout(1300);

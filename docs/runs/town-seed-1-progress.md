@@ -15,3 +15,22 @@ Every process runs with `APP_*` and `*_KEY` removed; synthetic fixtures only.
   `tests/town-seed-1-plan.test.mjs` (7 pass); the headless check `scripts/town-seed-1/check.mjs` 29/29 on the four
   towns (`docs/runs/town-seed-1/check.json`, screenshots beside it); map neighbours 310/311 then 311/311 after keeping
   a VIEWS_1 attribute order.
+- Part 3 (painting over the plan), before the first paid call — the painter `fal-ai/z-image/turbo/image-to-image`, its fal
+  page read 2026-12-08: «License | Commercial use enabled» (page table; licenseType "commercial"; meta: «Transform images
+  with Z-Image Turbo, Tongyi-MAI's fast 6B model. Text + image editing, commercial use. $0.005/MP. Free preview.»).
+  Ledger `docs/runs/town-seed-1-ledger.json`, guard $2. FAL_KEY is mapped by name into the one paint process only.
+- Part 3 (painting over the plan): done, **$0.14** (14 paintings at $0.01, counted high; ≤ $2).
+  - The painter is Z-Image Turbo image-to-image. The structure image is the plan's render (16 px a tile, 1280 × 768).
+  - The prompt is `planPaintPrompt`: the theme and the places by kind and spot, never a name or a place's own things.
+  - Strength: 0.55 moved a stop more than two squares (the village's mill, the port's office), so the strength went
+    up. On this painter that means down: at 0.5 all four towns kept every stop and their water.
+  - The check is `scripts/town-seed-1/drift.mjs`: per-lot edge match, ±10 tiles, and water IoU.
+  - Hover-and-look over the chosen paintings: `check.mjs --paintings=docs/runs/town-seed-1/paintings --painted=-s0.5-v2`,
+    37/37.
+  - App: `sketchMap` paints a seeded settlement over its plan when FAL_KEY is set. `plan-painter.ts` renders the plan
+    from the records and makes one queue call (fal's queue code is now shared as `runFalQueue`). The result is stored
+    as the map's base row, with no detail pass.
+  - Tests: `tests/town-seed-1-paint.test.mjs`, 5 pass.
+  - Found by the map/media neighbours (541/543): Part 1's new import in `gameplay-service.ts` needed a stub in the
+    Astra startup-gate test's module map. MERGE_PLAY_2 did the same for thing-schedule. Now 6/6.
+  - Files: `docs/runs/town-seed-1/paintings/` (NOTICE.md, results.json, contact sheets).

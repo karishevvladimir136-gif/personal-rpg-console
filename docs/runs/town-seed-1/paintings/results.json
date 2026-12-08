@@ -1,0 +1,1666 @@
+[
+ {
+  "at": "2026-12-08T20:28:46.152Z",
+  "town": "port",
+  "theme": "river_port",
+  "strength": 0.3,
+  "tag": "probe",
+  "painting": "docs/runs/town-seed-1/paintings/port-s0.3-probe.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25758-1c3c-72e0-aa0f-3aeeef6276d4",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 819,
+   "kept": 1,
+   "extra": 0.156,
+   "iou": 0.844,
+   "contrast": 97.081
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "Number Four Yard",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.917,
+    "still": 0.917
+   },
+   {
+    "name": "The Combine Office",
+    "cell": "1,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.979,
+    "still": 0.979
+   },
+   {
+    "name": "The Canal Basin",
+    "cell": "6,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.947,
+    "still": 0.947
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": -2,
+     "y": -1
+    },
+    "match": 0.561,
+    "still": 0.25
+   },
+   {
+    "name": "The Iron Bridge",
+    "cell": "14,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.83,
+    "still": 0.83
+   },
+   {
+    "name": "The Lamp and Anchor",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.983,
+    "still": 0.983
+   },
+   {
+    "name": "Coal Market",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.977,
+    "still": 0.977
+   },
+   {
+    "name": "Bargemen's Guild Hall",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.977,
+    "still": 0.977
+   },
+   {
+    "name": "The Mines Road",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.931,
+    "still": 0.931
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:28:57.915Z",
+  "town": "port",
+  "theme": "river_port",
+  "strength": 0.7,
+  "tag": "probe",
+  "painting": "docs/runs/town-seed-1/paintings/port-s0.7-probe.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25758-4aea-7390-b104-45825b6677da",
+  "moved": 1,
+  "unclear": 0,
+  "water": {
+   "planTiles": 819,
+   "kept": 0.967,
+   "extra": 0.449,
+   "iou": 0.541,
+   "contrast": 61.626
+  },
+  "pass": false,
+  "lots": [
+   {
+    "name": "Number Four Yard",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.309,
+    "still": 0.309
+   },
+   {
+    "name": "The Combine Office",
+    "cell": "1,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 3,
+     "y": -1
+    },
+    "match": 0.284,
+    "still": 0.024
+   },
+   {
+    "name": "The Canal Basin",
+    "cell": "6,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": -2,
+     "y": -0.5
+    },
+    "match": 0.273,
+    "still": 0.224
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": -3
+    },
+    "match": 0.462,
+    "still": -0.064
+   },
+   {
+    "name": "The Iron Bridge",
+    "cell": "14,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": -1,
+     "y": 0.5
+    },
+    "match": 0.362,
+    "still": -0.053
+   },
+   {
+    "name": "The Lamp and Anchor",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": -0.5,
+     "y": 0.5
+    },
+    "match": 0.261,
+    "still": 0.126
+   },
+   {
+    "name": "Coal Market",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": -1.5,
+     "y": 2.5
+    },
+    "match": 0.251,
+    "still": 0.054
+   },
+   {
+    "name": "Bargemen's Guild Hall",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 3.5
+    },
+    "match": 0.286,
+    "still": 0.185
+   },
+   {
+    "name": "The Mines Road",
+    "cell": "11,0",
+    "verdict": "moved",
+    "tiles": {
+     "x": 10,
+     "y": 0
+    },
+    "match": 0.344,
+    "still": -0.124
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:29:10.571Z",
+  "town": "port",
+  "theme": "river_port",
+  "strength": 0.5,
+  "tag": "probe",
+  "painting": "docs/runs/town-seed-1/paintings/port-s0.5-probe.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25758-7ee9-7cf0-b341-0d36a11be3c6",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 819,
+   "kept": 0.995,
+   "extra": 0.181,
+   "iou": 0.816,
+   "contrast": 85.379
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "Number Four Yard",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.813,
+    "still": 0.813
+   },
+   {
+    "name": "The Combine Office",
+    "cell": "1,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.917,
+    "still": 0.917
+   },
+   {
+    "name": "The Canal Basin",
+    "cell": "6,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.913,
+    "still": 0.913
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.471,
+    "still": 0.471
+   },
+   {
+    "name": "The Iron Bridge",
+    "cell": "14,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.759,
+    "still": 0.759
+   },
+   {
+    "name": "The Lamp and Anchor",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.813,
+    "still": 0.813
+   },
+   {
+    "name": "Coal Market",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.796,
+    "still": 0.796
+   },
+   {
+    "name": "Bargemen's Guild Hall",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.876,
+    "still": 0.876
+   },
+   {
+    "name": "The Mines Road",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 1,
+     "y": 3
+    },
+    "match": 0.59,
+    "still": 0.307
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:29:16.481Z",
+  "town": "port",
+  "theme": "river_port",
+  "strength": 0.6,
+  "tag": "probe",
+  "painting": "docs/runs/town-seed-1/paintings/port-s0.6-probe.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25758-9506-7701-b0a2-2b3cf53ef1fb",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 819,
+   "kept": 0.987,
+   "extra": 0.302,
+   "iou": 0.692,
+   "contrast": 75.511
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "Number Four Yard",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.541,
+    "still": 0.541
+   },
+   {
+    "name": "The Combine Office",
+    "cell": "1,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 3,
+     "y": -4.5
+    },
+    "match": 0.371,
+    "still": 0.163
+   },
+   {
+    "name": "The Canal Basin",
+    "cell": "6,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.69,
+    "still": 0.69
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": -0.5,
+     "y": -1
+    },
+    "match": 0.493,
+    "still": 0.319
+   },
+   {
+    "name": "The Iron Bridge",
+    "cell": "14,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 1
+    },
+    "match": 0.451,
+    "still": 0.437
+   },
+   {
+    "name": "The Lamp and Anchor",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.599,
+    "still": 0.599
+   },
+   {
+    "name": "Coal Market",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.677,
+    "still": 0.677
+   },
+   {
+    "name": "Bargemen's Guild Hall",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.632,
+    "still": 0.632
+   },
+   {
+    "name": "The Mines Road",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.334,
+    "still": 0.334
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:30:20.184Z",
+  "town": "village",
+  "theme": "village",
+  "strength": 0.55,
+  "tag": "",
+  "painting": "docs/runs/town-seed-1/paintings/village-s0.55.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25759-61e6-7052-8eb1-84c433dacfb5",
+  "moved": 2,
+  "unclear": 0,
+  "water": {
+   "planTiles": 545,
+   "kept": 0.998,
+   "extra": 0.187,
+   "iou": 0.812,
+   "contrast": 89.725
+  },
+  "pass": false,
+  "lots": [
+   {
+    "name": "The Plough",
+    "cell": "10,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 2.5
+    },
+    "match": 0.301,
+    "still": 0.146
+   },
+   {
+    "name": "The Green",
+    "cell": "10,7",
+    "verdict": "moved",
+    "tiles": {
+     "x": -6,
+     "y": 8.5
+    },
+    "match": 0.264,
+    "still": 0.175
+   },
+   {
+    "name": "St Ebba's Chapel",
+    "cell": "10,1",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.266,
+    "still": 0.266
+   },
+   {
+    "name": "Hobb's Mill",
+    "cell": "1,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": -0.5
+    },
+    "match": 0.29,
+    "still": 0.211
+   },
+   {
+    "name": "The Smithy",
+    "cell": "11,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": -0.5,
+     "y": 0
+    },
+    "match": 0.362,
+    "still": 0.335
+   },
+   {
+    "name": "Brook Bridge",
+    "cell": "10,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0.5,
+     "y": 0
+    },
+    "match": 0.245,
+    "still": 0.164
+   },
+   {
+    "name": "The Moor Track",
+    "cell": "10,0",
+    "verdict": "moved",
+    "tiles": {
+     "x": 8,
+     "y": 10
+    },
+    "match": 0.508,
+    "still": 0.24
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:30:25.316Z",
+  "town": "market",
+  "theme": "market_town",
+  "strength": 0.55,
+  "tag": "",
+  "painting": "docs/runs/town-seed-1/paintings/market-s0.55.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25759-9e8e-7e71-983b-1cae160569fd",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 539,
+   "kept": 0.987,
+   "extra": 0.179,
+   "iou": 0.812,
+   "contrast": 78.13
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "The Wheatsheaf",
+    "cell": "9,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.758,
+    "still": 0.758
+   },
+   {
+    "name": "Market Square",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.695,
+    "still": 0.695
+   },
+   {
+    "name": "The Guildhall",
+    "cell": "10,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.767,
+    "still": 0.767
+   },
+   {
+    "name": "Kettleby Abbey",
+    "cell": "9,1",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.582,
+    "still": 0.582
+   },
+   {
+    "name": "The Tannery",
+    "cell": "13,2",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.784,
+    "still": 0.784
+   },
+   {
+    "name": "Corn Exchange",
+    "cell": "10,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.744,
+    "still": 0.744
+   },
+   {
+    "name": "Wool Bridge",
+    "cell": "13,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.529,
+    "still": 0.529
+   },
+   {
+    "name": "The North Road",
+    "cell": "9,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 3
+    },
+    "match": 0.511,
+    "still": 0.379
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:30:30.073Z",
+  "town": "port",
+  "theme": "river_port",
+  "strength": 0.55,
+  "tag": "",
+  "painting": "docs/runs/town-seed-1/paintings/port-s0.55.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25759-b2b1-7d92-a530-8f754042f41b",
+  "moved": 1,
+  "unclear": 0,
+  "water": {
+   "planTiles": 819,
+   "kept": 0.989,
+   "extra": 0.288,
+   "iou": 0.706,
+   "contrast": 74.342
+  },
+  "pass": false,
+  "lots": [
+   {
+    "name": "Number Four Yard",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.635,
+    "still": 0.635
+   },
+   {
+    "name": "The Combine Office",
+    "cell": "1,7",
+    "verdict": "moved",
+    "tiles": {
+     "x": 10,
+     "y": -1
+    },
+    "match": 0.384,
+    "still": 0.223
+   },
+   {
+    "name": "The Canal Basin",
+    "cell": "6,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.663,
+    "still": 0.663
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": -4,
+     "y": -3
+    },
+    "match": 0.62,
+    "still": -0.005
+   },
+   {
+    "name": "The Iron Bridge",
+    "cell": "14,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": -0.5,
+     "y": 0.5
+    },
+    "match": 0.586,
+    "still": 0.393
+   },
+   {
+    "name": "The Lamp and Anchor",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": -7,
+     "y": 0.5
+    },
+    "match": 0.477,
+    "still": 0.413
+   },
+   {
+    "name": "Coal Market",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.449,
+    "still": 0.449
+   },
+   {
+    "name": "Bargemen's Guild Hall",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.497,
+    "still": 0.497
+   },
+   {
+    "name": "The Mines Road",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 1.5,
+     "y": 0
+    },
+    "match": 0.312,
+    "still": 0.095
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:30:34.281Z",
+  "town": "industrial",
+  "theme": "industrial_town",
+  "strength": 0.55,
+  "tag": "",
+  "painting": "docs/runs/town-seed-1/paintings/industrial-s0.55.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25759-c4b6-7f61-93f0-be914c9c64f6",
+  "moved": 0,
+  "unclear": 0,
+  "water": null,
+  "pass": true,
+  "lots": [
+   {
+    "name": "Pit Lane Lodgings",
+    "cell": "4,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.678,
+    "still": 0.678
+   },
+   {
+    "name": "Cindersby Ironworks",
+    "cell": "2,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.472,
+    "still": 0.472
+   },
+   {
+    "name": "Cindersby Station",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.461,
+    "still": 0.461
+   },
+   {
+    "name": "The Company Office",
+    "cell": "7,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.784,
+    "still": 0.784
+   },
+   {
+    "name": "Miners' Institute",
+    "cell": "11,4",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.779,
+    "still": 0.779
+   },
+   {
+    "name": "The Red Lion",
+    "cell": "8,4",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.822,
+    "still": 0.822
+   },
+   {
+    "name": "Bethel Chapel",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.744,
+    "still": 0.744
+   },
+   {
+    "name": "The Coal Staithes",
+    "cell": "2,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.487,
+    "still": 0.487
+   },
+   {
+    "name": "Pit Road",
+    "cell": "19,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.961,
+    "still": 0.961
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:31:25.500Z",
+  "town": "port",
+  "theme": "river_port",
+  "strength": 0.55,
+  "tag": "v2",
+  "painting": "docs/runs/town-seed-1/paintings/port-s0.55-v2.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a2575a-882c-7b02-92dd-d2a2fd3fd77f",
+  "moved": 1,
+  "unclear": 0,
+  "water": {
+   "planTiles": 819,
+   "kept": 0.989,
+   "extra": 0.307,
+   "iou": 0.688,
+   "contrast": 75.656
+  },
+  "pass": false,
+  "lots": [
+   {
+    "name": "Number Four Yard",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.657,
+    "still": 0.657
+   },
+   {
+    "name": "The Combine Office",
+    "cell": "1,7",
+    "verdict": "moved",
+    "tiles": {
+     "x": 10,
+     "y": -1
+    },
+    "match": 0.406,
+    "still": 0.208
+   },
+   {
+    "name": "The Canal Basin",
+    "cell": "6,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.668,
+    "still": 0.668
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": -6,
+     "y": 5
+    },
+    "match": 0.455,
+    "still": 0.051
+   },
+   {
+    "name": "The Iron Bridge",
+    "cell": "14,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": -0.5,
+     "y": 1
+    },
+    "match": 0.605,
+    "still": 0.393
+   },
+   {
+    "name": "The Lamp and Anchor",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.458,
+    "still": 0.458
+   },
+   {
+    "name": "Coal Market",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.614,
+    "still": 0.614
+   },
+   {
+    "name": "Bargemen's Guild Hall",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.454,
+    "still": 0.454
+   },
+   {
+    "name": "The Mines Road",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 1,
+     "y": 2
+    },
+    "match": 0.419,
+    "still": 0.339
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:31:30.298Z",
+  "town": "village",
+  "theme": "village",
+  "strength": 0.55,
+  "tag": "v2",
+  "painting": "docs/runs/town-seed-1/paintings/village-s0.55-v2.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a2575a-9dec-7563-9254-35142ddc4c0d",
+  "moved": 1,
+  "unclear": 0,
+  "water": {
+   "planTiles": 545,
+   "kept": 0.998,
+   "extra": 0.218,
+   "iou": 0.78,
+   "contrast": 89.539
+  },
+  "pass": false,
+  "lots": [
+   {
+    "name": "The Plough",
+    "cell": "10,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": -0.5
+    },
+    "match": 0.275,
+    "still": 0.171
+   },
+   {
+    "name": "The Green",
+    "cell": "10,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": -0.5,
+     "y": 0
+    },
+    "match": 0.256,
+    "still": 0.24
+   },
+   {
+    "name": "St Ebba's Chapel",
+    "cell": "10,1",
+    "verdict": "kept",
+    "tiles": {
+     "x": -2.5,
+     "y": 7
+    },
+    "match": 0.329,
+    "still": 0.268
+   },
+   {
+    "name": "Hobb's Mill",
+    "cell": "1,6",
+    "verdict": "moved",
+    "tiles": {
+     "x": 6,
+     "y": 9
+    },
+    "match": 0.396,
+    "still": 0.232
+   },
+   {
+    "name": "The Smithy",
+    "cell": "11,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.297,
+    "still": 0.297
+   },
+   {
+    "name": "Brook Bridge",
+    "cell": "10,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.182,
+    "still": 0.182
+   },
+   {
+    "name": "The Moor Track",
+    "cell": "10,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": -1,
+     "y": 7
+    },
+    "match": 0.495,
+    "still": 0.249
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:33:34.546Z",
+  "town": "village",
+  "theme": "village",
+  "strength": 0.5,
+  "tag": "v2",
+  "painting": "docs/runs/town-seed-1/paintings/village-s0.5-v2.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a2575c-6bf1-7e02-acf8-0693ab2779d2",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 545,
+   "kept": 0.994,
+   "extra": 0.158,
+   "iou": 0.838,
+   "contrast": 103.797
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "The Plough",
+    "cell": "10,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.522,
+    "still": 0.522
+   },
+   {
+    "name": "The Green",
+    "cell": "10,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.618,
+    "still": 0.618
+   },
+   {
+    "name": "St Ebba's Chapel",
+    "cell": "10,1",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.647,
+    "still": 0.647
+   },
+   {
+    "name": "Hobb's Mill",
+    "cell": "1,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0.5,
+     "y": 0
+    },
+    "match": 0.391,
+    "still": 0.357
+   },
+   {
+    "name": "The Smithy",
+    "cell": "11,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.511,
+    "still": 0.511
+   },
+   {
+    "name": "Brook Bridge",
+    "cell": "10,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.697,
+    "still": 0.697
+   },
+   {
+    "name": "The Moor Track",
+    "cell": "10,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.612,
+    "still": 0.612
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:33:37.449Z",
+  "town": "market",
+  "theme": "market_town",
+  "strength": 0.5,
+  "tag": "v2",
+  "painting": "docs/runs/town-seed-1/paintings/market-s0.5-v2.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a2575c-95f5-7cd2-a8a6-150f20e19108",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 539,
+   "kept": 0.987,
+   "extra": 0.256,
+   "iou": 0.737,
+   "contrast": 87.332
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "The Wheatsheaf",
+    "cell": "9,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.931,
+    "still": 0.931
+   },
+   {
+    "name": "Market Square",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.891,
+    "still": 0.891
+   },
+   {
+    "name": "The Guildhall",
+    "cell": "10,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.945,
+    "still": 0.945
+   },
+   {
+    "name": "Kettleby Abbey",
+    "cell": "9,1",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.933,
+    "still": 0.933
+   },
+   {
+    "name": "The Tannery",
+    "cell": "13,2",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.944,
+    "still": 0.944
+   },
+   {
+    "name": "Corn Exchange",
+    "cell": "10,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.853,
+    "still": 0.853
+   },
+   {
+    "name": "Wool Bridge",
+    "cell": "13,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.683,
+    "still": 0.683
+   },
+   {
+    "name": "The North Road",
+    "cell": "9,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.943,
+    "still": 0.943
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:33:41.377Z",
+  "town": "port",
+  "theme": "river_port",
+  "strength": 0.5,
+  "tag": "v2",
+  "painting": "docs/runs/town-seed-1/paintings/port-s0.5-v2.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a2575c-a143-7d71-b0ab-1aae829987b1",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 819,
+   "kept": 0.993,
+   "extra": 0.182,
+   "iou": 0.813,
+   "contrast": 85.696
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "Number Four Yard",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.813,
+    "still": 0.813
+   },
+   {
+    "name": "The Combine Office",
+    "cell": "1,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.915,
+    "still": 0.915
+   },
+   {
+    "name": "The Canal Basin",
+    "cell": "6,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.91,
+    "still": 0.91
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.761,
+    "still": 0.761
+   },
+   {
+    "name": "The Iron Bridge",
+    "cell": "14,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.775,
+    "still": 0.775
+   },
+   {
+    "name": "The Lamp and Anchor",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.821,
+    "still": 0.821
+   },
+   {
+    "name": "Coal Market",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.825,
+    "still": 0.825
+   },
+   {
+    "name": "Bargemen's Guild Hall",
+    "cell": "9,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.862,
+    "still": 0.862
+   },
+   {
+    "name": "The Mines Road",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 1,
+     "y": 4.5
+    },
+    "match": 0.618,
+    "still": 0.324
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:33:44.618Z",
+  "town": "industrial",
+  "theme": "industrial_town",
+  "strength": 0.5,
+  "tag": "v2",
+  "painting": "docs/runs/town-seed-1/paintings/industrial-s0.5-v2.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a2575c-b018-7ff1-8352-c43ea23bb5fc",
+  "moved": 0,
+  "unclear": 0,
+  "water": null,
+  "pass": true,
+  "lots": [
+   {
+    "name": "Pit Lane Lodgings",
+    "cell": "4,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.959,
+    "still": 0.959
+   },
+   {
+    "name": "Cindersby Ironworks",
+    "cell": "2,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.859,
+    "still": 0.859
+   },
+   {
+    "name": "Cindersby Station",
+    "cell": "19,8",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.916,
+    "still": 0.916
+   },
+   {
+    "name": "The Company Office",
+    "cell": "7,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.914,
+    "still": 0.914
+   },
+   {
+    "name": "Miners' Institute",
+    "cell": "11,4",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.936,
+    "still": 0.936
+   },
+   {
+    "name": "The Red Lion",
+    "cell": "8,4",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.917,
+    "still": 0.917
+   },
+   {
+    "name": "Bethel Chapel",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.965,
+    "still": 0.965
+   },
+   {
+    "name": "The Coal Staithes",
+    "cell": "2,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.779,
+    "still": 0.779
+   },
+   {
+    "name": "Pit Road",
+    "cell": "19,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.972,
+    "still": 0.972
+   }
+  ],
+  "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ }
+]
