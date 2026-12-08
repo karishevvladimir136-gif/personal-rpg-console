@@ -34,6 +34,7 @@ patch applied. **Owner acceptance pending.** Report: `docs/runs/merge-round-1-re
   - Turn 7 stops at the threshold.
   - The roll turn tells its outcome after the card, but still needs the server's refusal: item 11 is not proven.
 - **Cost:** $2.95 of $5, all through OpenRouter pinned to Anthropic.
+- **Gates:** typecheck and lint (zero warnings) pass; build pass; full suite 3,392 of 3,420 pass, 0 fail, 28 skipped; views-1 check 46/46; fix-play-1 check 10/10.
 - **Needs the owner:**
   - the two migrations: `202612080911_views_1_opening_batch.sql` and `202612090101_fix_play_1_card_lines.sql`;
   - the GL check on the GPU;

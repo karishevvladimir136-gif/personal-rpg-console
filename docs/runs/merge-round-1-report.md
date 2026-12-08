@@ -5,7 +5,7 @@
    **Part 2 pass.** Items 4–12 are done, each with a test.
    **Part 3 pass, with one gap.** (f) ran on 1 of its 4 turns; the rest did not fit the $3 cap.
    **Part 4 partial.** Turn 7 passes. The roll turn told its outcome after the card, but it still needed the refusal (item 11 is not proven).
-   **Gates:** typecheck and lint (zero warnings) pass on `f214d0b1`. Build, the views-1 check (46/46), the fix-play-1 check (10/10), the GL proxy check and the full suite (still running at this commit) pass on `ffb17519`; `f214d0b1` changes one line of an eval script that neither the build nor the suite loads.
+   **Gates:** typecheck and lint (zero warnings) pass on `f214d0b1`. Build, the views-1 check (46/46), the fix-play-1 check (10/10), the GL proxy check and the full suite (3,392 of 3,420 pass, 0 fail, 28 skipped) pass on `ffb17519`; `f214d0b1` changes one line of an eval script that neither the build nor the suite loads.
 3. **Part 3: the words matter; the weight is barely different.** Every variant carries 33.3k–34.6k tokens before the story, and 22k of that is tools and the campaign block, which no variant touches.
    - The lean layer (e) scores best of the four-turn rows: form 5.0 against 3.25–4.0, 10.1 words a sentence, 75 % simple sentences, no dialect, no idiom. It does this at the same mass as (a), only 1.3 % lighter.
    - (b′) has no fragments in speech, against 5 for (b). The fragments live in the Character Model's speech text.
@@ -150,7 +150,7 @@ Real DM (Opus 5.5 through OpenRouter, the current layer). Files: `docs/runs/merg
   - The sentence was in the prompt. The roll's result already says «tell what came of it as text, then the bookkeeping».
   - The same happened on every roll turn of this branch's code: 6 of 6, Part 3 included. So item 11 did not remove the cause. The refusal still repairs it, in 5 of those 6.
 - **Gates on the final code:**
-  - `ffb17519`: typecheck pass; lint failed on one warning (an unused binding in the mass script); build pass; views-1 check 46/46 (GL programs linked: battle 2, scene 1, other 3; no page errors; nothing left the machine); fix-play-1 check 10/10; GL proxy check pass; full suite still running at this commit.
+  - `ffb17519`: typecheck pass; lint failed on one warning (an unused binding in the mass script); build pass; views-1 check 46/46 (GL programs linked: battle 2, scene 1, other 3; no page errors; nothing left the machine); fix-play-1 check 10/10; GL proxy check pass; full suite 3,392 of 3,420 pass, 0 fail, 28 skipped.
   - `f214d0b1` fixes that warning: typecheck pass, lint pass with zero warnings.
 - **Screenshots at 1440 × 900 after items 4–7** (`docs/runs/merge-round-1/screens/`): `views-1-map-1440.png`, `views-1-scene-1440.png`, `views-1-town-1440.png`, `views-1-story-1440.png`, `views-1-story-scene-1440.png`, `views-1-frames-1440.png`. Each layout shows the frame button and the «Frames» switch beside the input, set to «on request»; Story has no shell header.
 

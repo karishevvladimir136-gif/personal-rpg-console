@@ -29,4 +29,4 @@ Every app, build, test and browser process ran with `APP_*` and `*_KEY` removed.
   - Turn 7 passes.
   - The roll turn tells after the card but needs the refusal (item 11 not proven).
   - $0.24. Committed: ffb17519.
-- **20:28 — final gates on ffb17519.** Typecheck pass; lint failed on one warning in the mass script, fixed in f214d0b1 (typecheck and lint pass there); build pass; views-1 check 46/46; fix-play-1 check 10/10; GL proxy pass; full suite still running at this commit.
+- **20:28 — final gates on ffb17519.** Typecheck pass; lint failed on one warning in the mass script, fixed in f214d0b1 (typecheck and lint pass there); build pass; views-1 check 46/46; fix-play-1 check 10/10; GL proxy pass; full suite 3,392 of 3,420 pass, 0 fail, 28 skipped (35 min).
