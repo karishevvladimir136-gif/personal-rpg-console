@@ -1,0 +1,123 @@
+{
+ "id": "a14-plain",
+ "amendment": "14 (plain)",
+ "what": "the same line in the plain register",
+ "input": "I ask Joren who has been bringing crates in at night.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 46726,
+ "narration": "Joren stops wiping and folds the rag over his fist. Past midnight the taproom has thinned to two fishermen asleep over their cups by the peat fire, and he looks at them before he looks at you.\n\n\"Night's when deliveries come. Tide don't keep shop hours.\" He goes back to the same ring on the bar, rubbing harder than it needs. \"Cooper's lad brings the barrels. Pell. Been doing it two years.\"\n\nKarlach leans an elbow on the bar and lets the stool creak under her. She doesn't say anything. She just grins at him a little too long.\n\nJoren's eyes move to her, then back to you. \"You said crates.\" The rag stops. \"Who's been telling you crates?\"\n\nWhat do you tell him?",
+ "paragraphs": 5,
+ "words": 124,
+ "checks": [],
+ "changes": [
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 2 minutes"
+  },
+  {
+   "tool": "upsert_character",
+   "summary": "Joren: none → neutral"
+  },
+  {
+   "tool": "quest",
+   "summary": "Quest: Crates at the Drowned Bell"
+  },
+  {
+   "tool": "meet",
+   "summary": "New person: Pell"
+  }
+ ],
+ "choice": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Joren",
+    "homeRef": "The Drowned Bell",
+    "present": true,
+    "relation": {
+     "note": "The innkeeper. Got guarded the moment Ilsa asked about crates at night.",
+     "group": "neutral"
+    },
+    "important": true,
+    "description": "Innkeeper of the Drowned Bell, a dockside inn: heavy-shouldered, grey stubble, a rag always in his fist. Says night deliveries are barrels from the cooper's lad, Pell."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "kind": "npc",
+    "name": "Pell",
+    "present": false,
+    "localKey": "pell",
+    "description": "The cooper's lad. Joren says he has brought barrels to the Drowned Bell at night for two years."
+   }
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Joren",
+     "Karlach"
+    ],
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "threadRefs": [
+     "crates"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false,
+    "errandOffered": true
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [
+  {
+   "name": "Greataxe",
+   "mechanics": "1d12+4 slashing, heavy, two-handed"
+  }
+ ],
+ "failure": null,
+ "errors": []
+}
