@@ -47,7 +47,7 @@ import { turnCards } from "./turn-cards";
 import { DEFAULT_ACCENT, SpeechLines, TurnToast } from "./surface-cards";
 import { EdgeCards } from "./edge-cards";
 import { useTurnChoice } from "./choice-chips";
-import { NarrationNamesProvider } from "../narration-names";
+import { NarrationNamesProvider, StoryText } from "../narration-names";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { SceneThumb, StoryPartyCards, StoryTools } from "./story-rail";
 import { useStyleLook } from "./use-style-look";
@@ -510,7 +510,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         )}
         <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
         <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{turnChoice.chips}</>}
-          opening={openingText}
+          opening={openingText ? <StoryText text={openingText} /> : null}
           head={(
             <>
               {!story && (

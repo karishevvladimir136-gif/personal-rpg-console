@@ -14,3 +14,9 @@ not merged here; the planner merges after.
   «Fighter, 7th level». Spell card spans the panel; each field one line. New additive migration
   `202612090201_wizard_polish_1_focus.sql`. Tests `tests/wizard-polish-1-sheet.test.mjs` 12/12; related set 250/250;
   wizard walk 27/27 (adds the 16th-tick check). Preview `/preview/wizard-polish-1/{sheet,doll,companion,spells,journal}`.
+- **Part 3 (the ribbon) — done.** Item 11 ($0). Every line of speech carries its speaker's face chip — any person on
+  record (companion, NPC, the hero), the portrait or the initials disc — first in the line, the names still linked; the
+  classic screen now reads the names too, and the opening goes through the same text. Speaker detection: any word of
+  the name past a title («Sergeant Doyle» → «Doyle»), a name after «at/to/к…» is not the speaker, a line led by «she/he»
+  is the one named before, a bare reply after another line gets no guess. Tests `tests/wizard-polish-1-face.test.mjs`
+  4/4; headless `scripts/wizard-polish-1/face-chip-check.mjs` 17/17 in 2D, hybrid, classic, story.

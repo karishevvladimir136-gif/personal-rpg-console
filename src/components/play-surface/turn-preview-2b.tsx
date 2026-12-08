@@ -83,7 +83,7 @@ export function TurnPreview2b({ lang }: { lang: "ru" | "en" }) {
   const [sent, setSent] = useState<string | null>(null);
   const doors: TurnChoice = { options: ru ? ["левая дверь", "правая дверь", "назад"] : ["the left door", "the right door", "back the way we came"] };
   const [picked, setPicked] = useState<string | null>(null);
-  const names: NarrationNames = { campaignId: "preview", companions: [{ id: "preview-karlach", name: "Karlach" }],
+  const names: NarrationNames = { campaignId: "preview", speakers: [{ id: "preview-karlach", name: "Karlach" }, { id: "preview-rhylla", name: "Rhylla" }],
     things: [{ kind: "entity", id: "preview-rhylla", name: "Rhylla" }, { kind: "entity", id: "preview-karlach", name: "Karlach" }, { kind: "location", id: "preview-bell", name: ru ? "Утонувший Колокол" : "The Drowned Bell" },
       { kind: "item", id: "preview-axe", name: ru ? "Секира адской крови" : "Hellblood greataxe" }] };
   const story = ru

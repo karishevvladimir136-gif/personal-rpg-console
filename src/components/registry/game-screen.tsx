@@ -36,6 +36,7 @@ import { FramesSwitch, OpeningBatchLine } from "./frames-switch";
 import { SessionEnd } from "./session-end";
 import { useAddressee, useTurnAftermath } from "./turn-aftermath";
 import { useSessionMemory } from "../session-memory-runtime";
+import { NarrationNamesProvider, StoryText } from "../narration-names";
 import { createGameViewModel, GameSessionControls } from "../persistent-game";
 import { useChrome, useDmSettings, useShellClock, type CampaignScreenId } from "./shell";
 import { loadDmSettings, saveDmSettings } from "@/lib/gameplay/dm-settings-client";
@@ -195,7 +196,8 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
   // way) only a real opening text stays above the story.
   const anyTurn = !!play?.turns.length || !!live;
   const opening = mode === "game" && view.showOpening && (view.story || !anyTurn) && (
-    <article className={g.opening}>{view.story || c("История готова начаться. Здесь появится первая сцена.", "Your story is ready to begin. The opening scene will appear here.")}</article>
+    <article className={g.opening} data-testid="classic-opening">{view.story ? <StoryText text={view.story} />
+      : c("История готова начаться. Здесь появится первая сцена.", "Your story is ready to begin. The opening scene will appear here.")}</article>
   );
   const pictures = usePictures();
   // Fix run after session 2 (item 29): the approved opening gets its frame — the starting place's picture.
@@ -299,7 +301,10 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
       )}
     </>
   );
+  // WIZARD_POLISH_1 item 11: the classic layout's prose reads the same names as the surface's ribbon — each spoken line
+  // with its speaker's face, the names linked to their records.
   return (
+    <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
     <div className={g.game}>
       <div className={g.column}>
         <section className={g.scene} aria-label={c("Сцена", "Scene")}>
@@ -456,6 +461,7 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
         )}
       </aside>
     </div>
+    </NarrationNamesProvider>
   );
 }
 
