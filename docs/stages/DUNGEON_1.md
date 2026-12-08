@@ -51,8 +51,10 @@ database never.
 4. **Two ways, both supported, the DM's choice per dungeon**: *whole* — at the first step down the DM emits the level
    (rooms, passages, doors, contents, the boss's room, the way out) as one structured output, validated like the
    battlefield's; *growing* — the DM emits the entered room and the passages off it, and the next room when a passage
-   is taken; either way the output is the same room-and-passage grammar, and a growing level is checked for
-   consistency (passages that promised a room get one). Seeded from the location record and the campaign's secrets
+   is taken; either way the output is the same room-and-passage grammar — *growing* is *whole* handed over in pieces, the
+   engine keeps what has been given and sends what is seen — and a growing level is checked for consistency
+   (passages that promised a room get one). **The two mix**: the skeleton whole (the shaft, where the boss is, the way
+   out), the rooms as the party reaches them — the owner's reading of 12:53, and the likeliest way a mine is run. Seeded from the location record and the campaign's secrets
    (the mines' seed of PLAY_2: what is down there is already in the DM-only notes).
 4a. **The map follows the DM's design, never the other way round.** The owner (12:50): «карта данжена следует из
    замысла DM, а не наоборот… чтобы мы не упёрлись в deterministic engine» — a model in a bare chat harness ran him a
