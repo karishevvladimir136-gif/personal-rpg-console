@@ -25,6 +25,7 @@ import { fileURLToPath } from "node:url";
 
 import { requirePreviewBase } from "../../tests/preview-target.mjs";
 import { GREYWATER_IDS } from "../../src/lib/ui/preview/greywater-fixture.ts";
+import { scenePasses } from "../../src/lib/live2d-gl/scene-shader.ts";
 import { VIEWS_1_CAMPAIGN_ID as CID, VIEWS_1_FILES, VIEWS_1_IDS, views1Board, views1DmSettings, views1MapLayout, views1Pictures, views1Play, views1Snapshot } from "../../src/lib/ui/preview/views-1-fixture.ts";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
@@ -139,6 +140,7 @@ const surface = page.locator('[data-testid="play-surface"]');
 const drawn = () => page.waitForFunction(() => { const el = document.querySelector('[data-testid="play-surface"]'); return el && el.getAttribute("data-state-key") && el.getAttribute("data-state-key") === el.getAttribute("data-drawn-key"); }, null, { timeout: 120000 });
 const shot = (name) => page.screenshot({ path: path.join(outDir, name), timeout: 120000 });
 const tab = async (name) => { await page.locator(`[data-view-tab="${name}"]`).click(); await page.waitForTimeout(300); await drawn(); };
+const SCENE_CHAIN = scenePasses().length;
 const links = () => page.evaluate(() => window.__views1Gl?.links ?? []);
 
 await page.goto(`${base}/preview/live2d/views-1/game`, { waitUntil: "load", timeout: 180000 });
@@ -260,9 +262,10 @@ await page.waitForTimeout(250);
 await shot("views-1-town-1440.png");
 const runLinks = (await links()).filter((row) => row.kind === "scene");
 check("2", "All three tabs: still no composed-scene program on the page", runLinks.filter((row) => row.connected).length === 0, `on the page: ${runLinks.filter((row) => row.connected).length}`);
+// SHADER_DIET_2 (MERGE_ROUND_2): the composed scene is a chain of small passes, each its own link — one drawing is SCENE_CHAIN links.
 check("2", "Off the page, the composed-scene program linked only for the painter's sketch of an unpainted neighbour, never the painted place",
-  runLinks.filter((row) => !row.connected).length <= sketches.length + 1 && !sketches.includes(GREYWATER_IDS.inn),
-  `${runLinks.filter((row) => !row.connected).length} off-page link(s); sketches posted for: ${sketches.map((id) => views1Snapshot().locations.find((row) => row.id === id)?.name ?? id).join(", ") || "none"}`);
+  Math.ceil(runLinks.filter((row) => !row.connected).length / SCENE_CHAIN) <= sketches.length + 1 && !sketches.includes(GREYWATER_IDS.inn),
+  `${runLinks.filter((row) => !row.connected).length} off-page link(s) (${SCENE_CHAIN} passes a chain); sketches posted for: ${sketches.map((id) => views1Snapshot().locations.find((row) => row.id === id)?.name ?? id).join(", ") || "none"}`);
 
 // ---- Part 5: the «Story» layout ----
 await phase("story");
