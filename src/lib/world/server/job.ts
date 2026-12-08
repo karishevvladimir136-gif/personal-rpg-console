@@ -3,6 +3,8 @@ import { randomUUID } from "node:crypto";
 import { applyMutation, readCampaign } from "../../server/repository";
 import { readMapLayout } from "../../server/map-layout";
 import { readCampaignPacks } from "../../server/pack-configuration";
+import { adventureService } from "../../server/adventures";
+import type { TimelineFence } from "../../saves/contracts";
 import { createLibraryStore } from "../../server/world-library/store";
 import { dossierService } from "../../server/dossier";
 import { readDmSettings } from "../../server/dm-settings";
@@ -54,13 +56,24 @@ async function dmTextModel(campaignId: string): Promise<WorldTextModel> {
   };
 }
 
-/** The owner's World Library packs bound to this campaign, read as the facts the sheet must keep. */
-async function boundPackFacts(ctx: WorldSheetContext): Promise<{ facts: PackFacts | null; versionIds: string[] }> {
-  const settings = await readCampaignPacks(ctx.campaignId);
-  if (!settings.pins.length) return { facts: null, versionIds: [] };
+/** The owner's World Library packs this campaign plays on — those of its world (chosen when the world was made) and
+ * those bound to the campaign itself — read as the facts the sheet must keep. */
+async function boundPackFacts(ctx: WorldSheetContext, timeline: TimelineFence): Promise<{ facts: PackFacts | null; versionIds: string[] }> {
+  const ids = new Set<string>();
+  try { for (const pin of (await readCampaignPacks(ctx.campaignId)).pins) ids.add(pin.packVersionId); }
+  catch (error) { log("world_sheet_packs_failed", { campaignId: ctx.campaignId, from: "campaign", message: String((error as Error)?.message ?? error).slice(0, 200) }); }
+  try {
+    const adventures = await adventureService(ctx.campaignId);
+    const binding = (await adventures.read(ctx.campaignId, timeline)).worldBinding;
+    const world = binding ? (await adventures.worlds()).worlds.find((row) => row.id === binding.worldId) ?? null : null;
+    for (const id of world?.packVersionIds ?? []) ids.add(id);
+  } catch (error) { log("world_sheet_packs_failed", { campaignId: ctx.campaignId, from: "world", message: String((error as Error)?.message ?? error).slice(0, 200) }); }
+  if (!ids.size) return { facts: null, versionIds: [] };
   const library = createLibraryStore(ctx.ownerId);
-  const packs = await Promise.all(settings.pins.map((pin) => library.get("pack", pin.packVersionId)));
-  return { facts: mergePackFacts(packs.map((pack) => packFacts(pack.body))), versionIds: settings.pins.map((pin) => pin.packVersionId) };
+  const packs = await Promise.all([...ids].map((id) => library.get("pack", id)));
+  // only what the owner approved is a fact
+  const approved = packs.filter((pack) => pack.body.status === "approved");
+  return { facts: mergePackFacts(approved.map((pack) => packFacts(pack.body))), versionIds: approved.map((pack) => pack.versionId) };
 }
 
 export type WorldBuildStart = { status: "queued" | "building" | "existing"; version: number };
@@ -81,7 +94,8 @@ async function runWorldBuild(ctx: WorldSheetContext, version: number, before: Wo
   const started = Date.now();
   const job: WorldJob = { ms: 0, costUsdMicros: 0, model: null, rounds: [], error: null, issues: [], source: "words", standIn: false };
   try {
-    const [snapshot, layout, packs] = await Promise.all([readCampaign(ctx.campaignId), readMapLayout(ctx.campaignId), boundPackFacts(ctx)]);
+    const [snapshot, layout] = await Promise.all([readCampaign(ctx.campaignId), readMapLayout(ctx.campaignId)]);
+    const packs = await boundPackFacts(ctx, layout.timeline);
     const dossier = await dossierService(ctx.ownerId, ctx.campaignId);
     let hidden = "";
     try { const source = await dossier.source(); hidden = [hiddenLayerOf(source), ownerSecretsText(source)].filter(Boolean).join("\n\n"); }
