@@ -174,3 +174,19 @@ export function figure2Rolled(glsl: string): string {
   }
   if (part == 0) return edge ? vec4(0.06, 0.05, 0.05, 1.0) : vec4(0.0);`);
 }
+
+/** SHADER_DIET_2: a picture drawn in passes (passes.ts) hands each pixel's state to the next pass in four RGBA32UI textures
+ * — colour-renderable in every WebGL2 without an extension, four draw buffers in every WebGL2 — as the floats' own bits,
+ * so the next pass reads exactly the numbers the last one computed (the same pixels as one program). STATE_READ reads a
+ * state texture at this pixel; STATE_WRITE is a state pass's four outputs (writeState: the first two, the rest zero). */
+export const STATE_READ = `
+uvec4 stateAt(highp usampler2D s) { return texelFetch(s, ivec2(gl_FragCoord.xy), 0); }
+vec3 stateRgb(uvec4 s) { return uintBitsToFloat(s.rgb); }
+`;
+export const STATE_WRITE = `
+layout(location = 0) out highp uvec4 o0;
+layout(location = 1) out highp uvec4 o1;
+layout(location = 2) out highp uvec4 o2;
+layout(location = 3) out highp uvec4 o3;
+void writeState(vec3 a, uint aw, vec3 b, uint bw) { o0 = uvec4(floatBitsToUint(a), aw); o1 = uvec4(floatBitsToUint(b), bw); o2 = uvec4(0u); o3 = uvec4(0u); }
+`;

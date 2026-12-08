@@ -28,6 +28,7 @@ import { deflateSync } from "node:zlib";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { chainPlan, STATE_SAMPLERS, STATE_TEXTURES, STATE_UNIT } from "../src/lib/live2d-gl/passes.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -404,6 +405,11 @@ export async function loadPrograms(srcRoot) {
   const glsl = await import(at("glsl.ts"));
   const themes = await import(at("themes.ts"));
   const lutOf = (theme) => b64(themes.paletteLut(themes.paletteOf(theme)));
+  // SHADER_DIET_2: a view drawn in passes is a pipeline: { passes: [{ id, label, fragment, kind, group }] } (passes.ts
+  // chainPlan says how they are chained); a tree before it has one program per view
+  const chain = (list) => list.map(({ id, label, fragment, kind, group, keep }) => ({ id, label, fragment, kind, group: group ?? null, keep: keep ?? false }));
+  const sceneProgram = scene.scenePasses ? { passes: chain(scene.scenePasses()) } : { fragment: scene.sceneFragment(true) };
+  const paintingFragment = scene.scenePasses ? scene.SCENE_FRAGMENT : scene.sceneFragment(false);
   const lut = { inn: lutOf(themes.themeOf("inn")), mine: lutOf(themes.themeOf("mine")), region: lutOf(themes.MAP_THEMES.region), town: lutOf(themes.MAP_THEMES.town) };
   const lights = [[0.3, 0.25, 0.3, 0.2, 1, 0.78, 0.44, 1], [0.45, 0.42, 0.25, 0.85, 1, 0.48, 0.16, 1.35], [0.75, 0.6, 0.22, 0.2, 1, 0.78, 0.44, 1]];
   const composedFrames = [
@@ -448,13 +454,13 @@ export async function loadPrograms(srcRoot) {
     uniforms: [["uRes", "2f", [320, 192]], ["uRect", "4f", [12, 6, 296, 178]], ["uFade", "1f", 0.6], ["uGrade", "4f", [0.5, 0.6, 0.3, 0.45]], ["uGradeOn", "1i", 1], ...extra],
   });
   return [
-    { id: "scene", label: "the composed scene (b)", vertex: glsl.PASS_VERTEX, fragment: scene.sceneFragment(true), frames: composedFrames },
-    { id: "sketch", label: "the sketch (b, flat)", vertex: glsl.PASS_VERTEX, fragment: scene.sceneFragment(true), frames: [sketchFrame], note: "the composed program, uSketch 1" },
+    { id: "scene", label: "the composed scene (b)", vertex: glsl.PASS_VERTEX, ...sceneProgram, frames: composedFrames },
+    { id: "sketch", label: "the sketch (b, flat)", vertex: glsl.PASS_VERTEX, ...sceneProgram, frames: [sketchFrame], note: "the composed program(s), uSketch 1" },
     { id: "battle", label: "the battle top-down", vertex: battle.VERTEX, fragment: battle.FRAGMENT, frames: battleFrames },
     { id: "room", label: "the battle room", vertex: glsl.PASS_VERTEX, fragment: room.ROOM_FRAGMENT, frames: roomFrames },
     { id: "region", label: "the region", vertex: glsl.PASS_VERTEX, fragment: region.REGION_FRAGMENT, frames: regionFrames },
     { id: "town", label: "the town", vertex: glsl.PASS_VERTEX, fragment: region.REGION_FRAGMENT, frames: townFrames, note: "the region program, uScale 1" },
-    { id: "painting", label: "the painted scene (a)", vertex: glsl.PASS_VERTEX, fragment: scene.sceneFragment(false), frames: paintingFrames },
+    { id: "painting", label: "the painted scene (a)", vertex: glsl.PASS_VERTEX, fragment: paintingFragment, frames: paintingFrames },
     { id: "map-paint", label: "the map's painting pass", vertex: glsl.PASS_VERTEX, fragment: region.MAP_PAINT_FRAGMENT, frames: [artFrame([])] },
     { id: "blit", label: "the blit", vertex: glsl.PASS_VERTEX, fragment: glsl.BLIT_FRAGMENT, frames: [artFrame([])] },
   ];
@@ -462,8 +468,11 @@ export async function loadPrograms(srcRoot) {
 
 // ---- the page --------------------------------------------------------------------------------------------------------
 /** Runs in the page: link the program beside the page (KHR_parallel_shader_compile, asking only COMPLETION_STATUS until
- * it is done), then draw each frame and read it back. Returns the times, the renderer and the readback. */
-async function inPage({ vertex, fragment, frames, nonce, keep }) {
+ * it is done), then draw each frame and read it back. Returns the times, the renderer and the readback. SHADER_DIET_2: a
+ * pipeline's passes are linked one after another, each timed on its own (each is a program the budget applies to; a pass
+ * still compiling at `timeoutMs` stops the run there), then every frame is drawn through the chain as the renderers draw
+ * it (`plan`: passes.ts chainPlan; the state in RGBA32UI pairs from `stateUnit` on) and the last pass's picture is read. */
+async function inPage({ vertex, fragment, passes, plan, stateUnit, stateTextures, stateSamplers, frames, nonce, keep, timeoutMs }) {
   const canvas = document.createElement("canvas");
   document.body.append(canvas);
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true, depth: false, stencil: false });
@@ -474,18 +483,31 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
   const debug = gl.getExtension("WEBGL_debug_shaders");
   const tag = `\n// gl-check ${nonce}\n`; // a fresh source each run: no shader or program cache can answer
   const shader = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source.replace(/^(#version[^\n]*\n)/, `$1${tag}`)); gl.compileShader(s); return s; };
-  const t0 = performance.now();
-  const vs = shader(gl.VERTEX_SHADER, vertex), fs = shader(gl.FRAGMENT_SHADER, fragment);
-  const program = gl.createProgram();
-  gl.attachShader(program, vs); gl.attachShader(program, fs);
-  gl.bindAttribLocation(program, 0, "aPos");
-  gl.linkProgram(program);
-  if (parallel) while (!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) await new Promise((resolve) => setTimeout(resolve, 2));
-  const linked = gl.getProgramParameter(program, gl.LINK_STATUS);
-  const linkMs = performance.now() - t0;
-  if (!linked) return { renderer, linkMs, error: (gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(program) || "link failed").trim().slice(0, 2000) };
-  const translated = debug ? (debug.getTranslatedShaderSource(fs) || "").length : null;
-  gl.useProgram(program);
+  const list = passes ?? [{ id: null, fragment, kind: "out" }];
+  const progress = (window.__glcheck = { passes: [] });
+  const linked = [];
+  let linkMs = 0, translated = 0;
+  for (const pass of list) {
+    const t0 = performance.now();
+    const vs = shader(gl.VERTEX_SHADER, vertex), fs = shader(gl.FRAGMENT_SHADER, pass.fragment);
+    const program = gl.createProgram();
+    gl.attachShader(program, vs); gl.attachShader(program, fs);
+    gl.bindAttribLocation(program, 0, "aPos");
+    gl.linkProgram(program);
+    progress.passes.push({ id: pass.id, linkMs: null, linking: true });
+    const row = progress.passes.at(-1);
+    if (parallel) while (!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      if (performance.now() - t0 > timeoutMs) { row.timedOut = true; return { renderer, timedOut: true, linkMs: null, passes: progress.passes }; }
+      await new Promise((resolve) => setTimeout(resolve, 2));
+    }
+    const ok = gl.getProgramParameter(program, gl.LINK_STATUS);
+    row.linkMs = performance.now() - t0; row.linking = false;
+    linkMs += row.linkMs;
+    if (!ok) return { renderer, linkMs, passes: progress.passes, error: `${pass.id ? `${pass.id}: ` : ""}${(gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(program) || "link failed").trim().slice(0, 2000)}` };
+    row.translated = debug ? (debug.getTranslatedShaderSource(fs) || "").length : null;
+    translated += row.translated ?? 0;
+    linked.push(program);
+  }
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -509,10 +531,28 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
   let h = 2166136261, firstFrameMs = null, samples = null;
   const kept = [];
   const textures = [];
+  // the chain's state: three sets of RGBA32UI textures (passes.ts stateTargets), each set on one framebuffer
+  const pairs = passes ? [0, 1, 2].map(() => ({ textures: Array.from({ length: stateTextures }, () => gl.createTexture()), framebuffer: gl.createFramebuffer() })) : [];
+  const sizeStates = (w, hgt) => {
+    gl.activeTexture(gl.TEXTURE0 + stateUnit);
+    for (const pair of pairs) {
+      for (const t of pair.textures) {
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, w, hgt, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, pair.framebuffer);
+      pair.textures.forEach((t, k) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + k, gl.TEXTURE_2D, t, 0));
+      gl.drawBuffers(pair.textures.map((_, k) => gl.COLOR_ATTACHMENT0 + k));
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+  const bindStates = (list) => list.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + stateUnit + i); gl.bindTexture(gl.TEXTURE_2D, t); });
   for (const [index, frame] of frames.entries()) {
     const [w, hgt] = frame.size;
     canvas.width = w; canvas.height = hgt;
     gl.viewport(0, 0, w, hgt);
+    if (passes) sizeStates(w, hgt);
     for (const row of frame.textures) {
       const t = gl.createTexture(); textures.push(t);
       gl.activeTexture(gl.TEXTURE0 + row.unit); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -520,18 +560,32 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
       for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
       if (row.format === "R8") gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, row.width, row.height, 0, gl.RED, gl.UNSIGNED_BYTE, bytesOf(row));
       else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, row.width, row.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytesOf(row));
-      gl.uniform1i(gl.getUniformLocation(program, row.uniform), row.unit);
-    }
-    for (const [name, type, value] of frame.uniforms) {
-      const at = gl.getUniformLocation(program, name);
-      if (!at) continue; // a uniform the program does not use has no location (as in the renderers)
-      const v = Array.isArray(value) ? value : [value];
-      if (type.endsWith("v")) { if (v.length) gl[`uniform${type}`](at, type.startsWith("1i") ? new Int32Array(v) : new Float32Array(v)); }
-      else gl[`uniform${type}`](at, ...v);
     }
     const f0 = performance.now();
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (const [i, program] of linked.entries()) {
+      gl.useProgram(program);
+      for (const row of frame.textures) gl.uniform1i(gl.getUniformLocation(program, row.uniform), row.unit);
+      for (const [name, type, value] of frame.uniforms) {
+        const at = gl.getUniformLocation(program, name);
+        if (!at) continue; // a uniform the program does not use has no location (as in the renderers)
+        const v = Array.isArray(value) ? value : [value];
+        if (type.endsWith("v")) { if (v.length) gl[`uniform${type}`](at, type.startsWith("1i") ? new Int32Array(v) : new Float32Array(v)); }
+        else gl[`uniform${type}`](at, ...v);
+      }
+      const step = passes ? plan[i] : { target: null, input: null, base: null, chain: 0 };
+      if (passes) {
+        for (const [name, unit] of stateSamplers) gl.uniform1i(gl.getUniformLocation(program, name), unit);
+        gl.uniform1i(gl.getUniformLocation(program, "uChain"), step.chain);
+        // passes.ts stateInputs: the last set's textures on uIn0.., the kept base's first two on uBase0, uBase1
+        const input = step.input === null ? null : pairs[step.input], base = step.base === null ? null : pairs[step.base];
+        bindStates([...Array.from({ length: stateTextures }, (_, k) => input?.textures[k] ?? null), base?.textures[0] ?? null, base?.textures[1] ?? null]);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? null : pairs[step.target].framebuffer);
+      if (step.target === null) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    if (passes) bindStates([null, null, null, null]);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     const pixels = new Uint8Array(w * hgt * 4);
     gl.readPixels(0, 0, w, hgt, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
     if (index === 0) {
@@ -542,7 +596,8 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
     if (keep) { let text = ""; for (let i = 0; i < pixels.length; i += 0x8000) text += String.fromCharCode(...pixels.subarray(i, i + 0x8000)); kept.push({ w, h: hgt, rgba: btoa(text) }); }
   }
   for (const t of textures) gl.deleteTexture(t);
-  return { renderer, linkMs, firstFrameMs, parallel: !!parallel, translated, hash: h.toString(16).padStart(8, "0"), samples, ...(keep ? { kept } : {}) };
+  for (const pair of pairs) { gl.deleteFramebuffer(pair.framebuffer); for (const t of pair.textures) gl.deleteTexture(t); }
+  return { renderer, linkMs, firstFrameMs, parallel: !!parallel, translated: debug ? translated : null, hash: h.toString(16).padStart(8, "0"), samples, ...(passes ? { passes: progress.passes } : {}), ...(keep ? { kept } : {}) };
 }
 
 // ---- the browser -----------------------------------------------------------------------------------------------------
@@ -610,10 +665,17 @@ async function runProgram(program, options, nonce) {
   try {
     const page = await browser.newPage();
     await page.setContent("<!doctype html><title>gl-check</title><body></body>");
-    const work = page.evaluate(inPage, { vertex: program.vertex, fragment: program.fragment, frames: program.frames, nonce, keep: !!options.png });
-    const timer = new Promise((resolve) => setTimeout(() => resolve({ timedOut: true }), options.timeout * 1000));
-    const result = await Promise.race([work, timer]);
+    const plan = program.passes ? chainPlan(program.passes) : null;
+    const work = page.evaluate(inPage, { vertex: program.vertex, fragment: program.fragment ?? null, passes: program.passes ?? null, plan, stateUnit: STATE_UNIT, stateTextures: STATE_TEXTURES, stateSamplers: STATE_SAMPLERS.map(([name, { value }]) => [name, value]), frames: program.frames,
+      nonce, keep: !!options.png, timeoutMs: options.timeout * 1000 });
+    // the page stops a pass still compiling at the timeout itself; this is the backstop (a page that stopped answering)
+    const timer = new Promise((resolve) => setTimeout(() => resolve({ timedOut: true }), (options.timeout * (program.passes?.length ?? 1) + 30) * 1000));
+    let result = await Promise.race([work, timer]);
     work.catch(() => {});
+    if (result.timedOut && !result.passes && program.passes) {
+      const seen = await Promise.race([page.evaluate(() => window.__glcheck ?? null).catch(() => null), new Promise((resolve) => setTimeout(() => resolve(null), 5000))]);
+      if (seen) result = { ...result, passes: seen.passes };
+    }
     return result;
   } catch (error) {
     return { error: String(error).slice(0, 500) };
@@ -674,18 +736,29 @@ function readbackVerdict(id, result, backend) {
 // ---- the table -------------------------------------------------------------------------------------------------------
 const seconds = (ms) => (ms === null || ms === undefined ? "—" : `${(ms / 1000).toFixed(ms < 10_000 ? 2 : 1)} s`);
 export function proxyRow(program) {
+  if (program.passes) {
+    const passes = program.passes.map((pass) => { const proxy = expandedSize(pass.fragment); return { id: pass.id, label: pass.label, bytes: pass.fragment.length, tokens: proxy.total, d3d11: proxySeconds(proxy.total) }; });
+    const top = passes.reduce((a, b) => (b.tokens > a.tokens ? b : a));
+    return { bytes: passes.reduce((sum, row) => sum + row.bytes, 0), tokens: top.tokens, d3d11: top.d3d11, proxyPasses: passes };
+  }
   const proxy = expandedSize(program.fragment);
   return { bytes: program.fragment.length, tokens: proxy.total, d3d11: proxySeconds(proxy.total) };
 }
 function printTable(rows, title) {
   console.log(`\n${title}`);
   const head = ["program", "source", "proxy (D3D11 est.)", "link", "first frame", "readback", "samples (x,y → rgba)"];
-  const body = rows.map((row) => [
-    row.label, `${(row.bytes / 1024).toFixed(1)} KB`, `${(row.tokens / 1000).toFixed(1)}k tok (~${row.d3d11 < 10 ? row.d3d11.toFixed(1) : Math.round(row.d3d11)} s)`,
-    row.timedOut ? `> ${row.timeout} s` : row.error ? `error` : seconds(row.linkMs), seconds(row.firstFrameMs),
+  const est = (row) => `${(row.tokens / 1000).toFixed(1)}k tok (~${row.d3d11 < 10 ? row.d3d11.toFixed(1) : Math.round(row.d3d11)} s)`;
+  // SHADER_DIET_2: a pipeline's row is the whole chain (its link: the passes' sum; its proxy: its largest pass), then a
+  // row per pass — the programs the budget applies to
+  const body = rows.flatMap((row) => [[
+    row.label + (row.proxyPasses ? ` (${row.proxyPasses.length} passes)` : ""), `${(row.bytes / 1024).toFixed(1)} KB`, (row.proxyPasses ? "max " : "") + est(row),
+    row.timedOut ? `> ${row.timeout} s` : row.error ? `error` : (row.proxyPasses && row.linkMs != null ? "Σ " : "") + seconds(row.linkMs), seconds(row.firstFrameMs),
     row.hash ? `${row.hash} ${row.verdict}` : row.error ? row.error.split("\n")[0].slice(0, 60) : "—",
     row.samples ? row.samples.map((s) => `${s[0]},${s[1]}→${s.slice(2).join(".")}`).join(" ") : "—",
-  ]);
+  ], ...(row.proxyPasses ?? []).map((pass) => {
+    const ran = row.passes?.find((p) => p.id === pass.id);
+    return [`  · ${pass.id}`, `${(pass.bytes / 1024).toFixed(1)} KB`, est(pass), ran?.timedOut ? `> ${row.timeout} s` : ran ? seconds(ran.linkMs) : "—", "", "", ""];
+  })]);
   const widths = head.map((h, i) => Math.max(h.length, ...body.map((r) => String(r[i]).length)));
   const line = (cells) => `| ${cells.map((c, i) => String(c).padEnd(widths[i])).join(" | ")} |`;
   console.log(line(head)); console.log(`|${widths.map((w) => "-".repeat(w + 2)).join("|")}|`);

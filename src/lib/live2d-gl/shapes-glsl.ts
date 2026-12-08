@@ -11,7 +11,17 @@
 //  1 tower  2 wheel  3 arch  4 door  5 gate  6 stairs  7 pit  8 fire  9 hearth 10 table 11 counter 12 barrel
 // 13 crate 14 stone 15 post 16 well 17 bridge 18 ford 19 tree 20 wall 21 cart 22 rack 23 altar 24 bed
 // A state (open, closed, lit, unlit, burning, broken) changes the drawing where the thing has one.
-export const SHAPES = `
+// SHADER_DIET_2: the shapes are drawn in families, a pass each (scene-shader.ts, scenePasses): no program carries the
+// drawing of every shape. SHAPE_KIT is what every family's pass needs; flamesGlsl and drawShapeGlsl write flamesAt and
+// drawShape for one family (the drawings' text is the one above, block for block; the flames' branches of the shapes
+// the family does not draw are left out).
+
+/** The shape families, by code: each family's things are drawn by a pass of their own. 3, 4 and 5 share one drawing.
+ * A code no family names (none today) is drawn by the last family. */
+export const SHAPE_FAMILIES: readonly (readonly number[])[] = [[2, 17, 23], [1, 6, 24], [9, 11, 12], [14, 15, 21], [10, 20, 22], [3, 4, 5, 7, 13, 19], [8, 16, 18]];
+
+/** The constants, the material's names (tM …), the flames' kit and the small drawings every family's pass shares. */
+export const SHAPE_KIT = `
 const vec3 IRON = vec3(0.17, 0.17, 0.19);
 const vec3 HOLE = vec3(0.035, 0.03, 0.03);
 // A thing's pixel names its material: tM (< 0: none, the returned rgb is the colour), the coordinates tG and tL, the
@@ -39,39 +49,8 @@ vec2 wheelCandle(vec2 q, vec2 size) {
   float x = -10.0 + clamp(floor((q.x + 10.0) / 5.0 + 0.5), 0.0, 4.0) * 5.0;
   return vec2(x, -size.y * 0.45 - 3.5 * sqrt(max(0.0, 1.0 - x * x / 144.0)));
 }
-// The flames of one pixel of a thing, before it is drawn: tF0 and tF1 (x < 0: none). At most two can matter — a burning
-// thing's flame and a burning hearth's own fire; a lit altar's two candles — so a loop of two, which the compiler keeps
-// as one body. drawn: the thing takes its shape (drawShape); else the prop's own drawing (fire on an object or a feature).
+// The flames of one pixel of a thing, before it is drawn: tF0 and tF1 (x < 0: none), by flamesAt (flamesGlsl).
 vec3 tF0, tF1;
-void flamesAt(bool drawn, int type, int shape, int state, vec2 a, vec2 size) {
-  bool lit = state == 3, burning = state == 5;
-  vec2 q = a - vec2(size.x * 0.5, size.y);
-  float hw = size.x * 0.5;
-  tF0 = vec3(-1.0); tF1 = vec3(-1.0);
-  for (int j = 0; j < 2 + ROLL; j++) {
-    vec2 l = vec2(0.0); float s = -1.0; bool fire = false;
-    if (!drawn) {
-      if (j == 0 && type == 4 && burning) { l = vec2(a.x / 16.0, a.y / 16.0 + 0.15); s = 1.2; fire = true; }
-      else if (j == 0 && type != 0 && type != 1 && type != 2 && type != 3 && type != 4 && type != 6) {
-        if (lit) { l = vec2((q.x / (size.x * 0.4)) + 0.5, (q.y + size.y) / (size.y * 0.5)); s = 1.0; fire = true; }
-        if (burning) { l = vec2(q.x / (size.x * 0.9) + 0.5, (q.y + size.y) / size.y); s = 1.3; fire = true; }
-      }
-    } else if (burning && j == 0) { l = flameL(q, vec2(0.0, 0.0), size.x * 0.9, size.y * 0.8); s = 1.3; }
-    else if ((burning && j == 1) || (!burning && j == 0)) { // the thing's own flame (a hearth's when it burns too)
-      if (shape == 9 && (lit || burning)) { float ow = hw * 0.55, oh = size.y * 0.42; l = flameL(q, vec2(0.0, -1.0), ow * 1.4, oh * 0.85); s = 1.1; }
-      else if (lit && shape == 2 && uLayout == 0) { vec2 c = wheelCandle(q, size); l = flameL(q, vec2(c.x, c.y - 3.0), 3.0, 5.0); s = 1.0; }
-      else if (lit && shape == 8) {
-        bool brazier = uLayout == 0 || uLayout == 1 || uMat[0] == 1;
-        l = brazier ? flameL(q, vec2(0.0, -size.y * 0.42), 10.0, size.y * 0.5) : flameL(q, vec2(0.0, -3.0), 9.0, size.y * 0.7); s = 1.0;
-      }
-      else if (lit && shape == 10) { l = flameL(q, vec2(-2.0, -10.0 - 6.0), 3.0, 5.0); s = 1.0; }
-      else if (lit && shape == 23) { l = flameL(q, vec2(-hw + 7.0, -19.0), 3.0, 5.0); s = 1.0; }
-    } else if (lit && shape == 23) { l = flameL(q, vec2(hw - 7.0, -19.0), 3.0, 5.0); s = 1.0; } // the altar's second candle
-    if (s < 0.0) continue;
-    vec3 f = flameOf(l, s, fire);
-    if (j == 0) tF0 = f; else tF1 = f;
-  }
-}
 
 // a barrel standing at x = cx (side view, hoops)
 vec4 barrelAt(vec2 q, float cx, vec2 g) {
@@ -108,16 +87,11 @@ vec4 boulderAt(vec2 q, vec2 c, float r, float seed, vec2 g, bool prop) {
   return vec4(0.0);
 }
 
-// h2, h3: h2 and h3, which many shapes read (the caller's, once)
-vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, float h2, float h3, out vec3 e) {
-  e = vec3(0.0);
-  bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
-  vec2 q = a - vec2(size.x * 0.5, size.y);
-  float hw = size.x * 0.5;
-  int cover = uMat[1], wallM = uMat[3];
-  bool inside = uLayout == 0;
-  if (burning && tF0.x >= 0.0 && h2 > 0.25) { e = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
+`;
 
+/** Each shape's drawing (drawShape's branch for it), by code; 3 holds the arch, the door and the gate. */
+const SHAPE_BLOCKS: Record<number, string> = {
+  1: `
   if (shape == 1) { // tower
     if (uTower == 0) { // a timber headframe: raking legs, braces, a sheave wheel at the head
       float top = -size.y + 12.0;
@@ -159,7 +133,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       return mat(1, g, 1.1);
     }
     return vec4(0.0);
-  }
+  }`,
+  2: `
   if (shape == 2) { // wheel: hanging from the ceiling inside (a wheel chandelier), else on a frame (a winch, a mill wheel)
     if (inside) {
       vec2 c0 = vec2(0.0, -size.y * 0.45);
@@ -179,7 +154,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     float ang = atan(q.y - c0.y, q.x - c0.x) + (broken ? 0.0 : uTime * 0.2);
     if (d < R && (abs(sin(ang * 3.0)) * d < 1.0 || d < 2.0)) return mat(2, g, 0.85);
     return vec4(0.0);
-  }
+  }`,
+  3: `
   if (shape == 3 || shape == 4 || shape == 5) { // an arch, a door or a gate standing on the floor: a piece of wall with its way through
     bool gate = shape == 5;
     float ow = gate ? hw * 0.62 : hw * 0.36, oh = size.y * 0.66;
@@ -196,7 +172,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     if (broken && h3 > 0.6) return vec4(HOLE, 1.0);
     if (abs(q.y + oh * 0.3) < 0.9 || abs(q.y + oh * 0.75) < 0.9) return vec4(IRON * 1.3, 1.0);
     return mat(2, vec2(g.y, g.x), mod(q.x, 4.0) < 1.0 ? 0.6 : 1.0);
-  }
+  }`,
+  6: `
   if (shape == 6) { // stairs rising to the right, a rail along them
     float w = size.x - 4.0, steps = 6.0;
     float x = q.x + w * 0.5;
@@ -210,14 +187,16 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       return mat(cover, g, q.y < -h + 2.0 ? 1.3 : 0.62 + 0.05 * k);
     }
     return vec4(0.0);
-  }
+  }`,
+  7: `
   if (shape == 7) { // a pit: a dark hole with a rim of stones
     vec2 d = (q - vec2(0.0, -size.y * 0.5)) / vec2(hw - 2.0, size.y * 0.38);
     float r = length(d);
     if (r < 0.78) { if (lit || burning) { e = vec3(1.0, 0.5, 0.2) * (0.3 + 0.2 * sin(uTime * 4.0)) * (1.0 - r); } return vec4(HOLE * (0.6 + r), 1.0); }
     if (r < 1.0) return mat(1, g, d.y < 0.0 ? 0.7 : 1.05);
     return vec4(0.0);
-  }
+  }`,
+  8: `
   if (shape == 8) { // fire: a brazier on a stone floor, else a campfire in a ring of stones
     bool brazier = inside || uLayout == 1 || uMat[0] == 1;
     if (brazier) {
@@ -237,7 +216,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     }
     if (lit && tF0.x >= 0.0) { e = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
     return vec4(0.0);
-  }
+  }`,
+  9: `
   if (shape == 9) { // a hearth: a chimney breast with an arched fire opening and a mantel
     if (!(abs(q.x) < hw - 1.0 && q.y < 0.0)) return vec4(0.0);
     float ow = hw * 0.55, oh = size.y * 0.42;
@@ -250,7 +230,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     if (abs(q.y + oh + 3.0) < 1.5 && abs(q.x) < hw - 1.0) return mat(2, g, 0.9); // the mantel
     if (broken && q.y < -size.y * 0.7 && h3 > 0.5) return vec4(0.0);
     return mat(1, g * vec2(1.0, 1.3), q.y < -size.y * 0.55 ? 0.8 : 1.0);
-  }
+  }`,
+  10: `
   if (shape == 10) { // a table with a candle (lit or not) and a mug
     float tw = hw - 2.0, ty = -10.0;
     if (abs(q.x) < tw && q.y > ty - 2.0 && q.y < ty + 1.0) return mat(2, g, q.y < ty ? 1.25 : 0.8);
@@ -261,7 +242,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     }
     if (seed > 0.3 && q.x > 2.0 && q.x < 5.0 && q.y < ty - 2.0 && q.y > ty - 5.0) return vec4(vec3(0.5, 0.4, 0.3), 1.0);
     return vec4(0.0);
-  }
+  }`,
+  11: `
   if (shape == 11) { // a counter inside (a bar); a market stall under a striped awning outside
     float tw = hw - 1.0;
     if (inside) {
@@ -285,7 +267,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       return vec4(h > 0.66 ? vec3(0.55, 0.62, 0.30) : h > 0.33 ? vec3(0.72, 0.55, 0.28) : vec3(0.45, 0.42, 0.40), 1.0);
     }
     return vec4(0.0);
-  }
+  }`,
+  12: `
   if (shape == 12) { // barrels: one in a cell, two side by side and one behind in a larger one (the first that covers q)
     vec4 b = vec4(0.0);
     for (int k = 0; k < 3 + ROLL; k++) {
@@ -294,7 +277,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     }
     if (broken && b.a > 0.0 && h3 > 0.65) return vec4(0.0);
     return b;
-  }
+  }`,
+  13: `
   if (shape == 13) { // a crate or an iron-bound chest; a larger one is two stacked
     for (int k = 0; k < 2 + ROLL; k++) {
       if (k == 1 && size.x < 20.0) break;
@@ -309,7 +293,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       if (k == 0 && open && abs(p.x) < 6.0 && p.y >= -13.0 && p.y < -10.0) return mat(2, g, 0.8);
     }
     return vec4(0.0);
-  }
+  }`,
+  14: `
   if (shape == 14) { // stones: two boulders; a larger one is a heap of rock (and one boulder beside it)
     if (size.x > 20.0) {
       float r = length((q - vec2(0.0, 0.0)) / vec2(hw - 2.0, size.y - 3.0));
@@ -327,7 +312,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       if (b.a > 0.0) return b;
     }
     return vec4(0.0);
-  }
+  }`,
+  15: `
   if (shape == 15) { // a post: a lantern or a torch when lit or unlit, a signpost alone, a row of stakes when large
     if (size.x > 20.0) {
       for (int k = 0; k < 4 + ROLL; k++) {
@@ -343,7 +329,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     if (lit || unlit) return lanternAt(q, vec2(0.0, top - 2.0), lit, seed, e);
     if (q.y > top + 2.0 && q.y < top + 6.0 && q.x > 0.0 && q.x < 7.0 - abs(q.y - top - 4.0) * (q.x > 5.0 ? 1.0 : 0.0) && !(broken && q.x > 3.0)) return mat(2, g, 1.1);
     return vec4(0.0);
-  }
+  }`,
+  16: `
   if (shape == 16) { // a well: a round stone wall, two posts, a shingle roof, a winch
     float rx = hw - 4.0;
     vec2 rim = (q - vec2(0.0, -12.0)) / vec2(rx, 3.0);
@@ -359,7 +346,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       return mat(2, g * vec2(2.0, 1.0), mod(q.y, 2.0) < 1.0 ? 0.75 : 0.95);
     }
     return vec4(0.0);
-  }
+  }`,
+  17: `
   if (shape == 17) { // a bridge: a plank deck on piles with a rail; broken, only the (charred) piles stand
     float dw = hw - 1.0;
     for (int k = 0; k < 4 + ROLL; k++) {
@@ -372,7 +360,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     if (abs(q.x) < dw && abs(q.y + 21.0) < 0.8) return mat(2, g, 0.8);
     if (abs(q.y + 18.0) < 3.0 && mod(q.x + dw, 10.0) < 1.2 && abs(q.x) < dw) return mat(2, g, 0.7);
     return vec4(0.0);
-  }
+  }`,
+  18: `
   if (shape == 18) { // a ford: flat stones across the water (the stream is the floor's), stakes marking the shallows
     for (int k = 0; k < 6 + ROLL; k++) {
       float x = -hw + 6.0 + float(k) * (size.x - 12.0) / 5.0;
@@ -390,7 +379,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       if (abs(q.x - x) < 1.0 && q.y < -size.y * 0.3 && q.y > -size.y * 0.3 - 13.0) return mat(2, vec2(g.y, g.x), 0.65);
     }
     return vec4(0.0);
-  }
+  }`,
+  19: `
   if (shape == 19) { // a tree: a trunk and a crown (bare when broken)
     if (abs(q.x) < 2.0 - q.y * 0.02 && q.y < 0.0 && q.y > -size.y * 0.55) return mat(2, vec2(g.y, g.x), 0.55);
     vec2 c0 = vec2(0.0, -size.y * 0.62);
@@ -406,7 +396,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       return vec4(c, 1.0);
     }
     return vec4(0.0);
-  }
+  }`,
+  20: `
   if (shape == 20) { // a wall: a long one is a fence (wood) or a dry-stone wall; a short one the stub of a small building
     if (size.x > 36.0 || cover == 1) {
       if (cover == 2) {
@@ -430,7 +421,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     if (!broken && q.y <= top && q.y > top - 5.0 && abs(q.x) < hw - (top - q.y) * 1.5) return mat(2, g * vec2(2.0, 1.0), 0.8);
     if (broken && q.y > -4.0 && q.y < 0.0 && abs(q.x) < hw && h2 > 0.6) return mat(2, g, 0.5);
     return vec4(0.0);
-  }
+  }`,
+  21: `
   if (shape == 21) { // a cart, side on: a box on its one big wheel, the shafts out to the right
     vec2 wc = vec2(-3.0, -6.0);
     float d = length(q - wc);
@@ -445,7 +437,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     if (body) { vec4 m = mat(2, g, q.y < -14.5 ? 1.2 : 0.85); if (mod(q.y, 4.0) < 0.8) tK.y = 0.7; return m; }
     if (segD(q, vec2(hw - 6.0, -9.0), vec2(hw - 1.0, -4.0)) < 0.8) return mat(2, g, 0.7);
     return vec4(0.0);
-  }
+  }`,
+  22: `
   if (shape == 22) { // a rack of spears
     if ((abs(q.x + hw + 3.0) < 1.0 || abs(q.x - hw + 3.0) < 1.0) && q.y < 0.0 && q.y > -16.0) return mat(2, g, 0.7);
     if ((abs(q.y + 14.0) < 0.8 || abs(q.y + 4.0) < 0.8) && abs(q.x) < hw - 2.0) return mat(2, g, 0.85);
@@ -456,7 +449,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       if (abs(q.x - x) < 1.2 - (-size.y + 5.0 - q.y) * 0.3 && q.y <= -size.y + 5.0 && q.y > -size.y + 1.0) return vec4(0.78, 0.80, 0.84, 1.0);
     }
     return vec4(0.0);
-  }
+  }`,
+  23: `
   if (shape == 23) { // an altar: a stone block, a cloth, two candles
     if (abs(q.x) < hw - 4.0 && q.y < 0.0 && q.y > -14.0) {
       if (broken && h3 > 0.6) return vec4(0.0);
@@ -470,7 +464,8 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
       if (lit && f.x >= 0.0) { e = f; return vec4(0.0, 0.0, 0.0, 1.0); }
     }
     return vec4(0.0);
-  }
+  }`,
+  24: `
   if (shape == 24) { // a bed: a frame, a blanket, a pillow
     float bw = hw - 1.0;
     if (abs(q.x) < bw && q.y > -9.0 && q.y < -2.0) {
@@ -481,7 +476,72 @@ vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, floa
     }
     if (q.y >= -2.0 && q.y < 0.0 && (abs(q.x + bw - 1.0) < 1.0 || abs(q.x - bw + 1.0) < 1.0)) return mat(2, g, 0.6);
     return vec4(0.0);
-  }
+  }`,
+};
+
+const blockOf = (code: number) => (code === 4 || code === 5 ? 3 : code);
+
+/** drawShape for the shapes `codes` (every code when null): the shapes' drawings in their order; any other shape draws
+ * nothing, as before for an unknown code. h2, h3: the caller's, once. */
+export function drawShapeGlsl(codes: readonly number[] | null): string {
+  const keys = Object.keys(SHAPE_BLOCKS).map(Number).filter((code) => !codes || codes.some((row) => blockOf(row) === code));
+  return `// h2, h3: h2 and h3, which many shapes read (the caller's, once)
+vec4 drawShape(int shape, int state, float seed, vec2 a, vec2 size, vec2 g, float h2, float h3, out vec3 e) {
+  e = vec3(0.0);
+  bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
+  vec2 q = a - vec2(size.x * 0.5, size.y);
+  float hw = size.x * 0.5;
+  int cover = uMat[1], wallM = uMat[3];
+  bool inside = uLayout == 0;
+  if (burning && tF0.x >= 0.0 && h2 > 0.25) { e = tF0; return vec4(0.0, 0.0, 0.0, 1.0); }
+
+${keys.map((code) => SHAPE_BLOCKS[code].slice(1)).join("\n")}
   return vec4(0.0);
 }
 `;
+}
+
+/** flamesAt for one pass: `own` — the props' own drawing (drawn false: fire on an object or a feature); else the
+ * shapes `codes` (every code when null): a burning thing's flame and the lit shapes' own (a hearth, a wheel's candles, a
+ * brazier or a campfire, a table's candle, an altar's two). The flames of one pixel of a thing, before it is drawn: tF0
+ * and tF1 (x < 0: none). At most two can matter — a burning thing's flame and a burning hearth's own fire; a lit
+ * altar's two candles — so a loop of two, which the compiler keeps as one body. The branches, and their order, are
+ * SHADER_DIET_1's; a family's pass has only those its things can take. */
+export function flamesGlsl(own: boolean, codes: readonly number[] | null = null): string {
+  const has = (code: number) => !codes || codes.includes(code);
+  const lit = [
+    has(9) ? "if (shape == 9 && (lit || burning)) { float ow = hw * 0.55, oh = size.y * 0.42; l = flameL(q, vec2(0.0, -1.0), ow * 1.4, oh * 0.85); s = 1.1; }" : "",
+    has(2) ? "if (lit && shape == 2 && uLayout == 0) { vec2 c = wheelCandle(q, size); l = flameL(q, vec2(c.x, c.y - 3.0), 3.0, 5.0); s = 1.0; }" : "",
+    has(8) ? `if (lit && shape == 8) {
+        bool brazier = uLayout == 0 || uLayout == 1 || uMat[0] == 1;
+        l = brazier ? flameL(q, vec2(0.0, -size.y * 0.42), 10.0, size.y * 0.5) : flameL(q, vec2(0.0, -3.0), 9.0, size.y * 0.7); s = 1.0;
+      }` : "",
+    has(10) ? "if (lit && shape == 10) { l = flameL(q, vec2(-2.0, -10.0 - 6.0), 3.0, 5.0); s = 1.0; }" : "",
+    has(23) ? "if (lit && shape == 23) { l = flameL(q, vec2(-hw + 7.0, -19.0), 3.0, 5.0); s = 1.0; }" : "",
+  ].filter(Boolean);
+  const branches = own ? `    if (j == 0 && type == 4 && burning) { l = vec2(a.x / 16.0, a.y / 16.0 + 0.15); s = 1.2; fire = true; }
+    else if (j == 0 && type != 0 && type != 1 && type != 2 && type != 3 && type != 4 && type != 6) {
+      if (lit) { l = vec2((q.x / (size.x * 0.4)) + 0.5, (q.y + size.y) / (size.y * 0.5)); s = 1.0; fire = true; }
+      if (burning) { l = vec2(q.x / (size.x * 0.9) + 0.5, (q.y + size.y) / size.y); s = 1.3; fire = true; }
+    }` : [
+    "    if (burning && j == 0) { l = flameL(q, vec2(0.0, 0.0), size.x * 0.9, size.y * 0.8); s = 1.3; }",
+    lit.length ? `    else if ((burning && j == 1) || (!burning && j == 0)) { // the thing's own flame (a hearth's when it burns too)
+      ${lit.join("\n      else ")}
+    }` : "",
+    has(23) ? "    else if (lit && shape == 23) { l = flameL(q, vec2(hw - 7.0, -19.0), 3.0, 5.0); s = 1.0; } // the altar's second candle" : "",
+  ].filter(Boolean).join("\n");
+  return `void flamesAt(int type, int shape, int state, vec2 a, vec2 size) {
+  bool lit = state == 3, burning = state == 5;
+  vec2 q = a - vec2(size.x * 0.5, size.y);
+  float hw = size.x * 0.5;
+  tF0 = vec3(-1.0); tF1 = vec3(-1.0);
+  for (int j = 0; j < 2 + ROLL; j++) {
+    vec2 l = vec2(0.0); float s = -1.0; bool fire = false;
+${branches}
+    if (s < 0.0) continue;
+    vec3 f = flameOf(l, s, fire);
+    if (j == 0) tF0 = f; else tF1 = f;
+  }
+}
+`;
+}

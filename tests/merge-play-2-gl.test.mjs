@@ -12,7 +12,7 @@ import { DEFAULT_SIDE_COLORS, engineBattleState, sideRgb, THEMES, withSideColors
 import { defaultEconomy } from "../src/lib/live2d/battle/contracts.ts";
 import { FRAGMENT as BATTLE_FRAGMENT } from "../src/lib/live2d-gl/battle-shader.ts";
 import { FIGURE2_GLSL } from "../src/lib/live2d-gl/figures-2x.ts";
-import { SCENE_FRAGMENT, sceneFragment } from "../src/lib/live2d-gl/scene-shader.ts";
+import { SCENE_FRAGMENT, scenePasses } from "../src/lib/live2d-gl/scene-shader.ts";
 import { MAP_PAINT_FRAGMENT, REGION_FRAGMENT } from "../src/lib/live2d-gl/region-shader.ts";
 import { MAP_FADE_MS, riverCourse } from "../src/lib/live2d-gl/region-renderer.ts";
 import { BUILDING_THING, MAP_THINGS, markThing, markThingWords, SIGNPOST_THING, thingBoxesGlsl, tickToCentre } from "../src/lib/live2d-gl/region-things.ts";
@@ -88,8 +88,8 @@ test("the grade in the renderer: the painting layers only — scene (a), the bat
   // scene: once, on the painting's texture, inside the (a) program only
   assert.equal((SCENE_FRAGMENT.match(/gradePainting\(/g) ?? []).length, 2, "defined once, called once");
   assert.match(SCENE_FRAGMENT, /vec3 base = gradePainting\(texture\(uPicture, p\)\.rgb\);/);
-  assert.ok(SCENE_FRAGMENT.indexOf("#if !COMPOSED\n" + GRADE_GLSL) > 0, "the grade is compiled into (a) only");
-  assert.ok(sceneFragment(true).includes("#define COMPOSED 1"));
+  assert.ok(SCENE_FRAGMENT.includes(GRADE_GLSL), "the grade is compiled into (a)");
+  assert.ok(scenePasses().every((pass) => !pass.fragment.includes("gradePainting")), "and into none of (b)'s passes (SHADER_DIET_2)");
   // battle: the painting, before the light; the figures and token pictures are drawn after it, ungraded
   assert.match(BATTLE_FRAGMENT, /c = gradePainting\(texture\(uPaint, g \/ vec2\(uGrid\)\)\.rgb\);/);
   assert.ok(BATTLE_FRAGMENT.indexOf("gradePainting(texture(uPaint") < BATTLE_FRAGMENT.indexOf("figure2Color(q, side"));
