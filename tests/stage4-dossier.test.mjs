@@ -473,6 +473,8 @@ test("tool descriptions stay compact: seventeen tools, their descriptions under 
   // after the merge (the fix run alone 10 529 / 9 835, the 2D branch alone 11 468 / 10 656).
   // Fix S3-accept: the hero's lasting conditions (Г3) and spells as records with the cast's slot (В1) — 13 494 / 12 443
   // after trimming both blocks' descriptions; the ceilings keep a margin of about 500.
-  assert.ok(estimateTokens(openai) < 14000, `openai tool schema ${estimateTokens(openai)} tokens`);
-  assert.ok(estimateTokens(anthropic) < 13000, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
+  // MERGE_PLAY_2B: the item's rule (amendment 12's continuation) and finish_turn's choice (amendment 11) — 13 849 / 12 788
+  // on claude/play-2, 14 218 / 13 136 with them (+369 / +348); the ceilings again keep a margin of about 500.
+  assert.ok(estimateTokens(openai) < 14700, `openai tool schema ${estimateTokens(openai)} tokens`);
+  assert.ok(estimateTokens(anthropic) < 13650, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
 });
