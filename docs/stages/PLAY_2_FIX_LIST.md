@@ -371,6 +371,19 @@ region to the budget, PNGs on the GPU; $0). What stays for round 3: the amendmen
 (the verdict-like told outcome; the companion's tic once a scene), DM_PROMPT_DIET_1 proper (from the Part 3 table),
 TOKENS for the fight's room view, CODE_AUDIT_FABLE_1 before the show.
 
+### K-add, 12-08 12:33 — towns grew, not drawn with a ruler → `TOWN_SEED_2.md` (round 3)
+The owner on TOWN_SEED_1's contact sheet (four themes, sketch beside painting, pins within target): «уже сильно более
+прикольно, но слегка дженерик… порт, военная база — прямые линии, да; реальный город или село — дороги под углом, не
+под линейку, хаотичнее и живее… посмотри реальные карты городов и посёлков и смешай… фэнтези живёт по законам мира».
+The planner's reading: the generator's streets are a grid for every theme and the ring village is a textbook circle;
+real settlements are road-first — one or two old roads bent by the land, lanes off them at odd angles, three-way
+junctions, a wedge-shaped market where the roads cross, a frayed edge — and the ruler belongs only at a quay, a works,
+a planned town. TOWN_SEED_2: Part 1 reads twelve real plans and writes the rules in numbers (public-domain pre-1929
+sheets may be kept with a NOTICE; OpenStreetMap looked at, never copied; BG3's city looked at for the feel, never
+copied); Part 2 a road-first growth layout in `town-plan.ts`, seeded and deterministic, the grid kept where it belongs,
+a port both; Part 3 the painter on the grown plans with 3C's measure (a bent street is a new test of sketch-holding);
+≤ $4. After round 2 merges, from the merge branch.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
