@@ -54,9 +54,18 @@ database never.
    is taken; either way the output is the same room-and-passage grammar, and a growing level is checked for
    consistency (passages that promised a room get one). Seeded from the location record and the campaign's secrets
    (the mines' seed of PLAY_2: what is down there is already in the DM-only notes).
-4a. **The level's grammar carries the table's craft, not a random generator's.** The planner read the design
+4a. **The map follows the DM's design, never the other way round.** The owner (12:50): «карта данжена следует из
+   замысла DM, а не наоборот… чтобы мы не упёрлись в deterministic engine» — a model in a bare chat harness ran him a
+   good dungeon with no engine at all; the engine's job is to carry that onto the grid, not to fence it. So: the
+   room-and-passage grammar is a *vocabulary* the DM writes in, as free as its narration; the **validator checks only
+   that the level is consistent** (a passage leads to a room, a door sits between two cells, stairs land on the next
+   level, the party's room exists) and **never rejects a design** for its shape; the craft below goes into the DM's
+   dungeon layer as a few lean lines of *how a good DM thinks about a place* — never as rules that score or refuse
+   the plan. Mercer's stance, read 12-08: prepare from where the last session left off and where the players' choices
+   could lead, and be reluctant to take control from the table — the level has to stay open to what the party does.
+   **The craft, as notes for the DM's layer and the report's eye, not as checks.** The planner read the design
    literature on 12-08 (the Alexandrian's «Jaquaying the dungeon», Sly Flourish's short checklist, the five-room
-   formula) and the DM's output is validated against it, whole or growing: (i) *non-linear* — loops, more than one
+   formula) and these are what the layer's lines point the DM at, whole or growing: (i) *non-linear* — loops, more than one
    path from entrance to climax, at least one short cut or secret way that skips or loops back, a second entrance
    where the story allows (a flooded shaft, a collapsed gallery that can be dug); (ii) *five beats, not five rooms* —
    entrance and guardian (why the place is still dangerous), a puzzle or talk (another pace), a setback (a choice, a
