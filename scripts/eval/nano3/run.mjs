@@ -67,16 +67,15 @@ async function partA(place, seed) {
     estimate: estimateUsd({ images: 1, inputImages: refs.length }) });
 }
 
-/** Part A step 4: the mask — the seed-1 picture as Image 1 (the base), the sketch as Image 2; white = the cells to repaint. */
-async function partAMask(place) {
-  const masks = readJson(`${OUT}/a/masks.json`, {});
-  const m = masks[place];
-  if (!m) throw new Error("no mask for " + place);
-  const base = `${OUT}/a/a-${place}-s1.jpg`;
-  const refs = [base, PROMPTS().a[place].references[0]];
-  return images({ tag: `amask-${place}`, dir: "a", endpoint: "google/nano-banana-3/edit",
-    input: { prompt: m.prompt, image_urls: refs.map((ref) => dataUri(readFileSync(ref), typeOf(ref))), mask_image_url: dataUri(readFileSync(m.mask), "image/png"), resolution: "1K", aspect_ratio: "16:9", output_format: "jpeg", num_images: 1, seed: 1 },
-    purpose: `Part A step 4 mask ${place}`, inputSize: `${refs.map((r) => path.basename(r)).join(" + ")} + mask ${path.basename(m.mask)}; ${m.prompt.length} chars; out 1K 16:9 jpeg`,
+/** Part A step 4: the mask — a painting that lost things as Image 1 (the BASE the mask applies to), its sketch as Image 2;
+ * white = the squares of the lost things (a/masks.json, made with no key by masks.mjs). */
+async function partAMask(name) {
+  const m = readJson(`${OUT}/a/masks.json`, {})[name];
+  if (!m) throw new Error("no mask for " + name);
+  const refs = [m.base, m.sketch];
+  return images({ tag: `amask-${name}`, dir: "a", endpoint: "google/nano-banana-3/edit",
+    input: { prompt: m.prompt, image_urls: refs.map((ref) => dataUri(readFileSync(ref), typeOf(ref))), mask_image_url: dataUri(readFileSync(m.mask), "image/png"), resolution: "1K", aspect_ratio: "16:9", output_format: "png", num_images: 1, seed: 1 },
+    purpose: `Part A step 4 the mask: ${name} (${m.lost.join(", ")})`, inputSize: `${refs.map((r) => path.basename(r)).join(" + ")} + mask ${path.basename(m.mask)}; ${m.prompt.length} chars; out 1K 16:9 png`,
     estimate: estimateUsd({ images: 1, inputImages: 2 }) });
 }
 

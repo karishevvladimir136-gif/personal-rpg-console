@@ -82,3 +82,57 @@ owner, not a stop.
   fal's reply carries `x-fal-billable-units: 0.054044834` (× $1 a unit), so every later line counts fal's own billed units.
   The balance read 8 s after did not move yet ($27.09939066 before and after: fal updates it later). Google's list price for a
   1K picture is $0.034; on fal the same picture with its thinking tokens bills $0.054. **Part 0 passes.**
+
+## Part A — does it hold the plan?
+
+- **The six places**: the five Greywater scenes of 3C (mine, village, road, inn, hall — 7 pins each) and Greywater's town map
+  (3C Part 2 — 4 pins): the six of the stage's set that have **a sketch on record and both a Sunburst and a Nano Pro
+  painting** to stand beside. MERGE_PLAY_2's seven walk scenes are paintings only (their sketches lived in the sandbox's
+  database and were never saved to the repository), so they could not be painted from their plan here.
+- **The input, exactly what the painter gets today**: the sketch as Image 1, the style picture as Image 2, 3C's Way B prompt
+  (`promptB`: the 3A obedience prompt with the depth line); the map: the ticked sketch + the style picture + `paintPrompt3`
+  (ticks). Nano 3 edit, 1K, 16:9, jpeg, thinking medium (the default), seeds 1 and 2. Prompts computed with no key
+  (`scripts/eval/nano3/prompts.mjs` → `docs/runs/nano3-probe-1/prompts.json`).
+- **#2–#13**: twelve pictures, all ok, 8.9–30.9 s, **$0.050–0.089 each** (the map's seed 1 thought longest: $0.089),
+  **$0.683 for the twelve**.
+- **The measure, by hand and eye** (`a/eye.json`, rule there): on each picture the ruler's square (15 % of the width) at every
+  pin of the sketch; y = the named thing at the pin or touching it inside the square. The cell sheets
+  `sheets/a-<place>-cells.jpg` (rows = painters, columns = pins) are what was judged; the row sheets `sheets/a-<place>.jpg`
+  and `sheets/a-all.jpg` are the contact sheets.
+
+| place | Sunburst (3C) | Nano Pro (3C / 3A map) | Nano 3 seed 1 | Nano 3 seed 2 |
+|---|---|---|---|---|
+| mine | 5/7 | 4/7 | 7/7 | 7/7 |
+| village | 7/7 | 4/7 | 7/7 | 7/7 |
+| road | 7/7 | 7/7 | 7/7 | 7/7 |
+| inn | 7/7 | 3/7 | 7/7 | 7/7 |
+| hall | 7/7 | 4/7 | 7/7 | 7/7 |
+| town map | 4/4 | 4/4 | 4/4 | 4/4 |
+| **all** | **37/39** | **26/39** | **39/39** | **39/39** |
+
+  3C's own ruler (a vision model, scenes only) for the same Sunburst / Nano Pro paintings: 32/35 / 18/35; the eye here: 33/35
+  / 22/35 — the eye was a little more generous on four pins (listed in `a/eye.json`: the ruler's «no» on Sunburst's inn
+  hearth and road marker stone, Nano Pro's village house and inn counter, hall gate), the same rule applied to all four
+  painters. By eye beyond the count: Nano 3's two seeds are almost the same picture, and it keeps the sketch's frontal staging
+  (the village's houses a row of near-identical gables, as drawn); Sunburst gives more of a three-quarter view.
+
+- **Step 4 — the mask.** The API's only structure-like input is `mask_image_url` on the edit endpoint (an inpainting mask on
+  `image_urls[0]`, the BASE: white editable, black preserved); no sketch, depth or «keep layout» control. Nano 3 lost no pin,
+  so there was nothing of its own to hold; the mask was run where the app would use it — **one masked Nano 3 edit over each
+  painting of the comparison that lost things** (Sunburst's mine, Nano Pro's mine, village, inn, hall: five — no sixth
+  picture had a lost pin), white at the lost things' squares, the sketch as Image 2, the things named
+  (`scripts/eval/nano3/masks.mjs` → `a/masks.json`). **#14–#18: $0.079–0.131 each, $0.576** (the reply keeps the base's own
+  size, 1536 × 864 / 1376 × 768, and thinks longer).
+
+| painting + one masked Nano 3 edit | before | after | what happened |
+|---|---|---|---|
+| Sunburst mine | 5/7 | 6/7 | the fence painted into its square; the track's stayed grass |
+| Nano Pro mine | 4/7 | 4/7 | the mine mouth's square overlaps the headframe: **the headframe erased**; a cart painted in the lamp shed's square |
+| Nano Pro village | 4/7 | 7/7 | a second well beside the old one; the lantern and the platform at their pins |
+| Nano Pro inn | 3/7 | 6/7 | the quay door and a second chandelier painted; the barrels' square kept its door |
+| Nano Pro hall | 4/7 | 6/7 | brazier, torch, hatch painted; the hatch's square overlaps the rack's: **the spear rack erased** |
+| **all five** | **20/35** | **29/35** | outside the white 0.2–2.7 % of pixels moved > 8/255 (`a/mask-diff.jsonl`) |
+
+- **Part A's money: $1.259 — over its $1 line by $0.26** (the masked edits cost twice the plain ones; my estimate for the
+  guard was the plain edit's). Ledger $1.313 of $3; Parts B and C keep their own lines ($0.8, $0.6), so the stage stays
+  under $3.

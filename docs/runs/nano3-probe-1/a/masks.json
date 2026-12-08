@@ -1,0 +1,67 @@
+{
+ "mine-sunburst": {
+  "place": "mine",
+  "painter": "sunburst",
+  "base": "public/preview/live2d/greywater/3c/mine-B-gpt.jpg",
+  "mask": "docs/runs/nano3-probe-1/a/mask-mine-sunburst.png",
+  "sketch": "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+  "lost": [
+   "old-fence",
+   "track-down"
+  ],
+  "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 2 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Old fence (Its rails are down) — left, middle; Track to Greywater (The cart track down the beck) — middle, front.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border."
+ },
+ "mine-nanopro": {
+  "place": "mine",
+  "painter": "nanopro",
+  "base": "public/preview/live2d/greywater/3c/mine-B-nano.jpg",
+  "mask": "docs/runs/nano3-probe-1/a/mask-mine-nanopro.png",
+  "sketch": "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+  "lost": [
+   "mine-mouth",
+   "lamp-shed",
+   "ore-cart"
+  ],
+  "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 3 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Mine mouth (The entrance is boarded crosswise) — middle, back; Lamp shed (Its roof has fallen in) — right, middle; Ore cart (An empty cart missing one side) — right, middle.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border."
+ },
+ "village-nanopro": {
+  "place": "village",
+  "painter": "nanopro",
+  "base": "public/preview/live2d/greywater/3c/village-B-nano.jpg",
+  "mask": "docs/runs/nano3-probe-1/a/mask-village-nanopro.png",
+  "sketch": "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+  "lost": [
+   "well",
+   "lantern",
+   "crier-stage"
+  ],
+  "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 3 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Well (A well under a shingle roof) — middle, middle; Stall lantern (An oil lantern on a hook) — right, back; Crier's platform (A plank platform with a rail) — right, middle.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border."
+ },
+ "inn-nanopro": {
+  "place": "inn",
+  "painter": "nanopro",
+  "base": "public/preview/live2d/greywater/3c/inn-B-nano.jpg",
+  "mask": "docs/runs/nano3-probe-1/a/mask-inn-nanopro.png",
+  "sketch": "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+  "lost": [
+   "quay-door",
+   "barrels",
+   "chandelier",
+   "stairs"
+  ],
+  "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 4 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Quay door (A heavy door, barred) — left, middle; Barrels (Ale from upriver) — left, middle; Wheel chandelier (Its candles burn) — middle, back; Stairs (Up to the rooms) — right, back.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border."
+ },
+ "hall-nanopro": {
+  "place": "hall",
+  "painter": "nanopro",
+  "base": "public/preview/live2d/greywater/3c/hall-B-nano.jpg",
+  "mask": "docs/runs/nano3-probe-1/a/mask-hall-nanopro.png",
+  "sketch": "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+  "lost": [
+   "brazier",
+   "wall-torch",
+   "guard-hatch"
+  ],
+  "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 3 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Brazier (The coals glow) — middle, middle; Wall torch (Not lit) — middle, middle; Guard hatch (The shutter is closed) — middle, middle.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border."
+ }
+}

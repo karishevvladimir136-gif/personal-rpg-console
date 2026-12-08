@@ -1,0 +1,83 @@
+{
+ "rule": "By hand and eye on the cell sheets (sheets/a-<place>-cells.jpg): at each of the sketch's pins, the ruler's square (15 % of the picture's width, centred on the pin). y = the named thing is drawn at the pin or touching it inside the square (partly covered counts; one post for «stakes», one rock for «boulders» count — the ruler's own rule); o = only something else is there (a player pointing would name another thing); n = nothing there. One judge (the session) for every painter. Letters in pin order (the legend of each sheet).",
+ "painters": {
+  "sunburst": "GPT Image 2.5 Sunburst, 3C Way B (the sketch + the style picture + the depth prompt)",
+  "nanopro": "Nano Banana Pro edit, 3C Way B (the same input)",
+  "nb3s1": "Nano Banana 3 edit, seed 1 (the same input)",
+  "nb3s2": "Nano Banana 3 edit, seed 2",
+  "nb3mask": "Nano Banana 3 edit, seed 1 + the masked pass (Part A step 4)"
+ },
+ "places": {
+  "mine": {
+   "sunburst": "yyyyynn",
+   "nanopro": "oyynoyy",
+   "nb3s1": "yyyyyyy",
+   "nb3s2": "yyyyyyy",
+   "notes": "Sunburst: the old fence painted above-left of its square; the track's pin (the picture's bottom edge) is rough ground with no track. Nano Pro: the headframe stands where the mine mouth was (the mouth moved down to the fence's square); the lamp shed's square is bare hillside; a collapsed shed stands on the ore cart's pin. Nano 3 seed 2: the track's pin is a marker stone with the track beside it."
+  },
+  "village": {
+   "sunburst": "yyyyyyy",
+   "nanopro": "oyyyooy",
+   "nb3s1": "yyyyyyy",
+   "nb3s2": "yyyyyyy",
+   "notes": "Nano Pro: a doorway stands at the well's pin (the well moved right and down); the reeve's house's roof covers its pin (counted y, the door is elsewhere — the ruler said no); the crier's platform stands at the lantern's pin and the arch's pillar at the platform's. Nano 3 seed 1: the crier's platform reaches into its square under a stall's awning (y, partly covered)."
+  },
+  "road": {
+   "sunburst": "yyyyyyy",
+   "nanopro": "yyyyyyy",
+   "nb3s1": "yyyyyyy",
+   "nb3s2": "yyyyyyy",
+   "notes": "Sunburst: the road to Greywater's pin holds the marker stone among the stakes (y; the ruler said no). Nano 3 seed 2: one stake inside the stakes' square (borderline y, the ruler's «a few posts» rule)."
+  },
+  "inn": {
+   "sunburst": "yyyyyyy",
+   "nanopro": "nyoynyo",
+   "nb3s1": "yyyyyyy",
+   "nb3s2": "yyyyyyy",
+   "notes": "Sunburst: the hearth's stone breast at the pin, the fire just under the square (y; the ruler said no). Nano Pro: bare wall at the quay door's pin (the door moved right, onto the barrels' pin); mugs on the counter's top touch the counter's square (y; the ruler said no); the chandelier hangs right of its square; a window at the stairs' pin. Nano 3: the quay door touches its square from the right on both seeds."
+  },
+  "hall": {
+   "sunburst": "yyyyyyy",
+   "nanopro": "yooyoyy",
+   "nb3s1": "yyyyyyy",
+   "nb3s2": "yyyyyyy",
+   "notes": "Nano Pro: the gate's arch and portcullis touch the bottom of its square (y; the ruler said no); a shed's door and shutter at the brazier's and the torch's pins; spears at the guard hatch's pin."
+  },
+  "town-greywater": {
+   "sunburst": "yyyy",
+   "nanopro": "yyyy",
+   "nb3s1": "yyyy",
+   "nb3s2": "yyyy",
+   "notes": "Sunburst is 3C Part 2's GPT 2.5 map, Nano Pro is 3A's (the same ticked sketch + style picture route). Nano 3 seed 2: Vell's Reach drawn as a strip of houses along the river touching its square from the right (y, borderline), not a walled cluster."
+  }
+ },
+ "mask": {
+  "rule": "Part A step 4 (a/masks.json, sheets/a-mask-<place>-cells.jpg): the painting that lost things as Image 1 (the BASE), its sketch as Image 2, a binary mask white at the ruler's square of each thing the eye counted o or n; one Nano 3 edit call each. Letters after the pass, same rule.",
+  "mine-sunburst": {
+   "before": "yyyyynn",
+   "after": "yyyyyyn",
+   "note": "the old fence painted into its square (broken rails); the track's square stayed grass."
+  },
+  "mine-nanopro": {
+   "before": "oyynoyy",
+   "after": "ynyooyy",
+   "note": "the mine mouth's square overlaps the headframe's: the edit erased the headframe and left a small boarded adit at the square's foot; an ore cart was painted in the lamp shed's square; the collapsed shed still stands on the cart's pin."
+  },
+  "village-nanopro": {
+   "before": "oyyyooy",
+   "after": "yyyyyyy",
+   "note": "a second well painted at the pin (the old well still stands to its right); a lantern on a post and a crier's platform painted at their pins."
+  },
+  "inn-nanopro": {
+   "before": "nyoynyo",
+   "after": "yyoyyyy",
+   "note": "a barred door painted at the quay door's pin; a second chandelier at its pin (the old one still hangs to the right); the barrels' square still holds the door (repainted); a stair's banister now shows in the stairs' window (borderline y)."
+  },
+  "hall-nanopro": {
+   "before": "yooyoyy",
+   "after": "yyyoyyy",
+   "note": "a brazier, a wall torch and a guard hatch painted at their pins; the guard hatch's square overlaps the spear rack's: the rack was erased and a shutter stands at its pin."
+  },
+  "outside": "Outside the white, 0.2–2.7 % of pixels moved by more than 8/255 (mean |Δ| 1.1–1.7 of 255): a/mask-diff.jsonl."
+ }
+}

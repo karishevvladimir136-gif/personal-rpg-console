@@ -22,5 +22,486 @@
    "num_images": 1,
    "seed": 1
   }
+ },
+ "a-mine-s1": {
+  "tag": "a-mine-s1",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-mine-s1.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.05674,
+  "seconds": 12.8,
+  "ledger": 2,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nThe things, as drawn: Mine mouth (The entrance is boarded crosswise) — middle, back; Headframe (A timber headframe with a rusted wheel) — left, back; Spoil heap (A heap of grey waste rock) — right, back; Lamp shed (Its roof has fallen in) — right, middle; Ore cart (An empty cart missing one side) — right, middle; Old fence (Its rails are down) — left, middle; Track to Greywater (The cart track down the beck) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (sky light only; no lamp has burned in the lamp shed for a long time); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: sky light only; no lamp has burned in the lamp shed for a long time. Time of day: day; weather: clear.\nMust not show: rails; a forge.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (21 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "a-mine-s2": {
+  "tag": "a-mine-s2",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-mine-s2.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.050925,
+  "seconds": 13,
+  "ledger": 3,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nThe things, as drawn: Mine mouth (The entrance is boarded crosswise) — middle, back; Headframe (A timber headframe with a rusted wheel) — left, back; Spoil heap (A heap of grey waste rock) — right, back; Lamp shed (Its roof has fallen in) — right, middle; Ore cart (An empty cart missing one side) — right, middle; Old fence (Its rails are down) — left, middle; Track to Greywater (The cart track down the beck) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (sky light only; no lamp has burned in the lamp shed for a long time); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: sky light only; no lamp has burned in the lamp shed for a long time. Time of day: day; weather: clear.\nMust not show: rails; a forge.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (21 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 2
+  }
+ },
+ "a-village-s1": {
+  "tag": "a-village-s1",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-village-s1.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.059648,
+  "seconds": 18.7,
+  "ledger": 4,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nThe things, as drawn: Well (A well under a shingle roof) — middle, middle; Reeve's house (The door stands open) — middle, back; Greens stall (Cabbage, onions, turnips) — left, middle; Lamp-oil stall (Pots of lamp oil) — right, front; Stall lantern (An oil lantern on a hook) — right, back; Crier's platform (A plank platform with a rail) — right, middle; North arch (The track to the mine) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a lantern by the lamp-oil stall); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a lantern by the lamp-oil stall. Time of day: day; weather: clear.\nMust not show: a fountain; guards on the walls.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (13 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "a-village-s2": {
+  "tag": "a-village-s2",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-village-s2.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.05071,
+  "seconds": 13.3,
+  "ledger": 5,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nThe things, as drawn: Well (A well under a shingle roof) — middle, middle; Reeve's house (The door stands open) — middle, back; Greens stall (Cabbage, onions, turnips) — left, middle; Lamp-oil stall (Pots of lamp oil) — right, front; Stall lantern (An oil lantern on a hook) — right, back; Crier's platform (A plank platform with a rail) — right, middle; North arch (The track to the mine) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a lantern by the lamp-oil stall); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a lantern by the lamp-oil stall. Time of day: day; weather: clear.\nMust not show: a fountain; guards on the walls.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (13 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 2
+  }
+ },
+ "a-road-s1": {
+  "tag": "a-road-s1",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-road-s1.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.057929,
+  "seconds": 14.9,
+  "ledger": 6,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nThe things, as drawn: Signpost (An arm with no words left) — left, middle; Ford (Knee-deep, the stones slick) — middle, middle; Marker stakes (They mark the shallows) — middle, middle; Old piles (The burnt piles of a bridge) — right, back; Boulders (Cover, if it comes to it) — right, front; Road to Vell's Reach (The ruts run south-west) — left, front; Road to Greywater (Past the ford the road climbs to the hills) — middle, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the sky only); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the sky only. Time of day: day; weather: clear.\nMust not show: a bridge; a boat.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (15 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "a-road-s2": {
+  "tag": "a-road-s2",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-road-s2.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.050182,
+  "seconds": 10.8,
+  "ledger": 7,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nThe things, as drawn: Signpost (An arm with no words left) — left, middle; Ford (Knee-deep, the stones slick) — middle, middle; Marker stakes (They mark the shallows) — middle, middle; Old piles (The burnt piles of a bridge) — right, back; Boulders (Cover, if it comes to it) — right, front; Road to Vell's Reach (The ruts run south-west) — left, front; Road to Greywater (Past the ford the road climbs to the hills) — middle, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the sky only); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the sky only. Time of day: day; weather: clear.\nMust not show: a bridge; a boat.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (15 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 2
+  }
+ },
+ "a-inn-s1": {
+  "tag": "a-inn-s1",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-inn-s1.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.056207,
+  "seconds": 12.7,
+  "ledger": 8,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nThe things, as drawn: Quay door (A heavy door, barred) — left, middle; Counter (The landlady keeps behind it) — middle, middle; Barrels (Ale from upriver) — left, middle; Hearth (A fire is laid and lit) — right, back; Wheel chandelier (Its candles burn) — middle, back; Candle table (A mug and a candle) — right, middle; Stairs (Up to the rooms) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the hearth, the chandelier's candles, a candle on a table); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the hearth, the chandelier's candles, a candle on a table. Time of day: day; weather: clear.\nMust not show: windows on the river; musicians.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (13 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "a-inn-s2": {
+  "tag": "a-inn-s2",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-inn-s2.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.050481,
+  "seconds": 8.9,
+  "ledger": 9,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nThe things, as drawn: Quay door (A heavy door, barred) — left, middle; Counter (The landlady keeps behind it) — middle, middle; Barrels (Ale from upriver) — left, middle; Hearth (A fire is laid and lit) — right, back; Wheel chandelier (Its candles burn) — middle, back; Candle table (A mug and a candle) — right, middle; Stairs (Up to the rooms) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the hearth, the chandelier's candles, a candle on a table); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the hearth, the chandelier's candles, a candle on a table. Time of day: day; weather: clear.\nMust not show: windows on the river; musicians.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (13 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 2
+  }
+ },
+ "a-hall-s1": {
+  "tag": "a-hall-s1",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-hall-s1.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.058474,
+  "seconds": 14.9,
+  "ledger": 10,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nThe things, as drawn: Portcullis (Raised) — left, back; Brazier (The coals glow) — middle, middle; Wall torch (Not lit) — middle, middle; Spear rack (Six spears) — right, middle; Guard hatch (The shutter is closed) — middle, middle; Wall stair (Wooden and steep) — right, back; Iron-bound chest (Locked) — right, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a brazier by the wall; the wall torch is not lit); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a brazier by the wall; the wall torch is not lit. Time of day: day; weather: clear.\nMust not show: riders; a throne.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (14 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "a-hall-s2": {
+  "tag": "a-hall-s2",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-hall-s2.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.050525,
+  "seconds": 10.8,
+  "ledger": 11,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nThe things, as drawn: Portcullis (Raised) — left, back; Brazier (The coals glow) — middle, middle; Wall torch (Not lit) — middle, middle; Spear rack (Six spears) — right, middle; Guard hatch (The shutter is closed) — middle, middle; Wall stair (Wooden and steep) — right, back; Iron-bound chest (Locked) — right, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a brazier by the wall; the wall torch is not lit); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a brazier by the wall; the wall torch is not lit. Time of day: day; weather: clear.\nMust not show: riders; a throne.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (14 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 2
+  }
+ },
+ "a-town-greywater-s1": {
+  "tag": "a-town-greywater-s1",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-town-greywater-s1.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.088915,
+  "seconds": 30.9,
+  "ledger": 12,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: a mine: a timber headframe with its wheel beside a grey spoil heap (a timber office with a weighbridge) — middle centre; a temple: a hall-like building with a tall pointed tower (a small slate chapel) — middle left; a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+   "image_urls": [
+    "data:… (40 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "a-town-greywater-s2": {
+  "tag": "a-town-greywater-s2",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/a-town-greywater-s2.jpg",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/jpeg"
+   }
+  ],
+  "description": "",
+  "usd": 0.052282,
+  "seconds": 12.8,
+  "ledger": 13,
+  "input": {
+   "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: a mine: a timber headframe with its wheel beside a grey spoil heap (a timber office with a weighbridge) — middle centre; a temple: a hall-like building with a tall pointed tower (a small slate chapel) — middle left; a town: a large cluster of nine roofs (a walled river town with a quay) — lower left; a mine: a timber headframe with its wheel beside a grey spoil heap (a timber headframe over a mine mouth on a hillside) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+   "image_urls": [
+    "data:… (40 KB)",
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 2
+  }
+ },
+ "amask-mine-sunburst": {
+  "tag": "amask-mine-sunburst",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/amask-mine-sunburst.png",
+    "width": 1536,
+    "height": 864,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.079094,
+  "seconds": 16.9,
+  "ledger": 14,
+  "input": {
+   "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 2 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Old fence (Its rails are down) — left, middle; Track to Greywater (The cart track down the beck) — middle, front.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (292 KB)",
+    "data:… (21 KB)"
+   ],
+   "mask_image_url": "data:… (mask)",
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "amask-mine-nanopro": {
+  "tag": "amask-mine-nanopro",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/amask-mine-nanopro.png",
+    "width": 1376,
+    "height": 768,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.113299,
+  "seconds": 33,
+  "ledger": 15,
+  "input": {
+   "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 3 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Mine mouth (The entrance is boarded crosswise) — middle, back; Lamp shed (Its roof has fallen in) — right, middle; Ore cart (An empty cart missing one side) — right, middle.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (179 KB)",
+    "data:… (21 KB)"
+   ],
+   "mask_image_url": "data:… (mask)",
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "amask-village-nanopro": {
+  "tag": "amask-village-nanopro",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/amask-village-nanopro.png",
+    "width": 1376,
+    "height": 768,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.131393,
+  "seconds": 65.2,
+  "ledger": 16,
+  "input": {
+   "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 3 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Well (A well under a shingle roof) — middle, middle; Stall lantern (An oil lantern on a hook) — right, back; Crier's platform (A plank platform with a rail) — right, middle.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (206 KB)",
+    "data:… (13 KB)"
+   ],
+   "mask_image_url": "data:… (mask)",
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "amask-inn-nanopro": {
+  "tag": "amask-inn-nanopro",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/amask-inn-nanopro.png",
+    "width": 1376,
+    "height": 768,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.129008,
+  "seconds": 44.9,
+  "ledger": 17,
+  "input": {
+   "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 4 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Quay door (A heavy door, barred) — left, middle; Barrels (Ale from upriver) — left, middle; Wheel chandelier (Its candles burn) — middle, back; Stairs (Up to the rooms) — right, back.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (172 KB)",
+    "data:… (13 KB)"
+   ],
+   "mask_image_url": "data:… (mask)",
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png",
+   "num_images": 1,
+   "seed": 1
+  }
+ },
+ "amask-hall-nanopro": {
+  "tag": "amask-hall-nanopro",
+  "endpoint": "google/nano-banana-3/edit",
+  "files": [
+   {
+    "file": "docs/runs/nano3-probe-1/a/amask-hall-nanopro.png",
+    "width": 1376,
+    "height": 768,
+    "contentType": "image/png"
+   }
+  ],
+  "description": "",
+  "usd": 0.123449,
+  "seconds": 43.1,
+  "ledger": 18,
+  "input": {
+   "prompt": "Image 1 is a finished painting of one place in a fantasy role-playing game; Image 2 is the flat layout sketch it was painted from.\nEdit only the white area of the mask: 3 squares, each at the place the sketch gives one thing. In each square paint that thing as a real thing in the painting's own style, light and perspective, at about the size the sketch gives it: Brazier (The coals glow) — middle, middle; Wall torch (Not lit) — middle, middle; Guard hatch (The shutter is closed) — middle, middle.\nWhatever stands in those squares now and is not that thing goes. Blend the edges into the painting. Change nothing outside the white area.\nNo people, no text, no letters, no labels, no signature, no frame, no border.",
+   "image_urls": [
+    "data:… (228 KB)",
+    "data:… (14 KB)"
+   ],
+   "mask_image_url": "data:… (mask)",
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "png",
+   "num_images": 1,
+   "seed": 1
+  }
  }
 }
