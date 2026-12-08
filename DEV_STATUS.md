@@ -28,7 +28,7 @@ Branch `claude/maps-2` from `origin/claude/play-3` at 26d79826 (MERGE_ROUND_1's 
     bearing and distance.
   - The place from above draws them, far ones on the edge with an arrow, until a later turn drops them.
   - The real DM's turn 7 put the lighter 200 ft north and stopped on the man at its stern.
-- **Proof:** the new screen check scores 24/24; typecheck, lint and build are clean; full suite still running at this push (172 of 415 files passed, none failed; the final count follows in the next commit).
+- **Proof:** the new screen check scores 24/24; typecheck, lint and build are clean; full suite 3404 of 3433 passed (28 skipped); the one failure, a label under 13 px, fixed and its files re-run 159/159.
 - **Needs the owner:** apply two additive migrations (`202612090201`, `202612090211`), plus the questions at the end
   of the report.
 

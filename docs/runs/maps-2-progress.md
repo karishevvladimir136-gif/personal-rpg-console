@@ -68,4 +68,4 @@ $4 guard). Synthetic fixtures only. `docs/runs/merge-round-1-report.md` does not
      - FIX_PLAY_1: 10/10;
      - MERGE_PLAY_2 town: 11/11;
      - MERGE_PLAY_2B: 41/43. The two misses are VIEWS_1's deliberate square in the town and region hover.
-   - Gates: typecheck 0 errors, lint 0 warnings, build ok, full suite still running at this push (172 of 415 files passed, none failed; the final count follows in the next commit). Code at 58859b2b.
+   - Gates: typecheck 0 errors, lint 0 warnings, build ok, full suite 3433 tests, 3404 passed, 28 skipped, 1 failed. The failure was the in-sight label at 11 px, under the house's 13 px minimum; it is fixed in 6a50175e, and the 18 test files that read the fight map's code then passed 159/159. Code at 6a50175e (the check and the 13 px fix); the checks re-run on that build: 24/24 and VIEWS_1 46/46.

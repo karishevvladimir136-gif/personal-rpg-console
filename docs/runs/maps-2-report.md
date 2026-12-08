@@ -1,7 +1,7 @@
 # MAPS_2 — pins by the painting, faces on the discs, things in sight — report
 
 - **Branch** `claude/maps-2` from `origin/claude/play-3` at 26d79826 (MERGE_ROUND_1 Part 1). None of play-3's later
-  commits are merged; the planner merges after. **Code at 58859b2b**; this report and the status pages sit on top.
+  commits are merged; the planner merges after. **Code at 6a50175e**; this report and the status pages sit on top.
 - **Parts:**
   - Part 1 (pins): **pass**.
   - Part 2 (tokens): **pass**.
@@ -119,7 +119,7 @@ are in `docs/runs/maps-2/pins/results.json` and `eye.json`.
 - **Gates on the final code:**
   - typecheck: 0 errors;
   - lint: 0 warnings;
-  - full suite: still running at this push (172 of 415 files passed, none failed; the final count follows in the next commit);
+  - full suite: 3433 tests, 3404 passed, 28 skipped, 1 failed. The failure was the in-sight label at 11 px, under the house's 13 px minimum; it is fixed in 6a50175e, and the 18 test files that read the fight map's code then passed 159/159;
   - build: ok.
 - **Screenshots** in `docs/runs/maps-2/check/`:
   - the scene with pins;
