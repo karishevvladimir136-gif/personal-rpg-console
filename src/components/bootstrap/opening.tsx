@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { startMinutesFromText } from "../../lib/adventures/wizard-text";
+import { hourFromWords, hourLine, type HourReading } from "../../lib/adventures/opening-hour";
+import { guardEnter } from "../../lib/ui/enter-guard";
 import type {
   BootstrapTransport,
   OpeningDraft,
@@ -51,12 +52,35 @@ export function OpeningBootstrap({
     review = w.review as OpeningReview | null;
   // Polish group 10: the scene's clock, read from the proposal's words once per draft; the
   // owner's correction is kept per draft and sent next to the review.
-  const readMinutes = useMemo(
-    () => (draft ? startMinutesFromText(`${draft.proposal.narration ?? ""}\n${draft.proposal.situation ?? ""}`) : null),
-    [draft],
-  );
+  // WIZARD_POLISH_1 item 5: the word table first (EN and RU); only when no word names a time of day, one Haiku pass on the
+  // server — its reading kept in this tab per draft (no second call on coming back). Shown as the hour line to confirm.
+  const openingText = draft ? `${draft.proposal.narration ?? ""}\n${draft.proposal.situation ?? ""}` : "";
+  const fromWords = useMemo(() => hourFromWords(openingText), [openingText]);
+  const [modelHour, setModelHour] = useState<{ draftId: string; reading: HourReading } | null>(null);
+  const reading: HourReading = draft && modelHour?.draftId === draft.draftId ? modelHour.reading : fromWords;
+  const askModel = persistPending && !previewDraft && !!draft && fromWords.source === "none";
+  useEffect(() => {
+    if (!askModel || !draft) return;
+    const key = `rpg:opening-hour:${draft.draftId}`;
+    let cancelled = false;
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(key) ?? "null") as HourReading | null;
+      if (kept && (kept.source === "model" || kept.source === "none")) { queueMicrotask(() => { if (!cancelled) setModelHour({ draftId: draft.draftId, reading: kept }); }); return () => { cancelled = true; }; }
+    } catch { /* ask again */ }
+    void fetch(`/api/campaigns/${encodeURIComponent(campaignId)}/opening-hour`, { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: openingText.slice(0, 40_000) }) })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((value: (HourReading & { costUsdMicros?: number }) | null) => {
+        if (cancelled || !value || (value.source !== "model" && value.source !== "none")) return;
+        const kept: HourReading = value.source === "model" && typeof value.minutes === "number" ? { source: "model", minutes: value.minutes, cue: value.cue ?? "" } : { source: "none", minutes: null, cue: null };
+        try { sessionStorage.setItem(key, JSON.stringify(kept)); } catch { /* kept in memory */ }
+        setModelHour({ draftId: draft.draftId, reading: kept });
+      })
+      .catch(() => undefined);
+    return () => { cancelled = true; };
+  }, [askModel, draft, campaignId, openingText]);
   const [chosen, setChosen] = useState<{ draftId: string; minutes: number | null } | null>(null);
-  const startMinutes = draft && chosen?.draftId === draft.draftId ? chosen.minutes : readMinutes;
+  const startMinutes = draft && chosen?.draftId === draft.draftId ? chosen.minutes : reading.minutes;
   // Fix run F (item 25): the proposal and its review are kept in this tab's storage, so only a request in flight or a
   // review the owner actually edited is unsaved — a saved adventure's start or an untouched proposal never asks
   // «Покинуть страницу…».
@@ -67,7 +91,10 @@ export function OpeningBootstrap({
   // The wizard's «Предложить первую сцену» is the owner's click: the proposal starts once, without a second button.
   const proposed = useRef(false);
   useEffect(() => {
-    if (!autoPropose || proposed.current || !start || draft || w.pending || !w.ready || w.busy) return;
+    // WIZARD_POLISH_1: a step mounted again (the wizard's «←» and «→») finds its proposal restored — that counts as
+    // proposed, so the commit clearing the draft never starts a second, paid proposal.
+    if (draft || w.pending) { proposed.current = true; return; }
+    if (!autoPropose || proposed.current || !start || !w.ready || w.busy) return;
     proposed.current = true;
     void w.execute({ action: "opening.propose", input: start }, onStarted);
   }, [autoPropose, start, draft, w, onStarted]);
@@ -100,6 +127,7 @@ export function OpeningBootstrap({
       {draft && review ? (
         <form
           className={styles.form}
+          onKeyDown={guardEnter}
           onSubmit={(e) => {
             e.preventDefault();
             if (allowed && corrected)
@@ -129,6 +157,7 @@ export function OpeningBootstrap({
               questions={draft.proposal.questions}
               startMinutes={startMinutes}
               onStartMinutes={(minutes) => setChosen({ draftId: draft.draftId, minutes })}
+              hourText={hourLine(reading, startMinutes, language)}
             />
           </fieldset>
           <div className={styles.actions}>

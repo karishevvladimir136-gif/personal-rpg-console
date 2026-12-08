@@ -67,6 +67,8 @@ const NEW_MIGRATIONS = [
   "202612080911_views_1_opening_batch.sql",
   "202612090101_fix_play_1_card_lines.sql",
   "202612090201_maps_2_kind_tokens.sql",
+  "202612090201_wizard_polish_1_focus.sql",
+  "202612090202_wizard_polish_1_journal_seed.sql",
   "202612090211_maps_2_things_in_sight.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>

@@ -173,6 +173,8 @@ export type QuestDetail = {
   sinceSessionId?: string | null;
   /** Who the debt or promise is owed to / by, as the hero knows it (entity ID). */
   counterpartId?: string | null;
+  /** WIZARD_POLISH_1 item 12: written at the opening's approval (the journal's first page), not by a turn. */
+  seed?: "opening";
 };
 export type Quest = ScopedRow & {
   title: string;

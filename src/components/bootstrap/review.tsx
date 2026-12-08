@@ -634,6 +634,7 @@ export function OpeningReviewFields({
   questions,
   startMinutes = null,
   onStartMinutes,
+  hourText,
 }: {
   value: OpeningReview;
   onChange: (v: OpeningReview) => void;
@@ -642,6 +643,8 @@ export function OpeningReviewFields({
   /** Polish group 10: the clock of the opening scene, read from its words; the owner corrects it. */
   startMinutes?: number | null;
   onStartMinutes?: (minutes: number | null) => void;
+  /** WIZARD_POLISH_1 item 5: the hour line — the hour and where it was read from. */
+  hourText?: string;
 }) {
   const c = bootstrapText(language);
   const timeChoices = startTimeChoices(language);
@@ -820,16 +823,17 @@ export function OpeningReviewFields({
         language={language}
       />
       {onStartMinutes && (
-        <label className={styles.field}>
-          {language === "ru" ? "Время начала сцены" : "Time the scene starts"}
-          <select value={startMinutes ?? ""} onChange={(event) => onStartMinutes(event.target.value === "" ? null : Number(event.target.value))}>
+        <label className={styles.field} data-hour-line="">
+          {language === "ru" ? "Сцена начинается" : "The scene starts"}
+          {hourText && <strong data-hour-text="">{hourText}</strong>}
+          <select aria-label={language === "ru" ? "Час начала сцены" : "The hour the scene starts"} value={startMinutes ?? ""} onChange={(event) => onStartMinutes(event.target.value === "" ? null : Number(event.target.value))}>
             <option value="">{language === "ru" ? "Не задано · часы пойдут с полуночи" : "Not set · the clock starts at midnight"}</option>
             {startMinutes !== null && !timeChoices.some((row) => row.minutes === startMinutes) && (
               <option value={startMinutes}>{language === "ru" ? `Как в тексте · ${clock(startMinutes)}` : `As written · ${clock(startMinutes)}`}</option>
             )}
             {timeChoices.map((row) => <option key={row.minutes} value={row.minutes}>{row.label}</option>)}
           </select>
-          <small className={styles.muted}>{language === "ru" ? "Прочитано из вступления; поправь, если сцена начинается в другой час." : "Read from the opening; correct it if the scene starts at another hour."}</small>
+          <small className={styles.muted}>{language === "ru" ? "Проверь час до «Играть»: с него пойдут часы кампании." : "Check the hour before «Play»: the campaign's clock starts from it."}</small>
         </label>
       )}
       <label className={styles.checks}>

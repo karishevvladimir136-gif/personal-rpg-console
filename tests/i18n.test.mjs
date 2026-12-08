@@ -234,7 +234,8 @@ test("Г2: every counter rendering names the counter in the campaign language �
   assert.doesNotMatch(records, /resources\)\.map\(\(\[key, value\]\) => \(\s*<div key=\{key\}>\s*<dt>\{key\}<\/dt>/, "no raw counter key");
   assert.doesNotMatch(records, /kind === "resource"\)\.map\(\(\[key, value\]\) => <div key=\{key\}><dt>\{t\(resourcePresentation\(key\)\.label\)\}/);
   assert.match(read("src/components/persistent-game.tsx"), /resourcePresentation\(key\)\.kind === "money" \? t\(resourcePresentation\(key\)\.label\) : counterLabel\(player, key, language\)/);
-  assert.match(read("src/components/registry/character-screen.tsx"), /const counters = sheetCounters\(entity, c\.language\);/);
+  // WIZARD_POLISH_1 item 7: an item's charges join the sheet's counters, named in the same language.
+  assert.match(read("src/components/registry/character-screen.tsx"), /const counters = \[\.\.\.sheetCounters\(entity, c\.language\), \.\.\.itemChargeCounters\(view\.items, entity, c\.language\)\];/);
   assert.match(read("src/components/registry/game-screen.tsx"), /<dt>\{hero \? counterLabel\(hero, resource\.key, c\.language\) : c\.label\(resource\.label\)\}<\/dt>/);
   assert.match(read("src/lib/inventory/owner-moves.ts"), /label: counterLabel\(entity, key, language\), labelled: counterLabelled\(entity, key\)/);
   // The owner's counter with its name: the sheet's row reads Russian and loses the «?».

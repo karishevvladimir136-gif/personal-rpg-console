@@ -124,7 +124,8 @@ test("Part 2: the ribbon reads with time — the opening first (bug 8), turns ol
   assert.match(ribbon, /data-testid="ribbon-opening"/);
   const css = src("src/components/play-surface/play-surface.module.css");
   assert.match(css, /\.history \{[^}]*order: 1;/);
-  assert.match(src("src/components/play-surface/play-surface.tsx"), /opening=\{openingText\}/);
+  // WIZARD_POLISH_1 item 11: the opening goes through the story text (its lines of speech carry the speaker's face).
+  assert.match(src("src/components/play-surface/play-surface.tsx"), /opening=\{openingText \? <StoryText text=\{openingText\} \/> : null\}/);
 });
 
 test("Part 2: the scene is the state of the place — a new hour band or weather repaints it (one request), a turn never does", () => {

@@ -1,0 +1,179 @@
+{
+ "what": "item 13: a lead named in prose («O.H.P.» chalked on a crate) is in the journal after the DM's turn",
+ "dry": false,
+ "input": "I crouch by the crates, copy the chalk letters into my notebook, and check whether any of the lids has been opened.",
+ "journalBefore": [
+  {
+   "id": "47d63b04-fff3-463c-a9e3-4ff18de8d156",
+   "kind": "thread",
+   "title": "Joren's Watchful Eye"
+  },
+  {
+   "id": "532d81b3-387d-44ef-85d3-f0b3cf35eb6a",
+   "kind": "thread",
+   "title": "Fresh Tar on the Cellar Door"
+  },
+  {
+   "id": "667c157f-2d40-46e9-a723-7a87cd05b415",
+   "kind": "thread",
+   "title": "Oswin Hale's Letter"
+  },
+  {
+   "id": "a30a4ce9-cc70-4c0e-a106-693ef2464c2a",
+   "kind": "quest",
+   "title": "Who Drags the Crates"
+  },
+  {
+   "id": "b84af4e1-1e6b-4dd7-ac63-79fc739e0224",
+   "kind": "thread",
+   "title": "Twelve Silver to Marta"
+  }
+ ],
+ "markBefore": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "instructions": "ru"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 75686,
+ "narration": "Ilsa crouches on the damp flags and copies the letters into the back of her notebook: «O.H.P.», with the hard downstroke on the P and the chalk thinning where the writer's hand ran dry. Then she turns to the lids. Each crate is the length of a coffin's lower half and nailed shut along all four edges.",
+ "proseNamesTheMark": true,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Investigation: has any lid been opened and nailed shut again?",
+   "total": 6,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Investigation: has any lid been opened and nailed shut again?: 6 vs 10 — failure"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  }
+ ],
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true,
+   "arguments": {
+    "ref": "The Drowned Bell's cellar",
+    "description": "A cold cellar under the taproom that smells of tar and seawater. Three new pine crates stand against the far wall, each chalked «O.H.P.». A dark tar smear runs from the middle crate toward the wall and stops."
+   }
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.",
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn"
+    ],
+    "sceneKinds": [
+     "mystery",
+     "exploration"
+    ],
+    "threadRefs": [
+     "Who Drags the Crates",
+     "Fresh Tar on the Cellar Door",
+     "Joren's Watchful Eye"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Joren"
+    ],
+    "sceneKinds": [
+     "mystery",
+     "conversation"
+    ],
+    "threadRefs": [
+     "Who Drags the Crates",
+     "Fresh Tar on the Cellar Door",
+     "Joren's Watchful Eye"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Joren"
+    ],
+    "sceneKinds": [
+     "mystery",
+     "conversation"
+    ],
+    "threadRefs": [
+     "Who Drags the Crates",
+     "Fresh Tar on the Cellar Door",
+     "Joren's Watchful Eye"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "added": [],
+ "journalNamesTheMark": [],
+ "verdict": "missed",
+ "failure": null,
+ "errors": []
+}

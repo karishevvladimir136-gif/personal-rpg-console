@@ -188,7 +188,10 @@
   color: var(--brass);
   filter: drop-shadow(0 0 6px rgba(243, 217, 158, 0.35));
 }
+/* WIZARD_POLISH_1 item 10: the card is the parchment's only child — it spans both of the parchment's columns (it sat in
+   the 96–140px picture column, so «1 action», «120 feet», «V, S» broke one word per line). */
 .card {
+  grid-column: 1 / -1;
   display: grid;
   gap: 8px;
   align-content: start;
@@ -216,17 +219,22 @@
   gap: 4px;
   font-size: 14px;
 }
+/* A value keeps its words on one line beside its label; when the two do not fit, the value moves under the label whole. */
 .fields > div {
-  display: grid;
-  grid-template-columns: minmax(120px, 0.6fr) minmax(0, 1fr);
-  gap: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
   border-bottom: 1px dotted rgba(42, 31, 22, 0.25);
   padding-bottom: 3px;
 }
 .fields dt {
+  flex: 0 0 9.5em;
   color: #7a5d2e;
 }
 .fields dd {
+  flex: 1 0 auto;
+  max-width: 100%;
   margin: 0;
   color: var(--parch-ink);
 }
@@ -280,8 +288,7 @@
   .tiles {
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   }
-  .fields > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
+  .fields dt {
+    flex-basis: 100%;
   }
 }

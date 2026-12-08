@@ -14,15 +14,20 @@ import type {
 import type { NewHeroResult, PublicWorld } from "../../lib/adventures/contracts";
 import { heroBlockedReason, heroReviewForCommit, heroLimits, initialHeroReview, parseHeroReview } from "../../lib/adventures/hero-draft";
 import { capitalizedName } from "../../lib/adventures/wizard-text";
+import { guardEnter } from "../../lib/ui/enter-guard";
 import r from "../registry/registry.module.css";
 import { useBootstrap } from "./use-bootstrap";
 import { HeroSheetReview } from "./hero-sheet";
 import w from "./wizard.module.css";
 
 type Lang = "en" | "ru";
-export type HeroCreated = NewHeroResult & { name: string; role: string | null; language: Lang; title: string };
+export type HeroCreated = NewHeroResult & { name: string; role: string | null; language: Lang; title: string;
+  /** WIZARD_POLISH_1 item 2: the approved sheet, shown read-only when the owner comes back to the hero step. */
+  review?: HeroReview | null };
+/** WIZARD_POLISH_1 item 2: what the owner typed on the hero step, kept by the wizard while he goes back and forth. */
+export type HeroWords = { title: string; name: string; description: string; language: Lang | null };
 
-export function HeroStep({ language, world, persistPending = true, transport, preview, onDirty, onCreated, dmLabel }: {
+export function HeroStep({ language, world, persistPending = true, transport, preview, onDirty, onCreated, dmLabel, words, onWords, onBack }: {
   language: Lang;
   world: PublicWorld | null;
   persistPending?: boolean;
@@ -33,14 +38,22 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
   onCreated: (created: HeroCreated) => Promise<void> | void;
   /** «Claude Opus 5.5» — who builds the hero. */
   dmLabel: string;
+  /** The words typed earlier (the wizard keeps them across the steps) and where each change goes. */
+  words?: HeroWords | null;
+  onWords?: (words: HeroWords) => void;
+  /** «←» to the previous step (the world). */
+  onBack?: () => void;
 }) {
   const ru = language === "ru";
   const workflow = useBootstrap("rpg:bootstrap:creation", persistPending, transport,
     preview?.draft && preview.draft.proposal.schemaVersion === 3 ? { draft: preview.draft as BootstrapDraft, review: initialHeroReview(preview.draft.input, preview.draft.proposal) } : undefined);
-  const [title, setTitle] = useState(""),
-    [name, setName] = useState(""),
-    [description, setDescription] = useState(""),
-    [chosenLanguage, setCampaignLanguage] = useState<Lang | null>(null);
+  const [title, setTitle] = useState(words?.title ?? ""),
+    [name, setName] = useState(words?.name ?? ""),
+    [description, setDescription] = useState(words?.description ?? ""),
+    [chosenLanguage, setCampaignLanguage] = useState<Lang | null>(words?.language ?? null);
+  // WIZARD_POLISH_1 item 2: «← Your words» from the sheet shows the words again; the sheet the DM built stays.
+  const [rereading, setRereading] = useState(false);
+  useEffect(() => { onWords?.({ title, name, description, language: chosenLanguage }); }, [title, name, description, chosenLanguage, onWords]);
   // The interface language until the owner picks another (the interface may settle its language after the first render).
   const campaignLanguage: Lang = chosenLanguage ?? language;
   const draft = workflow.draft?.kind === "creation" ? workflow.draft : null;
@@ -57,7 +70,7 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
     const final = review ? heroReviewForCommit(review) : null;
     onDirty(false);
     await onCreated({ ...result, name: final?.name ?? hero?.input.name ?? name, role: final?.sheet.role ?? null,
-      language: hero?.input.language ?? campaignLanguage, title: hero?.input.title ?? title });
+      language: hero?.input.language ?? campaignLanguage, title: hero?.input.title ?? title, review: final });
   };
   const commit = (final: HeroReview) => {
     if (!hero || frozen) return;
@@ -77,13 +90,14 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
         <div className={w.footer}><button type="button" className={r.btnMain} onClick={workflow.resetProposal}>{ru ? "Собрать заново" : "Build again"}</button></div>
       </div>
     );
-  if (hero && review)
+  if (hero && review && !rereading)
     return (
       <HeroDraftReview draft={hero} review={review} onChange={workflow.setReview} worldTitle={world?.title ?? ""} frozen={frozen} busy={workflow.busy}
-        error={workflow.error} onCommit={commit} onReset={workflow.resetProposal} initialOpen={preview?.openItem ?? null} />
+        error={workflow.error} onCommit={commit} onReset={workflow.resetProposal} initialOpen={preview?.openItem ?? null}
+        onBack={() => setRereading(true)} />
     );
   return (
-    <form className={w.stack} onSubmit={(event) => { event.preventDefault(); propose(); }}>
+    <form className={w.stack} onKeyDown={guardEnter} onSubmit={(event) => { event.preventDefault(); setRereading(false); propose(); }}>
       <fieldset disabled={frozen} className={w.stack} style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
         <label className={w.field}><span>{ru ? "Имя героя" : "The hero's name"}</span>
           <input required maxLength={200} value={name} onChange={(event) => setName(event.target.value)} /></label>
@@ -106,9 +120,12 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
       <p className={w.help}>{ru ? `${dmLabel} соберёт весь лист за один раз — характеристики, умения, заклинания, вещи на кукле, деньги. Обычно минута-две; это платный запрос к модели. Потом всё можно поправить.`
         : `${dmLabel} builds the whole sheet in one pass — scores, skills, spells, things on the doll, money. Usually a minute or two; it is a paid model request. You can change everything afterwards.`}</p>
       <div className={w.footer}>
-        <button type="submit" className={r.btnMain} disabled={frozen || !world || !name.trim() || !description.trim()}>{ru ? "Собрать героя" : "Build the hero"}</button>
+        <button type="submit" className={r.btnMain} disabled={frozen || !world || !name.trim() || !description.trim()}>{hero ? (ru ? "Собрать заново" : "Build again") : ru ? "Собрать героя" : "Build the hero"}</button>
+        {hero && rereading && <button type="button" className={r.btnGhost} onClick={() => setRereading(false)}>{ru ? "К листу героя →" : "Back to the sheet →"}</button>}
+        {hero && rereading && <span className={w.help}>{ru ? "Лист, который собрал ведущий, сохранён; «Собрать заново» — новый платный запрос." : "The sheet the DM built is kept; «Build again» is a new paid request."}</span>}
         {!world && <span className={w.help}>{ru ? "Сначала выбери мир." : "Pick a world first."}</span>}
       </div>
+      {onBack && <div className={w.footer}><button type="button" className={w.link} onClick={onBack}>{ru ? "← Мир" : "← World"}</button></div>}
       {workflow.busy && <p className={w.status} role="status">{ru ? `Ведущий собирает героя… обычно минута-две.` : `The DM is building the hero… usually a minute or two.`}</p>}
       {workflow.pending && !workflow.busy && (
         <div className={w.warn} role="status">
@@ -125,8 +142,10 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
 }
 
 /** The review of a one-pass hero: the sheet, why the button is grey (when it is), «Утвердить героя», «Собрать заново». */
-export function HeroDraftReview({ draft, review, onChange, worldTitle, frozen, busy, error, onCommit, onReset, initialOpen = null }: {
+export function HeroDraftReview({ draft, review, onChange, worldTitle, frozen, busy, error, onCommit, onReset, initialOpen = null, onBack }: {
   initialOpen?: number | null;
+  /** «← Your words»: back to what the owner typed; the sheet stays. */
+  onBack?: () => void;
   draft: { draftId: string; input: CreationDraft["input"]; proposal: HeroProposal };
   review: HeroReview;
   onChange: (review: HeroReview) => void;
@@ -141,7 +160,7 @@ export function HeroDraftReview({ draft, review, onChange, worldTitle, frozen, b
   const ru = language === "ru";
   const blocked = heroBlockedReason(review, language);
   return (
-    <form className={w.stack} onSubmit={(event) => {
+    <form className={w.stack} onKeyDown={guardEnter} onSubmit={(event) => {
       event.preventDefault();
       if (blocked || frozen) return;
       onCommit(parseHeroReview(heroReviewForCommit(review), draft.proposal));
@@ -156,6 +175,7 @@ export function HeroDraftReview({ draft, review, onChange, worldTitle, frozen, b
         <button type="button" className={r.btnGhost} disabled={frozen} onClick={onReset}>{ru ? "Собрать заново" : "Build again"}</button>
         {busy && <span className={w.help} role="status">{ru ? "Создаём кампанию и героя…" : "Creating the campaign and the hero…"}</span>}
       </div>
+      {onBack && <div className={w.footer}><button type="button" className={w.link} disabled={frozen} onClick={onBack}>{ru ? "← Твоё описание героя" : "← Your words"}</button></div>}
       {error && <p className={w.warn} role="alert">{ru ? "Не удалось создать кампанию. Проверь лист и нажми «Утвердить героя» ещё раз." : "The campaign could not be created. Check the sheet and press “Approve the hero” again."}</p>}
     </form>
   );

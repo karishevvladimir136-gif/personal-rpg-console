@@ -62,7 +62,7 @@ test("Ж1: the field beside «Тайны» on the settings and in the wizard —
   assert.match(wizard, /if \(draft\.wishes\.trim\(\)\) await saveWishes\(campaignId, draft\.wishes\);/);
   // The adventure record (which the DM reads every turn and the player's screens show) never takes the wishes.
   assert.match(wizard, /const text = wizardAdventurePremise\(premise, companions, language\)/);
-  assert.match(wizard, /void onSave\(\{ title: [^\n]*, premise: text\.slice\(0, 20000\), pacing \},/, "the adventure's setup carries no wish");
+  assert.match(wizard, /void onSave\(\{ title[^\n]*, premise: text\.slice\(0, 20000\), pacing \},/, "the adventure's setup carries no wish");
   const server = src("src/lib/server/dm-secrets.ts");
   assert.match(server, /rpc\(user\.id, "campaign_wishes", campaignId, "read"\)/);
   assert.match(server, /if \(v\.rebuild !== false && v\.body\.trim\(\) && v\.body\.trim\(\) !== \(was \?\? ""\)\.trim\(\)\) scheduleSecretsPrep\(campaignId, user\.id\);/);

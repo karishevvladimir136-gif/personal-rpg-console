@@ -109,16 +109,50 @@ export function speechLinesOf(narration: string | null | undefined, people: read
   return out;
 }
 
+/** WIZARD_POLISH_1 item 11: a title is not what tells two people apart («Sergeant Doyle» is named «Doyle» in the prose). */
+const TITLES = new Set(["mister", "mrs", "miss", "madam", "sir", "lady", "lord", "captain", "sergeant", "brother", "sister", "father", "mother", "master",
+  "mistress", "doctor", "uncle", "aunt", "господин", "госпожа", "мистер", "миссис", "мисс", "капитан", "сержант", "брат", "сестра", "отец", "мать", "мастер",
+  "доктор", "дядя", "тётя", "тетя"]);
+/** Any word of a person's name that tells them apart (a first name, a surname — stems, as names decline), titles left out
+ * while another word is there. */
+function speakerPattern(name: string): RegExp | null {
+  const words = wordsOf(name).filter((word) => word.length >= 3 && !STOP.has(word));
+  const own = words.filter((word) => !TITLES.has(word));
+  const picked = own.length ? own : words;
+  if (!picked.length) return null;
+  const stems = [...new Set(picked.map((word) => (word.length >= 5 ? `${escape(word.slice(0, -1))}\\p{L}{0,3}` : `${escape(word)}\\p{L}{0,2}`)))];
+  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${stems.join("|")})(?![\\p{L}\\p{N}])`, "iu");
+}
+
+/** A name right after one of these is the object of the sentence («glances at Corwin's table», «turns to Shadowheart»,
+ * «поворачивается к Эдрику»), not the one who speaks. */
+const OBJECT_WORDS = new Set(["at", "to", "toward", "towards", "with", "for", "from", "by", "beside", "behind", "past", "of", "on", "into", "onto", "about",
+  "after", "near", "than", "like", "к", "ко", "на", "у", "с", "со", "за", "для", "от", "о", "об", "обо", "про", "при", "в", "во", "перед", "мимо", "над", "под"]);
+const SUBJECT_PRONOUN = /(?<![\p{L}\p{N}])(?:he|she|they|он|она|они)(?![\p{L}\p{N}])/iu;
+/** Where the text names the person as the one who acts (the first such place), or -1. */
+function subjectAt(text: string, pattern: RegExp): number {
+  for (const match of text.matchAll(new RegExp(pattern.source, "giu"))) {
+    const before = /(\p{L}+)\P{L}*$/u.exec(text.slice(0, match.index))?.[1]?.toLocaleLowerCase() ?? "";
+    if (!OBJECT_WORDS.has(before)) return match.index;
+  }
+  return -1;
+}
+
 /** MERGE_PLAY_2B amendment 12: who speaks in a paragraph — the one person the words outside the speech name, else the one
- * the paragraph before names (a reply on its own line); null when nobody speaks or it is not clear. */
+ * the paragraph before names (a reply on its own line); null when nobody speaks or it is not clear. WIZARD_POLISH_1 item
+ * 11: any person (not only a companion), by any word of the name that tells them apart; a name the sentence acts on
+ * («at Corwin», «to Shadowheart») is not the speaker; a line whose words start from «she»/«he» before any name is the
+ * one the paragraph before named; a line after another line of speech with no name of its own gets no guess (a reply). */
 export function speakerOf<T extends { name: string }>(paragraph: string, previous: string, people: readonly T[]): T | null {
   const { parts, rest } = spoken(paragraph);
   if (!parts.length) return null;
-  const rows = people.map((row) => ({ row, pattern: personPattern(row.name) })).filter((row) => row.pattern);
-  const named = (text: string) => rows.filter((row) => row.pattern!.test(text));
+  const rows = people.map((row) => ({ row, pattern: speakerPattern(row.name) })).filter((row): row is { row: T; pattern: RegExp } => !!row.pattern);
+  const named = (text: string) => rows.map((row) => ({ row: row.row, at: subjectAt(text, row.pattern) })).filter((row) => row.at >= 0);
   const here = named(rest);
-  if (here.length === 1) return here[0].row;
-  if (here.length > 1) return null;
+  const pronoun = SUBJECT_PRONOUN.exec(rest)?.index ?? -1;
+  const first = Math.min(...here.map((row) => row.at));
+  if (here.length && !(pronoun >= 0 && pronoun < first)) return here.length === 1 ? here[0].row : null;
+  if (spoken(previous).parts.length) return null;
   const before = named(previous);
   return before.length === 1 ? before[0].row : null;
 }

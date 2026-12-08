@@ -126,14 +126,14 @@ test("D UI: the kind picker — a thing no slot takes asks for its kind; the cho
   const data = world([thing("boots", "Сапоги скорохода", "misc"), thing("ring", "Кольцо", "jewelry"), thing("knife", "Нож", "weapon", { owner_entity_id: "bram", storage_id: "bag-bram" })]);
   const asked = planEquip(data, "boots", "hero", {}, ctx());
   assert.equal(asked.ok, false);
-  assert.equal(asked.kinds.length, 11, "the eleven kinds");
+  assert.equal(asked.kinds.length, 12, "the twelve kinds (WIZARD_POLISH_1: and the focus)");
   const plan = ok(planEquip(data, "boots", "hero", { kind: "clothing" }, ctx()));
   assert.equal(plan.steps.length, 1);
   assert.deepEqual(pick(plan.steps[0].payload, ["category", "equipped_slot"]), { category: "clothing", equipped_slot: "boots" });
   assert.deepEqual(plan.steps[0].payload.detail.history.map((entry) => entry.event), ["owner_kind", "owner_equipped"]);
   const wrongSlot = planEquip(data, "ring", "hero", { slot: "hand" }, ctx());
   assert.equal(wrongSlot.ok, false, "a ring dropped on the main hand");
-  assert.deepEqual(wrongSlot.kinds, ["weapon", "tool"]);
+  assert.deepEqual(wrongSlot.kinds, ["weapon", "focus", "tool"], "WIZARD_POLISH_1: the main hand holds a focus too");
   const kindOnly = ok(planKind(data, "boots", "gear", ctx()));
   assert.equal(kindOnly.steps[0].payload.category, "gear");
   // A thing from another's bag: it moves to the wearer's bag and goes on in the same save (the server equips from the wearer's bag).

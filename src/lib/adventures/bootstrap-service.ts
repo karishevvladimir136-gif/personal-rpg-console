@@ -104,7 +104,8 @@ export function createBootstrapService(
   afterCreation?: (created: { campaignId: string; world: import("./contracts.ts").PublicWorld }) => Promise<void>,
   // Fix S4 11l: after a committed opening (a companion it brought in takes its numbers from the hero's sheet); the
   // opening stands without it.
-  afterOpening?: (opened: { campaignId: string }) => Promise<void>,
+  // WIZARD_POLISH_1 item 12: with the adventure catalog the commit returned (the journal's first page reads its premise).
+  afterOpening?: (opened: { campaignId: string; catalog: import("./contracts.ts").AdventureCatalog }) => Promise<void>,
 ) {
   return {
     async perform(value: BootstrapCommand): Promise<unknown> {
@@ -191,10 +192,11 @@ export function createBootstrapService(
       }
       const r = object(result, ["requestId", "snapshot"]);
       ensure(r.requestId === command.input.requestId);
-      if (afterOpening) await afterOpening({ campaignId: campaignId! }).catch(() => undefined);
+      const catalog = parseAdventureCatalog(r.snapshot, campaignId!);
+      if (afterOpening) await afterOpening({ campaignId: campaignId!, catalog }).catch(() => undefined);
       return {
         requestId: uuid(r.requestId),
-        snapshot: parseAdventureCatalog(r.snapshot, campaignId!),
+        snapshot: catalog,
       };
     },
   };

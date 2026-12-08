@@ -6,7 +6,7 @@
 // MERGE_PLAY_2 a4.2 / a4.3: on «Use this look» the browser reads the picked picture's palette (eight swatches) and its mean
 // saturation and value on a canvas and sends them with the pick; the server keeps them beside the style picture and makes
 // the map twin (the same world from above, about $0.15, once). The swatches are shown under the saved line.
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { defaultPicturesTransport, lookFromImage, type PicturesTransport } from "../../lib/ui/pictures-client";
 import { LOOK_FIXTURE_WORDS, LOOK_MAX_CHARS, LOOK_PRICE_USD_MICROS, LOOK_SEEDS, MAP_TWIN_PRICE_USD_MICROS, lookWords, type LookCandidates } from "../../lib/visual-frame/look";
 import { colourName, type Swatch } from "../../lib/visual-frame/palette";
@@ -21,18 +21,37 @@ export const PREVIEW_LOOK: LookCandidates = {
   costUsdMicros: 0,
 };
 
-export function LookOfWorld({ language, campaignId, preview, transport, initialWords = "", onSaved }: {
+/** WIZARD_POLISH_1 item 4: the look step's state, kept by the wizard in its draft — the three pictures drawn, the pick, the
+ * saved line — so going back and forward shows them again with no redraw and no charge. */
+export type LookDraft = { words: string; made: LookCandidates | null; picked: string | null; saved: boolean; palette: Swatch[] | null };
+const lookKey = (campaignId: string) => `rpg:wizard:look:${campaignId}`;
+/** The draft as this tab kept it (a reload of the DM step); null when there is none or it does not read. */
+export function readLookDraft(campaignId: string): LookDraft | null {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(lookKey(campaignId)) ?? "null") as LookDraft | null;
+    return value && typeof value.words === "string" && (value.made === null || Array.isArray(value.made?.candidates)) ? value : null;
+  } catch { return null; }
+}
+export function writeLookDraft(campaignId: string, value: LookDraft) {
+  // Three pictures as data URLs fit the tab's storage; when they do not, the draft is still kept in memory.
+  try { sessionStorage.setItem(lookKey(campaignId), JSON.stringify(value)); } catch { /* kept in memory */ }
+}
+
+export function LookOfWorld({ language, campaignId, preview, transport, initialWords = "", onSaved, draft, onDraft }: {
   language: "en" | "ru"; campaignId: string | null; preview?: boolean; transport?: LookTransport; initialWords?: string; onSaved?: () => void;
+  /** The wizard's kept draft and where each change goes (item 4). */
+  draft?: LookDraft | null; onDraft?: (draft: LookDraft) => void;
 }) {
   const ru = language === "ru";
   const send = (transport ?? defaultPicturesTransport).send;
-  const [words, setWords] = useState(initialWords);
-  const [made, setMade] = useState<LookCandidates | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
-  const [saved, setSaved] = useState(false);
+  const [words, setWords] = useState(draft?.words ?? initialWords);
+  const [made, setMade] = useState<LookCandidates | null>(draft?.made ?? null);
+  const [picked, setPicked] = useState<string | null>(draft?.picked ?? null);
+  const [saved, setSaved] = useState(draft?.saved ?? false);
   const [busy, setBusy] = useState<"draw" | "save" | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [palette, setPalette] = useState<Swatch[] | null>(null);
+  const [palette, setPalette] = useState<Swatch[] | null>(draft?.palette ?? null);
+  useEffect(() => { onDraft?.({ words, made, picked, saved, palette }); }, [words, made, picked, saved, palette, onDraft]);
   const valid = lookWords(words) !== null;
   const price = `$${((LOOK_PRICE_USD_MICROS * LOOK_SEEDS.length) / 1e6).toFixed(2)}`;
   const twinPrice = `$${(MAP_TWIN_PRICE_USD_MICROS / 1e6).toFixed(2)}`;

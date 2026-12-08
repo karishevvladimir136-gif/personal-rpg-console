@@ -4,7 +4,7 @@
 // 3 Приключение (what we play, the pace, who goes with the hero; the whole text reaches every turn),
 // 4 Ведущий (model, depth range, «Что мне нравится», voice samples), 5 Первая сцена (the DM proposes the opening from
 // all of it; its people become records; the owner's answers reach them; «Играть»).
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { AdventureCatalog, AdventurePacing, PublicWorld, WorldCatalog } from "../../lib/adventures/contracts";
 import type { BootstrapTransport, CreationDraft, OpeningDraft, StartCommand } from "../../lib/adventures/bootstrap-contracts";
@@ -14,7 +14,7 @@ import {
   versionAdventureAttempt,
   type AdventureTransport,
 } from "../../lib/adventures/client";
-import { depthRangeLabel, wizardAdventurePremise, wizardAdventureSetup, wizardSteps } from "../../lib/adventures/wizard-text";
+import { depthRangeLabel, wizardAdventurePremise, wizardAdventureSetup, wizardAdventureTitle, wizardSteps } from "../../lib/adventures/wizard-text";
 import { dmTurnModels, loadDmSettings, saveDmSettings, type DmSettings } from "../../lib/gameplay/dm-settings-client";
 import { DEFAULT_DEPTH_RANGE, EFFORT_ORDER, type DepthRange } from "../../lib/gameplay/dm-loop/depth";
 import { loadCampaign, readJson } from "../../lib/persistence/client";
@@ -24,8 +24,10 @@ import { WorldPicker } from "../adventures/worlds";
 import { adventureText } from "../adventures/text";
 import { Plate, Segmented, registry as r } from "../registry/primitives";
 import { OWNER_WISHES_MAX_CHARS } from "../registry/owner-secrets";
-import { HeroStep, type HeroCreated } from "./hero-step";
-import { LookOfWorld } from "./look-step";
+import { HeroStep, type HeroCreated, type HeroWords } from "./hero-step";
+import { HeroSheetReview } from "./hero-sheet";
+import { LookOfWorld, readLookDraft, writeLookDraft, type LookDraft } from "./look-step";
+import { guardEnter } from "../../lib/ui/enter-guard";
 import { OpeningBootstrap } from "./opening";
 import lib from "../registry/library.module.css";
 import w from "./wizard.module.css";
@@ -89,6 +91,14 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
   const [start, setStart] = useState<StartCommand | null>(null);
   // The adventure step's fields survive going back and forth between the steps.
   const [adventureDraft, setAdventureDraft] = useState<AdventureDraft | null>(null);
+  // WIZARD_POLISH_1 items 2 and 4: what the hero step's fields hold, and the three looks drawn on the DM step (kept in
+  // the draft: going back and forward shows them again — no redraw, no charge).
+  const [heroWords, setHeroWords] = useState<HeroWords | null>(null);
+  const [look, setLook] = useState<LookDraft | null>(null);
+  const keepLook = useCallback((value: LookDraft) => {
+    setLook(value);
+    if (!preview && created) writeLookDraft(created.campaignId, value);
+  }, [preview, created]);
   const world: PublicWorld | null = catalogWorlds?.worlds.find((row) => row.id === worldId) ?? null;
   const entry = dmTurnModels.find((row) => row.modelId === model) ?? dmTurnModels[0];
   // Fix S3 item 3: the rules system the world's description names — the server gives it to the campaign at creation.
@@ -101,6 +111,7 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
     if (!saved) return;
     queueMicrotask(() => {
       setCreated(saved.hero);
+      setLook(readLookDraft(saved.campaignId));
       setAdventureId(saved.adventureId);
       setDmSaved(saved.dmSaved);
       setStep(saved.adventureId ? (saved.dmSaved ? 4 : 3) : 2);
@@ -140,7 +151,17 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
       <div className={lib.newLayout}>
         <section className={lib.newMain} aria-label={steps[step].title}>
           {error && <p className={w.warn} role="alert">{error}</p>}
-          {step === 0 && (
+          {step === 0 && created && (
+            // WIZARD_POLISH_1 item 2: back on the world once the campaign exists — its world is fixed; shown, not changed.
+            <div className={w.stack} data-made-world="">
+              <h2 className={r.h2}>{ru ? "Где будет история?" : "Where does the story happen?"}</h2>
+              <p className={w.lead}><b>{world?.title ?? readProgressTitle()}</b></p>
+              {world?.premise && <p className={w.help} style={{ whiteSpace: "pre-wrap" }}>{world.premise.slice(0, 600)}{world.premise.length > 600 ? "…" : ""}</p>}
+              <p className={w.help}>{ru ? "Мир кампании закреплён, когда герой утверждён. Другой мир — это новая кампания." : "The campaign's world is fixed once the hero is approved. Another world is a new campaign."}</p>
+              <div className={w.footer}><button type="button" className={r.btnMain} onClick={() => setStep(1)}>{ru ? "Дальше →" : "Next →"}</button></div>
+            </div>
+          )}
+          {step === 0 && !created && (
             <div className={w.stack}>
               <h2 className={r.h2}>{ru ? "Где будет история?" : "Where does the story happen?"}</h2>
               <WorldPicker language={language} wizard worldId={worldId} disabled={false} onSelect={setWorldId} onCatalog={setCatalogWorlds}
@@ -151,22 +172,41 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
               </div>
             </div>
           )}
-          {step === 1 && (
+          {step === 1 && created && (
+            // WIZARD_POLISH_1 item 2: back on the hero once he is approved — the sheet as approved, read-only (the campaign
+            // exists; the Character screen changes it in play).
+            <div className={w.stack} data-made-hero="">
+              <h2 className={r.h2}>{ru ? "Кто твой герой?" : "Who is your hero?"}</h2>
+              <p className={w.lead}>{ru ? `Герой утверждён: ${[created.name, created.role].filter(Boolean).join(" · ")}. Кампания создана — лист меняется на экране «Персонаж» во время игры.`
+                : `The hero is approved: ${[created.name, created.role].filter(Boolean).join(" · ")}. The campaign exists — the sheet changes on the Character screen in play.`}</p>
+              {created.review && (
+                <fieldset disabled style={{ border: 0, margin: 0, padding: 0, minWidth: 0 }}>
+                  <HeroSheetReview value={created.review} onChange={() => {}} language={created.language} questions={[]} notes={[]} />
+                </fieldset>
+              )}
+              <div className={w.footer}>
+                <button type="button" className={r.btnMain} onClick={() => setStep(2)}>{ru ? "Дальше →" : "Next →"}</button>
+                <button type="button" className={w.link} onClick={() => setStep(0)}>{ru ? "← Мир" : "← World"}</button>
+              </div>
+            </div>
+          )}
+          {step === 1 && !created && (
             <div className={w.stack}>
               <h2 className={r.h2}>{ru ? "Кто твой герой?" : "Who is your hero?"}</h2>
               <HeroStep language={language} world={world} persistPending={!preview} transport={bootstrapTransport} preview={preview?.heroDraft ? { draft: preview.heroDraft, openItem: preview.openItem ?? null } : null}
-                dmLabel={dmTurnModels[0].label} onDirty={setDirty}
+                dmLabel={dmTurnModels[0].label} onDirty={setDirty} words={heroWords} onWords={setHeroWords} onBack={() => setStep(0)}
                 onCreated={async (hero) => {
                   setCreated(hero);
                   if (!preview) writeProgress({ campaignId: hero.campaignId, hero, worldTitle: world?.title ?? "", adventureId: null, dmSaved: false });
                   setStep(2);
                   await onCreated();
                 }} />
-              <div className={w.footer}><button type="button" className={w.link} onClick={() => setStep(0)}>{ru ? "← Другой мир" : "← Another world"}</button></div>
             </div>
           )}
           {step === 2 && (
             <AdventureStep language={language} initial={adventureDraft ?? (preview?.adventure ? { ...preview.adventure, pace: "evening", custom: "", wishes: "" } : null)} busy={busy} hasPrepared={!!adventureId}
+              campaignTitle={created?.title || (catalog?.adventures.find((row) => row.id === adventureId)?.title ?? "")}
+              onDraft={setAdventureDraft} onBack={() => setStep(1)}
               onSave={async (setup, draft) => {
                 setAdventureDraft(draft);
                 if (preview || !campaignId) { setStep(3); return; }
@@ -226,7 +266,7 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
                   : "Passages of prose you like (written in the campaign settings): «Five» — five different ones for a session, «All» — the whole bank."}</p>
               </div>
               {/* ENGINE_2D_3A: the owner's look of the world, three candidates, the pick stored as the campaign's style. */}
-              <LookOfWorld language={language} campaignId={campaignId} preview={!!preview} />
+              <LookOfWorld language={language} campaignId={campaignId} preview={!!preview} draft={look} onDraft={keepLook} />
               <div className={w.footer}>
                 <button type="button" className={r.btnMain} disabled={busy} onClick={() => void (async () => {
                   if (preview || !campaignId) { setDmSaved(true); setStep(4); return; }
@@ -279,9 +319,10 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
                     } finally { setBusy(false); }
                   })()}>{ru ? "Предложить первую сцену" : "Propose the first scene"}</button>
                   <span className={w.help}>{ru ? "Это платный запрос к модели ведущего, обычно меньше минуты." : "A paid request to the DM's model, usually under a minute."}</span>
-                  <button type="button" className={w.link} onClick={() => setStep(3)}>{ru ? "← Ведущий" : "← DM"}</button>
                 </div>
               )}
+              {/* WIZARD_POLISH_1 item 2: «←» on the last step too, the proposed opening kept (it stays in this tab's draft). */}
+              <div className={w.footer}><button type="button" className={w.link} onClick={() => setStep(3)}>{ru ? "← Ведущий" : "← DM"}</button></div>
             </div>
           )}
         </section>
@@ -315,31 +356,35 @@ async function saveWishes(campaignId: string, body: string) {
 const PACES: AdventurePacing["kind"][] = ["quick", "evening", "mini_arc", "open", "custom"];
 // Fix S3-accept Ж1: `wishes` — «Пожелания к приключению», owner-only; saved to the DM-only store, never into the adventure.
 type AdventureDraft = { title: string; premise: string; companions: string; pace: AdventurePacing["kind"]; custom: string; wishes: string };
-function AdventureStep({ language, initial, busy, hasPrepared, onSave }: {
+// WIZARD_POLISH_1 item 2: «← Hero», and the fields are kept as they are typed (item 1: no second title, wizard-text.ts).
+function AdventureStep({ language, initial, busy, hasPrepared, onSave, campaignTitle, onDraft, onBack }: {
   language: Lang; initial: AdventureDraft | null; busy: boolean; hasPrepared: boolean;
   onSave: (setup: { title: string; premise: string; pacing: AdventurePacing }, draft: AdventureDraft) => Promise<void>;
+  campaignTitle: string;
+  onDraft: (draft: AdventureDraft) => void;
+  onBack: () => void;
 }) {
   const ru = language === "ru";
   const t = adventureText(language);
-  const [title, setTitle] = useState(initial?.title ?? (ru ? "Первое приключение" : "First adventure"));
+  const title = wizardAdventureTitle(campaignTitle, language);
   const [premise, setPremise] = useState(initial?.premise ?? "");
   const [companions, setCompanions] = useState(initial?.companions ?? "");
   const [pace, setPace] = useState<AdventurePacing["kind"]>(initial?.pace ?? "evening");
   const [custom, setCustom] = useState(initial?.custom ?? "");
   const [wishes, setWishes] = useState(initial?.wishes ?? "");
   const paceLabel = (kind: AdventurePacing["kind"]) => ({ quick: t.quick, evening: t.evening, mini_arc: t.mini, open: t.open, custom: t.custom }[kind]);
+  useEffect(() => { onDraft({ title, premise, companions, pace, custom, wishes }); }, [title, premise, companions, pace, custom, wishes, onDraft]);
   return (
-    <form className={w.stack} onSubmit={(event) => {
+    <form className={w.stack} onKeyDown={guardEnter} onSubmit={(event) => {
       event.preventDefault();
       const text = wizardAdventurePremise(premise, companions, language) || wizardAdventureSetup({ choice: "dm", phrase: "" }, language).premise;
       // A custom pace needs its words; without them the adventure is open-ended.
       const pacing: AdventurePacing = pace === "custom" ? (custom.trim() ? { kind: "custom", custom: custom.trim() } : { kind: "open", custom: null }) : { kind: pace, custom: null };
-      void onSave({ title: title.trim() || (ru ? "Первое приключение" : "First adventure"), premise: text.slice(0, 20000), pacing },
+      void onSave({ title, premise: text.slice(0, 20000), pacing },
         { title, premise, companions, pace, custom, wishes });
     }}>
       <h2 className={r.h2}>{ru ? "Во что играем?" : "What do we play?"}</h2>
-      <label className={w.field}><span>{ru ? "Название приключения" : "Adventure title"}</span>
-        <input maxLength={200} value={title} onChange={(event) => setTitle(event.target.value)} /></label>
+      <p className={w.help} data-adventure-title="">{ru ? `Первое приключение кампании «${title}».` : `The first adventure of “${title}”.`}</p>
       <label className={w.field}><span>{ru ? "Во что играем" : "What we play"}</span>
         <textarea rows={8} style={{ minHeight: 200 }} maxLength={19000} value={premise} onChange={(event) => setPremise(event.target.value)}
           placeholder={ru ? "Завязка своими словами: где начинаем, какое дело, чего хочется — сколько угодно подробностей. Пусто — ведущий выберет начало сам."
@@ -361,6 +406,7 @@ function AdventureStep({ language, initial, busy, hasPrepared, onSave }: {
         <button type="submit" className={r.btnMain} disabled={busy}>{busy ? (ru ? "Сохраняем…" : "Saving…") : ru ? "Дальше →" : "Next →"}</button>
         {hasPrepared && <span className={w.help}>{ru ? "Приключение уже сохранено; изменения заменят его текст." : "The adventure is saved; changes replace its text."}</span>}
       </div>
+      <div className={w.footer}><button type="button" className={w.link} onClick={onBack}>{ru ? "← Герой" : "← Hero"}</button></div>
     </form>
   );
 }

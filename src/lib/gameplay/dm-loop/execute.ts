@@ -7,7 +7,7 @@ import { ERRAND_OFFERED_KEY } from "./clock.ts";
 import { randomInt } from "node:crypto";
 import type { JsonObject, TurnInput } from "../contracts.ts";
 import type { Entity, EquipmentSlot, Item, ItemDetail, PublicProfile, Quest, QuestDetail, Storage } from "../../persistence/contracts.ts";
-import { ITEM_KINDS, SLOT_REMAP, coinOf, counterLabel, counterLabelled, equipPlan, equippedBonuses, needsUniversalSlots, potionCounter, sameStack,
+import { ITEM_KINDS, SLOT_REMAP, chargesFromText, coinOf, obviousKind, preparedCount, counterLabel, counterLabelled, equipPlan, equippedBonuses, needsUniversalSlots, potionCounter, sameStack,
   universalSlots, walletOfStorage, counterKeyOf, itemMechanics, itemRuleOf, ruleLine, type ItemRevisedFrom } from "../../inventory/model.ts";
 import type { CheckAddend, RecordChange, RecordedCheck, RuntimeSource } from "../server-contracts.ts";
 import { recordServerRoll, stableGameplayId, withNatural } from "../dice.ts";
@@ -824,14 +824,17 @@ function giveGear(shadow: ShadowState, entity: Entity, gear: unknown): { created
   let owner = ensureUniversalSlots(shadow, entity);
   const storageId = shadow.storageFor(owner).id;
   for (const [index, raw] of (gear as Record<string, unknown>[]).slice(0, 12).entries()) {
-    const name = str(raw.name), kind = str(raw.kind);
-    if (!name || !(ITEM_KINDS as readonly string[]).includes(kind)) continue;
+    const name = str(raw.name), given = str(raw.kind);
+    if (!name || !(ITEM_KINDS as readonly string[]).includes(given)) continue;
+    // WIZARD_POLISH_1 items 7–8: a rod or a wand is a focus, goggles an accessory; charges in its words become its charges.
+    const kind = obviousKind(name, given) ?? given;
+    const charges = ["consumable", "ammunition"].includes(kind) ? null : chargesFromText(`${name}. ${str(raw.properties)}`);
     const quantity = Math.max(1, Math.min(L.maxItemQuantity, int(raw.quantity) ?? 1));
     const id = shadow.newId(`gear:${owner.id}:${index}:${name}`);
     if (shadow.item(id)) continue;
     shadow.apply({ family: "items", id, expectedRevision: null, values: { name, category: kind, quantity, description: "", mechanics: str(raw.properties),
       owner_entity_id: owner.id, storage_id: storageId, equipped_entity_id: null, equipped_slot: null,
-      detail: withHistory({}, shadow.now, "created", shadow.snapshot.settings.values.language === "ru" ? "снаряжение" : "gear") as unknown as JsonObject } });
+      detail: withHistory(charges ? { charges } as ItemDetail : {}, shadow.now, "created", shadow.snapshot.settings.values.language === "ru" ? "снаряжение" : "gear") as unknown as JsonObject } });
     created.push(name);
     if (raw.equipped === true) {
       owner = shadow.entity(owner.id)!;
@@ -891,6 +894,12 @@ function upsertCharacter(shadow: ShadowState, args: Args, ctx: ToolContext): DmL
       reject(reason.length > 0, "A change of the hero's sheet or conditions needs a reason (shown to the player).");
       const before = entity.character_sheet as AnySheet | null | undefined;
       const sheet = patch ? sheetAfter(before, patch, ctx.language) : null;
+      // WIZARD_POLISH_1 item 6: the class's maximum of prepared spells is a guard — a call that prepares more is refused.
+      if (sheet && typeof sheet.preparedMax === "number") {
+        const now = preparedCount(sheet.spells), was = preparedCount((before as { spells?: unknown[] } | null | undefined)?.spells);
+        reject(now <= sheet.preparedMax || now <= was, `${entity.name} prepares at most ${sheet.preparedMax} spells; this call leaves ${now} prepared.`,
+          "Unprepare as many as you prepare (prepared: false), or set preparedMax with a reason when the class allows more.");
+      }
       if (sheet || conditions) shadow.apply(entityChange(shadow, entity, { ...(sheet ? { character_sheet: sheet as unknown as JsonObject } : {}), ...(conditions ? { conditions } : {}) }));
       const ru = ctx.language === "ru";
       // The chip names the call's change, not the one-time conversion of the prose it started from.
@@ -1284,8 +1293,11 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
   if (action === "create") {
     const name = str(args.name);
     reject(name.length > 0, "item create needs a name.");
-    const category = str(args.category);
-    reject((ITEM_CATEGORIES as readonly string[]).includes(category), `item create needs a category: ${ITEM_CATEGORIES.join(", ")}.`);
+    const given = str(args.category);
+    reject((ITEM_CATEGORIES as readonly string[]).includes(given), `item create needs a category: ${ITEM_CATEGORIES.join(", ")}.`);
+    // WIZARD_POLISH_1 item 8: an obvious kind wins over the call's (a rod filed as an accessory is a focus, goggles filed
+    // as gear an accessory worn on the head); the receipt says so.
+    const category = obviousKind(name, given) ?? given;
     const quantity = int(args.quantity) ?? 1;
     reject(shadow.counters.itemsCreated < turnItemCap(ctx.limits),
       `This turn already created ${turnItemCap(ctx.limits)} items, the campaign's limit per turn (two batches of ${ctx.limits.itemsPerTurn}).`,
@@ -1298,10 +1310,14 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     const rarity = args.rarity !== undefined ? str(args.rarity) : null;
     reject(rarity === null || (ITEM_RARITIES as readonly string[]).includes(rarity), `rarity: ${ITEM_RARITIES.join(", ")}.`);
     const detail = mechanicsDetail(args, {});
+    // WIZARD_POLISH_1 item 7: charges its words name («7 charges», «1/day», «recharges at dawn») become its charges.
+    const textCharges = args.charges === undefined && !["consumable", "ammunition"].includes(category)
+      ? chargesFromText(`${name}. ${str(args.properties)} ${str(args.description)}`) : null;
+    if (textCharges) (detail as ItemDetail & { charges?: { value: number; max: number } }).charges = textCharges;
     // Fix run D (§6): an identical stack of the same holder grows instead of a second stack.
     const probe = { id, campaign_id: shadow.campaignId, revision: 0, updated_at: "", name, category, quantity, description: str(args.description), mechanics: str(args.properties),
       owner_entity_id: destination.entity?.id ?? null, storage_id: destination.storageId, equipped_entity_id: null, equipped_slot: null, rarity: rarity as Item["rarity"], detail } as Item;
-    const stack = MECHANIC_FIELDS.some((field) => args[field] !== undefined) ? null : stackFor(shadow, probe);
+    const stack = MECHANIC_FIELDS.some((field) => args[field] !== undefined) || textCharges ? null : stackFor(shadow, probe);
     // MERGE_PLAY_2 a2: what the holder already had of it (by name), before this record.
     const heldBefore = destination.entity ? heldCount(shadow, destination.entity.id, name) : 0;
     const already = heldBefore > 0 ? `; ${destination.label} already had ${heldBefore} × ${name} — if this is the same thing, nothing new was gained` : "";
@@ -1319,7 +1335,8 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
       equipped_entity_id: null, equipped_slot: null, ...(rarity ? { rarity } : {}),
       detail: withHistory(detail, shadow.now, "created", str(args.description)) as unknown as JsonObject } });
     shadow.bindLocalKey(key, { family: "items", id });
-    return ok({ id, localKey: key, name, category, quantity, owner: destination.label, ...(rarity ? { rarity } : {}) }, `${destination.label} gets ${name}${quantity > 1 ? ` ×${quantity}` : ""}${already}`,
+    return ok({ id, localKey: key, name, category, quantity, owner: destination.label, ...(rarity ? { rarity } : {}),
+      ...(category !== given ? { filedAs: `${category} (not ${given})` } : {}), ...(textCharges ? { charges: textCharges } : {}) }, `${destination.label} gets ${name}${quantity > 1 ? ` ×${quantity}` : ""}${already}`,
       null, arrivalLine(shadow, l, destination, name, quantity, heldBefore));
   }
   let item = itemOf(shadow, args.itemRef, "itemRef");

@@ -66,6 +66,40 @@ Branch `claude/maps-2` from `origin/claude/play-3` at 26d79826 (MERGE_ROUND_1's 
 - **Needs the owner:** apply two additive migrations (`202612090201`, `202612090211`), plus the questions at the end
   of the report.
 
+## WIZARD_POLISH_1 — the wizard, the sheet, the slots, the journal's first page, the speaker's face (`claude/wizard-polish-1`) — 2026-12-08
+
+Branch `claude/wizard-polish-1` from `origin/claude/play-3` at 26d79826. Parts 1–5 of `docs/stages/WIZARD_POLISH_1.md`
+done; **owner acceptance pending**. Report `docs/runs/wizard-polish-1-report.md`; progress `-progress.md`.
+Spend $0.862 of $1.5. On c1e3f468: typecheck 0, lint 0 warnings, build ok, full suite 3,411 passed, 0 failed, 28 skipped.
+
+- **The wizard:**
+  - the title is asked once;
+  - «←» on every step keeps what was entered;
+  - Enter never submits;
+  - the three looks are kept;
+  - the opening's hour line comes from its words (Haiku only when no word names it).
+- **Sheet and inventory:**
+  - the prepared-spells maximum is a guard;
+  - charges read from an item's words become counters;
+  - a new kind `focus` for the hands; Head takes accessories; a one-time «Refile» chip for older records;
+  - companion tiles wrap, with «Passive perception», and the subtitle carries the class;
+  - each spell-card field sits on one line;
+  - migration `202612090201_wizard_polish_1_focus.sql`.
+- **The speaker's face chip** before each line of speech, in all four layouts.
+- **The journal's first page:**
+  - one Haiku call after the opening writes the quest and the leads, each pinned, through «opening.journal»
+    (migration `202612090202_wizard_polish_1_journal_seed.sql`);
+  - the layer-1 line for leads (`MAP_RECORDS` + RU) makes a lead named in prose a thread in the same turn — it missed
+    without the line and was written with it.
+- **Areas:**
+  - `src/components/bootstrap/*`, `src/lib/adventures/{opening-hour,journal-seed}.ts`;
+  - `src/lib/server/{haiku-call,journal-seed,adventure-bootstrap}.ts`;
+  - `src/lib/inventory/{model,grid,owner-moves,sheet}.ts`, `src/components/bootstrap/hero-sheet.tsx`,
+    `src/components/registry/{inventory-grid,character-screen,spells-tab}.tsx`;
+  - `src/components/play-surface/ribbon-model.ts`, `src/components/narration-names.tsx`;
+  - `src/lib/gameplay/dm-loop/roles{,-ru}.ts`;
+  - `scripts/wizard-polish-1/*`.
+
 ## VIEWS_1 — the three views of the game screen (`claude/views-1`) — 2026-12-08
 
 Branch `claude/views-1` from `origin/claude/play-2b`, with hotfix f528635e (fast-forward). Implementation complete

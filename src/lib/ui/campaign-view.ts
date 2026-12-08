@@ -259,6 +259,37 @@ export function sheetOf(entity: Pick<Entity, "character_sheet" | "stats">): Shee
   };
 }
 
+// --- WIZARD_POLISH_1 item 9: the companion sheet's subtitle and its perception plate --------------------------------
+const CLASS_WORDS: [RegExp, string, string][] = ([
+  ["fighter|воин|боец|бойц", "Fighter", "Воин"], ["wizard|волшебни[кц]", "Wizard", "Волшебник"], ["rogue|плут", "Rogue", "Плут"],
+  ["cleric|жрец|жриц", "Cleric", "Жрец"], ["ranger|следопыт", "Ranger", "Следопыт"], ["paladin|паладин", "Paladin", "Паладин"],
+  ["barbarian|варвар", "Barbarian", "Варвар"], ["bard|бард", "Bard", "Бард"], ["druid|друид", "Druid", "Друид"],
+  ["monk|монах", "Monk", "Монах"], ["sorcerer|чародей", "Sorcerer", "Чародей"], ["warlock|колдун", "Warlock", "Колдун"],
+  ["artificer|изобретател", "Artificer", "Изобретатель"],
+] as const).map(([words, en, ru]) => [new RegExp(`(^|[^\\p{L}])(${words})\\p{L}{0,2}($|[^\\p{L}])`, "iu"), en, ru]);
+const ordinalEn = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
+/** The class a record names when its sheet keeps none: a 5e class word in its description (one word, else nothing). */
+export function classOf(entity: Pick<Entity, "details" | "character_sheet">, language: unknown): string | null {
+  const role = sheetOf({ character_sheet: entity.character_sheet, stats: {} }).role;
+  if (role) return role;
+  const found = CLASS_WORDS.filter(([pattern]) => pattern.test(entity.details ?? ""));
+  return found.length === 1 ? found[0][language === "ru" ? 2 : 1] : null;
+}
+/** The sheet's subtitle: «Fighter, 7th level» («Воин, 7-й уровень»); a role that already says its level stands alone
+ * («Wizard, 10th level, School of Evocation»); no class — «Level 7»; the tier after a dot. */
+export function sheetSubtitle(entity: Pick<Entity, "details" | "character_sheet" | "stats">, language: unknown): string {
+  const sheet = sheetOf(entity);
+  const ru = language === "ru";
+  const role = classOf(entity, language);
+  const level = sheet.level;
+  const saysLevel = !!role && /(level|уровень|\d+(st|nd|rd|th)\b|\d+-?й)/iu.test(role);
+  const main = role && level !== null && !saysLevel ? (ru ? `${role}, ${level}-й уровень` : `${role}, ${ordinalEn(level)} level`)
+    : role ?? (level !== null ? (ru ? `Уровень ${level}` : `Level ${level}`) : null);
+  return [main, sheet.tier].filter(Boolean).join(" · ");
+}
+const PERCEPTION_KEY = /^(perception|восприятие|wis_perception)$/i;
+const PASSIVE_KEY = /^(passive_perception|passive|пассивное_восприятие|passive perception)$/i;
+
 /** One plate of the sheet's numbers: its label (already in the language when `translated`, else the English source
  * phrase for the catalogue), its value, and how it is made (the hover / tap line), when the rules module knows. */
 export type Plate = { key: string; label: string; value: string | number; text: string | null; translated: boolean };
@@ -285,6 +316,17 @@ export function sheetPlates(data: Pick<CampaignSnapshot, "items" | "settings" | 
     if (sheet.speed) plates.push({ key: "speed", label: "Speed", value: sheet.speed, text: null, translated: false });
   }
   for (const [key, value] of stats.filter(([key, value]) => value !== 0 && key !== "ac_manual" && !(derived && RULED_STATS.test(key)))) {
+    // WIZARD_POLISH_1 item 9: a «Perception» stat is a skill bonus the skill line already gives — the plate is passive
+    // perception (10 + the bonus) and says so; a recorded passive score keeps its number under that name.
+    if (PERCEPTION_KEY.test(key) || PASSIVE_KEY.test(key)) {
+      if (plates.some((plate) => plate.key === "passive")) continue;
+      const ru = data.campaign.language === "ru";
+      const passive = PASSIVE_KEY.test(key) || value >= 10 ? value : 10 + value;
+      plates.push({ key: "passive", label: ru ? "Пасс. восприятие" : "Passive perception", value: passive, translated: true,
+        text: passive === value ? (ru ? `${value} по листу` : `${value} from the sheet`)
+          : `10 ${value >= 0 ? "+" : "−"} ${Math.abs(value)} (${ru ? "Восприятие" : "Perception"} ${signed(value)})` });
+      continue;
+    }
     const label = statLabel(key);
     if (!plates.some((plate) => plate.label === label)) plates.push({ key, label, value, text: null, translated: false });
   }

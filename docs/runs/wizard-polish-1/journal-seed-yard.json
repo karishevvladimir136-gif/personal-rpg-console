@@ -1,0 +1,203 @@
+{
+ "id": "yard",
+ "what": "the owner-shaped fixture (a clerk, a ledger, a knot)",
+ "dry": false,
+ "input": {
+  "language": "en",
+  "hero": {
+   "name": "Edric Vane",
+   "sheet": "Edric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles"
+  },
+  "premise": {
+   "title": "First Adventure",
+   "text": "The Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation."
+  },
+  "opening": "Fog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?"
+ },
+ "request": {
+  "system": "You open the journal of a tabletop role-playing campaign — the hero's own notebook — at the moment the first scene is approved. From three texts — the hero's sheet (the player's own words about the hero), the adventure's premise (what the table agreed to play) and the opening scene (what the hero has just seen and heard) — write the journal's first page:\n1. quest: ONE open quest — the adventure's premise as the hero's task, as the hero knows it: a short title (2–6 words) and one or two plain sentences: what the hero is to do, and for whom and what is at stake only as far as the premise says. Null when there is no premise.\n2. leads: at most 6 open leads the hero can pull, each a short title (2–6 words) and one plain sentence:\n   - from the sheet: each hook the sheet itself names — a letter, a debt, a name, a promise, someone the hero is looking for or who is looking for the hero — one lead each; only hooks the sheet states;\n   - from the opening: each thing the opening shows that is unresolved or does not add up — a count that comes up short, a knot nobody here would tie, a stranger watching, a door that should be locked — one lead each. Plain scene-setting (weather, lamps, a bell, a meal) is not a lead, and the premise's own task is the quest, never a lead as well.\nRules: only what the hero knows from these texts. A lead says what was seen or owed and why it is open — never what it means, who did it, or any answer, culprit, secret or motive the texts do not state. Add no detail of your own: not whether a letter was read, not who is watching, not what someone feels, expects or fears. Write to the hero as «you» (the second person), never by name or as he or she. Nothing the three texts do not contain; no rules or game terms; no item lists; nothing about the hero's spells or gear unless the sheet makes it a hook. Every lead differs from the quest and from the other leads. Write the titles and sentences in English.\nAnswer with one JSON object only: {\"quest\": {\"title\": \"…\", \"text\": \"…\"} or null, \"leads\": [{\"title\": \"…\", \"text\": \"…\", \"from\": \"sheet\" or \"opening\"}]}",
+  "user": "HERO: Edric Vane\n\nTHE HERO'S SHEET (the player's words):\nEdric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles\n\nTHE ADVENTURE'S PREMISE («First Adventure»):\nThe Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation.\n\nTHE OPENING SCENE:\nFog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?",
+  "maxTokens": 900
+ },
+ "answer": [
+  {
+   "text": "{\"quest\": {\"title\": \"Find the Missing Coal\", \"text\": \"The Combine pays you to find where three crates of the yard's coal went, before the constables do. The choice of how to go about it is yours.\"}, \"leads\": [{\"title\": \"Unanswered Letter from Saltmarsh\", \"text\": \"A letter from your sister in Saltmarsh sits unanswered in your coat.\", \"from\": \"sheet\"}, {\"title\": \"Forty Crowns to Mother Gale\", \"text\": \"You owe forty crowns to Mother Gale, the pawnbroker on Lock Street.\", \"from\": \"sheet\"}, {\"title\": \"Ambrose Kell, the Dismissing Foreman\", \"text\": \"You are looking for Ambrose Kell, the foreman who signed your dismissal.\", \"from\": \"sheet\"}, {\"title\": \"Three Crates Short\", \"text\": \"Abel Thorne counts three crates short in the ledger and has counted it twice.\", \"from\": \"opening\"}, {\"title\": \"The Untied Rope\", \"text\": \"The rope on the last stack is not tied the way a railwayman ties it.\", \"from\": \"opening\"}]}",
+   "usage": {
+    "inputTokens": 1085,
+    "outputTokens": 373
+   },
+   "costUsdMicros": 295,
+   "error": null,
+   "elapsedMs": 1616
+  }
+ ],
+ "outcome": {
+  "status": "written",
+  "reason": null,
+  "entries": [
+   {
+    "title": "Find the Missing Coal",
+    "description": "The Combine pays you to find where three crates of the yard's coal went, before the constables do. The choice of how to go about it is yours.",
+    "kind": "quest",
+    "from": "premise"
+   },
+   {
+    "title": "Unanswered Letter from Saltmarsh",
+    "description": "A letter from your sister in Saltmarsh sits unanswered in your coat.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Forty Crowns to Mother Gale",
+    "description": "You owe forty crowns to Mother Gale, the pawnbroker on Lock Street.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Ambrose Kell, the Dismissing Foreman",
+    "description": "You are looking for Ambrose Kell, the foreman who signed your dismissal.",
+    "kind": "thread",
+    "from": "sheet"
+   },
+   {
+    "title": "Three Crates Short",
+    "description": "Abel Thorne counts three crates short in the ledger and has counted it twice.",
+    "kind": "thread",
+    "from": "opening"
+   },
+   {
+    "title": "The Untied Rope",
+    "description": "The rope on the last stack is not tied the way a railwayman ties it.",
+    "kind": "thread",
+    "from": "opening"
+   }
+  ],
+  "questIds": [
+   "fd5904d3-2df1-4d33-b72b-48485460ced4",
+   "6be21fc1-cb9e-48b5-a7c2-2d2a7c758d20",
+   "e3cd15f5-e18e-4347-ad51-117b2bb1f739",
+   "b5f25a50-ec88-433c-8b2c-81a9ebf6ec69",
+   "9c2f8d67-9956-4bb4-a27a-db864f01031e",
+   "42b5046f-4ca4-4b34-9251-606098d25bf6"
+  ],
+  "costUsdMicros": 295,
+  "usage": {
+   "inputTokens": 1085,
+   "outputTokens": 373
+  }
+ },
+ "rows": [
+  {
+   "id": "42b5046f-4ca4-4b34-9251-606098d25bf6",
+   "kind": "thread",
+   "status": "open",
+   "title": "The Untied Rope",
+   "description": "The rope on the last stack is not tied the way a railwayman ties it.",
+   "sinceSessionId": "be34a626-a259-523d-bd0c-ca559ee42877"
+  },
+  {
+   "id": "6be21fc1-cb9e-48b5-a7c2-2d2a7c758d20",
+   "kind": "thread",
+   "status": "open",
+   "title": "Unanswered Letter from Saltmarsh",
+   "description": "A letter from your sister in Saltmarsh sits unanswered in your coat.",
+   "sinceSessionId": "be34a626-a259-523d-bd0c-ca559ee42877"
+  },
+  {
+   "id": "9c2f8d67-9956-4bb4-a27a-db864f01031e",
+   "kind": "thread",
+   "status": "open",
+   "title": "Three Crates Short",
+   "description": "Abel Thorne counts three crates short in the ledger and has counted it twice.",
+   "sinceSessionId": "be34a626-a259-523d-bd0c-ca559ee42877"
+  },
+  {
+   "id": "b5f25a50-ec88-433c-8b2c-81a9ebf6ec69",
+   "kind": "thread",
+   "status": "open",
+   "title": "Ambrose Kell, the Dismissing Foreman",
+   "description": "You are looking for Ambrose Kell, the foreman who signed your dismissal.",
+   "sinceSessionId": "be34a626-a259-523d-bd0c-ca559ee42877"
+  },
+  {
+   "id": "e3cd15f5-e18e-4347-ad51-117b2bb1f739",
+   "kind": "thread",
+   "status": "open",
+   "title": "Forty Crowns to Mother Gale",
+   "description": "You owe forty crowns to Mother Gale, the pawnbroker on Lock Street.",
+   "sinceSessionId": "be34a626-a259-523d-bd0c-ca559ee42877"
+  },
+  {
+   "id": "fd5904d3-2df1-4d33-b72b-48485460ced4",
+   "kind": "quest",
+   "status": "open",
+   "title": "Find the Missing Coal",
+   "description": "The Combine pays you to find where three crates of the yard's coal went, before the constables do. The choice of how to go about it is yours.",
+   "sinceSessionId": "be34a626-a259-523d-bd0c-ca559ee42877"
+  }
+ ],
+ "pins": [
+  {
+   "text": "Find the Missing Coal: The Combine pays you to find where three crates of the yard's coal went, before the constables do. The choice of how to go about it is yours.",
+   "source": {
+    "id": "fd5904d3-2df1-4d33-b72b-48485460ced4",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Unanswered Letter from Saltmarsh: A letter from your sister in Saltmarsh sits unanswered in your coat.",
+   "source": {
+    "id": "6be21fc1-cb9e-48b5-a7c2-2d2a7c758d20",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Forty Crowns to Mother Gale: You owe forty crowns to Mother Gale, the pawnbroker on Lock Street.",
+   "source": {
+    "id": "e3cd15f5-e18e-4347-ad51-117b2bb1f739",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Ambrose Kell, the Dismissing Foreman: You are looking for Ambrose Kell, the foreman who signed your dismissal.",
+   "source": {
+    "id": "b5f25a50-ec88-433c-8b2c-81a9ebf6ec69",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "Three Crates Short: Abel Thorne counts three crates short in the ledger and has counted it twice.",
+   "source": {
+    "id": "9c2f8d67-9956-4bb4-a27a-db864f01031e",
+    "kind": "quest"
+   }
+  },
+  {
+   "text": "The Untied Rope: The rope on the last stack is not tied the way a railwayman ties it.",
+   "source": {
+    "id": "42b5046f-4ca4-4b34-9251-606098d25bf6",
+    "kind": "quest"
+   }
+  }
+ ],
+ "page": {
+  "quests": [
+   "Find the Missing Coal"
+  ],
+  "leads": [
+   "Ambrose Kell, the Dismissing Foreman",
+   "Forty Crowns to Mother Gale",
+   "The Untied Rope",
+   "Three Crates Short",
+   "Unanswered Letter from Saltmarsh"
+  ]
+ },
+ "checks": {
+  "oneCall": true,
+  "written": true,
+  "oneOpenQuest": true,
+  "leadsAreThreads": true,
+  "everyEntryPinned": true,
+  "datedToTheSession": true
+ }
+}

@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "part": "Part 3",
+      "name": "2d: Corwin's line carries his portrait chip, first in the line",
+      "ok": true,
+      "detail": "{\"text\":\"Corwin sets his cup down. «The Counting House pays in paper \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000011\",\"chip\":true,\"img\":true,\"initials\":null,\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "2d: Ilsa's lines carry her initials disc (no portrait on record)",
+      "ok": true,
+      "detail": "{\"text\":\"LIIlsa snorts at Corwin. «Paper buys rum, love. Drink up.»\",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"]} · {\"text\":\"LIIlsa slides a cup across without being asked. «Barges are \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "2d: the names still link to the records",
+      "ok": true,
+      "detail": "[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"] · [\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]"
+    },
+    {
+      "part": "Part 3",
+      "name": "2d: «She glances at Corwin's table…» carries no chip (the speaker is not named; Corwin is not her)",
+      "ok": true,
+      "detail": "{\"text\":\"She glances at Corwin's table, then at the door. «Ask the Co\",\"speaker\":null,\"chip\":false,\"img\":false,\"initials\":null,\"first\":null,\"size\":0,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "hybrid: Corwin's line carries his portrait chip, first in the line",
+      "ok": true,
+      "detail": "{\"text\":\"Corwin sets his cup down. «The Counting House pays in paper \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000011\",\"chip\":true,\"img\":true,\"initials\":null,\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "hybrid: Ilsa's lines carry her initials disc (no portrait on record)",
+      "ok": true,
+      "detail": "{\"text\":\"LIIlsa snorts at Corwin. «Paper buys rum, love. Drink up.»\",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"]} · {\"text\":\"LIIlsa slides a cup across without being asked. «Barges are \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "hybrid: the names still link to the records",
+      "ok": true,
+      "detail": "[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"] · [\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]"
+    },
+    {
+      "part": "Part 3",
+      "name": "hybrid: «She glances at Corwin's table…» carries no chip (the speaker is not named; Corwin is not her)",
+      "ok": true,
+      "detail": "{\"text\":\"She glances at Corwin's table, then at the door. «Ask the Co\",\"speaker\":null,\"chip\":false,\"img\":false,\"initials\":null,\"first\":null,\"size\":0,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "classic: Corwin's line carries his portrait chip, first in the line",
+      "ok": true,
+      "detail": "{\"text\":\"Corwin sets his cup down. «The Counting House pays in paper \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000011\",\"chip\":true,\"img\":true,\"initials\":null,\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "classic: Ilsa's lines carry her initials disc (no portrait on record)",
+      "ok": true,
+      "detail": "{\"text\":\"LIIlsa snorts at Corwin. «Paper buys rum, love. Drink up.»\",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"]} · {\"text\":\"LIIlsa slides a cup across without being asked. «Barges are \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "classic: the names still link to the records",
+      "ok": true,
+      "detail": "[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"] · [\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]"
+    },
+    {
+      "part": "Part 3",
+      "name": "classic: «She glances at Corwin's table…» carries no chip (the speaker is not named; Corwin is not her)",
+      "ok": true,
+      "detail": "{\"text\":\"She glances at Corwin's table, then at the door. «Ask the Co\",\"speaker\":null,\"chip\":false,\"img\":false,\"initials\":null,\"first\":null,\"size\":0,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "story: Corwin's line carries his portrait chip, first in the line",
+      "ok": true,
+      "detail": "{\"text\":\"Corwin sets his cup down. «The Counting House pays in paper \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000011\",\"chip\":true,\"img\":true,\"initials\":null,\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "story: Ilsa's lines carry her initials disc (no portrait on record)",
+      "ok": true,
+      "detail": "{\"text\":\"LIIlsa snorts at Corwin. «Paper buys rum, love. Drink up.»\",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"]} · {\"text\":\"LIIlsa slides a cup across without being asked. «Barges are \",\"speaker\":\"6e6e6e6e-0000-4000-8000-000000000014\",\"chip\":true,\"img\":false,\"initials\":\"LI\",\"first\":true,\"size\":24,\"links\":[]}"
+    },
+    {
+      "part": "Part 3",
+      "name": "story: the names still link to the records",
+      "ok": true,
+      "detail": "[\"entity:6e6e6e6e-0000-4000-8000-000000000011\"] · [\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]"
+    },
+    {
+      "part": "Part 3",
+      "name": "story: «She glances at Corwin's table…» carries no chip (the speaker is not named; Corwin is not her)",
+      "ok": true,
+      "detail": "{\"text\":\"She glances at Corwin's table, then at the door. «Ask the Co\",\"speaker\":null,\"chip\":false,\"img\":false,\"initials\":null,\"first\":null,\"size\":0,\"links\":[\"entity:6e6e6e6e-0000-4000-8000-000000000011\",\"location:6e6e6e6e-0000-4000-8000-000000000057\"]}"
+    },
+    {
+      "part": "Part 5",
+      "name": "No page error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "unknown": [
+    "GET /api/music?state",
+    "GET /api/music?scene"
+  ]
+}

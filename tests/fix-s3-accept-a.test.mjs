@@ -24,15 +24,16 @@ test("А1: the type filter — всё / оружие / доспех / украш
   const items = [thing("weapon"), thing("armor"), thing("clothing"), thing("shield"), thing("jewelry"), thing("consumable"), thing("ammunition"), thing("gear"),
     thing("tool"), thing("misc"), thing("quest item"), thing("Weapons")];
   const chips = kindFilter(items, "ru");
-  assert.deepEqual(chips.map((chip) => chip.label), ["Всё", "Оружие", "Доспех", "Украшения", "Расходуемое", "Снаряжение", "Инструмент", "Разное"]);
-  assert.deepEqual(chips.map((chip) => chip.count), [12, 2, 3, 1, 2, 1, 1, 2]);
+  // WIZARD_POLISH_1 item 8: «Фокусировки» (Focus) beside the weapons.
+  assert.deepEqual(chips.map((chip) => chip.label), ["Всё", "Оружие", "Фокусировки", "Доспех", "Украшения", "Расходуемое", "Снаряжение", "Инструмент", "Разное"]);
+  assert.deepEqual(chips.map((chip) => chip.count), [12, 2, 0, 3, 1, 2, 1, 1, 2]);
   assert.equal(kindGroup("clothing"), "armor", "a robe sits with the armour");
   assert.equal(kindGroup("ammunition"), "consumable", "bolts are used up one per shot");
   assert.equal(kindGroup("accessory"), "jewelry");
   assert.equal(kindGroup("possession"), "misc", "an unknown word is «разное»");
   assert.equal(kindGroup("Potions"), "consumable", "an older record's own word");
   assert.ok(inGroup(thing("weapon"), "all") && inGroup(thing("weapon"), "weapon") && !inGroup(thing("weapon"), "armor"));
-  assert.deepEqual(kindFilter([], "en").map((chip) => chip.label), ["All", "Weapons", "Armour", "Jewellery", "Consumables", "Gear", "Tools", "Misc"]);
+  assert.deepEqual(kindFilter([], "en").map((chip) => chip.label), ["All", "Weapons", "Focus", "Armour", "Jewellery", "Consumables", "Gear", "Tools", "Misc"]);
 });
 
 test("А1: worn items are marked on the cell (the slot's name), a lent thing by whom it is with", () => {
