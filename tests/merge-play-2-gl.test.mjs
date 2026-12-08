@@ -141,7 +141,8 @@ test("decision 3 — side colours from the campaign's look: the figures' cloth, 
   assert.match(FIGURE2_GLSL, /vec3 body = side == 0 \? uSideParty : \(side == 1 \? uSideFoe : vec3\(0\.56, 0\.50, 0\.40\)\);/);
   assert.match(BATTLE_FRAGMENT, /else if \(pictured && side != 2 && r >= 0\.82 && r < 1\.12\) c = \(side == 0 \? uSideParty : uSideFoe\) \* 1\.1;/);
   const renderer = read("src/lib/live2d-gl/battle-renderer.ts");
-  assert.match(renderer, /gl\.uniform3fv\(loc\.sideParty, sideRgb\(state\.sideColors, "party"\)\)/);
+  // SHADER_DIET_2: the battle's uniforms go to each of its passes through one table (put)
+  assert.match(renderer, /put\("uSideParty", "3fv", sideRgb\(state\.sideColors, "party"\)\)/);
   assert.match(read("src/components/live2d/engine/gl-battle-map.tsx"), /inset 0 -2px 0 \$\{\(state\.sideColors \?\? DEFAULT_SIDE_COLORS\)\[row\.side\]\}/, "the marks' edge in the side colour");
 });
 

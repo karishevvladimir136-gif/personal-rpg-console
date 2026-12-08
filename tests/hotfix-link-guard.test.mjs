@@ -241,8 +241,8 @@ test("the place lifecycle never stays stuck: each idle step ends in done(), and 
   assert.equal((lifecycle.match(/await drawMapSketch\(/g) ?? []).length, 1);
   assert.equal((lifecycle.match(/await whenLinked\(renderer\.status\)/g) ?? []).length, 2);
   // the big programs go through the guard; none is linked and read synchronously any more
-  for (const [file, big] of [["scene-renderer.ts", "linkPasses(gl, SCENE_VERTEX, PASSES.map((row) => row.fragment))"], ["region-renderer.ts", "startLink(gl, SCENE_VERTEX, REGION_FRAGMENT)"],
-    ["battle-renderer.ts", "startLink(gl, VERTEX, FRAGMENT)"], ["effects-room.ts", "startLink(gl, VERTEX, FRAGMENT)"]]) {
+  for (const [file, big] of [["scene-renderer.ts", "linkPasses(gl, SCENE_VERTEX, PASSES.map((row) => row.fragment))"], ["region-renderer.ts", "linkPasses(gl, SCENE_VERTEX, PASSES.map((row) => row.fragment))"],
+    ["battle-renderer.ts", "linkPasses(gl, VERTEX, PASSES.map((row) => row.fragment))"], ["effects-room.ts", "linkPasses(gl, VERTEX, PASSES.map((row) => row.fragment))"]]) {
     const source = read(`src/lib/live2d-gl/${file}`);
     assert.ok(source.includes(big), `${file} links its big program through the guard`);
     assert.ok(!/deleteProgram\(program\)/.test(source), `${file} never deletes its big program itself`);

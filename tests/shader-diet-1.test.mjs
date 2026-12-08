@@ -45,18 +45,25 @@ test("SHADER_DIET_1: short loops stay loops — ROLL is a uniform's opaque zero 
     assert.ok(source.includes(`#define ROLL ${zero}`), `${id} defines ROLL`);
     assert.ok(source.indexOf(`#define ROLL ${zero}`) < source.indexOf("#ifndef ROLL"), `${id}: before NOISE`);
   }
-  // a literal bound of six or fewer would be unrolled again: ROLL keeps the size where it is
-  assert.ok(expandedSize(programs.region.fragment.replaceAll("+ ROLL", "")).total > 2 * size("region"));
+  // a literal bound of six or fewer would be unrolled again: ROLL keeps the size where it is (the region's largest pass)
+  const largest = fragments("region").reduce((a, b) => (expandedSize(b).total > expandedSize(a).total ? b : a));
+  assert.ok(expandedSize(largest.replaceAll("+ ROLL", "")).total > 2 * size("region"));
 });
 
 test("SHADER_DIET_1: each big function is drawn from one place", () => {
-  const battle = programs.battle.fragment, region = programs.region.fragment;
+  // SHADER_DIET_2: the battle and the region are passes too — in each pass a big function is drawn from one place at most,
+  // and some pass draws it (the region's marks pass reads the things passes' list instead of calling thingOrEdge)
+  const once = (id, name) => {
+    for (const source of fragments(id)) assert.ok(callSites(source, name) <= 1, `${id} ${name}`);
+    assert.ok(fragments(id).some((source) => callSites(source, name) === 1), `${id} ${name} is drawn`);
+  };
+  const region = fragments("region").join("\n");
   // SHADER_DIET_2: the scene's passes — each draws its big functions from one place; the material once in the whole chain
   // for the base (its ground pass) and once for the things (the figures pass resolves them)
   for (const scene of fragments("scene")) for (const name of ["drawProp", "drawShape", "flamesAt", "figureColor", "material"]) assert.ok(callSites(scene, name) <= 1, `scene ${name}`);
   assert.equal(fragments("scene").reduce((sum, scene) => sum + callSites(scene, "material"), 0), 2, "the base's material and the things'");
-  for (const name of ["fxBurst", "fxProjectile", "figure2Color", "figure2Part", "surface", "material"]) assert.equal(callSites(battle, name), 1, `battle ${name}`);
-  for (const name of ["thing", "thingOrEdge", "icon", "house", "partyOver", "figureColor", "land"]) assert.equal(callSites(region, name), 1, `region ${name}`);
+  for (const name of ["fxBurst", "fxProjectile", "figure2Color", "figure2Part", "surface", "material"]) once("battle", name);
+  for (const name of ["thing", "thingOrEdge", "icon", "house", "partyOver", "figureColor", "land"]) once("region", name);
   assert.ok(!/landSketch|shoreAt/.test(region), "the sketch's land and the shore share the map's noise");
 });
 
@@ -69,7 +76,7 @@ test("SHADER_DIET_1: figure2Rolled — the 2× figure's outline in one loop, the
 });
 
 test("SHADER_DIET_1: the region's houses are a table of twenty, tested in one loop", () => {
-  const region = programs.region.fragment;
+  const region = fragments("region").join("\n");
   assert.match(region, /const vec4 HOUSE\[20\] = vec4\[20\]\(/);
   assert.match(region, /const vec4 HOUSE_B\[20\] = vec4\[20\]\(/);
   assert.match(region, /for \(int n = 0; n < 9 \+ ROLL; n\+\+\) \{\n    if \(n >= run\.y \|\| h > 0\) continue;/);

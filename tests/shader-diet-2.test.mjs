@@ -1,5 +1,5 @@
 // SHADER_DIET_2: the composed scene and its sketch are drawn in passes (scene-shader.ts scenePasses, chained by
-// passes.ts) — no program carries the whole place, every pass is small by the proxy, and the chain hands each pixel's
+// passes.ts), and so are the battle, the room and the region/town (Part 2) — no program carries the whole view, every pass is small by the proxy, and the chain hands each pixel's
 // state on exactly. No browser, no GPU: the shaders' text, the proxy and the plan. The pixels are gl-check's readback
 // (the container's run: the stored hashes; the owner's: the PNG sheet).
 import test from "node:test";
@@ -10,6 +10,9 @@ import { FEATURE_SHAPES } from "../src/lib/live2d/contracts.ts";
 import { SHAPE_FAMILIES, drawShapeGlsl } from "../src/lib/live2d-gl/shapes-glsl.ts";
 import { SCENE_FRAGMENT, scenePasses } from "../src/lib/live2d-gl/scene-shader.ts";
 import { chainPlan, STATE_SAMPLERS, STATE_TEXTURES, STATE_UNIT } from "../src/lib/live2d-gl/passes.ts";
+import { battlePasses, FRAGMENT as BATTLE_FRAGMENT } from "../src/lib/live2d-gl/battle-shader.ts";
+import { roomPasses } from "../src/lib/live2d-gl/effects-room.ts";
+import { regionPasses, thingGlsl, THING_FAMILIES } from "../src/lib/live2d-gl/region-shader.ts";
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const passes = scenePasses();
@@ -77,7 +80,7 @@ test("SHADER_DIET_2: the chain's plan — three state sets, the base kept, the t
   for (const step of plan) assert.notEqual(step.target, step.input, "a pass never draws into what it reads");
   for (const step of plan) if (step.target !== null) assert.ok(step.base === null || step.target !== step.base);
   assert.equal(STATE_TEXTURES, 4);
-  assert.deepEqual(STATE_SAMPLERS.map(([name, { value }]) => [name, value]), [["uIn0", STATE_UNIT], ["uIn1", STATE_UNIT + 1], ["uIn2", STATE_UNIT + 2], ["uIn3", STATE_UNIT + 3], ["uBase0", STATE_UNIT + 4], ["uBase1", STATE_UNIT + 5]]);
+  assert.deepEqual(STATE_SAMPLERS.map(([name, { value }]) => [name, value]), ["uIn0", "uIn1", "uIn2", "uIn3", "uBase0", "uBase1", "uBase2", "uBase3"].map((name, i) => [name, STATE_UNIT + i]));
   assert.ok(STATE_UNIT + STATE_SAMPLERS.length <= 16, "within every WebGL2's 16 units");
 });
 
@@ -86,4 +89,52 @@ test("SHADER_DIET_2: the renderer and gl-check chain the passes the same way (pa
   assert.match(renderer, /const PASSES = scenePasses\(\), PLAN = chainPlan\(PASSES\);/);
   assert.match(renderer, /linkPasses\(gl, SCENE_VERTEX, PASSES\.map\(\(row\) => row\.fragment\)\)/);
   assert.match(check, /import \{ chainPlan, STATE_SAMPLERS, STATE_TEXTURES, STATE_UNIT \} from "\.\.\/src\/lib\/live2d-gl\/passes\.ts";/);
+});
+
+// Part 2: the battle, the room and the region in passes — the same chain (passes.ts), each pass under the budget
+const views = { battle: battlePasses(), room: roomPasses(), region: regionPasses() };
+
+test("SHADER_DIET_2 Part 2: the battle, the room and the region are chains of small passes", () => {
+  assert.deepEqual(views.battle.map((pass) => pass.id), ["ground", "light", "tokens", "effects"]);
+  assert.deepEqual(views.room.map((pass) => pass.id), ["effects-a", "effects-b", "figures"]);
+  assert.deepEqual(views.region.map((pass) => pass.id), ["land", ...THING_FAMILIES.map((_, i) => `things-${i + 1}`), "marks"]);
+  assert.deepEqual(views.room.filter((pass) => pass.keep).map((pass) => pass.id), ["effects-a"]);
+  assert.deepEqual(views.region.filter((pass) => pass.keep).map((pass) => pass.id), ["land"]);
+  for (const [view, list] of Object.entries(views)) {
+    assert.deepEqual(list.map((pass) => pass.kind === "out"), list.map((_, i) => i === list.length - 1), `${view}: the last pass draws the picture`);
+    for (const pass of list) {
+      assert.ok(pass.fragment.startsWith("#version 300 es\n"), `${view} ${pass.id}`);
+      assert.ok(tokens(pass.fragment) < PASS_TOKENS, `${view} ${pass.id}: ${tokens(pass.fragment)} tokens`);
+    }
+    for (const step of chainPlan(list)) assert.notEqual(step.target, step.input, `${view}: a pass never draws into what it reads`);
+  }
+  // the battle's light pass hands the light on as bits (floatBitsToUint: exact), not a rounded colour
+  assert.match(views.battle.find((pass) => pass.id === "light").fragment, /floatBitsToUint\(L\)/);
+  assert.ok(BATTLE_FRAGMENT.includes(views.battle[0].fragment), "the exported text is the passes'");
+});
+
+test("SHADER_DIET_2 Part 2: the region's things — every code drawn by one things pass; all families are the whole thing()", () => {
+  const codes = THING_FAMILIES.flat();
+  assert.equal(new Set(codes).size, codes.length, "no code in two families");
+  const all = thingGlsl(null), blocks = [...all.matchAll(/^  if \(t == (\d+)\) \{/gm)].map((m) => Number(m[1]));
+  for (const code of blocks) assert.equal(THING_FAMILIES.filter((family) => family.includes(code)).length, 1, `code ${code}`);
+  THING_FAMILIES.forEach((family) => {
+    const own = thingGlsl(family);
+    for (const code of blocks) assert.equal(own.includes(`  if (t == ${code}) {`), family.includes(code), `family ${family}: ${code}`);
+  });
+  assert.equal(thingGlsl(blocks), all, "every code's block kept: the original function");
+  // the last family's test is «none of the others» (a code no family names is drawn once, by it)
+  assert.match(views.region.find((pass) => pass.id === `things-${THING_FAMILIES.length}`).fragment, /!\(kind == 0 \|\| /);
+  // the marks pass reads the list (the first three places' things, in the places' order) and calls no thing drawing
+  const marks = views.region.at(-1).fragment;
+  assert.ok(!/thingOrEdge\(kind/.test(marks.slice(marks.indexOf("void main() {"))), "marks: no thing drawn again");
+});
+
+test("SHADER_DIET_2 Part 2: the renderers chain their passes through passes.ts", () => {
+  for (const [file, make, vertex] of [["battle-renderer.ts", "battlePasses", "VERTEX"], ["effects-room.ts", "roomPasses", "VERTEX"], ["region-renderer.ts", "regionPasses", "SCENE_VERTEX"]]) {
+    const source = read(`src/lib/live2d-gl/${file}`);
+    assert.ok(source.includes(`const PASSES = ${make}(), PLAN = chainPlan(PASSES);`), file);
+    assert.ok(source.includes(`linkPasses(gl, ${vertex}, PASSES.map((row) => row.fragment))`), file);
+    assert.ok(source.includes("stateTargets(gl"), `${file}: its state textures`);
+  }
 });

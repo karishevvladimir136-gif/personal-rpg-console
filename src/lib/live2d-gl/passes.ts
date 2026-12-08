@@ -74,7 +74,7 @@ export function bindStates(gl: WebGL2RenderingContext, first: number, textures: 
 
 /** The uniforms of a view, set by name on whichever of its programs draws: a pass sets those it has (a name a program
  * does not use has no location: skipped). Locations are cached per program. */
-export type UniformValue = { kind: "1i" | "1f" | "2i" | "2f" | "3f" | "4f" | "1iv" | "3fv" | "4fv"; value: number | readonly number[] | Float32Array | Int32Array };
+export type UniformValue = { kind: "1i" | "1f" | "2i" | "2f" | "3f" | "4f" | "1iv" | "1fv" | "2fv" | "3fv" | "4fv"; value: number | readonly number[] | Float32Array | Int32Array };
 export function uniformSetter(gl: WebGL2RenderingContext) {
   const cache = new Map<WebGLProgram, Map<string, WebGLUniformLocation | null>>();
   const at = (program: WebGLProgram, name: string) => {
@@ -95,19 +95,21 @@ export function uniformSetter(gl: WebGL2RenderingContext) {
       else if (kind === "3f") gl.uniform3f(loc, v[0], v[1], v[2]);
       else if (kind === "4f") gl.uniform4f(loc, v[0], v[1], v[2], v[3]);
       else if (kind === "1iv") gl.uniform1iv(loc, value as Int32Array | number[]);
+      else if (kind === "1fv") gl.uniform1fv(loc, value as Float32Array | number[]);
+      else if (kind === "2fv") gl.uniform2fv(loc, value as Float32Array | number[]);
       else if (kind === "3fv") gl.uniform3fv(loc, value as Float32Array | number[]);
       else gl.uniform4fv(loc, value as Float32Array | number[]);
     }
   };
 }
 
-/** The units the passes' state is read on: the chain's last set (uIn0–uIn3), then the kept base's first two (uBase0,
- * uBase1) — above every unit a view's own textures use (16 units in every WebGL2). */
+/** The units the passes' state is read on: the chain's last set (uIn0–uIn3), then the kept base's (uBase0–uBase3) —
+ * units 8–15, above every unit a view's own textures use (16 units in every WebGL2). */
 export const STATE_UNIT = 8;
-export const STATE_SAMPLERS: [string, UniformValue][] = ["uIn0", "uIn1", "uIn2", "uIn3", "uBase0", "uBase1"].map((name, i) => [name, { kind: "1i", value: STATE_UNIT + i }]);
+export const STATE_SAMPLERS: [string, UniformValue][] = ["uIn0", "uIn1", "uIn2", "uIn3", "uBase0", "uBase1", "uBase2", "uBase3"].map((name, i) => [name, { kind: "1i", value: STATE_UNIT + i }]);
 /** The textures a pass reads: the last pass's set on uIn, the kept base's on uBase (null where it has none). */
 export const stateInputs = (input: StatePair | null, base: StatePair | null): (WebGLTexture | null)[] =>
-  [0, 1, 2, 3].map((i) => input?.textures[i] ?? null).concat([0, 1].map((i) => base?.textures[i] ?? null));
+  [0, 1, 2, 3].map((i) => input?.textures[i] ?? null).concat([0, 1, 2, 3].map((i) => base?.textures[i] ?? null));
 
 /** A pass as a chain is drawn: "state" (state textures) or "out" (the picture); `group`: passes that add to one running
  * state (the things); `keep`: its state is the base later passes read (uBase). */

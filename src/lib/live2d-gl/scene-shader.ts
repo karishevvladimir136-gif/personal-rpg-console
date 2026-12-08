@@ -11,7 +11,7 @@
 // per shape family (shapes-glsl.ts), each adding its things over the last in the props' order → the figures → the light,
 // weather and palette. Between passes each pixel's state travels as the floats' own bits (glsl.ts STATE_*), so the
 // pixels are the one program's. (a) is SCENE_FRAGMENT, one small program as before.
-import { FIGURE, MATERIAL, NOISE, SNAP, STATE_READ, STATE_WRITE } from "./glsl.ts";
+import { FIGURE, MATERIAL, NOISE, SNAP, STATE_READ, STATE_UNIFORMS, STATE_WRITE } from "./glsl.ts";
 import { SHAPE_FAMILIES, SHAPE_KIT, drawShapeGlsl, flamesGlsl } from "./shapes-glsl.ts";
 import { GRADE_GLSL } from "./grade-gl.ts";
 import type { PassSpec } from "./passes.ts";
@@ -54,16 +54,6 @@ uniform vec4 uLightC[${MAX_LIGHTS}]; // rgb, strength
 uniform int uLightCount;
 uniform vec4 uHot[${MAX_HOTSPOTS}];  // (a) x, y (0..1), kind (0 thing, 1 exit, 2 person), hot (0 quiet, 1 shown, 2 active)
 uniform int uHotCount;
-`;
-/** The passes' state textures (passes.ts): uIn the chain's last state, uBase the base's (the figures pass resolves the
- * things over it); uChain 0 for the first things pass (nothing before it). */
-const STATE_UNIFORMS = `uniform highp usampler2D uIn0;
-uniform highp usampler2D uIn1;
-uniform highp usampler2D uIn2;
-uniform highp usampler2D uIn3;
-uniform highp usampler2D uBase0;
-uniform highp usampler2D uBase1;
-uniform int uChain;
 `;
 const COMMON = `// SHADER_DIET_1: 0 at run time, unknown to the compiler — a loop bounded by N + ROLL is kept as a loop (compiled once), not
 // unrolled into N copies of its body (the Direct3D 11 compiler inlines every call and unrolls short loops)

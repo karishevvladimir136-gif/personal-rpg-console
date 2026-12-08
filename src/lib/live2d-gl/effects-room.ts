@@ -11,8 +11,9 @@ import { areaCells, effectPhase, effectsBegun, moveAt, pendingEffects, scheduleE
 import { EFFECTS_GLSL, ELEMENT_CODE, KIND_CODE, LIGHT_COLOR, PEAK_SECONDS } from "./effects-glsl.ts";
 import { FIGURE2_GLSL } from "./figures-2x.ts";
 import { weaponCode } from "./figures.ts";
-import { figure2Rolled, NOISE } from "./glsl.ts";
-import { startLink, type LinkState } from "./link-guard.ts";
+import { figure2Rolled, NOISE, STATE_READ, STATE_UNIFORMS, STATE_WRITE } from "./glsl.ts";
+import type { LinkState } from "./link-guard.ts";
+import { bindStates, chainPlan, linkPasses, STATE_SAMPLERS, STATE_UNIT, stateInputs, stateTargets, uniformSetter, type PassSpec, type UniformValue } from "./passes.ts";
 
 // --- the floor: the grid laid into the room --------------------------------------------------------------------------
 /** How the battle grid lies on the room's floor: the grid's far edge at `back` and its near edge at `front` (fractions of
@@ -151,7 +152,10 @@ export function roomFrame(people: readonly RoomPerson[], phases: readonly { effe
 }
 
 // --- the shader -------------------------------------------------------------------------------------------------------
-const FRAGMENT = `#version 300 es
+// SHADER_DIET_2: the room is drawn in three passes (passes.ts): the effects 0–3 and 4–7 at each pixel (fxAt, the big
+// function, in one loop of four each — the figures' loop no longer holds a loop that evaluates it), then the templates
+// and the figures with the effects laid between them in the same order as one program, read as the floats' own bits.
+const HEAD = `#version 300 es
 precision highp float;
 precision highp int;
 uniform vec2 uRes;
@@ -171,8 +175,8 @@ uniform vec4 uFxD[${ROOM_MAX_FX}];       // the figure height at its start and i
 uniform float uFxZ[${ROOM_MAX_FX}];      // the floor depth it stands at (a y of the picture)
 uniform int uFxCount;
 uniform float uTime;
-out vec4 outColor;
-// SHADER_DIET_1: an opaque zero, so a loop bounded by N + ROLL stays a loop for the compiler (see glsl.ts NOISE)
+`;
+const HELPERS = `// SHADER_DIET_1: an opaque zero, so a loop bounded by N + ROLL stays a loop for the compiler (see glsl.ts NOISE)
 #define ROLL min(uFigCount, 0)
 ${NOISE}
 ${figure2Rolled(FIGURE2_GLSL)}
@@ -204,12 +208,34 @@ vec4 fxAt(int i, vec2 P) {
   }
   return vec4(0.0);
 }
-void main() {
+`;
+/** An effects pass: effects first .. first + 3 at this pixel into the four state textures (zero where none). */
+const fxPass = (first: number) => `${HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${HELPERS}void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 uv = (px - uRect.xy) / uRect.zw;
+  if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
+  vec2 P = vec2(uv.x * uAspect, uv.y);   // picture heights, both ways
+  vec4 f[4] = vec4[4](vec4(0.0), vec4(0.0), vec4(0.0), vec4(0.0));
+  for (int k = 0; k < 4 + ROLL; k++) if (${first} + k < uFxCount) f[k] = fxAt(${first} + k, P);
+  o0 = floatBitsToUint(f[0]); o1 = floatBitsToUint(f[1]); o2 = floatBitsToUint(f[2]); o3 = floatBitsToUint(f[3]);
+}
+`;
+export type RoomPass = PassSpec & { label: string; fragment: string };
+/** The room's passes, in the order they are drawn. */
+export function roomPasses(): RoomPass[] {
+  return [
+    { id: "effects-a", label: "the effects 1–4 at each pixel", kind: "state", keep: true, fragment: fxPass(0) },
+    { id: "effects-b", label: "the effects 5–8 at each pixel", kind: "state", fragment: fxPass(4) },
+    { id: "figures", label: "the templates, the figures and the effects between them", kind: "out", fragment: `${HEAD}${STATE_UNIFORMS}${STATE_READ}out vec4 outColor;
+${HELPERS}void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 uv = (px - uRect.xy) / uRect.zw;
   if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) { outColor = vec4(0.0); return; }
   vec2 P = vec2(uv.x * uAspect, uv.y);   // picture heights, both ways
   vec4 o = vec4(0.0);
+  // SHADER_DIET_2: the effects at this pixel, as the two effects passes evaluated them (fxAt, exactly)
+  vec4 F[${ROOM_MAX_FX}] = vec4[${ROOM_MAX_FX}](uintBitsToFloat(stateAt(uBase0)), uintBitsToFloat(stateAt(uBase1)), uintBitsToFloat(stateAt(uBase2)), uintBitsToFloat(stateAt(uBase3)),
+    uintBitsToFloat(stateAt(uIn0)), uintBitsToFloat(stateAt(uIn1)), uintBitsToFloat(stateAt(uIn2)), uintBitsToFloat(stateAt(uIn3)));
   // an area's template on the floor: the grid's own cells, projected
   float d = (uv.y - uProj.x) / (uProj.y - uProj.x);
   if (d >= 0.0 && d <= 1.0) {
@@ -237,7 +263,7 @@ void main() {
     bool front = i == uFigCount;
     int at = min(i, ${ROOM_MAX_FIGURES - 1});
     vec4 a = uFig[at], b = uFigB[at], e = uFigC[at];
-    for (int j = 0; j < ${ROOM_MAX_FX} + ROLL; j++) { if (j >= uFxCount) continue; if (uFxZ[j] > lastFeet && (front || uFxZ[j] <= a.y)) o = fxOver(o, fxAt(j, P)); }
+    for (int j = 0; j < ${ROOM_MAX_FX} + ROLL; j++) { if (j >= uFxCount) continue; if (uFxZ[j] > lastFeet && (front || uFxZ[j] <= a.y)) o = fxOver(o, F[j]); }
     if (front) continue;
     lastFeet = a.y;
     float k = a.z / 28.0;                                   // an art pixel, in picture heights
@@ -261,8 +287,11 @@ void main() {
   }
   outColor = o;
 }
-`;
-export const ROOM_FRAGMENT = FRAGMENT;
+` },
+  ];
+}
+/** The room's GLSL, its passes' sources in the order they are drawn (for reading: the renderer links each pass). */
+export const ROOM_FRAGMENT = roomPasses().map((pass) => pass.fragment).join("\n");
 const VERTEX = `#version 300 es
 in vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
@@ -287,8 +316,11 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
   const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
   // HOTFIX: linked beside the page (link-guard.ts; ~40 s on D3D11): until then the frame counts the effects and lays the
-  // light, but draws no people or effects
-  const roomLink = startLink(gl, VERTEX, FRAGMENT);
+  // light, but draws no people or effects. SHADER_DIET_2: three small passes (roomPasses), chained through state textures.
+  const PASSES = roomPasses(), PLAN = chainPlan(PASSES);
+  const roomLink = linkPasses(gl, VERTEX, PASSES.map((row) => row.fragment));
+  const states = stateTargets(gl, 3, STATE_UNIT);
+  const setUniforms = uniformSetter(gl);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -298,19 +330,7 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
   for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0]));
-  const names = ["uRes", "uRect", "uAspect", "uProj", "uGrid", "uMask", "uFig", "uFigB", "uFigC", "uFigCount", "uFx", "uFxB", "uFxC", "uFxD", "uFxZ", "uFxCount", "uTime"] as const;
-  let program: WebGLProgram | null = null;
-  let loc = {} as Record<(typeof names)[number], WebGLUniformLocation | null>;
-  const programOf = () => {
-    if (program) return program;
-    const result = roomLink.poll();
-    if (result.state !== "linked") return null;
-    const made = result.program;
-    loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(made, name)])) as typeof loc;
-    gl.useProgram(made); gl.uniform1i(loc.uMask, 0);
-    program = made;
-    return made;
-  };
+  const programOf = () => roomLink.programs();
   let people: RoomPerson[] = [], effects: readonly EngineEffect[] = [], proj: FloorProjection | null = null, aspect = 16 / 9, rect: RoomRect | null = null;
   let reduced = false, clock: number | null = null, masksKey = "";
   const seen = new Map<string, number>();
@@ -324,8 +344,7 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
   const fig = new Float32Array(ROOM_MAX_FIGURES * 4), figB = new Float32Array(ROOM_MAX_FIGURES * 4), figC = new Float32Array(ROOM_MAX_FIGURES * 4);
   const fx = new Float32Array(ROOM_MAX_FX * 4), fxB = new Float32Array(ROOM_MAX_FX * 4), fxC = new Float32Array(ROOM_MAX_FX * 4), fxD = new Float32Array(ROOM_MAX_FX * 4), fxZ = new Float32Array(ROOM_MAX_FX);
   /** The people and the effects of one frame, drawn with the room's (linked) program. */
-  const drawRoom = (main: WebGLProgram, frame: ReturnType<typeof roomFrame>, proj: FloorProjection, rect: RoomRect, seconds: number) => {
-    gl.useProgram(main);
+  const drawRoom = (programs: WebGLProgram[], frame: ReturnType<typeof roomFrame>, proj: FloorProjection, rect: RoomRect, seconds: number) => {
     const key = JSON.stringify(frame.slots);
     if (key !== masksKey) {
       masksKey = key;
@@ -348,13 +367,26 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
       fx.set([...row.from, ...row.to], i * 4); fxB.set([row.kind, row.element, row.t, row.duration], i * 4);
       fxC.set([row.strength, row.slot, row.progress, row.seed], i * 4); fxD.set([row.sizeFrom, row.sizeTo, row.radius, row.missed ? 1 : 0], i * 4);
     });
-    gl.uniform4fv(loc.uFig, fig); gl.uniform4fv(loc.uFigB, figB); gl.uniform4fv(loc.uFigC, figC); gl.uniform1i(loc.uFigCount, order.length);
-    gl.uniform4fv(loc.uFx, fx); gl.uniform4fv(loc.uFxB, fxB); gl.uniform4fv(loc.uFxC, fxC); gl.uniform4fv(loc.uFxD, fxD); gl.uniform1fv(loc.uFxZ, fxZ); gl.uniform1i(loc.uFxCount, frame.fx.length);
-    gl.uniform2f(loc.uRes, rect.width, rect.height); gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h); gl.uniform1f(loc.uAspect, aspect);
-    gl.uniform4f(loc.uProj, proj.back, proj.front, proj.backWidth, proj.frontWidth); gl.uniform2i(loc.uGrid, proj.cols, proj.rows); gl.uniform1f(loc.uTime, seconds);
+    const values: [string, UniformValue][] = [["uMask", { kind: "1i", value: 0 }], ...STATE_SAMPLERS,
+      ["uFig", { kind: "4fv", value: fig }], ["uFigB", { kind: "4fv", value: figB }], ["uFigC", { kind: "4fv", value: figC }], ["uFigCount", { kind: "1i", value: order.length }],
+      ["uFx", { kind: "4fv", value: fx }], ["uFxB", { kind: "4fv", value: fxB }], ["uFxC", { kind: "4fv", value: fxC }], ["uFxD", { kind: "4fv", value: fxD }], ["uFxZ", { kind: "1fv", value: fxZ }], ["uFxCount", { kind: "1i", value: frame.fx.length }],
+      ["uRes", { kind: "2f", value: [rect.width, rect.height] }], ["uRect", { kind: "4f", value: [rect.x, rect.y, rect.w, rect.h] }], ["uAspect", { kind: "1f", value: aspect }],
+      ["uProj", { kind: "4f", value: [proj.back, proj.front, proj.backWidth, proj.frontWidth] }], ["uGrid", { kind: "2i", value: [proj.cols, proj.rows] }], ["uTime", { kind: "1f", value: seconds }]];
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mask);
+    states.resize(rect.width, rect.height);
     gl.viewport(0, 0, rect.width, rect.height);
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // SHADER_DIET_2: the passes in their plan (passes.ts): the effects into state textures, then the picture
+    programs.forEach((program, i) => {
+      const step = PLAN[i], pair = (n: number | null) => (n === null ? null : states.pairs[n]);
+      gl.useProgram(program);
+      setUniforms(program, values);
+      setUniforms(program, [["uChain", { kind: "1i", value: step.chain }]]);
+      bindStates(gl, STATE_UNIT, stateInputs(pair(step.input), pair(step.base)));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? null : states.pairs[step.target].framebuffer);
+      if (step.target === null) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+    bindStates(gl, STATE_UNIT, stateInputs(null, null));
   };
   return {
     setPeople: (next, queue, projection, nextAspect) => { people = next; effects = queue; proj = projection; aspect = nextAspect; masksKey = ""; },
@@ -389,8 +421,8 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
       const active = phases.some((row) => row.effect.kind !== "mark" || row.phase.state === "waiting");
       return { playing: playing + frame.walking.length, waitingMarks: frame.waitingMarks, walking: frame.walking, figures: frame.figures.length, lights: frame.lights.length, active, begun: effectsBegun(seen, performance.now()) };
     },
-    status: () => (programOf() ? "linked" : roomLink.poll().state),
-    // HOTFIX: the room's program released to the guard (held, not deleted, while it still compiles)
-    destroy: () => { gl.deleteTexture(mask); gl.deleteBuffer(buffer); roomLink.release(); },
+    status: () => roomLink.state(),
+    // HOTFIX: the room's programs released to the guard (held, not deleted, while they still compile)
+    destroy: () => { gl.deleteTexture(mask); gl.deleteBuffer(buffer); roomLink.release(); states.destroy(); },
   };
 }

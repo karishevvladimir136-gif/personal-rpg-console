@@ -5,7 +5,8 @@
 // fire, lamp), light and sight from our geometry, the hero's legal moves, then the
 // tokens. No sprites, no textures but one small data texture of the cells.
 
-import { MATERIAL, NOISE, figure2Rolled } from "./glsl.ts";
+import { MATERIAL, NOISE, STATE_READ, STATE_UNIFORMS, STATE_WRITE, figure2Rolled } from "./glsl.ts";
+import type { PassSpec } from "./passes.ts";
 import { FIGURE2_GLSL } from "./figures-2x.ts";
 import { GRADE_GLSL } from "./grade-gl.ts";
 import { EFFECTS_GLSL } from "./effects-glsl.ts";
@@ -24,7 +25,11 @@ in vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
 `;
 
-export const FRAGMENT = `#version 300 es
+/** SHADER_DIET_2: the battle is drawn in passes (passes.ts; battle-renderer.ts chains them): the ground (the painting
+ * or the formula's surface and feature, fire and lamp) → the light, sight, grid, moves, templates and aim → the tokens →
+ * the effects over them. Between passes each pixel's colour (and the noise or light a later pass reads) travels as the
+ * floats' own bits, so the pixels are the one program's. */
+const HEAD = `#version 300 es
 precision highp float;
 precision highp int;
 uniform vec2 uRes;
@@ -51,8 +56,8 @@ uniform vec4 uFxC[${MAX_FX}];       // strength, area slot (-1 none), progress 0
 uniform vec4 uFxD[${MAX_FX}];       // an area's centre (xy) and reach (z) in cells; w 1 when the shot missed
 uniform int uFxCount;
 uniform vec4 uAim;                 // EFFECTS_1 Part 2: the range ring on hover — centre (xy) and radius (z) in cells, w 1 on
-out vec4 outColor;
-
+`;
+const HELPERS = `
 const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 // SHADER_DIET_1: 0 at run time, unknown to the compiler — a loop bounded by N + ROLL is compiled once, not unrolled
@@ -179,7 +184,26 @@ vec3 lamp(vec3 c, vec2 local) {
   return c;
 }
 
-void main() {
+`;
+const PRELUDE = (state: boolean) => state ? `void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 g = (px - uOrigin) / uCell;
+  if (g.x < 0.0 || g.y < 0.0 || g.x >= float(uGrid.x) || g.y >= float(uGrid.y)) {
+    vec2 uv = px / uRes - 0.5;
+    writeState(vec3(0.0), 0u, vec3(0.0), 0u); // the margin: the last pass draws it
+    return;
+  }
+  vec2 gq = (floor(g * PX) + 0.5) / PX;
+  ivec2 cell = ivec2(floor(gq));
+  vec2 local = fract(gq);
+  vec2 fine = fract(g);          // the place inside the cell at the picture's own resolution (the art cell is PX wide; the picture uCell)
+  float line = 1.0 / uCell;      // one pixel of the picture: the thin lines
+  ivec4 d = cellData(cell);
+  bool painted = uPaintOn == 1;
+  vec3 c;
+  bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
+  bool water = painted && kindOf(d) == 3 && materialOf(d) == 3;
+` : `void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 g = (px - uOrigin) / uCell;
   if (g.x < 0.0 || g.y < 0.0 || g.x >= float(uGrid.x) || g.y >= float(uGrid.y)) {
@@ -197,7 +221,13 @@ void main() {
   vec3 c;
   bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
   bool water = painted && kindOf(d) == 3 && materialOf(d) == 3;
-  // SHADER_DIET_1: the field's own noise, once (one fbm in a loop of three): a formula cell's flame (fire) or a
+`;
+const stateHead = `${HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${HELPERS}`;
+export type BattlePass = PassSpec & { label: string; fragment: string };
+/** The battle's passes, in the order they are drawn. */
+export function battlePasses(): BattlePass[] {
+  return [
+    { id: "ground", label: "the ground: the painting or the surface and feature, fire, lamp", kind: "state", fragment: `${stateHead}${PRELUDE(true)}  // SHADER_DIET_1: the field's own noise, once (one fbm in a loop of three): a formula cell's flame (fire) or a
   // painting's water; over a painting, the fire's flicker and its tongues
   float t2 = uTime * 2.6;
   vec3 fn = vec3(0.0);
@@ -224,6 +254,11 @@ void main() {
     else c = lamp(c, local);
   }
 
+  writeState(c, 0u, fn, 0u);
+}
+` },
+    { id: "light", label: "the light, sight, grid, legal moves, templates, aim", kind: "state", fragment: `${stateHead}${PRELUDE(true)}  uvec4 s0 = stateAt(uIn0);
+  c = stateRgb(s0); vec3 fn = stateRgb(stateAt(uIn1)); // the ground's colour and its noise
   // Light: the cells' levels blended between centres — in bands over the art pixels, smooth over a painting; fire flickers.
   vec2 lc = (painted ? g : gq) - 0.5; ivec2 c0 = ivec2(floor(lc)); vec2 t = fract(lc);
   vec4 lv;
@@ -289,6 +324,11 @@ void main() {
     float dd = length(vec2(along * 6.2832 * uAim.z / n, rr - uAim.z));
     if (dd < line * 2.2) c = mix(c, BRONZE * 1.25, 0.9);
   }
+  writeState(c, floatBitsToUint(L), vec3(0.0), 0u);
+}
+` },
+    { id: "tokens", label: "the tokens", kind: "state", fragment: `${stateHead}${PRELUDE(true)}  uvec4 s0 = stateAt(uIn0);
+  c = stateRgb(s0); float L = uintBitsToFloat(s0.a); // the lit field and the cell's light
   // Tokens (ENGINE_2D_3B Part 2): figures twice ENGINE_2D_1's size — as wide as the cell, a head and three quarters of
   // a cell tall, feet on the cell's lower edge — party verdigris, foes rust (or the campaign's sideColors), others grey; the hero's gold belt and ring;
   // whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet. A token that has a
@@ -338,6 +378,11 @@ void main() {
       c = (fa.x - 2.0) / 12.0 < b.x ? vec3(0.82, 0.2, 0.14) : vec3(0.08, 0.06, 0.05);
     }
   }
+  writeState(c, 0u, vec3(0.0), 0u);
+}
+` },
+    { id: "effects", label: "the effects over the figures", kind: "out", fragment: `${HEAD}${STATE_UNIFORMS}${STATE_READ}out vec4 outColor;
+${HELPERS}${PRELUDE(false)}  c = stateRgb(stateAt(uIn0));
   // EFFECTS_1: the effects over the figures — a missile in flight, a burst on its target, an area's burst inside its
   // cells. Drawn from the records' phase; reduced motion holds each at its final frame (the renderer sends it so).
   vec2 fg = painted ? g : gq;
@@ -363,4 +408,8 @@ void main() {
   }
   outColor = vec4(c, 1.0);
 }
-`;
+` },
+  ];
+}
+/** The battle's GLSL, its passes' sources in the order they are drawn (for reading: the renderer links each pass). */
+export const FRAGMENT = battlePasses().map((pass) => pass.fragment).join("\n");

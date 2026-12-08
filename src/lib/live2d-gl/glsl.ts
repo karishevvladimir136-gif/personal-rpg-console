@@ -179,6 +179,18 @@ export function figure2Rolled(glsl: string): string {
  * — colour-renderable in every WebGL2 without an extension, four draw buffers in every WebGL2 — as the floats' own bits,
  * so the next pass reads exactly the numbers the last one computed (the same pixels as one program). STATE_READ reads a
  * state texture at this pixel; STATE_WRITE is a state pass's four outputs (writeState: the first two, the rest zero). */
+/** A pass's state inputs (passes.ts STATE_SAMPLERS): the chain's last set (uIn0–uIn3), the kept base's (uBase0–uBase3);
+ * uChain 1 when the last set was written by a pass of the same group (it adds to it). */
+export const STATE_UNIFORMS = `uniform highp usampler2D uIn0;
+uniform highp usampler2D uIn1;
+uniform highp usampler2D uIn2;
+uniform highp usampler2D uIn3;
+uniform highp usampler2D uBase0;
+uniform highp usampler2D uBase1;
+uniform highp usampler2D uBase2;
+uniform highp usampler2D uBase3;
+uniform int uChain;
+`;
 export const STATE_READ = `
 uvec4 stateAt(highp usampler2D s) { return texelFetch(s, ivec2(gl_FragCoord.xy), 0); }
 vec3 stateRgb(uvec4 s) { return uintBitsToFloat(s.rgb); }

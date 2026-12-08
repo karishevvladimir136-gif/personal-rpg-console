@@ -410,6 +410,7 @@ export async function loadPrograms(srcRoot) {
   const chain = (list) => list.map(({ id, label, fragment, kind, group, keep }) => ({ id, label, fragment, kind, group: group ?? null, keep: keep ?? false }));
   const sceneProgram = scene.scenePasses ? { passes: chain(scene.scenePasses()) } : { fragment: scene.sceneFragment(true) };
   const paintingFragment = scene.scenePasses ? scene.SCENE_FRAGMENT : scene.sceneFragment(false);
+  const regionProgram = region.regionPasses ? { passes: chain(region.regionPasses()) } : { fragment: region.REGION_FRAGMENT };
   const lut = { inn: lutOf(themes.themeOf("inn")), mine: lutOf(themes.themeOf("mine")), region: lutOf(themes.MAP_THEMES.region), town: lutOf(themes.MAP_THEMES.town) };
   const lights = [[0.3, 0.25, 0.3, 0.2, 1, 0.78, 0.44, 1], [0.45, 0.42, 0.25, 0.85, 1, 0.48, 0.16, 1.35], [0.75, 0.6, 0.22, 0.2, 1, 0.78, 0.44, 1]];
   const composedFrames = [
@@ -456,10 +457,10 @@ export async function loadPrograms(srcRoot) {
   return [
     { id: "scene", label: "the composed scene (b)", vertex: glsl.PASS_VERTEX, ...sceneProgram, frames: composedFrames },
     { id: "sketch", label: "the sketch (b, flat)", vertex: glsl.PASS_VERTEX, ...sceneProgram, frames: [sketchFrame], note: "the composed program(s), uSketch 1" },
-    { id: "battle", label: "the battle top-down", vertex: battle.VERTEX, fragment: battle.FRAGMENT, frames: battleFrames },
-    { id: "room", label: "the battle room", vertex: glsl.PASS_VERTEX, fragment: room.ROOM_FRAGMENT, frames: roomFrames },
-    { id: "region", label: "the region", vertex: glsl.PASS_VERTEX, fragment: region.REGION_FRAGMENT, frames: regionFrames },
-    { id: "town", label: "the town", vertex: glsl.PASS_VERTEX, fragment: region.REGION_FRAGMENT, frames: townFrames, note: "the region program, uScale 1" },
+    { id: "battle", label: "the battle top-down", vertex: battle.VERTEX, ...(battle.battlePasses ? { passes: chain(battle.battlePasses()) } : { fragment: battle.FRAGMENT }), frames: battleFrames },
+    { id: "room", label: "the battle room", vertex: glsl.PASS_VERTEX, ...(room.roomPasses ? { passes: chain(room.roomPasses()) } : { fragment: room.ROOM_FRAGMENT }), frames: roomFrames },
+    { id: "region", label: "the region", vertex: glsl.PASS_VERTEX, ...regionProgram, frames: regionFrames },
+    { id: "town", label: "the town", vertex: glsl.PASS_VERTEX, ...regionProgram, frames: townFrames, note: "the region program, uScale 1" },
     { id: "painting", label: "the painted scene (a)", vertex: glsl.PASS_VERTEX, fragment: paintingFragment, frames: paintingFrames },
     { id: "map-paint", label: "the map's painting pass", vertex: glsl.PASS_VERTEX, fragment: region.MAP_PAINT_FRAGMENT, frames: [artFrame([])] },
     { id: "blit", label: "the blit", vertex: glsl.PASS_VERTEX, fragment: glsl.BLIT_FRAGMENT, frames: [artFrame([])] },
@@ -576,9 +577,9 @@ async function inPage({ vertex, fragment, passes, plan, stateUnit, stateTextures
       if (passes) {
         for (const [name, unit] of stateSamplers) gl.uniform1i(gl.getUniformLocation(program, name), unit);
         gl.uniform1i(gl.getUniformLocation(program, "uChain"), step.chain);
-        // passes.ts stateInputs: the last set's textures on uIn0.., the kept base's first two on uBase0, uBase1
+        // passes.ts stateInputs: the last set's textures on uIn0.., the kept base's on uBase0..
         const input = step.input === null ? null : pairs[step.input], base = step.base === null ? null : pairs[step.base];
-        bindStates([...Array.from({ length: stateTextures }, (_, k) => input?.textures[k] ?? null), base?.textures[0] ?? null, base?.textures[1] ?? null]);
+        bindStates([...Array.from({ length: stateTextures }, (_, k) => input?.textures[k] ?? null), ...Array.from({ length: stateTextures }, (_, k) => base?.textures[k] ?? null)]);
       }
       gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? null : pairs[step.target].framebuffer);
       if (step.target === null) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
