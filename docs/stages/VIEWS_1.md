@@ -49,7 +49,10 @@ stop.
    shader files only (`src/lib/live2d-gl/*-shader.ts`, `glsl.ts`, `shapes-glsl.ts`, `effects-glsl.ts`); this stage does not edit those files, and merges
    nothing from it.
 6. The Scene's hotspot tooltip flips to the left of the point when it would overflow the right edge (bug 9); the
-   ribbon shows the opening as its first entry (bug 8) — both small, both on this screen, both in.
+   ribbon shows the opening as its first entry (bug 8) — both small, both on this screen, both in. And the ribbon in
+   the 2D / Hybrid layouts lists turns **newest first** (23:45: «yes» above the message that preceded it) with the
+   input at the bottom — it reads against time. Chronological, scrolled to the latest turn, the input under it, as
+   Classic has it.
 
 ## Part 3 — the Town / Region tab ($0)
 7. A third tab, **Town** (or **Region** when the party is in no settlement): today's settlement map with its detail

@@ -125,6 +125,8 @@ machine (RTX 5070, Edge):
   seed will work through the same path.
 - The ribbon's foot: «Changes this turn · 1» overlaps the «DESCRIBE YOUR ACTION» label (23:12) — two lines on one
   baseline.
+- In the 2D / Hybrid layouts the ribbon lists turns newest first while the input sits at the bottom (23:45) — it reads
+  bottom-up. Chronological, scrolled to the latest, as Classic. → VIEWS_1 Part 2.
 - **The address chip's label is a cipher** (23:18; corrected 23:22 — the mode is not sticky: `detectAddressee`,
   `turn-aftermath.tsx:20`, reads each draft, and the owner's second message also began «tamsin, …»). The chip says
   «Tamsin Reed will answer — a scene in the world: time passes and the companion remembers» with «I speak to the
