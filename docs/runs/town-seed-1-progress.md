@@ -43,3 +43,7 @@ Every process runs with `APP_*` and `*_KEY` removed; synthetic fixtures only.
   - The turn naming the lighthouse committed, but the DM called it «the Rock», so it stayed «heard of» (6/7).
   - No retry: what is left of the Part 4 cap would not pay for one. The $0 stand-in run shows the naming path
     (`proof/dry/`).
+- Gates on `35d1b440`: typecheck 0, lint 0 warnings, build ok, full suite 3,403 passed / 0 failed / 28 skipped.
+  - The first full run had 2 failures: two lists every stage extends (the migration order, the bootstrap module map).
+    Both were fixed, and the rerun is clean.
+- Report: `docs/runs/town-seed-1-report.md`. Stage total **$0.546** of $3. Stopped here.
