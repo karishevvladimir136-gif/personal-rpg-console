@@ -43,7 +43,7 @@ import { allPlans } from "./plans.ts";
 import { voiceExamplesBlock, voiceLayer, voiceReminder, VOICE_TOKEN_CAP_DEFAULT, VOICE_TOKEN_CAP_MAX, VOICE_TOKEN_CAP_MIN } from "./voice.ts";
 import { parseLedger, type AttentionLedger } from "./ledger.ts";
 import { MEMORY_PRESETS, parseDmOptions } from "./options.ts";
-import { companionInitiative, narrationRegister } from "./narration-register.ts";
+import { companionInitiative, dialectLine, narrationRegister } from "./narration-register.ts";
 import { itemMechanics, walletOfEntity, walletOfStorage } from "../../inventory/model.ts";
 import { deriveSheet5e, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
 import { dmSheetView } from "../../inventory/spell-records.ts";
@@ -248,7 +248,8 @@ export function speechProfilesBlock(source: RuntimeSource, input: TurnInput, mod
   const hasDialogue = /(^|\n)\s*[—–-]\s\S/u.test(lastNarration) || /«[^»]{3,}»/u.test(lastNarration)
     || (english && (/“[^”]{3,}”/u.test(lastNarration) || /"[^"\n]{3,}"/u.test(lastNarration)));
   const missing = hasDialogue ? people.filter((row) => !models.get(row.id)?.speech && narrationNamesPerson(lastNarration, row.name)).map((row) => row.name) : [];
-  const head = lines.length ? `Speech profiles of the people in the scene (every line of theirs comes from these; a tic at most once a scene):\n${lines.join("\n")}` : "";
+  // FIX_PLAY_1 item 9: «sentences short» was read as «speak in fragments» — terse is not elliptical.
+  const head = lines.length ? `Speech profiles of the people in the scene (every line of theirs comes from these; a tic at most once a scene; «sentences short» means short whole sentences, never fragments):\n${lines.join("\n")}` : "";
   // VOICE_EN_1 part 4: the English profile names the habit set, the comic stance and the form of address (the stored
   // profile has no field of its own for the stance: it rides in the register line).
   const how = english
@@ -749,7 +750,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // cap) — cached with the role. The replay's «off» variant leaves the whole slot out (`voiceLayerOff`).
   // FIX_PLAY_1 Part 3 (the measurement only): an instruction in place of the register and voice blocks.
   const replaced = source.promptVariant?.registerAndVoice?.trim() || "";
-  const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff || !!replaced };
+  const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff || !!replaced,
+    // FIX_PLAY_1 item 9: a voice sample in period dialect travels only with the owner's «period British» switch on.
+    periodBritish: !!parseDmOptions(source.dmOptions).periodBritish };
   const voiceMode = source.voiceMode ?? (source.voiceExamplesOn ? "five" : "off");
   const voice = voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
   const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, { ...voiceOptions, language });
@@ -764,11 +767,14 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
     describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null, ru),
     // MERGE_PLAY_2B amendment 14: «Narration: plain · literary» (plain by default).
-    replaced || narrationRegister(parseDmOptions(source.dmOptions).narration, ru, { detailRuleOff: !!source.promptVariant?.detailRuleOff })].filter(Boolean).join("\n\n");
+    replaced || narrationRegister(parseDmOptions(source.dmOptions).narration, ru, { detailRuleOff: !!source.promptVariant?.detailRuleOff }),
+    // FIX_PLAY_1 item 9: the dialect axis — neutral English unless the owner's «period British» switch is on.
+    !replaced && language === "English" ? dialectLine(parseDmOptions(source.dmOptions).periodBritish) : ""].filter(Boolean).join("\n\n");
   layers.push({ layer: 1, budgetTokens: DOSSIER_BUDGETS.layer1 + (examples.mode === "all" ? Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, source.voiceTokenCap ?? VOICE_TOKEN_CAP_DEFAULT)) : 0),
     usedTokens: estimateTokens(howToDm), dropped: [...(examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : []),
       // VOICE_EN_1: what the examples left out on purpose (counted, never silent).
-      ...(examples.mode !== "off" && examples.otherLanguage ? [`voice examples: ${examples.otherLanguage} passage(s) not in the campaign's language`] : [])] });
+      ...(examples.mode !== "off" && examples.otherLanguage ? [`voice examples: ${examples.otherLanguage} passage(s) not in the campaign's language`] : []),
+      ...(examples.mode !== "off" && examples.dialect ? [`voice examples: ${examples.dialect} passage(s) in period dialect (the «period British» switch is off)`] : [])] });
   const selectedCards = (craft?.cards ?? []).filter((card) => cardForRole(card.role, role));
   const cardsText = craftCardsBlock(selectedCards);
 

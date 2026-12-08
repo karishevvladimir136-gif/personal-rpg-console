@@ -284,3 +284,96 @@ test("Part 2 item 6: the layer-1 prompt says where an out-of-game note goes", as
     assert.match(played.model.requests[0].system[0].text, /Out-of-game notes are one line, on a line of their own after the story/, "it is in layer 1");
   } finally { await c.f.db.close(); }
 });
+
+// ---- Part 3 item 9: the register axis ----------------------------------------------------------------------------
+
+test("Part 3 item 9: terse is not elliptical, plain is neutral English — in the voice layer, the reminder, the profiles' head and the frame", async () => {
+  const { VOICE_LAYER_EN, VOICE_REMINDER_EN } = await import("../src/lib/gameplay/dm-loop/voice.ts");
+  const { dialectLine } = await import("../src/lib/gameplay/dm-loop/narration-register.ts");
+  assert.match(VOICE_LAYER_EN, /Terse is not elliptical: a short line is still a whole sentence with its subject and verb, understood on the first read/);
+  assert.match(VOICE_LAYER_EN, /Plain is neutral English: contractions \(don't, it's\), but no dialect ones \(«I'll not», «half seven»\), no period idiom/);
+  assert.match(VOICE_LAYER_EN, /no saying a dictionary does not hold \(«it's my name on the next line»\)/);
+  assert.doesNotMatch(VOICE_LAYER_EN, /shorter than feels safe|contractions, fragments|in order and in whole sentences|suburb today/, "the lines read as «speak in fragments» are gone");
+  assert.match(VOICE_REMINDER_EN, /Short lines, whole sentences: terse is not elliptical\. Neutral English, no dialect or period idiom/);
+  assert.doesNotMatch(VOICE_REMINDER_EN, /Contractions and fragments/);
+  assert.match(dialectLine(false), /^Speech: neutral English \(the owner's «period British» switch is off\)\. Every line is a whole sentence/);
+  assert.match(dialectLine(undefined), /neutral English/, "absent is off");
+  assert.match(dialectLine(true), /^Speech: period British \(the owner's switch\)\. A speaker may carry a few period marks/);
+  // the frame: an English campaign reads the dialect line after the register; the switch turns it; the profiles' head
+  const c = await loopCampaign({});
+  try {
+    const met = await c.turn("Bess comes with me.", [{ text: "Bess falls in beside you.", toolCalls: [
+      { name: "upsert_character", arguments: { localKey: "bess", name: "Bess Coldwater", kind: "companion", party: true, present: true, description: "The canal warden." } },
+      { name: "note_character", arguments: { actorRef: "bess", speech: { register: "canal warden; terse", sentenceLength: "short", tics: [], neverSays: [], address: [] } } }, finish()] }]);
+    assert.equal(met.result.status, "committed", JSON.stringify(c.errors));
+    const next = await c.turn("I look at the water.", [{ text: "Black water under the fog. Bess watches it with you.", toolCalls: [finish()] }]);
+    const { buildDmLoopContext } = await import("../src/lib/gameplay/dm-loop/context.ts");
+    const source = (await c.row(next.input.operationId)).source;
+    const layer1 = (src) => buildDmLoopContext(src, next.input).system[0].text;
+    const all = (src) => buildDmLoopContext(src, next.input).system.map((block) => block.text).join("\n\n");
+    assert.ok(layer1(source).includes(dialectLine(false)), "off by default");
+    assert.ok(layer1(source).indexOf("Narration register: plain") < layer1(source).indexOf(dialectLine(false)), "beside the register");
+    assert.ok(layer1({ ...source, dmOptions: { ...(source.dmOptions ?? {}), periodBritish: true } }).includes(dialectLine(true)), "the switch on");
+    assert.match(all(source), /Speech profiles of the people in the scene \([^)]*«sentences short» means short whole sentences, never fragments\):\n- Bess Coldwater: canal warden; terse; sentences short/);
+    // the measurement's variants (never stored): (b) no profiles; (c) no detail line; (f) the instruction in place
+    assert.doesNotMatch(all({ ...source, voiceLayerOff: true, promptVariant: { speechProfilesOff: true } }), /Speech profiles of the people|Voice\. People speak|Before a line: what does/);
+    assert.doesNotMatch(layer1({ ...source, promptVariant: { detailRuleOff: true } }), /One physical detail per beat/);
+    assert.match(layer1(source), /One physical detail per beat/);
+    const f = all({ ...source, promptVariant: { registerAndVoice: "Write like a ship's log." } });
+    assert.ok(f.includes("Write like a ship's log."));
+    assert.doesNotMatch(f, /Narration register: plain|Voice\. People speak|Speech profiles of the people|Before a line: what does|Speech: neutral English/);
+  } finally { await c.f.db.close(); }
+  // a Russian campaign has no English dialect line
+  const ru = await loopCampaign({ language: "ru" });
+  try {
+    const played = await ru.turn("Смотрю.", [{ text: "Туман над водой.", toolCalls: [finish()] }]);
+    const { buildDmLoopContext } = await import("../src/lib/gameplay/dm-loop/context.ts");
+    assert.doesNotMatch(buildDmLoopContext((await ru.row(played.input.operationId)).source, played.input).system[0].text, /Speech: neutral English|period British/);
+  } finally { await ru.f.db.close(); }
+});
+
+test("Part 3 item 9: «period British» is a separate switch, off by default; a dialect voice sample travels only with it on", async () => {
+  const { parseDmOptions, parseDmOptionsPatch } = await import("../src/lib/gameplay/dm-loop/options.ts");
+  const { voiceExamplesBlock, dialectMarks, isDialectPassage, parseVoicePassages } = await import("../src/lib/gameplay/dm-loop/voice.ts");
+  assert.equal("periodBritish" in parseDmOptions({}), false, "absent unless set: the owner's options read as before");
+  assert.equal(parseDmOptions({ periodBritish: true }).periodBritish, true);
+  assert.deepEqual(parseDmOptionsPatch({ periodBritish: false }), { periodBritish: false });
+  assert.throws(() => parseDmOptionsPatch({ periodBritish: "yes" }), /options\.periodBritish is not allowed/);
+  // synthetic samples (nothing of the owner's bank): one neutral, one carrying dialect marks, one tagged dialect
+  const samples = [
+    "## quiet\nThe lock-keeper wiped his hands and said nothing for a while. \"The boat went through at nine,\" he said at last. \"I wrote it down.\"",
+    "## argument\n\"I'll not have it, guv'nor,\" she said. \"Half seven, and not a minute past, or you're out on the towpath.\"",
+    "## bargaining · register: dialect\n\"Two shillings, and that's me being kind to you,\" said the carter.",
+  ].join("\n---\n");
+  const rows = parseVoicePassages(samples);
+  assert.deepEqual(rows.map((row) => isDialectPassage(row)), [false, true, true]);
+  assert.ok(dialectMarks(rows[1].text) >= 2);
+  const off = voiceExamplesBlock(samples, "all", { language: "English" });
+  assert.equal(off.passages, 1);
+  assert.equal(off.dialect, 2, "counted, never silent");
+  assert.ok(off.text.includes("The lock-keeper") && !off.text.includes("guv'nor") && !off.text.includes("carter"));
+  const on = voiceExamplesBlock(samples, "all", { language: "English", periodBritish: true });
+  assert.equal(on.passages, 3);
+  assert.equal(on.dialect, 0);
+  assert.match(on.text, /<example kind="bargaining" register="dialect">/);
+  // the settings screen offers it next to «Narration»
+  const screen = read("src/components/registry/settings-screen.tsx");
+  assert.match(screen, /title=\{c\("Британская речь эпохи", "Period British"\)\}[\s\S]*?checked=\{!!current\?\.options\.periodBritish\}[\s\S]*?saveDepth\(\{ options: \{ periodBritish: value \} \}\)/);
+});
+
+test("Part 1 (found on the real DM): a player-visible roll's result says the story goes on after the card; an NPC's private one does not", async () => {
+  const { rollToolOutput, ROLL_STORY_NOTE } = await import("../src/lib/gameplay/dm-loop/standing-roll.ts");
+  const c = await loopCampaign({});
+  try {
+    c.forceDice([12, 12]);
+    const played = await c.turn("I look.", [
+      { text: "You look along the gap.", toolCalls: [roll(c.hero, "Investigation: the gap"), roll(c.npc, "The clerk's Perception: the fog", { visibility: "private" })] },
+      { text: " Three crates are gone, and nothing moves in the fog.", toolCalls: [finish()] }]);
+    assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
+    const row = await c.row(played.input.operationId);
+    const [shown, hidden] = row.checkpoint.dmLoop.receipts.filter((r) => r.call.name === "roll");
+    assert.equal(JSON.parse(rollToolOutput(shown, row.checkpoint.checks)).story, ROLL_STORY_NOTE);
+    assert.equal(JSON.parse(rollToolOutput(hidden, row.checkpoint.checks)).story, undefined);
+    assert.match(ROLL_STORY_NOTE, /story goes on after it: tell what came of it as text, then the bookkeeping/);
+  } finally { await c.f.db.close(); }
+});

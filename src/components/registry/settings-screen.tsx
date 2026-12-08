@@ -414,6 +414,11 @@ export function RegistrySettings({ data, more, preview }: {
                     onChange={(value) => void saveDepth({ options: { narration: value as DmSettings["options"]["narration"] } })} />
                   <p className={r.note} style={{ margin: 0 }}>{c("«Просто» — один-два абзаца, одна деталь на шаг, речь в строке, в конце — что делаешь; по умолчанию. «Литературно» — до трёх-четырёх абзацев, с образами и ритмом.",
                     "«Plain»: one or two paragraphs, one detail per beat, speech inline, a prompt at the end; the default. «Literary»: up to three or four paragraphs, with images and rhythm.")}</p>
+                  {/* FIX_PLAY_1 item 9: the dialect axis beside the register — off by default. */}
+                  <Switch title={c("Британская речь эпохи", "Period British")}
+                    hint={c("Выключено (по умолчанию): речь — нейтральный английский, целыми фразами, без диалектных сокращений («I'll not», «half seven») и оборотов эпохи. Включено: у говорящих бывают немногие приметы британской речи того времени, и в ход идут образцы голоса с говором.",
+                      "Off (the default): speech is neutral English in whole sentences — no dialect contractions («I'll not», «half seven»), no period idiom. On: speakers may carry a few marks of period British speech, and the voice samples in dialect are used.")}
+                    checked={!!current?.options.periodBritish} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { periodBritish: value } })} />
                 </div>
                 <Switch title={c("Показывать мне тайны ведущего", "Show me the DM's secrets")} hint={c("Открывает тайный слой в «Для владельца → Что видит ведущий»: досье, заметки, планы. Это спойлеры. По умолчанию выключено.", "Opens the private layers in «For the owner → What the DM sees»: the dossier, notes, plans. These are spoilers. Off by default.")}
                   checked={!!current?.options.secretsVisible} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { secretsVisible: value } })} />

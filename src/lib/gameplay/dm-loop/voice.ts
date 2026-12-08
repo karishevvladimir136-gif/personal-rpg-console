@@ -37,9 +37,9 @@ export const VOICE_REMINDER_RU = `Перед репликой — чего че�
  * StoryScope's three narrative rules and the Le Guin test. About 400–600 tokens. */
 export const VOICE_LAYER_EN = `Voice. People speak to get something from the person in front of them, not to be quoted. Before anyone speaks, decide what they want from the hero right now — to refuse, to haggle, to find out, to be rid of them — and let the line work for it.
 
-Speaking is not answering. A living person doesn't take every point in order and in whole sentences: they catch one thing, let the rest go by, cut in, answer a question with a question, or say nothing. Keep lines shorter than feels safe; put a gesture, a pause or the thing in their hands between them. Two people don't tell each other what both know, and they don't name their feelings aloud; it shows in what they do.
+Speaking is not answering. A living person doesn't take every point in order: they catch one thing, let the rest go by, cut in, answer a question with a question, or say nothing. Keep lines short, and put a gesture, a pause or the thing in their hands between them. Two people don't tell each other what both know, and they don't name their feelings aloud; it shows in what they do.
 
-Spoken English lives on contractions, fragments, tag questions, the interruption and the word left out. One accent per mouth, kept — never British and American in one sentence. Dialect is a few marks of word and grammar, never phonetic spelling.
+Terse is not elliptical: a short line is still a whole sentence with its subject and verb, understood on the first read — never a run of fragments («Might keep them off. Might bring them in to look.»), never a word left out for the listener to supply. Plain is neutral English: contractions (don't, it's), but no dialect ones («I'll not», «half seven»), no period idiom («guv'nor»), no saying a dictionary does not hold («it's my name on the next line»). One accent per mouth; period speech only with the owner's «period British» switch, a few marks, never phonetic spelling.
 
 Prices, terms and risks go into the narration, not into anyone's mouth: a person talks; they don't explain the game.
 
@@ -51,12 +51,12 @@ Humour is dry and dark and comes out of the character: one plain line that takes
 
 Don't explain what a scene means; the player can see it. Leave ends open: not every thread closes, not every scene resolves. Where a person would simply say she was afraid, say she was afraid, instead of a tight chest and a cold sweat every time.
 
-Last test: if a line could be said unchanged in a suburb today, it isn't this world's line; if it could only be said on a stage, it isn't a person's.`;
+Last test: a line is understood on the first read; if it could only be said on a stage, it isn't a person's. The world's colour is in its things, not in invented sayings.`;
 
 /** VOICE_EN_1 part 1: the English reminder (≤ 120 tokens) in the last layer next to the player's
  * input — the rules that drift first: the want, answering in order, spoken English, game
  * information in speeches, the high register spreading, the owner's test. */
-export const VOICE_REMINDER_EN = `Before a line: what does this person want from the hero right now? They speak to get it. Don't answer every point in order; catch one, let the rest go. Contractions and fragments; one accent per mouth. Prices and terms go into the narration, not into lines. A high register stays with its one speaker; the narrator stays plain. Would a living person say this aloud, to someone's face, in that second?`;
+export const VOICE_REMINDER_EN = `Before a line: what does this person want from the hero right now? They speak to get it. Don't answer every point in order; catch one, let the rest go. Short lines, whole sentences: terse is not elliptical. Neutral English, no dialect or period idiom; one accent per mouth. Prices and terms go into the narration, not into lines. A high register stays with its one speaker; the narrator stays plain. Would a living person say this aloud, to someone's face, in that second?`;
 
 // --- «Образцы голоса»: the passage format and the examples mode (part 3) ---------------------
 
@@ -74,8 +74,8 @@ export const VOICE_FIVE = 5;
 
 /** VOICE_EN_1 part 3: a passage's register — spoken, neutral or high (a high or archaic register is
  * one speaker's; the five pick takes at most one such passage). */
-export type VoiceRegister = "spoken" | "neutral" | "high";
-export const VOICE_REGISTERS: readonly VoiceRegister[] = ["spoken", "neutral", "high"];
+export type VoiceRegister = "spoken" | "neutral" | "high" | "dialect";
+export const VOICE_REGISTERS: readonly VoiceRegister[] = ["spoken", "neutral", "high", "dialect"];
 /** `register` is present only when the passage's head names one. */
 export type VoicePassage = { kind: string | null; text: string; register?: VoiceRegister };
 
@@ -100,6 +100,23 @@ export function parseVoicePassages(samples: string | null | undefined): VoicePas
 
 /** VOICE_EN_1 amendment 1: «owner's grate» — passages the owner marked as bad. They are negatives for
  * the metrics and the blind page only: never quoted to the DM as examples. */
+/** FIX_PLAY_1 item 9: the marks of period or regional English speech — dialect contractions, period idiom, phonetic
+ * spellings. Plain is neutral English; a sample carrying these is dialect and travels only with the «period British»
+ * switch on. */
+const DIALECT_MARKS: readonly RegExp[] = [
+  /\b(?:I|you|we|they|he|she|it)['’]ll not\b/iu, /\b(?:I|you|we|they|he|she|it)['’]d not\b/iu, /\bhalf (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/iu,
+  /\bguv['’]?nor\b/iu, /\bain['’]t\b/iu, /\b(?:summat|nowt|owt|innit|reckon(?:ed)? not)\b/iu, /['’]tis\b|['’]twas\b/iu, /\bt['’]\s/iu,
+  /\byou done\?/iu, /\b(?:I|we|you)['’]m to\b|\b(?:I|we|you) am to\b/iu, /\bthere['’]s (?:two|three|four|some|many)\b/iu, /\bmissus\b|\blass\b|\bbairn\b/iu, /\bo['’] the\b/iu,
+];
+/** How many distinct dialect marks a passage carries. */
+export function dialectMarks(text: string): number {
+  return DIALECT_MARKS.filter((mark) => mark.test(text)).length;
+}
+/** A passage that is dialect: tagged `register: dialect`, or carrying two or more distinct marks. */
+export function isDialectPassage(row: VoicePassage): boolean {
+  return row.register === "dialect" || dialectMarks(row.text) >= 2;
+}
+
 export const isNegativeKind = (kind: string | null | undefined): boolean => !!kind && /^(?:owner['’]?s\s+)?grates?$/iu.test(kind.trim());
 
 /** The language of a passage by its letters: Cyrillic over Latin is Russian, else English. */
@@ -160,7 +177,9 @@ export const VOICE_EXAMPLES_HEAD_EN = "Voice samples (passages of prose the play
 export const voiceExamplesHead = (language: "Russian" | "English" | undefined) => (language === "English" ? VOICE_EXAMPLES_HEAD_EN : VOICE_EXAMPLES_HEAD);
 
 /** `negatives`: the owner's grates left out; `otherLanguage`: passages not in the campaign's language left out. */
-export type VoiceExamples = { text: string; mode: VoiceMode; passages: number; total: number; tokens: number; dropped: number; negatives: number; otherLanguage: number };
+export type VoiceExamples = { text: string; mode: VoiceMode; passages: number; total: number; tokens: number; dropped: number; negatives: number; otherLanguage: number;
+  /** FIX_PLAY_1 item 9: dialect passages left out because the «period British» switch is off (English campaigns). */
+  dialect: number };
 
 const attribute = (value: string) => value.replace(/["<>\n]/g, "'").trim();
 /** The opening tag of one example: plain for a Russian campaign (as the voice stage had it), with the kind
@@ -176,15 +195,17 @@ function exampleTag(row: VoicePassage, language: "Russian" | "English" | undefin
  * the logs or the fixtures (the caller never logs this block). `all` keeps whole passages in
  * order until the token cap; what the cap drops is counted, never silently lost. */
 export function voiceExamplesBlock(samples: string | null | undefined, mode: VoiceMode | boolean,
-  options: { tokenCap?: number; seed?: string; language?: "Russian" | "English" } = {}): VoiceExamples {
+  options: { tokenCap?: number; seed?: string; language?: "Russian" | "English"; periodBritish?: boolean } = {}): VoiceExamples {
   const effective: VoiceMode = mode === true ? "five" : mode === false ? "off" : mode;
   const parsed = parseVoicePassages(samples);
   // VOICE_EN_1: the owner's grates are never examples; with the campaign's language known, a passage in the other
   // language never travels (the account default may be the other language's bank).
   const positives = parsed.filter((row) => !isNegativeKind(row.kind));
-  const all = options.language ? positives.filter((row) => passageLanguage(row.text) === options.language) : positives;
+  const inLanguage = options.language ? positives.filter((row) => passageLanguage(row.text) === options.language) : positives;
+  // FIX_PLAY_1 item 9: in an English campaign a dialect passage goes under the «period British» switch.
+  const all = options.language === "English" && !options.periodBritish ? inLanguage.filter((row) => !isDialectPassage(row)) : inLanguage;
   const empty: VoiceExamples = { text: "", mode: effective, passages: 0, total: parsed.length, tokens: 0, dropped: 0,
-    negatives: parsed.length - positives.length, otherLanguage: positives.length - all.length };
+    negatives: parsed.length - positives.length, otherLanguage: positives.length - inLanguage.length, dialect: inLanguage.length - all.length };
   if (effective === "off" || !all.length) return empty;
   const cap = Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, options.tokenCap ?? VOICE_TOKEN_CAP_DEFAULT));
   const chosen = effective === "five" ? pickFivePassages(all, options.seed ?? "") : all;
@@ -207,7 +228,7 @@ export function voiceExamplesBlock(samples: string | null | undefined, mode: Voi
  * since VOICE_EN_1, VOICE_LAYER_EN), then the owner's examples by the mode. `layerOff` (the replay
  * tool's «off» variant only) leaves both out. */
 export function voiceLayer(language: "Russian" | "English", samples: string | null | undefined, mode: VoiceMode | boolean,
-  options: { tokenCap?: number; seed?: string; layerOff?: boolean } = {}): string {
+  options: { tokenCap?: number; seed?: string; layerOff?: boolean; periodBritish?: boolean } = {}): string {
   if (options.layerOff) return "";
   const prose = language === "Russian" ? VOICE_LAYER_RU : VOICE_LAYER_EN;
   return [prose, voiceExamplesBlock(samples, mode, { ...options, language }).text].filter(Boolean).join("\n\n");

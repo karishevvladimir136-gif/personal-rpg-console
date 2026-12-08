@@ -180,7 +180,8 @@ for (const variantId of variants) {
           voiceReminder: firstSystem.includes("Before a line: what does this person want"), speechProfiles: firstSystem.includes("Speech profiles of the people in the scene"),
           bessProfile: /- Bess Coldwater: canal warden/.test(firstSystem), fennProfile: /- Silas Fenn: yard clerk/.test(firstSystem),
           detailRule: firstSystem.includes("One physical detail per beat"), plainRegister: firstSystem.includes("Narration register: plain"),
-          wholeSentences: firstSystem.includes("Terse is not elliptical"), periodBritish: /period British/.test(firstSystem),
+          wholeSentences: firstSystem.includes("Terse is not elliptical"), neutralEnglish: firstSystem.includes("Speech: neutral English"),
+          periodBritishOn: firstSystem.includes("Speech: period British"),
           variantF: typeof extra.promptVariant?.registerAndVoice === "string" ? firstSystem.includes(extra.promptVariant.registerAndVoice.slice(0, 80)) : null },
         failure: shown.failure ?? null, errors: c.errors.slice(-3),
       });

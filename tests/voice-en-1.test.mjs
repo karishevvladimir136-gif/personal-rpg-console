@@ -28,7 +28,9 @@ const finish = (kind = "quiet") => ({ name: "finish_turn", arguments: { sceneKin
 
 test("§1 the English layer is native English prose of 400–600 tokens, the reminder at most 120, and both carry what the stage asks", () => {
   const tokens = estimateTokens(VOICE_LAYER_EN);
-  assert.ok(tokens >= 400 && tokens <= 600, `layer ${tokens} tokens`);
+  // FIX_PLAY_1 item 9: the owner's two standing rules (terse is not elliptical; plain is neutral English) took the
+  // layer from 600 to about 680 tokens.
+  assert.ok(tokens >= 400 && tokens <= 700, `layer ${tokens} tokens`);
   assert.ok(estimateTokens(VOICE_REMINDER_EN) <= 120, `reminder ${estimateTokens(VOICE_REMINDER_EN)} tokens`);
   // Prose, not a list, not a translation: no bullet lines, no Cyrillic, paragraphs of sentences.
   assert.doesNotMatch(VOICE_LAYER_EN, /^\s*[-*•\d]+[.)]?\s/m, "not a list");
@@ -36,17 +38,19 @@ test("§1 the English layer is native English prose of 400–600 tokens, the rem
   assert.ok(VOICE_LAYER_EN.split(/\n\s*\n/).length >= 6, "several paragraphs");
   for (const needle of [
     "People speak to get something from the person in front of them, not to be quoted", "what they want from the hero right now",
-    "Speaking is not answering", "answer a question with a question", "shorter than feels safe", "don't name their feelings aloud",
-    "contractions, fragments, tag questions, the interruption and the word left out", "never British and American in one sentence", "never phonetic spelling",
+    "Speaking is not answering", "answer a question with a question", "Keep lines short", "don't name their feelings aloud",
+    // FIX_PLAY_1 item 9: «shorter than feels safe» and «contractions, fragments … the word left out» were read as «speak in
+    // fragments»; the standing rules replace them.
+    "Terse is not elliptical: a short line is still a whole sentence", "Plain is neutral English", "no period idiom", "One accent per mouth", "never phonetic spelling",
     "Prices, terms and risks go into the narration", "they don't explain the game",
     "Register belongs to the speaker", "An innkeeper, an old king and the narrator don't sound alike", "nobody else picks it up", "the narrator's voice stays plain",
     "names the grievance in their own words — who did what, and who answers for it — not an epigram", "not on a maxim",
     "would a living person say this aloud, to someone's face, in that second?", "at most once a scene",
     "dry and dark", "nobody explains it", "Understatement over wordplay", "no puns on sound", "no quip on what the other person just said",
     "Don't explain what a scene means", "Leave ends open: not every thread closes, not every scene resolves", "say she was afraid",
-    "said unchanged in a suburb today, it isn't this world's line", "only be said on a stage, it isn't a person's"])
+    "a line is understood on the first read", "only be said on a stage, it isn't a person's"])
     assert.ok(VOICE_LAYER_EN.includes(needle), needle);
-  for (const needle of ["want from the hero right now", "Don't answer every point in order", "Contractions and fragments", "one accent per mouth",
+  for (const needle of ["want from the hero right now", "Don't answer every point in order", "Short lines, whole sentences: terse is not elliptical", "one accent per mouth",
     "into the narration, not into lines", "A high register stays with its one speaker", "in that second?"])
     assert.ok(VOICE_REMINDER_EN.includes(needle), needle);
   // Each language gets its own; the Russian texts are unchanged.

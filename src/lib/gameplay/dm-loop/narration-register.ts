@@ -44,6 +44,18 @@ export function narrationRegister(register: DmNarration | null | undefined, ru: 
   return variant.detailRuleOff ? text.replace(/ One physical detail per beat — the thing the hero would notice first — then move on\.| Одна физическая деталь на шаг — то, что герой заметил бы первым, — и дальше\./u, "") : text;
 }
 
+// FIX_PLAY_1 item 9: the register axis the owner stated as standing — terse is not elliptical, plain is neutral English —
+// and «period British» as a separate switch, off by default. English campaigns only (the axis is about English speech).
+const DIALECT = {
+  off: `Speech: neutral English (the owner's «period British» switch is off). Every line is a whole sentence, understood on the first read — terse is not elliptical, so a short line keeps its subject and verb. No dialect contractions («I'll not», «half seven»), no period idiom («guv'nor», «I'm to answer for it»), no invented sayings.`,
+  on: `Speech: period British (the owner's switch). A speaker may carry a few period marks of word and grammar («I'll not», «half seven», «guv'nor») — a few per speaker, never phonetic spelling; every line is still a whole sentence, understood on the first read, and the narrator stays neutral English.`,
+} as const;
+
+/** The dialect line of the DM's frame for an English campaign. */
+export function dialectLine(periodBritish: boolean | null | undefined): string {
+  return periodBritish ? DIALECT.on : DIALECT.off;
+}
+
 const INITIATIVE = {
   low: {
     en: "companion initiative low — companions speak and act when addressed or when the hero is in danger; never deciding for the hero.",
