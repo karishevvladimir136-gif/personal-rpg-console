@@ -31,9 +31,10 @@ export function promptFamily(modelId: string): PromptFamily {
   return "flux";
 }
 
-export type ReferenceRole = "face" | "figure" | "person" | "place" | "style";
-/** One reference picture as sent; `person` is the key of a person in the brief. */
-export type BriefReference = { role: ReferenceRole; person?: string };
+// VIEWS_1 Part 4 item 11a: «item» — an object the turn's narration names, drawn exactly as its anchor shows it.
+export type ReferenceRole = "face" | "figure" | "person" | "place" | "item" | "style";
+/** One reference picture as sent; `person` is the key of a person in the brief; `item` the name of the object. */
+export type BriefReference = { role: ReferenceRole; person?: string; item?: string };
 export type BriefPerson = {
   /** The name the shot used (matching only; never printed — names become captions). */
   key: string;
@@ -63,13 +64,13 @@ export type FrameBrief = {
 };
 
 /** The fixed reference order: each referenced person's face then figure (the hero first, in brief
- * order), the other people's pictures, the place, the style; trimmed to the model's limit, so
- * subjects survive the cut and the style goes first. */
+ * order), the other people's pictures, the place, the objects the narration names, the style; trimmed to the
+ * model's limit, so subjects survive the cut and the style goes first. */
 export function orderReferences<T extends BriefReference>(references: T[], people: Pick<BriefPerson, "key">[], max: number): T[] {
   const personIndex = (key?: string) => { const at = people.findIndex((row) => row.key === key); return at < 0 ? people.length : at; };
   const rank = (row: BriefReference) =>
     row.role === "face" || row.role === "figure" ? personIndex(row.person) * 2 + (row.role === "face" ? 0 : 1)
-      : row.role === "person" ? 10_000 + personIndex(row.person) : row.role === "place" ? 20_000 : 30_000;
+      : row.role === "person" ? 10_000 + personIndex(row.person) : row.role === "place" ? 20_000 : row.role === "item" ? 25_000 : 30_000;
   return references.map((row, index) => ({ row, index })).sort((a, b) => rank(a.row) - rank(b.row) || a.index - b.index)
     .map(({ row }) => row).slice(0, Math.max(0, max));
 }
@@ -104,6 +105,7 @@ function roleText(reference: BriefReference, person: BriefPerson | undefined) {
     case "figure": return { what: `${who}'s full figure and build`, rule: `keep exact; ${own} clothes follow the text below` };
     case "person": return { what: who, rule: "keep exact" };
     case "place": return { what: "the place", rule: "setting only" };
+    case "item": return { what: reference.item ? `the object called ${clean(reference.item)}` : "an object in the frame", rule: "this object, exactly" };
     default: return { what: "the art style", rule: "style only" };
   }
 }
@@ -254,7 +256,7 @@ export function compileRecordsFrame(input: {
   people: { name: string; entity: { id: string; kind: string; conditions: string[] } | null; appearance: string;
     gear?: { worn: string[]; packed: string[] }; down?: boolean; direction?: BriefPerson["direction"] }[];
   items: { name: string; quantity: number; equipped_entity_id: string | null }[];
-  references: { id: string; role: ReferenceRole; entityId?: string | null }[];
+  references: { id: string; role: ReferenceRole; entityId?: string | null; item?: string }[];
   maxReferences: number;
   worldMinutes?: number | null;
 }): { prompt: string; referenceIds: string[] } {

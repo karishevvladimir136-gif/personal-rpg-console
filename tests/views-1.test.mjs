@@ -284,6 +284,60 @@ test("Part 4 item 10: the database takes the autopilot's «openingBatch» switch
   } finally { await f.db.close(); }
 });
 
+// --- Part 4 amendments (VIEWS_1.md, 23:59 and 00:22) -------------------------------------------------------------------
+test("Part 4 item 10 (23:58 note): a spell is a round emblem — one motif, the campaign's palette, the same framing across the set; no traced sigil", async () => {
+  const { falSubjectPrompt } = await import("../src/lib/visual-frame/fal-image.ts");
+  const palette = "Only this palette: deep teal (#1f4e5a), bone white (#e8dcc4).";
+  const spell = falSubjectPrompt({ composition: "spell", name: "Light", description: "A touched object sheds bright light.", style: "ink and wash", palette });
+  assert.match(spell, /^A round emblem of the spell: one motif/);
+  assert.match(spell, /a single circular medallion with a plain smooth rim, the medallion centred and filling four fifths of the square frame, the same framing as every other spell emblem of the set/);
+  assert.doesNotMatch(spell, /sigil|runes/i, "the traced sigil invited the spell's name as lettering");
+  assert.match(spell, /\nColours: Only this palette: deep teal \(#1f4e5a\), bone white \(#e8dcc4\)\.\n/);
+  assert.doesNotMatch(falSubjectPrompt({ composition: "item", name: "Rope", description: "", style: "", palette }), /Colours:/, "the palette line is the spells' alone");
+  assert.doesNotMatch(falSubjectPrompt({ composition: "spell", name: "Light", description: "", style: "" }), /Colours:/, "no palette card yet: the style words alone");
+  const service = src("src/lib/server/media/pictures-service.ts");
+  assert.match(service, /palette: chosen === "spell" && style \? paletteWords\(\(await styleLookOf\(ctx, style\)\.catch\(\(\) => null\)\)\?\.palette\) : undefined/);
+});
+
+test("Part 4 item 11a: an «item» reference role — the objects the narration names (at most two, first named first) after the place and before the style, «this object, exactly»", async () => {
+  const { orderReferences, compileRecordsFrame } = await import("../src/lib/visual-frame/prompt-compiler.ts");
+  const { compileBriefPrompt } = await import("../src/lib/visual-frame/brief.ts");
+  const { namedItemAnchors } = await import("../src/lib/visual-frame/pictures.ts");
+  const people = [{ key: "hero" }];
+  const order = orderReferences([{ id: "s", role: "style" }, { id: "i", role: "item", item: "Guild token" }, { id: "p", role: "place" }, { id: "f", role: "face", person: "hero" }], people, 8);
+  assert.deepEqual(order.map((row) => row.id), ["f", "p", "i", "s"]);
+  assert.deepEqual(orderReferences([{ id: "s", role: "style" }, { id: "i", role: "item" }, { id: "f", role: "face", person: "hero" }], people, 2).map((row) => row.id), ["f", "i"], "the style goes first at the model's limit");
+  const shot = { who: ["Ardal"], action: "the hero holds up the guild token", where: "a cellar door", angle: "medium shot", mood: "moonlight", caption: "" };
+  const { prompt, referenceIds } = compileRecordsFrame({ modelId: "gpt-image-2.5-sunburst", shot, style: "", items: [], maxReferences: 6,
+    people: [{ name: "Ardal", entity: { id: "hero", kind: "player", conditions: [] }, appearance: "a young man" }],
+    references: [{ id: "tok", role: "item", item: "Guild token" }, { id: "face", role: "face", entityId: "hero" }] });
+  assert.deepEqual(referenceIds, ["face", "tok"]);
+  assert.match(prompt, /Image 2 — the object called Guild token \(this object, exactly\)\./);
+  const brief = { who: ["Ardal"], beat: "x", brief: "The hero holds up the guild token.", short: "The hero holds up a token.", avoid: "", timeOfDay: null, weather: null, profileUpdates: [], edit: null, people: [], caption: null };
+  assert.match(compileBriefPrompt({ brief, people: [], references: [{ role: "item", item: "Guild token" }], style: "", modelId: "gpt-image-2.5-sunburst" }), /the object called Guild token \(this object, exactly\)/);
+
+  // the items on record the narration names, by first mention, each with a ready picture (its own or its type's), two at most
+  const f = fixtureWithItems();
+  const named = namedItemAnchors(f.board, f.snapshot, "Ardal lifts the storm lantern, sets down the ROPE and the coil of rope, and taps the Guild Token; the compass stays packed.");
+  assert.deepEqual(named.map((row) => row.name), ["Storm lantern", "Rope"], "first named first; two at most");
+  assert.deepEqual(namedItemAnchors(f.board, f.snapshot, "He grips the token.").map((row) => row.name), [], "a whole name, not a part of one");
+  assert.deepEqual(namedItemAnchors(f.board, f.snapshot, "The guild token glints.").map((row) => row.name), [], "no picture yet: no reference");
+  assert.deepEqual(namedItemAnchors(f.board, f.snapshot, "Ropeways, the compass needle.").map((row) => row.name), ["Compass"], "«Ropeways» is not the rope");
+  const service = src("src/lib/server/media/pictures-service.ts");
+  assert.match(service, /namedItemAnchors\(board, snapshot, paragraph\)\.map\(\(row\) => \(\{ id: row\.pictureId, role: "item" as const, item: row\.name \}\)\)/, "the shot's frame");
+  assert.match(service, /for \(const row of namedItemAnchors\(board, snapshot, narration\.text\)\)/, "the director's frame");
+});
+
+function fixtureWithItems() {
+  const snapshot = structuredClone(shovSample.snapshot());
+  const base = snapshot.items[0] ?? { campaign_id: snapshot.campaign.id, revision: 1, updated_at: "2026-12-01T00:00:00.000Z", category: "gear", description: "", mechanics: "", owner_entity_id: null, storage_id: "s", equipped_entity_id: null, equipped_slot: null };
+  const item = (n, name) => ({ ...base, id: `00000000-0000-4000-8000-0000000009${String(n).padStart(2, "0")}`, name, quantity: 1, category: `views-${n}` });
+  snapshot.items = [item(1, "Storm lantern"), item(2, "Rope"), item(3, "Guild token"), item(4, "Compass")];
+  const ready = (n, subjectId) => ({ id: `00000000-0000-4000-8000-0000000008${String(n).padStart(2, "0")}`, kind: "anchor", subjectKind: "item", subjectId, composition: "item", status: "ready", hidden: false, version: 1, createdAt: `2026-12-01T00:0${n}:00.000Z` });
+  const board = { pictures: [ready(1, snapshot.items[0].id), ready(2, snapshot.items[1].id), ready(4, snapshot.items[3].id)] };
+  return { snapshot, board };
+}
+
 // --- Part 5 ---------------------------------------------------------------------------------------------------------
 test("Part 5: the headless check's synthetic campaign — the live shell and surface on Greywater records the app's parsers accept, the inn painted, frames on request", async () => {
   const { parseLive2dBoard } = await import("../src/lib/live2d/contracts.ts");

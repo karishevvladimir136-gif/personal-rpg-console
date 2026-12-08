@@ -160,6 +160,7 @@ function roleText(reference: BriefReference, person: BriefPerson | undefined) {
     case "figure": return `${who}'s full figure and build (keep exact; ${own} clothes follow the brief)`;
     case "person": return `${who} (keep exact)`;
     case "place": return "the place (setting only)";
+    case "item": return `${reference.item ? `the object called ${reference.item.replace(/\s+/g, " ").trim()}` : "an object in the frame"} (this object, exactly)`;
     default: return "the art style (style only)";
   }
 }

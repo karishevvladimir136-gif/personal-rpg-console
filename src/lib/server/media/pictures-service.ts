@@ -8,9 +8,12 @@ import { PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import type { CampaignSnapshot } from "../../persistence/contracts";
 import { falSubjectPrompt } from "../../visual-frame/fal-image";
+import { paletteWords } from "../../visual-frame/palette";
+import { styleLookOf } from "./style-look";
 import {
   activeStyle,
   anchorFor,
+  namedItemAnchors,
   batchKey,
   capRemaining,
   compositionForEntity,
@@ -253,11 +256,13 @@ async function requestFrameUnlogged(campaignId: string, value: unknown, schedule
       return { name, entity, appearance: entity ? lookOf(board, snapshot, entity.id) : "",
         ...(entity && ["player", "companion", "npc"].includes(entity.kind) ? { gear: gearOf(snapshot, entity.id), down: isDown(entity) } : {}), ...(direction ? { direction } : {}) };
     }),
-    references: [...referenceIds, ...(heroFigure ? [heroFigure.id] : [])].map((id) => {
+    references: [...[...referenceIds, ...(heroFigure ? [heroFigure.id] : [])].map((id) => {
       const row = board.pictures.find((picture) => picture.id === id);
       return id === style?.id ? { id, role: "style" as const } : id === placeAnchor?.id ? { id, role: "place" as const }
         : { id, role: row?.composition === "figure" ? "figure" as const : row?.composition === "portrait" ? "face" as const : "person" as const, entityId: row?.subjectId ?? null };
     }),
+    // VIEWS_1 Part 4 item 11a: the objects the paragraph names, exactly as their pictures show them (at most two)
+    ...namedItemAnchors(board, snapshot, paragraph).map((row) => ({ id: row.pictureId, role: "item" as const, item: row.name }))],
   });
   const prompt = compiled.prompt;
   const picture = await createPictureRow(ctx, {
@@ -337,11 +342,13 @@ async function directFrame(ctx: PicturesContext, pictureId: string, input: { ope
   const heroId = snapshot.entities.find((row) => row.kind === "player" && entityIds.includes(row.id))?.id ?? null;
   const heroFigure = heroId ? anchorFor(board, { kind: "entity", id: heroId }, "figure").picture : null;
   const candidateIds = [...referencesForShot(board, { entityIds, locationId: place?.id ?? null, model: input.model }), ...(heroFigure ? [heroFigure.id] : [])];
-  const roles = candidateIds.map((id) => {
+  const roles: { id: string; role: ReferenceRole; entityId: string | null; item?: string }[] = candidateIds.map((id) => {
     const picture = board.pictures.find((p) => p.id === id);
     const role: ReferenceRole = id === activeStyleRow?.id ? "style" : id === placeAnchor?.id ? "place" : picture?.composition === "figure" ? "figure" : picture?.composition === "portrait" ? "face" : "person";
     return { id, role, entityId: picture?.subjectId ?? null };
   });
+  // VIEWS_1 Part 4 item 11a: the objects the narration names (at most two), after the place and before the style
+  for (const row of namedItemAnchors(board, snapshot, narration.text)) if (!roles.some((entry) => entry.id === row.pictureId)) roles.push({ id: row.pictureId, role: "item", entityId: null, item: row.name });
   const ordered = briefReferences(roles, people, maxReferencesFor(input.model));
   // A redraw with the owner's comment: the previous frame of this turn goes back as the only reference, the change as an edit.
   const previousOfTurn = comment ? framesOfTurn(board, operationId).filter((p) => p.status === "ready" && p.id !== pictureId).at(-1) ?? null : null;
@@ -489,7 +496,9 @@ async function queueAnchor(ctx: PicturesContext, board: PictureBoard, snapshot: 
         composition: chosen, carried: person.carried, style: styleText,
         references: referenceIds.map((id): BriefReference => (id === style?.id ? { role: "style" } : { role: "face", person: person!.entity.id })),
       }, promptFamily(model))
-    : falSubjectPrompt({ composition: chosen, name, description, style: styleText }) +
+    : falSubjectPrompt({ composition: chosen, name, description, style: styleText,
+      // VIEWS_1 Part 4: a spell's emblem in the campaign's palette (the style's palette card; none yet: the style words alone)
+      palette: chosen === "spell" && style ? paletteWords((await styleLookOf(ctx, style).catch(() => null))?.palette) : undefined }) +
       (referenceIds.length ? `\nReferences: ${style?.hasReference ? "the first reference image sets the art style" : ""}${chosen === "figure" && referenceIds.length > (style?.hasReference ? 1 : 0) ? "; a reference portrait shows this person's face: keep it" : ""}.` : "");
   const picture = await createPictureRow(ctx, {
     id: crypto.randomUUID(), kind: "anchor", subjectKind: subject.kind, subjectId: subject.id, composition: chosen, timeline: snapshot.timeline,

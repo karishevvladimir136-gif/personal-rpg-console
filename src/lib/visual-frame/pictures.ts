@@ -451,6 +451,26 @@ export function sharedItemAnchor(board: Pick<PictureBoard, "pictures">, snapshot
   return own;
 }
 
+/** VIEWS_1 Part 4 item 11a: the objects a turn's narration names, as the frame's references — the items on record whose
+ * name the text says (a whole word, any case), in the order the text first names them, each with a ready picture (its own
+ * or its type's), at most `max` (two) and no picture twice. */
+export function namedItemAnchors(board: Pick<PictureBoard, "pictures">, snapshot: CampaignSnapshot, narration: string, max = 2): { itemId: string; pictureId: string; name: string }[] {
+  const text = narration.normalize("NFC");
+  const named = snapshot.items.filter((row) => row.quantity > 0 && row.name.trim().length >= 3).map((row) => {
+    const name = row.name.trim().normalize("NFC").replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+    const at = text.search(new RegExp(`(?<![\\p{L}\\p{N}])${name}(?![\\p{L}\\p{N}])`, "iu"));
+    return { row, at };
+  }).filter((entry) => entry.at >= 0).sort((a, b) => a.at - b.at);
+  const out: { itemId: string; pictureId: string; name: string }[] = [];
+  for (const { row } of named) {
+    const picture = sharedItemAnchor(board, snapshot, row.id).picture;
+    if (!picture || out.some((entry) => entry.pictureId === picture.id)) continue;
+    out.push({ itemId: row.id, pictureId: picture.id, name: row.name.trim() });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
 /** An anchor nobody has drawn or tried: never retried on its own — one attempt per subject and composition per style
  * version; an item type shares one picture. */
 function untried(board: PictureBoard, snapshot: CampaignSnapshot, { subject, composition }: AnchorPlan[number]) {

@@ -477,6 +477,8 @@ export function falSubjectPrompt(input: {
   name: string;
   description: string;
   style: string;
+  /** VIEWS_1 Part 4: the campaign's palette in words (paletteWords), for the compositions drawn as a matched set (spells). */
+  palette?: string;
 }) {
   const framing: Record<FalComposition, string> = {
     portrait: "Head-and-shoulders character portrait, three-quarter view, expressive face, plain dark background.",
@@ -490,13 +492,16 @@ export function falSubjectPrompt(input: {
     scene: "Wide establishing illustration of the place with its layout readable at a glance, no people, no text.",
     region: "A painted atlas map of the region from high above, places as small landmarks, no labels.",
     battle: "Top-down view of the place for a battle map, the ground plane flat and readable, no people, no grid lines, no text.",
-    spell: "An arcane emblem of the spell: its sigil traced in glowing lines at the centre, the spell's visible effect (flame, frost, force, mist, light) swirling around it, on a dark ground; no hands, no people, no letters or runes that read as text.",
+    // VIEWS_1 Part 4 (the owner's form note, 23:58): a round emblem — one motif, the campaign's palette, the same framing
+    // across the list. No «sigil traced in lines»: the cheap model wrote the spell's name into it (LIGHT, MAGE HAND).
+    spell: "A round emblem of the spell: one motif — the spell's visible effect (a flame, a frost crystal, a ring of force, a curl of mist, a burst of light) — inside a single circular medallion with a plain smooth rim, the medallion centred and filling four fifths of the square frame, the same framing as every other spell emblem of the set; a plain dark ground outside the circle; no hands, no people, smooth unmarked surfaces.",
   };
   return [
     framing[input.composition],
     `Subject: ${input.name}.`,
     input.description.trim() ? `Description: ${input.description.trim().slice(0, 1200)}` : "",
     input.style.trim() ? `Art style: ${input.style.trim().slice(0, 800)}` : "",
+    input.composition === "spell" && input.palette?.trim() ? `Colours: ${input.palette.trim()}` : "",
     "No text, letters, captions, watermarks or UI elements in the image.",
   ].filter(Boolean).join("\n");
 }
