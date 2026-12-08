@@ -8,6 +8,39 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MERGE_ROUND_1 — round 1 in one branch (`claude/play-3`) — 2026-12-08
+
+Branch `claude/play-3` from `origin/claude/views-1`, with FIX_PLAY_1 and SHADER_DIET_1 merged into it and the room
+patch applied. **Owner acceptance pending.** Report: `docs/runs/merge-round-1-report.md`. Progress:
+`docs/runs/merge-round-1-progress.md`.
+
+- **Part 1, the merge: pass.**
+  - Two conflicts, resolved by hand: `DEV_STATUS.md` and the ordered-migrations test.
+  - Both round-1 migrations stay, in date order.
+  - The battle room is 7.8k proxy tokens, with the same pixels.
+- **Part 2, the owner's decisions: items 4–12.**
+  - Frames: a new campaign starts on «on request»; the button and the switch are in every layout.
+  - The opening batch says its count and cost before it runs.
+  - Town «fit» shows the whole map; the filled view is one zoom step above it.
+  - Story has no shell header.
+  - The yes / no chip sends at once.
+  - Layer-1 gains three lines: time and exposure are not resources; roll first, then tell; what appears waits for the hero.
+  - A lasting change written to a place's record (`upsert_place` `lasting`) repaints it.
+- **Part 3, the language: a table of a / b / b′ / c / d / e / f.**
+  - The lean layer (e) reads best (form 5.0 against 3.25–4.0) at the same instruction mass. Every variant carries ≈ 34k tokens before the story, 22k of it tools and campaign.
+  - Dropping speech from the Character Model (b′) removes the fragments.
+  - (f) ran on 1 of 4 turns; the $3 cap.
+- **Part 4, the proof.**
+  - Turn 7 stops at the threshold.
+  - The roll turn tells its outcome after the card, but still needs the server's refusal: item 11 is not proven.
+- **Cost:** $2.95 of $5, all through OpenRouter pinned to Anthropic.
+- **Needs the owner:**
+  - the two migrations: `202612080911_views_1_opening_batch.sql` and `202612090101_fix_play_1_card_lines.sql`;
+  - the GL check on the GPU;
+  - your existing campaign likely still says «every turn»;
+  - item 11's mechanism;
+  - the language decision.
+
 ## VIEWS_1 — the three views of the game screen (`claude/views-1`) — 2026-12-08
 
 Branch `claude/views-1` from `origin/claude/play-2b`, with hotfix f528635e (fast-forward). Implementation complete
