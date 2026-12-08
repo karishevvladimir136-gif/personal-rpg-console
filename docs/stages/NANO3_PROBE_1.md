@@ -24,8 +24,16 @@ the model and the terms. Synthetic fixtures only: the twelve paintings and their
 MERGE_PLAY_2 in the repository's fixtures, the Greywater set; nothing of the owner's campaign. The «Needs the owner»
 list at the end is answered in the planner's room: write it and stop.
 
-## Part 0 — the terms and one call ($0.04)
-1. The terms quoted (above). One 1K picture from a text prompt to prove the key, the endpoint and the price on the bill.
+## Part 0 — the route, the terms and one call ($0.04)
+0. **Two routes; fal first.** Check fal's catalogue on the day (`fal.ai/explore/google`, the model list through the fal
+   client): if a `nano-banana-3` model is listed (`fal-ai/nano-banana-3`, `google/nano-banana-3` or the like, with its
+   edit endpoint), use it through the existing `APP_FAL_KEY` (passed as `FAL_KEY` as the other stages do), quote
+   **fal's licence line for that model** before the first call as every fal stage does, and `APP_GEMINI_KEY` is not
+   needed. If fal does not list it, use Google's Gemini API with `APP_GEMINI_KEY` as below. The report's first line
+   says which route ran. (The planner could not confirm fal's listing on 12-08 12:2x: the pages it reached were cached
+   copies; fal shipped Nano Banana Pro, 2 and 2.1 on their launch days.)
+1. The terms quoted (above, for the route taken). One 1K picture from a text prompt to prove the key, the endpoint and
+   the price on the bill.
 
 ## Part A — does it hold the plan? (≤ $1)
 2. For six of the twelve places: the sketch (the plan's render, exactly what the painter gets today) as the reference
