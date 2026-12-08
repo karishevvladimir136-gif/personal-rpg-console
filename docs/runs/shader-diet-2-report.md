@@ -23,7 +23,9 @@ merges after). **Ceiling $0: no paid call was made, $0 spent.** Every process ra
    measured; none of this branch's programs or passes is flagged.
 5. **`gl-check --png <folder>` makes a contact sheet per program** (before | after | diff mask per frame, then each
    pass) and counts the pixels over 8/255.
-6. Typecheck, zero-warning lint, build: pass. Full suite: RESULT_SUITE.
+6. Typecheck, zero-warning lint, build: pass. Full suite on the final code: **3,398 passed, 0 failed, 28 skipped**
+   (3,426). The first full run failed one check — this stage's own: the owner's exports folder written into gl-check's
+   usage line and this report; both now say `<exports>`.
 7. **Not yet proven: the D3D11 link times.** The stage closes on the owner's run (below, «Needs the owner»).
 
 ## The container's table (Chromium, ANGLE over SwiftShader)
