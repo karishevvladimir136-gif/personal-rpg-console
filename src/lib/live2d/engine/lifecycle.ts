@@ -8,6 +8,7 @@
 // prepared while the party walks; a queue with a cap (3 in flight), the DM's own turn always first. No I/O here.
 import type { FeatureShape, FeatureState, Poi, SceneSheet, SceneStatus, SceneWeather, SheetFeature } from "../contracts.ts";
 import { engineHash } from "./battle-state.ts";
+import { timeOfDayOf } from "./scene-state.ts";
 
 export type PlaceStage = "unvisited" | "prepared" | "sketched" | "painted" | "visited" | "changed";
 export const PLACE_STAGES: readonly PlaceStage[] = ["unvisited", "prepared", "sketched", "painted", "visited", "changed"];
@@ -284,14 +285,34 @@ export type PlaceDiff = {
 export type RepaintDecision =
   | { action: "none"; layers: ("light" | "weather" | "time" | "figures")[] }
   | { action: "patch"; features: string[]; layers: ("light" | "weather" | "time" | "figures")[] }
-  | { action: "full" };
+  | { action: "full"; changed?: PlaceChange[] };
 
-/** The repaint rule (TWO_HANDS.md §3 item 9): light, weather and time of day are the renderer's layers — never a
- * repaint; a figure's position or state is the figure layer — never a repaint; a feature that changed state, appeared
- * or went away gets one patch round it; a new place gets the full chain; anything else — a request in words included —
- * changes nothing. The DM's turn cannot order a repaint: only the diff can. */
+/** VIEWS_1 Part 2 item 4: the lasting changes of a place that its painting must show — the hour band (dawn, day, dusk,
+ * night; «evening» and «dusk» are one band), the weather, a thing gone, come or changed (burnt, broken, open). */
+export type PlaceChange = "hour" | "weather" | "things";
+/** VIEWS_1 Part 2 item 4: the «place changed» flag. The Scene is the state of the place, not the event: since the still
+ * painting has no light, weather or time layer over it any more, a new hour band or new weather is a lasting change of
+ * the place (one repaint), as is a thing gone or burnt (a patch). The light's words, a person moving, arriving, leaving
+ * or falling, and anything asked in words are never one: events live on the Map and in the turn frames. */
+export function placeChanged(diff: PlaceDiff): { changed: boolean; what: PlaceChange[] } {
+  const what: PlaceChange[] = [];
+  const band = (words: string | null | undefined) => timeOfDayOf(words) ?? (words ? words.trim().toLocaleLowerCase() : null);
+  if (diff.timeOfDay && band(diff.timeOfDay.from) !== band(diff.timeOfDay.to)) what.push("hour");
+  if (diff.weather && (diff.weather.from ?? null) !== (diff.weather.to ?? null)) what.push("weather");
+  if ((diff.features ?? []).some((row) => row.change !== "state" || (row.from ?? null) !== (row.to ?? null))) what.push("things");
+  return { changed: what.length > 0, what };
+}
+
+/** The repaint rule (TWO_HANDS.md §3 item 9, VIEWS_1 Part 2 item 4): the light's words are no repaint; a figure's
+ * position or state is never a repaint (the Map and the tokens show it); a new hour band or new weather repaints the
+ * place once, on the records → sketch → painting path (VIEWS_1: the still painting has no light layer any more — before
+ * VIEWS_1 these were the renderer's layers); a feature that changed state, appeared or went away gets one patch round it
+ * (with an hour or weather change too: the one full repaint carries it); a new place gets the full chain; anything else
+ * — a request in words included — changes nothing. The DM's turn cannot order a repaint: only the diff can. */
 export function repaintPolicy(diff: PlaceDiff): RepaintDecision {
   if (diff.newPlace) return { action: "full" };
+  const change = placeChanged(diff);
+  if (change.what.includes("hour") || change.what.includes("weather")) return { action: "full", changed: change.what };
   const layers: ("light" | "weather" | "time" | "figures")[] = [];
   if (diff.light && diff.light.from !== diff.light.to) layers.push("light");
   if (diff.weather && diff.weather.from !== diff.weather.to) layers.push("weather");

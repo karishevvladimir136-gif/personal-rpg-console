@@ -13,8 +13,11 @@ import s from "./play-surface.module.css";
 // turn, the same composer as the text screen); the saved turns scroll down under it; the box docks at its foot. The
 // picture is never covered and the text never hidden. The order is CSS (play-surface.module.css): the composer's own
 // parts are laid into the ribbon's column, so one composer keeps one draft, one send and one stream.
+// VIEWS_1 Part 2 item 6: the ribbon reads with time, as Classic does — the opening first (bug 8), the saved turns oldest
+// to newest, then the current turn, its choices and the box at the foot; it scrolls to the latest turn and stays there
+// while it streams (unless the reader has scrolled up).
 
-export function Ribbon({ clock, head, lead, history, children, campaignId, companionRolls, topKey }: {
+export function Ribbon({ clock, head, lead, history, children, campaignId, companionRolls, topKey, opening = null }: {
   clock: string | null;
   /** MERGE_PLAY_2B: what the ribbon shows first under its head (the initiative card at a fight's start). */
   lead?: ReactNode;
@@ -25,31 +28,46 @@ export function Ribbon({ clock, head, lead, history, children, campaignId, compa
   children: ReactNode;
   campaignId: string;
   companionRolls: "dm" | "player";
-  /** The turn at the top: when a new one starts, the ribbon scrolls back to its top to show it streaming in. */
+  /** The current turn: when a new one starts, the ribbon scrolls to its foot to show it streaming in. */
   topKey: string | null;
+  /** VIEWS_1 (bug 8): the approved opening, the ribbon's first entry. */
+  opening?: ReactNode;
 }) {
   const c = useCopy();
   const ref = useRef<HTMLElement>(null);
-  useEffect(() => { ref.current?.scrollTo?.({ top: 0 }); }, [topKey]);
+  // pinned to the latest while the reader is at the foot; a scroll up unpins until they come back down
+  const pinned = useRef(true);
+  const toFoot = () => { const element = ref.current; if (element) element.scrollTop = element.scrollHeight; };
+  useEffect(() => { pinned.current = true; toFoot(); }, [topKey]);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || typeof MutationObserver === "undefined") return;
+    const observer = new MutationObserver(() => { if (pinned.current) toFoot(); });
+    observer.observe(element, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, []);
+  const chronological = [...history].reverse();
   return (
-    <aside ref={ref} className={s.ribbon} data-testid="ribbon" aria-label={c("Ответ ведущего", "The DM's reply")}>
+    <aside ref={ref} className={s.ribbon} data-testid="ribbon" data-order="chronological" aria-label={c("Ответ ведущего", "The DM's reply")}
+      onScroll={(event) => { const element = event.currentTarget; pinned.current = element.scrollHeight - element.scrollTop - element.clientHeight < 80; }}>
       <div className={s.ribbonHead}>
         <span className={s.clock} data-testid="ribbon-clock">{clock ?? ""}</span>
         <span className={s.spacer} />
         {head}
       </div>
-      {lead}
-      {children}
-      {history.length > 0 && (
+      {(opening || chronological.length > 0) && (
         <div className={s.history} data-testid="ribbon-history" role="log" aria-label={c("Ходы раньше", "Earlier turns")}>
-          {history.map((turn) => (
-            <div key={turn.id} className={`session-saved-turn ${s.historyTurn}`}>
+          {chronological.length > 0 && <Link className={s.historyMore} href={`/campaigns/${encodeURIComponent(campaignId)}/journal`}>{c("Весь журнал", "The whole journal")}</Link>}
+          {opening && <div className={s.opening} data-testid="ribbon-opening">{opening}</div>}
+          {chronological.map((turn) => (
+            <div key={turn.id} className={`session-saved-turn ${s.historyTurn}`} data-history-turn={turn.id}>
               <GameplayTurn turn={turn} busy onCommand={() => {}} onSaved={async () => {}} frame={false} companionRolls={companionRolls} />
             </div>
           ))}
-          <Link className={s.historyMore} href={`/campaigns/${encodeURIComponent(campaignId)}/journal`}>{c("Весь журнал", "The whole journal")}</Link>
         </div>
       )}
+      {lead && <div className={s.lead}>{lead}</div>}
+      {children}
     </aside>
   );
 }

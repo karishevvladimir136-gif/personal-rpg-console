@@ -6,6 +6,7 @@ import { createSceneRenderer, pickAt, sceneModel, scenePicks, sceneRect, type Sc
 import { VIEW_ONE, type RectLayout } from "@/lib/live2d-gl/view";
 import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
 import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
+import { tipPlace } from "@/lib/live2d-gl/tip-place";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
 import s from "./gl-battle-map.module.css";
@@ -131,6 +132,9 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent, on
   })), [...tokens, ...picks.map((row) => (model.composed || !rect ? row : visibleRing(row, rect))), zoomButtonsBox({ width: size.w, height: size.h })], { width: size.w, height: size.h }) : [];
   const tip = active ? byKey.get(active) : undefined;
   const tipBox = active ? picks.find((row) => row.key === active) : undefined;
+  // VIEWS_1 Part 2 item 6 (bug 9): the card flips to the left of the point when it would run past the right edge
+  const tipAt = tip && tipBox && size ? tipPlace({ cx: tipBox.left + tipBox.width / 2, cy: tipBox.top + tipBox.height / 2, r: tipBox.height / 2, width: size.w, height: size.h,
+    text: `${tip.label}${tip.note ? ` — ${tip.note}` : ""}` }) : null;
   const centre = (row: { left: number; top: number; width: number; height: number }) => ({ x: row.left + row.width / 2, y: row.top + row.height / 2 });
   const startHold = (event: React.PointerEvent<HTMLCanvasElement>) => {
     if (hold.current) window.clearTimeout(hold.current.timer);
@@ -202,8 +206,8 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent, on
             const box = picks.find((pick) => pick.key === row.key);
             return box ? <span key={row.key} className={s.mark} style={{ left: box.left + box.width / 2, top: box.top + box.height / 2 - 7, fontSize: 13 }}>{row.label.split(/\s+/).map((word) => word[0] ?? "").join("").slice(0, 2).toUpperCase()}</span> : null;
           })}
-          {tip && tipBox && (
-            <span className={s.tip} style={{ left: Math.min(Math.max(8, tipBox.left + tipBox.width / 2), (size?.w ?? 0) - 8), top: tipBox.top + tipBox.height + 6 }}>
+          {tip && tipBox && tipAt && (
+            <span className={s.tip} data-tip-side={tipAt.side} style={{ left: tipAt.left, right: tipAt.right, top: tipAt.top, transform: tipAt.transform }}>
               <b>{tip.label}</b>{tip.note ? ` — ${tip.note}` : ""}{tip.approximate ? " · ≈" : ""}
             </span>
           )}

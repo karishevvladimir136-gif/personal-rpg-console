@@ -65,15 +65,20 @@
 .box { display: contents; }
 .ribbon :global(.gameplay-channel) { display: contents; }
 .ribbon :global(.gameplay-channel) > * { order: 3; }
-.ribbon :global(.gameplay-channel) > :global(.session-saved-turn) { order: 1; padding-top: 10px; }
-.ribbon .afterTurn { order: 2; display: flex; flex-direction: column; gap: 8px; }
+.ribbon :global(.gameplay-channel) > :global(.session-saved-turn) { order: 2; padding-top: 10px; }
+.ribbon .afterTurn { order: 3; display: flex; flex-direction: column; gap: 8px; }
 .afterTurn:empty { display: none; }
 .ribbon :global(.gameplay-channel) > form { order: 5; position: sticky; bottom: 0; z-index: 3; margin: auto calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad-l));
   padding: 8px var(--pad-r) 10px var(--pad-l); border-top: 1px solid var(--line); background: var(--panel, #171411); }
 .ribbon :global(.field > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .ribbon textarea { min-height: 2.6em; max-height: 9em; field-sizing: content; resize: none; }
 .ribbon :global(.gameplay-narration .prose) { font-size: 17px; line-height: 1.6; }
-.history { order: 4; display: flex; flex-direction: column; gap: 16px; padding: 12px 0 14px; border-top: 1px dashed var(--line); }
+/* VIEWS_1 Part 2 item 6: the ribbon reads with time — the opening and the earlier turns first (oldest at the top), the
+   current turn under them, its choices, then the box at the foot. */
+.history { order: 1; display: flex; flex-direction: column; gap: 16px; padding: 4px 0 12px; border-bottom: 1px dashed var(--line); }
+.lead { order: 4; display: flex; flex-direction: column; gap: 8px; }
+.lead:empty { display: none; }
+.opening { color: #e6dcc8; font-size: 16px; line-height: 1.6; white-space: pre-wrap; }
 .historyTurn { opacity: 0.9; }
 .historyMore { align-self: flex-start; color: var(--brass, #cfa860); font-size: 14px; }
 
