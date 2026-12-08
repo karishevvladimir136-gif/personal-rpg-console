@@ -17,10 +17,12 @@ type Props = {
   onDrawn?: (key: string) => void;
   /** The painting of the level on screen, cut to the known cells (Part 3); absent: ink. */
   paintingUrl?: (view: DungeonView) => string | null;
+  /** The level tab open at first (a remembered level by its location id); absent: the level the party is on. */
+  initialLevel?: string | null;
 };
 
-export default function DungeonMap({ levels, onDraft, onReady, onDrawn, paintingUrl }: Props) {
-  const [chosen, setChosen] = useState<string | null>(null);
+export default function DungeonMap({ levels, onDraft, onReady, onDrawn, paintingUrl, initialLevel = null }: Props) {
+  const [chosen, setChosen] = useState<string | null>(initialLevel);
   const shown = levels.levels.find((row) => row.locationId === chosen)?.view ?? levels.here ?? levels.levels.at(-1)?.view ?? null;
   const live = !!shown && shown.locationId === levels.here?.locationId;
   const box = useRef<HTMLDivElement>(null);

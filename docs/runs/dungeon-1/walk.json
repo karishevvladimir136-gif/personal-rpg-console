@@ -1,0 +1,362 @@
+[
+  {
+    "turn": 1,
+    "player": "We climb down the adit, torch lit.",
+    "on": 1,
+    "calls": 3,
+    "refused": 0,
+    "seen": 80,
+    "remembered": 0,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 80,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 2,
+    "player": "East along the drift.",
+    "on": 1,
+    "calls": 1,
+    "refused": 0,
+    "seen": 61,
+    "remembered": 51,
+    "foesInPayload": 0,
+    "doorsInPayload": 2,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 112,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 3,
+    "player": "I try the door on the left.",
+    "on": 1,
+    "calls": 2,
+    "refused": 0,
+    "seen": 63,
+    "remembered": 59,
+    "foesInPayload": 0,
+    "doorsInPayload": 2,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 122,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 4,
+    "player": "I pick the lock.",
+    "on": 1,
+    "calls": 3,
+    "refused": 0,
+    "seen": 87,
+    "remembered": 59,
+    "foesInPayload": 0,
+    "doorsInPayload": 2,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 146,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 5,
+    "player": "Into the store.",
+    "on": 1,
+    "calls": 1,
+    "refused": 0,
+    "seen": 68,
+    "remembered": 108,
+    "foesInPayload": 0,
+    "doorsInPayload": 2,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 176,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 6,
+    "player": "Back to the drift, and on east.",
+    "on": 1,
+    "calls": 1,
+    "refused": 0,
+    "seen": 67,
+    "remembered": 137,
+    "foesInPayload": 0,
+    "doorsInPayload": 2,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 204,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 7,
+    "player": "Round the bend, quietly.",
+    "on": 1,
+    "calls": 2,
+    "refused": 0,
+    "seen": 97,
+    "remembered": 162,
+    "foesInPayload": 1,
+    "doorsInPayload": 3,
+    "levelsInPayload": 1,
+    "fight": "40×30 on level 40×30",
+    "known": {
+      "1": 259,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 8,
+    "player": "We fight them.",
+    "on": 1,
+    "calls": 2,
+    "refused": 0,
+    "seen": 97,
+    "remembered": 162,
+    "foesInPayload": 0,
+    "doorsInPayload": 3,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 259,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 9,
+    "player": "Into the gallery.",
+    "on": 1,
+    "calls": 1,
+    "refused": 0,
+    "seen": 130,
+    "remembered": 200,
+    "foesInPayload": 0,
+    "doorsInPayload": 3,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 330,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 10,
+    "player": "The door to the north.",
+    "on": 1,
+    "calls": 3,
+    "refused": 0,
+    "seen": 89,
+    "remembered": 281,
+    "foesInPayload": 0,
+    "doorsInPayload": 3,
+    "levelsInPayload": 1,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 0,
+      "3": 0
+    }
+  },
+  {
+    "turn": 11,
+    "player": "Down the winze ladder.",
+    "on": 2,
+    "calls": 4,
+    "refused": 0,
+    "seen": 70,
+    "remembered": 0,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 2,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 70,
+      "3": 0
+    }
+  },
+  {
+    "turn": 12,
+    "player": "Along the low passage.",
+    "on": 2,
+    "calls": 1,
+    "refused": 0,
+    "seen": 37,
+    "remembered": 49,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 2,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 86,
+      "3": 0
+    }
+  },
+  {
+    "turn": 13,
+    "player": "Into the stope, carefully.",
+    "on": 2,
+    "calls": 1,
+    "refused": 0,
+    "seen": 137,
+    "remembered": 60,
+    "foesInPayload": 1,
+    "doorsInPayload": 0,
+    "levelsInPayload": 2,
+    "fight": "30×24 on level 30×24",
+    "known": {
+      "1": 370,
+      "2": 197,
+      "3": 0
+    }
+  },
+  {
+    "turn": 14,
+    "player": "We fight the pale thing.",
+    "on": 2,
+    "calls": 2,
+    "refused": 0,
+    "seen": 105,
+    "remembered": 96,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 2,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 201,
+      "3": 0
+    }
+  },
+  {
+    "turn": 15,
+    "player": "Down the rope.",
+    "on": 3,
+    "calls": 3,
+    "refused": 0,
+    "seen": 128,
+    "remembered": 0,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 3,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 201,
+      "3": 128
+    }
+  },
+  {
+    "turn": 16,
+    "player": "We look round the old gallery.",
+    "on": 3,
+    "calls": 1,
+    "refused": 0,
+    "seen": 138,
+    "remembered": 2,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 3,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 201,
+      "3": 140
+    }
+  },
+  {
+    "turn": 17,
+    "player": "Back up the rope.",
+    "on": 2,
+    "calls": 2,
+    "refused": 0,
+    "seen": 105,
+    "remembered": 96,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 3,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 201,
+      "3": 140
+    }
+  },
+  {
+    "turn": 18,
+    "player": "Back to the ladder.",
+    "on": 2,
+    "calls": 1,
+    "refused": 0,
+    "seen": 70,
+    "remembered": 131,
+    "foesInPayload": 0,
+    "doorsInPayload": 0,
+    "levelsInPayload": 3,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 201,
+      "3": 140
+    }
+  },
+  {
+    "turn": 19,
+    "player": "Up the ladder.",
+    "on": 1,
+    "calls": 2,
+    "refused": 0,
+    "seen": 142,
+    "remembered": 228,
+    "foesInPayload": 0,
+    "doorsInPayload": 3,
+    "levelsInPayload": 3,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 201,
+      "3": 140
+    }
+  },
+  {
+    "turn": 20,
+    "player": "Back to the adit — that spoil heap by the wall bothers me.",
+    "on": 1,
+    "calls": 3,
+    "refused": 0,
+    "seen": 74,
+    "remembered": 296,
+    "foesInPayload": 0,
+    "doorsInPayload": 4,
+    "levelsInPayload": 3,
+    "fight": "",
+    "known": {
+      "1": 370,
+      "2": 201,
+      "3": 140
+    }
+  }
+]
