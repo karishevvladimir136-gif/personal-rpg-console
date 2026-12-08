@@ -1,0 +1,428 @@
+{
+ "hero": "Wren",
+ "snapshot": {
+  "timeline": {
+   "timelineId": "6e6e6e6e-0000-4000-8000-000000000900",
+   "epoch": 1
+  },
+  "campaign": {
+   "id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+   "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+   "revision": 1,
+   "updated_at": "2026-12-01T09:00:00.000Z",
+   "title": "Synthetic Wren",
+   "subtitle": "Synthetic polygon · 2D",
+   "language": "en"
+  },
+  "settings": {
+   "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+   "revision": 1,
+   "updated_at": "2026-12-01T09:00:00.000Z",
+   "values": {
+    "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+    "dmStyle": {
+     "companionAgency": "normal",
+     "descriptionDensity": "balanced",
+     "dialogueDensity": "balanced",
+     "dramaticPace": "balanced",
+     "mystery": "normal",
+     "failForward": "normal",
+     "tone": "grounded",
+     "emotionalTone": "hopeful_humanist",
+     "tragedyIntensity": "normal"
+    },
+    "language": "en",
+    "rulesSystem": {
+     "id": "james-jinn-preview",
+     "label": "James & Jinn · preview rules",
+     "enemyHpScaling": true,
+     "enemyDamageScaling": true
+    },
+    "difficulty": {
+     "preset": "medium",
+     "shortRestSupplyCost": 0,
+     "longRestSupplyCost": 1,
+     "enemyHpMultiplier": 1,
+     "enemyDamageMultiplier": 1,
+     "rerolls": "limited",
+     "rerollsPerSession": 2,
+     "defeat": "injuries",
+     "recovery": "standard",
+     "scarcity": "standard"
+    },
+    "storyStructure": "balanced",
+    "playerRole": "one-of-many",
+    "worldAutonomy": "moderate",
+    "checkFrequency": "balanced",
+    "dicePresentation": "key-rolls",
+    "interactiveDice": true,
+    "showDc": true,
+    "visualStyle": "Cinematic noir",
+    "frameRatio": "16:9",
+    "videoDuration": "10 seconds",
+    "narrativeStyle": "Literary"
+   }
+  },
+  "settingsHistory": [],
+  "documents": [],
+  "entities": [
+   {
+    "id": "6e6e6e6e-0000-4000-8000-000000000010",
+    "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+    "revision": 1,
+    "updated_at": "2026-12-01T09:00:00.000Z",
+    "kind": "player",
+    "name": "Ardal",
+    "details": "",
+    "hp": null,
+    "max_hp": null,
+    "stats": {},
+    "resources": {},
+    "conditions": [],
+    "equipment_slots": [],
+    "character_sheet": {
+     "schemaVersion": 2,
+     "mode": "structured_rpg",
+     "role": "Fighter"
+    }
+   },
+   {
+    "id": "6e6e6e6e-0000-4000-8000-000000000012",
+    "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+    "revision": 1,
+    "updated_at": "2026-12-01T09:00:00.000Z",
+    "kind": "npc",
+    "name": "Old Hesk",
+    "details": "",
+    "hp": null,
+    "max_hp": null,
+    "stats": {},
+    "resources": {},
+    "conditions": [],
+    "equipment_slots": [],
+    "character_sheet": null
+   },
+   {
+    "id": "6e6e6e6e-0000-4000-8000-000000000013",
+    "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+    "revision": 1,
+    "updated_at": "2026-12-01T09:00:00.000Z",
+    "kind": "npc",
+    "name": "Reeve Marra",
+    "details": "",
+    "hp": null,
+    "max_hp": null,
+    "stats": {},
+    "resources": {},
+    "conditions": [],
+    "equipment_slots": [],
+    "character_sheet": null
+   },
+   {
+    "id": "6e6e6e6e-0000-4000-8000-000000000014",
+    "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+    "revision": 1,
+    "updated_at": "2026-12-01T09:00:00.000Z",
+    "kind": "npc",
+    "name": "Landlady Ilsa",
+    "details": "",
+    "hp": null,
+    "max_hp": null,
+    "stats": {},
+    "resources": {},
+    "conditions": [],
+    "equipment_slots": [],
+    "character_sheet": null
+   },
+   {
+    "id": "6e6e6e6e-0000-4000-8000-000000000015",
+    "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+    "revision": 1,
+    "updated_at": "2026-12-01T09:00:00.000Z",
+    "kind": "npc",
+    "name": "Sergeant Doyle",
+    "details": "",
+    "hp": null,
+    "max_hp": null,
+    "stats": {},
+    "resources": {},
+    "conditions": [],
+    "equipment_slots": [],
+    "character_sheet": {
+     "schemaVersion": 2,
+     "mode": "structured_rpg",
+     "role": "Fighter"
+    }
+   },
+   {
+    "id": "6e6e6e6e-0000-4000-8000-000000000011",
+    "campaign_id": "6e6e6e6e-0000-4000-8000-000000000001",
+    "revision": 1,
+    "updated_at": "2026-12-01T09:00:00.000Z",
+    "kind": "companion",
+    "name": "Corwin Hale",
+    "details": "",
+    "hp": null,
+    "max_hp": null,
+    "stats": {},
+    "resources": {},
+    "conditions": [],
+    "equipment_slots": [],
+    "character_sheet": {
+     "schemaVersion": 2,
+     "mode": "structured_rpg",
+     "role": "Ranger"
+    }
+   }
+  ],
+  "storages": [],
+  "items": [],
+  "sessions": [],
+  "scenes": [],
+  "publicState": {
+   "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+   "revision": 1,
+   "updated_at": "2026-12-01T09:00:00.000Z",
+   "summary": "",
+   "current_session_id": null,
+   "current_scene_id": null,
+   "current_location_id": "91fb632f-6034-5480-882c-6723fd5d649e"
+  },
+  "quests": [],
+  "locations": [
+   {
+    "id": "40262b87-f936-5a08-a454-c17dfbc39f73",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Coal Exchange",
+    "description": "The office where the coal companies set their prices and sign off the day's cargoes.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 3,
+      "v": 1,
+      "kind": "office",
+      "near": "Number Four Yard",
+      "basis": "landmark",
+      "district": "b"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Quayside"
+    }
+   },
+   {
+    "id": "87a3bb95-3bcd-589b-93de-cdc63e73df29",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Gull Rock Lighthouse",
+    "description": "The lighthouse at the river's mouth whose lamp guides shipping in past the estuary sands.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 2,
+      "v": 1,
+      "kind": "lighthouse",
+      "basis": "landmark",
+      "district": "e"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Gull Point"
+    }
+   },
+   {
+    "id": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Ironmouth",
+    "description": "A coal-and-canal river port where the Iron river meets the estuary, with a walled canal basin, company coal yards and a lighthouse on Gull Rock.",
+    "status": "visited",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "v": 1,
+      "seed": "fb47e9e8-dbd0-44c3-bce9-5b657f4062b8",
+      "size": "medium",
+      "theme": "river_port",
+      "districts": [
+       {
+        "key": "a",
+        "name": "The Basin",
+        "side": "centre"
+       },
+       {
+        "key": "b",
+        "name": "Quayside",
+        "side": "riverside"
+       },
+       {
+        "key": "c",
+        "name": "Lock Row",
+        "side": "north"
+       },
+       {
+        "key": "d",
+        "name": "Viaduct Terrace",
+        "side": "uphill"
+       },
+       {
+        "key": "e",
+        "name": "Gull Point",
+        "side": "outskirts"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "55ab13c3-47f1-55d2-b5f0-88cd2c2d4ae8",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Ironmouth Lock",
+    "description": "The lock gates that pass barges out of the walled basin into the Iron river, worked by the lock-keeper's crew.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 0,
+      "v": 1,
+      "kind": "bridge",
+      "near": "Number Four Yard",
+      "basis": "landmark",
+      "district": "c"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Lock Row"
+    }
+   },
+   {
+    "id": "d64d411d-d0c7-5f3d-a06f-ee2f63537d25",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Ironmouth Market Square",
+    "description": "The open square by the quay where carters, dockers and hawkers gather at dusk.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 4,
+      "v": 1,
+      "kind": "market",
+      "near": "Coal Exchange",
+      "basis": "landmark",
+      "district": "b"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Quayside"
+    }
+   },
+   {
+    "id": "f0057509-db87-5ad3-9be2-2e46e00e26e7",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Ironmouth Railway Viaduct",
+    "description": "The long brick railway viaduct that strides across the skyline upstream of the port.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 1,
+      "v": 1,
+      "kind": "bridge",
+      "basis": "landmark",
+      "district": "d"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Viaduct Terrace"
+    }
+   },
+   {
+    "id": "ad41b17e-b532-5a39-a973-64463a8255b3",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Ironmouth Road",
+    "description": "The coach road that leaves the port inland toward the collieries.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 7,
+      "v": 1,
+      "kind": "road",
+      "near": "St Cuthbert's Church",
+      "basis": "landmark",
+      "district": "d"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Viaduct Terrace"
+    }
+   },
+   {
+    "id": "91fb632f-6034-5480-882c-6723fd5d649e",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "Number Four Yard, Ironmouth Canal Basin",
+    "description": "A company coal yard inside the walled canal basin at Ironmouth, where the Iron river meets the estuary. Black heaps of coal stand behind timber staging, wheelbarrow planks run down to the wharf edge, and laden barges and lighters lie moored two and three deep along the basin wall. Beyond the lock gates the river runs toward the estuary; the railway viaduct crosses the skyline upstream, and far out at the mouth the Gull Rock lighthouse is beginning to show its light. A tally-house with a slate board by its door stands near the yard gate.",
+    "status": "visited",
+    "revision": 2,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": -1,
+      "v": 1,
+      "kind": "yard",
+      "basis": "current",
+      "district": "a"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "The Basin"
+    }
+   },
+   {
+    "id": "32f286de-fb6c-5660-b11c-5ccdcff47ef1",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "St Cuthbert's Church",
+    "description": "The grey stone church on the rise above the basin, rung for the tides and the shift changes.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 6,
+      "v": 1,
+      "kind": "temple",
+      "near": "Ironmouth Railway Viaduct",
+      "basis": "landmark",
+      "district": "d"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Viaduct Terrace"
+    }
+   },
+   {
+    "id": "4a5d5907-bc22-56cc-bbda-74f68889e44d",
+    "campaign_id": "e1bc7be9-4c7c-4b3a-8337-2f1a6ea07f97",
+    "name": "The Anchor Inn",
+    "description": "A waterside inn where bargemen drink and hire on for the next tide.",
+    "status": "rumored",
+    "revision": 1,
+    "updated_at": "2026-12-08T20:53:59.327Z",
+    "detail": {
+     "town": {
+      "n": 5,
+      "v": 1,
+      "kind": "inn",
+      "near": "Ironmouth Market Square",
+      "basis": "landmark",
+      "district": "b"
+     },
+     "parentId": "4ce88a61-9c8b-55d7-9929-a181588a7f31",
+     "whereabouts": "Quayside"
+    }
+   }
+  ],
+  "assets": [],
+  "feedback": [],
+  "dmGuideDocumentId": "6e6e6e6e-0000-4000-8000-000000000120"
+ }
+}

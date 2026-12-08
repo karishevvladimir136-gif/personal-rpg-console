@@ -34,3 +34,12 @@ Every process runs with `APP_*` and `*_KEY` removed; synthetic fixtures only.
   - Found by the map/media neighbours (541/543): Part 1's new import in `gameplay-service.ts` needed a stub in the
     Astra startup-gate test's module map. MERGE_PLAY_2 did the same for thing-schedule. Now 6/6.
   - Files: `docs/runs/town-seed-1/paintings/` (NOTICE.md, results.json, contact sheets).
+- Part 4 (proof): **partial, $0.406** (≤ $0.5).
+  - `scripts/town-seed-1/proof.mjs`: on PGlite, the real-DM opening (Opus 5.5 through the app's bootstrap provider;
+    OpenRouter pinned to Anthropic) wrote the opening, and the app's seed hook (Haiku) wrote 8 «heard of» places in a
+    river port.
+  - The plan and painting (`paint.mjs --records`, 9 stops kept), the disc on the yard and the «heard of» hover all
+    pass: `check.mjs --records`, 8/8.
+  - The turn naming the lighthouse committed, but the DM called it «the Rock», so it stayed «heard of» (6/7).
+  - No retry: what is left of the Part 4 cap would not pay for one. The $0 stand-in run shows the naming path
+    (`proof/dry/`).

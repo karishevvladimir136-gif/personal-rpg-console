@@ -1,0 +1,164 @@
+{
+ "commit": "91c1d4f4",
+ "dry": true,
+ "model": "stand-in",
+ "door": null,
+ "steps": [
+  {
+   "name": "opening proposed",
+   "at": "2026-12-08T20:53:01.721Z",
+   "location": {
+    "name": "Number Four Yard",
+    "description": "Dusk in Number Four Yard: the yard foreman chalks the day's barge crews on a board by the gate."
+   },
+   "situation": "Dusk in Number Four Yard: the yard foreman chalks the day's barge crews on a board by the gate.",
+   "narration": "Coal dust hangs over Number Four Yard. The foreman chalks the day's crews on the board by the gate.",
+   "actors": [
+    "Yard foreman"
+   ]
+  },
+  {
+   "name": "opening committed with its seed",
+   "at": "2026-12-08T20:53:01.851Z",
+   "seedCall": [
+    {
+     "current": "Number Four Yard",
+     "error": null,
+     "costUsdMicros": 0,
+     "inputTokens": 0,
+     "outputTokens": 0
+    }
+   ],
+   "settlement": {
+    "name": "Ironmouth Basin",
+    "town": {
+     "v": 1,
+     "seed": "0ed2ecc2-72c0-4cf2-988c-d12138cc37c0",
+     "size": "medium",
+     "theme": "river_port",
+     "districts": [
+      {
+       "key": "q",
+       "name": "The Quays",
+       "side": "riverside"
+      },
+      {
+       "key": "y",
+       "name": "Yard Row",
+       "side": "west"
+      },
+      {
+       "key": "m",
+       "name": "Market Ward",
+       "side": "centre"
+      }
+     ]
+    }
+   },
+   "current": "Number Four Yard",
+   "places": [
+    {
+     "name": "Coal Market",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "market",
+     "district": "m",
+     "basis": "landmark"
+    },
+    {
+     "name": "Gull Rock Lighthouse",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "lighthouse",
+     "district": "q",
+     "basis": "landmark"
+    },
+    {
+     "name": "Ironmouth Basin",
+     "status": "visited",
+     "knowledge": "visited",
+     "kind": null,
+     "district": null,
+     "basis": null
+    },
+    {
+     "name": "Number Four Yard",
+     "status": "visited",
+     "knowledge": "visited",
+     "kind": "yard",
+     "district": "y",
+     "basis": "current"
+    },
+    {
+     "name": "The Canal Basin",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "basin",
+     "district": "q",
+     "basis": "landmark"
+    },
+    {
+     "name": "The Combine Office",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "office",
+     "district": "y",
+     "basis": "landmark"
+    },
+    {
+     "name": "The Iron Bridge",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "bridge",
+     "district": "m",
+     "basis": "landmark"
+    },
+    {
+     "name": "The Lamp and Anchor",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "inn",
+     "district": "m",
+     "basis": "landmark"
+    }
+   ],
+   "heardOf": 6
+  },
+  {
+   "name": "the turn naming the lighthouse",
+   "at": "2026-12-08T20:53:02.105Z",
+   "input": "I look past the cranes toward Gull Rock Lighthouse and ask the foreman whether the lights there mean anything for the crews tonight.",
+   "statuses": [
+    "committed"
+   ],
+   "status": "committed",
+   "narration": "The foreman squints toward Gull Rock Lighthouse. \"Lit means the tide's with us,\" he says.",
+   "pin": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "effort": "high"
+   },
+   "calls": [
+    {
+     "name": "finish_turn",
+     "ok": true
+    }
+   ],
+   "turnSeeds": [],
+   "lighthouse": {
+    "name": "Gull Rock Lighthouse",
+    "before": "heard_of",
+    "after": "named",
+    "status": "known"
+   },
+   "namedInNarration": true,
+   "errors": [],
+   "failure": null
+  }
+ ],
+ "pass": {
+  "seeded": 6,
+  "lighthouseNamed": true,
+  "committed": true
+ }
+}

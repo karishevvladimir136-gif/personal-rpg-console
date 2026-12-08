@@ -1,0 +1,220 @@
+{
+ "commit": "91c1d4f4",
+ "dry": false,
+ "model": "claude-opus-5-5 (high)",
+ "door": "OpenRouter pinned to Anthropic (merge-play-2-door.mjs)",
+ "steps": [
+  {
+   "name": "opening proposed",
+   "at": "2026-12-08T20:53:55.036Z",
+   "location": {
+    "name": "Number Four Yard, Ironmouth Canal Basin",
+    "description": "A company coal yard inside the walled canal basin at Ironmouth, where the Iron river meets the estuary. Black heaps of coal stand behind timber staging, wheelbarrow planks run down to the wharf edge, and laden barges and lighters lie moored two and three deep along the basin wall. Beyond the lock gates the river runs toward the estuary; the railway viaduct crosses the skyline upstream, and far out at the mouth the Gull Rock lighthouse is beginning to show its light. A tally-house with a slate board by its door stands near the yard gate."
+   },
+   "situation": "Evening is coming on and the day's loading is winding down at Number Four Yard. Coal-heavers are knocking off, and lamps are being lit along the wharf. Near the tally-house, a clerk is chalking up the night's sailings on the slate board. At the wharf edge, the master of a deep-laden barge is arguing over the lock time with the lock-keeper's lad. His barge carries the name Patience in faded paint, and the crew have left a place open at its sweep. Nobody has yet said why the barge is one hand short.",
+   "narration": "The last coal wagon rumbles out through the gate of Number Four Yard as the light goes copper over the basin. Coal dust hangs in the air, and the water inside the walls lies flat and dark, broken only by the slow knock of moored hulls against one another. Out past the lock gates the tide is on the turn, and far down the estuary the lamp on Gull Rock flickers into life.\n\nBy the tally-house a sharp-eyed woman in a dust-grey shawl chalks names and times onto a slate board, glancing up at every newcomer who passes the gate. Down at the wharf a broad man in a tarred coat stands on the gunwale of a deep-laden barge, the Patience, and argues with a boy holding a lantern about when the lock will be worked tonight. Two of his crew coil lines on the deck. At the long sweep in the stern no one stands at all.\n\nThe yard is emptying. Whatever berths are going tonight will be filled or forgotten before the tide serves. The clerk's chalk squeaks to a stop, and she looks straight at Wren. \"You. Looking for something, or just looking?\"",
+   "actors": [
+    "Martha Coyle",
+    "Silas Brannock",
+    "Tobias Hale"
+   ]
+  },
+  {
+   "name": "opening committed with its seed",
+   "at": "2026-12-08T20:53:59.491Z",
+   "seedCall": [
+    {
+     "current": "Number Four Yard, Ironmouth Canal Basin",
+     "error": null,
+     "costUsdMicros": 663,
+     "inputTokens": 1910,
+     "outputTokens": 944
+    }
+   ],
+   "settlement": {
+    "name": "Ironmouth",
+    "town": {
+     "v": 1,
+     "seed": "fb47e9e8-dbd0-44c3-bce9-5b657f4062b8",
+     "size": "medium",
+     "theme": "river_port",
+     "districts": [
+      {
+       "key": "a",
+       "name": "The Basin",
+       "side": "centre"
+      },
+      {
+       "key": "b",
+       "name": "Quayside",
+       "side": "riverside"
+      },
+      {
+       "key": "c",
+       "name": "Lock Row",
+       "side": "north"
+      },
+      {
+       "key": "d",
+       "name": "Viaduct Terrace",
+       "side": "uphill"
+      },
+      {
+       "key": "e",
+       "name": "Gull Point",
+       "side": "outskirts"
+      }
+     ]
+    }
+   },
+   "current": "Number Four Yard, Ironmouth Canal Basin",
+   "places": [
+    {
+     "name": "Coal Exchange",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "office",
+     "district": "b",
+     "basis": "landmark"
+    },
+    {
+     "name": "Gull Rock Lighthouse",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "lighthouse",
+     "district": "e",
+     "basis": "landmark"
+    },
+    {
+     "name": "Ironmouth",
+     "status": "visited",
+     "knowledge": "visited",
+     "kind": null,
+     "district": null,
+     "basis": null
+    },
+    {
+     "name": "Ironmouth Lock",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "bridge",
+     "district": "c",
+     "basis": "landmark"
+    },
+    {
+     "name": "Ironmouth Market Square",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "market",
+     "district": "b",
+     "basis": "landmark"
+    },
+    {
+     "name": "Ironmouth Railway Viaduct",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "bridge",
+     "district": "d",
+     "basis": "landmark"
+    },
+    {
+     "name": "Ironmouth Road",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "road",
+     "district": "d",
+     "basis": "landmark"
+    },
+    {
+     "name": "Number Four Yard, Ironmouth Canal Basin",
+     "status": "visited",
+     "knowledge": "visited",
+     "kind": "yard",
+     "district": "a",
+     "basis": "current"
+    },
+    {
+     "name": "St Cuthbert's Church",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "temple",
+     "district": "d",
+     "basis": "landmark"
+    },
+    {
+     "name": "The Anchor Inn",
+     "status": "rumored",
+     "knowledge": "heard_of",
+     "kind": "inn",
+     "district": "b",
+     "basis": "landmark"
+    }
+   ],
+   "heardOf": 8
+  },
+  {
+   "name": "the turn naming the lighthouse",
+   "at": "2026-12-08T20:54:29.244Z",
+   "input": "I look past the cranes toward Gull Rock Lighthouse and ask the foreman whether the lights there mean anything for the crews tonight.",
+   "statuses": [
+    "committed"
+   ],
+   "status": "committed",
+   "narration": "Martha Coyle follows Wren's look down the estuary, but she doesn't turn her head far. \"I keep the board. The foreman went home with the last wagon.\" She taps the chalk on the slate anyway. \"The Rock's lit, so the tide's coming in. High water is a while after full dark, and the lock gets worked at the top of it. Anything that wants out tonight goes through then, or it waits for the morning tide.\"\n\nDown at the wharf the man on the Patience's gunwale throws up a hand at the boy with the lantern, and the boy shouts back something about the keeper. Martha watches them for a moment. Then she looks back at Wren and holds her chalk over the empty line at the bottom of the board. \"So are you asking because you're crewing, or because you like lighthouses?\"",
+   "pin": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "effort": "high"
+   },
+   "calls": [
+    {
+     "name": "advance_time",
+     "ok": true
+    },
+    {
+     "name": "upsert_character",
+     "ok": true
+    },
+    {
+     "name": "upsert_character",
+     "ok": true
+    },
+    {
+     "name": "upsert_character",
+     "ok": true
+    },
+    {
+     "name": "note_character",
+     "ok": true
+    },
+    {
+     "name": "note_world",
+     "ok": true
+    },
+    {
+     "name": "note_world",
+     "ok": true
+    },
+    {
+     "name": "finish_turn",
+     "ok": true
+    }
+   ],
+   "turnSeeds": [],
+   "lighthouse": {
+    "name": "Gull Rock Lighthouse",
+    "before": "heard_of",
+    "after": "heard_of",
+    "status": "rumored"
+   },
+   "namedInNarration": false,
+   "errors": [],
+   "failure": null
+  }
+ ],
+ "pass": {
+  "seeded": 8,
+  "lighthouseNamed": false,
+  "committed": true
+ }
+}

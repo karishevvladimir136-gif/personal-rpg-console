@@ -1662,5 +1662,121 @@
    }
   ],
   "checked": "the final drift check (scripts/town-seed-1/drift.mjs) on the painter's PNG"
+ },
+ {
+  "at": "2026-12-08T20:55:29.767Z",
+  "town": "proof",
+  "theme": "river_port",
+  "strength": 0.5,
+  "tag": "",
+  "painting": "docs/runs/town-seed-1/paintings/proof-s0.5.jpg",
+  "size": [
+   1280,
+   768
+  ],
+  "usd": 0.01,
+  "requestId": "01a25770-94b9-70b3-958d-a2dcc3fb45e1",
+  "moved": 0,
+  "unclear": 0,
+  "water": {
+   "planTiles": 866,
+   "kept": 0.995,
+   "extra": 0.164,
+   "iou": 0.833,
+   "contrast": 92.962
+  },
+  "pass": true,
+  "lots": [
+   {
+    "name": "Number Four Yard, Ironmouth Canal Basin",
+    "cell": "3,6",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.797
+   },
+   {
+    "name": "Ironmouth Lock",
+    "cell": "14,7",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.723
+   },
+   {
+    "name": "Ironmouth Railway Viaduct",
+    "cell": "12,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.737
+   },
+   {
+    "name": "Gull Rock Lighthouse",
+    "cell": "19,9",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.714
+   },
+   {
+    "name": "Coal Exchange",
+    "cell": "16,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.718
+   },
+   {
+    "name": "Ironmouth Market Square",
+    "cell": "12,3",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.885
+   },
+   {
+    "name": "The Anchor Inn",
+    "cell": "12,5",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.919
+   },
+   {
+    "name": "St Cuthbert's Church",
+    "cell": "12,2",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.776
+   },
+   {
+    "name": "Ironmouth Road",
+    "cell": "11,0",
+    "verdict": "kept",
+    "tiles": {
+     "x": 0,
+     "y": 0
+    },
+    "match": 0.668
+   }
+  ]
  }
 ]

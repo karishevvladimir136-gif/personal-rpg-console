@@ -7,7 +7,9 @@
 //   hero    — the hero's disc stands on the stop of the place the party is in;
 //   walker  — on the way to another stop the walker stands on a street of the plan (checked against the plan itself);
 //   painting— with --paintings=<dir>, each town again with its painting over the plan (<dir>/<town><--painted suffix>.jpg), the same hovers.
-// With --records=<file> the page reads the records from that file (the Part 4 proof's) instead of the fixture town.
+// With --records=<file> the page reads the records from that file (the Part 4 proof's) instead of the fixture town;
+// --label names that run's screenshots and results (town-<label>*.jpg, check-<label>.json; default «records»), --named=<words>
+// asks the place of those words to show «named» on hover, and --paintings with --painted shows <dir>/<label><suffix>.jpg.
 // Screenshots and the results go to the output folder (<out>/check.json).
 //   PREVIEW_URL=http://localhost:3317 node scripts/town-seed-1/check.mjs [--out=docs/runs/town-seed-1] [--towns=port,village]
 // The server: `next dev` or `next start` with LIVE2D_ENGINE_PREVIEW=1, no .env.local, APP_* and *_KEY removed.
@@ -29,6 +31,8 @@ const towns = flag("towns", "village,market,port,industrial").split(",");
 const paintings = flag("paintings", "");
 const paintedAs = flag("painted", ""); // the chosen painting's suffix, e.g. -s0.5-v2 (<dir>/<town><suffix>.jpg)
 const recordsFile = flag("records", "");
+const label = flag("label", "records");
+const namedWords = flag("named", "");
 const base = requirePreviewBase();
 mkdirSync(outDir, { recursive: true });
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
@@ -78,7 +82,7 @@ const onPage = async (view) => {
 };
 
 const summary = {};
-const keys = recordsFile ? ["records"] : towns;
+const keys = recordsFile ? [label] : towns;
 for (const key of keys) {
   const query = recordsFile ? "records=1" : `town=${key}`;
   const view = await onPage(await open(query));
@@ -93,7 +97,13 @@ for (const key of keys) {
     return { name: tip?.name ?? null, cell: tip?.cell ?? null, lotCell: lot?.cell ?? null, knowledge: tip?.knowledge ?? null, text: tip?.text ?? null, ok: !!tip && !!lot && tip.cell === lot.cell && tip.knowledge === lot.knowledge };
   });
   check(key, "the hover names each stop with its lot's square and what the hero knows", rows.every((row) => row.ok), rows.filter((row) => !row.ok).map((row) => `${row.name}: ${row.cell} vs ${row.lotCell}`).join("; "));
-  check(key, "the places heard of say so on hover", rows.filter((row) => row.knowledge === "heard_of").length >= 6 || recordsFile, `${rows.filter((row) => row.knowledge === "heard_of").length} heard of`);
+  const seeded = rows.filter((row) => row.knowledge === "heard_of" || row.knowledge === "named").length;
+  check(key, "the places heard of say so on hover", recordsFile ? seeded >= 6 && seeded <= 10 : rows.filter((row) => row.knowledge === "heard_of").length >= 6,
+    `${rows.filter((row) => row.knowledge === "heard_of").length} heard of, ${rows.filter((row) => row.knowledge === "named").length} named`);
+  if (namedWords) {
+    const named = rows.find((row) => (row.name ?? "").toLowerCase().includes(namedWords.toLowerCase()));
+    check(key, `«${namedWords}» shows «named» on hover`, named?.knowledge === "named", `${named?.name ?? "not found"}: ${named?.knowledge ?? "-"} — «${named?.text ?? ""}»`);
+  }
   // the hero's disc on the stop of the place the party is in
   const at = view.lots.find(([name]) => rows.some((row) => row.name === name && row.knowledge === "visited"));
   const here = rows.findIndex((row) => row.knowledge === "visited");
@@ -105,21 +115,22 @@ for (const key of keys) {
   const show = rows.findIndex((row) => /lighthouse/i.test(row.name ?? "")) >= 0 ? rows.findIndex((row) => /lighthouse/i.test(row.name ?? "")) : rows.findIndex((row) => row.knowledge === "heard_of" || row.knowledge === "named");
   if (show >= 0) { await page.mouse.move(view.picks[show][0], view.picks[show][1]); await page.waitForTimeout(150); await page.screenshot({ path: path.join(outDir, `town-${key}-hover.jpg`), type: "jpeg", quality: 85 }); await page.mouse.move(2, 2); }
   summary[key] = { theme: view.theme, lots: view.lots, hovers: rows };
-  if (recordsFile) continue;
-  // the walker on its way to another stop stands on a street of the plan
-  const fixture = townSeedSnapshot(key);
-  const target = fixture.town.places.find((row) => row.kind !== "road") ?? fixture.town.places[0];
-  const targetId = fixture.snapshot.locations.find((row) => row.name === target.name).id;
-  const walking = engineRegionState({ snapshot: fixture.snapshot, placements: [], prep: null, scale: "town", anchorId: fixture.settlementId, language: "en",
-    travel: { fromId: fixture.settlementId, toId: targetId, progress: 0.5 } });
-  const point = partyPoint(walking);
-  const tile = point ? tileAt(walking.plan, Math.floor(point.x * walking.plan.cols), Math.floor(point.y * walking.plan.rows)) : "";
-  const walkView = await onPage(await open(`town=${key}&walk=${encodeURIComponent(target.name)}&share=0.5`));
-  const moved = walkView.disc && view.disc ? Math.hypot(walkView.disc[0] - view.disc[0], walkView.disc[1] - view.disc[1]) : 0;
-  check(key, "the walker walks the plan's streets", WALK.has(tile) && moved > 20, `halfway to ${target.name}: tile «${tile}», the disc ${Math.round(moved)} px from the stop`);
-  await page.screenshot({ path: path.join(outDir, `town-${key}-walk.jpg`), type: "jpeg", quality: 85 });
+  // the walker on its way to another stop stands on a street of the plan (the fixture towns)
+  if (!recordsFile) {
+    const fixture = townSeedSnapshot(key);
+    const target = fixture.town.places.find((row) => row.kind !== "road") ?? fixture.town.places[0];
+    const targetId = fixture.snapshot.locations.find((row) => row.name === target.name).id;
+    const walking = engineRegionState({ snapshot: fixture.snapshot, placements: [], prep: null, scale: "town", anchorId: fixture.settlementId, language: "en",
+      travel: { fromId: fixture.settlementId, toId: targetId, progress: 0.5 } });
+    const point = partyPoint(walking);
+    const tile = point ? tileAt(walking.plan, Math.floor(point.x * walking.plan.cols), Math.floor(point.y * walking.plan.rows)) : "";
+    const walkView = await onPage(await open(`town=${key}&walk=${encodeURIComponent(target.name)}&share=0.5`));
+    const moved = walkView.disc && view.disc ? Math.hypot(walkView.disc[0] - view.disc[0], walkView.disc[1] - view.disc[1]) : 0;
+    check(key, "the walker walks the plan's streets", WALK.has(tile) && moved > 20, `halfway to ${target.name}: tile «${tile}», the disc ${Math.round(moved)} px from the stop`);
+    await page.screenshot({ path: path.join(outDir, `town-${key}-walk.jpg`), type: "jpeg", quality: 85 });
+  }
   if (paintings && existsSync(path.resolve(root, paintings, `${key}${paintedAs}.jpg`))) {
-    const painted = await onPage(await open(`town=${key}&painting=${encodeURIComponent(`/preview/town-seed-1/painting/${key}.jpg`)}`));
+    const painted = await onPage(await open(`${query}&painting=${encodeURIComponent(`/preview/town-seed-1/painting/${key}.jpg`)}`));
     await page.waitForFunction(() => document.querySelector("[data-picks]")?.dataset.look === "painting", null, { timeout: 30_000 }).catch(() => {});
     await page.waitForTimeout(1300);
     const look = await page.evaluate(() => document.querySelector("[data-picks]")?.dataset.look ?? "");
@@ -134,6 +145,6 @@ for (const key of keys) {
 check("page", "no page errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 await browser.close();
 const failed = results.filter((row) => !row.ok);
-writeFileSync(path.join(outDir, recordsFile ? "check-proof.json" : "check.json"), `${JSON.stringify({ at: new Date().toISOString(), base: "PREVIEW_URL (isolated)", passed: results.length - failed.length, failed: failed.length, results, towns: summary }, null, 1)}\n`);
+writeFileSync(path.join(outDir, recordsFile ? `check-${label}.json` : "check.json"), `${JSON.stringify({ at: new Date().toISOString(), base: "PREVIEW_URL (isolated)", passed: results.length - failed.length, failed: failed.length, results, towns: summary }, null, 1)}\n`);
 console.log(`${results.length - failed.length}/${results.length} passed`);
 process.exit(failed.length ? 1 : 0);

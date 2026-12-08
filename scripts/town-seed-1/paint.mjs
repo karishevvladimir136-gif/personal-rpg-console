@@ -6,6 +6,7 @@
 // (scripts/engine/fal-ledger.mjs: the licence line on record before the first call; the guard at $2).
 //   FAL_KEY in this one process only (mapped by name from the cloud environment; never printed):
 //   node scripts/town-seed-1/paint.mjs --towns=port --strength=0.5 [--tag=probe] [--analyse] (re-check the saved paintings, $0)
+// Part 4: --records=<file> --label=proof paints the settlement the party stands in, from the proof's records (proof.mjs).
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -14,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { configureLedger, falCall, fetchMedia, dataUri, ledgerTotal, Stop } from "../engine/fal-ledger.mjs";
 import { townSeedSnapshot } from "../../src/lib/ui/preview/town-seed-1-snapshot.ts";
 import { townPlanOf } from "../../src/lib/live2d/engine/town-plan-records.ts";
+import { currentSettlement } from "../../src/lib/gameplay/dm-loop/town-detail.ts";
 import { rasterTownPlan } from "../../src/lib/live2d/engine/town-plan-raster.ts";
 import { PLAN_PAINTER, planPaintBody, planPaintPrompt, planPaintSeed } from "../../src/lib/live2d/engine/town-plan-paint.ts";
 import { encodeRgbaPng } from "../../src/lib/server/media/png-encode.ts";
@@ -22,7 +24,8 @@ import { joinPictures, markedHalf, planDrift } from "./drift.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const flag = (name, fallback) => process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? fallback;
-const towns = flag("towns", "village,market,port,industrial").split(",");
+const recordsFile = flag("records", "");
+const towns = recordsFile ? [flag("label", "proof")] : flag("towns", "village,market,port,industrial").split(",");
 const strength = Number(flag("strength", String(PLAN_PAINTER.strength)));
 const tag = flag("tag", "");
 const analyse = process.argv.includes("--analyse");
@@ -44,10 +47,17 @@ const jpeg = async (png, quality = 0.88) => Buffer.from((await page.evaluate(asy
   return canvas.toDataURL("image/jpeg", quality);
 }, { uri: dataUri(png, "image/png"), quality })).split(",")[1], "base64");
 
+/** The proof's records: the settlement the party stands in. */
+function fromRecords(file) {
+  const { snapshot } = JSON.parse(readFileSync(path.resolve(root, file), "utf8"));
+  const settlement = currentSettlement(snapshot);
+  if (!settlement) throw new Error(`${file}: the party stands in no seeded settlement`);
+  return { snapshot, settlementId: settlement.id };
+}
 const sheets = [];
 try {
   for (const key of towns) {
-    const { snapshot, settlementId } = townSeedSnapshot(key);
+    const { snapshot, settlementId } = recordsFile ? fromRecords(recordsFile) : townSeedSnapshot(key);
     const plan = townPlanOf(snapshot, settlementId);
     const structure = rasterTownPlan(plan, { px: PLAN_PAINTER.px, style: "map" });
     const structurePng = encodeRgbaPng(structure.width, structure.height, structure.data);
