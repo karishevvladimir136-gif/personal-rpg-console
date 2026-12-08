@@ -134,6 +134,8 @@ function serviceFixture({ sheet = structured, pinned = null, takeover = false,
     // MERGE_PLAY_2 amendment 10 (d): a feature's new state → a new sheet revision after the commit (loop-only).
     "../live2d/server/thing-schedule": { scheduleThingStates: () => {} },
     "./world-bridge": { syncWorldFromDossier: async () => {} },
+    // TOWN_SEED_1 Part 1: the settlement seed's model call is loop-only (the opening and a settlement's first entry).
+    "../gameplay/dm-loop/town-seed-model": { requestTownSeed: async () => null },
     "../gameplay/dm-loop/feedback": { loopFeedbackProvider: () => ({}) },
     // Fix S4 run 1: the DM's withdrawal of a waiting card from a «?» answer is loop-only.
     "../gameplay/dm-loop/check-corrections": { withdrawByDm: async () => [] },
