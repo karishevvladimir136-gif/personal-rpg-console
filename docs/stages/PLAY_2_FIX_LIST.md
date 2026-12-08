@@ -103,6 +103,13 @@ machine (RTX 5070, Edge):
   checker: refuse a turn whose roll has no outcome sentence, one retry with the reason, then a visible note.
 - DM_PROMPT_DIET_1 as queued in RESEARCH_LOG (ae2c76ce): every layer-1 rule in a table, duplicates removed, ≈7k
   target, guards put back, proven on the same 12 fixture turns.
+- **Journal seed at the opening** (22:55: the Journal page empty — «No open quests», no leads — while the hero already
+  carries two hooks from his sheet, the adventure has a premise, and the opening text names two unresolved things:
+  a ledger that does not add up, a knot not a railwayman's). Cause: the approved opening is not a turn, and the
+  journal writer runs only on turns. Fix: on the opening's approval, one Haiku call over the sheet + the opening —
+  the adventure's premise → one open quest; the hero's hooks (a letter, a debt, a name) → leads; the opening's
+  unresolved things → leads; the owner can unpin any of it. Second check, after two or three turns: if the journal
+  is still empty, the per-turn writer misses leads named in prose — a second line here.
 - Game findings on the DM itself go here as the owner plays (the ten test items: knockout, a loud act, «stand
   between», a correction, a named-never-visited thing, an item handed to the companion, an improvised action, a
   change by check → inventory and the next damage roll, natural 1/20 on record, every roll's outcome told).
