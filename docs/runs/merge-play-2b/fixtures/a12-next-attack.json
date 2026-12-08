@@ -1,0 +1,240 @@
+{
+ "id": "a12-next-attack",
+ "amendment": "12 (next attack)",
+ "what": "the next attack line uses the tempered axe",
+ "input": "Karlach, hit him with the tempered axe!",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 49825,
+ "narration": "The thug's boots hit the wet boards. Karlach is already up, the greataxe off the table and in both hands, its ember-line flaring as her grip closes.\n\nShe covers the floor in three strides and meets him halfway down the room.\n\nThe axe connects. Now the ember-line in the edge.",
+ "paragraphs": 3,
+ "words": 50,
+ "checks": [
+  {
+   "kind": "attack",
+   "reason": "Karlach swings the hell-tempered greataxe at the charging thug",
+   "actor": "Karlach",
+   "dice": [
+    8
+   ],
+   "kept": 8,
+   "modifier": 7,
+   "total": 15,
+   "dc": 12,
+   "success": true,
+   "natural": null,
+   "addends": [],
+   "damage": null
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Karlach: Initiative: Karlach meets the charge: 19"
+  },
+  {
+   "tool": "roll",
+   "summary": "Initiative: Ilsa at the table: 19"
+  },
+  {
+   "tool": "combat",
+   "summary": "Combat: Ilsa Venn, Karlach, Dock thug"
+  },
+  {
+   "tool": "combat",
+   "summary": "Karlach moves 4 cells east to (6, 2)"
+  },
+  {
+   "tool": "combat",
+   "summary": "Karlach → Dock thug: 15 vs AC 12 · hit, 10 damage"
+  },
+  {
+   "tool": "roll",
+   "summary": "Karlach: Hell-tempered edge: fire on the hit: 3"
+  },
+  {
+   "tool": "combat",
+   "summary": "Dock thug: −3 (9/22)"
+  }
+ ],
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "other",
+    "reason": "Initiative: Karlach meets the charge",
+    "formula": "1d20+2",
+    "actorRef": "Karlach",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "other",
+    "reason": "Initiative: Ilsa at the table",
+    "formula": "1d20+2",
+    "actorRef": "Ilsa Venn",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "other",
+    "reason": "Initiative: the dock thug",
+    "formula": "1d20+1",
+    "actorRef": "Dock thug",
+    "visibility": "private"
+   }
+  },
+  {
+   "name": "combat",
+   "ok": true,
+   "arguments": {
+    "hp": [
+     {
+      "ac": 12,
+      "max": 22,
+      "current": 22,
+      "actorRef": "Dock thug",
+      "moveMaxFeet": 30
+     }
+    ],
+    "grid": {
+     "cols": 10,
+     "rows": 6
+    },
+    "action": "start",
+    "ambient": "dim",
+    "summary": "A dock thug with a cudgel bursts through the Drowned Bell's back door and charges Ilsa and Karlach at their table.",
+    "placements": [
+     {
+      "x": 2,
+      "y": 2,
+      "side": "party",
+      "actorRef": "Karlach",
+      "initiative": 19
+     },
+     {
+      "x": 2,
+      "y": 3,
+      "side": "party",
+      "actorRef": "Ilsa Venn",
+      "initiative": 19
+     },
+     {
+      "x": 7,
+      "y": 2,
+      "side": "foe",
+      "actorRef": "Dock thug",
+      "initiative": 8
+     }
+    ],
+    "participantRefs": [
+     "Dock thug"
+    ]
+   }
+  },
+  {
+   "name": "combat",
+   "ok": true,
+   "arguments": {
+    "x": 6,
+    "y": 2,
+    "action": "move",
+    "actorRef": "Karlach"
+   }
+  },
+  {
+   "name": "combat",
+   "ok": true,
+   "arguments": {
+    "ac": 12,
+    "action": "attack",
+    "damage": "1d12+4",
+    "reason": "Karlach swings the hell-tempered greataxe at the charging thug",
+    "actorRef": "Karlach",
+    "targetRef": "Dock thug",
+    "damageType": "slashing",
+    "attackBonus": 7
+   }
+  },
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "other",
+    "reason": "Hell-tempered edge: fire on the hit",
+    "formula": "1d4",
+    "actorRef": "Karlach",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "combat",
+   "ok": true,
+   "arguments": {
+    "byRef": "Karlach",
+    "delta": -3,
+    "action": "hp",
+    "reason": "Fire from the hell-tempered edge",
+    "actorRef": "Dock thug"
+   }
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Karlach",
+     "Dock thug"
+    ],
+    "sceneKinds": [
+     "combat"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [
+  {
+   "name": "Hell-tempered Greataxe",
+   "mechanics": "1d12+4 slashing, heavy, two-handed; magical; +1d4 fire on a hit"
+  },
+  {
+   "name": "Vial of hellblood",
+   "mechanics": "unknown; old scripts on the stopper speak of tempering steel"
+  }
+ ],
+ "failure": null,
+ "errors": []
+}
