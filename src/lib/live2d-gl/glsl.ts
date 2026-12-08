@@ -141,3 +141,23 @@ void main() {
   outColor = vec4(texture(uArt, vec2(p.x, 1.0 - p.y)).rgb, 1.0);
 }
 `;
+
+/** SHADER_DIET_1: a figure's outline (the pixel and its four neighbours) asks the figure's part function five times, and
+ * the Direct3D 11 compiler inlines all five. This rewrites \`figure2Color\` (figures-2x.ts, FIGURE2_GLSL) to ask it in one
+ * loop (5 + ROLL, see NOISE) — the same parts and the same outline. Throws when the text it rewrites is not there. */
+export function figure2Rolled(glsl: string): string {
+  const five = `  int part = figure2Part(q, weapon);
+  if (part == 0) {
+    bool edge = figure2Part(q + ivec2(1, 0), weapon) != 0 || figure2Part(q - ivec2(1, 0), weapon) != 0 ||
+                figure2Part(q + ivec2(0, 1), weapon) != 0 || figure2Part(q - ivec2(0, 1), weapon) != 0;
+    return edge ? vec4(0.06, 0.05, 0.05, 1.0) : vec4(0.0);
+  }`;
+  if (glsl.split(five).length !== 2) throw new Error("figure2Rolled: figure2Color's outline is not where it was");
+  return glsl.replace(five, `  int part = 0; bool edge = false;
+  for (int k = 0; k < 5 + ROLL; k++) {
+    if (k > 0 && (part != 0 || edge)) continue;
+    int at = figure2Part(q + (k == 0 ? ivec2(0) : k == 1 ? ivec2(1, 0) : k == 2 ? ivec2(-1, 0) : k == 3 ? ivec2(0, 1) : ivec2(0, -1)), weapon);
+    if (k == 0) part = at; else edge = at != 0;
+  }
+  if (part == 0) return edge ? vec4(0.06, 0.05, 0.05, 1.0) : vec4(0.0);`);
+}

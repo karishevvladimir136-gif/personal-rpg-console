@@ -5,7 +5,7 @@
 // fire, lamp), light and sight from our geometry, the hero's legal moves, then the
 // tokens. No sprites, no textures but one small data texture of the cells.
 
-import { MATERIAL, NOISE } from "./glsl.ts";
+import { MATERIAL, NOISE, figure2Rolled } from "./glsl.ts";
 import { FIGURE2_GLSL } from "./figures-2x.ts";
 import { GRADE_GLSL } from "./grade-gl.ts";
 import { EFFECTS_GLSL } from "./effects-glsl.ts";
@@ -55,9 +55,11 @@ out vec4 outColor;
 
 const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
+// SHADER_DIET_1: 0 at run time, unknown to the compiler — a loop bounded by N + ROLL is compiled once, not unrolled
+#define ROLL min(uTokCount, 0)
 
 ${NOISE}
-${FIGURE2_GLSL}
+${figure2Rolled(FIGURE2_GLSL)}
 ${GRADE_GLSL}
 ${EFFECTS_GLSL}
 // R: kind (bits 0-2) | its material (bits 3-5); G: light (0-2) | seen << 2 | burning << 3 | lamp << 4; B: reach; A: the ground's material.
@@ -77,9 +79,13 @@ vec3 fxLightAt(vec2 g) {
     if (i >= uFxCount) break;
     int kind = int(uFxB[i].x + 0.5), el = int(uFxB[i].y + 0.5);
     float t = uFxB[i].z, D = uFxB[i].w, s = uFxC[i].x;
-    if (kind == 1) { float f = 1.0 - smoothstep(0.0, 2.0 + s, length(g - uFx[i].zw)); sum += fxLightColor(el) * fxLight(el, t, D, s) * f; }
-    else if (kind == 2) { float tb = max(0.0, t - TEMPLATE * 0.5); float f = 1.0 - smoothstep(0.0, uFxD[i].z + 2.5, length(g - uFxD[i].xy)); sum += fxLightColor(el) * fxLight(el, tb, D - TEMPLATE * 0.5, s) * f; }
-    else if (kind == 0 && el != 9 && el != 10) { vec2 h = mix(uFx[i].xy, uFx[i].zw, uFxC[i].z); float f = 1.0 - smoothstep(0.0, 1.6, length(g - h)); sum += fxLightColor(el) * 0.45 * f; }
+    vec3 lc = fxLightColor(el); // SHADER_DIET_1: one fxLightColor and one fxLight in the program
+    if (kind == 1 || kind == 2) {
+      bool area = kind == 2; float tb = max(0.0, t - TEMPLATE * 0.5);
+      float f = area ? 1.0 - smoothstep(0.0, uFxD[i].z + 2.5, length(g - uFxD[i].xy)) : 1.0 - smoothstep(0.0, 2.0 + s, length(g - uFx[i].zw));
+      sum += lc * fxLight(el, area ? tb : t, area ? D - TEMPLATE * 0.5 : D, s) * f;
+    }
+    else if (kind == 0 && el != 9 && el != 10) { vec2 h = mix(uFx[i].xy, uFx[i].zw, uFxC[i].z); float f = 1.0 - smoothstep(0.0, 1.6, length(g - h)); sum += lc * 0.45 * f; }
   }
   return sum;
 }
@@ -99,63 +105,55 @@ vec3 surface(int slot, int m, vec2 g, vec2 local, ivec2 cell) {
   if (m == 3) return t * clamp(0.72 + (dot(f, vec3(0.3, 0.59, 0.11)) - 0.22) * 2.2, 0.6, 1.45);
   return t;
 }
-vec3 feature(ivec4 d, vec3 ground, vec2 g, vec2 local, ivec2 cell) {
+// SHADER_DIET_1: a cell's look names the surface it shows — the ground's (slot 0, the cell's ground material) or its
+// feature's (slot, material) — and the factors on it, applied in order; surface() is evaluated once, at the end (the
+// Direct3D 11 compiler inlines every call: eight surface() calls were eight copies of material()).
+vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
   int k = kindOf(d), m = materialOf(d);
+  int slot = 0, sm = d.a & 7; vec3 f = vec3(1.0);
+  int above = kindOf(cellData(cell - ivec2(0, 1)));
   if (k == 1 && m == 2) { // a wall of wood: stacked logs, rounded by their shading
-    float row = floor(local.y * 3.0), f = fract(local.y * 3.0);
-    vec3 c = surface(1, 2, g, local, cell) * (0.55 + 0.5 * sin(f * 3.14159));
-    if (f < 0.08) c *= 0.4;
-    if (kindOf(cellData(cell - ivec2(0, 1))) != 1 && local.y < 0.1) c *= 1.35;
-    return c;
-  }
-  if (k == 1) { // wall: bricks, raised, a lit top edge
-    vec2 b = local * vec2(2.0, 4.0); float r = floor(b.y); b.x += mod(r, 2.0) * 0.5; vec2 f = fract(b);
-    vec3 c = surface(1, m, g, local, cell) * (0.62 + 0.28 * hash(floor(b) + vec2(cell) * 1.7));
-    if (f.y < 0.16 || f.x < 0.07) c *= 0.42;
-    if (kindOf(cellData(cell - ivec2(0, 1))) != 1 && local.y < 0.12) c *= 1.45;
-    return c;
-  }
-  if (k == 2) { // cover: a crate of wood, or a boulder of stone, with its shadow
+    float row = floor(local.y * 3.0), fy = fract(local.y * 3.0);
+    slot = 1; sm = 2; f.x = 0.55 + 0.5 * sin(fy * 3.14159);
+    if (fy < 0.08) f.y = 0.4;
+    if (above != 1 && local.y < 0.1) f.z = 1.35;
+  } else if (k == 1) { // wall: bricks, raised, a lit top edge
+    vec2 b = local * vec2(2.0, 4.0); float r = floor(b.y); b.x += mod(r, 2.0) * 0.5; vec2 fb = fract(b);
+    slot = 1; sm = m; f.x = 0.62 + 0.28 * hash(floor(b) + vec2(cell) * 1.7);
+    if (fb.y < 0.16 || fb.x < 0.07) f.y = 0.42;
+    if (above != 1 && local.y < 0.12) f.z = 1.45;
+  } else if (k == 2) { // cover: a crate of wood, or a boulder of stone, with its shadow (on the ground)
     vec2 q = local - 0.5;
     float shadow = length((q - vec2(0.06, 0.09)) * vec2(1.0, 1.4));
-    vec3 base = ground * (shadow < 0.42 ? 0.55 : 1.0);
+    f.x = shadow < 0.42 ? 0.55 : 1.0;
     if (m == 2) {
       if (abs(q.x) < 0.36 && abs(q.y) < 0.36) {
-        vec3 c = surface(2, 2, g, local, cell) * 1.05;
-        if (abs(q.x) > 0.29 || abs(q.y) > 0.29 || abs(q.x - q.y) < 0.05) c *= 0.55;
-        return c;
+        slot = 2; sm = 2; f.x = 1.05;
+        if (abs(q.x) > 0.29 || abs(q.y) > 0.29 || abs(q.x - q.y) < 0.05) f.y = 0.55;
       }
-      return base;
+    } else {
+      float r = 0.36 + (noise(vec2(atan(q.y, q.x) * 2.0, float(cell.x))) - 0.5) * 0.12;
+      if (length(q) < r) {
+        vec3 nrm = normalize(vec3(q, sqrt(max(0.0, r * r - dot(q, q)))));
+        float lit = clamp(dot(nrm, normalize(vec3(-0.5, -0.6, 0.65))), 0.0, 1.0);
+        slot = 2; sm = m; f.x = 0.45 + 0.75 * floor(lit * 4.0) / 4.0;
+      }
     }
-    float r = 0.36 + (noise(vec2(atan(q.y, q.x) * 2.0, float(cell.x))) - 0.5) * 0.12;
-    if (length(q) < r) {
-      vec3 nrm = normalize(vec3(q, sqrt(max(0.0, r * r - dot(q, q)))));
-      float lit = clamp(dot(nrm, normalize(vec3(-0.5, -0.6, 0.65))), 0.0, 1.0);
-      return surface(2, m, g, local, cell) * (0.45 + 0.75 * floor(lit * 4.0) / 4.0);
-    }
-    return base;
-  }
-  if (k == 3) { // difficult ground: the theme's material; stone reads as rubble
+  } else if (k == 3) { // difficult ground: the theme's material; stone reads as rubble (on the ground)
     if (m == 1) {
-      vec2 s = local * 3.0; vec2 id = floor(s); vec2 f = fract(s) - 0.5;
+      vec2 s = local * 3.0; vec2 id = floor(s); vec2 fs = fract(s) - 0.5;
       float r = 0.25 + hash(id + vec2(cell)) * 0.2;
-      if (length(f + (vec2(hash(id + 3.3), hash(id + 5.5)) - 0.5) * 0.2) < r) return surface(3, 1, g, local, cell) * (0.7 + 0.5 * hash(id + vec2(cell) * 2.0));
-      return ground * 0.7;
-    }
-    return surface(3, m, g, local, cell);
-  }
-  if (k == 4) { // a ledge: lighter, bevelled where it ends
-    vec3 c = surface(5, m, g, local, cell) * 1.2;
-    bool up = kindOf(cellData(cell - ivec2(0, 1))) != 4, left = kindOf(cellData(cell - ivec2(1, 0))) != 4;
+      if (length(fs + (vec2(hash(id + 3.3), hash(id + 5.5)) - 0.5) * 0.2) < r) { slot = 3; sm = 1; f.x = 0.7 + 0.5 * hash(id + vec2(cell) * 2.0); }
+      else f.x = 0.7;
+    } else { slot = 3; sm = m; }
+  } else if (k == 4) { // a ledge: lighter, bevelled where it ends
+    slot = 5; sm = m; f.x = 1.2;
+    bool up = above != 4, left = kindOf(cellData(cell - ivec2(1, 0))) != 4;
     bool down = kindOf(cellData(cell + ivec2(0, 1))) != 4, right = kindOf(cellData(cell + ivec2(1, 0))) != 4;
-    if ((up && local.y < 0.1) || (left && local.x < 0.1)) c *= 1.3;
-    if ((down && local.y > 0.86) || (right && local.x > 0.9)) c *= 0.45;
-    return c;
-  }
-  // plain ground: walls and cover above cast a short shadow
-  int above = kindOf(cellData(cell - ivec2(0, 1)));
-  if ((above == 1 || above == 4) && local.y < 0.28) return ground * 0.62;
-  return ground;
+    if ((up && local.y < 0.1) || (left && local.x < 0.1)) f.y = 1.3;
+    if ((down && local.y > 0.86) || (right && local.x > 0.9)) f.z = 0.45;
+  } else if ((above == 1 || above == 4) && local.y < 0.28) f.x = 0.62; // plain ground: walls and cover above cast a short shadow
+  return surface(slot, sm, g, local, cell) * f.x * f.y * f.z;
 }
 
 vec3 fire(vec3 c, vec2 local) {
@@ -203,8 +201,7 @@ void main() {
       c = c * (0.9 + 0.22 * w) + smoothstep(0.9, 1.0, w) * 0.1;
     }
   } else {
-    vec3 ground = surface(0, d.a & 7, gq, local, cell);
-    c = feature(d, ground, gq, local, cell);
+    c = feature(d, gq, local, cell); // the ground, or the feature on it (one surface() — see feature)
   }
   bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
   if (burning && !painted) c = fire(c, local);
@@ -334,13 +331,12 @@ void main() {
       dir = normalize(B - A + vec2(1e-4, 0.0));
       vec2 h = mix(A, B, p);
       o = fxProjectile(el, fg, h, dir, min(1.6, length(h - A)), el == 9 ? 0.12 : 0.15 + 0.03 * s, t, seed);
-    } else if (kind == 1) {
-      float R = 0.6 + 0.22 * s;
-      o = fxBurst(el, (fg - uFx[i].zw) / R, t, D, s, seed);
-    } else if (kind == 2 && uFxC[i].y > -0.5 && inArea(cell, int(uFxC[i].y + 0.5)) && t > TEMPLATE * 0.5) {
-      float R = max(0.8, uFxD[i].z);
-      o = fxBurst(el, (fg - uFxD[i].xy) / (R + 0.5), t - TEMPLATE * 0.5, D - TEMPLATE * 0.5, s, seed);
-      o *= 0.92;
+    } else if (kind == 1 || (kind == 2 && uFxC[i].y > -0.5 && inArea(cell, int(uFxC[i].y + 0.5)) && t > TEMPLATE * 0.5)) {
+      // a burst on its target, or an area's burst inside its cells (after its template): one fxBurst in the program
+      bool area = kind == 2;
+      vec2 at = area ? (fg - uFxD[i].xy) / (max(0.8, uFxD[i].z) + 0.5) : (fg - uFx[i].zw) / (0.6 + 0.22 * s);
+      o = fxBurst(el, at, area ? t - TEMPLATE * 0.5 : t, area ? D - TEMPLATE * 0.5 : D, s, seed);
+      if (area) o *= 0.92;
     }
     c = c * (1.0 - o.a) + o.rgb;
   }
