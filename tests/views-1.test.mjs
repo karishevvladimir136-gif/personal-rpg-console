@@ -231,7 +231,9 @@ test("Part 4: the server runs the batch one picture after another, profiles firs
   assert.match(service, /export async function autopilotStep[^]*?if \(openingBatches\.has\(campaignId\)\) return \{ status: "busy" as const \};/);
   assert.match(src("src/app/api/visual-frame/route.ts"), /case "pictures\.opening": return queueOpeningBatch\(campaignId, schedule\);/);
   const line = src("src/components/registry/frames-switch.tsx");
-  assert.match(line, /Drawing the starting set: \$\{batch\.done\} of \$\{batch\.total\}/);
+  // MERGE_ROUND_1 item 5: the count and the cost lead the line; the progress follows
+  assert.match(line, /\$\{batch\.done\} of \$\{batch\.total\} done/);
+  assert.match(line, /openingBatchWords\(batch\.estimate, ru\)/);
   assert.match(line, /the daily cap/);
   assert.match(src("src/components/play-surface/play-surface.tsx"), /<OpeningBatchLine data=\{data\} play=\{play\} \/>/);
   assert.match(src("src/components/registry/game-screen.tsx"), /<OpeningBatchLine data=\{data\} play=\{play\} \/>/);
@@ -239,8 +241,12 @@ test("Part 4: the server runs the batch one picture after another, profiles firs
 
 test("Part 4 item 9: the frame button draws one frame and changes no setting; the setting is the labelled control beside it", () => {
   const screen = src("src/components/registry/game-screen.tsx");
-  const button = screen.slice(screen.indexOf('data-testid="draw-frame"'), screen.indexOf("<ImageIcon"));
-  assert.match(button, /pictures\.send\("pictures\.frame", \{ operationId: turnId, trigger: "redraw" \}\)/);
+  // MERGE_ROUND_1 item 4: one button component for every layout; the game screen mounts it beside the switch
+  const shared = src("src/components/registry/frames-switch.tsx");
+  const button = shared.slice(shared.indexOf("export function DrawFrameButton"), shared.indexOf("<ImageIcon"));
+  assert.match(screen, /<DrawFrameButton turnId=\{frameTurnId\}/);
+  assert.match(button, /data-testid="draw-frame"/);
+  assert.match(button, /pictures\.send\("pictures\.frame", \{ operationId: id, trigger: "redraw" \}\)/);
   assert.doesNotMatch(button, /pictures\.settings|frames:/, "the button never saves a setting");
   assert.doesNotMatch(button, /frames === "off"/, "it draws with frames «on request» too");
   assert.match(screen, /<FramesSwitch \/>/);
@@ -395,7 +401,8 @@ test("Part 5 (item 12a): the fourth layout «Story» — stored like the others,
   for (const hidden of ["{!story && <div className={s.bar}>", "{!story && pictureBox}", "{!story && scene && (view.kind === \"scene\" || view.kind === \"place\") && scene.state.exits.length > 0"]) assert.ok(surface.includes(hidden), hidden);
   assert.match(surface, /const pageOpen = !story && /, "no page flip: the story is the page");
   assert.match(surface, /\{story && sceneOpen && scene && \([\s\S]*?scene\.state\.picture\s*\? <div className=\{s\.gl\}><PaintedScene /, "the thumbnail opens the painting still (no GL) over the story");
-  assert.match(surface, /inputTools=\{story \? <StoryTools [^>]*onContinue=\{\(\) => sendSentence\(c\("Продолжай\.", "Continue\."\)\)\} \/> : undefined\}/);
+  // MERGE_ROUND_1 item 4: the frame button and the frames switch join the tools in every layout; «Story» keeps its own first
+  assert.match(surface, /inputTools=\{<>\s*\{story && <StoryTools [^>]*onContinue=\{\(\) => sendSentence\(c\("Продолжай\.", "Continue\."\)\)\} \/>\}\s*<span className=\{s\.frameTools\} data-testid="surface-frame-tools"><DrawFrameButton /);
   assert.match(src("src/components/play-surface/surface-box.tsx"), /companionRolls=\{companionRolls\} inputTools=\{inputTools\} \/>/, "the toolbar in the input card's send row");
   const rail = src("src/components/play-surface/story-rail.tsx");
   assert.match(rail, /saveDmSettings\(campaignId, \{ expectedRevision: fresh\.revision, runtime: fresh\.runtime, dmTurn: fresh\.dmTurn, options: \{ narration: next \} \}\)/, "the register is the DM option, saved with a fresh revision");

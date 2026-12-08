@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
-import { openingBatchProgress, type PictureSettings } from "@/lib/visual-frame/pictures";
+import { Image as ImageIcon } from "lucide-react";
+import { frameStatusText, openingBatchEstimate, openingBatchPlan, openingBatchProgress, openingBatchWords, type OpeningBatchEstimate, type PictureSettings } from "@/lib/visual-frame/pictures";
 import { registry as r, useCopy } from "./primitives";
 import { usePictures } from "./live-frames";
 import { useAutopilot } from "./visual-autopilot";
@@ -13,6 +14,8 @@ import { useAutopilot } from "./visual-autopilot";
 // «every turn» by default and only the classic screen acted on it, so one press on that screen read as the press that
 // switched it on. «On request» is the stored "off": nothing is drawn on its own, the button still draws.
 // Item 10: the opening batch's line «drawing the starting set: N of M», the daily cap beside it.
+// MERGE_ROUND_1 item 5: the batch stays on; its line shows the count and the cost before it runs — «drawing the
+// starting set: N pictures ≈ $X at <model>, M of the daily cap» — then the progress beside it.
 
 export type FramesMode = PictureSettings["frames"];
 
@@ -46,26 +49,59 @@ export function FramesSwitch() {
   );
 }
 
+/** VIEWS_1 item 9, MERGE_ROUND_1 item 4: «Draw a frame» — one frame of the turn shown (the streaming one, else the last
+ * narrated one), in every layout; it never touches the setting and works with frames «on request». Every answer but
+ * «queued» is said in words; the frame appears in that turn, in place. */
+export function DrawFrameButton({ turnId, disabled = false, className }: { turnId: string | null; disabled?: boolean; className?: string }) {
+  const c = useCopy();
+  const pictures = usePictures();
+  const [note, setNote] = useState<string | null>(null);
+  return (
+    <>
+      <button type="button" className={className ?? r.iconBtn} disabled={disabled || !pictures || !turnId} data-testid="draw-frame"
+        aria-label={c("Нарисовать кадр", "Draw a frame")} title={c("Нарисовать или перерисовать кадр этой сцены — один раз; настройку не меняет", "Draw or redraw the frame of this scene — once; changes no setting")}
+        onClick={() => {
+          if (!pictures || !turnId) return;
+          const id = turnId;
+          setNote(null);
+          void pictures.send("pictures.frame", { operationId: id, trigger: "redraw" }).catch(() => ({ status: "error" })).then((result) => {
+            setNote(frameStatusText((result as { status?: unknown } | null)?.status, c.language === "en" ? "en" : "ru"));
+            document.getElementById(`turn-frame-${id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        }}>
+        <ImageIcon size={18} aria-hidden="true" />
+      </button>
+      {note && <span className={r.note} role="status" data-testid="draw-frame-note">{note}</span>}
+    </>
+  );
+}
+
 /** Item 10: asks the server for the opening batch once — the game screen of a campaign whose opening shows and that has
  * no story turn yet — and keeps the board fresh while the batch draws (between two anchors nothing is «in work» for a
  * moment, so the board's own poll would stop). */
 export function useOpeningBatch(data: CampaignSnapshot, play: PlaySnapshot | null) {
   const pictures = usePictures();
   const [batch, setBatch] = useState<{ keys: string[]; leftOut: number } | null>(null);
+  const [estimate, setEstimate] = useState<OpeningBatchEstimate | null>(null);
   const asked = useRef(false);
   const autopilot = pictures?.board.settings.autopilot;
   const eligible = !!pictures && pictures.loaded && !pictures.preview && !!play && !play.startupPending && !!autopilot?.enabled && !!autopilot.openingBatch &&
     !play.turns.some((turn) => turn.mode === "game" && turn.status === "committed");
   const send = pictures?.send;
+  const board = pictures?.board;
   useEffect(() => {
-    if (!eligible || !send || asked.current) return;
+    if (!eligible || !send || !board || asked.current) return;
     asked.current = true;
+    // item 5: the count and the cost are on the line before the request that starts the batch
+    const planned = openingBatchPlan(data, board);
+    if (planned.plan.length) queueMicrotask(() => setEstimate(openingBatchEstimate(planned, board)));
     void send("pictures.opening", { campaignId: data.campaign.id }).then((result) => {
       const value = result as { status?: string; keys?: unknown; leftOut?: unknown } | null;
       if ((value?.status === "queued" || value?.status === "busy") && Array.isArray(value.keys))
         setBatch({ keys: value.keys.filter((key): key is string => typeof key === "string"), leftOut: Number(value.leftOut) || 0 });
-    }).catch(() => {});
-  }, [eligible, send, data.campaign.id]);
+      else setEstimate(null);
+    }).catch(() => setEstimate(null));
+  }, [eligible, send, board, data]);
   const progress = useMemo(() => (batch && pictures ? openingBatchProgress(pictures.board, batch.keys) : null), [batch, pictures]);
   const refresh = pictures?.refresh;
   const active = !!progress && progress.done < progress.total;
@@ -74,20 +110,23 @@ export function useOpeningBatch(data: CampaignSnapshot, play: PlaySnapshot | nul
     const timer = setTimeout(() => void refresh(), 3000);
     return () => clearTimeout(timer);
   }, [active, refresh, progress?.done]);
-  return progress && batch ? { ...progress, leftOut: batch.leftOut, active } : null;
+  if (progress && batch) return { ...progress, leftOut: batch.leftOut, active, estimate };
+  return estimate ? { done: 0, total: estimate.count, drawing: false, leftOut: estimate.leftOut, active: true, estimate } : null;
 }
 
-/** The panel line of the batch, with the daily cap beside it; gone once the set is drawn. */
+/** The panel line of the batch — its count and cost (item 5), the progress, the daily cap; gone once the set is drawn. */
 export function OpeningBatchLine({ data, play }: { data: CampaignSnapshot; play: PlaySnapshot | null }) {
   const c = useCopy();
   const pictures = usePictures();
   const batch = useOpeningBatch(data, play);
   if (!batch || !batch.active || !pictures) return null;
   const { today, settings } = pictures.board;
+  const ru = c.language !== "en";
   return (
     <p className={r.note} role="status" data-testid="opening-batch" data-done={batch.done} data-total={batch.total}>
-      {c(`Рисую стартовый набор: ${batch.done} из ${batch.total}`, `Drawing the starting set: ${batch.done} of ${batch.total}`)}
-      {" · "}{c(`за сегодня ${today.count} из ${settings.dailyCap} (дневной лимит)`, `today ${today.count} of ${settings.dailyCap} (the daily cap)`)}
+      {batch.estimate ? openingBatchWords(batch.estimate, ru) : c(`Рисую стартовый набор`, `Drawing the starting set`)}
+      {" · "}{c(`готово ${batch.done} из ${batch.total}`, `${batch.done} of ${batch.total} done`)}
+      {batch.estimate ? "" : c(` · за сегодня ${today.count} из ${settings.dailyCap} (дневной лимит)`, ` · today ${today.count} of ${settings.dailyCap} (the daily cap)`)}
       {batch.leftOut > 0 ? c(` · ещё ${batch.leftOut} — после лимита, по ходам`, ` · ${batch.leftOut} more after the cap, turn by turn`) : ""}
     </p>
   );

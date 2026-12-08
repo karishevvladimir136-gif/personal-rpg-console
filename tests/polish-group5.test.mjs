@@ -60,10 +60,13 @@ test("«Кадр сцены» acts on the Stage V frames; the legacy FRAME and v
   const game = src("src/components/registry/game-screen.tsx");
   assert.doesNotMatch(game, /CurrentSceneMediaFrame|CurrentSceneVideo|mediaOpen/);
   // Fix run E (item 77): the frame of the last narrated turn, in that turn; the answer in words; no scroll through the campaign.
-  assert.match(game, /pictures\.send\("pictures\.frame", \{ operationId: turnId, trigger: "redraw" \}\)/);
-  assert.match(game, /setFrameNote\(frameStatusText\(/);
-  assert.match(game, /getElementById\(`turn-frame-\$\{turnId\}`\)\?\.scrollIntoView\(\{ behavior: "smooth", block: "nearest" \}\)/);
-  assert.doesNotMatch(game, /getElementById\("registry-frames"\)\?\.scrollIntoView/);
+  // MERGE_ROUND_1 item 4: the button is one component, shared by the game screen and the play surface's layouts.
+  const button = src("src/components/registry/frames-switch.tsx");
+  assert.match(game, /<DrawFrameButton turnId=\{frameTurnId\}/);
+  assert.match(button, /pictures\.send\("pictures\.frame", \{ operationId: id, trigger: "redraw" \}\)/);
+  assert.match(button, /setNote\(frameStatusText\(/);
+  assert.match(button, /getElementById\(`turn-frame-\$\{id\}`\)\?\.scrollIntoView\(\{ behavior: "smooth", block: "nearest" \}\)/);
+  assert.doesNotMatch(game + button, /getElementById\("registry-frames"\)\?\.scrollIntoView/);
   // Fix S3-accept Б4: the 2D scene shows the turn's frame in its picture, so the turn there leaves it out (`frame` defaults to true).
   assert.match(src("src/components/gameplay-turn.tsx"), /\{turn\.mode === "game" && frame && <TurnFrame turn=\{turn\} \/>\}/);
   assert.match(src("src/components/gameplay-turn.tsx"), /frame = true,/);

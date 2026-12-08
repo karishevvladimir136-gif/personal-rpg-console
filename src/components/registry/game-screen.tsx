@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { sheetLines } from "@/lib/inventory/sheet";
 import { useEffect, useState, type ReactNode } from "react";
-import { Dices, HelpCircle, Image as ImageIcon, Send, Users } from "lucide-react";
+import { Dices, HelpCircle, Send, Users } from "lucide-react";
 import type { CampaignSnapshot, Entity } from "@/lib/persistence/contracts";
 import type { PlaySnapshot, PublicTurn } from "@/lib/gameplay/contracts";
 import { withLiveCounters, type LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import type { LiveTrace } from "@/lib/ui/turn-timeline";
 import type { PublicAdventure } from "@/lib/adventures/contracts";
 import { isUnresolved } from "@/lib/gameplay/client-state";
-import { frameStatusText } from "@/lib/visual-frame/pictures";
 import { appendToComposerDraft, draftStorage } from "@/lib/ui/composer-draft";
 import { characterViewModel } from "@/lib/character-view-model";
 import { isFifthEdition } from "@/lib/live2d/battle/rules-5e";
@@ -31,8 +30,8 @@ import { GameplayComposer } from "../gameplay-composer";
 import { GameplayTurn } from "../gameplay-turn";
 import { GameplayCombat } from "../gameplay-combat";
 import { SessionPendingCompanion } from "../session-memory";
-import { currentFrameTurnId, FramesPanel, useOpeningFrame, usePictures } from "./live-frames";
-import { FramesSwitch, OpeningBatchLine } from "./frames-switch";
+import { currentFrameTurnId, FramesPanel, useOpeningFrame } from "./live-frames";
+import { DrawFrameButton, FramesSwitch, OpeningBatchLine } from "./frames-switch";
 import { SessionEnd } from "./session-end";
 import { useAddressee, useTurnAftermath } from "./turn-aftermath";
 import { useSessionMemory } from "../session-memory-runtime";
@@ -110,8 +109,6 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
   const setOoc = (next: boolean | ((value: boolean) => boolean)) =>
     setInputMode((current) => ((typeof next === "function" ? next(current === "ooc") : next) ? "ooc" : "game"));
   const [diceOpen, setDiceOpen] = useState(preview?.diceOpen ?? false);
-  // Fix run E (item 77): the frame button's answer in words.
-  const [frameNote, setFrameNote] = useState<string | null>(null);
   const [asideOpen, setAsideOpen] = useState(preview?.asideOpen ?? false);
   const [nonce, setNonce] = useState(0);
   // The streamed turn in flight, from the composer's own stream (one EventSource).
@@ -197,7 +194,6 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
   const opening = mode === "game" && view.showOpening && (view.story || !anyTurn) && (
     <article className={g.opening}>{view.story || c("История готова начаться. Здесь появится первая сцена.", "Your story is ready to begin. The opening scene will appear here.")}</article>
   );
-  const pictures = usePictures();
   // Fix run after session 2 (item 29): the approved opening gets its frame — the starting place's picture.
   useOpeningFrame(data, preview ? null : play);
   // Fix run E (item 77): the button draws the frame of the last turn with narration (never a failed or out-of-game one);
@@ -224,20 +220,9 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
         title={c("Вопрос ведущему вне истории", "A question to the DM outside the story")} onClick={() => setOoc((value) => !value)}>
         <HelpCircle size={18} aria-hidden="true" />
       </button>
-      {/* VIEWS_1 item 9: a one-off — draws this turn's frame, changes no setting; works with frames «on request» too. */}
-      <button type="button" className={r.iconBtn} disabled={!!preview || !pictures || !frameTurnId} data-testid="draw-frame"
-        aria-label={c("Нарисовать кадр", "Draw a frame")} title={c("Нарисовать или перерисовать кадр этой сцены — один раз; настройку не меняет", "Draw or redraw the frame of this scene — once; changes no setting")}
-        onClick={() => {
-          if (!pictures || !frameTurnId) return;
-          const turnId = frameTurnId;
-          setFrameNote(null);
-          void pictures.send("pictures.frame", { operationId: turnId, trigger: "redraw" }).catch(() => ({ status: "error" })).then((result) => {
-            setFrameNote(frameStatusText((result as { status?: unknown } | null)?.status, c.language === "en" ? "en" : "ru"));
-            document.getElementById(`turn-frame-${turnId}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          });
-        }}>
-        <ImageIcon size={18} aria-hidden="true" />
-      </button>
+      {/* VIEWS_1 item 9: a one-off — draws this turn's frame, changes no setting; works with frames «on request» too
+          (MERGE_ROUND_1 item 4: the same button on every layout). */}
+      <DrawFrameButton turnId={frameTurnId} disabled={!!preview} />
       {!preview && <FramesSwitch />}
       {(dmSettings?.depth || preview) && (
         // FIX_S4 item 6: the toggle says plainly whether it is on.
@@ -248,7 +233,6 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
           {boosted ? c("⚡ Важный ход: вкл", "⚡ Important turn: on") : c("⚡ Важный ход: выкл", "⚡ Important turn: off")}
         </button>
       )}
-      {frameNote && <span className={r.note} role="status">{frameNote}</span>}
     </div>
   );
   const feed = preview ? (

@@ -5,7 +5,7 @@ import { authorizeCampaign } from "../campaign-authorization";
 import { databaseError, PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import { sniffImage, type FalReference } from "../../visual-frame/fal-image";
-import { isTimeZone, parsePicture, parsePictureBoard, parsePictureSettings, parsePictureStyle, parseVisualProfile, stylePreset, type PictureBoard } from "../../visual-frame/pictures";
+import { isTimeZone, newCampaignPictureSettings, parsePicture, parsePictureBoard, parsePictureSettings, parsePictureStyle, parseVisualProfile, stylePreset, type PictureBoard } from "../../visual-frame/pictures";
 import { privatePicture, styleStoragePath, type PictureJobContext, type PictureRpcAction } from "../../visual-frame/picture-job";
 
 export { createPictureRow, loadReferences, pictureStoragePath, privatePicture, updatePictureRow } from "../../visual-frame/picture-job";
@@ -79,6 +79,18 @@ export async function savePictureSettings(campaignId: string, value: unknown) {
   const next = parsePictureSettings(value);
   const ctx = await picturesContext(campaignId);
   return parsePictureSettings(await ctx.rpc("settings.save", { expectedRevision: value.expectedRevision, frames: next.frames, quality: next.quality, dailyCap: next.dailyCap, autopilot: next.autopilot, models: next.models, director: next.director, ...(isTimeZone(value.timeZone) ? { timeZone: value.timeZone } : {}) }));
+}
+
+/** MERGE_ROUND_1 item 4: a campaign just created draws frames «on request» — saved once, while its picture settings are
+ * still the unsaved defaults (revision 0); an earlier save is never overwritten. Never fails the creation: logged. */
+export async function startNewCampaignPictures(campaignId: string) {
+  try {
+    const ctx = await picturesContext(campaignId);
+    const next = newCampaignPictureSettings((await boardOf(ctx)).settings);
+    if (next) await savePictureSettings(campaignId, next);
+  } catch (error) {
+    console.info(JSON.stringify({ event: "new_campaign_frames_failed", campaignId, message: String((error as Error)?.message ?? error).slice(0, 200) }));
+  }
 }
 
 /** A style version: preset or custom text, an optional reference image (a data URL from the

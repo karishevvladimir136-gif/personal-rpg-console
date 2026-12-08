@@ -79,7 +79,7 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
         (target as HTMLTextAreaElement).form?.requestSubmit();
       }}>
       <GameplayComposer key={`surface:${nonce}`} play={play} mode="game" companionId={null} compact followLatest onSaved={onSaved}
-        onLiveView={onLiveView} showLiveView={false} beforeInput={beforeInput} resolveSend={resolveSend} onDraftText={onDraftText} turnFrames={false}
+        onLiveView={onLiveView} showLiveView={false} beforeInput={beforeInput} resolveSend={resolveSend} onDraftText={onDraftText}
         companionRolls={companionRolls} inputTools={inputTools} />
     </div>
   );

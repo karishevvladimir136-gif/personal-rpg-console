@@ -17,6 +17,7 @@ import { requireOwner } from "./auth";
 import { databaseError, PersistenceError } from "./errors";
 import { collectPages } from "./pagination";
 import { authorizeCampaign } from "./campaign-authorization";
+import { startNewCampaignPictures } from "./media/pictures-store";
 import { createSaveStore } from "./saves/store";
 import { isTimelineFence } from "../saves/fence";
 
@@ -140,6 +141,9 @@ export async function applyMutation(value: unknown): Promise<MutationResult> {
   const data = result.data as MutationResult | null;
   if (!data || !isUuid(data.id) || !Number.isInteger(data.revision))
     throw new PersistenceError("unavailable");
+  // MERGE_ROUND_1 item 4: a new campaign starts with frames «on request».
+  if (input.operation === "campaign.create")
+    await startNewCampaignPictures(isUuid(data.campaign_id) ? data.campaign_id : data.id);
   return {
     id: data.id,
     revision: data.revision,

@@ -61,7 +61,7 @@ export function Ribbon({ clock, head, lead, history, children, campaignId, compa
           {opening && <div className={s.opening} data-testid="ribbon-opening">{opening}</div>}
           {chronological.map((turn) => (
             <div key={turn.id} className={`session-saved-turn ${s.historyTurn}`} data-history-turn={turn.id}>
-              <GameplayTurn turn={turn} busy onCommand={() => {}} onSaved={async () => {}} frame={false} companionRolls={companionRolls} />
+              <GameplayTurn turn={turn} busy onCommand={() => {}} onSaved={async () => {}} companionRolls={companionRolls} />
             </div>
           ))}
         </div>

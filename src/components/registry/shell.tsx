@@ -115,6 +115,23 @@ export function dmModelLabel(settings: DmSettings | null, short = false) {
 
 type NavItem = { id: CampaignScreenId; label: string; icon: LucideIcon };
 
+/** The breadcrumb — the campaign › the session › where the player is (or the screen). The shell's header carries it;
+ * MERGE_ROUND_1 item 7: in the Story layout the shell has no header, and the breadcrumb heads the rail. */
+export function CampaignCrumbs({ data, gameHref, here = null }: { data: Parameters<typeof currentSession>[0]; gameHref: string; here?: string | null }) {
+  const c = useCopy();
+  const session = currentSession(data);
+  const number = sessionNumber(data, session?.id);
+  const place = currentPlace(data);
+  return (
+    <div className={s.crumbs} data-testid="campaign-crumbs">
+      <Link href={gameHref}>{data.campaign.title}</Link>
+      {session && <><span aria-hidden="true">›</span><span>{number ? c(`Сессия ${number}`, `Session ${number}`) : session.title}</span></>}
+      <span aria-hidden="true">›</span>
+      <b>{here ?? place?.name ?? session?.title ?? c("Игра", "Game")}</b>
+    </div>
+  );
+}
+
 export function CampaignShell({ children }: { children: ReactNode }) {
   const c = useCopy();
   const lang = c.language;
@@ -167,7 +184,6 @@ export function CampaignShell({ children }: { children: ReactNode }) {
   const active = all.find((item) => item.id === current) ?? (current === "home" || current === "camp" ? primary.find((item) => item.id === "holdings") : undefined);
   const hero = heroOf(data);
   const session = currentSession(data);
-  const number = sessionNumber(data, session?.id);
   const place = currentPlace(data);
   // MERGE_PLAY_2 a1: the status line carries the hour, coarse («Day 2 · morning, about 7»).
   const clock = worldClock(minutes, lang, longRests ? longRests.split(",").map(Number) : [], { hour: true });
@@ -222,13 +238,11 @@ export function CampaignShell({ children }: { children: ReactNode }) {
           <MusicControl campaignId={campaign.id} compact />
         </header>
         <div className={s.main}>
+          {/* MERGE_ROUND_1 item 7: Story has nothing above its column — the breadcrumb heads the rail, the model and the
+              save controls sit in the input card's toolbar. */}
+          {!iconNav && (
           <header className={s.header}>
-            <div className={s.crumbs}>
-              <Link href={href("game")}>{campaign.title}</Link>
-              {session && <><span aria-hidden="true">›</span><span>{number ? c(`Сессия ${number}`, `Session ${number}`) : session.title}</span></>}
-              <span aria-hidden="true">›</span>
-              <b>{active && active.id !== "game" ? active.label : place?.name ?? session?.title ?? c("Игра", "Game")}</b>
-            </div>
+            <CampaignCrumbs data={data} gameHref={href("game")} here={active && active.id !== "game" ? active.label : null} />
             <div className={s.headerTools}>
               {clock && <span className={s.clock}>{clock}</span>}
               {dm && <span className={r.pill}>{shortModel}</span>}
@@ -239,6 +253,7 @@ export function CampaignShell({ children }: { children: ReactNode }) {
               </Link>
             </div>
           </header>
+          )}
           <main id="main" tabIndex={-1} className={s.main} style={{ padding: 0 }}>
             {/* Previews supply their own sample art; the live app shows accepted subject visuals. */}
             {chrome?.href ? children : (

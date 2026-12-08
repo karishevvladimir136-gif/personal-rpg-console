@@ -202,3 +202,10 @@
   font-size: 14px;
   line-height: 1.4;
 }
+/* MERGE_ROUND_1 item 4: «Draw a frame» and the frames setting under the input, in every surface layout */
+.frameTools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.frameTools [data-testid="draw-frame"] { min-width: 30px; justify-content: center; padding: 0 8px; }
+/* MERGE_ROUND_1 item 7: Story has no shell header — the breadcrumb and the music head the rail */
+.railTop { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.railTop [data-testid="campaign-crumbs"] { font-size: 13px; min-width: 0; }
+.railTop [data-testid="campaign-crumbs"] a { font-size: 16px; }

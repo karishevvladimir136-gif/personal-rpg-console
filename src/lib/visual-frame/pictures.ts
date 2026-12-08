@@ -131,8 +131,17 @@ export type PictureBoard = {
 export const defaultPictureAutopilot: PictureAutopilot = {
   enabled: false, items: true, portraits: true, figures: true, places: true, holdings: true, autoAccept: true, provider: "fal", openingBatch: true,
 };
+/** MERGE_ROUND_1 item 4 (the owner's decision): a new campaign draws frames «on request» — the
+ * frame button draws one; «every turn» and «key moments» stay one click away in every layout. */
+export const NEW_CAMPAIGN_FRAMES: PictureSettings["frames"] = "off";
 /** Polish 3 §5 (the owner's second blind page, 2026-10-18): the shot director is off by default. */
-export const defaultPictureSettings: PictureSettings = { frames: "every", quality: "fast", dailyCap: 60, autopilot: defaultPictureAutopilot, models: {}, director: false, timeZone: "UTC", revision: 0 };
+export const defaultPictureSettings: PictureSettings = { frames: NEW_CAMPAIGN_FRAMES, quality: "fast", dailyCap: 60, autopilot: defaultPictureAutopilot, models: {}, director: false, timeZone: "UTC", revision: 0 };
+/** MERGE_ROUND_1 item 4: the settings a just-created campaign saves — «on request» — when nothing
+ * was saved for it yet (revision 0); null when there is nothing to change. */
+export function newCampaignPictureSettings(settings: PictureSettings): (PictureSettings & { expectedRevision: number }) | null {
+  if (settings.revision !== 0 || settings.frames === NEW_CAMPAIGN_FRAMES) return null;
+  return { ...settings, frames: NEW_CAMPAIGN_FRAMES, expectedRevision: 0 };
+}
 
 // Polish 2: the catalogue of picture models of both providers, one entry per model, and the
 // defaults per tier from the owner's blind picks (2026-10-17, docs/stages/POLISH_2.md §2):
@@ -533,6 +542,35 @@ export function openingBatchPlan(snapshot: CampaignSnapshot, board: PictureBoard
     profiles: people.filter((id) => !profileFor(board, { kind: "entity", id })?.look.trim()).map((id) => ({ kind: "entity" as const, id })),
     leftOut: open.length - plan.length,
   };
+}
+export type OpeningBatchEstimate = { count: number; usdMicros: number; model: PictureModelId; modelLabel: string; dailyCap: number; usedToday: number; leftOut: number };
+/** MERGE_ROUND_1 item 5: what the opening batch will cost, before it runs — each anchor at the quality tier's model
+ * (the model the batch draws with), with the references it will carry: the style image, and for a figure the
+ * portrait the same batch draws first. */
+export function openingBatchEstimate(batch: Pick<OpeningBatchPlan, "plan" | "leftOut">, board: PictureBoard): OpeningBatchEstimate {
+  const model = modelForTier("quality", board.settings);
+  const faces = new Set(batch.plan.filter((row) => row.composition === "portrait").map((row) => row.subject.id));
+  const usdMicros = batch.plan.reduce((sum, row) => {
+    const own = referencesForAnchor(board, row.subject, row.composition, model).length;
+    const face = row.composition === "figure" && faces.has(row.subject.id) && !anchorFor(board, row.subject, "portrait").picture ? 1 : 0;
+    return sum + pictureCostUsdMicros("quality", row.composition, model, Math.min(maxReferencesFor(model), own + face));
+  }, 0);
+  return { count: batch.plan.length, usdMicros, model, modelLabel: pictureModel(model)?.label ?? model,
+    dailyCap: board.settings.dailyCap, usedToday: board.today.count, leftOut: batch.leftOut };
+}
+/** MERGE_ROUND_1 item 5: the line shown before the batch runs — «drawing the starting set: N pictures ≈ $X at <model>,
+ * M of the daily cap» (M: the day's count once the set is drawn). */
+export function openingBatchWords(estimate: OpeningBatchEstimate, ru: boolean): string {
+  const usd = `$${(estimate.usdMicros / 1_000_000).toFixed(2)}`;
+  const day = estimate.usedToday + estimate.count;
+  return ru
+    ? `Рисую стартовый набор: ${estimate.count} ${picturesWordRu(estimate.count)} ≈ ${usd} на ${estimate.modelLabel}, ${day} из дневного лимита ${estimate.dailyCap}`
+    : `Drawing the starting set: ${estimate.count} picture${estimate.count === 1 ? "" : "s"} ≈ ${usd} at ${estimate.modelLabel}, ${day} of the daily cap of ${estimate.dailyCap}`;
+}
+function picturesWordRu(n: number) {
+  const tens = n % 100, ones = n % 10;
+  if (tens >= 11 && tens <= 14) return "картинок";
+  return ones === 1 ? "картинка" : ones >= 2 && ones <= 4 ? "картинки" : "картинок";
 }
 /** The batch's key of one anchor (the panel's «N of M» counts them). */
 export const batchKey = (row: Pick<AnchorPlan[number], "subject" | "composition">) => `${row.subject.kind}:${row.subject.id}:${row.composition}`;

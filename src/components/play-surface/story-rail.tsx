@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Save } from "lucide-react";
 import type { CampaignSnapshot, Entity } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import type { DmNarration } from "@/lib/gameplay/dm-loop/options";
@@ -74,11 +75,13 @@ export function StoryPartyCards({ data, play, portraitOf }: { data: CampaignSnap
 }
 
 /** The toolbar under the input: the DM model chip (to the settings), the register chip (plain ↔ literary, saved as the
- * DM option), «Continue» (sends «Continue.» as the turn). */
-export function StoryTools({ campaignId, dmSettings, settingsHref, canSend, onContinue }: {
+ * DM option), «Continue» (sends «Continue.» as the turn); MERGE_ROUND_1 item 7: the save control (the shell's header,
+ * gone in Story, carried it). */
+export function StoryTools({ campaignId, dmSettings, settingsHref, savesHref, canSend, onContinue }: {
   campaignId: string;
   dmSettings: DmSettings | null;
   settingsHref: string;
+  savesHref: string;
   canSend: boolean;
   onContinue: () => void;
 }) {
@@ -111,6 +114,9 @@ export function StoryTools({ campaignId, dmSettings, settingsHref, canSend, onCo
         onClick={() => void toggle()}>
         {c("Слог", "Register")}: {words[narration]}
       </button>
+      <Link className={s.toolChip} href={savesHref} data-testid="story-save" aria-label={c("Сохранить игру", "Save game")} title={c("Сейвы", "Saves")}>
+        <Save size={15} strokeWidth={1.7} aria-hidden="true" />
+      </Link>
       <button type="button" className={s.toolChip} data-testid="story-continue" disabled={!canSend} onClick={onContinue}
         title={c("Отправить «Продолжай.» как ход", "Send «Continue.» as the turn")}>
         {c("Продолжай", "Continue")} ↵

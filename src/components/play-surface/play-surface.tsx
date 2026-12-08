@@ -22,8 +22,10 @@ import { RecordBoundary } from "../persistent-records";
 import { useCampaignData } from "../persistence-context";
 import { useGameplayRuntime } from "../gameplay-runtime";
 import { GameplayTurn } from "../gameplay-turn";
-import { usePictures } from "../registry/live-frames";
-import { OpeningBatchLine } from "../registry/frames-switch";
+import { currentFrameTurnId, useLiveFrameTrigger, usePictures } from "../registry/live-frames";
+import { DrawFrameButton, FramesSwitch, OpeningBatchLine } from "../registry/frames-switch";
+import { CampaignCrumbs } from "../registry/shell";
+import { MusicControl } from "../registry/music-player";
 import { RegistryGame, heroLine, heroSummary } from "../registry/game-screen";
 import { useAddressee, useTurnAftermath } from "../registry/turn-aftermath";
 import { SessionEnd } from "../registry/session-end";
@@ -242,6 +244,10 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const onDraftText = useCallback((text: string) => { setDraft(text); setDraftText(text); }, [setDraft]);
   const [liveView, setLiveView] = useState<LiveTurnView | null>(null);
   const { liveBlock, moment } = useTurnAftermath({ play, live: liveView, mode: "game", dmSettings });
+  // MERGE_ROUND_1 item 4: the frames setting applies on this surface too (it was Classic's panel alone): «every turn»
+  // draws each turn's frame, «on request» nothing on its own; the button draws one; the frame shows in its turn.
+  useLiveFrameTrigger(liveView, play, pictures);
+  const frameTurnId = currentFrameTurnId(play, liveView);
   const [nonce, setNonce] = useState(0);
   // The «go» sentence the surface wrote and the place it names: when that sentence is sent, the figure sets out.
   const sentFor = useRef<{ id: string; text: string } | null>(null);
@@ -544,13 +550,21 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
               <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
                 beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls}
                 sendRequest={sendRequest}
-                inputTools={story ? <StoryTools campaignId={campaignId} dmSettings={dmSettings} settingsHref={href("settings")} canSend={!busy} onContinue={() => sendSentence(c("Продолжай.", "Continue."))} /> : undefined} />
+                inputTools={<>
+                  {story && <StoryTools campaignId={campaignId} dmSettings={dmSettings} settingsHref={href("settings")} savesHref={href("saves")} canSend={!busy} onContinue={() => sendSentence(c("Продолжай.", "Continue."))} />}
+                  <span className={s.frameTools} data-testid="surface-frame-tools"><DrawFrameButton turnId={frameTurnId} className={s.toolChip} /><FramesSwitch /></span>
+                </>} />
             )}
           </div>
         </Ribbon>
         </NarrationNamesProvider>
         {story && (
           <aside className={s.rail} data-testid="story-rail" aria-label={c("Карта, сцена и отряд", "Map, scene and party")}>
+            {/* MERGE_ROUND_1 item 7: the shell's header is gone in Story — its breadcrumb (and the music) head the rail */}
+            <div className={s.railTop} data-testid="story-rail-top">
+              <CampaignCrumbs data={data} gameHref={href("game")} />
+              <MusicControl campaignId={campaignId} compact />
+            </div>
             <h3 className={s.railHead}>
               <span>{c("Карта", "Map")}</span> <span className={s.railTitle}>{title}</span>
               {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
