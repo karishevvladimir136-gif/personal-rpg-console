@@ -44,6 +44,10 @@ function serverFixture({ replay = false } = {}) {
     "./dm-settings": { readDmSettings: async () => ({ dmTurn: null }) },
     "./campaign-rules-system": { applyWorldRulesSystem: async () => {} },
     "./sheet-companions": { applySheetCompanions: async () => {} },
+    // TOWN_SEED_1 Part 1: the opening's town seed (after a committed opening's proposal; never on creation).
+    "../gameplay/dm-loop/town-seed.ts": { openingSeedRequest: () => null, openingTownSeed: () => null },
+    "../gameplay/dm-loop/town-seed-model.ts": { requestTownSeed: async () => ({ seed: null, error: "not_configured" }) },
+    "./anthropic-endpoint.ts": { anthropicApiKey: () => "" },
   };
   const source = readFileSync(new URL("../src/lib/server/adventure-bootstrap.ts", import.meta.url), "utf8");
   const output = ts.transpileModule(source, { compilerOptions: {

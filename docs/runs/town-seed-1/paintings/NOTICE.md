@@ -1,8 +1,8 @@
 # TOWN_SEED_1 Part 3: the paintings over the plan
 
 **What these are.** Paintings of four synthetic settlements made for this stage's check (and, in Part 4, the
-synthetic proof campaign's town): Hobb's Green (village),
-Kettleby (market town), Ironmouth Basin (river port) and Cindersby (industrial town). The fixtures are in
+synthetic proof campaign's town): Hobb's Green (village), Kettleby (market town), Ironmouth Basin (river port) and
+Cindersby (industrial town). The fixtures are in
 `src/lib/ui/preview/town-seed-1-towns.ts`. No owner data, no real campaign and no real place went into any of them.
 
 **Painter.** fal `fal-ai/z-image/turbo/image-to-image` (Z-Image Turbo, Tongyi-MAI's 6B model). Licence line from its fal
@@ -44,12 +44,6 @@ the plan against itself scores 0.85–0.88). The full rows are in `results.json`
 
 \* It passes the automated check, but by eye the painter added a second lighthouse on the south bank.
 
-**Part 4 added a 15th painting**, $0.01, total $0.15:
-- It is the proof campaign's river port «Ironmouth», painted from the records the real-DM opening wrote
-  (`../proof/records-opening.json`), with the same prompt, strength and check.
-- File: `proof-s0.5.jpg`, plan in `proof-plan.jpg`.
-- Result: **pass**, 0 moved, water IoU 0.833.
-
 - **v1** named the places in the prompt. The painter answered with painted letters and doubled the lighthouse.
 - **v2** is the prompt the app now sends: kinds and spots only, roads left out, and the plan render draws the
   lighthouse as a white tower on its rock.
@@ -58,3 +52,9 @@ the plan against itself scores 0.85–0.88). The full rows are in `results.json`
 - The contact sheets (`contact-sheet-*.jpg`) put the plan on the left and the painting on the right. Yellow outlines
   show the lots; dots show where the check found each one: green kept, red moved, grey unclear.
 - The hover-and-look over the chosen paintings is in `../check.json` (37/37) and `../town-*-painted*.jpg`.
+
+**Part 4 added a 15th painting**, $0.01, total $0.15:
+- It is the proof campaign's river port «Ironmouth», painted from the records the real-DM opening wrote
+  (`../proof/records-opening.json`), with the same prompt, strength and check.
+- File: `proof-s0.5.jpg`, plan in `proof-plan.jpg`.
+- Result: **pass**, 0 moved, water IoU 0.833.
