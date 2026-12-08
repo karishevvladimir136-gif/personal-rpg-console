@@ -1,0 +1,281 @@
+{
+ "id": "a9-natural-1",
+ "amendment": "9 (crit)",
+ "what": "a forced natural 1 on a persuasion → one record change",
+ "input": "I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 75355,
+ "narration": "Ilsa leans on the bar, and Joren puts his whole weight into wiping the same wet ring off the wood. Past midnight the taproom has almost emptied: one old fisherman is asleep by the peat fire and two dockhands are arguing over dice in the corner. The cellar door behind the bar is shut, with an iron bolt on her side of it.",
+ "paragraphs": 1,
+ "words": 63,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Persuasion: talk Joren into opening his cellar tonight, for nothing",
+   "actor": "Ilsa Venn",
+   "dice": [
+    1
+   ],
+   "kept": 1,
+   "modifier": 0,
+   "total": 1,
+   "dc": 13,
+   "success": false,
+   "natural": "fumble",
+   "addends": [],
+   "damage": null
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Persuasion: talk Joren into opening his cellar tonight, for nothing: 1 vs 13 — natural one"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  },
+  {
+   "tool": "upsert_character",
+   "summary": "Joren: none → wary"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "New place: Cellar of the Drowned Bell"
+  },
+  {
+   "tool": "quest",
+   "summary": "Quest: Crates in the night"
+  },
+  {
+   "tool": "meet",
+   "summary": "New person: Dice-playing dockhands"
+  }
+ ],
+ "choice": {
+  "options": [
+   "Follow Tam out the back",
+   "Offer Joren coin",
+   "Wait in the taproom and watch",
+   "Leave and circle round outside"
+  ]
+ },
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "skill",
+    "reason": "Persuasion: talk Joren into opening his cellar tonight, for nothing",
+    "formula": "1d20",
+    "actorRef": "3276a692-ba74-5d73-ba1b-fd4845430a30",
+    "difficulty": "hard",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "8a390f50-c2c0-546b-9bde-0ef8d414877a",
+    "present": true,
+    "relation": {
+     "note": "Refused flat to open his cellar and turned wary of Ilsa the moment she pushed. He sent his kitchen boy out the back right after.",
+     "group": "murky"
+    },
+    "important": true,
+    "description": "Innkeeper of the Drowned Bell, a dockside inn: thick-armed, close-mouthed, always wiping the bar. He keeps the cellar door behind the bar bolted."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "kind": "npc",
+    "name": "Tam",
+    "present": false,
+    "localKey": "tam",
+    "description": "A thin kitchen boy at the Drowned Bell. Joren sent him out the back into the rain after Ilsa asked about the cellar."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "kind": "npc",
+    "name": "Dice-playing dockhands",
+    "present": true,
+    "localKey": "dockhands",
+    "description": "Two dockhands arguing over dice in the corner of the Drowned Bell's taproom."
+   }
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": false,
+   "reason": "Unknown content mark \"disposition-joren\"."
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Follow Tam out the back",
+      "Offer Joren coin",
+      "Wait in the taproom and watch",
+      "Leave and circle round outside"
+     ]
+    },
+    "spotlight": [
+     "8a390f50-c2c0-546b-9bde-0ef8d414877a",
+     "3276a692-ba74-5d73-ba1b-fd4845430a30"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false,
+    "errandOffered": true
+   }
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Follow Tam out the back",
+      "Offer Joren coin",
+      "Wait in the taproom and watch",
+      "Leave and circle round outside"
+     ]
+    },
+    "spotlight": [
+     "8a390f50-c2c0-546b-9bde-0ef8d414877a",
+     "3276a692-ba74-5d73-ba1b-fd4845430a30"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight."
+  },
+  {
+   "role": "assistant",
+   "text": "Ilsa leans on the bar, and Joren puts his whole weight into wiping the same wet ring off the wood. Past midnight the taproom has almost emptied: one old fisherman is asleep by the peat fire and two dockhands are arguing over dice in the corner. The cellar door behind the bar is shut, with an iron bolt on her side of it.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_character",
+    "upsert_character",
+    "upsert_character",
+    "upsert_place",
+    "note_character",
+    "note_world",
+    "note_world",
+    "note_world",
+    "quest",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_world: Unknown content mark \"disposition-joren\"."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_world",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  "depth",
+  "checks_resolved",
+  "outcome_asked",
+  "records_retry_asked",
+  "rolls_checked"
+ ],
+ "loopText": "Ilsa leans on the bar, and Joren puts his whole weight into wiping the same wet ring off the wood. Past midnight the taproom has almost emptied: one old fisherman is asleep by the peat fire and two dockhands are arguing over dice in the corner. The cellar door behind the bar is shut, with an iron bolt on her side of it.",
+ "things": [],
+ "failure": null,
+ "errors": []
+}

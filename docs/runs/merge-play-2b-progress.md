@@ -71,3 +71,21 @@ no `{{…}}` placeholder, so the stage goes ahead. Session model: Opus 5.5 (Fabl
 - Tests: `merge-play-2b-dm.test.mjs` 8/8, `merge-play-2b-surface.test.mjs` 12/12. Three older pins were updated to the
   new wiring (the rule order, the accent read once, the ribbon's lead). Headless check part 3: 21/21
   (`scripts/engine/merge-play-2b-check-turn.mjs`, `/preview/live2d/turn-2b` and the live fight with `&split=5`).
+- **Paid fixture turns: 12 DM turns, 33 calls, $2.11 of $6** (`docs/runs/merge-play-2b-ledger.json`). One process
+  (`scripts/eval/merge-play-2b-fixtures.mjs`) with the door preload: OpenRouter pinned to Anthropic,
+  `allow_fallbacks: false`, the ledger, a $5.50 guard (never reached). The key was read by name from the environment
+  for that process only. The DM is the campaign's own: Opus 5.5, high effort, single loop. Each fixture is a fresh
+  synthetic campaign on PGlite (a wizard at a dockside inn), its scene laid by free scripted turns.
+  - Turns 1–8, one per fixture: magic missile → a split question, no roll, no slot. Follow the marks → stops at the
+    cellar trapdoor and asks. Temper the axe → Arcana 26 vs 13 → «Changed: Karlach's Greataxe → Hell-tempered
+    Greataxe · +1d4 fire, magical». Next attack → the fire die rolled on the hit. Plain 124 words vs literary 198.
+    Mage Hand → the ruling, the cost and the ceiling, then the question. Natural 1 → «Joren: none → wary».
+  - Found: in the tempering and the natural 1, the story never told the roll's outcome. Turns 9–10 diagnosed it (the
+    loop's transcript; the provider's stream). After the die, the model sends only the record calls. The loop asks
+    once for the outcome, but in the same round a refused record call adds «…no more narration text», and the model
+    obeys the last note. The first eight turns also ran with the app's «every roll told» check off (the harness's
+    slip). Turns 11–12 re-ran both with it on: the check (Haiku) passed the untold roll both times, and the collision
+    repeated.
+  - Fixed: the retry note no longer forbids the text when the same round asked for the outcome
+    (`rejectedCallsMessage(…, { outcomePending })`), with a scripted test. Not re-proven on a paid turn (the 12-turn
+    limit was used). The checker's miss is left for the owner (see the report).

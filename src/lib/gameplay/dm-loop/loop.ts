@@ -358,9 +358,13 @@ export function retriableRejection(call: { name: string; arguments: Record<strin
   if (call.name === "item") return call.arguments.action === "create" || call.arguments.action === "modify";
   return false;
 }
-/** Polish 3 §3: the message that sends rejected bookkeeping calls back once with the server's reasons. */
-export function rejectedCallsMessage(rejected: { name: string; reason: string }[]): string {
-  return `The server rejected ${rejected.length === 1 ? "one call" : `${rejected.length} calls`} of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n` +
+/** Polish 3 §3: the message that sends rejected bookkeeping calls back once with the server's reasons.
+ * MERGE_PLAY_2B (found on the fixture turns): when the same round has just asked for a roll's untold outcome, the retry
+ * note must not forbid the text — «no more narration text» after «narrate the outcome» left the natural 1 and the
+ * tempering untold (the model obeys the last note). */
+export function rejectedCallsMessage(rejected: { name: string; reason: string }[], options: { outcomePending?: boolean } = {}): string {
+  const close = options.outcomePending ? "tell the outcome of the roll as text, as asked above, then finish_turn again" : "then finish_turn again; no more narration text";
+  return `The server rejected ${rejected.length === 1 ? "one call" : `${rejected.length} calls`} of your last message. Fix each as the reason says and resend them in your next message, ${close}:\n` +
     rejected.map((row) => `- ${row.name}: ${row.reason}`).join("\n");
 }
 
@@ -555,6 +559,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           last.toolCalls.some((call) => !loop.receipts.some((row) => row.call.id === call.id) ||
             !loop.transcript.some((m) => m.role === "tool_results" && m.results.some((r) => r.callId === call.id)))) {
           const pause = await executeCalls(last.toolCalls);
+          let outcomeAskedNow = false;
           loop.transcript.push({ role: "tool_results", results: last.toolCalls.map((call) => {
             const receipt = loop.receipts.find((row) => row.call.id === call.id)!;
             return { callId: call.id, output: toolOutput(receipt, checkpoint.checks, loop, heroIdOf(source)), isError: !receipt.result.ok };
@@ -574,6 +579,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             shadow.finished = false;
             diagnostic({ kind: "outcome_asked" });
             loop.transcript.push({ role: "user", text: N.PENDING_OUTCOME });
+            outcomeAskedNow = true;
           }
           // The OpenAI habit of a finish_turn round of its own is folded into the
           // final bookkeeping message (stage 3 §4); Opus batches finish_turn itself.
@@ -592,7 +598,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             });
             if (rejected.length) {
               diagnostic({ kind: "records_retry_asked", calls: rejected.map((row) => row.name) });
-              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected) });
+              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow }) });
               shadow.finished = false;
             }
           }

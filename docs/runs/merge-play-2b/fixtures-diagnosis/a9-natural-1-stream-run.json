@@ -1,0 +1,284 @@
+{
+ "id": "a9-natural-1",
+ "amendment": "9 (crit)",
+ "what": "a forced natural 1 on a persuasion → one record change",
+ "input": "I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 73076,
+ "narration": "Joren sets down a mug he was drying and doesn't pick up another. The rag stays in his fist. Behind him, past the end of the bar, the cellar door has a new iron hasp. It's the only clean metal in the room.\n\nIlsa's pitch falls flat. Joren hears \"free\" and \"tonight\" from a stranger, and that alone settles it: he won't open the cellar, and now he doesn't trust her.",
+ "paragraphs": 2,
+ "words": 71,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Persuasion: talk Joren into opening his cellar tonight, for nothing",
+   "actor": "Ilsa Venn",
+   "dice": [
+    1
+   ],
+   "kept": 1,
+   "modifier": 0,
+   "total": 1,
+   "dc": 13,
+   "success": false,
+   "natural": "fumble",
+   "addends": [],
+   "damage": null
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Persuasion: talk Joren into opening his cellar tonight, for nothing: 1 vs 13 — natural one"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  },
+  {
+   "tool": "upsert_character",
+   "summary": "Joren: none → wary"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "New place: Cellar of the Drowned Bell"
+  },
+  {
+   "tool": "quest",
+   "summary": "Quest: The night crates of the Drowned Bell"
+  }
+ ],
+ "choice": {
+  "options": [
+   "Follow Tam into the rain",
+   "Press Joren further",
+   "Talk to the fishermen at the dice table",
+   "Look for another way into the cellar"
+  ]
+ },
+ "calls": [
+  {
+   "name": "roll",
+   "ok": false,
+   "reason": "Ilsa Venn's sheet names no skill or trade like \"Persuasion\".",
+   "arguments": {
+    "kind": "skill",
+    "skill": "Persuasion",
+    "reason": "Persuasion: talk Joren into opening his cellar tonight, for nothing",
+    "formula": "1d20",
+    "actorRef": "Ilsa Venn",
+    "difficulty": "hard",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "skill",
+    "reason": "Persuasion: talk Joren into opening his cellar tonight, for nothing",
+    "formula": "1d20",
+    "actorRef": "Ilsa Venn",
+    "difficulty": "hard",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Joren",
+    "present": true,
+    "relation": {
+     "note": "Wouldn't open his cellar and took offence when asked to do it for free. Now he watches Ilsa closely.",
+     "group": "murky"
+    },
+    "important": true,
+    "description": "Innkeeper of the Drowned Bell, a dockside inn. Heavy-shouldered, careful, always has a rag in his hand. There's a new iron hasp on his cellar door."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "kind": "npc",
+    "name": "Tam",
+    "present": false,
+    "localKey": "tam",
+    "description": "The Drowned Bell's pot-boy, about twelve, thin, quick on his feet. Joren sent him out into the rain \"for lamp oil\" by the front door."
+   }
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": false,
+   "reason": "Unknown content mark \"disposition-joren\"."
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Follow Tam into the rain",
+      "Press Joren further",
+      "Talk to the fishermen at the dice table",
+      "Look for another way into the cellar"
+     ]
+    },
+    "spotlight": [
+     "Joren"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false,
+    "errandOffered": true
+   }
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Follow Tam into the rain",
+      "Press Joren further",
+      "Talk to the fishermen at the dice table",
+      "Look for another way into the cellar"
+     ]
+    },
+    "spotlight": [
+     "Joren"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight."
+  },
+  {
+   "role": "assistant",
+   "text": "Joren sets down a mug he was drying and doesn't pick up another. The rag stays in his fist. Behind him, past the end of the bar, the cellar door has a new iron hasp. It's the only clean metal in the room.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_character",
+    "upsert_character",
+    "upsert_place",
+    "note_character",
+    "note_world",
+    "note_world",
+    "note_world",
+    "quest",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_world: Unknown content mark \"disposition-joren\"."
+  },
+  {
+   "role": "assistant",
+   "text": "Ilsa's pitch falls flat. Joren hears \"free\" and \"tonight\" from a stranger, and that alone settles it: he won't open the cellar, and now he doesn't trust her.",
+   "calls": [
+    "note_world",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  "depth",
+  "checks_resolved",
+  "outcome_asked",
+  "records_retry_asked",
+  "rolls_checked"
+ ],
+ "loopText": "Joren sets down a mug he was drying and doesn't pick up another. The rag stays in his fist. Behind him, past the end of the bar, the cellar door has a new iron hasp. It's the only clean metal in the room.\n\nIlsa's pitch falls flat. Joren hears \"free\" and \"tonight\" from a stranger, and that alone settles it: he won't open the cellar, and now he doesn't trust her.",
+ "things": [],
+ "failure": null,
+ "errors": []
+}

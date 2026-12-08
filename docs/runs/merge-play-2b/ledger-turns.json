@@ -1,0 +1,14 @@
+[
+ { "turn": 1, "fixture": "a11-magic-missile", "run": "first", "calls": [1, 1], "rollCheck": "off" },
+ { "turn": 2, "fixture": "a11-follow-the-marks", "run": "first", "calls": [2, 2], "rollCheck": "off" },
+ { "turn": 3, "fixture": "a12-temper-the-axe", "run": "first", "calls": [3, 5], "rollCheck": "off" },
+ { "turn": 4, "fixture": "a12-next-attack", "run": "first", "calls": [6, 12], "rollCheck": "off" },
+ { "turn": 5, "fixture": "a14-plain", "run": "first", "calls": [13, 13], "rollCheck": "off" },
+ { "turn": 6, "fixture": "a14-literary", "run": "first", "calls": [14, 14], "rollCheck": "off" },
+ { "turn": 7, "fixture": "a15-mage-hand", "run": "first", "calls": [15, 15], "rollCheck": "off" },
+ { "turn": 8, "fixture": "a9-natural-1", "run": "first", "calls": [16, 18], "rollCheck": "off" },
+ { "turn": 9, "fixture": "a9-natural-1", "run": "diagnosis: the loop's transcript", "calls": [19, 21], "rollCheck": "off" },
+ { "turn": 10, "fixture": "a9-natural-1", "run": "diagnosis: the provider's stream (block types)", "calls": [22, 25], "rollCheck": "off" },
+ { "turn": 11, "fixture": "a12-temper-the-axe", "run": "with the app's roll check", "calls": [26, 29], "rollCheck": "app" },
+ { "turn": 12, "fixture": "a9-natural-1", "run": "with the app's roll check", "calls": [30, 33], "rollCheck": "app" }
+]

@@ -1,0 +1,969 @@
+{
+ "stage": "MERGE_PLAY_2B",
+ "part": 3,
+ "ceilingUsd": 6,
+ "guardUsd": 5.5,
+ "door": "OpenRouter /messages pinned to Anthropic (provider.order [anthropic], allow_fallbacks false), from one process (scripts/eval/merge-play-2b-fixtures.mjs) holding OPENROUTER_API_KEY by name; priced by OpenRouter's own cost in the reply",
+ "dmModel": "the campaign's own: Anthropic Opus 5.5, effort high, the single loop (no split)",
+ "totalUsd": 2.109393,
+ "calls": 33,
+ "refused": 0,
+ "stops": 0,
+ "dmTurns": 12,
+ "byModel": {
+  "anthropic/claude-opus-5.5": {
+   "calls": 31,
+   "usd": 2.109205
+  },
+  "anthropic/claude-haiku-5.5": {
+   "calls": 2,
+   "usd": 0.000188
+  }
+ },
+ "byTurn": [
+  {
+   "turn": 1,
+   "fixture": "a11-magic-missile",
+   "run": "first",
+   "calls": [
+    1,
+    1
+   ],
+   "rollCheck": "off",
+   "usd": 0.310481,
+   "callsMade": 1
+  },
+  {
+   "turn": 2,
+   "fixture": "a11-follow-the-marks",
+   "run": "first",
+   "calls": [
+    2,
+    2
+   ],
+   "rollCheck": "off",
+   "usd": 0.108027,
+   "callsMade": 1
+  },
+  {
+   "turn": 3,
+   "fixture": "a12-temper-the-axe",
+   "run": "first",
+   "calls": [
+    3,
+    5
+   ],
+   "rollCheck": "off",
+   "usd": 0.142602,
+   "callsMade": 3
+  },
+  {
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "run": "first",
+   "calls": [
+    6,
+    12
+   ],
+   "rollCheck": "off",
+   "usd": 0.202319,
+   "callsMade": 7
+  },
+  {
+   "turn": 5,
+   "fixture": "a14-plain",
+   "run": "first",
+   "calls": [
+    13,
+    13
+   ],
+   "rollCheck": "off",
+   "usd": 0.090996,
+   "callsMade": 1
+  },
+  {
+   "turn": 6,
+   "fixture": "a14-literary",
+   "run": "first",
+   "calls": [
+    14,
+    14
+   ],
+   "rollCheck": "off",
+   "usd": 0.387766,
+   "callsMade": 1
+  },
+  {
+   "turn": 7,
+   "fixture": "a15-mage-hand",
+   "run": "first",
+   "calls": [
+    15,
+    15
+   ],
+   "rollCheck": "off",
+   "usd": 0.047768,
+   "callsMade": 1
+  },
+  {
+   "turn": 8,
+   "fixture": "a9-natural-1",
+   "run": "first",
+   "calls": [
+    16,
+    18
+   ],
+   "rollCheck": "off",
+   "usd": 0.162249,
+   "callsMade": 3
+  },
+  {
+   "turn": 9,
+   "fixture": "a9-natural-1",
+   "run": "diagnosis: the loop's transcript",
+   "calls": [
+    19,
+    21
+   ],
+   "rollCheck": "off",
+   "usd": 0.152549,
+   "callsMade": 3
+  },
+  {
+   "turn": 10,
+   "fixture": "a9-natural-1",
+   "run": "diagnosis: the provider's stream (block types)",
+   "calls": [
+    22,
+    25
+   ],
+   "rollCheck": "off",
+   "usd": 0.168595,
+   "callsMade": 4
+  },
+  {
+   "turn": 11,
+   "fixture": "a12-temper-the-axe",
+   "run": "with the app's roll check",
+   "calls": [
+    26,
+    29
+   ],
+   "rollCheck": "app",
+   "usd": 0.168571,
+   "callsMade": 4
+  },
+  {
+   "turn": 12,
+   "fixture": "a9-natural-1",
+   "run": "with the app's roll check",
+   "calls": [
+    30,
+    33
+   ],
+   "rollCheck": "app",
+   "usd": 0.16747,
+   "callsMade": 4
+  }
+ ],
+ "tokens": {
+  "input": 1347,
+  "cacheRead": 1066003,
+  "cacheWrite": 142015,
+  "output": 49220
+ },
+ "lines": [
+  {
+   "n": 1,
+   "at": "2026-12-08T03:42:54.609Z",
+   "turn": 1,
+   "fixture": "a11-magic-missile",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 0,
+   "cacheWrite": 36780,
+   "output": 1313,
+   "usd": 0.310481,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 2,
+   "at": "2026-12-08T03:43:58.406Z",
+   "turn": 2,
+   "fixture": "a11-follow-the-marks",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33264,
+   "cacheWrite": 1874,
+   "output": 4573,
+   "usd": 0.108027,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 3,
+   "at": "2026-12-08T03:44:23.721Z",
+   "turn": 3,
+   "fixture": "a12-temper-the-axe",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33264,
+   "cacheWrite": 3542,
+   "output": 1453,
+   "usd": 0.054003,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 4,
+   "at": "2026-12-08T03:44:47.569Z",
+   "turn": 3,
+   "fixture": "a12-temper-the-axe",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 36806,
+   "cacheWrite": 1715,
+   "output": 1880,
+   "usd": 0.053544,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 5,
+   "at": "2026-12-08T03:44:58.010Z",
+   "turn": 3,
+   "fixture": "a12-temper-the-axe",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 38521,
+   "cacheWrite": 2599,
+   "output": 717,
+   "usd": 0.035055,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 6,
+   "at": "2026-12-08T03:45:17.458Z",
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33452,
+   "cacheWrite": 6889,
+   "output": 1682,
+   "usd": 0.075535,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 7,
+   "at": "2026-12-08T03:45:22.428Z",
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 40341,
+   "cacheWrite": 2170,
+   "output": 508,
+   "usd": 0.029086,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 8,
+   "at": "2026-12-08T03:45:29.223Z",
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 42511,
+   "cacheWrite": 657,
+   "output": 527,
+   "usd": 0.022335,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 9,
+   "at": "2026-12-08T03:45:32.554Z",
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 43168,
+   "cacheWrite": 611,
+   "output": 266,
+   "usd": 0.017017,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 10,
+   "at": "2026-12-08T03:45:35.313Z",
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 43779,
+   "cacheWrite": 455,
+   "output": 194,
+   "usd": 0.014919,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 11,
+   "at": "2026-12-08T03:45:37.269Z",
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 44234,
+   "cacheWrite": 335,
+   "output": 158,
+   "usd": 0.01369,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 12,
+   "at": "2026-12-08T03:45:47.660Z",
+   "turn": 4,
+   "fixture": "a12-next-attack",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 44569,
+   "cacheWrite": 203,
+   "output": 990,
+   "usd": 0.029737,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 13,
+   "at": "2026-12-08T03:46:34.399Z",
+   "turn": 5,
+   "fixture": "a14-plain",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33264,
+   "cacheWrite": 3830,
+   "output": 3235,
+   "usd": 0.090996,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 14,
+   "at": "2026-12-08T03:47:28.583Z",
+   "turn": 6,
+   "fixture": "a14-literary",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 0,
+   "cacheWrite": 37038,
+   "output": 5127,
+   "usd": 0.387766,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 15,
+   "at": "2026-12-08T03:47:44.782Z",
+   "turn": 7,
+   "fixture": "a15-mage-hand",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33264,
+   "cacheWrite": 2972,
+   "output": 1286,
+   "usd": 0.047768,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 16,
+   "at": "2026-12-08T03:47:59.012Z",
+   "turn": 8,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33264,
+   "cacheWrite": 2197,
+   "output": 648,
+   "usd": 0.031115,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 17,
+   "at": "2026-12-08T03:48:50.075Z",
+   "turn": 8,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 35461,
+   "cacheWrite": 880,
+   "output": 3910,
+   "usd": 0.0897,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 18,
+   "at": "2026-12-08T03:48:58.404Z",
+   "turn": 8,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 36341,
+   "cacheWrite": 4774,
+   "output": 514,
+   "usd": 0.041434,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 19,
+   "at": "2026-12-08T03:50:23.149Z",
+   "turn": 9,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33431,
+   "cacheWrite": 2023,
+   "output": 878,
+   "usd": 0.034377,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 20,
+   "at": "2026-12-08T03:51:04.624Z",
+   "turn": 9,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 35454,
+   "cacheWrite": 1105,
+   "output": 3294,
+   "usd": 0.078504,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 21,
+   "at": "2026-12-08T03:51:13.151Z",
+   "turn": 9,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 36559,
+   "cacheWrite": 4200,
+   "output": 567,
+   "usd": 0.039668,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 22,
+   "at": "2026-12-08T03:52:13.440Z",
+   "turn": 10,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33431,
+   "cacheWrite": 2014,
+   "output": 854,
+   "usd": 0.033852,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 23,
+   "at": "2026-12-08T03:52:17.920Z",
+   "turn": 10,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 35445,
+   "cacheWrite": 946,
+   "output": 198,
+   "usd": 0.015787,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 24,
+   "at": "2026-12-08T03:52:59.617Z",
+   "turn": 10,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 35445,
+   "cacheWrite": 1372,
+   "output": 3270,
+   "usd": 0.079357,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 25,
+   "at": "2026-12-08T03:53:08.679Z",
+   "turn": 10,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 36817,
+   "cacheWrite": 4220,
+   "output": 556,
+   "usd": 0.039599,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 26,
+   "at": "2026-12-08T03:54:21.459Z",
+   "turn": 11,
+   "fixture": "a12-temper-the-axe",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33452,
+   "cacheWrite": 3316,
+   "output": 1297,
+   "usd": 0.049226,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 27,
+   "at": "2026-12-08T03:55:01.623Z",
+   "turn": 11,
+   "fixture": "a12-temper-the-axe",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 36768,
+   "cacheWrite": 1548,
+   "output": 3063,
+   "usd": 0.076362,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 28,
+   "at": "2026-12-08T03:55:12.726Z",
+   "turn": 11,
+   "fixture": "a12-temper-the-axe",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 38316,
+   "cacheWrite": 3832,
+   "output": 803,
+   "usd": 0.042899,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 29,
+   "at": "2026-12-08T03:55:13.719Z",
+   "turn": 11,
+   "fixture": "a12-temper-the-axe",
+   "door": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": false,
+   "effort": "low",
+   "input": 586,
+   "cacheRead": 0,
+   "cacheWrite": 0,
+   "output": 51,
+   "usd": 0.000084,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 30,
+   "at": "2026-12-08T03:55:30.099Z",
+   "turn": 12,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 33431,
+   "cacheWrite": 2003,
+   "output": 853,
+   "usd": 0.033777,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 31,
+   "at": "2026-12-08T03:56:17.848Z",
+   "turn": 12,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 2,
+   "cacheRead": 35434,
+   "cacheWrite": 1083,
+   "output": 3788,
+   "usd": 0.08827,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 32,
+   "at": "2026-12-08T03:56:27.918Z",
+   "turn": 12,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": true,
+   "effort": "high",
+   "input": 4,
+   "cacheRead": 36517,
+   "cacheWrite": 4832,
+   "output": 692,
+   "usd": 0.045319,
+   "priced": "openrouter",
+   "refused": false
+  },
+  {
+   "n": 33,
+   "at": "2026-12-08T03:56:29.072Z",
+   "turn": 12,
+   "fixture": "a9-natural-1",
+   "door": "openrouter",
+   "model": "anthropic/claude-haiku-5.5",
+   "pinned": {
+    "order": [
+     "anthropic"
+    ],
+    "allow_fallbacks": false
+   },
+   "status": 200,
+   "stream": false,
+   "effort": "low",
+   "input": 663,
+   "cacheRead": 0,
+   "cacheWrite": 0,
+   "output": 75,
+   "usd": 0.000104,
+   "priced": "openrouter",
+   "refused": false
+  }
+ ]
+}

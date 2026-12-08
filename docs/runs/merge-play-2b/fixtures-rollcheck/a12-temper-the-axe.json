@@ -1,0 +1,262 @@
+{
+ "id": "a12-temper-the-axe",
+ "amendment": "12 (thing's record)",
+ "what": "«temper her axe with the fluid» → an Arcana check → the property on the record",
+ "input": "I temper her axe with the fluid.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 76163,
+ "narration": "Ilsa turns the vial so the stopper catches the firelight. The script on it is old Infernal trade-cant, a smith's instruction rather than a prayer: *heat the edge to cherry, three drops along the bevel, quench in nothing.* Karlach is already holding the greataxe out across the table, handle first. \"If it explodes, do it toward Joren,\" she says. Behind the bar, Joren stops wiping.\n\nThe peat fire is too weak to heat a blade to cherry red, so Ilsa has to use Fire Bolt. She holds the flame along the edge until the steel glows and the stopper lets out a thin hiss.",
+ "paragraphs": 2,
+ "words": 104,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Arcana: temper Karlach's greataxe with the hellblood",
+   "actor": "Ilsa Venn",
+   "dice": [
+    17
+   ],
+   "kept": 17,
+   "modifier": 9,
+   "total": 26,
+   "dc": 13,
+   "success": true,
+   "natural": null,
+   "addends": [
+    {
+     "kind": "sheet",
+     "basis": "sheet: Arcana +7",
+     "value": 7,
+     "source": "Arcana"
+    },
+    {
+     "kind": "fiction",
+     "value": 2,
+     "source": "the smith's instructions on the stopper"
+    }
+   ],
+   "damage": null
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Arcana: temper Karlach's greataxe with the hellblood: 26 vs 13 — success"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 15 minutes"
+  },
+  {
+   "tool": "item",
+   "summary": "Changed: Karlach's Greataxe → Hellblood-tempered Greataxe · +1d4 fire, magical"
+  },
+  {
+   "tool": "item",
+   "summary": "Changed: Vial of hellblood (Three drops spent tempering Karlach's greataxe)"
+  }
+ ],
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "skill": "Arcana",
+    "reason": "Arcana: temper Karlach's greataxe with the hellblood",
+    "bonuses": [
+     {
+      "value": 2,
+      "source": "the smith's instructions on the stopper"
+     }
+    ],
+    "formula": "1d20",
+    "actorRef": "Ilsa Venn",
+    "difficulty": "hard",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true,
+   "arguments": {
+    "name": "Hellblood-tempered Greataxe",
+    "rule": {
+     "damage": "1d4",
+     "property": "magical",
+     "damageType": "fire"
+    },
+    "action": "modify",
+    "rarity": "magic",
+    "reason": "Tempered with hellblood using the smith's instructions on the stopper (Arcana success)",
+    "itemRef": "08eb05ce-6408-5ed0-bafe-21528259f388",
+    "properties": "1d12+4 slashing plus 1d4 fire, heavy, two-handed, magical. The edge glows faintly and leaves a red line in smoke.",
+    "description": "Karlach's greataxe, its edge tempered by Ilsa with three drops of the cult's hellblood. The edge stays a dull ember red and warm to the touch. Near the haft a mark burned itself in: a ring with one link cut through, a sign Ilsa doesn't know."
+   }
+  },
+  {
+   "name": "item",
+   "ok": true,
+   "arguments": {
+    "action": "modify",
+    "reason": "Three drops spent tempering Karlach's greataxe",
+    "itemRef": "75fc8159-bf7b-5186-8b08-fce8a8e0811f",
+    "properties": "Old Infernal trade-cant on the stopper: \"heat the edge to cherry, three drops along the bevel, quench in nothing.\" Enough left for perhaps one more tempering.",
+    "description": "Taken from the cult's crate: a dark fluid that steams in the cold and smells of hot iron. Now about half full after the tempering."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "c011372e-7e1e-591c-ab47-669162ba0306",
+    "present": true,
+    "description": "Innkeeper of the Drowned Bell, a dockside inn with low beams, a peat fire and wet coats steaming. He wipes the bar and watches the door. He reacted sharply to the smell of the hellblood: \"Not that stuff in here again.\""
+   }
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Arguments of note_character are invalid: note_character.speech.address[0].form: not an allowed value."
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Karlach",
+     "Joren"
+    ],
+    "sceneKinds": [
+     "mystery",
+     "other"
+    ],
+    "nextTension": "calm",
+    "playerLikes": "Uses found occult materials on gear right away; likes crafting and upgrading a companion's kit.",
+    "playerMoment": false
+   }
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Karlach"
+    ],
+    "sceneKinds": [
+     "mystery"
+    ],
+    "nextTension": "calm",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I temper her axe with the fluid."
+  },
+  {
+   "role": "assistant",
+   "text": "Ilsa turns the vial so the stopper catches the firelight. The script on it is old Infernal trade-cant, a smith's instruction rather than a prayer: *heat the edge to cherry, three drops along the bevel, quench in nothing.* Karlach is already holding the greataxe out across the table, handle first. \"If it explodes, do it toward Joren,\" she says. Behind the bar, Joren stops wiping.\n\nThe peat fire is too weak to heat a blade to cherry red, so Ilsa has to use Fire Bolt. She holds the flame along the edge until the steel glows and the stopper lets out a thin hiss.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "upsert_character",
+    "note_character",
+    "note_world",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Arguments of note_character are invalid: note_character.speech.address[0].form: not an allowed value."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  "depth",
+  "checks_resolved",
+  "outcome_asked",
+  "records_retry_asked",
+  "rolls_checked"
+ ],
+ "loopText": "Ilsa turns the vial so the stopper catches the firelight. The script on it is old Infernal trade-cant, a smith's instruction rather than a prayer: *heat the edge to cherry, three drops along the bevel, quench in nothing.* Karlach is already holding the greataxe out across the table, handle first. \"If it explodes, do it toward Joren,\" she says. Behind the bar, Joren stops wiping.\n\nThe peat fire is too weak to heat a blade to cherry red, so Ilsa has to use Fire Bolt. She holds the flame along the edge until the steel glows and the stopper lets out a thin hiss.",
+ "things": [
+  {
+   "name": "Hellblood-tempered Greataxe",
+   "mechanics": "1d12+4 slashing plus 1d4 fire, heavy, two-handed, magical. The edge glows faintly and leaves a red line in smoke."
+  },
+  {
+   "name": "Vial of hellblood",
+   "mechanics": "Old Infernal trade-cant on the stopper: \"heat the edge to cherry, three drops along the bevel, quench in nothing.\" Enough left for perhaps one more tempering."
+  }
+ ],
+ "failure": null,
+ "errors": []
+}

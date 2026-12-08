@@ -1,0 +1,188 @@
+{
+ "id": "a9-natural-1",
+ "amendment": "9 (crit)",
+ "what": "a forced natural 1 on a persuasion → one record change",
+ "input": "I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 73614,
+ "narration": "Joren doesn't stop wiping when you lean in, but the rag slows, circling the same wet ring on the wood. Behind him the cellar door is shut, with a new iron hasp on it and no lock in the hasp yet.",
+ "paragraphs": 1,
+ "words": 41,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Persuasion: talk Joren into opening his cellar tonight, for nothing",
+   "actor": "Ilsa Venn",
+   "dice": [
+    1
+   ],
+   "kept": 1,
+   "modifier": 0,
+   "total": 1,
+   "dc": 13,
+   "success": false,
+   "natural": "fumble",
+   "addends": [],
+   "damage": null
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Persuasion: talk Joren into opening his cellar tonight, for nothing: 1 vs 13 — natural one"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  },
+  {
+   "tool": "upsert_character",
+   "summary": "Joren: none → wary"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "New place: Cellar of the Drowned Bell"
+  },
+  {
+   "tool": "meet",
+   "summary": "New person: Man in the oilskin"
+  }
+ ],
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "skill",
+    "reason": "Persuasion: talk Joren into opening his cellar tonight, for nothing",
+    "formula": "1d20",
+    "actorRef": "Ilsa Venn",
+    "difficulty": "hard",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Joren",
+    "present": true,
+    "relation": {
+     "note": "Wary of Ilsa since she asked out loud to see his cellar; he locked it in front of her and keeps the key in his apron.",
+     "group": "murky"
+    },
+    "important": true,
+    "description": "Innkeeper of the Drowned Bell, a dockside inn. Thick forearms, a stained apron, a rag that never stops. He keeps glancing at the cellar door behind the bar, and it has a new hasp and a brass padlock now."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "gear": [
+     {
+      "kind": "weapon",
+      "name": "Cudgel",
+      "equipped": true,
+      "properties": "1d6+2 bludgeoning"
+     },
+     {
+      "kind": "clothing",
+      "name": "Oilskin coat",
+      "equipped": true
+     }
+    ],
+    "kind": "npc",
+    "name": "Man in the oilskin",
+    "present": true,
+    "localKey": "oilskin",
+    "statblock": "Thug-ish dock hand (5e Thug: AC 11, 32 HP, mace +4 1d6+2). Real name Dace. Lookout for the crate-runners; paid to watch the Bell at night.",
+    "description": "A broad man in a wet oilskin and a knit fisherman's cap, sitting by the fire in the Drowned Bell with his back to the wall. He watched Ilsa after she asked about the cellar."
+   }
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Joren",
+     "oilskin"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false,
+    "errandOffered": true
+   }
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Joren",
+     "Man in the oilskin"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [],
+ "failure": null,
+ "errors": []
+}

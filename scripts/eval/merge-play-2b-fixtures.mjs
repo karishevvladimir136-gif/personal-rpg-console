@@ -16,6 +16,8 @@ import path from "node:path";
 import { loopCampaign } from "../../tests/dm-loop-fixture.mjs";
 import { runCampaignTurn, resumeCampaignTurn } from "../../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { createScriptedDmModel } from "../../src/lib/gameplay/dm-loop/scripted-model.ts";
+import { checkRollsTold } from "../../src/lib/gameplay/dm-loop/roll-check.ts";
+import { anthropicApiKey } from "../../src/lib/server/anthropic-endpoint.ts";
 
 const hook = registerHooks({ resolve(specifier, context, nextResolve) {
   return specifier === "server-only" ? { url: "data:text/javascript,export%20{}", shortCircuit: true } : nextResolve(specifier, context);
@@ -28,6 +30,10 @@ const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : nul
 const out = flag("--out") ?? "docs/runs/merge-play-2b/fixtures";
 const only = flag("--only")?.split(",") ?? null;
 const dry = args.includes("--dry");
+// The app's «every roll told» check (Haiku, through the same door) runs in the real turns as the app runs it; the first
+// eight paid turns ran without it (`--roll-check off`, the harness's slip, kept for the record).
+const rollCheckOn = !dry && flag("--roll-check") !== "off";
+const appRollCheck = (input) => checkRollsTold(anthropicApiKey(), input);
 mkdirSync(out, { recursive: true });
 
 // ---- the synthetic campaign: a wizard at a dockside inn (nothing from any published adventure) ----
@@ -104,7 +110,8 @@ const FIXTURES = [
     input: "I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight." },
 ];
 
-const pick = (list) => (only ? list.filter((row) => only.includes(row.id) || only.includes(row.after ?? "")) : list);
+/** `--only` names the fixtures to play (a fixture that plays on in another one's campaign needs that one named too). */
+const pick = (list) => (only ? list.filter((row) => only.includes(row.id)) : list);
 const results = [];
 const campaigns = new Map();
 
@@ -128,17 +135,17 @@ for (const fixture of pick(FIXTURES)) {
     }
     const settings = await c.settings.read();
     record.settings = { runtime: settings.runtime, dmTurn: settings.dmTurn, split: settings.split ? { writer: settings.split.writer, bookkeeper: settings.split.bookkeeper } : null,
-      narration: settings.options?.narration ?? "plain" };
+      narration: settings.options?.narration ?? "plain", rollCheck: rollCheckOn ? "app" : "off" };
     const stand = createScriptedDmModel([{ text: "The stand-in DM nods.", toolCalls: [finish()] }]);
     const model = (pin) => (dry ? stand : createDmModel(pin));
-    const deps = await c.deps(stand, { model, bookkeeperModel: (selection) => (dry ? stand : createDmModel(selection)), split: settings.split ?? null, rollCheck: noCheck });
+    const deps = await c.deps(stand, { model, bookkeeperModel: (selection) => (dry ? stand : createDmModel(selection)), split: settings.split ?? null, rollCheck: rollCheckOn ? appRollCheck : noCheck });
     const input = await c.input(fixture.input);
     if (fixture.dice) c.forceDice(fixture.dice);
     let result = await runCampaignTurn(input, deps);
     const statuses = [result.status];
     for (let n = 0; result.status === "awaiting_confirmation" && n < 6; n++) {
       result = await resumeCampaignTurn({ commandId: randomUUID(), campaignId: c.cid, operationId: input.operationId, timeline: input.timeline, action: "continue", checkId: null },
-        await c.deps(stand, { model, bookkeeperModel: (selection) => (dry ? stand : createDmModel(selection)), split: settings.split ?? null, rollCheck: noCheck }));
+        await c.deps(stand, { model, bookkeeperModel: (selection) => (dry ? stand : createDmModel(selection)), split: settings.split ?? null, rollCheck: rollCheckOn ? appRollCheck : noCheck }));
       statuses.push(result.status);
     }
     const shown = await c.f.runtime(c.cid, "get", { operationId: input.operationId });
@@ -158,6 +165,11 @@ for (const fixture of pick(FIXTURES)) {
       calls: receipts.map((receipt) => ({ name: receipt.call.name, ok: receipt.result?.ok ?? null, reason: receipt.result?.ok === false ? receipt.result.reason : undefined,
         arguments: ["item", "resource", "upsert_character", "roll", "finish_turn", "combat"].includes(receipt.call.name) ? receipt.call.arguments : undefined })),
       unrecorded: shown.stats?.unrecorded ?? [],
+      // the loop's own account of the turn: each message's text and calls, and the loop's diagnostics
+      transcript: (row.checkpoint?.dmLoop?.transcript ?? []).map((entry) => ({ role: entry.role, text: typeof entry.text === "string" ? entry.text.slice(0, 1500) : undefined,
+        calls: Array.isArray(entry.toolCalls) ? entry.toolCalls.map((call) => call.name) : undefined })),
+      diagnostics: (row.checkpoint?.dmLoop?.diagnostics ?? []).map((entry) => entry.kind),
+      loopText: row.checkpoint?.dmLoop?.text ?? null,
       things: items.filter((item) => /axe|vial/i.test(item.name)).map((item) => ({ name: item.name, mechanics: item.mechanics })),
       failure: shown.failure ?? null,
       errors: c.errors.slice(-3),

@@ -15,6 +15,7 @@ import { revisionUndoPlan, revisedItemOf } from "../src/lib/inventory/owner-move
 import { chip } from "../src/lib/gameplay/dm-loop/receipt-text.ts";
 import { TEXTURE_NOT_THINGS, placePaintPrompt } from "../src/lib/live2d/engine/lifecycle.ts";
 import { readFileSync } from "node:fs";
+import { rejectedCallsMessage } from "../src/lib/gameplay/dm-loop/loop.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const systemText = (request) => request.system.map((block) => block.text).join("\n");
@@ -172,6 +173,30 @@ test("the record: a disposition is a record line; the turn's choice reaches the 
     await c.settings.save({ expectedRevision: current.revision, runtime: current.runtime, dmTurn: current.dmTurn, options: { narration: "literary" } });
     const literary = await c.turn("I wait.", [{ text: "Time.", toolCalls: [finish()] }], { deps: { rollCheck: noCheck } });
     assert.match(systemText(literary.model.requests[0]), /Narration register: literary/);
+  } finally { await c.f.db.close(); }
+});
+
+test("found on the fixture turns: a roll's untold outcome asked in the same round as a refused call — the retry note no longer forbids the text", async () => {
+  assert.match(rejectedCallsMessage([{ name: "note_world", reason: "x" }]), /no more narration text/, "the plain retry is unchanged");
+  assert.doesNotMatch(rejectedCallsMessage([{ name: "note_world", reason: "x" }], { outcomePending: true }), /no more narration text/);
+  assert.match(rejectedCallsMessage([{ name: "note_world", reason: "x" }], { outcomePending: true }), /tell the outcome of the roll as text, as asked above/);
+  const c = await loopCampaign();
+  try {
+    const played = await c.turn("I try to talk Joren into opening his cellar.", [
+      { text: "Joren's rag slows on the bar.", toolCalls: [
+        { name: "roll", arguments: { formula: "1d20", reason: "Persuasion: open the cellar", actorRef: c.hero, visibility: "player", dc: 13, kind: "skill" } }] },
+      // after the die: the records and a bare finish, one of them refused (an unknown content mark)
+      { toolCalls: [{ name: "note_world", arguments: { kind: "content", key: "no-such-mark", operation: "set", value: "x" } }, finish()] },
+      { text: "He shakes his head. «Not tonight, and not for you.»", toolCalls: [finish()] },
+    ], { dice: [1], deps: { rollCheck: noCheck } });
+    assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
+    const row = await c.row(played.input.operationId);
+    const notes = played.model.requests[2].messages.filter((m) => m.role === "user").map((m) => m.text);
+    assert.ok(notes.some((text) => /saw the roll but not what came of it/.test(text)), "the outcome is asked");
+    const retry = notes.find((text) => /The server rejected/.test(text));
+    assert.ok(retry, "the refused call goes back");
+    assert.doesNotMatch(retry, /no more narration text/, "the retry does not overrule the ask");
+    assert.match(row.narration, /Not tonight/, "the outcome reaches the story");
   } finally { await c.f.db.close(); }
 });
 

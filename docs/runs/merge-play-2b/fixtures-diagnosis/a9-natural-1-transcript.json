@@ -1,0 +1,253 @@
+{
+ "id": "a9-natural-1",
+ "amendment": "9 (crit)",
+ "what": "a forced natural 1 on a persuasion → one record change",
+ "input": "I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 67398,
+ "narration": "Joren's rag stays where it stopped, flat on the wet wood. He hears you out with his eyes on the cellar door, not on you.",
+ "paragraphs": 1,
+ "words": 25,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Persuasion: talk Joren into opening his cellar, free, tonight",
+   "actor": "Ilsa Venn",
+   "dice": [
+    1
+   ],
+   "kept": 1,
+   "modifier": 0,
+   "total": 1,
+   "dc": 13,
+   "success": false,
+   "natural": "fumble",
+   "addends": [],
+   "damage": null
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Persuasion: talk Joren into opening his cellar, free, tonight: 1 vs 13 — natural one"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  },
+  {
+   "tool": "upsert_character",
+   "summary": "Joren: none → neutral"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "New place: The Drowned Bell cellar"
+  },
+  {
+   "tool": "quest",
+   "summary": "Lead: Crates in the night"
+  },
+  {
+   "tool": "meet",
+   "summary": "New person: the potboy"
+  }
+ ],
+ "choice": {
+  "options": [
+   "Take a room",
+   "Leave into the rain",
+   "Follow the potboy"
+  ]
+ },
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "skill",
+    "reason": "Persuasion: talk Joren into opening his cellar, free, tonight",
+    "formula": "1d20",
+    "actorRef": "Ilsa Venn",
+    "difficulty": "hard",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Joren",
+    "present": true,
+    "relation": {
+     "note": "Joren: neutral → wary — I pushed to see his cellar for free and he barred the door and sent his potboy out into the rain.",
+     "group": "neutral"
+    },
+    "important": true,
+    "description": "Innkeeper of the Drowned Bell, a dockside inn: thick-armed, grey stubble, a rag always in hand. Keeps the cellar key on a cord round his neck."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "name": "the potboy",
+    "present": false,
+    "localKey": "potboy",
+    "description": "A thin lad who stacks mugs at the Drowned Bell. Went out the side door into the rain at Joren's word."
+   }
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Take a room",
+      "Leave into the rain",
+      "Follow the potboy"
+     ]
+    },
+    "spotlight": [
+     "Joren",
+     "Ilsa Venn"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false,
+    "errandOffered": true
+   }
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Take a room",
+      "Leave into the rain",
+      "Follow the potboy"
+     ]
+    },
+    "spotlight": [
+     "Joren",
+     "Ilsa Venn"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "conversation",
+     "mystery"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I lean on the bar and try to talk Joren into letting us into his cellar, free, tonight."
+  },
+  {
+   "role": "assistant",
+   "text": "Joren's rag stays where it stopped, flat on the wet wood. He hears you out with his eyes on the cellar door, not on you.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_character",
+    "upsert_character",
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  "depth",
+  "checks_resolved",
+  "outcome_asked",
+  "rolls_checked"
+ ],
+ "loopText": "Joren's rag stays where it stopped, flat on the wet wood. He hears you out with his eyes on the cellar door, not on you.",
+ "things": [],
+ "failure": null,
+ "errors": []
+}
