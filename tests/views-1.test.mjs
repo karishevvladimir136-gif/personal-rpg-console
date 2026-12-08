@@ -15,6 +15,7 @@ import { themeOf } from "../src/lib/live2d-gl/themes.ts";
 import { placeChanged, repaintPolicy } from "../src/lib/live2d/engine/lifecycle.ts";
 import { AUTOPILOT_TURN_LIMIT, batchKey, openingBatchPlan, openingBatchProgress, openingSet, parsePictureBoard, parsePictureSettings, planAutopilot, spellSubjects } from "../src/lib/visual-frame/pictures.ts";
 import { shovSample } from "../src/lib/ui/preview/stage5-fixture.ts";
+import { fixture, world } from "./phase35-storage-fixture.mjs";
 
 const src = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 // The preview states and the surface's builders import with the app's «@/» alias and without extensions.
@@ -258,4 +259,23 @@ test("Part 4 item 11: the doll says «full figure not drawn yet» under the port
   const grid = src("src/components/registry/inventory-grid.tsx");
   assert.match(grid, /data-testid="figure-not-drawn"/);
   assert.match(grid, /"full figure not drawn yet"/);
+});
+
+test("Part 4 item 10: the database takes the autopilot's «openingBatch» switch (an additive migration) and refuses anything but true/false", async () => {
+  const f = await fixture();
+  try {
+    assert.ok(f.files.includes("202612080911_views_1_opening_batch.sql"));
+    const w = await world(f);
+    const call = (action, payload = {}) => f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, w.cid, action, JSON.stringify(payload)]).then((row) => row.result);
+    const read = await call("read");
+    assert.equal(parsePictureSettings(read.settings).autopilot.openingBatch, true, "a stored autopilot without the switch reads as on");
+    const base = { frames: "off", quality: "fast", dailyCap: 20 };
+    const saved = await call("settings.save", { ...base, expectedRevision: 0, autopilot: { ...read.settings.autopilot, openingBatch: false } });
+    assert.equal(saved.autopilot.openingBatch, false, "the owner's «off» is kept");
+    assert.equal(saved.frames, "off");
+    const again = await call("settings.save", { ...base, expectedRevision: saved.revision, autopilot: { ...saved.autopilot, openingBatch: true } });
+    assert.equal(parsePictureSettings(again).autopilot.openingBatch, true);
+    await assert.rejects(call("settings.save", { ...base, expectedRevision: again.revision, autopilot: { ...again.autopilot, openingBatch: "yes" } }), /rpg_validation/);
+    await assert.rejects(call("settings.save", { ...base, expectedRevision: again.revision, autopilot: { ...again.autopilot, somethingElse: true } }), /rpg_validation/, "still no other key");
+  } finally { await f.db.close(); }
 });
