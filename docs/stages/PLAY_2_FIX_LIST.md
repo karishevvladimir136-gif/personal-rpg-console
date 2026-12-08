@@ -305,3 +305,18 @@ result.
 1. Read the owner's notes and the hotfix branch whole. 2. VIEWS_1 as §0 (Map = place top-down, Scene static with tokens, Town/Region tab) with the reduced SHADER_DIET_1 inside it. 2b. PINS_1. 3. WIZARD_POLISH_1 +
 GAME_SCREEN_POLISH_1 (B, C, D, E — one stage if small). 4. TOKENS_1. 5. DM_PROMPT_DIET_1. 6. CODE_AUDIT_FABLE_1 on a
 frozen branch, last before the show. ROLL_CHECK_1 goes with DM_PROMPT_DIET_1 (both before the show).
+
+## I. What to show, by strength (00:16 LA, 2026-12-08)
+
+The owner, after a side-by-side evening with the competitor: «мы должны играть в свои сильные стороны… сейчас это нужно
+как конструктор собрать во что-то лучшее». The show's order follows what held in the real game and what the
+competitor does not have: **(1)** items in one style across the whole inventory, drawn from the records (theirs: white
+and black backgrounds side by side, three painters in one grid); **(2)** the companion as a full party member —
+records, stats, her own inventory, an item handed into her hands, her own reason to stand where she stands (they have
+no party); **(3)** the journal and quests the DM writes into records (their quest log on game day 4: «No quests
+encountered yet», and a banner that their 2.0 DM no longer uses the quest system at all); **(4)** the map that comes
+from a plan — after VIEWS_1 — against a random one; **(5)** the sheet and the doll (theirs: grey slot squares). What
+we take from them is form only: the story column unobstructed with a right rail (VIEWS_1 Part 5) and a coordinate
+grid on the map so moves read by cell. The order of work stays as §H: nothing is shown before FIX_PLAY_1, VIEWS_1 and
+SHADER_DIET_1 are merged and the game resumed.
+
