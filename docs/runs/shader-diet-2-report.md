@@ -19,8 +19,8 @@ merges after). **Ceiling $0: no paid call was made, $0 spent.** Every process ra
    loop. Each removed one inlined noise from its pass.
 4. **The proxy is recalibrated on the owner's D3D11 table** (battle, region, town before and after SHADER_DIET_1):
    within 1.37× of all six rows (0.73–1.13; the Part 2 commit message says 1.13×, which is the upper side only);
-   2 s ≈ 5.9k tokens (it said 14.9k). It says «not modelled» for the scene and the room
-   the owner measured, and gives a number for none of them.
+   2 s ≈ 5.9k tokens (it said 14.9k). It says «not modelled» (no number) for the scene and the two rooms the owner
+   measured; none of this branch's programs or passes is flagged.
 5. **`gl-check --png <folder>` makes a contact sheet per program** (before | after | diff mask per frame, then each
    pass) and counts the pixels over 8/255.
 6. Typecheck, zero-warning lint, build: pass. Full suite: RESULT_SUITE.
