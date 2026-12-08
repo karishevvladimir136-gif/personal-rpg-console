@@ -8,6 +8,7 @@ import type { MechanicsConfiguration } from "../contracts.ts";
 import type { TimelineFence } from "../../saves/contracts.ts";
 import type { DmEffort, DmMessage, DmProviderId } from "../../server/dm/model/contracts.ts";
 import type { DmLoopTurnLimits } from "./limits.ts";
+import type { ThingInSight } from "../things-in-sight.ts";
 
 export const DM_LOOP_RUNTIME = "dm-loop-v1" as const;
 export type DmLoopRuntimeId = typeof DM_LOOP_RUNTIME;
@@ -191,6 +192,9 @@ export type DmLoopMeta = {
   cardLines?: { outcome?: Record<string, string>; untold?: string[]; ruling?: Record<string, DmRuling> } | null;
   /** FIX_PLAY_1 Part 2 item 6: the out-of-game notes taken out of the narration (an interface line under the prose). */
   outOfGame?: string[] | null;
+  /** MAPS_2 Part 3 (migration 202612090211): the things in the hero's sight at the end of the turn that are not records,
+   * each with its bearing from the hero — the place's map from above draws the latest turn's list. */
+  inSight?: ThingInSight[] | null;
 };
 /** FIX_PLAY_1 Part 2 (amendment 15-cont): a ruling on an improvised action — the check, its cost and its ceiling. */
 export type DmRuling = { check: string; cost: string; ceiling: string };

@@ -36,6 +36,7 @@ import { fightCard, type Fighter as BattleFighter } from "../../live2d/battle/ba
 import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRule } from "../../live2d/battle/rules.ts";
 import { conditionsText } from "../../live2d/battle/words.ts";
 import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
+import { parseInSight, sightLine } from "../things-in-sight.ts";
 
 export type ToolContext = {
   input: TurnInput;
@@ -2337,8 +2338,10 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       log: opened?.field.log ?? [], features: [], pendingReaction: null,
       rules: typeof args.rules === "boolean" ? args.rules : opened?.field.rules ?? rulesOnByDefault(`${shadow.snapshot.settings.values.rulesSystem?.label ?? ""} ${shadow.snapshot.settings.values.rulesSystem?.id ?? ""}`) };
     const surprised = new Set(((args.surprisedRefs as unknown[] | undefined) ?? []).map((ref) => entityOf(shadow, ref, "surprisedRefs").id));
-    const hpRows = new Map(((args.hp as { actorRef: unknown; current: unknown; max: unknown; ac?: unknown; resist?: unknown; immune?: unknown; vulnerable?: unknown; moveMaxFeet?: unknown }[] | undefined) ?? [])
-      .map((row) => [entityOf(shadow, row.actorRef, "hp.actorRef").id, { current: int(row.current) ?? 0, max: int(row.max) ?? 1, ac: int(row.ac), resist: wordList(row.resist), immune: wordList(row.immune), vulnerable: wordList(row.vulnerable), moveMaxFeet: int(row.moveMaxFeet) }]));
+    const hpRows = new Map(((args.hp as { actorRef: unknown; current: unknown; max: unknown; ac?: unknown; resist?: unknown; immune?: unknown; vulnerable?: unknown; moveMaxFeet?: unknown; kind?: unknown }[] | undefined) ?? [])
+      .map((row) => [entityOf(shadow, row.actorRef, "hp.actorRef").id, { current: int(row.current) ?? 0, max: int(row.max) ?? 1, ac: int(row.ac), resist: wordList(row.resist), immune: wordList(row.immune), vulnerable: wordList(row.vulnerable), moveMaxFeet: int(row.moveMaxFeet),
+        // MAPS_2 Part 2: the stat block's name, public (the kind's token picture)
+        kind: typeof row.kind === "string" ? row.kind.normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 40) : "" }]));
     const initiativeOf = new Map(placed.map((row) => [row.entity.id, row.initiative]));
     // Order: initiative totals when given (party first on ties), else the party first as before.
     const ordered = [...participants].sort((a, b) => ((initiativeOf.get(b.id) ?? -99) - (initiativeOf.get(a.id) ?? -99)) || (Number(partyIds.has(b.id)) - Number(partyIds.has(a.id))));
@@ -2364,6 +2367,7 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       const combatant: Combatant = { initiative: initiativeOf.get(entity.id) ?? null, active: index === 0, side, economy, conditions, deathSaves: prior?.combatant.deathSaves ?? null, hp,
         known: prior?.combatant.known ?? [], intent: prior?.combatant.intent ?? null, ...(prior?.combatant.attacks ? { attacks: prior.combatant.attacks } : {}),
         ...(!given && prior?.combatant.pendingDamage ? { pendingDamage: prior.combatant.pendingDamage } : {}),
+        ...(given?.kind ? { kind: given.kind } : prior?.combatant.kind ? { kind: prior.combatant.kind } : {}),
         ac: given?.ac ?? prior?.combatant.ac ?? null, resist: given?.resist ?? prior?.combatant.resist ?? [], immune: given?.immune ?? prior?.combatant.immune ?? [],
         vulnerable: given?.vulnerable ?? prior?.combatant.vulnerable ?? [], defending: false, withdrawn: false };
       const participantId = prior?.participantId ?? stableGameplayId(ctx.input.operationId, `dm-loop:participant:${id}:${entity.id}`);
@@ -2968,12 +2972,19 @@ function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result
     playerLikes: likes.text, npcRefused: !!args.npcRefused,
     ownerRule: args.ownerRule !== undefined && str(args.ownerRule).trim() ? str(args.ownerRule).trim().slice(0, 300) : null,
     ...choiceOf(args.choice) };
+  // MAPS_2 Part 3 (SCENE_THINGS): the things in sight at the end of the turn — a bad entry is dropped with its reason in
+  // the receipt, never the turn; a name on record is a record (a person is marked present instead)
+  const sight = parseInSight(args.inSight, new Set(shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction")
+    .map((row) => row.name.normalize("NFC").trim().toLocaleLowerCase())));
+  if (args.inSight !== undefined && args.inSight !== null) meta.inSight = sight.things;
   shadow.finished = true;
   // FIX_S4 11c: the first turn that offered the errand, once (the clock line counts the lag from it).
   if (args.errandOffered === true && shadow.privateValue("fact", ERRAND_OFFERED_KEY) === null)
     shadow.setPrivate("fact", ERRAND_OFFERED_KEY, JSON.stringify({ operationId: ctx.input.operationId, worldMinutes: shadow.now }));
   const onSpot = spotlightPresence(shadow, meta.spotlight, ctx.receipts);
   const value: JsonObject = { recorded: true, playerMoment: moment, ...(onSpot.length ? { markedPresent: onSpot.map((id) => shadow.entity(id)?.name ?? id) } : {}),
+    ...(meta.inSight ? { inSight: meta.inSight.map(sightLine) } : {}),
+    ...(sight.dropped.length ? { inSightDropped: sight.dropped.map((row) => `${row.name || "(no name)"}: ${row.reason}`) } : {}),
     ...(likes.clipped ? { playerLikesClipped: `playerLikes was longer than ${PLAYER_LIKES_CAP} characters and was clipped; one or two short new lines are enough (they are appended).` } : {}),
     ...(gate && !gate.accepted ? { playerMomentRefused: `playerMoment was not accepted: ${gate.reason}. The turn is recorded without it; the player simply writes the next action.` } : {}) };
   return { result: ok(value, moment ? `Your moment: ${gate!.reason}` : gate ? `Turn recorded (player moment refused: ${gate.reason})` : "Turn recorded"), meta };

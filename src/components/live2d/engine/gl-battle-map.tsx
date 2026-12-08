@@ -14,6 +14,8 @@ import { blockBox, cellBlocks } from "@/lib/live2d-gl/battle-shapes";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
 import type { CellXY } from "@/lib/live2d/engine/cell-address";
+import { COMPASS_ARROW, type PlaceThing } from "@/lib/live2d-gl/sight-things";
+import { SightGlyph } from "./sight-glyph";
 import s from "./gl-battle-map.module.css";
 
 // ENGINE_2D_0 Part C: the battle map on our own WebGL2 renderer, inside the page.
@@ -35,7 +37,7 @@ export type MapHotspot = { key: string; label: string; intent: string; cells: re
 const DISC_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#a08a5e" } as const;
 
 export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null, darts = null,
-  discs = null, hotspots = null, onHotspot, extraLabels = null }: {
+  discs = null, discPx = null, hotspots = null, onHotspot, extraLabels = null, things = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -59,11 +61,16 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   darts?: Record<string, { count: number; lit: boolean }> | null;
   /** VIEWS_1 Part 1: the people as discs over the grid (the place's top-down; the state itself then carries no tokens). */
   discs?: readonly MapDisc[] | null;
+  /** MAPS_2 Part 2 item 7: a disc's size in CSS pixels from the cell's (40 px on the place from above); absent: the cell's,
+   * a little inset. */
+  discPx?: ((cell: number) => number) | null;
   /** VIEWS_1 Part 1: the place's hotspots on their cells — a click on one is the scene's own intent (`onHotspot`). */
   hotspots?: readonly MapHotspot[] | null;
   onHotspot?: (hotspot: MapHotspot) => void;
   /** VIEWS_1 Part 1: names of things with no feature of their own on the grid (an opening in a wall), beside their cells. */
   extraLabels?: readonly { key: string; text: string; cells: readonly (readonly [number, number])[] }[] | null;
+  /** MAPS_2 Part 3: the things in sight (the latest turn's finish_turn inSight) as transient markers on their cells. */
+  things?: readonly PlaceThing[] | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   // MERGE_PLAY_2B: the canvas sits inside the rulers' margin (the numbers are never over the painting)
@@ -178,6 +185,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     if (token) return { kind: "token", name: token.name, x: cell.x, y: cell.y, tokenId: token.id };
     const disc = discs?.find((row) => row.x === cell.x && row.y === cell.y);
     if (disc) return { kind: "token", name: disc.name, x: cell.x, y: cell.y, tokenId: disc.ref };
+    const sight = things?.find((row) => row.x === cell.x && row.y === cell.y);
+    if (sight) return { kind: "feature", name: sight.name, x: cell.x, y: cell.y, tokenId: null };
     const spot = hotspotAt(cell);
     if (spot) return { kind: "feature", name: spot.label, x: cell.x, y: cell.y, tokenId: null };
     const feature = featureAt(state.features, cell.x, cell.y);
@@ -222,10 +231,37 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   }).concat(glyphs.map((row) => ({ key: `glyph-${row.id}-${row.glyph}`, left: row.left, top: row.top, width: row.size, height: row.size }))) : [];
   // VIEWS_1 Part 1: each disc on its cell — the cell's size, a little inset; never under a name
   const discBoxes = layout && discs ? discs.map((row) => {
-    const at = cellCentreCss(layout, row.x, row.y), size = Math.max(14, Math.round(at.size * 0.84));
+    const at = cellCentreCss(layout, row.x, row.y), size = discPx ? Math.round(discPx(at.size)) : Math.max(14, Math.round(at.size * 0.84));
     return { ...row, left: at.left - size / 2, top: at.top - size / 2, size };
   }) : [];
   for (const row of discBoxes) tokenBoxes.push({ key: `disc-${row.ref}`, left: row.left, top: row.top, width: row.size, height: row.size });
+  // MAPS_2 Part 3: each thing in sight on its cell — a marker of its kind (a boat on water), its name under it, and for a
+  // thing past the grid's edge the arrow and the distance; never under a feature's name
+  // Each thing's name under its marker; things side by side (a boat and the people aboard) take turns above and below,
+  // a row further out when both are taken, so no name hides another or a marker.
+  const thingBoxes = (() => {
+    if (!layout || !things) return [];
+    const marks = things.map((row) => {
+      const at = cellCentreCss(layout, row.x, row.y), px = Math.round(Math.max(18, Math.min(40, at.size * 0.92)));
+      return { row, at, px, box: { left: at.left - px / 2, top: at.top - px / 2, width: px, height: px } };
+    });
+    type Box = { left: number; top: number; width: number; height: number };
+    const hit = (a: Box, b: Box) => a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
+    const taken: Box[] = [];
+    return marks.map(({ row, at, px, box }) => {
+      const text = row.beyond ? `${row.name} · ${COMPASS_ARROW[row.beyond.direction]} ${row.beyond.feet} ${state.language === "ru" ? "фт" : "ft"}` : row.name;
+      const width = Math.min(260, Math.max(px, Math.round(text.length * 7.2 + 12))), height = 18;
+      const left = Math.max(0, Math.min((size?.w ?? width) - width, at.left - width / 2));
+      const below = at.top + px / 2 + 1, above = at.top - px / 2 - 1 - height;
+      const tops = [below, above, below + height + 1, above - height - 1, below + 2 * (height + 1), above - 2 * (height + 1)]
+        .filter((top) => top >= 0 && top + height <= (size?.h ?? Infinity));
+      const label = tops.map((top) => ({ left, top, width, height })).find((cand) => !taken.some((was) => hit(cand, was)) && !marks.some((mark) => hit(cand, mark.box)))
+        ?? { left, top: below, width, height };
+      taken.push(label);
+      return { ...row, text, size: px, left: box.left, top: box.top, label };
+    });
+  })();
+  for (const row of thingBoxes) tokenBoxes.push({ key: `thing-${row.key}`, left: row.left, top: row.top, width: row.size, height: row.size }, { key: `thing-label-${row.key}`, ...row.label });
   const gridButtonBox = size ? { left: 0, top: size.h - 56, width: 56, height: 56 } : null;
   const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
     key: row.key, text: row.label,
@@ -233,7 +269,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   })), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h }), gridButtonBox], { width: size.w, height: size.h }) : [];
 
   return (
-    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-begun={begun} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length}
+    <div ref={wrap} className={s.wrap} data-grid={gridAll ? "all" : "reach"} data-effects={playing} data-begun={begun} data-reduced={reduced ? "1" : "0"} data-glyphs={glyphs.length} data-portraits={JSON.stringify(state.tokens.filter((row) => row.portrait).map((row) => [row.id, row.portrait!.key, row.portrait!.shape ?? ""]))} data-things={JSON.stringify(thingBoxes.map((row) => [row.name, row.kind, row.x, row.y, row.water ?? "", row.beyond ? row.beyond.feet : 0, row.moving ? 1 : 0]))}
       data-marked={markedKey} data-rulers={ruler ? "1" : "0"}
       data-discs={JSON.stringify(discBoxes.map((row) => [row.ref, row.x, row.y, Math.round(row.left + row.size / 2 + ruler), Math.round(row.top + row.size / 2 + ruler), row.portrait ? 1 : 0]))}
       data-hotspot-cells={hotspots ? JSON.stringify(hotspots.map((row) => [row.key, row.cells.map(([x, y]) => `${x},${y}`).join(" ")])) : undefined}
@@ -279,6 +315,14 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
         }} />
       {layout && (
         <div className={s.overlay} aria-hidden="true">
+          {thingBoxes.map((row) => (
+            <span key={row.key} className={s.sight} data-thing={row.key} data-kind={row.kind} data-moving={row.moving ? "1" : "0"} data-water={row.water ?? ""} data-beyond={row.beyond ? `${row.beyond.direction} ${row.beyond.feet}` : ""}
+              data-cell={`${row.x},${row.y}`} title={row.text} style={{ left: row.left, top: row.top, width: row.size, height: row.size }}>
+              {row.water === "own" && <span className={s.sightWater} />}
+              <SightGlyph kind={row.kind} size={Math.round(row.size * 0.72)} />
+            </span>
+          ))}
+          {thingBoxes.map((row) => <span key={`label-${row.key}`} className={s.sightLabel} data-thing-label={row.key} style={{ left: row.label.left, top: row.label.top, width: row.label.width, height: row.label.height, lineHeight: `${row.label.height}px` }}>{row.text}</span>)}
           {discBoxes.map((row) => (
             <span key={`disc-${row.ref}`} className={s.disc} data-disc={row.ref} data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
               style={{ left: row.left, top: row.top, width: row.size, height: row.size, fontSize: Math.max(13, Math.round(row.size * 0.5)),

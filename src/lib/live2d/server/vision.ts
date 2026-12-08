@@ -5,6 +5,7 @@ import { checkRequest, finishSheet, locatorRequest, parseCheckReply, parseLocato
 import { parseRelangReply, relangRequest, type SheetLanguage } from "../scene-language.ts";
 import { linkSheetPeople } from "../../gameplay/dm-loop/place-things.ts";
 import { anthropicEndpoint } from "../../server/anthropic-endpoint.ts";
+import { parsePinsReply, PINS_MODEL, pinsRequest, type PinPoint } from "../pins.ts";
 
 // The 2D layer's model calls, all through the Anthropic Messages API directly
 // (no DM, no tools; the pattern of src/lib/server/media/brief-model.ts):
@@ -132,6 +133,26 @@ export async function locateScene(apiKey: string, candidates: readonly PoiCandid
     return { located: parseLocatorReply(text, request.keys), usage, costUsdMicros: costUsdMicros(LOCATOR_MODEL, usage), elapsedMs: Date.now() - started, error: null };
   } catch (error) {
     return { located: [], usage: null, costUsdMicros: 0, elapsedMs: Date.now() - started, error: String((error as Error)?.message ?? error).slice(0, 120) };
+  }
+}
+
+/** MAPS_2 Part 1: the pins pass — one cheap vision call over a finished painting: where each hotspot is, by its name and its
+ * record line (src/lib/live2d/pins.ts). A failure fails soft: nothing found, the pins stay on the sketch. */
+export type PinsResult = { found: PinPoint[]; missed: string[]; asked: string[]; usage: Usage | null; costUsdMicros: number; elapsedMs: number; error: string | null };
+export async function locatePins(apiKey: string, candidates: readonly PoiCandidate[], placeName: string, picture: Image, options: CallOptions = {}): Promise<PinsResult> {
+  const started = Date.now();
+  const request = pinsRequest(candidates, placeName);
+  if (!apiKey) return { found: [], missed: request.keys, asked: request.keys, usage: null, costUsdMicros: 0, elapsedMs: 0, error: "not_configured" };
+  if (!request.keys.length) return { found: [], missed: [], asked: [], usage: null, costUsdMicros: 0, elapsedMs: 0, error: null };
+  try {
+    const { text, usage } = await messages(apiKey, {
+      model: PINS_MODEL, max_tokens: 1500, system: request.system,
+      messages: [{ role: "user", content: [{ type: "text", text: "The painting:" }, image(picture), { type: "text", text: request.text }] }],
+    }, options.fetcher ?? fetch, options.timeoutMs ?? 40_000);
+    const parsed = parsePinsReply(text, request.keys);
+    return { ...parsed, asked: request.keys, usage, costUsdMicros: costUsdMicros(PINS_MODEL, usage), elapsedMs: Date.now() - started, error: null };
+  } catch (error) {
+    return { found: [], missed: request.keys, asked: request.keys, usage: null, costUsdMicros: 0, elapsedMs: Date.now() - started, error: String((error as Error)?.message ?? error).slice(0, 120) };
   }
 }
 

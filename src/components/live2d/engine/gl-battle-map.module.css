@@ -60,3 +60,18 @@
 /* VIEWS_1 Part 2: the still painting's hotspot ring (the GL ring's place and size, drawn in the DOM) and its pointer surface. */
 .ring { position: absolute; box-sizing: border-box; border: 2px solid; border-radius: 50%; box-shadow: 0 0 0 1px #0008, inset 0 0 0 1px #0006; }
 .surface { position: absolute; inset: 0; }
+/* MAPS_2 Part 3: a thing in sight on the place from above — a rounded marker of its kind (not a person's round disc), a
+   patch of water under a boat the place has no water for, a dashed edge while it moves; its name under it. */
+.sight { position: absolute; display: grid; place-items: center; box-sizing: border-box; border: 2px solid #e8dcc4; border-radius: 28%; background: #1d1a16e6; color: #f1e6cf;
+  box-shadow: 0 2px 5px #000a; animation: sight-in 0.4s ease-out; }
+.sight[data-moving="1"] { border-style: dashed; }
+.sight[data-kind="boat"] { border-color: #9cc4dc; }
+.sight[data-kind="light"] { border-color: #ffd488; box-shadow: 0 0 10px #ffc87088, 0 2px 5px #000a; }
+.sight[data-kind="person"] { border-color: #c9b48a; }
+.sightWater { position: absolute; left: -45%; right: -45%; top: 18%; bottom: -22%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, #3d7da0e0, #24557299 60%, #1a3e5400); }
+.sightLabel { position: absolute; overflow: hidden; padding: 0 5px; box-sizing: border-box; border-radius: 3px; background: #0d0c0bcc; color: #e8dcc4; font-size: 13px;
+  white-space: nowrap; text-overflow: ellipsis; text-align: center; pointer-events: none; }
+@keyframes sight-in { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sight { animation: none; } }
+.wrap[data-reduced="1"] .sight { animation: none; }

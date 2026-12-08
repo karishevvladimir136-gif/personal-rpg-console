@@ -6,6 +6,7 @@ import { PersistenceError } from "@/lib/server/errors";
 import type { Schedule } from "@/lib/server/media/pictures-service";
 import { adoptPatch, mapStatus, patchPlace, placePicture, preparePlace, settlePlace, sketchMap, sketchPlace } from "@/lib/server/media/paint-place";
 import { activeStyleReference, readStyleLook, saveStyleLook } from "@/lib/server/media/style-look";
+import { pinPlace, runPinPass } from "@/lib/server/media/place-pins";
 
 // TWO_HANDS_1 Part 2: the place lifecycle's doors (src/lib/server/media/paint-place.ts) — POST only, same origin, the
 // owner's campaign: `prepare` (the sheet of a known place ahead of the party), `sketch` (the client's sketch: the hotspots
@@ -16,6 +17,9 @@ import { activeStyleReference, readStyleLook, saveStyleLook } from "@/lib/server
 // the region or a town; the painting after the response). a4: GET `look` (the style's palette, the reference's mean
 // saturation and value, whether the map twin exists — numbers only), GET `style` (the style reference's pixels, same
 // origin, for the browser to compute a missing palette once), POST `look` (that palette, kept once).
+// MAPS_2 Part 1: `pins` (the pins pass over the place's current painting — run once per painting, its answer kept on the
+// painting's row; a painting from before the stage gets it the first time the game screen shows it); an adopted patch is
+// a new painting: its pass runs after the response.
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 240;
@@ -57,7 +61,13 @@ export async function POST(request: Request, context: Context) {
       case "sketch": return publicJson(await sketchPlace(value.campaignId, value.input, schedule));
       case "settle": return publicJson(await settlePlace(value.campaignId, value.input));
       case "patch": return publicJson(await patchPlace(value.campaignId, value.input));
-      case "adopt": return publicJson(await adoptPatch(value.campaignId, value.input));
+      case "adopt": {
+        const adopted = await adoptPatch(value.campaignId, value.input);
+        const campaignId = value.campaignId, locationId = isRecord(value.input) ? value.input.locationId : null;
+        if (adopted.status === "adopted" && isUuid(locationId)) schedule(() => runPinPass(campaignId, locationId).then(() => {}));
+        return publicJson(adopted);
+      }
+      case "pins": return publicJson(await pinPlace(value.campaignId, value.input));
       case "map": return publicJson(await mapStatus(value.campaignId, value.input));
       case "map-sketch": return publicJson(await sketchMap(value.campaignId, value.input, schedule));
       case "look": return publicJson(await saveStyleLook(value.campaignId, value.input));

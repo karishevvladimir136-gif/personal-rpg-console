@@ -116,6 +116,9 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
     <div ref={wrap} className={s.wrap} data-testid="painted-scene" data-still="1" data-loaded={loaded === url ? "1" : "0"}
       data-picks={JSON.stringify(picks.map((row) => { const h = byKey.get(row.key); return [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), h?.intent ?? ""]; }))}
       data-scene-tokens={JSON.stringify(people.map((row) => [row.ref, Math.round(row.cx), Math.round(row.cy), row.placedBy]))}
+      // MAPS_2 Part 4: each hotspot's point on the painting (0..1) and whether it is «approx.» — the pins pass's answer, read
+      // by the headless check against a fixture with a known answer
+      data-hotspot-points={JSON.stringify(state.hotspots.map((row) => [row.key, row.x, row.y, row.approximate ? 1 : 0]))}
       style={{ overflow: "hidden" }}>
       <div className={s.surface} style={{ touchAction: panZoom.view.zoom > 1.001 ? "none" : "pan-y" }}
       onPointerDown={(event) => { panZoom.handlers.onPointerDown(event); startHold(event); }}
@@ -148,8 +151,9 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
         <div className={s.overlay} aria-hidden="true" data-hotspots={showAllHotspots ? "all" : quietFocus ? "none" : "dots"}>
           {picks.map((row) => {
             const c = centre(row);
-            if (ringed(row.key)) return <span key={row.key} className={s.ring} data-ring={row.key} style={{ left: c.x - ringR, top: c.y - ringR, width: 2 * ringR, height: 2 * ringR, borderColor: accent }} />;
-            return quietFocus ? null : <span key={row.key} className={s.dot} data-dot={row.key} style={{ left: c.x, top: c.y, background: accent }} />;
+            const approx = byKey.get(row.key)?.approximate ? "1" : "0";
+            if (ringed(row.key)) return <span key={row.key} className={s.ring} data-ring={row.key} data-approx={approx} style={{ left: c.x - ringR, top: c.y - ringR, width: 2 * ringR, height: 2 * ringR, borderColor: accent, borderStyle: approx === "1" ? "dashed" : undefined }} />;
+            return quietFocus ? null : <span key={row.key} className={s.dot} data-dot={row.key} data-approx={approx} style={{ left: c.x, top: c.y, background: accent }} />;
           })}
           {pulsing.keys.map((key) => {
             const row = picks.find((item) => item.key === key);
@@ -167,7 +171,7 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
           {tip && tipAt && (
             <span className={s.tip} data-tip-side={tipAt.side} style={{ left: tipAt.left, right: tipAt.right, top: tipAt.top, transform: tipAt.transform }}>
-              <b>{tip.label}</b>{tip.note ? ` — ${tip.note}` : ""}{tip.approximate ? " · ≈" : ""}
+              <b>{tip.label}</b>{tip.note ? ` — ${tip.note}` : ""}{tip.approximate ? <i data-approx="1">{state.language === "ru" ? " · примерно" : " · approx."}</i> : ""}
             </span>
           )}
         </div>

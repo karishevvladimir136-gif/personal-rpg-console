@@ -130,6 +130,10 @@
 .sceneThumb:hover, .sceneThumb:focus-visible { border-color: var(--gold); }
 .sceneThumb:disabled { cursor: default; opacity: 0.6; }
 .thumbWait { display: grid; place-items: center; height: 100%; padding: 12px; color: #a99c84; font-size: 13px; text-align: center; }
+/* MAPS_2 Part 1: the place's things on the thumbnail, where the pins pass found them; hollow and dashed = «approx.» */
+.thumbMark { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; box-sizing: border-box; border: 2px solid #f3d98f; border-radius: 50%;
+  background: #c8a25a; box-shadow: 0 0 0 1px #14110ecc; pointer-events: none; }
+.thumbMark[data-approx="1"] { background: transparent; border-style: dashed; border-color: #e7c983; }
 .thumbLabel { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; background: #14110ee6; color: #efe6d4; font-size: 13px; }
 .party { display: flex; flex-direction: column; gap: 8px; }
 .partyCard { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #171411; }

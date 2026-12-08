@@ -299,13 +299,26 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   const uploadAtlas = (tokens: EngineBattleState["tokens"]) => {
     const { cols, rows, slot } = TOKEN_ATLAS;
     const ready = tokens.map((row) => (row.portrait && portraitOf(row.portrait.url).state === "ready" ? portraitOf(row.portrait.url).image : null));
+    const discs = tokens.map((row) => row.portrait?.shape === "disc");
     pictured = ready.filter(Boolean).length;
     if (!pictured) return ready;
     const atlas = document.createElement("canvas");
     atlas.width = cols * slot; atlas.height = rows * slot;
     const context = atlas.getContext("2d");
     if (!context) { pictured = 0; return ready.map(() => null); }
-    ready.forEach((image, i) => { if (image) context.drawImage(image, (i % cols) * slot, Math.floor(i / cols) * slot, slot, slot); });
+    ready.forEach((image, i) => {
+      if (!image) return;
+      const x = (i % cols) * slot, y = Math.floor(i / cols) * slot;
+      if (!discs[i]) { context.drawImage(image, x, y, slot, slot); return; }
+      // MAPS_2 Part 2: a portrait (or a kind's token) cut to a disc a little inside the slot — the face in the middle
+      context.save();
+      context.beginPath();
+      context.arc(x + slot / 2, y + slot / 2, slot * 0.4, 0, Math.PI * 2);
+      context.clip();
+      const side = Math.min(image.naturalWidth || slot, image.naturalHeight || slot);
+      context.drawImage(image, ((image.naturalWidth || slot) - side) / 2, ((image.naturalHeight || slot) - side) / 2, side, side, x + slot * 0.1, y + slot * 0.1, slot * 0.8, slot * 0.8);
+      context.restore();
+    });
     gl.activeTexture(gl.TEXTURE4);
     gl.bindTexture(gl.TEXTURE_2D, tokensTex);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);

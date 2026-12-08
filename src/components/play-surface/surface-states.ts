@@ -19,6 +19,8 @@ import type { PresentPerson } from "@/lib/live2d-gl/place-top-down";
 import { sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { themeOf } from "@/lib/live2d-gl/themes";
 import { sideColorsOf, type StyleLook } from "@/lib/visual-frame/palette";
+import { pinCounts, pinnedPois, standsAtOf, type PinPass } from "@/lib/live2d/pins";
+import { foeKindOf } from "@/lib/visual-frame/foe-kinds";
 import { activeEncounter, battleView, hpOf } from "../live2d/battle/battle-model";
 import type { VisibleCheck } from "@/lib/gameplay/contracts";
 import { initiativeEntries, initiativeModifierOf, type InitiativeEntry } from "./initiative-cards";
@@ -177,12 +179,16 @@ export type SurfaceScene = {
   /** The hotspots are records already (posted, or placed by the owner or the locator). */
   recorded: boolean;
   revision: number;
+  /** MAPS_2 Part 1: the pins pass over the painting on screen (null: no painting, or not passed yet) and what it did. */
+  pins: { pass: PinPass; moved: number; kept: number; approx: number } | null;
 };
+/** A painting as the views receive it: where it is served, its size, and its pins pass when it has one. */
+export type SurfacePicture = { url: string; width: number; height: number; pins?: PinPass | null };
 
 /** A place's scene state, when its sheet exists. Contract 5: the painted state carries `grade` (the style's stats,
  * `gradeStrength`); the sketch never does. */
 export function sceneStateOf(input: { snapshot: CampaignSnapshot; board: Live2dBoard; locationId: string; presentIds: readonly string[] | null; language: EngineLanguage;
-  picture: (pictureId: string) => { url: string; width: number; height: number } | null; look?: SurfaceLook; gradeStrength?: number }): SurfaceScene | null {
+  picture: (pictureId: string) => SurfacePicture | null; look?: SurfaceLook; gradeStrength?: number }): SurfaceScene | null {
   const { snapshot, board, locationId, presentIds, language } = input;
   const scene = sceneOf(board, locationId);
   if (!scene) return null;
@@ -207,12 +213,17 @@ export function sceneStateOf(input: { snapshot: CampaignSnapshot; board: Live2dB
     positions = Object.fromEntries(Object.keys(seed).map((key) => [key, snapped[key] ?? seed[key]]));
     pois = toPoi(positions);
   }
-  const picture = scene.pictureId ? input.picture(scene.pictureId) : null;
+  const served = scene.pictureId ? input.picture(scene.pictureId) : null;
+  const picture = served ? { url: served.url, width: served.width, height: served.height } : null;
+  // MAPS_2 Part 1: over the painting, each thing where the pins pass found it (the sketch's point, «approx.», where it did
+  // not); the sketch — and the top-down drawn from it — keeps the plan's points
+  const pass = served?.pins && served.pins.pictureId === scene.pictureId ? served.pins : null;
+  const pinned = pass ? pinnedPois(pois, pass, standsAtOf(candidates)) : null;
   const sketch = engineSceneState({ ...base, pois, picture: null });
-  const painted = picture ? engineSceneState({ ...base, pois, picture }) : sketch;
+  const painted = picture ? engineSceneState({ ...base, pois: pinned?.pois ?? pois, picture }) : sketch;
   if (!painted || !sketch) return null;
   const state = picture ? withFields(painted, { grade: gradeOf(input.look, input.gradeStrength) }) : painted;
-  return { state, sketch, positions, recorded, revision: scene.revision };
+  return { state, sketch, positions, recorded, revision: scene.revision, pins: pass && pinned ? { pass, ...pinCounts(pinned.outcome) } : null };
 }
 
 const battleTheme = (theme: EngineBattleState["theme"]): EngineBattleState["theme"] => ({ ground: theme.ground, cover: theme.cover, difficult: theme.difficult, wall: theme.wall, elevation: theme.elevation });
@@ -243,6 +254,30 @@ function battleBaseOf(input: { play: PlaySnapshot | null; snapshot: CampaignSnap
     // MERGE_PLAY_2B: the effects the server kept with the encounter at each fight turn's commit (EFFECTS_1's queue)
     effects: parseEffectQueue((encounter.public_field as { effects?: unknown } | undefined)?.effects),
   });
+}
+
+/** MAPS_2 Part 2: the open fight's token pictures by record — the hero's and the companions' portraits (cut to a disc),
+ * a foe's own portrait when one is drawn, else the token of their kind (the stat block's name on record, else the
+ * public name without its count; foe-kinds.ts); `missingKinds` — the foes' kinds with no token yet (the screen asks for
+ * them once). The URLs are the board's own (same origin). */
+export function fightTokensOf(input: { play: PlaySnapshot | null; snapshot: CampaignSnapshot; portraitOf: (entityId: string) => { id: string; url: string } | null;
+  kindTokenOf: (kind: string) => { id: string; url: string } | null }): { tokens: Record<string, TokenPortrait>; missingKinds: string[]; byKind: Record<string, string> } {
+  const encounter = activeEncounter(input.play);
+  const tokens: Record<string, TokenPortrait> = {}, byKind: Record<string, string> = {};
+  const missing = new Set<string>();
+  if (!encounter || !input.play) return { tokens, missingKinds: [], byKind };
+  for (const fighter of battleView(input.play, input.snapshot, encounter).fighters) {
+    if (!fighter.entityId) continue;
+    const own = input.portraitOf(fighter.entityId);
+    if (own) { tokens[fighter.entityId] = { url: own.url, key: own.id, shape: "disc" }; continue; }
+    if (fighter.combatant.side === "party") continue;
+    const kind = foeKindOf({ kind: fighter.combatant.kind ?? null, name: fighter.name });
+    if (!kind) continue;
+    const token = input.kindTokenOf(kind);
+    if (token) { tokens[fighter.entityId] = { url: token.url, key: token.id, shape: "disc" }; byKind[fighter.entityId] = kind; }
+    else missing.add(kind);
+  }
+  return { tokens, missingKinds: [...missing], byKind };
 }
 
 /** MERGE_PLAY_2B Part 2 item 4: the open fight's initiative card, from the record — each fighter's total as the combat

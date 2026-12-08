@@ -34,7 +34,9 @@ export type EngineToken = { id: string; name: string; initials: string; side: Si
   /** EFFECTS_1: the condition marks on record (prone, burning, blinded, poisoned, grappled), drawn beside the figure for
    * as long as the condition is on record; absent: none. */
   marks?: MarkGlyph[] };
-export type TokenPortrait = { url: string; key: string };
+/** MAPS_2 Part 2: `disc` — a portrait or a foe kind's token (a bust on a plain ground), cut to a round disc in the
+ * fight's atlas; absent: a top-down token picture with its own transparent ground (ENGINE_2D_3B). */
+export type TokenPortrait = { url: string; key: string; shape?: "disc" };
 /** A legal move of the hero this turn: the cell, its cost, and the exact words for the action box. */
 export type EngineReach = { x: number; y: number; feet: number; intent: string };
 export type EngineBattleState = {

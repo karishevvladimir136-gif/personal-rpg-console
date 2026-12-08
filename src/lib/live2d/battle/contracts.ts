@@ -35,6 +35,9 @@ export type Combatant = {
   attacks?: { name: string; bonus: number; damage: string | null; damageType: string | null }[];
   /** Fix S3-pre (opening attacks): damage dealt before this person's hit points were on record; subtracted when they are. */
   pendingDamage?: number;
+  /** MAPS_2 Part 2: the stat block's name as the DM gives it with the fight's stat block rows (constable, dock hand, wolf):
+   * public, the kind whose token picture the foe's disc takes until a portrait of their own is drawn. */
+  kind?: string;
   /** Kept for the older readers of the encounter panel. */
   defending: boolean;
   withdrawn: boolean;
@@ -114,6 +117,7 @@ export function parseCombatant(raw: unknown, fallback: { side: Side; active?: bo
     ...(Array.isArray(v.attacks) && v.attacks.length ? { attacks: v.attacks.flatMap((row) => (isRecord(row) && str(row.name, 80) && typeof row.bonus === "number" && Number.isFinite(row.bonus)
       ? [{ name: str(row.name, 80), bonus: Math.round(row.bonus), damage: str(row.damage, 32) || null, damageType: str(row.damageType, 40) || null }] : [])).slice(0, 8) } : {}),
     ...(typeof v.pendingDamage === "number" && v.pendingDamage > 0 ? { pendingDamage: Math.min(10_000, Math.round(v.pendingDamage)) } : {}),
+    ...(str(v.kind, 40) ? { kind: str(v.kind, 40) } : {}),
     defending: bool(v.defending, false),
     withdrawn: bool(v.withdrawn, false),
   };

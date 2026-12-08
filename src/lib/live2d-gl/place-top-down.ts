@@ -15,6 +15,11 @@ import { CELL, composeScene, PROP, shapeBox, STATE_CODE, type ComposedProp, type
 import { themeOf } from "./themes.ts";
 
 /** Someone present at the place, from the records (the hero, a companion, an NPC the turn names as present). */
+/** MAPS_2 Part 2 item 7: the discs on the place from above are 40 px; in the Story rail's small copy (`compact`) they
+ * follow the cell, between 22 and 40 px, so a face still reads. */
+export const PLACE_DISC_PX = 40;
+export const placeDiscPx = (compact: boolean) => (cell: number) => (compact ? Math.max(22, Math.min(PLACE_DISC_PX, cell * 1.1)) : PLACE_DISC_PX);
+
 export type PresentPerson = { entityId: string; name: string; side: "party" | "other"; hero: boolean; portrait: string | null };
 /** A token on the top-down: its cell on the grid, its point on the painting (0..1), who it is. */
 export type PlaceToken = {
