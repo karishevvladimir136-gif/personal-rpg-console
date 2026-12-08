@@ -1,0 +1,27 @@
+{
+  "turn": 2,
+  "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Hollis is still standing under the lamp with the soft notice in his hand. The street is empty behind you and the hill hasn't moved. He looks at you, then at the dark road out past the roofs. \"The adit's a mile out, maybe a bit more. Nobody goes down there at this hour,\" he says. \"So do you want it or not?\"",
+  "level": null,
+  "view": null,
+  "here": "Wayside square",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 42960,
+    "outputTokens": 1212,
+    "cacheReadTokens": 37765,
+    "cacheWriteTokens": 5504,
+    "costUsd": 0.0587
+  }
+}

@@ -65,11 +65,21 @@ export function dungeonView(level: Level, exploration: Exploration, language: En
   const { raster } = fog;
   const size = raster.cols * raster.rows;
   let cells = "", fogText = "", lightText = "";
+  // a wall face seen beside lit floor shows that floor's light (light is drawn on the stone it falls on)
+  const wallLight = (i: number) => {
+    const x = i % raster.cols, y = Math.floor(i / raster.cols);
+    let best = 0;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+      const j = cellIndex(raster, x + dx, y + dy);
+      if (j >= 0 && j !== i && fog.seen[j] && fog.light[j] > best) best = fog.light[j];
+    }
+    return best;
+  };
   for (let i = 0; i < size; i++) {
     const known = fog.known[i] === 1, seen = fog.seen[i] === 1;
     cells += known ? CHAR[shown(raster.terrain[i])] ?? "#" : " ";
     fogText += seen ? "2" : known ? "1" : "0";
-    lightText += seen ? String(fog.light[i]) : "0";
+    lightText += seen ? String(fog.light[i] || wallLight(i)) : "0";
   }
   const knownAt = (cell: Cell) => fog.known[cellIndex(raster, cell[0], cell[1])] === 1;
   const seenAt = (cell: Cell) => fog.seen[cellIndex(raster, cell[0], cell[1])] === 1;

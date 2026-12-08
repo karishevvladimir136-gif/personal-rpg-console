@@ -1,0 +1,47 @@
+{
+  "turn": 2,
+  "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Rowan follows the rails east with the torch high. The gallery is about six feet wide, and its old props lean in a little under the roof. The pale dust gets thicker as he goes. About forty feet in, a mine tub sits on the rails, half full of coal, with a short-handled pick laid across the top as if someone put it down to go and look at something. Thirty feet past the tub, a low opening timbered in much older wood breaks off to the north. Here the flame stops leaning east and starts pulling toward that dark side opening, steady as a hand on a sleeve.\n\nThe rails go on east for another thirty feet and end under rock. The roof has come down. Broken pale stone fills the gallery from wall to wall and up into the roof. Two props are snapped and splintered, and the fine dust is still settled on everything nearby. At the foot of the slope a hand and forearm stick out from under a slab, in a brown wool sleeve. A crushed lamp lies beside them. The skin is grey, and the fingers are curled stiff. No air moves at the fall at all.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "here": "Kettle mine, first level",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 44583,
+    "outputTokens": 3266,
+    "cacheReadTokens": 37765,
+    "cacheWriteTokens": 7441,
+    "costUsd": 0.10884
+  }
+}

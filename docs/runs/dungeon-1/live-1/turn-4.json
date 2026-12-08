@@ -1,0 +1,70 @@
+{
+  "turn": 4,
+  "player": "Into the next room — I look around for anything the miners left.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "dungeon",
+      "action": "plan",
+      "ok": false,
+      "reason": "The way up \"to_east_drift\" must lead to the place above this level. The way \"rails_north\" stands at (21, 14), which is not laid floor."
+    },
+    {
+      "name": "dungeon",
+      "action": "room",
+      "ok": false,
+      "reason": "The area \"rails_passage\" belongs to \"seam_face\", which is no node of the graph. The area \"face\" belongs to \"seam_face\", which is no node of the graph. The door \"bulkhead\" leads to \"dip_passage\", which is neither a laid area nor a node. \"Heap of copper ore and half-full barrow\" belongs to \"seam_face\", which is no node of the graph. \"Miner's pick\" belongs to \"seam_face\", which is no node of the graph. \"Lintel stone: seven notches around a struck-through eye\" belongs to \"seam_face\", which is no node of the graph."
+    },
+    {
+      "name": "dungeon",
+      "action": "room",
+      "ok": false,
+      "reason": "The area \"dip_passage\" belongs to \"dip\", which is no node of the graph. The door \"dip_to_gallery\" leads to \"old_gallery\", which is neither a laid area nor a node. \"Half-burnt tallow candle in a clay holder\" belongs to \"dip\", which is no node of the graph. \"Dead miner, face down, head toward the hole\" belongs to \"dip\", which is no node of the graph. \"Bad air pooled low in the dip\" belongs to \"dip\", which is no node of the graph. \"Fresh chalk: two strokes and an arrow west\" belongs to \"dip\", which is no node of the graph."
+    },
+    {
+      "name": "dungeon",
+      "action": "enter",
+      "ok": false,
+      "reason": "(18, 22) is not floor of a laid room on this level."
+    },
+    {
+      "name": "dungeon",
+      "action": "light",
+      "ok": false,
+      "reason": "No light \"rowan_torch\" on this level."
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Rowan passes the torch through the hole first and climbs in after it. The floor on the far side sits about a foot and a half lower than the face, and he steps down into colder air that doesn't move around him. This passage is much older than the company's. It's narrow, about four feet wide, and the roof is just over his head. The walls are covered in short, even chisel marks cut in rows, with no pick scars anywhere. It runs west and dips gently. Even held at head height, the torch burns lower and yellower in here, and it's about half gone now.\n\nAbout fifteen feet in, at the bottom of the dip, a man lies face down. His head points back toward the hole and one arm is stretched out ahead of him, as if he had been crawling. He wears hobnailed boots and a leather jerkin, and a canvas bag is still slung across his back. A tin water bottle lies on its side just past his fingers. He has been dead for some days, and Rowan can smell it even in the cold. Past him the passage climbs again. At the edge of the light, on the left wall, there's a fresh chalk mark: two strokes and an arrow pointing west.\n\nRowan has been standing in here for about a minute when a dull ache starts behind his eyes, and he's breathing faster than the climb would explain. Then, while he holds still, a sound comes from somewhere ahead and below him, faint and muffled through the rock. Stone knocks on stone three times, stops, and knocks three times again.\n\nThe bag and the bottle are down by the body, on the floor, where the air is worst. What do you do?",
+  "level": null,
+  "view": null,
+  "blockTokens": 0,
+  "usage": {
+    "requests": 1,
+    "inputTokens": 48588,
+    "outputTokens": 11280,
+    "cacheReadTokens": 38658,
+    "cacheWriteTokens": 10583,
+    "costUsd": 0.28495
+  }
+}

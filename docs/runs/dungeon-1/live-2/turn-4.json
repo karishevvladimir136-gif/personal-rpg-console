@@ -1,0 +1,47 @@
+{
+  "turn": 4,
+  "player": "Into the next room — I look around for anything the miners left.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "move_party",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Rowan stoops under the black lintel. Once he's on the slope and the light falls across the dust instead of straight down on it, the track is easy to read. One man walked down this way and came back up, and his return steps land half on top of the ones going in. Twenty feet down, the passage opens into old workings. The roof is barely five feet high, held up by square pillars of coal that were left standing in rows, and between them are bays dug out long ago. The old miners left a few things behind. There's a heap of grey, rotted props against the west wall, and a wooden shovel worn down to a stub. Just inside the entrance, an iron hook is driven into the first pillar, and a small rusted birdcage hangs from it with its door open and nothing inside.\n\nThe track goes forty feet to where the floor sinks into a shallow hollow between the pillars, and it stops there. Lying at the edge is the black stub of a tallow torch, the same kind as the ones in the box at the headhouse. The three men took lamps. When Rowan lowers his own torch beside the stub, the flame shrinks to half its height and goes thin and bluish at the root. When he lifts it back to chest height, it slowly comes back. He can't smell anything, and the air feels the same as before.\n\nThe draught doesn't cross the hollow. It runs along the higher east side, past the pillars, toward the far north-east corner. At the edge of the light, about thirty-five feet off, there's a dark hole low in the wall, no higher than a man's knee, and the flame leans toward it. Something is cut into the rock above it, too far away to make out. The torch has burned down by about a third.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "here": "Kettle old workings (north opening)",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 47869,
+    "outputTokens": 5535,
+    "cacheReadTokens": 38773,
+    "cacheWriteTokens": 9442,
+    "costUsd": 0.16498
+  }
+}

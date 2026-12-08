@@ -1,0 +1,31 @@
+{
+  "turn": 4,
+  "player": "Into the next room — I look around for anything the miners left.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "There's no next room here. Rowan is still on the wayside square, with the chandler's bolted door at his back and the dark road out past the last house. Hollis has the lamp's shutter half closed, and the light on the board is getting smaller.\n\n\"I'm putting this out in a minute,\" he says. \"If you want the Underhill job, say so now. I'll tell you the way and the families will hear it in the morning. If not, I'll leave it up for someone else.\" He doesn't take the soft notice down yet.",
+  "level": null,
+  "view": null,
+  "here": "Wayside square",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 44241,
+    "outputTokens": 1501,
+    "cacheReadTokens": 38220,
+    "cacheWriteTokens": 6214,
+    "costUsd": 0.06836
+  }
+}

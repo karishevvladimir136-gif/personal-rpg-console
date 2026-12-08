@@ -1,5 +1,5 @@
 // DUNGEON_1 Part 2: the dungeon's few lines in the DM's context. Empty unless the party stands on a level (or has just
-// gone down to a place under a level that has no graph yet: then the lean "lay the graph" notes). Measured words only.
+// gone down a level's way to a place that has no graph yet: then the lean "lay the graph" notes). Measured words only.
 import { dungeonBlock } from "./words.ts";
 import { emptyLevel } from "./level.ts";
 import type { DungeonBase } from "./tool.ts";
@@ -20,7 +20,9 @@ export function dungeonPart(source: Source): { text: string; dropped: string[]; 
     return { text, dropped: [], used: Math.ceil(text.length / 4) };
   }
   const place = source.snapshot.locations.find((row) => row.id === here);
-  const above = place?.detail?.parentId ? source.dungeon.levels.find((row) => row.locationId === place.detail!.parentId) : null;
+  // Only the place a level's way down leads to is the next level; any other place under a level is just a place.
+  const above = place?.detail?.parentId ? source.dungeon.levels.find((row) => row.locationId === place.detail!.parentId
+    && row.exits.some((exit) => exit.direction === "down" && exit.toLocationId === here)) : null;
   if (!place || !above) return { text: "", dropped: [], used: 0 };
   const text = dungeonBlock(emptyLevel({ locationId: here, parentLocationId: above.locationId, name: place.name, depth: above.depth + 1 }), null, language);
   return { text, dropped: [], used: Math.ceil(text.length / 4) };

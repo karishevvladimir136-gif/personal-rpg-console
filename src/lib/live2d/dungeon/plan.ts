@@ -161,7 +161,14 @@ export function levelProblems(level: Level, before: Level | null, exploration: E
     if (!nodes.has(row.node)) problems.push(`"${row.name}" belongs to "${row.node}", which is no node of the graph.`);
     if (row.cell && !passable(raster.terrain[at(row.cell[0], row.cell[1])] ?? 0)) problems.push(`"${row.name}" stands at (${row.cell[0]}, ${row.cell[1]}), which is not laid floor.`);
   }
-  for (const exit of level.exits) if (exit.cell && !passable(raster.terrain[at(exit.cell[0], exit.cell[1])] ?? 0)) problems.push(`The way "${exit.key}" stands at (${exit.cell[0]}, ${exit.cell[1]}), which is not laid floor.`);
+  // A way's cell may be named with the graph, before its room is laid (the graph comes first); once the room is laid, it
+  // must stand on its floor.
+  const laidNodes = new Set(level.areas.map((area) => area.node).filter(Boolean));
+  for (const exit of level.exits) {
+    if (!exit.cell) continue;
+    if (at(exit.cell[0], exit.cell[1]) < 0) problems.push(`The way "${exit.key}" is off the grid.`);
+    else if (laidNodes.has(exit.node) && !passable(raster.terrain[at(exit.cell[0], exit.cell[1])] ?? 0)) problems.push(`The way "${exit.key}" stands at (${exit.cell[0]}, ${exit.cell[1]}), which is not floor of "${exit.node}" as laid.`);
+  }
   for (const light of level.lights) if (at(light.cell[0], light.cell[1]) < 0) problems.push(`The light "${light.key}" is off the grid.`);
   for (const promise of level.promises) if (!nodes.has(promise.node)) problems.push(`What you told the player ("${promise.text.slice(0, 60)}") was about "${promise.node}", which is no longer a node: the promised room stays in the graph.`);
   for (const promise of level.promises) {

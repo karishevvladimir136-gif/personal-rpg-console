@@ -19,7 +19,7 @@ export const DUNGEON_TOOL: DmToolDefinition = {
   description: "A dungeon level on a 5-ft grid, seen only as far as the party's light reaches; the server measures light and sight and shows the player only what they have seen. "
     + "plan (at the first step down): the graph — nodes, links (loops, short cuts, secret ways), exits to the places above and below, entrance, the reason for the shape, dial; extend later by key. "
     + "room (the turn the party reaches a node): its areas, doors (a cell between two areas, or towards a node not laid yet), lights, features, contents (placed: there now), exitCells. "
-    + "enter: the party onto the level. walk: to a known cell; stops when a placed foe comes into sight — fight there, on this grid. "
+    + "enter: the party onto the level, once move_party put them at its place. walk: to a known cell; stops when a placed foe comes into sight — fight there, on this grid. "
     + "door: open/close/lock; unlock/force/find after a successful check this turn. light: a carried (actorRef) or fixed light. promise: what you told of a node; it binds. place: move, place or remove a content. "
     + "Only consistency is refused, never the design.",
   parameters: {

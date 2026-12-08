@@ -1,0 +1,44 @@
+{
+  "turn": 3,
+  "player": "We keep going toward whatever lies ahead; if there is a door, I open it.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "move_party",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Rowan follows the rails south. The passage narrows after the junction and drops more steeply, and the rails here are newer iron, bolted to sleepers that are still sound. About eighty feet on, a prop on the left has old letters scratched deep into it, gone black with years of grime: MIND THE HOB. Next to them someone has cut a crude squat figure with two horns, and under that a company tally of a dozen strokes, all the same age as the letters. There is no chalk on that prop. Farther on, the hobnailed prints in the mud are joined by scuffs and the drag marks of a loaded barrow.\n\nThe rails end about two hundred feet past the junction, at a working face. Here the rock has been freshly cut. The pick scars are pale and clean against the old dark walls, and a heap of ore lies against the wall, streaked green with copper. A barrow stands half full beside it. On the right-hand wall is a bulkhead of old planks, set into the rock long before the rails were laid. Someone has broken a ragged hole through it at waist height, and the splintered boards are bent inward. A miner's pick lies at its foot. Over the bulkhead a single dressed stone is set into the rock as a lintel. It isn't company work. A ring of seven notches is cut into it, and inside the ring is an eye with one deep stroke through it. Beside the hole, in fresh chalk, are the three strokes and an arrow pointing in. There's no door to open, only the hole.\n\nJust inside the gap, on the floor, stands a tallow candle in a clay holder. It has gone out with more than half its length still unburnt. When Rowan brings the torch down toward the hole, the flame shrinks and turns pale. It lifts again as soon as he raises the torch to head height. The air coming out of the hole is still and cool and smells stale. The torch has burned down by about a third since the mouth. Its spares are still in the handcart outside.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "blockTokens": 0,
+  "usage": {
+    "requests": 1,
+    "inputTokens": 44520,
+    "outputTokens": 4517,
+    "cacheReadTokens": 38188,
+    "cacheWriteTokens": 6798,
+    "costUsd": 0.13104
+  }
+}

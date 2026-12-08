@@ -1,0 +1,39 @@
+{
+  "turn": 3,
+  "player": "We keep going toward whatever lies ahead; if there is a door, I open it.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Past the fall there's nothing but rock. The broken stone is packed tight from floor to roof and from wall to wall, and the gallery is shut. There's no door here, and no gap a man could get through. The only way on is the one the air takes. Rowan walks back thirty feet along the rails to the old north opening, and the flame swings toward it again before he gets there.\n\nThe opening has no door, only a frame. Two posts and a lintel of black, hand-hewn timber stand lower than a man, about four and a half feet, so Rowan has to stoop to look in. Past the frame the floor is bare rock with no rails on it. It slopes gently downhill to the north, and twenty feet in, the torchlight loses it in the dark. The draught going in is cool and steady on the back of his hand. On the floor just inside, the pale dust has been scuffed. It's one smeared track, as if someone walked in or out after the fall, but in the torchlight Rowan can't tell which way it points.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "here": "Kettle mine, first level",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 46614,
+    "outputTokens": 2332,
+    "cacheReadTokens": 38392,
+    "cacheWriteTokens": 8599,
+    "costUsd": 0.09657
+  }
+}

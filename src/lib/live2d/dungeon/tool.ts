@@ -182,6 +182,11 @@ export function dungeonTool(shadow: DungeonShadow, args: Args, ctx: { dungeon?: 
   if (!levelId) fail("Where is the level? The party has no current place: move_party to the level's place first, or give levelRef.");
   const place = shadow.snapshot.locations.find((row) => row.id === levelId)!;
   const parent = place?.detail?.parentId ?? null;
+  // The party walks a level only while it stands at the level's place: the walk is in the records, the place is the story's.
+  if (["enter", "walk", "door", "light"].includes(String(args.action)) && levelId !== current) {
+    const there = shadow.snapshot.locations.find((row) => row.id === current)?.name ?? "no recorded place";
+    fail(`The party is at ${there}, not at ${place?.name ?? "the level"}: move_party there first, then dungeon ${String(args.action)}.`);
+  }
   const resolved: Resolved = { level: levelId!, parent, name: place?.name ?? "", depth: parent && state.levels[parent] ? state.levels[parent].depth + 1 : 1 };
   if (args.action === "plan" && Array.isArray(args.exits)) {
     resolved.refs = {};

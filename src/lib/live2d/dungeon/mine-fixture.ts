@@ -58,12 +58,14 @@ export const LEVEL1_PLAN = {
     { key: "winze-ladder", node: "winze", kind: "stairs", direction: "down", toRef: MINE_IDS.level2, label: "the winze ladder", arrival: [4, 4] },
   ],
 };
-/** The adit and the drift, laid at the first step (the party stands in the adit). */
+/** The adit, the drift and its bend, laid at the first step (the party stands in the adit). */
 export const LEVEL1_ADIT = {
   action: "room", levelRef: MINE_IDS.level1, node: "adit",
   areas: [
     { key: "adit", rects: [{ x: 2, y: 12, w: 6, h: 6 }], label: "the adit mouth" },
     { key: "drift", node: "drift", rects: [{ x: 8, y: 14, w: 15, h: 2 }], rubble: [[11, 15], [12, 15]], label: "the main drift" },
+    // the bend is laid with the drift: its mouth is in sight from the drift, and what has been seen never changes
+    { key: "bend", kind: "passage", node: null, link: "drift-gallery", rects: [{ x: 21, y: 8, w: 2, h: 6 }, { x: 23, y: 8, w: 4, h: 2 }], label: "the bend of the drift" },
   ],
   doors: [
     { key: "store-door", cell: [15, 13], between: ["drift", "store"], state: "locked", link: "drift-store", label: "the store door", dc: 15 },
@@ -74,11 +76,10 @@ export const LEVEL1_ADIT = {
   contents: [{ key: "winch-rope", kind: "thing", name: "a frayed winch rope", cell: [5, 13] }],
   exitCells: [{ key: "way-out", cell: [2, 14] }],
 };
-/** The bend of the drift, the gallery and the winze head (laid ahead: the bend hides the gallery until the party turns it). */
+/** The gallery and the winze head, laid in the turn the party reaches them (the bend hides the gallery until the party turns it). */
 export const LEVEL1_GALLERY = {
   action: "room", levelRef: MINE_IDS.level1, node: "gallery",
   areas: [
-    { key: "bend", kind: "passage", node: null, link: "drift-gallery", rects: [{ x: 21, y: 8, w: 2, h: 6 }, { x: 23, y: 8, w: 4, h: 2 }], label: "the bend of the drift" },
     { key: "gallery", rects: [{ x: 27, y: 6, w: 8, h: 10 }], label: "the timbered gallery" },
     { key: "winze", node: "winze", rects: [{ x: 28, y: 0, w: 6, h: 5 }], label: "the winze head" },
   ],

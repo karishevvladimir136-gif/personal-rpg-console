@@ -1,0 +1,60 @@
+{
+  "turn": 1,
+  "player": "Torch lit, I climb down the old adit into the abandoned mine under the hill — the first level, where the miners vanished. I want to explore it carefully, room by room.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "move_party",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The notice is still pinned on the board as Rowan leaves the square, the ink run from rain: *Three men gone into the old Gorse Hill workings five days back. Ten silver for word of them. Ask at the board.* No one is at the board at this hour. The cart track climbs the hill under a half moon, and after about half an hour it ends at a cut in the slope. A timber frame is set into the rock there, and a pair of rusted rails runs out from under it and stops in the grass.\n\nBeside the mouth stands a lean-to of grey planks with a handcart under it. In the cart are a coil of rope, a sack of bread gone green, and an oilcloth bundle tied with twine. Inside the bundle are four pitch torches and a flint and steel. Someone packed these to use on the way out and never came back for them. Cold air breathes out of the adit with a smell of wet stone. On the first prop inside, at shoulder height, someone has chalked three short strokes and an arrow pointing down the slope. The rails go on into the dark.\n\nIt's past midnight. The adit runs downhill from the frame, and beyond the first prop you can't see a thing. What do you do?",
+  "level": null,
+  "view": null,
+  "blockTokens": 0,
+  "usage": {
+    "requests": 1,
+    "inputTokens": 39885,
+    "outputTokens": 6438,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 77636,
+    "costUsd": 0.44145
+  }
+}

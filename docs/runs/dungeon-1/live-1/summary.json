@@ -1,0 +1,277 @@
+{
+  "stage": "DUNGEON_1 Part 2",
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "cap": 1.5,
+  "ceiling": 6,
+  "turns": [
+    {
+      "turn": 1,
+      "player": "Torch lit, I climb down the old adit into the abandoned mine under the hill — the first level, where the miners vanished. I want to explore it carefully, room by room.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The notice is still pinned on the board as Rowan leaves the square, the ink run from rain: *Three men gone into the old Gorse Hill workings five days back. Ten silver for word of them. Ask at the board.* No one is at the board at this hour. The cart track climbs the hill under a half moon, and after about half an hour it ends at a cut in the slope. A timber frame is set into the rock there, and a pair of rusted rails runs out from under it and stops in the grass.\n\nBeside the mouth stands a lean-to of grey planks with a handcart under it. In the cart are a coil of rope, a sack of bread gone green, and an oilcloth bundle tied with twine. Inside the bundle are four pitch torches and a flint and steel. Someone packed these to use on the way out and never came back for them. Cold air breathes out of the adit with a smell of wet stone. On the first prop inside, at shoulder height, someone has chalked three short strokes and an arrow pointing down the slope. The rails go on into the dark.\n\nIt's past midnight. The adit runs downhill from the frame, and beyond the first prop you can't see a thing. What do you do?",
+      "level": null,
+      "view": null,
+      "blockTokens": 0,
+      "usage": {
+        "requests": 1,
+        "inputTokens": 39885,
+        "outputTokens": 6438,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 77636,
+        "costUsd": 0.44145
+      }
+    },
+    {
+      "turn": 2,
+      "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "dungeon",
+          "action": "plan",
+          "ok": false,
+          "reason": "The way \"way-out\" stands at (10, 0), which is not laid floor."
+        },
+        {
+          "name": "dungeon",
+          "action": "plan",
+          "ok": true,
+          "said": "The graph of Gorse Hill workings, first level: 6 nodes, 6 ways."
+        },
+        {
+          "name": "dungeon",
+          "action": "room",
+          "ok": true,
+          "said": "Laid: adit."
+        },
+        {
+          "name": "dungeon",
+          "action": "room",
+          "ok": true,
+          "said": "Laid: junction."
+        },
+        {
+          "name": "dungeon",
+          "action": "enter",
+          "ok": true,
+          "said": "The party stands at (10, 1)."
+        },
+        {
+          "name": "dungeon",
+          "action": "light",
+          "ok": true,
+          "said": "A torch is lit."
+        },
+        {
+          "name": "dungeon",
+          "action": "walk",
+          "ok": false,
+          "reason": "(10, 25) is a cell the party has not seen; walk to a cell they know."
+        },
+        {
+          "name": "dungeon",
+          "action": "walk",
+          "ok": true,
+          "said": "They walked 35 ft to (10, 8); 28 new cells seen."
+        },
+        {
+          "name": "dungeon",
+          "action": "walk",
+          "ok": true,
+          "said": "They walked 35 ft to (10, 15); 27 new cells seen."
+        },
+        {
+          "name": "dungeon",
+          "action": "walk",
+          "ok": true,
+          "said": "They walked 35 ft to (10, 22); 41 new cells seen."
+        }
+      ],
+      "narration": "The rails lead down into the hill at a steady slope. Rowan's torch lights about twenty feet of passage. The props stand roughly every six feet, black with damp, and two of them have split along the grain and been wedged with fresh-cut stakes. In the mud between the rails are boot prints with hobnails, at least two sets, maybe three. Every one of them points downhill, and none comes back up. Water drips somewhere ahead, and behind Rowan the passage is dark and silent.\n\nAfter about a hundred and twenty feet the passage opens into a wider chamber where the timbers have been doubled. The rails keep going south into the dark. To the east a lower side drift opens, and just inside it an old ore tub lies on its side, rusted to the colour of the rock. On the corner prop between the two ways someone has chalked another mark: three strokes and an arrow pointing along the rails, south. The east drift has no chalk on it, and its floor is dry and grey with dust. Cold air is coming out of it, and the torch flame leans toward the main passage.\n\nThe main way goes south and the side drift goes east. What do you do?\n\n\n\nRowan stops at the edge of the junction with the torch raised. The chalk arrow points south along the rails. The dusty east drift breathes cold air past the overturned tub.\n\nWhich way do you take: south along the rails, or the east drift?",
+      "level": null,
+      "view": null,
+      "blockTokens": 0,
+      "usage": {
+        "requests": 10,
+        "inputTokens": 503501,
+        "outputTokens": 7419,
+        "cacheReadTokens": 487811,
+        "cacheWriteTokens": 16099,
+        "costUsd": 0.32567
+      }
+    },
+    {
+      "turn": 3,
+      "player": "We keep going toward whatever lies ahead; if there is a door, I open it.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Rowan follows the rails south. The passage narrows after the junction and drops more steeply, and the rails here are newer iron, bolted to sleepers that are still sound. About eighty feet on, a prop on the left has old letters scratched deep into it, gone black with years of grime: MIND THE HOB. Next to them someone has cut a crude squat figure with two horns, and under that a company tally of a dozen strokes, all the same age as the letters. There is no chalk on that prop. Farther on, the hobnailed prints in the mud are joined by scuffs and the drag marks of a loaded barrow.\n\nThe rails end about two hundred feet past the junction, at a working face. Here the rock has been freshly cut. The pick scars are pale and clean against the old dark walls, and a heap of ore lies against the wall, streaked green with copper. A barrow stands half full beside it. On the right-hand wall is a bulkhead of old planks, set into the rock long before the rails were laid. Someone has broken a ragged hole through it at waist height, and the splintered boards are bent inward. A miner's pick lies at its foot. Over the bulkhead a single dressed stone is set into the rock as a lintel. It isn't company work. A ring of seven notches is cut into it, and inside the ring is an eye with one deep stroke through it. Beside the hole, in fresh chalk, are the three strokes and an arrow pointing in. There's no door to open, only the hole.\n\nJust inside the gap, on the floor, stands a tallow candle in a clay holder. It has gone out with more than half its length still unburnt. When Rowan brings the torch down toward the hole, the flame shrinks and turns pale. It lifts again as soon as he raises the torch to head height. The air coming out of the hole is still and cool and smells stale. The torch has burned down by about a third since the mouth. Its spares are still in the handcart outside.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "blockTokens": 0,
+      "usage": {
+        "requests": 1,
+        "inputTokens": 44520,
+        "outputTokens": 4517,
+        "cacheReadTokens": 38188,
+        "cacheWriteTokens": 6798,
+        "costUsd": 0.13104
+      }
+    },
+    {
+      "turn": 4,
+      "player": "Into the next room — I look around for anything the miners left.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "advance_time",
+          "ok": true
+        },
+        {
+          "name": "dungeon",
+          "action": "plan",
+          "ok": false,
+          "reason": "The way up \"to_east_drift\" must lead to the place above this level. The way \"rails_north\" stands at (21, 14), which is not laid floor."
+        },
+        {
+          "name": "dungeon",
+          "action": "room",
+          "ok": false,
+          "reason": "The area \"rails_passage\" belongs to \"seam_face\", which is no node of the graph. The area \"face\" belongs to \"seam_face\", which is no node of the graph. The door \"bulkhead\" leads to \"dip_passage\", which is neither a laid area nor a node. \"Heap of copper ore and half-full barrow\" belongs to \"seam_face\", which is no node of the graph. \"Miner's pick\" belongs to \"seam_face\", which is no node of the graph. \"Lintel stone: seven notches around a struck-through eye\" belongs to \"seam_face\", which is no node of the graph."
+        },
+        {
+          "name": "dungeon",
+          "action": "room",
+          "ok": false,
+          "reason": "The area \"dip_passage\" belongs to \"dip\", which is no node of the graph. The door \"dip_to_gallery\" leads to \"old_gallery\", which is neither a laid area nor a node. \"Half-burnt tallow candle in a clay holder\" belongs to \"dip\", which is no node of the graph. \"Dead miner, face down, head toward the hole\" belongs to \"dip\", which is no node of the graph. \"Bad air pooled low in the dip\" belongs to \"dip\", which is no node of the graph. \"Fresh chalk: two strokes and an arrow west\" belongs to \"dip\", which is no node of the graph."
+        },
+        {
+          "name": "dungeon",
+          "action": "enter",
+          "ok": false,
+          "reason": "(18, 22) is not floor of a laid room on this level."
+        },
+        {
+          "name": "dungeon",
+          "action": "light",
+          "ok": false,
+          "reason": "No light \"rowan_torch\" on this level."
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Rowan passes the torch through the hole first and climbs in after it. The floor on the far side sits about a foot and a half lower than the face, and he steps down into colder air that doesn't move around him. This passage is much older than the company's. It's narrow, about four feet wide, and the roof is just over his head. The walls are covered in short, even chisel marks cut in rows, with no pick scars anywhere. It runs west and dips gently. Even held at head height, the torch burns lower and yellower in here, and it's about half gone now.\n\nAbout fifteen feet in, at the bottom of the dip, a man lies face down. His head points back toward the hole and one arm is stretched out ahead of him, as if he had been crawling. He wears hobnailed boots and a leather jerkin, and a canvas bag is still slung across his back. A tin water bottle lies on its side just past his fingers. He has been dead for some days, and Rowan can smell it even in the cold. Past him the passage climbs again. At the edge of the light, on the left wall, there's a fresh chalk mark: two strokes and an arrow pointing west.\n\nRowan has been standing in here for about a minute when a dull ache starts behind his eyes, and he's breathing faster than the climb would explain. Then, while he holds still, a sound comes from somewhere ahead and below him, faint and muffled through the rock. Stone knocks on stone three times, stops, and knocks three times again.\n\nThe bag and the bottle are down by the body, on the floor, where the air is worst. What do you do?",
+      "level": null,
+      "view": null,
+      "blockTokens": 0,
+      "usage": {
+        "requests": 1,
+        "inputTokens": 48588,
+        "outputTokens": 11280,
+        "cacheReadTokens": 38658,
+        "cacheWriteTokens": 10583,
+        "costUsd": 0.28495
+      }
+    }
+  ],
+  "spentUsd": 1.18311,
+  "capReached": false,
+  "ceilingLeftBefore": 6
+}

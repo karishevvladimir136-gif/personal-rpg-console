@@ -3,7 +3,7 @@
 // carries what the party has not seen. Synthetic fixtures only (Greywater's seed). No model call, no network.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildMine, mineLevel, mineLocations, MINE_IDS, MINE_PARTY, applyMineCalls, LEVEL1_SUMP, resolvedFor, walkToward } from "../src/lib/live2d/dungeon/mine-fixture.ts";
+import { buildMine, mineLevel, mineLocations, MINE_IDS, MINE_PARTY, MINE_PLACES, LEVEL1_PLAN, applyMineCalls, LEVEL1_SUMP, resolvedFor, walkToward } from "../src/lib/live2d/dungeon/mine-fixture.ts";
 import { enterLevel, walkParty, doorAct } from "../src/lib/live2d/dungeon/explore.ts";
 import { dungeonView } from "../src/lib/live2d/dungeon/view.ts";
 import { levelProblems, applyRoom, applyPlan } from "../src/lib/live2d/dungeon/plan.ts";
@@ -217,4 +217,31 @@ test("Part 2: the DM block says what they see in measured words, who waits beyon
   assert.match(empty, /No graph yet/);
   assert.match(empty, /Non-linear/);
   assert.ok(whatTheySee(level, ex).length > 10);
+});
+
+test("Part 2: the DM's dungeon lines appear on a level and at a level's way down, never at any other place under a level", async () => {
+  const { dungeonPart } = await import("../src/lib/live2d/dungeon/context-part.ts");
+  const state = buildMine();
+  const level1 = mineLevel(state, 1);
+  const base = { levels: [level1], explorations: [] };
+  const down = level1.exits.find((exit) => exit.direction === "down");
+  assert.ok(down, "level 1 has a way down");
+  const side = { id: "side-place", name: "A side chamber", detail: { parentId: level1.locationId } };
+  const places = [...MINE_PLACES.map((row) => ({ id: row.id, name: row.name, detail: { parentId: row.parentId } })), side];
+  const at = (here) => dungeonPart({ dungeon: base, snapshot: { publicState: { current_location_id: here }, locations: places, settings: { values: { language: "en" } } } }).text;
+  assert.ok(at(level1.locationId).length > 0, "on the level: its block");
+  assert.ok(at(down.toLocationId).length > 0, "at the level's way down: the lay-the-graph notes");
+  assert.equal(at(side.id), "", "a place under the level that no way leads down to is just a place");
+  assert.equal(at(MINE_IDS.mouth), "", "above the mine: nothing");
+});
+
+test("Part 2: a way's cell may come with the graph before its room is laid; once the room is laid it must stand on its floor", async () => {
+  const { emptyLevel } = await import("../src/lib/live2d/dungeon/level.ts");
+  const ids = (ref) => ref;
+  const blank = emptyLevel({ locationId: MINE_IDS.level1, parentLocationId: MINE_IDS.mouth, name: "the Upper Drift", depth: 1 });
+  const plan = { ...LEVEL1_PLAN, exits: LEVEL1_PLAN.exits.map((exit) => (exit.key === "winze-ladder" ? { ...exit, cell: [33, 3] } : exit)) };
+  const planned = applyPlan(blank, plan, ids);
+  assert.deepEqual(levelProblems(planned, null, null, mineLocations), [], "the graph names the ladder's cell before the winze is laid");
+  const winzeElsewhere = applyRoom(planned, { action: "room", node: "winze", areas: [{ key: "winze", kind: "room", node: "winze", rects: [[20, 20, 2, 2]] }] });
+  assert.ok(levelProblems(winzeElsewhere, planned, null, mineLocations).some((row) => /winze-ladder.*not floor of "winze"/.test(row)), "laid away from it, the way is refused");
 });
