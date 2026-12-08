@@ -1,0 +1,317 @@
+{
+ "variant": "bp",
+ "variantWhat": "b′: the voice layer off and speech dropped from the Character Models",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 106587,
+ "narration": "Aldous holds the lantern low over the cobbles at the edge of the quay. Where the three crates stood, the fog lies flat in a square of darker stone.\n\nThe search was just good enough. You looked over every inch of the stone, and you are sure of it now: the crates left over the edge of the quay into the water, not out through the yard.",
+ "words": 67,
+ "paragraphs": 2,
+ "checks": [
+  {
+   "reason": "Investigation: searching the gap in the stack and the quay edge by lantern light",
+   "actor": "Aldous Wren",
+   "total": 11,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "13ff7c48-5797-5275-8309-f7030d11dc64": "You looked over every inch of the stone, and you are sure of it now: the crates left over the edge of the quay into the water, not out through the yard."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous holds the lantern low over the cobbles at the edge of the quay. Where the three crates stood, the fog lies flat in a square of darker stone.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: searching the gap in the stack and the quay edge by lantern light\", \"actorRef\": \"Aldous Wren\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2384
+    },
+    {
+     "type": "text",
+     "chars": 147,
+     "text": "Aldous holds the lantern low over the cobbles at the edge of the quay. Where the three crates stood, the fog lies flat in a square of darker stone."
+    },
+    {
+     "type": "tool_use",
+     "chars": 218,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "quest",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Searching the gap and the quay edge by lantern light\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"Three crates from Number Four Yard\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 979
+    },
+    {
+     "type": "thinking",
+     "chars": 265
+    },
+    {
+     "type": "tool_use",
+     "chars": 156,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 724,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 574,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1301,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1012,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 696,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 78,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 179,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, tell the outcome of the roll as text, as asked above, then finish_turn again:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "The search was just good enough. You looked over every inch of the stone, and you are sure of it now: the crates left over the edge of the quay into the water, not out through the yard.",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"Three crates from Number Four Yard\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 310
+    },
+    {
+     "type": "text",
+     "chars": 185,
+     "text": "The search was just good enough. You looked over every inch of the stone, and you are sure of it now: the crates left over the edge of the quay into the water, not out through the yard."
+    },
+    {
+     "type": "tool_use",
+     "chars": 958,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 652,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 179,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "13ff7c48-5797-5275-8309-f7030d11dc64"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "13ff7c48-5797-5275-8309-f7030d11dc64"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000087,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 46276,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

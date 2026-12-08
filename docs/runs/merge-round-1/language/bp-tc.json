@@ -1,0 +1,180 @@
+{
+ "variant": "bp",
+ "variantWhat": "b′: the voice layer off and speech dropped from the Character Models",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 34373,
+ "narration": "Bess keeps her eyes on the black water past the quay. \"The crates went into a boat. You can see that from the scrape and the drag marks. Nobody takes a lighter off this reach at night without passing my lock or the Tolley Bridge cut.\" She taps the key on its cord. \"There are two ways to go. We could walk up to my lock and check the tally board, because any boat that went through after six o'clock is chalked on it. Or we could go down the quay to the lightermen's shelter and see who is missing from it tonight. Nobody ties that hitch except a lighterman.\" She glances at the crate with the chalk on it. \"I don't know what 'O.H.P.' means. I have never seen it on a boat of mine. Which way do you want to take, Mr Wren?\"",
+ "words": 145,
+ "paragraphs": 1,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "The lock tally board",
+   "The lightermen's shelter"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (2d36974c-b5aa-5118-b503-837c7383513f). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the black water past the quay. \"The crates went into a boat. You can see that from the scrape and the drag marks. Nobody takes a lighter off this reach at night without passing my lock or the Tolley Bridge cut.\" She taps the key on its cord. \"There are two ways to go. We could walk up to my lock and check the tally board, because any boat that went through after six o'clock is chalked on it. Or we could go down the quay to the lightermen's shelter and see who is missing from it tonight. Nobody ties that hitch except a lighterman.\" She glances at the crate with the chalk on it. \"I don't know what 'O.H.P.' means. I have never seen it on a boat of mine. Which way do you want to take, Mr Wren?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"A short word with Bess at the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"2d36974c-b5aa-5118-b503-837c7383513f\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"The lock tally board\",\"The lightermen's shelter\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 483
+    },
+    {
+     "type": "text",
+     "chars": 722,
+     "text": "Bess keeps her eyes on the black water past the quay. \"The crates went into a boat. You can see that from the scrape and the drag marks. Nobody takes a lighter off this reach at night without passing my lock or the Tolley Bridge cut.\" She taps the key on its cord. \"There are two ways to go. We could walk up to my lock and check the tally board, because any boat that went through after six o'clock is chalked on it. Or we could go down the quay to the lightermen's shelter and see who is missing from it tonight. Nobody ties that hitch except a lighterman.\" She glances at the crate with the chalk on it. \"I don't know what 'O.H.P.' means. I have never seen it on a boat of mine. Which way do you want to take, Mr Wren?\""
+    },
+    {
+     "type": "tool_use",
+     "chars": 1217,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 60,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 199,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"2d36974c-b5aa-5118-b503-837c7383513f\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"The lock tally board\", \"The lightermen's shelter\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 945,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 199,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 40145,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

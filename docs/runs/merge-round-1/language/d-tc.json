@@ -1,0 +1,132 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 21419,
+ "narration": "Bess keeps her eyes on the water while she answers. \"They didn't go out the gate. They went onto a lighter, and a lighter has to pass a lock to leave this reach.\" She turns the lock key once on its cord. \"We can walk the towpath now and ask at the lock what went through after six. Or we go back to Fenn first and ask whose chalk that is, and who had a boat tied up at this quay today.\" She looks at you. \"Which one?\"",
+ "words": 88,
+ "paragraphs": 1,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the towpath to the lock",
+   "Go back to Fenn about the chalk and the boats"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (e1511002-4b1b-59eb-a92e-b098c548eb48). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the water while she answers. \"They didn't go out the gate. They went onto a lighter, and a lighter has to pass a lock to leave this reach.\" She turns the lock key once on its cord. \"We can walk the towpath now and ask at the lock what went through after six. Or we go back to Fenn first and ask whose chalk that is, and who had a boat tied up at this quay today.\" She looks at you. \"Which one?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"A quick word with Bess at the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\",\"mystery\"], \"spotlight\": [\"e1511002-4b1b-59eb-a92e-b098c548eb48\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Walk the towpath to the lock\",\"Go back to Fenn about the chalk and the boats\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 536
+    },
+    {
+     "type": "text",
+     "chars": 417,
+     "text": "Bess keeps her eyes on the water while she answers. \"They didn't go out the gate. They went onto a lighter, and a lighter has to pass a lock to leave this reach.\" She turns the lock key once on its cord. \"We can walk the towpath now and ask at the lock what went through after six. Or we go back to Fenn first and ask whose chalk that is, and who had a boat tied up at this quay today.\" She looks at you. \"Which one?\""
+    },
+    {
+     "type": "tool_use",
+     "chars": 396,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 60,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 238,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 43750,
+  "voiceProse": true,
+  "voiceReminder": false,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

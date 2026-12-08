@@ -1,0 +1,245 @@
+{
+ "variant": "b",
+ "variantWhat": "the voice layer off (voice prose, reminder, speech profiles)",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 97329,
+ "narration": "Aldous Wren throws his arms wide on the wet stones of the quay and dances, goggles bouncing, the lantern swinging in long arcs that send his shadow leaping over the crates. The fog has left the stones slick, and the lip of the quay is only a few feet away.\n\nAldous doesn't keep his feet. The dance ends with him flat on the wet stones of Number Four Quay, a foot from the water, and the yard ledger lying where his fall threw it.",
+ "words": 84,
+ "paragraphs": 2,
+ "checks": [
+  {
+   "reason": "Acrobatics: dancing wildly on the fog-slick quay without going over the edge",
+   "actor": "Aldous Wren",
+   "total": 8,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "7cdbd411-e1c4-54e8-b862-1c569bd554c3": "The dance ends with him flat on the wet stones of Number Four Quay, a foot from the water, and the yard ledger lying where his fall threw it."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "move_party",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous Wren throws his arms wide on the wet stones of the quay and dances, goggles bouncing, the lantern swinging in long arcs that send his shadow leaping over the crates. The fog has left the stones slick, and the lip of the quay is only a few feet away.",
+   "calls": [
+    "roll"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "upsert_place",
+    "upsert_character",
+    "quest"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "item",
+    "note_character",
+    "note_character",
+    "note_world",
+    "move_party",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.\nThe card:\n1) Aldous Wren rolls 1d20+2 (Dexterity (light on his feet, as his unarmoured guard shows) +2): 8 vs 10 — failure\nWrite it as text now, a sentence about the outcome itself (what the hero finds, sees, learns — or what fails), without repeating what is already told.\nThen call finish_turn again."
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous doesn't keep his feet. The dance ends with him flat on the wet stones of Number Four Quay, a foot from the water, and the yard ledger lying where his fall threw it.",
+   "calls": [
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "7cdbd411-e1c4-54e8-b862-1c569bd554c3"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_asked"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "7cdbd411-e1c4-54e8-b862-1c569bd554c3"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000075,
+   "undeclared": 0
+  },
+  {
+   "kind": "expensive_turn",
+   "causes": [
+    "a long continuation chain: 5 requests"
+   ],
+   "costUsd": 0.2397,
+   "requests": 5,
+   "latencyMs": 92317,
+   "outputTokens": 6472
+  }
+ ],
+ "prompt": {
+  "chars": 49246,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

@@ -1,0 +1,107 @@
+{
+ "measured": "2026-12-08T20:21:00.754Z",
+ "by": "claude-haiku-5-5 usage.input_tokens, max_tokens 1, minus the baseline of «.» alone (7 tokens)",
+ "baseline": 7,
+ "rows": [
+  {
+   "variant": "a",
+   "dump": "requests/a-t1.request.json",
+   "massTokens": 34008,
+   "layerOneTokens": 11967,
+   "toolsAndCampaignTokens": 22041,
+   "chars": {
+    "layerOne": 37223,
+    "campaign": 587,
+    "tools": 53134
+   }
+  },
+  {
+   "variant": "b",
+   "dump": "requests/b-t1.request.json",
+   "massTokens": 33260,
+   "layerOneTokens": 11219,
+   "toolsAndCampaignTokens": 22041,
+   "chars": {
+    "layerOne": 34828,
+    "campaign": 587,
+    "tools": 53134
+   }
+  },
+  {
+   "variant": "c",
+   "dump": "requests/c-t1.request.json",
+   "massTokens": 33984,
+   "layerOneTokens": 11943,
+   "toolsAndCampaignTokens": 22041,
+   "chars": {
+    "layerOne": 37138,
+    "campaign": 587,
+    "tools": 53134
+   }
+  },
+  {
+   "variant": "d0",
+   "dump": "requests/d-t1-b1ad1f39.request.json",
+   "massTokens": 34220,
+   "layerOneTokens": 12179,
+   "toolsAndCampaignTokens": 22041,
+   "chars": {
+    "layerOne": 37866,
+    "campaign": 587,
+    "tools": 53134
+   }
+  },
+  {
+   "variant": "d",
+   "dump": "requests/d-t5.request.json",
+   "massTokens": 34616,
+   "layerOneTokens": 12392,
+   "toolsAndCampaignTokens": 22224,
+   "chars": {
+    "layerOne": 38557,
+    "campaign": 587,
+    "tools": 53647
+   }
+  },
+  {
+   "variant": "bp",
+   "dump": "requests/bp-t1.request.json",
+   "massTokens": 33769,
+   "layerOneTokens": 11545,
+   "toolsAndCampaignTokens": 22224,
+   "chars": {
+    "layerOne": 35848,
+    "campaign": 587,
+    "tools": 53647
+   }
+  },
+  {
+   "variant": "e",
+   "dump": "requests/e-t1.request.json",
+   "massTokens": 33579,
+   "layerOneTokens": 11355,
+   "toolsAndCampaignTokens": 22224,
+   "chars": {
+    "layerOne": 35270,
+    "campaign": 587,
+    "tools": 53647
+   }
+  },
+  {
+   "variant": "f",
+   "dump": "requests/f-t1-dry.request.json",
+   "massTokens": 33590,
+   "layerOneTokens": 11366,
+   "toolsAndCampaignTokens": 22224,
+   "chars": {
+    "layerOne": 35312,
+    "campaign": 587,
+    "tools": 53647
+   }
+  }
+ ],
+ "whole": {
+  "dump": "requests/e-t1.request.json",
+  "haikuTokens": 39936
+ }
+}

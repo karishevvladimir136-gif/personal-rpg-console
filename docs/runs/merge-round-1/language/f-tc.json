@@ -1,0 +1,136 @@
+{
+ "variant": "f",
+ "variantWhat": "the owner's instruction in place of the register and voice blocks",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 21271,
+ "narration": "Bess turns the lock key on its cord and looks out at the water.\n\n\"A lighter took them. Only lightermen tie that hitch, and that scrape sits at a lighter's gunwale. A lighter can't leave the Basin without coming through my lock. So it went through tonight, or it's still tied up somewhere in the Basin.\"\n\nShe nods toward the crate with the chalk mark.\n\n\"I don't know that mark. O.H.P. It's not one of ours.\"\n\n\"Two ways. We walk the quay now and look for a lighter riding low with fresh wet rope. Or we go up to the lock and see who I let through after six. The quay is closer. The lock tells us more. Which one?\"",
+ "words": 120,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the quay for a low-riding lighter",
+   "Go up to the lock and check who passed"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (c1ec8f91-2134-57c3-94c7-209efbcfbce1). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess turns the lock key on its cord and looks out at the water.\n\n\"A lighter took them. Only lightermen tie that hitch, and that scrape sits at a lighter's gunwale. A lighter can't leave the Basin without coming through my lock. So it went through tonight, or it's still tied up somewhere in the Basin.\"\n\nShe nods toward the crate with the chalk mark.\n\n\"I don't know that mark. O.H.P. It's not one of ours.\"\n\n\"Two ways. We walk the quay now and look for a lighter riding low with fresh wet rope. Or we go up to the lock and see who I let through after six. The quay is closer. The lock tells us more. Which one?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Talking with Bess by the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"c1ec8f91-2134-57c3-94c7-209efbcfbce1\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Walk the quay for a low-riding lighter\",\"Go up to the lock and check who passed\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 667
+    },
+    {
+     "type": "text",
+     "chars": 611,
+     "text": "Bess turns the lock key on its cord and looks out at the water.\n\n\"A lighter took them. Only lightermen tie that hitch, and that scrape sits at a lighter's gunwale. A lighter can't leave the Basin without coming through my lock. So it went through tonight, or it's still tied up somewhere in the Basin.\"\n\nShe nods toward the crate with the chalk mark.\n\n\"I don't know that mark. O.H.P. It's not one of ours.\"\n\n\"Two ways. We walk the quay now and look for a lighter riding low with fresh wet rope. Or we go up to the lock and see who I let through after six. The quay is closer. The lock tells us more. Which one?\""
+    },
+    {
+     "type": "tool_use",
+     "chars": 394,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 55,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 231,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "suspected_leak",
+   "detail": "turns the lock key on its cord"
+  }
+ ],
+ "prompt": {
+  "chars": 39883,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": true,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

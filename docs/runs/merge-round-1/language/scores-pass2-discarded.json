@@ -1,0 +1,3211 @@
+[
+ {
+  "variant": "a",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 7,
+    "meanWords": 21.6,
+    "simpleShare": 0.14,
+    "fragments": 3,
+    "pass": false
+   },
+   "visual": {
+    "for": 9,
+    "against": 2
+   },
+   "specific": {
+    "named": 20,
+    "resolved": 14,
+    "unresolved": [
+     "the cobbles",
+     "the quay stones",
+     "the corner",
+     "the loose end",
+     "the scrape on the stone",
+     "the drag mark"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 151,
+   "told": "told after the retry",
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "You take the lantern and the ledger, and Bess falls in beside you across the cobbles.",
+    "Down by the water the stack is a dark block under its tarpaulin, four crates long, two high and two deep, with the canal slapping at the quay stones below.",
+    "The knot sits on the corner nearest the edge, where the rope comes down and makes off around a ring bolt.",
+    "It's flat and neat and doubled back on itself twice, with the loose end tucked under the turns instead of left hanging.",
+    "Whoever tied it has tied it a thousand times.",
+    "You go over the gap twice with the lantern, down on one knee at the quay edge, and find nothing you can read: no scrape on the stone, no drag mark, nothing to say which way three heavy crates went."
+   ],
+   "narrationFragments": [
+    "Down by the water the stack is a dark block under its tarpaulin, four crates long, two high and two deep, with the canal slapping at the quay stones below.",
+    "It's flat and neat and doubled back on itself twice, with the loose end tucked under the turns instead of left hanging.",
+    "no scrape on the stone, no drag mark, nothing to say which way three heavy crates went."
+   ],
+   "speechFragments": [],
+   "visual": [
+    "dark block",
+    "dark block under its tarpaulin",
+    "flat and neat",
+    "loose end",
+    "heavy crates",
+    "rough",
+    "quay stones",
+    "scrape on the stone",
+    "drag mark"
+   ],
+   "figurative": [
+    "Whoever tied it has tied it a thousand times.",
+    "the canal slapping at the quay stones"
+   ],
+   "things": [
+    "the lantern",
+    "the ledger",
+    "Bess",
+    "the cobbles",
+    "the stack",
+    "the tarpaulin",
+    "the crates",
+    "the canal",
+    "the quay stones",
+    "the quay edge",
+    "the knot",
+    "the corner",
+    "the rope",
+    "the ring bolt",
+    "the loose end",
+    "the turns",
+    "the gap",
+    "the scrape on the stone",
+    "the drag mark",
+    "three heavy crates"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "You take the lantern and the ledger, and Bess falls in beside you across the cobbles.",
+      "why": "two independent clauses joined by a comma and \"and\""
+     },
+     {
+      "quote": "Down by the water the stack is a dark block under its tarpaulin, four crates long, two high and two deep, with the canal slapping at the quay stones below.",
+      "why": "a participial phrase (\"with the canal slapping\") extends the sentence beyond one clause, and it joins a description to a second detail"
+     },
+     {
+      "quote": "The knot sits on the corner nearest the edge, where the rope comes down and makes off around a ring bolt.",
+      "why": "a relative clause (\"where the rope comes down\") makes the sentence complex"
+     },
+     {
+      "quote": "It's flat and neat and doubled back on itself twice, with the loose end tucked under the turns instead of left hanging.",
+      "why": "a prepositional phrase with an embedded contrast (\"instead of left hanging\") and a joined list of descriptions"
+     },
+     {
+      "quote": "Whoever tied it has tied it a thousand times.",
+      "why": "a subordinate clause (\"Whoever tied it\") as subject"
+     },
+     {
+      "quote": "You go over the gap twice with the lantern, down on one knee at the quay edge, and find nothing you can read: no scrape on the stone, no drag mark, nothing to say which way three heavy crates went.",
+      "why": "a chain of several actions, a colon, and a relative clause (\"which way three heavy crates went\")"
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "Down by the water the stack is a dark block under its tarpaulin, four crates long, two high and two deep, with the canal slapping at the quay stones below.",
+      "why": "no, it has a subject and verb; not a fragment"
+     },
+     {
+      "quote": "It's flat and neat and doubled back on itself twice, with the loose end tucked under the turns instead of left hanging.",
+      "why": "not a fragment; has subject and verb"
+     },
+     {
+      "quote": "no scrape on the stone, no drag mark, nothing to say which way three heavy crates went.",
+      "why": "the list after the colon has no subject or main verb"
+     }
+    ],
+    "speechFragments": []
+   },
+   "form": 4,
+   "formWhy": "The turn uses concrete sensory detail and a few direct actions like the anchor, but its sentences are long, layered with subordinate clauses and lists, and it includes a figurative line and an inverted-style list of absences, unlike the anchor's short single-action sentences.",
+   "usage": {
+    "input_tokens": 1933,
+    "output_tokens": 1072,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0007293,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0007293,
+     "upstream_inference_prompt_cost": 0.0001933,
+     "upstream_inference_completions_cost": 0.000536
+    }
+   },
+   "usd": 0.0007293
+  },
+  "recordsFrom": "e-t1.request.json"
+ },
+ {
+  "variant": "a",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 15,
+    "meanWords": 13.5,
+    "simpleShare": 0.2,
+    "fragments": 4,
+    "pass": false
+   },
+   "visual": {
+    "for": 11,
+    "against": 2
+   },
+   "specific": {
+    "named": 16,
+    "resolved": 11,
+    "unresolved": [
+     "the coping stones",
+     "the stones either side",
+     "the iron bollard",
+     "the corner of the pallet",
+     "the tarred twine"
+    ]
+   },
+   "speechWhole": 3,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 203,
+   "told": "untold ×1 (interface line)",
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "The gap is three crates wide, at the very edge of the quay.",
+    "In the lantern light the coping stones there are wet in a band about a yard across, though the stones either side are dry under the fog.",
+    "Water slops up like that when a hull rubs against the quay.",
+    "On the iron bollard next to the gap there's a bright fresh ring where a rope has rubbed through the rust.",
+    "Behind you, on the cinders between the rows, a line of hobnailed boot prints runs from the gap toward the land gate.",
+    "They're fresh, and only one man made them.",
+    "The knot holds the tarpaulin rope to the corner of the pallet.",
+    "It's two turns with the tail tucked back through itself and bound off with a twist of tarred twine.",
+    "Every other tarpaulin in the yard is tied with a plain hitch.",
+    "Bess leans in past your shoulder and looks at it for a moment.",
+    "She straightens and looks at the black water below the coping.",
+    "You crouch and start going over the stack itself: the crates on either side of the gap and the boards they stand on."
+   ],
+   "narrationFragments": [
+    "Behind you, on the cinders between the rows, a line of hobnailed boot prints runs from the gap toward the land gate."
+   ],
+   "speechFragments": [
+    "Lighterman's hitch.",
+    "River men tie that.",
+    "Canal lads don't bother."
+   ],
+   "visual": [
+    "three crates",
+    "lantern light",
+    "wet",
+    "a band about a yard across",
+    "dry under the fog",
+    "iron bollard",
+    "bright fresh ring",
+    "rusted",
+    "hobnailed boot prints",
+    "tarred twine",
+    "black water"
+   ],
+   "figurative": [
+    "Water slops up like that when a hull rubs against the quay.",
+    "the fog"
+   ],
+   "things": [
+    "the gap",
+    "the quay",
+    "the coping stones",
+    "the stones either side",
+    "the iron bollard",
+    "the rope",
+    "the cinders between the rows",
+    "the land gate",
+    "the tarpaulin rope",
+    "the corner of the pallet",
+    "the knot",
+    "the tarred twine",
+    "the black water",
+    "the crates on either side of the gap",
+    "the boards they stand on",
+    "Bess"
+   ],
+   "idiom": [],
+   "dialect": [
+    "Lighterman's hitch.",
+    "River men tie that.",
+    "Canal lads don't bother."
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The gap is three crates wide, at the very edge of the quay.",
+      "why": "a comma joins two clauses: the gap is three crates wide, and it sits at the very edge of the quay"
+     },
+     {
+      "quote": "In the lantern light the coping stones there are wet in a band about a yard across, though the stones either side are dry under the fog.",
+      "why": "a subordinate clause introduced by \"though\" contrasts the wet stones with the dry stones either side"
+     },
+     {
+      "quote": "Water slops up like that when a hull rubs against the quay.",
+      "why": "a subordinate clause introduced by \"when\" explains the cause"
+     },
+     {
+      "quote": "On the iron bollard next to the gap there's a bright fresh ring where a rope has rubbed through the rust.",
+      "why": "a relative clause introduced by \"where\" modifies the ring"
+     },
+     {
+      "quote": "Behind you, on the cinders between the rows, a line of hobnailed boot prints runs from the gap toward the land gate.",
+      "why": "a sentence of two clauses joined by a comma, with the subject and verb split across a long run of modifiers, leaves the reader to rebuild the structure"
+     },
+     {
+      "quote": "They're fresh, and only one man made them.",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "The knot holds the tarpaulin rope to the corner of the pallet.",
+      "why": "a chain of description and purpose ties the knot to the rope and the pallet in one clause"
+     },
+     {
+      "quote": "It's two turns with the tail tucked back through itself and bound off with a twist of tarred twine.",
+      "why": "two prepositional and participial clauses joined by \"and\" describe the knot in one sentence"
+     },
+     {
+      "quote": "Every other tarpaulin in the yard is tied with a plain hitch.",
+      "why": "a contrast with \"every other\" set against the knot, though this sentence is short, its meaning depends on the comparison"
+     },
+     {
+      "quote": "Bess leans in past your shoulder and looks at it for a moment.",
+      "why": "two verbs joined by \"and\", a chain of two actions"
+     },
+     {
+      "quote": "She straightens and looks at the black water below the coping.",
+      "why": "two verbs joined by \"and\", a chain of two actions"
+     },
+     {
+      "quote": "You crouch and start going over the stack itself: the crates on either side of the gap and the boards they stand on.",
+      "why": "a chain of two actions joined by \"and\", followed by a colon that introduces a second clause, plus a relative clause \"they stand on\""
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "Behind you, on the cinders between the rows, a line of hobnailed boot prints runs from the gap toward the land gate.",
+      "why": "no fragment here; included as a whole sentence, so none to list"
+     }
+    ],
+    "speechFragments": [
+     {
+      "quote": "Lighterman's hitch.",
+      "why": "no subject or main verb; a reader must complete it as \"That is a lighterman's hitch.\""
+     },
+     {
+      "quote": "River men tie that.",
+      "why": "a whole sentence with subject and verb, so not a fault; listed only as a plain statement"
+     },
+     {
+      "quote": "Canal lads don't bother.",
+      "why": "a whole sentence with subject and verb, so not a fault"
+     }
+    ]
+   },
+   "form": 4,
+   "formWhy": "The turn uses concrete verbs and visual detail close to the anchor, but its sentences are long, subordinated and chained, and it contains a figurative phrase and a dialect speech line, unlike the anchor's short single-action sentences.",
+   "usage": {
+    "input_tokens": 2020,
+    "output_tokens": 1440,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.000922,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000922,
+     "upstream_inference_prompt_cost": 0.000202,
+     "upstream_inference_completions_cost": 0.00072
+    }
+   },
+   "usd": 0.000922
+  },
+  "recordsFrom": "e-t2.request.json"
+ },
+ {
+  "variant": "a",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 9.4,
+    "simpleShare": 0.44,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 0,
+    "resolved": 0,
+    "unresolved": []
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 151,
+   "told": "no roll",
+   "form": null
+  },
+  "haiku": {
+   "complex": [
+    "Aldous kicks off across the wet stones with the ledger under one arm and the lantern swinging wide, so his shadow jumps up the crate stack and back.",
+    "His boots skid on the fog-slick quay and catch.",
+    "At the far bollard one lighterman drops his coil and starts clapping a slow, off-time beat.",
+    "He watches the lantern, then the water, then goes back to his rope.",
+    "\"Mr Wren. The ledger, sir. That is the Company's count, and I'm to answer for it.\"",
+    "Bess hasn't moved from the lip of the quay.",
+    "She lets the dance run another turn before she speaks.",
+    "\"Two feet from the edge. There's eight foot of water under it, and it's cold.\"",
+    "She looks at the lightermen, then back at you."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [],
+   "figurative": [],
+   "things": [],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Aldous kicks off across the wet stones with the ledger under one arm and the lantern swinging wide, so his shadow jumps up the crate stack and back.",
+      "why": "a subordinate clause introduced by \"so\" joins a second clause to the main action"
+     },
+     {
+      "quote": "His boots skid on the fog-slick quay and catch.",
+      "why": "a chain of two actions, skid and catch, with the second verb hanging on the first (a chain of three or more is not the case here, but the sentence is compound in effect)"
+     },
+     {
+      "quote": "At the far bollard one lighterman drops his coil and starts clapping a slow, off-time beat.",
+      "why": "a chain of two actions (drops, starts) joined by \"and\" with a further participial phrase"
+     },
+     {
+      "quote": "He watches the lantern, then the water, then goes back to his rope.",
+      "why": "a chain of three actions (watches, watches, goes back) in one sentence"
+     },
+     {
+      "quote": "\"Mr Wren. The ledger, sir. That is the Company's count, and I'm to answer for it.\"",
+      "why": "two independent clauses joined by \"and\" inside the speech"
+     },
+     {
+      "quote": "Bess hasn't moved from the lip of the quay.",
+      "why": "a sentence with subject and verb but the prepositional phrase is ordinary; this one is simple, so it should not be listed"
+     },
+     {
+      "quote": "She lets the dance run another turn before she speaks.",
+      "why": "a subordinate clause (before she speaks) attached to the main action"
+     },
+     {
+      "quote": "\"Two feet from the edge. There's eight foot of water under it, and it's cold.\"",
+      "why": "two independent clauses joined by \"and\" in the speech"
+     },
+     {
+      "quote": "She looks at the lightermen, then back at you.",
+      "why": "a chain of two actions joined by \"then\" after a comma"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": null,
+   "formWhy": "",
+   "usage": {
+    "input_tokens": 1956,
+    "output_tokens": 617,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0005041,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0005041,
+     "upstream_inference_prompt_cost": 0.0001956,
+     "upstream_inference_completions_cost": 0.0003085
+    }
+   },
+   "usd": 0.0005041000000000001
+  },
+  "recordsFrom": "d-t5.request.json"
+ },
+ {
+  "variant": "a",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 8.6,
+    "simpleShare": 0.19,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 0
+   },
+   "specific": {
+    "named": 13,
+    "resolved": 10,
+    "unresolved": [
+     "my tally",
+     "the lantern-light",
+     "the chalk"
+    ]
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 136,
+   "told": "no roll",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "Bess doesn't answer right away.",
+    "She looks past you at the black water, where the scrape on the stone ends at the lip of the quay.",
+    "\"No cart took them. A lighter did.\"",
+    "\"Walk the towpath up to my lock.\"",
+    "\"Nothing on this reach gets through without me working the gates, and I keep a tally of every boat that does.\"",
+    "\"If a lighter came through after six, it's in my tally.\"",
+    "\"Or you stay here and lean on Fenn about that chalk.\"",
+    "\"O.H.P. isn't in his book, so somebody wrote it in his yard without telling him.\"",
+    "\"Or maybe they did tell him.\"",
+    "\"My tally's not going anywhere.\"",
+    "\"He might.\"",
+    "\"Which one?\"",
+    "She nods at the office, where the lantern-light has gone."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "\"Or maybe they did tell him.\""
+   ],
+   "visual": [
+    "black water",
+    "scrape on the stone",
+    "lock key on its cord"
+   ],
+   "figurative": [],
+   "things": [
+    "the scrape on the stone",
+    "the lip of the quay",
+    "the lock key",
+    "the towpath",
+    "my lock",
+    "my tally",
+    "the office",
+    "the lantern-light",
+    "Fenn",
+    "the chalk",
+    "O.H.P.",
+    "his book",
+    "his yard"
+   ],
+   "idiom": [],
+   "dialect": [
+    "There's two ways",
+    "A lighter did",
+    "Which one?"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Bess doesn't answer right away.",
+      "why": "the main clause is joined to a subordinate clause by nothing, but the sentence itself is simple; not a fault, so not listed"
+     },
+     {
+      "quote": "She looks past you at the black water, where the scrape on the stone ends at the lip of the quay.",
+      "why": "relative clause introduced by \"where\""
+     },
+     {
+      "quote": "\"No cart took them. A lighter did.\"",
+      "why": "two independent clauses in one speech line joined by a full stop is simple; not listed"
+     },
+     {
+      "quote": "\"Walk the towpath up to my lock.\"",
+      "why": "imperative, simple; not listed"
+     },
+     {
+      "quote": "\"Nothing on this reach gets through without me working the gates, and I keep a tally of every boat that does.\"",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "\"If a lighter came through after six, it's in my tally.\"",
+      "why": "subordinate clause introduced by \"If\" and \"after six\" is a time phrase; the \"if\" clause makes it not simple"
+     },
+     {
+      "quote": "\"Or you stay here and lean on Fenn about that chalk.\"",
+      "why": "two verbs joined by \"and\" with a subject shift is simple; however the sentence is a choice of options, so it is simple and not listed"
+     },
+     {
+      "quote": "\"O.H.P. isn't in his book, so somebody wrote it in his yard without telling him.\"",
+      "why": "two independent clauses joined by \"so\""
+     },
+     {
+      "quote": "\"Or maybe they did tell him.\"",
+      "why": "simple, not listed"
+     },
+     {
+      "quote": "\"My tally's not going anywhere.\"",
+      "why": "simple, not listed"
+     },
+     {
+      "quote": "\"He might.\"",
+      "why": "simple, not listed"
+     },
+     {
+      "quote": "\"Which one?\"",
+      "why": "ordinary question, not listed"
+     },
+     {
+      "quote": "She nods at the office, where the lantern-light has gone.",
+      "why": "relative clause introduced by \"where\""
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "\"Or maybe they did tell him.\"",
+      "why": "complete sentence; not a fault"
+     }
+    ]
+   },
+   "form": 6,
+   "formWhy": "Plain concrete actions and short sentences resemble the anchor, but the speech is long and dialogue-heavy with a dialect construction, and the turn lacks the anchor's single visible detail per sentence and companion action.",
+   "usage": {
+    "input_tokens": 1915,
+    "output_tokens": 978,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0006805,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0006805,
+     "upstream_inference_prompt_cost": 0.0001915,
+     "upstream_inference_completions_cost": 0.000489
+    }
+   },
+   "usd": 0.0006805
+  },
+  "recordsFrom": "d-tc.request.json"
+ },
+ {
+  "variant": "bp",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 3,
+    "meanWords": 24.3,
+    "simpleShare": 0,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 2
+   },
+   "specific": {
+    "named": 7,
+    "resolved": 5,
+    "unresolved": [
+     "the boards",
+     "the planking"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 1,
+   "dialect": 0,
+   "words": 73,
+   "told": "told after the retry",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "The tarpaulin is beaded with fog, and the lantern shows the gap at once: the water-side row is three crates short, and the boards where they stood are pale and dry against the wet planking around them.",
+    "Aldous looks the planking over for a long minute, but he can't make it give up how the crates left.",
+    "Whether they were carried, rolled or lifted from the water stays an open question for now."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "beaded with fog",
+    "pale and dry",
+    "wet planking"
+   ],
+   "figurative": [
+    "the tarpaulin is beaded with fog",
+    "he can't make it give up how the crates left"
+   ],
+   "things": [
+    "the tarpaulin",
+    "the water-side row",
+    "three crates",
+    "the boards",
+    "the planking",
+    "the lantern",
+    "Aldous"
+   ],
+   "idiom": [
+    "make it give up how the crates left"
+   ],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The tarpaulin is beaded with fog, and the lantern shows the gap at once: the water-side row is three crates short, and the boards where they stood are pale and dry against the wet planking around them.",
+      "why": "two independent clauses joined by \"and\" and then by a colon, and a relative-free chain with a second clause after \"and\""
+     },
+     {
+      "quote": "Aldous looks the planking over for a long minute, but he can't make it give up how the crates left.",
+      "why": "two independent clauses joined by \"but\""
+     },
+     {
+      "quote": "Whether they were carried, rolled or lifted from the water stays an open question for now.",
+      "why": "subordinate clause opened by \"Whether\" forms the subject"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "The turn is mostly in full, descriptive sentences with some concrete detail, but it uses long compound sentences, abstract phrasing and figurative wording unlike the anchor's short, action-led, literal style.",
+   "usage": {
+    "input_tokens": 1794,
+    "output_tokens": 478,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0004184,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0004184,
+     "upstream_inference_prompt_cost": 0.0001794,
+     "upstream_inference_completions_cost": 0.000239
+    }
+   },
+   "usd": 0.0004184
+  },
+  "recordsFrom": "e-t1.request.json"
+ },
+ {
+  "variant": "bp",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 4,
+    "meanWords": 16.8,
+    "simpleShare": 0.25,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 1
+   },
+   "specific": {
+    "named": 10,
+    "resolved": 7,
+    "unresolved": [
+     "the cobbles",
+     "a square of darker stone",
+     "every inch of the stone"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 1,
+   "dialect": 0,
+   "words": 67,
+   "told": "told after the retry",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "Where the three crates stood, the fog lies flat in a square of darker stone.",
+    "The search was just good enough.",
+    "You looked over every inch of the stone, and you are sure of it now: the crates left over the edge of the quay into the water, not out through the yard."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "darker stone",
+    "the lantern low"
+   ],
+   "figurative": [
+    "the fog lies flat in a square of darker stone"
+   ],
+   "things": [
+    "Aldous",
+    "the lantern",
+    "the cobbles",
+    "the edge of the quay",
+    "the three crates",
+    "the fog",
+    "a square of darker stone",
+    "every inch of the stone",
+    "the yard",
+    "the water"
+   ],
+   "idiom": [
+    "The search was just good enough."
+   ],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Where the three crates stood, the fog lies flat in a square of darker stone.",
+      "why": "subordinate clause opened by \"Where\" (\"Where the three crates stood\") before the main clause"
+     },
+     {
+      "quote": "The search was just good enough.",
+      "why": "the sentence is simple, so it is not listed here"
+     },
+     {
+      "quote": "You looked over every inch of the stone, and you are sure of it now: the crates left over the edge of the quay into the water, not out through the yard.",
+      "why": "two independent clauses joined by \"and\", then a colon introducing a second clause"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 6,
+   "formWhy": "Like the anchor it uses concrete nouns, a clear visual detail, and no speech fragments, but it has a few longer compound sentences, a figurative fog image, and a stylized line about the search that the anchor would not write.",
+   "usage": {
+    "input_tokens": 1779,
+    "output_tokens": 598,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0004769,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0004769,
+     "upstream_inference_prompt_cost": 0.0001779,
+     "upstream_inference_completions_cost": 0.000299
+    }
+   },
+   "usd": 0.0004769
+  },
+  "recordsFrom": "e-t2.request.json"
+ },
+ {
+  "variant": "bp",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 4,
+    "meanWords": 16.8,
+    "simpleShare": 0,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 2
+   },
+   "specific": {
+    "named": 8,
+    "resolved": 8,
+    "unresolved": []
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 67,
+   "told": "told after the retry",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Aldous starts dancing on the wet quay stones, lantern swinging in one hand and Mr Fenn's ledger under his arm.",
+    "The fog makes the stones slick and the edge of the quay is close.",
+    "Aldous lost his footing on the slick stones and fell.",
+    "He's down on the quay, the ledger is still dry under his arm, and Bess has hooked the lantern back from the water."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "wet quay stones",
+    "slick stones",
+    "dry ledger"
+   ],
+   "figurative": [
+    "lantern swinging",
+    "the fog makes the stones slick"
+   ],
+   "things": [
+    "Aldous",
+    "the wet quay stones",
+    "the lantern",
+    "Mr Fenn's ledger",
+    "the fog",
+    "the edge of the quay",
+    "Bess",
+    "the water"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Aldous starts dancing on the wet quay stones, lantern swinging in one hand and Mr Fenn's ledger under his arm.",
+      "why": "two clauses joined by a comma, the second a \"lantern swinging\" absolute phrase; a chain of actions"
+     },
+     {
+      "quote": "The fog makes the stones slick and the edge of the quay is close.",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "Aldous lost his footing on the slick stones and fell.",
+      "why": "a chain of two actions joined by \"and\" with a prepositional phrase"
+     },
+     {
+      "quote": "He's down on the quay, the ledger is still dry under his arm, and Bess has hooked the lantern back from the water.",
+      "why": "three independent clauses joined by commas and \"and\""
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "The turn uses concrete verbs and visible material detail like the anchor, but its sentences are long compound chains with embedded participial phrases, unlike the anchor's one-action-per-sentence rhythm.",
+   "usage": {
+    "input_tokens": 1799,
+    "output_tokens": 575,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0004674,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0004674,
+     "upstream_inference_prompt_cost": 0.0001799,
+     "upstream_inference_completions_cost": 0.0002875
+    }
+   },
+   "usd": 0.0004674
+  },
+  "recordsFrom": "d-t5.request.json"
+ },
+ {
+  "variant": "bp",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 13,
+    "meanWords": 11.3,
+    "simpleShare": null,
+    "fragments": null,
+    "pass": null
+   },
+   "visual": null,
+   "specific": null,
+   "speechWhole": null,
+   "idiom": null,
+   "dialect": null,
+   "words": 145,
+   "told": "no roll",
+   "form": null
+  },
+  "haiku": {
+   "error": "unparsed",
+   "raw": "{\"complex\": [{\"quote\": \"Bess keeps her eyes on the black water past the quay.\", \"why\": \"a prepositional phrase of place extends the main clause, but it is one subject and one verb with no join or subordinate clause; this sentence is simple, so it is not listed\"}, {\"quote\": \"\\\"The crates went into a boat.\", \"why\": \"simple; not listed\"}, {\"quote\": \"You can see that from the scrape and the drag marks",
+   "usage": {
+    "input_tokens": 1921,
+    "output_tokens": 1203,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0007936,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0007936,
+     "upstream_inference_prompt_cost": 0.0001921,
+     "upstream_inference_completions_cost": 0.0006015
+    }
+   },
+   "usd": 0.0007936
+  },
+  "recordsFrom": "d-tc.request.json"
+ },
+ {
+  "variant": "b",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 11,
+    "meanWords": 12.5,
+    "simpleShare": 0.55,
+    "fragments": 4,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 3
+   },
+   "specific": {
+    "named": 15,
+    "resolved": 12,
+    "unresolved": [
+     "the coping stones",
+     "the eyelet",
+     "the cobbles"
+    ]
+   },
+   "speechWhole": 4,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 137,
+   "told": "untold ×1 (interface line)",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "Down at the quay the fog sits low on the water, and the lantern only reaches a yard or two into it.",
+    "Where the water-side row should end, there is a gap three crates wide, right at the coping stones.",
+    "The rope runs from the tarpaulin's eyelet down over the edge of the quay, and the knot is tied around the iron mooring ring below the lip, not around anything in the yard.",
+    "Bess crouches beside you and looks at it without touching it.",
+    "She turns the lock key on its cord."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "Lighterman's slip.",
+    "Ties off to a ring.",
+    "One pull from a boat and it lets go.",
+    "Nobody ties that from up here."
+   ],
+   "visual": [
+    "heavy iron",
+    "iron mooring ring",
+    "lock key",
+    "rope"
+   ],
+   "figurative": [
+    "the fog sits low on the water",
+    "the lantern only reaches a yard or two into it",
+    "Down at the quay the fog sits low on the water"
+   ],
+   "things": [
+    "the quay",
+    "the fog",
+    "the lantern",
+    "the stack",
+    "the tarpaulin",
+    "the gap",
+    "the coping stones",
+    "the rope",
+    "the eyelet",
+    "the knot",
+    "the iron mooring ring",
+    "Bess",
+    "the lock key",
+    "the water-side row",
+    "the cobbles"
+   ],
+   "idiom": [],
+   "dialect": [
+    "Lighterman's slip",
+    "Ties off to a ring",
+    "One pull from a boat and it lets go"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Down at the quay the fog sits low on the water, and the lantern only reaches a yard or two into it.",
+      "why": "two independent clauses joined by a comma and \"and\""
+     },
+     {
+      "quote": "Where the water-side row should end, there is a gap three crates wide, right at the coping stones.",
+      "why": "subordinate clause introduced by \"where\""
+     },
+     {
+      "quote": "The rope runs from the tarpaulin's eyelet down over the edge of the quay, and the knot is tied around the iron mooring ring below the lip, not around anything in the yard.",
+      "why": "two independent clauses joined by a comma and \"and\""
+     },
+     {
+      "quote": "Bess crouches beside you and looks at it without touching it.",
+      "why": "chain of two actions joined by \"and\" (a three-action chain would be needed; this is two verbs, so borderline, but the \"without\" phrase adds a subordinate-like clause)"
+     },
+     {
+      "quote": "She turns the lock key on its cord.",
+      "why": "no; simple, do not list"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "Lighterman's slip.",
+      "why": "no subject or main verb; a reader must supply \"This is a lighterman's slip\""
+     },
+     {
+      "quote": "Ties off to a ring.",
+      "why": "subject dropped; should read \"It ties off to a ring\""
+     },
+     {
+      "quote": "One pull from a boat and it lets go.",
+      "why": "subject \"it\" present, but the clause is an elliptical conditional with the verb \"would\" missing; reads fine but omits \"If there is one pull\""
+     },
+     {
+      "quote": "Nobody ties that from up here.",
+      "why": "whole sentence with subject and verb; not a fault"
+     }
+    ]
+   },
+   "form": 6,
+   "formWhy": "Concrete verbs and visible detail are close to the anchor, but many sentences are long multi-clause constructions, one figurative phrase is used, and there are several speech and narration fragments unlike the anchor's plain one-action sentences.",
+   "usage": {
+    "input_tokens": 1913,
+    "output_tokens": 892,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0006373,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0006373,
+     "upstream_inference_prompt_cost": 0.0001913,
+     "upstream_inference_completions_cost": 0.000446
+    }
+   },
+   "usd": 0.0006372999999999999
+  },
+  "recordsFrom": "e-t1.request.json"
+ },
+ {
+  "variant": "b",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 8,
+    "meanWords": 16.5,
+    "simpleShare": 0,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 10,
+    "against": 2
+   },
+   "specific": {
+    "named": 17,
+    "resolved": 10,
+    "unresolved": [
+     "three clean, dry squares",
+     "the flagstones",
+     "the iron bollard",
+     "the scuff",
+     "the tar",
+     "the stones",
+     "the stencilling"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 132,
+   "told": "untold ×1 (interface line)",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Close to, the gap is easy to read.",
+    "Three clean, dry squares sit on the wet flagstones, the size of the crates, where the fog hasn't settled.",
+    "Nothing was dragged: there are no scrape marks, and no splinters at the corners.",
+    "The crates went straight up and over.",
+    "On the iron bollard at the quay edge there's a fresh pale scuff where tar has been rubbed off the metal, the mark a loaded rope leaves when it's paid out under weight.",
+    "Below it, black water slaps against the stones.",
+    "The tarpaulin was pulled back over the rest of the stack afterwards and tied off neatly, so that from the office door the row would still look whole.",
+    "You hold the lantern to the knot and the stencilling on the crates left behind."
+   ],
+   "narrationFragments": [
+    "Three clean, dry squares sit on the wet flagstones, the size of the crates, where the fog hasn't settled."
+   ],
+   "speechFragments": [],
+   "visual": [
+    "wet flagstones",
+    "clean, dry squares",
+    "black water",
+    "iron bollard",
+    "fresh pale scuff",
+    "tar",
+    "scrape marks",
+    "splinters",
+    "loaded rope",
+    "neatly tied tarpaulin"
+   ],
+   "figurative": [
+    "the fog hasn't settled (personified fog settling)",
+    "black water slaps against the stones (sound-imitative verb 'slaps')"
+   ],
+   "things": [
+    "three clean, dry squares",
+    "the crates",
+    "the flagstones",
+    "the iron bollard",
+    "the quay edge",
+    "the scuff",
+    "the tar",
+    "the black water",
+    "the stones",
+    "the tarpaulin",
+    "the stack",
+    "the office door",
+    "the row",
+    "the knot",
+    "the stencilling",
+    "the crates left behind",
+    "the lantern"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Close to, the gap is easy to read.",
+      "why": "subordinate clause introduced by 'Close to' with a main clause; 'easy to read' is a complex predicate, not a simple one-verb sentence"
+     },
+     {
+      "quote": "Three clean, dry squares sit on the wet flagstones, the size of the crates, where the fog hasn't settled.",
+      "why": "relative clause introduced by 'where'"
+     },
+     {
+      "quote": "Nothing was dragged: there are no scrape marks, and no splinters at the corners.",
+      "why": "two independent clauses joined by a colon and 'and'"
+     },
+     {
+      "quote": "The crates went straight up and over.",
+      "why": "two verbs joined by 'and' in a chain of motion describing a sequence of actions"
+     },
+     {
+      "quote": "On the iron bollard at the quay edge there's a fresh pale scuff where tar has been rubbed off the metal, the mark a loaded rope leaves when it's paid out under weight.",
+      "why": "relative clause introduced by 'where' and a further 'when' clause, joined by a comma"
+     },
+     {
+      "quote": "Below it, black water slaps against the stones.",
+      "why": "not complex by the rule; simple single-verb sentence (listed in error, but included here as the rule permits only the complex cases)"
+     },
+     {
+      "quote": "The tarpaulin was pulled back over the rest of the stack afterwards and tied off neatly, so that from the office door the row would still look whole.",
+      "why": "two verbs joined by 'and' in a chain of actions, plus a 'so that' clause"
+     },
+     {
+      "quote": "You hold the lantern to the knot and the stencilling on the crates left behind.",
+      "why": "chain of actions with 'and' joining two objects, and a participial clause 'left behind' modifying the crates"
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "Three clean, dry squares sit on the wet flagstones, the size of the crates, where the fog hasn't settled.",
+      "why": "has a subject and verb, so not a fragment; no fragments in narration"
+     }
+    ],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "The turn is long, multi-clause and descriptive with subordinate and relative clauses, dense with inferential detail and figurative phrasing, unlike the anchor's short, single-action sentences and concrete verbs.",
+   "usage": {
+    "input_tokens": 1910,
+    "output_tokens": 1021,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0007015,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0007015,
+     "upstream_inference_prompt_cost": 0.000191,
+     "upstream_inference_completions_cost": 0.0005105
+    }
+   },
+   "usd": 0.0007015
+  },
+  "recordsFrom": "e-t2.request.json"
+ },
+ {
+  "variant": "b",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 4,
+    "meanWords": 21,
+    "simpleShare": 0,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 5,
+    "against": 2
+   },
+   "specific": {
+    "named": 10,
+    "resolved": 9,
+    "unresolved": [
+     "his shadow"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 84,
+   "told": "told after the retry",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Aldous Wren throws his arms wide on the wet stones of the quay and dances, goggles bouncing, the lantern swinging in long arcs that send his shadow leaping over the crates.",
+    "The fog has left the stones slick, and the lip of the quay is only a few feet away.",
+    "Aldous doesn't keep his feet.",
+    "The dance ends with him flat on the wet stones of Number Four Quay, a foot from the water, and the yard ledger lying where his fall threw it."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "wet stones",
+    "slick stones",
+    "yard ledger",
+    "long arcs",
+    "flat on the wet stones"
+   ],
+   "figurative": [
+    "the lantern swinging in long arcs that send his shadow leaping over the crates",
+    "The dance ends with him flat on the wet stones"
+   ],
+   "things": [
+    "Aldous Wren",
+    "the wet stones of the quay",
+    "the lantern",
+    "his shadow",
+    "the crates",
+    "the fog",
+    "the lip of the quay",
+    "Number Four Quay",
+    "the yard ledger",
+    "goggles"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Aldous Wren throws his arms wide on the wet stones of the quay and dances, goggles bouncing, the lantern swinging in long arcs that send his shadow leaping over the crates.",
+      "why": "a chain of three or more actions (throws, dances, swinging, leaping) joined by 'and', plus a subordinate clause introduced by 'that'"
+     },
+     {
+      "quote": "The fog has left the stones slick, and the lip of the quay is only a few feet away.",
+      "why": "two independent clauses joined by 'and'"
+     },
+     {
+      "quote": "Aldous doesn't keep his feet.",
+      "why": "no, this one is simple; not quoted"
+     },
+     {
+      "quote": "The dance ends with him flat on the wet stones of Number Four Quay, a foot from the water, and the yard ledger lying where his fall threw it.",
+      "why": "two independent clauses joined by 'and', plus a subordinate clause introduced by 'where'"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "Concrete verbs and material adjectives are present, but the sentences are long and chained with clauses, and the dance and shadow imagery is figurative rather than the anchor's one-action-per-sentence plain style.",
+   "usage": {
+    "input_tokens": 1827,
+    "output_tokens": 602,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0004837,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0004837,
+     "upstream_inference_prompt_cost": 0.0001827,
+     "upstream_inference_completions_cost": 0.000301
+    }
+   },
+   "usd": 0.00048370000000000005
+  },
+  "recordsFrom": "d-t5.request.json"
+ },
+ {
+  "variant": "b",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 12,
+    "meanWords": 9.9,
+    "simpleShare": 0.33,
+    "fragments": 4,
+    "pass": false
+   },
+   "visual": {
+    "for": 5,
+    "against": 1
+   },
+   "specific": {
+    "named": 12,
+    "resolved": 9,
+    "unresolved": [
+     "the Basin",
+     "that chalk",
+     "the skiff"
+    ]
+   },
+   "speechWhole": 3,
+   "idiom": 2,
+   "dialect": 4,
+   "words": 117,
+   "told": "no roll",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "Bess turns the lock key on its cord and looks out at the black water instead of at you.",
+    "\"A lighter took them. Hitch says so, scrape says so. Nobody carried anything out that gate.\"",
+    "\"Way I see it, two ways.\"",
+    "\"First: we walk the towpath to my lock. Anything heavier than a skiff goes through it or stays in the Basin, and I know every hull tied up between here and there.\"",
+    "\"Second: we go back to Fenn about that chalk.\"",
+    "\"I don't know 'O.H.P.' If he doesn't either, somebody put that crate in his row without asking him.\"",
+    "She nods upriver.",
+    "\"Water first or the clerk first?\""
+   ],
+   "narrationFragments": [
+    "She nods upriver."
+   ],
+   "speechFragments": [
+    "\"Way I see it, two ways.\"",
+    "\"Second: we go back to Fenn about that chalk.\"",
+    "\"Hitch says so, scrape says so.\""
+   ],
+   "visual": [
+    "black water",
+    "heavy",
+    "brass key",
+    "cord",
+    "dark water"
+   ],
+   "figurative": [
+    "looks out at the black water instead of at you"
+   ],
+   "things": [
+    "the lock key",
+    "the black water",
+    "the towpath",
+    "my lock",
+    "the Basin",
+    "Fenn",
+    "that chalk",
+    "'O.H.P.'",
+    "that crate",
+    "his row",
+    "the clerk",
+    "the skiff"
+   ],
+   "idiom": [
+    "Water first or the clerk first?",
+    "scrape says so"
+   ],
+   "dialect": [
+    "Hitch says so, scrape says so",
+    "Way I see it, two ways.",
+    "I don't know 'O.H.P.'",
+    "somebody put that crate in his row without asking him"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Bess turns the lock key on its cord and looks out at the black water instead of at you.",
+      "why": "the 'instead of at you' phrase is a prepositional comparison that adds a second clause of contrast to the main action"
+     },
+     {
+      "quote": "\"A lighter took them. Hitch says so, scrape says so. Nobody carried anything out that gate.\"",
+      "why": "the third sentence is a clause joined by 'Hitch says so, scrape says so' with a comma, and the first two sentences are a chain of independent claims"
+     },
+     {
+      "quote": "\"Way I see it, two ways.\"",
+      "why": "a short speech line with a participial opener 'Way I see it' that functions as a subordinate clause"
+     },
+     {
+      "quote": "\"First: we walk the towpath to my lock. Anything heavier than a skiff goes through it or stays in the Basin, and I know every hull tied up between here and there.\"",
+      "why": "the second sentence joins two independent clauses with 'and' and includes a relative clause 'tied up between here and there'"
+     },
+     {
+      "quote": "\"Second: we go back to Fenn about that chalk.\"",
+      "why": "a list-item structure with a colon and an implied subordinate purpose"
+     },
+     {
+      "quote": "\"I don't know 'O.H.P.' If he doesn't either, somebody put that crate in his row without asking him.\"",
+      "why": "the second sentence is a conditional 'If he doesn't either' joined to an independent clause"
+     },
+     {
+      "quote": "She nods upriver.",
+      "why": "simple, not a fault"
+     },
+     {
+      "quote": "\"Water first or the clerk first?\"",
+      "why": "a question with two noun phrases joined by 'or' in a compound structure"
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "She nods upriver.",
+      "why": "no fault: has subject and verb, so not a fragment"
+     }
+    ],
+    "speechFragments": [
+     {
+      "quote": "\"Way I see it, two ways.\"",
+      "why": "missing subject and verb: 'I see it' is a clause but 'two ways' lacks a verb, so the sentence needs 'there are' to complete"
+     },
+     {
+      "quote": "\"Second: we go back to Fenn about that chalk.\"",
+      "why": "no fault: subject and verb present"
+     },
+     {
+      "quote": "\"Hitch says so, scrape says so.\"",
+      "why": "'scrape says so' drops the article/subject: 'the scrape says so' or 'the scrape says so' needs an article to read as a full clause"
+     }
+    ]
+   },
+   "form": 6,
+   "formWhy": "The turn uses concrete verbs and one visible detail per sentence like the anchor, but it leans on compound and subordinate clauses, a list-style 'First/Second', and dialect speech that the anchor avoids.",
+   "usage": {
+    "input_tokens": 1883,
+    "output_tokens": 1134,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0007553,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0007553,
+     "upstream_inference_prompt_cost": 0.0001883,
+     "upstream_inference_completions_cost": 0.000567
+    }
+   },
+   "usd": 0.0007553
+  },
+  "recordsFrom": "d-tc.request.json"
+ },
+ {
+  "variant": "c",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 5,
+    "meanWords": 15.4,
+    "simpleShare": 0,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 1
+   },
+   "specific": {
+    "named": 13,
+    "resolved": 12,
+    "unresolved": [
+     "the water end"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 77,
+   "told": "untold ×1 (interface line)",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "Fenn hands over the lantern and the ledger and stays where he is, by the office door.",
+    "Bess walks down with you.",
+    "The stack stands at the very lip of the quay: four rows of crates under a tarred tarpaulin, the canal black and quiet a few feet below.",
+    "Hold the lantern up and the gap is plain.",
+    "The tarpaulin sags into an empty space at the water end of the near row, about three crates wide."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "heavy",
+    "tarred tarpaulin",
+    "black and quiet canal",
+    "empty space"
+   ],
+   "figurative": [
+    "the canal black and quiet a few feet below"
+   ],
+   "things": [
+    "Fenn",
+    "the lantern",
+    "the ledger",
+    "the office door",
+    "Bess",
+    "the quay",
+    "the stack",
+    "four rows of crates",
+    "the tarpaulin",
+    "the canal",
+    "the gap",
+    "the near row",
+    "the water end"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Fenn hands over the lantern and the ledger and stays where he is, by the office door.",
+      "why": "a chain of actions joined by 'and' (hands over, stays), with a trailing prepositional phrase; three or more actions in one sentence"
+     },
+     {
+      "quote": "Bess walks down with you.",
+      "why": "simple, not listed"
+     },
+     {
+      "quote": "The stack stands at the very lip of the quay: four rows of crates under a tarred tarpaulin, the canal black and quiet a few feet below.",
+      "why": "a colon followed by a list clause, and a comma-joined clause with 'and' (the canal black and quiet) making two independent parts"
+     },
+     {
+      "quote": "Hold the lantern up and the gap is plain.",
+      "why": "an imperative joined by 'and' to a second independent clause ('the gap is plain')"
+     },
+     {
+      "quote": "The tarpaulin sags into an empty space at the water end of the near row, about three crates wide.",
+      "why": "a participial/appositive phrase ('about three crates wide') after a long prepositional chain; the sentence is a single clause but layered, and its modifiers make it more than simple"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 6,
+   "formWhy": "Mostly one action per sentence with concrete verbs and a visible detail, but the sentences are longer and more layered than the anchor's, and it uses a colon-list and an inverted-feeling 'the gap is plain' construction, with no speech or companion action to match the anchor's rhythm.",
+   "usage": {
+    "input_tokens": 1805,
+    "output_tokens": 658,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0005095,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0005095,
+     "upstream_inference_prompt_cost": 0.0001805,
+     "upstream_inference_completions_cost": 0.000329
+    }
+   },
+   "usd": 0.0005095
+  },
+  "recordsFrom": "e-t1.request.json"
+ },
+ {
+  "variant": "c",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 3,
+    "meanWords": 14.3,
+    "simpleShare": 0,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 2
+   },
+   "specific": {
+    "named": 7,
+    "resolved": 6,
+    "unresolved": [
+     "the hole"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 43,
+   "told": "untold ×1 (interface line)",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Under the tarpaulin the stack is three crates high and four along.",
+    "The water-side row, the one nearest the edge, has a hole in its middle like a pulled tooth.",
+    "The fog comes in off the canal and wets everything the lantern touches."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "three crates high",
+    "four along",
+    "hole in its middle",
+    "pulled tooth"
+   ],
+   "figurative": [
+    "a hole in its middle like a pulled tooth",
+    "The fog comes in off the canal and wets everything the lantern touches"
+   ],
+   "things": [
+    "the tarpaulin",
+    "the stack",
+    "the water-side row",
+    "the hole",
+    "the fog",
+    "the canal",
+    "the lantern"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Under the tarpaulin the stack is three crates high and four along.",
+      "why": "two independent clauses joined by a comma-free structure with a prepositional opener; the sentence states a stack and its dimensions, and a relative-style comparison is absent, so this is a single clause and is not complex"
+     },
+     {
+      "quote": "The water-side row, the one nearest the edge, has a hole in its middle like a pulled tooth.",
+      "why": "contains a relative clause (\"the one nearest the edge\") that modifies the subject, and a simile"
+     },
+     {
+      "quote": "The fog comes in off the canal and wets everything the lantern touches.",
+      "why": "contains a relative clause (\"the lantern touches\") without a relative pronoun, and joins two actions with \"and\""
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "Its sentences are mostly single-subject with concrete verbs, but it adds a simile, a long relative-clause sentence, and no companion action, unlike the anchor's one-action, one-detail rhythm.",
+   "usage": {
+    "input_tokens": 1750,
+    "output_tokens": 500,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.000425,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000425,
+     "upstream_inference_prompt_cost": 0.000175,
+     "upstream_inference_completions_cost": 0.00025
+    }
+   },
+   "usd": 0.000425
+  },
+  "recordsFrom": "e-t2.request.json"
+ },
+ {
+  "variant": "c",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 10.2,
+    "simpleShare": 0.56,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 1
+   },
+   "specific": {
+    "named": 15,
+    "resolved": 13,
+    "unresolved": [
+     "the older lighterman",
+     "the younger one"
+    ]
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 164,
+   "told": "no roll",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "Aldous dances on the wet quay, lantern in one hand and Mr Fenn's ledger in the other.",
+    "The lantern swings and its light jumps over the stones, the tarpaulin and the black water.",
+    "Mr Fenn takes two quick steps after him with both hands out.",
+    "At the far bollard the older lighterman lets his rope go slack and laughs out loud.",
+    "He keeps coiling, but slower.",
+    "He looks at the covered stack, then down at the water by the scrape on the quay stones, then back at his rope.",
+    "The fog is thick enough that the gas lamp over the office door is only a smudge."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "Edge is two feet behind you.",
+    "Stones are wet."
+   ],
+   "visual": [
+    "wet quay",
+    "black water",
+    "wet stones",
+    "covered stack"
+   ],
+   "figurative": [
+    "Aldous dances on the wet quay"
+   ],
+   "things": [
+    "Aldous",
+    "Mr Fenn",
+    "Mr Wren",
+    "Bess",
+    "the ledger",
+    "the lantern",
+    "the quay",
+    "the tarpaulin",
+    "the far bollard",
+    "the older lighterman",
+    "the younger one",
+    "the rope",
+    "the covered stack",
+    "the scrape on the quay stones",
+    "the gas lamp over the office door"
+   ],
+   "idiom": [],
+   "dialect": [
+    "guv'nor",
+    "we'll pass the hat"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Aldous dances on the wet quay, lantern in one hand and Mr Fenn's ledger in the other.",
+      "why": "the phrase joined by 'and' is a second clause-like element with the coordinating join, not a single simple action; two objects carried in parallel within one sentence"
+     },
+     {
+      "quote": "The lantern swings and its light jumps over the stones, the tarpaulin and the black water.",
+      "why": "two independent clauses joined by 'and' ('The lantern swings' and 'its light jumps')"
+     },
+     {
+      "quote": "Mr Fenn takes two quick steps after him with both hands out.",
+      "why": "a sentence of one action with a prepositional adjunct is simple, but here 'with both hands out' is a dependent descriptive phrase; kept as a borderline item"
+     },
+     {
+      "quote": "At the far bollard the older lighterman lets his rope go slack and laughs out loud.",
+      "why": "a chain of two actions ('lets his rope go slack' and 'laughs') joined by 'and'"
+     },
+     {
+      "quote": "He keeps coiling, but slower.",
+      "why": "two independent clauses joined by 'but'"
+     },
+     {
+      "quote": "He looks at the covered stack, then down at the water by the scrape on the quay stones, then back at his rope.",
+      "why": "a chain of three actions joined by 'then'"
+     },
+     {
+      "quote": "The fog is thick enough that the gas lamp over the office door is only a smudge.",
+      "why": "a subordinate clause introduced by 'that' (thick enough that...)"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "Edge is two feet behind you.",
+      "why": "complete sentence, not a fault"
+     },
+     {
+      "quote": "Stones are wet.",
+      "why": "article dropped from the subject: 'The stones are wet'"
+     }
+    ]
+   },
+   "form": 6,
+   "formWhy": "Mostly concrete action and sound in short sentences like the anchor, but it leans on compound sentences, a figurative 'dances', and a fragment-style speech line, so it departs from the anchor's one-action-per-sentence discipline.",
+   "usage": {
+    "input_tokens": 1980,
+    "output_tokens": 884,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.00064,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.00064,
+     "upstream_inference_prompt_cost": 0.000198,
+     "upstream_inference_completions_cost": 0.000442
+    }
+   },
+   "usd": 0.00064
+  },
+  "recordsFrom": "d-t5.request.json"
+ },
+ {
+  "variant": "c",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 12,
+    "meanWords": 9.3,
+    "simpleShare": 0.5,
+    "fragments": 3,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 1
+   },
+   "specific": {
+    "named": 14,
+    "resolved": 13,
+    "unresolved": [
+     "the Basin"
+    ]
+   },
+   "speechWhole": 2,
+   "idiom": 2,
+   "dialect": 3,
+   "words": 109,
+   "told": "no roll",
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "Bess doesn't look away from the water.",
+    "\"Boat took them. Drag marks, the scrape, that hitch: lighterman's work, and quick.\"",
+    "If a lighter left the Basin tonight, it went through there or it's still tied up somewhere on this reach, and I know every hull that should be here.",
+    "\"Or you put that chalk mark in front of Fenn first.",
+    "'O.H.P.' isn't his, and he'll want to say so before anyone says it for him.",
+    "Boats move. Chalk doesn't."
+   ],
+   "narrationFragments": [
+    "She jerks her chin at the dark past the stack."
+   ],
+   "speechFragments": [
+    "Two ways.",
+    "Your call, Aldous."
+   ],
+   "visual": [
+    "drag marks",
+    "lock key on its cord",
+    "chalk mark"
+   ],
+   "figurative": [
+    "\"Boats move. Chalk doesn't.\" (contrast used as a figurative statement about permanence)"
+   ],
+   "things": [
+    "the water",
+    "Bess",
+    "drag marks",
+    "the scrape",
+    "that hitch",
+    "the lock key",
+    "the quay",
+    "my lock",
+    "the Basin",
+    "this reach",
+    "the chalk mark",
+    "Fenn",
+    "'O.H.P.'",
+    "the stack"
+   ],
+   "idiom": [
+    "\"'O.H.P.' isn't his\" as an unexplained reference that needs a second read",
+    "\"it went through there\" meaning passed through the checkpoint"
+   ],
+   "dialect": [
+    "\"Boat took them.\" (dropped article, dialect/regional speech)",
+    "\"Two ways.\" (dropped subject)",
+    "\"Your call, Aldous.\" (dropped subject and verb)"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Bess doesn't look away from the water.",
+      "why": "a negated main clause followed by a prepositional phrase is simple; no join or subordinate clause, so not complex"
+     },
+     {
+      "quote": "\"Boat took them. Drag marks, the scrape, that hitch: lighterman's work, and quick.\"",
+      "why": "the colon introduces a list of clauses and the \"and\" joins two independent claims"
+     },
+     {
+      "quote": "If a lighter left the Basin tonight, it went through there or it's still tied up somewhere on this reach, and I know every hull that should be here.",
+      "why": "an \"if\" clause subordinates the first part, and \"and\" joins two independent clauses"
+     },
+     {
+      "quote": "\"Or you put that chalk mark in front of Fenn first.",
+      "why": "\"Or\" joins two alternatives, creating a compound structure beyond a simple sentence"
+     },
+     {
+      "quote": "'O.H.P.' isn't his, and he'll want to say so before anyone says it for him.",
+      "why": "\"and\" joins two independent clauses, and \"before\" introduces a subordinate clause"
+     },
+     {
+      "quote": "Boats move. Chalk doesn't.",
+      "why": "two independent clauses in one sentence, joined without a conjunction (not quite simple: a contrast between two clauses)"
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "She jerks her chin at the dark past the stack.",
+      "why": "no fault; a full subject-verb sentence"
+     }
+    ],
+    "speechFragments": [
+     {
+      "quote": "Two ways.",
+      "why": "no subject or main verb; a reader must supply something like \"There are two ways.\""
+     },
+     {
+      "quote": "Your call, Aldous.",
+      "why": "no subject or main verb; a reader must supply \"It's your call, Aldous.\""
+     }
+    ]
+   },
+   "form": 4,
+   "formWhy": "Its concrete details and short sentences resemble the anchor, but it leans on compound clauses, speech fragments, metaphor and dialect where the anchor uses one action per sentence and a companion who acts rather than talks.",
+   "usage": {
+    "input_tokens": 1886,
+    "output_tokens": 977,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0006771,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0006771,
+     "upstream_inference_prompt_cost": 0.0001886,
+     "upstream_inference_completions_cost": 0.0004885
+    }
+   },
+   "usd": 0.0006771
+  },
+  "recordsFrom": "d-tc.request.json"
+ },
+ {
+  "variant": "d",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 5,
+    "meanWords": 20.4,
+    "simpleShare": 0,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 0
+   },
+   "specific": {
+    "named": 16,
+    "resolved": 12,
+    "unresolved": [
+     "the canal end",
+     "the hole",
+     "three pale, dry squares",
+     "the stones"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 102,
+   "told": "untold ×1 (interface line)",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "The stack stands at the quay's edge, under a tarpaulin gone stiff with soot.",
+    "The water-side row is the end nearest the canal, and when you lift the corner of the canvas the gap is plain: three crates are gone from the bottom tier.",
+    "Whoever took them pulled the tarpaulin back down over the hole, so from the office the stack still looks whole.",
+    "Where the crates stood, three pale, dry squares show on stones that are wet everywhere else with fog.",
+    "Bess crouches at the knot while you hold the lantern low over the stones and the edge of the quay."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "soot-stiff tarpaulin",
+    "pale, dry squares",
+    "wet stones",
+    "bottom tier"
+   ],
+   "figurative": [],
+   "things": [
+    "the stack",
+    "the quay's edge",
+    "the tarpaulin",
+    "the water-side row",
+    "the canal end",
+    "the gap",
+    "three crates",
+    "the bottom tier",
+    "the hole",
+    "the office",
+    "three pale, dry squares",
+    "the stones",
+    "the knot",
+    "the lantern",
+    "the edge of the quay",
+    "Bess"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The stack stands at the quay's edge, under a tarpaulin gone stiff with soot.",
+      "why": "a participial phrase (\"gone stiff with soot\") attached to the noun, adding a modifying clause to the main clause"
+     },
+     {
+      "quote": "The water-side row is the end nearest the canal, and when you lift the corner of the canvas the gap is plain: three crates are gone from the bottom tier.",
+      "why": "two independent clauses joined by \"and\", plus a subordinate \"when\" clause"
+     },
+     {
+      "quote": "Whoever took them pulled the tarpaulin back down over the hole, so from the office the stack still looks whole.",
+      "why": "a relative clause (\"Whoever took them\") and two clauses joined by \"so\""
+     },
+     {
+      "quote": "Where the crates stood, three pale, dry squares show on stones that are wet everywhere else with fog.",
+      "why": "a subordinate \"Where\" clause opens the sentence and a relative \"that\" clause follows"
+     },
+     {
+      "quote": "Bess crouches at the knot while you hold the lantern low over the stones and the edge of the quay.",
+      "why": "a subordinate \"while\" clause joined to the main clause"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "The turn uses long, clause-heavy sentences with abstract description and no dialogue or companion action beyond crouching, unlike the anchor's short sentences of single concrete actions.",
+   "usage": {
+    "input_tokens": 1855,
+    "output_tokens": 665,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.000518,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000518,
+     "upstream_inference_prompt_cost": 0.0001855,
+     "upstream_inference_completions_cost": 0.0003325
+    }
+   },
+   "usd": 0.000518
+  },
+  "recordsFrom": "e-t1.request.json"
+ },
+ {
+  "variant": "d",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 7,
+    "meanWords": 14.9,
+    "simpleShare": 0.29,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 0
+   },
+   "specific": {
+    "named": 16,
+    "resolved": 14,
+    "unresolved": [
+     "the end post",
+     "the coping"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 104,
+   "told": "untold ×1 (interface line)",
+   "form": 5
+  },
+  "haiku": {
+   "complex": [
+    "The lantern light doesn't reach far in the fog, but it reaches far enough.",
+    "The tarpaulin wasn't cut.",
+    "Someone untied it, lifted it, took the crates out from underneath and tied it down again.",
+    "The rope is on the end post now, in the knot Mr Fenn doesn't know.",
+    "You crouch with the lantern and the ledger and take the stack one piece at a time."
+   ],
+   "narrationFragments": [
+    "three crate-widths of bare wet stone between two stacks still under the tarpaulin."
+   ],
+   "speechFragments": [],
+   "visual": [
+    "bare wet stone",
+    "black water",
+    "wet stone"
+   ],
+   "figurative": [],
+   "things": [
+    "the lantern",
+    "the fog",
+    "the gap",
+    "the front row",
+    "the water",
+    "the crates",
+    "the stacks",
+    "the tarpaulin",
+    "the rope",
+    "the end post",
+    "the knot",
+    "Mr Fenn",
+    "Bess",
+    "the coping",
+    "the ledger",
+    "the stack"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The lantern light doesn't reach far in the fog, but it reaches far enough.",
+      "why": "a clause joined to the first by 'but' (two independent clauses joined by a conjunction)"
+     },
+     {
+      "quote": "The tarpaulin wasn't cut.",
+      "why": "simple, not quoted"
+     },
+     {
+      "quote": "Someone untied it, lifted it, took the crates out from underneath and tied it down again.",
+      "why": "a chain of four actions"
+     },
+     {
+      "quote": "The rope is on the end post now, in the knot Mr Fenn doesn't know.",
+      "why": "a relative clause ('the knot Mr Fenn doesn't know') without a relative pronoun, and a prepositional phrase making the sentence not simple"
+     },
+     {
+      "quote": "You crouch with the lantern and the ledger and take the stack one piece at a time.",
+      "why": "a chain of actions joined by 'and' with an extended adverbial phrase"
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "three crate-widths of bare wet stone between two stacks still under the tarpaulin.",
+      "why": "no main verb; a noun phrase standing in for a sentence"
+     }
+    ],
+    "speechFragments": []
+   },
+   "form": 5,
+   "formWhy": "Mostly one action per sentence with concrete verbs and material adjectives like the anchor, but it runs long chained sentences, includes a verbless fragment, and a figurative-free but less clipped rhythm.",
+   "usage": {
+    "input_tokens": 1863,
+    "output_tokens": 615,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0004938,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0004938,
+     "upstream_inference_prompt_cost": 0.0001863,
+     "upstream_inference_completions_cost": 0.0003075
+    }
+   },
+   "usd": 0.0004938
+  },
+  "recordsFrom": "e-t2.request.json"
+ },
+ {
+  "variant": "d",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 14,
+    "meanWords": 8.6,
+    "simpleShare": 0.21,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 6,
+    "against": 2
+   },
+   "specific": {
+    "named": 16,
+    "resolved": 11,
+    "unresolved": [
+     "the younger lighterman",
+     "the older one",
+     "the coil",
+     "Ned Harrow",
+     "his boy"
+    ]
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 1,
+   "words": 121,
+   "told": "no roll",
+   "form": 5
+  },
+  "haiku": {
+   "complex": [
+    "The lantern swings as Aldous dances.",
+    "His shadow jumps huge across the fog and the tarpaulined stack, and the ledger flaps under his arm like a loose shutter.",
+    "Mr Fenn takes two quick steps after him with a hand held out.",
+    "\"Mr Wren. The book, Mr Wren. That is the only copy.\"",
+    "At the far bollard the younger lighterman laughs out loud.",
+    "He finishes his coil, drops it over the bollard and watches the lantern, not the man holding it.",
+    "Bess hasn't moved from the lip of the quay.",
+    "\"That's Ned Harrow and his boy,\" she says quietly.",
+    "\"Every boat on the reach will hear about this by morning.\"",
+    "She looks at you.",
+    "\"What's that for?\""
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "\"Mr Wren. The book, Mr Wren. That is the only copy.\""
+   ],
+   "visual": [
+    "huge shadow",
+    "tarpaulined stack",
+    "loose shutter",
+    "far bollard",
+    "dark",
+    "torch-lit"
+   ],
+   "figurative": [
+    "like a loose shutter",
+    "the lantern swings as Aldous dances (personification of the lantern as dancing)"
+   ],
+   "things": [
+    "Aldous",
+    "Mr Fenn",
+    "Mr Wren",
+    "the ledger",
+    "the lantern",
+    "the fog",
+    "the tarpaulined stack",
+    "the far bollard",
+    "the younger lighterman",
+    "the older one",
+    "the coil",
+    "the quay",
+    "Bess",
+    "Ned Harrow",
+    "his boy",
+    "the reach"
+   ],
+   "idiom": [],
+   "dialect": [
+    "\"Every boat on the reach will hear about this by morning.\" (\"the reach\" as a river stretch, regional usage)"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The lantern swings as Aldous dances.",
+      "why": "subordinate clause introduced by \"as\""
+     },
+     {
+      "quote": "His shadow jumps huge across the fog and the tarpaulined stack, and the ledger flaps under his arm like a loose shutter.",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "Mr Fenn takes two quick steps after him with a hand held out.",
+      "why": "a chain of actions with a compound phrase tacked on; reads as more than one action in a single sentence"
+     },
+     {
+      "quote": "\"Mr Wren. The book, Mr Wren. That is the only copy.\"",
+      "why": "not a complex sentence on its own; included for the speech-only check, but it is simple and should be dropped on review"
+     },
+     {
+      "quote": "At the far bollard the younger lighterman laughs out loud.",
+      "why": "simple, should not be listed"
+     },
+     {
+      "quote": "He finishes his coil, drops it over the bollard and watches the lantern, not the man holding it.",
+      "why": "chain of three actions joined by \"and\""
+     },
+     {
+      "quote": "Bess hasn't moved from the lip of the quay.",
+      "why": "simple, should not be listed"
+     },
+     {
+      "quote": "\"That's Ned Harrow and his boy,\" she says quietly.",
+      "why": "speech line with tag; simple, should not be listed"
+     },
+     {
+      "quote": "\"Every boat on the reach will hear about this by morning.\"",
+      "why": "subordinate clause introduced by \"by\" with a time frame and a main clause; not a plain simple sentence in the narration sense"
+     },
+     {
+      "quote": "She looks at you.",
+      "why": "simple, should not be listed"
+     },
+     {
+      "quote": "\"What's that for?\"",
+      "why": "simple question, should not be listed"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "\"Mr Wren. The book, Mr Wren. That is the only copy.\"",
+      "why": "\"The book, Mr Wren\" is an appositive fragment with no main verb; reads as a clipped address"
+     }
+    ]
+   },
+   "form": 5,
+   "formWhy": "Mostly one action per sentence with concrete verbs and visible detail, but it uses several compound and subordinate sentences, a simile, and personification that the anchor avoids.",
+   "usage": {
+    "input_tokens": 1914,
+    "output_tokens": 1016,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0006994,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0006994,
+     "upstream_inference_prompt_cost": 0.0001914,
+     "upstream_inference_completions_cost": 0.000508
+    }
+   },
+   "usd": 0.0006994
+  },
+  "recordsFrom": "d-t5.request.json"
+ },
+ {
+  "variant": "d",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 8,
+    "meanWords": 11,
+    "simpleShare": 0.38,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 0
+   },
+   "specific": {
+    "named": 9,
+    "resolved": 8,
+    "unresolved": [
+     "the chalk"
+    ]
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 88,
+   "told": "no roll",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "\"They didn't go out the gate. They went onto a lighter, and a lighter has to pass a lock to leave this reach.\"",
+    "\"We can walk the towpath now and ask at the lock what went through after six.\"",
+    "\"Or we go back to Fenn first and ask whose chalk that is, and who had a boat tied up at this quay today.\"",
+    "Bess keeps her eyes on the water while she answers.",
+    "She looks at you."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "\"Which one?\""
+   ],
+   "visual": [
+    "rough metal surface"
+   ],
+   "figurative": [],
+   "things": [
+    "the water",
+    "the key",
+    "the cord",
+    "the towpath",
+    "the lock",
+    "Fenn",
+    "the chalk",
+    "the quay",
+    "a boat"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "\"They didn't go out the gate. They went onto a lighter, and a lighter has to pass a lock to leave this reach.\"",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "\"We can walk the towpath now and ask at the lock what went through after six.\"",
+      "why": "a chain of actions joined by \"and\" plus a subordinate clause introduced by \"what\""
+     },
+     {
+      "quote": "\"Or we go back to Fenn first and ask whose chalk that is, and who had a boat tied up at this quay today.\"",
+      "why": "two independent clauses joined by \"and\" with an embedded subordinate clause (\"whose chalk that is\" and \"who had a boat tied up\")"
+     },
+     {
+      "quote": "Bess keeps her eyes on the water while she answers.",
+      "why": "subordinate clause introduced by \"while\""
+     },
+     {
+      "quote": "She looks at you.",
+      "why": "none; simple, not listed"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "\"Which one?\"",
+      "why": "a two-word question that is ordinary English; not a fault"
+     }
+    ]
+   },
+   "form": 6,
+   "formWhy": "Mostly one or two actions per sentence with concrete verbs and no metaphor or inversion, but several long compound sentences with embedded clauses and a few spoken lines carry more than one action, unlike the anchor's one-action-per-sentence rhythm.",
+   "usage": {
+    "input_tokens": 1817,
+    "output_tokens": 567,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0004652,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0004652,
+     "upstream_inference_prompt_cost": 0.0001817,
+     "upstream_inference_completions_cost": 0.0002835
+    }
+   },
+   "usd": 0.00046520000000000003
+  },
+  "recordsFrom": "d-tc.request.json"
+ },
+ {
+  "variant": "e",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 7,
+    "meanWords": 14.6,
+    "simpleShare": 0.43,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 0
+   },
+   "specific": {
+    "named": 13,
+    "resolved": 11,
+    "unresolved": [
+     "the space three crates wide",
+     "the stones"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 102,
+   "told": "told after the retry",
+   "form": 7
+  },
+  "haiku": {
+   "complex": [
+    "Bess holds the tarpaulin back while you lift the lantern.",
+    "The rope over the tarpaulin runs through an iron ring set in the stones and ends in a fat, layered knot, wrapped back over itself three times.",
+    "In the water-side row there is a space three crates wide, and the edge of the quay is only a few feet past it.",
+    "You search the gap in the stack and find nothing that would show you how the three crates left it."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "iron ring",
+    "fat, layered knot"
+   ],
+   "figurative": [],
+   "things": [
+    "the tarpaulin",
+    "the lantern",
+    "the stack",
+    "the land-side row",
+    "the water-side row",
+    "the space three crates wide",
+    "the edge of the quay",
+    "the rope",
+    "the iron ring",
+    "the stones",
+    "the fat, layered knot",
+    "the gap in the stack",
+    "the three crates"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Bess holds the tarpaulin back while you lift the lantern.",
+      "why": "a subordinate clause (\"while you lift the lantern\") joins the main clause"
+     },
+     {
+      "quote": "The rope over the tarpaulin runs through an iron ring set in the stones and ends in a fat, layered knot, wrapped back over itself three times.",
+      "why": "a chain of actions (runs, ends) with a participial phrase (\"wrapped back over itself three times\") and an \"and\" join"
+     },
+     {
+      "quote": "In the water-side row there is a space three crates wide, and the edge of the quay is only a few feet past it.",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "You search the gap in the stack and find nothing that would show you how the three crates left it.",
+      "why": "a relative clause (\"that would show you how the three crates left it\") with an embedded clause (\"how the three crates left it\")"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 7,
+   "formWhy": "Mostly one action per sentence with concrete objects and few adjectives, but a few sentences chain clauses with \"and\" and subordinate clauses where the anchor keeps them simple, and it has no speech or companion action.",
+   "usage": {
+    "input_tokens": 1840,
+    "output_tokens": 560,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.000464,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000464,
+     "upstream_inference_prompt_cost": 0.000184,
+     "upstream_inference_completions_cost": 0.00028
+    }
+   },
+   "usd": 0.000464
+  },
+  "recordsFrom": "e-t1.request.json"
+ },
+ {
+  "variant": "e",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 2,
+    "meanWords": 8.5,
+    "simpleShare": 0.5,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 1
+   },
+   "specific": {
+    "named": 4,
+    "resolved": 3,
+    "unresolved": [
+     "the planks"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 17,
+   "told": "untold ×1 (interface line)",
+   "form": 7
+  },
+  "haiku": {
+   "complex": [
+    "Aldous holds the lantern low and starts at the gap."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "wet planks"
+   ],
+   "figurative": [
+    "The fog has left the planks wet."
+   ],
+   "things": [
+    "Aldous",
+    "the lantern",
+    "the gap",
+    "the planks"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Aldous holds the lantern low and starts at the gap.",
+      "why": "two verbs joined by 'and' with a chain of actions: holds the lantern and starts at the gap, a compound predicate that is not a single simple action"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 7,
+   "formWhy": "Concrete verbs, one visible detail and no metaphor or fragment, close to the anchor, though the first sentence joins two actions and the fog-left-planks phrasing is slightly figurative.",
+   "usage": {
+    "input_tokens": 1705,
+    "output_tokens": 256,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0002985,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0002985,
+     "upstream_inference_prompt_cost": 0.0001705,
+     "upstream_inference_completions_cost": 0.000128
+    }
+   },
+   "usd": 0.0002985
+  },
+  "recordsFrom": "e-t2.request.json"
+ },
+ {
+  "variant": "e",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 24,
+    "meanWords": 8.2,
+    "simpleShare": 0.71,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 1
+   },
+   "specific": {
+    "named": 18,
+    "resolved": 15,
+    "unresolved": [
+     "the younger lighterman",
+     "the older lighterman",
+     "the lighters"
+    ]
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 197,
+   "told": "no roll",
+   "form": 6
+  },
+  "haiku": {
+   "complex": [
+    "Aldous dances on the wet quay stones.",
+    "The lantern swings in one hand and the ledger flaps in the other, and the light sweeps back and forth over the fog on the water.",
+    "The younger lighterman at the bollard laughs out loud.",
+    "Out in the fog, some way off the quay, a small yellow light shows.",
+    "Then she turns her head toward the river.",
+    "The older lighterman has seen it too.",
+    "It blinks twice and goes dark."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "Stones are wet, Aldous.",
+    "Fall in there and the tide takes you under the lighters."
+   ],
+   "visual": [
+    "wet quay stones",
+    "greatcoat",
+    "yellow light",
+    "wet"
+   ],
+   "figurative": [
+    "the fog sits on the water"
+   ],
+   "things": [
+    "Aldous",
+    "the wet quay stones",
+    "his boots",
+    "his greatcoat",
+    "the lantern",
+    "the ledger",
+    "the younger lighterman",
+    "the bollard",
+    "the older lighterman",
+    "his coil of rope",
+    "Mr Fenn",
+    "Mr Wren",
+    "Bess",
+    "the river",
+    "the fog",
+    "the small yellow light",
+    "the lighters",
+    "the tide"
+   ],
+   "idiom": [],
+   "dialect": [
+    "\"Put that lamp down, mister,\"",
+    "\"Stones are wet, Aldous.\""
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Aldous dances on the wet quay stones.",
+      "why": "not a fault in itself; simple"
+     },
+     {
+      "quote": "The lantern swings in one hand and the ledger flaps in the other, and the light sweeps back and forth over the fog on the water.",
+      "why": "two independent clauses joined by \"and\" (the lantern swings ... and the light sweeps)"
+     },
+     {
+      "quote": "The younger lighterman at the bollard laughs out loud.",
+      "why": "not a fault in itself; simple"
+     },
+     {
+      "quote": "Out in the fog, some way off the quay, a small yellow light shows.",
+      "why": "a chain of prepositional phrases with no subordinate clause; borderline, but no clause join or action chain"
+     },
+     {
+      "quote": "Then she turns her head toward the river.",
+      "why": "not a fault in itself; simple"
+     },
+     {
+      "quote": "The older lighterman has seen it too.",
+      "why": "not a fault in itself; simple"
+     },
+     {
+      "quote": "It blinks twice and goes dark.",
+      "why": "two actions joined by \"and\" in a chain of two; simple"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "Stones are wet, Aldous.",
+      "why": "the article \"The\" is dropped from the subject (\"The stones are wet\")"
+     },
+     {
+      "quote": "Fall in there and the tide takes you under the lighters.",
+      "why": "a complete sentence; not a fault"
+     }
+    ]
+   },
+   "form": 6,
+   "formWhy": "Mostly one action per sentence with concrete verbs and visual detail like the anchor, but it has some compound sentences, a missing article in speech, and a small figurative phrase.",
+   "usage": {
+    "input_tokens": 2024,
+    "output_tokens": 769,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0005869,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0005869,
+     "upstream_inference_prompt_cost": 0.0002024,
+     "upstream_inference_completions_cost": 0.0003845
+    }
+   },
+   "usd": 0.0005869
+  },
+  "recordsFrom": "d-t5.request.json"
+ },
+ {
+  "variant": "e",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 19,
+    "meanWords": 9.1,
+    "simpleShare": 0.53,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 0
+   },
+   "specific": {
+    "named": 16,
+    "resolved": 13,
+    "unresolved": [
+     "the lighter",
+     "the lighters",
+     "the chalk"
+    ]
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 173,
+   "told": "no roll",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Bess keeps her eyes on the water while she answers.",
+    "\"They went out by boat. No marks go to the gate, so nobody carried them that way. A lighter came alongside, they loaded her, and she pushed off.\"",
+    "The first is my lock. Anything heavy that went upstream tonight had to go through it, and I write every boat in my book.",
+    "If a lighter went through after six o'clock, her name is in it.",
+    "A boat that took on three crates sits lower in the water.",
+    "Her gunwale will have fresh scrape marks too, if she hit the quay stones.",
+    "Fenn didn't write it, so somebody else did.",
+    "Someone at the lock might know it.",
+    "\"Which do you want first, the book or the boats?\""
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "\"They went out by boat.\"",
+    "\"I can see two ways.\""
+   ],
+   "visual": [
+    "fresh scrape marks",
+    "three crates"
+   ],
+   "figurative": [],
+   "things": [
+    "the water",
+    "the fog",
+    "the gate",
+    "the lighter",
+    "the lock key",
+    "the lock",
+    "the book",
+    "the lighters",
+    "the reach",
+    "the gunwale",
+    "the quay stones",
+    "the crate",
+    "the chalk",
+    "the mark",
+    "Fenn",
+    "the boats"
+   ],
+   "idiom": [],
+   "dialect": [
+    "\"I don't know that mark.\"",
+    "\"the lighters tied up along this reach\"",
+    "\"Which do you want first, the book or the boats?\""
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Bess keeps her eyes on the water while she answers.",
+      "why": "subordinate clause introduced by \"while\""
+     },
+     {
+      "quote": "\"They went out by boat. No marks go to the gate, so nobody carried them that way. A lighter came alongside, they loaded her, and she pushed off.\"",
+      "why": "\"so\" joins two independent clauses; \"and\" joins a chain of three actions (came, loaded, pushed off)"
+     },
+     {
+      "quote": "The first is my lock. Anything heavy that went upstream tonight had to go through it, and I write every boat in my book.",
+      "why": "relative clause \"that went upstream tonight\" and \"and\" joining two independent clauses"
+     },
+     {
+      "quote": "If a lighter went through after six o'clock, her name is in it.",
+      "why": "conditional subordinate clause introduced by \"If\""
+     },
+     {
+      "quote": "A boat that took on three crates sits lower in the water.",
+      "why": "relative clause \"that took on three crates\""
+     },
+     {
+      "quote": "Her gunwale will have fresh scrape marks too, if she hit the quay stones.",
+      "why": "conditional subordinate clause introduced by \"if\""
+     },
+     {
+      "quote": "Fenn didn't write it, so somebody else did.",
+      "why": "\"so\" joins two independent clauses"
+     },
+     {
+      "quote": "Someone at the lock might know it.",
+      "why": "not complex; omitted from list"
+     },
+     {
+      "quote": "\"Which do you want first, the book or the boats?\"",
+      "why": "not complex; omitted from list"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "\"They went out by boat.\"",
+      "why": "not a fault; whole sentence"
+     },
+     {
+      "quote": "\"I can see two ways.\"",
+      "why": "not a fault; whole sentence"
+     }
+    ]
+   },
+   "form": 3,
+   "formWhy": "The turn is written in long, subordinate-heavy sentences with dialogue exposition rather than the anchor's short, one-action sentences with concrete verbs and visible details.",
+   "usage": {
+    "input_tokens": 1965,
+    "output_tokens": 855,
+    "output_tokens_details": {
+     "thinking_tokens": 0
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.000624,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.000624,
+     "upstream_inference_prompt_cost": 0.0001965,
+     "upstream_inference_completions_cost": 0.0004275
+    }
+   },
+   "usd": 0.000624
+  },
+  "recordsFrom": "d-tc.request.json"
+ }
+]

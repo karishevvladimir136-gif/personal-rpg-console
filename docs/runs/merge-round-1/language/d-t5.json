@@ -1,0 +1,167 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 55784,
+ "narration": "The lantern swings as Aldous dances. His shadow jumps huge across the fog and the tarpaulined stack, and the ledger flaps under his arm like a loose shutter. Mr Fenn takes two quick steps after him with a hand held out. \"Mr Wren. The book, Mr Wren. That is the only copy.\" At the far bollard the younger lighterman laughs out loud. The older one doesn't laugh. He finishes his coil, drops it over the bollard and watches the lantern, not the man holding it.\n\nBess hasn't moved from the lip of the quay. \"That's Ned Harrow and his boy,\" she says quietly. \"Every boat on the reach will hear about this by morning.\" She looks at you. \"What's that for?\"",
+ "words": 121,
+ "paragraphs": 2,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern swings as Aldous dances. His shadow jumps huge across the fog and the tarpaulined stack, and the ledger flaps under his arm like a loose shutter. Mr Fenn takes two quick steps after him with a hand held out. \"Mr Wren. The book, Mr Wren. That is the only copy.\" At the far bollard the younger lighterman laughs out loud. The older one doesn't laugh. He finishes his coil, drops it over the bollard and watches the lantern, not the man holding it.\n\nBess hasn't moved from the lip of the quay. \"That's Ned Harrow and his boy,\" she says quietly. \"Every boat on the reach will hear about this by morning.\" She looks at you. \"What's that for?\"",
+   "calls": [
+    "upsert_character",
+    "upsert_place",
+    "note_character",
+    "note_character",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Aldous dances on the quay\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\",\"conversation\"], \"spotlight\": [\"757c37d1-105e-52e3-add3-278d27213c3e\",\"2216a84f-1c2c-5c21-a9d8-b035c387b3e7\",\"ned\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"playerLikes\": \"Throws in sudden absurd, playful actions in the middle of an investigation, so the world's reactions to whimsy matter.\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1843
+    },
+    {
+     "type": "text",
+     "chars": 649,
+     "text": "The lantern swings as Aldous dances. His shadow jumps huge across the fog and the tarpaulined stack, and the ledger flaps under his arm like a loose shutter. Mr Fenn takes two quick steps after him with a hand held out. \"Mr Wren. The book, Mr Wren. That is the only copy.\" At the far bollard the younger lighterman laughs out loud. The older one doesn't laugh. He finishes his coil, drops it over the bollard and watches the lantern, not the man holding it.\n\nBess hasn't moved from the lip of the quay. \"That's Ned Harrow and his boy,\" she says quietly. \"Every boat on the reach will hear about this by morning.\" She looks at you. \"What's that for?\""
+    },
+    {
+     "type": "tool_use",
+     "chars": 357,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 330,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 780,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 228,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 335,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 50,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 314,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 54071,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

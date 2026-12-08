@@ -1,0 +1,184 @@
+{
+ "variant": "e",
+ "variantWhat": "the lean layer: one ≈ 60-word instruction in place of the register and voice blocks",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 22919,
+ "narration": "Bess keeps her eyes on the water while she answers. The fog is low on it.\n\n\"They went out by boat. No marks go to the gate, so nobody carried them that way. A lighter came alongside, they loaded her, and she pushed off.\"\n\nShe turns the lock key on its cord once.\n\n\"I can see two ways. The first is my lock. Anything heavy that went upstream tonight had to go through it, and I write every boat in my book. If a lighter went through after six o'clock, her name is in it. The second is the lighters tied up along this reach. A boat that took on three crates sits lower in the water. Her gunwale will have fresh scrape marks too, if she hit the quay stones.\"\n\nShe looks at the chalk on the crate.\n\n\"I don't know that mark. Fenn didn't write it, so somebody else did. Someone at the lock might know it.\" She looks at you. \"Which do you want first, the book or the boats?\"",
+ "words": 173,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Check Bess's lock book",
+   "Look at the lighters along the reach"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (5f6bf40b-c18c-5071-a61e-7d515b3b24bc). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the water while she answers. The fog is low on it.\n\n\"They went out by boat. No marks go to the gate, so nobody carried them that way. A lighter came alongside, they loaded her, and she pushed off.\"\n\nShe turns the lock key on its cord once.\n\n\"I can see two ways. The first is my lock. Anything heavy that went upstream tonight had to go through it, and I write every boat in my book. If a lighter went through after six o'clock, her name is in it. The second is the lighters tied up along this reach. A boat that took on three crates sits lower in the water. Her gunwale will have fresh scrape marks too, if she hit the quay stones.\"\n\nShe looks at the chalk on the crate.\n\n\"I don't know that mark. Fenn didn't write it, so somebody else did. Someone at the lock might know it.\" She looks at you. \"Which do you want first, the book or the boats?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 3, \"reason\": \"Bess and Aldous talk over the next step at the stack.\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"5f6bf40b-c18c-5071-a61e-7d515b3b24bc\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Check Bess's lock book\", \"Look at the lighters along the reach\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 678
+    },
+    {
+     "type": "text",
+     "chars": 867,
+     "text": "Bess keeps her eyes on the water while she answers. The fog is low on it.\n\n\"They went out by boat. No marks go to the gate, so nobody carried them that way. A lighter came alongside, they loaded her, and she pushed off.\"\n\nShe turns the lock key on its cord once.\n\n\"I can see two ways. The first is my lock. Anything heavy that went upstream tonight had to go through it, and I write every boat in my book. If a lighter went through after six o'clock, her name is in it. The second is the lighters tied up along this reach. A boat that took on three crates sits lower in the water. Her gunwale will have fresh scrape marks too, if she hit the quay stones.\"\n\nShe looks at the chalk on the crate.\n\n\"I don't know that mark. Fenn didn't write it, so somebody else did. Someone at the lock might know it.\" "
+    },
+    {
+     "type": "tool_use",
+     "chars": 824,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 78,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 213,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"5f6bf40b-c18c-5071-a61e-7d515b3b24bc\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Check Bess's lock book\", \"Look at the lighters along the reach\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 508,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 213,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  },
+  {
+   "kind": "suspected_leak",
+   "detail": "turns the lock key on its cord"
+  }
+ ],
+ "prompt": {
+  "chars": 39841,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": true,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

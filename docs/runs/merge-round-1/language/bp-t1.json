@@ -1,0 +1,387 @@
+{
+ "variant": "bp",
+ "variantWhat": "b′: the voice layer off and speech dropped from the Character Models",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 96645,
+ "narration": "The tarpaulin is beaded with fog, and the lantern shows the gap at once: the water-side row is three crates short, and the boards where they stood are pale and dry against the wet planking around them.\n\nAldous looks the planking over for a long minute, but he can't make it give up how the crates left. Whether they were carried, rolled or lifted from the water stays an open question for now.",
+ "words": 73,
+ "paragraphs": 2,
+ "checks": [
+  {
+   "reason": "Investigation: reading the gap in the stack — how the three crates left",
+   "actor": "Aldous Wren",
+   "total": 9,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "d2c0be9e-92b0-5405-a53b-f5ad3949e990": "Aldous looks the planking over for a long minute, but he can't make it give up how the crates left."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The tarpaulin is beaded with fog, and the lantern shows the gap at once: the water-side row is three crates short, and the boards where they stood are pale and dry against the wet planking around them.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: reading the gap in the stack — how the three crates left\", \"actorRef\": \"a798a651-3db7-5366-b3d0-195166764643\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2953
+    },
+    {
+     "type": "text",
+     "chars": 201,
+     "text": "The tarpaulin is beaded with fog, and the lantern shows the gap at once: the water-side row is three crates short, and the boards where they stood are pale and dry against the wet planking around them."
+    },
+    {
+     "type": "tool_use",
+     "chars": 234,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "item",
+    "item",
+    "item",
+    "upsert_place",
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Looking over the gap and the knot at the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"a798a651-3db7-5366-b3d0-195166764643\", \"0bc69521-2bb1-58a1-9645-47b1614ba6be\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1055
+    },
+    {
+     "type": "thinking",
+     "chars": 330
+    },
+    {
+     "type": "tool_use",
+     "chars": 235,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 228,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 136,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 149,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 411,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 120,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 257,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 228,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 645,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 705,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 530,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1229,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 938,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 72,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 198,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, tell the outcome of the roll as text, as asked above, then finish_turn again:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous looks the planking over for a long minute, but he can't make it give up how the crates left. Whether they were carried, rolled or lifted from the water stays an open question for now.",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"a798a651-3db7-5366-b3d0-195166764643\", \"0bc69521-2bb1-58a1-9645-47b1614ba6be\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"5639620b-a2f3-5ace-a24f-6c428e1ed89e\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 166
+    },
+    {
+     "type": "text",
+     "chars": 190,
+     "text": "Aldous looks the planking over for a long minute, but he can't make it give up how the crates left. Whether they were carried, rolled or lifted from the water stays an open question for now."
+    },
+    {
+     "type": "tool_use",
+     "chars": 790,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 635,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 228,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "d2c0be9e-92b0-5405-a53b-f5ad3949e990"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "d2c0be9e-92b0-5405-a53b-f5ad3949e990"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000078,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 46885,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

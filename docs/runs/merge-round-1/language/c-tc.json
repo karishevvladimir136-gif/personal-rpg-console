@@ -1,0 +1,98 @@
+{
+ "variant": "c",
+ "variantWhat": "amendment 14-cont removed (one physical detail per beat), voice on",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 21101,
+ "narration": "Bess doesn't look away from the water. \"Boat took them. Drag marks, the scrape, that hitch: lighterman's work, and quick.\" She turns the lock key on its cord. \"Two ways. We walk the quay to my lock. If a lighter left the Basin tonight, it went through there or it's still tied up somewhere on this reach, and I know every hull that should be here. Or you put that chalk mark in front of Fenn first. 'O.H.P.' isn't his, and he'll want to say so before anyone says it for him.\" She jerks her chin at the dark past the stack. \"Boats move. Chalk doesn't. Your call, Aldous.\"",
+ "words": 109,
+ "paragraphs": 1,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the quay to Bess's lock",
+   "Show Fenn the O.H.P. mark"
+  ]
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (4a35a181-c0f8-5bc8-b630-7305817a19ba). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess doesn't look away from the water. \"Boat took them. Drag marks, the scrape, that hitch: lighterman's work, and quick.\" She turns the lock key on its cord. \"Two ways. We walk the quay to my lock. If a lighter left the Basin tonight, it went through there or it's still tied up somewhere on this reach, and I know every hull that should be here. Or you put that chalk mark in front of Fenn first. 'O.H.P.' isn't his, and he'll want to say so before anyone says it for him.\" She jerks her chin at the dark past the stack. \"Boats move. Chalk doesn't. Your call, Aldous.\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "suspected_leak",
+   "detail": "turns the lock key on its cord"
+  }
+ ],
+ "prompt": {
+  "chars": 42267,
+  "voiceProse": true,
+  "voiceReminder": false,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": false,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

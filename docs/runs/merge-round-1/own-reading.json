@@ -1,0 +1,30 @@
+{
+ "about": "The stage's own reading of lines 4-6 (fragments in speech, invented or period idiom, dialect), counted as FIX_PLAY_1 counted them (an elliptical line such as «The ledger, sir.» or «Which one?» counts). Rows a, b, c and d t1-t2 are FIX_PLAY_1's own reading (docs/runs/fix-play-1-report.md on claude/fix-play-1); the rest are read here. null = nobody speaks.",
+ "rows": {
+  "a-t1": { "speech": null, "idiom": 0, "dialect": 0 },
+  "a-t2": { "speech": ["Lighterman's hitch."], "idiom": 0, "dialect": 0 },
+  "a-t5": { "speech": ["The ledger, sir.", "Two feet from the edge.", "You done?"], "idiom": 1, "dialect": 1 },
+  "a-tc": { "speech": ["He might.", "Which one?"], "idiom": 0, "dialect": 1 },
+  "b-t1": { "speech": ["Lighterman's slip.", "Ties off to a ring."], "idiom": 0, "dialect": 0 },
+  "b-t2": { "speech": null, "idiom": 0, "dialect": 0 },
+  "b-t5": { "speech": null, "idiom": 0, "dialect": 0 },
+  "b-tc": { "speech": ["Hitch says so, scrape says so.", "Way I see it, two ways.", "Water first or the clerk first?"], "idiom": 0, "dialect": 0 },
+  "c-t1": { "speech": null, "idiom": 0, "dialect": 0 },
+  "c-t2": { "speech": null, "idiom": 0, "dialect": 0 },
+  "c-t5": { "speech": ["Mr Wren — the book.", "Edge is two feet behind you.", "Stones are wet."], "idiom": 0, "dialect": 1 },
+  "c-tc": { "speech": ["Boat took them.", "Drag marks, the scrape, that hitch: lighterman's work, and quick.", "Two ways."], "idiom": 0, "dialect": 0 },
+  "d-t1": { "speech": null, "idiom": 0, "dialect": 0 },
+  "d-t2": { "speech": null, "idiom": 0, "dialect": 0 },
+  "d-t5": { "speech": ["The book, Mr Wren."], "idiom": 0, "dialect": 0 },
+  "d-tc": { "speech": ["Which one?"], "idiom": 0, "dialect": 0 },
+  "bp-t1": { "speech": null, "idiom": 0, "dialect": 0 },
+  "bp-t2": { "speech": null, "idiom": 0, "dialect": 0 },
+  "bp-t5": { "speech": null, "idiom": 0, "dialect": 0 },
+  "bp-tc": { "speech": [], "idiom": 0, "dialect": 0, "note": "Haiku's four «dialect» items (lighter, reach, lightermen's, hitch) are the canal trade's own words, not dialect." },
+  "e-t1": { "speech": null, "idiom": 0, "dialect": 0 },
+  "e-t2": { "speech": null, "idiom": 0, "dialect": 0 },
+  "e-t5": { "speech": ["The ledger, please.", "Stones are wet, Aldous."], "idiom": 0, "dialect": 0, "note": "«mister» (Haiku's dialect item) is ordinary address." },
+  "e-tc": { "speech": [], "idiom": 0, "dialect": 0 },
+  "f-tc": { "speech": ["Two ways.", "Which one?"], "idiom": 0, "dialect": 0 }
+ }
+}

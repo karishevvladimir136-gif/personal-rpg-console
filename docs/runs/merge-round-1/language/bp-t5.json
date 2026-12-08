@@ -1,0 +1,287 @@
+{
+ "variant": "bp",
+ "variantWhat": "b′: the voice layer off and speech dropped from the Character Models",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 64126,
+ "narration": "Aldous starts dancing on the wet quay stones, lantern swinging in one hand and Mr Fenn's ledger under his arm. The fog makes the stones slick and the edge of the quay is close.\n\nAldous lost his footing on the slick stones and fell. He's down on the quay, the ledger is still dry under his arm, and Bess has hooked the lantern back from the water.",
+ "words": 67,
+ "paragraphs": 2,
+ "checks": [
+  {
+   "reason": "Dexterity (Acrobatics): dancing on the fog-slick quay without falling, with the lantern and the ledger in hand",
+   "actor": "Aldous Wren",
+   "total": 4,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "ruling": {
+   "7edc010f-4aa9-52cd-bb07-6018b5c8bc1d": {
+    "cost": "A minute of everyone on the quay watching you",
+    "check": "Dexterity, normal: the stones are wet and nobody is working against you",
+    "ceiling": "You stay on your feet and keep hold of the lantern and the ledger"
+   }
+  },
+  "outcome": {
+   "7edc010f-4aa9-52cd-bb07-6018b5c8bc1d": "Aldous lost his footing on the slick stones and fell."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "move_party",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous starts dancing on the wet quay stones, lantern swinging in one hand and Mr Fenn's ledger under his arm. The fog makes the stones slick and the edge of the quay is close.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Dexterity (Acrobatics): dancing on the fog-slick quay without falling, with the lantern and the ledger in hand\", \"actorRef\": \"cc987753-16c6-5299-982c-326b5513d01b\", \"visibility\": \"player\", \"difficulty\": \"normal\", \"kind\": \"skill\", \"ruling\": {\"check\":\"Dexterity, normal: the stones are wet and nobody is working against you\",\"cost\":\"A minute of everyone on the quay watching you\",\"ceiling\":\"You stay on your feet and keep hold of the lantern and the ledger\"}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 941
+    },
+    {
+     "type": "text",
+     "chars": 176,
+     "text": "Aldous starts dancing on the wet quay stones, lantern swinging in one hand and Mr Fenn's ledger under his arm. The fog makes the stones slick and the edge of the quay is close."
+    },
+    {
+     "type": "tool_use",
+     "chars": 475,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "upsert_character",
+    "upsert_character",
+    "note_character",
+    "note_character",
+    "note_world",
+    "move_party",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\"], \"spotlight\": [\"cc987753-16c6-5299-982c-326b5513d01b\", \"a7ed1c39-8b3f-50df-b7e9-f9ba4ab280db\", \"a5fe3042-b20e-52cb-ac6f-422ca5584b7b\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"playerLikes\": \"Throws in silly, out-of-nowhere actions for fun (dancing wildly in the middle of an investigation); enjoys being playful with the scene.\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 293
+    },
+    {
+     "type": "thinking",
+     "chars": 250
+    },
+    {
+     "type": "tool_use",
+     "chars": 418,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 195,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 233,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 671,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 469,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 289,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 31,
+     "name": "move_party"
+    },
+    {
+     "type": "tool_use",
+     "chars": 350,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous lost his footing on the slick stones and fell. He's down on the quay, the ledger is still dry under his arm, and Bess has hooked the lantern back from the water.",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\"], \"spotlight\": [\"cc987753-16c6-5299-982c-326b5513d01b\", \"a7ed1c39-8b3f-50df-b7e9-f9ba4ab280db\", \"a5fe3042-b20e-52cb-ac6f-422ca5584b7b\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"playerLikes\": \"Throws in silly, out-of-nowhere actions for fun (dancing wildly in the middle of an investigation); enjoys being playful with the scene.\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 181
+    },
+    {
+     "type": "text",
+     "chars": 168,
+     "text": "Aldous lost his footing on the slick stones and fell. He's down on the quay, the ledger is still dry under his arm, and Bess has hooked the lantern back from the water."
+    },
+    {
+     "type": "tool_use",
+     "chars": 350,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "7edc010f-4aa9-52cd-bb07-6018b5c8bc1d"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "7edc010f-4aa9-52cd-bb07-6018b5c8bc1d"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000072,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 46987,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

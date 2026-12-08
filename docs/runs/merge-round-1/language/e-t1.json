@@ -1,0 +1,379 @@
+{
+ "variant": "e",
+ "variantWhat": "the lean layer: one ≈ 60-word instruction in place of the register and voice blocks",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 92296,
+ "narration": "Bess holds the tarpaulin back while you lift the lantern. The stack is two rows deep. The land-side row is whole. In the water-side row there is a space three crates wide, and the edge of the quay is only a few feet past it. The rope over the tarpaulin runs through an iron ring set in the stones and ends in a fat, layered knot, wrapped back over itself three times.\n\nYou kneel and bring the light down to the stones.\n\nYou search the gap in the stack and find nothing that would show you how the three crates left it.",
+ "words": 102,
+ "paragraphs": 3,
+ "checks": [
+  {
+   "reason": "Investigation: reading the gap in the stack and the strange knot",
+   "actor": "Aldous Wren",
+   "total": 9,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "44d205e1-b042-54b8-b575-fcf4e57d65ca": "You search the gap in the stack and find nothing that would show you how the three crates left it."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "Bess holds the tarpaulin back while you lift the lantern. The stack is two rows deep. The land-side row is whole. In the water-side row there is a space three crates wide, and the edge of the quay is only a few feet past it. The rope over the tarpaulin runs through an iron ring set in the stones and ends in a fat, layered knot, wrapped back over itself three times.\n\nYou kneel and bring the light down to the stones.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: reading the gap in the stack and the strange knot\", \"actorRef\": \"Aldous Wren\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1919
+    },
+    {
+     "type": "text",
+     "chars": 418,
+     "text": "Bess holds the tarpaulin back while you lift the lantern. The stack is two rows deep. The land-side row is whole. In the water-side row there is a space three crates wide, and the edge of the quay is only a few feet past it. The rope over the tarpaulin runs through an iron ring set in the stones and ends in a fat, layered knot, wrapped back over itself three times.\n\nYou kneel and bring the light down to the stones."
+    },
+    {
+     "type": "tool_use",
+     "chars": 187,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item"
+   ],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 688
+    },
+    {
+     "type": "thinking",
+     "chars": 234
+    },
+    {
+     "type": "tool_use",
+     "chars": 218,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 161,
+     "name": "item"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "upsert_place",
+    "upsert_place",
+    "item",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Looking over the stack by lantern light\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\",\"exploration\"], \"spotlight\": [\"Aldous Wren\",\"Bess Coldwater\",\"Silas Fenn\"], \"playerMoment\": false, \"nextTension\": \"calm\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 141,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 137,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 458,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 240,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 383,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 654,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 466,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 696,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 493,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 65,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 140,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, tell the outcome of the roll as text, as asked above, then finish_turn again:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "You search the gap in the stack and find nothing that would show you how the three crates left it.",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\", \"Silas Fenn\"], \"playerMoment\": false, \"nextTension\": \"calm\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 183
+    },
+    {
+     "type": "text",
+     "chars": 98,
+     "text": "You search the gap in the stack and find nothing that would show you how the three crates left it."
+    },
+    {
+     "type": "tool_use",
+     "chars": 420,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 301,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 140,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "44d205e1-b042-54b8-b575-fcf4e57d65ca"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "44d205e1-b042-54b8-b575-fcf4e57d65ca"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.00008,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 49538,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": true,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

@@ -1,0 +1,217 @@
+{
+ "variant": "e",
+ "variantWhat": "the lean layer: one ≈ 60-word instruction in place of the register and voice blocks",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "b369db31",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 63577,
+ "narration": "Aldous dances on the wet quay stones. His boots slap and skid. His greatcoat swings out around him. The lantern swings in one hand and the ledger flaps in the other, and the light sweeps back and forth over the fog on the water.\n\nThe younger lighterman at the bollard laughs out loud. The older one does not laugh. He drops his coil of rope and takes a step forward.\n\n\"Put that lamp down, mister,\" he calls. \"If you swing a light on this quay at night, somebody on the river will think you mean it.\"\n\nMr Fenn has gone white. \"Mr Wren. The ledger, please. Mind the ledger. It is the only copy.\"\n\nBess does not move from her place by the water. \"Stones are wet, Aldous. Fall in there and the tide takes you under the lighters.\"\n\nThen she turns her head toward the river. Out in the fog, some way off the quay, a small yellow light shows. It blinks twice and goes dark. No sound comes after it. The older lighterman has seen it too. He stands very still with his hands empty.\n\nThe fog sits on the water where the light was.",
+ "words": 197,
+ "paragraphs": 7,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous dances on the wet quay stones. His boots slap and skid. His greatcoat swings out around him. The lantern swings in one hand and the ledger flaps in the other, and the light sweeps back and forth over the fog on the water.\n\nThe younger lighterman at the bollard laughs out loud. The older one does not laugh. He drops his coil of rope and takes a step forward.\n\n\"Put that lamp down, mister,\" he calls. \"If you swing a light on this quay at night, somebody on the river will think you mean it.\"\n\nMr Fenn has gone white. \"Mr Wren. The ledger, please. Mind the ledger. It is the only copy.\"\n\nBess does not move from her place by the water. \"Stones are wet, Aldous. Fall in there and the tide takes you under the lighters.\"\n\nThen she turns her head toward the river. Out in the fog, some way off the quay, a small yellow light shows. It blinks twice and goes dark. No sound comes after it. The older lighterman has seen it too. He stands very still with his hands empty.\n\nThe fog sits on the water where the light was.",
+   "calls": [
+    "upsert_place",
+    "upsert_character",
+    "upsert_character",
+    "item",
+    "item",
+    "item",
+    "item",
+    "quest",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Aldous dances on the quay\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\",\"mystery\"], \"spotlight\": [\"a4979905-eb29-5444-8f8b-0f5a8c343bcf\",\"808b1327-dafa-573b-ba08-ad7f9937d171\",\"old_lighterman\"], \"playerMoment\": false, \"nextTension\": \"tense\", \"threadRefs\": [\"crates\"], \"playerLikes\": \"Likes to break the investigation's rhythm with odd, playful actions; enjoys seeing how the world reacts to them.\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1220
+    },
+    {
+     "type": "text",
+     "chars": 1020,
+     "text": "Aldous dances on the wet quay stones. His boots slap and skid. His greatcoat swings out around him. The lantern swings in one hand and the ledger flaps in the other, and the light sweeps back and forth over the fog on the water.\n\nThe younger lighterman at the bollard laughs out loud. The older one does not laugh. He drops his coil of rope and takes a step forward.\n\n\"Put that lamp down, mister,\" he calls. \"If you swing a light on this quay at night, somebody on the river will think you mean it.\"\n\nMr Fenn has gone white. \"Mr Wren. The ledger, please. Mind the ledger. It is the only copy.\"\n\nBess does not move from her place by the water. \"Stones are wet, Aldous. Fall in there and the tide takes you under the lighters.\"\n\nThen she turns her head toward the river. Out in the fog, some way off th"
+    },
+    {
+     "type": "tool_use",
+     "chars": 397,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 327,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 260,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 304,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 227,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 136,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 132,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 568,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 659,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 449,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 50,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 339,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 49688,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": true,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}
