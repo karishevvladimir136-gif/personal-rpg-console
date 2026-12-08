@@ -31,6 +31,7 @@ import { buildCouncilContext, buildDmLoopContext, COUNCIL_TOOLS, instructionsRu,
 import { parseDmOptions } from "./options.ts";
 import { NUDGES_RU } from "./roles-ru.ts";
 import { declaresAction, untoldRollsMessage, visibleRolls, type RollCheckInput, type RollCheckResult } from "./roll-check.ts";
+import { cardTextOffsets, outcomeRetryMessage, outcomeVerdicts, withoutOutOfGame, type OutcomeCard, type OutcomeVerdict } from "./roll-outcome.ts";
 import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KEY } from "./time-words.ts";
 import { advanceLedger, parseLedger, serializeLedger } from "./ledger.ts";
 import { advanceMetrics, parseMetrics, serializeMetrics } from "./metrics.ts";
@@ -44,7 +45,7 @@ import { dmLoopLimits as L, DM_LOOP_DEFAULT_LIMITS, turnCallCap } from "./limits
 import { ShadowState } from "./shadow.ts";
 import { dmLoopTools } from "./tools.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
-  type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "./contracts.ts";
+  type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry, type DmRuling } from "./contracts.ts";
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
 import { rerollableCards } from "../card-state.ts";
 import { recordTurnEffects } from "./fight-effects.ts";
@@ -299,6 +300,52 @@ export function rollTextOffsets(transcript: { role: string; text?: string; toolC
     }
   }
   return out;
+}
+
+/** FIX_PLAY_1 Part 1: the roll cards the player saw this turn (a displayed check: a roll, or an attack of the fight), each
+ * where it stands in the told text, with its card line for the retry's note. A withdrawn or voided card is not one. */
+export function outcomeCardsOf(source: RuntimeSource, loop: Pick<DmLoopCheckpoint, "receipts" | "diagnostics" | "transcript">,
+  checks: readonly RecordedCheck[]): { cards: OutcomeCard[]; lines: Map<string, string> } {
+  const receipts = standingReceipts(loop.receipts, loop.diagnostics).filter((receipt) => receipt.result.ok && receipt.result.check &&
+    (receipt.call.name === "roll" || (receipt.call.name === "combat" && receipt.call.arguments.action === "attack")) &&
+    isDisplayedCheck(source, receipt.result.check));
+  if (!receipts.length) return { cards: [], lines: new Map() };
+  const offsets = cardTextOffsets(loop.transcript, new Map(receipts.map((receipt) => [receipt.call.id, receipt.position])), joinText);
+  const shown = new Map(visibleRolls(receipts, heroIdOf(source), [...checks], loop.diagnostics).map((row) => [row.position, row.line]));
+  const lines = new Map<string, string>();
+  const cards = receipts.map((receipt): OutcomeCard => {
+    const check = (receipt.result.ok ? receipt.result.check : null)!;
+    const args = receipt.call.arguments as Record<string, unknown>;
+    const target = typeof args.targetRef === "string" ? source.snapshot.entities.find((row) => row.id === args.targetRef)?.name ?? args.targetRef : null;
+    lines.set(check.id, shown.get(receipt.position) ?? check.reason ?? "");
+    return { checkId: check.id, at: offsets.get(receipt.position) ?? Number.MAX_SAFE_INTEGER, title: check.reason ?? "",
+      extra: [typeof args.weapon === "string" ? args.weapon : "", target ?? ""].filter(Boolean) };
+  });
+  return { cards, lines };
+}
+
+/** FIX_PLAY_1: what the cards carry beside the check — the first sentence told after each (its «Outcome:» line), the cards
+ * the DM never told (the interface line), the rulings (amendment 15-cont: check, cost, ceiling, from the roll's call). */
+export function cardLinesOf(verdicts: readonly OutcomeVerdict[], receipts: readonly DmLoopReceipt[]): NonNullable<DmLoopMeta["cardLines"]> | null {
+  const outcome = Object.fromEntries(verdicts.filter((row) => row.told && row.sentence).map((row) => [row.checkId, row.sentence!]));
+  const untold = verdicts.filter((row) => !row.told).map((row) => row.checkId);
+  const ruling: Record<string, DmRuling> = {};
+  for (const receipt of receipts) {
+    const check = receipt.result.ok ? receipt.result.check : null;
+    const value = (receipt.call.arguments as { ruling?: unknown }).ruling;
+    if (!check || receipt.call.name !== "roll" || !value || typeof value !== "object") continue;
+    const row = value as Record<string, unknown>;
+    const text = (key: string) => (typeof row[key] === "string" ? (row[key] as string).replace(/\s+/gu, " ").trim().slice(0, 160) : "");
+    if (text("check") || text("cost") || text("ceiling")) ruling[check.id] = { check: text("check"), cost: text("cost"), ceiling: text("ceiling") };
+  }
+  const out = { ...(Object.keys(outcome).length ? { outcome } : {}), ...(untold.length ? { untold } : {}), ...(Object.keys(ruling).length ? { ruling } : {}) };
+  return Object.keys(out).length ? out : null;
+}
+
+/** FIX_PLAY_1 Part 2 item 6: the rolls' places in the text after the out-of-game notes left it. */
+export function shiftedOffsets(textAt: Record<string, number>, shift: ((offset: number) => number) | null): Record<string, number> {
+  if (!shift) return textAt;
+  return Object.fromEntries(Object.entries(textAt).map(([key, offset]) => [key, shift(offset)]));
 }
 
 /** A reroll (the player's allowed one) replaces the check after the receipt was recorded; the model always reads the
@@ -751,18 +798,39 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           break;
         }
       }
+      // FIX_PLAY_1 Part 1: the roll's outcome is told, or the turn is not accepted — the structural check decides
+      // (roll-outcome.ts): a card with no sentence after it that names its subject or its outcome gets one retry carrying
+      // the reason; the retry's prose lands after the card. A second miss is accepted with the interface line (at the commit).
+      if (loop.text.trim() && loop.requests < limits.modelRequestsPerTurn &&
+        !loop.diagnostics.some((row) => row.kind === "outcome_retry" || row.kind === "model_refusal")) {
+        const { cards, lines } = outcomeCardsOf(source, loop, checkpoint.checks);
+        const untold = outcomeVerdicts(stripToolMarkup(loop.text), cards, language).filter((row) => !row.told);
+        if (untold.length) {
+          diagnostic({ kind: "outcome_retry", cards: untold.map((row) => row.checkId), last: untold.filter((row) => row.last).length });
+          loop.transcript.push({ role: "user", text: outcomeRetryMessage(instructionsRu(source) ? "ru" : "en", untold.map((row) => lines.get(row.checkId) ?? ""), "dm") });
+          shadow.finished = false;
+          await persist("generating");
+          continue;
+        }
+      }
       if (!deps.rollCheck || loop.diagnostics.some((row) => row.kind === "rolls_checked") || loop.requests >= limits.modelRequestsPerTurn || !loop.text.trim()) break;
       // Fix S3-pre 2: the fight's attack cards count; the hero's own rolls are marked; the player's declared actions are read.
-      const rolls = visibleRolls(standingReceipts(loop.receipts, loop.diagnostics), heroIdOf(source), checkpoint.checks, loop.diagnostics);
+      const standing = standingReceipts(loop.receipts, loop.diagnostics);
+      const rolls = visibleRolls(standing, heroIdOf(source), checkpoint.checks, loop.diagnostics);
       const declared = declaredLine(input);
       if (!rolls.length && !declared) break;
       const check = await deps.rollCheck({ narration: loop.text, rolls: rolls.map((roll) => roll.line), language, ...(declared ? { playerInput: declared } : {}),
         heroRolls: rolls.flatMap((roll, index) => (roll.hero ? [index + 1] : [])) })
         .catch((error: unknown): RollCheckResult => ({ untold: [], undeclared: [], costUsdMicros: 0, error: String((error as Error)?.message ?? error).slice(0, 120) }));
       const undeclared = check.undeclared ?? [];
-      diagnostic({ kind: "rolls_checked", rolls: rolls.length, untold: check.untold.length, undeclared: undeclared.length, costUsd: check.costUsdMicros / 1_000_000, error: check.error });
-      if (!check.untold.length && !undeclared.length) { await persist("generating"); break; }
-      loop.transcript.push({ role: "user", text: untoldRollsMessage(instructionsRu(source) ? "ru" : "en", check.untold.map((n) => rolls[n - 1].line), "dm", undeclared) });
+      // FIX_PLAY_1 Part 1: the Haiku check stays as a second opinion and never decides alone — its untold rolls are
+      // recorded (and where it disagrees with the structure), and only the declared actions it found go back to the DM.
+      const toldIds = new Set(outcomeVerdicts(stripToolMarkup(loop.text), outcomeCardsOf(source, loop, checkpoint.checks).cards, language).filter((row) => row.told).map((row) => row.checkId));
+      const disagreed = check.untold.filter((n) => { const receipt = standing.find((row) => row.position === rolls[n - 1]?.position); return !!receipt && receipt.result.ok && !!receipt.result.check && toldIds.has(receipt.result.check.id); }).length;
+      diagnostic({ kind: "rolls_checked", rolls: rolls.length, untold: check.untold.length, undeclared: undeclared.length, costUsd: check.costUsdMicros / 1_000_000, error: check.error,
+        ...(disagreed ? { disagreed } : {}) });
+      if (!undeclared.length) { await persist("generating"); break; }
+      loop.transcript.push({ role: "user", text: untoldRollsMessage(instructionsRu(source) ? "ru" : "en", [], "dm", undeclared) });
       shadow.finished = false;
       await persist("generating");
     }
@@ -773,7 +841,16 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       await persist("generating");
       throw new DmError("provider", true);
     }
+    // FIX_PLAY_1 Part 2 item 6: an out-of-game note is never prose — it leaves the narration for an interface line under it
+    // (never when it is the whole answer); the rolls' places in the text move with it.
+    const offTable = withoutOutOfGame(narration);
+    if (offTable.notes.length && offTable.text.trim()) narration = offTable.text;
     if (narration.length > L.maxNarrationChars) narration = `${narration.slice(0, L.maxNarrationChars - 1)}…`;
+    // FIX_PLAY_1 Part 1: the cards' last word — each told card's first sentence after it (its «Outcome:» line), each untold
+    // one the interface line (the retry was spent), each ruling's three lines.
+    const finalVerdicts = outcomeVerdicts(stripToolMarkup(loop.text), outcomeCardsOf(source, loop, checkpoint.checks).cards, language);
+    const cardLines = cardLinesOf(finalVerdicts, standingReceipts(loop.receipts, loop.diagnostics));
+    if (cardLines?.untold?.length) diagnostic({ kind: "outcome_untold", cards: cardLines.untold });
     const leakCheck = suspectedLiteralLeaks(informed, input, narration);
     for (const leak of leakCheck.leaks) diagnostic({ kind: "suspected_leak", detail: leak });
     for (const detail of leakCheck.selfDisclosures) diagnostic({ kind: "self_disclosure", detail });
@@ -829,14 +906,16 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), met };
       for (const person of met) live({ type: "tool", name: "meet", ok: true, summary: person.player });
     }
-    const textAt = rollTextOffsets(loop.transcript, loop.receipts);
+    const textAt = shiftedOffsets(rollTextOffsets(loop.transcript, loop.receipts), offTable.notes.length && narration === offTable.text ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
+    if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
+    if (offTable.notes.length && narration === offTable.text) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
     // Fix run A3 (owner: «ход за 2,5 доллара — это треш»): a turn over $1, over four requests or over 32 000
     // output tokens is named with its cause in the log and the report.
     const expensive = expensiveTurn(loop);
     if (expensive) diagnostic(expensive);
     // The commit keeps the checkpoint as last persisted: the leak diagnostics and the people met must be in it.
-    if (met.length || expensive || Object.keys(textAt).length || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words")) await persist("generating");
+    if (met.length || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold")) await persist("generating");
     // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
     try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
     const result = await store.commit(lease, {

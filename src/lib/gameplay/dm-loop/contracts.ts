@@ -127,7 +127,13 @@ export type DmLoopDiagnostic =
   | { kind: "cut_continued"; toolCalls: number }
   /** Fix run A6: the ledger checker's pass (the events without a record it found) and what stayed unrecorded. */
   | { kind: "cut_plain_retry" }
-  | { kind: "rolls_checked"; rolls: number; untold: number; undeclared?: number; costUsd: number; error: string | null }
+  | { kind: "rolls_checked"; rolls: number; untold: number; undeclared?: number; costUsd: number; error: string | null;
+      /** FIX_PLAY_1: the Haiku check is a second opinion — the rolls it called untold that the structural check found told. */
+      disagreed?: number }
+  /** FIX_PLAY_1 Part 1 (roll-outcome.ts): a roll card with no told outcome after it — the one retry asked, with the cards. */
+  | { kind: "outcome_retry"; cards: string[]; last: number }
+  /** FIX_PLAY_1 Part 1: the retry also left these cards untold — the turn is accepted with the interface line under each. */
+  | { kind: "outcome_untold"; cards: string[] }
   | { kind: "ledger_checked"; misses: string[]; costUsd: number; error: string | null }
   | { kind: "ledger_unrecorded"; chips: string[] }
   /** Fix run A3: a turn over $1, over four requests or over 32 000 output tokens, with its causes. */
@@ -175,9 +181,19 @@ export type DmLoopMeta = {
   ownerRule?: string | null;
   /** Stage C: receipt position → where in the told text that roll was made (the saved turn shows it in place). */
   textAt?: Record<string, number>;
-  /** MERGE_PLAY_2B amendment 11: the player's choice the turn ends on (chips in the ribbon; a split clicked on the grid). */
-  choice?: { options: string[]; split?: number } | null;
+  /** MERGE_PLAY_2B amendment 11: the player's choice the turn ends on (chips in the ribbon; a split clicked on the grid).
+   * FIX_PLAY_1 Part 2 (amendment 15-cont): `ask` — a question before a roll whose cost is a resource: the action named, the
+   * options «yes» / «no» (a chip under the prose, never a paragraph of out-of-game text). */
+  choice?: { options: string[]; split?: number; ask?: string } | null;
+  /** FIX_PLAY_1 (migration 202612090101): what the roll cards carry beside the check — by check id, the first sentence the
+   * DM told after the card (its «Outcome:» line), the cards whose outcome the DM never told (the interface line under
+   * each), and a ruling's three lines (amendment 15-cont: check, cost, ceiling). */
+  cardLines?: { outcome?: Record<string, string>; untold?: string[]; ruling?: Record<string, DmRuling> } | null;
+  /** FIX_PLAY_1 Part 2 item 6: the out-of-game notes taken out of the narration (an interface line under the prose). */
+  outOfGame?: string[] | null;
 };
+/** FIX_PLAY_1 Part 2 (amendment 15-cont): a ruling on an improvised action — the check, its cost and its ceiling. */
+export type DmRuling = { check: string; cost: string; ceiling: string };
 
 /** The shadow state's delta, persisted at every checkpoint so a resume rebuilds
  * the same after-state without re-executing tools. */

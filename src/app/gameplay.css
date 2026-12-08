@@ -480,3 +480,35 @@
     animation: none;
   }
 }
+
+/* FIX_PLAY_1: the card's «Outcome:» line (the first sentence the DM told after it) and a ruling's three lines
+   (amendment 15-cont: the check, its cost, its ceiling). */
+.moment-outcome {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink, inherit);
+}
+.moment-outcome b {
+  margin-right: 4px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brass);
+}
+.moment-ruling {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 10px;
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.moment-ruling dt {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+.moment-ruling dd {
+  margin: 0;
+}

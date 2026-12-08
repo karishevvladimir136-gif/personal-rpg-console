@@ -239,6 +239,8 @@ test("B3: one rest call refills the rest-based counters — the named ones, and 
   } finally { await c.f.db.close(); }
 });
 
+// FIX_PLAY_1 Part 1: the structural check decides (one retry with the reason); the Haiku check is a second opinion
+// that is recorded and never sends a continuation on its own.
 test("B3 (item 60): a roll the player saw but the story did not tell gets one continuation, in both modes; a told one gets none", async () => {
   const { parseUntold, untoldRollsMessage, visibleRolls } = await import("../src/lib/gameplay/dm-loop/roll-check.ts");
   assert.deepEqual(parseUntold('{"untold":[2, 2, 9, "1"]}', 3), [1, 2]);
@@ -256,7 +258,8 @@ test("B3 (item 60): a roll the player saw but the story did not tell gets one co
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     assert.equal(seen.length, 1, "checked once");
     assert.equal(seen[0].rolls.length, 1);
-    assert.match(played.model.requests[2].messages.at(-1).text, /^Эти броски игрок видел, а в рассказе их исхода нет|^The player saw these rolls/);
+    assert.match(played.model.requests[2].messages.at(-1).text, /^Исход броска не рассказан|^The roll's outcome is not told/);
+    assert.equal(played.model.requests.length, 3, "the Haiku untold after a told retry sends nothing back");
     assert.match(played.result.narration, /Молния бьёт Серого в плечо/);
     const kinds = (await c.row(played.input.operationId)).checkpoint.dmLoop.diagnostics.filter((d) => d.kind === "rolls_checked");
     assert.deepEqual(kinds.map((d) => d.untold), [1]);
