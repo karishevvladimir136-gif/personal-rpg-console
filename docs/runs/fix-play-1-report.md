@@ -60,11 +60,14 @@ Totals on the four turns: fragments **a 6 · b 5 · c 6 · d 0** (d: no speech o
 
 ## Part 4 — proof (≤ $1) — @@GATES_SHORT@@
 - **Real-model proofs** (`docs/runs/fix-play-1/proof/`): turn 7 (partial, above), turn 8 (15-cont pass), and the Part 1 retry path. Before the refusal, the outcome stayed untold even after the ask (`d-tr-before-refusal.json`). After it, the DM wrote after the card «The failed search stands: by lantern light in this fog the ground near the gap tells you nothing more than the empty space itself.» It was told, so no interface line, and the «Outcome:» line mirrors it (`d-tr.json`).
-- **Found by the full suite:** the request that answers the refused `finish_turn` ran at the lighter continuation depth, which undid fix run A3 («narrate the outcome» thinks at the turn's own depth). Fixed: the refusal counts as that ask (0eb3399f).
+- **Found by the first full suite run** (4 older tests failed; all four now pass, and the fixes are in the loop, not only in the tests):
+  - The request that answers the refused `finish_turn` ran at the lighter continuation depth. That undid fix run A3 («narrate the outcome» thinks at the turn's own depth). Now the refusal counts as that ask (0eb3399f).
+  - A records retry in the same round as the refused finish said «no more narration text», right after the refusal asked for the text, and the model obeys the last note. The note now asks for the outcome too (e249ccc9).
+  - «Рэй уходит под удар» (he ducks under the oar) was read as untold, which cost a player's moment. Evasion verbs are now outcome words: EN ducks / sidesteps / evades / goes wide / slips under, RU уходит под / уходит от / уворачивается / пригибается / ныряет под (e249ccc9).
 - **The interface-line case on the game screen.**
   - The stand-in DM gains one hook: «[stand-in: untold roll by <name>]» in the player's words makes it roll for that character and tell nothing after the card. A PGlite test plays that turn through the real loop: the card waits for the die, the first `finish_turn` is refused, the second is accepted and the card is marked.
   - `tests/game-screen-headless.test.mjs` now plays that turn on a sandbox and asserts the line under the card. In this container it skips: there is no Docker daemon, so no sandbox.
-  - To check the rendering here anyway, the synthetic turn preview gained an untold card, a ruled card with its «Outcome:» line, and the game screen's timeline with an out-of-game note. `scripts/engine/fix-play-1-check.mjs` checks them headless on a production build: **@@HEADLESS@@** (`docs/runs/fix-play-1/checks/`).
+  - To check the rendering here anyway, the synthetic turn preview gained an untold card, a ruled card with its «Outcome:» line, and the game screen's timeline with an out-of-game note. `scripts/engine/fix-play-1-check.mjs` checks them headless on a production build: **10 of 10 pass**: the line on the card and in the timeline, none on a told card, the ruling's three lines, «Outcome:», the out-of-game note under the prose, Russian, a phone, no page errors and nothing sent off the server. In the preview the timeline's card sits above the prose only because the synthetic turn carries no text position for it (`docs/runs/fix-play-1/checks/`).
 - **Gates on the final code:** @@GATE_LINES@@
 
 ## Needs the owner — answered in the main room
