@@ -75,6 +75,15 @@ machine (RTX 5070, Edge):
   behind a «Town» button and is off by default until **VIEWS_1** teaches the generator the themes a port needs
   (street grid, quays, rails, industrial blocks) and the tiers (world → region → town → district → place) with one
   coordinate frame. The map also sits letterboxed with black bands above and below — it should fill the pane.
+- The town's detail pass did paint over the ring (22:59: radial streets, blocks, the river with a bridge, fields) —
+  handsome, and **form without content**: nothing on it comes from the records; the only known place (the yard) is
+  not a stop at all, and its two hotspots stand as town stops. The owner: «а что мы собственно тут видим то? точек
+  мало». Fix, two parts: (a) **town seed** — on the party's first entry into a settlement (the opening counts), the
+  DM layer writes 6–10 place records from the world document and the opening text (a combine's office, a guild hall,
+  the canal basin, the mines road, the lighthouse, a bridge, an inn…) as «heard of»: a dim pin with a name and one
+  line, no detail; a visit lights it (amendment 5's rule, the law of reach kept); the current place is the stop the
+  hero's token stands on; a place's own hotspots never rise to the town tier. (b) **TOKENS_1** also covers the map:
+  the hero's and companions' town-map sprite is the portrait token at 32 px, not the TOWN walker's generic pixel figure.
 - The painting itself is clean on the Map page (no overlay pass there): the breakage of A(7) is the GL overlay on
   the game screen only, not the painting.
 
