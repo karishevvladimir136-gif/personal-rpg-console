@@ -102,7 +102,15 @@ no `{{…}}` placeholder, so the stage goes ahead. Session model: Opus 5.5 (Fabl
     966c1e4e); the checks were re-run after it. The rulers' numbers stay map drawing.
   - **Two mega-dm tests**: my run wrapper stripped `GIT_CONFIG_KEY_*` (git's own settings, not secrets) along with the
     keys, so their `git` calls failed. The wrapper now keeps those settings; both tests pass.
-- That run was stopped and the suite re-run once on the final code: the final run on the final code is in progress; its result goes here when it ends.
+- That run was stopped. The second run (3,346 tests: 3,314 pass, 2 fail, 30 skipped) found two size guards, both from
+  this stage's DM rules and tool fields:
+  - **polish3-craft §7**: layer 1 at 9,531 estimated tokens against 0.65 of layer 1 plus the library (9,243). The four
+    amendment rules, the narration register and the companion-initiative line add about 1,100 tokens in Russian. The
+    ratio is 0.7 now, as FIX_S4 moved it 0.6 → 0.65 for the players' rules (commit 4742b47e).
+  - **stage4-dossier**: the tool schema at 14,218 / 13,136 against ceilings of 14,000 / 13,000. `claude/play-2` was
+    already at 13,849 / 12,788; the item's rule and finish_turn's choice add 369 / 348. The ceilings are 14,700 / 13,650
+    now, about 500 of margin as before (commit 22966993). The descriptions the paid turns ran on are unchanged.
+- The final run, once, on the final code: in progress; its result goes here when it ends.
 - `docs/PLAY_PROMPT.md` was updated in place: the branch `claude/play-2b`, the new test files, and a «what to look at»
   block (the effects, the `V` flip, the rulers, the narration register). Nothing else of it was rewritten.
 - Report: `docs/runs/merge-play-2b-report.md`. DEV_STATUS.md's top section was updated.

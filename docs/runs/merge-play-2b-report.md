@@ -127,6 +127,10 @@ in any check.
 6. Part 4's full suite caught seven of this stage's new labels under the app's 13 px floor; they are 13 px now. The
    rulers' numbers (7–10 px, sized to the cell) count as map drawing, like the grid's unit labels.
 7. On the tempering, the DM chose «+1d4 fire, magical» rather than a «+1»; the record carries the rule it named.
+8. **The DM's always-on prompt grew.** This stage's rules add about 1,100 estimated tokens to layer 1 in Russian (9,531
+   in all). The tool schema grows by 369 (OpenAI) and 348 (Anthropic) tokens. Two size guards in the suite were moved to
+   take this, as earlier stages did and with a comment each: layer 1 ≤ 0.7 of layer 1 plus the library (was 0.65); the
+   tool schema ceilings are 14,700 / 13,650 (were 14,000 / 13,000).
 
 ## Needs the owner — answered in the main room
 
