@@ -410,6 +410,14 @@ any word; `--use-angle=vulkan` for the show; six migrations with a fresh dump. �
 ≤ $4), launched when TOWN_SEED_1's report and DUNGEON_1 close. No new stages after DUNGEON_1 («мы больше ничего не
 будем писать»): merge, then PLAYTEST_MODEL_1, then the party into the mines; TOWN_SEED_2 after the merge.
 
+### K-add 3, 12-08 13:02 — F&F's inline «received 2 Upper City Pass» card (for the round after the playtest)
+The owner on F&F's screen (map, inn picture and portrait each in a different style — «в разнобой… у нас всё в одном
+стиле, совсем другого калибра»): the one thing worth taking is the item-received card in the chat with the item's
+icon. Checked on play-3: we have it — the turn's record changes (`surface-cards.tsx`: gained / lost / hurt / healed,
+«Получено: Волчья шкура») on the play surface. What we lack against theirs: the item's own picture on the «gained»
+line (items are drawn by the autopilot now, so the thumb exists), and a check that the Classic screen shows the same
+card. Small; not a stage; goes into the polish after PLAYTEST_MODEL_1.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
