@@ -36,6 +36,7 @@ import { fightCard, type Fighter as BattleFighter } from "../../live2d/battle/ba
 import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRule } from "../../live2d/battle/rules.ts";
 import { conditionsText } from "../../live2d/battle/words.ts";
 import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
+import { parseInSight, sightLine } from "../things-in-sight.ts";
 
 export type ToolContext = {
   input: TurnInput;
@@ -2958,12 +2959,19 @@ function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result
     playerLikes: likes.text, npcRefused: !!args.npcRefused,
     ownerRule: args.ownerRule !== undefined && str(args.ownerRule).trim() ? str(args.ownerRule).trim().slice(0, 300) : null,
     ...choiceOf(args.choice) };
+  // MAPS_2 Part 3 (SCENE_THINGS): the things in sight at the end of the turn — a bad entry is dropped with its reason in
+  // the receipt, never the turn; a name on record is a record (a person is marked present instead)
+  const sight = parseInSight(args.inSight, new Set(shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction")
+    .map((row) => row.name.normalize("NFC").trim().toLocaleLowerCase())));
+  if (args.inSight !== undefined && args.inSight !== null) meta.inSight = sight.things;
   shadow.finished = true;
   // FIX_S4 11c: the first turn that offered the errand, once (the clock line counts the lag from it).
   if (args.errandOffered === true && shadow.privateValue("fact", ERRAND_OFFERED_KEY) === null)
     shadow.setPrivate("fact", ERRAND_OFFERED_KEY, JSON.stringify({ operationId: ctx.input.operationId, worldMinutes: shadow.now }));
   const onSpot = spotlightPresence(shadow, meta.spotlight, ctx.receipts);
   const value: JsonObject = { recorded: true, playerMoment: moment, ...(onSpot.length ? { markedPresent: onSpot.map((id) => shadow.entity(id)?.name ?? id) } : {}),
+    ...(meta.inSight ? { inSight: meta.inSight.map(sightLine) } : {}),
+    ...(sight.dropped.length ? { inSightDropped: sight.dropped.map((row) => `${row.name || "(no name)"}: ${row.reason}`) } : {}),
     ...(likes.clipped ? { playerLikesClipped: `playerLikes was longer than ${PLAYER_LIKES_CAP} characters and was clipped; one or two short new lines are enough (they are appended).` } : {}),
     ...(gate && !gate.accepted ? { playerMomentRefused: `playerMoment was not accepted: ${gate.reason}. The turn is recorded without it; the player simply writes the next action.` } : {}) };
   return { result: ok(value, moment ? `Your moment: ${gate!.reason}` : gate ? `Turn recorded (player moment refused: ${gate.reason})` : "Turn recorded"), meta };

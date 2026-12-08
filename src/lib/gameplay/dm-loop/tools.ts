@@ -13,6 +13,7 @@ import { dmLoopLimits as L } from "./limits.ts";
 import { ITEM_KINDS } from "../../inventory/model.ts";
 import { DIFFICULTY_WORDS, LADDER_NUMBERS, LADDER_TEXT } from "./difficulty.ts";
 import { FEATURE_STATES } from "../../live2d/contracts.ts";
+import { SIGHT_KINDS } from "../things-in-sight.ts";
 
 const ref = (description: string): DmSchema => ({ type: "string", minLength: 1, maxLength: 200,
   description: `${description} Reference: an ID from the context, the local key of a record created earlier in this turn, or an exact unique name.` });
@@ -415,6 +416,15 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
         split: opt({ type: "integer", minimum: 2, maximum: 12, description: "When the choice is a split (darts, healing): how many to split." }),
         ask: opt(str("A yes/no before a roll whose cost is a resource: the action and its cost («Spend the rod's daily fireball on the boat?»); options [\"Yes\",\"No\"].", 160)),
       }), description: "Only when the turn ends on a choice that is the player's (targets, a split, a door, a slot level): its options." }),
+      // MAPS_2 Part 3 (SCENE_THINGS): what is in the hero's sight at the end of the turn and not a record — drawn on the
+      // place's map from above (one optional field: the bearing is one short string, so the strict budget holds)
+      inSight: opt({ type: "array", maxItems: 8, description: "What is in the hero's sight at the end of the turn and not a record (a boat, a cart, an animal, a stranger, an object, a light), those still in sight listed again; what appears at a threshold is this list. A thing that left is not listed.",
+        items: object({
+          name: str("The thing in the story's words.", 80),
+          kind: { type: "string", enum: [...SIGHT_KINDS] },
+          bearing: str("From the hero: a compass point and feet («n 200»; north is the far side of the place), or a fight's cell («cell 7,3»).", 24),
+          moving: { type: "boolean" },
+        }) }),
     }),
   },
 ];

@@ -31,3 +31,23 @@ $4 guard). Synthetic fixtures only. `docs/runs/merge-round-1-report.md` does not
        again.
      - $0.242 at fal's page price.
    - Tests: `tests/maps-2-tokens.test.mjs` (8).
+4. **Part 3 — SCENE_THINGS.**
+   - `finish_turn` takes `inSight`: the things in the hero's sight at the end of the turn that are not records. Each entry
+     has a name, a kind (boat | cart | animal | person | object | light), a bearing (`n 200`, or a fight's `cell 7,3`) and
+     whether it moves.
+   - The server parses each entry. A bad one is dropped with its reason in the receipt; the turn is never refused for it.
+   - It is stored on the turn record and shown on the public turn through one additive migration
+     (`202612090211_maps_2_things_in_sight.sql`).
+   - The DM's rule, in English and Russian: what appears at a threshold is exactly this list. The rule reaches the single
+     DM, the writer's ledger and the bookkeeper. The current state shows the last turn's list.
+   - MERGE_ROUND_1 item 12's sentence is copied word for word from `claude/play-3`.
+   - The place from above draws the latest committed game turn's list on the party's own place
+     (`live2d-gl/sight-things.ts`):
+     - each bearing is read from the hero's cell, 5 ft a cell;
+     - a thing past the grid stands on the edge cell with an arrow and its distance;
+     - a boat floats on the place's water when there is some within 3 cells, else on its own patch;
+     - a new turn's list replaces the old one.
+   - Real DM, turn 7 «i wait» ($0.370): the lighter appears at `n 200` with the two men aboard. The turn stops on the
+     figure at the stern looking at the hero, then «What do you do?».
+   - The leaving turn ($0.135): the fog closes and the lighter leaves the list. The DM also listed a sound as an object.
+   - Tests: `tests/maps-2-sight.test.mjs` (7).

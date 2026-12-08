@@ -35,6 +35,7 @@ import { battleStateOf, defaultView, fightTokensOf, initiativeOfFight, mapViewOf
 import { useKindTokenAsk, useKindTokenPictures, usePortraitPictures } from "./use-kind-tokens";
 import { usePaintingPins } from "./use-painting-pins";
 import { placeTopDown } from "@/lib/live2d-gl/place-top-down";
+import { withThingsInSight } from "@/lib/live2d-gl/sight-things";
 import { createGameViewModel } from "../persistent-game";
 import { addressIntent } from "@/lib/live2d/engine/cell-address";
 import { InitiativeCard } from "./initiative-card";
@@ -236,6 +237,10 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const presentPeople = useMemo(() => presentPeopleOf({ snapshot: data, heroId, companionIds, presentIds, portraitOf }), [data, heroId, companionIds, presentIds, portraitOf]);
   // the place from above (the Map tab), and the same cells as points on the painting (the Scene tab's tokens)
   const topDown = useMemo(() => (scene ? placeTopDown({ scene: scene.sketch, present: presentPeople, language }) : null), [scene, presentPeople, language]);
+  // MAPS_2 Part 3: the things in sight — the latest committed game turn's list, on the party's own place from above; a new
+  // turn's list replaces it, so a thing leaves when the narration says so or the beat ends without it
+  const sightList = useMemo(() => play?.turns.filter((turn) => turn.mode === "game" && turn.status === "committed").at(-1)?.inSight ?? null, [play]);
+  const placeThings = useMemo(() => (topDown && view.kind === "place" && view.locationId === currentId ? withThingsInSight(topDown, sightList).things : []), [topDown, view, currentId, sightList]);
   const sceneTokens = useMemo(() => {
     if (!topDown || !scene) return [];
     // a person with their own hotspot stands where the painting's hotspot is (the records, the ruler's), the rest by their cell
@@ -452,7 +457,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         ? <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><PaintedScene state={{ ...scene.state, picture: scene.state.picture }} tokens={sceneTokens} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>
         : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>)}
       {/* VIEWS_1 Part 1: the Map tab — the place from above, everyone present on their cells */}
-      {scene && topDown && view.kind === "place" && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} compact={story} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+      {scene && topDown && view.kind === "place" && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} compact={story} things={placeThings} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
       {region && <div className={s.gl}><GlRegion state={region} fill hero={heroDisc} companions={companionDiscs} sideColor={sides?.party ?? null} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
       {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
       {scene && view.kind === "scene" && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}

@@ -1,0 +1,131 @@
+{
+ "id": "t7",
+ "input": "i wait",
+ "commit": "e16c8506",
+ "dry": false,
+ "at": "2026-12-08T20:19:36.918Z",
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 44653,
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high"
+ },
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": null
+ },
+ "narration": "The hole in the fog closes slowly from the edges. Just before it seals, something shows at the far rim, about two hundred feet up the reach: a flat black lighter, low in the water, with no lamp lit. Two men are aboard. The one at the stern has stopped what he was doing and stands looking straight down the canal at the quay, at you and the lantern in your hand.\n\nBess comes up to your shoulder. \"She's moored dark,\" she says quietly. \"Nobody honest does that on my reach.\" Behind you, Mr Fenn has gone still, and the two lightermen at the far bollard have stopped coiling their rope. About a minute has passed since the fire went up. The man at the stern hasn't looked away.\n\nWhat do you do?",
+ "endsOn": "What do you do?",
+ "inSight": [
+  {
+   "kind": "boat",
+   "name": "unlit flat lighter",
+   "bearing": {
+    "feet": 200,
+    "direction": "n"
+   }
+  },
+  {
+   "kind": "person",
+   "name": "man at the lighter's stern, watching the quay",
+   "bearing": {
+    "feet": 200,
+    "direction": "n"
+   }
+  },
+  {
+   "kind": "person",
+   "name": "second man aboard the lighter",
+   "bearing": {
+    "feet": 195,
+    "direction": "n"
+   }
+  },
+  {
+   "kind": "person",
+   "name": "two lightermen at the far bollard",
+   "bearing": {
+    "feet": 60,
+    "direction": "e"
+   }
+  }
+ ],
+ "finishTurn": {
+  "ok": true,
+  "inSight": [
+   "unlit flat lighter (boat, n 200 ft)",
+   "man at the lighter's stern, watching the quay (person, n 200 ft)",
+   "second man aboard the lighter (person, n 195 ft)",
+   "two lightermen at the far bollard (person, e 60 ft)"
+  ],
+  "inSightDropped": null,
+  "arguments": [
+   {
+    "kind": "boat",
+    "name": "unlit flat lighter",
+    "moving": false,
+    "bearing": "n 200"
+   },
+   {
+    "kind": "person",
+    "name": "man at the lighter's stern, watching the quay",
+    "moving": false,
+    "bearing": "n 200"
+   },
+   {
+    "kind": "person",
+    "name": "second man aboard the lighter",
+    "moving": false,
+    "bearing": "n 195"
+   },
+   {
+    "kind": "person",
+    "name": "two lightermen at the far bollard",
+    "moving": false,
+    "bearing": "e 60"
+   }
+  ]
+ },
+ "choice": null,
+ "outOfGame": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "stats": {
+  "requests": 1,
+  "costUsd": 0.370347,
+  "latencyMs": 44475,
+  "effort": "high"
+ },
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)"
+  }
+ ],
+ "failure": null,
+ "errors": []
+}

@@ -19,7 +19,8 @@
 // Nothing volatile sits in layers 1–3: presence, HP, money, time and the last
 // scene kinds live in layer 4. Budgets are in tokens (estimated), never in
 // counts of characters; what a budget drops is reported, never lost silently.
-import type { TurnInput, JsonObject } from "../contracts.ts";
+import type { TurnInput, JsonObject, PublicTurn } from "../contracts.ts";
+import { inSightOf, sightLine } from "../things-in-sight.ts";
 import type { RuntimeSource } from "../server-contracts.ts";
 import type { Entity, PublicProfile, Quest } from "../../persistence/contracts.ts";
 import { battlefield } from "./battlefield.ts";
@@ -615,6 +616,13 @@ export function conversationHistory(source: RuntimeSource): { blocks: string[]; 
   return { blocks, dropped: start > 0 ? ["older scenes before the window"] : [], used, rows: kept.length, bodies: bodies.slice(start) };
 }
 
+/** MAPS_2 Part 3: the last committed game turn's things in sight, as lines («the lighter (boat, n 200 ft, moving)»). */
+export function lastInSight(turns: readonly PublicTurn[], operationId: string): { inSightAtTheEndOfLastTurn?: string[] } {
+  const last = turns.filter((turn) => turn.status === "committed" && turn.mode === "game" && turn.id !== operationId).at(-1);
+  const things = inSightOf(last?.inSight);
+  return things.length ? { inSightAtTheEndOfLastTurn: things.map(sightLine) } : {};
+}
+
 function currentState(source: RuntimeSource, input: TurnInput): { text: string; dropped: string[] } {
   const { snapshot, runtime } = source;
   const config = runtime.configuration;
@@ -679,10 +687,12 @@ function currentState(source: RuntimeSource, input: TurnInput): { text: string; 
     timeOfDay: `${partOfDay(runtime.worldMinutes, snapshot.campaign.language === "ru" ? "ru" : "en")} (check every «morning / evening / since…» against this clock)`, currentPlace: place ? { id: place.id, name: place.name } : null,
     characters: entities, factions: factionRows, items, storages, ...(ownerMoves.length ? { ownerMovesSinceYouLastTouchedThem: ownerMoves } : {}),
     places: locations, openJournal: quests, activeEncounters: encounters,
-    openRests: runtime.restRecords.filter((row) => row.status === "planned").map((row) => ({ id: row.id, kind: row.kind })) };
+    openRests: runtime.restRecords.filter((row) => row.status === "planned").map((row) => ({ id: row.id, kind: row.kind })),
+    // MAPS_2 Part 3 (SCENE_THINGS): what was in sight at the end of the last turn (finish_turn inSight) — listed again
+    // while still in sight, left out once gone
+    ...lastInSight(runtime.turns, input.operationId) };
   // Polish 2 §4: the recent scenes and exchanges left this volatile block for the append-only history
   // (conversationHistory); «now» keeps only what changes — the state, the counters, the reminder.
-  void input;
   return { text: `Current state (before this turn; IDs are the references tools accept):\n${json(state)}${snapshot.scenes.length ? "" : "\n\nThe campaign is just beginning: no scenes yet."}`, dropped: [] };
 }
 

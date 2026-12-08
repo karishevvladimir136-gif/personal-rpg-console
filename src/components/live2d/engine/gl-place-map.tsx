@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { placeDiscPx, type PlaceTopDown } from "@/lib/live2d-gl/place-top-down";
+import type { PlaceThing } from "@/lib/live2d-gl/sight-things";
 import { battleCellAt, battleWalkCells, startWalk, walkAt, type Walk } from "@/lib/live2d/engine/walk";
 import type { BattleHover, MapDisc, MapHotspot } from "./gl-battle-map";
 import s from "./gl-battle-screen.module.css";
@@ -58,8 +59,10 @@ function useDiscWalks(place: PlaceTopDown): MapDisc[] {
   }), [place.tokens, walks, now]);
 }
 
-export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false }: {
+export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false, things = null }: {
   place: PlaceTopDown;
+  /** MAPS_2 Part 3: the latest turn's things in sight on their cells (sight-things.ts); they come and go with the turns. */
+  things?: readonly PlaceThing[] | null;
   /** The Story rail's copy: smaller discs (placeDiscPx). */
   compact?: boolean;
   /** The scene state's key: a hotspot click is that state's intent (the surface accepts it against the scene). */
@@ -74,9 +77,10 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
   const hotspots: MapHotspot[] = place.hotspots;
   return (
     // one row (no initiative row above, no bar below): the grid takes the whole pane
-    <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}>
+    <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}
+      data-in-sight={JSON.stringify((things ?? []).map((row) => [row.name, row.kind, row.x, row.y]))}>
       <div className={s.stage}>
-        <GlBattleMap state={place.state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} discPx={placeDiscPx(compact)} hotspots={hotspots} extraLabels={place.labels}
+        <GlBattleMap state={place.state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} discPx={placeDiscPx(compact)} hotspots={hotspots} extraLabels={place.labels} things={things}
           onHotspot={(spot) => onIntent({ key: sceneKey, text: spot.intent })} />
         {hover && <div className={s.hover} data-testid="hover-cell" data-cell={`${hover.x},${hover.y}`}>({hover.x}, {hover.y}){hover.name && <> · <span data-testid="hover-name">{hover.name}</span></>}</div>}
         {!place.tokens.length && <div className={s.splitNote} role="status">{ru ? "Здесь никого нет." : "Nobody here."}</div>}
