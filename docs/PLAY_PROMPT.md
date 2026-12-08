@@ -1,4 +1,4 @@
-# PLAY_PROMPT — the owner's test game on `claude/play-2` (one local session)
+# PLAY_PROMPT — the owner's test game on `claude/play-2b` (one local session)
 
 For the owner, on his own computer: paste the prompt below into a Claude Code session opened in the project folder (the
 checkout the sandbox runs from). It needs Docker running, Node 24 and pnpm (`docs/SANDBOX.md`), and in `.env.local` a key
@@ -14,7 +14,7 @@ here: the painted surface and the content layer are now one game on one branch.
 ---
 
 ```
-Owner request: put my sandbox on claude/play-2 and help me play one short campaign of my own on the play surface, to its
+Owner request: put my sandbox on claude/play-2b and help me play one short campaign of my own on the play surface, to its
 first arc end, then collect what I saw. Talk to me in RUSSIAN, briefly, one step at a time; tell me what to click.
 
 Hard rules: sandbox only (the Supabase project «personal-rpg-console-sandbox», ports 4432x; the sandbox app on :3100) —
@@ -24,10 +24,10 @@ commit or push my world, my hero, my turns, the DM's words or the DM's hidden la
 or a note. The only file of mine that goes into the repository is docs/runs/play-2-owner-notes.md, and it holds MY words
 about the game — never the game's words, never a line of dialogue.
 
-1. Update the sandbox. In the sandbox's checkout: git fetch origin claude/play-2, git checkout claude/play-2, git pull,
+1. Update the sandbox. In the sandbox's checkout: git fetch origin claude/play-2b, git checkout claude/play-2b, git pull,
    pnpm install. Check .env.local: a game-master key, FAL_KEY, OPENAI_API_KEY — say only present / missing for each. If
    FAL_KEY is missing, stop and tell me how to add it (docs/SANDBOX.md, «Play with a real AI game master»). Then run
-     node --test tests/merge-play-2-dm.test.mjs tests/merge-play-2-gl.test.mjs tests/merge-play-2-pipeline.test.mjs tests/merge-play-2-surface.test.mjs tests/dm-layer-2.test.mjs tests/two-hands-1.test.mjs
+     node --test tests/merge-play-2-dm.test.mjs tests/merge-play-2-gl.test.mjs tests/merge-play-2-pipeline.test.mjs tests/merge-play-2-surface.test.mjs tests/dm-layer-2.test.mjs tests/two-hands-1.test.mjs tests/effects-1.test.mjs tests/merge-play-2b.test.mjs tests/merge-play-2b-grid.test.mjs tests/merge-play-2b-dm.test.mjs tests/merge-play-2b-surface.test.mjs
    and tell me they pass (a failure that is only Windows line endings — CRLF — is the known environment difference).
    Start the sandbox with the real game master: node scripts/sandbox-start.mjs (not --fake). The browser opens at
    http://127.0.0.1:3100/campaigns.
@@ -52,6 +52,13 @@ about the game — never the game's words, never a line of dialogue.
    Known: in the first minutes of a new campaign the DM prepares its hidden layer in the background (about 2–3 minutes);
    if it lands just after a turn, the next send says «Campaign records changed» — my words stay in the box: tell me to
    press «Try again» once (nothing is lost, nothing is paid twice).
+   What to look at (new on claude/play-2b) — tell me how each reads, one line each (it goes under h in my notes):
+   - the effects: in a fight, a spell or a blow plays on the grid (the bolt, the burst, the hit) and in the room;
+   - the flip: a fight opens top-down; V (on a phone, the button) flips to the room at eye level and back; on a wide
+     screen the room is a small corner card;
+   - the rulers: cell numbers along the top and left of the battle grid; the hover says «(x, y) · name»; typing
+     «go to (7, 3)» marks that cell;
+   - the register: Settings → «Рассказ / Narration: plain · literary» (plain by default) — a few turns in each.
 
 5. I play. Three sittings of about twelve turns are enough; I end each with «Закончить сессию» and continue with
    «Продолжить». Remind me, at least once each:
@@ -97,7 +104,7 @@ about the game — never the game's words, never a line of dialogue.
    instead: doors read, empty-seed flags, floating secrets per session, fronts' clocks before and after each session,
    disposition changes. Put the table into one message I can forward. Do not add a verdict of your own.
 
-9. Commit ONLY docs/runs/play-2-owner-notes.md on a new branch claude/play-2-owner-notes (from claude/play-2) and push it
+9. Commit ONLY docs/runs/play-2-owner-notes.md on a new branch claude/play-2-owner-notes (from claude/play-2b) and push it
    (git push -u origin claude/play-2-owner-notes). Before committing, show me the file and wait for my «да». Tell me the
    branch name. Stop the sandbox only if I ask.
 
