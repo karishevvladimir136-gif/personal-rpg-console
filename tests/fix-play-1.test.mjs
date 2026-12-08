@@ -387,3 +387,29 @@ test("Part 1 (found on the real DM): a player-visible roll's result says the sto
     assert.match(ROLL_STORY_NOTE, /story goes on after it: tell what came of it as text, then the bookkeeping/);
   } finally { await c.f.db.close(); }
 });
+
+test("Part 4: the stand-in DM can leave a roll untold on the real loop — refused once, then the interface line under the card", async () => {
+  const { createFakeDmModel } = await import("../src/lib/server/dm/model/fake.ts");
+  const fake = createFakeDmModel({ providerId: "anthropic", modelId: "claude-opus-5-5" });
+  const c = await loopCampaign({});
+  try {
+    const played = await c.turn(`I look around the yard. [stand-in: untold roll by ${c.hero}]`, [], { dice: [12], deps: { model: () => fake, rollCheck: noCheck } });
+    assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
+    const row = await c.row(played.input.operationId);
+    const receipts = row.checkpoint.dmLoop.receipts;
+    assert.deepEqual(receipts.filter((r) => r.call.name === "finish_turn").map((r) => r.result.ok).slice(0, 2), [false, true], "the first finish_turn is refused");
+    assert.match(receipts.find((r) => r.call.name === "finish_turn" && !r.result.ok).result.reason, /The roll's outcome is not told/);
+    const kinds = row.checkpoint.dmLoop.diagnostics.map((d) => d.kind);
+    assert.equal(kinds.filter((k) => k === "outcome_retry").length, 1, kinds.join(","));
+    assert.ok(kinds.includes("outcome_untold"), kinds.join(","));
+    const id = played.result.checks[0].id;
+    assert.deepEqual(played.result.cardLines.untold, [id]);
+    assert.equal(turnCards(played.result, { heroId: c.hero }).find((card) => card.kind === "roll").untold, true);
+    assert.match(played.result.narration, /look the place over/);
+    // Without the marker the stand-in plays as before: one finish_turn, no roll.
+    const plain = await c.turn("I wait.", [], { deps: { model: () => fake, rollCheck: noCheck } });
+    assert.equal(plain.result.status, "committed");
+    assert.equal(plain.result.checks.length, 0);
+    assert.match(plain.result.narration, /You said: «(Player: )?I wait\.»/);
+  } finally { await c.f.db.close(); }
+});

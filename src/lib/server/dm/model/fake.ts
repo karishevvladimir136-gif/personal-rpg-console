@@ -3,7 +3,8 @@
 // player's last message and ends the turn with one finish_turn call, so the
 // real dm-loop-v1 path (tools, receipts, commit) runs end to end. Only the
 // development server honours RPG_DM_FAKE_MODEL=1; production ignores it.
-import type { DmModel, DmModelEvent, DmModelRequest } from "./contracts.ts";
+import { randomUUID } from "node:crypto";
+import type { DmModel, DmModelEvent, DmModelRequest, DmToolCall } from "./contracts.ts";
 
 const OPENERS = [
   "The room holds its breath for a moment.",
@@ -20,6 +21,19 @@ function lastPlayerText(request: DmModelRequest) {
   return "";
 }
 
+// FIX_PLAY_1 Part 4: «[stand-in: untold roll by <name or ID>]» in the player's words makes the stand-in roll a
+// Perception check for that character and then leave its outcome untold, through the refusal and the ask — the
+// sandbox's way to show the interface line under the card (the headless Game-screen check). Nothing else changes.
+const UNTOLD_ROLL = /\[stand-in: untold roll by ([^\]]{1,80})\]/i;
+
+function untoldRollActor(request: DmModelRequest) {
+  for (const message of request.messages) {
+    const match = message.role === "user" ? UNTOLD_ROLL.exec(message.text) : null;
+    if (match) return match[1].trim();
+  }
+  return null;
+}
+
 export function fakeDmModelEnabled(environment: NodeJS.ProcessEnv = process.env) {
   return environment.NODE_ENV !== "production" && environment.RPG_DM_FAKE_MODEL === "1";
 }
@@ -30,12 +44,19 @@ export function createFakeDmModel(selection: { providerId: string; modelId: stri
     const said = lastPlayerText(request).replace(/\s+/g, " ").slice(0, 160);
     const opener = OPENERS[streams++ % OPENERS.length];
     const hasFinish = request.toolset?.tools.some((tool) => tool.name === "finish_turn") ?? false;
-    const text = hasFinish
-      ? `${opener} ${said ? `You said: «${said}». ` : ""}The world answers plainly — this is the sandbox game master, a stand-in that keeps the loop turning without a model. What do you do next?`
-      : `{"recap":"Sandbox digest: the session was played on the stand-in game master.","title":"Sandbox session","notebook":"","plans":[]}`;
+    const actor = hasFinish && request.toolset?.tools.some((tool) => tool.name === "roll") ? untoldRollActor(request) : null;
+    // The untold roll: the player's message gets a line and the roll; every later request (the roll's result, the
+    // refused finish_turn, the loop's ask for the outcome) only finishes, with no text after the card.
+    const rollNow = actor !== null && request.messages.at(-1)?.role === "user" && UNTOLD_ROLL.test(said);
+    const text = !hasFinish
+      ? `{"recap":"Sandbox digest: the session was played on the stand-in game master.","title":"Sandbox session","notebook":"","plans":[]}`
+      : actor !== null ? (rollNow ? `${opener} You look the place over for anything out of order.` : "")
+      : `${opener} ${said ? `You said: «${said}». ` : ""}The world answers plainly — this is the sandbox game master, a stand-in that keeps the loop turning without a model. What do you do next?`;
     for (let at = 0; at < text.length; at += 24) yield { type: "text_delta", text: text.slice(at, at + 24) };
-    const toolCalls = hasFinish ? [{ id: `fake_${++calls}`, name: "finish_turn",
-      arguments: JSON.stringify({ sceneKinds: ["conversation"], spotlight: [], playerMoment: false, nextTension: "calm" }) }] : [];
+    const call = (name: string, args: Record<string, unknown>): DmToolCall => ({ id: `fake_${++calls}_${randomUUID().slice(0, 8)}`, name, arguments: JSON.stringify(args) });
+    const toolCalls = !hasFinish ? []
+      : rollNow ? [call("roll", { formula: "1d20", reason: "Perception: anything out of order", actorRef: actor, visibility: "player", difficulty: "normal", kind: "skill" })]
+      : [call("finish_turn", { sceneKinds: ["conversation"], spotlight: [], playerMoment: false, nextTension: "calm" })];
     for (const call of toolCalls) yield { type: "tool_call", ...call };
     yield { type: "usage", usage: { inputTokens: 0, outputTokens: Math.ceil(text.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0, reasoningTokens: 0 } };
     yield { type: "stop", reason: toolCalls.length ? "tool_use" : "end", providerReason: "fake", native: { providerId: selection.providerId as DmModel["providerId"], modelId: selection.modelId, items: [] } };
