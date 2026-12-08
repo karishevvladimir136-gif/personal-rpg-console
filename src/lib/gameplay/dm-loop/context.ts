@@ -138,11 +138,14 @@ function storedModels(source: RuntimeSource): Models {
 }
 const profileOf = (entity: Entity): PublicProfile => (entity.public_profile && typeof entity.public_profile === "object" ? entity.public_profile : {});
 
-function modelText(snapshot: RuntimeSource["snapshot"], model: CharacterModel): string {
+/** MERGE_ROUND_1 (b′): `speechOff` — the language measurement's variant only: the model without its speech profile. */
+function modelText(snapshot: RuntimeSource["snapshot"], model: CharacterModel, speechOff = false): string {
   const { schemaVersion: _v, basisOperationId: _b, actorId: _a, ...body } = model;
   void _v; void _b; void _a;
-  return json({ ...body, relationships: body.relationships.map((r) => ({ ...r, actorId: snapshot.entities.find((e) => e.id === r.actorId)?.name ?? r.actorId })),
-    ...(body.speech ? { speech: speechText(snapshot, body.speech) } : {}) });
+  const text: Record<string, unknown> = { ...body, relationships: body.relationships.map((r) => ({ ...r, actorId: snapshot.entities.find((e) => e.id === r.actorId)?.name ?? r.actorId })),
+    ...(body.speech ? { speech: speechText(snapshot, body.speech) } : {}) };
+  if (speechOff) delete text.speech;
+  return json(text);
 }
 /** Multi-hero 1, fix A2: the order of the player characters for this request at a company table — the round's own
  * message (this turn's input, else the last round on record), else the seats as the table's coin turned them
@@ -203,7 +206,7 @@ function modelCore(source: RuntimeSource, model: CharacterModel): string {
   const debts = snapshot.quests.filter((q) => q.status === "open" && (q.kind === "debt" || q.kind === "promise") && q.detail?.counterpartId === model.actorId).map((q) => q.title);
   return json({ wants: model.identity.wants, boundaries: model.identity.boundaries, current: model.current,
     toParty: model.relationships.filter((r) => partyIds.has(r.actorId)).map((r) => ({ who: name(r.actorId), affection: r.affection, trust: r.trust, respect: r.respect, ...(r.unresolvedHurt ? { hurt: r.unresolvedHurt } : {}) })),
-    voice: model.identity.observableVoice, signatures: model.identity.signatures, ...(model.speech ? { speech: speechText(snapshot, model.speech) } : {}),
+    voice: model.identity.observableVoice, signatures: model.identity.signatures, ...(model.speech && !source.promptVariant?.characterSpeechOff ? { speech: speechText(snapshot, model.speech) } : {}),
     ...(debts.length ? { openDebtsAndPromises: debts } : {}) });
 }
 
@@ -322,7 +325,7 @@ function peopleModels(source: RuntimeSource, input: TurnInput, models: Models): 
     (present.has(row.id) || controlled.has(row.id) || row.id === input.companionId) && innerVoiceFor(row, voices))
     .map((row) => ({ label: row.name, text: `- ${row.name} (${row.id}, in the scene)${voiceOf(row)}` }));
   const entries = [...rows.map(({ row, model, tier }) => tier === "present"
-    ? { label: row.name, text: `- ${row.name} (${row.id}, in the scene) — model: ${modelText(snapshot, model)}${signatureLine(model)}${voiceOf(row)}` }
+    ? { label: row.name, text: `- ${row.name} (${row.id}, in the scene) — model: ${modelText(snapshot, model, !!source.promptVariant?.characterSpeechOff)}${signatureLine(model)}${voiceOf(row)}` }
     : tier === "relevant" ? { label: row.name, text: `- ${row.name} (${row.id}) — core: ${modelCore(source, model)}` }
       : { label: row.name, text: `- ${row.name} (${row.id}): ${clipChars(model.current.goal ?? model.identity.wants[0] ?? model.identity.observableVoice, 160)}` }), ...unmodelled];
   const budgeted = withinBudget(entries, memoryBudgets(source).models, "Character Models (private; full for people in the scene, the core for people mentioned or relevant, one line for the rest; identity is fixed, current state and episodes evolve with note_character):");
@@ -563,7 +566,10 @@ function memoryRecent(source: RuntimeSource, inWindow: Set<string> = new Set()):
   const fold = (text: string) => text.replace(/\s+/g, " ").trim();
   const historical = memory.historical.filter((row) => !inWindow.has(fold(row.text)));
   if (historical.length) parts.push(`Retrieved memory (public, quoted; the recent scenes are above):\n${historical.map(memoryLine).join("\n")}`);
-  if (memory.privateHistorical.length) parts.push(`Recent and retrieved private memory (DM-only):\n${memory.privateHistorical.map(memoryLine).join("\n")}`);
+  // MERGE_ROUND_1 (b′, the language measurement only): a retrieved row quoting a Character Model note carries its speech
+  // profile verbatim, so the variant that drops speech from the models leaves those rows out too
+  const privateRows = source.promptVariant?.characterSpeechOff ? memory.privateHistorical.filter((row) => !/"key": ?"character_/u.test(row.text)) : memory.privateHistorical;
+  if (privateRows.length) parts.push(`Recent and retrieved private memory (DM-only):\n${privateRows.map(memoryLine).join("\n")}`);
   if (memory.checkpoint) parts.push(`Resume point: ${json(memory.checkpoint.resume)}`);
   const text = parts.join("\n\n");
   const clipped = clipTokens(text, DOSSIER_BUDGETS.layer4.memory);
@@ -910,7 +916,7 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
   const people = [speaker, ...listeners].filter((row): row is Entity => !!row).map((row) => {
     const model = models.get(row.id);
     const voice = innerVoiceFor(row, innerVoices(source.privateState));
-    return `- ${row.name} (${row.id}${row.id === speaker?.id ? ", speaks" : ", listens"}): ${clipChars(row.details, 400)}${model ? `\n  model: ${modelText(snapshot, model)}` : ""}${voice ? `\n  ${innerVoiceLine(voice)}` : ""}`;
+    return `- ${row.name} (${row.id}${row.id === speaker?.id ? ", speaks" : ", listens"}): ${clipChars(row.details, 400)}${model ? `\n  model: ${modelText(snapshot, model, !!source.promptVariant?.characterSpeechOff)}` : ""}${voice ? `\n  ${innerVoiceLine(voice)}` : ""}`;
   });
   const rows = snapshot.scenes.map((row) => `[${row.role}] ${row.body}`);
   const recent: string[] = [];

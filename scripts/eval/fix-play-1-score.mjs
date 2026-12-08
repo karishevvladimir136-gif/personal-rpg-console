@@ -1,49 +1,100 @@
-// FIX_PLAY_1 Part 3 item 8: score each answer of the language measurement on the stage's five lines — whole sentences in
-// speech (no fragment runs), no invented idiom, no dialect contractions, words per turn, a told outcome where there was a
-// roll. Lines 4 and 5 come from the record (the committed narration; the card lines: told, told after the retry, or the
-// interface line). Lines 1–3: one Haiku pass with the rubric (through the app's door, as the roll check goes), each item
-// quoted, so the stage's own reading can check every one. Writes <dir>/scores.json; `--dry` skips the model (lines 4–5).
-//   node --import ./scripts/engine/merge-play-2-door.mjs scripts/eval/fix-play-1-score.mjs --dir <dir> [--variants a,b,c,d]
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+// FIX_PLAY_1 Part 3 item 8 (as the stage file on handoff stands now) and MERGE_ROUND_1 item 14: score each answer of the
+// language measurement on the eight lines and on form (0–10) against the owner's exemplar.
+//   1 sentence shape — mean sentence length (here, counted), share of simple sentences and fragments (Haiku quotes the
+//     non-simple sentences and every fragment; the share is 1 − quoted / counted sentences);
+//   2 visual concreteness — adjective phrases of material, colour, size or sound on concrete nouns count for, figurative
+//     phrasing and inversion count against (Haiku quotes both);
+//   3 specificity — the particular things the turn names (Haiku quotes them); a thing resolves when its head word is in
+//     the records the DM was given for that turn (the system blocks after layer-1 and the player's line, from a request
+//     dump, `--records <dir>`), so a lean variant cannot win by going generic;
+//   4 whole sentences in speech, 5 no invented idiom, 6 no dialect (Haiku quotes each fault);
+//   7 words per turn, 8 a told outcome where there was a roll (both from the record).
+// The form score: one Haiku pass reads the turn against the exemplar (scripts/eval/fixtures/merge-round-1-exemplar.txt)
+// and what it does. Every item is quoted, so the stage's own reading can check each one. Writes <dir>/scores.json;
+// `--dry` skips the model (lines 1's length, 3's records, 7 and 8 only).
+//   node --import ./scripts/engine/merge-play-2-door.mjs scripts/eval/fix-play-1-score.mjs --dir <dir> [--variants a,bp] [--records <dir>]
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { anthropicApiKey, anthropicEndpoint } from "../../src/lib/server/anthropic-endpoint.ts";
 import { QUOTABLE_MODEL, QUOTABLE_PRICE_PER_MILLION } from "../../src/lib/gameplay/dm-loop/quotable.ts";
 
+const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-const dir = flag("--dir") ?? "docs/runs/fix-play-1/language";
+const dir = flag("--dir") ?? "docs/runs/merge-round-1/language";
 const variants = flag("--variants")?.split(",") ?? null;
+const recordsDir = flag("--records");
 const dry = args.includes("--dry");
 
-export const RUBRIC = `You check one turn of a role-playing game's narration for three faults in its English. Quote exactly; do not judge anything else.
-1. "fragments": lines of SPEECH (inside quotation marks) that are not whole sentences — a sentence with no subject or no verb that a reader must complete («Might keep them off.», «Ties off to a ring.», «Edge is two feet behind you.» with the article dropped, «You done?»). A bare name in address, «Yes.», «No.», «Thank you.» and a question of one or two words that is ordinary English («Which one?») are not faults. Quote each faulty sentence.
-2. "idiom": invented idiom — a phrase in speech or narration that no English dictionary holds and that needs a second read («it's my name on the next line»). Ordinary set phrases a dictionary holds («your call», «pass the hat») are not faults. Quote each.
-3. "dialect": dialect contractions and period or regional idiom in speech — «I'll not», «half seven», «guv'nor», «there's two ways», «eight foot of water», «you done?», «I'm to answer for it». Quote each.
-Answer with JSON only: {"fragments": [...], "idiom": [...], "dialect": [...]}.`;
+export const EXEMPLAR = readFileSync(path.join(here, "fixtures/merge-round-1-exemplar.txt"), "utf8").trim();
 
-function parse(text) {
+export const RUBRIC = `You read one turn of a role-playing game's narration in English and quote what you find. Quote exactly, word for word; do not judge anything else.
+1. "complex": every sentence that is NOT a simple sentence — a simple sentence has one subject and one main verb phrase (one action, possibly with an object, a place and one short participle or "and" between two verbs of the same subject). Quote sentences with a subordinate clause (when, while, as, because, which, that, where, if…), two independent clauses joined by a comma, a semicolon, a dash or "and/but", or a chain of three or more actions.
+2. "narrationFragments": sentences OUTSIDE quotation marks that are not whole sentences (no subject or no verb: «Three clean squares.», «Nothing on the water.»).
+3. "speechFragments": lines of SPEECH (inside quotation marks) that are not whole sentences — a sentence with no subject or no verb that a reader must complete («Might keep them off.», «Ties off to a ring.», «Edge is two feet behind you.» with the article dropped, «You done?»). A bare name in address, «Yes.», «No.», «Thank you.» and a question of one or two words that is ordinary English («Which one?») are not faults.
+4. "visual": adjective phrases of material, colour, size or sound on a concrete noun («heavy metal stamp», «black ink», «red wax», «a loud click», «wet stone steps»). Quote the phrase only.
+5. "figurative": metaphor, simile, personification and other figurative phrasing («the fog swallows the lamps», «like a held breath»), and inversion of the normal English word order («Down the steps goes Bess»). Quote each.
+6. "things": the particular things, people and places the turn names — proper names and the specific objects, marks and spots of this scene («Mr Fenn», «the ledger», «three crates», «the knot», «the chalked mark», «the quay»); not generic scenery or the hero («you»). Quote each once, as a short noun phrase.
+7. "idiom": invented idiom — a phrase in speech or narration that no English dictionary holds and that needs a second read («it's my name on the next line»). Ordinary set phrases a dictionary holds («your call», «pass the hat») are not faults.
+8. "dialect": dialect contractions and period or regional idiom in speech — «I'll not», «half seven», «guv'nor», «there's two ways», «eight foot of water», «you done?», «I'm to answer for it».
+9. "form": a score from 0 to 10 for how close the turn's FORM is to the anchor below (not its content, which is generic). 10: written the way the anchor is written. 0: nothing like it. "formWhy": one sentence why.
+The anchor, a turn the table's owner would have written himself:
+"""
+${EXEMPLAR}
+"""
+What the anchor does: one action per sentence with one visible detail; concrete verbs (slides, pulls, unlocks, swings open, taps, steps down); adjectives of material, colour and sound; no metaphor, no inversion, no fragment; the companion acts rather than comments.
+Answer with JSON only: {"complex": [...], "narrationFragments": [...], "speechFragments": [...], "visual": [...], "figurative": [...], "things": [...], "idiom": [...], "dialect": [...], "form": 0-10, "formWhy": "..."}.`;
+
+const LISTS = ["complex", "narrationFragments", "speechFragments", "visual", "figurative", "things", "idiom", "dialect"];
+
+export function parse(text) {
   const found = /\{[\s\S]*\}/u.exec(text ?? "");
   try {
     const value = JSON.parse(found?.[0] ?? "{}");
-    const list = (key) => (Array.isArray(value[key]) ? value[key].filter((row) => typeof row === "string" && row.trim()).map((row) => row.trim()) : []);
-    return { fragments: list("fragments"), idiom: list("idiom"), dialect: list("dialect") };
+    const list = (key) => (Array.isArray(value[key]) ? [...new Set(value[key].filter((row) => typeof row === "string" && row.trim()).map((row) => row.trim()))] : []);
+    const form = Number(value.form);
+    return { ...Object.fromEntries(LISTS.map((key) => [key, list(key)])), form: Number.isFinite(form) ? Math.max(0, Math.min(10, form)) : null, formWhy: typeof value.formWhy === "string" ? value.formWhy : "" };
   } catch { return null; }
+}
+
+/** Sentences of the prose (speech included): split after . ! ? … and a closing quote, on whitespace. */
+export function sentences(narration) {
+  return String(narration ?? "").replace(/\s+/gu, " ").split(/(?<=[.!?…]["”»’]?)\s+(?=["“«]?[A-Z0-9])/u).map((row) => row.trim()).filter((row) => /\p{L}/u.test(row));
+}
+const wordsOf = (text) => (String(text).match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;
+
+const STOP = new Set(["the", "a", "an", "of", "his", "her", "its", "their", "your", "my", "our", "this", "that", "these", "those", "one", "two", "three", "four", "five", "six", "mr", "mrs", "old", "new"]);
+/** The head word of a quoted thing: its last word, lower-cased, a plural s dropped. */
+export function headWord(thing) {
+  const words = String(thing).toLowerCase().replace(/[«»"“”'’.,!?]/gu, " ").split(/\s+/u).filter((word) => word && !STOP.has(word));
+  const last = words.at(-1) ?? "";
+  return last.length > 3 && last.endsWith("s") && !last.endsWith("ss") ? last.slice(0, -1) : last;
+}
+/** The words of the records the DM was given for this turn: system blocks after layer-1, and the player's line. */
+export function recordWords(request) {
+  if (!request) return null;
+  const blocks = Array.isArray(request.system) ? request.system.slice(1).map((block) => block.text ?? "") : [];
+  const user = (request.messages ?? []).filter((row) => row.role === "user").flatMap((row) => (typeof row.content === "string" ? [row.content] : row.content.map((part) => part.text ?? "")));
+  const words = new Set();
+  for (const text of [...blocks, ...user]) for (const word of text.toLowerCase().match(/\p{L}[\p{L}'’-]*/gu) ?? []) { words.add(word); if (word.length > 3 && word.endsWith("s")) words.add(word.slice(0, -1)); }
+  return words;
 }
 
 async function haiku(narration) {
   const door = anthropicEndpoint();
   const response = await fetch(door.messagesUrl, { method: "POST", headers: door.headers(anthropicApiKey()),
-    body: JSON.stringify({ model: door.modelId(QUOTABLE_MODEL), max_tokens: 700, thinking: { type: "disabled" }, output_config: { effort: "low" },
-      system: RUBRIC, messages: [{ role: "user", content: `The turn:\n\n${narration}` }] }), signal: AbortSignal.timeout(30_000) });
+    body: JSON.stringify({ model: door.modelId(QUOTABLE_MODEL), max_tokens: 2500, thinking: { type: "disabled" }, output_config: { effort: "low" },
+      system: RUBRIC, messages: [{ role: "user", content: `The turn:\n\n${narration}` }] }), signal: AbortSignal.timeout(60_000) });
   const value = await response.json().catch(() => null);
   if (!response.ok || !value) return { error: `HTTP ${response.status}`, usd: 0 };
   const text = (value.content ?? []).filter((block) => block.type === "text").map((block) => block.text).join("\n");
   const usd = ((value.usage?.input_tokens ?? 0) * QUOTABLE_PRICE_PER_MILLION.input + (value.usage?.output_tokens ?? 0) * QUOTABLE_PRICE_PER_MILLION.output) / 1e6;
-  return { ...(parse(text) ?? { error: "unparsed" }), usd };
+  return { ...(parse(text) ?? { error: "unparsed", raw: text.slice(0, 400) }), usage: value.usage ?? null, usd };
 }
 
-/** Line 5: was every roll's outcome told — at once, after the server's ask, or not at all (the interface line)? */
-function told(record) {
+/** Line 8: was every roll's outcome told — at once, after the server's ask, or not at all (the interface line)? */
+export function told(record) {
   if (!record.checks?.length) return "no roll";
   const kinds = (record.diagnostics ?? []).map((row) => row.kind);
   const untold = record.cardLines?.untold?.length ?? 0;
@@ -53,17 +104,45 @@ function told(record) {
   return "told";
 }
 
-const files = readdirSync(dir).filter((name) => /^[a-z]-t[0-9c]+\.json$/u.test(name)).filter((name) => !variants || variants.includes(name[0])).sort();
-const scores = [];
-for (const name of files) {
-  const record = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
-  if (!record.narration) { scores.push({ variant: record.variant, turn: record.turn, error: record.error ?? "no narration" }); continue; }
-  const model = dry ? null : await haiku(record.narration);
-  scores.push({ variant: record.variant, turn: record.turn, words: record.words, told: told(record), haiku: model });
-  console.log(JSON.stringify(scores.at(-1)));
+/** The eight lines and the form score of one record, from the record and the Haiku quotes. */
+export function lines(record, model, records) {
+  const said = sentences(record.narration);
+  const lengths = said.map(wordsOf);
+  const mean = lengths.length ? lengths.reduce((sum, n) => sum + n, 0) / lengths.length : 0;
+  const q = model && !model.error ? model : null;
+  const things = q?.things ?? [];
+  const resolved = records ? things.filter((thing) => records.has(headWord(thing))) : null;
+  return {
+    shape: { sentences: said.length, meanWords: Number(mean.toFixed(1)), simpleShare: q ? Number(Math.max(0, 1 - q.complex.length / Math.max(1, said.length)).toFixed(2)) : null,
+      fragments: q ? q.narrationFragments.length + q.speechFragments.length : null, pass: q ? mean <= 16 && 1 - q.complex.length / Math.max(1, said.length) >= 0.8 && q.narrationFragments.length + q.speechFragments.length === 0 : null },
+    visual: q ? { for: q.visual.length, against: q.figurative.length } : null,
+    specific: q ? { named: things.length, resolved: resolved?.length ?? null, unresolved: resolved ? things.filter((thing) => !resolved.includes(thing)) : null } : null,
+    speechWhole: q ? q.speechFragments.length : null,
+    idiom: q ? q.idiom.length : null,
+    dialect: q ? q.dialect.length : null,
+    words: record.words,
+    told: told(record),
+    form: q?.form ?? null,
+  };
 }
-const previous = (() => { try { return JSON.parse(readFileSync(path.join(dir, "scores.json"), "utf8")); } catch { return []; } })();
-const merged = [...previous.filter((row) => !scores.some((own) => own.variant === row.variant && own.turn === row.turn)), ...scores]
-  .sort((x, y) => `${x.variant}${x.turn}`.localeCompare(`${y.variant}${y.turn}`));
-writeFileSync(path.join(dir, "scores.json"), JSON.stringify(merged, null, 1) + "\n");
-console.log(JSON.stringify({ scored: scores.length, usd: scores.reduce((sum, row) => sum + (row.haiku?.usd ?? 0), 0) }));
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const variantOf = (name) => name.split("-")[0];
+  const files = readdirSync(dir).filter((name) => /^[a-z]{1,2}-t[0-9c]+\.json$/u.test(name)).filter((name) => !variants || variants.includes(variantOf(name))).sort();
+  const scores = [];
+  for (const name of files) {
+    const record = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
+    if (!record.narration) { scores.push({ variant: record.variant, turn: record.turn, error: record.error ?? "no narration" }); continue; }
+    const dump = recordsDir && [`d-${record.turn}.request.json`, `${variantOf(name)}-${record.turn}.request.json`].map((file) => path.join(recordsDir, file)).find(existsSync);
+    const records = dump ? recordWords(JSON.parse(readFileSync(dump, "utf8"))) : null;
+    const model = dry ? null : await haiku(record.narration);
+    scores.push({ variant: record.variant, turn: record.turn, lines: lines(record, model, records), haiku: model, recordsFrom: dump ? path.basename(dump) : null });
+    console.log(JSON.stringify({ variant: record.variant, turn: record.turn, ...scores.at(-1).lines, usd: model?.usd ?? 0 }));
+  }
+  const previous = (() => { try { return JSON.parse(readFileSync(path.join(dir, "scores.json"), "utf8")); } catch { return []; } })();
+  const merged = [...previous.filter((row) => !scores.some((own) => own.variant === row.variant && own.turn === row.turn)), ...scores]
+    .sort((x, y) => `${x.variant}${x.turn}`.localeCompare(`${y.variant}${y.turn}`));
+  writeFileSync(path.join(dir, "scores.json"), JSON.stringify(merged, null, 1) + "\n");
+  console.log(JSON.stringify({ scored: scores.length, usd: scores.reduce((sum, row) => sum + (row.haiku?.usd ?? 0), 0) }));
+}

@@ -191,8 +191,9 @@ export type RuntimeSource = {
   voiceLayerOff?: boolean;
   /** FIX_PLAY_1 Part 3: the language measurement's layer variants only (never set by the database): the speech
    * profiles left out; the plain register's «one physical detail per beat» line left out (amendment 14-cont);
-   * an instruction put in place of the register and voice blocks. */
-  promptVariant?: { speechProfilesOff?: boolean; detailRuleOff?: boolean; registerAndVoice?: string | null } | null;
+   * an instruction put in place of the register and voice blocks. MERGE_ROUND_1 (b′): the speech profile left out of
+   * the Character Models too (`characterSpeechOff`). */
+  promptVariant?: { speechProfilesOff?: boolean; detailRuleOff?: boolean; registerAndVoice?: string | null; characterSpeechOff?: boolean } | null;
   ownerId: string;
   snapshot: CampaignSnapshot;
   runtime: PlaySnapshot;

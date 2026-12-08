@@ -7,6 +7,12 @@
 //   (c) amendment 14-cont removed — the plain register's «one physical detail per beat» line — with the voice on;
 //   (d) the layer as amended by item 9 (the same code path as (a), run after the amendment);
 //   (f) an instruction read from a fixture file, put in place of the register and voice blocks.
+// MERGE_ROUND_1 Part 3 adds:
+//   (bp) b′ — the voice layer off AND the speech profile dropped from the Character Models (`characterSpeechOff`);
+//   (e)  the lean layer — the register and voice blocks replaced by one ≈ 60-word instruction written here
+//        (scripts/eval/fixtures/merge-round-1-variant-e.txt), everything else of the layer kept.
+// `--requests <dir>` writes each turn's first DM request (the provider body: system blocks, tools, messages) to <dir>, so
+// the instruction mass can be counted (scripts/eval/merge-round-1-mass.mjs); keep that dir outside the repo.
 // Each (variant, turn) is a fresh campaign on disposable PGlite (tests/dm-loop-fixture.mjs), its scene laid by free
 // scripted turns, then ONE player line played by the real DM. Nothing from the owner's campaign: names, places and
 // lines are this file's own. The record of each turn goes to <out>/<variant>-<turn>.json.
@@ -30,7 +36,7 @@ import { anthropicApiKey } from "../../src/lib/server/anthropic-endpoint.ts";
 const hook = registerHooks({ resolve(specifier, context, nextResolve) {
   return specifier === "server-only" ? { url: "data:text/javascript,export%20{}", shortCircuit: true } : nextResolve(specifier, context);
 } });
-const { createDmModel } = await import("../../src/lib/server/dm/model/index.ts");
+const { createDmModel, anthropicRequestBody } = await import("../../src/lib/server/dm/model/index.ts");
 hook.deregister();
 
 const args = process.argv.slice(2);
@@ -39,6 +45,8 @@ const out = flag("--out") ?? "docs/runs/fix-play-1/language";
 const variants = (flag("--variants") ?? "a,b,c").split(",");
 const turns = flag("--turns")?.split(",") ?? null;
 const dry = args.includes("--dry");
+const requestsDir = flag("--requests");
+if (requestsDir) mkdirSync(requestsDir, { recursive: true });
 const rollCheckOn = !dry;
 const appRollCheck = (input) => checkRollsTold(anthropicApiKey(), input);
 const noCheck = async () => ({ untold: [], undeclared: [], costUsdMicros: 0, error: null });
@@ -53,12 +61,16 @@ function variantF() {
   if (!text || /^<[^>]*>$/u.test(text)) throw new Error(`variant (f): ${F_FIXTURE} holds a placeholder, not the instruction`);
   return text;
 }
+const E_FIXTURE = "scripts/eval/fixtures/merge-round-1-variant-e.txt";
+const variantE = () => readFileSync(E_FIXTURE, "utf8").trim();
 const VARIANTS = {
   a: { what: "the layer as on play-2b" },
   b: { what: "the voice layer off (voice prose, reminder, speech profiles)", source: { voiceLayerOff: true, promptVariant: { speechProfilesOff: true } } },
   c: { what: "amendment 14-cont removed (one physical detail per beat), voice on", source: { promptVariant: { detailRuleOff: true } } },
   d: { what: "the layer as amended (item 9)" },
   f: { what: "the owner's instruction in place of the register and voice blocks", source: () => ({ promptVariant: { registerAndVoice: variantF() } }) },
+  bp: { what: "b′: the voice layer off and speech dropped from the Character Models", source: { voiceLayerOff: true, promptVariant: { speechProfilesOff: true, characterSpeechOff: true } } },
+  e: { what: "the lean layer: one ≈ 60-word instruction in place of the register and voice blocks", source: () => ({ promptVariant: { registerAndVoice: variantE() } }) },
 };
 
 // ---- the synthetic campaign: a river port of the 1840s (nothing from any published adventure or the owner's game) ----
@@ -99,11 +111,12 @@ const STEPS = {
     bessSpeech(c.hero), fennSpeech(c.hero, c.npc), finish({ sceneKinds: ["quiet"] })] }] }),
   ask: () => ({ text: "I ask Mr Fenn what exactly is missing.", rounds: [{ text: "Mr Fenn turns the ledger toward you. \"Three crates from the water-side row, Mr Wren. They were in my count at six o'clock and they are not there now.\" He holds out the lantern and the ledger. \"Take both, if you will look. I want the book back on its nail by the office door.\" The stack stands at the edge of the quay, a tarpaulin over it, and the rope on the tarpaulin is tied with a knot he says he has never seen in this yard.", toolCalls: [finish({ sceneKinds: ["conversation"] })] }] }),
   // The game's turn 1 as it was played: the card, and nothing after it (the measurement's turn 2 starts here).
-  look: (c) => ({ text: "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.", dice: [7], rounds: [
+  look: (c) => ({ text: "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.", dice: [7], untold: true, rounds: [
     { text: "You take the lantern and the ledger from Mr Fenn and walk down to the stack. Bess stays a step behind, where she can watch the water. You hold the lantern low and look along the gap.", toolCalls: [
       { name: "roll", arguments: { formula: "1d20+7", kind: "skill", reason: "Investigation: the gap and the knot", actorRef: c.hero, visibility: "player", dc: 10 } }] },
-    // the DM said nothing after the card, and nothing when asked (the stand-in answers the loop's two asks with silence)
-    { text: "", toolCalls: [finish()] }, { text: "", toolCalls: [finish()] }] }),
+    // the DM said nothing after the card, and nothing when asked (the stand-in answers the loop's asks with silence:
+    // the refused finish_turn, the accepted one, and — since FIX_PLAY_1's Part 4 — the server's ask after it)
+    { text: "", toolCalls: [finish()] }, { text: "", toolCalls: [finish()] }, { text: "", toolCalls: [finish()] }] }),
   // What the gap held, told plainly (the companion's turn and the dance start after it).
   found: () => ({ text: "What do I find?", rounds: [{ text: "Three crates are gone from the water-side row: three clean squares in the grime where they stood. Drag marks run from the squares to the lip of the quay and stop there; none go toward the gate. On the quay stones there is a pale scrape at the height of a boat's gunwale. One of the crates left behind carries a chalked mark, \"O.H.P.\", that is not in Mr Fenn's ledger. Bess looks at the knot on the tarpaulin and says, \"That's a lighterman's hitch.\"", toolCalls: [finish()] }] }),
   quay: () => ({ text: "I walk down to the quay with Bess.", rounds: [{ text: "The quay is slick with fog. The notice bell on the Basin office rings the half hour. Mr Fenn has followed you down with his lantern, and two lightermen are coiling rope at the far bollard; they stop to watch you.", toolCalls: [finish({ sceneKinds: ["exploration"] })] }] }),
@@ -144,8 +157,13 @@ for (const variantId of variants) {
         const step = STEPS[name](c);
         if (step.dice) c.forceDice(step.dice);
         const laid = await c.turn(step.text, step.rounds, { deps: { rollCheck: noCheck } });
-        if (laid.result.status !== "committed") throw new Error(`setup ${name} did not commit: ${laid.result.status} ${JSON.stringify(c.errors.slice(-2))}`);
-        const refused = (await c.row(laid.input.operationId)).checkpoint.dmLoop.receipts.filter((row) => row.result?.ok === false);
+        if (laid.result.status !== "committed") {
+          const failed = await c.row(laid.input.operationId).catch(() => null);
+          throw new Error(`setup ${name} did not commit: ${laid.result.status} ${JSON.stringify(c.errors.slice(-2))} ${failed?.failure ?? ""} ${JSON.stringify(failed?.checkpoint?.dmLoop?.diagnostics ?? []).slice(0, 600)} ${JSON.stringify((failed?.checkpoint?.dmLoop?.receipts ?? []).map((row) => [row.call.name, row.result?.ok, row.result?.reason]))}`);
+        }
+        // the step that leaves the card untold expects the one refused finish_turn that asks for the outcome
+        const refused = (await c.row(laid.input.operationId)).checkpoint.dmLoop.receipts.filter((row) => row.result?.ok === false &&
+          !(step.untold && row.call.name === "finish_turn" && /^The roll's outcome is not told/u.test(row.result.reason ?? "")));
         if (refused.length) throw new Error(`setup ${name}: call refused: ${JSON.stringify(refused.map((row) => [row.call.name, row.result.reason]))}`);
       }
       const settings = await c.settings.read();
@@ -155,7 +173,11 @@ for (const variantId of variants) {
       // the first request's system text, kept only as a fingerprint of which blocks the variant sent (never the text)
       let firstSystem = null;
       const seen = (inner) => ({ providerId: inner.providerId, modelId: inner.modelId, stream(request) {
-        if (firstSystem === null) firstSystem = request.system.map((block) => block.text).join("\n\n");
+        if (firstSystem === null) {
+          firstSystem = request.system.map((block) => block.text).join("\n\n");
+          // MERGE_ROUND_1: the first request as the provider gets it, for the instruction mass (outside the repo)
+          if (requestsDir) writeFileSync(path.join(requestsDir, `${variantId}-${turn.id}.request.json`), JSON.stringify({ ...anthropicRequestBody("claude-opus-5-5", request), stream: false }) + "\n");
+        }
         return inner.stream(request);
       } });
       const model = (pin) => seen(dry ? stand : createDmModel(pin));
@@ -203,7 +225,8 @@ for (const variantId of variants) {
           detailRule: firstSystem.includes("One physical detail per beat"), plainRegister: firstSystem.includes("Narration register: plain"),
           wholeSentences: firstSystem.includes("Terse is not elliptical"), neutralEnglish: firstSystem.includes("Speech: neutral English"),
           periodBritishOn: firstSystem.includes("Speech: period British"),
-          variantF: typeof extra.promptVariant?.registerAndVoice === "string" ? firstSystem.includes(extra.promptVariant.registerAndVoice.slice(0, 80)) : null },
+          variantF: typeof extra.promptVariant?.registerAndVoice === "string" ? firstSystem.includes(extra.promptVariant.registerAndVoice.slice(0, 80)) : null,
+          bessSpeech: /canal warden; terse and dry/.test(firstSystem) },
         failure: shown.failure ?? null, errors: c.errors.slice(-3),
       });
     } catch (error) {
