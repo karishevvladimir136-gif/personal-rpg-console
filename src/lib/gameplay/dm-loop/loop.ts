@@ -392,6 +392,8 @@ export function narrationNames(narration: string, name: string): boolean {
   });
 }
 
+/** FIX_PLAY_1: the summary of a finish_turn refused because a roll's outcome is not told (the retry as a refused call). */
+const OUTCOME_REFUSED = "finish_turn: the roll's outcome is not told";
 const PENDING_OUTCOME = "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn.";
 /** Item 5: a model that stops after the narration without finish_turn loses the scene kinds, the
  * tension and the refusal hint; it is asked once for the closing bookkeeping. */
@@ -578,7 +580,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             return rows.length ? { rows, lines } : null; })() : null;
         if (untold) diagnostic({ kind: "outcome_retry", cards: untold.rows.map((row) => row.checkId), last: untold.rows.filter((row) => row.last).length, refused: true });
         const refusal = untold ? outcomeRefusal(instructionsRu(source) ? "ru" : "en", untold.rows.map((row) => untold.lines.get(row.checkId) ?? "")) : null;
-        const executed = refusal ? { result: { ok: false as const, ...refusal, summary: "finish_turn: the roll's outcome is not told" } }
+        const executed = refusal ? { result: { ok: false as const, ...refusal, summary: OUTCOME_REFUSED } }
           : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
             narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc });
         shadow.recordAt = null;
@@ -679,7 +681,10 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // Fix run A3: a request that answers «narrate the outcome» or «narrate now» thinks at the turn's own depth — on the
         // lighter continuation the stage A probe's fight twice answered it with a bare finish_turn, the rolls never told.
         const lastAsk = loop.transcript.at(-1);
-        const narrationAsked = lastAsk?.role === "user" && (lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW);
+        // FIX_PLAY_1: a finish_turn refused for an untold roll asks the same as «narrate the outcome» — at the same depth.
+        const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW
+          : lastAsk?.role === "tool_results" && lastAsk.results.some((result) => result.isError
+            && loop.receipts.some((row) => row.call.id === result.callId && !row.result.ok && row.result.summary === OUTCOME_REFUSED));
         const planned = loop.requests > 0 && pin.continuationEffort && !narrationAsked ? pin.continuationEffort : pin.effort;
         // Fix run A1: the request after a cut thinks one level lower (the plan is made; long thinking cut it).
         const effort = cutRecovery ? lowerEffort(planned) : planned;
