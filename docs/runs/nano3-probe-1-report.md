@@ -126,7 +126,15 @@ crates.
   - No product code was changed. This stage's code is all in `scripts/eval/nano3/` (`ledger.mjs`, `run.mjs`, `prompts.mjs`,
     `masks.mjs`, `sheets.py`, `pins.py`, `vs_maps2.py`).
   - `DEV_STATUS.md` was left alone, because the stage limits changes to `scripts/eval/nano3/` and `docs/runs/nano3-probe-1*`.
-- **Checks on the final code** (keys removed): typecheck passed; lint, the full suite and the build were still running at this commit — the next commit gives their results.
+- **Checks on the final code** (run with keys removed):
+  - `pnpm typecheck`: pass.
+  - `pnpm lint`: pass.
+  - `pnpm build`: pass.
+  - `pnpm test`: 3388 pass, 30 skipped, **2 fail**. Both failures are about git history this cloud clone lacks, so per
+    `docs/CLOUD.md` they are environment-specific. Neither touches this stage's files.
+    - `tests/mega-dm-living-smoke.test.mjs:23`: `bad object 33c61631…`.
+    - `tests/mega-dm-bakeoff-completion.test.mjs:100`: `git show b39c929d:test-fixtures/mega-dm/living-smoke-v1.mjs` —
+      «exists on disk, but not in» that commit.
 
 ## Needs the owner
 
