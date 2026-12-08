@@ -1,0 +1,281 @@
+{
+  "spellsOnly": true,
+  "firstRunUsd": 0.221,
+  "at": "2026-12-08T09:23:57.348Z",
+  "model": "fal-ai/flux-2/klein/9b",
+  "licence": {
+    "fal-ai/flux-2/klein/9b": {
+      "page": "https://fal.ai/models/fal-ai/flux-2/klein/9b",
+      "line": "«Commercial use» (page badge); «Your request will cost $0.006 per megapixel.»"
+    },
+    "fal-ai/flux-2/klein/9b/edit": {
+      "page": "https://fal.ai/models/fal-ai/flux-2/klein/9b/edit",
+      "line": "«Commercial use» (page badge); «Requests cost $0.011 per megapixel of input and output.»"
+    }
+  },
+  "guardUsd": 0.579,
+  "dailyCap": 20,
+  "minutes": 0.1,
+  "batch": {
+    "status": "queued",
+    "total": 13,
+    "keys": [
+      "entity:76b50d6a-807a-572a-be23-158262911fc5:portrait",
+      "entity:76b50d6a-807a-572a-be23-158262911fc5:figure",
+      "entity:b7139ace-98f1-488e-bdc0-41d3504bc8e2:portrait",
+      "entity:b7139ace-98f1-488e-bdc0-41d3504bc8e2:figure",
+      "location:cf5afaea-ba0e-534c-8134-2ee835968ec0:location",
+      "item:ad6ffdb0-2e47-4275-8fe1-c9660b61bca2:item",
+      "item:b43badb9-4e70-4d75-b752-a8d5d8a6e17e:item",
+      "item:e5a0b316-5f69-4b98-929d-7eccb91aafe5:item",
+      "item:17d7081c-b2e9-4ceb-8d64-417f1bec0a18:item",
+      "item:d443e3fe-dabb-54ba-b962-4b5ce0b0da47:item",
+      "spell:705c7a28-ffc7-468f-b1ee-ba0bdb81460c:spell",
+      "spell:8dd5979c-3ffd-48b0-87fd-416d601c2869:spell",
+      "spell:7dd09135-a2ca-4079-ac7e-4b89ef070d75:spell"
+    ],
+    "leftOut": 0,
+    "order": [
+      {
+        "key": "entity:76b50d6a-807a-572a-be23-158262911fc5:portrait",
+        "reason": "portrait",
+        "name": "Rowan"
+      },
+      {
+        "key": "entity:76b50d6a-807a-572a-be23-158262911fc5:figure",
+        "reason": "figure",
+        "name": "Rowan"
+      },
+      {
+        "key": "entity:b7139ace-98f1-488e-bdc0-41d3504bc8e2:portrait",
+        "reason": "portrait",
+        "name": "Tamsin Vale"
+      },
+      {
+        "key": "entity:b7139ace-98f1-488e-bdc0-41d3504bc8e2:figure",
+        "reason": "figure",
+        "name": "Tamsin Vale"
+      },
+      {
+        "key": "location:cf5afaea-ba0e-534c-8134-2ee835968ec0:location",
+        "reason": "place",
+        "name": "Wayside square"
+      },
+      {
+        "key": "item:ad6ffdb0-2e47-4275-8fe1-c9660b61bca2:item",
+        "reason": "item",
+        "name": "Courier's satchel"
+      },
+      {
+        "key": "item:b43badb9-4e70-4d75-b752-a8d5d8a6e17e:item",
+        "reason": "item",
+        "name": "Short sword"
+      },
+      {
+        "key": "item:e5a0b316-5f69-4b98-929d-7eccb91aafe5:item",
+        "reason": "item",
+        "name": "Coil of rope"
+      },
+      {
+        "key": "item:17d7081c-b2e9-4ceb-8d64-417f1bec0a18:item",
+        "reason": "item",
+        "name": "Storm lantern"
+      },
+      {
+        "key": "item:d443e3fe-dabb-54ba-b962-4b5ce0b0da47:item",
+        "reason": "item",
+        "name": "compass"
+      },
+      {
+        "key": "spell:705c7a28-ffc7-468f-b1ee-ba0bdb81460c:spell",
+        "reason": "spell",
+        "name": "Light"
+      },
+      {
+        "key": "spell:8dd5979c-3ffd-48b0-87fd-416d601c2869:spell",
+        "reason": "spell",
+        "name": "Mage Hand"
+      },
+      {
+        "key": "spell:7dd09135-a2ca-4079-ac7e-4b89ef070d75:spell",
+        "reason": "spell",
+        "name": "Shield"
+      }
+    ]
+  },
+  "profilesFirst": {
+    "drafted": [
+      {
+        "at": "2026-12-08T09:23:51.270Z",
+        "subject": "76b50d6a-807a-572a-be23-158262911fc5"
+      },
+      {
+        "at": "2026-12-08T09:23:51.275Z",
+        "subject": "b7139ace-98f1-488e-bdc0-41d3504bc8e2"
+      }
+    ],
+    "firstPictureQueuedAt": "2026-12-08T09:23:51.297+00:00",
+    "ok": true
+  },
+  "oneAfterAnother": true,
+  "progress": {
+    "done": 3,
+    "total": 13,
+    "drawing": true
+  },
+  "spentUsd": 0.051,
+  "boardTodayUsd": 0.051,
+  "pictures": 13,
+  "runs": [
+    {
+      "pictureId": "3a17e4e1-f443-400e-9b24-489558c6f607",
+      "composition": "portrait",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "c6072127-0559-49d1-b9db-219854f1a88e",
+      "composition": "figure",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "8a2d1f87-e49b-42f2-9b7c-6bbb48ce9fa8",
+      "composition": "portrait",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "5bd7a523-932c-417d-aba0-459fbfd90ef1",
+      "composition": "figure",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "62db71d1-6c3d-4f53-9658-77a9380bb0ac",
+      "composition": "location",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "6d6199f6-0ec1-4106-9f5d-748a8868577c",
+      "composition": "item",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "921b1fb9-798f-4178-bf7b-1220010e5923",
+      "composition": "item",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "dd2862b1-ed62-4f4d-a745-0c182ead32d4",
+      "composition": "item",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "31703da0-8d5e-4935-85cf-dd2522569dd1",
+      "composition": "item",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "e68cef25-0990-42c3-b2b2-faa8da7353fc",
+      "composition": "item",
+      "skipped": "spells-only"
+    },
+    {
+      "pictureId": "6eb1ee42-92b3-4a5b-aaa6-1b56c6b22f6e",
+      "subject": "spell:705c7a28-ffc7-468f-b1ee-ba0bdb81460c",
+      "composition": "spell",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.011,
+      "references": null
+    },
+    {
+      "pictureId": "b3e47c25-3cc7-42f3-9d80-f982f95d8b27",
+      "subject": "spell:8dd5979c-3ffd-48b0-87fd-416d601c2869",
+      "composition": "spell",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 1.823,
+      "references": null
+    },
+    {
+      "pictureId": "8e9acacc-3987-4bcd-a36a-9853589f438a",
+      "subject": "spell:7dd09135-a2ca-4079-ac7e-4b89ef070d75",
+      "composition": "spell",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.031,
+      "references": null
+    }
+  ],
+  "files": [
+    {
+      "file": "11-spell-light.jpg",
+      "composition": "spell",
+      "subject": "Light",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T09:23:51.424+00:00",
+      "readyAt": "2026-12-08T09:23:53.434+00:00"
+    },
+    {
+      "file": "12-spell-mage-hand.jpg",
+      "composition": "spell",
+      "subject": "Mage Hand",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T09:23:53.449+00:00",
+      "readyAt": "2026-12-08T09:23:55.275+00:00"
+    },
+    {
+      "file": "13-spell-shield.jpg",
+      "composition": "spell",
+      "subject": "Shield",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T09:23:55.289+00:00",
+      "readyAt": "2026-12-08T09:23:57.316+00:00"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-08T09:23:53.438Z",
+      "event": "picture_ready",
+      "campaignId": "424666d0-a9ce-451c-81eb-c822ce5b0276",
+      "pictureId": "6eb1ee42-92b3-4a5b-aaa6-1b56c6b22f6e",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2011,
+      "providerMs": 2001,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T09:23:55.278Z",
+      "event": "picture_ready",
+      "campaignId": "424666d0-a9ce-451c-81eb-c822ce5b0276",
+      "pictureId": "b3e47c25-3cc7-42f3-9d80-f982f95d8b27",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 1823,
+      "providerMs": 1816,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T09:23:57.324Z",
+      "event": "picture_ready",
+      "campaignId": "424666d0-a9ce-451c-81eb-c822ce5b0276",
+      "pictureId": "8e9acacc-3987-4bcd-a36a-9853589f438a",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2031,
+      "providerMs": 2018,
+      "costUsdMicros": 17000
+    }
+  ]
+}

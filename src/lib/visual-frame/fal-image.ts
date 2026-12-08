@@ -493,8 +493,10 @@ export function falSubjectPrompt(input: {
     region: "A painted atlas map of the region from high above, places as small landmarks, no labels.",
     battle: "Top-down view of the place for a battle map, the ground plane flat and readable, no people, no grid lines, no text.",
     // VIEWS_1 Part 4 (the owner's form note, 23:58): a round emblem — one motif, the campaign's palette, the same framing
-    // across the list. No «sigil traced in lines»: the cheap model wrote the spell's name into it (LIGHT, MAGE HAND).
-    spell: "A round emblem of the spell: one motif — the spell's visible effect (a flame, a frost crystal, a ring of force, a curl of mist, a burst of light) — inside a single circular medallion with a plain smooth rim, the medallion centred and filling four fifths of the square frame, the same framing as every other spell emblem of the set; a plain dark ground outside the circle; no hands, no people, smooth unmarked surfaces.",
+    // across the list. No «sigil traced in lines»: the cheap model wrote the spell's name into it (LIGHT, MAGE HAND). No
+    // list of sample effects either: the paid check's first emblems drew the whole list (a flame, a crystal and a ring in
+    // «Light» and in «Shield»); the motif is the one effect the spell's own description names.
+    spell: "A round emblem of the spell: one motif only — the single visible effect the spell's description names, drawn once, nothing else added beside it — inside a single circular medallion with a plain smooth rim, the medallion centred and filling four fifths of the square frame, the same framing as every other spell emblem of the set; a plain dark ground outside the circle; no caster, no people, smooth unmarked surfaces.",
   };
   return [
     framing[input.composition],

@@ -10,17 +10,27 @@
 // daily cap of the synthetic campaign is 20). FAL_KEY in this one process only:
 //   node scripts/engine-town/keyed.mjs FAL_KEY=APP_FAL_KEY -- node --experimental-transform-types --no-warnings scripts/views-1/opening-batch-check.mjs
 //   node --experimental-transform-types --no-warnings scripts/views-1/opening-batch-check.mjs --dry     the plan only ($0, no key)
+// --spells-only (the stage file's amendment of 23:59, spells as round emblems): the same batch through the same code, but
+// only the three spell pictures are drawn (the rest stay queued, undrawn); the files go to opening-batch/spell-emblems
+// and the result to opening-batch-spells.json, the guard the $0.80 less what the first run spent.
 import { createHash, randomUUID } from "node:crypto";
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SRC = path.join(ROOT, "src");
-const OUT = path.join(ROOT, "docs", "runs", "views-1", "opening-batch");
 const DRY = process.argv.includes("--dry");
-const GUARD_USD = 0.8, MODEL = "fal-ai/flux-2/klein/9b", CAP = 20;
+const SPELLS_ONLY = process.argv.includes("--spells-only");
+const OUT = path.join(ROOT, "docs", "runs", "views-1", "opening-batch", ...(SPELLS_ONLY ? ["spell-emblems"] : []));
+const RESULT = path.join(ROOT, "docs", "runs", "views-1", SPELLS_ONLY ? "opening-batch-spells.json" : "opening-batch.json");
+// what the earlier paid runs of this stage spent (the first batch and any earlier spells-only try kept beside it)
+const RUNS_DIR = path.join(ROOT, "docs", "runs", "views-1");
+const FIRST_RUN_USD = SPELLS_ONLY ? +readdirSync(RUNS_DIR).filter((name) => /^opening-batch(-spells-try\d+)?\.json$/.test(name))
+  .reduce((sum, name) => sum + (JSON.parse(readFileSync(path.join(RUNS_DIR, name), "utf8")).spentUsd ?? 0), 0).toFixed(4) : 0;
+const MODEL = "fal-ai/flux-2/klein/9b", CAP = 20;
+const GUARD_USD = +(0.8 - FIRST_RUN_USD).toFixed(4);
 const LICENCE = {
   [MODEL]: { page: "https://fal.ai/models/fal-ai/flux-2/klein/9b", line: "«Commercial use» (page badge); «Your request will cost $0.006 per megapixel.»" },
   [`${MODEL}/edit`]: { page: "https://fal.ai/models/fal-ai/flux-2/klein/9b/edit", line: "«Commercial use» (page badge); «Requests cost $0.011 per megapixel of input and output.»" },
@@ -86,7 +96,7 @@ await ctx.rpc("settings.save", { expectedRevision: before.settings.revision, fra
   models: { fast: MODEL, quality: MODEL } });
 const plan = openingBatchPlan(snapshot, await board());
 console.log(`the starting set: ${plan.plan.length} pictures (${plan.plan.map((row) => `${row.reason}:${row.name}`).join(", ")}); looks to draft first: ${plan.profiles.length}; left out by the cap: ${plan.leftOut}`);
-const estimate = plan.plan.reduce((sum, row) => sum + pictureCostUsdMicros("quality", row.composition, MODEL, row.composition === "figure" ? 1 : 0), 0) / 1e6;
+const estimate = plan.plan.filter((row) => !SPELLS_ONLY || row.composition === "spell").reduce((sum, row) => sum + pictureCostUsdMicros("quality", row.composition, MODEL, row.composition === "figure" ? 1 : 0), 0) / 1e6;
 console.log(`the app's price estimate (counted high): $${estimate.toFixed(3)} · guard $${GUARD_USD}`);
 if (DRY) { await f.db.close(); process.exit(0); }
 if (plan.plan.length > CAP || estimate > GUARD_USD) { console.error("over the cap or the guard: stop"); process.exit(2); }
@@ -105,6 +115,7 @@ let spent = 0;
 const runs = [];
 const run = async (pictureId) => {
   const row = (await board()).pictures.find((picture) => picture.id === pictureId);
+  if (SPELLS_ONLY && row.composition !== "spell") { runs.push({ pictureId, composition: row.composition, skipped: "spells-only" }); return; }
   const price = pictureCostUsdMicros("quality", row.composition, MODEL, 1) / 1e6;
   if (spent + price > GUARD_USD) { runs.push({ pictureId, skipped: "guard" }); console.log(`skip ${pictureId}: the guard`); return; }
   const started = Date.now();
@@ -142,7 +153,7 @@ const result = {
   progress, spentUsd: +spent.toFixed(4), boardTodayUsd: after.today.costUsdMicros / 1e6, pictures: after.today.count, runs, files,
   events: events.filter((row) => /opening|profile|picture_/.test(row.event)).slice(0, 60),
 };
-writeFileSync(path.join(ROOT, "docs", "runs", "views-1", "opening-batch.json"), JSON.stringify(result, null, 2) + "\n");
+writeFileSync(RESULT, JSON.stringify({ ...(SPELLS_ONLY ? { spellsOnly: true, firstRunUsd: FIRST_RUN_USD } : {}), ...result }, null, 2) + "\n");
 writeFileSync(path.join(OUT, "NOTICE.md"), [
   "# Pictures of the VIEWS_1 opening-batch check",
   "",
@@ -153,7 +164,7 @@ writeFileSync(path.join(OUT, "NOTICE.md"), [
   "Licence, as fal's model pages showed it on 2026-12-08, before the first call:",
   ...Object.entries(LICENCE).map(([endpoint, row]) => `- ${endpoint}: ${row.line} (${row.page})`),
   "",
-  `Cost: $${result.spentUsd} for ${files.length} pictures (docs/runs/views-1/opening-batch.json has each one).`,
+  `Cost: $${result.spentUsd} for ${files.length} pictures (docs/runs/views-1/${path.basename(RESULT)} has each one).`,
   "",
 ].join("\n"));
 console.log(JSON.stringify({ total: answer.total, done: progress.done, files: files.length, spentUsd: result.spentUsd, profilesFirst: result.profilesFirst.ok, oneAfterAnother: result.oneAfterAnother, minutes: result.minutes }));

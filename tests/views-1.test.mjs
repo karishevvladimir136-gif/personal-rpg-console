@@ -292,6 +292,10 @@ test("Part 4 item 10 (23:58 note): a spell is a round emblem — one motif, the 
   assert.match(spell, /^A round emblem of the spell: one motif/);
   assert.match(spell, /a single circular medallion with a plain smooth rim, the medallion centred and filling four fifths of the square frame, the same framing as every other spell emblem of the set/);
   assert.doesNotMatch(spell, /sigil|runes/i, "the traced sigil invited the spell's name as lettering");
+  // the paid check's first emblems drew the prompt's sample effects all at once: the one effect the description names
+  assert.match(spell, /one motif only — the single visible effect the spell's description names, drawn once, nothing else added beside it/);
+  assert.doesNotMatch(spell, /frost crystal|ring of force|curl of mist/, "no list of sample effects to copy");
+  assert.match(spell, /\nDescription: A touched object sheds bright light\.\n/);
   assert.match(spell, /\nColours: Only this palette: deep teal \(#1f4e5a\), bone white \(#e8dcc4\)\.\n/);
   assert.doesNotMatch(falSubjectPrompt({ composition: "item", name: "Rope", description: "", style: "", palette }), /Colours:/, "the palette line is the spells' alone");
   assert.doesNotMatch(falSubjectPrompt({ composition: "spell", name: "Light", description: "", style: "" }), /Colours:/, "no palette card yet: the style words alone");
