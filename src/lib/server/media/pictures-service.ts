@@ -509,12 +509,19 @@ async function draftProfileFor(ctx: PicturesContext, subject: { kind: "entity" |
 
 /** An anchor of a record: the autopilot's next picture, «Перерисовать», or a restyle. */
 export async function requestAnchor(campaignId: string, value: unknown, schedule: Schedule = detached) {
-  if (!isRecord(value) || !isRecord(value.subject) || !["entity", "item", "location", "spell"].includes(String(value.subject.kind)) || !isUuid(value.subject.id) ||
-    !["redraw", "autopilot", "restyle", "manual"].includes(String(value.trigger)) || (value.composition !== undefined && !COMPOSITIONS.includes(value.composition as PictureComposition)))
-    throw new PersistenceError("validation");
+  if (!validAnchorRequest(value)) throw new PersistenceError("validation");
   const ctx = await picturesContext(campaignId);
+  return requestAnchorWith({ ctx, read: () => readCampaign(campaignId) }, value, schedule);
+}
+const validAnchorRequest = (value: unknown): value is Record<string, unknown> & { subject: Record<string, unknown> } =>
+  isRecord(value) && isRecord(value.subject) && ["entity", "item", "location", "spell"].includes(String(value.subject.kind)) && isUuid(value.subject.id) &&
+  ["redraw", "autopilot", "restyle", "manual"].includes(String(value.trigger)) && (value.composition === undefined || COMPOSITIONS.includes(value.composition as PictureComposition));
+/** requestAnchor over a given pictures context and records (PICTURE_COMPOSER_1's proof draws its anchors through it). */
+export async function requestAnchorWith(deps: { ctx: PicturesContext; read: () => Promise<CampaignSnapshot>; run?: (pictureId: string) => Promise<unknown> }, value: unknown, schedule: Schedule = detached) {
+  if (!validAnchorRequest(value)) throw new PersistenceError("validation");
+  const { ctx } = deps;
   const board = await boardOf(ctx);
-  const snapshot = await readCampaign(campaignId);
+  const snapshot = await deps.read();
   const subject = { kind: value.subject.kind, id: value.subject.id } as PictureSubject;
   // Fix run after session 2 (item 29): the opening's frame (the starting place's anchor) is asked for by the game
   // screen; a second tab asking at the same time gets the picture already in work instead of a second paid one.
@@ -525,7 +532,8 @@ export async function requestAnchor(campaignId: string, value: unknown, schedule
   const picture = await queueAnchor(ctx, board, snapshot, subject, value.composition as PictureComposition | undefined, value.trigger as PictureTrigger,
     value.tier === "quality" || value.tier === "fast" ? value.tier : null);
   if (!picture) return { status: "cap" as const };
-  schedule(() => runPictureJob(ctx, picture.id));
+  const run = deps.run ?? ((pictureId: string) => runPictureJob(ctx, pictureId));
+  schedule(() => run(picture.id));
   return { status: "queued" as const, picture };
 }
 

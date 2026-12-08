@@ -1,0 +1,340 @@
+{
+  "at": "2026-12-08T19:47:44.581Z",
+  "dry": false,
+  "model": "fal-ai/flux-2/klein/9b",
+  "licence": {
+    "fal-ai/flux-2/klein/9b": {
+      "page": "https://fal.ai/models/fal-ai/flux-2/klein/9b",
+      "line": "licence «commercial» (page badge «Commercial use»); «$0.006 per megapixel» (billing unit: megapixels)"
+    },
+    "fal-ai/flux-2/klein/9b/edit": {
+      "page": "https://fal.ai/models/fal-ai/flux-2/klein/9b/edit",
+      "line": "licence «commercial» (page badge «Commercial use»); «Requests cost $0.011 per megapixel of input and output. Input images will be resized to 1MP.»"
+    }
+  },
+  "guardUsd": 0.4,
+  "reused": {
+    "hero portrait": "docs/runs/views-1/opening-batch/01-portrait-rowan.jpg",
+    "companion portrait": "docs/runs/views-1/opening-batch/03-portrait-tamsin-vale.jpg"
+  },
+  "anchors": {
+    "clerk portrait": "785c0c4d-05b2-4296-840f-6c93236970b4",
+    "office painting": "b25ad28b-4bb8-4175-aaa4-ecbf8fb5c7da",
+    "quay painting": "93617c91-c017-47e0-af23-8a6f573a83e2",
+    "ledger picture": "b4521aec-f541-40f9-9953-645eab297ee0"
+  },
+  "runs": [
+    {
+      "label": "clerk portrait",
+      "pictureId": "785c0c4d-05b2-4296-840f-6c93236970b4",
+      "composition": "portrait",
+      "model": "fal-ai/flux-2/klein/9b",
+      "status": "ready",
+      "error": null,
+      "references": 0,
+      "size": "1024×1024",
+      "ledgerUsd": 0.017,
+      "falPageEstimateUsd": 0.0063,
+      "seconds": 2.306
+    },
+    {
+      "label": "office painting",
+      "pictureId": "b25ad28b-4bb8-4175-aaa4-ecbf8fb5c7da",
+      "composition": "location",
+      "model": "fal-ai/flux-2/klein/9b",
+      "status": "ready",
+      "error": null,
+      "references": 0,
+      "size": "1024×576",
+      "ledgerUsd": 0.017,
+      "falPageEstimateUsd": 0.0035,
+      "seconds": 1.933
+    },
+    {
+      "label": "quay painting",
+      "pictureId": "93617c91-c017-47e0-af23-8a6f573a83e2",
+      "composition": "location",
+      "model": "fal-ai/flux-2/klein/9b",
+      "status": "ready",
+      "error": null,
+      "references": 0,
+      "size": "1024×576",
+      "ledgerUsd": 0.017,
+      "falPageEstimateUsd": 0.0035,
+      "seconds": 1.642
+    },
+    {
+      "label": "ledger picture",
+      "pictureId": "b4521aec-f541-40f9-9953-645eab297ee0",
+      "composition": "item",
+      "model": "fal-ai/flux-2/klein/9b",
+      "status": "ready",
+      "error": null,
+      "references": 0,
+      "size": "1024×1024",
+      "ledgerUsd": 0.017,
+      "falPageEstimateUsd": 0.0063,
+      "seconds": 1.949
+    },
+    {
+      "label": "composition desk",
+      "pictureId": "8a357238-46dc-4ca2-90f4-0d99d000c046",
+      "composition": "frame",
+      "model": "fal-ai/flux-2/klein/9b",
+      "status": "ready",
+      "error": null,
+      "references": 4,
+      "size": "1024×768",
+      "ledgerUsd": 0.017,
+      "falPageEstimateUsd": 0.0527,
+      "seconds": 5.47
+    },
+    {
+      "label": "composition quay",
+      "pictureId": "9efac562-71d5-4259-9568-c4207b2574dd",
+      "composition": "frame",
+      "model": "fal-ai/flux-2/klein/9b",
+      "status": "ready",
+      "error": null,
+      "references": 2,
+      "size": "768×1024",
+      "ledgerUsd": 0.017,
+      "falPageEstimateUsd": 0.0307,
+      "seconds": 3.616
+    }
+  ],
+  "composed": [
+    {
+      "name": "desk",
+      "what": "the hero and the clerk at the desk, the ledger toggled — 4:3, «tense»",
+      "panel": {
+        "rows": [
+          {
+            "kind": "place",
+            "name": "The Counting House office",
+            "anchor": "place",
+            "defaultOn": true,
+            "toggled": true,
+            "line": "A narrow clerk's office with a heavy oak desk under a green-shaded lamp, shelves of ledgers to the ceiling and a rain-streaked window over…"
+          },
+          {
+            "kind": "person",
+            "name": "Rowan",
+            "anchor": "face",
+            "defaultOn": true,
+            "toggled": true,
+            "line": "An unknown wanderer."
+          },
+          {
+            "kind": "person",
+            "name": "Tamsin Vale",
+            "anchor": "face",
+            "defaultOn": false,
+            "toggled": false,
+            "line": "A wiry canal pilot in her thirties with a boat hook and an oilskin coat; the hero's companion."
+          },
+          {
+            "kind": "person",
+            "name": "Ilsa Marrow",
+            "anchor": "face",
+            "defaultOn": true,
+            "toggled": true,
+            "line": "The night clerk of the Counting House, thin and exact, who keeps the green ledger of arrivals."
+          },
+          {
+            "kind": "item",
+            "name": "Green ledger",
+            "anchor": "item",
+            "defaultOn": false,
+            "toggled": true,
+            "line": "A thick account book bound in green cloth with brass corners and a red ribbon marker."
+          }
+        ],
+        "budget": 4,
+        "framesModel": {
+          "id": "gpt-image-2.5-sunburst",
+          "price": "≈ $0.065"
+        },
+        "cheaper": {
+          "id": "fal-ai/flux-2/klein/9b",
+          "price": "$0.017",
+          "priceUsdMicros": 17000
+        },
+        "button": "Draw · $0.017"
+      },
+      "choice": {
+        "operationId": "94caa521-82f0-4426-ad25-b4e93bc395cc",
+        "people": [
+          "e4f637b6-e30e-5f2d-bb5e-b0efb15e36e3",
+          "65ca8405-8641-4292-8580-15c4c40526bb"
+        ],
+        "placeId": "4fb05703-cc44-4c66-9ee5-94a80b9f6642",
+        "items": [
+          "da917847-91da-4e24-9679-9b0b8e1efd0a"
+        ],
+        "line": "tense",
+        "aspect": "4:3",
+        "model": "fal-ai/flux-2/klein/9b"
+      },
+      "pictureId": "8a357238-46dc-4ca2-90f4-0d99d000c046",
+      "trigger": "manual",
+      "version": 1,
+      "shownUsdMicros": 17000,
+      "serverPriceUsdMicros": 17000,
+      "ledgerUsdMicros": 17000,
+      "priceEqualsCharge": true,
+      "size": "1024×768",
+      "referenceIds": [
+        "ed5d2efe-79a9-44c2-8053-f50a23ccefff",
+        "785c0c4d-05b2-4296-840f-6c93236970b4",
+        "b25ad28b-4bb8-4175-aaa4-ecbf8fb5c7da",
+        "b4521aec-f541-40f9-9953-645eab297ee0"
+      ],
+      "references": [
+        "portrait:Rowan",
+        "portrait:Ilsa Marrow",
+        "location:The Counting House office",
+        "item:Green ledger"
+      ],
+      "prompt": "A cinematic story illustration of one moment: the hero set the wet satchel on person 2's desk. She does not look up from the green ledger; her pen keeps moving down the column of the night's arrivals while the lamp hisses. «The barges stopped because the pilots stopped being paid,» she says at last, and turns the ledger so the hero can read the line. Also in the frame: Green ledger. Director's note — the shot follows it: tense. The setting: A narrow clerk's office with a heavy oak desk under a green-shaded lamp, shelves of ledgers to the ceiling and a rain-streaked window over the harbour, at dusk. Camera: medium shot.\nExactly two people are in the frame, each of them once. The hero (the first image): Rowan: a lean courier in his late twenties, short dark hair, a weathered face, a grey travelling coat with brass buttons over a green waistcoat, a leather satchel strap across the chest, scuffed boots, calm watchful eyes. Keep their face, facial features, skin tone, hair, age and build exactly as in the first image. That picture is for identity; their pose, gaze and expression come from this scene. Person 2 (the second image): Ilsa Marrow: the night clerk of the Counting House, a thin woman in her fifties, grey hair pinned up in a tight knot, half-moon spectacles, ink-stained fingers, a black clerk's coat with a high collar and brass buttons. Keep their face, facial features, skin tone, hair, age and build exactly as in the second image. That picture is for identity; their pose, gaze and expression come from this scene. Natural anatomy: every person has two arms and two hands with five fingers each.\nThe first image shows the hero's face and hair (keep exact). The second image shows person 2's face and hair (keep exact). The third image shows the place (setting only). The fourth image shows the object called Green ledger (this object, exactly).\nArt style: Cinematic noir.\nAll surfaces, clothing, signs and objects are plain and unmarked.",
+      "review": null
+    },
+    {
+      "name": "quay",
+      "what": "the companion alone at the water — 3:4, «watching»",
+      "panel": {
+        "rows": [
+          {
+            "kind": "place",
+            "name": "Lantern Quay",
+            "anchor": "place",
+            "defaultOn": true,
+            "toggled": true,
+            "line": "A stone quay at dusk with slick steps down to black water, moored barges gone, a row of iron lamps along the edge."
+          },
+          {
+            "kind": "person",
+            "name": "Rowan",
+            "anchor": "face",
+            "defaultOn": true,
+            "toggled": false,
+            "line": "An unknown wanderer."
+          },
+          {
+            "kind": "person",
+            "name": "Tamsin Vale",
+            "anchor": "face",
+            "defaultOn": true,
+            "toggled": true,
+            "line": "A wiry canal pilot in her thirties with a boat hook and an oilskin coat; the hero's companion."
+          },
+          {
+            "kind": "person",
+            "name": "Ilsa Marrow",
+            "anchor": "face",
+            "defaultOn": false,
+            "toggled": false,
+            "line": "The night clerk of the Counting House, thin and exact, who keeps the green ledger of arrivals."
+          }
+        ],
+        "budget": 4,
+        "framesModel": {
+          "id": "gpt-image-2.5-sunburst",
+          "price": "≈ $0.049"
+        },
+        "cheaper": {
+          "id": "fal-ai/flux-2/klein/9b",
+          "price": "$0.017",
+          "priceUsdMicros": 17000
+        },
+        "button": "Draw · $0.017"
+      },
+      "choice": {
+        "operationId": "451895b9-ee51-402e-b43b-cf443f8eb201",
+        "people": [
+          "5b34c599-ca9f-43ab-9d98-932c620d4a27"
+        ],
+        "placeId": "3299b1c5-9453-4863-9cd2-e7b61a1ae75d",
+        "items": [],
+        "line": "watching",
+        "aspect": "3:4",
+        "model": "fal-ai/flux-2/klein/9b"
+      },
+      "pictureId": "9efac562-71d5-4259-9568-c4207b2574dd",
+      "trigger": "manual",
+      "version": 1,
+      "shownUsdMicros": 17000,
+      "serverPriceUsdMicros": 17000,
+      "ledgerUsdMicros": 17000,
+      "priceEqualsCharge": true,
+      "size": "768×1024",
+      "referenceIds": [
+        "abb04157-1b70-4ee5-86bd-b199e8433295",
+        "93617c91-c017-47e0-af23-8a6f573a83e2"
+      ],
+      "references": [
+        "portrait:Tamsin Vale",
+        "location:Lantern Quay"
+      ],
+      "prompt": "A cinematic story illustration of one moment: person 1 walks out alone to the end of Lantern Quay and stops at the top of the slick stone steps. The water is black and still where the barges should be moored; she rests the boat hook on her shoulder and watches the far bank, where one lamp is burning. Director's note — the shot follows it: watching. The setting: A stone quay at dusk with slick steps down to black water, moored barges gone, a row of iron lamps along the edge, at dusk. Camera: medium shot.\nExactly one person is in the frame. Person 1 (the first image): Tamsin Vale: a wiry canal pilot in her thirties, sun-browned skin, a copper braid, sharp grey eyes, an oilskin coat over a striped jersey, a boat hook slung on her back, rolled trousers and tall rubber boots. Keep their face, facial features, skin tone, hair, age and build exactly as in the first image. That picture is for identity; their pose, gaze and expression come from this scene. Natural anatomy: every person has two arms and two hands with five fingers each.\nThe first image shows person 1's face and hair (keep exact). The second image shows the place (setting only).\nArt style: Cinematic noir.\nAll surfaces, clothing, signs and objects are plain and unmarked.",
+      "review": null
+    }
+  ],
+  "files": [
+    {
+      "file": "01-portrait-ilsa-marrow.jpg",
+      "kind": "anchor",
+      "composition": "portrait",
+      "model": "fal-ai/flux-2/klein/9b",
+      "size": "1024×1024",
+      "ledgerUsd": 0.017
+    },
+    {
+      "file": "02-location-the-counting-house-office.jpg",
+      "kind": "anchor",
+      "composition": "location",
+      "model": "fal-ai/flux-2/klein/9b",
+      "size": "1024×576",
+      "ledgerUsd": 0.017
+    },
+    {
+      "file": "03-location-lantern-quay.jpg",
+      "kind": "anchor",
+      "composition": "location",
+      "model": "fal-ai/flux-2/klein/9b",
+      "size": "1024×576",
+      "ledgerUsd": 0.017
+    },
+    {
+      "file": "04-item-green-ledger.jpg",
+      "kind": "anchor",
+      "composition": "item",
+      "model": "fal-ai/flux-2/klein/9b",
+      "size": "1024×1024",
+      "ledgerUsd": 0.017
+    },
+    {
+      "file": "05-composed-desk.jpg",
+      "kind": "frame",
+      "composition": "frame",
+      "model": "fal-ai/flux-2/klein/9b",
+      "size": "1024×768",
+      "ledgerUsd": 0.017
+    },
+    {
+      "file": "06-composed-quay.jpg",
+      "kind": "frame",
+      "composition": "frame",
+      "model": "fal-ai/flux-2/klein/9b",
+      "size": "768×1024",
+      "ledgerUsd": 0.017
+    }
+  ],
+  "ledger": {
+    "pictures": 8,
+    "ledgerUsd": 0.102,
+    "falPageEstimateUsd": 0.103,
+    "countedUsd": 0.1514,
+    "corrected": "After the run: the run's log counted 0 references for the two compositions (the script read them from the job's answer, which does not carry them), so its fal-page estimate for them was text-to-image. Recomputed here from the references each composed picture stored (4 and 2), by fal's edit rule: $0.011 × (references at 1 MP each + the output's megapixels). The script now reads them from the picture's private row."
+  }
+}
