@@ -458,7 +458,8 @@ for (const language of ["en", "ru"]) {
     assert.equal(html.includes(translate(language, "Manual encounter controls")), false);
     assert.ok(html.indexOf(words("Кубы", "Dice"), input) > input);
     assert.ok(html.indexOf(words("Вопрос ведущему", "Ask the DM"), input) > input);
-    assert.ok(html.indexOf(words("Кадр сцены", "Scene frame"), input) > input);
+    // VIEWS_1 Part 4 item 9: the frame button is «draw a frame» (it draws once and changes no setting)
+    assert.ok(html.indexOf(words("Нарисовать кадр", "Draw a frame"), input) > input);
     const owner = render("owner", { ...state, language });
     const more = owner.indexOf(words("Редактор кампании · для владельца", "Campaign editor · for the owner"));
     assert.ok(more > 0);
