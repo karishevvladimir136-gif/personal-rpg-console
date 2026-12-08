@@ -110,7 +110,8 @@ no `{{…}}` placeholder, so the stage goes ahead. Session model: Opus 5.5 (Fabl
   - **stage4-dossier**: the tool schema at 14,218 / 13,136 against ceilings of 14,000 / 13,000. `claude/play-2` was
     already at 13,849 / 12,788; the item's rule and finish_turn's choice add 369 / 348. The ceilings are 14,700 / 13,650
     now, about 500 of margin as before (commit 22966993). The descriptions the paid turns ran on are unchanged.
-- The final run, once, on the final code: in progress; its result goes here when it ends.
+- The final run, once, on the final code (22966993): **3,346 tests — 3,316 pass, 0 fail, 0 cancelled, 30 skipped**
+  (23 min). The container's three known failures did not recur.
 - `docs/PLAY_PROMPT.md` was updated in place: the branch `claude/play-2b`, the new test files, and a «what to look at»
   block (the effects, the `V` flip, the rulers, the narration register). Nothing else of it was rewritten.
 - Report: `docs/runs/merge-play-2b-report.md`. DEV_STATUS.md's top section was updated.

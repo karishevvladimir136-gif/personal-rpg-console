@@ -40,7 +40,7 @@ branch). Report `docs/runs/merge-play-2b-report.md`; progress `docs/runs/merge-p
 - **Verification:**
   - typecheck, zero-warning lint and build pass;
   - headless checks 11/11, 15/15 and 21/21; EFFECTS_1's own check 18/18 and its tests 13/13;
-  - full suite: the final run on the final code is in progress; its result goes here when it ends.
+  - full suite, one run on the final code (22966993): 3,346 tests — 3,316 pass, 0 fail, 30 skipped.
 - **Known issues:**
   - On two paid turns the story did not tell a roll's outcome. The loop cause is fixed, but not re-proven on a paid
     turn, and the app's Haiku roll check passed the untold roll.

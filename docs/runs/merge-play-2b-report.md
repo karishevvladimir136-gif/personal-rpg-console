@@ -28,7 +28,9 @@
   - **15 yes**: «Mage Hand can't attack, so this is an improvised trick… If the dirt lands, he's blinded until the end of his
     next turn.» Then «Do you throw the dirt, or try something else?»
   - **9's continuation yes**: a forced natural 1 → «Joren: none → wary» on record.
-- **Suite: the final run on the final code is in progress; its result goes here when it ends**
+- **Suite: 3,346 tests — 3,316 pass, 0 fail, 0 cancelled, 30 skipped**
+  (`node --test --test-concurrency=2 tests/*.test.mjs`, one run on the final code 22966993, 23 min). Typecheck,
+  zero-warning lint and build pass. The container's three known failures did not recur.
 
 Branch **`claude/play-2b`** from `origin/claude/play-2` (ffa98e37). The stage was written by **Claude Opus 5.5** (Fable
 5.2 was not offered in this session); one cloud session, no workers, ultracode off. 2026-12-08. Progress log:
@@ -102,6 +104,7 @@ Prices are OpenRouter's own cost on each reply.
 | EFFECTS_1's own check, on the merged branch | 18/18 |
 | `tests/effects-1.test.mjs` | 13/13 |
 | this stage's test files | `merge-play-2b` 7/7, `-grid` 6/6, `-dm` 9/9, `-surface` 12/12 |
+| full suite, one run on the final code (22966993) | 3,346 tests: 3,316 pass, 0 fail, 30 skipped |
 
 Screenshots are in `docs/runs/merge-play-2b/checks/` (`p1-*`, `p2-*`, `p3-*`, and `effects-1/`). No request left the site
 in any check.
