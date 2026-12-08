@@ -151,6 +151,13 @@ test("the build asks once when the draft holds; asks again with the points that 
   result = await buildWorldSheet(async () => reply(++n === 1 ? "I would be glad to." : JSON.stringify(good)), SOURCE, OPTIONS);
   assert.ok(result.sheet);
   assert.deepEqual(result.rounds.map((round) => round.error), ["unparsable", null]);
+  // 3b: a reply cut at the output limit is said to be cut, and asked again
+  n = 0;
+  const cutCalls = [];
+  result = await buildWorldSheet(async (request) => { cutCalls.push(request); return ++n === 1 ? { ...reply(JSON.stringify(good).slice(0, 900)), cut: true } : reply(JSON.stringify(good)); }, SOURCE, OPTIONS);
+  assert.ok(result.sheet);
+  assert.deepEqual(result.rounds.map((round) => round.error), ["cut", null]);
+  assert.match(cutCalls[1].user, /cut off before the JSON ended/);
   // 4: never holds: three rounds, no sheet, the reasons kept
   n = 0;
   result = await buildWorldSheet(async () => { n++; return reply(JSON.stringify(bad)); }, SOURCE, OPTIONS);

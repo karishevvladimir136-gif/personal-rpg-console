@@ -8,9 +8,13 @@ import type { WorldDraft, WorldSheet } from "./sheet.ts";
 
 export type WorldTextModel = (request: { system: string; user: string; maxOutputTokens: number }) => Promise<{
   text: string; usage: { inputTokens: number; outputTokens: number } | null; costUsdMicros: number; model: string | null; refusal: string | null;
+  /** The reply stopped at the output limit (the JSON is unfinished). */
+  cut?: boolean;
 }>;
 
-export const WORLD_BUILD_OUTPUT_TOKENS = 16_000;
+/** The first paid build (Opus 5.5, medium effort) was cut at 16 000: the model's thinking shares the limit with the
+ * answer, and the two took 14–16 thousand tokens. The limit is a ceiling, not what a build costs. */
+export const WORLD_BUILD_OUTPUT_TOKENS = 40_000;
 export const WORLD_BUILD_ROUNDS = 3;
 
 export type WorldBuildRound = { round: number; ms: number; chars: number; inputTokens: number; outputTokens: number; costUsdMicros: number; issues: string[]; error: string | null };
@@ -42,8 +46,9 @@ export async function buildWorldSheet(model: WorldTextModel, source: WorldBuildS
     if (reply.refusal) { error = row.error = reply.refusal; break; }
     const read = readDraftReply(reply.text);
     if (!read) {
-      issues = [{ code: "reply.json", message: "The reply was not one JSON object in the shape asked for." }];
-      row.issues = issues.map((issue) => issue.code); error = row.error = "unparsable";
+      issues = [reply.cut ? { code: "reply.cut", message: "The reply was cut off before the JSON ended. Answer with the JSON object at once and keep every sentence short." }
+        : { code: "reply.json", message: "The reply was not one JSON object in the shape asked for." }];
+      row.issues = issues.map((issue) => issue.code); error = row.error = reply.cut ? "cut" : "unparsable";
       continue;
     }
     error = null; draft = read.draft;

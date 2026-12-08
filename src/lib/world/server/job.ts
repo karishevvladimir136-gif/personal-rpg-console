@@ -44,15 +44,16 @@ async function dmTextModel(campaignId: string): Promise<WorldTextModel> {
   const effort: DmEffort = spec?.reasoning.includes("medium") ? "medium" : pin.effort;
   const model = createDmModel(pin);
   return async (request) => {
-    let text = "", refusal: string | null = null;
+    let text = "", refusal: string | null = null, cut = false;
     let usage: Parameters<typeof dmUsageCost>[1] | null = null;
     for await (const event of model.stream({ system: [{ text: request.system, cache: false }], messages: [{ role: "user", text: request.user }], toolset: null, effort,
       maxOutputTokens: request.maxOutputTokens, operationId: randomUUID(), cacheKey: campaignId })) {
       if (event.type === "text_delta") text += event.text;
       else if (event.type === "usage") usage = event.usage;
       else if (event.type === "stop" && event.reason === "refusal") refusal = `refusal: ${event.providerReason ?? "unknown"}`;
+      else if (event.type === "stop" && event.reason === "max_tokens") cut = true;
     }
-    return { text, usage: usage ? { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens } : null, costUsdMicros: usage && spec ? Math.round(dmUsageCost(spec, usage) * 1_000_000) : 0, model: pin.modelId, refusal };
+    return { cut, text, usage: usage ? { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens } : null, costUsdMicros: usage && spec ? Math.round(dmUsageCost(spec, usage) * 1_000_000) : 0, model: pin.modelId, refusal };
   };
 }
 
