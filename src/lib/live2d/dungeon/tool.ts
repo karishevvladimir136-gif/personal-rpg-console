@@ -4,16 +4,16 @@
 // receipts, so a resumed turn rebuilds the same state). Nothing is written during the turn: after the commit the server
 // saves the replayed state (dungeonAfter → the dungeon store). A rejected call returns the reason to the model, the turn
 // goes on (CLAUDE.md principle 3). Pure, apart from the shadow's references.
-import type { DmToolDefinition, DmSchema } from "../../server/dm/model/schema-compiler.ts";
 import { ToolReject } from "../../gameplay/dm-loop/shadow.ts";
-import { BEARINGS, BEATS, DOOR_STATES, LIGHT_KINDS, LINK_KINDS, SIZES, emptyLevel, type Cell, type Level, type LightKind } from "./level.ts";
-import { FEATURE_KINDS, COVERS } from "../battle/contracts.ts";
+import { emptyLevel, type Cell, type Level, type LightKind } from "./level.ts";
 import { carried, doorAct, enterLevel, remember, setCarried, walkParty, type DoorAct, type Exploration, type Walker } from "./explore.ts";
 import { applyPlace, applyPlan, applyPromise, applyRoom, cellArg, levelProblems, type Locations } from "./plan.ts";
 import { whatTheySee } from "./words.ts";
 import { foesInSight, fogOf, fogCounts } from "./explore.ts";
 
-export type DungeonBase = { levels: Level[]; explorations: Exploration[] };
+export type DungeonBase = { levels: Level[]; explorations: Exploration[];
+  /** The store's row revisions as read (the save names them; absent in a fresh state). */
+  revisions?: { levels: Record<string, number>; explorations: Record<string, number> } };
 export type DungeonState = { levels: Record<string, Level>; explorations: Record<string, Exploration> };
 /** What a call resolved through the shadow (so a replay needs no shadow). */
 export type Resolved = { level: string; parent: string | null; name: string; depth: number; refs?: Record<string, string>; walkers?: Omit<Walker, "cell">[]; checked?: boolean; actor?: string };
@@ -27,69 +27,7 @@ export type DungeonShadow = {
   partyIds(): string[];
 };
 
-export const DUNGEON_ACTIONS = ["plan", "room", "enter", "walk", "door", "light", "promise", "place"] as const;
-const int = (min: number, max: number, description?: string): DmSchema => ({ type: "integer", minimum: min, maximum: max, ...(description ? { description } : {}) });
-const s = (description: string, maxLength: number): DmSchema => ({ type: "string", minLength: 1, maxLength, description });
-const opt = <T extends DmSchema>(schema: T): T => ({ ...schema, optional: true });
-const obj = (properties: Record<string, DmSchema>): DmSchema => ({ type: "object", properties });
-const key = (description: string): DmSchema => ({ type: "string", minLength: 1, maxLength: 60, pattern: "^[a-z0-9][a-z0-9_-]*$", description });
-const pair: DmSchema = { type: "array", minItems: 2, maxItems: 2, items: int(0, 59) };
-const cells = (description: string): DmSchema => ({ type: "array", maxItems: 200, items: pair, description });
-
-export const DUNGEON_TOOL: DmToolDefinition = {
-  name: "dungeon",
-  strict: { anthropic: false },
-  description: "A dungeon level on a 5-ft grid, seen only as far as the party's light reaches: the server measures light and sight, and the player is sent only what the party has seen. "
-    + "plan: at the first step down, the level's graph — nodes (rooms: role, beat, size, bearing from the entrance, landmark), links (passages, doors, secret ways, loops, short cuts), exits (stairs, a shaft: down to a place whose parent is this level, up to the place above), the entrance, the reason for the shape, the dial (whole: the graph is all of it; growing: the rest as they go) — what the story already knows; extend it later by key. "
-    + "room: a node's exact geometry and what it holds, in the turn the party reaches it — areas (rects and loose cells; water, rubble), doors in their own cell between two areas (or towards a node not laid yet), lights, battle features, contents (foes with placed true when in the room now, things, a hazard, puzzle parts), exitCells. "
-    + "enter: the party onto the level at a cell (after move_party to the level's place). walk: the party to a known cell, cell by cell; it stops when a placed foe comes into sight (start the fight there, on this grid). "
-    + "door: open, close, lock; unlock, force and find (a secret door) after a check that succeeded this turn. light: a hero lights or puts out what they carry (actorRef, kind, lit), or a fixed light (light, lit). "
-    + "promise: what you told the player about a node (a draught, a sound, light under a door) — it binds the graph. place: a foe, person or thing moved, placed, out of the room, or removed. "
-    + "The dungeon block of your context says what the party sees and what is not laid yet. The map follows your design: nothing is refused for its shape, only for inconsistency.",
-  parameters: {
-    type: "object",
-    properties: {
-      action: { type: "string", enum: [...DUNGEON_ACTIONS] },
-      levelRef: opt({ type: "string", minLength: 1, maxLength: 200, description: "The level's place (default: where the party is). Reference: an ID, a local key, or an exact unique name." }),
-      name: opt(s("plan.", 80)), reason: opt(s("plan: the reason for the shape.", 240)),
-      dial: opt({ type: "string", enum: ["whole", "growing"] }),
-      grid: opt(obj({ cols: int(8, 60), rows: int(8, 60) })),
-      ambient: opt({ type: "string", enum: ["bright", "dim", "dark"] }),
-      entrance: opt(key("plan: the node the party arrives in.")),
-      nodes: opt({ type: "array", maxItems: 30, items: obj({ key: key("Node key."), name: s("Name.", 80), role: opt(s("What it is.", 120)), beat: opt({ type: "string", enum: [...BEATS] }),
-        size: opt({ type: "string", enum: [...SIZES] }), toward: opt({ type: "string", enum: [...BEARINGS] }), feet: opt(int(0, 2000)), landmark: opt({ type: "boolean" }), note: opt(s("DM only.", 600)) }) }),
-      links: opt({ type: "array", maxItems: 60, items: obj({ key: key("Link key."), from: key("Node."), to: key("Node."), kind: { type: "string", enum: [...LINK_KINDS] },
-        door: opt({ type: "string", enum: [...DOOR_STATES] }), shortcut: opt({ type: "boolean" }), note: opt(s("DM only.", 300)) }) }),
-      exits: opt({ type: "array", maxItems: 8, items: obj({ key: key("Exit key."), node: key("The node it stands in."), kind: { type: "string", enum: ["stairs", "shaft", "chimney", "way-out"] },
-        direction: { type: "string", enum: ["up", "down"] }, toRef: { type: "string", minLength: 1, maxLength: 200, description: "The place it leads to." }, label: opt(s("Words.", 80)), cell: opt(pair), arrival: opt(pair) }) }),
-      drop: opt({ type: "array", maxItems: 10, items: key("A node not laid and not promised.") }),
-      node: opt(key("room, promise: the node.")),
-      areas: opt({ type: "array", maxItems: 12, items: obj({ key: key("Area key."), kind: opt({ type: "string", enum: ["room", "passage"] }), node: opt(key("Its node (default: node).")), link: opt(key("passage: the link it lays.")),
-        rects: opt({ type: "array", maxItems: 8, items: obj({ x: int(0, 59), y: int(0, 59), w: int(1, 60), h: int(1, 60) }) }), cells: opt(cells("Loose floor cells.")),
-        water: opt(cells("Water on its floor.")), rubble: opt(cells("Rubble on its floor.")), label: opt(s("Words.", 80)) }) }),
-      doors: opt({ type: "array", maxItems: 12, items: obj({ key: key("Door key."), cell: pair, between: { type: "array", minItems: 2, maxItems: 2, items: key("An area key, or the node beyond not laid yet.") },
-        state: { type: "string", enum: [...DOOR_STATES] }, link: opt(key("Its link.")), label: opt(s("Words.", 80)), dc: opt(int(1, 40)) }) }),
-      lights: opt({ type: "array", maxItems: 12, items: obj({ key: key("Light key."), cell: pair, kind: { type: "string", enum: [...LIGHT_KINDS] },
-        radiusFeet: opt(int(0, 120)), dimRadiusFeet: opt(int(0, 240)), lit: opt({ type: "boolean" }), label: opt(s("Words.", 80)) }) }),
-      features: opt({ type: "array", maxItems: 20, items: obj({ key: key("Feature key."), kind: { type: "string", enum: [...FEATURE_KINDS] }, label: s("Words.", 80), cells: cells("Its cells."),
-        cover: opt({ type: "string", enum: [...COVERS] }), heightFeet: opt(int(-50, 200)) }) }),
-      contents: opt({ type: "array", maxItems: 20, items: obj({ key: key("Content key."), kind: { type: "string", enum: ["foe", "thing", "hazard", "puzzle", "person"] }, name: s("Name.", 80),
-        cell: opt(pair), placed: opt({ type: "boolean", description: "In the room now." }), hp: opt(obj({ current: int(0, 5000), max: int(1, 5000) })), ac: opt(int(1, 40)), note: opt(s("DM only.", 400)) }) }),
-      exitCells: opt({ type: "array", maxItems: 8, items: obj({ key: key("Exit key."), cell: pair, arrival: opt(pair) }) }),
-      cell: opt({ ...pair, description: "enter, walk: the cell; place: where." }),
-      door: opt(key("door: which.")),
-      act: opt({ type: "string", enum: ["open", "close", "lock", "unlock", "force", "find"] }),
-      actorRef: opt({ type: "string", minLength: 1, maxLength: 200, description: "light: who carries it." }),
-      kind: opt({ type: "string", enum: [...LIGHT_KINDS] }),
-      light: opt(key("light: a fixed light.")),
-      lit: opt({ type: "boolean" }),
-      text: opt(s("promise: what you told the player.", 300)),
-      via: opt(key("promise: the door or link it was told of.")),
-      content: opt(key("place: which.")),
-      placed: opt({ type: "boolean" }), remove: opt({ type: "boolean" }), hpCurrent: opt(int(0, 5000)),
-    },
-  },
-};
+export { DUNGEON_ACTIONS, DUNGEON_TOOL } from "./tool-schema.ts";
 
 const clone = (state: DungeonState): DungeonState => ({ levels: { ...state.levels }, explorations: { ...state.explorations } });
 export function baseState(base: DungeonBase | null | undefined): DungeonState {
@@ -185,6 +123,13 @@ export function dungeonAfter(base: DungeonBase | null | undefined, receipts: rea
   const levels = Object.values(after.levels).filter((row) => JSON.stringify(row) !== JSON.stringify(before.levels[row.locationId] ?? null));
   const explorations = Object.values(after.explorations).filter((row) => JSON.stringify(row) !== JSON.stringify(before.explorations[row.locationId] ?? null));
   return levels.length || explorations.length ? { levels, explorations } : null;
+}
+
+/** What afterCommit saves: what the turn read and what its calls changed (null: nothing to save). */
+export function dungeonSave(base: DungeonBase | null | undefined, receipts: readonly Receipt[]): { before: DungeonBase | null; after: DungeonBase } | null {
+  if (base === undefined) return null;
+  const after = dungeonAfter(base, receipts);
+  return after ? { before: base, after } : null;
 }
 
 /** The locations as the validator needs them (exists, parent). */

@@ -13,6 +13,7 @@ import { dmLoopLimits as L } from "./limits.ts";
 import { ITEM_KINDS } from "../../inventory/model.ts";
 import { DIFFICULTY_WORDS, LADDER_NUMBERS, LADDER_TEXT } from "./difficulty.ts";
 import { FEATURE_STATES } from "../../live2d/contracts.ts";
+import { DUNGEON_TOOL } from "../../live2d/dungeon/tool-schema.ts";
 
 const ref = (description: string): DmSchema => ({ type: "string", minLength: 1, maxLength: 200,
   description: `${description} Reference: an ID from the context, the local key of a record created earlier in this turn, or an exact unique name.` });
@@ -399,6 +400,8 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       passengerRefs: opt({ type: "array", maxItems: 20, items: ref("A person aboard or living here."), description: "Replace the list of passengers and crew." }),
     }),
   },
+  // DUNGEON_1: the dungeon level seen as far as the torch reaches (src/lib/live2d/dungeon).
+  DUNGEON_TOOL,
   {
     name: "finish_turn",
     description: "Call once when the narration is complete: the kinds of scene, who and which threads were in focus, whether you hand the decisive moment to the player (playerMoment: only after a SUCCESSFUL player-visible roll that decides a tense or climactic scene; the turn ends with an invitation and the player describes the moment within the accepted result; refused on any other turn), how tense the next turn is (nextTension; the depth of thinking follows it), and a short playerLikes note when you learned something new about what the player enjoys.",

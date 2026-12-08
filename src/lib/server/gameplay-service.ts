@@ -32,6 +32,7 @@ import { awaitFirstTurnPrep, prepSchedulable, schedulePrep } from "./hidden-laye
 import { scheduleFightFold } from "./note-fold";
 import { scheduleBattleBackground } from "../live2d/server/battle-schedule";
 import { scheduleThingStates } from "../live2d/server/thing-schedule";
+import { readDungeon, saveDungeonTurn } from "../live2d/dungeon/server/store";
 import { markBoostUsed, readDmSettings, type DmSettings } from "./dm-settings";
 import { dossierService } from "./dossier";
 import { digestOnEntry, entryCheckDue } from "./session-digest";
@@ -162,7 +163,11 @@ function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: Su
     rollCheck: (input) => checkRollsTold(anthropicApiKey(), input),
     // Fix S4 run 1 (item 3): the owner's void of a roll is pinned as an owner fact (the DM sees it in every turn after).
     pinCorrection: async (text) => (await dossierService(ownerId, campaignId)).pin(text),
-    afterCommit: async ({ operationId, playerLikes, ownerRule, combatEnded, combatStarted, thingChanges, boostUsed, playMinutes, input, source, narration }) => {
+    // DUNGEON_1: the dungeon levels and explorations, read after the claim; saved first after the commit.
+    dungeon: () => readDungeon(ownerId, campaignId),
+    afterCommit: async ({ operationId, playerLikes, ownerRule, combatEnded, combatStarted, thingChanges, dungeon, boostUsed, playMinutes, input, source, narration }) => {
+      if (dungeon) await saveDungeonTurn(ownerId, campaignId, operationId, dungeon.before, dungeon.after)
+        .catch((error) => console.info(JSON.stringify({ event: "dungeon_save_failed", campaignId, operationId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })));
       // Polish 3 §4: the state before this turn, with the campaign's rules of the moment, for the replay tool (never fails the turn).
       if (source && input) {
         const current = await settings().catch(() => null);
