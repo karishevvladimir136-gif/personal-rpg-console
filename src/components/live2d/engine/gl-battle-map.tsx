@@ -250,7 +250,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     const taken: Box[] = [];
     return marks.map(({ row, at, px, box }) => {
       const text = row.beyond ? `${row.name} · ${COMPASS_ARROW[row.beyond.direction]} ${row.beyond.feet} ${state.language === "ru" ? "фт" : "ft"}` : row.name;
-      const width = Math.min(220, Math.max(px, Math.round(text.length * 6.4 + 10))), height = 16;
+      const width = Math.min(260, Math.max(px, Math.round(text.length * 7.2 + 12))), height = 18;
       const left = Math.max(0, Math.min((size?.w ?? width) - width, at.left - width / 2));
       const below = at.top + px / 2 + 1, above = at.top - px / 2 - 1 - height;
       const tops = [below, above, below + height + 1, above - height - 1, below + 2 * (height + 1), above - 2 * (height + 1)]
