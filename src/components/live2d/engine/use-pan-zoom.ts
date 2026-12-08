@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type RefObject } from "react";
-import { clampView, MAX_ZOOM, VIEW_ONE, type View } from "@/lib/live2d-gl/view";
+import { clampView, MAX_ZOOM, VIEW_ONE, zoomStepIn, zoomStepOut, type View } from "@/lib/live2d-gl/view";
 
 // ENGINE_2D_1 Part 5: pinch-zoom and pan on our renderer's canvases. Two fingers
 // pinch about their midpoint; one finger or the mouse drags once zoomed in; the wheel
@@ -12,7 +12,13 @@ type Point = { x: number; y: number };
 export type PanZoom = {
   view: View;
   setZoom: (zoom: number, about?: Point) => void;
+  /** «fit»: zoom 1 — the whole place (with the Town map's bands). */
   reset: () => void;
+  /** The «+» and «−» presses (MERGE_ROUND_1 item 6: through the view's stop, when it has one). */
+  stepIn: () => void;
+  stepOut: () => void;
+  /** The deepest zoom. */
+  max: number;
   /** True once after a gesture that moved the view (the click that ends it is not a pick). */
   consumeDrag: () => boolean;
   handlers: {
@@ -23,9 +29,17 @@ export type PanZoom = {
   };
 };
 
-/** `place`: the place's size in CSS pixels at zoom 1 (to keep a zoomed place covering the canvas). */
-export function usePanZoom(element: RefObject<HTMLElement | null>, place: { w: number; h: number } | null, resetKey: unknown): PanZoom {
+/** `place`: the place's size in CSS pixels at zoom 1 (to keep a zoomed place covering the canvas). MERGE_ROUND_1 item 6:
+ * `start` — the zoom a view opens at and returns to on a new `resetKey` (the Town map's filled view; 1 elsewhere), and
+ * the stop the «+» / «−» steps pass through; `max` — the deepest zoom. */
+export function usePanZoom(element: RefObject<HTMLElement | null>, place: { w: number; h: number } | null, resetKey: unknown,
+  { start = 1, max = MAX_ZOOM }: { start?: number; max?: number } = {}): PanZoom {
   const [view, setView] = useState<View>(VIEW_ONE);
+  // the view the reader has not moved yet follows `start` (it is known once the pane is measured)
+  const touched = useRef(false);
+  const startRef = useRef(start);
+  const maxRef = useRef(max);
+  useEffect(() => { maxRef.current = max; }, [max]);
   const viewRef = useRef(view);
   const pointers = useRef(new Map<number, Point>());
   const gesture = useRef<{ start: Map<number, Point>; view: View; moved: boolean } | null>(null);
@@ -34,10 +48,11 @@ export function usePanZoom(element: RefObject<HTMLElement | null>, place: { w: n
   useEffect(() => { placeRef.current = place; }, [place]);
   useEffect(() => { viewRef.current = view; }, [view]);
 
-  const apply = (next: View) => {
+  const apply = (next: View, byReader = true) => {
     const box = element.current;
     const fit = placeRef.current;
-    const clamped = box && fit ? clampView(next, box.clientWidth, box.clientHeight, fit.w * next.zoom, fit.h * next.zoom) : { ...next, zoom: Math.max(1, Math.min(MAX_ZOOM, next.zoom)) };
+    const clamped = box && fit ? clampView(next, box.clientWidth, box.clientHeight, fit.w * next.zoom, fit.h * next.zoom, maxRef.current) : { ...next, zoom: Math.max(1, Math.min(maxRef.current, next.zoom)) };
+    if (byReader) touched.current = true;
     viewRef.current = clamped;
     setView(clamped);
   };
@@ -45,7 +60,7 @@ export function usePanZoom(element: RefObject<HTMLElement | null>, place: { w: n
   const zoomAbout = (from: View, zoom: number, about: Point, to: Point = about): View => {
     const box = element.current;
     if (!box) return from;
-    const z = Math.max(1, Math.min(MAX_ZOOM, zoom));
+    const z = Math.max(1, Math.min(maxRef.current, zoom));
     const cx = box.clientWidth / 2, cy = box.clientHeight / 2;
     return { zoom: z, panX: to.x - cx - (about.x - cx - from.panX) * (z / from.zoom), panY: to.y - cy - (about.y - cy - from.panY) * (z / from.zoom) };
   };
@@ -61,7 +76,12 @@ export function usePanZoom(element: RefObject<HTMLElement | null>, place: { w: n
     };
   });
 
-  useEffect(() => { queueMicrotask(() => { viewRef.current = VIEW_ONE; setView(VIEW_ONE); }); }, [resetKey]);
+  useEffect(() => { queueMicrotask(() => { touched.current = false; const next = { ...VIEW_ONE, zoom: startRef.current }; viewRef.current = next; setView(next); }); }, [resetKey]);
+  useEffect(() => {
+    startRef.current = start;
+    if (!touched.current) queueMicrotask(() => { if (!touched.current) apply({ ...VIEW_ONE, zoom: start }, false); });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `apply` reads refs only; the start view follows `start`
+  }, [start]);
   useEffect(() => {
     const box = element.current;
     if (!box) return;
@@ -112,6 +132,9 @@ export function usePanZoom(element: RefObject<HTMLElement | null>, place: { w: n
     view,
     setZoom: (zoom, about) => { const box = element.current; apply(zoomAbout(viewRef.current, zoom, about ?? { x: (box?.clientWidth ?? 0) / 2, y: (box?.clientHeight ?? 0) / 2 })); },
     reset: () => apply(VIEW_ONE),
+    stepIn: () => { const box = element.current; apply(zoomAbout(viewRef.current, zoomStepIn(viewRef.current.zoom, startRef.current, maxRef.current), { x: (box?.clientWidth ?? 0) / 2, y: (box?.clientHeight ?? 0) / 2 })); },
+    stepOut: () => { const box = element.current; apply(zoomAbout(viewRef.current, zoomStepOut(viewRef.current.zoom, startRef.current), { x: (box?.clientWidth ?? 0) / 2, y: (box?.clientHeight ?? 0) / 2 })); },
+    max,
     consumeDrag: () => { const was = dragged.current; dragged.current = false; return was; },
     handlers,
   };

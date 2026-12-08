@@ -38,8 +38,8 @@ export const placeToCss = (rect: RectLayout, u: number, v: number) => ({ left: (
 export const cssToPlace = (rect: RectLayout, xCss: number, yCss: number) => ({ u: (xCss * rect.dpr - rect.x) / rect.w, v: (yCss * rect.dpr - rect.y) / rect.h });
 
 /** Keep a zoomed place covering the canvas where it can: the pan is limited so no more than a margin of empty canvas shows. */
-export function clampView(view: View, widthCss: number, heightCss: number, placeWCss: number, placeHCss: number): View {
-  const zoom = Math.max(1, Math.min(MAX_ZOOM, view.zoom));
+export function clampView(view: View, widthCss: number, heightCss: number, placeWCss: number, placeHCss: number, max = MAX_ZOOM): View {
+  const zoom = Math.max(1, Math.min(max, view.zoom));
   const w = placeWCss * (zoom / Math.max(1e-6, view.zoom)), h = placeHCss * (zoom / Math.max(1e-6, view.zoom));
   const limitX = Math.max(0, (w - widthCss) / 2), limitY = Math.max(0, (h - heightCss) / 2);
   return { zoom, panX: Math.max(-limitX, Math.min(limitX, view.panX)), panY: Math.max(-limitY, Math.min(limitY, view.panY)) };
@@ -49,4 +49,19 @@ export function clampView(view: View, widthCss: number, heightCss: number, place
 export function pickAt(picks: readonly { key: string; left: number; top: number; width: number; height: number }[], xCss: number, yCss: number): string | null {
   const hits = picks.filter((row) => xCss >= row.left && xCss <= row.left + row.width && yCss >= row.top && yCss <= row.top + row.height);
   return hits.sort((a, b) => a.width * a.height - b.width * b.height)[0]?.key ?? null;
+}
+
+/** The factor of one press of «+» or «−». */
+export const ZOOM_STEP = 1.5;
+/** MERGE_ROUND_1 item 6: the zoom steps of a view with a `stop` — the Town map, whose «fit» (zoom 1) is the whole map,
+ * bands and all, and whose filled view (the cover zoom) is one step above it, never the minimum. «+» from below the
+ * stop lands on it; «−» from above it lands on it, and from it on «fit». Without a stop: plain steps. */
+export function zoomStepIn(zoom: number, stop = 1, max = MAX_ZOOM): number {
+  if (stop > 1.001 && zoom < stop - 0.001) return Math.min(max, stop);
+  return Math.min(max, zoom * ZOOM_STEP);
+}
+export function zoomStepOut(zoom: number, stop = 1): number {
+  if (stop > 1.001 && zoom <= stop + 0.001) return 1;
+  if (stop > 1.001 && zoom / ZOOM_STEP < stop) return stop;
+  return Math.max(1, zoom / ZOOM_STEP);
 }

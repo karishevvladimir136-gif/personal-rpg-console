@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
 import { createRegionRenderer, MAP_ART, partyPoint, regionPicks, regionRect, type RegionRenderer } from "@/lib/live2d-gl/region-renderer";
-import { coverZoom, pickAt } from "@/lib/live2d-gl/view";
+import { coverZoom, MAX_ZOOM, pickAt } from "@/lib/live2d-gl/view";
 import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
 import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
 import { REGION_GRID, regionCellAt, regionRulers } from "@/lib/live2d/engine/region-grid";
@@ -26,7 +26,8 @@ export type RegionHeroDisc = { name: string; initials: string; portrait: string 
 
 export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fill = false, hero = null }: {
   state: EngineRegionState;
-  /** VIEWS_1 Part 3 item 8: the map covers its pane (no bands); a drag reaches the edges; «fit» returns to that cover view (the zoom never goes below it). */
+  /** VIEWS_1 Part 3 item 8: the map opens covering its pane (no bands); a drag reaches the edges. MERGE_ROUND_1 item 6:
+   * «fit» shows the whole map with its bands; the filled view is a zoom step above it. */
   fill?: boolean;
   /** VIEWS_1 Part 3 item 7: the hero's token on the stop the party stands at. */
   hero?: RegionHeroDisc | null;
@@ -48,11 +49,13 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fi
   const [unlinked, setUnlinked] = useState(false);
   useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
   // Part 5: pinch, wheel, drag and the buttons zoom and pan the map; a drag is never a click.
-  // VIEWS_1 Part 3 item 8: with `fill`, zoom 1 is the map covering the pane (the art's aspect kept; the overflow is a drag away)
+  // VIEWS_1 Part 3 item 8: with `fill`, the map opens covering the pane (the art's aspect kept; the overflow is a drag away).
+  // MERGE_ROUND_1 item 6: «fit» (zoom 1) is the whole map, bands and all; the filled view is the zoom a step above it,
+  // where the map opens — never the minimum.
   const cover = size && fill ? coverZoom(size.w, size.h, MAP_ART.width / MAP_ART.height) : 1;
-  const fit = useMemo(() => { if (!size) return null; const r = regionRect(size.w, size.h, size.dpr); return { w: (r.w / size.dpr) * cover, h: (r.h / size.dpr) * cover }; }, [size, cover]);
-  const panZoom = usePanZoom(wrap, fit, state.anchorId);
-  const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr, { ...panZoom.view, zoom: panZoom.view.zoom * cover }) : null), [size, panZoom.view, cover]);
+  const fit = useMemo(() => { if (!size) return null; const r = regionRect(size.w, size.h, size.dpr); return { w: r.w / size.dpr, h: r.h / size.dpr }; }, [size]);
+  const panZoom = usePanZoom(wrap, fit, state.anchorId, { start: cover, max: MAX_ZOOM * cover });
+  const rect = useMemo(() => (size ? regionRect(size.w, size.h, size.dpr, panZoom.view) : null), [size, panZoom.view]);
   const picks = useMemo(() => (rect ? regionPicks(state, rect) : []), [rect, state]);
   const byId = useMemo(() => new Map(state.marks.map((row) => [row.locationId, row])), [state]);
 
