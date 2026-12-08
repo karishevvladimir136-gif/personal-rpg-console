@@ -1,0 +1,39 @@
+{
+  "turn": 3,
+  "player": "We keep going toward whatever lies ahead; if there is a door, I open it.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Rowan takes the right-hand heading, toward the knocking and the pull of the flame. It's tighter than the main passage, with no rails and the props closer together, so the torch has to be carried low and forward instead of high. Thirty feet short of the end, a small wicker cage hangs from a nail on a prop. The canary inside lies on the floor of the cage with its feet curled. Past it the air smells sour, like wet coins, and the torch burns lower and duller with every step. Rowan hasn't lowered it, but the flame shrinks all the same, and the base of it has gone faintly blue.\n\nThe heading ends about a hundred and fifty feet from the fork. On the right, twenty feet before the face, a short side cut has come down. A split prop lies across a heap of rock that fills it to the roof, and fresh dust still sits on the pile. The knocking comes again from behind it, three and three. It's much closer now, near enough to hear the iron in it, and slower than before.\n\nThere is no door. In the face itself, the picks have broken through into something older: a ragged hole about the width of a man's shoulders, and beyond it a gallery with squared, dressed walls. Nobody in Greyfell cut those. A grey block lies on the floor under the hole, broken in two where it fell out. Pressed into its face is a stamped mark, a circle crossed by three bars. Near the stone the flame does something the draught doesn't explain. It flutters sideways, against the pull, then gets dragged back into the hole. At the edge of the torchlight, just inside the breach, there's a boot, heel up, and the leg of a man lying face down on the old stone. He doesn't move.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "here": "Greyfell Mine, first level",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 47858,
+    "outputTokens": 3924,
+    "cacheReadTokens": 38441,
+    "cacheWriteTokens": 9835,
+    "costUsd": 0.13452
+  }
+}

@@ -37,6 +37,8 @@ import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRu
 import { conditionsText } from "../../live2d/battle/words.ts";
 import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
 import { parseInSight, sightLine } from "../things-in-sight.ts";
+import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
+import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
 
 export type ToolContext = {
   input: TurnInput;
@@ -57,6 +59,8 @@ export type ToolContext = {
   receipts: DmLoopReceipt[];
   /** Whether DCs may be shown to the player (campaign setting). */
   showDc: boolean;
+  /** DUNGEON_1: the campaign's dungeon levels and explorations as the turn began (undefined: not loaded). */
+  dungeon?: DungeonBase | null;
 };
 
 
@@ -2354,6 +2358,9 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       locationId: opened?.field.locationId ?? shadow.snapshot.publicState.current_location_id, opening: args.opening === "party" ? "party" : null, activeParticipantId: null, turnInRound: 0,
       log: opened?.field.log ?? [], features: [], pendingReaction: null,
       rules: typeof args.rules === "boolean" ? args.rules : opened?.field.rules ?? rulesOnByDefault(`${shadow.snapshot.settings.values.rulesSystem?.label ?? ""} ${shadow.snapshot.settings.values.rulesSystem?.id ?? ""}`) };
+    // DUNGEON_1: on a dungeon level the fight takes the level's grid, its known walls and features; no map switch.
+    const cave = opened ? null : dungeonFight(ctx.dungeon, ctx.receipts, field.locationId), caveUsed = new Set<string>();
+    if (cave) Object.assign(field, { grid: cave.grid, features: cave.features, ambient: args.ambient ? field.ambient : cave.ambient });
     const surprised = new Set(((args.surprisedRefs as unknown[] | undefined) ?? []).map((ref) => entityOf(shadow, ref, "surprisedRefs").id));
     const hpRows = new Map(((args.hp as { actorRef: unknown; current: unknown; max: unknown; ac?: unknown; resist?: unknown; immune?: unknown; vulnerable?: unknown; moveMaxFeet?: unknown; kind?: unknown }[] | undefined) ?? [])
       .map((row) => [entityOf(shadow, row.actorRef, "hp.actorRef").id, { current: int(row.current) ?? 0, max: int(row.max) ?? 1, ac: int(row.ac), resist: wordList(row.resist), immune: wordList(row.immune), vulnerable: wordList(row.vulnerable), moveMaxFeet: int(row.moveMaxFeet),
@@ -2389,7 +2396,8 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
         vulnerable: given?.vulnerable ?? prior?.combatant.vulnerable ?? [], defending: false, withdrawn: false };
       const participantId = prior?.participantId ?? stableGameplayId(ctx.input.operationId, `dm-loop:participant:${id}:${entity.id}`);
       const fighter: BattleFighter = { participantId, entityId: entity.id, name: entity.name, turnOrder: index + 1, combatant,
-        placement: place ? { position: "nearby", x: place.x, y: place.y, z: place.z } : prior?.placement ?? { position: "nearby", x: null, y: null, z: 0 } };
+        placement: place ? { position: "nearby", x: place.x, y: place.y, z: place.z } : prior?.placement
+          ?? ((c) => (c ? { position: "nearby" as const, x: c[0], y: c[1], z: 0 } : null))(cave ? placeOnLevel(cave, entity, caveUsed) : null) ?? { position: "nearby", x: null, y: null, z: 0 } };
       shadow.apply({ family: "encounter_participants", id: participantId, expectedRevision: null, values: { encounter_id: id, entity_id: entity.id, public_name: entity.name, turn_order: index + 1,
         public_position: placementJson(fighter.placement), public_resources: combatantJson(combatant) } });
       fighters.push(fighter);
@@ -3061,6 +3069,7 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "note_world": executed = { result: noteWorld(candidate, args) }; break;
       case "combat": executed = { result: combatTool(candidate, args, ctx) }; break;
       case "holding": executed = { result: holdingTool(candidate, args, ctx) }; break;
+      case "dungeon": { const done = dungeonTool(candidate, args, ctx); executed = { result: ok(done.value as unknown as JsonObject, done.summary) }; break; }
       case "finish_turn": executed = finishTurn(candidate, args, ctx); break;
       default: throw new ToolReject(`Unknown tool "${call.name}".`);
     }

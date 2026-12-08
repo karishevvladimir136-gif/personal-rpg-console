@@ -1,0 +1,55 @@
+{
+  "turn": 1,
+  "player": "Torch lit, I climb down the old adit into the abandoned mine under the hill — the first level, where the miners vanished. I want to explore it carefully, room by room.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "note_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The lamp on the notice board's post is the only light left on the wayside square. By the stars it's past midnight. The work organiser is taking the notices down for the night, all but one. It's nailed higher than the rest and the rain has made the paper soft: **MEN WANTED: the Underhill workings, first level. Three miners went down eleven days ago and did not come up. Twelve silver on return, with word of them or without.** Past the last roofs the hill is a black shape against the sky.\n\nThe organiser sees you reading it and stops with a fistful of paper. \"That one stays up. Nobody's taken it,\" he says. \"If you want it, I'll tell you where the adit is. The chandler opens at first light, if you need a torch.\" He waits to see if you'll take it, and he keeps hold of the paper.",
+  "level": null,
+  "view": null,
+  "here": "Wayside square",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 39889,
+    "outputTokens": 4711,
+    "cacheReadTokens": 37765,
+    "cacheWriteTokens": 2120,
+    "costUsd": 0.11239
+  }
+}

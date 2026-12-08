@@ -1,0 +1,39 @@
+{
+  "turn": 3,
+  "player": "We keep going toward whatever lies ahead; if there is a door, I open it.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Past the board the square ends at the chandler's shop, the only door ahead. The shutters are down and the door doesn't move when you try it; it's bolted from inside. A dog barks once somewhere behind the houses and stops.\n\nBehind you Hollis hasn't moved from the lamp. \"He sleeps over the shop. He won't open before first light, not for anyone,\" he says. He's still holding the soft notice. \"The mine road starts past the last house, if that's where you're going. I'd still like to know if you're taking it.\"",
+  "level": null,
+  "view": null,
+  "here": "Wayside square",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 42969,
+    "outputTokens": 1760,
+    "cacheReadTokens": 38078,
+    "cacheWriteTokens": 5029,
+    "costUsd": 0.06769
+  }
+}

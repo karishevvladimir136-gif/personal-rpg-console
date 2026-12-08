@@ -1,0 +1,39 @@
+{
+  "turn": 2,
+  "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "move_party",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The ladder is wet with seep, and it goes down about thirty feet into a timbered landing where the rails start again. From there the main passage runs straight east by the compass. Its roof is low enough that the torch, held high, scorches the cap boards, and a black streak follows Rowan along them. The flame leans east the whole time, steady, like a hand pointing the way. Whatever is drawing air through the mine, it's somewhere ahead.\n\nAbout a hundred feet in, a tub cart stands on the rails half full of broken rock, with a shovel thrown across it. Its handle points back toward the ladder, the way a man leaves something when he drops it to run. Another hundred feet on, the passage splits. The rails curve left into a wider drift that heads north-east. To the right, a narrower heading with no rails runs due east, and someone has chalked an arrow and *E FACE* on the timber over it. The torch leans hardest into that one.\n\nThen there's a sound from somewhere down the east heading, through stone rather than through air: three knocks, a pause, then three more. It's faint, and the knocks are too even to be rock settling. By the torch's burn, about a quarter of its hour is gone.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "here": "Greyfell Mine, first level",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 46392,
+    "outputTokens": 2522,
+    "cacheReadTokens": 37765,
+    "cacheWriteTokens": 9299,
+    "costUsd": 0.10315
+  }
+}

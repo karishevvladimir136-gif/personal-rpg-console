@@ -1,0 +1,88 @@
+{
+  "turn": 2,
+  "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "dungeon",
+      "action": "plan",
+      "ok": false,
+      "reason": "The way \"way-out\" stands at (10, 0), which is not laid floor."
+    },
+    {
+      "name": "dungeon",
+      "action": "plan",
+      "ok": true,
+      "said": "The graph of Gorse Hill workings, first level: 6 nodes, 6 ways."
+    },
+    {
+      "name": "dungeon",
+      "action": "room",
+      "ok": true,
+      "said": "Laid: adit."
+    },
+    {
+      "name": "dungeon",
+      "action": "room",
+      "ok": true,
+      "said": "Laid: junction."
+    },
+    {
+      "name": "dungeon",
+      "action": "enter",
+      "ok": true,
+      "said": "The party stands at (10, 1)."
+    },
+    {
+      "name": "dungeon",
+      "action": "light",
+      "ok": true,
+      "said": "A torch is lit."
+    },
+    {
+      "name": "dungeon",
+      "action": "walk",
+      "ok": false,
+      "reason": "(10, 25) is a cell the party has not seen; walk to a cell they know."
+    },
+    {
+      "name": "dungeon",
+      "action": "walk",
+      "ok": true,
+      "said": "They walked 35 ft to (10, 8); 28 new cells seen."
+    },
+    {
+      "name": "dungeon",
+      "action": "walk",
+      "ok": true,
+      "said": "They walked 35 ft to (10, 15); 27 new cells seen."
+    },
+    {
+      "name": "dungeon",
+      "action": "walk",
+      "ok": true,
+      "said": "They walked 35 ft to (10, 22); 41 new cells seen."
+    }
+  ],
+  "narration": "The rails lead down into the hill at a steady slope. Rowan's torch lights about twenty feet of passage. The props stand roughly every six feet, black with damp, and two of them have split along the grain and been wedged with fresh-cut stakes. In the mud between the rails are boot prints with hobnails, at least two sets, maybe three. Every one of them points downhill, and none comes back up. Water drips somewhere ahead, and behind Rowan the passage is dark and silent.\n\nAfter about a hundred and twenty feet the passage opens into a wider chamber where the timbers have been doubled. The rails keep going south into the dark. To the east a lower side drift opens, and just inside it an old ore tub lies on its side, rusted to the colour of the rock. On the corner prop between the two ways someone has chalked another mark: three strokes and an arrow pointing along the rails, south. The east drift has no chalk on it, and its floor is dry and grey with dust. Cold air is coming out of it, and the torch flame leans toward the main passage.\n\nThe main way goes south and the side drift goes east. What do you do?\n\n\n\nRowan stops at the edge of the junction with the torch raised. The chalk arrow points south along the rails. The dusty east drift breathes cold air past the overturned tub.\n\nWhich way do you take: south along the rails, or the east drift?",
+  "level": null,
+  "view": null,
+  "blockTokens": 0,
+  "usage": {
+    "requests": 10,
+    "inputTokens": 503501,
+    "outputTokens": 7419,
+    "cacheReadTokens": 487811,
+    "cacheWriteTokens": 16099,
+    "costUsd": 0.32567
+  }
+}

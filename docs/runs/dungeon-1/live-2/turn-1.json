@@ -1,0 +1,91 @@
+{
+  "turn": 1,
+  "player": "Torch lit, I climb down the old adit into the abandoned mine under the hill — the first level, where the miners vanished. I want to explore it carefully, room by room.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "ok": true
+    },
+    {
+      "name": "move_party",
+      "ok": true
+    },
+    {
+      "name": "dungeon",
+      "action": "plan",
+      "ok": false,
+      "reason": "The way \"ladder\" stands at (3, 12), which is not laid floor."
+    },
+    {
+      "name": "dungeon",
+      "action": "room",
+      "ok": false,
+      "reason": "The area \"landing\" belongs to \"landing\", which is no node of the graph. The door \"to-haulage\" leads to \"haulage\", which is neither a laid area nor a node. The door \"to-sump\" leads to \"sump\", which is neither a laid area nor a node. \"dented water can\" belongs to \"landing\", which is no node of the graph."
+    },
+    {
+      "name": "dungeon",
+      "action": "enter",
+      "ok": false,
+      "reason": "(3, 13) is not floor of a laid room on this level."
+    },
+    {
+      "name": "dungeon",
+      "action": "light",
+      "ok": false,
+      "reason": "light needs a hero of the party on this level (actorRef) or a fixed light (light)."
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The notice is easy to find, even by the light of the square's one lamp. It's newer than the rest and pinned over two older ones, written in the work organiser's square hand: *The old Kettle adit on the hill. Aldo Brenn and the brothers Tam and Wil Harrow went in four days ago to work the old seam and have not come up. Twenty silver for word of them. Fifty if they come up alive. Lamps and rope at the headhouse.* Nobody else is in the square at this hour.\n\nIt takes about forty minutes to walk up the hill lane. By the stars it's close to one in the morning when Rowan reaches the headhouse, which is a lean-to of grey boards beside a timbered hole in the hillside. On a tally board by its door hang three brass tags on nails. The lamp shelf is empty, so the three men took the lamps. Under it are a coil of rope and a box of tallow-dipped torches. Rowan takes one and lights it. The adit runs level into the hill for about a hundred and twenty feet, then ends at a ladderway dropping roughly thirty feet. The rungs are sound. At the bottom the torchlight opens onto a landing chamber about fifteen feet square, held up by props darkened with age. Iron rails start at the ladder's foot and run east into the dark. A dented water can lies on its side beside them. To the south there's a low opening, and from somewhere past it comes the steady sound of running water.\n\nRowan feels two things right away. The torch flame leans east, steadily, the way the rails go, so air is being drawn through that way and there's an opening somewhere further on. And the rails heading east are covered in a pale, fine dust. It's fresh, and nothing like the black grime on everything else down here.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "here": "Kettle mine, first level",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 1,
+    "inputTokens": 39881,
+    "outputTokens": 10160,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 77642,
+    "costUsd": 0.5159
+  }
+}

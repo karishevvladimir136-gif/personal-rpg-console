@@ -1,0 +1,45 @@
+[
+  {
+    "name": "1-adit-torchlight",
+    "turn": 1,
+    "what": "turn 1: the adit in the torch's light; the rest of level 1 not in the payload",
+    "counts": "the Upper Drift · seen 80 · remembered 0",
+    "painted": true
+  },
+  {
+    "name": "2-locked-store",
+    "turn": 3,
+    "what": "turn 3: the store door found locked; the room behind it not in the payload",
+    "counts": "the Upper Drift · seen 63 · remembered 59",
+    "painted": true
+  },
+  {
+    "name": "3-foes-in-brazier-light",
+    "turn": 7,
+    "what": "turn 7: round the bend — scavengers in the brazier's light, the walk stopped, the fight on the level's grid",
+    "counts": "the Upper Drift · seen 97 · remembered 162",
+    "painted": true
+  },
+  {
+    "name": "4-level-1-remembered",
+    "turn": 12,
+    "level": 1,
+    "what": "turn 12: on level 2; level 1's tab, remembered — furniture, no occupants, no light",
+    "counts": "the Upper Drift · seen 0 · remembered 370",
+    "painted": true
+  },
+  {
+    "name": "5-level-3-fungus",
+    "turn": 16,
+    "what": "turn 16: the old gallery on level 3 in fungus glow",
+    "counts": "the Old Gallery · seen 138 · remembered 2",
+    "painted": true
+  },
+  {
+    "name": "6-back-on-level-1",
+    "turn": 20,
+    "what": "turn 20: back on level 1, the hatch by the spoil heap found",
+    "counts": "the Upper Drift · seen 74 · remembered 296",
+    "painted": true
+  }
+]

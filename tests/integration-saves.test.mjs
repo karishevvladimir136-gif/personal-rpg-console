@@ -70,6 +70,7 @@ const NEW_MIGRATIONS = [
   "202612090201_wizard_polish_1_focus.sql",
   "202612090202_wizard_polish_1_journal_seed.sql",
   "202612090211_maps_2_things_in_sight.sql",
+  "202612090231_dungeon_1_levels.sql",
   "202612100301_town_seed_1_opening_seed.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>

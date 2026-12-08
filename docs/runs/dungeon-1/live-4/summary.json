@@ -1,0 +1,253 @@
+{
+  "stage": "DUNGEON_1 Part 2",
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "cap": 1,
+  "ceiling": 6,
+  "turns": [
+    {
+      "turn": 1,
+      "player": "I take the job and go straight up to the old mine. At the adit mouth I light the torch and climb down into the first level, where the miners vanished. I want to explore it carefully, room by room.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "advance_time",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "note_character",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": false,
+          "reason": "A plan_ key is a fact note."
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The paper at the bottom of the board is the only one with a red wax mark on it: *Greyfell Mine. Three men missing since yesterday's shift. A paid searcher is wanted.* The organiser has been leaning on the post under the lamp, and she straightens up when Rowan's hand goes to the notice. She is a thin woman wearing a coat over her nightdress.\n\n\"That's the one nobody wanted,\" she says. \"I'm Hesta. If you're taking it, go tonight. Their families have been on that bench since supper.\"\n\nThe terms are the mine owner's and she gives them flatly. Fifteen gold to whoever comes back and tells what happened to the men. Five more for every man brought out alive. Nothing in advance. She crouches at a crate under the board and comes up with a pitch torch and a tinderbox. \"The foreman says they were cutting on the first level, the east side. Nobody's gone past the ladder since. Brenn wouldn't pay for it.\" She points up the cart track behind the square. \"Follow the rails. It's under an hour.\"\n\nThe track climbs through gorse with the old rails half sunk in it, and Rowan's compass keeps it heading north-east the whole way. By the stars it's about one when the hillside opens into a timbered mouth, black against the slope. A tally board hangs on a nail by the entrance, with two rows of pegs marked *OUT* and *IN*. Three brass tags still hang on the *IN* pegs.\n\nThe tinderbox catches on the third strike and the torch takes. In its light the rails run straight into the hill. The flame leans toward the dark, so the mine is drawing air in. About forty feet in, the rails end at a square shaft with a windlass over it. Its rope hangs slack, and a wooden ladder is pegged to the near wall going down. Nothing comes up from below: no voice, no light, no sound of water.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "here": "Greyfell Mine",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 2,
+        "inputTokens": 89602,
+        "outputTokens": 9044,
+        "cacheReadTokens": 77645,
+        "cacheWriteTokens": 11949,
+        "costUsd": 0.25619
+      }
+    },
+    {
+      "turn": 2,
+      "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The ladder is wet with seep, and it goes down about thirty feet into a timbered landing where the rails start again. From there the main passage runs straight east by the compass. Its roof is low enough that the torch, held high, scorches the cap boards, and a black streak follows Rowan along them. The flame leans east the whole time, steady, like a hand pointing the way. Whatever is drawing air through the mine, it's somewhere ahead.\n\nAbout a hundred feet in, a tub cart stands on the rails half full of broken rock, with a shovel thrown across it. Its handle points back toward the ladder, the way a man leaves something when he drops it to run. Another hundred feet on, the passage splits. The rails curve left into a wider drift that heads north-east. To the right, a narrower heading with no rails runs due east, and someone has chalked an arrow and *E FACE* on the timber over it. The torch leans hardest into that one.\n\nThen there's a sound from somewhere down the east heading, through stone rather than through air: three knocks, a pause, then three more. It's faint, and the knocks are too even to be rock settling. By the torch's burn, about a quarter of its hour is gone.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "here": "Greyfell Mine, first level",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 46392,
+        "outputTokens": 2522,
+        "cacheReadTokens": 37765,
+        "cacheWriteTokens": 9299,
+        "costUsd": 0.10315
+      }
+    },
+    {
+      "turn": 3,
+      "player": "We keep going toward whatever lies ahead; if there is a door, I open it.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "advance_time",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Rowan takes the right-hand heading, toward the knocking and the pull of the flame. It's tighter than the main passage, with no rails and the props closer together, so the torch has to be carried low and forward instead of high. Thirty feet short of the end, a small wicker cage hangs from a nail on a prop. The canary inside lies on the floor of the cage with its feet curled. Past it the air smells sour, like wet coins, and the torch burns lower and duller with every step. Rowan hasn't lowered it, but the flame shrinks all the same, and the base of it has gone faintly blue.\n\nThe heading ends about a hundred and fifty feet from the fork. On the right, twenty feet before the face, a short side cut has come down. A split prop lies across a heap of rock that fills it to the roof, and fresh dust still sits on the pile. The knocking comes again from behind it, three and three. It's much closer now, near enough to hear the iron in it, and slower than before.\n\nThere is no door. In the face itself, the picks have broken through into something older: a ragged hole about the width of a man's shoulders, and beyond it a gallery with squared, dressed walls. Nobody in Greyfell cut those. A grey block lies on the floor under the hole, broken in two where it fell out. Pressed into its face is a stamped mark, a circle crossed by three bars. Near the stone the flame does something the draught doesn't explain. It flutters sideways, against the pull, then gets dragged back into the hole. At the edge of the torchlight, just inside the breach, there's a boot, heel up, and the leg of a man lying face down on the old stone. He doesn't move.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "here": "Greyfell Mine, first level",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 47858,
+        "outputTokens": 3924,
+        "cacheReadTokens": 38441,
+        "cacheWriteTokens": 9835,
+        "costUsd": 0.13452
+      }
+    },
+    {
+      "turn": 4,
+      "player": "Into the next room — I look around for anything the miners left.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "roll",
+          "ok": true
+        },
+        {
+          "name": "advance_time",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": false,
+          "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Rowan turns his shoulders sideways and pushes through the breach, torch first. The old stone on the far side is dry and level underfoot, a lot smoother than anything Greyfell ever cut. The moment he's through, the torch drops to a blue bead the size of a thumbnail, and the air going into his chest feels thick, as if it has no bottom to it.\n\nRowan failed the save against the bad air. He's dizzy and his head is pounding, and the longer he breathes the gallery's air, the worse it will get.",
+      "level": null,
+      "view": null,
+      "here": "Greyfell Mine, first level",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 3,
+        "inputTokens": 146354,
+        "outputTokens": 4181,
+        "cacheReadTokens": 133442,
+        "cacheWriteTokens": 13476,
+        "costUsd": 0.17658
+      }
+    }
+  ],
+  "spentUsd": 0.67043,
+  "capReached": false,
+  "ceilingLeftBefore": 3.62346
+}

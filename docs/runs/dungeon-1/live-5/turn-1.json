@@ -1,0 +1,94 @@
+{
+  "turn": 1,
+  "player": "I take the job and go straight up to the old mine. At the adit mouth I light the torch and climb down into the first level, where the miners vanished. I want to explore it carefully, room by room.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "ok": true
+    },
+    {
+      "name": "note_character",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": false,
+      "reason": "Arguments of note_world are invalid: note_world.operation: missing."
+    },
+    {
+      "name": "note_world",
+      "ok": false,
+      "reason": "Arguments of note_world are invalid: note_world.operation: missing."
+    },
+    {
+      "name": "note_world",
+      "ok": false,
+      "reason": "Arguments of note_world are invalid: note_world.operation: missing."
+    },
+    {
+      "name": "move_party",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The notice is the third one down, pinned with a nail: *Three miners missing at the old Brandt workings. Wanted: someone to go down and find them. Paid on return.* The woman by the board has a lantern hooked on the post and a ledger under her arm. She pulls the notice off the nail and looks at your empty hands before she looks at your face.\n\n\"You're going tonight? Then you need something to see by.\" She takes two pitch torches and a tinderbox out of the satchel at her feet and hands them over. \"My name is Marta Vell. Dunn, Ilse and the Corrin boy went down two days ago and didn't come back up. Brandt says he didn't send them, but somebody did.\" She points the ledger at the dark hill to the north. \"Follow the cart track up and you can't miss it. The ladder off the shaft head goes down to the first level. Don't go any lower, because the second level has been flooded for five years.\" The pay is ten gold when you come back and tell her where they are, and twenty if you bring them up.\n\nThe track climbs for most of an hour. By the stars it is past one when the adit mouth shows up as a black square in a timber frame. A chain that used to bar it lies in the mud. Its padlock hangs open, and it wasn't broken; someone opened it with a key. Three sets of boot prints go in, and the mud around them has dried at the edges. None of them come back out.\n\nThe torch catches on the second strike. The adit is low enough that you have to stoop, and its props are grey with age. About sixty feet in, it opens onto a square shaft head with a windlass and its rope wound tight. A ladder is pinned to the shaft wall and goes straight down into the dark. On the timber collar someone has chalked *3 DOWN* and two short tally strokes. A cold draught comes up the shaft into your face, and from somewhere below you can hear water dripping steadily.\n\nThe ladder is in front of you. What do you do?",
+  "level": null,
+  "view": null,
+  "here": "Old Brandt workings — adit and shaft head",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 2,
+    "inputTokens": 89582,
+    "outputTokens": 9456,
+    "cacheReadTokens": 39930,
+    "cacheWriteTokens": 87456,
+    "costUsd": 0.55879
+  }
+}

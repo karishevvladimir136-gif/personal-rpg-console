@@ -45,6 +45,7 @@ import type { PublicProfile } from "../../../persistence/contracts.ts";
 import { dmLoopLimits as L, DM_LOOP_DEFAULT_LIMITS, turnCallCap } from "../limits.ts";
 import { ShadowState } from "../shadow.ts";
 import { dmLoopTools } from "../tools.ts";
+import { dungeonSave } from "../../../live2d/dungeon/tool.ts";
 import type { DmSplit } from "../settings.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "../contracts.ts";
@@ -78,7 +79,8 @@ export type TwoPassDependencies = DmLoopDependencies & {
 
 /** The writer's one tool and the bookkeeper's fifteen. */
 /** The writer's tools: the dice, and (fix run B2) recall — a read of the private notes, nothing recorded. */
-export const isWriterTool = (name: string) => name === "roll" || name === "recall";
+// DUNGEON_1: and the dungeon walk — what the torch shows decides the next sentence.
+export const isWriterTool = (name: string) => name === "roll" || name === "recall" || name === "dungeon";
 export const writerToolset = compileToolset(dmLoopTools.filter((tool) => isWriterTool(tool.name)));
 export const bookkeeperToolset = compileToolset(dmLoopTools.filter((tool) => tool.name !== "roll"));
 
@@ -233,6 +235,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       if (error instanceof DmError && error.code === "conflict") throw error;
       informed = source;
     }
+    // DUNGEON_1: the dungeon records as the turn begins (an unavailable store leaves the dungeon tool refusing, never the turn).
+    if (deps.dungeon && input.mode !== "companion") { const read = await deps.dungeon(source).catch(() => undefined); if (read !== undefined) informed = { ...informed, dungeon: read }; }
     const narrationSceneId = stableGameplayId(operationId, "scene:narration");
     const sentAt = Date.parse(claim.turn.public.created_at) || Date.now();
     const shadow = ShadowState.restore(source, operationId, loop.shadow);
@@ -276,7 +280,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
         // Time passing is written first; the other calls keep the minute they had in the model's order.
         shadow.recordAt = storyMinuteOf(call, calls, loop.receipts, shadow.worldMinutes);
         const executed = allowed ? executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
-          narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc })
+          narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon })
           : { result: { ok: false as const, reason: `The ${phase} has no tool "${call.name}".`, hint: null, summary: `${call.name}: not available in this pass` } };
         shadow.recordAt = null;
         const receipt = await recordDmTool(lease, loop.receipts.length, toolCall, executed.result);
@@ -735,7 +739,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
         .map((turn) => Date.parse(turn.updated_at)).filter((ms) => Number.isFinite(ms));
       const since = previous.length ? Math.max(...previous) : Date.parse(claim.turn.public.created_at) || Date.now();
       const playMinutes = Math.max(1, Math.min(30, Math.round((Date.now() - since) / 60000)));
-      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
+      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), dungeon: dungeonSave(informed.dungeon, loop.receipts), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
       catch { /* a note or a flag never fails a committed turn */ }
     }
     return result;

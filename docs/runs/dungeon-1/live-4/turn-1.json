@@ -1,0 +1,92 @@
+{
+  "turn": 1,
+  "player": "I take the job and go straight up to the old mine. At the adit mouth I light the torch and climb down into the first level, where the miners vanished. I want to explore it carefully, room by room.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "note_character",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": false,
+      "reason": "A plan_ key is a fact note."
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "move_party",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The paper at the bottom of the board is the only one with a red wax mark on it: *Greyfell Mine. Three men missing since yesterday's shift. A paid searcher is wanted.* The organiser has been leaning on the post under the lamp, and she straightens up when Rowan's hand goes to the notice. She is a thin woman wearing a coat over her nightdress.\n\n\"That's the one nobody wanted,\" she says. \"I'm Hesta. If you're taking it, go tonight. Their families have been on that bench since supper.\"\n\nThe terms are the mine owner's and she gives them flatly. Fifteen gold to whoever comes back and tells what happened to the men. Five more for every man brought out alive. Nothing in advance. She crouches at a crate under the board and comes up with a pitch torch and a tinderbox. \"The foreman says they were cutting on the first level, the east side. Nobody's gone past the ladder since. Brenn wouldn't pay for it.\" She points up the cart track behind the square. \"Follow the rails. It's under an hour.\"\n\nThe track climbs through gorse with the old rails half sunk in it, and Rowan's compass keeps it heading north-east the whole way. By the stars it's about one when the hillside opens into a timbered mouth, black against the slope. A tally board hangs on a nail by the entrance, with two rows of pegs marked *OUT* and *IN*. Three brass tags still hang on the *IN* pegs.\n\nThe tinderbox catches on the third strike and the torch takes. In its light the rails run straight into the hill. The flame leans toward the dark, so the mine is drawing air in. About forty feet in, the rails end at a square shaft with a windlass over it. Its rope hangs slack, and a wooden ladder is pegged to the near wall going down. Nothing comes up from below: no voice, no light, no sound of water.\n\nWhat do you do?",
+  "level": null,
+  "view": null,
+  "here": "Greyfell Mine",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 2,
+    "inputTokens": 89602,
+    "outputTokens": 9044,
+    "cacheReadTokens": 77645,
+    "cacheWriteTokens": 11949,
+    "costUsd": 0.25619
+  }
+}

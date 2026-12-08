@@ -1,0 +1,239 @@
+{
+  "stage": "DUNGEON_1 Part 2",
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "cap": 1.3,
+  "ceiling": 6,
+  "turns": [
+    {
+      "turn": 1,
+      "player": "Torch lit, I climb down the old adit into the abandoned mine under the hill — the first level, where the miners vanished. I want to explore it carefully, room by room.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "ok": true
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "dungeon",
+          "action": "plan",
+          "ok": false,
+          "reason": "The way \"ladder\" stands at (3, 12), which is not laid floor."
+        },
+        {
+          "name": "dungeon",
+          "action": "room",
+          "ok": false,
+          "reason": "The area \"landing\" belongs to \"landing\", which is no node of the graph. The door \"to-haulage\" leads to \"haulage\", which is neither a laid area nor a node. The door \"to-sump\" leads to \"sump\", which is neither a laid area nor a node. \"dented water can\" belongs to \"landing\", which is no node of the graph."
+        },
+        {
+          "name": "dungeon",
+          "action": "enter",
+          "ok": false,
+          "reason": "(3, 13) is not floor of a laid room on this level."
+        },
+        {
+          "name": "dungeon",
+          "action": "light",
+          "ok": false,
+          "reason": "light needs a hero of the party on this level (actorRef) or a fixed light (light)."
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The notice is easy to find, even by the light of the square's one lamp. It's newer than the rest and pinned over two older ones, written in the work organiser's square hand: *The old Kettle adit on the hill. Aldo Brenn and the brothers Tam and Wil Harrow went in four days ago to work the old seam and have not come up. Twenty silver for word of them. Fifty if they come up alive. Lamps and rope at the headhouse.* Nobody else is in the square at this hour.\n\nIt takes about forty minutes to walk up the hill lane. By the stars it's close to one in the morning when Rowan reaches the headhouse, which is a lean-to of grey boards beside a timbered hole in the hillside. On a tally board by its door hang three brass tags on nails. The lamp shelf is empty, so the three men took the lamps. Under it are a coil of rope and a box of tallow-dipped torches. Rowan takes one and lights it. The adit runs level into the hill for about a hundred and twenty feet, then ends at a ladderway dropping roughly thirty feet. The rungs are sound. At the bottom the torchlight opens onto a landing chamber about fifteen feet square, held up by props darkened with age. Iron rails start at the ladder's foot and run east into the dark. A dented water can lies on its side beside them. To the south there's a low opening, and from somewhere past it comes the steady sound of running water.\n\nRowan feels two things right away. The torch flame leans east, steadily, the way the rails go, so air is being drawn through that way and there's an opening somewhere further on. And the rails heading east are covered in a pale, fine dust. It's fresh, and nothing like the black grime on everything else down here.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "here": "Kettle mine, first level",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 39881,
+        "outputTokens": 10160,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 77642,
+        "costUsd": 0.5159
+      }
+    },
+    {
+      "turn": 2,
+      "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "advance_time",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Rowan follows the rails east with the torch high. The gallery is about six feet wide, and its old props lean in a little under the roof. The pale dust gets thicker as he goes. About forty feet in, a mine tub sits on the rails, half full of coal, with a short-handled pick laid across the top as if someone put it down to go and look at something. Thirty feet past the tub, a low opening timbered in much older wood breaks off to the north. Here the flame stops leaning east and starts pulling toward that dark side opening, steady as a hand on a sleeve.\n\nThe rails go on east for another thirty feet and end under rock. The roof has come down. Broken pale stone fills the gallery from wall to wall and up into the roof. Two props are snapped and splintered, and the fine dust is still settled on everything nearby. At the foot of the slope a hand and forearm stick out from under a slab, in a brown wool sleeve. A crushed lamp lies beside them. The skin is grey, and the fingers are curled stiff. No air moves at the fall at all.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "here": "Kettle mine, first level",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 44583,
+        "outputTokens": 3266,
+        "cacheReadTokens": 37765,
+        "cacheWriteTokens": 7441,
+        "costUsd": 0.10884
+      }
+    },
+    {
+      "turn": 3,
+      "player": "We keep going toward whatever lies ahead; if there is a door, I open it.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "advance_time",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Past the fall there's nothing but rock. The broken stone is packed tight from floor to roof and from wall to wall, and the gallery is shut. There's no door here, and no gap a man could get through. The only way on is the one the air takes. Rowan walks back thirty feet along the rails to the old north opening, and the flame swings toward it again before he gets there.\n\nThe opening has no door, only a frame. Two posts and a lintel of black, hand-hewn timber stand lower than a man, about four and a half feet, so Rowan has to stoop to look in. Past the frame the floor is bare rock with no rails on it. It slopes gently downhill to the north, and twenty feet in, the torchlight loses it in the dark. The draught going in is cool and steady on the back of his hand. On the floor just inside, the pale dust has been scuffed. It's one smeared track, as if someone walked in or out after the fall, but in the torchlight Rowan can't tell which way it points.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "here": "Kettle mine, first level",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 46614,
+        "outputTokens": 2332,
+        "cacheReadTokens": 38392,
+        "cacheWriteTokens": 8599,
+        "costUsd": 0.09657
+      }
+    },
+    {
+      "turn": 4,
+      "player": "Into the next room — I look around for anything the miners left.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Rowan stoops under the black lintel. Once he's on the slope and the light falls across the dust instead of straight down on it, the track is easy to read. One man walked down this way and came back up, and his return steps land half on top of the ones going in. Twenty feet down, the passage opens into old workings. The roof is barely five feet high, held up by square pillars of coal that were left standing in rows, and between them are bays dug out long ago. The old miners left a few things behind. There's a heap of grey, rotted props against the west wall, and a wooden shovel worn down to a stub. Just inside the entrance, an iron hook is driven into the first pillar, and a small rusted birdcage hangs from it with its door open and nothing inside.\n\nThe track goes forty feet to where the floor sinks into a shallow hollow between the pillars, and it stops there. Lying at the edge is the black stub of a tallow torch, the same kind as the ones in the box at the headhouse. The three men took lamps. When Rowan lowers his own torch beside the stub, the flame shrinks to half its height and goes thin and bluish at the root. When he lifts it back to chest height, it slowly comes back. He can't smell anything, and the air feels the same as before.\n\nThe draught doesn't cross the hollow. It runs along the higher east side, past the pillars, toward the far north-east corner. At the edge of the light, about thirty-five feet off, there's a dark hole low in the wall, no higher than a man's knee, and the flame leans toward it. Something is cut into the rock above it, too far away to make out. The torch has burned down by about a third.\n\nWhat do you do?",
+      "level": null,
+      "view": null,
+      "here": "Kettle old workings (north opening)",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 1,
+        "inputTokens": 47869,
+        "outputTokens": 5535,
+        "cacheReadTokens": 38773,
+        "cacheWriteTokens": 9442,
+        "costUsd": 0.16498
+      }
+    }
+  ],
+  "spentUsd": 0.88628,
+  "capReached": false,
+  "ceilingLeftBefore": 4.81689
+}
