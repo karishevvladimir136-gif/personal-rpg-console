@@ -10,7 +10,31 @@ Numbering follows the owner's bug numbers from the game. **Not every line is a b
 the plan. Each line names the file it was traced to on `claude/play-2b` where it was traced; «not checked» means read
 from the owner's screen only.
 
-## A. Rendering on a real GPU — [SHADER_DIET_1], mandatory before the show
+## 0. The owner's decision on the views (23:04 LA, 2026-12-07) — [VIEWS_1, moved before the show]
+
+Stated after seeing the Scene tab (the painting under the dead overlay, no figures) and the Map tab (the painted
+ring town) side by side: «сейчас у нас сцена и карта фактически разных штук … у человека абсолютно лютый confusion».
+The three views of the game screen are:
+
+1. **Map = the top-down of the same place**, on the grid, exact: the stack where the stack is in the painting, the
+   office where the office is, the party and the NPCs on their cells (D&D squares). The F&F form with F&F's one
+   problem solved — precision — which is what the engine was built for. **This view already exists**: it is the 3C
+   composition grid (`composed.cells`, props, figures) that the sketch and the fight's top-down are drawn from
+   (EFFECTS_1, 8/8); it is not what the Map tab opens today (today: the settlement's town map, `surface-states.ts:64`).
+   The tab switches to it; a town's own places become stops on the town tier only.
+2. **Scene = the painting of the place, static.** No fog/light animation, no weather pass — «давай просто будет
+   статичная сцена без анимации». Figures stand on it as tokens placed by their composition cells (DOM over the
+   image, portrait tokens from TOKENS_1), with the rings and cards as now. Consequence for A: the GL overlay pass
+   leaves the painted scene entirely, and with it bugs 6 and 7 on the game screen; GL stays for the sketch (before
+   the painting lands) and for the fight's top-down/room — SHADER_DIET_1 shrinks to «prove those two on a real GPU
+   and trim what they do not need».
+3. **A third tab — Town / Region**: the settlement map (handsome as painted, generic as content — see C) and the
+   region, one tier up each; the current place marked on them.
+
+Everything the owner liked stays: the painting, the town's detail pass, the records → sketch → painting path.
+What changes is which view sits under which tab, and that the scene stops moving.
+
+## A. Rendering on a real GPU — [SHADER_DIET_1], mandatory before the show — **reduced by §0**
 
 The scene fragment shader (`src/lib/live2d-gl/scene-shader.ts`, ~560 lines; ENGINE_2D_3C figures + light, grade, the
 EFFECTS pass) grew by accretion across stages and was only ever run on SwiftShader in the cloud. On the owner's
@@ -144,6 +168,6 @@ machine (RTX 5070, Edge):
 
 ## G. Order after the game
 
-1. Read the owner's notes and the hotfix branch whole. 2. SHADER_DIET_1 (blocks the show). 2b. PINS_1. 3. WIZARD_POLISH_1 +
+1. Read the owner's notes and the hotfix branch whole. 2. VIEWS_1 as §0 (Map = place top-down, Scene static with tokens, Town/Region tab) with the reduced SHADER_DIET_1 inside it. 2b. PINS_1. 3. WIZARD_POLISH_1 +
 GAME_SCREEN_POLISH_1 (B, C, D, E — one stage if small). 4. TOKENS_1. 5. DM_PROMPT_DIET_1. 6. CODE_AUDIT_FABLE_1 on a
 frozen branch, last before the show. VIEWS_1 after the show.
