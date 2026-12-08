@@ -113,6 +113,8 @@ export function PictureComposer({ data, play, live, where, className, onQueued }
     : !chosen ? c("Включи хотя бы одну строку или напиши строку настроения.", "Turn on a row or write a mood line.") : null;
 
   const setPrefsSaved = (next: Prefs) => { setPrefs(next); savePrefs(campaignId, next); };
+  // the openers are separate panels: each reads the remembered aspect and model as it opens
+  const openPanel = () => { setPrefs(readPrefs(campaignId)); setOpen(true); };
   const toggle = (row: ComposerRow) => setHand((state) => {
     const base = state.turnId === turnId ? state : { turnId, on: {}, line: "" };
     return { ...base, turnId, on: { ...base.on, [row.id]: !isOn(row) } };
@@ -153,7 +155,7 @@ export function PictureComposer({ data, play, live, where, className, onQueued }
         {url ? <img className={p.thumb} src={url} alt="" /> : <span className={p.thumbBlank} aria-hidden="true">{(row.name.trim()[0] ?? "?").toLocaleUpperCase()}</span>}
         <span className={p.rowText}>
           <span className={p.rowName}><b>{row.name}</b>{row.hero && <span className={p.tag}>{c("герой", "hero")}</span>}<span className={p.role}>{roleWord(row)}</span></span>
-          <span className={p.rowLine}>{row.line}</span>
+          <span className={p.rowLine}>{row.line || c("В записях нет описания.", "No description on record.")}</span>
         </span>
       </label>
     );
@@ -162,12 +164,12 @@ export function PictureComposer({ data, play, live, where, className, onQueued }
   const opener = where === "tools" ? (
     <button type="button" className={className ?? r.iconBtn} data-testid="compose-open" data-where={where} aria-expanded={open} aria-haspopup="dialog"
       aria-label={c("Составить кадр", "Compose a picture")} title={c("Составить кадр из записей сцены: кто, где, что, настроение", "Compose a picture from the scene's records: who, where, what, the mood")}
-      onClick={() => setOpen(true)}>
+      onClick={openPanel}>
       <Clapperboard size={18} aria-hidden="true" />
     </button>
   ) : (
     <button type="button" className={className ?? r.btnGhost} data-testid="compose-open" data-where={where} aria-expanded={open} aria-haspopup="dialog"
-      title={c("Составить кадр из записей сцены: кто, где, что, настроение", "Compose a picture from the scene's records: who, where, what, the mood")} onClick={() => setOpen(true)}>
+      title={c("Составить кадр из записей сцены: кто, где, что, настроение", "Compose a picture from the scene's records: who, where, what, the mood")} onClick={openPanel}>
       {where === "panel" && <Clapperboard size={16} aria-hidden="true" />}{c("Составить кадр", "Compose a picture")}
     </button>
   );
