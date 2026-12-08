@@ -359,3 +359,14 @@ planner's reading of the three «Needs the owner» lists:
 the nine decisions, Part 3 finished ((d) on t5/tc, the Haiku scoring, (b′), (f) if present), turn 7 and item 9
 re-proven; ≤ $4. The game resumes on `play-3` after the two migrations reach the owner's database.
 
+## K. Round 2, written 12-08 11:1x–11:4x LA at the owner's word («давай тогда с раунд 2, ибо это важные штуки»)
+
+Five stages, all from `origin/claude/play-3` once MERGE_ROUND_1's Part 1 (the merge) has landed, run in parallel, then
+MERGE_ROUND_2 → `claude/play-4`, and the game resumes there: **WIZARD_POLISH_1** (B, D, the journal seed, the face chip;
+≤ $1.5), **MAPS_2** (PINS by a vision pass, TOKENS everywhere with foes by kind, SCENE_THINGS — things in sight with a
+position on the top-down; ≤ $4), **TOWN_SEED_1** (places «heard of», the street plan with the port's themes, the
+painting over the plan; ≤ $3), **PICTURE_COMPOSER_1** (≤ $1), **SHADER_DIET_2** (the scene in passes, the battle and the
+region to the budget, PNGs on the GPU; $0). What stays for round 3: the amendments FIX_PLAY_1 listed as style notes
+(the verdict-like told outcome; the companion's tic once a scene), DM_PROMPT_DIET_1 proper (from the Part 3 table),
+TOKENS for the fight's room view, CODE_AUDIT_FABLE_1 before the show.
+
