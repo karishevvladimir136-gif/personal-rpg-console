@@ -91,7 +91,9 @@ test("§7 always-on stays short: layer 1 has the doctrine and the style, not the
     const whole = pinned.library.map((card) => `## ${card.title}\n${card.guidance}\nAvoid: ${card.avoid}`).join("\n");
     const before = estimateTokens(`${layer1}\n\n${whole}`), after = estimateTokens(layer1);
     // FIX_S4 run 1: the players' rules joined layer 1 (≈ 1 500 tokens, both roles); the library still stays out of it.
-    assert.ok(after < before * 0.65, `layer 1 ${before} → ${after} tokens`);
+    // MERGE_PLAY_2B: the four amendment rules, the narration register and the companion-initiative line joined it too
+    // (≈ 1 100 tokens in Russian; layer 1 ≈ 9 500 against the library's ≈ 4 700) — 0.65 → 0.7, the library still out.
+    assert.ok(after < before * 0.7, `layer 1 ${before} → ${after} tokens`);
     console.log(`layer 1 tokens: before (whole library) ${before}, after ${after}; the library ${estimateTokens(whole)} tokens; the tail's cards ${estimateTokens(craftCardsBlock(dm.craft.selected))} tokens`);
     // The single loop's tail carries every selected card; layer 1 stays identical whatever the cards.
     assert.equal(dm.craft.selected.length, pinned.cards.length);
