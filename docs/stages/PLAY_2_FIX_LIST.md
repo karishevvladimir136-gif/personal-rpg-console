@@ -34,6 +34,20 @@ The three views of the game screen are:
 Everything the owner liked stays: the painting, the town's detail pass, the records → sketch → painting path.
 What changes is which view sits under which tab, and that the scene stops moving.
 
+**Addendum 23:48** — the owner's principle, in his words made a rule: *the engine plans, the painter colours, and
+nothing on a map comes from anywhere but the plan.* On every tier — the place (cells → sketch → painting → pins by
+the plan), the town (a street-and-places plan → the detail pass over it, the yard a stop on it), the region. A map is
+exact when everything visible on it came from the plan; F&F paints and then guesses where things are, we know where
+things are and then paint. Three consequences: (1) **tokens for everyone present as discs** (the F&F form — his
+answer to the open question): the hero, the companions, the NPCs; portrait discs with TOKENS_1, a disc with an
+initial and the side's colour until then — the companion was missing from the map all game; (2) **the Scene is the
+state of the place, not the event**: it repaints when the place record changes in a lasting way (the hour band, the
+weather, crates gone, a scorch on the stones) — never per turn; **events live on the top-down** — a boat two hundred
+feet up the canal is a token on the water, a fireball is an effect (EFFECTS_1 already draws effects there in a
+fight). For that the DM layer needs one new output — *things in sight, with a position* — round 2, its own stage
+(SCENE_THINGS_1); (3) **the town is planned whole by the engine** (the town seed + a street plan) and painted over the
+plan — round 2 (TOWN_SEED_1), VIEWS_1 does the tiers and the tab only.
+
 ## A. Rendering on a real GPU — [SHADER_DIET_1], mandatory before the show — **reduced by §0**
 
 The scene fragment shader (`src/lib/live2d-gl/scene-shader.ts`, ~560 lines; ENGINE_2D_3C figures + light, grade, the

@@ -28,13 +28,21 @@ stop.
    Part 2). The office where the office is, the stack where the stack is, water where the water is. Tokens on their
    cells: the hero, the companions, the NPCs present (the figure tokens as they are today; portrait tokens come with
    TOKENS_1 and drop in by the same cell). The walk of TWO_HANDS_1 plays on it; a hotspot click on it is the same
-   intent as on the scene.
+   intent as on the scene. **Tokens are discs** (the owner's word, 23:48: «кружочки, фишки каждого персонажа»): a
+   portrait disc where a portrait exists (the hero's and the companions' portraits already do; TOKENS_1 adds the
+   rest), otherwise a disc with the initial in the side's colour; **every person present is on the map** — the
+   companion was absent all game. The angled procedural figures stay in the fight's room view only.
 2. Today's Map behaviour — the settlement's town map (`surface-states.ts:64-68`) — moves to Part 3's tab. A place's own
    hotspots never appear on the town tier (the yard's «Yard Office» and «Quay Stack» stood as town stops).
 3. A place with no composition yet (the sketch not drawn) shows the sketch's wait state, as the scene does.
 
 ## Part 2 — Scene = the painting, still, with tokens ($0)
-4. The **Scene** tab shows the place's painting **without the GL overlay pass**: no fog, no light flicker, no weather,
+4. The Scene is **the state of the place, not the event** (§0's addendum): it is repainted only when the place
+   record changes in a lasting way — the hour band, the weather, a thing gone or burnt — on the existing
+   records → sketch → painting path, never per turn; events show on the Map (Part 1) and in the turn frames. This
+   stage adds the rule and the trigger (a «place changed» flag from the records diff → one repaint request within
+   the cap); the DM layer's «things in sight» output is round 2.
+   The **Scene** tab shows the place's painting **without the GL overlay pass**: no fog, no light flicker, no weather,
    no grade animation. The painting is an `<img>` (or the canvas's final still frame); over it, in the DOM, the
    hotspot rings and cards as today, and **tokens for the people present**, placed by their composition cells mapped
    to the painting's frame (`scene-renderer.ts:63`'s point per figure). Before the painting lands, the sketch shows as
