@@ -2,12 +2,13 @@
 
 import { useCallback, useState } from "react";
 import { useCopy } from "../registry/primitives";
-import { askAnswer, choiceOf, optionOfToken, splitAdd, splitLine, splitSentence, splitUsed, targetOfToken, type SplitCounts, type TurnChoice } from "./choice-model";
+import { chipAction, choiceOf, optionOfToken, splitAdd, splitLine, splitSentence, splitUsed, targetOfToken, type SplitCounts, type TurnChoice } from "./choice-model";
 import type { BattleSplit } from "../live2d/engine/gl-battle-screen";
 import s from "./play-surface.module.css";
 
 // MERGE_PLAY_2B amendment 11: the DM asked one question and resolved nothing; the options are chips in the ribbon. A chip
-// puts its option in the box (a click never sends). A split (darts, healing): each chip or each click on a figure adds one
+// puts its option in the box (a click never sends) — except a yes / no of a resource question, which sends its answer at
+// once (MERGE_ROUND_1 item 8). A split (darts, healing): each chip or each click on a figure adds one
 // to that target («3 · 2»); Enter on the picture, or «Send», sends the split as the sentence.
 
 /** The split as the battle grid takes it (BattleSplit): which figures light, their counts, a click, Enter. */
@@ -32,7 +33,15 @@ export function useTurnChoice(turn: { id: string; status: string; choice?: unkno
     countOf: (token) => counts[targetOfToken(choice, token)] ?? 0,
     add: (token) => add(targetOfToken(choice, token)),
   } : null;
-  const chips = choice ? <ChoiceChips choice={choice} counts={counts} onPick={(option) => (total ? add(option) : onWrite(choice.ask ? askAnswer(choice.ask, option) : option))} onSend={send} /> : null;
+  // MERGE_ROUND_1 item 8: a yes / no chip sends at once; a split counts; any other chip writes its option into the box
+  const pick = (option: string) => {
+    if (!choice) return;
+    const action = chipAction(choice, option);
+    if (action.kind === "add") add(action.option);
+    else if (action.kind === "send") onSend(action.text);
+    else onWrite(action.text);
+  };
+  const chips = choice ? <ChoiceChips choice={choice} counts={counts} onPick={pick} onSend={send} /> : null;
   return { choice, split, chips };
 }
 

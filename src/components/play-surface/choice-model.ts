@@ -27,6 +27,16 @@ export function askAnswer(ask: string, option: string): string {
   return action ? `${option}: ${action.charAt(0).toLocaleLowerCase()}${action.slice(1)}.` : option;
 }
 
+/** MERGE_ROUND_1 item 8 (the owner's decision 5): what a click on a chip does — a split adds one to that target; a yes / no
+ * of a resource question sends its answer at once (one click, nothing left in the box); any other choice writes the
+ * option into the box for the player to send. */
+export type ChipAction = { kind: "add"; option: string } | { kind: "send"; text: string } | { kind: "write"; text: string };
+export function chipAction(choice: TurnChoice, option: string): ChipAction {
+  if (choice.split) return { kind: "add", option };
+  if (choice.ask) return { kind: "send", text: askAnswer(choice.ask, option) };
+  return { kind: "write", text: option };
+}
+
 export const splitUsed = (counts: SplitCounts) => Object.values(counts).reduce((sum, value) => sum + value, 0);
 /** One more to the option (never past the split's total). */
 export function splitAdd(counts: SplitCounts, option: string, total: number): SplitCounts {
