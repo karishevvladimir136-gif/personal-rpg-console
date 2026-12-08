@@ -123,7 +123,8 @@ test("the shader: the painting is the ground only — light, sight, fire, water,
   assert.match(main, /bool water = painted && kindOf\(d\) == 3 && materialOf\(d\) == 3;[\s\S]*?if \(painted\) \{[\s\S]*?if \(water\) \{/, "water keeps its motion over a painting");
   assert.match(main, /if \(painted && burning\)/, "fire keeps its motion over a painting");
   // SHADER_DIET_1: feature() names the surface (the ground's by default) and evaluates surface() once
-  assert.match(main, /else \{\s*c = feature\(d, gq, local, cell\);/, "without a painting: the tiles, else the formula");
+  // SHADER_DIET_2: with the boulder's noise, taken in the field's octave loop
+  assert.match(main, /else \{\s*c = feature\(d, gq, local, cell, rim\);/, "without a painting: the tiles, else the formula");
   assert.match(FRAGMENT, /int slot = 0, sm = d\.a & 7;[\s\S]*?return surface\(slot, sm, g, local, cell\) \* f\.x \* f\.y \* f\.z;/);
   // the grid: a line of one picture pixel. MERGE_PLAY_2B (EFFECTS_1 amendment 2, the owner's later word) supersedes 3B's
   // «no whole-grid lines unless asked»: the grid is always on in battle, quiet; the # switch only makes it heavier.

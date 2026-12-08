@@ -4,13 +4,14 @@
 // mark sits on screen so the caller can pick a click; the words come from the state.
 import { routeBend, townCoastY, townRiverCourse, townWaterOf, type EngineRegionState, type Terrain } from "../live2d/engine/region-state.ts";
 import type { SatVal } from "../live2d/engine/grade.ts";
-import { MAP_PAINT_FRAGMENT, MAX_MARKS, MAX_RIVER, MAX_ROUTES, REGION_FRAGMENT } from "./region-shader.ts";
+import { MAP_PAINT_FRAGMENT, MAX_MARKS, MAX_RIVER, MAX_ROUTES, regionPasses } from "./region-shader.ts";
 import { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 import { MAP_THEMES, paletteLut, paletteOf } from "./themes.ts";
 import { markThing } from "./region-things.ts";
 import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
-import { startLink, type LinkState } from "./link-guard.ts";
+import type { LinkState } from "./link-guard.ts";
+import { bindStates, chainPlan, linkPasses, STATE_SAMPLERS, STATE_UNIT, stateInputs, stateTargets, uniformSetter, type UniformValue } from "./passes.ts";
 
 export { routeBend };
 /** MERGE_PLAY_2 a6: how long a map's painting takes to fade in over the (b) render (reduced motion: at once). */
@@ -108,8 +109,17 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made) ?? "program did not link");
     return made;
   };
-  // HOTFIX: the map's own program links beside the page (link-guard.ts; ~40 s on D3D11); the small blit and paint ones at once
-  const regionLink = startLink(gl, SCENE_VERTEX, REGION_FRAGMENT), blit = link(BLIT_FRAGMENT);
+  // HOTFIX: the map's own program links beside the page (link-guard.ts; ~40 s on D3D11); the small blit and paint ones at once.
+  // SHADER_DIET_2: the map is four small passes (regionPasses), each linked beside the page and chained through state
+  // textures (passes.ts) — the land, the places' things (two families), the marks and the party into the art texture.
+  const PASSES = regionPasses(), PLAN = chainPlan(PASSES);
+  const regionLink = linkPasses(gl, SCENE_VERTEX, PASSES.map((row) => row.fragment)), blit = link(BLIT_FRAGMENT);
+  const states = stateTargets(gl, 3, STATE_UNIT);
+  const setUniforms = uniformSetter(gl);
+  /** The map's uniforms by name, set on each pass's program as it draws (a pass skips those it does not use). */
+  const values = new Map<string, UniformValue>(STATE_SAMPLERS);
+  const put = (name: string, kind: UniformValue["kind"], value: UniformValue["value"]) => values.set(name, { kind, value });
+  put("uLut", "1i", 2); put("uSketch", "1i", options.sketch ? 1 : 0); put("uTicks", "1i", options.ticks ? 1 : 0); put("uTaps", "1i", 5); put("uLayer", "1i", 0);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -130,19 +140,25 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch", "uTicks", "uTaps", "uCoast", "uLayer"] as const;
-  let program: WebGLProgram | null = null;
-  let loc = {} as Record<(typeof names)[number], WebGLUniformLocation | null>;
-  /** The map's program once linked (its locations read and its fixed uniforms set then); null until. */
-  const programOf = () => {
-    if (program) return program;
-    const result = regionLink.poll();
-    if (result.state !== "linked") return null;
-    const made = result.program;
-    loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(made, name)])) as typeof loc;
-    gl.useProgram(made); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0); gl.uniform1i(loc.uTicks, options.ticks ? 1 : 0); gl.uniform1i(loc.uTaps, 5); gl.uniform1i(loc.uLayer, 0);
-    program = made;
-    return made;
+  /** The map's programs once every pass has linked; null until. */
+  const programOf = () => regionLink.programs();
+  /** The passes into `target` (the art framebuffer, or the records' layer over a painting: the last pass alone, uLayer 1). */
+  const drawPasses = (programs: WebGLProgram[], target: WebGLFramebuffer | null, layer: 0 | 1) => {
+    states.resize(MAP_ART.width, MAP_ART.height);
+    gl.viewport(0, 0, MAP_ART.width, MAP_ART.height);
+    put("uLayer", "1i", layer);
+    programs.forEach((program, i) => {
+      if (layer === 1 && i < programs.length - 1) return;
+      const step = PLAN[i], pair = (n: number | null) => (n === null ? null : states.pairs[n]);
+      gl.useProgram(program);
+      setUniforms(program, values);
+      setUniforms(program, [["uChain", { kind: "1i", value: step.chain }]]);
+      bindStates(gl, STATE_UNIT, layer === 1 ? stateInputs(null, null) : stateInputs(pair(step.input), pair(step.base)));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? target : states.pairs[step.target].framebuffer);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+    bindStates(gl, STATE_UNIT, stateInputs(null, null));
+    put("uLayer", "1i", 0);
   };
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
@@ -191,19 +207,19 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     gl.activeTexture(gl.TEXTURE2);
     gl.bindTexture(gl.TEXTURE_2D, lutTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1024, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, state.scale === "town" ? luts.town : luts.region);
-    gl.uniform1i(loc.uScale, state.scale === "town" ? 1 : 0);
-    gl.uniform1f(loc.uSeed, seedOf(state.seed));
-    gl.uniform1i(loc.uTerrain, bits(state.terrain));
+    put("uScale", "1i", state.scale === "town" ? 1 : 0);
+    put("uSeed", "1f", seedOf(state.seed));
+    put("uTerrain", "1i", bits(state.terrain));
     const routes = state.routes.slice(0, MAX_ROUTES), route = new Float32Array(MAX_ROUTES * 4), routeB = new Float32Array(MAX_ROUTES * 4);
     const at = (id: string) => (state!.scale === "town" && id === state!.anchorId ? { x: 0.5, y: 0.5 } : state!.marks.find((row) => row.locationId === id) ?? { x: 0.5, y: 0.5 });
     routes.forEach((row, i) => { const a = at(row.from), b = at(row.to), c = routeBend(a, b); route.set([a.x, a.y, b.x, b.y], i * 4); routeB.set([c.x, c.y, row.road ? 1 : 0, row.party ? 1 : 0], i * 4); });
-    gl.uniform4fv(loc.uRoute, route); gl.uniform4fv(loc.uRouteB, routeB); gl.uniform1i(loc.uRouteCount, routes.length);
+    put("uRoute", "4fv", route); put("uRouteB", "4fv", routeB); put("uRouteCount", "1i", routes.length);
     const river = riverCourse(state), riverData = new Float32Array(MAX_RIVER * 2);
     river.forEach((row, i) => riverData.set([row.x, row.y], i * 2));
-    gl.uniform2fv(loc.uRiver, riverData); gl.uniform1i(loc.uRiverCount, river.length);
-    gl.uniform1f(loc.uCoast, coastLine(state));
+    put("uRiver", "2fv", riverData); put("uRiverCount", "1i", river.length);
+    put("uCoast", "1f", coastLine(state));
     const party = partyPoint(state);
-    gl.uniform4f(loc.uParty, party?.x ?? 0, party?.y ?? 0, party ? 1 : 0, 0);
+    put("uParty", "4f", [party?.x ?? 0, party?.y ?? 0, party ? 1 : 0, 0]);
     dirty = false;
   };
   const marks = () => {
@@ -213,7 +229,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
       mark.set([row.x, row.y, markThing(row).code, KNOW[row.knowledge] | (row.way ? 4 : 0) | (row.crossing ? 8 : 0)], i * 4);
       markB.set([bits(row.terrain), row.locationId === picked ? 2 : row.locationId === hover ? 1 : 0, 0, 0], i * 4);
     });
-    gl.uniform4fv(loc.uMark, mark); gl.uniform4fv(loc.uMarkB, markB); gl.uniform1i(loc.uMarkCount, Math.min(MAX_MARKS, state.marks.length));
+    put("uMark", "4fv", mark); put("uMarkB", "4fv", markB); put("uMarkCount", "1i", Math.min(MAX_MARKS, state.marks.length));
   };
 
   return {
@@ -224,22 +240,17 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h; picked = p; },
     frame: (seconds) => {
-      const main = programOf();
-      if (!state || !rect || !main) return null;
-      gl.useProgram(main);
+      const programs = programOf();
+      if (!state || !rect || !programs) return null;
       if (dirty) upload();
       marks();
-      gl.uniform1f(loc.uTime, seconds);
-      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-      gl.viewport(0, 0, MAP_ART.width, MAP_ART.height);
-      gl.uniform2f(loc.uRes, MAP_ART.width, MAP_ART.height);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      put("uTime", "1f", seconds);
+      put("uRes", "2f", [MAP_ART.width, MAP_ART.height]);
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, lutTex);
+      drawPasses(programs, framebuffer, 0);
       if (paint && paintLoc && painting.ready && overBuffer) {
         // MERGE_PLAY_2 a6: the records over the painting, then the last pass: (b), the painting faded in and graded, the records
-        gl.bindFramebuffer(gl.FRAMEBUFFER, overBuffer);
-        gl.uniform1i(loc.uLayer, 1);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.uniform1i(loc.uLayer, 0);
+        drawPasses(programs, overBuffer, 1);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.useProgram(paint);
         gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, artTex);
@@ -263,11 +274,11 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return state.key;
     },
-    status: () => (programOf() ? "linked" : regionLink.poll().state),
+    status: () => regionLink.state(),
     destroy: () => {
       if (painting.loading) { painting.loading.onload = null; painting.loading.onerror = null; }
       // HOTFIX: the map's program released to the guard (held, not deleted, while it still compiles)
-      gl.deleteTexture(lutTex); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); regionLink.release(); gl.deleteProgram(blit);
+      gl.deleteTexture(lutTex); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); regionLink.release(); states.destroy(); gl.deleteProgram(blit);
       if (paint) { gl.deleteProgram(paint); gl.deleteTexture(paintTex); gl.deleteTexture(overTex); gl.deleteFramebuffer(overBuffer); }
     },
   };

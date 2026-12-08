@@ -6,7 +6,8 @@
 // anchor's id and unlabelled: the land between (moor, hills, forest, a river from the
 // where/look words), fog over what nobody has seen; at town scale the houses, the
 // square and the streets that join the marks to it. Snapped to the scale's palette.
-import { FIGURE, NOISE, SNAP } from "./glsl.ts";
+import { FIGURE, NOISE, SNAP, STATE_READ, STATE_UNIFORMS, STATE_WRITE } from "./glsl.ts";
+import type { PassSpec } from "./passes.ts";
 import { MAP_THING_COUNT, thingBoxesGlsl } from "./region-things.ts";
 import { GRADE_GLSL } from "./grade-gl.ts";
 // ENGINE_2D_3A Part 2: in the sketch a place is a thing (region-things.ts), not a glyph — roofs, a headframe and heap, a
@@ -16,7 +17,12 @@ import { GRADE_GLSL } from "./grade-gl.ts";
 
 export const MAX_MARKS = 16, MAX_ROUTES = 8, MAX_RIVER = 8;
 
-export const REGION_FRAGMENT = `#version 300 es
+// SHADER_DIET_2: the map is drawn in three passes (passes.ts; region-renderer.ts chains them): the land (its noise, the
+// river, the coast, the town, the routes, the fog) → the places' things (thingOrEdge, the big function, evaluated at
+// each pixel for the places drawn as things: the first three that draw on it, with their place's index) → the marks in
+// their order (the things read back, the icons drawn), the party and the palette. Between passes the floats' own bits.
+// A pixel four or more places' things draw on would keep only the first three (four places stacked on one point).
+const REGION_HEAD = `#version 300 es
 precision highp float;
 precision highp int;
 uniform vec2 uRes;           // the art resolution (320 × 192)
@@ -39,8 +45,8 @@ uniform int uSketch;                 // ENGINE_2D_2 Part 3: 1 — the sketch: la
 uniform int uTicks;                  // ENGINE_2D_3A: 1 — the sketch's magenta corner tick beside each thing
 uniform int uTaps;                   // ENGINE_2D_3A: 5 — the thing and its four neighbours (its outline), see thingOrEdge
 uniform int uLayer;                  // MERGE_PLAY_2 a6: 0 the whole map; 1 over a painting — only the party and the active place's ring (alpha elsewhere)
-out vec4 outColor;
-// SHADER_DIET_1: an opaque zero (uTaps is 5), so a loop bounded by N + ROLL stays a loop for the compiler (see NOISE)
+`;
+const REGION_HELPERS = `// SHADER_DIET_1: an opaque zero (uTaps is 5), so a loop bounded by N + ROLL stays a loop for the compiler (see NOISE)
 #define ROLL min(uTaps, 0)
 
 const vec3 BRONZE = vec3(0.88, 0.68, 0.32);
@@ -122,7 +128,8 @@ vec4 icon(int kind, ivec2 q, bool town) {
 
 // ENGINE_2D_2 Part 3: in the sketch (uSketch) the land is each class one flat colour (grass, moor, hills, forest), as
 // the map weighs them. SHADER_DIET_1: the map and the sketch share one weighing and one fbm (in a loop of six).
-vec3 land(vec2 pq, vec2 ap) {
+// SHADER_DIET_2: mn is the map's other noise (the water's), taken here in the land's octave loop — see below.
+vec3 land(vec2 pq, vec2 ap, out vec4 mn) {
   bool sketch = uSketch == 1;
   float aspect = uRes.x / uRes.y;
   // the land's words near each mark weigh how it looks there; the state's words everywhere a little
@@ -138,12 +145,30 @@ vec3 land(vec2 pq, vec2 ap) {
   }
   vec2 sp = pq * vec2(aspect, 1.0) * 4.0 + uSeed * 17.0;
   bool rise = hills > 0.05, trees = forest > 0.1;
-  // the noise: 0 the grass, 1 the moor, 2 the height, 3 and 4 the height a pixel east and south (its light), 5 the trees
+  // the noise: 0 the grass, 1 the moor, 2 the height, 3 and 4 the height a pixel east and south (its light), 5 the trees;
+  // SHADER_DIET_2: then the water's (mn: 6 the river's meander, 7 a coast town's shore, 8 the town's edge, 9 the fog),
+  // the moor's tone and the town's grain — one noise in one octave loop: step i is field i / 3's octave i % 3 (fbm's
+  // own sum, in its order); steps 30 and 31 the two single noises
   float fb[6] = float[6](0.0, 0.0, 0.0, 0.0, 0.0, 0.0);
-  for (int j = 0; j < 6 + ROLL; j++) {
-    if ((j == 0 && sketch) || (j >= 2 && j <= 4 && !rise) || (j >= 3 && j <= 4 && sketch) || (j == 5 && !trees)) continue;
-    fb[j] = fbm(j == 0 ? sp : j == 1 ? sp * 1.7 + 3.0 : j == 2 ? sp * 1.3 + 9.0 : j == 5 ? sp * 3.0 + 5.0
-      : (pq + (j == 3 ? vec2(1.0 / uRes.x, 0.0) : vec2(0.0, 1.0 / uRes.y))) * vec2(aspect, 1.0) * 5.2 + uSeed * 17.0 * 1.3 + 9.0);
+  mn = vec4(0.0);
+  float tone = 0.0, grain = 0.0, fv = 0.0, fa = 0.0;
+  vec2 fp = vec2(0.0);
+  bool coast = uScale == 1 && uCoast > 0.0;
+  for (int i = 0; i < 32 + ROLL; i++) {
+    int j = i / 3, o = i - j * 3;
+    if (j < 6 ? (j == 0 && sketch) || (j >= 2 && j <= 4 && !rise) || (j >= 3 && j <= 4 && sketch) || (j == 5 && !trees)
+      : j < 10 ? (j == 6 && uRiverCount <= 1) || (j == 7 && !coast) || (j == 8 && uScale != 1)
+      : sketch || (i == 31 && !((uTerrain & 2) != 0 && uScale == 1))) continue;
+    if (o == 0 && j < 10) {
+      fv = 0.0; fa = 0.5;
+      fp = j == 0 ? sp : j == 1 ? sp * 1.7 + 3.0 : j == 2 ? sp * 1.3 + 9.0 : j == 5 ? sp * 3.0 + 5.0
+        : j < 5 ? (pq + (j == 3 ? vec2(1.0 / uRes.x, 0.0) : vec2(0.0, 1.0 / uRes.y))) * vec2(aspect, 1.0) * 5.2 + uSeed * 17.0 * 1.3 + 9.0
+        : j == 6 ? ap * 0.08 + uSeed * 5.0 : j == 7 ? vec2(ap.x * 0.04, uSeed * 7.0) : j == 8 ? ap * 0.03 + uSeed * 3.0 : pq * 6.0 + uTime * 0.02;
+    }
+    float v = noise(i == 30 ? ap * 0.35 : i == 31 ? ap * 0.2 : fp);
+    if (i >= 30) { if (i == 30) tone = v; else grain = v; continue; }
+    fv += fa * v; fp *= 2.03; fa *= 0.5;
+    if (o == 2) { if (j < 6) fb[j] = fv; else mn[j - 6] = fv; }
   }
   if (sketch) {
     vec3 c = vec3(0.56, 0.64, 0.40);
@@ -154,7 +179,7 @@ vec3 land(vec2 pq, vec2 ap) {
   }
   float n = fb[0];
   vec3 c = mix(vec3(0.42, 0.52, 0.27), vec3(0.52, 0.58, 0.32), n);
-  c = mix(c, mix(vec3(0.46, 0.33, 0.42), vec3(0.40, 0.36, 0.26), noise(ap * 0.35)), clamp(moor * 1.2, 0.0, 1.0) * smoothstep(0.3, 0.6, fb[1] + moor * 0.3));
+  c = mix(c, mix(vec3(0.46, 0.33, 0.42), vec3(0.40, 0.36, 0.26), tone), clamp(moor * 1.2, 0.0, 1.0) * smoothstep(0.3, 0.6, fb[1] + moor * 0.3));
   if (rise) { // relief: a height, lit from the north-west, with contour lines
     float h = fb[2] * hills;
     float hx = fb[3] * hills;
@@ -167,7 +192,7 @@ vec3 land(vec2 pq, vec2 ap) {
     vec2 cell = floor(ap / 3.0); vec2 f = ap - cell * 3.0;
     if (hash(cell + uSeed) > 0.3) c = (f.x < 1.0 && f.y < 1.0) ? vec3(0.32, 0.48, 0.24) : vec3(0.14, 0.26, 0.14);
   }
-  if ((uTerrain & 2) != 0 && uScale == 1) c *= 0.95 + 0.1 * noise(ap * 0.2);
+  if ((uTerrain & 2) != 0 && uScale == 1) c *= 0.95 + 0.1 * grain;
   return c;
 }
 
@@ -401,34 +426,80 @@ vec4 partyOver(vec2 ap) {
   return vec4(0.0);
 }
 
-void main() {
+`;
+const regionState = `${REGION_HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${REGION_HELPERS}`;
+/** The things pass draws no figure: the helpers without the figure kit and the party. */
+const PARTY_OVER = REGION_HELPERS.slice(REGION_HELPERS.indexOf("vec4 partyOver(vec2 ap) {"), REGION_HELPERS.indexOf("\n}\n", REGION_HELPERS.indexOf("vec4 partyOver(vec2 ap) {")) + 3);
+const thingsState = `${REGION_HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${REGION_HELPERS.replace(FIGURE, "").replace(PARTY_OVER, "")}`;
+/** The places' things in two families by code, a things pass each: no program carries thing() for every place. */
+export const THING_FAMILIES: readonly (readonly number[])[] = [[0, 1, 2, 3, 4, 6, 7, 8, 9, 10], [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]];
+const THING_AT = REGION_HELPERS.indexOf("vec4 thing(int t, vec2 d) {");
+const THING_FN = REGION_HELPERS.slice(THING_AT, REGION_HELPERS.indexOf("\n}\n", THING_AT) + 3);
+/** thing() with only these codes' drawings (every other code's block left out; the cairn, any other code's, kept). */
+export function thingGlsl(codes: readonly number[] | null): string {
+  if (!codes) return THING_FN;
+  let skip = false;
+  return THING_FN.split("\n").filter((line) => {
+    const at = line.match(/^  if \(t == (\d+)\) \{/);
+    if (at) skip = !codes.includes(Number(at[1]));
+    if (!skip) return true;
+    if (line === "  }") skip = false;
+    return false;
+  }).join("\n");
+}
+/** A things pass: its family's places drawn as things at this pixel — the first three, with their index; over the last
+ * things pass's (uChain 1), the two lists merged in the places' order (the first three of both). */
+function thingsPass(family: number): string {
+  const has = (codes: readonly number[]) => codes.map((code) => `kind == ${code}`).join(" || ");
+  const test = family < THING_FAMILIES.length - 1 ? `${has(THING_FAMILIES[family])}` : `!(${has(THING_FAMILIES.slice(0, -1).flat())})`;
+  return `${thingsState.replace(THING_FN, thingGlsl(THING_FAMILIES[family]))}void main() {
   vec2 ap = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y));
   vec2 pq = (ap + 0.5) / uRes;
   float aspect = uRes.x / uRes.y;
-  // the party: one figure where the records put it (SHADER_DIET_1: read once, for the map and for the layer over a painting)
-  vec4 party = partyOver(ap);
-  if (uLayer == 1) { // MERGE_PLAY_2 a6: over a painting, the records it cannot carry — the hovered or picked place's ring, the party
-    vec4 o = vec4(0.0);
-    for (int i = 0; i < ${MAX_MARKS}; i++) {
-      if (i >= uMarkCount) break;
-      int hot = int(uMarkB[i].y + 0.5);
-      if (hot == 0) continue;
-      vec2 at = floor(uMark[i].xy * uRes) - vec2(0.0, 4.0);
-      if (abs(length(ap - at) - 11.0) < 1.0) o = vec4(BRONZE * (hot == 2 ? 1.2 : 1.0), 1.0);
+  if (uLayer == 1) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
+  bool sketch = uSketch == 1;
+  vec4 h[3] = vec4[3](vec4(0.0), vec4(0.0), vec4(0.0)); uvec4 idx = uvec4(0u); int n = 0;
+  for (int i = 0; i < ${MAX_MARKS}; i++) {
+    if (i >= uMarkCount) break;
+    vec4 m = uMark[i];
+    int kind = int(m.z + 0.5), flags = int(m.w + 0.5);
+    if (!(sketch || thingIcon(kind, uScale == 1)) || !(${test})) continue;
+    // as the marks pass places it: centred where the icon's box is (four pixels above the place's point; a crossing on it)
+    vec2 dd = ap + 0.5 - m.xy * uRes;
+    if (!sketch) dd += vec2(0.0, (flags & 8) != 0 ? 0.0 : 4.0);
+    float box = sketch ? 16.0 : 14.0;
+    if (abs(dd.x) > box || abs(dd.y) > box) continue;
+    vec4 col = thingOrEdge(kind, dd);
+    if (col.a > 0.0 && n < 3) { h[n] = col; idx[n] = uint(i + 1); n++; }
+  }
+  if (uChain == 1) { // the last things pass's list and this one's, each in the places' order: the first three of both
+    vec4 g[3] = vec4[3](uintBitsToFloat(stateAt(uIn0)), uintBitsToFloat(stateAt(uIn1)), uintBitsToFloat(stateAt(uIn2))); uvec4 gi = stateAt(uIn3);
+    vec4 out3[3] = vec4[3](vec4(0.0), vec4(0.0), vec4(0.0)); uvec4 oi = uvec4(0u); int x = 0, y = 0;
+    for (int k = 0; k < 3; k++) {
+      uint a = x < 3 ? gi[x] : 0u, b = y < 3 ? idx[y] : 0u;
+      if (a != 0u && (b == 0u || a < b)) { out3[k] = g[x]; oi[k] = a; x++; }
+      else if (b != 0u) { out3[k] = h[y]; oi[k] = b; y++; }
     }
-    if (party.a > 0.0) o = party;
-    outColor = o;
-    return;
+    h = out3; idx = oi;
   }
-  vec3 c = land(pq, ap);
-  // SHADER_DIET_1: the map's other noise, once (one fbm in a loop of four): the river's meander, a coast town's shore,
-  // the town's edge, the fog
+  o0 = floatBitsToUint(h[0]); o1 = floatBitsToUint(h[1]); o2 = floatBitsToUint(h[2]); o3 = idx;
+}
+`;
+}
+export type RegionPass = PassSpec & { label: string; fragment: string };
+/** The map's passes, in the order they are drawn (the region, the town and the sketch alike). */
+export function regionPasses(): RegionPass[] {
+  return [
+    { id: "land", label: "the land, river, coast, town, routes and fog", kind: "state", keep: true, fragment: `${regionState}void main() {
+  vec2 ap = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y));
+  vec2 pq = (ap + 0.5) / uRes;
+  float aspect = uRes.x / uRes.y;
+  if (uLayer == 1) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
+  // SHADER_DIET_1: the map's other noise, once: the river's meander, a coast town's shore, the town's edge, the fog
+  // (SHADER_DIET_2: taken in the land's octave loop)
+  vec4 mn;
+  vec3 c = land(pq, ap, mn);
   bool coast = uScale == 1 && uCoast > 0.0;
-  vec4 mn = vec4(0.0);
-  for (int j = 0; j < 4 + ROLL; j++) {
-    if ((j == 0 && uRiverCount <= 1) || (j == 1 && !coast) || (j == 2 && uScale != 1)) continue;
-    mn[j] = fbm(j == 0 ? ap * 0.08 + uSeed * 5.0 : j == 1 ? vec2(ap.x * 0.04, uSeed * 7.0) : j == 2 ? ap * 0.03 + uSeed * 3.0 : pq * 6.0 + uTime * 0.02);
-  }
   // the river's distance (its course, meandering), once for the river and the town's streets
   float river = 1e9;
   if (uRiverCount > 1) {
@@ -526,6 +597,32 @@ void main() {
   fog = floor(fog * 4.0 + 0.5) / 4.0;
   if (uSketch == 0) c = mix(c, vec3(0.80, 0.77, 0.68), fog * 0.85);
 
+  writeState(c, 0u, vec3(0.0), 0u);
+}
+` },
+    ...THING_FAMILIES.map((codes, family) => ({ id: `things-${family + 1}`, label: `the places' things ${codes.join(", ")}${family === THING_FAMILIES.length - 1 ? " and any other" : ""} (the first three on a pixel)`, kind: "state" as const, group: "things", fragment: thingsPass(family) })),
+    { id: "marks", label: "the marks, the party, the palette", kind: "out", fragment: `${REGION_HEAD}${STATE_UNIFORMS}${STATE_READ}out vec4 outColor;
+${REGION_HELPERS}void main() {
+  vec2 ap = floor(vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y));
+  vec2 pq = (ap + 0.5) / uRes;
+  float aspect = uRes.x / uRes.y;
+  // the party: one figure where the records put it (SHADER_DIET_1: read once, for the map and for the layer over a painting)
+  vec4 party = partyOver(ap);
+  if (uLayer == 1) { // MERGE_PLAY_2 a6: over a painting, the records it cannot carry — the hovered or picked place's ring, the party
+    vec4 o = vec4(0.0);
+    for (int i = 0; i < ${MAX_MARKS}; i++) {
+      if (i >= uMarkCount) break;
+      int hot = int(uMarkB[i].y + 0.5);
+      if (hot == 0) continue;
+      vec2 at = floor(uMark[i].xy * uRes) - vec2(0.0, 4.0);
+      if (abs(length(ap - at) - 11.0) < 1.0) o = vec4(BRONZE * (hot == 2 ? 1.2 : 1.0), 1.0);
+    }
+    if (party.a > 0.0) o = party;
+    outColor = o;
+    return;
+  }
+  vec3 c = stateRgb(stateAt(uBase0)); // the land
+  vec4 H0 = uintBitsToFloat(stateAt(uIn0)), H1 = uintBitsToFloat(stateAt(uIn1)), H2 = uintBitsToFloat(stateAt(uIn2)); uvec4 ix = stateAt(uIn3);
   // marks: an icon with an outline; only known — dimmer; rumoured — a ghost; the hovered one ringed. The sketch: each
   // mark a thing at its exact place, outlined (ENGINE_2D_3A; ENGINE_2D_2 drew plain glyphs), and with uTicks a 1-px
   // magenta tick two pixels outside the thing's box at its top-left; no party, no vignette, no palette snap.
@@ -547,7 +644,7 @@ void main() {
       if (!sketch) dd += vec2(0.0, (flags & 8) != 0 ? 0.0 : 4.0);
       float box = sketch ? 16.0 : 14.0; // the sketch: the largest box (12) and its tick two pixels outside it
       if (abs(dd.x) > box || abs(dd.y) > box) continue;
-      col = thingOrEdge(kind, dd);
+      col = ix.x == uint(i + 1) ? H0 : ix.y == uint(i + 1) ? H1 : ix.z == uint(i + 1) ? H2 : vec4(0.0); // the things pass's drawing (none: clear)
       if (sketch) {
         if (col.a == 1.0) c = col.rgb;
         else if (col.a > 0.0) c = vec3(0.08, 0.07, 0.06);
@@ -585,7 +682,11 @@ void main() {
   c *= 1.0 - 0.25 * pow(length(pq - 0.5) * 1.3, 3.0);
   outColor = vec4(snapToPalette(uLut, c), 1.0);
 }
-`;
+` },
+  ];
+}
+/** The map's GLSL, its passes' sources in the order they are drawn (for reading: the renderer links each pass). */
+export const REGION_FRAGMENT = regionPasses().map((pass) => pass.fragment).join("\n");
 
 /** MERGE_PLAY_2 a6: the map's last pass — the (b) render (uArt, the art framebuffer, pixel for pixel) with, once it has
  * loaded, the map's painting over it (uPaint, smooth, stretched to the map's frame), graded towards the campaign

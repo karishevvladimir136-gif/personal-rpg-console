@@ -5,7 +5,8 @@
 // fire, lamp), light and sight from our geometry, the hero's legal moves, then the
 // tokens. No sprites, no textures but one small data texture of the cells.
 
-import { MATERIAL, NOISE, figure2Rolled } from "./glsl.ts";
+import { MATERIAL, NOISE, STATE_READ, STATE_UNIFORMS, STATE_WRITE, figure2Rolled } from "./glsl.ts";
+import type { PassSpec } from "./passes.ts";
 import { FIGURE2_GLSL } from "./figures-2x.ts";
 import { GRADE_GLSL } from "./grade-gl.ts";
 import { EFFECTS_GLSL } from "./effects-glsl.ts";
@@ -24,7 +25,11 @@ in vec2 aPos;
 void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
 `;
 
-export const FRAGMENT = `#version 300 es
+/** SHADER_DIET_2: the battle is drawn in passes (passes.ts; battle-renderer.ts chains them): the ground (the painting
+ * or the formula's surface and feature, fire and lamp) → the light, sight, grid, moves, templates and aim → the tokens →
+ * the effects over them. Between passes each pixel's colour (and the noise or light a later pass reads) travels as the
+ * floats' own bits, so the pixels are the one program's. */
+const HEAD = `#version 300 es
 precision highp float;
 precision highp int;
 uniform vec2 uRes;
@@ -51,8 +56,8 @@ uniform vec4 uFxC[${MAX_FX}];       // strength, area slot (-1 none), progress 0
 uniform vec4 uFxD[${MAX_FX}];       // an area's centre (xy) and reach (z) in cells; w 1 when the shot missed
 uniform int uFxCount;
 uniform vec4 uAim;                 // EFFECTS_1 Part 2: the range ring on hover — centre (xy) and radius (z) in cells, w 1 on
-out vec4 outColor;
-
+`;
+const HELPERS = `
 const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 // SHADER_DIET_1: 0 at run time, unknown to the compiler — a loop bounded by N + ROLL is compiled once, not unrolled
@@ -106,8 +111,9 @@ vec3 surface(int slot, int m, vec2 g, vec2 local, ivec2 cell) {
 }
 // SHADER_DIET_1: a cell's look names the surface it shows — the ground's (slot 0, the cell's ground material) or its
 // feature's (slot, material) — and the factors on it, applied in order; surface() is evaluated once, at the end (the
-// Direct3D 11 compiler inlines every call: eight surface() calls were eight copies of material()).
-vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
+// Direct3D 11 compiler inlines every call: eight surface() calls were eight copies of material()). SHADER_DIET_2: rim is
+// the boulder's noise, taken by the ground pass in the field's noise loop.
+vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell, float rim) {
   int k = kindOf(d), m = materialOf(d);
   int slot = 0, sm = d.a & 7; vec3 f = vec3(1.0);
   // the neighbours' kinds — above, left, below, right — read once, in a loop of four
@@ -134,7 +140,7 @@ vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
         if (abs(q.x) > 0.29 || abs(q.y) > 0.29 || abs(q.x - q.y) < 0.05) f.y = 0.55;
       }
     } else {
-      float r = 0.36 + (noise(vec2(atan(q.y, q.x) * 2.0, float(cell.x))) - 0.5) * 0.12;
+      float r = 0.36 + (rim - 0.5) * 0.12;
       if (length(q) < r) {
         vec3 nrm = normalize(vec3(q, sqrt(max(0.0, r * r - dot(q, q)))));
         float lit = clamp(dot(nrm, normalize(vec3(-0.5, -0.6, 0.65))), 0.0, 1.0);
@@ -179,7 +185,26 @@ vec3 lamp(vec3 c, vec2 local) {
   return c;
 }
 
-void main() {
+`;
+const PRELUDE = (state: boolean) => state ? `void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 g = (px - uOrigin) / uCell;
+  if (g.x < 0.0 || g.y < 0.0 || g.x >= float(uGrid.x) || g.y >= float(uGrid.y)) {
+    vec2 uv = px / uRes - 0.5;
+    writeState(vec3(0.0), 0u, vec3(0.0), 0u); // the margin: the last pass draws it
+    return;
+  }
+  vec2 gq = (floor(g * PX) + 0.5) / PX;
+  ivec2 cell = ivec2(floor(gq));
+  vec2 local = fract(gq);
+  vec2 fine = fract(g);          // the place inside the cell at the picture's own resolution (the art cell is PX wide; the picture uCell)
+  float line = 1.0 / uCell;      // one pixel of the picture: the thin lines
+  ivec4 d = cellData(cell);
+  bool painted = uPaintOn == 1;
+  vec3 c;
+  bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
+  bool water = painted && kindOf(d) == 3 && materialOf(d) == 3;
+` : `void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 g = (px - uOrigin) / uCell;
   if (g.x < 0.0 || g.y < 0.0 || g.x >= float(uGrid.x) || g.y >= float(uGrid.y)) {
@@ -197,15 +222,33 @@ void main() {
   vec3 c;
   bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
   bool water = painted && kindOf(d) == 3 && materialOf(d) == 3;
-  // SHADER_DIET_1: the field's own noise, once (one fbm in a loop of three): a formula cell's flame (fire) or a
-  // painting's water; over a painting, the fire's flicker and its tongues
+`;
+const stateHead = `${HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${HELPERS}`;
+export type BattlePass = PassSpec & { label: string; fragment: string };
+/** The battle's passes, in the order they are drawn. */
+export function battlePasses(): BattlePass[] {
+  return [
+    { id: "ground", label: "the ground: the painting or the surface and feature, fire, lamp", kind: "state", fragment: `${stateHead}${PRELUDE(true)}  // SHADER_DIET_1: the field's own noise, once (one fbm in a loop of three): a formula cell's flame (fire) or a
+  // painting's water; over a painting, the fire's flicker and its tongues. SHADER_DIET_2: and the boulder's rim (the
+  // feature's one noise) — one noise in one octave loop: step i is field i / 3's octave i % 3 (fbm's own sum, in its
+  // order); step 9 the boulder's
   float t2 = uTime * 2.6;
   vec3 fn = vec3(0.0);
-  for (int j = 0; j < 3 + ROLL; j++) {
-    if (j == 0 ? !(water || (burning && !painted)) : !(painted && burning)) continue;
-    float v = fbm(j == 0 ? (painted ? g * 1.7 + uTime * 0.15 : vec2(local.x * 4.0, local.y * 3.0 + t2))
-      : j == 1 ? vec2(g.x * 3.0 + t2 * 0.7, g.y * 3.0 - t2) : vec2(fine.x * 5.0, fine.y * 4.0 + t2));
-    if (j == 0) fn.x = v; else if (j == 1) fn.y = v; else fn.z = v;
+  float fv = 0.0, fa = 0.0, rim = 0.0;
+  vec2 fp = vec2(0.0), bq = local - 0.5;
+  bool boulder = !painted && kindOf(d) == 2 && materialOf(d) != 2;
+  for (int i = 0; i < 10 + ROLL; i++) {
+    int j = i / 3, o = i - j * 3;
+    if (j == 3 ? !boulder : j == 0 ? !(water || (burning && !painted)) : !(painted && burning)) continue;
+    if (o == 0 && j < 3) {
+      fv = 0.0; fa = 0.5;
+      fp = j == 0 ? (painted ? g * 1.7 + uTime * 0.15 : vec2(local.x * 4.0, local.y * 3.0 + t2))
+        : j == 1 ? vec2(g.x * 3.0 + t2 * 0.7, g.y * 3.0 - t2) : vec2(fine.x * 5.0, fine.y * 4.0 + t2);
+    }
+    float v = noise(j == 3 ? vec2(atan(bq.y, bq.x) * 2.0, float(cell.x)) : fp);
+    if (j == 3) { rim = v; continue; }
+    fv += fa * v; fp *= 2.03; fa *= 0.5;
+    if (o == 2) { if (j == 0) fn.x = fv; else if (j == 1) fn.y = fv; else fn.z = fv; }
   }
   if (painted) {
     // The painting is decoration under the truth: it gives the ground and how the features look; everything below —
@@ -216,7 +259,7 @@ void main() {
       c = c * (0.9 + 0.22 * w) + smoothstep(0.9, 1.0, w) * 0.1;
     }
   } else {
-    c = feature(d, gq, local, cell); // the ground, or the feature on it (one surface() — see feature)
+    c = feature(d, gq, local, cell, rim); // the ground, or the feature on it (one surface() — see feature)
   }
   if (burning && !painted) c = fire(c, local, fn.x);
   if (lit) {
@@ -224,6 +267,11 @@ void main() {
     else c = lamp(c, local);
   }
 
+  writeState(c, 0u, fn, 0u);
+}
+` },
+    { id: "light", label: "the light, sight, grid, legal moves, templates, aim", kind: "state", fragment: `${stateHead}${PRELUDE(true)}  uvec4 s0 = stateAt(uIn0);
+  c = stateRgb(s0); vec3 fn = stateRgb(stateAt(uIn1)); // the ground's colour and its noise
   // Light: the cells' levels blended between centres — in bands over the art pixels, smooth over a painting; fire flickers.
   vec2 lc = (painted ? g : gq) - 0.5; ivec2 c0 = ivec2(floor(lc)); vec2 t = fract(lc);
   vec4 lv;
@@ -289,6 +337,11 @@ void main() {
     float dd = length(vec2(along * 6.2832 * uAim.z / n, rr - uAim.z));
     if (dd < line * 2.2) c = mix(c, BRONZE * 1.25, 0.9);
   }
+  writeState(c, floatBitsToUint(L), vec3(0.0), 0u);
+}
+` },
+    { id: "tokens", label: "the tokens", kind: "state", fragment: `${stateHead}${PRELUDE(true)}  uvec4 s0 = stateAt(uIn0);
+  c = stateRgb(s0); float L = uintBitsToFloat(s0.a); // the lit field and the cell's light
   // Tokens (ENGINE_2D_3B Part 2): figures twice ENGINE_2D_1's size — as wide as the cell, a head and three quarters of
   // a cell tall, feet on the cell's lower edge — party verdigris, foes rust (or the campaign's sideColors), others grey; the hero's gold belt and ring;
   // whoever acts ringed in light; the fallen lying on their side; foes' hit points under the feet. A token that has a
@@ -338,6 +391,11 @@ void main() {
       c = (fa.x - 2.0) / 12.0 < b.x ? vec3(0.82, 0.2, 0.14) : vec3(0.08, 0.06, 0.05);
     }
   }
+  writeState(c, 0u, vec3(0.0), 0u);
+}
+` },
+    { id: "effects", label: "the effects over the figures", kind: "out", fragment: `${HEAD}${STATE_UNIFORMS}${STATE_READ}out vec4 outColor;
+${HELPERS}${PRELUDE(false)}  c = stateRgb(stateAt(uIn0));
   // EFFECTS_1: the effects over the figures — a missile in flight, a burst on its target, an area's burst inside its
   // cells. Drawn from the records' phase; reduced motion holds each at its final frame (the renderer sends it so).
   vec2 fg = painted ? g : gq;
@@ -363,4 +421,8 @@ void main() {
   }
   outColor = vec4(c, 1.0);
 }
-`;
+` },
+  ];
+}
+/** The battle's GLSL, its passes' sources in the order they are drawn (for reading: the renderer links each pass). */
+export const FRAGMENT = battlePasses().map((pass) => pass.fragment).join("\n");

@@ -1,17 +1,19 @@
-// ENGINE_2D_1 Part 2: our WebGL2 scene renderer, two variants on one shader
-// (scene-shader.ts). It draws the scene-state JSON it is given — over the painting
-// (a) or composed from the contract (b) — and reports the key it drew; it also
-// says where each hotspot sits on screen so the caller can pick a click. It never
-// writes an intent: the words come from the state.
+// ENGINE_2D_1 Part 2: our WebGL2 scene renderer, two variants (scene-shader.ts). It
+// draws the scene-state JSON it is given — over the painting (a) or composed from
+// the contract (b) — and reports the key it drew; it also says where each hotspot
+// sits on screen so the caller can pick a click. It never writes an intent: the
+// words come from the state. SHADER_DIET_2: (b) is drawn in passes (scenePasses,
+// chained here: passes.ts) at its art resolution, then scaled up by the blit.
 import type { EngineSceneState } from "../live2d/engine/scene-state.ts";
 import type { Material } from "../live2d/engine/battle-state.ts";
 import { composeScene, hexRgb, LAYOUT_CODE, overlayScene, pictureLights, type ComposedLight, type ComposedScene } from "./scene-compose.ts";
-import { BLIT_FRAGMENT, MAX_FIGURES, MAX_HOTSPOTS, MAX_LIGHTS, MAX_PROPS, SCENE_VERTEX, sceneFragment } from "./scene-shader.ts";
+import { BLIT_FRAGMENT, MAX_FIGURES, MAX_HOTSPOTS, MAX_LIGHTS, MAX_PROPS, SCENE_FRAGMENT, SCENE_VERTEX, scenePasses } from "./scene-shader.ts";
 import { paletteLut, paletteOf, themeOf, type PlaceTheme } from "./themes.ts";
 import { gridRect, gridView, rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
 import type { SatVal } from "../live2d/engine/grade.ts";
 import { startLink, type GuardedLink, type LinkState } from "./link-guard.ts";
+import { bindStates, chainPlan, linkPasses, STATE_SAMPLERS, STATE_UNIT, stateInputs, stateTargets, uniformSetter, type PassLinks, type UniformValue } from "./passes.ts";
 
 export type SceneVariant = "a" | "b";
 const MATERIAL: Record<Material, number> = { earth: 0, stone: 1, wood: 2, water: 3, snow: 4 };
@@ -84,6 +86,12 @@ function texture(gl: WebGL2RenderingContext, unit: number, filter: number): WebG
   return made;
 }
 
+/** The texture units: the picture, the cells, the palette, the art (a's uOver); SHADER_DIET_2: the passes' state from
+ * STATE_UNIT on (passes.ts). */
+const UNIT = { picture: 0, cells: 1, lut: 2, art: 3 } as const;
+const SAMPLERS: [string, UniformValue][] = [["uPicture", { kind: "1i", value: UNIT.picture }], ["uCells", { kind: "1i", value: UNIT.cells }], ["uLut", { kind: "1i", value: UNIT.lut }],
+  ["uOver", { kind: "1i", value: UNIT.art }], ...STATE_SAMPLERS];
+
 export type SceneRenderer = {
   info: string;
   setScene: (state: EngineSceneState, variant: SceneVariant) => void;
@@ -96,8 +104,8 @@ export type SceneRenderer = {
   /** Draws one frame; returns the key of the state now on screen (null while its picture is still loading, or while
    * its program links). */
   frame: (seconds: number) => string | null;
-  /** HOTFIX: the program of the scene set (its variant) — linking, linked, slow (past the give-up: show the fallback;
-   * it may still link) or failed (link-guard.ts). */
+  /** HOTFIX: the program of the scene set (its variant; (b): every one of its passes) — linking, linked, slow (past the
+   * give-up: show the fallback; it may still link) or failed (link-guard.ts). */
   status: () => LinkState;
   destroy: () => void;
 };
@@ -124,39 +132,31 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  const pictureTex = texture(gl, 0, gl.LINEAR), cellsTex = texture(gl, 1, gl.NEAREST), lutTex = texture(gl, 2, gl.NEAREST), artTex = texture(gl, 3, gl.NEAREST);
-  // (b) is drawn at its art resolution into artTex, then scaled up by the blit pass.
+  const pictureTex = texture(gl, UNIT.picture, gl.LINEAR), cellsTex = texture(gl, UNIT.cells, gl.NEAREST), lutTex = texture(gl, UNIT.lut, gl.NEAREST), artTex = texture(gl, UNIT.art, gl.NEAREST);
+  // (b) is drawn at its art resolution into artTex (its last pass), then scaled up by the blit pass; its passes hand each
+  // other the pixel's state in three pairs of state textures: the base's, and two the things passes take turns in.
   const framebuffer = gl.createFramebuffer();
+  const states = stateTargets(gl, 3, STATE_UNIT);
   let artSize: [number, number] = [0, 0];
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
-  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
-  const names = ["uRes", "uRect", "uGrid", "uVariant", "uTime", "uTod", "uWeather", "uLayout", "uBackRows", "uMat", "uAmbient", "uPicture", "uCells", "uLut",
-    "uProp", "uPropB", "uPropC", "uPropCount", "uTower", "uStream", "uSketch", "uFig", "uFigB", "uFigCount", "uLight", "uLightC", "uLightCount", "uHot", "uHotCount",
-    "uOverlay", "uOver", "uOverOn", "uGrade", "uGradeOn"] as const;
-  type Locations = Record<(typeof names)[number], WebGLUniformLocation | null>;
-  // One program per variant, linked when first needed (a uniform the variant does not use has no location: a no-op).
-  // HOTFIX: linked beside the page (link-guard.ts): null until the link is done — nothing is drawn with it meanwhile.
-  const programs = new Map<boolean, { link: GuardedLink; made: { program: WebGLProgram; loc: Locations } | null }>();
-  const linkOf = (composed: boolean) => {
-    let row = programs.get(composed);
-    if (!row) { row = { link: startLink(gl, SCENE_VERTEX, sceneFragment(composed)), made: null }; programs.set(composed, row); }
-    return row;
-  };
-  const programOf = (composed: boolean) => {
-    const row = linkOf(composed);
-    if (!row.made) {
-      const result = row.link.poll();
+  gl.useProgram(blit); gl.uniform1i(blitLoc.art, UNIT.art);
+  const setUniforms = uniformSetter(gl);
+  // (a) one program, (b) its passes — each linked when first needed (a uniform a program does not use has no location: a
+  // no-op). HOTFIX: linked beside the page (link-guard.ts): null until the link is done — nothing is drawn with it meanwhile.
+  const PASSES = scenePasses(), PLAN = chainPlan(PASSES);
+  let painting: { link: GuardedLink; made: { program: WebGLProgram; grade: WebGLUniformLocation | null; gradeOn: WebGLUniformLocation | null } | null } | null = null;
+  let chain: PassLinks | null = null;
+  const paintingOf = () => {
+    painting ??= { link: startLink(gl, SCENE_VERTEX, SCENE_FRAGMENT), made: null };
+    if (!painting.made) {
+      const result = painting.link.poll();
       if (result.state !== "linked") return null;
-      const program = result.program;
-      const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Locations;
-      gl.useProgram(program);
-      gl.uniform1i(loc.uPicture, 0); gl.uniform1i(loc.uCells, 1); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uOver, 3);
-      row.made = { program, loc };
+      painting.made = { program: result.program, grade: gl.getUniformLocation(result.program, "uGrade"), gradeOn: gl.getUniformLocation(result.program, "uGradeOn") };
     }
-    return row.made;
+    return painting.made;
   };
-  let program: WebGLProgram | null = null;
-  let loc = {} as Locations;
+  const chainOf = () => (chain ??= linkPasses(gl, SCENE_VERTEX, PASSES.map((row) => row.fragment)));
+  const linkOf = (composed: boolean) => (composed ? chainOf().state() : (painting ??= { link: startLink(gl, SCENE_VERTEX, SCENE_FRAGMENT), made: null }).link.poll().state);
 
   let state: EngineSceneState | null = null;
   let variant: SceneVariant = "a";
@@ -168,6 +168,10 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
   // MERGE_PLAY_2 a4.1: the painting's own mean saturation and value, measured once when it loads (null: not graded)
   let pictureMean: SatVal | null = null;
   const lutCache = new Map<PlaceTheme, Uint8Array>();
+  // the scene's uniforms by name, set on whichever program draws (upload: when the scene changes; the pointer's and the
+  // clock's every frame)
+  const values = new Map<string, UniformValue>(SAMPLERS);
+  const put = (name: string, kind: UniformValue["kind"], value: UniformValue["value"]) => values.set(name, { kind, value });
 
   const loadPicture = (url: string | null) => {
     if (url === pictureUrl) return;
@@ -179,7 +183,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     image.decoding = "async";
     image.onload = () => {
       if (loading !== image) return;
-      gl.activeTexture(gl.TEXTURE0);
+      gl.activeTexture(gl.TEXTURE0 + UNIT.picture);
       gl.bindTexture(gl.TEXTURE_2D, pictureTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, image);
       pictureMean = measurePicture(image);
@@ -188,83 +192,102 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     image.src = url;
   };
 
-  /** The art framebuffer at a composition's resolution (16 px a cell). */
+  /** The art framebuffer and the passes' state at a composition's resolution (16 px a cell). */
   const artOf = (composed: ComposedScene) => {
     const w = composed.cols * 16, h = composed.rows * 16;
+    states.resize(w, h);
     if (artSize[0] === w && artSize[1] === h) return;
     artSize = [w, h];
-    gl.activeTexture(gl.TEXTURE3);
+    gl.activeTexture(gl.TEXTURE0 + UNIT.art);
     gl.bindTexture(gl.TEXTURE_2D, artTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   };
-  /** ENGINE_2D_3C: (a) over a painting — the things the ruler did not find, drawn by the (b) program alone into the art
-   * framebuffer (clear elsewhere); the (a) pass then reads it as uOver. HOTFIX: false — the (b) program is not linked
+  /** SHADER_DIET_2: (b) through its passes into the art framebuffer (passes.ts chainPlan): the base, kept; the things,
+   * each pass over the last, in turns between two state sets; the figures over the base and the things; the light into
+   * the art. */
+  const drawPasses = (programs: WebGLProgram[], set: ReadonlyMap<string, UniformValue>) => {
+    const [w, h] = artSize;
+    gl.viewport(0, 0, w, h);
+    programs.forEach((program, i) => {
+      const step = PLAN[i], pair = (n: number | null) => (n === null ? null : states.pairs[n]);
+      gl.useProgram(program);
+      setUniforms(program, set);
+      setUniforms(program, [["uChain", { kind: "1i", value: step.chain }]]);
+      bindStates(gl, STATE_UNIT, stateInputs(pair(step.input), pair(step.base)));
+      gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? framebuffer : states.pairs[step.target].framebuffer);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    });
+    bindStates(gl, STATE_UNIT, stateInputs(null, null));
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+  /** The material codes of a theme, as the shaders read them. */
+  const mats = (theme: PlaceTheme) => new Int32Array([theme.ground, theme.cover, theme.difficult, theme.wall, theme.elevation].map((row) => MATERIAL[row]));
+  /** ENGINE_2D_3C: (a) over a painting — the things the ruler did not find, drawn by the (b) passes alone into the art
+   * framebuffer (clear elsewhere); the (a) pass then reads it as uOver. HOTFIX: false — the (b) passes are not linked
    * (yet, or ever on this device): the painting is drawn without that layer. */
   const drawOverlay = (overlay: ComposedScene, theme: PlaceTheme): boolean => {
-    const made = programOf(true);
-    if (!made) return false;
-    const o = made.loc;
-    gl.useProgram(made.program);
-    gl.uniform1i(o.uVariant, 1); gl.uniform1i(o.uOverlay, 1); gl.uniform1i(o.uSketch, 0);
-    gl.uniform1i(o.uTod, 1); gl.uniform1i(o.uWeather, 0); gl.uniform1i(o.uLayout, LAYOUT_CODE[theme.layout]);
-    gl.uniform1iv(o.uMat, [theme.ground, theme.cover, theme.difficult, theme.wall, theme.elevation].map((row) => MATERIAL[row]));
-    gl.uniform1i(o.uTower, theme.tower === "headframe" ? 0 : 1);
-    gl.uniform4f(o.uStream, 0, 0, 0, 0);
-    gl.uniform3fv(o.uAmbient, [0, 0, 0]);
-    gl.activeTexture(gl.TEXTURE1);
+    const programs = chainOf().programs();
+    if (!programs) return false;
+    const o = new Map<string, UniformValue>(values);
+    const set = (name: string, kind: UniformValue["kind"], value: UniformValue["value"]) => o.set(name, { kind, value });
+    set("uVariant", "1i", 1); set("uOverlay", "1i", 1); set("uSketch", "1i", 0);
+    set("uTime", "1f", 0); // as before: the layer is still (its program's clock was never set)
+    set("uTod", "1i", 1); set("uWeather", "1i", 0); set("uLayout", "1i", LAYOUT_CODE[theme.layout]);
+    set("uMat", "1iv", mats(theme));
+    set("uTower", "1i", theme.tower === "headframe" ? 0 : 1);
+    set("uStream", "4f", [0, 0, 0, 0]);
+    set("uAmbient", "3fv", [0, 0, 0]);
+    gl.activeTexture(gl.TEXTURE0 + UNIT.cells);
     gl.bindTexture(gl.TEXTURE_2D, cellsTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, overlay.cols, overlay.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, overlay.cells);
-    gl.uniform2i(o.uGrid, overlay.cols, overlay.rows);
-    gl.uniform1i(o.uBackRows, overlay.backRows);
-    gl.uniform1i(o.uLightCount, 0); gl.uniform1i(o.uFigCount, 0); gl.uniform1i(o.uHotCount, 0);
+    set("uGrid", "2i", [overlay.cols, overlay.rows]);
+    set("uBackRows", "1i", overlay.backRows);
+    set("uLightCount", "1i", 0); set("uFigCount", "1i", 0); set("uHotCount", "1i", 0);
     const prop = new Float32Array(MAX_PROPS * 4), propB = new Float32Array(MAX_PROPS * 4), propC = new Float32Array(MAX_PROPS * 4);
     overlay.props.slice(0, MAX_PROPS).forEach((row, i) => { prop.set([row.x, row.y, row.w, row.h], i * 4); propB.set([row.type, row.state, row.seed, 0], i * 4); propC.set([row.shape, 0, 0, 0], i * 4); });
-    gl.uniform4fv(o.uProp, prop); gl.uniform4fv(o.uPropB, propB); gl.uniform4fv(o.uPropC, propC); gl.uniform1i(o.uPropCount, Math.min(MAX_PROPS, overlay.props.length));
+    set("uProp", "4fv", prop); set("uPropB", "4fv", propB); set("uPropC", "4fv", propC); set("uPropCount", "1i", Math.min(MAX_PROPS, overlay.props.length));
     artOf(overlay);
     const [w, h] = artSize;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-    gl.viewport(0, 0, w, h);
-    gl.uniform2f(o.uRes, w, h);
-    gl.uniform4f(o.uRect, 0, 0, w, h);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.activeTexture(gl.TEXTURE3);
+    set("uRes", "2f", [w, h]);
+    set("uRect", "4f", [0, 0, w, h]);
+    drawPasses(programs, o);
+    gl.activeTexture(gl.TEXTURE0 + UNIT.art);
     gl.bindTexture(gl.TEXTURE_2D, artTex);
     return true;
   };
   const upload = () => {
     if (!state || !model) return;
     const { theme, composed, lights } = model;
-    gl.uniform1i(loc.uVariant, composed ? 1 : 0);
-    gl.uniform1i(loc.uTod, state.timeOfDay ? TOD[state.timeOfDay] : 1);
-    gl.uniform1i(loc.uWeather, state.weather ? WEATHER[state.weather] : 0);
-    gl.uniform1i(loc.uLayout, LAYOUT_CODE[theme.layout]);
-    gl.uniform1iv(loc.uMat, [theme.ground, theme.cover, theme.difficult, theme.wall, theme.elevation].map((row) => MATERIAL[row]));
-    gl.uniform1i(loc.uTower, theme.tower === "headframe" ? 0 : 1);
-    gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0);
-    gl.uniform4f(loc.uStream, composed?.stream?.row ?? 0, composed?.stream?.half ?? 0, composed?.stream ? 1 : 0, 0);
+    put("uVariant", "1i", composed ? 1 : 0);
+    put("uTod", "1i", state.timeOfDay ? TOD[state.timeOfDay] : 1);
+    put("uWeather", "1i", state.weather ? WEATHER[state.weather] : 0);
+    put("uLayout", "1i", LAYOUT_CODE[theme.layout]);
+    put("uMat", "1iv", mats(theme));
+    put("uTower", "1i", theme.tower === "headframe" ? 0 : 1);
+    put("uSketch", "1i", options.sketch ? 1 : 0);
+    put("uStream", "4f", [composed?.stream?.row ?? 0, composed?.stream?.half ?? 0, composed?.stream ? 1 : 0, 0]);
     const ambient = theme.lights.find((row) => row.use === "ambient");
-    gl.uniform3fv(loc.uAmbient, ambient ? hexRgb(ambient.color) : [0, 0, 0]);
+    put("uAmbient", "3fv", ambient ? hexRgb(ambient.color) : [0, 0, 0]);
     let lut = lutCache.get(theme);
     if (!lut) { lut = paletteLut(paletteOf(theme)); lutCache.set(theme, lut); }
-    gl.activeTexture(gl.TEXTURE2);
+    gl.activeTexture(gl.TEXTURE0 + UNIT.lut);
     gl.bindTexture(gl.TEXTURE_2D, lutTex);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1024, 32, 0, gl.RGBA, gl.UNSIGNED_BYTE, lut);
-    gl.uniform1i(loc.uOverlay, 0);
+    put("uOverlay", "1i", 0);
     if (composed) {
-      gl.activeTexture(gl.TEXTURE1);
+      gl.activeTexture(gl.TEXTURE0 + UNIT.cells);
       gl.bindTexture(gl.TEXTURE_2D, cellsTex);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, composed.cols, composed.rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, composed.cells);
-      gl.uniform2i(loc.uGrid, composed.cols, composed.rows);
-      gl.uniform1i(loc.uBackRows, composed.backRows);
+      put("uGrid", "2i", [composed.cols, composed.rows]);
+      put("uBackRows", "1i", composed.backRows);
       artOf(composed);
     }
     const light = new Float32Array(MAX_LIGHTS * 4), lightC = new Float32Array(MAX_LIGHTS * 4);
     lights.slice(0, MAX_LIGHTS).forEach((row, i) => { light.set([row.x, row.y, row.radius, row.flicker], i * 4); lightC.set([...row.color, row.strength], i * 4); });
-    gl.uniform4fv(loc.uLight, light); gl.uniform4fv(loc.uLightC, lightC); gl.uniform1i(loc.uLightCount, Math.min(MAX_LIGHTS, lights.length));
+    put("uLight", "4fv", light); put("uLightC", "4fv", lightC); put("uLightCount", "1i", Math.min(MAX_LIGHTS, lights.length));
     dirty = false;
   };
   const pointerUniforms = () => {
@@ -275,16 +298,16 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     if (composed) {
       const prop = new Float32Array(MAX_PROPS * 4), propB = new Float32Array(MAX_PROPS * 4), propC = new Float32Array(MAX_PROPS * 4);
       composed.props.slice(0, MAX_PROPS).forEach((row, i) => { prop.set([row.x, row.y, row.w, row.h], i * 4); propB.set([row.type, row.state, row.seed, hotOf(row.hotspot)], i * 4); propC.set([row.shape, 0, 0, 0], i * 4); });
-      gl.uniform4fv(loc.uProp, prop); gl.uniform4fv(loc.uPropB, propB); gl.uniform4fv(loc.uPropC, propC); gl.uniform1i(loc.uPropCount, Math.min(MAX_PROPS, composed.props.length));
+      put("uProp", "4fv", prop); put("uPropB", "4fv", propB); put("uPropC", "4fv", propC); put("uPropCount", "1i", Math.min(MAX_PROPS, composed.props.length));
       const fig = new Float32Array(MAX_FIGURES * 4), figB = new Float32Array(MAX_FIGURES * 4);
       composed.figures.slice(0, MAX_FIGURES).forEach((row, i) => { fig.set([row.x, row.y, row.side, hotOf(row.hotspot)], i * 4); figB.set([row.weapon, row.seed, 0, 0], i * 4); });
-      gl.uniform4fv(loc.uFig, fig); gl.uniform4fv(loc.uFigB, figB); gl.uniform1i(loc.uFigCount, Math.min(MAX_FIGURES, composed.figures.length));
-      gl.uniform1i(loc.uHotCount, 0);
+      put("uFig", "4fv", fig); put("uFigB", "4fv", figB); put("uFigCount", "1i", Math.min(MAX_FIGURES, composed.figures.length));
+      put("uHotCount", "1i", 0);
     } else {
       const hot = new Float32Array(MAX_HOTSPOTS * 4);
       state.hotspots.slice(0, MAX_HOTSPOTS).forEach((row, i) => hot.set([row.x, row.y, HOT_KIND[row.kind] ?? 0, hotOf(row.key)], i * 4));
-      gl.uniform4fv(loc.uHot, hot); gl.uniform1i(loc.uHotCount, Math.min(MAX_HOTSPOTS, state.hotspots.length));
-      gl.uniform1i(loc.uPropCount, 0); gl.uniform1i(loc.uFigCount, 0);
+      put("uHot", "4fv", hot); put("uHotCount", "1i", Math.min(MAX_HOTSPOTS, state.hotspots.length));
+      put("uPropCount", "1i", 0); put("uFigCount", "1i", 0);
     }
   };
 
@@ -299,23 +322,21 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     setPointer: (h, p) => { hover = h; picked = p; },
     setShowAll: (all) => { showAll = all; },
     frame: (seconds) => {
-      const made = model ? programOf(!!model.composed) : null;
-      if (!state || !rect || !model || !made) return null;
-      if (made.program !== program) { ({ program, loc } = made); dirty = true; }
-      gl.useProgram(made.program);
+      if (!state || !rect || !model) return null;
+      const composed = !!model.composed;
+      const programs = composed ? chainOf().programs() : null;
+      const made = composed ? null : paintingOf();
+      if (composed ? !programs : !made) return null;
       if (dirty) upload();
       pointerUniforms();
-      gl.uniform1f(loc.uTime, seconds);
-      if (model.composed) {
+      put("uTime", "1f", seconds);
+      if (programs) {
         const [w, h] = artSize;
-        gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-        gl.viewport(0, 0, w, h);
-        gl.uniform2f(loc.uRes, w, h);
-        gl.uniform4f(loc.uRect, 0, 0, w, h);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        put("uRes", "2f", [w, h]);
+        put("uRect", "4f", [0, 0, w, h]);
+        drawPasses(programs, values);
         gl.useProgram(blit);
-        gl.activeTexture(gl.TEXTURE3);
+        gl.activeTexture(gl.TEXTURE0 + UNIT.art);
         gl.bindTexture(gl.TEXTURE_2D, artTex);
         gl.viewport(0, 0, rect.width, rect.height);
         gl.uniform2f(blitLoc.res, rect.width, rect.height);
@@ -324,25 +345,24 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
         return state.key;
       }
       const over = model.overlay ? drawOverlay(model.overlay, model.theme) : false;
-      if (model.overlay) gl.useProgram(made.program);
-      gl.uniform1i(loc.uOverOn, over ? 1 : 0);
-      setGradeUniforms(gl, { grade: loc.uGrade, gradeOn: loc.uGradeOn }, pictureMean, state.grade);
+      const painted = made!;
+      gl.useProgram(painted.program);
+      put("uOverOn", "1i", over ? 1 : 0);
+      put("uRes", "2f", [rect.width, rect.height]);
+      put("uRect", "4f", [rect.x, rect.y, rect.w, rect.h]);
+      setUniforms(painted.program, values);
+      setGradeUniforms(gl, { grade: painted.grade, gradeOn: painted.gradeOn }, pictureMean, state.grade);
       gl.viewport(0, 0, rect.width, rect.height);
-      gl.uniform2f(loc.uRes, rect.width, rect.height);
-      gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return pictureReady ? state.key : null;
     },
-    status: () => {
-      if (!model) return "linking";
-      if (programOf(!!model.composed)) return "linked";
-      return linkOf(!!model.composed).link.poll().state;
-    },
+    status: () => (model ? linkOf(!!model.composed) : "linking"),
     destroy: () => {
       if (loading) loading.onload = null;
       [pictureTex, cellsTex, lutTex, artTex].forEach((row) => gl.deleteTexture(row));
+      states.destroy();
       // HOTFIX: a program still compiling is held by the guard, never deleted here (that would wait for its compile)
-      gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); for (const row of programs.values()) row.link.release(); gl.deleteProgram(blit);
+      gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); painting?.link.release(); chain?.release(); gl.deleteProgram(blit);
     },
   };
 }

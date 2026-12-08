@@ -1,4 +1,4 @@
-// ENGINE_2D_1 Part 2: the scene as one fragment shader, two ways.
+// ENGINE_2D_1 Part 2: the scene as fragment shaders, two ways.
 //  (a) the place's painting, kept as painted, with our layer over it: a grade for
 //      the time of day, light pools that flicker where the records say a thing is
 //      lit or burning, weather as pixel particles, the hotspots' glow and outline.
@@ -6,17 +6,20 @@
 //      the floor, walls, sky, rock face or house fronts; props and figures from
 //      uniform arrays; the same light, weather and grade; every pixel snapped to the
 //      theme's palette. 16 art pixels a cell; no sprites; no text (labels are DOM).
-// One source, two programs: COMPOSED picks the variant at compile time, so (a) never compiles (b)'s code (a GPU
-// compiles lazily, on the first draw; under software GL the whole of (b) took seconds).
-import { FIGURE, MATERIAL, NOISE, SNAP } from "./glsl.ts";
-import { SHAPES } from "./shapes-glsl.ts";
+// SHADER_DIET_2: (b) and its sketch are drawn in passes (scenePasses; the renderer chains them, passes.ts) — no program
+// carries the whole place: the base (floor, walls, water, sky) → the things, a pass for the props' own drawing and one
+// per shape family (shapes-glsl.ts), each adding its things over the last in the props' order → the figures → the light,
+// weather and palette. Between passes each pixel's state travels as the floats' own bits (glsl.ts STATE_*), so the
+// pixels are the one program's. (a) is SCENE_FRAGMENT, one small program as before.
+import { FIGURE, MATERIAL, NOISE, SNAP, STATE_READ, STATE_UNIFORMS, STATE_WRITE } from "./glsl.ts";
+import { SHAPE_FAMILIES, SHAPE_KIT, drawShapeGlsl, flamesGlsl } from "./shapes-glsl.ts";
 import { GRADE_GLSL } from "./grade-gl.ts";
+import type { PassSpec } from "./passes.ts";
 export { BLIT_FRAGMENT, PASS_VERTEX as SCENE_VERTEX } from "./glsl.ts";
 
 export const MAX_PROPS = 16, MAX_FIGURES = 12, MAX_LIGHTS = 12, MAX_HOTSPOTS = 16;
 
-
-export const SCENE_FRAGMENT = `#version 300 es
+const HEAD = `#version 300 es
 precision highp float;
 precision highp int;
 uniform vec2 uRes;
@@ -51,8 +54,8 @@ uniform vec4 uLightC[${MAX_LIGHTS}]; // rgb, strength
 uniform int uLightCount;
 uniform vec4 uHot[${MAX_HOTSPOTS}];  // (a) x, y (0..1), kind (0 thing, 1 exit, 2 person), hot (0 quiet, 1 shown, 2 active)
 uniform int uHotCount;
-out vec4 outColor;
-// SHADER_DIET_1: 0 at run time, unknown to the compiler — a loop bounded by N + ROLL is kept as a loop (compiled once), not
+`;
+const COMMON = `// SHADER_DIET_1: 0 at run time, unknown to the compiler — a loop bounded by N + ROLL is kept as a loop (compiled once), not
 // unrolled into N copies of its body (the Direct3D 11 compiler inlines every call and unrolls short loops)
 #define ROLL min(uPropCount, 0)
 
@@ -60,17 +63,182 @@ const float PX = 16.0;
 const vec3 BRONZE = vec3(0.86, 0.66, 0.32);
 ${NOISE}
 float luma(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
-#if COMPOSED
-${MATERIAL}
-${SNAP}
-${FIGURE}
-${SHAPES}
+// ENGINE_2D_2 Part 3: the sketch's flat colours — a distinct one per shape (material-like, so a painter reads timber,
+// stone, water), one per part of the place; a thing's dark parts (holes, iron, seams) one shade darker; flames orange.
+const vec3 SKETCH_SKY = vec3(0.74, 0.80, 0.88), SKETCH_FLAME = vec3(1.0, 0.62, 0.18), SKETCH_WATER = vec3(0.30, 0.47, 0.64), SKETCH_ROAD = vec3(0.72, 0.62, 0.44);
+`;
 
+// ---- both: light and weather ----
+const LIGHT = `
+vec3 lightAt(vec2 p, bool banded) {
+  vec3 L = vec3(0.0);
+  float aspect = uRect.z / uRect.w;
+  for (int i = 0; i < ${MAX_LIGHTS} + ROLL; i++) {
+    if (i >= uLightCount) break;
+    vec4 l = uLight[i]; vec4 lc = uLightC[i];
+    float d = length((p - l.xy) * vec2(aspect, 1.0));
+    float f = clamp(1.0 - d / l.z, 0.0, 1.0); f *= f;
+    float flick = 1.0 + l.w * 0.3 * sin(uTime * 11.0 + float(i) * 7.1) * sin(uTime * 6.3 + float(i) * 2.3);
+    if (banded) f = floor(f * 5.0) / 5.0;
+    L += mix(lc.rgb, vec3(1.0, 0.92, 0.8), 0.35) * lc.a * f * flick;
+  }
+  return L;
+}
+
+vec3 weather(vec3 c, vec2 ap, vec2 pq, bool banded) {
+  if (uLayout == 0 || uWeather == 0) return c;
+  float night = uTod == 3 ? 0.45 : 1.0;
+  if (uWeather == 1 || uWeather == 2) c = mix(c, vec3(luma(c)), 0.3);
+  if (uWeather == 2) {
+    float x = ap.x + floor(ap.y * 0.35);
+    float col = hash(vec2(x, 3.7));
+    if (col < 0.3) {
+      float len = 52.0 + col * 60.0;
+      float y = mod(ap.y + uTime * (110.0 + col * 120.0) + col * 500.0, len);
+      if (y < 4.0) c = mix(c, vec3(0.72, 0.78, 0.88) * night, 0.6 * (1.0 - y / 5.0));
+    }
+  }
+  if (uWeather == 3) {
+    vec2 q = ap + vec2(floor(sin(uTime * 0.8 + ap.y * 0.04) * 3.0), -floor(uTime * 16.0));
+    vec2 id = floor(q / 9.0); vec2 at = mod(q, 9.0);
+    vec2 spot = floor(vec2(hash(id), hash(id + 1.7)) * 7.0) + 1.0;
+    if (hash(id + 4.2) < 0.55 && at == spot) c = mix(c, vec3(0.95, 0.96, 1.0) * (uTod == 3 ? 0.6 : 1.0), 0.9);
+  }
+  if (uWeather == 4) {
+    float f = fbm(pq * vec2(3.0, 7.0) + vec2(uTime * 0.03, 0.0));
+    float dens = smoothstep(0.3, 0.75, f) * (0.5 + 0.4 * (1.0 - pq.y));
+    if (banded) dens = floor(dens * 4.0) / 4.0;
+    c = mix(c, (uTod == 3 ? vec3(0.16, 0.18, 0.24) : vec3(0.78, 0.79, 0.80)), dens * 0.8);
+  }
+  return c;
+}
+
+`;
+
+/** (a): the painting with its light layer, the weather and the hotspots. */
+export const SCENE_FRAGMENT = `${HEAD}out vec4 outColor;
+${COMMON}${LIGHT}
+${GRADE_GLSL}
+vec3 gradePicture(vec3 c) {
+  float y = luma(c);
+  if (uTod == 0) return mix(c, vec3(y), 0.1) * vec3(1.02, 0.88, 0.84) * 0.88;
+  if (uTod == 2) return mix(c, vec3(y), 0.15) * vec3(1.0, 0.78, 0.62) * 0.78;
+  if (uTod == 3) return mix(c, vec3(y), 0.72) * vec3(0.28, 0.36, 0.6) * 0.7;
+  return c;
+}
+
+void main() {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 p = (px - uRect.xy) / uRect.zw;
+  if (p.x < 0.0 || p.y < 0.0 || p.x >= 1.0 || p.y >= 1.0) {
+    vec2 uv = px / uRes - 0.5;
+    outColor = vec4(vec3(0.07, 0.063, 0.055) * (1.0 - dot(uv, uv) * 0.6), 1.0);
+    return;
+  }
+  vec2 artRes = uVariant == 1 ? vec2(uGrid) * PX : vec2(320.0, floor(320.0 * uRect.w / uRect.z));
+  vec2 ap = floor(p * artRes);
+  vec2 pq = (ap + 0.5) / artRes;
+  vec3 c;
+  {
+    // MERGE_PLAY_2 a4.1: the painting pulled towards the campaign reference's mean saturation and value (the (b) layer on
+    // top, the light, the weather and the hotspots are not graded)
+    vec3 base = gradePainting(texture(uPicture, p).rgb);
+    // ENGINE_2D_3C: a thing the ruler did not find on the painting, drawn by the (b) layer on top (then graded and lit with it)
+    if (uOverOn == 1) { vec4 o = texture(uOver, vec2(p.x, 1.0 - p.y)); base = mix(base, o.rgb, o.a); } // the art framebuffer runs bottom-up
+    c = gradePicture(base) + base * lightAt(p, false) * 1.05;
+    c = weather(c, ap, pq, false);
+    float aspect = uRect.z / uRect.w;
+    for (int i = 0; i < ${MAX_HOTSPOTS}; i++) {
+      if (i >= uHotCount) break;
+      vec4 h = uHot[i];
+      float d = length((p - h.xy) * vec2(aspect, 1.0));
+      int kind = int(h.z + 0.5), hot = int(h.w + 0.5);
+      if (hot == 0) continue; // MERGE_PLAY_2 a5: at rest no ring (the page draws a small dot); 1 every ring shown, 2 hovered, focused or picked
+      float r = kind == 2 ? 0.03 : 0.036;
+      float pulse = 0.5 + 0.5 * sin(uTime * 2.6 + float(i));
+      vec3 ring = kind == 1 ? vec3(0.95, 0.86, 0.55) : kind == 2 ? vec3(0.55, 0.85, 0.80) : BRONZE;
+      if (d < r) c = mix(c, ring, hot == 2 ? 0.28 : 0.06 + 0.06 * pulse);
+      if (abs(d - r) < 0.0035) c = mix(c, ring * 1.15, hot == 2 ? 1.0 : 0.75);
+      if (abs(d - r - 0.0055) < 0.0018) c *= 0.35;
+      if (hot == 2 && d > r && d < r + 0.03) c += ring * 0.25 * (1.0 - (d - r) / 0.03);
+    }
+  }
+  outColor = vec4(c, 1.0);
+}
+`;
+
+// ---- (b): the composed place, in passes ----
+/** The pixel of the place at its art resolution (16 px a cell): false outside the place. */
+const ART_PIXEL = `
 ivec4 cellData(ivec2 c) {
   c = clamp(c, ivec2(0), uGrid - 1);
   return ivec4(texelFetch(uCells, c, 0) * 255.0 + 0.5);
 }
+bool artPixel(out vec2 ap, out vec2 pq) {
+  vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
+  vec2 p = (px - uRect.xy) / uRect.zw;
+  ap = vec2(0.0); pq = vec2(0.0);
+  if (p.x < 0.0 || p.y < 0.0 || p.x >= 1.0 || p.y >= 1.0) return false;
+  vec2 artRes = vec2(uGrid) * PX;
+  ap = floor(p * artRes);
+  pq = (ap + 0.5) / artRes;
+  return true;
+}
+`;
 
+/** The base: the floor, the walls, the water, the sky (or the sketch's flat colours). State: (colour, sky) (light, 0). */
+/** SHADER_DIET_2: the base's ground, a pass before it — the floor's or the wall's material, evaluated once (water where
+ * the stream runs), and the noise the cell's kind reads: state (mc, sd) (bf, bn) for BASE_FRAGMENT. */
+const BASE_PREP_FRAGMENT = `${HEAD}${STATE_UNIFORMS}${STATE_WRITE}${COMMON}${MATERIAL}${ART_PIXEL}
+// ENGINE_2D_2: the stream's signed distance (cells; < 0 in the water)
+float streamD(vec2 g) {
+  float centre = uStream.x + 0.35 * sin(g.x * 0.55 + 1.3) + 0.2 * sin(g.x * 1.7);
+  return abs(g.y - centre) - uStream.y - (noise(g * 2.0) - 0.5) * 0.25;
+}
+
+// The material of a wall's pixel, as drawWall reads it: m, its coordinates and cell (unchanged when g, local, cell).
+void wallMaterial(int kind, int band, vec2 g, vec2 local, ivec2 cell, inout int m, inout vec2 mg, inout vec2 ml, inout ivec2 mcell) {
+  m = uMat[3];
+  if (kind == 2) return; // the top of a side wall
+  if (band == 0 && uLayout == 0) { m = 2; return; } // the beam under the roof
+  if (uMat[3] == 2) { m = 2; mg = vec2(g.y, g.x); ml = vec2(local.y, fract(g.x * 3.0)); mcell = ivec2(cell.y, int(floor(g.x * 3.0))); return; } // planks, upright
+  m = 1;
+}
+
+void main() {
+  vec2 pap, pq;
+  if (!artPixel(pap, pq)) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
+  vec2 g = pq * vec2(uGrid);
+  ivec2 cell = ivec2(floor(g)); vec2 local = fract(g);
+  vec2 ap = floor(g * PX); // as composedBase has it
+  ivec4 d = cellData(cell);
+  int kind = d.r, band = d.g;
+  if (uOverlay == 1) kind = 1; // ENGINE_2D_3C: no floor, walls or sky — the painting is the place
+  // the floor's or the wall's material, once: water where the stream runs, else the floor's (at half the battle map's
+  // scale: wider planks and flags) or the wall's
+  float sd = uStream.z > 0.0 ? streamD(g) : 1.0;
+  int bm = -1; vec2 bg = g, bl = local; ivec2 bc = cell;
+  if (uOverlay == 0 && kind == 0) {
+    if (uStream.z > 0.0 && sd < 0.0) bm = 3;
+    else { vec2 gf = uMat[0] == 2 ? g * vec2(1.0, 0.5) : g; bm = uMat[0]; bg = gf; bl = fract(gf); bc = ivec2(floor(gf)); }
+  } else if (uOverlay == 0 && (kind == 1 || kind == 2)) wallMaterial(kind, band, g, local, cell, bm, bg, bl, bc);
+  vec3 mc = bm >= 0 ? material(bm, bg, bl, bc) : vec3(0.0);
+  // the base's noise, once: up to three fbm values and one noise the cell's kind reads — the floor's heather and its snow
+  // or puddles, its road; the rock face's skyline, grain and seams; a roof's or a house front's; the far hills' line
+  bool hills = kind == 4 || kind > 7;
+  int need = kind == 5 ? 3 : kind == 0 ? 2 : hills ? 1 : 0;
+  vec3 bf = vec3(0.0);
+  for (int j = 0; j < 3 + ROLL; j++) {
+    if (j >= need) continue;
+    float v = fbm(kind == 5 ? (j == 0 ? vec2(g.x * 0.6, 3.0) : j == 1 ? g : g * 3.0) : kind == 0 ? (j == 0 ? g * 1.3 : uWeather == 3 ? g * 2.1 : g * 1.7 + 4.0) : vec2(g.x * 0.35, 7.0));
+    if (j == 0) bf.x = v; else if (j == 1) bf.y = v; else bf.z = v;
+  }
+  float bn = kind == 0 || kind == 6 || kind == 7 || hills ? noise(kind == 0 ? ap * 0.3 : kind == 6 ? vec2(ap.x * 0.5, ap.y * 2.0) : kind == 7 ? ap * 0.4 : ap * 0.2) : 0.0;
+  writeState(mc, floatBitsToUint(sd), bf, floatBitsToUint(bn));
+}
+`;
+
+const BASE_FRAGMENT = `${HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${COMMON}${ART_PIXEL}
 vec3 skyColor(float v, vec2 ap) {
   vec3 top = uTod == 0 ? vec3(0.20, 0.24, 0.42) : uTod == 1 ? vec3(0.30, 0.50, 0.78) : uTod == 2 ? vec3(0.17, 0.14, 0.30) : vec3(0.02, 0.03, 0.07);
   vec3 low = uTod == 0 ? vec3(0.95, 0.62, 0.48) : uTod == 1 ? vec3(0.70, 0.82, 0.93) : uTod == 2 ? vec3(0.92, 0.47, 0.28) : vec3(0.07, 0.10, 0.20);
@@ -83,39 +251,6 @@ vec3 skyColor(float v, vec2 ap) {
   return c;
 }
 
-vec3 ambientLight() {
-  vec3 a = uTod == 0 ? vec3(0.82, 0.72, 0.72) : uTod == 1 ? vec3(1.0, 0.98, 0.94) : uTod == 2 ? vec3(0.78, 0.6, 0.5) : vec3(0.44, 0.50, 0.76);
-  if (uLayout == 0) a = uTod == 3 ? vec3(0.24, 0.22, 0.24) + uAmbient * 0.22 : a * 0.62 + uAmbient * 0.1;
-  if (uLayout != 0) {
-    if (uWeather == 1) a *= 0.86;
-    if (uWeather == 2) a *= 0.8;
-    if (uWeather == 4) a *= 0.88;
-    if (uWeather == 3) a = a * 0.9 + vec3(0.04, 0.05, 0.07);
-  }
-  return a;
-}
-
-// ENGINE_2D_2: the stream's signed distance (cells; < 0 in the water)
-float streamD(vec2 g) {
-  float centre = uStream.x + 0.35 * sin(g.x * 0.55 + 1.3) + 0.2 * sin(g.x * 1.7);
-  return abs(g.y - centre) - uStream.y - (noise(g * 2.0) - 0.5) * 0.25;
-}
-// ENGINE_2D_2 Part 3: the sketch's flat colours — a distinct one per shape (material-like, so a painter reads timber,
-// stone, water), one per part of the place; a thing's dark parts (holes, iron, seams) one shade darker; flames orange.
-const vec3 SKETCH_SKY = vec3(0.74, 0.80, 0.88), SKETCH_FLAME = vec3(1.0, 0.62, 0.18), SKETCH_WATER = vec3(0.30, 0.47, 0.64), SKETCH_ROAD = vec3(0.72, 0.62, 0.44);
-vec3 sketchShape(int shape, int type) {
-  if (shape == 1) return vec3(0.50, 0.34, 0.20); if (shape == 2) return vec3(0.42, 0.30, 0.20); if (shape == 3) return vec3(0.50, 0.48, 0.45);
-  if (shape == 4) return vec3(0.58, 0.38, 0.20); if (shape == 5) return vec3(0.36, 0.37, 0.40); if (shape == 6) return vec3(0.64, 0.46, 0.27);
-  if (shape == 7) return vec3(0.30, 0.27, 0.24); if (shape == 8) return vec3(0.34, 0.31, 0.30); if (shape == 9) return vec3(0.60, 0.57, 0.53);
-  if (shape == 10) return vec3(0.66, 0.47, 0.28); if (shape == 11) return vec3(0.52, 0.33, 0.19); if (shape == 12) return vec3(0.57, 0.39, 0.22);
-  if (shape == 13) return vec3(0.68, 0.52, 0.31); if (shape == 14) return vec3(0.58, 0.58, 0.56); if (shape == 15) return vec3(0.44, 0.30, 0.19);
-  if (shape == 16) return vec3(0.62, 0.62, 0.60); if (shape == 17) return vec3(0.48, 0.35, 0.24); if (shape == 18) return vec3(0.66, 0.66, 0.63);
-  if (shape == 19) return vec3(0.27, 0.42, 0.22); if (shape == 20) return uMat[1] == 2 ? vec3(0.50, 0.36, 0.22) : vec3(0.53, 0.51, 0.47); if (shape == 21) return vec3(0.60, 0.41, 0.22);
-  if (shape == 22) return vec3(0.47, 0.33, 0.22); if (shape == 23) return vec3(0.72, 0.70, 0.66); if (shape == 24) return vec3(0.64, 0.31, 0.27);
-  if (type <= 3) return vec3(0.52, 0.50, 0.47); // an opening's frame
-  if (type == 6) return vec3(0.55, 0.55, 0.53); // a cairn or a post
-  return type == 5 ? vec3(0.56, 0.44, 0.30) : vec3(0.60, 0.48, 0.32);
-}
 vec3 sketchCell(int kind, int band, vec3 detail) {
   float tone = luma(detail) < 0.14 ? 0.55 : 1.0;
   if (kind == 1 || kind == 2) return (uLayout == 0 ? (band == 0 ? vec3(0.30, 0.20, 0.12) : vec3(0.47, 0.32, 0.19)) : vec3(0.44, 0.45, 0.48)) * (kind == 2 ? 0.8 : 1.0);
@@ -165,14 +300,6 @@ vec3 drawFloor(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 mc, float 
   return c;
 }
 
-// The material of a wall's pixel, as drawWall reads it: m, its coordinates and cell (unchanged when g, local, cell).
-void wallMaterial(int kind, int band, vec2 g, vec2 local, ivec2 cell, inout int m, inout vec2 mg, inout vec2 ml, inout ivec2 mcell) {
-  m = uMat[3];
-  if (kind == 2) return; // the top of a side wall
-  if (band == 0 && uLayout == 0) { m = 2; return; } // the beam under the roof
-  if (uMat[3] == 2) { m = 2; mg = vec2(g.y, g.x); ml = vec2(local.y, fract(g.x * 3.0)); mcell = ivec2(cell.y, int(floor(g.x * 3.0))); return; } // planks, upright
-  m = 1;
-}
 vec3 drawWall(int kind, int band, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 mc, out bool sky) {
   sky = false;
   int m = uMat[3];
@@ -253,21 +380,75 @@ vec3 drawHorizon(ivec4 d, vec2 g, vec2 local, ivec2 cell, vec2 ap, vec3 bf, floa
   return c;
 }
 
-// A prop's colour (alpha 0 where the floor shows through); emit: its own light.
+vec3 composedBase(vec2 pq, vec3 mc, float sd, vec3 bf, float bn, out vec3 emit, out bool sky) {
+  emit = vec3(0.0); sky = false;
+  vec2 g = pq * vec2(uGrid);
+  ivec2 cell = ivec2(floor(g)); vec2 local = fract(g);
+  vec2 ap = floor(g * PX);
+  ivec4 d = cellData(cell);
+  int kind = d.r, band = d.g;
+  if (uOverlay == 1) kind = 1; // ENGINE_2D_3C: no floor, walls or sky — the painting is the place
+  vec3 c;
+  bool horizon = false;
+  if (uOverlay == 1) { sky = true; c = vec3(0.0); }
+  else if (kind == 3) { sky = true; c = vec3(0.0); }
+  else if (kind == 0) c = drawFloor(d, g, local, cell, ap, mc, sd, bf, bn);
+  else if (kind == 1 || kind == 2) c = drawWall(kind, band, g, local, cell, ap, mc, sky);
+  else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, bf, sky);
+  else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, bn, sky, emit);
+  else { c = drawHorizon(d, g, local, cell, ap, bf, bn, sky); horizon = !sky; }
+  // the sky's colour, once: the sky itself, or the haze the far hills take from it
+  float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y);
+  vec3 skyC = horizon || (sky && uOverlay == 0) ? skyColor(horizon ? 1.0 : (pq.y - top) / max(0.01, bottom - top), ap) : vec3(0.0);
+  if (horizon) c = mix(c, skyC, 0.35);
+  if (uSketch == 1 && !sky) { c = kind == 0 ? sketchFloor(d, sd) : sketchCell(kind, band, c); emit = vec3(0.0); }
+  if (sky && uOverlay == 0) { c = uSketch == 1 ? SKETCH_SKY : skyC; emit = c; c = vec3(0.0); }
+  return c;
+}
+
+void main() {
+  vec2 ap, pq;
+  if (!artPixel(ap, pq)) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
+  uvec4 s0 = stateAt(uIn0), s1 = stateAt(uIn1); // the ground's material and noise (BASE_PREP)
+  vec3 emit; bool sky;
+  vec3 c = composedBase(pq, stateRgb(s0), uintBitsToFloat(s0.a), stateRgb(s1), uintBitsToFloat(s1.a), emit, sky);
+  writeState(c, sky ? 1u : 0u, emit, 0u);
+}
+`;
+
+// ENGINE_2D_2 Part 3: the sketch's flat colour of a thing (SHADER_DIET_2: the shapes' colours in a table, the same ones)
+const SKETCH_SHAPE = `
+const vec3 SKETCH_SHAPE[24] = vec3[24](vec3(0.50, 0.34, 0.20), vec3(0.42, 0.30, 0.20), vec3(0.50, 0.48, 0.45), vec3(0.58, 0.38, 0.20),
+  vec3(0.36, 0.37, 0.40), vec3(0.64, 0.46, 0.27), vec3(0.30, 0.27, 0.24), vec3(0.34, 0.31, 0.30), vec3(0.60, 0.57, 0.53), vec3(0.66, 0.47, 0.28),
+  vec3(0.52, 0.33, 0.19), vec3(0.57, 0.39, 0.22), vec3(0.68, 0.52, 0.31), vec3(0.58, 0.58, 0.56), vec3(0.44, 0.30, 0.19), vec3(0.62, 0.62, 0.60),
+  vec3(0.48, 0.35, 0.24), vec3(0.66, 0.66, 0.63), vec3(0.27, 0.42, 0.22), vec3(0.53, 0.51, 0.47), vec3(0.60, 0.41, 0.22), vec3(0.47, 0.33, 0.22),
+  vec3(0.72, 0.70, 0.66), vec3(0.64, 0.31, 0.27));
+vec3 sketchShape(int shape, int type) {
+  if (shape == 20 && uMat[1] == 2) return vec3(0.50, 0.36, 0.22); // a fence of wood
+  if (shape >= 1 && shape <= 24) return SKETCH_SHAPE[shape - 1];
+  if (type <= 3) return vec3(0.52, 0.50, 0.47); // an opening's frame
+  if (type == 6) return vec3(0.55, 0.55, 0.53); // a cairn or a post
+  return type == 5 ? vec3(0.56, 0.44, 0.30) : vec3(0.60, 0.48, 0.32);
+}
+`;
+
+/** The props' own drawing (things that take no shape, or a back opening's square or wide frame), in two parts — a pass
+ * each: the openings (a back opening, a gap or threshold, a waymark) and the objects (one-cell things, features). */
+const OWN_COMMENT = `// A prop's colour (alpha 0 where the floor shows through); emit: its own light.
 // ENGINE_2D_2: shape — a recorded shape word draws the thing as that shape (shapes-glsl.ts); a back opening takes
 // a door's square frame or a gate's wide one with its portcullis.
 // SHADER_DIET_1: the prop names its material (tM …, shapes-glsl.ts) and reads its flames from flamesAt; the caller
-// evaluates the material once, after the taps.
-vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec2 g, ivec2 cell, out vec3 emit) {
+// evaluates the material once, after the taps. SHADER_DIET_2: this is the props' own drawing (props-own); a thing that
+// takes its shape is drawn by its family's pass (drawProp below, drawShapeGlsl).
+`;
+const OWN_PRELUDE = (flames: boolean) => `vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec2 g, ivec2 cell, out vec3 emit) {
   emit = vec3(0.0);
   tM = -1; tCell = cell; tX = vec4(-1.0);
   int cover = uMat[1], wall = uMat[3];
   bool lit = state == 3, unlit = state == 4, burning = state == 5, broken = state == 6, open = state == 1, closed = state == 2;
-  bool drawn = shape > 0 && (type >= 4 || ((type == 1 || type == 2 || type == 3) && shape != 3 && shape != 4 && shape != 5));
-  flamesAt(drawn, type, shape, state, a, size);
-  float h2 = hash(floor(a / 2.0) + seed), h3 = hash(floor(a / 3.0) + seed);
-  if (drawn) return drawShape(shape, state, seed, a, size, g, h2, h3, emit);
-  if (type == 0) { // an opening in the back: an arch in its frame (a door: square; a gate: wide, with a portcullis)
+${flames ? "  flamesAt(type, shape, state, a, size);\n" : ""}  float h2 = hash(floor(a / 2.0) + seed), h3 = hash(floor(a / 3.0) + seed);
+`;
+const OWN_OPENINGS = `  if (type == 0) { // an opening in the back: an arch in its frame (a door: square; a gate: wide, with a portcullis)
     vec2 q = a - vec2(size.x * 0.5, 0.0);
     bool square = shape == 4, gate = shape == 5;
     float hw = size.x * (gate ? 0.42 : square ? 0.28 : 0.34); float top = size.y * (square ? 0.3 : 0.18);
@@ -316,7 +497,7 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
       if (q.y > -14.0 && q.y < -10.0 && q.x > -1.5 && q.x < 6.0) return mat(2, g, 1.0);
       return vec4(0.0);
     }
-    for (int i = 0; i < 3 + ROLL; i++) {
+    for (int i = 0; i < 3; i++) { // unrolled: no loop inside the things' loop
       vec2 c = vec2(float(i - 1) * 1.5, -3.0 - float(i) * 4.0); float r = 4.5 - float(i);
       if (length((q - c) * vec2(1.0, 1.3)) < r) {
         float lit2 = clamp(dot(normalize(vec3(q - c, r)), normalize(vec3(-0.5, -0.6, 0.7))), 0.0, 1.0);
@@ -325,7 +506,10 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
     }
     return vec4(0.0);
   }
-  if (type == 4) { // an object on one cell
+  return vec4(0.0);
+}
+`;
+const OWN_OBJECTS = `  if (type == 4) { // an object on one cell
     vec2 q = a - vec2(8.0, 16.0);
     if (lit || unlit) { // a lantern on a post
       if (abs(q.x) < 1.0 && q.y > -10.0) return mat(2, g, 0.7);
@@ -386,88 +570,143 @@ vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec
   return vec4(0.0);
 }
 
-vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
-  emit = vec3(0.0); sky = false;
+`;
+/** The own parts' things: the openings' types (the objects' pass draws every other type, as drawProp's last branch did). */
+const OPENING_TYPES = "type == 0 || type == 1 || type == 2 || type == 3 || type == 6";
+
+/** A thing takes its shape's drawing (drawShape) or the props' own: as the one program decided it. */
+const DRAWN = "shape > 0 && (type >= 4 || ((type == 1 || type == 2 || type == 3) && shape != 3 && shape != 4 && shape != 5))";
+const familyTest = (family: number) => {
+  const has = (codes: readonly number[]) => codes.map((code) => `shape == ${code}`).join(" || ");
+  if (family < SHAPE_FAMILIES.length - 1) return `(${DRAWN}) && (${has(SHAPE_FAMILIES[family])})`;
+  return `(${DRAWN}) && !(${has(SHAPE_FAMILIES.slice(0, -1).flat())})`; // the last family: its shapes, and any other code
+};
+
+/** The things' state between passes (four RGBA32UI, passes.ts), the last replacement R's and the shadows':
+ * s0 = (R's colour: the drawn colour, or the mix colour of its material; R + 1 | M << 5 — M the things whose shadow
+ * falls on the pixel, bits by index), s1 = (R's light; the material's mix amount), s2 = (the material's g, l),
+ * s3 = (its factors; its material + 1 | what is done to it after (0 nothing, 1 the picked brightening, 2 the sketch's
+ * colour) << 8 | its flame (the sketch) << 10 | shape << 11 | type << 16 | the cell is a plank's << 19 | plank << 20).
+ * The figures pass evaluates R's material once (MATERIAL) — no things pass carries it. */
+const THINGS_STATE = `
+uint shapeCode(int shape) { return shape >= 1 && shape <= 24 ? uint(shape) : 0u; } // sketchShape: 0 as any other code
+`;
+
+type ThingsPass = { own: "openings" | "objects" } | { family: number };
+/** A things pass: the props' own drawing (openings or objects), or a shape family's. Over the chain so far it adds its
+ * things, in the props' order (THINGS_STATE). SHADER_DIET_2: the props and their taps are one loop (the props × 6 taps,
+ * the thing's last tap finishing it), so no loop holds another and drawProp is compiled once. */
+function propsFragment(pass: ThingsPass): string {
+  const test = "own" in pass ? `!(${DRAWN}) && ${pass.own === "openings" ? "" : "!"}(${OPENING_TYPES})` : familyTest(pass.family);
+  const drawing = "own" in pass
+    ? pass.own === "openings" ? `${OWN_COMMENT}${OWN_PRELUDE(false)}${OWN_OPENINGS}` : `${flamesGlsl(true)}\n${OWN_COMMENT}${OWN_PRELUDE(true)}${OWN_OBJECTS}`
+    : `${flamesGlsl(false, SHAPE_FAMILIES[pass.family])}
+${drawShapeGlsl(SHAPE_FAMILIES[pass.family])}
+vec4 drawProp(int type, int state, int shape, float seed, vec2 a, vec2 size, vec2 g, ivec2 cell, out vec3 emit) {
+  emit = vec3(0.0);
+  tM = -1; tCell = cell; tX = vec4(-1.0);
+  flamesAt(type, shape, state, a, size);
+  float h2 = hash(floor(a / 2.0) + seed), h3 = hash(floor(a / 3.0) + seed);
+  return drawShape(shape, state, seed, a, size, g, h2, h3, emit);
+}
+`;
+  return `${HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${COMMON}${ART_PIXEL}${SHAPE_KIT}${THINGS_STATE}${drawing}
+void main() {
+  vec2 ap, pq;
+  if (!artPixel(ap, pq)) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
   vec2 g = pq * vec2(uGrid);
   ivec2 cell = ivec2(floor(g)); vec2 local = fract(g);
-  vec2 ap = floor(g * PX);
-  ivec4 d = cellData(cell);
-  int kind = d.r, band = d.g;
-  if (uOverlay == 1) kind = 1; // ENGINE_2D_3C: no floor, walls or sky — the painting is the place
-  // the floor's or the wall's material, once: water where the stream runs, else the floor's (at half the battle map's
-  // scale: wider planks and flags) or the wall's
-  float sd = uStream.z > 0.0 ? streamD(g) : 1.0;
-  int bm = -1; vec2 bg = g, bl = local; ivec2 bc = cell;
-  if (uOverlay == 0 && kind == 0) {
-    if (uStream.z > 0.0 && sd < 0.0) bm = 3;
-    else { vec2 gf = uMat[0] == 2 ? g * vec2(1.0, 0.5) : g; bm = uMat[0]; bg = gf; bl = fract(gf); bc = ivec2(floor(gf)); }
-  } else if (uOverlay == 0 && (kind == 1 || kind == 2)) wallMaterial(kind, band, g, local, cell, bm, bg, bl, bc);
-  vec3 mc = bm >= 0 ? material(bm, bg, bl, bc) : vec3(0.0);
-  // the base's noise, once: up to three fbm values and one noise the cell's kind reads — the floor's heather and its snow
-  // or puddles, its road; the rock face's skyline, grain and seams; a roof's or a house front's; the far hills' line
-  bool hills = kind == 4 || kind > 7;
-  int need = kind == 5 ? 3 : kind == 0 ? 2 : hills ? 1 : 0;
-  vec3 bf = vec3(0.0);
-  for (int j = 0; j < 3 + ROLL; j++) {
-    if (j >= need) continue;
-    float v = fbm(kind == 5 ? (j == 0 ? vec2(g.x * 0.6, 3.0) : j == 1 ? g : g * 3.0) : kind == 0 ? (j == 0 ? g * 1.3 : uWeather == 3 ? g * 2.1 : g * 1.7 + 4.0) : vec2(g.x * 0.35, 7.0));
-    if (j == 0) bf.x = v; else if (j == 1) bf.y = v; else bf.z = v;
-  }
-  float bn = kind == 0 || kind == 6 || kind == 7 || hills ? noise(kind == 0 ? ap * 0.3 : kind == 6 ? vec2(ap.x * 0.5, ap.y * 2.0) : kind == 7 ? ap * 0.4 : ap * 0.2) : 0.0;
-  vec3 c;
-  bool horizon = false;
-  if (uOverlay == 1) { sky = true; c = vec3(0.0); }
-  else if (kind == 3) { sky = true; c = vec3(0.0); }
-  else if (kind == 0) c = drawFloor(d, g, local, cell, ap, mc, sd, bf, bn);
-  else if (kind == 1 || kind == 2) c = drawWall(kind, band, g, local, cell, ap, mc, sky);
-  else if (kind == 5) c = drawRockFace(band, g, local, cell, ap, bf, sky);
-  else if (kind == 6 || kind == 7) c = drawRoofOrHouse(kind, band, g, local, cell, ap, bn, sky, emit);
-  else { c = drawHorizon(d, g, local, cell, ap, bf, bn, sky); horizon = !sky; }
-  // the sky's colour, once: the sky itself, or the haze the far hills take from it
-  float top = 0.0; float bottom = float(uBackRows) / float(uGrid.y);
-  vec3 skyC = horizon || (sky && uOverlay == 0) ? skyColor(horizon ? 1.0 : (pq.y - top) / max(0.01, bottom - top), ap) : vec3(0.0);
-  if (horizon) c = mix(c, skyC, 0.35);
-  if (uSketch == 1 && !sky) { c = kind == 0 ? sketchFloor(d, sd) : sketchCell(kind, band, c); emit = vec3(0.0); }
-  if (sky && uOverlay == 0) { c = uSketch == 1 ? SKETCH_SKY : skyC; emit = c; c = vec3(0.0); }
-  // props, back to front; each casts a short shadow on the floor. SHADER_DIET_1: the taps (k: the pixel, its four
-  // neighbours for the outline, the shadow's offset) run in a loop the compiler keeps (6 + ROLL), so drawProp is compiled
-  // once; no break inside it (a break in a loop inside a loop makes ANGLE ask Direct3D 11 for its slowest optimisation).
-  for (int i = 0; i < ${MAX_PROPS}; i++) {
+  int kind = uOverlay == 1 ? 1 : cellData(cell).r; // ENGINE_2D_3C: over a painting no floor (no shadow on it)
+  uvec4 s0 = uvec4(0u), s1 = uvec4(0u), s2 = uvec4(0u), s3 = uvec4(0u);
+  if (uChain == 1) { s0 = stateAt(uIn0); s1 = stateAt(uIn1); s2 = stateAt(uIn2); s3 = stateAt(uIn3); }
+  uint M = s0.a >> 5u;
+  // a thing's taps (k: the pixel, its four neighbours for the outline, the shadow's offset), then what it does
+  vec4 p = vec4(0.0); vec3 e = vec3(0.0); bool edge = false, shade = false, done = false;
+  int pm = -1; vec2 pg = g, pl = local; ivec2 pc = cell; vec3 pk = vec3(1.0); vec4 px = vec4(-1.0);
+  for (int j = 0; j < ${MAX_PROPS * 6} + ROLL; j++) {
+    int i = j / 6, k = j - i * 6;
     if (i >= uPropCount) break;
     vec4 r = uProp[i]; vec4 b = uPropB[i];
     vec2 size = r.zw * PX;
     vec2 a = floor((g - r.xy) * PX) + 0.5;
-    if (a.x < -3.0 || a.y < -2.0 || a.x > size.x + 2.0 || a.y > size.y + 2.0) continue;
     int type = int(b.x + 0.5), state = int(b.y + 0.5), hot = int(b.w + 0.5), shape = int(uPropC[i].x + 0.5);
-    bool within = a.x >= 0.0 && a.y >= 0.0 && a.x < size.x && a.y < size.y;
-    vec4 p = vec4(0.0); vec3 e = vec3(0.0); bool edge = false, shade = false, done = false;
-    int pm = -1; vec2 pg = g, pl = local; ivec2 pc = cell; vec3 pk = vec3(1.0); vec4 px = vec4(-1.0);
-    for (int k = 0; k < 6 + ROLL; k++) {
-      if (done || (k > 0 && type < 4) || (k == 5 && (kind != 0 || edge || a.y <= size.y * 0.5 || uSketch == 1)) || (k > 0 && k < 5 && edge)) continue;
+    if (a.x < -3.0 || a.y < -2.0 || a.x > size.x + 2.0 || a.y > size.y + 2.0) continue;
+    if (!(${test})) continue; // another pass draws it
+    if (k == 0) { p = vec4(0.0); e = vec3(0.0); edge = false; shade = false; done = false; pm = -1; pg = g; pl = local; pc = cell; pk = vec3(1.0); px = vec4(-1.0); }
+    if (!(done || (k > 0 && type < 4) || (k == 5 && (kind != 0 || edge || a.y <= size.y * 0.5 || uSketch == 1)) || (k > 0 && k < 5 && edge))) {
       vec2 o = k == 0 ? vec2(0.0) : k == 1 ? vec2(1.0, 0.0) : k == 2 ? vec2(-1.0, 0.0) : k == 3 ? vec2(0.0, 1.0) : k == 4 ? vec2(0.0, -1.0) : vec2(-2.0, -1.0);
       vec2 n = a + o;
-      if (n.x < 0.0 || n.y < 0.0 || n.x >= size.x || n.y >= size.y) continue;
-      vec3 e2;
-      vec4 col = drawProp(type, state, shape, b.z, n, size, g, cell, e2);
-      if (k == 0) { p = col; e = e2; done = p.a > 0.0; pm = tM; pg = tG; pl = tL; pc = tCell; pk = tK; px = tX; }
-      else if (k < 5) edge = col.a > 0.0;
-      else shade = col.a > 0.0;
+      if (n.x >= 0.0 && n.y >= 0.0 && n.x < size.x && n.y < size.y) {
+        vec3 e2;
+        vec4 col = drawProp(type, state, shape, b.z, n, size, g, cell, e2);
+        if (k == 0) { p = col; e = e2; done = p.a > 0.0; pm = tM; pg = tG; pl = tL; pc = tCell; pk = tK; px = tX; }
+        else if (k < 5) edge = col.a > 0.0;
+        else shade = col.a > 0.0;
+      }
     }
-    // the pixel's material, evaluated once: the drawing only named it
-    if (p.a > 0.0 && pm >= 0) { p.rgb = material(pm, pg, pl, pc) * pk.x * pk.y * pk.z; if (px.w >= 0.0) p.rgb = mix(p.rgb, px.rgb, px.w); }
-    if (shade) c *= 0.6;
-    if (edge) { c = vec3(0.05, 0.04, 0.035); emit = vec3(0.0); sky = false; }
-    if (!within) continue;
-    if (p.a > 0.0 && uSketch == 1) { bool fl = dot(e, vec3(1.0)) > 0.0; c = fl ? SKETCH_FLAME : sketchShape(shape, type) * (luma(p.rgb) < 0.12 ? 0.5 : 1.0); emit = vec3(0.0); sky = false; continue; }
-    if (p.a > 0.0) { c = p.rgb; emit = e; sky = false; if (hot == 2) c = c * 1.25 + BRONZE * 0.12; }
-    if (hot > 0 && uSketch == 0) {
-      float hedge = min(min(a.x, size.x - a.x), min(a.y, size.y - a.y));
-      bool corner = (a.x < 4.0 || a.x > size.x - 4.0) && (a.y < 4.0 || a.y > size.y - 4.0);
-      if (hedge < 1.0 && (hot == 2 || corner)) { c = BRONZE * (hot == 2 ? 1.15 : 0.75 + 0.25 * sin(uTime * 3.0)); emit = hot == 2 ? BRONZE * 0.4 : vec3(0.0); sky = false; }
+    if (k < 5) continue;
+    // SHADER_DIET_2: what this thing does to the pixel below it, as one step: a shade (c *= 0.6, kept in M) or a
+    // replacement (the last one wins: R, its colour or material, its light) — the same order as one program's loop
+    bool within = a.x >= 0.0 && a.y >= 0.0 && a.x < size.x && a.y < size.y;
+    bool rep = false, drawn = false; uint op = 0u; vec3 rc = vec3(0.0), re = vec3(0.0);
+    if (shade) M |= 1u << uint(i);
+    if (edge) { rep = true; rc = vec3(0.05, 0.04, 0.035); re = vec3(0.0); }
+    if (within) {
+      if (p.a > 0.0 && uSketch == 1) { rep = true; drawn = true; op = 2u; re = vec3(0.0); }
+      else {
+        if (p.a > 0.0) { rep = true; drawn = true; op = hot == 2 ? 1u : 0u; re = e; }
+        if (hot > 0 && uSketch == 0) {
+          float hedge = min(min(a.x, size.x - a.x), min(a.y, size.y - a.y));
+          bool corner = (a.x < 4.0 || a.x > size.x - 4.0) && (a.y < 4.0 || a.y > size.y - 4.0);
+          if (hedge < 1.0 && (hot == 2 || corner)) { rep = true; drawn = false; op = 0u; rc = BRONZE * (hot == 2 ? 1.15 : 0.75 + 0.25 * sin(uTime * 3.0)); re = hot == 2 ? BRONZE * 0.4 : vec3(0.0); }
+        }
+      }
+    }
+    if (rep) {
+      bool m = drawn && pm >= 0;
+      bool plank = m && pc != cell;
+      uint f = uint(m ? pm + 1 : 0) | op << 8u | uint(dot(e, vec3(1.0)) > 0.0) << 10u | shapeCode(shape) << 11u | uint(clamp(type, 0, 7)) << 16u
+        | uint(plank) << 19u | uint(plank ? clamp(pc.x + 128, 0, 255) : 0) << 20u;
+      s0 = uvec4(floatBitsToUint(m ? px.rgb : drawn ? p.rgb : rc), uint(i + 1));
+      s1 = uvec4(floatBitsToUint(re), floatBitsToUint(m ? px.w : -1.0));
+      s2 = m ? floatBitsToUint(vec4(pg, pl)) : uvec4(0u);
+      s3 = uvec4(m ? floatBitsToUint(pk) : uvec3(0u), f);
     }
   }
+  o0 = uvec4(s0.rgb, (s0.a & 31u) | M << 5u); o1 = s1; o2 = s2; o3 = s3;
+}
+`;
+}
+
+/** The figures: the things resolved over the base — the last replacement R (its material evaluated here, once, and what
+ * is done to it after: THINGS_STATE), then the shadows after it, in order — then the people (none in the sketch). State
+ * as the base's. */
+const FIGURES_FRAGMENT = `${HEAD}${STATE_UNIFORMS}${STATE_WRITE}${STATE_READ}${COMMON}${MATERIAL}${FIGURE}${ART_PIXEL}${SKETCH_SHAPE}
+void main() {
+  vec2 ap, pq;
+  if (!artPixel(ap, pq)) { writeState(vec3(0.0), 0u, vec3(0.0), 0u); return; }
+  vec2 g = pq * vec2(uGrid);
+  uvec4 b0 = stateAt(uBase0), t0 = stateAt(uIn0), t1 = stateAt(uIn1);
+  vec3 c = stateRgb(b0), emit = stateRgb(stateAt(uBase1)); bool sky = b0.a == 1u;
+  int R = int(t0.a & 31u) - 1; uint M = t0.a >> 5u;
+  if (R >= 0) {
+    uvec4 t2 = stateAt(uIn2), t3 = stateAt(uIn3);
+    uint f = t3.a;
+    int pm = int(f & 255u) - 1; uint op = (f >> 8u) & 3u;
+    vec3 col = stateRgb(t0);
+    if (pm >= 0) {
+      ivec2 pc = ((f >> 19u) & 1u) == 1u ? ivec2(int((f >> 20u) & 255u) - 128, 0) : ivec2(floor(g));
+      vec4 lg = uintBitsToFloat(t2); vec3 pk = stateRgb(t3); float pw = uintBitsToFloat(t1.a);
+      col = material(pm, lg.xy, lg.zw, pc) * pk.x * pk.y * pk.z;
+      if (pw >= 0.0) col = mix(col, stateRgb(t0), pw);
+    }
+    if (op == 1u) col = col * 1.25 + BRONZE * 0.12;
+    if (op == 2u) col = ((f >> 10u) & 1u) == 1u ? SKETCH_FLAME : sketchShape(int((f >> 11u) & 31u), int((f >> 16u) & 7u)) * (luma(col) < 0.12 ? 0.5 : 1.0);
+    c = col; emit = stateRgb(t1); sky = false;
+  }
+  for (int i = 0; i < ${MAX_PROPS} + ROLL; i++) if (i > R && ((M >> uint(i)) & 1u) == 1u) c *= 0.6;
   // people (none in the sketch)
-  for (int i = 0; i < ${MAX_FIGURES}; i++) {
+  for (int i = 0; i < ${MAX_FIGURES} + ROLL; i++) {
     if (i >= uFigCount || uSketch == 1) break;
     vec4 f = uFig[i]; vec4 fb = uFigB[i];
     vec2 a = floor((g - f.xy) * PX);
@@ -478,66 +717,27 @@ vec3 composed(vec2 pq, out vec3 emit, out bool sky) {
     vec4 col = figureColor(ivec2(a), int(f.z + 0.5), false, false, int(fb.x + 0.5), fb.y);
     if (col.a > 0.0) { c = col.rgb; emit = vec3(0.0); sky = false; }
   }
-  return c;
+  writeState(c, sky ? 1u : 0u, emit, 0u);
+}
+`;
+
+/** The light: the kind's ambient and the lights, the weather, the palette (none in the sketch); over a painting
+ * (uOverlay) the things only, clear elsewhere. */
+const LIGHT_FRAGMENT = `${HEAD}${STATE_UNIFORMS}${STATE_READ}out vec4 outColor;
+${COMMON}${SNAP}
+vec3 ambientLight() {
+  vec3 a = uTod == 0 ? vec3(0.82, 0.72, 0.72) : uTod == 1 ? vec3(1.0, 0.98, 0.94) : uTod == 2 ? vec3(0.78, 0.6, 0.5) : vec3(0.44, 0.50, 0.76);
+  if (uLayout == 0) a = uTod == 3 ? vec3(0.24, 0.22, 0.24) + uAmbient * 0.22 : a * 0.62 + uAmbient * 0.1;
+  if (uLayout != 0) {
+    if (uWeather == 1) a *= 0.86;
+    if (uWeather == 2) a *= 0.8;
+    if (uWeather == 4) a *= 0.88;
+    if (uWeather == 3) a = a * 0.9 + vec3(0.04, 0.05, 0.07);
+  }
+  return a;
 }
 
-#endif
-
-// ---- both: light, weather, hotspots ----
-vec3 lightAt(vec2 p, bool banded) {
-  vec3 L = vec3(0.0);
-  float aspect = uRect.z / uRect.w;
-  for (int i = 0; i < ${MAX_LIGHTS}; i++) {
-    if (i >= uLightCount) break;
-    vec4 l = uLight[i]; vec4 lc = uLightC[i];
-    float d = length((p - l.xy) * vec2(aspect, 1.0));
-    float f = clamp(1.0 - d / l.z, 0.0, 1.0); f *= f;
-    float flick = 1.0 + l.w * 0.3 * sin(uTime * 11.0 + float(i) * 7.1) * sin(uTime * 6.3 + float(i) * 2.3);
-    if (banded) f = floor(f * 5.0) / 5.0;
-    L += mix(lc.rgb, vec3(1.0, 0.92, 0.8), 0.35) * lc.a * f * flick;
-  }
-  return L;
-}
-
-vec3 weather(vec3 c, vec2 ap, vec2 pq, bool banded) {
-  if (uLayout == 0 || uWeather == 0) return c;
-  float night = uTod == 3 ? 0.45 : 1.0;
-  if (uWeather == 1 || uWeather == 2) c = mix(c, vec3(luma(c)), 0.3);
-  if (uWeather == 2) {
-    float x = ap.x + floor(ap.y * 0.35);
-    float col = hash(vec2(x, 3.7));
-    if (col < 0.3) {
-      float len = 52.0 + col * 60.0;
-      float y = mod(ap.y + uTime * (110.0 + col * 120.0) + col * 500.0, len);
-      if (y < 4.0) c = mix(c, vec3(0.72, 0.78, 0.88) * night, 0.6 * (1.0 - y / 5.0));
-    }
-  }
-  if (uWeather == 3) {
-    vec2 q = ap + vec2(floor(sin(uTime * 0.8 + ap.y * 0.04) * 3.0), -floor(uTime * 16.0));
-    vec2 id = floor(q / 9.0); vec2 at = mod(q, 9.0);
-    vec2 spot = floor(vec2(hash(id), hash(id + 1.7)) * 7.0) + 1.0;
-    if (hash(id + 4.2) < 0.55 && at == spot) c = mix(c, vec3(0.95, 0.96, 1.0) * (uTod == 3 ? 0.6 : 1.0), 0.9);
-  }
-  if (uWeather == 4) {
-    float f = fbm(pq * vec2(3.0, 7.0) + vec2(uTime * 0.03, 0.0));
-    float dens = smoothstep(0.3, 0.75, f) * (0.5 + 0.4 * (1.0 - pq.y));
-    if (banded) dens = floor(dens * 4.0) / 4.0;
-    c = mix(c, (uTod == 3 ? vec3(0.16, 0.18, 0.24) : vec3(0.78, 0.79, 0.80)), dens * 0.8);
-  }
-  return c;
-}
-
-#if !COMPOSED
-${GRADE_GLSL}
-vec3 gradePicture(vec3 c) {
-  float y = luma(c);
-  if (uTod == 0) return mix(c, vec3(y), 0.1) * vec3(1.02, 0.88, 0.84) * 0.88;
-  if (uTod == 2) return mix(c, vec3(y), 0.15) * vec3(1.0, 0.78, 0.62) * 0.78;
-  if (uTod == 3) return mix(c, vec3(y), 0.72) * vec3(0.28, 0.36, 0.6) * 0.7;
-  return c;
-}
-#endif
-
+${LIGHT}
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 p = (px - uRect.xy) / uRect.zw;
@@ -546,54 +746,37 @@ void main() {
     outColor = vec4(vec3(0.07, 0.063, 0.055) * (1.0 - dot(uv, uv) * 0.6), 1.0);
     return;
   }
-  vec2 artRes = uVariant == 1 ? vec2(uGrid) * PX : vec2(320.0, floor(320.0 * uRect.w / uRect.z));
+  vec2 artRes = vec2(uGrid) * PX;
   vec2 ap = floor(p * artRes);
   vec2 pq = (ap + 0.5) / artRes;
   vec3 c;
-#if !COMPOSED
-  {
-    // MERGE_PLAY_2 a4.1: the painting pulled towards the campaign reference's mean saturation and value (the (b) layer on
-    // top, the light, the weather and the hotspots are not graded)
-    vec3 base = gradePainting(texture(uPicture, p).rgb);
-    // ENGINE_2D_3C: a thing the ruler did not find on the painting, drawn by the (b) layer on top (then graded and lit with it)
-    if (uOverOn == 1) { vec4 o = texture(uOver, vec2(p.x, 1.0 - p.y)); base = mix(base, o.rgb, o.a); } // the art framebuffer runs bottom-up
-    c = gradePicture(base) + base * lightAt(p, false) * 1.05;
-    c = weather(c, ap, pq, false);
-    float aspect = uRect.z / uRect.w;
-    for (int i = 0; i < ${MAX_HOTSPOTS}; i++) {
-      if (i >= uHotCount) break;
-      vec4 h = uHot[i];
-      float d = length((p - h.xy) * vec2(aspect, 1.0));
-      int kind = int(h.z + 0.5), hot = int(h.w + 0.5);
-      if (hot == 0) continue; // MERGE_PLAY_2 a5: at rest no ring (the page draws a small dot); 1 every ring shown, 2 hovered, focused or picked
-      float r = kind == 2 ? 0.03 : 0.036;
-      float pulse = 0.5 + 0.5 * sin(uTime * 2.6 + float(i));
-      vec3 ring = kind == 1 ? vec3(0.95, 0.86, 0.55) : kind == 2 ? vec3(0.55, 0.85, 0.80) : BRONZE;
-      if (d < r) c = mix(c, ring, hot == 2 ? 0.28 : 0.06 + 0.06 * pulse);
-      if (abs(d - r) < 0.0035) c = mix(c, ring * 1.15, hot == 2 ? 1.0 : 0.75);
-      if (abs(d - r - 0.0055) < 0.0018) c *= 0.35;
-      if (hot == 2 && d > r && d < r + 0.03) c += ring * 0.25 * (1.0 - (d - r) / 0.03);
-    }
+  uvec4 s0 = stateAt(uIn0);
+  vec3 base = stateRgb(s0), emit = stateRgb(stateAt(uIn1)); bool sky = s0.a == 1u;
+  if (uOverlay == 1) { // ENGINE_2D_3C: the things only, in daylight; clear where there is none
+    if (sky) { outColor = vec4(0.0); return; }
+    c = snapToPalette(uLut, base * vec3(1.0, 0.98, 0.94) + emit);
   }
-#else
-  {
-    vec3 emit; bool sky;
-    vec3 base = composed(pq, emit, sky);
-    if (uOverlay == 1) { // ENGINE_2D_3C: the things only, in daylight; clear where there is none
-      if (sky) { outColor = vec4(0.0); return; }
-      c = snapToPalette(uLut, base * vec3(1.0, 0.98, 0.94) + emit);
-    }
-    else if (uSketch == 1) c = sky ? SKETCH_SKY : base; // flat: no light, weather or palette snap
-    else {
-      c = sky ? emit : base * (ambientLight() + lightAt(pq, true)) + emit;
-      c = weather(c, ap, pq, true);
-      c = snapToPalette(uLut, c);
-    }
+  else if (uSketch == 1) c = sky ? SKETCH_SKY : base; // flat: no light, weather or palette snap
+  else {
+    c = sky ? emit : base * (ambientLight() + lightAt(pq, true)) + emit;
+    c = weather(c, ap, pq, true);
+    c = snapToPalette(uLut, c);
   }
-#endif
   outColor = vec4(c, 1.0);
 }
 `;
 
-/** The fragment source of one variant: (a) the painting with its light layer, (b) the composed place. */
-export const sceneFragment = (composed: boolean) => SCENE_FRAGMENT.replace("#version 300 es\n", `#version 300 es\n#define COMPOSED ${composed ? 1 : 0}\n`);
+export type ScenePass = PassSpec & { label: string; fragment: string };
+/** The composed place (b) and its sketch, pass by pass, in the order they are drawn (the renderer and gl-check chain
+ * them the same way): the base; the things (the props' own drawing, then each shape family); the figures; the light. */
+export function scenePasses(): ScenePass[] {
+  return [
+    { id: "ground", label: "the base's ground: the floor's or wall's material, its noise", fragment: BASE_PREP_FRAGMENT, kind: "state" },
+    { id: "base", label: "the base (floor, walls, water, sky)", fragment: BASE_FRAGMENT, kind: "state", keep: true },
+    { id: "props-openings", label: "the things' own drawing: openings, gaps, waymarks", fragment: propsFragment({ own: "openings" }), kind: "state", group: "things" },
+    { id: "props-objects", label: "the things' own drawing: objects, features", fragment: propsFragment({ own: "objects" }), kind: "state", group: "things" },
+    ...SHAPE_FAMILIES.map((codes, family) => ({ id: `props-${family + 1}`, label: `the shapes ${codes.join(", ")}`, fragment: propsFragment({ family }), kind: "state" as const, group: "things" })),
+    { id: "figures", label: "the things resolved, the figures", fragment: FIGURES_FRAGMENT, kind: "state" },
+    { id: "light", label: "the light, weather and palette", fragment: LIGHT_FRAGMENT, kind: "out" },
+  ];
+}

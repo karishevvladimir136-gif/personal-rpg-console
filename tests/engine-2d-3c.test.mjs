@@ -8,7 +8,7 @@ import { engineSceneState, placeRoleOf, rulerPlacedPois } from "../src/lib/live2
 import { engineRegionState, terrainOf, townCoastY, townLayout, townRiverY, townWaterOf, TOWN_WORDS } from "../src/lib/live2d/engine/region-state.ts";
 import { composeScene, overlayScene } from "../src/lib/live2d-gl/scene-compose.ts";
 import { sceneModel, sketchPositions } from "../src/lib/live2d-gl/scene-renderer.ts";
-import { SCENE_FRAGMENT } from "../src/lib/live2d-gl/scene-shader.ts";
+import { SCENE_FRAGMENT, scenePasses } from "../src/lib/live2d-gl/scene-shader.ts";
 import { REGION_FRAGMENT } from "../src/lib/live2d-gl/region-shader.ts";
 import { coastLine, riverCourse } from "../src/lib/live2d-gl/region-renderer.ts";
 import { themeOf } from "../src/lib/live2d-gl/themes.ts";
@@ -77,7 +77,7 @@ test("a lost thing is drawn by the (b) layer on top of the painting, centred on 
   // the shaders: (b) draws the things alone, clear elsewhere; (a) reads that layer bottom-up and blends it in before light
   assert.match(SCENE_FRAGMENT, /uniform int uOverlay;/);
   assert.match(SCENE_FRAGMENT, /texture\(uOver, vec2\(p\.x, 1\.0 - p\.y\)\)/);
-  assert.match(SCENE_FRAGMENT, /if \(sky\) \{ outColor = vec4\(0\.0\); return; \}/);
+  assert.match(scenePasses().find((pass) => pass.id === "light").fragment, /if \(sky\) \{ outColor = vec4\(0\.0\); return; \}/); // SHADER_DIET_2: (b)'s last pass
 });
 
 test("the 3C preview's placements agree with the rulers: found → ruler, lost → the sheet's point", () => {

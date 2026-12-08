@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { heldLinks, LINK_GIVE_UP_MS, startLink, sweepHeld, whenLinked } from "../src/lib/live2d-gl/link-guard.ts";
 import { createSceneRenderer } from "../src/lib/live2d-gl/scene-renderer.ts";
-import { sceneFragment } from "../src/lib/live2d-gl/scene-shader.ts";
+import { scenePasses } from "../src/lib/live2d-gl/scene-shader.ts";
 import { engineSceneState, placeRoleOf } from "../src/lib/live2d/engine/scene-state.ts";
 import { COAST_IDS, coastPois, coastRegionMap, coastSheet, coastSnapshot } from "../src/lib/ui/preview/coast-fixture.ts";
 
@@ -194,11 +194,12 @@ const coastScene = () => engineSceneState({ snapshot: coastSnapshot("en"), locat
   role: placeRoleOf({ regionMaps: [coastRegionMap("en")] }, COAST_IDS.gullhaven), language: "en" });
 const canvasOf = (gl) => ({ width: 300, height: 150, getContext: () => gl });
 const rect = { width: 320, height: 192, dpr: 1, x: 0, y: 0, w: 320, h: 192 };
-const composedSource = sceneFragment(true);
+// SHADER_DIET_2: (b) is a chain of passes, each linked through the guard; the chain is linked when every pass is
+const composedSources = new Set(scenePasses().map((pass) => pass.fragment));
 
 test("the scene renderer draws once its (b) program has linked", () => {
   const clock = { t: 0 };
-  const gl = fakeGl({ clock, linkMs: 0, big: (source) => source === composedSource });
+  const gl = fakeGl({ clock, linkMs: 0, big: (source) => composedSources.has(source) });
   const renderer = createSceneRenderer(canvasOf(gl), { sketch: true, preserve: true });
   const scene = coastScene();
   renderer.setScene(scene, "b");
@@ -212,7 +213,7 @@ test("the scene renderer draws once its (b) program has linked", () => {
 
 test("while the scene's (b) program compiles the renderer draws nothing, never touches it, and holds it when destroyed", () => {
   const clock = { t: 0 };
-  const gl = fakeGl({ clock, linkMs: Infinity, big: (source) => source === composedSource });
+  const gl = fakeGl({ clock, linkMs: Infinity, big: (source) => composedSources.has(source) });
   const renderer = createSceneRenderer(canvasOf(gl), { sketch: true, preserve: true });
   renderer.setScene(coastScene(), "b");
   renderer.setRect(rect);
@@ -221,7 +222,7 @@ test("while the scene's (b) program compiles the renderer draws nothing, never t
     assert.equal(renderer.status(), "linking");
     assert.deepEqual(waits(gl), [], "no LINK_STATUS, location, useProgram or delete on the unfinished program");
     renderer.destroy();
-    assert.equal(heldLinks(), 1, "released unfinished: held by the guard");
+    assert.equal(heldLinks(), composedSources.size, "released unfinished: every pass held by the guard");
     assert.deepEqual(waits(gl), []);
   } finally {
     clock.t = Infinity; // the compile ends (in the fake) and the sweep lets the program go
@@ -240,8 +241,8 @@ test("the place lifecycle never stays stuck: each idle step ends in done(), and 
   assert.equal((lifecycle.match(/await drawMapSketch\(/g) ?? []).length, 1);
   assert.equal((lifecycle.match(/await whenLinked\(renderer\.status\)/g) ?? []).length, 2);
   // the big programs go through the guard; none is linked and read synchronously any more
-  for (const [file, big] of [["scene-renderer.ts", "startLink(gl, SCENE_VERTEX, sceneFragment(composed))"], ["region-renderer.ts", "startLink(gl, SCENE_VERTEX, REGION_FRAGMENT)"],
-    ["battle-renderer.ts", "startLink(gl, VERTEX, FRAGMENT)"], ["effects-room.ts", "startLink(gl, VERTEX, FRAGMENT)"]]) {
+  for (const [file, big] of [["scene-renderer.ts", "linkPasses(gl, SCENE_VERTEX, PASSES.map((row) => row.fragment))"], ["region-renderer.ts", "linkPasses(gl, SCENE_VERTEX, PASSES.map((row) => row.fragment))"],
+    ["battle-renderer.ts", "linkPasses(gl, VERTEX, PASSES.map((row) => row.fragment))"], ["effects-room.ts", "linkPasses(gl, VERTEX, PASSES.map((row) => row.fragment))"]]) {
     const source = read(`src/lib/live2d-gl/${file}`);
     assert.ok(source.includes(big), `${file} links its big program through the guard`);
     assert.ok(!/deleteProgram\(program\)/.test(source), `${file} never deletes its big program itself`);

@@ -17,10 +17,13 @@
 //   --timeout   per program, in seconds (default 120): a link still running then is reported as "> N s" and its browser
 //               closed (a program still compiling cannot be deleted without waiting for it).
 //   --proxy-only  print the proxy table only (no browser).
+//   --png       write every frame as a PNG (and each pass's state), and per program a contact sheet: before | after |
+//               the diff mask per frame, then each pass; the count of pixels with a channel off by more than 8/255 is
+//               printed and listed in <folder>/sheets.md (SHADER_DIET_2 Part 3).
 //
 // The owner's run (the stage is closed by it): on the Windows machine with the RTX 5070, in the repository folder,
-//   node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-2b-hotfix
-// The budget: every program links in under 2 s on Direct3D 11.
+//   node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-3 --png <exports>\gl-png
+// The budget: every program and every pass links in under 2 s on Direct3D 11.
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -28,47 +31,53 @@ import { deflateSync } from "node:zlib";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { chainPlan, STATE_SAMPLERS, STATE_TEXTURES, STATE_UNIT } from "../src/lib/live2d-gl/passes.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // ---- the proxy: the expanded source size -----------------------------------------------------------------------------
 // Direct3D 11 (ANGLE → HLSL → the FXC compiler) inlines every function call and unrolls short loops before it
-// optimises, and its time grows faster than the code. The proxy counts the GLSL tokens of main() after every call is
-// inlined and every loop of at most UNROLL_LIMIT constant iterations is unrolled; a loop with a longer or a non-constant
-// bound counts once. Calibrated on the hotfix's own D3D11 measurements (claude/play-2b-hotfix f528635e, RTX 5070,
-// headless Edge; CALIBRATION below): the limit 6 orders those programs best (a limit of 4 cannot tell the 16 × 6 props
-// loop from one call, a limit of 8 makes the battle bigger than a program that took twice as long), and a power law
-// through them gives the seconds. The container cannot measure Direct3D 11: the proxy is the budget's stand-in here; the
-// owner's table is the proof.
+// optimises, and its time grows with the code. The proxy counts the GLSL tokens of main() after every call is inlined
+// and every loop of at most UNROLL_LIMIT constant iterations is unrolled; a loop with a longer or a non-constant bound
+// counts once. The limit 6 ordered the hotfix's programs best (a limit of 4 cannot tell the 16 × 6 props loop from one
+// call, a limit of 8 makes the battle bigger than a program that took twice as long). The container cannot measure
+// Direct3D 11: the proxy is the budget's stand-in here; the owner's table is the proof.
 export const UNROLL_LIMIT = 6;
-/** The hotfix's D3D11 link times (seconds) and the proxy of the source each was measured on (tokens, UNROLL_LIMIT 6). */
+// SHADER_DIET_2: calibrated on the owner's D3D11 table (docs/runs/shader-diet-1/owner-d3d11.md: RTX 5070 Laptop,
+// Edge, 2026-12-08; the hotfix f528635e and SHADER_DIET_1 4de588d6, each program's proxy as this file counts it).
+/** The fit: the battle's, the region's and the town's link times (seconds), before and after SHADER_DIET_1. */
 export const CALIBRATION = [
-  { name: "scene (a), the painting", tokens: 2953, seconds: 0.1 },
-  { name: "scene (b), drawProp stubbed", tokens: 38164, seconds: 4.6 },
-  { name: "scene (b), one drawProp, drawShape stubbed, material() trivial", tokens: 26485, seconds: 6.6 },
-  { name: "scene (b), one drawProp, drawShape stubbed", tokens: 102561, seconds: 58 },
-  { name: "the battle", tokens: 60428, seconds: 33.5 },
-  { name: "the region", tokens: 125483, seconds: 42 },
-  { name: "the battle room", tokens: 45334, seconds: 39 },
+  { name: "the battle (hotfix)", tokens: 60428, seconds: 20.93 },
+  { name: "the battle (SHADER_DIET_1)", tokens: 12987, seconds: 3.54 },
+  { name: "the region (hotfix)", tokens: 125483, seconds: 26.44 },
+  { name: "the region (SHADER_DIET_1)", tokens: 12676, seconds: 3.88 },
+  { name: "the town (hotfix)", tokens: 125483, seconds: 25.77 },
+  { name: "the town (SHADER_DIET_1)", tokens: 12676, seconds: 3.98 },
 ];
-/** Lower bounds the fit must not contradict (the hotfix stopped waiting). */
-export const CALIBRATION_BOUNDS = [
-  { name: "scene (b), whole", tokens: 1931062, seconds: 1500 },
-  { name: "scene (b), one drawProp with drawShape", tokens: 351250, seconds: 120 },
-  { name: "scene (b), 16 props × 6 taps, drawShape stubbed", tokens: 438928, seconds: 150 },
+/** The table's other rows, not fit points. Below the fit's range the small programs took 4–11× less than the fit says
+ * (its estimate there is an upper bound); the scene never linked (a lower bound); the room and the scene hold a loop
+ * over a table nesting a loop around more than a 2 s program (tableNests) — «not modelled». */
+export const CALIBRATION_CHECKS = [
+  { name: "the painted scene (hotfix)", tokens: 2953, seconds: 0.1, kind: "below the fit" },
+  { name: "the painted scene (SHADER_DIET_1)", tokens: 2327, seconds: 0.2, kind: "below the fit" },
+  { name: "the map's painting pass", tokens: 720, seconds: 0.04, kind: "below the fit" },
+  { name: "the blit", tokens: 151, seconds: 0.04, kind: "below the fit" },
+  { name: "the battle room (hotfix)", tokens: 45334, seconds: 19.79, kind: "not modelled" },
+  { name: "the battle room (SHADER_DIET_1)", tokens: 21615, seconds: 13.44, kind: "not modelled" },
+  { name: "the composed scene (SHADER_DIET_1)", tokens: 28873, seconds: 120, kind: "not modelled", bound: true },
+  { name: "the composed scene (hotfix)", tokens: 1931062, seconds: 120, kind: "lower bound", bound: true },
 ];
-/** seconds ≈ exp(a) · tokens^k, least squares in log–log over CALIBRATION. */
+/** seconds ≈ exp(a) · tokens^k, least squares in log–log over CALIBRATION; `from` its smallest program. */
 export const FIT = (() => {
   const xs = CALIBRATION.map((row) => Math.log(row.tokens)), ys = CALIBRATION.map((row) => Math.log(row.seconds));
   const mx = xs.reduce((s, v) => s + v, 0) / xs.length, my = ys.reduce((s, v) => s + v, 0) / ys.length;
   const k = xs.reduce((s, v, i) => s + (v - mx) * (ys[i] - my), 0) / xs.reduce((s, v) => s + (v - mx) ** 2, 0);
-  return { k, a: my - k * mx };
+  return { k, a: my - k * mx, from: Math.min(...CALIBRATION.map((row) => row.tokens)) };
 })();
 export const proxySeconds = (tokens) => Math.exp(FIT.a) * tokens ** FIT.k;
-/** The budget: 2 s on D3D11 by the fit. The fit's scatter is about ×3 in time, so the stage aims at half of it. */
+/** The budget: 2 s on D3D11 by the fit (within 1.5× of every fit point). */
 export const BUDGET_SECONDS = 2;
 export const BUDGET_TOKENS = Math.round(Math.exp((Math.log(BUDGET_SECONDS) - FIT.a) / FIT.k));
-export const TARGET_TOKENS = Math.round(Math.exp((Math.log(BUDGET_SECONDS / 2) - FIT.a) / FIT.k));
 
 /** Comments out, #if / #ifdef / #else / #endif resolved against the source's own #defines (and `defines`). */
 export function preprocess(source, defines = {}) {
@@ -121,9 +130,8 @@ const tripCount = (header) => {
   const m = header.join(" ").match(/^(?:int\s+)?(\w+)\s*=\s*(-?\d+)\s*;\s*(\w+)\s*(<=|<)\s*(-?\d+)\s*;/);
   return m && m[1] === m[3] ? Math.max(0, Number(m[5]) - Number(m[2]) + (m[4] === "<=" ? 1 : 0)) : null;
 };
-/** The proxy of a fragment source: main() with every call inlined and short constant loops unrolled, in tokens; and
- * the same per function (one inlined copy of it). `limit` the longest loop counted as unrolled. */
-export function expandedSize(source, { defines = {}, limit = UNROLL_LIMIT } = {}) {
+/** The source's tokens, its functions and the counted size of any span of it (calls inlined, short loops unrolled). */
+function expand(source, { defines = {}, limit = UNROLL_LIMIT } = {}) {
   const tokens = tokenize(preprocess(source, defines));
   const functions = new Map();
   let outside = 0;
@@ -164,8 +172,78 @@ export function expandedSize(source, { defines = {}, limit = UNROLL_LIMIT } = {}
     return memo.get(name);
   };
   if (!functions.has("main")) throw new Error("no main()");
+  return { tokens, functions, outside, span, costOf };
+}
+/** The proxy of a fragment source: main() with every call inlined and short constant loops unrolled, in tokens; and
+ * the same per function (one inlined copy of it). `limit` the longest loop counted as unrolled. */
+export function expandedSize(source, options = {}) {
+  const { tokens, functions, outside, costOf } = expand(source, options);
   const perFunction = Object.fromEntries([...functions.keys()].map((name) => [name, costOf(name)]));
   return { tokens: tokens.length, total: outside + costOf("main"), functions: perFunction };
+}
+
+/** SHADER_DIET_2: what the proxy cannot model — a loop over a table (a constant bound longer than UNROLL_LIMIT: the
+ * proxy counts its body once, FXC may unroll it) that nests another loop around more than a 2 s program (BUDGET_TOKENS,
+ * calls inlined). Its time then turns on what FXC unrolls, up to the table's length times the nest: on the owner's
+ * table such programs took 1.7× to over 15× what their size says (the room: 16 figures × 8 effects; the scene: 16 props
+ * × 6 taps). Each as { outer, inner, tokens }: the table loop's header, the nested loop's, the nested body's size. */
+export function tableNests(source, { threshold = BUDGET_TOKENS, limit = UNROLL_LIMIT } = {}) {
+  const { tokens, functions, span } = expand(source, { limit });
+  const loopAt = (i) => {
+    const close = closing(tokens, i + 1, "(", ")");
+    return { close, end: statementEnd(tokens, close + 1), trips: tokens[i] === "for" ? tripCount(tokens.slice(i + 2, close)) : null };
+  };
+  const isLoop = (i) => (tokens[i] === "for" || tokens[i] === "while") && tokens[i + 1] === "(";
+  const isCall = (i) => tokens[i + 1] === "(" && functions.has(tokens[i]) && tokens[i - 1] !== "." && !TYPES.has(tokens[i - 1]);
+  // the heaviest loop the compiler keeps (not unrolled) inside a span, through calls: a loop's size holds all inside it
+  const memo = new Map();
+  const heaviest = (from, to) => {
+    let best = null;
+    for (let i = from; i <= to; i++) {
+      if (isLoop(i)) {
+        const { close, end, trips } = loopAt(i);
+        if (!(trips !== null && trips <= limit)) {
+          const size = span(close + 1, end);
+          if (!best || size > best.tokens) best = { tokens: size, header: tokens.slice(i, close + 1).join(" ") };
+        } else {
+          const inside = heaviest(close + 1, end);
+          if (inside && (!best || inside.tokens > best.tokens)) best = inside;
+        }
+        i = end;
+        continue;
+      }
+      if (isCall(i)) {
+        if (!memo.has(tokens[i])) { memo.set(tokens[i], null); const rows = functions.get(tokens[i]); memo.set(tokens[i], rows.map((row) => heaviest(row.start, row.end)).reduce((a, b) => (!a || (b && b.tokens > a.tokens) ? b : a), null)); }
+        const inside = memo.get(tokens[i]);
+        if (inside && (!best || inside.tokens > best.tokens)) best = inside;
+      }
+    }
+    return best;
+  };
+  // every table loop in the functions main reaches
+  const reached = new Set(["main"]), queue = ["main"], found = [];
+  while (queue.length) {
+    for (const row of functions.get(queue.shift())) {
+      for (let i = row.start; i <= row.end; i++) {
+        if (isCall(i) && !reached.has(tokens[i])) { reached.add(tokens[i]); queue.push(tokens[i]); }
+        if (!isLoop(i)) continue;
+        const { close, end, trips } = loopAt(i);
+        if (trips === null || trips <= limit) continue;
+        const inner = heaviest(close + 1, end);
+        if (inner && inner.tokens >= threshold) found.push({ outer: tokens.slice(i, close + 1).join(" "), inner: inner.header, tokens: inner.tokens });
+      }
+    }
+  }
+  return found;
+}
+/** The proxy's estimate of a fragment on D3D11: its size, and seconds by the fit — or why it gives none («not
+ * modelled»: a heavy table nest, or a break in a nested loop, where ANGLE asks FXC for its slowest optimisation). Below
+ * the fit's smallest program the seconds are an upper bound (`below`): the table's small programs took 4–11× less. */
+export function proxyEstimate(source) {
+  const tokens = expandedSize(source).total;
+  const nests = tableNests(source), breaks = nestedBreaks(source);
+  const notModelled = nests.length ? `a loop over a table nests ${(nests[0].tokens / 1000).toFixed(1)}k tokens` : breaks.length ? "a break in a nested loop" : null;
+  return { tokens, d3d11: notModelled ? null : proxySeconds(tokens), below: tokens < FIT.from, notModelled };
 }
 
 /** Every `break` inside a loop that is itself inside another loop of the same function: ANGLE compiles such a shader
@@ -404,6 +482,12 @@ export async function loadPrograms(srcRoot) {
   const glsl = await import(at("glsl.ts"));
   const themes = await import(at("themes.ts"));
   const lutOf = (theme) => b64(themes.paletteLut(themes.paletteOf(theme)));
+  // SHADER_DIET_2: a view drawn in passes is a pipeline: { passes: [{ id, label, fragment, kind, group }] } (passes.ts
+  // chainPlan says how they are chained); a tree before it has one program per view
+  const chain = (list) => list.map(({ id, label, fragment, kind, group, keep }) => ({ id, label, fragment, kind, group: group ?? null, keep: keep ?? false }));
+  const sceneProgram = scene.scenePasses ? { passes: chain(scene.scenePasses()) } : { fragment: scene.sceneFragment(true) };
+  const paintingFragment = scene.scenePasses ? scene.SCENE_FRAGMENT : scene.sceneFragment(false);
+  const regionProgram = region.regionPasses ? { passes: chain(region.regionPasses()) } : { fragment: region.REGION_FRAGMENT };
   const lut = { inn: lutOf(themes.themeOf("inn")), mine: lutOf(themes.themeOf("mine")), region: lutOf(themes.MAP_THEMES.region), town: lutOf(themes.MAP_THEMES.town) };
   const lights = [[0.3, 0.25, 0.3, 0.2, 1, 0.78, 0.44, 1], [0.45, 0.42, 0.25, 0.85, 1, 0.48, 0.16, 1.35], [0.75, 0.6, 0.22, 0.2, 1, 0.78, 0.44, 1]];
   const composedFrames = [
@@ -448,13 +532,13 @@ export async function loadPrograms(srcRoot) {
     uniforms: [["uRes", "2f", [320, 192]], ["uRect", "4f", [12, 6, 296, 178]], ["uFade", "1f", 0.6], ["uGrade", "4f", [0.5, 0.6, 0.3, 0.45]], ["uGradeOn", "1i", 1], ...extra],
   });
   return [
-    { id: "scene", label: "the composed scene (b)", vertex: glsl.PASS_VERTEX, fragment: scene.sceneFragment(true), frames: composedFrames },
-    { id: "sketch", label: "the sketch (b, flat)", vertex: glsl.PASS_VERTEX, fragment: scene.sceneFragment(true), frames: [sketchFrame], note: "the composed program, uSketch 1" },
-    { id: "battle", label: "the battle top-down", vertex: battle.VERTEX, fragment: battle.FRAGMENT, frames: battleFrames },
-    { id: "room", label: "the battle room", vertex: glsl.PASS_VERTEX, fragment: room.ROOM_FRAGMENT, frames: roomFrames },
-    { id: "region", label: "the region", vertex: glsl.PASS_VERTEX, fragment: region.REGION_FRAGMENT, frames: regionFrames },
-    { id: "town", label: "the town", vertex: glsl.PASS_VERTEX, fragment: region.REGION_FRAGMENT, frames: townFrames, note: "the region program, uScale 1" },
-    { id: "painting", label: "the painted scene (a)", vertex: glsl.PASS_VERTEX, fragment: scene.sceneFragment(false), frames: paintingFrames },
+    { id: "scene", label: "the composed scene (b)", vertex: glsl.PASS_VERTEX, ...sceneProgram, frames: composedFrames },
+    { id: "sketch", label: "the sketch (b, flat)", vertex: glsl.PASS_VERTEX, ...sceneProgram, frames: [sketchFrame], note: "the composed program(s), uSketch 1" },
+    { id: "battle", label: "the battle top-down", vertex: battle.VERTEX, ...(battle.battlePasses ? { passes: chain(battle.battlePasses()) } : { fragment: battle.FRAGMENT }), frames: battleFrames },
+    { id: "room", label: "the battle room", vertex: glsl.PASS_VERTEX, ...(room.roomPasses ? { passes: chain(room.roomPasses()) } : { fragment: room.ROOM_FRAGMENT }), frames: roomFrames },
+    { id: "region", label: "the region", vertex: glsl.PASS_VERTEX, ...regionProgram, frames: regionFrames },
+    { id: "town", label: "the town", vertex: glsl.PASS_VERTEX, ...regionProgram, frames: townFrames, note: "the region program, uScale 1" },
+    { id: "painting", label: "the painted scene (a)", vertex: glsl.PASS_VERTEX, fragment: paintingFragment, frames: paintingFrames },
     { id: "map-paint", label: "the map's painting pass", vertex: glsl.PASS_VERTEX, fragment: region.MAP_PAINT_FRAGMENT, frames: [artFrame([])] },
     { id: "blit", label: "the blit", vertex: glsl.PASS_VERTEX, fragment: glsl.BLIT_FRAGMENT, frames: [artFrame([])] },
   ];
@@ -462,8 +546,11 @@ export async function loadPrograms(srcRoot) {
 
 // ---- the page --------------------------------------------------------------------------------------------------------
 /** Runs in the page: link the program beside the page (KHR_parallel_shader_compile, asking only COMPLETION_STATUS until
- * it is done), then draw each frame and read it back. Returns the times, the renderer and the readback. */
-async function inPage({ vertex, fragment, frames, nonce, keep }) {
+ * it is done), then draw each frame and read it back. Returns the times, the renderer and the readback. SHADER_DIET_2: a
+ * pipeline's passes are linked one after another, each timed on its own (each is a program the budget applies to; a pass
+ * still compiling at `timeoutMs` stops the run there), then every frame is drawn through the chain as the renderers draw
+ * it (`plan`: passes.ts chainPlan; the state in RGBA32UI pairs from `stateUnit` on) and the last pass's picture is read. */
+async function inPage({ vertex, fragment, passes, plan, stateUnit, stateTextures, stateSamplers, frames, nonce, keep, timeoutMs }) {
   const canvas = document.createElement("canvas");
   document.body.append(canvas);
   const gl = canvas.getContext("webgl2", { antialias: false, alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true, depth: false, stencil: false });
@@ -474,18 +561,31 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
   const debug = gl.getExtension("WEBGL_debug_shaders");
   const tag = `\n// gl-check ${nonce}\n`; // a fresh source each run: no shader or program cache can answer
   const shader = (type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source.replace(/^(#version[^\n]*\n)/, `$1${tag}`)); gl.compileShader(s); return s; };
-  const t0 = performance.now();
-  const vs = shader(gl.VERTEX_SHADER, vertex), fs = shader(gl.FRAGMENT_SHADER, fragment);
-  const program = gl.createProgram();
-  gl.attachShader(program, vs); gl.attachShader(program, fs);
-  gl.bindAttribLocation(program, 0, "aPos");
-  gl.linkProgram(program);
-  if (parallel) while (!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) await new Promise((resolve) => setTimeout(resolve, 2));
-  const linked = gl.getProgramParameter(program, gl.LINK_STATUS);
-  const linkMs = performance.now() - t0;
-  if (!linked) return { renderer, linkMs, error: (gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(program) || "link failed").trim().slice(0, 2000) };
-  const translated = debug ? (debug.getTranslatedShaderSource(fs) || "").length : null;
-  gl.useProgram(program);
+  const list = passes ?? [{ id: null, fragment, kind: "out" }];
+  const progress = (window.__glcheck = { passes: [] });
+  const linked = [];
+  let linkMs = 0, translated = 0;
+  for (const pass of list) {
+    const t0 = performance.now();
+    const vs = shader(gl.VERTEX_SHADER, vertex), fs = shader(gl.FRAGMENT_SHADER, pass.fragment);
+    const program = gl.createProgram();
+    gl.attachShader(program, vs); gl.attachShader(program, fs);
+    gl.bindAttribLocation(program, 0, "aPos");
+    gl.linkProgram(program);
+    progress.passes.push({ id: pass.id, linkMs: null, linking: true });
+    const row = progress.passes.at(-1);
+    if (parallel) while (!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) {
+      if (performance.now() - t0 > timeoutMs) { row.timedOut = true; return { renderer, timedOut: true, linkMs: null, passes: progress.passes }; }
+      await new Promise((resolve) => setTimeout(resolve, 2));
+    }
+    const ok = gl.getProgramParameter(program, gl.LINK_STATUS);
+    row.linkMs = performance.now() - t0; row.linking = false;
+    linkMs += row.linkMs;
+    if (!ok) return { renderer, linkMs, passes: progress.passes, error: `${pass.id ? `${pass.id}: ` : ""}${(gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(program) || "link failed").trim().slice(0, 2000)}` };
+    row.translated = debug ? (debug.getTranslatedShaderSource(fs) || "").length : null;
+    translated += row.translated ?? 0;
+    linked.push(program);
+  }
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -507,12 +607,44 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
   };
   const hash = (h, bytes) => { for (let i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619) >>> 0; } return h; };
   let h = 2166136261, firstFrameMs = null, samples = null;
-  const kept = [];
+  const kept = [], keptPasses = {};
+  // --png: a state pass's first state texture read back (RGBA32UI, the float bits of its colour) as 8-bit RGBA, bottom-up
+  const toBase64 = (bytes) => { let text = ""; for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(text); };
+  const readState = (w, hgt) => {
+    const words = new Uint32Array(w * hgt * 4);
+    gl.readBuffer(gl.COLOR_ATTACHMENT0);
+    gl.readPixels(0, 0, w, hgt, gl.RGBA_INTEGER, gl.UNSIGNED_INT, words);
+    const floats = new Float32Array(words.buffer), bytes = new Uint8Array(w * hgt * 4);
+    for (let i = 0; i < bytes.length; i += 4) {
+      for (let c = 0; c < 3; c++) { const v = floats[i + c]; bytes[i + c] = v > 0 ? Math.round(Math.min(v, 1) * 255) : 0; }
+      bytes[i + 3] = 255;
+    }
+    return toBase64(bytes);
+  };
+  let readMs = 0;
   const textures = [];
+  // the chain's state: three sets of RGBA32UI textures (passes.ts stateTargets), each set on one framebuffer
+  const pairs = passes ? [0, 1, 2].map(() => ({ textures: Array.from({ length: stateTextures }, () => gl.createTexture()), framebuffer: gl.createFramebuffer() })) : [];
+  const sizeStates = (w, hgt) => {
+    gl.activeTexture(gl.TEXTURE0 + stateUnit);
+    for (const pair of pairs) {
+      for (const t of pair.textures) {
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32UI, w, hgt, 0, gl.RGBA_INTEGER, gl.UNSIGNED_INT, null);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, pair.framebuffer);
+      pair.textures.forEach((t, k) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + k, gl.TEXTURE_2D, t, 0));
+      gl.drawBuffers(pair.textures.map((_, k) => gl.COLOR_ATTACHMENT0 + k));
+    }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  };
+  const bindStates = (list) => list.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + stateUnit + i); gl.bindTexture(gl.TEXTURE_2D, t); });
   for (const [index, frame] of frames.entries()) {
     const [w, hgt] = frame.size;
     canvas.width = w; canvas.height = hgt;
     gl.viewport(0, 0, w, hgt);
+    if (passes) sizeStates(w, hgt);
     for (const row of frame.textures) {
       const t = gl.createTexture(); textures.push(t);
       gl.activeTexture(gl.TEXTURE0 + row.unit); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -520,29 +652,49 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
       for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
       if (row.format === "R8") gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, row.width, row.height, 0, gl.RED, gl.UNSIGNED_BYTE, bytesOf(row));
       else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, row.width, row.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, bytesOf(row));
-      gl.uniform1i(gl.getUniformLocation(program, row.uniform), row.unit);
-    }
-    for (const [name, type, value] of frame.uniforms) {
-      const at = gl.getUniformLocation(program, name);
-      if (!at) continue; // a uniform the program does not use has no location (as in the renderers)
-      const v = Array.isArray(value) ? value : [value];
-      if (type.endsWith("v")) { if (v.length) gl[`uniform${type}`](at, type.startsWith("1i") ? new Int32Array(v) : new Float32Array(v)); }
-      else gl[`uniform${type}`](at, ...v);
     }
     const f0 = performance.now();
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (const [i, program] of linked.entries()) {
+      gl.useProgram(program);
+      for (const row of frame.textures) gl.uniform1i(gl.getUniformLocation(program, row.uniform), row.unit);
+      for (const [name, type, value] of frame.uniforms) {
+        const at = gl.getUniformLocation(program, name);
+        if (!at) continue; // a uniform the program does not use has no location (as in the renderers)
+        const v = Array.isArray(value) ? value : [value];
+        if (type.endsWith("v")) { if (v.length) gl[`uniform${type}`](at, type.startsWith("1i") ? new Int32Array(v) : new Float32Array(v)); }
+        else gl[`uniform${type}`](at, ...v);
+      }
+      const step = passes ? plan[i] : { target: null, input: null, base: null, chain: 0 };
+      if (passes) {
+        for (const [name, unit] of stateSamplers) gl.uniform1i(gl.getUniformLocation(program, name), unit);
+        gl.uniform1i(gl.getUniformLocation(program, "uChain"), step.chain);
+        // passes.ts stateInputs: the last set's textures on uIn0.., the kept base's on uBase0..
+        const input = step.input === null ? null : pairs[step.input], base = step.base === null ? null : pairs[step.base];
+        bindStates([...Array.from({ length: stateTextures }, (_, k) => input?.textures[k] ?? null), ...Array.from({ length: stateTextures }, (_, k) => base?.textures[k] ?? null)]);
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? null : pairs[step.target].framebuffer);
+      if (step.target === null) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); }
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (keep && passes && step.target !== null) {
+        const r0 = performance.now();
+        (keptPasses[passes[i].id] ??= []).push({ w, h: hgt, rgba: readState(w, hgt) });
+        readMs += performance.now() - r0;
+      }
+    }
+    if (passes) bindStates([null, null, null, null]);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     const pixels = new Uint8Array(w * hgt * 4);
     gl.readPixels(0, 0, w, hgt, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
     if (index === 0) {
-      firstFrameMs = performance.now() - f0;
+      firstFrameMs = performance.now() - f0 - readMs; // the passes' --png readbacks are not the frame's time
       samples = frame.samples.map(([x, y]) => { const i = ((hgt - 1 - y) * w + x) * 4; return [x, y, ...pixels.slice(i, i + 4)]; });
     }
     h = hash(h, pixels);
-    if (keep) { let text = ""; for (let i = 0; i < pixels.length; i += 0x8000) text += String.fromCharCode(...pixels.subarray(i, i + 0x8000)); kept.push({ w, h: hgt, rgba: btoa(text) }); }
+    if (keep) kept.push({ w, h: hgt, rgba: toBase64(pixels) });
   }
   for (const t of textures) gl.deleteTexture(t);
-  return { renderer, linkMs, firstFrameMs, parallel: !!parallel, translated, hash: h.toString(16).padStart(8, "0"), samples, ...(keep ? { kept } : {}) };
+  for (const pair of pairs) { gl.deleteFramebuffer(pair.framebuffer); for (const t of pair.textures) gl.deleteTexture(t); }
+  return { renderer, linkMs, firstFrameMs, parallel: !!parallel, translated: debug ? translated : null, hash: h.toString(16).padStart(8, "0"), samples, ...(passes ? { passes: progress.passes } : {}), ...(keep ? { kept, keptPasses } : {}) };
 }
 
 // ---- the browser -----------------------------------------------------------------------------------------------------
@@ -610,10 +762,17 @@ async function runProgram(program, options, nonce) {
   try {
     const page = await browser.newPage();
     await page.setContent("<!doctype html><title>gl-check</title><body></body>");
-    const work = page.evaluate(inPage, { vertex: program.vertex, fragment: program.fragment, frames: program.frames, nonce, keep: !!options.png });
-    const timer = new Promise((resolve) => setTimeout(() => resolve({ timedOut: true }), options.timeout * 1000));
-    const result = await Promise.race([work, timer]);
+    const plan = program.passes ? chainPlan(program.passes) : null;
+    const work = page.evaluate(inPage, { vertex: program.vertex, fragment: program.fragment ?? null, passes: program.passes ?? null, plan, stateUnit: STATE_UNIT, stateTextures: STATE_TEXTURES, stateSamplers: STATE_SAMPLERS.map(([name, { value }]) => [name, value]), frames: program.frames,
+      nonce, keep: !!options.png, timeoutMs: options.timeout * 1000 });
+    // the page stops a pass still compiling at the timeout itself; this is the backstop (a page that stopped answering)
+    const timer = new Promise((resolve) => setTimeout(() => resolve({ timedOut: true }), (options.timeout * (program.passes?.length ?? 1) + 30) * 1000));
+    let result = await Promise.race([work, timer]);
     work.catch(() => {});
+    if (result.timedOut && !result.passes && program.passes) {
+      const seen = await Promise.race([page.evaluate(() => window.__glcheck ?? null).catch(() => null), new Promise((resolve) => setTimeout(() => resolve(null), 5000))]);
+      if (seen) result = { ...result, passes: seen.passes };
+    }
     return result;
   } catch (error) {
     return { error: String(error).slice(0, 500) };
@@ -630,15 +789,94 @@ function exportRef(ref) {
   return folder;
 }
 
-/** A PNG of a frame read back bottom-up (for --png: to look at the fixtures, and at what differs). */
-function writePng(file, w, h, rgba) {
+/** A PNG of a frame read back bottom-up (for --png: to look at the fixtures, and at what differs); `topDown` for an
+ * image already in reading order (the contact sheets). */
+function writePng(file, w, h, rgba, { topDown = false } = {}) {
   const crcTable = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
   const crc = (bytes) => { let c = 0xffffffff; for (const b of bytes) c = crcTable[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
   const chunk = (type, data) => { const out = Buffer.alloc(12 + data.length); out.writeUInt32BE(data.length, 0); out.write(type, 4, "ascii"); data.copy(out, 8); out.writeUInt32BE(crc(out.subarray(4, 8 + data.length)), 8 + data.length); return out; };
   const raw = Buffer.alloc((w * 4 + 1) * h);
-  for (let y = 0; y < h; y++) { raw[y * (w * 4 + 1)] = 0; rgba.copy(raw, y * (w * 4 + 1) + 1, (h - 1 - y) * w * 4, (h - y) * w * 4); }
+  for (let y = 0; y < h; y++) { const row = topDown ? y : h - 1 - y; raw[y * (w * 4 + 1)] = 0; rgba.copy(raw, y * (w * 4 + 1) + 1, row * w * 4, (row + 1) * w * 4); }
   const head = Buffer.alloc(13); head.writeUInt32BE(w, 0); head.writeUInt32BE(h, 4); head[8] = 8; head[9] = 6;
   writeFileSync(file, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", head), chunk("IDAT", deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]));
+}
+
+// ---- the contact sheets (--png) ----------------------------------------------------------------------------------------
+// SHADER_DIET_2 Part 3: per program, one sheet — a row per frame: before | after | the diff mask (red: a channel off by
+// more than DIFF_LIMIT/255, amber: off by 1..DIFF_LIMIT, the after dimmed where equal); then a row per pass of the
+// chain: its first state texture per frame (before | after | mask where both runs have that pass, else the run's own).
+// A thin bar over each cell says what it is: blue before, green after, red the mask, grey a pass. Images bottom-up (as
+// read back); the sheet top-down.
+export const DIFF_LIMIT = 8;
+const BAR = { before: [70, 130, 220], after: [70, 180, 100], mask: [220, 70, 60], pass: [150, 150, 150] };
+/** The diff of two same-size RGBA images (bottom-up): its mask (bottom-up), the pixels with a channel off by more than
+ * DIFF_LIMIT, the pixels that differ at all, and the largest difference. Null when the sizes differ. */
+export function diffImages(a, b) {
+  if (!a || !b || a.w !== b.w || a.h !== b.h) return null;
+  const mask = Buffer.alloc(a.w * a.h * 4);
+  let over = 0, changed = 0, max = 0;
+  for (let i = 0; i < mask.length; i += 4) {
+    let d = 0;
+    for (let c = 0; c < 4; c++) d = Math.max(d, Math.abs(a.rgba[i + c] - b.rgba[i + c]));
+    max = Math.max(max, d);
+    if (d > 0) changed++;
+    if (d > DIFF_LIMIT) { over++; mask.set([255, 40, 40, 255], i); }
+    else if (d > 0) mask.set([255, 190, 60, 255], i);
+    else mask.set([b.rgba[i] >> 2, b.rgba[i + 1] >> 2, b.rgba[i + 2] >> 2, 255], i);
+  }
+  return { w: a.w, h: a.h, rgba: mask, over, changed, max, pixels: a.w * a.h };
+}
+/** Rows of cells ({ w, h, rgba bottom-up, bar } or null for an empty slot) laid out top-down on a dark ground. */
+export function contactSheet(rows, { gap = 4, bar = 3 } = {}) {
+  const widths = rows.map((row) => row.reduce((sum, cell) => sum + (cell?.w ?? 0) + gap, gap));
+  const heights = rows.map((row) => Math.max(0, ...row.map((cell) => cell?.h ?? 0)) + bar + gap);
+  const w = Math.max(1, ...widths), h = Math.max(1, heights.reduce((sum, v) => sum + v, gap));
+  const out = Buffer.alloc(w * h * 4);
+  for (let i = 0; i < out.length; i += 4) out.set([24, 24, 28, 255], i);
+  let y0 = gap;
+  rows.forEach((row, r) => {
+    let x0 = gap;
+    for (const cell of row) {
+      if (!cell) continue;
+      for (let y = 0; y < bar; y++) for (let x = 0; x < cell.w; x++) out.set([...(BAR[cell.bar] ?? BAR.pass), 255], ((y0 + y) * w + x0 + x) * 4);
+      for (let y = 0; y < cell.h; y++) cell.rgba.copy(out, ((y0 + bar + y) * w + x0) * 4, (cell.h - 1 - y) * cell.w * 4, (cell.h - y) * cell.w * 4);
+      x0 += cell.w + gap;
+    }
+    y0 += heights[r];
+  });
+  return { w, h, rgba: out };
+}
+const image = (frame) => (frame ? { w: frame.w, h: frame.h, rgba: Buffer.isBuffer(frame.rgba) ? frame.rgba : Buffer.from(frame.rgba, "base64") } : null);
+/** One program's sheet and its counts, from the runs' kept pictures ({ frames, passes } per run; `before` may be null). */
+export function programSheet(before, after) {
+  const rows = [], counts = { frames: null, passes: {} };
+  const pair = (a, b) => {
+    const d = diffImages(a, b);
+    return { cells: a ? [{ ...a, bar: "before" }, b && { ...b, bar: "after" }, d && { ...d, bar: "mask" }] : [b && { ...b, bar: "after" }], diff: d };
+  };
+  const frames = Math.max(before?.frames?.length ?? 0, after?.frames?.length ?? 0);
+  let total = null;
+  for (let i = 0; i < frames; i++) {
+    const { cells, diff } = pair(image(before?.frames?.[i]), image(after?.frames?.[i]));
+    rows.push(cells);
+    if (diff) total = { over: (total?.over ?? 0) + diff.over, changed: (total?.changed ?? 0) + diff.changed, pixels: (total?.pixels ?? 0) + diff.pixels, max: Math.max(total?.max ?? 0, diff.max) };
+  }
+  counts.frames = total;
+  const ids = [...new Set([...Object.keys(after?.passes ?? {}), ...Object.keys(before?.passes ?? {})])];
+  for (const id of ids) {
+    const a = before?.passes?.[id] ?? [], b = after?.passes?.[id] ?? [];
+    const row = [];
+    let sum = null;
+    for (let i = 0; i < Math.max(a.length, b.length); i++) {
+      const left = image(a[i]), right = image(b[i]), d = diffImages(left, right);
+      if (left && right) { row.push({ ...left, bar: "before" }, { ...right, bar: "pass" }, d && { ...d, bar: "mask" }); }
+      else row.push({ ...(left ?? right), bar: "pass" });
+      if (d) sum = { over: (sum?.over ?? 0) + d.over, changed: (sum?.changed ?? 0) + d.changed, pixels: (sum?.pixels ?? 0) + d.pixels, max: Math.max(sum?.max ?? 0, d.max) };
+    }
+    rows.push(row);
+    counts.passes[id] = sum;
+  }
+  return { sheet: contactSheet(rows), counts };
 }
 
 // ---- the stored look -------------------------------------------------------------------------------------------------
@@ -674,18 +912,36 @@ function readbackVerdict(id, result, backend) {
 // ---- the table -------------------------------------------------------------------------------------------------------
 const seconds = (ms) => (ms === null || ms === undefined ? "—" : `${(ms / 1000).toFixed(ms < 10_000 ? 2 : 1)} s`);
 export function proxyRow(program) {
-  const proxy = expandedSize(program.fragment);
-  return { bytes: program.fragment.length, tokens: proxy.total, d3d11: proxySeconds(proxy.total) };
+  if (program.passes) {
+    const passes = program.passes.map((pass) => ({ id: pass.id, label: pass.label, bytes: pass.fragment.length, ...proxyEstimate(pass.fragment) }));
+    // the chain's row: its largest pass (a pass not modelled makes the chain not modelled)
+    const top = passes.find((row) => row.notModelled) ?? passes.reduce((a, b) => (b.tokens > a.tokens ? b : a));
+    return { bytes: passes.reduce((sum, row) => sum + row.bytes, 0), tokens: top.tokens, d3d11: top.d3d11, below: top.below, notModelled: top.notModelled, proxyPasses: passes };
+  }
+  return { bytes: program.fragment.length, ...proxyEstimate(program.fragment) };
+}
+/** The proxy's column: the size, then «~s» by the fit, «≤ s» below its range, or «not modelled». */
+export function proxyText(row) {
+  const size = `${(row.tokens / 1000).toFixed(1)}k tok`;
+  if (row.notModelled) return `${size} (not modelled)`;
+  const sec = row.d3d11 < 10 ? row.d3d11.toFixed(1) : Math.round(row.d3d11);
+  return `${size} (${row.below ? "≤" : "~"}${sec} s)`;
 }
 function printTable(rows, title) {
   console.log(`\n${title}`);
   const head = ["program", "source", "proxy (D3D11 est.)", "link", "first frame", "readback", "samples (x,y → rgba)"];
-  const body = rows.map((row) => [
-    row.label, `${(row.bytes / 1024).toFixed(1)} KB`, `${(row.tokens / 1000).toFixed(1)}k tok (~${row.d3d11 < 10 ? row.d3d11.toFixed(1) : Math.round(row.d3d11)} s)`,
-    row.timedOut ? `> ${row.timeout} s` : row.error ? `error` : seconds(row.linkMs), seconds(row.firstFrameMs),
+  const est = proxyText;
+  // SHADER_DIET_2: a pipeline's row is the whole chain (its link: the passes' sum; its proxy: its largest pass), then a
+  // row per pass — the programs the budget applies to
+  const body = rows.flatMap((row) => [[
+    row.label + (row.proxyPasses ? ` (${row.proxyPasses.length} passes)` : ""), `${(row.bytes / 1024).toFixed(1)} KB`, (row.proxyPasses ? "max " : "") + est(row),
+    row.timedOut ? `> ${row.timeout} s` : row.error ? `error` : (row.proxyPasses && row.linkMs != null ? "Σ " : "") + seconds(row.linkMs), seconds(row.firstFrameMs),
     row.hash ? `${row.hash} ${row.verdict}` : row.error ? row.error.split("\n")[0].slice(0, 60) : "—",
     row.samples ? row.samples.map((s) => `${s[0]},${s[1]}→${s.slice(2).join(".")}`).join(" ") : "—",
-  ]);
+  ], ...(row.proxyPasses ?? []).map((pass) => {
+    const ran = row.passes?.find((p) => p.id === pass.id);
+    return [`  · ${pass.id}`, `${(pass.bytes / 1024).toFixed(1)} KB`, est(pass), ran?.timedOut ? `> ${row.timeout} s` : ran ? seconds(ran.linkMs) : "—", "", "", ""];
+  })]);
   const widths = head.map((h, i) => Math.max(h.length, ...body.map((r) => String(r[i]).length)));
   const line = (cells) => `| ${cells.map((c, i) => String(c).padEnd(widths[i])).join(" | ")} |`;
   console.log(line(head)); console.log(`|${widths.map((w) => "-".repeat(w + 2)).join("|")}|`);
@@ -714,7 +970,7 @@ function parseArgs(argv) {
   return options;
 }
 
-async function measure(srcRoot, options, label) {
+async function measure(srcRoot, options, label, pictures = null) {
   const programs = (await loadPrograms(srcRoot)).filter((row) => !options.only || options.only.includes(row.id));
   const rows = [];
   for (const program of programs) {
@@ -729,16 +985,45 @@ async function measure(srcRoot, options, label) {
     if (result.kept) {
       mkdirSync(options.png, { recursive: true });
       result.kept.forEach((frame, i) => writePng(path.join(options.png, `${label}-${program.id}-${i}.png`), frame.w, frame.h, Buffer.from(frame.rgba, "base64")));
+      for (const [pass, list] of Object.entries(result.keptPasses ?? {})) list.forEach((frame, i) => writePng(path.join(options.png, `${label}-${program.id}-${pass}-${i}.png`), frame.w, frame.h, Buffer.from(frame.rgba, "base64")));
+      pictures?.set(program.id, { frames: result.kept, passes: result.keptPasses ?? {} });
       delete result.kept;
+      delete result.keptPasses;
     }
     rows.push({ ...base, ...result, timeout: options.timeout, verdict: readbackVerdict(program.id, result, options.backend) });
   }
   return rows;
 }
 
+/** --png: a contact sheet per program (programSheet), the counts printed and listed in sheets.md beside them. */
+function writeSheets(options, labels, pictures, rows) {
+  const [before, after] = pictures.length === 2 ? pictures : [null, pictures[0]];
+  const pct = (c) => (c ? `${c.over} of ${c.pixels} over ${DIFF_LIMIT}/255 (${((100 * c.over) / c.pixels).toFixed(2)} %; ${c.changed} differ at all, max ${c.max})` : "—");
+  const lines = [`# gl-check contact sheets · ${options.backend} · ${new Date().toISOString()}`, "",
+    `${labels.join(" → ")}. Each sheet: a row per frame — ${before ? "before | after | the diff mask (red: a channel off by more than " + DIFF_LIMIT + "/255, amber: 1–" + DIFF_LIMIT + ", the after dimmed where equal)" : "the picture"}; then a row per pass (its first state texture per frame; before | after | mask where both runs have the pass). Bars: blue before, green after, red the mask, grey a pass.`, "",
+    "| program | sheet | frames: pixels over 8/255 | passes |", "|---|---|---|---|"];
+  const counts = {};
+  console.log(`\n--png ${options.png}: contact sheets (pixels with a channel off by more than ${DIFF_LIMIT}/255)`);
+  for (const row of rows) {
+    const b = before?.get(row.id) ?? null, a = after.get(row.id) ?? null;
+    if (!a && !b) { lines.push(`| ${row.id} | — | — (no picture: ${row.timedOut ? `> ${row.timeout} s` : row.error ? "error" : "—"}) | |`); continue; }
+    const { sheet, counts: c } = programSheet(b, a);
+    const file = `sheet-${row.id}.png`;
+    writePng(path.join(options.png, file), sheet.w, sheet.h, sheet.rgba, { topDown: true });
+    const missing = before && !b ? " (before: no picture)" : "";
+    const both = Object.values(c.passes).some(Boolean);
+    const passes = both ? Object.entries(c.passes).map(([id, n]) => `${id} ${n ? n.over : "(one run)"}`).join(", ") : Object.keys(c.passes).length ? `${Object.keys(c.passes).join(", ")} (one run only: shown, not compared)` : "";
+    lines.push(`| ${row.id} | ${file} | ${pct(c.frames)}${missing} | ${passes || "—"} |`);
+    console.log(`  ${row.id.padEnd(10)} ${pct(c.frames)}${missing}${passes ? ` · passes: ${passes}` : ""}`);
+    counts[row.id] = c;
+  }
+  writeFileSync(path.join(options.png, "sheets.md"), `${lines.join("\n")}\n`);
+  return counts;
+}
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  console.log(`gl-check · proxy: loops ≤ ${UNROLL_LIMIT} unrolled, seconds ≈ e^${FIT.a.toFixed(2)} · tokens^${FIT.k.toFixed(3)}; 2 s ≈ ${(BUDGET_TOKENS / 1000).toFixed(1)}k tokens (target ${(TARGET_TOKENS / 1000).toFixed(1)}k)`);
+  console.log(`gl-check · proxy: loops ≤ ${UNROLL_LIMIT} unrolled, seconds ≈ e^${FIT.a.toFixed(2)} · tokens^${FIT.k.toFixed(3)} (the owner's D3D11 table; ≤ below ${(FIT.from / 1000).toFixed(1)}k); 2 s ≈ ${(BUDGET_TOKENS / 1000).toFixed(1)}k tokens`);
   const out = { at: new Date().toISOString(), backend: options.backend, options, runs: {} };
   if (!options.proxyOnly) {
     const browser = await launch(options);
@@ -755,10 +1040,11 @@ async function main() {
   const runs = [];
   if (options.compare) runs.push([`before (${options.compare})`, options.compare]);
   runs.push([options.ref ? `at ${options.ref}` : "after (working tree)", options.ref]);
-  for (const [label, ref] of runs) {
+  const pictures = runs.map(() => new Map());
+  for (const [n, [label, ref]] of runs.entries()) {
     const folder = ref ? exportRef(ref) : ROOT;
     try {
-      const rows = await measure(folder, options, label.split(" ")[0]);
+      const rows = await measure(folder, options, label.split(" ")[0], options.png ? pictures[n] : null);
       out.runs[label] = rows;
       printTable(rows, `${label} · ${options.backend}${rows[0]?.renderer ? ` · ${rows[0].renderer}` : ""}`);
     } finally {
@@ -774,6 +1060,7 @@ async function main() {
       console.log(`  ${row.id.padEnd(10)} ${same}`);
     }
   }
+  if (options.png) out.png = writeSheets(options, runs.map(([label]) => label), pictures, Object.values(out.runs).at(-1) ?? []);
   if (options.printExpect) {
     const rows = Object.values(out.runs).at(0);
     console.log(JSON.stringify(Object.fromEntries(rows.filter((r) => r.hash).map((r) => [r.id, { hash: r.hash, samples: r.samples }]))));

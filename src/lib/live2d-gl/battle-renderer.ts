@@ -7,12 +7,13 @@ import { sideRgb, type EngineBattleState, type EngineToken, type Material } from
 import type { SatVal } from "../live2d/engine/grade.ts";
 import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
 import { areaCells, effectPhase, effectsBegun, moveAt, pendingEffects, scheduleEffects, TEMPLATE_SECONDS, type EffectCell, type EffectEnd, type EffectPhase, type EngineEffect } from "../live2d/engine/effects.ts";
-import { FRAGMENT, MAX_AREAS, MAX_FX, MAX_TOKENS, TOKEN_ATLAS, VERTEX } from "./battle-shader.ts";
+import { battlePasses, MAX_AREAS, MAX_FX, MAX_TOKENS, TOKEN_ATLAS, VERTEX } from "./battle-shader.ts";
 import { ELEMENT_CODE, KIND_CODE, PEAK_SECONDS } from "./effects-glsl.ts";
 import { BLIT_FRAGMENT } from "./glsl.ts";
 import type { GridLayout } from "./layout.ts";
 import { weaponCode } from "./figures.ts";
-import { startLink, type LinkState } from "./link-guard.ts";
+import type { LinkState } from "./link-guard.ts";
+import { bindStates, chainPlan, linkPasses, STATE_SAMPLERS, STATE_UNIT, stateInputs, stateTargets, uniformSetter, type UniformValue } from "./passes.ts";
 
 const KIND = { ground: 0, wall: 1, cover: 2, difficult: 3, elevation: 4 } as const;
 const MATERIAL: Record<Material, number> = { earth: 0, stone: 1, wood: 2, water: 3, snow: 4 };
@@ -196,7 +197,22 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   // ENGINE_2D_1 Part 5: the map is drawn at its art resolution (the shader snaps the materials to 16 art pixels a cell)
   // into a texture, then scaled up to the cells on screen; a zoom or a pan only moves that rectangle.
   // HOTFIX: the field's own program links beside the page (link-guard.ts; ~35 s on D3D11); the small blit one at once.
-  const fieldLink = startLink(gl, VERTEX, FRAGMENT), blit = link(BLIT_FRAGMENT);
+  // SHADER_DIET_2: the field is four small passes (battlePasses), each linked beside the page and chained through state
+  // textures (passes.ts) — the ground, the light and the marks, the tokens, the effects into the art texture.
+  const PASSES = battlePasses(), PLAN = chainPlan(PASSES);
+  const fieldLink = linkPasses(gl, VERTEX, PASSES.map((row) => row.fragment)), blit = link(BLIT_FRAGMENT);
+  const states = stateTargets(gl, 3, STATE_UNIT);
+  const setUniforms = uniformSetter(gl);
+  /** The field's uniforms by name, set on each pass's program as it draws (a pass skips those it does not use). */
+  const values = new Map<string, UniformValue>(STATE_SAMPLERS);
+  const put = (name: string, kind: UniformValue["kind"], value: UniformValue["value"]) => values.set(name, { kind, value });
+  // the cells on unit 0; ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1; ENGINE_2D_3B: the painting on 2, the token pictures on 4
+  put("uCells", "1i", 0); put("uTiles", "1i", 1); put("uPaint", "1i", 2); put("uTokens", "1i", 4);
+  const gradeLocs = new Map<WebGLProgram, { grade: WebGLUniformLocation | null; gradeOn: WebGLUniformLocation | null }>();
+  const gradeLoc = (made: WebGLProgram) => {
+    if (!gradeLocs.has(made)) gradeLocs.set(made, { grade: gl.getUniformLocation(made, "uGrade"), gradeOn: gl.getUniformLocation(made, "uGradeOn") });
+    return gradeLocs.get(made)!;
+  };
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -210,28 +226,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  const locate = (made: WebGLProgram) => {
-    const u = (name: string) => gl.getUniformLocation(made, name);
-    return { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount"),
-      tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll"), tokens: u("uTokens"),
-      sideParty: u("uSideParty"), sideFoe: u("uSideFoe"), grade: u("uGrade"), gradeOn: u("uGradeOn"),
-      tokC: u("uTokC"), fx: u("uFx"), fxB: u("uFxB"), fxC: u("uFxC"), fxD: u("uFxD"), fxCount: u("uFxCount"), aim: u("uAim") };
-  };
-  let program: WebGLProgram | null = null;
-  let loc = {} as ReturnType<typeof locate>;
-  /** The field's program once linked (its locations read and its texture units set then); null until. */
-  const programOf = () => {
-    if (program) return program;
-    const result = fieldLink.poll();
-    if (result.state !== "linked") return null;
-    const made = result.program;
-    loc = locate(made);
-    gl.useProgram(made);
-    // the cells on unit 0; ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1; ENGINE_2D_3B: the painting on 2, the token pictures on 4
-    gl.uniform1i(loc.cells, 0); gl.uniform1i(loc.tiles, 1); gl.uniform1i(loc.paint, 2); gl.uniform1i(loc.tokens, 4);
-    program = made;
-    return made;
-  };
+  /** The field's programs once every pass has linked; null until. */
+  const programOf = () => fieldLink.programs();
   // ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1, loaded when the state names one; until then the formula draws.
   const tilesTex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE1);
@@ -367,10 +363,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       tokB.set([row.hp ? Math.max(0, Math.min(1, row.hp.current / row.hp.max)) : 0, row.hp ? 1 : 0, weaponCode(row.role), seed(row.id)], i * 4);
       tokC.set([moved?.fall ?? -1, moved?.glow ?? -1, moved?.glowElement ?? 0, 0], i * 4);
     });
-    gl.uniform4fv(loc.tok, tok);
-    gl.uniform4fv(loc.tokB, tokB);
-    gl.uniform4fv(loc.tokC, tokC);
-    gl.uniform1i(loc.tokCount, tokens.length);
+    put("uTok", "4fv", tok); put("uTokB", "4fv", tokB); put("uTokC", "4fv", tokC); put("uTokCount", "1i", tokens.length);
   };
   const uploadFx = (frameFx: FxFrame) => {
     fxA.fill(0); fxB.fill(0); fxC.fill(0); fxD.fill(0);
@@ -380,19 +373,18 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       fxC.set([row.strength, row.slot, row.progress, row.seed], i * 4);
       fxD.set([...row.centre, row.reach, row.missed ? 1 : 0], i * 4);
     });
-    gl.uniform4fv(loc.fx, fxA); gl.uniform4fv(loc.fxB, fxB); gl.uniform4fv(loc.fxC, fxC); gl.uniform4fv(loc.fxD, fxD);
-    gl.uniform1i(loc.fxCount, frameFx.fx.length);
+    put("uFx", "4fv", fxA); put("uFxB", "4fv", fxB); put("uFxC", "4fv", fxC); put("uFxD", "4fv", fxD); put("uFxCount", "1i", frameFx.fx.length);
     const ring = aim?.ring;
-    gl.uniform4f(loc.aim, ring ? ring.x + 0.5 : 0, ring ? ring.y + 0.5 : 0, ring?.cells ?? 0, ring ? 1 : 0);
+    put("uAim", "4f", [ring ? ring.x + 0.5 : 0, ring ? ring.y + 0.5 : 0, ring?.cells ?? 0, ring ? 1 : 0]);
   };
   const upload = () => {
     if (!state) return;
     const { cols, rows } = state.grid;
     pictureFlags = uploadAtlas(drawOrder(state)).map(Boolean);
     uploadCells();
-    gl.uniform2i(loc.grid, cols, rows);
-    gl.uniform3fv(loc.sideParty, sideRgb(state.sideColors, "party"));
-    gl.uniform3fv(loc.sideFoe, sideRgb(state.sideColors, "foe"));
+    put("uGrid", "2i", [cols, rows]);
+    put("uSideParty", "3fv", sideRgb(state.sideColors, "party"));
+    put("uSideFoe", "3fv", sideRgb(state.sideColors, "foe"));
     dirty = false;
   };
   /** The picture the map is drawn into: the grid at `px` pixels a cell, scaled to the canvas pixel for pixel (the art
@@ -433,8 +425,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     setEffectClock: (seconds) => { clock = seconds; urgent = true; },
     effects: () => ({ playing: lastFx.fx.length + lastFx.walking.length + [...lastFx.tokens.values()].filter((row) => row.fall >= 0 || row.glow >= 0).length, waitingMarks: lastFx.waitingMarks, walking: lastFx.walking, begun: effectsBegun(seen, performance.now()) }),
     frame: (seconds) => {
-      const main = programOf();
-      if (!state || !layout || !main) return null;
+      const programs = programOf();
+      if (!state || !layout || !programs) return null;
       const now = performance.now();
       if (fence) {
         if (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return shown;
@@ -446,7 +438,6 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       if (dirty) urgent = true;
       if (now < restUntil && !urgent) return shown;
       urgent = false;
-      gl.useProgram(main);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       if (dirty) upload();
@@ -466,19 +457,23 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       drawnPx = px;
       sizeArt(px, smooth);
       const [w, h] = artSize;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
       gl.viewport(0, 0, w, h);
-      gl.uniform2f(loc.res, w, h);
-      gl.uniform2f(loc.origin, 0, 0);
-      gl.uniform1f(loc.cell, px);
-      gl.uniform1f(loc.time, seconds);
-      gl.uniform2i(loc.hover, hover[0], hover[1]);
-      gl.uniform2i(loc.picked, picked[0], picked[1]);
-      gl.uniform1i(loc.tileOn, tiles.ready ? 1 : 0);
-      gl.uniform1i(loc.paintOn, painting.ready ? 1 : 0);
-      setGradeUniforms(gl, loc, painting.mean, state.grade);
-      gl.uniform1i(loc.gridAll, gridAll ? 1 : 0);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      put("uRes", "2f", [w, h]); put("uOrigin", "2f", [0, 0]); put("uCell", "1f", px); put("uTime", "1f", seconds);
+      put("uHover", "2i", hover); put("uPicked", "2i", picked);
+      put("uTileOn", "1i", tiles.ready ? 1 : 0); put("uPaintOn", "1i", painting.ready ? 1 : 0); put("uGridAll", "1i", gridAll ? 1 : 0);
+      // SHADER_DIET_2: the passes in their plan (passes.ts), the last into the art texture
+      states.resize(w, h);
+      programs.forEach((program, i) => {
+        const step = PLAN[i], pair = (n: number | null) => (n === null ? null : states.pairs[n]);
+        gl.useProgram(program);
+        setUniforms(program, values);
+        setUniforms(program, [["uChain", { kind: "1i", value: step.chain }]]);
+        setGradeUniforms(gl, gradeLoc(program), painting.mean, state!.grade);
+        bindStates(gl, STATE_UNIT, stateInputs(pair(step.input), pair(step.base)));
+        gl.bindFramebuffer(gl.FRAMEBUFFER, step.target === null ? framebuffer : states.pairs[step.target].framebuffer);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      });
+      bindStates(gl, STATE_UNIT, stateInputs(null, null));
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.useProgram(blit);
       gl.activeTexture(gl.TEXTURE3);
@@ -497,8 +492,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       issuedAt = performance.now();
       return shown;
     },
-    status: () => (programOf() ? "linked" : fieldLink.poll().state),
+    status: () => fieldLink.state(),
     // HOTFIX: the field's program released to the guard (held, not deleted, while it still compiles)
-    destroy: () => { alive = false; if (fence) gl.deleteSync(fence); tiles.drop(); painting.drop(); gl.deleteTexture(tokensTex); gl.deleteTexture(paintTex); gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); fieldLink.release(); gl.deleteProgram(blit); },
+    destroy: () => { alive = false; if (fence) gl.deleteSync(fence); tiles.drop(); painting.drop(); gl.deleteTexture(tokensTex); gl.deleteTexture(paintTex); gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); fieldLink.release(); states.destroy(); gl.deleteProgram(blit); },
   };
 }

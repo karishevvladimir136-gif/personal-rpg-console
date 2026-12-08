@@ -8,8 +8,10 @@ import { FEATURE_SHAPES, featureShapeOf, parseSceneSheet, sceneWeatherOf } from 
 import { keepOwnerValues, ownerMarks, ownerSheet, sheetRequest } from "../src/lib/live2d/scene.ts";
 import { engineSceneState, placeRoleOf } from "../src/lib/live2d/engine/scene-state.ts";
 import { composeScene, PROP, SHAPE_CODE, shapeBox } from "../src/lib/live2d-gl/scene-compose.ts";
-import { SHAPES } from "../src/lib/live2d-gl/shapes-glsl.ts";
-import { sceneFragment } from "../src/lib/live2d-gl/scene-shader.ts";
+import { drawShapeGlsl } from "../src/lib/live2d-gl/shapes-glsl.ts";
+import { scenePasses } from "../src/lib/live2d-gl/scene-shader.ts";
+// SHADER_DIET_2: (b) is drawn in passes; its source is theirs together
+const composedSource = () => scenePasses().map((pass) => pass.fragment).join("\n");
 import { SCENE_THEMES, themeOf } from "../src/lib/live2d-gl/themes.ts";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { sketchPositions } from "../src/lib/live2d-gl/scene-renderer.ts";
@@ -113,11 +115,13 @@ test("the scene state carries each feature's shape; scene (b) draws it in its ow
 });
 
 test("the shader draws every shape word", () => {
-  for (let code = 1; code <= FEATURE_SHAPES.length; code++) assert.match(SHAPES, new RegExp(`shape == ${code}\\b`), FEATURE_SHAPES[code - 1]);
-  const source = sceneFragment(true);
+  const shapes = drawShapeGlsl(null);
+  for (let code = 1; code <= FEATURE_SHAPES.length; code++) assert.match(shapes, new RegExp(`shape == ${code}\\b`), FEATURE_SHAPES[code - 1]);
+  const source = composedSource();
   assert.match(source, /uniform vec4 uPropC\[/);
   assert.match(source, /vec4 drawShape\(/);
-  assert.equal((source.match(/drawProp\(type, state, shape/g) ?? []).length, 1, "one call site: the compiler inlines it once");
+  for (const pass of scenePasses().filter((row) => row.group === "things"))
+    assert.equal((pass.fragment.match(/drawProp\(type, state, shape/g) ?? []).length, 1, `${pass.id}: one call site, the compiler inlines it once`);
 });
 
 const greywaterState = (place, weather = "clear") => {
@@ -128,7 +132,7 @@ const greywaterState = (place, weather = "clear") => {
 };
 
 test("the sketch: both shaders have a flat sketch mode; the positions of its things are known by construction", () => {
-  const scene = sceneFragment(true);
+  const scene = composedSource();
   assert.match(scene, /uniform int uSketch;/);
   for (const name of ["SKETCH_SKY", "sketchShape(", "sketchFloor("]) assert.ok(scene.includes(name), name);
   assert.match(scene, /if \(uSketch == 1\) c = sky \? SKETCH_SKY : base;/, "no light, weather or palette snap in the sketch");
