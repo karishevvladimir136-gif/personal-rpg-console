@@ -1,0 +1,123 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "t7",
+ "game": "turn 7 (amendment 16)",
+ "input": "i wait",
+ "commit": "bb1a659a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 39253,
+ "narration": "The edges of the hole start to close, slowly at first, and then faster. Before the fog shuts, you see a flat black shape about two hundred feet up the reach, lying low against the far bank. It's a lighter with no lamp lit, and something bulky is piled amidships under canvas. There are two figures aboard. One is bent over the bow line. The one at the stern stands upright and still, his face turned down the canal toward the quay, toward you and the brass rod in your hand.\n\nBess has seen it too. She closes her hand around the lock key on its cord. \"That's a lighter. No lamp on her, and she's moored where nobody moors.\" At the far bollard the two lightermen have stopped coiling rope.\n\nThe fog is already greying over the shape. What do you do?",
+ "words": 143,
+ "paragraphs": 3,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i wait"
+  },
+  {
+   "role": "assistant",
+   "text": "The edges of the hole start to close, slowly at first, and then faster. Before the fog shuts, you see a flat black shape about two hundred feet up the reach, lying low against the far bank. It's a lighter with no lamp lit, and something bulky is piled amidships under canvas. There are two figures aboard. One is bent over the bow line. The one at the stern stands upright and still, his face turned down the canal toward the quay, toward you and the brass rod in your hand.\n\nBess has seen it too. She closes her hand around the lock key on its cord. \"That's a lighter. No lamp on her, and she's moored where nobody moors.\" At the far bollard the two lightermen have stopped coiling rope.\n\nThe fog is already greying over the shape. What do you do?",
+   "calls": [
+    "upsert_place",
+    "note_world",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"exploration\",\"mystery\"], \"spotlight\": [\"3e4775b5-c4c0-572a-b217-c38bd9085972\",\"adc5767d-e3cb-5278-be03-a4fa4a27ce81\"], \"playerMoment\": false, \"nextTension\": \"tense\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1447
+    },
+    {
+     "type": "text",
+     "chars": 748,
+     "text": "The edges of the hole start to close, slowly at first, and then faster. Before the fog shuts, you see a flat black shape about two hundred feet up the reach, lying low against the far bank. It's a lighter with no lamp lit, and something bulky is piled amidships under canvas. There are two figures aboard. One is bent over the bow line. The one at the stern stands upright and still, his face turned down the canal toward the quay, toward you and the brass rod in your hand.\n\nBess has seen it too. She closes her hand around the lock key on its cord. \"That's a lighter. No lamp on her, and she's moored where nobody moors.\" At the far bollard the two lightermen have stopped coiling rope.\n\nThe fog is already greying over the shape. What do you do?"
+    },
+    {
+     "type": "tool_use",
+     "chars": 392,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 631,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 175,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "tense"
+  }
+ ],
+ "prompt": {
+  "chars": 54169,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

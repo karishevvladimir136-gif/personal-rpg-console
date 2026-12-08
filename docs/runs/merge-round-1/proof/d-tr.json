@@ -1,0 +1,264 @@
+{
+ "variant": "d",
+ "variantWhat": "the layer as amended (item 9)",
+ "turn": "tr",
+ "game": "turn 2's shape (the Part 1 retry path)",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "bb1a659a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 64806,
+ "narration": "Bess takes the lantern from you halfway down the quay without being asked and holds it high and to the left, where it throws no shadow of yours onto the stack. The tarpaulin is wet with fog. The rope that holds it is tarred hemp, and the knot sits on the corner post: a thick turn doubled back through itself and finished with a tail tucked under, very neat.\n\nBess looks at it for no more than a breath. \"That's not a canal knot,\" she says. \"Nobody on the cut ties like that. The tidal men use it, the dredger crews and the lighter gangs below the river lock. It holds when the water drops out from under a boat.\" She turns the lock key once on its cord. \"Whoever tied it learned the river first.\"\n\nYou lift the tarpaulin's corner and bring the lantern into the gap in the water-side row, where the three crates stood.\n\nYou find what the gap has to show: the three crates were dragged to the quay edge and lowered by rope past the bollard onto the water. Nobody carried them out through the gate.",
+ "words": 191,
+ "paragraphs": 4,
+ "checks": [
+  {
+   "reason": "Investigation: reading the gap in the stack for how the crates went",
+   "actor": "Aldous Wren",
+   "total": 10,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "35a1aa4a-89a6-5209-9f8e-3630a2f6f428": "You find what the gap has to show: the three crates were dragged to the quay edge and lowered by rope past the bollard onto the water."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "Bess takes the lantern from you halfway down the quay without being asked and holds it high and to the left, where it throws no shadow of yours onto the stack. The tarpaulin is wet with fog. The rope that holds it is tarred hemp, and the knot sits on the corner post: a thick turn doubled back through itself and finished with a tail tucked under, very neat.\n\nBess looks at it for no more than a breath. \"That's not a canal knot,\" she says. \"Nobody on the cut ties like that. The tidal men use it, the dredger crews and the lighter gangs below the river lock. It holds when the water drops out from under a boat.\" She turns the lock key once on its cord. \"Whoever tied it learned the river first.\"\n\nYou lift the tarpaulin's corner and bring the lantern into the gap in the water-side row, where the three crates stood.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20+7\", \"reason\": \"Investigation: reading the gap in the stack for how the crates went\", \"actorRef\": \"Aldous Wren\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"bonuses\": [{\"source\":\"Bess holding the lantern\",\"value\":1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1561
+    },
+    {
+     "type": "text",
+     "chars": 818,
+     "text": "Bess takes the lantern from you halfway down the quay without being asked and holds it high and to the left, where it throws no shadow of yours onto the stack. The tarpaulin is wet with fog. The rope that holds it is tarred hemp, and the knot sits on the corner post: a thick turn doubled back through itself and finished with a tail tucked under, very neat.\n\nBess looks at it for no more than a breath. \"That's not a canal knot,\" she says. \"Nobody on the cut ties like that. The tidal men use it, the dredger crews and the lighter gangs below the river lock. It holds when the water drops out from under a boat.\" She turns the lock key once on its cord. \"Whoever tied it learned the river first.\"\n\nYou lift the tarpaulin's corner and bring the lantern into the gap in the water-side row, where the t"
+    },
+    {
+     "type": "tool_use",
+     "chars": 252,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "note_world",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Examining the knot and the gap in the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\", \"Silas Fenn\"], \"playerMoment\": false, \"nextTension\": \"calm\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 248
+    },
+    {
+     "type": "thinking",
+     "chars": 164
+    },
+    {
+     "type": "tool_use",
+     "chars": 456,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 595,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 524,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 371,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 69,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 140,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "You find what the gap has to show: the three crates were dragged to the quay edge and lowered by rope past the bollard onto the water. Nobody carried them out through the gate.",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\", \"Silas Fenn\"], \"playerMoment\": false, \"nextTension\": \"calm\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 182
+    },
+    {
+     "type": "text",
+     "chars": 176,
+     "text": "You find what the gap has to show: the three crates were dragged to the quay edge and lowered by rope past the bollard onto the water. Nobody carried them out through the gate."
+    },
+    {
+     "type": "tool_use",
+     "chars": 140,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "35a1aa4a-89a6-5209-9f8e-3630a2f6f428"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "35a1aa4a-89a6-5209-9f8e-3630a2f6f428"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000092,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 53921,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": true,
+  "neutralEnglish": true,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}
