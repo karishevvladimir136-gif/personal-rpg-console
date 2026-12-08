@@ -72,9 +72,11 @@ Each is one change with a test; the owner's words are in PLAY_2_FIX_LIST §J.
     against mass. The scoring (item 14) uses FIX_PLAY_1.md's eight lines and the owner's exemplar of form as the
     rubric's anchor (that file on `origin/claude/handoff`, Part 3 items 7–9 as they stand now, not as the session
     read them).
-16. **(f)** only if `scripts/eval/fixtures/fix-play-1-variant-f.txt` exists on `origin/claude/handoff` with real text
-    (the owner pastes it to the planner, who commits it); a placeholder is refused. ≈ $1. If it is absent, skip and say
-    so.
+16. **(f)** — the competitor's plain-language instruction **verbatim**, in place of the register and voice blocks,
+    on the four turns, scored like the rest: the text is `scripts/eval/fixtures/fix-play-1-variant-f.txt` on
+    `origin/claude/handoff` (356 characters, the owner's paste of 12-08 00:02 as read from his screen; his call that it
+    may be committed). Copy it into the branch's fixtures and run; ≈ $1. (e) against (f) says whether the words matter
+    or only the brevity.
 
 ## Part 4 — proof (≤ $1)
 17. Turn 7 re-proven with item 12 on the real DM (≈ $0.3): the right answer ends with the figure at the stern looking
