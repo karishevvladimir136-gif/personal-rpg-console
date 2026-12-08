@@ -390,7 +390,6 @@ await page.locator('[data-layout-option="story"]').first().click();
 await page.locator('[data-testid="story-continue"]').waitFor({ timeout: 60000 });
 await page.waitForFunction(() => !document.querySelector('[data-testid="story-continue"]')?.disabled, null, { timeout: 30000 }).catch(() => {});
 await page.locator('[data-testid="story-continue"]').click();
-await page.waitForFunction(() => true, null, { timeout: 100 });
 for (let i = 0; i < 40 && !turnsPosted.length; i += 1) await page.waitForTimeout(250);
 check("5", "Story: «Continue» sends «Continue.» as the player's turn", turnsPosted.length === 1 && JSON.stringify(turnsPosted[0]).includes('"Continue."'), turnsPosted.length ? `one turn posted with the text «Continue.»` : "no turn posted");
 

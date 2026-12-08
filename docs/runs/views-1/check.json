@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:3311",
   "viewport": "1440x900",
-  "at": "2026-12-08T09:35:37.917Z",
+  "at": "2026-12-08T09:45:10.092Z",
   "pass": true,
   "results": [
     {
@@ -170,7 +170,7 @@
       "part": "5",
       "name": "Story: the rail scrolls on its own, independent of the story",
       "ok": true,
-      "detail": "the rail scrolled 4 px (4 px over); the story stayed at 401"
+      "detail": "the rail scrolled 6 px (6 px over); the story stayed at 401"
     },
     {
       "part": "5",
@@ -299,49 +299,49 @@
         "kind": "battle",
         "connected": true,
         "phase": "load",
-        "t": 642
+        "t": 698
       },
       {
         "kind": "other",
         "connected": true,
         "phase": "load",
-        "t": 643
+        "t": 700
       },
       {
         "kind": "other",
         "connected": false,
         "phase": "load",
-        "t": 4076
+        "t": 3710
       },
       {
         "kind": "scene",
         "connected": false,
         "phase": "load",
-        "t": 4077
+        "t": 3712
       },
       {
         "kind": "battle",
         "connected": true,
         "phase": "continue",
-        "t": 16045
+        "t": 16166
       },
       {
         "kind": "other",
         "connected": true,
         "phase": "continue",
-        "t": 16049
+        "t": 16170
       },
       {
         "kind": "other",
         "connected": false,
         "phase": "continue",
-        "t": 20085
+        "t": 19396
       },
       {
         "kind": "scene",
         "connected": false,
         "phase": "continue",
-        "t": 20089
+        "t": 19397
       }
     ]
   },
@@ -350,8 +350,7 @@
     "unknown": [
       "GET /api/music (state)",
       "GET /api/music (scene)",
-      "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/turns/1935d190-2973-4373-8592-77010b8aa37b/stream",
-      "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/turns/1935d190-2973-4373-8592-77010b8aa37b"
+      "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/turns/732c4e86-42e7-46a3-aee7-7645a912b075/stream"
     ],
     "byEndpoint": {
       "GET /api/campaigns/{id}/play": 4,
@@ -364,7 +363,7 @@
       "GET /api/campaigns/{id}/live2d": 18,
       "GET /api/visual-frame pictures": 6,
       "GET /api/campaigns/{id}": 3,
-      "GET /api/visual-frame picture": 5,
+      "GET /api/visual-frame picture": 6,
       "POST /api/place/map": 6,
       "POST /api/place/prepare": 12,
       "POST /api/visual-frame pictures.autopilot": 3,
@@ -373,8 +372,7 @@
       "POST /api/campaigns/{id}/dm-settings": 1,
       "POST /api/visual-frame pictures.frame": 1,
       "POST /api/campaigns/{id}/turns": 1,
-      "GET /api/campaigns/{id}/turns/1935d190-2973-4373-8592-77010b8aa37b/stream": 1,
-      "GET /api/campaigns/{id}/turns/1935d190-2973-4373-8592-77010b8aa37b": 1
+      "GET /api/campaigns/{id}/turns/732c4e86-42e7-46a3-aee7-7645a912b075/stream": 1
     }
   },
   "story": {
@@ -410,8 +408,8 @@
     "scrolls": {
       "rail": "auto",
       "ribbon": "auto",
-      "overflow": 4,
-      "moved": 4,
+      "overflow": 6,
+      "moved": 6,
       "before": 401,
       "after": 401,
       "separate": true
