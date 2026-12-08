@@ -43,8 +43,11 @@ stop.
    — the sketch and the fight (top-down and room) — is checked on a **real GPU**: the session states which backend it
    could run (SwiftShader in the container is not enough) and writes the check the owner's machine runs
    (`npm run gl:check` or the like: link time per program, a pixel readback of the overlay pass on each), with the
-   10 s link timeout and fallback frame from the hotfix branch kept so a page never hangs. The split of the remaining
-   shaders into passes is **not** this stage (SHADER_DIET_1, reduced) unless the check shows a link over 2 s.
+   10 s link timeout and fallback frame from the hotfix branch (f528635e) kept so a page never hangs. The split of
+   the remaining shaders is **not** this stage: the hotfix measured the battle program at 26–41 s, the region at
+   37–47 s and the battle room at 39 s on D3D11 (all < 2 s on Vulkan), so **SHADER_DIET_1** runs in parallel on the
+   shader files only (`src/lib/live2d-gl/*-shader.ts`, `glsl.ts`); this stage does not edit those files, and merges
+   nothing from it.
 6. The Scene's hotspot tooltip flips to the left of the point when it would overflow the right edge (bug 9); the
    ribbon shows the opening as its first entry (bug 8) — both small, both on this screen, both in.
 

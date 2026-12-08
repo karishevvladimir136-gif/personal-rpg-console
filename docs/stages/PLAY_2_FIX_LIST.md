@@ -58,6 +58,16 @@ machine (RTX 5070, Edge):
   asked; answer goes here.)
 - Lifecycle: a shader link that throws or runs long must never hang the page — a 10 s link timeout with a fallback
   frame (the hotfix branch adds this; check it landed and is tested).
+- **The hotfix's reading (23:04, read 23:43): `claude/play-2b-hotfix`, f528635e, pushed; 47/47.** The cause with
+  numbers, on the owner's RTX 5070, D3D11: the compiler inlines `drawShape` into `drawProp` ~76 times; the whole
+  composed-scene program did not link in 1500 s; one `drawProp` with `drawShape` > 900 s; without `drawShape` 58 s;
+  with a simplified material 6.6 s; **the battle program 26–41 s, the region 37–47 s, the battle room 39 s** — and
+  all of them under 2 s on Vulkan. D3D11 is the default backend on Windows, so this is the show's laptops. The link
+  now runs in the background; after 10 s a text line stands in for the picture and the page keeps working; the
+  shader is not rewritten. **Correction to (7):** `--use-angle=gl` did not take — Edge fell back to software D3D11
+  (WARP); the tiles and the missing figure were seen on WARP, not on the GPU. Edge now runs on Vulkan; whether the
+  overlay pass draws right there is **the one thing to check on the owner's screen** (the Scene tab: tiles? the
+  clerk's figure?). SHADER_DIET_1 is back as its own stage with a budget: every program links in < 2 s on D3D11.
 
 ## B. The campaign wizard — [WIZARD_POLISH_1]
 
