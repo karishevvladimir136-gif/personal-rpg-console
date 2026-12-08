@@ -1,0 +1,108 @@
+{
+ "layers": [
+  {
+   "file": "docs/runs/image-models-probe-1/c/c-inn-named-0.png",
+   "size": [
+    1344,
+    756
+   ],
+   "mode": "RGBA",
+   "clear": 96.85,
+   "semi": 0.09,
+   "opaque": 3.06,
+   "box": [
+    0.1473,
+    0.4854,
+    0.3237,
+    0.7143
+   ],
+   "centroid": [
+    0.227,
+    0.5989
+   ],
+   "asked": "the ale barrels",
+   "thing": "barrels",
+   "vsSketch": 2.6,
+   "boxCentreVsSketch": 2.7,
+   "sketchInBox": true,
+   "vsMaps2": 4.8,
+   "maps2InBox": true,
+   "vsRuler3C": 3.4
+  },
+  {
+   "file": "docs/runs/image-models-probe-1/c/c-inn-named-1.png",
+   "size": [
+    1344,
+    756
+   ],
+   "mode": "RGBA",
+   "clear": 98.95,
+   "semi": 0.3,
+   "opaque": 0.75,
+   "box": [
+    0.3936,
+    0.0,
+    0.5246,
+    0.1931
+   ],
+   "centroid": [
+    0.4587,
+    0.1379
+   ],
+   "asked": "the wheel chandelier with burning candles",
+   "thing": "chandelier",
+   "vsSketch": 3.0,
+   "boxCentreVsSketch": 7.1,
+   "sketchInBox": true,
+   "vsMaps2": 2.1,
+   "maps2InBox": true,
+   "vsRuler3C": 1.8
+  },
+  {
+   "file": "docs/runs/image-models-probe-1/c/c-inn-named-2.png",
+   "size": [
+    1344,
+    756
+   ],
+   "mode": "RGBA",
+   "clear": 93.61,
+   "semi": 0.27,
+   "opaque": 6.11,
+   "box": [
+    0.7999,
+    0.5251,
+    1.0,
+    1.0
+   ],
+   "centroid": [
+    0.9086,
+    0.7731
+   ],
+   "asked": "the table with a mug and a candle",
+   "thing": "candle-table",
+   "vsSketch": 11.2,
+   "boxCentreVsSketch": 9.9,
+   "sketchInBox": true,
+   "vsMaps2": 13.4,
+   "maps2InBox": true,
+   "vsRuler3C": 11.2
+  },
+  {
+   "file": "docs/runs/image-models-probe-1/c/c-inn-named-3.png",
+   "size": [
+    1344,
+    756
+   ],
+   "mode": "RGB"
+  }
+ ],
+ "recomposedVsPainting": {
+  "meanAbs": 2.42,
+  "over24": 0.7
+ },
+ "backgroundChanged": {
+  "barrels": 27.5,
+  "chandelier": 24.9,
+  "candle-table": 29.1
+ }
+}

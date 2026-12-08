@@ -16,7 +16,7 @@ import { generateOpenAIImage, OPENAI_IMAGE_MODELS } from "../../../src/lib/visua
 export const OUT = "docs/runs/image-models-probe-1";
 export const LEDGER = "docs/runs/image-models-probe-1-ledger.json";
 export const CEILING_USD = 6;
-export const GUARD_USD = 5.95; // 5.85 until Part C; raised so Part D fits: every estimate is at or above the observed price, and the last calls run one at a time
+export const GUARD_USD = 5.98; // 5.85 until Part C, then 5.98 so Part D fits: each estimate is at or above the price seen (GPT by its usage, fal by billable units), and the last calls run one at a time
 /** The brief's budget per part — Part A raised from $2.2 to $3.5: its 72 pictures at the day's list prices (GPT 1280 × 720 high
  * with two references ≈ $0.043, Nano Banana 3 edit ≈ $0.057, Seedream 5.5 edit $0.054, FLUX 3 edit $0.048) come to ≈ $3.46;
  * the stage ceiling holds, and Part C takes what is left under the guard. */

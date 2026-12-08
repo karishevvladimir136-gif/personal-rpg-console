@@ -1,0 +1,50 @@
+{
+ "painting": "docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg",
+ "box": [
+  0.135,
+  0.47,
+  0.335,
+  0.73
+ ],
+ "rows": [
+  {
+   "file": "docs/runs/image-models-probe-1/d/d-edit-gpt26s.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "outsideOver8": 43.7,
+   "insideOver8": 87.2,
+   "outsideOver8Blurred": 20.7,
+   "insideOver8Blurred": 85.4,
+   "outsideOver24Blurred": 0.4,
+   "insideOver24Blurred": 30.8
+  },
+  {
+   "file": "docs/runs/image-models-probe-1/d/d-edit-nano3.jpg",
+   "size": [
+    1536,
+    864
+   ],
+   "outsideOver8": 1.0,
+   "insideOver8": 70.7,
+   "outsideOver8Blurred": 0.6,
+   "insideOver8Blurred": 67.3,
+   "outsideOver24Blurred": 0.1,
+   "insideOver24Blurred": 27.5
+  },
+  {
+   "file": "docs/runs/image-models-probe-1/d/d-edit-seedream55.jpg",
+   "size": [
+    1280,
+    720
+   ],
+   "outsideOver8": 8.6,
+   "insideOver8": 75.3,
+   "outsideOver8Blurred": 0.4,
+   "insideOver8Blurred": 72.7,
+   "outsideOver24Blurred": 0.0,
+   "insideOver24Blurred": 29.8
+  }
+ ]
+}

@@ -3782,5 +3782,626 @@
     "contentType": "image/jpeg"
    }
   ]
+ },
+ "c-inn-named": {
+  "tag": "c-inn-named",
+  "part": "C",
+  "endpoint": "google/nano-banana-3/layer-decomposition",
+  "painting": "docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg",
+  "asked": [
+   "the clean taproom: floor, walls, the barred quay door, the counter, the hearth with its fire, the stairs",
+   "the ale barrels",
+   "the wheel chandelier with burning candles",
+   "the table with a mug and a candle"
+  ],
+  "description": "",
+  "usd": 0.195711,
+  "seconds": 34.3,
+  "ledger": 103,
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/c/c-inn-named-0.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/image-models-probe-1/c/c-inn-named-1.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/image-models-probe-1/c/c-inn-named-2.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   },
+   {
+    "file": "docs/runs/image-models-probe-1/c/c-inn-named-3.png",
+    "width": 1344,
+    "height": 756,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-seedream55-constable": {
+  "tag": "d-cut-seedream55-constable",
+  "part": "D",
+  "model": "seedream55",
+  "door": "fal",
+  "endpoint": "bytedance/seedream/v5.5/edit",
+  "usd": 0.042,
+  "seconds": 20.2,
+  "ledger": 104,
+  "requestId": "01a2577f-0182-7f41-8eeb-1a833b2318ca",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: Constable of the Greywater watch: a broad-shouldered man in a long dark-blue oilskin coat with brass buttons, a shuttered lantern at his belt and an iron-shod cudgel.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-seedream55-constable.png",
+    "width": null,
+    "height": null,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-gpt26s-constable": {
+  "tag": "d-cut-gpt26s-constable",
+  "part": "D",
+  "model": "gpt26s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-sunburst",
+  "endpoint": "/v1/images/edits",
+  "usd": 0.058821,
+  "seconds": 39.4,
+  "usage": {
+   "textInputTokens": 153,
+   "imageInputTokens": 672,
+   "outputTokens": 1756
+  },
+  "ledger": 105,
+  "prompt": "A single game piece cut out on a transparent background: Constable of the Greywater watch: a broad-shouldered man in a long dark-blue oilskin coat with brass buttons, a shuttered lantern at his belt and an iron-shod cudgel.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "markup": null,
+  "fields": {
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-gpt26s-constable.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-nano3-constable": {
+  "tag": "d-cut-nano3-constable",
+  "part": "D",
+  "model": "nano3",
+  "door": "fal",
+  "endpoint": "google/nano-banana-3/edit",
+  "usd": 0.047619,
+  "seconds": 12.2,
+  "ledger": 106,
+  "requestId": "01a25780-0a27-7303-9323-92ea8d053fde",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: Constable of the Greywater watch: a broad-shouldered man in a long dark-blue oilskin coat with brass buttons, a shuttered lantern at his belt and an iron-shod cudgel.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent",
+   "seed": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-nano3-constable.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-edit-gpt26s": {
+  "tag": "d-edit-gpt26s",
+  "part": "D",
+  "model": "gpt26s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-sunburst",
+  "endpoint": "/v1/images/edits",
+  "usd": 0.039883,
+  "seconds": 28.7,
+  "usage": {
+   "textInputTokens": 221,
+   "imageInputTokens": 1296,
+   "outputTokens": 947
+  },
+  "ledger": 107,
+  "prompt": "The three barrels by the quay door are gone; scraped flagstones where they stood. (The red box in the markup marks the barrels.)\nKeep everything else in the picture exactly as it is: the same frame, light, colours and every other thing.\nRemove the red box and its words from the finished picture.",
+  "references": [
+   "docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg"
+  ],
+  "markup": "docs/runs/image-models-probe-1/d/edit-markup.png",
+  "fields": {},
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-edit-gpt26s.jpg",
+    "width": 1280,
+    "height": 720,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "d-edit-nano3": {
+  "tag": "d-edit-nano3",
+  "part": "D",
+  "model": "nano3",
+  "door": "fal",
+  "endpoint": "google/nano-banana-3/edit",
+  "usd": 0.069248,
+  "seconds": 14.2,
+  "ledger": 108,
+  "requestId": "01a25781-79ba-7df2-beeb-f74b07e62ced",
+  "description": "",
+  "prompt": "The three barrels by the quay door are gone; scraped flagstones where they stood.\nKeep everything else in the picture exactly as it is: the same frame, light, colours and every other thing.",
+  "references": [
+   "docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (222 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "16:9",
+   "output_format": "jpeg",
+   "num_images": 1,
+   "seed": 1,
+   "mask_image_url": "data:… (2 KB)"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-edit-nano3.jpg",
+    "width": 1536,
+    "height": 864,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "d-edit-seedream55": {
+  "tag": "d-edit-seedream55",
+  "part": "D",
+  "model": "seedream55",
+  "door": "fal",
+  "endpoint": "bytedance/seedream/v5.5/edit",
+  "usd": 0.042,
+  "seconds": 14.2,
+  "ledger": 109,
+  "requestId": "01a25781-d59e-7630-83ca-08bb28f2c341",
+  "description": "",
+  "prompt": "The three barrels by the quay door are gone; scraped flagstones where they stood.\nKeep everything else in the picture exactly as it is: the same frame, light, colours and every other thing.",
+  "references": [
+   "docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (222 KB)"
+   ],
+   "image_size": {
+    "width": 1280,
+    "height": 720
+   },
+   "output_format": "jpeg",
+   "num_images": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-edit-seedream55.jpg",
+    "width": null,
+    "height": null,
+    "contentType": "image/jpeg"
+   }
+  ]
+ },
+ "d-cut-gpt26s-dock-hand": {
+  "tag": "d-cut-gpt26s-dock-hand",
+  "part": "D",
+  "model": "gpt26s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-sunburst",
+  "endpoint": "/v1/images/edits",
+  "usd": 0.058776,
+  "seconds": 36.6,
+  "usage": {
+   "textInputTokens": 144,
+   "imageInputTokens": 672,
+   "outputTokens": 1756
+  },
+  "ledger": 110,
+  "prompt": "A single game piece cut out on a transparent background: Dock hand: a wiry woman in a patched canvas smock with rolled sleeves, a cargo hook in one hand and a coil of rope over her shoulder.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "markup": null,
+  "fields": {
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-gpt26s-dock-hand.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-gpt26s-wolf": {
+  "tag": "d-cut-gpt26s-wolf",
+  "part": "D",
+  "model": "gpt26s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-sunburst",
+  "endpoint": "/v1/images/edits",
+  "usd": 0.058726,
+  "seconds": 38.3,
+  "usage": {
+   "textInputTokens": 134,
+   "imageInputTokens": 672,
+   "outputTokens": 1756
+  },
+  "ledger": 111,
+  "prompt": "A single game piece cut out on a transparent background: Wolf: a lean grey moor wolf, ears back, mid-stride, its winter coat ragged.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "markup": null,
+  "fields": {
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-gpt26s-wolf.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-gpt26s-crate-stack": {
+  "tag": "d-cut-gpt26s-crate-stack",
+  "part": "D",
+  "model": "gpt26s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-sunburst",
+  "endpoint": "/v1/images/edits",
+  "usd": 0.058706,
+  "seconds": 35.9,
+  "usage": {
+   "textInputTokens": 130,
+   "imageInputTokens": 672,
+   "outputTokens": 1756
+  },
+  "ledger": 112,
+  "prompt": "A single game piece cut out on a transparent background: A stack of three wooden crates bound with iron straps, the top one set crosswise.\nThe whole object, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "markup": null,
+  "fields": {
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-gpt26s-crate-stack.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-gpt26s-boat": {
+  "tag": "d-cut-gpt26s-boat",
+  "part": "D",
+  "model": "gpt26s",
+  "door": "openai-image.ts",
+  "modelId": "gpt-image-2.6-sunburst",
+  "endpoint": "/v1/images/edits",
+  "usd": 0.058716,
+  "seconds": 34.9,
+  "usage": {
+   "textInputTokens": 132,
+   "imageInputTokens": 672,
+   "outputTokens": 1756
+  },
+  "ledger": 113,
+  "prompt": "A single game piece cut out on a transparent background: A small clinker-built wooden rowing boat with two oars laid inside, pulled up on its keel.\nThe whole object, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "markup": null,
+  "fields": {
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-gpt26s-boat.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-nano3-dock-hand": {
+  "tag": "d-cut-nano3-dock-hand",
+  "part": "D",
+  "model": "nano3",
+  "door": "fal",
+  "endpoint": "google/nano-banana-3/edit",
+  "usd": 0.052137,
+  "seconds": 16.2,
+  "ledger": 114,
+  "requestId": "01a25784-8aae-7bc1-b07d-7ac935cd6b90",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: Dock hand: a wiry woman in a patched canvas smock with rolled sleeves, a cargo hook in one hand and a coil of rope over her shoulder.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent",
+   "seed": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-nano3-dock-hand.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-nano3-wolf": {
+  "tag": "d-cut-nano3-wolf",
+  "part": "D",
+  "model": "nano3",
+  "door": "fal",
+  "endpoint": "google/nano-banana-3/edit",
+  "usd": 0.050316,
+  "seconds": 10.1,
+  "ledger": 115,
+  "requestId": "01a25784-e888-7f81-ae58-662ce52935d5",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: Wolf: a lean grey moor wolf, ears back, mid-stride, its winter coat ragged.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent",
+   "seed": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-nano3-wolf.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-nano3-crate-stack": {
+  "tag": "d-cut-nano3-crate-stack",
+  "part": "D",
+  "model": "nano3",
+  "door": "fal",
+  "endpoint": "google/nano-banana-3/edit",
+  "usd": 0.05685,
+  "seconds": 18.2,
+  "ledger": 116,
+  "requestId": "01a25785-2f1b-7b10-a357-6071f246f7be",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: A stack of three wooden crates bound with iron straps, the top one set crosswise.\nThe whole object, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent",
+   "seed": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-nano3-crate-stack.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-nano3-boat": {
+  "tag": "d-cut-nano3-boat",
+  "part": "D",
+  "model": "nano3",
+  "door": "fal",
+  "endpoint": "google/nano-banana-3/edit",
+  "usd": 0.047423,
+  "seconds": 8.1,
+  "ledger": 117,
+  "requestId": "01a25785-94da-7733-9396-5d43e60de14d",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: A small clinker-built wooden rowing boat with two oars laid inside, pulled up on its keel.\nThe whole object, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "resolution": "1K",
+   "aspect_ratio": "1:1",
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent",
+   "seed": 1
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-nano3-boat.png",
+    "width": 1024,
+    "height": 1024,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-seedream55-dock-hand": {
+  "tag": "d-cut-seedream55-dock-hand",
+  "part": "D",
+  "model": "seedream55",
+  "door": "fal",
+  "endpoint": "bytedance/seedream/v5.5/edit",
+  "usd": 0.042,
+  "seconds": 22.2,
+  "ledger": 118,
+  "requestId": "01a25785-d517-73c0-a73a-b571af50ab4a",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: Dock hand: a wiry woman in a patched canvas smock with rolled sleeves, a cargo hook in one hand and a coil of rope over her shoulder.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-seedream55-dock-hand.png",
+    "width": null,
+    "height": null,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-seedream55-wolf": {
+  "tag": "d-cut-seedream55-wolf",
+  "part": "D",
+  "model": "seedream55",
+  "door": "fal",
+  "endpoint": "bytedance/seedream/v5.5/edit",
+  "usd": 0.042,
+  "seconds": 18.2,
+  "ledger": 119,
+  "requestId": "01a25786-4be0-7071-a8f3-ac2cef232900",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: Wolf: a lean grey moor wolf, ears back, mid-stride, its winter coat ragged.\nThe whole figure, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-seedream55-wolf.png",
+    "width": null,
+    "height": null,
+    "contentType": "image/png"
+   }
+  ]
+ },
+ "d-cut-seedream55-crate-stack": {
+  "tag": "d-cut-seedream55-crate-stack",
+  "part": "D",
+  "model": "seedream55",
+  "door": "fal",
+  "endpoint": "bytedance/seedream/v5.5/edit",
+  "usd": 0.042,
+  "seconds": 20.2,
+  "ledger": 120,
+  "requestId": "01a25786-b310-7bd3-9ded-d79f22eae9c3",
+  "description": "",
+  "prompt": "A single game piece cut out on a transparent background: A stack of three wooden crates bound with iron straps, the top one set crosswise.\nThe whole object, seen from a high three-quarter view from above, as it would stand on a top-down battle map; centred, filling most of the frame, nothing else.\nIn the style of the reference image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nTransparent background: no ground, no floor, no cast shadow, no frame, no border, no text.",
+  "references": [
+   "public/preview/live2d/greywater/style.jpg"
+  ],
+  "input": {
+   "image_urls": [
+    "data:… (86 KB)"
+   ],
+   "image_size": {
+    "width": 1024,
+    "height": 1024
+   },
+   "output_format": "png",
+   "num_images": 1,
+   "background": "transparent"
+  },
+  "files": [
+   {
+    "file": "docs/runs/image-models-probe-1/d/d-cut-seedream55-crate-stack.png",
+    "width": null,
+    "height": null,
+    "contentType": "image/png"
+   }
+  ]
  }
 }

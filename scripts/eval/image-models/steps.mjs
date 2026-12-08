@@ -65,11 +65,11 @@ export const EDIT = {
 };
 async function edit({ paint, dataUri }, model) {
   const keep = "Keep everything else in the picture exactly as it is: the same frame, light, colours and every other thing.";
-  if (model === "gpt26s" || model === "gpt26f") return paint({ tag: `d-edit-${model}`, dir: "d", part: "D", model, references: [EDIT.painting], markup: `${OUT}/d/edit-markup.png`, size: { width: 1536, height: 864 },
+  if (model === "gpt26s" || model === "gpt26f") return paint({ tag: `d-edit-${model}`, dir: "d", part: "D", model, references: [EDIT.painting], markup: `${OUT}/d/edit-markup.png`, size: { width: 1280, height: 720 },
     prompt: [`${EDIT.instruction} (The red box in the markup marks the barrels.)`, keep, "Remove the red box and its words from the finished picture."].join("\n"), purpose: "Part D the one object edit (markup)" });
   // Nano Banana 3's edit takes a mask (white = may change): its own way to aim an edit. Seedream 5.5's edit has none: words only.
   const mask = model === "nano3" ? { fal: { mask_image_url: dataUri(readFileSync(`${OUT}/d/edit-mask.png`), "image/png") } } : {};
-  return paint({ tag: `d-edit-${model}`, dir: "d", part: "D", model, references: [EDIT.painting], seed: 1, size: { width: 1536, height: 864 }, ...mask,
+  return paint({ tag: `d-edit-${model}`, dir: "d", part: "D", model, references: [EDIT.painting], seed: 1, size: { width: 1280, height: 720 }, ...mask,
     prompt: [EDIT.instruction, keep].join("\n"), purpose: `Part D the one object edit${model === "nano3" ? " (mask)" : ""}` });
 }
 

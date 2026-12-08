@@ -4,7 +4,7 @@
 """
 import json
 import sys
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -359,6 +359,303 @@ def cmd_partb(args):
     print(out)
 
 
+# ---- Part C: the layers against the sketch, MAPS_2's pins pass and 3C's ruler ----------------------------------------------
+def checker(size, cell=16):
+    im = Image.new("RGB", size, (200, 200, 200))
+    d = ImageDraw.Draw(im)
+    for y in range(0, size[1], cell):
+        for x in range((y // cell) % 2 * cell, size[0], cell * 2):
+            d.rectangle([x, y, x + cell - 1, y + cell - 1], fill=(150, 150, 150))
+    return im
+
+
+def cmd_layers(args):
+    """layers <painting> <prompts.json> <place> <compare.json> <out-prefix> <layer.png> ...: per layer — RGBA or not, the
+    share of clear / semi / opaque pixels, the alpha box and centroid; which thing each layer holds (by the names asked); the
+    layers put back together against the painting; a sheet."""
+    painting, prompts, place, compare, prefix = args[:5]
+    files = args[5:]
+    P = json.load(open(prompts))
+    asked = P["c"][place]
+    things = {t["key"]: t for t in P["places"][place]["things"]}
+    C = json.load(open(compare))["things"]
+    src = Image.open(painting).convert("RGB")
+    layers = [Image.open(f) for f in files]
+    W, H = layers[0].size
+    src_r = src.resize((W, H), Image.LANCZOS)
+    rows, fg = [], []
+    for f, im in zip(files, layers):
+        row = {"file": f, "size": list(im.size), "mode": im.mode}
+        if im.mode == "RGBA":
+            a = im.getchannel("A")
+            h = a.histogram()
+            row.update(clear=round(100 * sum(h[:9]) / (W * H), 2), semi=round(100 * sum(h[9:247]) / (W * H), 2), opaque=round(100 * sum(h[247:]) / (W * H), 2))
+            bb = a.point(lambda v: 255 if v > 127 else 0).getbbox()
+            px = a.load()
+            sx = sy = sw = 0
+            for y in range(0, H, 2):
+                for x in range(0, W, 2):
+                    v = px[x, y]
+                    if v > 127:
+                        sx += x; sy += y; sw += 1
+            row["box"] = [round(bb[0] / W, 4), round(bb[1] / H, 4), round(bb[2] / W, 4), round(bb[3] / H, 4)] if bb else None
+            row["centroid"] = [round(sx / sw / W, 4), round(sy / sw / H, 4)] if sw else None
+            fg.append((f, im))
+        rows.append(row)
+    # which asked layer is which file: the foreground files in the order returned against asked[1:]
+    names = asked[1:]
+    keys = {"the ale barrels": "barrels", "the wheel chandelier with burning candles": "chandelier", "the table with a mug and a candle": "candle-table"}
+    fg_rows = [r for r in rows if r["mode"] == "RGBA"]
+    for name, r in zip(names, fg_rows):
+        r["asked"] = name
+        key = keys.get(name)
+        r["thing"] = key
+        if key and r["centroid"]:
+            pt = things[key]
+            c = C.get(key, {})
+            def disp(q):
+                return None if not q else round(100 * ((r["centroid"][0] - q["x"]) ** 2 + (r["centroid"][1] - q["y"]) ** 2) ** 0.5, 1)
+            boxc = [(r["box"][0] + r["box"][2]) / 2, (r["box"][1] + r["box"][3]) / 2]
+            r["vsSketch"] = disp({"x": pt["x"], "y": pt["y"]})
+            r["boxCentreVsSketch"] = round(100 * ((boxc[0] - pt["x"]) ** 2 + (boxc[1] - pt["y"]) ** 2) ** 0.5, 1)
+            r["sketchInBox"] = r["box"][0] <= pt["x"] <= r["box"][2] and r["box"][1] <= pt["y"] <= r["box"][3]
+            r["vsMaps2"] = disp(c.get("maps2"))
+            r["maps2InBox"] = bool(c.get("maps2")) and r["box"][0] <= c["maps2"]["x"] <= r["box"][2] and r["box"][1] <= c["maps2"]["y"] <= r["box"][3]
+            r["vsRuler3C"] = disp(c.get("ruler3C"))
+    bg = next((im for im in layers if im.mode != "RGBA"), None)
+    comp = (bg.convert("RGB") if bg else Image.new("RGB", (W, H))).copy()
+    for f, im in fg:
+        comp.paste(im, (0, 0), im)
+    import statistics
+    diff = ImageChops.difference(comp, src_r).convert("L")
+    over = sum(diff.point(lambda v: 255 if v > 24 else 0).histogram()[255:])
+    summary = {"layers": rows, "recomposedVsPainting": {"meanAbs": round(statistics.mean(diff.get_flattened_data()), 2), "over24": round(100 * over / (W * H), 2)}}
+    if bg is not None:
+        bdiff = ImageChops.difference(bg.convert("RGB"), src_r).convert("L")
+        summary["backgroundChanged"] = {}
+        for r in fg_rows:
+            if r.get("box"):
+                x0, y0, x1, y1 = [round(v * s) for v, s in zip(r["box"], (W, H, W, H))]
+                region = bdiff.crop((x0, y0, x1, y1))
+                summary["backgroundChanged"][r.get("thing") or r["file"]] = round(100 * sum(region.point(lambda v: 255 if v > 24 else 0).histogram()[255:]) / max(1, (x1 - x0) * (y1 - y0)), 1)
+    json.dump(summary, open(prefix + ".json", "w"), indent=1)
+    # the sheet
+    show = src_r.copy()
+    d = ImageDraw.Draw(show)
+    def dot(q, colour, r=7):
+        x, y = q["x"] * W, q["y"] * H
+        d.ellipse([x - r, y - r, x + r, y + r], outline=colour, width=3)
+    for r in fg_rows:
+        if r.get("box"):
+            d.rectangle([r["box"][0] * W, r["box"][1] * H, r["box"][2] * W, r["box"][3] * H], outline=(60, 230, 90), width=3)
+        if r.get("centroid"):
+            x, y = r["centroid"][0] * W, r["centroid"][1] * H
+            d.line([(x - 9, y), (x + 9, y)], fill=(60, 230, 90), width=3); d.line([(x, y - 9), (x, y + 9)], fill=(60, 230, 90), width=3)
+        key = r.get("thing")
+        if key:
+            dot({"x": things[key]["x"], "y": things[key]["y"]}, (255, 40, 40))
+            if C.get(key, {}).get("maps2"): dot(C[key]["maps2"], (70, 140, 255))
+            if C.get(key, {}).get("ruler3C"): dot(C[key]["ruler3C"], (255, 220, 0), 4)
+    items = [("3C painting · green: layer · red: sketch · blue: MAPS_2 · yellow: 3C", show)]
+    if bg is not None:
+        items.append(("layer: background (RGB, returned last)", bg.convert("RGB")))
+    for f, im in fg:
+        r = next(x for x in rows if x["file"] == f)
+        tile = checker((W, H)); tile.paste(im, (0, 0), im)
+        items.append((f"layer: {r.get('asked', '?')[:60]}", tile))
+    items.append((f"the layers put back together (mean |diff| {summary['recomposedVsPainting']['meanAbs']})", comp))
+    tmp = []
+    for label, im in items:
+        path = f"{prefix}-tile-{len(tmp)}.png"
+        im.save(path); tmp.append((label, path))
+    grid(prefix + "-sheet.jpg", 2, 640, tmp, title=f"Part C — Nano Banana 3 layer decomposition of 3C's {place} painting (named layers, 1K)")
+    import os
+    for _, path in tmp:
+        os.remove(path)
+    print(json.dumps(summary, indent=1))
+
+
+# ---- Part D: the cut-outs (alpha, halo, 40 px) and the edit's diff masks ------------------------------------------------
+def cut_stats(path):
+    """Alpha shares; corners clear; stray bits; the fringe: in the soft edge (alpha 16–239) the colour against the opaque
+    pixels just inside (a light halo or a dark rim shows as a gap in luminance); the band of edge pixels that are still the
+    old background's colour (near white or near grey-checker) is counted too."""
+    from PIL import ImageFilter
+    im = Image.open(path)
+    row = {"file": path, "size": list(im.size), "mode": im.mode}
+    if "A" not in im.getbands():
+        row["alpha"] = False
+        return row
+    im = im.convert("RGBA")
+    W, H = im.size
+    a = im.getchannel("A")
+    h = a.histogram()
+    n = W * H
+    row.update(alpha=True, clear=round(100 * sum(h[:9]) / n, 1), semi=round(100 * sum(h[9:247]) / n, 2), opaque=round(100 * sum(h[247:]) / n, 1))
+    c = 16
+    row["cornersClear"] = all(max(a.crop(b).getdata()) < 9 for b in [(0, 0, c, c), (W - c, 0, W, c), (0, H - c, c, H), (W - c, H - c, W, H)])
+    solid = a.point(lambda v: 255 if v > 127 else 0)
+    bb = solid.getbbox()
+    row["box"] = [round(bb[0] / W, 3), round(bb[1] / H, 3), round(bb[2] / W, 3), round(bb[3] / H, 3)] if bb else None
+    # blobs: label the solid mask at 1/4 scale
+    small = solid.resize((W // 4, H // 4), Image.NEAREST)
+    px = small.load()
+    w, hh = small.size
+    seen = set()
+    sizes = []
+    for y in range(hh):
+        for x in range(w):
+            if px[x, y] and (x, y) not in seen:
+                stack, k = [(x, y)], 0
+                seen.add((x, y))
+                while stack:
+                    u, v = stack.pop(); k += 1
+                    for du, dv in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                        q = (u + du, v + dv)
+                        if 0 <= q[0] < w and 0 <= q[1] < hh and q not in seen and px[q]:
+                            seen.add(q); stack.append(q)
+                sizes.append(k)
+    sizes.sort(reverse=True)
+    row["pieces"] = len([k for k in sizes if k >= 0.0005 * w * hh])
+    row["strayPixels"] = round(100 * sum(sizes[1:]) / max(1, sum(sizes)), 2)
+    # fringe: the soft edge's luminance against the solid band just inside it
+    rgb = im.convert("RGB")
+    lum = rgb.convert("L")
+    soft = a.point(lambda v: 255 if 16 <= v <= 239 else 0)
+    inner = solid.filter(ImageFilter.MinFilter(3))
+    band = ImageChops.subtract(solid, inner)  # the outermost solid pixels
+    edge = ImageChops.lighter(soft, band)
+    L, S, B = lum.load(), soft.load(), band.load()
+    soft_l, band_l, whiteish = [], [], 0
+    for y in range(0, H):
+        for x in range(0, W):
+            if S[x, y]:
+                soft_l.append(L[x, y])
+                r, g, b = rgb.getpixel((x, y))
+                if min(r, g, b) > 200 and max(r, g, b) - min(r, g, b) < 20:
+                    whiteish += 1
+            elif B[x, y]:
+                band_l.append(L[x, y])
+    row["softPixels"] = len(soft_l)
+    row["fringeLum"] = round(sum(soft_l) / len(soft_l) - sum(band_l) / len(band_l), 1) if soft_l and band_l else None
+    row["softWhiteish"] = round(100 * whiteish / len(soft_l), 1) if soft_l else None
+    return row
+
+
+def cmd_cutouts(args):
+    """cutouts <out-prefix> <file> ...: stats per cut-out (JSON) and two sheets — each on dark, mid-green and light ground
+    at 256 px, and each at 40 px (true size, then 4× nearest so the 40 px can be seen)."""
+    import os
+    prefix, files = args[0], args[1:]
+    rows = [cut_stats(f) for f in files]
+    json.dump(rows, open(prefix + ".json", "w"), indent=1)
+    grounds = [(28, 28, 30), (84, 110, 60), (225, 220, 205)]
+    items = []
+    for f in files:
+        im = Image.open(f).convert("RGBA")
+        tiles = Image.new("RGB", (3 * 256 + 8, 256), (0, 0, 0))
+        for i, g in enumerate(grounds):
+            t = Image.new("RGB", (256, 256), g)
+            s = im.resize((256, 256), Image.LANCZOS)
+            t.paste(s, (0, 0), s)
+            tiles.paste(t, (i * 260, 0))
+        tmp = f"{prefix}-{os.path.basename(f)}.tmp.png"
+        tiles.save(tmp)
+        items.append((os.path.basename(f).replace("d-cut-", "").replace(".png", ""), tmp))
+    grid(prefix + "-sheet.jpg", 3, 520, items, title="Part D — the cut-outs on dark, grass and parchment (256 px)")
+    for _, tmp in items:
+        os.remove(tmp)
+    # 40 px: one row per model, true size and 4× nearest
+    models = []
+    for f in files:
+        m = os.path.basename(f).split("-")[2]
+        if m not in models:
+            models.append(m)
+    subjects = ["constable", "dock-hand", "wolf", "crate-stack", "boat"]
+    cell = 40 * 4 + 40 + 24
+    sheet = Image.new("RGB", (150 + len(subjects) * cell, 40 + len(models) * (40 * 4 + 30)), (84, 110, 60))
+    d = ImageDraw.Draw(sheet)
+    d.text((8, 8), "Part D — each cut-out at 40 px on grass: true size (left), then 4x nearest", fill=(250, 245, 230), font=font(16, True))
+    for j, sub in enumerate(subjects):
+        d.text((150 + j * cell, 24), sub, fill=(250, 245, 230), font=font(12, True))
+    for i, m in enumerate(models):
+        y = 40 + i * (40 * 4 + 30)
+        d.text((8, y + 70), m, fill=(250, 245, 230), font=font(14, True))
+        for j, sub in enumerate(subjects):
+            f = next((x for x in files if f"-{m}-{sub}." in x), None)
+            x = 150 + j * cell
+            if not f:
+                d.text((x, y + 70), "(not made)", fill=(250, 220, 200), font=font(12))
+                continue
+            im = Image.open(f).convert("RGBA")
+            bb = im.getchannel("A").point(lambda v: 255 if v > 127 else 0).getbbox() or (0, 0, im.size[0], im.size[1])
+            side = max(bb[2] - bb[0], bb[3] - bb[1])
+            cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+            im = im.crop((round(cx - side / 2), round(cy - side / 2), round(cx + side / 2), round(cy + side / 2)))
+            s40 = im.resize((40, 40), Image.LANCZOS)
+            sheet.paste(s40, (x, y + 60), s40)
+            big = s40.resize((160, 160), Image.NEAREST)
+            sheet.paste(big, (x + 48, y), big)
+    sheet.save(prefix + "-40px.jpg", quality=90)
+    print(json.dumps(rows, indent=1))
+
+
+def cmd_editdiff(args):
+    """editdiff <painting> <x0> <y0> <x1> <y1> <out-prefix> <edited> ...: per edited picture — the painting scaled to its
+    size; pixels whose largest channel moved more than 8/255 (raw, then after a 1.5 px blur of both), inside and outside
+    the box; a before / after / mask sheet (mask: red = changed outside the box, green = changed inside)."""
+    from PIL import ImageFilter
+    import os
+    painting = args[0]
+    x0, y0, x1, y1 = map(float, args[1:5])
+    prefix, files = args[5], args[6:]
+    src = Image.open(painting).convert("RGB")
+    rows, items = [], [("before (3C, GPT 2.5 Sunburst) · red box: the barrels", None)]
+    show = src.copy()
+    ImageDraw.Draw(show).rectangle([x0 * src.size[0], y0 * src.size[1], x1 * src.size[0], y1 * src.size[1]], outline=(255, 40, 40), width=5)
+    tmp0 = prefix + "-before.tmp.png"; show.save(tmp0); items[0] = (items[0][0], tmp0)
+    for f in files:
+        out = Image.open(f).convert("RGB")
+        W, H = out.size
+        ref = src.resize((W, H), Image.LANCZOS)
+        box = (round(x0 * W), round(y0 * H), round(x1 * W), round(y1 * H))
+        def changed(a, b, t):
+            dd = ImageChops.difference(a, b)
+            r, g, bb = dd.split()
+            m = ImageChops.lighter(ImageChops.lighter(r, g), bb).point(lambda v: 255 if v > t else 0)
+            return m
+        raw = changed(out, ref, 8)
+        blur = changed(out.filter(ImageFilter.GaussianBlur(1.5)), ref.filter(ImageFilter.GaussianBlur(1.5)), 8)
+        big = changed(out.filter(ImageFilter.GaussianBlur(1.5)), ref.filter(ImageFilter.GaussianBlur(1.5)), 24)
+        inside_n = (box[2] - box[0]) * (box[3] - box[1])
+        outside_n = W * H - inside_n
+        def share(m):
+            inside = sum(m.crop(box).histogram()[255:])
+            total = sum(m.histogram()[255:])
+            return round(100 * (total - inside) / outside_n, 1), round(100 * inside / inside_n, 1)
+        o8, i8 = share(raw); ob, ib = share(blur); o24, i24 = share(big)
+        rows.append({"file": f, "size": [W, H], "outsideOver8": o8, "insideOver8": i8, "outsideOver8Blurred": ob, "insideOver8Blurred": ib,
+                     "outsideOver24Blurred": o24, "insideOver24Blurred": i24})
+        mask = Image.new("RGB", (W, H), (0, 0, 0))
+        red = Image.new("RGB", (W, H), (230, 40, 40)); green = Image.new("RGB", (W, H), (60, 220, 90))
+        mask.paste(red, (0, 0), raw)
+        inside_mask = Image.new("L", (W, H), 0); ImageDraw.Draw(inside_mask).rectangle(box, fill=255)
+        mask.paste(green, (0, 0), ImageChops.multiply(raw, inside_mask))
+        ImageDraw.Draw(mask).rectangle(box, outline=(255, 255, 255), width=2)
+        name = os.path.basename(f).replace("d-edit-", "").replace(".jpg", "")
+        a, b = prefix + f"-{name}-after.tmp.png", prefix + f"-{name}-diff.png"
+        out.save(a); mask.save(b)
+        items += [(f"after · {name} ({W}x{H})", a), (f"diff > 8/255 · {name}: outside the box {o8}% (blurred {ob}%)", b)]
+    rows_out = {"painting": painting, "box": [x0, y0, x1, y1], "rows": rows}
+    json.dump(rows_out, open(prefix + ".json", "w"), indent=1)
+    items.insert(1, ("", None))
+    grid(prefix + "-sheet.jpg", 2, 640, items, title="Part D — the one object edit: «the three barrels by the quay door are gone»")
+    for _, t in items:
+        if t and t.endswith(".tmp.png"):
+            os.remove(t)
+    print(json.dumps(rows_out, indent=1))
+
+
 if __name__ == "__main__":
     command = sys.argv[1]
     if command == "grid":
@@ -373,6 +670,12 @@ if __name__ == "__main__":
         cmd_editmark(sys.argv[2:])
     elif command == "partb":
         cmd_partb(sys.argv[2:])
+    elif command == "layers":
+        cmd_layers(sys.argv[2:])
+    elif command == "cutouts":
+        cmd_cutouts(sys.argv[2:])
+    elif command == "editdiff":
+        cmd_editdiff(sys.argv[2:])
     elif command == "parta":
         cmd_parta(sys.argv[2:])
     elif command == "blind":

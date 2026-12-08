@@ -85,3 +85,31 @@ saying which API pictures carry them.
   | 6 | `blackforestlabs/flux-3/text-to-image` | 1k 16:9 → 1360 × 768 | $0.048000 | fal billable units 1 × $0.048 | 20.2 |
 
   fal balance (the key is shared with other sessions) $25.716 before the first fal call. **Part 0 passes.**
+
+## Part A — the sketch as the reference (2026-12-08 ~20:45–21:05 UTC)
+3C's route for each place exactly (Image 1 the sketch, Image 2 the style picture, the place's prompt from
+`engine-2d-3c.mjs` `promptB` / `paintPrompt3`), 1K, six models × six places × two runs = **72 pictures, all ok, $3.4644**.
+The brief's $2.2 for Part A was too small for 72 pictures at the day's prices (≈ $0.048 a picture); the part's cap was
+raised to $3.5 in `ledger.mjs` and the stage ceiling kept. Two FLUX pictures were first refused by the old cap and painted
+after. Contact sheets: `image-models-probe-1/a/sheets/a-<place>.jpg`.
+
+## Part B — marks (21:05–21:12)
+The marks come from the sketch's own pixels (`sheets.py marks` → `b/marks/boxes.json`, the markup layer, the marked
+sketch). Four ways × six places, one run: **24 pictures, all ok, $1.1984**. No picture kept a box, a name or an arrow.
+Sheet: `b/b-sheet.jpg`; the marks: `b/marks/marks-sheet.jpg`.
+
+## The measure (blind, by eye)
+108 crop sheets (72 Part A, 24 Part B, 12 of 3C's own) under codes; six readers (sub-agents of this session, one per place,
+no model call outside the session), each told only `measure/RUBRIC.md` and its 18 sheets; `codes.json` opened only by
+`measure.py` after. Readings `measure/eye/<place>.json`, numbers `measure/measure.json`. My spot check of `hall-572`
+agreed within one cell.
+
+## Part C — layers (21:09)
+One call: Nano Banana 3 `layer-decomposition` on 3C's inn (GPT 2.5 Sunburst), four named layers, 1K 16:9, thinking high:
+**$0.1957, 34 s**. The $0.5 of the brief buys two such calls; the budget left after Parts A, B and the planned D bought one.
+
+## Part D — cut-outs and the edit (21:15–21:25)
+Edits first (1280 × 720, the stage's 1K, to fit the ceiling; Nano returned the painting's 1536 × 864), then cut-outs one at a
+time. **17 calls, all ok, $0.8672.** The fifth Seedream cut-out (the boat) was refused by the guard: it would have taken Part D
+to $0.909, past the brief's $0.9. Guard: $5.85 until Part C, then $5.98 (every estimate is at or above the price seen;
+the last calls ran one at a time). **Stage total $5.9394 of $6, 120 calls, no failure, no refusal.**

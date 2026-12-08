@@ -1,0 +1,115 @@
+{
+ "source": "origin/claude/maps-2 (8ad05ba1 MAPS_2 Part 1) docs/runs/maps-2/pins/results.json, row inn-B-gpt (the same file as docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg, md5 5a63d7fb\u2026)",
+ "model": "claude-haiku-5-5",
+ "things": {
+  "quay-door": {
+   "sketch": {
+    "x": 0.025,
+    "y": 0.4167
+   },
+   "maps2": {
+    "x": 0.12,
+    "y": 0.42
+   },
+   "maps2Confidence": 0.8,
+   "maps2Outcome": "moved",
+   "ruler3C": {
+    "x": 0.0322,
+    "y": 0.4167
+   }
+  },
+  "counter": {
+   "sketch": {
+    "x": 0.375,
+    "y": 0.4167
+   },
+   "maps2": {
+    "x": 0.42,
+    "y": 0.52
+   },
+   "maps2Confidence": 0.7,
+   "maps2Outcome": "moved",
+   "ruler3C": {
+    "x": 0.375,
+    "y": 0.4699
+   }
+  },
+  "barrels": {
+   "sketch": {
+    "x": 0.225,
+    "y": 0.625
+   },
+   "maps2": {
+    "x": 0.27,
+    "y": 0.62
+   },
+   "maps2Confidence": 0.8,
+   "maps2Outcome": "moved",
+   "ruler3C": {
+    "x": 0.1953,
+    "y": 0.6117
+   }
+  },
+  "hearth": {
+   "sketch": {
+    "x": 0.7,
+    "y": 0.2083
+   },
+   "maps2": {
+    "x": 0.12,
+    "y": 0.5
+   },
+   "maps2Confidence": 0.4,
+   "maps2Outcome": "approx",
+   "ruler3C": null
+  },
+  "chandelier": {
+   "sketch": {
+    "x": 0.45,
+    "y": 0.1667
+   },
+   "maps2": {
+    "x": 0.47,
+    "y": 0.12
+   },
+   "maps2Confidence": 0.85,
+   "maps2Outcome": "moved",
+   "ruler3C": {
+    "x": 0.4499,
+    "y": 0.1534
+   }
+  },
+  "candle-table": {
+   "sketch": {
+    "x": 0.875,
+    "y": 0.6667
+   },
+   "maps2": {
+    "x": 0.92,
+    "y": 0.64
+   },
+   "maps2Confidence": 0.75,
+   "maps2Outcome": "moved",
+   "ruler3C": {
+    "x": 0.875,
+    "y": 0.6667
+   }
+  },
+  "stairs": {
+   "sketch": {
+    "x": 0.9,
+    "y": 0.2083
+   },
+   "maps2": {
+    "x": 0.92,
+    "y": 0.3
+   },
+   "maps2Confidence": 0.8,
+   "maps2Outcome": "moved",
+   "ruler3C": {
+    "x": 0.9147,
+    "y": 0.2483
+   }
+  }
+ }
+}
