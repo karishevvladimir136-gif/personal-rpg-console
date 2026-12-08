@@ -27,4 +27,34 @@ Branch `claude/shader-diet-1` from `origin/claude/play-2b-hotfix` (f528635e). Ce
 | map painting pass | 1.9 KB | 0.7k | 0.00 s | 0.03 s | c9d7634c |
 | blit | 0.5 KB | 0.2k | 0.00 s | 0.04 s | c3c5d29f |
 
-## Part 2 — the diet (in progress)
+## Part 2 — the diet (done)
+
+Every step kept the container's readback hash bit for bit (SwiftShader); the proxy after each:
+
+- Shared (`glsl.ts`, `effects-glsl.ts`): `ROLL`, an opaque zero each program defines from a uniform, so a loop bounded by
+  `N + ROLL` stays a loop; fbm's octaves, the burst's noise, lightning's jag, steel's sparks and a missile's trail
+  noise in rolled loops; `figure2Rolled` draws the 2× figure's outline in one loop of five; the effects' colours as
+  tables (`FX_LIGHT`, `FX_MOTE`).
+- Scene (b) and the sketch (`scene-shader.ts`, `shapes-glsl.ts`): a shape names its material (tM …) and the caller
+  evaluates `material()` once after the outline taps; the flames are computed once (`flamesAt`) before the drawing;
+  `drawProp` / `drawShape` one body each; the taps (6), the base fbm (3), the flames (2) and the shapes' short loops
+  rolled; the base's noise and two shared hashes once; three nested breaks removed. 1931k → 30.6k tokens.
+- Battle (`battle-shader.ts`): one `surface()` (a cell names its surface and factors), one `fxBurst`, one `fxLight`,
+  the figure's outline in a loop, the field's noise in one loop of three, the light's corners and the outlines'
+  neighbours read once. 60.4k → 14.2k.
+- Region and town (`region-shader.ts`): the outline taps rolled; the sketch and the live map share one marks loop, so
+  `thing()` and `icon()` are each in the program once; a thing's houses are a table of twenty tested in one loop; the
+  land and its sketch share one weighing and one fbm loop; the river, shore, town edge and fog share another; the party
+  once. 125.5k → 13.0k.
+- Room: its fragment is in `effects-room.ts`, outside this stage's files. The shared code took it 45.3k → 22.8k; the
+  rest is `docs/runs/shader-diet-1-room.patch` (one `fxAt`, one `fxBurst`, the figure's outline rolled, no nested
+  break): 8.1k, same pixels — not applied here.
+- No passes: they are the renderers' work (VIEWS_1's files). See the report's «Needs the owner».
+- `gl-check`: a farm joins the town's frames (its two houses were not covered; the hotfix and this branch both read
+  043cb02f with it); `nestedBreaks()` and `callSites()` for the tests; a compile error shows the shader's own log.
+
+## Part 3 — the check (done)
+
+- `tests/shader-diet-1.test.mjs`: the budget by the proxy, rolled loops, no nested break, one call site, the house
+  table. `tests/engine-2d-3b.test.mjs`: two assertions on the battle's text follow the diet.
+- The before/after table, the suite, typecheck, lint and build: in the report.

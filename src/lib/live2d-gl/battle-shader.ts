@@ -110,7 +110,10 @@ vec3 surface(int slot, int m, vec2 g, vec2 local, ivec2 cell) {
 vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
   int k = kindOf(d), m = materialOf(d);
   int slot = 0, sm = d.a & 7; vec3 f = vec3(1.0);
-  int above = kindOf(cellData(cell - ivec2(0, 1)));
+  // the neighbours' kinds — above, left, below, right — read once, in a loop of four
+  ivec4 kn;
+  for (int k = 0; k < 4 + ROLL; k++) kn[k] = kindOf(cellData(cell + (k == 0 ? ivec2(0, -1) : k == 1 ? ivec2(-1, 0) : k == 2 ? ivec2(0, 1) : ivec2(1, 0))));
+  int above = kn.x;
   if (k == 1 && m == 2) { // a wall of wood: stacked logs, rounded by their shading
     float row = floor(local.y * 3.0), fy = fract(local.y * 3.0);
     slot = 1; sm = 2; f.x = 0.55 + 0.5 * sin(fy * 3.14159);
@@ -141,14 +144,16 @@ vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
   } else if (k == 3) { // difficult ground: the theme's material; stone reads as rubble (on the ground)
     if (m == 1) {
       vec2 s = local * 3.0; vec2 id = floor(s); vec2 fs = fract(s) - 0.5;
-      float r = 0.25 + hash(id + vec2(cell)) * 0.2;
-      if (length(fs + (vec2(hash(id + 3.3), hash(id + 5.5)) - 0.5) * 0.2) < r) { slot = 3; sm = 1; f.x = 0.7 + 0.5 * hash(id + vec2(cell) * 2.0); }
+      vec4 hr; // a stone's size, its offset and its shade: four hashes in a loop
+      for (int j = 0; j < 4 + ROLL; j++) hr[j] = hash(j == 0 ? id + vec2(cell) : j == 1 ? id + 3.3 : j == 2 ? id + 5.5 : id + vec2(cell) * 2.0);
+      float r = 0.25 + hr.x * 0.2;
+      if (length(fs + (vec2(hr.y, hr.z) - 0.5) * 0.2) < r) { slot = 3; sm = 1; f.x = 0.7 + 0.5 * hr.w; }
       else f.x = 0.7;
     } else { slot = 3; sm = m; }
   } else if (k == 4) { // a ledge: lighter, bevelled where it ends
     slot = 5; sm = m; f.x = 1.2;
-    bool up = above != 4, left = kindOf(cellData(cell - ivec2(1, 0))) != 4;
-    bool down = kindOf(cellData(cell + ivec2(0, 1))) != 4, right = kindOf(cellData(cell + ivec2(1, 0))) != 4;
+    bool up = above != 4, left = kn.y != 4;
+    bool down = kn.z != 4, right = kn.w != 4;
     if ((up && local.y < 0.1) || (left && local.x < 0.1)) f.y = 1.3;
     if ((down && local.y > 0.86) || (right && local.x > 0.9)) f.z = 0.45;
   } else if ((above == 1 || above == 4) && local.y < 0.28) f.x = 0.62; // plain ground: walls and cover above cast a short shadow

@@ -45,6 +45,13 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
       : el == 3 ? vec2(a * 2.0, seed) : el == 6 ? vec2(a * 1.6 + r * 3.0 - t * 2.0, r * 2.5 - t * 1.2) + seed : q * 2.2 + vec2(seed * 4.0, -t * 0.4));
     if (j == 0) n1 = v; else n2 = v;
   }
+  // cold's sparkle (two hashes) and acid's bubbles (three): one hash in a loop of three, the same cells
+  vec2 hc = floor(el == 1 ? q * 9.0 : q * 4.0 + vec2(0.0, t * 1.5));
+  vec3 hb = vec3(0.0);
+  for (int j = 0; j < 3 + ROLL; j++) {
+    if ((el != 1 && el != 3) || (el == 1 && j == 2)) continue;
+    hb[j] = hash(j == 0 ? hc + seed : j == 1 ? hc : hc + 3.7);
+  }
   if (el == 0) { // fire: a ball that opens fast, ragged flames that rise and die down, smoke that lingers and drifts up
     float grow = smoothstep(0.0, 0.18, t), energy = 1.0 - smoothstep(0.25, D * 0.72, t);
     float n = n1;
@@ -62,7 +69,7 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
     float frost = n1;
     float cov = smoothstep(0.35, 0.55, crystal * (0.55 + 0.7 * frost)) * env;
     vec3 col = mix(vec3(0.5, 0.74, 0.95), vec3(0.94, 0.98, 1.0), clamp(spikes + (1.0 - r) * 0.5, 0.0, 1.0));
-    if (hash(floor(q * 9.0) + seed) > 0.95 && sin(t * 14.0 + hash(floor(q * 9.0)) * 30.0) > 0.4) col = vec3(1.0);
+    if (hb.x > 0.95 && sin(t * 14.0 + hb.y * 30.0) > 0.4) col = vec3(1.0);
     return vec4(col, 1.0) * cov * 0.9;
   }
   if (el == 2) { // lightning: a jagged bolt from above to the target, and a white flash — a fifth of a second
@@ -85,8 +92,8 @@ vec4 fxBurst(int el, vec2 q, float t, float D, float s, float seed) {
     float edge = 0.75 + (n1 - 0.5) * 0.5;
     float pool = 1.0 - smoothstep(edge - 0.08, edge, r);
     vec2 bq = q * 4.0 + vec2(0.0, t * 1.5); vec2 id = floor(bq); vec2 f = fract(bq) - 0.5;
-    float br = hash(id + seed) * 0.35 * (0.5 + 0.5 * sin(t * 6.0 + hash(id) * 20.0));
-    float bubble = (1.0 - smoothstep(br - 0.06, br, length(f))) * step(0.5, hash(id + 3.7)) * pool;
+    float br = hb.x * 0.35 * (0.5 + 0.5 * sin(t * 6.0 + hb.y * 20.0));
+    float bubble = (1.0 - smoothstep(br - 0.06, br, length(f))) * step(0.5, hb.z) * pool;
     vec3 col = mix(vec3(0.22, 0.48, 0.06), vec3(0.62, 0.95, 0.2), bubble + 0.3 * (1.0 - r));
     return vec4(col, 1.0) * max(pool * 0.8, bubble) * env;
   }

@@ -13,34 +13,47 @@ export const NOISE = `#ifndef ROLL
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+  vec4 h; // SHADER_DIET_1: the four corners' hashes in a loop of four (one hash in each noise); the same values, the same mix
+  for (int k = 0; k < 4 + ROLL; k++) h[k] = hash(k == 0 ? i : i + vec2(float(k & 1), float(k >> 1)));
+  return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
 }
 float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 3 + ROLL; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
 `;
 
-/** The five procedural materials at 16 art pixels a cell (ENGINE_2D_0); needs `PX` and `uTime`. SHADER_DIET_1: one fbm
- * (water's own noise or the others' grain), so each copy of material() holds one. */
+/** The five procedural materials at 16 art pixels a cell (ENGINE_2D_0); needs `PX` and `uTime`. SHADER_DIET_1: each
+ * copy of material() holds one noise and one hash — the grain's three octaves (fbm's own loop; wood's grain is its
+ * first octave alone) and the hashes it reads (earth two, the rest one) in short rolled loops, the same values. */
 export const MATERIAL = `vec3 material(int m, vec2 g, vec2 local, ivec2 cell) {
   vec2 ap = floor(g * PX);
-  float n = fbm(m == 3 ? g * 1.7 + uTime * 0.15 : g * 2.7);
+  float plank = floor(local.y * 4.0);
+  // n: fbm(water's ripple or the others' grain), or wood's grain noise — one noise in an octave loop
+  float n = 0.0, a = m == 2 ? 1.0 : 0.5;
+  vec2 np = m == 3 ? g * 1.7 + uTime * 0.15 : m == 2 ? vec2(g.x * 2.0, plank * 5.0) : g * 2.7;
+  for (int i = 0; i < 3 + ROLL; i++) { if (m == 2 && i > 0) continue; n += a * noise(np); np *= 2.03; a *= 0.5; }
+  vec2 s = local * 2.0; float row = floor(s.y); s.x += mod(row + float(cell.y), 2.0) * 0.5;
+  vec2 id = floor(s) + vec2(cell) * 3.1;
+  vec2 h = vec2(0.0);
+  for (int k = 0; k < 2 + ROLL; k++) {
+    if (k == 1 && m != 0) continue;
+    float v = hash(m == 0 ? (k == 0 ? ap : ap + 7.1) : m == 1 ? id : m == 2 ? vec2(plank, float(cell.y * 7 + cell.x)) : ap + floor(uTime * (m == 3 ? 3.0 : 2.0)));
+    if (k == 0) h.x = v; else h.y = v;
+  }
   if (m == 0) {
     vec3 c = mix(vec3(0.27, 0.21, 0.14), vec3(0.38, 0.30, 0.19), n);
-    c = mix(c, vec3(0.28, 0.36, 0.16), step(0.88, hash(ap)) * 0.75);
-    c = mix(c, vec3(0.47, 0.43, 0.36), step(0.95, hash(ap + 7.1)) * 0.6);
+    c = mix(c, vec3(0.28, 0.36, 0.16), step(0.88, h.x) * 0.75);
+    c = mix(c, vec3(0.47, 0.43, 0.36), step(0.95, h.y) * 0.6);
     return c;
   }
   if (m == 1) {
-    vec2 s = local * 2.0; float row = floor(s.y); s.x += mod(row + float(cell.y), 2.0) * 0.5;
-    vec2 f = fract(s); vec2 id = floor(s) + vec2(cell) * 3.1;
+    vec2 f = fract(s);
     float edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
-    vec3 c = mix(vec3(0.29, 0.29, 0.31), vec3(0.43, 0.42, 0.43), hash(id) * 0.7 + n * 0.3);
+    vec3 c = mix(vec3(0.29, 0.29, 0.31), vec3(0.43, 0.42, 0.43), h.x * 0.7 + n * 0.3);
     c *= edge < 0.06 ? 0.6 : (edge < 0.12 ? 0.9 : 1.0);
     return c;
   }
   if (m == 2) {
-    float plank = floor(local.y * 4.0);
-    float shade = hash(vec2(plank, float(cell.y * 7 + cell.x)));
-    float grain = sin(g.x * 10.0 + noise(vec2(g.x * 2.0, plank * 5.0)) * 5.0) * 0.5 + 0.5;
+    float shade = h.x;
+    float grain = sin(g.x * 10.0 + n * 5.0) * 0.5 + 0.5;
     vec3 c = mix(vec3(0.33, 0.21, 0.11), vec3(0.52, 0.34, 0.18), shade * 0.6 + grain * 0.3);
     c *= fract(local.y * 4.0) < 0.13 ? 0.58 : 1.0;
     return c;
@@ -48,11 +61,11 @@ export const MATERIAL = `vec3 material(int m, vec2 g, vec2 local, ivec2 cell) {
   if (m == 3) {
     float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + n * 6.0) * 0.5 + 0.5;
     vec3 c = mix(vec3(0.08, 0.21, 0.30), vec3(0.16, 0.35, 0.46), floor(w * 4.0) / 4.0);
-    c += step(0.93, w) * step(0.55, hash(ap + floor(uTime * 3.0))) * 0.2;
+    c += step(0.93, w) * step(0.55, h.x) * 0.2;
     return c;
   }
   vec3 c = mix(vec3(0.74, 0.78, 0.86), vec3(0.93, 0.95, 0.99), floor(n * 5.0) / 5.0);
-  c += step(0.987, hash(ap + floor(uTime * 2.0))) * 0.2;
+  c += step(0.987, h.x) * 0.2;
   return c;
 }
 `;
