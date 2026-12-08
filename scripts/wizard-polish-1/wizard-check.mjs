@@ -167,6 +167,7 @@ await spellBox.getByRole("button", { name: "remove", exact: true }).nth(added).c
 await settle();
 check("Part 2", "Hero sheet: the added spell removed, the refusal gone", (await spellBox.getByLabel("Spell", { exact: true }).count()) === spellNames.length - 1
   && (await spellBox.locator("[data-prepared-refusal]").count()) === 0);
+await page.evaluate(() => (document.activeElement instanceof HTMLElement ? document.activeElement.blur() : undefined)); // no focus ring in the picture
 await page.screenshot({ path: path.join(outDir, "wizard-hero-step-1440.png"), fullPage: true });
 await click("Approve the hero");
 await page.getByRole("heading", { name: "What do we play?" }).waitFor({ timeout: 30_000 });
@@ -227,6 +228,7 @@ await page.getByRole("heading", { name: "Who runs the game?" }).waitFor();
 await click("Next →");
 await page.getByRole("button", { name: "Play", exact: true }).waitFor({ timeout: 30_000 });
 check("Part 1", "Opening «← DM» and back: the proposed opening kept, no second request", sentCount("opening.propose") === 1);
+await page.evaluate(() => (document.activeElement instanceof HTMLElement ? document.activeElement.blur() : undefined)); // no focus ring in the picture
 await page.screenshot({ path: path.join(outDir, "wizard-opening-hour-1440.png"), fullPage: true });
 const confirm = main.locator('input[type="checkbox"]').last();
 if (!(await confirm.isChecked())) await confirm.check();

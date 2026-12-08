@@ -91,9 +91,9 @@ export function wizard1OpeningDraft(start: StartCommand): OpeningDraft {
       schemaVersion: 1,
       location: { name: "The Combine coal yard", description: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water." },
       situation: "The yard clerk has counted the morning's tally twice and it still comes up three crates short.",
-      narration: "Fog lifts off the canal as the lamps come on along the quay. Pryce, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. And the rope on the last stack is not tied the way a railwayman ties it.» Behind you the notice bell rings for the change of shift. What do you do?",
+      narration: "Fog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. And the rope on the last stack is not tied the way a railwayman ties it.» Behind you the notice bell rings for the change of shift. What do you do?",
       actors: [
-        { name: "Pryce", description: "The yard clerk, thin and careful, afraid for his place.", capabilities: ["Knows every crate on the yard"], limitations: [] },
+        { name: "Abel Thorne", description: "The yard clerk, thin and careful, afraid for his place.", capabilities: ["Knows every crate on the yard"], limitations: [] },
       ],
       questions: [],
     },

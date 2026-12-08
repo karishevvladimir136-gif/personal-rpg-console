@@ -9,14 +9,14 @@ import { speakerOf } from "../src/components/play-surface/ribbon-model.ts";
 
 const source = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const people = [{ id: "edric", name: "Edric Vane" }, { id: "tamsin", name: "Tamsin Hale" }, { id: "ilsa", name: "Landlady Ilsa" },
-  { id: "corwin", name: "Corwin Hale" }, { id: "doyle", name: "Sergeant Doyle" }, { id: "pryce", name: "Mr. Pryce" }, { id: "marta", name: "Марта Кожевник" }, { id: "tamsin-ru", name: "Тамсин Хейл" }];
+  { id: "corwin", name: "Corwin Hale" }, { id: "doyle", name: "Sergeant Doyle" }, { id: "thorne", name: "Mr. Thorne" }, { id: "marta", name: "Марта Кожевник" }, { id: "tamsin-ru", name: "Тамсин Хейл" }];
 const who = (paragraph, previous = "") => speakerOf(paragraph, previous, people)?.id ?? null;
 
 test("any person on record speaks: a companion, an NPC by first name, by surname, by the word past the title", () => {
   assert.equal(who("Tamsin rests a hand on the halberd. «We go down quiet, or not at all.»"), "tamsin");
   assert.equal(who("Ilsa slides a cup across. «Barges are late,» she says."), "ilsa", "«Landlady Ilsa» is named «Ilsa»");
   assert.equal(who("Doyle taps the crate. «Not a railwayman's knot.»"), "doyle", "«Sergeant Doyle» is named «Doyle»");
-  assert.equal(who("Pryce looks up from the ledger. «It does not add up.»"), "pryce");
+  assert.equal(who("Thorne looks up from the ledger. «It does not add up.»"), "thorne");
   assert.equal(who("— Не сходится, — говорит Марта."), "marta");
   assert.equal(who("Марту передёргивает. «Не сходится, барин.»"), "marta", "Russian names decline");
   assert.equal(who("Edric says: «Let's go now.»", "Tamsin turns to you."), "edric", "the hero is named too — never put on the one named before");
