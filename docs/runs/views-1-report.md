@@ -10,7 +10,7 @@
     **pass**.
   - Part 5 (the «Story» layout, the Town map's rulers): **pass**.
   - Part 6 (proof): **pass**. Headless 46/46 at 1440×900; typecheck 0 errors, lint 0 warnings and build ok on
-    ba226921; full suite in progress at the time of this commit (result in the next commit).
+    ba226921; full suite 3,348 passed, 0 failed, 28 skipped.
   - *Renumbered mid-run.* The stage file gained a new Part 5 at 00:11. The proof, which was Part 5 when the run began,
     is now Part 6.
 - **GL check (`npm run gl:check`, this container):**
@@ -141,7 +141,9 @@ Also in the folder:
   wrapper is fixed; both pass. They failed the same way on the base, so this was not a product change.
 - A first full run, on ecf339a2, found the two 12 px Story labels (the F2 item 5 rule) about two thirds of the way
   through. It was stopped, the labels were fixed, and the suite was run again from the start.
-- **Full suite on ba226921: in progress at the time of this commit; the result follows in the next commit.**
+- **Full suite on ba226921: 3,376 tests — 3,348 passed, 0 failed, 28 skipped (28 min).** Every skip is an existing
+  opt-in test that needs an isolated server (`PREVIEW_URL` 26, `GAME_SCREEN_URL` 1) or a live Supabase (1); none is
+  this stage's.
 
 ## Limits
 

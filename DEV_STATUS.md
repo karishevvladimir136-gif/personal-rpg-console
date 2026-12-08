@@ -48,7 +48,7 @@ pending**. Report `docs/runs/views-1-report.md`; progress `docs/runs/views-1-pro
 - **Verification:**
   - Headless 46/46 at 1440×900 on a synthetic campaign.
   - Typecheck, zero-warning lint and build pass.
-  - Full suite on ba226921: result in the report.
+  - Full suite on ba226921: 3,376 tests — 3,348 passed, 0 failed, 28 skipped (opt-in HTTP and live checks).
   - Paid: 19 pictures, $0.323 of $2.
   - The GL check in the container ran on SwiftShader only; the owner's real-GPU run is listed in the report.
 

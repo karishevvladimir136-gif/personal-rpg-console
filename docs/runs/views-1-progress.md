@@ -44,5 +44,5 @@ No shader file was edited.
     a no-op wait that timed out under load. The check was re-run: 46/46.
 15. **Final checks.**
     - Typecheck, zero-warning lint and build pass.
-    - Full suite: see the report.
+    - Full suite on ba226921: 3,348 passed, 0 failed, 28 skipped.
     - Report written: `docs/runs/views-1-report.md`.
