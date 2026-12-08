@@ -1,0 +1,93 @@
+{
+ "seed": "2",
+ "file": "docs/runs/world-1/paint/world-seed2.jpg",
+ "model": "anthropic/claude-haiku-5.5",
+ "trustedAt": 0.6,
+ "seconds": 5.3,
+ "usage": {
+  "input_tokens": 2041,
+  "output_tokens": 885,
+  "output_tokens_details": {
+   "thinking_tokens": 583
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard",
+  "cost": 0.0006466,
+  "is_byok": false,
+  "cost_details": {
+   "upstream_inference_cost": 0.0006466,
+   "upstream_inference_prompt_cost": 0.0002041,
+   "upstream_inference_completions_cost": 0.0004425
+  }
+ },
+ "provider": "Anthropic",
+ "asked": [
+  "capital-1",
+  "capital-2",
+  "capital-3",
+  "capital-4",
+  "town-1",
+  "town-2",
+  "town-3",
+  "town-4"
+ ],
+ "found": [
+  {
+   "key": "capital-1",
+   "x": 0.63,
+   "y": 0.34,
+   "confidence": 0.5
+  },
+  {
+   "key": "capital-2",
+   "x": 0.13,
+   "y": 0.67,
+   "confidence": 0.7
+  },
+  {
+   "key": "capital-3",
+   "x": 0.46,
+   "y": 0.9,
+   "confidence": 0.5
+  },
+  {
+   "key": "capital-4",
+   "x": 0.88,
+   "y": 0.67,
+   "confidence": 0.7
+  },
+  {
+   "key": "town-1",
+   "x": 0.59,
+   "y": 0.76,
+   "confidence": 0.4
+  },
+  {
+   "key": "town-2",
+   "x": 0.44,
+   "y": 0.6,
+   "confidence": 0.4
+  },
+  {
+   "key": "town-3",
+   "x": 0.4,
+   "y": 0.34,
+   "confidence": 0.35
+  },
+  {
+   "key": "town-4",
+   "x": 0.8,
+   "y": 0.34,
+   "confidence": 0.45
+  }
+ ],
+ "missed": []
+}

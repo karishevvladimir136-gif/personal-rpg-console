@@ -1,0 +1,82 @@
+[
+ {
+  "key": "capital-1",
+  "kind": "object",
+  "name": "Astuwell",
+  "capital": true,
+  "label": "a capital city (a walled city with towers)",
+  "description": "in the middle of the map, inland, among open plain and marsh",
+  "x": 0.6302083333333334,
+  "y": 0.3425925925925926
+ },
+ {
+  "key": "capital-2",
+  "kind": "object",
+  "name": "Quenoustead",
+  "capital": true,
+  "label": "a capital city (a walled city with towers)",
+  "description": "in the south-west of the map, on the sea coast, among desert and open plain",
+  "x": 0.13020833333333334,
+  "y": 0.6759259259259259
+ },
+ {
+  "key": "capital-3",
+  "kind": "object",
+  "name": "Coroumere",
+  "capital": true,
+  "label": "a capital city (a walled city with towers)",
+  "description": "in the south of the map, inland, among hills and mountains",
+  "x": 0.4635416666666667,
+  "y": 0.8981481481481481
+ },
+ {
+  "key": "capital-4",
+  "kind": "object",
+  "name": "Fenabridge",
+  "capital": true,
+  "label": "a capital city (a walled city with towers)",
+  "description": "in the south-east of the map, on the sea coast, among forest and hills",
+  "x": 0.8802083333333334,
+  "y": 0.6759259259259259
+ },
+ {
+  "key": "town-1",
+  "kind": "object",
+  "name": "Fenustead",
+  "capital": false,
+  "label": "a town (a small cluster of roofs)",
+  "description": "in the south of the map, inland, among hills and open plain",
+  "x": 0.5885416666666666,
+  "y": 0.75
+ },
+ {
+  "key": "town-2",
+  "kind": "object",
+  "name": "Draowell",
+  "capital": false,
+  "label": "a town (a small cluster of roofs)",
+  "description": "in the middle of the map, inland, among hills and open plain",
+  "x": 0.3385416666666667,
+  "y": 0.5648148148148148
+ },
+ {
+  "key": "town-3",
+  "kind": "object",
+  "name": "Draymere",
+  "capital": false,
+  "label": "a town (a small cluster of roofs)",
+  "description": "in the middle of the map, inland, among hills and mountains",
+  "x": 0.4427083333333333,
+  "y": 0.6018518518518519
+ },
+ {
+  "key": "town-4",
+  "kind": "object",
+  "name": "Zarouhaven",
+  "capital": false,
+  "label": "a town (a small cluster of roofs)",
+  "description": "in the east of the map, inland, among open plain",
+  "x": 0.796875,
+  "y": 0.3425925925925926
+ }
+]

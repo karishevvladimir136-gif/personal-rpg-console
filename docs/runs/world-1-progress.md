@@ -32,3 +32,13 @@ but the one that calls runs with `APP_*` and `*_KEY` removed (a wrapper in the s
   sources), 4 rivers, 8 roads, the Hallowmere / Greyhaven dispute on the sheet; **268 s, $0.638**, two requests: the
   first was cut at the 16 000-token output limit (thinking shares it), the second held. The limit is now 40 000 and a
   cut reply is said to be cut. Ledger: $0.638 of $6.
+
+## Part 3 — done (2026-12-08)
+The world chain beside the region's (three passes: 1 234 / 921 / 742 of 5 917 proxy tokens), the one zoom world → region →
+town with the corner inset, the Map page's world level, the preview `/preview/live2d/world`, the headless check at
+1440 × 900 (`scripts/world-1/check.mjs`, every point passes; `docs/runs/world-1/check.json`). $0.
+
+## Part 4 — fal's licence line, read before the first painting (2026-12-08)
+The painter is the app's current map painter, `fal-ai/nano-banana-pro/edit`. Its page (fal.ai/models/fal-ai/nano-banana-pro/edit),
+read today, prints: «**License** | Commercial use permitted»; «**Watermarking** | SynthID digital watermarking on all
+outputs»; «Your request will cost **$0.15** per image.» The paintings are of an invented world, for this run's measure only.
