@@ -11,7 +11,7 @@
 // <model>: gpt25s, gpt26s, gpt26f, nano3, seedream55, flux3. Prompts and marks are made with no key (prompts.mjs).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { dataUri, falBalance, falCall, falPricing, fetchMedia, ledgerTotal, openAICall, openAIModels, OUT, readJson, Stop, writeJson } from "./ledger.mjs";
+import { dataUri, falBalance, falCall, falPricing, fetchMedia, ledgerTotal, openAICall, openAIModels, OUT, readJson, Stop, withLock, writeJson } from "./ledger.mjs";
 import { sniffImage } from "../../../src/lib/visual-frame/fal-image.ts";
 
 const RESULTS = `${OUT}/results.json`;
@@ -47,11 +47,14 @@ async function keep(tag, dir, row, pictures) {
     writeFileSync(file, bytes);
     files.push({ file, width: picture.width ?? null, height: picture.height ?? null, contentType: type });
   }
-  const latest = readJson(RESULTS, {});
-  latest[tag] = { tag, ...row, files };
-  writeJson(RESULTS, latest);
+  const saved = withLock(() => {
+    const latest = readJson(RESULTS, {});
+    latest[tag] = { tag, ...row, files };
+    writeJson(RESULTS, latest);
+    return latest[tag];
+  });
   console.log("saved", tag, files.map((f) => f.file).join(", "));
-  return latest[tag];
+  return saved;
 }
 const exists = (tag) => { const row = readJson(RESULTS, {})[tag]; if (row) console.log("exists", tag); return row; };
 const shortInput = (input) => JSON.parse(JSON.stringify(input, (k, v) => (typeof v === "string" && v.startsWith("data:") ? `data:… (${Math.round(v.length * 0.75 / 1024)} KB)` : v)));
@@ -68,7 +71,7 @@ export async function paint(job) {
   const refs = job.references ?? [];
   const sizes = refs.map((ref) => path.basename(ref)).join(" + ") || "no picture";
   if (spec.door === "openai") {
-    const size = job.square ? { width: 1024, height: 1024 } : GPT_SIZE;
+    const size = job.size ?? (job.square ? { width: 1024, height: 1024 } : GPT_SIZE);
     const input = { model: spec.model, prompt: job.prompt, ...size, quality: "high", format: job.transparent ? "png" : "jpeg",
       references: refs.map((ref) => ({ bytes: new Uint8Array(readFileSync(ref)), contentType: typeOf(ref) })) };
     const fields = job.transparent ? { background: "transparent" } : {};
@@ -83,7 +86,7 @@ export async function paint(job) {
   let input;
   if (job.model === "nano3") input = { prompt: job.prompt, ...(images.length ? { image_urls: images } : {}), resolution: "1K", aspect_ratio: job.square ? "1:1" : "16:9",
     output_format: job.transparent ? "png" : "jpeg", num_images: 1, ...(job.transparent ? { background: "transparent" } : {}), ...(job.seed !== undefined ? { seed: job.seed } : {}) };
-  else if (job.model === "seedream55") input = { prompt: job.prompt, ...(images.length ? { image_urls: images } : {}), image_size: job.square ? { width: 1024, height: 1024 } : { width: 1280, height: 720 },
+  else if (job.model === "seedream55") input = { prompt: job.prompt, ...(images.length ? { image_urls: images } : {}), image_size: job.size ?? (job.square ? { width: 1024, height: 1024 } : { width: 1280, height: 720 }),
     output_format: job.transparent ? "png" : "jpeg", num_images: 1, ...(job.transparent ? { background: "transparent" } : {}) };
   else if (job.model === "flux3") input = { prompt: job.prompt, ...(images.length ? { image_urls: images } : {}), resolution: "1k", aspect_ratio: job.square ? "1:1" : "16:9", output_format: job.transparent ? "png" : "jpeg" };
   Object.assign(input, job.fal ?? {});
@@ -119,7 +122,7 @@ try {
   else if (command === "balance") console.log("fal balance", await falBalance(), "ledger", ledgerTotal());
   else {
     const steps = await import("./steps.mjs");
-    await steps.run(command, args, { paint, MODELS });
+    await steps.run(command, args, { paint, MODELS, falCall, fetchMedia, dataUri, keepFiles: keep });
   }
 } catch (error) {
   console.error(error instanceof Stop ? "STOP: " + error.message : error);

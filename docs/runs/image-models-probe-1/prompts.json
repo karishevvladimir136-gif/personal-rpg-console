@@ -1,0 +1,1098 @@
+{
+ "places": {
+  "mine": {
+   "id": "mine",
+   "map": false,
+   "name": "Greywater Mine",
+   "summary": "A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.",
+   "sketch": "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+   "plainSketch": "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+   "style": "public/preview/live2d/greywater/style.jpg",
+   "threeC": {
+    "sunburst": "docs/runs/engine-2d-3c/paint/mine-b-gpt.jpg",
+    "nanoPro": "docs/runs/engine-2d-3c/paint/mine-b-nano.jpg"
+   },
+   "things": [
+    {
+     "key": "mine-mouth",
+     "label": "Mine mouth",
+     "description": "The entrance is boarded crosswise.",
+     "shape": "arch",
+     "kind": "entrance",
+     "x": 0.35,
+     "y": 0.25
+    },
+    {
+     "key": "headframe",
+     "label": "Headframe",
+     "description": "A timber headframe with a rusted wheel.",
+     "shape": "tower",
+     "kind": "feature",
+     "x": 0.3,
+     "y": 0.25
+    },
+    {
+     "key": "spoil-heap",
+     "label": "Spoil heap",
+     "description": "A heap of grey waste rock.",
+     "shape": "stone",
+     "kind": "feature",
+     "x": 0.675,
+     "y": 0.3333
+    },
+    {
+     "key": "lamp-shed",
+     "label": "Lamp shed",
+     "description": "Its roof has fallen in.",
+     "shape": "wall",
+     "kind": "object",
+     "x": 0.9,
+     "y": 0.4167
+    },
+    {
+     "key": "ore-cart",
+     "label": "Ore cart",
+     "description": "An empty cart missing one side.",
+     "shape": "cart",
+     "kind": "object",
+     "x": 0.75,
+     "y": 0.5
+    },
+    {
+     "key": "old-fence",
+     "label": "Old fence",
+     "description": "Its rails are down.",
+     "shape": "wall",
+     "kind": "feature",
+     "x": 0.325,
+     "y": 0.6667
+    },
+    {
+     "key": "track-down",
+     "label": "Track to Greywater",
+     "description": "The cart track down the beck.",
+     "shape": null,
+     "kind": "exit",
+     "x": 0.6,
+     "y": 0.9583
+    }
+   ]
+  },
+  "village": {
+   "id": "village",
+   "map": false,
+   "name": "Greywater",
+   "summary": "The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.",
+   "sketch": "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+   "plainSketch": "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+   "style": "public/preview/live2d/greywater/style.jpg",
+   "threeC": {
+    "sunburst": "docs/runs/engine-2d-3c/paint/village-b-gpt.jpg",
+    "nanoPro": "docs/runs/engine-2d-3c/paint/village-b-nano.jpg"
+   },
+   "things": [
+    {
+     "key": "well",
+     "label": "Well",
+     "description": "A well under a shingle roof.",
+     "shape": "well",
+     "kind": "feature",
+     "x": 0.4,
+     "y": 0.4167
+    },
+    {
+     "key": "reeve-house",
+     "label": "Reeve's house",
+     "description": "The door stands open.",
+     "shape": "door",
+     "kind": "entrance",
+     "x": 0.45,
+     "y": 0.25
+    },
+    {
+     "key": "red-stall",
+     "label": "Greens stall",
+     "description": "Cabbage, onions, turnips.",
+     "shape": "counter",
+     "kind": "object",
+     "x": 0.15,
+     "y": 0.5833
+    },
+    {
+     "key": "oil-stall",
+     "label": "Lamp-oil stall",
+     "description": "Pots of lamp oil.",
+     "shape": "counter",
+     "kind": "object",
+     "x": 0.85,
+     "y": 0.75
+    },
+    {
+     "key": "lantern",
+     "label": "Stall lantern",
+     "description": "An oil lantern on a hook.",
+     "shape": "post",
+     "kind": "object",
+     "x": 0.725,
+     "y": 0.3333
+    },
+    {
+     "key": "crier-stage",
+     "label": "Crier's platform",
+     "description": "A plank platform with a rail.",
+     "shape": null,
+     "kind": "feature",
+     "x": 0.85,
+     "y": 0.4167
+    },
+    {
+     "key": "north-arch",
+     "label": "North arch",
+     "description": "The track to the mine.",
+     "shape": "arch",
+     "kind": "exit",
+     "x": 0.95,
+     "y": 0.25
+    }
+   ]
+  },
+  "road": {
+   "id": "road",
+   "map": false,
+   "name": "the Moor Road",
+   "summary": "The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.",
+   "sketch": "docs/runs/engine-2d-3a/sketch/road-sketch.png",
+   "plainSketch": "docs/runs/engine-2d-3a/sketch/road-sketch.png",
+   "style": "public/preview/live2d/greywater/style.jpg",
+   "threeC": {
+    "sunburst": "docs/runs/engine-2d-3c/paint/road-b-gpt.jpg",
+    "nanoPro": "docs/runs/engine-2d-3c/paint/road-b-nano.jpg"
+   },
+   "things": [
+    {
+     "key": "signpost",
+     "label": "Signpost",
+     "description": "An arm with no words left.",
+     "shape": "post",
+     "kind": "object",
+     "x": 0.075,
+     "y": 0.4167
+    },
+    {
+     "key": "ford",
+     "label": "Ford",
+     "description": "Knee-deep, the stones slick.",
+     "shape": "ford",
+     "kind": "feature",
+     "x": 0.4,
+     "y": 0.4167
+    },
+    {
+     "key": "stakes",
+     "label": "Marker stakes",
+     "description": "They mark the shallows.",
+     "shape": "post",
+     "kind": "feature",
+     "x": 0.625,
+     "y": 0.4167
+    },
+    {
+     "key": "old-piles",
+     "label": "Old piles",
+     "description": "The burnt piles of a bridge.",
+     "shape": "bridge",
+     "kind": "object",
+     "x": 0.825,
+     "y": 0.3333
+    },
+    {
+     "key": "boulders",
+     "label": "Boulders",
+     "description": "Cover, if it comes to it.",
+     "shape": "stone",
+     "kind": "object",
+     "x": 0.725,
+     "y": 0.7083
+    },
+    {
+     "key": "road-west",
+     "label": "Road to Vell's Reach",
+     "description": "The ruts run south-west.",
+     "shape": null,
+     "kind": "exit",
+     "x": 0.025,
+     "y": 0.9167
+    },
+    {
+     "key": "road-east",
+     "label": "Road to Greywater",
+     "description": "Past the ford the road climbs to the hills.",
+     "shape": null,
+     "kind": "exit",
+     "x": 0.65,
+     "y": 0.375
+    }
+   ]
+  },
+  "inn": {
+   "id": "inn",
+   "map": false,
+   "name": "The Drowned Lantern",
+   "summary": "The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.",
+   "sketch": "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+   "plainSketch": "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+   "style": "public/preview/live2d/greywater/style.jpg",
+   "threeC": {
+    "sunburst": "docs/runs/engine-2d-3c/paint/inn-b-gpt.jpg",
+    "nanoPro": "docs/runs/engine-2d-3c/paint/inn-b-nano.jpg"
+   },
+   "things": [
+    {
+     "key": "quay-door",
+     "label": "Quay door",
+     "description": "A heavy door, barred.",
+     "shape": "door",
+     "kind": "entrance",
+     "x": 0.025,
+     "y": 0.4167
+    },
+    {
+     "key": "counter",
+     "label": "Counter",
+     "description": "The landlady keeps behind it.",
+     "shape": "counter",
+     "kind": "feature",
+     "x": 0.375,
+     "y": 0.4167
+    },
+    {
+     "key": "barrels",
+     "label": "Barrels",
+     "description": "Ale from upriver.",
+     "shape": "barrel",
+     "kind": "object",
+     "x": 0.225,
+     "y": 0.625
+    },
+    {
+     "key": "hearth",
+     "label": "Hearth",
+     "description": "A fire is laid and lit.",
+     "shape": "hearth",
+     "kind": "feature",
+     "x": 0.7,
+     "y": 0.2083
+    },
+    {
+     "key": "chandelier",
+     "label": "Wheel chandelier",
+     "description": "Its candles burn.",
+     "shape": "wheel",
+     "kind": "object",
+     "x": 0.45,
+     "y": 0.1667
+    },
+    {
+     "key": "candle-table",
+     "label": "Candle table",
+     "description": "A mug and a candle.",
+     "shape": "table",
+     "kind": "object",
+     "x": 0.875,
+     "y": 0.6667
+    },
+    {
+     "key": "stairs",
+     "label": "Stairs",
+     "description": "Up to the rooms.",
+     "shape": "stairs",
+     "kind": "feature",
+     "x": 0.9,
+     "y": 0.2083
+    }
+   ]
+  },
+  "hall": {
+   "id": "hall",
+   "map": false,
+   "name": "Vell Hall",
+   "summary": "The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.",
+   "sketch": "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+   "plainSketch": "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+   "style": "public/preview/live2d/greywater/style.jpg",
+   "threeC": {
+    "sunburst": "docs/runs/engine-2d-3c/paint/hall-b-gpt.jpg",
+    "nanoPro": "docs/runs/engine-2d-3c/paint/hall-b-nano.jpg"
+   },
+   "things": [
+    {
+     "key": "portcullis",
+     "label": "Portcullis",
+     "description": "Raised.",
+     "shape": "gate",
+     "kind": "entrance",
+     "x": 0.25,
+     "y": 0.25
+    },
+    {
+     "key": "brazier",
+     "label": "Brazier",
+     "description": "The coals glow.",
+     "shape": "fire",
+     "kind": "object",
+     "x": 0.525,
+     "y": 0.5833
+    },
+    {
+     "key": "wall-torch",
+     "label": "Wall torch",
+     "description": "Not lit.",
+     "shape": "post",
+     "kind": "object",
+     "x": 0.475,
+     "y": 0.4167
+    },
+    {
+     "key": "spear-rack",
+     "label": "Spear rack",
+     "description": "Six spears.",
+     "shape": "rack",
+     "kind": "object",
+     "x": 0.725,
+     "y": 0.5
+    },
+    {
+     "key": "guard-hatch",
+     "label": "Guard hatch",
+     "description": "The shutter is closed.",
+     "shape": "door",
+     "kind": "object",
+     "x": 0.65,
+     "y": 0.5
+    },
+    {
+     "key": "wall-stair",
+     "label": "Wall stair",
+     "description": "Wooden and steep.",
+     "shape": "stairs",
+     "kind": "feature",
+     "x": 0.85,
+     "y": 0.2917
+    },
+    {
+     "key": "chest",
+     "label": "Iron-bound chest",
+     "description": "Locked.",
+     "shape": "crate",
+     "kind": "object",
+     "x": 0.925,
+     "y": 0.7917
+    }
+   ]
+  },
+  "town-reach": {
+   "id": "town-reach",
+   "map": true,
+   "name": "Vell's Reach",
+   "summary": null,
+   "sketch": "docs/runs/engine-2d-3a/sketch/town-reach-sketch-ticks.png",
+   "plainSketch": "docs/runs/engine-2d-3a/sketch/town-reach-sketch.png",
+   "style": "public/preview/live2d/greywater/style.jpg",
+   "threeC": {
+    "sunburst": "docs/runs/engine-2d-3c/paint/town-reach-gpt.jpg",
+    "nanoPro": "docs/runs/engine-2d-3a/paint/town-reach-nano-v2.jpg"
+   },
+   "things": [
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000054",
+     "label": "The Drowned Lantern",
+     "description": "an inn: one large house under a big roof with a fenced yard beside it",
+     "shape": null,
+     "kind": null,
+     "x": 0.512,
+     "y": 0.689
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000055",
+     "label": "Vell Hall",
+     "description": "a hall: a house inside a walled court with a gate in its front wall",
+     "shape": null,
+     "kind": null,
+     "x": 0.407,
+     "y": 0.182
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000057",
+     "label": "the Counting House",
+     "description": "a plain cairn of grey stones",
+     "shape": null,
+     "kind": null,
+     "x": 0.565,
+     "y": 0.537
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000058",
+     "label": "the Tide Temple",
+     "description": "a temple: a hall-like building with a tall pointed tower",
+     "shape": null,
+     "kind": null,
+     "x": 0.309,
+     "y": 0.655
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000059",
+     "label": "the Old Bridge",
+     "description": "a bridge: a stone bridge crossing a stretch of river",
+     "shape": null,
+     "kind": null,
+     "x": 0.58,
+     "y": 0.773
+    },
+    {
+     "key": "6e6e6e6e-0000-4000-8000-000000000051",
+     "label": "Greywater",
+     "description": "a village: a small cluster of four cottage roofs",
+     "shape": null,
+     "kind": null,
+     "x": 0.93,
+     "y": 0.151
+    }
+   ]
+  }
+ },
+ "a": {
+  "mine": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: A mine mouth on a bare hillside: a timber headframe with its wheel over a boarded entrance, a spoil heap, a cart by the track, a sagging lamp shed.\nThe things, as drawn: Mine mouth (The entrance is boarded crosswise) — middle, back; Headframe (A timber headframe with a rusted wheel) — left, back; Spoil heap (A heap of grey waste rock) — right, back; Lamp shed (Its roof has fallen in) — right, middle; Ore cart (An empty cart missing one side) — right, middle; Old fence (Its rails are down) — left, middle; Track to Greywater (The cart track down the beck) — middle, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (sky light only; no lamp has burned in the lamp shed for a long time); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: sky light only; no lamp has burned in the lamp shed for a long time. Time of day: day; weather: clear.\nMust not show: rails; a forge.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "references": [
+    "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+    "public/preview/live2d/greywater/style.jpg"
+   ]
+  },
+  "village": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The square of a mining village: a roofed well, the reeve's house, stalls under striped awnings, a crier's platform, an arch to the north track.\nThe things, as drawn: Well (A well under a shingle roof) — middle, middle; Reeve's house (The door stands open) — middle, back; Greens stall (Cabbage, onions, turnips) — left, middle; Lamp-oil stall (Pots of lamp oil) — right, front; Stall lantern (An oil lantern on a hook) — right, back; Crier's platform (A plank platform with a rail) — right, middle; North arch (The track to the mine) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a lantern by the lamp-oil stall); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a lantern by the lamp-oil stall. Time of day: day; weather: clear.\nMust not show: a fountain; guards on the walls.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "references": [
+    "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+    "public/preview/live2d/greywater/style.jpg"
+   ]
+  },
+  "road": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The moor road at a ford: a signpost on the bank, marker stakes across the riffle, the burnt piles of an old bridge, boulders by the ruts.\nThe things, as drawn: Signpost (An arm with no words left) — left, middle; Ford (Knee-deep, the stones slick) — middle, middle; Marker stakes (They mark the shallows) — middle, middle; Old piles (The burnt piles of a bridge) — right, back; Boulders (Cover, if it comes to it) — right, front; Road to Vell's Reach (The ruts run south-west) — left, front; Road to Greywater (Past the ford the road climbs to the hills) — middle, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the sky only); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the sky only. Time of day: day; weather: clear.\nMust not show: a bridge; a boat.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "references": [
+    "docs/runs/engine-2d-3a/sketch/road-sketch.png",
+    "public/preview/live2d/greywater/style.jpg"
+   ]
+  },
+  "inn": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nThe things, as drawn: Quay door (A heavy door, barred) — left, middle; Counter (The landlady keeps behind it) — middle, middle; Barrels (Ale from upriver) — left, middle; Hearth (A fire is laid and lit) — right, back; Wheel chandelier (Its candles burn) — middle, back; Candle table (A mug and a candle) — right, middle; Stairs (Up to the rooms) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the hearth, the chandelier's candles, a candle on a table); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the hearth, the chandelier's candles, a candle on a table. Time of day: day; weather: clear.\nMust not show: windows on the river; musicians.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "references": [
+    "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+    "public/preview/live2d/greywater/style.jpg"
+   ]
+  },
+  "hall": {
+   "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe place: The yard inside the gate of the baron's hall: a raised portcullis, a brazier, a spear rack, a guard hatch, a stair to the wall, an iron-bound chest.\nThe things, as drawn: Portcullis (Raised) — left, back; Brazier (The coals glow) — middle, middle; Wall torch (Not lit) — middle, middle; Spear rack (Six spears) — right, middle; Guard hatch (The shutter is closed) — middle, middle; Wall stair (Wooden and steep) — right, back; Iron-bound chest (Locked) — right, front.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (a brazier by the wall; the wall torch is not lit); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: a brazier by the wall; the wall torch is not lit. Time of day: day; weather: clear.\nMust not show: riders; a throne.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+   "references": [
+    "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+    "public/preview/live2d/greywater/style.jpg"
+   ]
+  },
+  "town-reach": {
+   "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the market square; the small red-brown blocks are house roofs, green is gardens and fields, the blue band is a river, the light brown lines are roads leaving the town.\nThe places on it, each a small thing at its exact spot: an inn: one large house under a big roof with a fenced yard beside it (a tall inn on the quay) — lower centre; a hall: a house inside a walled court with a gate in its front wall (a stone hall with a gatehouse) — upper centre; a plain cairn of grey stones (a narrow stone counting house) — middle centre; a temple: a hall-like building with a tall pointed tower (a temple with a green copper roof) — middle left; a bridge: a stone bridge crossing a stretch of river (an old stone bridge of three arches) — lower centre; a village: a small cluster of four cottage roofs (a huddle of slate-roofed cottages by a beck) — upper right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep the river's course, every road and street, and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nIgnore the tiny magenta corner marks beside the places: they are not part of the picture; paint over them with whatever is around them.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+   "references": [
+    "docs/runs/engine-2d-3a/sketch/town-reach-sketch-ticks.png",
+    "public/preview/live2d/greywater/style.jpg"
+   ]
+  }
+ },
+ "b": {
+  "mine": {
+   "markup": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — Greywater Mine.\nThe markup layer marks each thing with a red box and its name, and yellow arrows show where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "markup": "docs/runs/image-models-probe-1/b/marks/mine-markup.png"
+   },
+   "nano": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — Greywater Mine.\nDrawn on it: a red box and its name on each thing, and yellow arrows where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/image-models-probe-1/b/marks/mine-marked.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ]
+   },
+   "flux": {
+    "prompt": "Paint over image 1: a flat layout sketch of one place in a fantasy role-playing game — Greywater Mine.\nIn it, each thing inside its box: Mine mouth <mine_mouth>, Headframe <headframe>, Spoil heap <spoil_heap>, Lamp shed <lamp_shed>, Ore cart <ore_cart>, Old fence <old_fence>, Track to Greywater <track_down>.\nPaint every thing as the real thing it is, in the style of image 2 (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/mine-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "bounding_boxes": [
+     {
+      "label": "mine_mouth",
+      "description": "Mine mouth: The entrance is boarded crosswise",
+      "box": {
+       "x_min": 0.315,
+       "y_min": 0.093,
+       "x_max": 0.394,
+       "y_max": 0.429
+      }
+     },
+     {
+      "label": "headframe",
+      "description": "Headframe: A timber headframe with a rusted wheel",
+      "box": {
+       "x_min": 0.243,
+       "y_min": 0.077,
+       "x_max": 0.338,
+       "y_max": 0.429
+      }
+     },
+     {
+      "label": "spoil_heap",
+      "description": "Spoil heap: A heap of grey waste rock",
+      "box": {
+       "x_min": 0.593,
+       "y_min": 0.238,
+       "x_max": 0.754,
+       "y_max": 0.44
+      }
+     },
+     {
+      "label": "lamp_shed",
+      "description": "Lamp shed: Its roof has fallen in",
+      "box": {
+       "x_min": 0.837,
+       "y_min": 0.399,
+       "x_max": 0.963,
+       "y_max": 0.523
+      }
+     },
+     {
+      "label": "ore_cart",
+      "description": "Ore cart: An empty cart missing one side",
+      "box": {
+       "x_min": 0.693,
+       "y_min": 0.477,
+       "x_max": 0.813,
+       "y_max": 0.607
+      }
+     },
+     {
+      "label": "old_fence",
+      "description": "Old fence: Its rails are down",
+      "box": {
+       "x_min": 0.24,
+       "y_min": 0.643,
+       "x_max": 0.41,
+       "y_max": 0.773
+      }
+     },
+     {
+      "label": "track_down",
+      "description": "Track to Greywater: The cart track down the beck",
+      "box": {
+       "x_min": 0.54,
+       "y_min": 0.899,
+       "x_max": 0.66,
+       "y_max": 1
+      }
+     }
+    ]
+   }
+  },
+  "village": {
+   "markup": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — Greywater.\nThe markup layer marks each thing with a red box and its name, and yellow arrows show where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "markup": "docs/runs/image-models-probe-1/b/marks/village-markup.png"
+   },
+   "nano": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — Greywater.\nDrawn on it: a red box and its name on each thing, and yellow arrows where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/image-models-probe-1/b/marks/village-marked.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ]
+   },
+   "flux": {
+    "prompt": "Paint over image 1: a flat layout sketch of one place in a fantasy role-playing game — Greywater.\nIn it, each thing inside its box: Well <well>, Reeve's house <reeve_house>, Greens stall <red_stall>, Lamp-oil stall <oil_stall>, Stall lantern <lantern>, Crier's platform <crier_stage>, North arch <north_arch>.\nPaint every thing as the real thing it is, in the style of image 2 (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/village-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "bounding_boxes": [
+     {
+      "label": "well",
+      "description": "Well: A well under a shingle roof",
+      "box": {
+       "x_min": 0.34,
+       "y_min": 0.304,
+       "x_max": 0.46,
+       "y_max": 0.518
+      }
+     },
+     {
+      "label": "reeve_house",
+      "description": "Reeve's house: The door stands open",
+      "box": {
+       "x_min": 0.406,
+       "y_min": 0.171,
+       "x_max": 0.494,
+       "y_max": 0.368
+      }
+     },
+     {
+      "label": "red_stall",
+      "description": "Greens stall: Cabbage, onions, turnips",
+      "box": {
+       "x_min": 0.087,
+       "y_min": 0.488,
+       "x_max": 0.213,
+       "y_max": 0.69
+      }
+     },
+     {
+      "label": "oil_stall",
+      "description": "Lamp-oil stall: Pots of lamp oil",
+      "box": {
+       "x_min": 0.787,
+       "y_min": 0.654,
+       "x_max": 0.913,
+       "y_max": 0.857
+      }
+     },
+     {
+      "label": "lantern",
+      "description": "Stall lantern: An oil lantern on a hook",
+      "box": {
+       "x_min": 0.703,
+       "y_min": 0.171,
+       "x_max": 0.779,
+       "y_max": 0.44
+      }
+     },
+     {
+      "label": "crier_stage",
+      "description": "Crier's platform: A plank platform with a rail",
+      "box": {
+       "x_min": 0.793,
+       "y_min": 0.366,
+       "x_max": 0.907,
+       "y_max": 0.518
+      }
+     },
+     {
+      "label": "north_arch",
+      "description": "North arch: The track to the mine",
+      "box": {
+       "x_min": 0.899,
+       "y_min": 0.171,
+       "x_max": 1,
+       "y_max": 0.351
+      }
+     }
+    ]
+   }
+  },
+  "road": {
+   "markup": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — the Moor Road.\nThe markup layer marks each thing with a red box and its name, and yellow arrows show where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/road-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "markup": "docs/runs/image-models-probe-1/b/marks/road-markup.png"
+   },
+   "nano": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — the Moor Road.\nDrawn on it: a red box and its name on each thing, and yellow arrows where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/image-models-probe-1/b/marks/road-marked.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ]
+   },
+   "flux": {
+    "prompt": "Paint over image 1: a flat layout sketch of one place in a fantasy role-playing game — the Moor Road.\nIn it, each thing inside its box: Signpost <signpost>, Ford <ford>, Marker stakes <stakes>, Old piles <old_piles>, Boulders <boulders>, Road to Vell's Reach <road_west>, Road to Greywater <road_east>.\nPaint every thing as the real thing it is, in the style of image 2 (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/road-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "bounding_boxes": [
+     {
+      "label": "signpost",
+      "description": "Signpost: An arm with no words left",
+      "box": {
+       "x_min": 0.04,
+       "y_min": 0.338,
+       "x_max": 0.123,
+       "y_max": 0.551
+      }
+     },
+     {
+      "label": "ford",
+      "description": "Ford: Knee-deep, the stones slick",
+      "box": {
+       "x_min": 0.303,
+       "y_min": 0.343,
+       "x_max": 0.501,
+       "y_max": 0.473
+      }
+     },
+     {
+      "label": "stakes",
+      "description": "Marker stakes: They mark the shallows",
+      "box": {
+       "x_min": 0.546,
+       "y_min": 0.371,
+       "x_max": 0.698,
+       "y_max": 0.557
+      }
+     },
+     {
+      "label": "old_piles",
+      "description": "Old piles: The burnt piles of a bridge",
+      "box": {
+       "x_min": 0.781,
+       "y_min": 0.316,
+       "x_max": 0.823,
+       "y_max": 0.44
+      }
+     },
+     {
+      "label": "boulders",
+      "description": "Boulders: Cover, if it comes to it",
+      "box": {
+       "x_min": 0.687,
+       "y_min": 0.677,
+       "x_max": 0.76,
+       "y_max": 0.773
+      }
+     },
+     {
+      "label": "road_west",
+      "description": "Road to Vell's Reach: The ruts run south-west",
+      "box": {
+       "x_min": 0,
+       "y_min": 0.904,
+       "x_max": 0.051,
+       "y_max": 1
+      }
+     },
+     {
+      "label": "road_east",
+      "description": "Road to Greywater: Past the ford the road climbs to the hills",
+      "box": {
+       "x_min": 0.621,
+       "y_min": 0.321,
+       "x_max": 0.71,
+       "y_max": 0.507
+      }
+     }
+    ]
+   }
+  },
+  "inn": {
+   "markup": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — The Drowned Lantern.\nThe markup layer marks each thing with a red box and its name, and yellow arrows show where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "markup": "docs/runs/image-models-probe-1/b/marks/inn-markup.png"
+   },
+   "nano": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — The Drowned Lantern.\nDrawn on it: a red box and its name on each thing, and yellow arrows where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/image-models-probe-1/b/marks/inn-marked.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ]
+   },
+   "flux": {
+    "prompt": "Paint over image 1: a flat layout sketch of one place in a fantasy role-playing game — The Drowned Lantern.\nIn it, each thing inside its box: Quay door <quay_door>, Counter <counter>, Barrels <barrels>, Hearth <hearth>, Wheel chandelier <chandelier>, Candle table <candle_table>, Stairs <stairs>.\nPaint every thing as the real thing it is, in the style of image 2 (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "bounding_boxes": [
+     {
+      "label": "quay_door",
+      "description": "Quay door: A heavy door, barred",
+      "box": {
+       "x_min": 0,
+       "y_min": 0.357,
+       "x_max": 0.065,
+       "y_max": 0.477
+      }
+     },
+     {
+      "label": "counter",
+      "description": "Counter: The landlady keeps behind it",
+      "box": {
+       "x_min": 0.287,
+       "y_min": 0.371,
+       "x_max": 0.463,
+       "y_max": 0.523
+      }
+     },
+     {
+      "label": "barrels",
+      "description": "Barrels: Ale from upriver",
+      "box": {
+       "x_min": 0.196,
+       "y_min": 0.582,
+       "x_max": 0.254,
+       "y_max": 0.69
+      }
+     },
+     {
+      "label": "hearth",
+      "description": "Hearth: A fire is laid and lit",
+      "box": {
+       "x_min": 0.64,
+       "y_min": 0.06,
+       "x_max": 0.76,
+       "y_max": 0.357
+      }
+     },
+     {
+      "label": "chandelier",
+      "description": "Wheel chandelier: Its candles burn",
+      "box": {
+       "x_min": 0.39,
+       "y_min": 0.06,
+       "x_max": 0.51,
+       "y_max": 0.212
+      }
+     },
+     {
+      "label": "candle_table",
+      "description": "Candle table: A mug and a candle",
+      "box": {
+       "x_min": 0.843,
+       "y_min": 0.621,
+       "x_max": 0.907,
+       "y_max": 0.773
+      }
+     },
+     {
+      "label": "stairs",
+      "description": "Stairs: Up to the rooms",
+      "box": {
+       "x_min": 0.843,
+       "y_min": 0.032,
+       "x_max": 1,
+       "y_max": 0.357
+      }
+     }
+    ]
+   }
+  },
+  "hall": {
+   "markup": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — Vell Hall.\nThe markup layer marks each thing with a red box and its name, and yellow arrows show where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "markup": "docs/runs/image-models-probe-1/b/marks/hall-markup.png"
+   },
+   "nano": {
+    "prompt": "Paint over the first image: a flat layout sketch of one place in a fantasy role-playing game — Vell Hall.\nDrawn on it: a red box and its name on each thing, and yellow arrows where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/image-models-probe-1/b/marks/hall-marked.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ]
+   },
+   "flux": {
+    "prompt": "Paint over image 1: a flat layout sketch of one place in a fantasy role-playing game — Vell Hall.\nIn it, each thing inside its box: Portcullis <portcullis>, Brazier <brazier>, Wall torch <wall_torch>, Spear rack <spear_rack>, Guard hatch <guard_hatch>, Wall stair <wall_stair>, Iron-bound chest <chest>.\nPaint every thing as the real thing it is, in the style of image 2 (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nThe camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/hall-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "bounding_boxes": [
+     {
+      "label": "portcullis",
+      "description": "Portcullis: Raised",
+      "box": {
+       "x_min": 0.199,
+       "y_min": 0.177,
+       "x_max": 0.301,
+       "y_max": 0.351
+      }
+     },
+     {
+      "label": "brazier",
+      "description": "Brazier: The coals glow",
+      "box": {
+       "x_min": 0.493,
+       "y_min": 0.488,
+       "x_max": 0.557,
+       "y_max": 0.69
+      }
+     },
+     {
+      "label": "wall_torch",
+      "description": "Wall torch: Not lit",
+      "box": {
+       "x_min": 0.453,
+       "y_min": 0.316,
+       "x_max": 0.498,
+       "y_max": 0.523
+      }
+     },
+     {
+      "label": "spear_rack",
+      "description": "Spear rack: Six spears",
+      "box": {
+       "x_min": 0.678,
+       "y_min": 0.399,
+       "x_max": 0.757,
+       "y_max": 0.607
+      }
+     },
+     {
+      "label": "guard_hatch",
+      "description": "Guard hatch: The shutter is closed",
+      "box": {
+       "x_min": 0.59,
+       "y_min": 0.41,
+       "x_max": 0.701,
+       "y_max": 0.607
+      }
+     },
+     {
+      "label": "wall_stair",
+      "description": "Wall stair: Wooden and steep",
+      "box": {
+       "x_min": 0.793,
+       "y_min": 0.143,
+       "x_max": 0.907,
+       "y_max": 0.44
+      }
+     },
+     {
+      "label": "chest",
+      "description": "Iron-bound chest: Locked",
+      "box": {
+       "x_min": 0.893,
+       "y_min": 0.76,
+       "x_max": 0.957,
+       "y_max": 0.857
+      }
+     }
+    ]
+   }
+  },
+  "town-reach": {
+   "markup": {
+    "prompt": "Paint over the first image: a flat sketch of a town's map for a fantasy role-playing game — Vell's Reach.\nThe markup layer marks each thing with a red box and its name, and yellow arrows show where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep the bird's-eye view and the frame of a map seen from straight above: no horizon, no sky, no perspective; do not zoom in or crop.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/town-reach-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "markup": "docs/runs/image-models-probe-1/b/marks/town-reach-markup.png"
+   },
+   "nano": {
+    "prompt": "Paint over the first image: a flat sketch of a town's map for a fantasy role-playing game — Vell's Reach.\nDrawn on it: a red box and its name on each thing, and yellow arrows where a road runs, a river flows or a way leads out. Paint every named thing as the real thing it is, inside its box — the box's position and size are the thing's — and follow the arrows.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep the bird's-eye view and the frame of a map seen from straight above: no horizon, no sky, no perspective; do not zoom in or crop.\nRemove every mark from the finished picture: no boxes, no names, no arrows.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/image-models-probe-1/b/marks/town-reach-marked.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ]
+   },
+   "flux": {
+    "prompt": "Paint over image 1: a flat sketch of a town's map for a fantasy role-playing game — Vell's Reach.\nIn it, each thing inside its box: The Drowned Lantern <drowned_lantern>, Vell Hall <vell_hall>, the Counting House <counting_house>, the Tide Temple <tide_temple>, the Old Bridge <old_bridge>, Greywater <greywater>.\nPaint every thing as the real thing it is, in the style of image 2 (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nKeep the bird's-eye view and the frame of a map seen from straight above: no horizon, no sky, no perspective; do not zoom in or crop.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border.",
+    "references": [
+     "docs/runs/engine-2d-3a/sketch/town-reach-sketch.png",
+     "public/preview/live2d/greywater/style.jpg"
+    ],
+    "bounding_boxes": [
+     {
+      "label": "drowned_lantern",
+      "description": "The Drowned Lantern: an inn: one large house under a big roof with a fenced yard beside it",
+      "box": {
+       "x_min": 0.477,
+       "y_min": 0.639,
+       "x_max": 0.547,
+       "y_max": 0.739
+      }
+     },
+     {
+      "label": "vell_hall",
+      "description": "Vell Hall: a hall: a house inside a walled court with a gate in its front wall",
+      "box": {
+       "x_min": 0.372,
+       "y_min": 0.132,
+       "x_max": 0.442,
+       "y_max": 0.232
+      }
+     },
+     {
+      "label": "counting_house",
+      "description": "the Counting House: a plain cairn of grey stones",
+      "box": {
+       "x_min": 0.53,
+       "y_min": 0.487,
+       "x_max": 0.6,
+       "y_max": 0.587
+      }
+     },
+     {
+      "label": "tide_temple",
+      "description": "the Tide Temple: a temple: a hall-like building with a tall pointed tower",
+      "box": {
+       "x_min": 0.274,
+       "y_min": 0.605,
+       "x_max": 0.344,
+       "y_max": 0.705
+      }
+     },
+     {
+      "label": "old_bridge",
+      "description": "the Old Bridge: a bridge: a stone bridge crossing a stretch of river",
+      "box": {
+       "x_min": 0.545,
+       "y_min": 0.723,
+       "x_max": 0.615,
+       "y_max": 0.823
+      }
+     },
+     {
+      "label": "greywater",
+      "description": "Greywater: a village: a small cluster of four cottage roofs",
+      "box": {
+       "x_min": 0.895,
+       "y_min": 0.101,
+       "x_max": 0.965,
+       "y_max": 0.201
+      }
+     }
+    ]
+   }
+  }
+ },
+ "c": {
+  "village": [
+   "the clean square: ground, the houses and the reeve's house with its open door, the north arch, the sky",
+   "the well under its shingle roof",
+   "the greens stall with cabbages, onions and turnips",
+   "the lamp-oil stall with its pots",
+   "the oil lantern on its hook",
+   "the crier's plank platform with its rail"
+  ],
+  "hall": [
+   "the clean court: ground, the walls, the raised portcullis, the guard hatch, the wooden wall stair, the sky",
+   "the brazier with glowing coals",
+   "the unlit wall torch",
+   "the spear rack with six spears",
+   "the iron-bound chest"
+  ],
+  "inn": [
+   "the clean taproom: floor, walls, the barred quay door, the counter, the hearth with its fire, the stairs",
+   "the ale barrels",
+   "the wheel chandelier with burning candles",
+   "the table with a mug and a candle"
+  ]
+ }
+}

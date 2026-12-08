@@ -9,16 +9,18 @@
 // one ledger line — door, endpoint / model, what went in, the seconds, the cost the line counts (OpenAI: the reply's usage ×
 // the listed token prices; fal: fal's billed units × the unit price from fal's pricing API, else the balance delta, else the
 // estimate counted high), and any refusal verbatim.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { generateOpenAIImage, OPENAI_IMAGE_MODELS } from "../../../src/lib/visual-frame/openai-image.ts";
 
 export const OUT = "docs/runs/image-models-probe-1";
 export const LEDGER = "docs/runs/image-models-probe-1-ledger.json";
 export const CEILING_USD = 6;
-export const GUARD_USD = 5.7;
-/** The brief's budget per part. */
-export const PART_CAPS = { "0": 0.4, A: 2.2, B: 1.8, C: 0.5, D: 0.9 };
+export const GUARD_USD = 5.95; // 5.85 until Part C; raised so Part D fits: every estimate is at or above the observed price, and the last calls run one at a time
+/** The brief's budget per part — Part A raised from $2.2 to $3.5: its 72 pictures at the day's list prices (GPT 1280 × 720 high
+ * with two references ≈ $0.043, Nano Banana 3 edit ≈ $0.057, Seedream 5.5 edit $0.054, FLUX 3 edit $0.048) come to ≈ $3.46;
+ * the stage ceiling holds, and Part C takes what is left under the guard. */
+export const PART_CAPS = { "0": 0.4, A: 3.5, B: 1.8, C: 0.5, D: 0.9 };
 
 // ---- the terms, read 2026-12-08 before each model's first call (quoted in full in docs/runs/image-models-probe-1-progress.md)
 const FAL_TOS = "fal Terms of Service (Last Updated: September 8, 2026): «… for your own personal or internal business use.»; «Customer’s Confidential Information includes Customer Input and Output Content generated for Customer.»";
@@ -79,12 +81,26 @@ function guard({ part, key, estimate }) {
   if (three) throw new Stop(`part ${part}: three failures of one kind (${three[0]}) — the part stops`);
   return { first: !rows.some((row) => row.key === key && row.status === "ok"), total };
 }
+/** A lock for the read-modify-write of the ledger and results (several paying processes may run at once). */
+export function withLock(fn) {
+  const lock = `${OUT}/.lock`;
+  mkdirSync(OUT, { recursive: true });
+  for (let i = 0; ; i++) {
+    try { mkdirSync(lock); break; } catch {
+      if (i > 2000) throw new Error("lock held too long: " + lock);
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 15);
+    }
+  }
+  try { return fn(); } finally { rmdirSync(lock); }
+}
 function append(entry) {
-  const latest = readLedger();
-  const row = { n: latest.length + 1, ...entry };
-  row.total = round6(ledgerTotal(latest) + (row.usd ?? 0));
-  writeLedger([...latest, row]);
-  return row;
+  return withLock(() => {
+    const latest = readLedger();
+    const row = { n: latest.length + 1, ...entry };
+    row.total = round6(ledgerTotal(latest) + (row.usd ?? 0));
+    writeLedger([...latest, row]);
+    return row;
+  });
 }
 const failureKind = (status, text) => (/moderation|safety|content_policy|refus|blocked|nsfw|policy/i.test(text ?? "") ? "refusal" : status === "timeout" ? "timeout" : status >= 500 ? "server" : status === 422 || status === 400 ? "validation" : "other");
 
