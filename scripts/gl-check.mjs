@@ -22,7 +22,7 @@
 //               printed and listed in <folder>/sheets.md (SHADER_DIET_2 Part 3).
 //
 // The owner's run (the stage is closed by it): on the Windows machine with the RTX 5070, in the repository folder,
-//   node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-3 --png C:\Dev\rpg-exports\gl-png
+//   node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-3 --png <exports>\gl-png
 // The budget: every program and every pass links in under 2 s on Direct3D 11.
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";

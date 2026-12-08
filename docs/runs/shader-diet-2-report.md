@@ -31,7 +31,19 @@ merges after). **Ceiling $0: no paid call was made, $0 spent.** Every process ra
 `node scripts/gl-check.mjs --compare origin/claude/play-3 --png <folder>`. SwiftShader compiles lazily, so its «link»
 is ~0 and says nothing about Direct3D 11; the proxy column is the D3D11 estimate (≤: an upper bound, see below).
 
-CONTAINER_TABLE
+| program | before (`play-3`): one program | after: passes, the largest | readback (after) | before → after | pixels over 8/255 |
+|---|---|---|---|---|---|
+| the composed scene (b) | 28.9k tok (not modelled) | 13 passes, max 5.1k (≤1.8 s) | 7d312edf = stored | same pixels | 0 of 245 760 |
+| the sketch (b, flat) | 28.9k tok (not modelled) | 13 passes, max 5.1k (≤1.8 s) | 5d5fa1d6 = stored | same pixels | 0 of 61 440 |
+| the battle top-down | 13.0k tok (~4.0 s) | 4 passes, max 4.6k (≤1.6 s) | d692d4e3 = stored | same pixels | 0 of 165 888 |
+| the battle room | 7.8k tok (≤2.5 s) | 3 passes, max 4.4k (≤1.5 s) | 9a5eec59 = stored | same pixels | 0 of 122 880 |
+| the region | 12.7k tok (~3.9 s) | 4 passes, max 4.7k (≤1.6 s) | 86678260 = stored | same pixels | 0 of 184 320 |
+| the town | 12.7k tok (~3.9 s) | 4 passes, max 4.7k (≤1.6 s) | 043cb02f = stored | same pixels | 0 of 122 880 |
+| the painted scene (a) | 2.3k tok (≤0.9 s) | one program, 2.4k (≤0.9 s) | bea5e412 = stored | same pixels | 0 of 115 200 |
+| the map's painting pass | 0.7k tok (≤0.3 s) | one program, 0.7k (≤0.3 s) | c9d7634c = stored | same pixels | 0 of 61 440 |
+| the blit | 0.2k tok (≤0.1 s) | one program, 0.2k (≤0.1 s) | c3c5d29f = stored | same pixels | 0 of 61 440 |
+
+Every pass's own proxy is in the pass map below; no pass is «not modelled».
 
 ## The pass map
 
@@ -129,13 +141,18 @@ blue before, green after, red the mask, grey a pass. The counts are printed and 
 
 ## Commits
 
-COMMITS
+- `3953dd2d` Part 1: the composed scene and its sketch drawn in 13 small passes
+- `6b4b09ab` Part 2: the battle, the room and the region/town drawn in passes
+- `4107dd4c` Part 2: the named noise cuts — one noise in one octave loop
+- `2bceabd0` Part 2: the proxy recalibrated on the owner's D3D11 table
+- `49742169` Part 3: gl-check `--png` makes a contact sheet per program
+- `20b4eaa9` and the last commit: progress, this report, gl-check's usage line with the `<exports>` placeholder
 
 ## Needs the owner — answered in the main room
 
 1. **The D3D11 table and the PNG contact sheets from his machine** (the planner runs them, from this branch):
-   `node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-3 --png C:\Dev\rpg-exports\gl-png`
-   — the console table (every program and pass, under 2 s or not) and `C:\Dev\rpg-exports\gl-png\sheets.md` with the
+   `node scripts/gl-check.mjs --backend d3d11 --channel msedge --compare origin/claude/play-3 --png <exports>\gl-png`
+   — the console table (every program and pass, under 2 s or not) and `<exports>\gl-png\sheets.md` with the
    `sheet-*.png` files. The stage closes on that table.
 2. **Whether the show's launcher may set `--use-angle=vulkan` as the safety line regardless** (the hotfix: every
    program under 2 s on Vulkan).
