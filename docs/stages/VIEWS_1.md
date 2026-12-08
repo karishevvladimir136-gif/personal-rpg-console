@@ -74,7 +74,9 @@ stop.
 10. The **opening batch**: after the opening is approved (or on the first open of the game screen of a campaign with no
     turn), the whole starting anchor set is queued in one batch within the daily cap, run one after another (the
     `queueFatePortraits` pattern): every person's **visual profile drafted first**, then hero portrait + figure,
-    companions' portraits + figures, the starting place, every starting item type, then the spells; a panel line
+    companions' portraits + figures, the starting place, every starting item type, then the spells — a spell's
+    picture composed as **a round emblem**: one motif, the campaign's palette, the same framing across the list
+    (the owner's form note, 23:58); a panel line
     «drawing the starting set: N of M»; `autopilot.openingBatch` on by default; per-turn pacing afterwards: limit 2.
     One check with the cheap model on a synthetic campaign (≤ 20 pictures).
 11. The doll's frame says «full figure not drawn yet» under the portrait until the figure lands.
