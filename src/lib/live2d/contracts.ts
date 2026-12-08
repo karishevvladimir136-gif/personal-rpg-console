@@ -108,6 +108,9 @@ export type SceneSheet = {
   /** Fix S3-accept Б2: the language the player-facing text (summary, descriptions, light, never) is written in — set
    * when it is the campaign's; absent on sheets written in plain English before (the one-time redo sets it). */
   language?: "ru" | "en";
+  /** MERGE_ROUND_1 item 10: the lasting changes on the place's record (Location.detail.lasting), copied onto each sheet
+   * revision: a new line repaints the place (the repaint rule's third trigger). */
+  lasting?: string[];
 };
 
 export type SceneStatus = "draft" | "drawing" | "checked" | "flagged" | "failed";
@@ -287,7 +290,19 @@ export function parseSceneSheet(raw: unknown): SceneSheet | null {
     ...(sceneWeatherOf(raw.weather) ? { weather: sceneWeatherOf(raw.weather)! } : {}),
     ...(parseOwnerSet(raw.ownerSet, keys) ?? {}),
     ...(raw.language === "ru" || raw.language === "en" ? { language: raw.language } : {}),
+    ...(lastingOf(raw.lasting).length ? { lasting: lastingOf(raw.lasting) } : {}),
   };
+}
+/** MERGE_ROUND_1 item 10: the lasting lines of a place (a record's or a sheet's), trimmed, unique, at most 8. */
+export const LASTING_MAX = 8;
+export function lastingOf(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  for (const row of raw) {
+    const line = typeof row === "string" ? row.replace(/\s+/g, " ").trim().slice(0, 160) : "";
+    if (line && !out.some((have) => have.toLocaleLowerCase() === line.toLocaleLowerCase())) out.push(line);
+  }
+  return out.slice(-LASTING_MAX);
 }
 export function parseSceneCheck(raw: unknown): SceneCheck | null {
   if (!isRecord(raw) || typeof raw.model !== "string" || !Array.isArray(raw.items) || typeof raw.checkedAt !== "string") return null;

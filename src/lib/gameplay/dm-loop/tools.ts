@@ -141,6 +141,9 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       // place's scene sheet after the commit (the surface repaints round that thing only).
       things: opt({ type: "array", maxItems: 6, description: "Things of this place whose state the story changed (a barrel broken, a cart burning, a door shut): the thing in the place's own words and its state now.",
         items: object({ name: str("The thing, as the scene names it («бочка у двери», «the hay cart»).", 80), state: { type: "string", enum: [...FEATURE_STATES] } }) }),
+      // MERGE_ROUND_1 item 10: the repaint rule's third trigger — a lasting change of the place written to its record.
+      lasting: opt({ type: "array", maxItems: 4, description: "A lasting change of the place itself that stays after this turn — the crates by the door gone, a scorch on the stones, the door broken: one short line each, in the scene's words. Written to the place's record; its picture is repainted to show it. Never the hour, the weather, a person or a passing event.",
+        items: str("One lasting change («ящиков у двери больше нет», «a scorch on the flagstones»).", 160) }),
       questRefs: opt({ type: "array", maxItems: 8, items: ref("A quest whose goal lies here.") }),
       parentRef: opt(ref("The place this one lies in (a town for a tavern, a region for a town); the map lays it out by itself.")),
       whereabouts: opt(str("Where it sits, in words («на краю гавани», «у понтонов»).", L.maxShortText)),

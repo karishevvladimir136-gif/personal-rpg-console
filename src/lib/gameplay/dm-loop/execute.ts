@@ -27,7 +27,7 @@ import { convertSpellProse, withCard } from "../../inventory/spell-records.ts";
 import type { DmLoopMeta, DmLoopReceipt, DmLoopReceiptResult, DmLoopTension, DmLoopToolCall } from "./contracts.ts";
 import { applyContentMark, isContentKey } from "./content-layer.ts";
 import { DIFFICULTY_LADDER, type DifficultyWord } from "./difficulty.ts";
-import { FEATURE_STATES, type FeatureState } from "../../live2d/contracts.ts";
+import { FEATURE_STATES, lastingOf, type FeatureState } from "../../live2d/contracts.ts";
 import type { EncounterParticipant } from "../contracts.ts";
 import { combatantJson, DEFAULT_GRID, defaultEconomy, fieldJson, MAX_LOG, parseCombatant, parseFeature, parseField, parsePlacement, placementJson, type Combatant, type Field, type LogLine, type Side } from "../../live2d/battle/contracts.ts";
 import { adjacentIds, cellDistance, distanceFeet, insideGrid, moveCost, sight, zoneFrom } from "../../live2d/battle/geometry.ts";
@@ -1022,13 +1022,18 @@ function upsertPlace(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopR
     }
     const where = placeWhereabouts(shadow, args, place.id);
     if (where) values.detail = { ...(place.detail ?? {}), ...where } as unknown as JsonObject;
+    // MERGE_ROUND_1 item 10: a lasting change of the place goes on its record (detail.lasting); after the commit the
+    // server writes it onto the place's sheet, and the repaint rule repaints the place to show it.
+    const lasting = placeLasting(args.lasting);
+    const fresh = lasting.filter((line) => !lastingOf(place.detail?.lasting).some((have) => have.toLocaleLowerCase() === line.toLocaleLowerCase()));
+    if (fresh.length) values.detail = { ...((values.detail as object | undefined) ?? place.detail ?? {}), lasting: lastingOf([...lastingOf(place.detail?.lasting), ...fresh]) } as unknown as JsonObject;
     if (Object.keys(values).length) shadow.apply({ family: "locations", id: place.id, expectedRevision: place.revision, values });
     if (Array.isArray(args.questRefs)) linkPlaceToQuests(shadow, place.id, args.questRefs);
     // MERGE_PLAY_2 a10: the things whose state the story changed ride on the receipt; after the commit the server writes
     // the place's scene sheet again with them (placeThingChanges → live2d/server/scenes.ts applyThingStates).
     const things = placeThings(args.things);
-    return ok({ id: place.id, name: (values.name as string) ?? place.name, ...(things.length ? { things } : {}) },
-      `${(values.name as string) ?? place.name} updated${things.length ? `; things: ${things.map((row) => `${row.name} ${row.state}`).join(", ")}` : ""}`);
+    return ok({ id: place.id, name: (values.name as string) ?? place.name, ...(things.length ? { things } : {}), ...(fresh.length ? { lasting: fresh } : {}) },
+      `${(values.name as string) ?? place.name} updated${things.length ? `; things: ${things.map((row) => `${row.name} ${row.state}`).join(", ")}` : ""}${fresh.length ? `; lasting: ${fresh.join("; ")}` : ""}`);
   }
   const name = str(args.name);
   reject(name.length > 0, "A new place needs a name.");
@@ -1071,6 +1076,14 @@ function placeThings(value: unknown): { name: string; state: FeatureState }[] {
     reject(str(thing.name).length > 0 && (FEATURE_STATES as readonly unknown[]).includes(thing.state), `things: each needs a name and a state (${FEATURE_STATES.join(", ")}).`);
     return [{ name: str(thing.name).slice(0, 80), state: thing.state as FeatureState }];
   }).slice(0, 6);
+}
+
+/** MERGE_ROUND_1 item 10: the lasting lines of an upsert_place call (one short line each, at most 4). */
+function placeLasting(value: unknown): string[] {
+  if (value === undefined) return [];
+  reject(Array.isArray(value) && (value as unknown[]).every((row) => typeof row === "string" && row.trim().length > 0),
+    "lasting: a list of short lines, each a lasting change of the place itself.");
+  return lastingOf(value).slice(0, 4);
 }
 
 /** Polish group 9: the parent place and the whereabouts in words, for the map's own layout. */

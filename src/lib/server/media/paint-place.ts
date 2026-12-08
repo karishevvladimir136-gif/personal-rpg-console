@@ -5,7 +5,7 @@ import { PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import { anthropicApiKey } from "../anthropic-endpoint";
 import { parseSceneSheet, sceneOf, type SceneSheet } from "../../live2d/contracts";
-import { fallbackSheet, joinConcurrentPrepare, poiCandidates, sheetSourceOf } from "../../live2d/scene";
+import { fallbackSheet, joinConcurrentPrepare, poiCandidates, sheetSourceOf, withRecordLasting } from "../../live2d/scene";
 import { buildSheet } from "../../live2d/server/vision";
 import { boardOf, live2dContext, replacePois, saveScene, updateScene } from "../../live2d/server/store";
 import { lifecycleKey, MAP_DETAIL_PROMPT, mapPaintPrompt, mapPictureId, mapRefKey, placePaintPrompt, repaintPolicy, sheetDiff, WAY_OUT_THING, whereWords, type MapRecord, type MapRef, type RepaintDecision } from "../../live2d/engine/lifecycle";
@@ -118,7 +118,8 @@ async function writeSheetAhead(campaignId: string, locationId: string): Promise<
   const source = sheetSourceOf(snapshot, locationId, { presentIds: present ?? undefined, timeOfDay: timeOfDay(clock.worldMinutes) });
   if (!source) throw new PersistenceError("not_found");
   const built = await buildSheet(anthropicApiKey(), source);
-  const sheet: SceneSheet = built.sheet ?? fallbackSheet(source);
+  // MERGE_ROUND_1 item 10: the record's lasting changes ride on every sheet
+  const sheet: SceneSheet = built.sheet ? withRecordLasting(built.sheet, source) : fallbackSheet(source);
   const outcome = await joinConcurrentPrepare(
     () => saveScene(ctx, { locationId, sheet, source: "model", expectedRevision: null }),
     async () => sceneOf(await boardOf(ctx), locationId));

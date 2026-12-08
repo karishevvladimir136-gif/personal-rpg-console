@@ -188,7 +188,10 @@ export type Location = ScopedRow & {
   status: "known" | "visited" | "rumored";
   /** Stage 4 (#10): quests whose goal is here. Polish group 9: the parent place the DM named and
    * where this place sits in words («на краю гавани»); the map lays the marker out by itself. */
-  detail?: { questIds?: string[]; parentId?: string; whereabouts?: string };
+  detail?: { questIds?: string[]; parentId?: string; whereabouts?: string;
+    /** MERGE_ROUND_1 item 10: the lasting changes of the place itself the story wrote to its record (the crates gone,
+     * a scorch on the stones, the door broken): its painting must show them (the repaint rule's third trigger). */
+    lasting?: string[] };
 };
 export type Asset = ScopedRow & {
   title: string;

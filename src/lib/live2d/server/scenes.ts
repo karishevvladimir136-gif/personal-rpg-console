@@ -11,7 +11,7 @@ import { activeStyle, anchorFor, capRemaining, modelForTier, styleTextFor } from
 import { timeOfDay } from "../../visual-frame/prompt-compiler";
 import type { Live2dBoard, SceneCheck, SceneSheet, SheetFeature } from "../contracts";
 import { parseSceneSheet, sceneOf } from "../contracts";
-import { fallbackSheet, joinConcurrentPrepare, keepOwnerValues, ownerSheet, placePois, poiCandidates, sceneBrief, sceneVerdict, SHEET_MIN_FEATURES, sheetLanguageOf, sheetSourceOf, sideListOf } from "../scene";
+import { fallbackSheet, joinConcurrentPrepare, keepOwnerValues, ownerSheet, placePois, poiCandidates, sceneBrief, sceneVerdict, SHEET_MIN_FEATURES, sheetLanguageOf, sheetSourceOf, sideListOf, withRecordLasting } from "../scene";
 import { buildSheet, checkScene, locateScene, type Image } from "./vision";
 import { redoSceneLanguage } from "./scene-language-job";
 import { boardOf, live2dContext, replacePois, saveScene, updateScene, type Live2dContext } from "./store";
@@ -49,7 +49,8 @@ async function writeSheet(campaignId: string, snapshot: CampaignSnapshot, locati
   if (!source) throw new PersistenceError("not_found");
   const built = await buildSheet(anthropicApiKey(), source);
   log("live2d_sheet", { campaignId, locationId, ok: !!built.sheet, ms: built.elapsedMs, costUsdMicros: built.costUsdMicros, usage: built.usage, error: built.error, features: built.sheet?.features.length ?? 0, asks: built.asks ?? 0, language: built.sheet?.language ?? null });
-  return { sheet: built.sheet ?? fallbackSheet(source), costUsdMicros: built.costUsdMicros, model: !!built.sheet };
+  // MERGE_ROUND_1 item 10: the record's lasting changes ride on every sheet
+  return { sheet: built.sheet ? withRecordLasting(built.sheet, source) : fallbackSheet(source), costUsdMicros: built.costUsdMicros, model: !!built.sheet };
 }
 
 /** «Подготовить сцену»: the sheet now (the records and the narration), the picture, the check and the
@@ -172,7 +173,7 @@ export async function applyThingStates(campaignId: string, change: PlaceThingCha
   const ctx = await live2dContext(campaignId);
   const scene = sceneOf(await boardOf(ctx), change.locationId);
   if (!scene || !scene.sheet.features.length) return "no_sheet";
-  const next = sheetWithThings(scene.sheet, change.things);
+  const next = sheetWithThings(scene.sheet, change.things, change.lasting);
   if (!next) return "unchanged";
   await saveScene(ctx, { locationId: change.locationId, sheet: next, source: "model", expectedRevision: scene.revision });
   return "saved";

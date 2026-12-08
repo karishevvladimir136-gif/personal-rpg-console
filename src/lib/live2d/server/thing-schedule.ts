@@ -15,7 +15,7 @@ export function scheduleThingStates(campaignId: string, changes: readonly PlaceT
     for (const change of changes) {
       try {
         const status = await applyThingStates(campaignId, change);
-        log("live2d_sheet_things", { campaignId, locationId: change.locationId, things: change.things.length, status });
+        log("live2d_sheet_things", { campaignId, locationId: change.locationId, things: change.things.length, lasting: change.lasting?.length ?? 0, status });
       } catch (error) {
         log("live2d_sheet_things", { campaignId, locationId: change.locationId, status: "failed", message: String((error as Error)?.message ?? error).slice(0, 200) });
       }

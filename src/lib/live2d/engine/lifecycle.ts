@@ -6,7 +6,7 @@
 // Every stage is read from records (the location's status, the scene row, its hotspots); keyed by (campaign, place,
 // sheet revision); nothing is painted twice for the same revision. Look-ahead: the destination and its neighbours are
 // prepared while the party walks; a queue with a cap (3 in flight), the DM's own turn always first. No I/O here.
-import type { FeatureShape, FeatureState, Poi, SceneSheet, SceneStatus, SceneWeather, SheetFeature } from "../contracts.ts";
+import { lastingOf, type FeatureShape, type FeatureState, type Poi, type SceneSheet, type SceneStatus, type SceneWeather, type SheetFeature } from "../contracts.ts";
 import { engineHash } from "./battle-state.ts";
 import { timeOfDayOf } from "./scene-state.ts";
 
@@ -135,7 +135,7 @@ export const depthLine = (light: string) =>
  * their places in words, «nothing moves, nothing is added, nothing is removed», the never list, no figures, no text).
  * MERGE_PLAY_2 a1: `depth` — 3C's Way B (Sunburst at eye level: the flat line replaced by the depth line); a4.3:
  * `palette` — the palette in words (palette.ts paletteWords), beside the look words. */
-export function placePaintPrompt(input: { placeName: string; sheet: Pick<SceneSheet, "summary" | "features" | "light" | "timeOfDay" | "weather" | "never">; positions: Record<string, { x: number; y: number }>; styleWords: string; hasStyleImage: boolean;
+export function placePaintPrompt(input: { placeName: string; sheet: Pick<SceneSheet, "summary" | "features" | "light" | "timeOfDay" | "weather" | "never" | "lasting">; positions: Record<string, { x: number; y: number }>; styleWords: string; hasStyleImage: boolean;
   depth?: boolean; palette?: string }): string {
   const { sheet, positions } = input;
   const things = sheet.features.filter((row) => positions[row.key]).map((row: SheetFeature) => `${row.label}${row.brief || row.description ? ` (${(row.brief || row.description).replace(/\.$/, "")})` : ""} — ${whereWords(positions[row.key])}`);
@@ -146,6 +146,8 @@ export function placePaintPrompt(input: { placeName: string; sheet: Pick<SceneSh
     input.palette ?? "",
     `The place: ${input.placeName}. ${sheet.summary}`,
     things.length ? `The things, as drawn: ${things.join("; ")}.` : "",
+    // MERGE_ROUND_1 item 10: the lasting changes on the place's record are part of the place now
+    lastingOf(sheet.lasting).length ? `The place as it is now (paint these): ${lastingOf(sheet.lasting).join("; ")}.` : "",
     `Nothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. ${input.depth ? depthLine(sheet.light) : FLAT_LINE} Paint the flat colours as the real materials they stand for. ${light}`,
     sheet.never.length ? `Must not show: ${sheet.never.join("; ")}.` : "",
     TEXTURE_NOT_THINGS,
@@ -279,6 +281,8 @@ export type PlaceDiff = {
   figures?: { name: string; change: "moved" | "arrived" | "left" | "state" }[];
   /** A thing of the sheet: its state changed, it appeared, or it is gone. */
   features?: { key: string; change: "state" | "shape" | "added" | "removed"; from?: FeatureState | null; to?: FeatureState | null; shape?: FeatureShape | null }[];
+  /** MERGE_ROUND_1 item 10: the lasting changes written to the place's record (its sheet's `lasting`): new or gone lines. */
+  record?: { added: string[]; removed: string[] };
   /** Anything the DM asked for in words («draw a new picture»): never a reason by itself. */
   request?: string | null;
 };
@@ -289,7 +293,7 @@ export type RepaintDecision =
 
 /** VIEWS_1 Part 2 item 4: the lasting changes of a place that its painting must show — the hour band (dawn, day, dusk,
  * night; «evening» and «dusk» are one band), the weather, a thing gone, come or changed (burnt, broken, open). */
-export type PlaceChange = "hour" | "weather" | "things";
+export type PlaceChange = "hour" | "weather" | "things" | "record";
 /** VIEWS_1 Part 2 item 4: the «place changed» flag. The Scene is the state of the place, not the event: since the still
  * painting has no light, weather or time layer over it any more, a new hour band or new weather is a lasting change of
  * the place (one repaint), as is a thing gone or burnt (a patch). The light's words, a person moving, arriving, leaving
@@ -300,6 +304,7 @@ export function placeChanged(diff: PlaceDiff): { changed: boolean; what: PlaceCh
   if (diff.timeOfDay && band(diff.timeOfDay.from) !== band(diff.timeOfDay.to)) what.push("hour");
   if (diff.weather && (diff.weather.from ?? null) !== (diff.weather.to ?? null)) what.push("weather");
   if ((diff.features ?? []).some((row) => row.change !== "state" || (row.from ?? null) !== (row.to ?? null))) what.push("things");
+  if ((diff.record?.added.length ?? 0) + (diff.record?.removed.length ?? 0) > 0) what.push("record");
   return { changed: what.length > 0, what };
 }
 
@@ -307,12 +312,15 @@ export function placeChanged(diff: PlaceDiff): { changed: boolean; what: PlaceCh
  * position or state is never a repaint (the Map and the tokens show it); a new hour band or new weather repaints the
  * place once, on the records → sketch → painting path (VIEWS_1: the still painting has no light layer any more — before
  * VIEWS_1 these were the renderer's layers); a feature that changed state, appeared or went away gets one patch round it
- * (with an hour or weather change too: the one full repaint carries it); a new place gets the full chain; anything else
- * — a request in words included — changes nothing. The DM's turn cannot order a repaint: only the diff can. */
+ * (with an hour or weather change too: the one full repaint carries it); MERGE_ROUND_1 item 10, the third trigger: a
+ * lasting change of the place written to its record (the crates gone, a scorch on the stones, the door broken) repaints
+ * it once; a new place gets the full chain; anything else — a turn alone, a request in words included — changes nothing.
+ * The DM's turn cannot order a repaint: only the diff can. */
 export function repaintPolicy(diff: PlaceDiff): RepaintDecision {
   if (diff.newPlace) return { action: "full" };
   const change = placeChanged(diff);
-  if (change.what.includes("hour") || change.what.includes("weather")) return { action: "full", changed: change.what };
+  // MERGE_ROUND_1 item 10: the third trigger — a lasting change of the place written to its record repaints it
+  if (change.what.includes("hour") || change.what.includes("weather") || change.what.includes("record")) return { action: "full", changed: change.what };
   const layers: ("light" | "weather" | "time" | "figures")[] = [];
   if (diff.light && diff.light.from !== diff.light.to) layers.push("light");
   if (diff.weather && diff.weather.from !== diff.weather.to) layers.push("weather");
@@ -325,7 +333,7 @@ export function repaintPolicy(diff: PlaceDiff): RepaintDecision {
 
 /** The diff of two sheets of one place (the stored one and the new revision): what repaintPolicy reads. Light, time
  * and weather words; each feature's state, presence and shape; the people by name and the thing they stand at. */
-export function sheetDiff(before: Pick<SceneSheet, "features" | "people" | "light" | "timeOfDay" | "weather"> | null, after: Pick<SceneSheet, "features" | "people" | "light" | "timeOfDay" | "weather">): PlaceDiff {
+export function sheetDiff(before: Pick<SceneSheet, "features" | "people" | "light" | "timeOfDay" | "weather" | "lasting"> | null, after: Pick<SceneSheet, "features" | "people" | "light" | "timeOfDay" | "weather" | "lasting">): PlaceDiff {
   if (!before) return { newPlace: true };
   const diff: PlaceDiff = {};
   if ((before.timeOfDay ?? null) !== (after.timeOfDay ?? null)) diff.timeOfDay = { from: before.timeOfDay ?? null, to: after.timeOfDay ?? null };
@@ -347,5 +355,10 @@ export function sheetDiff(before: Pick<SceneSheet, "features" | "people" | "ligh
   for (const row of after.people) { if (!people.has(row.name)) figures.push({ name: row.name, change: "arrived" }); else if (people.get(row.name) !== row.at) figures.push({ name: row.name, change: "moved" }); }
   for (const name of people.keys()) if (!after.people.some((row) => row.name === name)) figures.push({ name, change: "left" });
   if (figures.length) diff.figures = figures;
+  // MERGE_ROUND_1 item 10: the record's lasting lines, by their words
+  const had = lastingOf(before.lasting), has = lastingOf(after.lasting);
+  const key = (line: string) => line.toLocaleLowerCase();
+  const added = has.filter((line) => !had.some((old) => key(old) === key(line))), removed = had.filter((line) => !has.some((now) => key(now) === key(line)));
+  if (added.length || removed.length) diff.record = { added, removed };
   return diff;
 }

@@ -5,7 +5,7 @@
 // invented marker). The paid calls live in server/; this file is testable alone.
 import type { CampaignSnapshot } from "../persistence/contracts.ts";
 import type { Live2dScene, Poi, SceneCheck, SceneSheet, SheetFeature } from "./contracts.ts";
-import { FEATURE_SHAPES, KEY_PATTERN, parseSceneSheet, SCENE_WEATHERS, type SheetOwnerSet } from "./contracts.ts";
+import { FEATURE_SHAPES, KEY_PATTERN, lastingOf, parseSceneSheet, SCENE_WEATHERS, type SheetOwnerSet } from "./contracts.ts";
 import { foreignTexts, withLanguageMark, type SheetLanguage } from "./scene-language.ts";
 
 /** Fix S3-accept Б3 (the owner: «точек пока мало»): a scene has 5–8 hotspots — every thing a player would look at or
@@ -28,7 +28,17 @@ export type SheetSource = {
   passages: string[];
   timeOfDay: string | null;
   language: "ru" | "en";
+  /** MERGE_ROUND_1 item 10: the lasting changes on the place's record; every sheet revision carries them. */
+  lasting?: string[];
 };
+/** MERGE_ROUND_1 item 10: a sheet with the record's lasting lines (the record is their authority: a model's sheet
+ * never adds or drops one). */
+export function withRecordLasting(sheet: SceneSheet, source: Pick<SheetSource, "lasting">): SceneSheet {
+  const lasting = lastingOf(source.lasting);
+  const { lasting: _dropped, ...rest } = sheet;
+  void _dropped;
+  return lasting.length ? { ...rest, lasting } : rest;
+}
 
 export function sheetSourceOf(snapshot: CampaignSnapshot, locationId: string, options: { presentIds?: readonly string[]; timeOfDay?: string | null } = {}): SheetSource | null {
   const place = snapshot.locations.find((row) => row.id === locationId && row.campaign_id === snapshot.campaign.id);
@@ -49,8 +59,9 @@ export function sheetSourceOf(snapshot: CampaignSnapshot, locationId: string, op
   const passages = snapshot.scenes
     .filter((row) => row.role === "narration" && row.body.toLocaleLowerCase().includes(needle))
     .slice(-6).map((row) => row.body.replace(/\s+/g, " ").trim().slice(0, 1500));
+  const lasting = lastingOf(place.detail?.lasting);
   return { place: { id: place.id, name: place.name, description: place.description }, exits, present, passages, timeOfDay: options.timeOfDay ?? null,
-    language: sheetLanguageOf(snapshot) };
+    language: sheetLanguageOf(snapshot), ...(lasting.length ? { lasting } : {}) };
 }
 /** The language a campaign's scene sheets are written in (the player's). */
 export const sheetLanguageOf = (snapshot: Pick<CampaignSnapshot, "settings">): SheetLanguage => (snapshot.settings.values.language === "en" ? "en" : "ru");
@@ -78,6 +89,7 @@ export function sheetRequest(source: SheetSource) {
   const user = [
     `The place: ${source.place.name}.`,
     source.place.description ? `The records say: ${source.place.description.replace(/\s+/g, " ").slice(0, 1500)}` : "The records have no description yet.",
+    lastingOf(source.lasting).length ? `Lasting changes on record (the place shows them now): ${lastingOf(source.lasting).join("; ")}.` : "",
     source.exits.length ? `Known places next to it (ID — name — relation): ${source.exits.map((row) => `${row.id} — ${row.name} — ${row.relation}`).join("; ")}.` : "No other known place is tied to it.",
     source.present.length ? `People present (ID — name): ${source.present.map((row) => `${row.id} — ${row.name}`).join("; ")}.` : "Nobody is recorded as present.",
     source.timeOfDay ? `Time of day now: ${source.timeOfDay}.` : "",
@@ -187,8 +199,8 @@ export function fallbackSheet(source: SheetSource): SceneSheet {
     const key = `exit-${slug(exit.name)}`;
     if (!features.some((row) => row.key === key)) features.push({ key, label: exit.name, kind: "exit", description: ru ? `Дорога в ${exit.name}.` : `The way to ${exit.name}.`, brief: `the way to ${exit.name}`, mustShow: false, targetLocationId: exit.id });
   }
-  return withLanguageMark({ summary: source.place.description.replace(/\s+/g, " ").slice(0, 1200), features, people: source.present.map((row) => ({ name: row.name, entityId: row.id, at: null })),
-    light: "", timeOfDay: source.timeOfDay, never: [], crowded: false }, source.language);
+  return withRecordLasting(withLanguageMark({ summary: source.place.description.replace(/\s+/g, " ").slice(0, 1200), features, people: source.present.map((row) => ({ name: row.name, entityId: row.id, at: null })),
+    light: "", timeOfDay: source.timeOfDay, never: [], crowded: false }, source.language), source);
 }
 export function slug(value: string): string {
   const map: Record<string, string> = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ц: "c", ч: "ch", ш: "sh", щ: "sch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya" };
