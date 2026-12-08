@@ -13,6 +13,7 @@ import type { EngineRegionState, RegionScale } from "@/lib/live2d/engine/region-
 import { lookAheadTargets, mapLookAhead, mapNextStep, mapRefKey, mapStage, nextStep, placeStage, queueOrder, startNow, type MapRecord, type MapRef, type MapStage, type PlaceStage } from "@/lib/live2d/engine/lifecycle";
 import { createSceneRenderer } from "@/lib/live2d-gl/scene-renderer";
 import { createRegionRenderer, MAP_ART } from "@/lib/live2d-gl/region-renderer";
+import { whenLinked } from "@/lib/live2d-gl/link-guard";
 import { mapReady, mapSketchOf, regionBaseOf, sceneStateOf, townOf, type SurfacePainting } from "./surface-states";
 
 // TWO_HANDS_1 Part 2: the place lifecycle on the client — which places to make ready (the place on screen, then the
@@ -31,8 +32,9 @@ type Stopwatch = { timeline: LifecycleEvent[] };
 declare global { interface Window { __twoHands?: Stopwatch } }
 
 /** The sketch of a scene drawn once in the renderer's sketch mode (320 × 192, labels off, flat colours, no light, weather
- * or figures), scaled by whole pixels to 1280 × 720 for the painter; a PNG data URL. */
-export function drawSketch(state: EngineSceneState): string | null {
+ * or figures), scaled by whole pixels to 1280 × 720 for the painter; a PNG data URL. HOTFIX: drawn once its program has
+ * linked beside the page (link-guard.ts); null when that is slow or fails on this device — the place is not painted. */
+export async function drawSketch(state: EngineSceneState): Promise<string | null> {
   const small = document.createElement("canvas");
   small.width = 320; small.height = 192;
   const renderer = createSceneRenderer(small, { sketch: true, preserve: true });
@@ -40,6 +42,7 @@ export function drawSketch(state: EngineSceneState): string | null {
   try {
     renderer.setScene({ ...state, picture: null }, "b");
     renderer.setRect({ width: 320, height: 192, dpr: 1, x: 0, y: 0, w: 320, h: 192 });
+    if (!(await whenLinked(renderer.status))) return null;
     renderer.frame(0);
     const big = document.createElement("canvas");
     big.width = 1280; big.height = 720;
@@ -55,8 +58,8 @@ export function drawSketch(state: EngineSceneState): string | null {
 
 /** MERGE_PLAY_2 a6: the sketch of a map drawn once in the region renderer's sketch mode (320 × 192: the land classes, the
  * kind colours, no party), scaled by whole pixels to 1280 × 720 for the painter; a PNG data URL. Only the painter sees it:
- * the player's first frame is the (b) render. */
-export function drawMapSketch(state: EngineRegionState): string | null {
+ * the player's first frame is the (b) render. HOTFIX: drawn once its program has linked (null when slow or failed). */
+export async function drawMapSketch(state: EngineRegionState): Promise<string | null> {
   const small = document.createElement("canvas");
   small.width = MAP_ART.width; small.height = MAP_ART.height;
   const renderer = createRegionRenderer(small, { sketch: true, preserve: true });
@@ -64,6 +67,7 @@ export function drawMapSketch(state: EngineRegionState): string | null {
   try {
     renderer.setState(state);
     renderer.setRect({ width: MAP_ART.width, height: MAP_ART.height, dpr: 1, x: 0, y: 0, w: MAP_ART.width, h: MAP_ART.height });
+    if (!(await whenLinked(renderer.status))) return null;
     renderer.frame(0);
     const big = document.createElement("canvas");
     big.width = 1280; big.height = 720;
@@ -223,14 +227,15 @@ export function usePlaceLifecycle(input: {
         .then((record) => stamp({ locationId: id, event: "map", detail: `${record?.status ?? ""} ${record?.detail ?? ""}` }), () => stamp({ locationId: id, event: "map", detail: "failed" })).finally(done);
       return;
     }
-    idle(() => {
+    // HOTFIX: whatever happens inside (a sketch that cannot be drawn, a throw), the step ends: done() once, never stuck
+    idle(() => void (async () => {
       const made = mapSketchOf(state);
-      const png = drawMapSketch(made.sketch);
-      if (!png) { done(); return; }
+      const png = await drawMapSketch(made.sketch);
+      if (!png) return;
       stamp({ locationId: id, event: "ask-map-sketch", detail: key });
-      void post("map-sketch", campaignId, { scale: ref.scale, anchorId: ref.anchorId, key, png, marks: made.marks, water: made.water, paint: !quiet }).then(remember)
-        .then((record) => stamp({ locationId: id, event: "map-sketch", detail: record?.status ?? "" }), () => stamp({ locationId: id, event: "map-sketch", detail: "failed" })).finally(done);
-    });
+      await post("map-sketch", campaignId, { scale: ref.scale, anchorId: ref.anchorId, key, png, marks: made.marks, water: made.water, paint: !quiet }).then(remember)
+        .then((record) => stamp({ locationId: id, event: "map-sketch", detail: record?.status ?? "" }), () => stamp({ locationId: id, event: "map-sketch", detail: "failed" }));
+    })().catch(() => stamp({ locationId: id, event: "map-sketch", detail: "failed" })).finally(done));
   }, [maps, campaignId, quiet, stamp]);
 
   /** The painting of a map for the key it draws now (regionStateOf's `paintingOf`): the town's detail pass when it is
@@ -259,7 +264,7 @@ export function usePlaceLifecycle(input: {
         stamp({ locationId, event: "settle", detail: `${result?.status ?? ""} ${result?.decision?.action ?? ""}` });
         if (result?.status !== "patch" || !result.decision?.features?.length) return;
         const scene = sketchOf(locationId);
-        const png = scene ? drawSketch(scene.sketch) : null;
+        const png = scene ? await drawSketch(scene.sketch) : null;
         if (!scene || !png) return;
         const patch = await post("patch", campaignId, { locationId, revision: scene.revision, png, positions: scene.positions, features: result.decision.features }) as { status?: string; base?: string; raw?: string; box?: { x: number; y: number; w: number; h: number } };
         stamp({ locationId, event: "patch", detail: patch?.status ?? "" });
@@ -272,14 +277,16 @@ export function usePlaceLifecycle(input: {
       return;
     }
     // The sketch is drawn when the screen is next idle, then posted with the points its things stand at.
-    idle(() => {
+    // HOTFIX: whatever happens inside (a sketch that cannot be drawn on this device, a throw), the step ends: done() once
+    // — the place stays unpainted and is not asked again until its records move.
+    idle(() => void (async () => {
       const scene = sketchOf(locationId);
-      const png = scene ? drawSketch(scene.sketch) : null;
-      if (!scene || !png) { done(); return; }
+      const png = scene ? await drawSketch(scene.sketch) : null;
+      if (!scene || !png) return;
       stamp({ locationId, event: "ask-sketch", detail: `r${scene.revision}` });
-      void post("sketch", campaignId, { locationId, revision: scene.revision, png, positions: scene.positions, paint: !quiet })
-        .then((result) => stamp({ locationId, event: "sketch", detail: (result as { status?: string })?.status ?? "" }), () => stamp({ locationId, event: "sketch", detail: "failed" })).finally(done);
-    });
+      await post("sketch", campaignId, { locationId, revision: scene.revision, png, positions: scene.positions, paint: !quiet })
+        .then((result) => stamp({ locationId, event: "sketch", detail: (result as { status?: string })?.status ?? "" }), () => stamp({ locationId, event: "sketch", detail: "failed" }));
+    })().catch(() => stamp({ locationId, event: "sketch", detail: "failed" })).finally(done));
   }, [campaignId, quiet, refreshBoard, sketchOf, stamp, stages]);
 
   // The queue: what is on screen first, then the maps ahead, then the places ahead (lifecycle.ts queueOrder); at most

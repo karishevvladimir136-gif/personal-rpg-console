@@ -12,6 +12,7 @@ import { ELEMENT_CODE, KIND_CODE, PEAK_SECONDS } from "./effects-glsl.ts";
 import { BLIT_FRAGMENT } from "./glsl.ts";
 import type { GridLayout } from "./layout.ts";
 import { weaponCode } from "./figures.ts";
+import { startLink, type LinkState } from "./link-guard.ts";
 
 const KIND = { ground: 0, wall: 1, cover: 2, difficult: 3, elevation: 4 } as const;
 const MATERIAL: Record<Material, number> = { earth: 0, stone: 1, wood: 2, water: 3, snow: 4 };
@@ -175,6 +176,8 @@ export type BattleRenderer = {
    * never sent frames faster than it finishes them, so the page keeps answering) — and returns the key of the state
    * whose frame has finished: the state on screen. */
   frame: (seconds: number) => string | null;
+  /** HOTFIX: the field's program — linking, linked, slow (show the fallback; it may still link) or failed (link-guard.ts). */
+  status: () => LinkState;
   destroy: () => void;
 };
 
@@ -192,8 +195,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   };
   // ENGINE_2D_1 Part 5: the map is drawn at its art resolution (the shader snaps the materials to 16 art pixels a cell)
   // into a texture, then scaled up to the cells on screen; a zoom or a pan only moves that rectangle.
-  const program = link(FRAGMENT), blit = link(BLIT_FRAGMENT);
-  gl.useProgram(program);
+  // HOTFIX: the field's own program links beside the page (link-guard.ts; ~35 s on D3D11); the small blit one at once.
+  const fieldLink = startLink(gl, VERTEX, FRAGMENT), blit = link(BLIT_FRAGMENT);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -207,14 +210,29 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-  const u = (name: string) => gl.getUniformLocation(program, name);
-  const loc = { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount"),
-    tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll"), tokens: u("uTokens"),
-    sideParty: u("uSideParty"), sideFoe: u("uSideFoe"), grade: u("uGrade"), gradeOn: u("uGradeOn"),
-    tokC: u("uTokC"), fx: u("uFx"), fxB: u("uFxB"), fxC: u("uFxC"), fxD: u("uFxD"), fxCount: u("uFxCount"), aim: u("uAim") };
-  gl.uniform1i(loc.cells, 0);
+  const locate = (made: WebGLProgram) => {
+    const u = (name: string) => gl.getUniformLocation(made, name);
+    return { res: u("uRes"), origin: u("uOrigin"), cell: u("uCell"), grid: u("uGrid"), time: u("uTime"), hover: u("uHover"), picked: u("uPicked"), cells: u("uCells"), tok: u("uTok"), tokB: u("uTokB"), tokCount: u("uTokCount"),
+      tiles: u("uTiles"), tileOn: u("uTileOn"), paint: u("uPaint"), paintOn: u("uPaintOn"), gridAll: u("uGridAll"), tokens: u("uTokens"),
+      sideParty: u("uSideParty"), sideFoe: u("uSideFoe"), grade: u("uGrade"), gradeOn: u("uGradeOn"),
+      tokC: u("uTokC"), fx: u("uFx"), fxB: u("uFxB"), fxC: u("uFxC"), fxD: u("uFxD"), fxCount: u("uFxCount"), aim: u("uAim") };
+  };
+  let program: WebGLProgram | null = null;
+  let loc = {} as ReturnType<typeof locate>;
+  /** The field's program once linked (its locations read and its texture units set then); null until. */
+  const programOf = () => {
+    if (program) return program;
+    const result = fieldLink.poll();
+    if (result.state !== "linked") return null;
+    const made = result.program;
+    loc = locate(made);
+    gl.useProgram(made);
+    // the cells on unit 0; ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1; ENGINE_2D_3B: the painting on 2, the token pictures on 4
+    gl.uniform1i(loc.cells, 0); gl.uniform1i(loc.tiles, 1); gl.uniform1i(loc.paint, 2); gl.uniform1i(loc.tokens, 4);
+    program = made;
+    return made;
+  };
   // ENGINE_2D_2 Part 4: the theme's tile atlas on unit 1, loaded when the state names one; until then the formula draws.
-  gl.uniform1i(loc.tiles, 1);
   const tilesTex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE1);
   gl.bindTexture(gl.TEXTURE_2D, tilesTex);
@@ -251,7 +269,6 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   };
   const tiles = pictureLayer(1, tilesTex);
   // ENGINE_2D_3B Part 1: the field's painting on unit 2, smooth; it replaces the ground and the drawn features once loaded.
-  gl.uniform1i(loc.paint, 2);
   const paintTex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE2);
   gl.bindTexture(gl.TEXTURE_2D, paintTex);
@@ -260,7 +277,6 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   const painting = pictureLayer(2, paintTex, true);
   // ENGINE_2D_3B Part 2: the token pictures on unit 4 — each loaded once by its url, then drawn into one atlas, a slot
   // per token of the state. A token whose picture has not come (or never does) keeps its procedural figure.
-  gl.uniform1i(loc.tokens, 4);
   const tokensTex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE4);
   gl.bindTexture(gl.TEXTURE_2D, tokensTex);
@@ -310,7 +326,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
   const framebuffer = gl.createFramebuffer();
   let artSize: [number, number] = [0, 0];
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
-  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3); gl.useProgram(program);
+  gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
   gl.activeTexture(gl.TEXTURE0);
 
   let state: EngineBattleState | null = null;
@@ -417,7 +433,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
     setEffectClock: (seconds) => { clock = seconds; urgent = true; },
     effects: () => ({ playing: lastFx.fx.length + lastFx.walking.length + [...lastFx.tokens.values()].filter((row) => row.fall >= 0 || row.glow >= 0).length, waitingMarks: lastFx.waitingMarks, walking: lastFx.walking, begun: effectsBegun(seen, performance.now()) }),
     frame: (seconds) => {
-      if (!state || !layout) return null;
+      const main = programOf();
+      if (!state || !layout || !main) return null;
       const now = performance.now();
       if (fence) {
         if (gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED) return shown;
@@ -429,7 +446,7 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       if (dirty) urgent = true;
       if (now < restUntil && !urgent) return shown;
       urgent = false;
-      gl.useProgram(program);
+      gl.useProgram(main);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, texture);
       if (dirty) upload();
@@ -480,6 +497,8 @@ export function createBattleRenderer(canvas: HTMLCanvasElement): BattleRenderer 
       issuedAt = performance.now();
       return shown;
     },
-    destroy: () => { alive = false; if (fence) gl.deleteSync(fence); tiles.drop(); painting.drop(); gl.deleteTexture(tokensTex); gl.deleteTexture(paintTex); gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit); },
+    status: () => (programOf() ? "linked" : fieldLink.poll().state),
+    // HOTFIX: the field's program released to the guard (held, not deleted, while it still compiles)
+    destroy: () => { alive = false; if (fence) gl.deleteSync(fence); tiles.drop(); painting.drop(); gl.deleteTexture(tokensTex); gl.deleteTexture(paintTex); gl.deleteTexture(tilesTex); gl.deleteTexture(texture); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); fieldLink.release(); gl.deleteProgram(blit); },
   };
 }

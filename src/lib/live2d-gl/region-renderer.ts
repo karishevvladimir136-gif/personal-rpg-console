@@ -10,6 +10,7 @@ import { MAP_THEMES, paletteLut, paletteOf } from "./themes.ts";
 import { markThing } from "./region-things.ts";
 import { rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
+import { startLink, type LinkState } from "./link-guard.ts";
 
 export { routeBend };
 /** MERGE_PLAY_2 a6: how long a map's painting takes to fade in over the (b) render (reduced motion: at once). */
@@ -86,7 +87,10 @@ export type RegionRenderer = {
   setReducedMotion: (reduced: boolean) => void;
   setRect: (rect: RectLayout) => void;
   setPointer: (hover: string | null, picked: string | null) => void;
+  /** Draws one frame; the key drawn (null while the map's program links). */
   frame: (seconds: number) => string | null;
+  /** HOTFIX: the map's program — linking, linked, slow (show the fallback; it may still link) or failed (link-guard.ts). */
+  status: () => LinkState;
   destroy: () => void;
 };
 
@@ -104,7 +108,8 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     if (!gl.getProgramParameter(made, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(made) ?? "program did not link");
     return made;
   };
-  const program = link(REGION_FRAGMENT), blit = link(BLIT_FRAGMENT);
+  // HOTFIX: the map's own program links beside the page (link-guard.ts; ~40 s on D3D11); the small blit and paint ones at once
+  const regionLink = startLink(gl, SCENE_VERTEX, REGION_FRAGMENT), blit = link(BLIT_FRAGMENT);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -126,10 +131,21 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, artTex, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   const names = ["uRes", "uScale", "uSeed", "uTerrain", "uTime", "uLut", "uMark", "uMarkB", "uMarkCount", "uRoute", "uRouteB", "uRouteCount", "uRiver", "uRiverCount", "uParty", "uSketch", "uTicks", "uTaps", "uCoast", "uLayer"] as const;
-  const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
+  let program: WebGLProgram | null = null;
+  let loc = {} as Record<(typeof names)[number], WebGLUniformLocation | null>;
+  /** The map's program once linked (its locations read and its fixed uniforms set then); null until. */
+  const programOf = () => {
+    if (program) return program;
+    const result = regionLink.poll();
+    if (result.state !== "linked") return null;
+    const made = result.program;
+    loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(made, name)])) as typeof loc;
+    gl.useProgram(made); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0); gl.uniform1i(loc.uTicks, options.ticks ? 1 : 0); gl.uniform1i(loc.uTaps, 5); gl.uniform1i(loc.uLayer, 0);
+    program = made;
+    return made;
+  };
   const blitLoc = { res: gl.getUniformLocation(blit, "uRes"), rect: gl.getUniformLocation(blit, "uRect"), art: gl.getUniformLocation(blit, "uArt") };
   gl.useProgram(blit); gl.uniform1i(blitLoc.art, 3);
-  gl.useProgram(program); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uSketch, options.sketch ? 1 : 0); gl.uniform1i(loc.uTicks, options.ticks ? 1 : 0); gl.uniform1i(loc.uTaps, 5); gl.uniform1i(loc.uLayer, 0);
   // MERGE_PLAY_2 a6: the map's painting (unit 4, smooth) and the layer of records drawn over it (unit 5, art resolution);
   // the last pass mixes them over the (b) render. Never in the sketch: the painter's sketch stays flat and colour-coded.
   const paint = !options.sketch ? link(MAP_PAINT_FRAGMENT) : null;
@@ -144,7 +160,7 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, overTex, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
-  if (paint && paintLoc) { gl.useProgram(paint); gl.uniform1i(paintLoc.art, 3); gl.uniform1i(paintLoc.paint, 4); gl.uniform1i(paintLoc.over, 5); gl.useProgram(program); }
+  if (paint && paintLoc) { gl.useProgram(paint); gl.uniform1i(paintLoc.art, 3); gl.uniform1i(paintLoc.paint, 4); gl.uniform1i(paintLoc.over, 5); }
   const painting = { url: null as string | null, ready: false, loading: null as HTMLImageElement | null, mean: null as SatVal | null, at: 0 };
   let reduced = false;
   const loadPainting = (url: string | null) => {
@@ -208,8 +224,9 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
     setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h; picked = p; },
     frame: (seconds) => {
-      if (!state || !rect) return null;
-      gl.useProgram(program);
+      const main = programOf();
+      if (!state || !rect || !main) return null;
+      gl.useProgram(main);
       if (dirty) upload();
       marks();
       gl.uniform1f(loc.uTime, seconds);
@@ -246,9 +263,11 @@ export function createRegionRenderer(canvas: HTMLCanvasElement, options: { sketc
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return state.key;
     },
+    status: () => (programOf() ? "linked" : regionLink.poll().state),
     destroy: () => {
       if (painting.loading) { painting.loading.onload = null; painting.loading.onerror = null; }
-      gl.deleteTexture(lutTex); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); gl.deleteProgram(program); gl.deleteProgram(blit);
+      // HOTFIX: the map's program released to the guard (held, not deleted, while it still compiles)
+      gl.deleteTexture(lutTex); gl.deleteTexture(artTex); gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); regionLink.release(); gl.deleteProgram(blit);
       if (paint) { gl.deleteProgram(paint); gl.deleteTexture(paintTex); gl.deleteTexture(overTex); gl.deleteFramebuffer(overBuffer); }
     },
   };

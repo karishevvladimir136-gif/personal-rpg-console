@@ -5,6 +5,7 @@ import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
 import { createRegionRenderer, MAP_ART, partyPoint, regionPicks, regionRect, type RegionRenderer } from "@/lib/live2d-gl/region-renderer";
 import { pickAt } from "@/lib/live2d-gl/view";
 import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
+import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
 import s from "./gl-battle-map.module.css";
@@ -32,6 +33,8 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
   const [hover, setHover] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  // HOTFIX: the map's program is slow to link on this device (or failed): the fallback frame, until it draws
+  const [unlinked, setUnlinked] = useState(false);
   useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
   // Part 5: pinch, wheel, drag and the buttons zoom and pan the map; a drag is never a click.
   const fit = useMemo(() => { if (!size) return null; const r = regionRect(size.w, size.h, size.dpr); return { w: r.w / size.dpr, h: r.h / size.dpr }; }, [size]);
@@ -51,7 +54,7 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
     const onMotion = () => made.setReducedMotion(!!motion?.matches);
     onMotion();
     motion?.addEventListener?.("change", onMotion);
-    let frame = 0, last = 0, acked: string | null = null;
+    let frame = 0, last = 0, acked: string | null = null, fallback = false;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -60,6 +63,8 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
       const key = made.frame((now - start) / 1000);
       if (wrap.current && wrap.current.dataset.look !== made.look()) wrap.current.dataset.look = made.look();
       if (key && key !== acked) { acked = key; callbacks.current.onDrawn(key); }
+      const status = made.status();
+      if ((status === "slow" || status === "failed") !== fallback) { fallback = !fallback; setUnlinked(fallback); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); motion?.removeEventListener?.("change", onMotion); made.destroy(); renderer.current = null; };
@@ -127,6 +132,7 @@ export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen }: 
       )}
       <ZoomControls panZoom={panZoom} ru={ru} />
       {failed && <div className={s.failed}>{failed}</div>}
+      {!failed && unlinked && <div className={s.failed} data-fallback="link">{linkFallbackNote(ru)}</div>}
     </div>
   );
 }

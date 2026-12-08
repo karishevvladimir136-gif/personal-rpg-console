@@ -5,6 +5,7 @@ import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import { createSceneRenderer, sceneModel, sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { createRegionRenderer } from "@/lib/live2d-gl/region-renderer";
+import { whenLinked } from "@/lib/live2d-gl/link-guard";
 import { markThingWords, tickToCentre } from "@/lib/live2d-gl/region-things";
 
 // ENGINE_2D_2 Part 3 (ENGINE_2D_3A: maps carry things and a tick-read copy): the sketches an image model paints over — each scene (b) and
@@ -22,34 +23,43 @@ export type SketchOutput = { id: string; kind: "scene" | "region"; title: string
 
 const WIDTH = 320, HEIGHT = 192;
 
-function draw(input: SketchInput): SketchOutput | null {
+// HOTFIX: each sketch is drawn once its program has linked beside the page (link-guard.ts); none when that is slow or fails.
+async function draw(input: SketchInput): Promise<SketchOutput | null> {
   const canvas = document.createElement("canvas");
   canvas.width = WIDTH; canvas.height = HEIGHT;
   const rect = { width: WIDTH, height: HEIGHT, dpr: 1, x: 0, y: 0, w: WIDTH, h: HEIGHT };
   if (input.state.kind === "scene") {
     const renderer = createSceneRenderer(canvas, { sketch: true, preserve: true });
     if (!renderer) return null;
-    renderer.setScene(input.state, "b");
-    renderer.setRect(rect);
-    renderer.frame(0);
-    const composed = sceneModel(input.state, "b").composed!;
-    const png = canvas.toDataURL("image/png");
-    renderer.destroy();
-    return { id: input.id, kind: "scene", title: input.state.title, width: WIDTH, height: HEIGHT, png, positions: sketchPositions(composed) };
+    try {
+      renderer.setScene(input.state, "b");
+      renderer.setRect(rect);
+      if (!(await whenLinked(renderer.status))) return null;
+      renderer.frame(0);
+      const composed = sceneModel(input.state, "b").composed!;
+      const png = canvas.toDataURL("image/png");
+      return { id: input.id, kind: "scene", title: input.state.title, width: WIDTH, height: HEIGHT, png, positions: sketchPositions(composed) };
+    } finally {
+      renderer.destroy();
+    }
   }
   const state = input.state;
-  const drawMap = (ticks: boolean) => {
+  const drawMap = async (ticks: boolean) => {
     const renderer = createRegionRenderer(canvas, { sketch: true, preserve: true, ticks });
     if (!renderer) return null;
-    renderer.setState(state);
-    renderer.setRect(rect);
-    renderer.frame(0);
-    const png = canvas.toDataURL("image/png");
-    const pixels = ticks ? readPixels(canvas) : null;
-    renderer.destroy();
-    return { png, pixels };
+    try {
+      renderer.setState(state);
+      renderer.setRect(rect);
+      if (!(await whenLinked(renderer.status))) return null;
+      renderer.frame(0);
+      const png = canvas.toDataURL("image/png");
+      const pixels = ticks ? readPixels(canvas) : null;
+      return { png, pixels };
+    } finally {
+      renderer.destroy();
+    }
   };
-  const plain = drawMap(false), ticked = drawMap(true);
+  const plain = await drawMap(false), ticked = await drawMap(true);
   if (!plain || !ticked) return null;
   return { id: input.id, kind: "region", title: state.title, width: WIDTH, height: HEIGHT, png: plain.png, pngTicks: ticked.png, readback: readBack(ticked.pixels!, state),
     positions: Object.fromEntries(state.marks.map((row) => [row.locationId, { x: row.x, y: row.y }])),
@@ -86,14 +96,14 @@ export function SketchExport({ inputs }: { inputs: SketchInput[] }) {
     // one sketch a tick, so a slow software-GL compile does not freeze the page in one go
     let cancelled = false;
     const done: SketchOutput[] = [];
-    const next = (i: number) => {
+    const next = async (i: number) => {
       if (cancelled) return;
       if (i >= inputs.length) { setOut(done); return; }
-      const made = draw(inputs[i]);
+      const made = await draw(inputs[i]).catch(() => null);
       if (made) done.push(made);
-      setTimeout(() => next(i + 1), 0);
+      setTimeout(() => void next(i + 1), 0);
     };
-    next(0);
+    void next(0);
     return () => { cancelled = true; };
   }, [inputs]);
   return (

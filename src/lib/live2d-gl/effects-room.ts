@@ -12,6 +12,7 @@ import { EFFECTS_GLSL, ELEMENT_CODE, KIND_CODE, LIGHT_COLOR, PEAK_SECONDS } from
 import { FIGURE2_GLSL } from "./figures-2x.ts";
 import { weaponCode } from "./figures.ts";
 import { NOISE } from "./glsl.ts";
+import { startLink, type LinkState } from "./link-guard.ts";
 
 // --- the floor: the grid laid into the room --------------------------------------------------------------------------
 /** How the battle grid lies on the room's floor: the grid's far edge at `back` and its near edge at `front` (fractions of
@@ -272,23 +273,17 @@ export type RoomRenderer = {
   /** Draws a frame of the people and the effects (and the light layer); returns what it drew. `shown`: the scene under it
    * is on screen — the turn's effects begin then. */
   frame: (seconds: number, shown?: boolean) => { playing: number; waitingMarks: string[]; walking: string[]; figures: number; lights: number; /** a turn's effects are waiting or playing */ active: boolean; /** the effects begun here */ begun: number };
+  /** HOTFIX: the room's program — linking, linked, slow (its layer is not drawn; it may still link) or failed (link-guard.ts). */
+  status: () => LinkState;
   destroy: () => void;
 };
 
 export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLCanvasElement | null): RoomRenderer | null {
   const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) return null;
-  const compile = (type: number, source: string) => {
-    const shader = gl.createShader(type)!;
-    gl.shaderSource(shader, source); gl.compileShader(shader);
-    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(shader) ?? "shader did not compile");
-    return shader;
-  };
-  const program = gl.createProgram()!;
-  gl.attachShader(program, compile(gl.VERTEX_SHADER, VERTEX)); gl.attachShader(program, compile(gl.FRAGMENT_SHADER, FRAGMENT));
-  gl.bindAttribLocation(program, 0, "aPos"); gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) ?? "program did not link");
-  gl.useProgram(program);
+  // HOTFIX: linked beside the page (link-guard.ts; ~40 s on D3D11): until then the frame counts the effects and lays the
+  // light, but draws no people or effects
+  const roomLink = startLink(gl, VERTEX, FRAGMENT);
   const buffer = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
@@ -299,8 +294,18 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
   gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, 1, 1, 0, gl.RED, gl.UNSIGNED_BYTE, new Uint8Array([0]));
   const names = ["uRes", "uRect", "uAspect", "uProj", "uGrid", "uMask", "uFig", "uFigB", "uFigC", "uFigCount", "uFx", "uFxB", "uFxC", "uFxD", "uFxZ", "uFxCount", "uTime"] as const;
-  const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Record<(typeof names)[number], WebGLUniformLocation | null>;
-  gl.uniform1i(loc.uMask, 0);
+  let program: WebGLProgram | null = null;
+  let loc = {} as Record<(typeof names)[number], WebGLUniformLocation | null>;
+  const programOf = () => {
+    if (program) return program;
+    const result = roomLink.poll();
+    if (result.state !== "linked") return null;
+    const made = result.program;
+    loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(made, name)])) as typeof loc;
+    gl.useProgram(made); gl.uniform1i(loc.uMask, 0);
+    program = made;
+    return made;
+  };
   let people: RoomPerson[] = [], effects: readonly EngineEffect[] = [], proj: FloorProjection | null = null, aspect = 16 / 9, rect: RoomRect | null = null;
   let reduced = false, clock: number | null = null, masksKey = "";
   const seen = new Map<string, number>();
@@ -313,6 +318,39 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
   };
   const fig = new Float32Array(ROOM_MAX_FIGURES * 4), figB = new Float32Array(ROOM_MAX_FIGURES * 4), figC = new Float32Array(ROOM_MAX_FIGURES * 4);
   const fx = new Float32Array(ROOM_MAX_FX * 4), fxB = new Float32Array(ROOM_MAX_FX * 4), fxC = new Float32Array(ROOM_MAX_FX * 4), fxD = new Float32Array(ROOM_MAX_FX * 4), fxZ = new Float32Array(ROOM_MAX_FX);
+  /** The people and the effects of one frame, drawn with the room's (linked) program. */
+  const drawRoom = (main: WebGLProgram, frame: ReturnType<typeof roomFrame>, proj: FloorProjection, rect: RoomRect, seconds: number) => {
+    gl.useProgram(main);
+    const key = JSON.stringify(frame.slots);
+    if (key !== masksKey) {
+      masksKey = key;
+      const data = new Uint8Array(proj.cols * proj.rows);
+      frame.slots.forEach((cells, slot) => { for (const [x, y] of cells) if (x >= 0 && y >= 0 && x < proj.cols && y < proj.rows) data[y * proj.cols + x] |= 1 << slot; });
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mask);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, proj.cols, proj.rows, 0, gl.RED, gl.UNSIGNED_BYTE, data);
+    }
+    // back to front
+    const order = frame.figures.map((row, i) => [row, i] as const).sort((a, b) => a[0].y - b[0].y).slice(0, ROOM_MAX_FIGURES);
+    fig.fill(0); figB.fill(0); figC.fill(0);
+    order.forEach(([row], i) => {
+      fig.set([row.x, row.y, row.h, row.side], i * 4);
+      figB.set([row.weapon, row.seed, (row.hero ? 1 : 0) | (row.active ? 2 : 0) | (row.down ? 4 : 0) | (row.sceneFigure ? 8 : 0), row.fall], i * 4);
+      figC.set([row.dx, row.dy, row.glow, row.glowElement], i * 4);
+    });
+    fx.fill(0); fxB.fill(0); fxC.fill(0); fxD.fill(0); fxZ.fill(0);
+    frame.fx.forEach((row, i) => {
+      fxZ[i] = row.depth;
+      fx.set([...row.from, ...row.to], i * 4); fxB.set([row.kind, row.element, row.t, row.duration], i * 4);
+      fxC.set([row.strength, row.slot, row.progress, row.seed], i * 4); fxD.set([row.sizeFrom, row.sizeTo, row.radius, row.missed ? 1 : 0], i * 4);
+    });
+    gl.uniform4fv(loc.uFig, fig); gl.uniform4fv(loc.uFigB, figB); gl.uniform4fv(loc.uFigC, figC); gl.uniform1i(loc.uFigCount, order.length);
+    gl.uniform4fv(loc.uFx, fx); gl.uniform4fv(loc.uFxB, fxB); gl.uniform4fv(loc.uFxC, fxC); gl.uniform4fv(loc.uFxD, fxD); gl.uniform1fv(loc.uFxZ, fxZ); gl.uniform1i(loc.uFxCount, frame.fx.length);
+    gl.uniform2f(loc.uRes, rect.width, rect.height); gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h); gl.uniform1f(loc.uAspect, aspect);
+    gl.uniform4f(loc.uProj, proj.back, proj.front, proj.backWidth, proj.frontWidth); gl.uniform2i(loc.uGrid, proj.cols, proj.rows); gl.uniform1f(loc.uTime, seconds);
+    gl.viewport(0, 0, rect.width, rect.height);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
   return {
     setPeople: (next, queue, projection, nextAspect) => { people = next; effects = queue; proj = projection; aspect = nextAspect; masksKey = ""; },
     setRect: (next) => {
@@ -328,36 +366,8 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
       if (!rect || !proj) return { playing: 0, waitingMarks: [], walking: [], figures: 0, lights: 0, active: false, begun: 0 };
       const phases = phasesNow(performance.now(), shown);
       const frame = roomFrame(people, phases, proj, aspect);
-      gl.useProgram(program);
-      const key = JSON.stringify(frame.slots);
-      if (key !== masksKey) {
-        masksKey = key;
-        const data = new Uint8Array(proj.cols * proj.rows);
-        frame.slots.forEach((cells, slot) => { for (const [x, y] of cells) if (x >= 0 && y >= 0 && x < proj!.cols && y < proj!.rows) data[y * proj!.cols + x] |= 1 << slot; });
-        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mask);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, proj.cols, proj.rows, 0, gl.RED, gl.UNSIGNED_BYTE, data);
-      }
-      // back to front
-      const order = frame.figures.map((row, i) => [row, i] as const).sort((a, b) => a[0].y - b[0].y).slice(0, ROOM_MAX_FIGURES);
-      fig.fill(0); figB.fill(0); figC.fill(0);
-      order.forEach(([row], i) => {
-        fig.set([row.x, row.y, row.h, row.side], i * 4);
-        figB.set([row.weapon, row.seed, (row.hero ? 1 : 0) | (row.active ? 2 : 0) | (row.down ? 4 : 0) | (row.sceneFigure ? 8 : 0), row.fall], i * 4);
-        figC.set([row.dx, row.dy, row.glow, row.glowElement], i * 4);
-      });
-      fx.fill(0); fxB.fill(0); fxC.fill(0); fxD.fill(0); fxZ.fill(0);
-      frame.fx.forEach((row, i) => {
-        fxZ[i] = row.depth;
-        fx.set([...row.from, ...row.to], i * 4); fxB.set([row.kind, row.element, row.t, row.duration], i * 4);
-        fxC.set([row.strength, row.slot, row.progress, row.seed], i * 4); fxD.set([row.sizeFrom, row.sizeTo, row.radius, row.missed ? 1 : 0], i * 4);
-      });
-      gl.uniform4fv(loc.uFig, fig); gl.uniform4fv(loc.uFigB, figB); gl.uniform4fv(loc.uFigC, figC); gl.uniform1i(loc.uFigCount, order.length);
-      gl.uniform4fv(loc.uFx, fx); gl.uniform4fv(loc.uFxB, fxB); gl.uniform4fv(loc.uFxC, fxC); gl.uniform4fv(loc.uFxD, fxD); gl.uniform1fv(loc.uFxZ, fxZ); gl.uniform1i(loc.uFxCount, frame.fx.length);
-      gl.uniform2f(loc.uRes, rect.width, rect.height); gl.uniform4f(loc.uRect, rect.x, rect.y, rect.w, rect.h); gl.uniform1f(loc.uAspect, aspect);
-      gl.uniform4f(loc.uProj, proj.back, proj.front, proj.backWidth, proj.frontWidth); gl.uniform2i(loc.uGrid, proj.cols, proj.rows); gl.uniform1f(loc.uTime, seconds);
-      gl.viewport(0, 0, rect.width, rect.height);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const main = programOf();
+      if (main) drawRoom(main, frame, proj, rect, seconds);
       // the light layer: each light a soft disc of its colour, laid with colour dodge by the page (what is lit brightens)
       if (light && lightCanvas) {
         light.clearRect(0, 0, lightCanvas.width, lightCanvas.height);
@@ -374,6 +384,8 @@ export function createRoomRenderer(canvas: HTMLCanvasElement, lightCanvas: HTMLC
       const active = phases.some((row) => row.effect.kind !== "mark" || row.phase.state === "waiting");
       return { playing: playing + frame.walking.length, waitingMarks: frame.waitingMarks, walking: frame.walking, figures: frame.figures.length, lights: frame.lights.length, active, begun: effectsBegun(seen, performance.now()) };
     },
-    destroy: () => { gl.deleteTexture(mask); gl.deleteBuffer(buffer); gl.deleteProgram(program); },
+    status: () => (programOf() ? "linked" : roomLink.poll().state),
+    // HOTFIX: the room's program released to the guard (held, not deleted, while it still compiles)
+    destroy: () => { gl.deleteTexture(mask); gl.deleteBuffer(buffer); roomLink.release(); },
   };
 }

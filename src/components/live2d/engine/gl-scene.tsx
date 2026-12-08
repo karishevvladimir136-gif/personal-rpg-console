@@ -5,6 +5,7 @@ import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import { createSceneRenderer, pickAt, sceneModel, scenePicks, sceneRect, type SceneRenderer, type SceneVariant } from "@/lib/live2d-gl/scene-renderer";
 import { VIEW_ONE, type RectLayout } from "@/lib/live2d-gl/view";
 import { placeLabels, zoomButtonsBox } from "@/lib/live2d-gl/labels";
+import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
 import s from "./gl-battle-map.module.css";
@@ -61,6 +62,8 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent, on
   const [pulsing, setPulsing] = useState<{ keys: string[]; nonce: number }>({ keys: [], nonce: 0 });
   useEffect(() => { if (pulseKey) queueMicrotask(() => setPulsing((was) => ({ keys: pulseKey.split("\u0001"), nonce: was.nonce + 1 }))); }, [pulseKey]);
   const [failed, setFailed] = useState<string | null>(null);
+  // HOTFIX: the scene's program is slow to link on this device (or failed): the fallback frame, until it draws
+  const [unlinked, setUnlinked] = useState(false);
 
   useEffect(() => { callbacks.current = { onReady, onDrawn, onIntent }; }, [onReady, onDrawn, onIntent]);
   const model = useMemo(() => sceneModel(state, variant), [state, variant]);
@@ -81,7 +84,7 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent, on
     if (!made) { queueMicrotask(() => setFailed("WebGL2 is not available in this browser.")); return; }
     renderer.current = made;
     callbacks.current.onReady(made.info);
-    let frame = 0, last = 0, acked: string | null = null;
+    let frame = 0, last = 0, acked: string | null = null, fallback = false;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -89,6 +92,8 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent, on
       last = now;
       const key = made.frame((now - start) / 1000);
       if (key && key !== acked) { acked = key; callbacks.current.onDrawn(key); }
+      const status = made.status();
+      if ((status === "slow" || status === "failed") !== fallback) { fallback = !fallback; setUnlinked(fallback); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
@@ -219,6 +224,7 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent, on
       )}
       <ZoomControls panZoom={panZoom} ru={state.language === "ru"} />
       {failed && <div className={s.failed}>{failed}</div>}
+      {!failed && unlinked && <div className={s.failed} data-fallback="link">{linkFallbackNote(state.language === "ru")}</div>}
     </div>
   );
 }

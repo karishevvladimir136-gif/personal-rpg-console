@@ -8,6 +8,7 @@ import { MarkGlyphIcon } from "./gl-battle-glyph";
 import { cellAtPoint, cellCentreCss, gridLayout, type GridLayout } from "@/lib/live2d-gl/layout";
 import { gridView } from "@/lib/live2d-gl/view";
 import { zoomButtonsBox } from "@/lib/live2d-gl/labels";
+import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
 import { placeFeatureLabels } from "@/lib/live2d-gl/battle-labels";
 import { blockBox, cellBlocks } from "@/lib/live2d-gl/battle-shapes";
 import { usePanZoom } from "./use-pan-zoom";
@@ -59,6 +60,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   const pointer = useRef<{ hover: { x: number; y: number } | null; picked: { x: number; y: number } | null }>({ hover: null, picked: null });
   const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  // HOTFIX: the field's program is slow to link on this device (or failed): the fallback frame, until it draws
+  const [unlinked, setUnlinked] = useState(false);
   // MERGE_PLAY_2B: the grid is always on in battle (quiet lines); the # button only makes the lines heavier.
   const [gridAll, setGridAll] = useState(false);
   useEffect(() => { renderer.current?.setGrid(gridAll); }, [gridAll]);
@@ -98,7 +101,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     renderer.current = made;
     made.setAim(settings.current.aim); made.setEffectClock(settings.current.effectClock); made.setReduced(settings.current.reduced);
     callbacks.current.onReady(made.info);
-    let frame = 0, last = 0, acked: string | null = null, marksSeen = "", playingSeen = -1, walkSeen = "", begunSeen = -1;
+    let frame = 0, last = 0, acked: string | null = null, marksSeen = "", playingSeen = -1, walkSeen = "", begunSeen = -1, fallback = false;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -112,6 +115,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       if (fx.begun !== begunSeen) { begunSeen = fx.begun; setBegun(fx.begun); }
       const walks = fx.walking.join(" ");
       if (walks !== walkSeen) { walkSeen = walks; setWalking(walks); }
+      const status = made.status();
+      if ((status === "slow" || status === "failed") !== fallback) { fallback = !fallback; setUnlinked(fallback); }
     };
     frame = requestAnimationFrame(tick);
     return () => { cancelAnimationFrame(frame); made.destroy(); renderer.current = null; };
@@ -247,6 +252,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       {!bare && <button type="button" className={s.grid} data-testid="grid-toggle" aria-pressed={gridAll} title={state.language === "ru" ? "Сетка ярче" : "Heavier grid"} aria-label={state.language === "ru" ? "Сетка ярче" : "Heavier grid"} onClick={() => setGridAll((value) => !value)}>#</button>}
       {!bare && <ZoomControls panZoom={panZoom} ru={state.language === "ru"} />}
       {failed && <div className={s.failed}>{failed}</div>}
+      {!failed && unlinked && <div className={s.failed} data-fallback="link">{linkFallbackNote(state.language === "ru")}</div>}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import type { EngineEffect } from "@/lib/live2d/engine/effects";
 import { createSceneRenderer, sceneModel, sceneRect, type SceneRenderer } from "@/lib/live2d-gl/scene-renderer";
 import { createRoomRenderer, figureHeight, type FloorProjection, type RoomPerson, type RoomRenderer } from "@/lib/live2d-gl/effects-room";
 import { sceneDrawable } from "@/lib/live2d-gl/room-people";
+import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
 import { MarkGlyphIcon } from "./gl-battle-glyph";
 import s from "./gl-battle-map.module.css";
 import own from "./gl-battle-views.module.css";
@@ -33,6 +34,8 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
   const renderers = useRef<{ scene: SceneRenderer; room: RoomRenderer } | null>(null);
   const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
   const [failed, setFailed] = useState<string | null>(null);
+  // HOTFIX: the scene's program is slow to link on this device (or failed): the fallback frame, until it draws
+  const [unlinked, setUnlinked] = useState(false);
   const [facts, setFacts] = useState({ playing: 0, figures: 0, lights: 0, waiting: "", walking: "", begun: 0 });
   const callbacks = useRef({ onReady, onDrawn, drawnKey });
   useEffect(() => { callbacks.current = { onReady, onDrawn, drawnKey }; }, [onReady, onDrawn, drawnKey]);
@@ -79,7 +82,7 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
     callbacks.current.onReady?.("webgl2 · room");
     // a machine that draws slowly (software drawing) rests after a slow frame, three times its length (2 s at most),
     // so the page keeps answering — as the battle renderer does — except while a turn's effects play
-    let frame = 0, last = 0, acked: string | null = null, seen = "", rest = 40, sceneShown = false;
+    let frame = 0, last = 0, acked: string | null = null, seen = "", rest = 40, sceneShown = false, fallback = false;
     const start = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
@@ -88,6 +91,8 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
       const t0 = performance.now();
       const key = made.scene.frame((now - start) / 1000);
       if (key) sceneShown = true;
+      const stuck = [made.scene.status(), made.room.status()].some((status) => status === "slow" || status === "failed");
+      if (stuck !== fallback) { fallback = stuck; setUnlinked(stuck); }
       const drawn = made.room.frame((now - start) / 1000, sceneShown);
       const took = performance.now() - t0;
       // while a turn's effects wait or play, the next frame is drawn as soon as this one is done
@@ -147,6 +152,7 @@ export default function GlBattleRoom({ scene, people, effects, projection, drawn
         </div>
       )}
       {failed && <div className={s.failed}>{failed}</div>}
+      {!failed && unlinked && <div className={s.failed} data-fallback="link">{linkFallbackNote(ru)}</div>}
     </div>
   );
 }

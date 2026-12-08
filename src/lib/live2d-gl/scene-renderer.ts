@@ -11,6 +11,7 @@ import { paletteLut, paletteOf, themeOf, type PlaceTheme } from "./themes.ts";
 import { gridRect, gridView, rectView, VIEW_ONE, type RectLayout, type View } from "./view.ts";
 import { measurePicture, setGradeUniforms } from "./grade-gl.ts";
 import type { SatVal } from "../live2d/engine/grade.ts";
+import { startLink, type GuardedLink, type LinkState } from "./link-guard.ts";
 
 export type SceneVariant = "a" | "b";
 const MATERIAL: Record<Material, number> = { earth: 0, stone: 1, wood: 2, water: 3, snow: 4 };
@@ -92,8 +93,12 @@ export type SceneRenderer = {
   /** MERGE_PLAY_2 a5: every hotspot's ring at rest (true), or only the active one's (false, the default: the page draws a
    * small dot at rest). */
   setShowAll: (all: boolean) => void;
-  /** Draws one frame; returns the key of the state now on screen (null while its picture is still loading). */
+  /** Draws one frame; returns the key of the state now on screen (null while its picture is still loading, or while
+   * its program links). */
   frame: (seconds: number) => string | null;
+  /** HOTFIX: the program of the scene set (its variant) — linking, linked, slow (past the give-up: show the fallback;
+   * it may still link) or failed (link-guard.ts). */
+  status: () => LinkState;
   destroy: () => void;
 };
 
@@ -130,18 +135,25 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     "uOverlay", "uOver", "uOverOn", "uGrade", "uGradeOn"] as const;
   type Locations = Record<(typeof names)[number], WebGLUniformLocation | null>;
   // One program per variant, linked when first needed (a uniform the variant does not use has no location: a no-op).
-  const programs = new Map<boolean, { program: WebGLProgram; loc: Locations }>();
+  // HOTFIX: linked beside the page (link-guard.ts): null until the link is done — nothing is drawn with it meanwhile.
+  const programs = new Map<boolean, { link: GuardedLink; made: { program: WebGLProgram; loc: Locations } | null }>();
+  const linkOf = (composed: boolean) => {
+    let row = programs.get(composed);
+    if (!row) { row = { link: startLink(gl, SCENE_VERTEX, sceneFragment(composed)), made: null }; programs.set(composed, row); }
+    return row;
+  };
   const programOf = (composed: boolean) => {
-    let made = programs.get(composed);
-    if (!made) {
-      const program = link(sceneFragment(composed));
+    const row = linkOf(composed);
+    if (!row.made) {
+      const result = row.link.poll();
+      if (result.state !== "linked") return null;
+      const program = result.program;
       const loc = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)])) as Locations;
       gl.useProgram(program);
       gl.uniform1i(loc.uPicture, 0); gl.uniform1i(loc.uCells, 1); gl.uniform1i(loc.uLut, 2); gl.uniform1i(loc.uOver, 3);
-      made = { program, loc };
-      programs.set(composed, made);
+      row.made = { program, loc };
     }
-    return made;
+    return row.made;
   };
   let program: WebGLProgram | null = null;
   let loc = {} as Locations;
@@ -189,9 +201,12 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   };
   /** ENGINE_2D_3C: (a) over a painting — the things the ruler did not find, drawn by the (b) program alone into the art
-   * framebuffer (clear elsewhere); the (a) pass then reads it as uOver. */
-  const drawOverlay = (overlay: ComposedScene, theme: PlaceTheme) => {
-    const made = programOf(true), o = made.loc;
+   * framebuffer (clear elsewhere); the (a) pass then reads it as uOver. HOTFIX: false — the (b) program is not linked
+   * (yet, or ever on this device): the painting is drawn without that layer. */
+  const drawOverlay = (overlay: ComposedScene, theme: PlaceTheme): boolean => {
+    const made = programOf(true);
+    if (!made) return false;
+    const o = made.loc;
     gl.useProgram(made.program);
     gl.uniform1i(o.uVariant, 1); gl.uniform1i(o.uOverlay, 1); gl.uniform1i(o.uSketch, 0);
     gl.uniform1i(o.uTod, 1); gl.uniform1i(o.uWeather, 0); gl.uniform1i(o.uLayout, LAYOUT_CODE[theme.layout]);
@@ -218,6 +233,7 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.activeTexture(gl.TEXTURE3);
     gl.bindTexture(gl.TEXTURE_2D, artTex);
+    return true;
   };
   const upload = () => {
     if (!state || !model) return;
@@ -276,15 +292,17 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
     info: `webgl2 · ${String(gl.getParameter(gl.VERSION))}`,
     setScene: (next, nextVariant) => {
       state = next; variant = nextVariant; model = sceneModel(next, variant); dirty = true; picked = null;
-      ({ program, loc } = programOf(!!model.composed));
+      linkOf(!!model.composed); // HOTFIX: its link starts now; the first frame after it is done draws (the frame below)
       loadPicture(model.composed ? null : next.picture?.url ?? null);
     },
     setRect: (next) => { rect = next; if (canvas.width !== next.width) canvas.width = next.width; if (canvas.height !== next.height) canvas.height = next.height; },
     setPointer: (h, p) => { hover = h; picked = p; },
     setShowAll: (all) => { showAll = all; },
     frame: (seconds) => {
-      if (!state || !rect || !model || !program) return null;
-      gl.useProgram(program);
+      const made = model ? programOf(!!model.composed) : null;
+      if (!state || !rect || !model || !made) return null;
+      if (made.program !== program) { ({ program, loc } = made); dirty = true; }
+      gl.useProgram(made.program);
       if (dirty) upload();
       pointerUniforms();
       gl.uniform1f(loc.uTime, seconds);
@@ -305,8 +323,9 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         return state.key;
       }
-      if (model.overlay) { drawOverlay(model.overlay, model.theme); gl.useProgram(program); }
-      gl.uniform1i(loc.uOverOn, model.overlay ? 1 : 0);
+      const over = model.overlay ? drawOverlay(model.overlay, model.theme) : false;
+      if (model.overlay) gl.useProgram(made.program);
+      gl.uniform1i(loc.uOverOn, over ? 1 : 0);
       setGradeUniforms(gl, { grade: loc.uGrade, gradeOn: loc.uGradeOn }, pictureMean, state.grade);
       gl.viewport(0, 0, rect.width, rect.height);
       gl.uniform2f(loc.uRes, rect.width, rect.height);
@@ -314,10 +333,16 @@ export function createSceneRenderer(canvas: HTMLCanvasElement, options: SceneRen
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       return pictureReady ? state.key : null;
     },
+    status: () => {
+      if (!model) return "linking";
+      if (programOf(!!model.composed)) return "linked";
+      return linkOf(!!model.composed).link.poll().state;
+    },
     destroy: () => {
       if (loading) loading.onload = null;
       [pictureTex, cellsTex, lutTex, artTex].forEach((row) => gl.deleteTexture(row));
-      gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); for (const row of programs.values()) gl.deleteProgram(row.program); gl.deleteProgram(blit);
+      // HOTFIX: a program still compiling is held by the guard, never deleted here (that would wait for its compile)
+      gl.deleteFramebuffer(framebuffer); gl.deleteBuffer(buffer); for (const row of programs.values()) row.link.release(); gl.deleteProgram(blit);
     },
   };
 }
