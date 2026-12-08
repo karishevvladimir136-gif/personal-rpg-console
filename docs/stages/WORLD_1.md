@@ -15,7 +15,8 @@ scene (`src/lib/live2d/hierarchy.ts`: «a level exists when the records give it 
 the atlas with a `world` level of pins over placements (`src/lib/map/atlas-view.ts`, `atlas-map.tsx` — the old pin map,
 not the engine); the engine's region renderer at region and town scales with seeded land and fog over what nobody
 has seen (`region-state.ts`, `region-shader.ts`, in passes since SHADER_DIET_2); the wizard's world step that writes
-the world's text; the town seed at the opening (TOWN_SEED_1: heard-of places, districts, a plan); the opening batch
+the world's text; the World Library (`src/lib/world-library/`: sources → compiler → a pack of claims and entities with
+geography and locations — the owner's documents path, not checked end to end); the town seed at the opening (TOWN_SEED_1: heard-of places, districts, a plan); the opening batch
 and the pictures autopilot as the pattern for background work. **What it lacks:** a world-building pass after the
 campaign is created, running beside the game; a world sheet in the records (realms, capitals, peoples, faiths,
 legends, the map's geography) that the DM reads as a digest, not whole; the region's place in the world (which realm,
@@ -66,11 +67,18 @@ worlds only, and the product ships no bundled third-party lore. Published fantas
    (Opus 5.5 by default; the owner may point it at Fable) through OpenRouter pinned. Output as structured JSON
    validated for consistency only (a capital is on land, a river runs downhill to the sea or a lake, the party's
    region is inside a realm) — **never for taste**; the sheet is the DM's design.
-4. **From the wizard's words, or from the owner's documents.** The wizard's world step already gives a text: it is
-   the seed of the sheet. If the campaign came with documents (the owner's world files — the fixture is a synthetic
-   five-file world shaped like Мир Шва, invented names), the sheet is **read out of them, not invented**: realms and
-   places the documents name keep their names and relations; the model fills only what they leave open and marks it
-   «invented». A test proves a named capital in the documents ends up on the sheet with the document's name.
+4. **From the wizard's words, or from the owner's documents — through the World Library.** The app already has the
+   mechanism (`src/lib/world-library/`: sources txt / md / pdf / docx / epub / images → the compiler job extracting →
+   indexing → auditing → awaiting_review → completed → a pack of claims — description, premise, rule, relationship,
+   **geography**, timeline — and entities — person, group, faction, **location**, object, institution — with
+   contradictions, coverage and unknowns for the owner's review; «Мир из источников» in the campaigns shell). The
+   planner did not check that it runs end to end today or that its pack reaches the DM as STAGE_4's layer 2 promised:
+   **first, run the synthetic five-file world through it on this branch and write what works and what does not.**
+   Then the world sheet is **built from the pack** — its geography claims and location entities keep their names and
+   relations, the model fills only what the pack leaves open and marks it «invented» — not from a second loader. The
+   owner's case: three or eight books of a setting uploaded as sources → the pack → the sheet → the DM plays in that
+   world, with the disclaimer line. A test proves a named capital in the sources ends up on the sheet with the
+   source's name, and that a contradiction between two sources is shown to the owner, not resolved silently.
 5. **In parallel.** The job starts at «Play» and runs 1–5 minutes; the game runs; the DM's context gets a
    **digest** (≤ 400 tokens: the realm the party is in, its neighbours, the capital, the faith, what everyone knows)
    once the sheet lands — never the whole sheet (MERGE_ROUND_1's mass lesson); the DM may ask for a realm's page by
