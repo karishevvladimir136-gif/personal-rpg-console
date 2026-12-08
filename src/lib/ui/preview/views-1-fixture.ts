@@ -62,8 +62,14 @@ export function views1Snapshot(): CampaignSnapshot {
     scene(702, 2, "player", "Turn", "I shake off the rain and go to the counter."),
     scene(703, 3, "narration", "The counter", "Ilsa slides a cup across without being asked. «Barges are late,» she says. «Three days late.»"),
   ];
+  // VIEWS_1 Part 5: the Story rail's party cards read hit points, conditions and the companion's noticed attitude
+  const entities = base.entities.map((entity) => entity.id === I.hero ? { ...entity, hp: 21, max_hp: 24 }
+    : entity.id === I.corwin ? { ...entity, hp: 9, max_hp: 16, conditions: ["soaked to the bone"],
+      public_profile: { ...entity.public_profile, attitude: { text: "Wary of the Counting House; keeps an eye on the door.", lastNoticed: "Day 2, evening" } } }
+    : entity);
   return structuredClone({
     ...base,
+    entities,
     sessions, scenes,
     publicState: { ...base.publicState, revision: 5, summary: "The party is at The Drowned Lantern on the quay of Vell's Reach.", current_session_id: V.session, current_scene_id: id(703), current_location_id: I.inn },
   } satisfies CampaignSnapshot);

@@ -339,7 +339,7 @@ function fixtureWithItems() {
 }
 
 // --- Part 5 ---------------------------------------------------------------------------------------------------------
-test("Part 5: the headless check's synthetic campaign — the live shell and surface on Greywater records the app's parsers accept, the inn painted, frames on request", async () => {
+test("Part 6: the headless check's synthetic campaign — the live shell and surface on Greywater records the app's parsers accept, the inn painted, frames on request", async () => {
   const { parseLive2dBoard } = await import("../src/lib/live2d/contracts.ts");
   const { GREYWATER_IDS } = await import("../src/lib/ui/preview/greywater-fixture.ts");
   const { VIEWS_1_FILES, VIEWS_1_IDS, views1Board, views1Pictures, views1Play, views1Snapshot } = await import("../src/lib/ui/preview/views-1-fixture.ts");
@@ -362,5 +362,75 @@ test("Part 5: the headless check's synthetic campaign — the live shell and sur
   assert.match(src("src/components/persistent-shell.tsx"), /pathname\.startsWith\("\/preview\/live2d\/views-1"\)\) return children;/);
   const check = src("scripts/views-1/check.mjs");
   assert.match(check, /requirePreviewBase\(\)/, "never the owner's port");
-  for (const name of ["views-1-map-1440.png", "views-1-scene-1440.png", "views-1-town-1440.png"]) assert.match(check, new RegExp(name.replaceAll(".", "\\.")));
+  for (const name of ["views-1-map-1440.png", "views-1-scene-1440.png", "views-1-town-1440.png", "views-1-story-1440.png"]) assert.match(check, new RegExp(name.replaceAll(".", "\\.")));
+  // the Story rail's party cards: hit points, a condition and the noticed attitude on the synthetic records
+  const corwin = snapshot.entities.find((row) => row.id === GREYWATER_IDS.corwin);
+  assert.equal(corwin.hp, 9);
+  assert.deepEqual(corwin.conditions, ["soaked to the bone"]);
+  assert.match(corwin.public_profile.attitude.text, /Counting House/);
+});
+
+test("Part 5 (item 12a): the fourth layout «Story» — stored like the others, the story column first, the rail 360 px", async () => {
+  const { LAYOUT_SPLIT, SURFACE_LAYOUTS, layoutColumns, parseLayout } = await import("../src/lib/ui/world-style-prefs.ts");
+  assert.deepEqual(SURFACE_LAYOUTS, ["2d", "hybrid", "classic", "story"], "an experiment beside the three that stay");
+  assert.equal(parseLayout("story"), "story", "the setting remembers the choice");
+  assert.equal(parseLayout("story", "1"), "story", "a campaign's own position wins over the old «Text only» switch");
+  assert.equal(layoutColumns("story"), "minmax(0, 1fr) 360px");
+  assert.equal(LAYOUT_SPLIT.story.picture + LAYOUT_SPLIT.story.ribbon, 100);
+  for (const option of SURFACE_LAYOUTS) assert.equal(layoutColumns(option), layoutColumns(parseLayout(option)));
+  const css = src("src/components/play-surface/play-surface.module.css");
+  // the story centred in its field (the rail's 360 px taken off), one measure wide; the input card at that width
+  assert.match(css, /\.surface\[data-layout="story"\] \.ribbon \{ --story-col: 504px; grid-column: 1;[^}]*--pad-l: max\(16px, calc\(\(100cqw - 360px - var\(--story-col\)\) \/ 2\)\); --pad-r: var\(--pad-l\); \}/);
+  assert.match(css, /\.surface\[data-layout="story"\] \.ribbon :global\(\.gameplay-channel\) > form \{ bottom: 12px; margin: auto 0 12px;/, "the input a card at the prose's width, not a zone");
+  assert.match(css, /\.rail \{ grid-column: 2; grid-row: 1;[^}]*overflow-y: auto; overscroll-behavior: contain;/, "the rail scrolls on its own");
+  // the slider names it; the surface mounts the rail with the place from above, the thumbnail and the party; nothing else
+  assert.match(src("src/components/play-surface/ribbon.tsx"), /story: c\("История", "Story"\)/);
+  const surface = src("src/components/play-surface/play-surface.tsx");
+  assert.match(surface, /const storyPlace = useMemo\(\(\): SurfaceView \| null => \(story && !fighting && currentId \? \{ kind: "place", locationId: currentId \} : null\)/);
+  assert.match(surface, /<aside className=\{s\.rail\} data-testid="story-rail"[\s\S]*?\{pictureBox\}[\s\S]*?<SceneThumb [\s\S]*?<StoryPartyCards /);
+  for (const hidden of ["{!story && <div className={s.bar}>", "{!story && pictureBox}", "{!story && scene && (view.kind === \"scene\" || view.kind === \"place\") && scene.state.exits.length > 0"]) assert.ok(surface.includes(hidden), hidden);
+  assert.match(surface, /const pageOpen = !story && /, "no page flip: the story is the page");
+  assert.match(surface, /\{story && sceneOpen && scene && \([\s\S]*?scene\.state\.picture\s*\? <div className=\{s\.gl\}><PaintedScene /, "the thumbnail opens the painting still (no GL) over the story");
+  assert.match(surface, /inputTools=\{story \? <StoryTools [^>]*onContinue=\{\(\) => sendSentence\(c\("Продолжай\.", "Continue\."\)\)\} \/> : undefined\}/);
+  assert.match(src("src/components/play-surface/surface-box.tsx"), /companionRolls=\{companionRolls\} inputTools=\{inputTools\} \/>/, "the toolbar in the input card's send row");
+  const rail = src("src/components/play-surface/story-rail.tsx");
+  assert.match(rail, /saveDmSettings\(campaignId, \{ expectedRevision: fresh\.revision, runtime: fresh\.runtime, dmTurn: fresh\.dmTurn, options: \{ narration: next \} \}\)/, "the register is the DM option, saved with a fresh revision");
+  assert.match(rail, /dmModelLabel\(dmSettings, true\)/);
+  assert.match(rail, /companionAttitude\(entity\)/);
+  // the menu folds to its icons on the game screen in Story (labels kept for screen readers and as tooltips)
+  const shell = src("src/components/registry/shell.tsx");
+  assert.match(shell, /const iconNav = surfaceLayout === "story" && active\?\.id === "game";/);
+  assert.match(shell, /data-nav=\{iconNav \? "icons" : "full"\}/);
+  const shellCss = src("src/components/registry/shell.module.css");
+  assert.match(shellCss, /\.app\[data-nav="icons"\] \{\s*grid-template-columns: 60px minmax\(0, 1fr\);/);
+  assert.match(shellCss, /\.app\[data-nav="icons"\] \.link > span \{\s*position: absolute;\s*width: 1px;/);
+});
+
+test("Part 5 (item 12a): the Town tab's map carries the grid rulers and the hover's square; the maps start under the view bar", async () => {
+  const { REGION_GRID, regionCellAt, regionRulers } = await import("../src/lib/live2d/engine/region-grid.ts");
+  const { MAP_ART } = await import("../src/lib/live2d-gl/region-renderer.ts");
+  assert.equal(REGION_GRID.cols / REGION_GRID.rows, MAP_ART.width / MAP_ART.height, "square cells on the map's art");
+  // the art 1000 × 600 device px at 2× from (100, 40): a cell is 25 CSS px
+  const rect = { x: 100, y: 40, w: 1000, h: 600, dpr: 2 };
+  assert.deepEqual(regionCellAt(rect, 50, 20), { x: 0, y: 0 });
+  assert.deepEqual(regionCellAt(rect, 50 + 25 * 7 + 1, 20 + 25 * 3 + 1), { x: 7, y: 3 });
+  assert.deepEqual(regionCellAt(rect, 50 + 500 - 0.5, 20 + 300 - 0.5), { x: 19, y: 11 });
+  assert.equal(regionCellAt(rect, 49, 20), null, "off the art: no square");
+  assert.equal(regionCellAt(rect, 50, 20 + 300), null);
+  const whole = regionRulers(rect, { w: 700, h: 400 });
+  assert.equal(whole.cell, 25);
+  assert.equal(whole.xs.length, 20);
+  assert.equal(whole.ys.length, 12);
+  assert.equal(whole.xs[0].at, 62.5, "the number stands over its column's centre");
+  // zoomed in (the art 4000 px wide from −1000): only the columns on screen are numbered, and they follow the pan
+  const zoomed = regionRulers({ x: -2000, y: 0, w: 8000, h: 4800, dpr: 2 }, { w: 700, h: 400 });
+  assert.ok(zoomed.xs.length < 20 && zoomed.xs.every((row) => row.at > -zoomed.cell && row.at < 700 + zoomed.cell));
+  assert.equal(zoomed.xs[0].x, 4);
+  const region = src("src/components/live2d/engine/gl-region.tsx");
+  assert.match(region, /\{rulers && <RegionRulerStrips rulers=\{rulers\} \/>\}/);
+  assert.match(region, /data-testid="map-hover" data-mark=\{tip\.locationId\} data-cell=/);
+  assert.match(region, /data-testid="map-cell" data-cell=\{`\$\{cell\.x\},\$\{cell\.y\}`\}/);
+  assert.match(region, /\{ key: "ruler-top", left: 0, top: 0, width: size\.w, height: 18 \}/, "the names keep off the rulers' bands");
+  // the place from above and the town map start under the view bar (their top ruler is never under the tabs)
+  assert.match(src("src/components/play-surface/play-surface.module.css"), /\.surface:not\(\[data-layout="story"\]\)\[data-page="closed"\]:not\(\[data-view="scene"\]\):not\(\[data-view="battle"\]\) \.picture > \.gl \{ top: 52px; \}/);
 });

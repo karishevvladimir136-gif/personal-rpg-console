@@ -1,7 +1,7 @@
 {
   "base": "http://127.0.0.1:3311",
   "viewport": "1440x900",
-  "at": "2026-12-08T08:47:17.852Z",
+  "at": "2026-12-08T09:20:44.295Z",
   "pass": true,
   "results": [
     {
@@ -83,6 +83,12 @@
       "detail": ""
     },
     {
+      "part": "1",
+      "name": "Map tab: the top ruler's numbers are below the view bar",
+      "ok": true,
+      "detail": "ruler from 149 px; the bar ends at 145 px"
+    },
+    {
       "part": "3",
       "name": "Town tab: the settlement's map",
       "ok": true,
@@ -98,13 +104,25 @@
       "part": "3",
       "name": "Town tab: the hero's disc on the stop",
       "ok": true,
-      "detail": "hero disc at [440,512]"
+      "detail": "hero disc at [438,477]"
     },
     {
       "part": "3",
       "name": "Town tab: the map fills its pane",
       "ok": true,
-      "detail": "fill=1, cover=1.631, 799×782 in a 1144-wide stage"
+      "detail": "fill=1, cover=1.523, 799×730 in a 1144-wide stage"
+    },
+    {
+      "part": "5",
+      "name": "Town tab: the grid rulers along the map's top and left edges",
+      "ok": true,
+      "detail": "16 columns and 12 rows numbered on screen (grid 20x12); the ruler from 149 px, below the bar"
+    },
+    {
+      "part": "5",
+      "name": "Town tab: the hover says the square, as the rulers number it",
+      "ok": true,
+      "detail": "a mark: «The Drowned Lantern · (10, 8) · visited»; open ground: «(14, 3)»"
     },
     {
       "part": "2",
@@ -117,6 +135,108 @@
       "name": "Off the page, the composed-scene program linked only for the painter's sketch of an unpainted neighbour, never the painted place",
       "ok": true,
       "detail": "1 off-page link(s); sketches posted for: Vell Hall"
+    },
+    {
+      "part": "5",
+      "name": "Story: the fourth position of the layout slider, stored for the campaign",
+      "ok": true,
+      "detail": "slider: 2D · Hybrid · Classic · Story; stored «story»"
+    },
+    {
+      "part": "5",
+      "name": "Story: the left menu folded to its icons",
+      "ok": true,
+      "detail": "60 px wide; 20 icons with their names as tooltips"
+    },
+    {
+      "part": "5",
+      "name": "Story: the story column centred, about 70 characters a line",
+      "ok": true,
+      "detail": "the column 504 px wide, centred in a 970 px field (off by 0 px); ≈ 70 characters a line of the 17px prose"
+    },
+    {
+      "part": "5",
+      "name": "Story: the input is a card in the column at the prose's width",
+      "ok": true,
+      "detail": "the card 504 px, the prose 504 px"
+    },
+    {
+      "part": "5",
+      "name": "Story: the toolbar under the text box — the DM model chip, the register chip, «Continue»",
+      "ok": true,
+      "detail": "«Opus 5.5» · «Register: plain» · «Continue ↵»"
+    },
+    {
+      "part": "5",
+      "name": "Story: the rail scrolls on its own, independent of the story",
+      "ok": true,
+      "detail": "the rail scrolled 4 px (4 px over); the story stayed at 401"
+    },
+    {
+      "part": "5",
+      "name": "Story rail: the place from above with its rulers",
+      "ok": true,
+      "detail": "3 people on cells; 20 columns numbered on the top ruler"
+    },
+    {
+      "part": "5",
+      "name": "Story rail: Landlady Ilsa's disc stands on cell (6, 2)",
+      "ok": true,
+      "detail": "hover reads (6,2) «Landlady Ilsa»; initial disc"
+    },
+    {
+      "part": "5",
+      "name": "Story rail: Corwin Hale's disc stands on cell (16, 7)",
+      "ok": true,
+      "detail": "hover reads (16,7) «Corwin Hale»; portrait disc"
+    },
+    {
+      "part": "5",
+      "name": "Story rail: Ardal's disc stands on cell (15, 7)",
+      "ok": true,
+      "detail": "hover reads (15,7) «Ardal»; portrait disc"
+    },
+    {
+      "part": "5",
+      "name": "Story rail: the scene's thumbnail is the painting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "5",
+      "name": "Story rail: the party's cards — hit points and the companion's state",
+      "ok": true,
+      "detail": "Ardal 21 HP; Corwin Hale 9 HP; Corwin Hale: «soaked to the bone», «Wary of the Counting House; keeps an eye on the door.»"
+    },
+    {
+      "part": "5",
+      "name": "Story: nothing else on the screen (no view tabs, page flip, drawers, edge cards or ways out)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "5",
+      "name": "Story: the thumbnail opens the scene — the painting still, its tokens and hotspots, no composed-scene program",
+      "ok": true,
+      "detail": "3 tokens, 9 hotspots; composed-scene links on the page: 0"
+    },
+    {
+      "part": "5",
+      "name": "Story: Esc closes the scene",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "5",
+      "name": "Story: the register chip saves the DM's narration option",
+      "ok": true,
+      "detail": "saved [{\"narration\":\"literary\"}] at revision 1"
+    },
+    {
+      "part": "5",
+      "name": "Story: the setting remembers the choice (a reload comes back to Story)",
+      "ok": true,
+      "detail": ""
     },
     {
       "part": "4",
@@ -144,104 +264,180 @@
     },
     {
       "part": "5",
+      "name": "Story: «Continue» sends «Continue.» as the player's turn",
+      "ok": true,
+      "detail": "one turn posted with the text «Continue.»"
+    },
+    {
+      "part": "6",
       "name": "No page errors",
       "ok": true,
       "detail": ""
     },
     {
-      "part": "5",
+      "part": "6",
       "name": "Nothing left the machine",
       "ok": true,
       "detail": ""
     }
   ],
   "sketches": [
+    "Vell Hall",
+    "Vell Hall",
     "Vell Hall"
   ],
   "gl": {
-    "links": 7,
+    "links": 8,
     "byKind": {
+      "battle": 2,
       "other": 4,
-      "scene": 1,
-      "battle": 1,
-      "region": 1
+      "scene": 2
     },
-    "sceneProgramLinks": 1,
+    "sceneProgramLinks": 2,
     "timeline": [
+      {
+        "kind": "battle",
+        "connected": true,
+        "phase": "load",
+        "t": 481
+      },
+      {
+        "kind": "other",
+        "connected": true,
+        "phase": "load",
+        "t": 483
+      },
       {
         "kind": "other",
         "connected": false,
-        "phase": "scene",
-        "t": 466
+        "phase": "load",
+        "t": 3716
       },
       {
         "kind": "scene",
         "connected": false,
-        "phase": "scene",
-        "t": 472
+        "phase": "load",
+        "t": 3718
       },
       {
         "kind": "battle",
         "connected": true,
-        "phase": "map",
-        "t": 10795
+        "phase": "continue",
+        "t": 16407
       },
       {
         "kind": "other",
         "connected": true,
-        "phase": "map",
-        "t": 10816
-      },
-      {
-        "kind": "region",
-        "connected": true,
-        "phase": "town",
-        "t": 17016
+        "phase": "continue",
+        "t": 16410
       },
       {
         "kind": "other",
-        "connected": true,
-        "phase": "town",
-        "t": 17032
+        "connected": false,
+        "phase": "continue",
+        "t": 19397
       },
       {
-        "kind": "other",
-        "connected": true,
-        "phase": "town",
-        "t": 17051
+        "kind": "scene",
+        "connected": false,
+        "phase": "continue",
+        "t": 19399
       }
     ]
   },
   "api": {
-    "requests": 44,
+    "requests": 105,
     "unknown": [
       "GET /api/music (state)",
-      "GET /api/music (scene)"
+      "GET /api/music (scene)",
+      "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/turns/a66da1f1-8285-4adc-82f8-7f9e8a987fda/stream",
+      "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/turns/a66da1f1-8285-4adc-82f8-7f9e8a987fda"
     ],
     "byEndpoint": {
-      "GET /api/campaigns/{id}/play": 2,
-      "GET /api/place/look": 2,
-      "GET /api/campaigns/{id}/map-layout": 1,
-      "GET /api/campaigns/{id}/dm-settings": 4,
-      "GET /api/campaigns/{id}/memory": 3,
-      "GET /api/music state": 1,
-      "GET /api/music scene": 5,
-      "GET /api/campaigns/{id}/live2d": 6,
-      "GET /api/visual-frame pictures": 4,
-      "GET /api/campaigns/{id}": 1,
-      "GET /api/visual-frame picture": 3,
-      "POST /api/place/map": 2,
-      "POST /api/place/prepare": 4,
-      "POST /api/visual-frame pictures.autopilot": 2,
-      "GET /api/place/picture": 2,
-      "POST /api/place/sketch": 1,
-      "POST /api/visual-frame pictures.frame": 1
+      "GET /api/campaigns/{id}/play": 4,
+      "GET /api/place/look": 5,
+      "GET /api/campaigns/{id}/map-layout": 3,
+      "GET /api/campaigns/{id}/dm-settings": 8,
+      "GET /api/campaigns/{id}/memory": 8,
+      "GET /api/music state": 2,
+      "GET /api/music scene": 10,
+      "GET /api/campaigns/{id}/live2d": 18,
+      "GET /api/visual-frame pictures": 6,
+      "GET /api/campaigns/{id}": 3,
+      "GET /api/visual-frame picture": 5,
+      "POST /api/place/map": 6,
+      "POST /api/place/prepare": 12,
+      "POST /api/visual-frame pictures.autopilot": 3,
+      "GET /api/place/picture": 4,
+      "POST /api/place/sketch": 3,
+      "POST /api/campaigns/{id}/dm-settings": 1,
+      "POST /api/visual-frame pictures.frame": 1,
+      "POST /api/campaigns/{id}/turns": 1,
+      "GET /api/campaigns/{id}/turns/a66da1f1-8285-4adc-82f8-7f9e8a987fda/stream": 1,
+      "GET /api/campaigns/{id}/turns/a66da1f1-8285-4adc-82f8-7f9e8a987fda": 1
     }
+  },
+  "story": {
+    "column": {
+      "ribbon": [
+        93,
+        970
+      ],
+      "history": [
+        326,
+        504
+      ],
+      "form": [
+        326,
+        504
+      ],
+      "areaBottom": 793.59375,
+      "tools": [
+        813.59375,
+        556.15625,
+        260.84375
+      ],
+      "inForm": true,
+      "chars": 70,
+      "font": "17px",
+      "centreOff": 0
+    },
+    "nav": {
+      "mode": "icons",
+      "width": 60,
+      "titled": 20
+    },
+    "scrolls": {
+      "rail": "auto",
+      "ribbon": "auto",
+      "overflow": 4,
+      "moved": 4,
+      "before": 401,
+      "after": 401,
+      "separate": true
+    },
+    "dmSaves": [
+      {
+        "expectedRevision": 1,
+        "runtime": "dm-loop-v1",
+        "dmTurn": {
+          "providerId": "anthropic",
+          "modelId": "claude-opus-5-5",
+          "reasoning": "medium"
+        },
+        "options": {
+          "narration": "literary"
+        }
+      }
+    ],
+    "turnsPosted": 1
   },
   "screenshots": [
     "views-1-map-1440.png",
     "views-1-scene-1440.png",
     "views-1-town-1440.png",
+    "views-1-story-1440.png",
+    "views-1-story-scene-1440.png",
     "views-1-frames-1440.png"
   ]
 }
