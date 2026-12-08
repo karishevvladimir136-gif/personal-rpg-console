@@ -205,8 +205,15 @@ found. Seconds and price per picture are Part A's averages (1K, sketch plus styl
 - **The edit target was substituted:** barrels, not crates. The three edits came out at 1280 × 720 to fit the ceiling.
   Nano 3 returned the painting's 1536 × 864.
 - **The measure is by eye**, so no paid vision call. Its scale is coarser than 3C's ruler; see the calibration above.
-- **Checks on the final code, all run with keys removed:** typecheck passed. Lint, tests and build are recorded under
-  «Needs the owner» below.
+- **Checks on the final code, all run with keys removed:**
+  - `pnpm typecheck`: pass.
+  - `pnpm lint`: pass; the probe's scripts have zero warnings.
+  - `pnpm build`: pass.
+  - `pnpm test`: 3,420 tests, 3,388 passed, **2 failed**, 30 skipped. Both failures need old commits that this shallow cloud
+    clone does not hold:
+    - `mega-dm-bakeoff-completion` cannot `git show b39c929d…`;
+    - `mega-dm-living-smoke` reports a «bad object 33c61631…».
+  - This branch changes nothing outside `docs/` and `scripts/eval/image-models/`, so both failures were already present.
 - **DEV_STATUS.md was not touched:** it is outside this brief's scope.
 
 ## Needs the owner
