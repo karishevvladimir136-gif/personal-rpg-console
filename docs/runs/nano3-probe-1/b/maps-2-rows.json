@@ -1,0 +1,396 @@
+{
+ "source": "origin/claude/maps-2 at 8799a2f5, docs/runs/maps-2/pins/results.json (the two rows of 3C Sunburst paintings Part B decomposed); copied verbatim",
+ "stage": "MAPS_2 Part 1",
+ "commit": "26d79826",
+ "model": "claude-haiku-5-5",
+ "rows": [
+  {
+   "id": "road-B-gpt",
+   "set": "ENGINE_2D_3C",
+   "painter": "GPT Image 2.5 Sunburst over the sketch (Way B)",
+   "place": "the Moor Road",
+   "file": "public/preview/live2d/greywater/3c/road-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 2182,
+    "outputTokens": 678
+   },
+   "costUsdMicros": 557,
+   "ms": 4231,
+   "asked": 7,
+   "found": 7,
+   "moved": 6,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "signpost",
+     "label": "Signpost",
+     "before": {
+      "x": 0.075,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.12,
+      "y": 0.37
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.12,
+      "y": 0.37
+     },
+     "ruler": {
+      "x": 0.0973,
+      "y": 0.3767
+     },
+     "afterVsRulerPct": 2.4,
+     "beforeVsRulerPct": 4.6
+    },
+    {
+     "key": "ford",
+     "label": "Ford",
+     "before": {
+      "x": 0.4,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.46,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.46,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.3997,
+      "y": 0.43
+     },
+     "afterVsRulerPct": 6.1,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "stakes",
+     "label": "Marker stakes",
+     "before": {
+      "x": 0.625,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.6,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.6,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.625,
+      "y": 0.4433
+     },
+     "afterVsRulerPct": 3.4,
+     "beforeVsRulerPct": 2.7
+    },
+    {
+     "key": "old-piles",
+     "label": "Old piles",
+     "before": {
+      "x": 0.825,
+      "y": 0.3333
+     },
+     "after": {
+      "x": 0.83,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.83,
+      "y": 0.3
+     },
+     "ruler": {
+      "x": 0.8174,
+      "y": 0.3466
+     },
+     "afterVsRulerPct": 4.8,
+     "beforeVsRulerPct": 1.5
+    },
+    {
+     "key": "boulders",
+     "label": "Boulders",
+     "before": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "after": {
+      "x": 0.725,
+      "y": 0.7083
+     },
+     "outcome": "approx",
+     "confidence": 0.5,
+     "found": {
+      "x": 0.75,
+      "y": 0.72
+     },
+     "ruler": {
+      "x": 0.7253,
+      "y": 0.7083
+     },
+     "afterVsRulerPct": 0,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "road-west",
+     "label": "Road to Vell's Reach",
+     "before": {
+      "x": 0.025,
+      "y": 0.9167
+     },
+     "after": {
+      "x": 0.25,
+      "y": 0.8
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.25,
+      "y": 0.8
+     },
+     "ruler": {
+      "x": 0.0472,
+      "y": 0.89
+     },
+     "afterVsRulerPct": 22.2,
+     "beforeVsRulerPct": 3.5
+    },
+    {
+     "key": "road-east",
+     "label": "Road to Greywater",
+     "before": {
+      "x": 0.65,
+      "y": 0.375
+     },
+     "after": {
+      "x": 0.5,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.65,
+     "found": {
+      "x": 0.5,
+      "y": 0.3
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.5,
+    "after": 3.4
+   }
+  },
+  {
+   "id": "inn-B-gpt",
+   "set": "ENGINE_2D_3C",
+   "painter": "GPT Image 2.5 Sunburst over the sketch (Way B)",
+   "place": "The Drowned Lantern",
+   "file": "public/preview/live2d/greywater/3c/inn-B-gpt.jpg",
+   "width": 1536,
+   "height": 864,
+   "dry": false,
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "inputTokens": 2165,
+    "outputTokens": 264
+   },
+   "costUsdMicros": 349,
+   "ms": 2047,
+   "asked": 7,
+   "found": 7,
+   "moved": 6,
+   "kept": 0,
+   "approx": 1,
+   "owner": 0,
+   "things": [
+    {
+     "key": "quay-door",
+     "label": "Quay door",
+     "before": {
+      "x": 0.025,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.12,
+      "y": 0.42
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.12,
+      "y": 0.42
+     },
+     "ruler": {
+      "x": 0.0322,
+      "y": 0.4167
+     },
+     "afterVsRulerPct": 8.8,
+     "beforeVsRulerPct": 0.7
+    },
+    {
+     "key": "counter",
+     "label": "Counter",
+     "before": {
+      "x": 0.375,
+      "y": 0.4167
+     },
+     "after": {
+      "x": 0.42,
+      "y": 0.52
+     },
+     "outcome": "moved",
+     "confidence": 0.7,
+     "found": {
+      "x": 0.42,
+      "y": 0.52
+     },
+     "ruler": {
+      "x": 0.375,
+      "y": 0.4699
+     },
+     "afterVsRulerPct": 6.7,
+     "beforeVsRulerPct": 5.3
+    },
+    {
+     "key": "barrels",
+     "label": "Barrels",
+     "before": {
+      "x": 0.225,
+      "y": 0.625
+     },
+     "after": {
+      "x": 0.27,
+      "y": 0.62
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.27,
+      "y": 0.62
+     },
+     "ruler": {
+      "x": 0.1953,
+      "y": 0.6117
+     },
+     "afterVsRulerPct": 7.5,
+     "beforeVsRulerPct": 3.3
+    },
+    {
+     "key": "hearth",
+     "label": "Hearth",
+     "before": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.7,
+      "y": 0.2083
+     },
+     "outcome": "approx",
+     "confidence": 0.4,
+     "found": {
+      "x": 0.12,
+      "y": 0.5
+     },
+     "ruler": null,
+     "afterVsRulerPct": null,
+     "beforeVsRulerPct": null
+    },
+    {
+     "key": "chandelier",
+     "label": "Wheel chandelier",
+     "before": {
+      "x": 0.45,
+      "y": 0.1667
+     },
+     "after": {
+      "x": 0.47,
+      "y": 0.12
+     },
+     "outcome": "moved",
+     "confidence": 0.85,
+     "found": {
+      "x": 0.47,
+      "y": 0.12
+     },
+     "ruler": {
+      "x": 0.4499,
+      "y": 0.1534
+     },
+     "afterVsRulerPct": 3.9,
+     "beforeVsRulerPct": 1.3
+    },
+    {
+     "key": "candle-table",
+     "label": "Candle table",
+     "before": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "after": {
+      "x": 0.92,
+      "y": 0.64
+     },
+     "outcome": "moved",
+     "confidence": 0.75,
+     "found": {
+      "x": 0.92,
+      "y": 0.64
+     },
+     "ruler": {
+      "x": 0.875,
+      "y": 0.6667
+     },
+     "afterVsRulerPct": 5.2,
+     "beforeVsRulerPct": 0
+    },
+    {
+     "key": "stairs",
+     "label": "Stairs",
+     "before": {
+      "x": 0.9,
+      "y": 0.2083
+     },
+     "after": {
+      "x": 0.92,
+      "y": 0.3
+     },
+     "outcome": "moved",
+     "confidence": 0.8,
+     "found": {
+      "x": 0.92,
+      "y": 0.3
+     },
+     "ruler": {
+      "x": 0.9147,
+      "y": 0.2483
+     },
+     "afterVsRulerPct": 5.2,
+     "beforeVsRulerPct": 4.3
+    }
+   ],
+   "rulerMedian": {
+    "before": 1.3,
+    "after": 5.2
+   }
+  }
+ ]
+}

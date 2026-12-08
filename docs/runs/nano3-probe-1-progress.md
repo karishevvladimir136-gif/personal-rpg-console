@@ -192,3 +192,13 @@ owner, not a stop.
   By eye: the three crates are gone and three scraped, darker squares sit where they stood; the five barrels, the tarp, its
   poles, the fire and the lean-to stay; what moved outside the box is fine line work (twigs, grass, the tarp's edge), no
   object added or lost. **The edit: clean.**
+
+## Part B, a correction — MAPS_2 is on the remote now
+
+- `origin/claude/maps-2`'s last commit is 20:47 UTC, two minutes after Part B's last call; when Part B started the branch was not on the remote.
+  Its Part 1 vision pass (one Haiku 5.5 call a painting, $0.0004) ran on the same two Sunburst paintings. Its two rows are
+  copied verbatim into `b/maps-2-rows.json`; `scripts/eval/nano3/vs_maps2.py` → `b/b-vs-maps2.json`:
+  **the layer and the vision pass agree within 5 % of the width on 7/10 things** (counter 1.1, chandelier 2.0, stakes 2.2,
+  signpost 3.6, boulders 3.8, quay door 4.2, barrels 4.5). They part on the hearth (9.4: the pass was unsure, 0.40, and kept
+  the sketch's point on the chimney breast; the layer holds the whole fireplace and chimney), the old piles (7.7: two clumps
+  in the layer) and the ford (11.5: the layer is the whole river). MAPS_2's eye counts both paintings 7/7 after its pass.

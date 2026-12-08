@@ -1,0 +1,187 @@
+{
+ "maps2": "origin/claude/maps-2 at 8799a2f5, docs/runs/maps-2/pins/results.json (the two rows of 3C Sunburst paintings Part B decomposed); copied verbatim",
+ "rows": [
+  {
+   "painting": "road-B-gpt",
+   "key": "signpost",
+   "label": "Signpost",
+   "layerBlob": [
+    0.085,
+    0.358
+   ],
+   "maps2After": [
+    0.12,
+    0.37
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.85,
+   "apart": 3.6,
+   "layerToPin": 3.4,
+   "maps2ToPin": 5.2
+  },
+  {
+   "painting": "road-B-gpt",
+   "key": "ford",
+   "label": "Ford",
+   "layerBlob": [
+    0.57,
+    0.478
+   ],
+   "maps2After": [
+    0.46,
+    0.42
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.7,
+   "apart": 11.5,
+   "layerToPin": 17.3,
+   "maps2ToPin": 6.0
+  },
+  {
+   "painting": "road-B-gpt",
+   "key": "stakes",
+   "label": "Marker stakes",
+   "layerBlob": [
+    0.604,
+    0.459
+   ],
+   "maps2After": [
+    0.6,
+    0.42
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.7,
+   "apart": 2.2,
+   "layerToPin": 3.2,
+   "maps2ToPin": 2.5
+  },
+  {
+   "painting": "road-B-gpt",
+   "key": "old-piles",
+   "label": "Old piles",
+   "layerBlob": [
+    0.904,
+    0.338
+   ],
+   "maps2After": [
+    0.83,
+    0.3
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.75,
+   "apart": 7.7,
+   "layerToPin": 7.9,
+   "maps2ToPin": 1.9
+  },
+  {
+   "painting": "road-B-gpt",
+   "key": "boulders",
+   "label": "Boulders",
+   "layerBlob": [
+    0.762,
+    0.72
+   ],
+   "maps2After": [
+    0.725,
+    0.7083
+   ],
+   "maps2Outcome": "approx",
+   "maps2Confidence": 0.5,
+   "apart": 3.8,
+   "layerToPin": 3.8,
+   "maps2ToPin": 0.0
+  },
+  {
+   "painting": "inn-B-gpt",
+   "key": "quay-door",
+   "label": "Quay door",
+   "layerBlob": [
+    0.078,
+    0.415
+   ],
+   "maps2After": [
+    0.12,
+    0.42
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.8,
+   "apart": 4.2,
+   "layerToPin": 5.3,
+   "maps2ToPin": 9.5
+  },
+  {
+   "painting": "inn-B-gpt",
+   "key": "counter",
+   "label": "Counter",
+   "layerBlob": [
+    0.427,
+    0.534
+   ],
+   "maps2After": [
+    0.42,
+    0.52
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.7,
+   "apart": 1.1,
+   "layerToPin": 8.4,
+   "maps2ToPin": 7.3
+  },
+  {
+   "painting": "inn-B-gpt",
+   "key": "barrels",
+   "label": "Barrels",
+   "layerBlob": [
+    0.227,
+    0.599
+   ],
+   "maps2After": [
+    0.27,
+    0.62
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.8,
+   "apart": 4.5,
+   "layerToPin": 1.5,
+   "maps2ToPin": 4.5
+  },
+  {
+   "painting": "inn-B-gpt",
+   "key": "hearth",
+   "label": "Hearth",
+   "layerBlob": [
+    0.727,
+    0.369
+   ],
+   "maps2After": [
+    0.7,
+    0.2083
+   ],
+   "maps2Outcome": "approx",
+   "maps2Confidence": 0.4,
+   "apart": 9.4,
+   "layerToPin": 9.4,
+   "maps2ToPin": 0.0
+  },
+  {
+   "painting": "inn-B-gpt",
+   "key": "chandelier",
+   "label": "Wheel chandelier",
+   "layerBlob": [
+    0.459,
+    0.15
+   ],
+   "maps2After": [
+    0.47,
+    0.12
+   ],
+   "maps2Outcome": "moved",
+   "maps2Confidence": 0.85,
+   "apart": 2.0,
+   "layerToPin": 1.3,
+   "maps2ToPin": 3.3
+  }
+ ],
+ "within5": 7,
+ "count": 10
+}
