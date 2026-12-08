@@ -1,0 +1,16 @@
+/* EFFECTS_1 Part 3: the two views of a fight — the one on show fills the picture; on a wide screen the other is a corner
+   card (a quarter of the width) over its top right; the flip button and the V key swap them. */
+.views { position: relative; width: 100%; height: 100%; }
+.main { position: absolute; inset: 0; }
+.card { position: absolute; z-index: 3; top: 54px; right: 10px; width: 25%; aspect-ratio: 16 / 10; border: 1px solid var(--gold); border-radius: 6px; overflow: hidden; background: #0d0c0b;
+  box-shadow: 0 6px 20px #000a; cursor: pointer; }
+.card > * { pointer-events: none; }
+.flip { position: absolute; z-index: 4; left: 56px; bottom: 54px; min-height: 36px; padding: 0 12px; border: 1px solid var(--gold); border-radius: 8px; background: #1d1711f0; color: var(--gold);
+  font: inherit; font-size: 13px; cursor: pointer; }
+.views[data-view="room"] .flip { bottom: 10px; }
+/* the room's layers over the scene's canvas; the light brightens what it falls on */
+.room { background: #0d0c0b; }
+.layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.light { mix-blend-mode: color-dodge; }
+.who { position: absolute; display: flex; gap: 2px; align-items: center; transform: translate(-50%, -100%); pointer-events: none; white-space: nowrap; }
+.who[data-down="1"] { opacity: 0.8; }

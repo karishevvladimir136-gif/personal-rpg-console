@@ -8,6 +8,21 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MERGE_PLAY_2B — effects into the play branch, and the late amendments (`claude/play-2b`) — 2026-12-08
+
+Branch `claude/play-2b` from `origin/claude/play-2`. **In progress** (Parts 1–4 of `docs/stages/MERGE_PLAY_2B.md`).
+Report `docs/runs/merge-play-2b-report.md`; progress `docs/runs/merge-play-2b-progress.md`.
+
+- **Part 1 — `effects-1` merged:** six conflicted files resolved by hand (listed in the merge commit). The room keeps
+  3C's figures where the scene draws them (`EngineScenePerson.entityId` added); EFFECTS_1's figures are the fallback.
+  `move` plays through `walk.ts`. The effects pass runs after the grade. On a fight turn's commit the DM loop records
+  the turn's effects with the encounter (`dm-loop/fight-effects.ts`, newest 24). The play surface's fight is
+  EFFECTS_1's two views (`V`, the corner card, top-down first).
+- **Areas:** `src/lib/live2d/engine/{effects,scene-state,battle-state}.ts`, `src/lib/live2d-gl/{battle-shader,battle-renderer,
+  effects-room,room-people}.ts`, `src/components/live2d/engine/gl-battle-*`, `src/components/play-surface/*`,
+  `src/lib/gameplay/dm-loop/{fight-effects,loop}.ts`, `dm-loop/two-pass/runtime.ts`; tests `tests/merge-play-2b*.test.mjs`.
+  No migration (the queue lives in the encounter's `public_field` jsonb).
+
 ## MERGE_PLAY_2 — one branch for the owner's test game (`claude/play-2`) — 2026-12-02
 
 Branch `claude/play-2` from `claude/engine-2d-3a` (c2ca5c57): `engine-2d-3b`, `engine-2d-3c`, `two-hands-1`,

@@ -1,0 +1,73 @@
+{
+ "base": "http://127.0.0.1:3118",
+ "at": "2026-12-08T02:43:24.601Z",
+ "part": "1",
+ "steps": [
+  {
+   "name": "live: the turn's state (the surface's builder over the server's queue) goes in and comes back drawn",
+   "ok": true,
+   "ms": 12146,
+   "queued": 5
+  },
+  {
+   "name": "live: a fight opens top-down, the room as a corner card on a wide screen",
+   "ok": true,
+   "view": "grid",
+   "card": "1"
+  },
+  {
+   "name": "live: the turn's effects begin on the grid and in the room card",
+   "ok": true,
+   "gridBegun": 5,
+   "roomBegun": 5
+  },
+  {
+   "name": "live: a click on a legal cell puts its exact sentence in the box",
+   "ok": true,
+   "got": "I move to cell (10, 4), 10 ft.",
+   "want": "I move to cell (10, 4), 10 ft."
+  },
+  {
+   "name": "live: V flips to the room; the fight's people stand in it",
+   "ok": true,
+   "view": "room",
+   "card": "1",
+   "figures": 5
+  },
+  {
+   "name": "live: V flips back",
+   "ok": true
+  },
+  {
+   "name": "live: the next turn's queue grows and its effects play",
+   "ok": true,
+   "queued": 5,
+   "grown": 13,
+   "begunNext": 8
+  },
+  {
+   "name": "live phone: no corner card",
+   "ok": true
+  },
+  {
+   "name": "live phone: the button flips to the room",
+   "ok": true
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "no request leaves the site",
+   "ok": true,
+   "offsite": []
+  }
+ ],
+ "errors": [],
+ "offsite": [],
+ "browser": "chromium 159.0.8154.6",
+ "passed": 11,
+ "total": 11,
+ "firstFailing": null
+}

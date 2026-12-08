@@ -9,6 +9,7 @@ import type { Ambient, Cover, Feature, FeatureKind, Field, Side } from "../battl
 import type { Fighter } from "../battle/battlefield.ts";
 import { lightAt, moveCost, sight, type Cell } from "../battle/geometry.ts";
 import type { EngineGrade } from "./grade.ts";
+import { marksOf, type EngineEffect, type MarkGlyph } from "./effects.ts";
 
 export type EngineLanguage = "ru" | "en";
 /** The renderer's invention, chosen per place kind: which procedural material each kind of cell is drawn with. */
@@ -27,7 +28,12 @@ export type EngineToken = { id: string; name: string; initials: string; side: Si
   /** ENGINE_2D_3B Part 2: a small top-down token picture drawn where the procedural figure would be (same shadow, ring
    * and HP bar); `key` names what it was made for — campaign, entity (or foe kind) and revision. Absent or null, or a
    * picture that does not load: the procedural figure. */
-  portrait?: TokenPortrait | null };
+  portrait?: TokenPortrait | null;
+  /** EFFECTS_1: the person's record (the entity id) when there is one — the same person in every view; absent: none. */
+  entityId?: string;
+  /** EFFECTS_1: the condition marks on record (prone, burning, blinded, poisoned, grappled), drawn beside the figure for
+   * as long as the condition is on record; absent: none. */
+  marks?: MarkGlyph[] };
 export type TokenPortrait = { url: string; key: string };
 /** A legal move of the hero this turn: the cell, its cost, and the exact words for the action box. */
 export type EngineReach = { x: number; y: number; feet: number; intent: string };
@@ -64,6 +70,11 @@ export type EngineBattleState = {
   seen: number[];
   tokens: EngineToken[];
   reach: EngineReach[];
+  /** EFFECTS_1: the fighters' ids in the order they act (the turn order row); absent on an older state: the tokens' order. */
+  order?: string[];
+  /** EFFECTS_1 Part 1: the effects of the latest committed turns — a short queue, oldest first, each stamped with its
+   * turn's commit time (effects.ts). Drawn because they were resolved and recorded; drawing them changes nothing. */
+  effects?: EngineEffect[];
 };
 
 export type BattlePainting = { url: string; width: number; height: number; key: string };
@@ -109,6 +120,14 @@ export function withTokenPortraits(state: EngineBattleState, portraitOf: (token:
   if (!any) return state;
   const { key: _old, ...body } = { ...state, tokens };
   void _old;
+  return { ...body, key: engineHash(JSON.stringify(body)) };
+}
+
+/** EFFECTS_1: the state with its effect queue replaced (the queue the server keeps from turn to turn, pushEffects). */
+export function withEffects(state: EngineBattleState, effects: readonly EngineEffect[]): EngineBattleState {
+  const { key: _old, effects: _was, ...rest } = state;
+  void _old; void _was;
+  const body = effects.length ? { ...rest, effects: [...effects] } : rest;
   return { ...body, key: engineHash(JSON.stringify(body)) };
 }
 
@@ -162,6 +181,8 @@ export function engineBattleState(input: {
   hp: (fighter: Fighter) => { current: number; max: number } | null; language: EngineLanguage; theme: EngineTheme; tiles?: string | null;
   /** The class word of a fighter's record, when it holds one. */
   roleOf?: (fighter: Fighter) => string | null;
+  /** EFFECTS_1: the effect queue the server keeps (pushEffects over the turns' committed records). */
+  effects?: readonly EngineEffect[];
 }): EngineBattleState {
   const { field, fighters, language } = input;
   const { cols, rows, feetPerCell } = field.grid;
@@ -174,6 +195,8 @@ export function engineBattleState(input: {
       hero: row.participantId === hero?.participantId, active: row.participantId === active?.participantId,
       down: row.combatant.conditions.some((word) => DOWN.test(word)) || (hp !== null && hp.current <= 0), hp,
       role: input.roleOf?.(row)?.trim() || null,
+      ...(row.entityId ? { entityId: row.entityId } : {}),
+      ...(marksOf(row.combatant.conditions).length ? { marks: marksOf(row.combatant.conditions) } : {}),
     };
   });
   const heroDown = tokens.find((row) => row.hero)?.down ?? false;
@@ -191,6 +214,8 @@ export function engineBattleState(input: {
     grid: { cols, rows, feetPerCell }, ambient: field.ambient, theme: input.theme, ...(input.tiles ? { tiles: input.tiles } : {}),
     features: field.features.map((row) => ({ key: row.key, kind: row.kind, label: row.label, cells: row.cells.map(([x, y]) => [x, y] as [number, number]), cover: row.cover ?? null, heightFeet: row.heightFeet ?? null })),
     light, seen, tokens, reach: legalMoves(field, hero, input.activeId, fighters, language, heroDown),
+    order: [...fighters].filter((row) => row.placement.x !== null && row.placement.y !== null).sort((a, b) => a.turnOrder - b.turnOrder).map((row) => row.participantId),
+    ...(input.effects?.length ? { effects: [...input.effects] } : {}),
   };
   return { ...body, key: engineHash(JSON.stringify(body)) };
 }

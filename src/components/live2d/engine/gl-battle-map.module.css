@@ -33,3 +33,8 @@
 .key { position: absolute; padding: 0; border: 0; border-radius: 50%; background: transparent; pointer-events: none; }
 .key:focus { outline: none; }
 .key:focus-visible { outline: 1px dashed #c8a25a88; outline-offset: 2px; }
+/* EFFECTS_1: a condition mark under a figure's initials (a procedural glyph, while the condition is on record). */
+.glyph { position: absolute; display: grid; place-items: center; border-radius: 4px; background: #0d0c0bd9; box-shadow: 0 0 0 1px #6b553599; animation: glyph-in 0.35s ease-out; }
+@keyframes glyph-in { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .glyph { animation: none; } }
+.wrap[data-reduced="1"] .glyph { animation: none; }

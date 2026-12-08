@@ -57,6 +57,7 @@ import { companyOn, companyRequest } from "../company.ts";
 import type { OwnRollIds } from "../standing-roll.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
 import { CardPressRefused, checkMarks, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "../check-corrections.ts";
+import { recordTurnEffects } from "../fight-effects.ts";
 
 export const TWO_PASS_RUNTIME = "dm-loop-v1/two-pass" as const;
 
@@ -673,6 +674,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const textAt = rollTextOffsets(loop.transcript, loop.receipts);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     await persist("generating");
+    // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
+    try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
     const result = await store.commit(lease, {
       narration, visualDescription: "",
       resolution: { changes: shadow.orderedChanges(), worldMinutes: shadow.worldMinutes,

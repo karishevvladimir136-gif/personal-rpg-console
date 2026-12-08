@@ -156,7 +156,9 @@ test("decisions 1, 2, 4 — token pictures by default, the whole grid only by th
   assert.match(map, /const \[gridAll, setGridAll\] = useState\(false\);/);
   assert.equal((map.match(/setGridAll\(/g) ?? []).length, 1, "one way to change it: the button");
   assert.match(map, /data-testid="grid-toggle"[^>]*onClick=\{\(\) => setGridAll\(\(value\) => !value\)\}>#<\/button>/);
-  assert.match(read("src/components/play-surface/play-surface.tsx"), /<GlBattleMap state=\{battle\}/, "the play surface hosts the same battle map (and its # switch)");
+  // MERGE_PLAY_2B: the surface's fight is EFFECTS_1's two views, whose top-down view is the same battle map (and its # switch)
+  assert.match(read("src/components/play-surface/play-surface.tsx"), /<GlBattleViews battle=\{battle\}/, "the play surface hosts the two views");
+  assert.match(read("src/components/live2d/engine/gl-battle-screen.tsx"), /<GlBattleMap /, "whose top-down view is the same battle map (and its # switch)");
   // 4: ford, lair and inn were not accepted; their fields draw tiles whichever painter is asked for
   const paintings = JSON.parse(read("public/preview/live2d/battle/paintings.json"));
   assert.deepEqual(Object.entries(paintings).filter(([, row]) => row.accepted === false).map(([fight]) => fight).sort(), ["ford", "inn", "lair"]);

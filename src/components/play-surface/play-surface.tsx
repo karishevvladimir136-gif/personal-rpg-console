@@ -30,6 +30,8 @@ import { useChrome, useDmSettings, type CampaignScreenId } from "../registry/she
 import { Gauge, registry as r, useCopy } from "../registry/primitives";
 import { activeEncounter, battleView } from "../live2d/battle/battle-model";
 import { battleStateOf, defaultView, mapViewOf, regionStateOf, sceneStateOf, type SurfaceView } from "./surface-states";
+import type { BattleRoom } from "../live2d/engine/gl-battle-views";
+import { defaultProjection, roomPeopleOf } from "@/lib/live2d-gl/room-people";
 import { SurfaceBox, writeSentence } from "./surface-box";
 import { usePlaceLifecycle } from "./use-place-lifecycle";
 import { useWalk } from "./use-walk";
@@ -51,7 +53,8 @@ import s from "./play-surface.module.css";
 // MERGE_PLAY_2 contract 3 (amendment 5): the host takes `showAllHotspots`, `pulse`, `quietFocus`, `accent`.
 const GlScene = dynamic(() => import("../live2d/engine/gl-scene"), { ssr: false });
 const GlRegion = dynamic(() => import("../live2d/engine/gl-region"), { ssr: false });
-const GlBattleMap = dynamic(() => import("../live2d/engine/gl-battle-map"), { ssr: false });
+// MERGE_PLAY_2B: the fight is EFFECTS_1's two views (top-down first; `V` flips to the room; the corner card on wide screens)
+const GlBattleViews = dynamic(() => import("../live2d/engine/gl-battle-views").then((module) => module.GlBattleViews), { ssr: false });
 
 /** The «Game» route: the surface in the 2D or hybrid position, or — the slider's classic position, remembered per campaign
  * on this device (MERGE_PLAY_2 amendment 7; TWO_HANDS_1's «Text only» became this stop) — the classic screen. */
@@ -215,6 +218,15 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const region = useMemo(() => (view.kind === "map" ? regionStateOf({ ...grade, tree, placements, board, scale: view.scale, anchorId: view.anchorId, language, travel, paintingOf }) : null),
     [view, tree, placements, board, language, travel, grade, paintingOf]);
   const battle = view.kind === "battle" ? walk.walkedBattle : null;
+  // MERGE_PLAY_2B: the room the fight stands in — the place's own scene (its sheet, its painting) with the fight's people
+  // matched by record; none while the place has no sheet (the grid alone, no flip)
+  const fightScene = useMemo(() => (battle && currentId ? sceneStateOf({ ...grade, snapshot: data, board, locationId: currentId, presentIds, language, picture: pictureOf }) : null),
+    [battle, currentId, data, board, presentIds, language, pictureOf, grade]);
+  const room = useMemo((): BattleRoom | null => {
+    if (!battle || !fightScene) return null;
+    const projection = defaultProjection(battle.grid);
+    return { scene: fightScene.state, people: roomPeopleOf(battle, fightScene.state, projection), projection };
+  }, [battle, fightScene]);
   const current: EngineState | null = scene?.state ?? region ?? battle;
   const currentRef = useRef(current);
   useEffect(() => { currentRef.current = current; }, [current]);
@@ -344,7 +356,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           {scene && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
           {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>}
           {region && <div className={s.gl}><GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
-          {battle && <div className={s.gl}><GlBattleMap state={battle} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+          {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} /></div>}
           {scene && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
           {!current && (
             <div className={s.notice} role="status" data-testid="surface-empty">

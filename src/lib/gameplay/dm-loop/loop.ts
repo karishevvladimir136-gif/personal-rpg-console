@@ -47,6 +47,7 @@ import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, t
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "./contracts.ts";
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
 import { rerollableCards } from "../card-state.ts";
+import { recordTurnEffects } from "./fight-effects.ts";
 
 export { DM_LOOP_RUNTIME } from "./contracts.ts";
 
@@ -830,6 +831,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     if (expensive) diagnostic(expensive);
     // The commit keeps the checkpoint as last persisted: the leak diagnostics and the people met must be in it.
     if (met.length || expensive || Object.keys(textAt).length || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words")) await persist("generating");
+    // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
+    try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
     const result = await store.commit(lease, {
       narration, visualDescription: "",
       resolution: { changes: shadow.orderedChanges(), worldMinutes: shadow.worldMinutes,

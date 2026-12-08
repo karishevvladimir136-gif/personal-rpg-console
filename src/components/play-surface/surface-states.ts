@@ -13,6 +13,7 @@ import { engineSceneState, placeKindOf, placeRoleOf, type EngineSceneState } fro
 import { engineRegionState, townWaterOf, type EngineRegionState, type RegionScale } from "@/lib/live2d/engine/region-state";
 import { engineBattleState, engineHash, withTokenPortraits, type EngineBattleState, type EngineLanguage, type TokenPortrait } from "@/lib/live2d/engine/battle-state";
 import { mapKey, sheetLayout } from "@/lib/live2d/engine/lifecycle";
+import { parseEffectQueue } from "@/lib/live2d/engine/effects";
 import { composeScene } from "@/lib/live2d-gl/scene-compose";
 import { sketchPositions } from "@/lib/live2d-gl/scene-renderer";
 import { themeOf } from "@/lib/live2d-gl/themes";
@@ -182,5 +183,7 @@ function battleBaseOf(input: { play: PlaySnapshot | null; snapshot: CampaignSnap
     // the place's own materials (its kind's theme), the honest grey one when the records give no kind
     theme: battleTheme(themeOf(placeKindOf(placeRoleOf(input.board, input.snapshot.publicState.current_location_id ?? "")) ?? "other")),
     roleOf: (fighter) => input.snapshot.entities.find((row) => row.id === fighter.entityId)?.character_sheet?.role ?? null,
+    // MERGE_PLAY_2B: the effects the server kept with the encounter at each fight turn's commit (EFFECTS_1's queue)
+    effects: parseEffectQueue((encounter.public_field as { effects?: unknown } | undefined)?.effects),
   });
 }

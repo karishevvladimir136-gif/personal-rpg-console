@@ -84,3 +84,10 @@ export const blockBox = (block: readonly (readonly [number, number])[]) => {
   const xs = block.map((cell) => cell[0]), ys = block.map((cell) => cell[1]);
   return { x0: Math.min(...xs), y0: Math.min(...ys), x1: Math.max(...xs) + 1, y1: Math.max(...ys) + 1 };
 };
+
+/** EFFECTS_1: the feature a cell shows (anything but a ledge first, then the ledge), for the hover's name — the order
+ * the battle state's own featureAtCell keeps. */
+export function featureAt<T extends Pick<EngineFeature, "kind" | "cells">>(features: readonly T[], x: number, y: number): T | null {
+  const on = (row: T) => row.cells.some(([cx, cy]) => cx === x && cy === y);
+  return features.find((row) => row.kind !== "elevation" && row.kind !== "light" && on(row)) ?? features.find((row) => row.kind !== "light" && on(row)) ?? null;
+}

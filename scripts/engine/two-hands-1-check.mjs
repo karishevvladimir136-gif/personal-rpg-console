@@ -5,6 +5,8 @@
 // The battle: the sandbox's stand-in DM cannot start a fight, so the check injects ENGINE_2D_0's synthetic ford fight
 // (round 1) into the page's own read of the play snapshot — client-side, this page only; nothing is written.
 //   node --experimental-transform-types scripts/engine/two-hands-1-check.mjs <campaignId> <outDir>
+// MERGE_PLAY_2B: after the injected fight, one fight turn with effects on (the ford's round 2 with the queue the server
+// keeps in the encounter's field): drawn → effects begun → a legal cell's click → its sentence in the box.
 // MERGE_PLAY_2: screenshots wait up to 120 s (software GL here: the surface's first seconds draw the places' and the maps'
 // sketches offscreen; a screenshot in that burst overran Playwright's 30 s default).
 import { createRequire } from "node:module";
@@ -12,6 +14,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { battlePreview } from "../../src/lib/ui/preview/live2d-battle-fixture.ts";
+import { parseCombatant, parseField, parsePlacement } from "../../src/lib/live2d/battle/contracts.ts";
+import { turnEffectQueue } from "../../src/lib/live2d/engine/effects.ts";
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || "playwright");
 const [campaignId, outDir] = process.argv.slice(2);
@@ -126,6 +130,41 @@ async function run(device) {
   await drawn().catch(() => {});
   check(`${device}: a fight on record mounts the battle with the docked box`, (await surface.getAttribute("data-view")) === "battle" && await box().isVisible(), `${await surface.getAttribute("data-intents")} legal moves`);
   await shot("10-battle");
+  await page.unroute(/\/api\/campaigns\/[^/]+\/play(\?.*)?$/);
+  // MERGE_PLAY_2B: one fight turn with effects on — the ford's round 2 as the server commits it (EFFECTS_1's bridge over
+  // the committed records, kept in the encounter's field): state → drawn → effects begun → click → sentence.
+  const next = battlePreview("ford", 2).play;
+  const records = (fightPlay) => ({ field: parseField(fightPlay.encounters[0].public_field), fighters: fightPlay.participants.map((row) => ({ participantId: row.id, entityId: row.entity_id,
+    name: row.public_name, turnOrder: row.turn_order, combatant: parseCombatant(row.public_resources, { side: row.entity_id ? "party" : "foe" }), placement: parsePlacement(row.public_position) })) });
+  const queue = turnEffectQueue([], records(fight), records(next), Date.now());
+  await page.route(/\/api\/campaigns\/[^/]+\/play(\?.*)?$/, async (route) => {
+    const response = await route.fetch();
+    const play = await response.json();
+    const hero = (await page.evaluate(async (id) => (await (await fetch(`/api/campaigns/${id}`)).json()).entities.find((row) => row.kind === "player")?.id ?? null, campaignId));
+    const heroRow = next.participants.find((row) => row.public_name.startsWith("Ярвен") || row.turn_order === 1);
+    play.encounters = next.encounters.map((row) => ({ ...row, campaign_id: campaignId, public_field: { ...row.public_field, effects: queue } }));
+    play.participants = next.participants.filter((row) => row === heroRow || !row.entity_id || !/tobin|тобин/i.test(row.public_name))
+      .map((row) => ({ ...row, campaign_id: campaignId, entity_id: row === heroRow ? hero : null }));
+    await route.fulfill({ response, json: play });
+  });
+  await page.reload({ waitUntil: "load" });
+  await surface.waitFor({ timeout: 60000 });
+  await page.waitForFunction(() => document.querySelector('[data-testid="play-surface"]')?.getAttribute("data-view") === "battle", null, { timeout: 60000 }).catch(() => {});
+  await drawn().catch(() => {});
+  check(`${device}: a fight turn with effects: the state goes in and comes back drawn`, (await surface.getAttribute("data-state-key")) === (await surface.getAttribute("data-drawn-key")), `${queue.length} effects queued`);
+  let begun = 0;
+  for (const end = Date.now() + 15000; Date.now() < end && !begun;) { begun = Number(await page.locator("[data-begun]").first().getAttribute("data-begun").catch(() => 0)) || 0; if (!begun) await page.waitForTimeout(150); }
+  check(`${device}: the turn's effects begin on the surface's battle`, begun > 0, `${begun} begun`);
+  const fightPicks = JSON.parse((await page.locator("[data-picks]").first().getAttribute("data-picks").catch(() => "[]")) || "[]");
+  if (fightPicks.length) {
+    const at = await page.locator("[data-picks]").first().boundingBox();
+    const pick = fightPicks[Math.floor(fightPicks.length / 2)];
+    await page.mouse.click(at.x + pick[0], at.y + pick[1]);
+    await page.waitForTimeout(500);
+  }
+  const fightText = await box().inputValue().catch(() => "");
+  check(`${device}: a click on a legal cell writes its sentence into the box`, fightPicks.length > 0 && fightText.includes(fightPicks[Math.floor(fightPicks.length / 2)][2]), fightText.slice(0, 80));
+  await shot("11-battle-effects");
   await page.unroute(/\/api\/campaigns\/[^/]+\/play(\?.*)?$/);
   check(`${device}: no page errors`, errors.length === 0, errors.join(" | "));
   check(`${device}: no off-site requests`, offsite.length === 0, [...new Set(offsite)].join(", "));

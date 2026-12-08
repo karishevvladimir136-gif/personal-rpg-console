@@ -108,7 +108,10 @@ export type PlacedBy = "sheet" | "ruler";
 export type EngineSceneFeature = { key: string; label: string; kind: SheetFeatureKind; mustShow: boolean; state: FeatureState | null; shape: FeatureShape | null; x: number | null; y: number | null; placedBy: PlacedBy | null };
 /** A person the sheet puts here: at their own hotspot, else at the feature they stand at, else nowhere on screen.
  * `role`: the class word their record holds (the character sheet's role), else null. `poiKey`: their own hotspot. */
-export type EngineScenePerson = { name: string; side: "party" | "other"; initials: string; role: string | null; at: string | null; poiKey: string | null; x: number | null; y: number | null };
+export type EngineScenePerson = { name: string; side: "party" | "other"; initials: string; role: string | null; at: string | null; poiKey: string | null; x: number | null; y: number | null;
+  /** MERGE_PLAY_2B (EFFECTS_1's named one-line addition): the person's record, so the room's effects find them by id,
+   * not by the sheet's order; null when the sheet names someone with no record. */
+  entityId: string | null };
 /** A clickable point: a hotspot of the records with its words for the action box. */
 export type EngineHotspot = { key: string; kind: PoiKind; label: string; note: string; x: number; y: number; approximate: boolean; intent: string };
 /** A known way out of the place (the location record's child, parent or neighbour), with the travel words. `poiKey`:
@@ -207,7 +210,7 @@ export function engineSceneState(input: {
     const at = row.at ? byKey.get(row.at) : undefined;
     const spot = own ?? at;
     return { name: row.name, side: entity && (entity.kind === "player" || entity.kind === "companion") ? "party" : "other", initials: engineInitials(row.name),
-      role: entity?.character_sheet?.role?.trim() || null, at: row.at, poiKey: own?.key ?? null, x: spot?.x ?? null, y: spot?.y ?? null };
+      role: entity?.character_sheet?.role?.trim() || null, at: row.at, poiKey: own?.key ?? null, x: spot?.x ?? null, y: spot?.y ?? null, entityId: entity?.id ?? null };
   });
   const hotspots: EngineHotspot[] = shown.map((poi) => ({
     key: poi.key, kind: poi.kind, label: poi.label, note: poi.note, x: poi.x!, y: poi.y!, approximate: poi.approximate, intent: poiIntent(poi, language),

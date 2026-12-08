@@ -35,6 +35,11 @@ export function walkMapOf(tree: CampaignSnapshot, placements: readonly MapPlacem
   return from && to && from !== to ? { scale: "region", anchorId, from, to } : null;
 }
 
+/** MERGE_PLAY_2B: the battle state's effect queue already holds the hero's walk from that cell to this one. */
+export const effectWalks = (battle: EngineBattleState, from: { x: number; y: number }, to: { x: number; y: number }) =>
+  (battle.effects ?? []).some((row) => row.kind === "move" && !!row.from && "cell" in row.from && "cell" in row.to
+    && row.from.cell[0] === from.x && row.from.cell[1] === from.y && row.to.cell[0] === to.x && row.to.cell[1] === to.y);
+
 export function useWalk(input: { tree: CampaignSnapshot; placements: readonly MapPlacement[]; currentId: string | null; busy: boolean; committed: number; battle: EngineBattleState | null }) {
   const { tree, placements, currentId, busy, committed, battle } = input;
   const [mapWalk, setMapWalk] = useState<MapWalk | null>(null);
@@ -86,6 +91,8 @@ export function useWalk(input: { tree: CampaignSnapshot; placements: readonly Ma
     const last = lastHero.current;
     lastHero.current = hero && battle ? { fight, id: hero.id, x: hero.x, y: hero.y } : null;
     if (!battle || !hero || !last || last.fight !== fight || last.id !== hero.id || (last.x === hero.x && last.y === hero.y)) return;
+    // MERGE_PLAY_2B: the turn's effects carry this walk (EFFECTS_1's `move`, played along the same path): one walk, not two
+    if (effectWalks(battle, last, hero)) return;
     const cells = battleWalkCells(battle, hero.id, { x: last.x, y: last.y }, { x: hero.x, y: hero.y });
     const started = Date.now();
     queueMicrotask(() => { setBattleWalk({ walk: startWalk({ scale: "battle", from: `${last.x},${last.y}`, to: `${hero.x},${hero.y}`, now: started, cells, reducedMotion: reducedMotion() }), heroId: hero.id }); setNow(started); });

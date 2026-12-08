@@ -1,0 +1,105 @@
+{
+ "base": "http://127.0.0.1:3118",
+ "at": "2026-12-08T02:46:35.573Z",
+ "steps": [
+  {
+   "name": "desktop: the turn's state goes in and comes back drawn",
+   "ok": true,
+   "ms": 5549,
+   "effectsQueued": 9
+  },
+  {
+   "name": "desktop: its effects play (the renderer reports them drawing)",
+   "ok": true,
+   "most": 3
+  },
+  {
+   "name": "desktop: a click on a legal cell puts its exact words in the box",
+   "ok": true,
+   "got": "I move to cell (9, 6), 25 ft.",
+   "want": "I move to cell (9, 6), 25 ft."
+  },
+  {
+   "name": "desktop: a click on no legal cell writes nothing",
+   "ok": true,
+   "got": ""
+  },
+  {
+   "name": "desktop: in attack mode the hovered foe's name shows",
+   "ok": true,
+   "hover": "Goblin 2"
+  },
+  {
+   "name": "desktop: a click on the foe writes a draft that names it",
+   "ok": true,
+   "got": "I attack Goblin 2."
+  },
+  {
+   "name": "desktop: the turn order row holds every fighter",
+   "ok": true
+  },
+  {
+   "name": "reduced motion: the system's setting is honoured, the marks on record shown",
+   "ok": true,
+   "reduced": "1",
+   "glyphs": 1
+  },
+  {
+   "name": "inn: a fight opens top-down, the room as a corner card on a wide screen",
+   "ok": true,
+   "view": "grid",
+   "card": "1"
+  },
+  {
+   "name": "inn: the effect plays in the corner card too (the same turn begun in both views)",
+   "ok": true,
+   "queued": 11,
+   "grid": 4,
+   "room": 4
+  },
+  {
+   "name": "inn: V flips to the room",
+   "ok": true,
+   "view": "room",
+   "card": "1"
+  },
+  {
+   "name": "inn: the room draws its thirteen people as figures, one down",
+   "ok": true,
+   "figures": 13
+  },
+  {
+   "name": "inn: V flips back",
+   "ok": true
+  },
+  {
+   "name": "inn: a V typed in the box stays a letter",
+   "ok": true
+  },
+  {
+   "name": "phone: no corner card on a narrow screen",
+   "ok": true,
+   "card": "0"
+  },
+  {
+   "name": "phone: the button flips to the room",
+   "ok": true
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "no request leaves the site",
+   "ok": true,
+   "offsite": []
+  }
+ ],
+ "errors": [],
+ "offsite": [],
+ "browser": "chromium 158.0.8127.88",
+ "passed": 18,
+ "total": 18,
+ "firstFailing": null
+}
