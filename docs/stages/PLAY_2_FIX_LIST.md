@@ -229,7 +229,21 @@ machine (RTX 5070, Edge):
   but **period British idiom** («I'll not», «by the light, it's past half seven», «sidings») plus the clipped
   fragments above. Colour for a native reader, friction on every second line for a non-native one. If confirmed:
   the register setting gets a dialect axis — *plain = neutral English, no dialect contractions, whole sentences*;
-  «period British» a separate switch, off by default; the voice samples re-read for it.
+  «period British» a separate switch, off by default; the voice samples re-read for it. **Confirmed by the owner
+  23:32** («те же ощущения») — it goes to DM_PROMPT_DIET_1 as a register axis, with the voice samples checked
+  against it.
+- **Turn 7 (23:27), «i wait» — the DM played past the player's moment.** In one turn: the hole in the fog holds, a
+  flat unlit boat two hundred feet up the canal, two figures, the one at the stern looking straight at the hero —
+  *here the beat should have ended*: a thing the player can act on is in sight (a fireball at the boat, a hail, a
+  step to the quay edge). Instead the boat slides off to the first lock, the fog closes, a minute passes, dogs on
+  Cinder Row, and by «not long before eight» a police whistle and four or five lanterns at the gate — a second
+  threshold in the same turn. The owner: «не много ли ДМ за меня продумал? может я как увидел ту же лодку —
+  вьебал бы файербол?». The threshold rule (1d7c0532) covers space — the DM walks the hero only through the known
+  and stops at a door. It needs its other half for **time**: *a beat ends the moment something the player could act
+  on appears — a person, a boat, a sound with a direction — and «I wait» is not leave to live out ten minutes.*
+  Amendment for MERGE_PLAY_2's set (16), with this turn as the fixture: the right answer stops at «looking straight
+  down the reach at the quay, at you. What do you do?». New names in the turn («Cinder Row», «Varley — Combine
+  constables») are the town seed's kind of thing.
 
 ## G. Order after the game
 
