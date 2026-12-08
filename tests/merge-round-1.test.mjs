@@ -23,13 +23,15 @@ test("MERGE_ROUND_1 Part 1: both round-1 migrations are in the tree, in date ord
 
 test("MERGE_ROUND_1 Part 1: the room patch is applied — the battle room is under the budget, with no nested break", async () => {
   const programs = Object.fromEntries((await loadPrograms(ROOT)).map((program) => [program.id, program]));
-  const room = programs.room.fragment;
-  // SHADER_DIET_1's report: 21.6k tokens as merged, 7.8k with docs/runs/shader-diet-1-room.patch (the same pixels)
-  assert.ok(expandedSize(room).total < 9000, `room: ${expandedSize(room).total}`);
-  assert.ok(expandedSize(room).total < BUDGET_TOKENS);
-  assert.deepEqual(nestedBreaks(room), []);
-  assert.ok(room.includes("#define ROLL min(uFigCount, 0)"), "the room declares its opaque zero");
-  assert.ok(room.indexOf("#define ROLL") < room.indexOf("#ifndef ROLL"), "before NOISE");
+  // SHADER_DIET_2: the room is drawn in passes (effects-room.ts roomPasses); each pass is a program of its own
+  for (const room of programs.room.passes ? programs.room.passes.map((pass) => pass.fragment) : [programs.room.fragment]) {
+    // SHADER_DIET_1's report: 21.6k tokens as merged, 7.8k with docs/runs/shader-diet-1-room.patch (the same pixels)
+    assert.ok(expandedSize(room).total < 9000, `room: ${expandedSize(room).total}`);
+    assert.ok(expandedSize(room).total < BUDGET_TOKENS);
+    assert.deepEqual(nestedBreaks(room), []);
+    assert.ok(room.includes("#define ROLL min(uFigCount, 0)"), "the room declares its opaque zero");
+    assert.ok(room.indexOf("#define ROLL") < room.indexOf("#ifndef ROLL"), "before NOISE");
+  }
 });
 
 test("MERGE_ROUND_1 Part 1: FIX_PLAY_1's card lines reach the VIEWS_1 surface (the ribbon renders saved turns through the timeline)", () => {

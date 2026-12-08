@@ -17,7 +17,8 @@ const fragments = (id) => (programs[id].passes ? programs[id].passes.map((pass) 
 const size = (id) => Math.max(...fragments(id).map((fragment) => expandedSize(fragment).total));
 
 test("SHADER_DIET_1: the battle, the region, the town and the small passes are under the 2 s budget by the proxy", () => {
-  assert.ok(BUDGET_TOKENS > 14000 && BUDGET_TOKENS < 16000, `the budget moved: ${BUDGET_TOKENS}`);
+  // SHADER_DIET_2: recalibrated on the owner's D3D11 table — 2 s is ~5.9k tokens (it was 14.9k on the hotfix's fit)
+  assert.ok(BUDGET_TOKENS > 5500 && BUDGET_TOKENS < 6500, `the budget moved: ${BUDGET_TOKENS}`);
   for (const id of ["battle", "region", "town", "painting", "map-paint", "blit"]) {
     assert.ok(size(id) < BUDGET_TOKENS, `${id}: ${size(id)} tokens (~${proxySeconds(size(id)).toFixed(1)} s) — over ${BUDGET_TOKENS}`);
   }

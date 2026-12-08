@@ -5,7 +5,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { expandedSize } from "../scripts/gl-check.mjs";
+import { BUDGET_TOKENS, CALIBRATION, CALIBRATION_CHECKS, expandedSize, FIT, loadPrograms, proxyEstimate, proxySeconds, proxyText, tableNests } from "../scripts/gl-check.mjs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { FEATURE_SHAPES } from "../src/lib/live2d/contracts.ts";
 import { SHAPE_FAMILIES, drawShapeGlsl } from "../src/lib/live2d-gl/shapes-glsl.ts";
 import { SCENE_FRAGMENT, scenePasses } from "../src/lib/live2d-gl/scene-shader.ts";
@@ -17,7 +22,7 @@ import { regionPasses, thingGlsl, THING_FAMILIES } from "../src/lib/live2d-gl/re
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const passes = scenePasses();
 const tokens = (fragment) => expandedSize(fragment).total;
-/** The pass budget in proxy tokens: 2 s on the owner's D3D11 table is ~6k (gl-check's fit); the passes keep a margin. */
+/** The pass budget in proxy tokens: 2 s on the owner's D3D11 table is ~5.9k (gl-check's fit); the passes keep a margin. */
 const PASS_TOKENS = 5500;
 
 test("SHADER_DIET_2: the scene is a chain — ground, base, the things, the figures, the light", () => {
@@ -159,4 +164,65 @@ test("SHADER_DIET_2 Part 2: the named cuts — one noise in one octave loop (the
   assert.match(land, /for \(int i = 0; i < 32 \+ ROLL; i\+\+\) \{/);
   const landMain = landPass.slice(landPass.indexOf("void main() {"));
   assert.equal(count(landMain, /\b(noise|fbm)\(/g), 0, "the land pass's water noise is the land's loop's");
+});
+
+// Part 2: the proxy recalibrated on the owner's D3D11 table
+test("SHADER_DIET_2 Part 2: the fit — the battle's, the region's and the town's rows, each within 1.5× of the GPU", () => {
+  assert.deepEqual(CALIBRATION.map((row) => row.tokens), [60428, 12987, 125483, 12676, 125483, 12676]);
+  for (const row of CALIBRATION) {
+    const ratio = proxySeconds(row.tokens) / row.seconds;
+    assert.ok(ratio > 1 / 1.5 && ratio < 1.5, `${row.name}: ${proxySeconds(row.tokens).toFixed(2)} s for ${row.seconds} s`);
+  }
+  assert.ok(FIT.k > 0.8 && FIT.k < 0.95, `k ${FIT.k}`);
+  assert.equal(FIT.from, 12676);
+  assert.ok(PASS_TOKENS < BUDGET_TOKENS);
+  // below the fit's range the estimate is an upper bound: the table's small programs took less
+  for (const row of CALIBRATION_CHECKS.filter((check) => check.kind === "below the fit")) {
+    assert.ok(row.tokens < FIT.from && proxySeconds(row.tokens) >= row.seconds, row.name);
+  }
+  // a lower bound the fit must not exceed is no contradiction; the scene's 28.9k said ~8 s where it took > 120 s
+  for (const row of CALIBRATION_CHECKS.filter((check) => check.kind === "not modelled")) assert.ok(proxySeconds(row.tokens) / row.seconds < 1 / 1.5, `${row.name}: the size alone cannot say it`);
+  assert.equal(proxyText({ tokens: 4600, d3d11: proxySeconds(4600), below: true, notModelled: null }), `4.6k tok (≤${proxySeconds(4600).toFixed(1)} s)`);
+  assert.equal(proxyText({ tokens: 28873, d3d11: null, below: false, notModelled: "x" }), "28.9k tok (not modelled)");
+});
+
+test("SHADER_DIET_2 Part 2: «not modelled» — a loop over a table nesting a loop around more than a 2 s program", () => {
+  const program = (outer, inner, body) => `uniform vec4 uT[16];\n#define ROLL 0\nfloat big(float x) { ${"x = x * 1.01 + 0.5; ".repeat(body)}return x; }\nvoid main() { float s = 0.0; for (int i = 0; i < ${outer}; i++) { for (int k = 0; k < ${inner}; k++) s += big(uT[i].x + float(k)); } gl_FragColor = vec4(s); }`;
+  const heavy = program("16", "6 + ROLL", 900), light = program("16", "6 + ROLL", 300), rolled = program("16 + ROLL", "6 + ROLL", 900), short = program("16", "6", 900);
+  assert.ok(expandedSize(heavy).total > 0);
+  assert.equal(tableNests(heavy).length, 1, "16 × a rolled loop round ~9k tokens");
+  assert.ok(tableNests(heavy)[0].tokens >= BUDGET_TOKENS);
+  assert.deepEqual(tableNests(light), [], "the nested body under 2 s");
+  assert.deepEqual(tableNests(rolled), [], "the table's own loop rolled (N + ROLL): FXC cannot unroll it");
+  assert.deepEqual(tableNests(short), [], "a short constant inner loop is the proxy's own unrolling (counted)");
+  assert.match(proxyEstimate(heavy).notModelled, /a loop over a table nests/);
+  assert.equal(proxyEstimate(heavy).d3d11, null);
+  assert.equal(proxyEstimate("void main() { for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) { if (j > i) break; } }").notModelled, "a break in a nested loop");
+});
+
+test("SHADER_DIET_2 Part 2: every program and pass of the working tree is modelled, and under 2 s by the proxy", async () => {
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  for (const program of await loadPrograms(ROOT)) for (const pass of program.passes ?? [{ id: program.id, fragment: program.fragment }]) {
+    const estimate = proxyEstimate(pass.fragment);
+    assert.equal(estimate.notModelled, null, `${program.id} ${pass.id}`);
+    assert.ok(estimate.d3d11 < 2, `${program.id} ${pass.id}: ${estimate.d3d11.toFixed(2)} s`);
+  }
+});
+
+test("SHADER_DIET_2 Part 2: the owner's measured sources — the scene and the room «not modelled», the rest by the fit", async (t) => {
+  // the two commits the owner's table measured (the hotfix and SHADER_DIET_1); skipped where the history is not here
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+  const expected = { f528635e: { battle: 60428, room: null, region: 125483 }, "4de588d6": { scene: null, battle: 12987, room: null, region: 12676, town: 12676, painting: 2327 } };
+  for (const [ref, rows] of Object.entries(expected)) {
+    let archive;
+    try { archive = execFileSync("git", ["archive", "--format=tar", ref, "src/lib"], { cwd: ROOT, maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }); } catch { t.skip(`${ref} is not in this clone`); return; }
+    const folder = mkdtempSync(path.join(tmpdir(), "shader-diet-2-"));
+    execFileSync("tar", ["-x", "-C", folder], { input: archive });
+    const programs = Object.fromEntries((await loadPrograms(folder)).map((program) => [program.id, program]));
+    for (const [id, tokens] of Object.entries(rows)) {
+      const estimate = proxyEstimate(programs[id].fragment);
+      if (tokens === null) assert.ok(estimate.notModelled, `${ref} ${id}`);
+      else { assert.equal(estimate.notModelled, null, `${ref} ${id}`); assert.equal(estimate.tokens, tokens, `${ref} ${id}`); }
+    }
+  }
 });

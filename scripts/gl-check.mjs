@@ -34,42 +34,47 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // ---- the proxy: the expanded source size -----------------------------------------------------------------------------
 // Direct3D 11 (ANGLE → HLSL → the FXC compiler) inlines every function call and unrolls short loops before it
-// optimises, and its time grows faster than the code. The proxy counts the GLSL tokens of main() after every call is
-// inlined and every loop of at most UNROLL_LIMIT constant iterations is unrolled; a loop with a longer or a non-constant
-// bound counts once. Calibrated on the hotfix's own D3D11 measurements (claude/play-2b-hotfix f528635e, RTX 5070,
-// headless Edge; CALIBRATION below): the limit 6 orders those programs best (a limit of 4 cannot tell the 16 × 6 props
-// loop from one call, a limit of 8 makes the battle bigger than a program that took twice as long), and a power law
-// through them gives the seconds. The container cannot measure Direct3D 11: the proxy is the budget's stand-in here; the
-// owner's table is the proof.
+// optimises, and its time grows with the code. The proxy counts the GLSL tokens of main() after every call is inlined
+// and every loop of at most UNROLL_LIMIT constant iterations is unrolled; a loop with a longer or a non-constant bound
+// counts once. The limit 6 ordered the hotfix's programs best (a limit of 4 cannot tell the 16 × 6 props loop from one
+// call, a limit of 8 makes the battle bigger than a program that took twice as long). The container cannot measure
+// Direct3D 11: the proxy is the budget's stand-in here; the owner's table is the proof.
 export const UNROLL_LIMIT = 6;
-/** The hotfix's D3D11 link times (seconds) and the proxy of the source each was measured on (tokens, UNROLL_LIMIT 6). */
+// SHADER_DIET_2: calibrated on the owner's D3D11 table (docs/runs/shader-diet-1/owner-d3d11.md: RTX 5070 Laptop,
+// Edge, 2026-12-08; the hotfix f528635e and SHADER_DIET_1 4de588d6, each program's proxy as this file counts it).
+/** The fit: the battle's, the region's and the town's link times (seconds), before and after SHADER_DIET_1. */
 export const CALIBRATION = [
-  { name: "scene (a), the painting", tokens: 2953, seconds: 0.1 },
-  { name: "scene (b), drawProp stubbed", tokens: 38164, seconds: 4.6 },
-  { name: "scene (b), one drawProp, drawShape stubbed, material() trivial", tokens: 26485, seconds: 6.6 },
-  { name: "scene (b), one drawProp, drawShape stubbed", tokens: 102561, seconds: 58 },
-  { name: "the battle", tokens: 60428, seconds: 33.5 },
-  { name: "the region", tokens: 125483, seconds: 42 },
-  { name: "the battle room", tokens: 45334, seconds: 39 },
+  { name: "the battle (hotfix)", tokens: 60428, seconds: 20.93 },
+  { name: "the battle (SHADER_DIET_1)", tokens: 12987, seconds: 3.54 },
+  { name: "the region (hotfix)", tokens: 125483, seconds: 26.44 },
+  { name: "the region (SHADER_DIET_1)", tokens: 12676, seconds: 3.88 },
+  { name: "the town (hotfix)", tokens: 125483, seconds: 25.77 },
+  { name: "the town (SHADER_DIET_1)", tokens: 12676, seconds: 3.98 },
 ];
-/** Lower bounds the fit must not contradict (the hotfix stopped waiting). */
-export const CALIBRATION_BOUNDS = [
-  { name: "scene (b), whole", tokens: 1931062, seconds: 1500 },
-  { name: "scene (b), one drawProp with drawShape", tokens: 351250, seconds: 120 },
-  { name: "scene (b), 16 props × 6 taps, drawShape stubbed", tokens: 438928, seconds: 150 },
+/** The table's other rows, not fit points. Below the fit's range the small programs took 4–11× less than the fit says
+ * (its estimate there is an upper bound); the scene never linked (a lower bound); the room and the scene hold a loop
+ * over a table nesting a loop around more than a 2 s program (tableNests) — «not modelled». */
+export const CALIBRATION_CHECKS = [
+  { name: "the painted scene (hotfix)", tokens: 2953, seconds: 0.1, kind: "below the fit" },
+  { name: "the painted scene (SHADER_DIET_1)", tokens: 2327, seconds: 0.2, kind: "below the fit" },
+  { name: "the map's painting pass", tokens: 720, seconds: 0.04, kind: "below the fit" },
+  { name: "the blit", tokens: 151, seconds: 0.04, kind: "below the fit" },
+  { name: "the battle room (hotfix)", tokens: 45334, seconds: 19.79, kind: "not modelled" },
+  { name: "the battle room (SHADER_DIET_1)", tokens: 21615, seconds: 13.44, kind: "not modelled" },
+  { name: "the composed scene (SHADER_DIET_1)", tokens: 28873, seconds: 120, kind: "not modelled", bound: true },
+  { name: "the composed scene (hotfix)", tokens: 1931062, seconds: 120, kind: "lower bound", bound: true },
 ];
-/** seconds ≈ exp(a) · tokens^k, least squares in log–log over CALIBRATION. */
+/** seconds ≈ exp(a) · tokens^k, least squares in log–log over CALIBRATION; `from` its smallest program. */
 export const FIT = (() => {
   const xs = CALIBRATION.map((row) => Math.log(row.tokens)), ys = CALIBRATION.map((row) => Math.log(row.seconds));
   const mx = xs.reduce((s, v) => s + v, 0) / xs.length, my = ys.reduce((s, v) => s + v, 0) / ys.length;
   const k = xs.reduce((s, v, i) => s + (v - mx) * (ys[i] - my), 0) / xs.reduce((s, v) => s + (v - mx) ** 2, 0);
-  return { k, a: my - k * mx };
+  return { k, a: my - k * mx, from: Math.min(...CALIBRATION.map((row) => row.tokens)) };
 })();
 export const proxySeconds = (tokens) => Math.exp(FIT.a) * tokens ** FIT.k;
-/** The budget: 2 s on D3D11 by the fit. The fit's scatter is about ×3 in time, so the stage aims at half of it. */
+/** The budget: 2 s on D3D11 by the fit (within 1.5× of every fit point). */
 export const BUDGET_SECONDS = 2;
 export const BUDGET_TOKENS = Math.round(Math.exp((Math.log(BUDGET_SECONDS) - FIT.a) / FIT.k));
-export const TARGET_TOKENS = Math.round(Math.exp((Math.log(BUDGET_SECONDS / 2) - FIT.a) / FIT.k));
 
 /** Comments out, #if / #ifdef / #else / #endif resolved against the source's own #defines (and `defines`). */
 export function preprocess(source, defines = {}) {
@@ -122,9 +127,8 @@ const tripCount = (header) => {
   const m = header.join(" ").match(/^(?:int\s+)?(\w+)\s*=\s*(-?\d+)\s*;\s*(\w+)\s*(<=|<)\s*(-?\d+)\s*;/);
   return m && m[1] === m[3] ? Math.max(0, Number(m[5]) - Number(m[2]) + (m[4] === "<=" ? 1 : 0)) : null;
 };
-/** The proxy of a fragment source: main() with every call inlined and short constant loops unrolled, in tokens; and
- * the same per function (one inlined copy of it). `limit` the longest loop counted as unrolled. */
-export function expandedSize(source, { defines = {}, limit = UNROLL_LIMIT } = {}) {
+/** The source's tokens, its functions and the counted size of any span of it (calls inlined, short loops unrolled). */
+function expand(source, { defines = {}, limit = UNROLL_LIMIT } = {}) {
   const tokens = tokenize(preprocess(source, defines));
   const functions = new Map();
   let outside = 0;
@@ -165,8 +169,78 @@ export function expandedSize(source, { defines = {}, limit = UNROLL_LIMIT } = {}
     return memo.get(name);
   };
   if (!functions.has("main")) throw new Error("no main()");
+  return { tokens, functions, outside, span, costOf };
+}
+/** The proxy of a fragment source: main() with every call inlined and short constant loops unrolled, in tokens; and
+ * the same per function (one inlined copy of it). `limit` the longest loop counted as unrolled. */
+export function expandedSize(source, options = {}) {
+  const { tokens, functions, outside, costOf } = expand(source, options);
   const perFunction = Object.fromEntries([...functions.keys()].map((name) => [name, costOf(name)]));
   return { tokens: tokens.length, total: outside + costOf("main"), functions: perFunction };
+}
+
+/** SHADER_DIET_2: what the proxy cannot model — a loop over a table (a constant bound longer than UNROLL_LIMIT: the
+ * proxy counts its body once, FXC may unroll it) that nests another loop around more than a 2 s program (BUDGET_TOKENS,
+ * calls inlined). Its time then turns on what FXC unrolls, up to the table's length times the nest: on the owner's
+ * table such programs took 1.7× to over 15× what their size says (the room: 16 figures × 8 effects; the scene: 16 props
+ * × 6 taps). Each as { outer, inner, tokens }: the table loop's header, the nested loop's, the nested body's size. */
+export function tableNests(source, { threshold = BUDGET_TOKENS, limit = UNROLL_LIMIT } = {}) {
+  const { tokens, functions, span } = expand(source, { limit });
+  const loopAt = (i) => {
+    const close = closing(tokens, i + 1, "(", ")");
+    return { close, end: statementEnd(tokens, close + 1), trips: tokens[i] === "for" ? tripCount(tokens.slice(i + 2, close)) : null };
+  };
+  const isLoop = (i) => (tokens[i] === "for" || tokens[i] === "while") && tokens[i + 1] === "(";
+  const isCall = (i) => tokens[i + 1] === "(" && functions.has(tokens[i]) && tokens[i - 1] !== "." && !TYPES.has(tokens[i - 1]);
+  // the heaviest loop the compiler keeps (not unrolled) inside a span, through calls: a loop's size holds all inside it
+  const memo = new Map();
+  const heaviest = (from, to) => {
+    let best = null;
+    for (let i = from; i <= to; i++) {
+      if (isLoop(i)) {
+        const { close, end, trips } = loopAt(i);
+        if (!(trips !== null && trips <= limit)) {
+          const size = span(close + 1, end);
+          if (!best || size > best.tokens) best = { tokens: size, header: tokens.slice(i, close + 1).join(" ") };
+        } else {
+          const inside = heaviest(close + 1, end);
+          if (inside && (!best || inside.tokens > best.tokens)) best = inside;
+        }
+        i = end;
+        continue;
+      }
+      if (isCall(i)) {
+        if (!memo.has(tokens[i])) { memo.set(tokens[i], null); const rows = functions.get(tokens[i]); memo.set(tokens[i], rows.map((row) => heaviest(row.start, row.end)).reduce((a, b) => (!a || (b && b.tokens > a.tokens) ? b : a), null)); }
+        const inside = memo.get(tokens[i]);
+        if (inside && (!best || inside.tokens > best.tokens)) best = inside;
+      }
+    }
+    return best;
+  };
+  // every table loop in the functions main reaches
+  const reached = new Set(["main"]), queue = ["main"], found = [];
+  while (queue.length) {
+    for (const row of functions.get(queue.shift())) {
+      for (let i = row.start; i <= row.end; i++) {
+        if (isCall(i) && !reached.has(tokens[i])) { reached.add(tokens[i]); queue.push(tokens[i]); }
+        if (!isLoop(i)) continue;
+        const { close, end, trips } = loopAt(i);
+        if (trips === null || trips <= limit) continue;
+        const inner = heaviest(close + 1, end);
+        if (inner && inner.tokens >= threshold) found.push({ outer: tokens.slice(i, close + 1).join(" "), inner: inner.header, tokens: inner.tokens });
+      }
+    }
+  }
+  return found;
+}
+/** The proxy's estimate of a fragment on D3D11: its size, and seconds by the fit — or why it gives none («not
+ * modelled»: a heavy table nest, or a break in a nested loop, where ANGLE asks FXC for its slowest optimisation). Below
+ * the fit's smallest program the seconds are an upper bound (`below`): the table's small programs took 4–11× less. */
+export function proxyEstimate(source) {
+  const tokens = expandedSize(source).total;
+  const nests = tableNests(source), breaks = nestedBreaks(source);
+  const notModelled = nests.length ? `a loop over a table nests ${(nests[0].tokens / 1000).toFixed(1)}k tokens` : breaks.length ? "a break in a nested loop" : null;
+  return { tokens, d3d11: notModelled ? null : proxySeconds(tokens), below: tokens < FIT.from, notModelled };
 }
 
 /** Every `break` inside a loop that is itself inside another loop of the same function: ANGLE compiles such a shader
@@ -738,17 +812,24 @@ function readbackVerdict(id, result, backend) {
 const seconds = (ms) => (ms === null || ms === undefined ? "—" : `${(ms / 1000).toFixed(ms < 10_000 ? 2 : 1)} s`);
 export function proxyRow(program) {
   if (program.passes) {
-    const passes = program.passes.map((pass) => { const proxy = expandedSize(pass.fragment); return { id: pass.id, label: pass.label, bytes: pass.fragment.length, tokens: proxy.total, d3d11: proxySeconds(proxy.total) }; });
-    const top = passes.reduce((a, b) => (b.tokens > a.tokens ? b : a));
-    return { bytes: passes.reduce((sum, row) => sum + row.bytes, 0), tokens: top.tokens, d3d11: top.d3d11, proxyPasses: passes };
+    const passes = program.passes.map((pass) => ({ id: pass.id, label: pass.label, bytes: pass.fragment.length, ...proxyEstimate(pass.fragment) }));
+    // the chain's row: its largest pass (a pass not modelled makes the chain not modelled)
+    const top = passes.find((row) => row.notModelled) ?? passes.reduce((a, b) => (b.tokens > a.tokens ? b : a));
+    return { bytes: passes.reduce((sum, row) => sum + row.bytes, 0), tokens: top.tokens, d3d11: top.d3d11, below: top.below, notModelled: top.notModelled, proxyPasses: passes };
   }
-  const proxy = expandedSize(program.fragment);
-  return { bytes: program.fragment.length, tokens: proxy.total, d3d11: proxySeconds(proxy.total) };
+  return { bytes: program.fragment.length, ...proxyEstimate(program.fragment) };
+}
+/** The proxy's column: the size, then «~s» by the fit, «≤ s» below its range, or «not modelled». */
+export function proxyText(row) {
+  const size = `${(row.tokens / 1000).toFixed(1)}k tok`;
+  if (row.notModelled) return `${size} (not modelled)`;
+  const sec = row.d3d11 < 10 ? row.d3d11.toFixed(1) : Math.round(row.d3d11);
+  return `${size} (${row.below ? "≤" : "~"}${sec} s)`;
 }
 function printTable(rows, title) {
   console.log(`\n${title}`);
   const head = ["program", "source", "proxy (D3D11 est.)", "link", "first frame", "readback", "samples (x,y → rgba)"];
-  const est = (row) => `${(row.tokens / 1000).toFixed(1)}k tok (~${row.d3d11 < 10 ? row.d3d11.toFixed(1) : Math.round(row.d3d11)} s)`;
+  const est = proxyText;
   // SHADER_DIET_2: a pipeline's row is the whole chain (its link: the passes' sum; its proxy: its largest pass), then a
   // row per pass — the programs the budget applies to
   const body = rows.flatMap((row) => [[
@@ -812,7 +893,7 @@ async function measure(srcRoot, options, label) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  console.log(`gl-check · proxy: loops ≤ ${UNROLL_LIMIT} unrolled, seconds ≈ e^${FIT.a.toFixed(2)} · tokens^${FIT.k.toFixed(3)}; 2 s ≈ ${(BUDGET_TOKENS / 1000).toFixed(1)}k tokens (target ${(TARGET_TOKENS / 1000).toFixed(1)}k)`);
+  console.log(`gl-check · proxy: loops ≤ ${UNROLL_LIMIT} unrolled, seconds ≈ e^${FIT.a.toFixed(2)} · tokens^${FIT.k.toFixed(3)} (the owner's D3D11 table; ≤ below ${(FIT.from / 1000).toFixed(1)}k); 2 s ≈ ${(BUDGET_TOKENS / 1000).toFixed(1)}k tokens`);
   const out = { at: new Date().toISOString(), backend: options.backend, options, runs: {} };
   if (!options.proxyOnly) {
     const browser = await launch(options);
