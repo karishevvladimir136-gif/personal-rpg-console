@@ -186,13 +186,17 @@ export function outcomeRetryMessage(language: "ru" | "en", lines: readonly strin
   if (language === "ru") return [
     `Исход броска не рассказан — продолжи после карточки: к чему пришёл этот успех или провал, в том же регистре.`,
     `Карточк${lines.length === 1 ? "а" : "и"}:\n${list}`,
-    `Напиши это текстом сейчас, предложением о самом исходе (что герой нашёл, увидел, понял — или что не вышло), не повторяя уже рассказанного.`,
+    // FIX_PLAY_1 Part 3 (the real DM): with «не повторяя уже рассказанного» a DM that had told the finding before the
+    // card answered with finish_turn alone, twice in a row; the story still ended on the card.
+    `Сейчас история кончается карточкой, и после неё игрок ничего не читает. Напиши текстом предложения после карточки: что решил этот бросок — что герой нашёл, увидел, понял, или что не вышло. Если он ничего не прибавил к рассказанному до карточки, скажи это одним простым предложением (больше ничего не нашлось; след обрывается у воды).`,
     role === "writer" ? "Новая ведомость не нужна." : "Потом снова вызови finish_turn.",
   ].join("\n");
   return [
     `The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register.`,
     `The card${lines.length === 1 ? "" : "s"}:\n${list}`,
-    `Write it as text now, a sentence about the outcome itself (what the hero finds, sees, learns — or what fails), without repeating what is already told.`,
+    // FIX_PLAY_1 Part 3 (the real DM): with «without repeating what is already told» a DM that had told the finding
+    // before the card answered with finish_turn alone, twice in a row; the story still ended on the card.
+    `Your story now ends on the card, and the player reads nothing after it. Write the sentences that follow the card, as text: what this roll decided — what the hero finds, sees or learns, or what fails. If it adds nothing to what you told before the card, say so in one plain sentence (nothing more turns up; the trail ends at the water).`,
     role === "writer" ? "No new ledger is needed." : "Then call finish_turn again.",
   ].join("\n");
 }

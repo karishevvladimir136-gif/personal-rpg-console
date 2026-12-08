@@ -93,6 +93,11 @@ test("Part 1: the retry's note carries the reason and the card, in the campaign'
   assert.match(en, /^The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register\./);
   assert.match(en, /Investigation: look along the gap: 15 vs DC 10 — success/);
   assert.match(en, /Then call finish_turn again\./);
+  // Part 3 (the real DM): «without repeating what is already told» let a DM that told the finding before the card answer
+  // with finish_turn alone; the note now says the story ends on the card and allows «nothing more turns up».
+  assert.match(en, /Your story now ends on the card, and the player reads nothing after it\. Write the sentences that follow the card, as text/);
+  assert.match(en, /If it adds nothing to what you told before the card, say so in one plain sentence/);
+  assert.doesNotMatch(en + outcomeRetryMessage("ru", ["x"], "dm"), /without repeating|не повторяя/);
   assert.match(outcomeRetryMessage("en", ["x"], "writer"), /No new ledger is needed\./);
   assert.match(outcomeRetryMessage("ru", ["x"], "dm"), /^Исход броска не рассказан — продолжи после карточки/);
   assert.equal(untoldLine(false), "The DM did not say what came of this roll");

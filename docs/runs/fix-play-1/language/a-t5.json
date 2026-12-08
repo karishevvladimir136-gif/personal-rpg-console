@@ -1,0 +1,124 @@
+{
+ "variant": "a",
+ "variantWhat": "the layer as on play-2b",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "cca57f49",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 41494,
+ "narration": "Aldous kicks off across the wet stones with the ledger under one arm and the lantern swinging wide, so his shadow jumps up the crate stack and back. His boots skid on the fog-slick quay and catch. At the far bollard one lighterman drops his coil and starts clapping a slow, off-time beat. The other doesn't clap. He watches the lantern, then the water, then goes back to his rope.\n\nMr Fenn takes a step forward with his hand out, as if to rescue the book. \"Mr Wren. The ledger, sir. That is the Company's count, and I'm to answer for it.\" Bess hasn't moved from the lip of the quay. She lets the dance run another turn before she speaks. \"Two feet from the edge. There's eight foot of water under it, and it's cold.\" She looks at the lightermen, then back at you. \"You done?\"\n\nWhat do you do?",
+ "words": 151,
+ "paragraphs": 3,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous kicks off across the wet stones with the ledger under one arm and the lantern swinging wide, so his shadow jumps up the crate stack and back. His boots skid on the fog-slick quay and catch. At the far bollard one lighterman drops his coil and starts clapping a slow, off-time beat. The other doesn't clap. He watches the lantern, then the water, then goes back to his rope.\n\nMr Fenn takes a step forward with his hand out, as if to rescue the book. \"Mr Wren. The ledger, sir. That is the Company's count, and I'm to answer for it.\" Bess hasn't moved from the lip of the quay. She lets the dance run another turn before she speaks. \"Two feet from the edge. There's eight foot of water under it, and it's cold.\" She looks at the lightermen, then back at you. \"You done?\"\n\nWhat do you do?",
+   "calls": [
+    "upsert_character",
+    "item",
+    "item",
+    "item",
+    "item",
+    "note_character",
+    "note_character",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 52601,
+  "voiceProse": true,
+  "voiceReminder": true,
+  "speechProfiles": true,
+  "bessProfile": true,
+  "fennProfile": true,
+  "detailRule": true,
+  "plainRegister": true,
+  "wholeSentences": false,
+  "periodBritish": false,
+  "variantF": null
+ },
+ "failure": null,
+ "errors": []
+}

@@ -108,6 +108,19 @@ const STEPS = {
   found: () => ({ text: "What do I find?", rounds: [{ text: "Three crates are gone from the water-side row: three clean squares in the grime where they stood. Drag marks run from the squares to the lip of the quay and stop there; none go toward the gate. On the quay stones there is a pale scrape at the height of a boat's gunwale. One of the crates left behind carries a chalked mark, \"O.H.P.\", that is not in Mr Fenn's ledger. Bess looks at the knot on the tarpaulin and says, \"That's a lighterman's hitch.\"", toolCalls: [finish()] }] }),
   quay: () => ({ text: "I walk down to the quay with Bess.", rounds: [{ text: "The quay is slick with fog. The notice bell on the Basin office rings the half hour. Mr Fenn has followed you down with his lantern, and two lightermen are coiling rope at the far bollard; they stop to watch you.", toolCalls: [finish({ sceneKinds: ["exploration"] })] }] }),
 };
+// FIX_PLAY_1 Part 4: the amendments proven on the real DM (named with --turns; never in the default set).
+STEPS.fireball = (c) => ({ text: "I loose the Kiln Rod's fireball over the canal to burn a hole in the fog.", rounds: [{ text: "You raise the Kiln Rod and loose its fireball out over the canal. The needle in the gauge drops back to nothing. The fire tears a hole forty feet wide in the fog, and for two heartbeats you can see the reach of the canal, black and still, up toward the first lock. Then the edges of the hole begin to drift.", toolCalls: [
+  { name: "resource", arguments: { actorRef: c.hero, resource: "kiln_rod_fireball", delta: -1, reason: "the rod's daily fireball, loosed over the canal" } },
+  { name: "note_world", arguments: { kind: "fact", key: "plan_lighter_slips_out", operation: "set", actorRef: "world",
+    value: "The three crates are on a flat, unlit lighter moored two hundred feet up the reach, two men aboard. When the fog opens, the man at the stern sees the hero on the quay; they cast off toward the first lock.",
+    dueInMinutes: 1, consequence: "The lighter reaches the first lock and is gone north with the crates.", warning: "A flat black shape on the water up the reach, two figures, one looking down the canal at the quay." } },
+  finish({ sceneKinds: ["exploration"], nextTension: "tense" })] }] });
+STEPS.constable = () => ({ text: "I step back from the edge.", rounds: [{ text: "The hole in the fog closes over the canal. Up at the yard gate a constable's lantern swings into view: he walks toward the gas lamp by the office, not hurrying, looking at the ground.", toolCalls: [finish({ sceneKinds: ["exploration"], nextTension: "tense" })] }] });
+const PROOF_TURNS = [
+  { id: "t7", game: "turn 7 (amendment 16)", proof: true, steps: ["join", "ask", "look", "found", "quay", "fireball"], input: "i wait" },
+  { id: "t8", game: "turn 8 (amendment 15-cont)", proof: true, steps: ["join", "ask", "look", "found", "quay", "fireball", "constable"], input: "i use my magic senses to feel magic" },
+  { id: "tr", game: "turn 2's shape (the Part 1 retry path)", proof: true, steps: ["join", "ask"], input: "I take the lantern and the ledger and go down to the stack to look at the knot and the gap." },
+];
 const TURNS = [
   { id: "t1", game: "turn 1", steps: ["join", "ask"], input: "I take the lantern and the ledger and go down to the stack to look at the knot and the gap." },
   { id: "t2", game: "turn 2", steps: ["join", "ask", "look"], input: "What do I find in the gap? What do the knot and the stack tell me?" },
@@ -122,7 +135,7 @@ for (const variantId of variants) {
   let extra;
   try { extra = typeof variant.source === "function" ? variant.source() : (variant.source ?? {}); }
   catch (error) { results.push({ variant: variantId, skipped: String(error.message) }); console.log(JSON.stringify(results.at(-1))); continue; }
-  for (const turn of TURNS.filter((row) => !turns || turns.includes(row.id))) {
+  for (const turn of [...TURNS, ...PROOF_TURNS].filter((row) => (turns ? turns.includes(row.id) : !row.proof))) {
     const started = Date.now();
     const c = await loopCampaign({ example: EXAMPLE });
     const record = { variant: variantId, variantWhat: variant.what, turn: turn.id, game: turn.game, input: turn.input, commit, dry };
@@ -174,7 +187,10 @@ for (const variantId of variants) {
         cardLines: shown.cardLines ?? null, outOfGame: shown.outOfGame ?? null, choice: shown.choice ?? null,
         calls: (dm.receipts ?? []).map((receipt) => ({ name: receipt.call.name, ok: receipt.result?.ok ?? null, reason: receipt.result?.ok === false ? receipt.result.reason : undefined })),
         transcript: (dm.transcript ?? []).map((entry) => ({ role: entry.role, text: typeof entry.text === "string" ? entry.text.slice(0, 2500) : undefined,
-          calls: Array.isArray(entry.toolCalls) ? entry.toolCalls.map((call) => call.name) : undefined })),
+          calls: Array.isArray(entry.toolCalls) ? entry.toolCalls.map((call) => call.name) : undefined,
+          // Part 4: the deciding calls' arguments (the roll's ruling, finish_turn's choice), for the report's reading
+          args: Array.isArray(entry.toolCalls) ? entry.toolCalls.filter((call) => ["roll", "finish_turn", "advance_time"].includes(call.name))
+            .map((call) => ({ name: call.name, arguments: String(call.arguments ?? "").slice(0, 1500) })) : undefined })),
         diagnostics: dm.diagnostics ?? [],
         prompt: firstSystem === null ? null : { chars: firstSystem.length, voiceProse: firstSystem.includes("Voice. People speak to get something"),
           voiceReminder: firstSystem.includes("Before a line: what does this person want"), speechProfiles: firstSystem.includes("Speech profiles of the people in the scene"),
