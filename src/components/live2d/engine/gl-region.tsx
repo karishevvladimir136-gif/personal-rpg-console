@@ -26,7 +26,7 @@ export type RegionHeroDisc = { name: string; initials: string; portrait: string 
 
 export default function GlRegion({ state, onReady, onDrawn, onIntent, onOpen, fill = false, hero = null }: {
   state: EngineRegionState;
-  /** VIEWS_1 Part 3 item 8: the map covers its pane (no bands); a drag reaches the edges, «fit» shows it whole. */
+  /** VIEWS_1 Part 3 item 8: the map covers its pane (no bands); a drag reaches the edges; «fit» returns to that cover view (the zoom never goes below it). */
   fill?: boolean;
   /** VIEWS_1 Part 3 item 7: the hero's token on the stop the party stands at. */
   hero?: RegionHeroDisc | null;
