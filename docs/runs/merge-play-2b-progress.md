@@ -89,3 +89,20 @@ no `{{…}}` placeholder, so the stage goes ahead. Session model: Opus 5.5 (Fabl
   - Fixed: the retry note no longer forbids the text when the same round asked for the outcome
     (`rejectedCallsMessage(…, { outcomePending })`), with a scripted test. Not re-proven on a paid turn (the 12-turn
     limit was used). The checker's miss is left for the owner (see the report).
+
+## Part 4 — proof ($0)
+- Gate on the final code:
+  - typecheck and `eslint . --max-warnings 0` pass;
+  - `pnpm build` passes with 0 warnings;
+  - the stage files 47/47 (`merge-play-2b` 7, `-grid` 6, `-dm` 9, `-surface` 12, `effects-1` 13).
+- Headless checks on a fresh build of the final code: part 1 11/11, part 2 15/15, part 3 21/21, EFFECTS_1's own 18/18.
+  The screenshots are refreshed in `docs/runs/merge-play-2b/checks/`.
+- The first full-suite run found two kinds of failure:
+  - **F2 item 5** (nothing under 13 px): seven of this stage's labels were at 10–12 px. Raised to 13 px (commit
+    966c1e4e); the checks were re-run after it. The rulers' numbers stay map drawing.
+  - **Two mega-dm tests**: my run wrapper stripped `GIT_CONFIG_KEY_*` (git's own settings, not secrets) along with the
+    keys, so their `git` calls failed. The wrapper now keeps those settings; both tests pass.
+- That run was stopped and the suite re-run once on the final code: the final run on the final code is in progress; its result goes here when it ends.
+- `docs/PLAY_PROMPT.md` was updated in place: the branch `claude/play-2b`, the new test files, and a «what to look at»
+  block (the effects, the `V` flip, the rulers, the narration register). Nothing else of it was rewritten.
+- Report: `docs/runs/merge-play-2b-report.md`. DEV_STATUS.md's top section was updated.

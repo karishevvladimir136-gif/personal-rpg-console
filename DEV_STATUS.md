@@ -10,8 +10,9 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 ## MERGE_PLAY_2B — effects into the play branch, and the late amendments (`claude/play-2b`) — 2026-12-08
 
-Branch `claude/play-2b` from `origin/claude/play-2`. **In progress** (Parts 1–4 of `docs/stages/MERGE_PLAY_2B.md`).
-Report `docs/runs/merge-play-2b-report.md`; progress `docs/runs/merge-play-2b-progress.md`.
+Branch `claude/play-2b` from `origin/claude/play-2`. Implementation complete (Parts 1–4 of
+`docs/stages/MERGE_PLAY_2B.md`); **owner acceptance pending**, by the owner's test game (`docs/PLAY_PROMPT.md`, now on this
+branch). Report `docs/runs/merge-play-2b-report.md`; progress `docs/runs/merge-play-2b-progress.md`.
 
 - **Part 1 — `effects-1` merged:** six conflicted files resolved by hand (listed in the merge commit). The room keeps
   3C's figures where the scene draws them (`EngineScenePerson.entityId` added); EFFECTS_1's figures are the fallback.
@@ -21,7 +22,33 @@ Report `docs/runs/merge-play-2b-report.md`; progress `docs/runs/merge-play-2b-pr
 - **Areas:** `src/lib/live2d/engine/{effects,scene-state,battle-state}.ts`, `src/lib/live2d-gl/{battle-shader,battle-renderer,
   effects-room,room-people}.ts`, `src/components/live2d/engine/gl-battle-*`, `src/components/play-surface/*`,
   `src/lib/gameplay/dm-loop/{fight-effects,loop}.ts`, `dm-loop/two-pass/runtime.ts`; tests `tests/merge-play-2b*.test.mjs`.
-  No migration (the queue lives in the encounter's `public_field` jsonb).
+  No migration for Part 1 (the queue lives in the encounter's `public_field` jsonb).
+- **Part 2 — the grid (EFFECTS_1 amendment 2):** rulers with a number every cell, the hover «(x, y) · name», «go to
+  (7, 3)» typed in the box, the grid always on (quiet; `#` heavier), the dotted range ring, wheel zoom with drag-pan
+  and «fit», and the initiative card at a fight's start.
+- **Part 3 — MERGE_PLAY_2 amendments 11–15 and the continuations:**
+  - DM rules (EN and RU): the player's choice stays the player's; feet stop at a threshold; a ruling, not a wall; a
+    natural 20 or 1 lands on the record.
+  - `finish_turn` takes a `choice`; one additive migration, `202612080901_merge_play_2b_choice.sql`.
+  - A thing's revision carries its rule (a magical change with no rule is refused); a disposition change is a record
+    line.
+  - Settings → «Narration: plain · literary».
+  - Surface: crit cards, «✓ Rolled», the changes card with undo and «not recorded yet», choice chips, a split by
+    clicks on the grid, names linked to their records, the companion's chip.
+  - Paid fixture turns: 12 turns, **$2.11 of $6**.
+  - A loop fix: a roll's outcome asked in the same round as a refused call is no longer silenced.
+- **Verification:**
+  - typecheck, zero-warning lint and build pass;
+  - headless checks 11/11, 15/15 and 21/21; EFFECTS_1's own check 18/18 and its tests 13/13;
+  - full suite: the final run on the final code is in progress; its result goes here when it ends.
+- **Known issues:**
+  - On two paid turns the story did not tell a roll's outcome. The loop cause is fixed, but not re-proven on a paid
+    turn, and the app's Haiku roll check passed the untold roll.
+  - The plain register ran four short paragraphs.
+  - Amendment 13's repaint of the inn and the square is pending.
+  - The live effects were checked on the preview route, not on a sandboxed app (no Docker here).
+- **Recommended next step:** the owner plays `docs/PLAY_PROMPT.md` on `claude/play-2b`. The «Needs the owner» list in
+  the report is answered in the planner's room.
 
 ## MERGE_PLAY_2 — one branch for the owner's test game (`claude/play-2`) — 2026-12-02
 
