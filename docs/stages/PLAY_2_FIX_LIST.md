@@ -165,9 +165,26 @@ machine (RTX 5070, Edge):
 - Game findings on the DM itself go here as the owner plays (the ten test items: knockout, a loud act, «stand
   between», a correction, a named-never-visited thing, an item handed to the companion, an improvised action, a
   change by check → inventory and the next damage roll, natural 1/20 on record, every roll's outcome told).
+- **Turn 1 (23:06–23:08), the roll outcome untold — live.** The player takes the lantern and the ledger and goes
+  to look at the knot and the gap. The DM: the handover (both items landed in the inventory as records with the
+  handover mark — items 5–6's mechanism works), the NPC with a stake in the ledger, the companion standing where
+  she can watch the water (her own reason), the walk to the stack, «You hold the lantern low and look along the
+  gap» — then the card: Investigation, die 7 + 9 − 1 (a named circumstance: fog and lantern light at the water's
+  edge) = 15 vs DC 10, **Success** — and nothing after the card. What the success found is told nowhere. The same
+  hole as 2B's fixtures (2 of 8), now on the first turn of a real game, with the app's «every roll told» check
+  passing it. **ROLL_CHECK_1 moves up:** the server refuses a turn whose roll card has no outcome sentence after
+  it (one retry carrying the reason, then a visible «the DM did not say what came of the roll» note, never a
+  silent pass); the check is structural (prose after the card that names the roll's subject), not a Haiku opinion.
+- **Plain register, an elliptical line.** «It goes back on the nail by the whistle, Mr Penhallow, or it's my name on
+  the next line» — coherent (the book hangs by the yard's steam whistle; lose it and the next ledger entry is Pryce's
+  dismissal), but an invented idiom that reads on the second pass, and reads as noise to a non-native player
+  («это ж какой-то набор слов»). The second line of the same NPC («I don't go down by the water after dark») is
+  the register done right: plain and a hook. Amendment 14's «plain is not bare» needs its other half: in plain, a
+  line of speech is understood on first read — no invented idioms, no ellipsis that needs the reader to supply the
+  verb. A fixture turn for DM_PROMPT_DIET_1.
 
 ## G. Order after the game
 
 1. Read the owner's notes and the hotfix branch whole. 2. VIEWS_1 as §0 (Map = place top-down, Scene static with tokens, Town/Region tab) with the reduced SHADER_DIET_1 inside it. 2b. PINS_1. 3. WIZARD_POLISH_1 +
 GAME_SCREEN_POLISH_1 (B, C, D, E — one stage if small). 4. TOKENS_1. 5. DM_PROMPT_DIET_1. 6. CODE_AUDIT_FABLE_1 on a
-frozen branch, last before the show. VIEWS_1 after the show.
+frozen branch, last before the show. ROLL_CHECK_1 goes with DM_PROMPT_DIET_1 (both before the show).
