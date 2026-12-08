@@ -6,7 +6,7 @@
 //
 //   PREVIEW_URL=… node scripts/world-1/paint.mjs sketch            $0  the sketch and the targets (headless browser)
 //   FAL_KEY=…     node scripts/world-1/paint.mjs paint <seed>      $0.15  one painting (never painted twice)
-//   OPENROUTER_API_KEY=… node scripts/world-1/paint.mjs pins <seed>      one pins pass on that painting (never asked twice)
+//   node scripts/world-1/paint.mjs pins <seed>                     one pins pass on that painting, through the app's OpenRouter door (never asked twice)
 //   node scripts/world-1/paint.mjs measure                         $0  the table
 //
 // The paid commands run in a process started with only their keys and scripts/world-1/door.mjs preloaded (the pin, the
@@ -18,7 +18,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { requirePreviewBase } from "../../tests/preview-target.mjs";
-import { ANTHROPIC_VERSION } from "../../src/lib/server/anthropic-endpoint.ts";
+import { anthropicEndpoint } from "../../src/lib/server/anthropic-endpoint.ts";
 import { generateFalImage } from "../../src/lib/visual-frame/fal-image.ts";
 import { worldPaintPrompt } from "../../src/lib/world/paint.ts";
 
@@ -78,13 +78,15 @@ async function pins(seed) {
   if (!targets || !existsSync(file)) throw new Error("run `sketch` and `paint` first");
   const { pinsRequest, parsePinsReply, PINS_MODEL, PIN_TRUSTED_AT } = await maps2Pins();
   const request = pinsRequest(targets, "the map of a whole world: one continent and its seas, north at the top; no names are written on it");
-  const model = `anthropic/${PINS_MODEL.replace(/-(\d)-(\d)$/, "-$1.$2")}`;
+  // the app's own door (anthropic-endpoint.ts) names the host, the key and the model's id on it; this script names none
+  const door = anthropicEndpoint({ ...process.env, ANTHROPIC_PROVIDER: "openrouter" });
+  const model = door.modelId(PINS_MODEL);
   const started = Date.now();
-  const response = await fetch("https://openrouter.ai/api/v1/messages", {
+  const response = await fetch(door.messagesUrl, {
     method: "POST",
-    headers: { authorization: `Bearer ${process.env.OPENROUTER_API_KEY ?? ""}`, "anthropic-version": ANTHROPIC_VERSION, "content-type": "application/json" },
-    body: JSON.stringify({ model, max_tokens: 1500, system: request.system,
-      messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data: readFileSync(file).toString("base64") } }, { type: "text", text: request.text }] }] }),
+    headers: door.headers(door.apiKey),
+    body: JSON.stringify(door.body({ model: PINS_MODEL, max_tokens: 1500, system: request.system,
+      messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data: readFileSync(file).toString("base64") } }, { type: "text", text: request.text }] }] })),
   });
   const body = await response.json();
   if (!response.ok) throw new Error(`pins pass: HTTP ${response.status} ${JSON.stringify(body).slice(0, 300)}`);

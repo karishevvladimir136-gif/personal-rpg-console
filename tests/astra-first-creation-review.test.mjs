@@ -44,6 +44,7 @@ function serverFixture({ replay = false } = {}) {
     "./dm-settings": { readDmSettings: async () => ({ dmTurn: null }) },
     "./campaign-rules-system": { applyWorldRulesSystem: async () => {} },
     "./sheet-companions": { applySheetCompanions: async () => {} },
+    "../world/server/job": { ensureWorldSheet: async () => ({ status: "skipped" }) }, // WORLD_1: «Play» starts the world's build
   };
   const source = readFileSync(new URL("../src/lib/server/adventure-bootstrap.ts", import.meta.url), "utf8");
   const output = ts.transpileModule(source, { compilerOptions: {

@@ -66,6 +66,8 @@ const NEW_MIGRATIONS = [
   "202612080901_merge_play_2b_choice.sql",
   "202612080911_views_1_opening_batch.sql",
   "202612090101_fix_play_1_card_lines.sql",
+  // WORLD_1: the world sheet (one row a build; a finished build never changes).
+  "202612101401_world_sheet.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);
