@@ -4,7 +4,7 @@
 2. No visual change: every program's readback in the container is the hotfix's, bit for bit (SwiftShader, same frames).
 3. The room's own fragment is in `effects-room.ts`, outside this stage's files: `docs/runs/shader-diet-1-room.patch` (tested: 7.8k, ~0.6 s, same pixels, applies cleanly on VIEWS_1 too) is ready, not applied.
 4. No passes: the scene still needs them, and they are the renderers' work (VIEWS_1's files) — see «Needs the owner».
-5. Written by Opus 5.5 (`claude-opus-5-5`; Fable 5.2 was not offered). $0: no paid call; every process ran with `APP_*` and `*_KEY` removed; no `.env.local`. Checks: SUITE_LINE; typecheck pass; lint 0 warnings; build pass.
+5. Written by Opus 5.5 (Fable 5.2 was not offered). $0: no paid call; every process ran with `APP_*` and `*_KEY` removed; no `.env.local`. Checks: suite 3363 tests, 3335 pass, 0 fail, 28 skipped; typecheck pass; lint 0 warnings; build pass.
 
 # SHADER_DIET_1 — report
 
@@ -67,7 +67,7 @@ estimates are: region/town ~0.8 s, battle ~2.3 s (it took 1.47× the fit), scene
   on the battle's text follow the diet (the water named before the noise loop; `feature()` evaluates `surface()` once).
 - `gl-check` (Part 1) gained `nestedBreaks()` and `callSites()`, shows a compile error's own log, and a farm in the
   town's frames (its two houses were not covered; the hotfix and this branch both read `043cb02f` with it).
-- Suite: SUITE_DETAIL. Typecheck: pass. Lint (`eslint . --max-warnings 0`): pass. Build (`next build`): pass, no warnings.
+- Suite (`node --test --test-concurrency=2 tests/*.test.mjs`, on the final code, `APP_*` and `*_KEY` removed): 3363 tests, 3335 pass, 0 fail, 0 cancelled, 28 skipped, in 30 min 48 s. The 28 skips need a server or service this run does not start: 26 HTTP tests wait for `PREVIEW_URL`, 1 Game-screen test for `GAME_SCREEN_URL`, 1 live Supabase check is opt-in. Typecheck: pass. Lint (`eslint . --max-warnings 0`): pass. Build (`next build`): pass, no warnings.
 
 ## Notes
 
