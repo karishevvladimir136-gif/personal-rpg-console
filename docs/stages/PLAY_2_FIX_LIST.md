@@ -108,6 +108,8 @@ machine (RTX 5070, Edge):
   line, no detail; a visit lights it (amendment 5's rule, the law of reach kept); the current place is the stop the
   hero's token stands on; a place's own hotspots never rise to the town tier. (b) **TOKENS_1** also covers the map:
   the hero's and companions' town-map sprite is the portrait token at 32 px, not the TOWN walker's generic pixel figure.
+- The ribbon's foot: «Changes this turn · 1» overlaps the «DESCRIBE YOUR ACTION» label (23:12) — two lines on one
+  baseline.
 - The painting itself is clean on the Map page (no overlay pass there): the breakage of A(7) is the GL overlay on
   the game screen only, not the painting.
 
@@ -182,6 +184,12 @@ machine (RTX 5070, Edge):
   the register done right: plain and a hook. Amendment 14's «plain is not bare» needs its other half: in plain, a
   line of speech is understood on first read — no invented idioms, no ellipsis that needs the reader to supply the
   verb. A fixture turn for DM_PROMPT_DIET_1.
+- **Turn 2 (23:10)** — asked straight («What do I find in the gap? What do the knot and the stack tell me?»), the
+  DM told it all: three crates gone from the water-side row, three scraped squares, drag marks to the quay lip and
+  none to the gate, a gunwale's scrape on the stones, the stencil and a chalked destination («O.H.P.» — a place
+  named, never visited: item 5's candidate), the knot named by the companion in two words. Plain done right, ~230
+  words for a direct question. So the outcome **existed** on turn 1 and the turn stopped at the card: the
+  server-side check returning «tell what came of the roll» will get it without a second player turn.
 
 ## G. Order after the game
 
