@@ -418,6 +418,20 @@ icon. Checked on play-3: we have it — the turn's record changes (`surface-card
 line (items are drawn by the autopilot now, so the thumb exists), and a check that the Classic screen shows the same
 card. Small; not a stage; goes into the polish after PLAYTEST_MODEL_1.
 
+### K-add 4, 12-08 13:23 — the world behind the game → `WORLD_1.md` (in parallel with DUNGEON_1)
+The owner: «world building — на то и world»: at a new campaign the model invents the continent — realms, capitals,
+peoples, gods, legends in broad strokes — the engine draws it, one style, zoom village → region → world; the seed of
+everything, the detail where the party is; in parallel with play (2–5 minutes is fine); the show: «создать мир» → a
+minute later the continent with our village on it. Karpathy's `usaciv` (real data on a 25 km hex grid, 19 lenses) as
+the pointer for «one grid, many lenses». Checked on play-3: the hierarchy world → region → town → scene exists but
+«nothing here is generated»; the atlas's world level is the old pin map; the region renderer stops at region scale.
+WORLD_1: a world sheet built in a background job after «Play» (structured, validated for consistency only; a digest
+≤ 400 tokens to the DM, the realm's page by tool), from the wizard's words or from the owner's own documents (a
+synthetic five-file fixture, never his files); lazy detail through TOWN_SEED_1's path; a world chain in the engine
+beside the region's; the continuous zoom with insets; the painter at world scale on 3C's measure; the show's path
+timed. Other people's worlds (Forgotten Realms, Exandria, Harry Potter) are not loaded or reproduced. ≤ $6; new files
+only; MERGE_ROUND_2 takes it seventh. The owner's «no new stages» of 13:00 is lifted by him for this one.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;

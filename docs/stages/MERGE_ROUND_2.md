@@ -38,7 +38,11 @@ Merge in this order, each followed by typecheck and the merged stage's own check
 5. `origin/claude/picture-composer-1` — the composer panel. Check: its headless check 24/24.
 6. `origin/claude/dungeon-1` — new files under `src/lib/live2d/dungeon/` and `src/components/live2d/dungeon/`, the
    few named hooks. Check: its Part 4 counts.
-7. After all six: `scripts/views-1/check.mjs` 46/46, `scripts/engine/fix-play-1-check.mjs` 10/10, the
+6a. `origin/claude/world-1` (launched 12-08 13:3x beside the dungeon; the planner names its final commit at launch) —
+   new files under `src/lib/world/`, `src/lib/live2d-gl/world-*`, `src/components/live2d/world/`, a migration for the
+   world sheet, the Map page's zoom. Expected: the Map page beside MAPS_2's pins and TOWN_SEED_1's Town tab. Check:
+   its Part 3 headless check and the show's path.
+7. After all seven: `scripts/views-1/check.mjs` 46/46, `scripts/engine/fix-play-1-check.mjs` 10/10, the
    MERGE_ROUND_1 tests, MERGE_PLAY_2 town 11/11; MERGE_PLAY_2B's two hover lines updated to expect the square (decision
    6). Then the full suite.
 
