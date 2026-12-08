@@ -82,7 +82,7 @@ const AHEAD: Array<[RegExp, number]> = [
 const AHEAD_ALL = new RegExp(AHEAD.map(([pattern]) => pattern.source).join("|"), "giu");
 /** The light of the scene when no time word is said: lamps being lit at sundown, grey light through the shutters. */
 const LIGHT: Array<[RegExp, number]> = [
-  [w("(?:sun|солнце)\\s+(?:is\\s+)?(?:low|going down|goes down|drops|dropping|sinking|sets|setting|садится|опускается)|sundown|last light|(?:first\\s+)?(?:lamps|lanterns)\\s+(?:are\\s+)?(?:being\\s+)?(?:lit|flicker|coming on)|lamplighters|copper sky|зажига\\p{L}*\\s+фонар\\p{L}*"), 19 * 60],
+  [w("(?:sun|солнце)\\s+(?:is\\s+)?(?:low|going down|goes down|drops|dropping|sinking|sets|setting|садится|опускается)|sundown|last light|(?:first\\s+)?(?:lamps|lanterns|gaslights?|streetlamps)\\s+(?:are\\s+)?(?:being\\s+)?(?:lit|flicker\\p{L}*|coming on|come on|go on|going on|glow\\p{L}*)|lamplighters|copper sky|зажига\\p{L}*\\s+фонар\\p{L}*"), 19 * 60],
   [w("(?:grey|gray|pale)\\s+light|(?:sun|солнце)\\s+(?:is\\s+)?(?:rising|rises|comes up|встаёт|встает|поднимается)|cock(?:erel)?s?\\s+crow|петух\\p{L}*|серый\\s+свет"), 7 * 60],
   [w("moonlight|moonlit|by the light of the moon|лунн\\p{L}*\\s+свет|при\\s+луне"), 23 * 60],
 ];
@@ -100,22 +100,60 @@ const firstOf = (text: string, patterns: Array<[RegExp, number]>) => {
  * before»), then the scene's light and what it is still waiting for («before full dark»). */
 export function startMinutesFromText(text: string, _language: Lang = "ru"): number | null {
   void _language;
+  return readOpeningHour(text)?.minutes ?? null;
+}
+/** WIZARD_POLISH_1 item 1: the title is asked once — on the hero step, as the campaign's; the first adventure carries it
+ * (the Adventures screen renames it later). */
+export function wizardAdventureTitle(campaignTitle: string, language: Lang): string {
+  return campaignTitle.trim().slice(0, 200) || (language === "ru" ? "Первое приключение" : "First adventure");
+}
+/** WIZARD_POLISH_1 item 5: the hour and the words it was read from (the hour line quotes them). */
+export type OpeningHour = { minutes: number; cue: string };
+/** A part-of-day word in a weak form — a possessive or a «this …» («the morning's tally», «this morning», «the night shift»)
+ * — tells what the scene talks about, not when it is: it counts a third of a plain word (the owner's evening opening was read
+ * as «Morning 8:00» from the first time word of the text). */
+const WEAK = new RegExp(phrases([
+  "(?:the\\s+)?(?:morning|evening|night|afternoon|day|dawn|dusk|noon)(?:'s|’s)",
+  "this\\s+(?:morning|evening|afternoon)", "(?:morning|evening|night|afternoon|day)\\s+(?:shift|train|post|tally|watch|tide|mail|coach|bell|prayers?|papers?|count)",
+  "(?:сегодня|этим)\\s+утром", "утренн\\p{L}*\\s+(?:смен\\p{L}*|поезд\\p{L}*|почт\\p{L}*|сч[её]т\\p{L}*)", "ночн\\p{L}*\\s+смен\\p{L}*", "вечерн\\p{L}*\\s+смен\\p{L}*",
+]), "giu");
+type Cue = { at: number; minutes: number; weight: number; cue: string };
+const cuesOf = (text: string, patterns: Array<[RegExp, number]>, weight: number): Cue[] =>
+  patterns.flatMap(([pattern, minutes]) => [...text.matchAll(new RegExp(pattern.source, "giu"))].map((match) => ({ at: match.index ?? 0, minutes, weight, cue: match[0].trim() })));
+/** Minutes after midnight the opening scene starts at, read from its words, with the words; null when the text names no
+ * time of day. An explicit clock wins, then a spoken hour; otherwise every cue of the scene's present votes — a plain
+ * part-of-day word three, the scene's light two (C-fable: «Pale light… The morning is yours» is 8:00), a weak form («the morning's tally») and what the scene still waits for
+ * («before full dark») one — and the most-voted hour wins, the earliest cue breaking a tie. Never «last night's»,
+ * «yesterday», «the night before» (fix S4 11u). */
+export function readOpeningHour(text: string): OpeningHour | null {
   const clock = text.match(/(?<!\d)([01]?\d|2[0-3])[:.]([0-5]\d)(?!\d)/u);
-  if (clock) return Number(clock[1]) * 60 + Number(clock[2]);
+  if (clock) return { minutes: Number(clock[1]) * 60 + Number(clock[2]), cue: clock[0] };
   const spoken = text.match(/(?<!\p{L})(?:в|к|около|после|at|around|by)\s+(\d{1,2}|\p{L}+)(?:\s+(?:часов|часа|часу|o'clock))?\s+(утра|дня|вечера|ночи|am|pm|in the morning|in the afternoon|in the evening)(?!\p{L})/iu);
   if (spoken) {
     const word = spoken[1].toLocaleLowerCase();
     const hour = /^\d+$/.test(word) ? Number(word) : HOUR_WORDS[word];
-    if (hour !== undefined && hour >= 1 && hour <= 12) return qualified(hour, spoken[2]) * 60;
+    if (hour !== undefined && hour >= 1 && hour <= 12) return { minutes: qualified(hour, spoken[2]) * 60, cue: spoken[0].trim() };
   }
   const blank = (phrase: string) => " ".repeat(phrase.length);
   const now = text.replace(NOT_NOW, blank);
-  const present = now.replace(AHEAD_ALL, blank);
-  const word = firstOf(present, PARTS);
-  if (word) return word.minutes;
-  const light = firstOf(present, LIGHT), ahead = firstOf(now, AHEAD);
-  const cue = light && ahead ? (light.at <= ahead.at ? light : ahead) : light ?? ahead;
-  return cue ? cue.minutes : null;
+  const weak: Cue[] = [];
+  const strong = now.replace(WEAK, (phrase, ...rest) => {
+    const at = rest.find((value) => typeof value === "number") as number;
+    const part = firstOf(phrase, PARTS);
+    if (part) weak.push({ at: at + part.at, minutes: part.minutes, weight: 1, cue: phrase.trim() });
+    return blank(phrase);
+  });
+  const present = strong.replace(AHEAD_ALL, blank);
+  const cues = [...cuesOf(present, PARTS, 3), ...cuesOf(present, LIGHT, 2), ...cuesOf(strong, AHEAD, 1), ...weak];
+  if (!cues.length) return null;
+  const votes = new Map<number, { weight: number; first: Cue }>();
+  for (const cue of cues) {
+    const row = votes.get(cue.minutes);
+    if (!row) votes.set(cue.minutes, { weight: cue.weight, first: cue });
+    else { row.weight += cue.weight; if (cue.at < row.first.at) row.first = cue; }
+  }
+  const best = [...votes.values()].sort((a, b) => b.weight - a.weight || a.first.at - b.first.at)[0];
+  return { minutes: best.first.minutes, cue: best.first.cue };
 }
 /** The choices the opening review offers, in the campaign language. */
 export function startTimeChoices(language: Lang): Array<{ minutes: number; label: string }> {

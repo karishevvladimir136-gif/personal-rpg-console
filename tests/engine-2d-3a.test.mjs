@@ -156,7 +156,8 @@ test("the look of the world: the owner's words checked, the tested prompt (never
   assert.equal(LOOK_SEEDS.length, 3);
   for (const key of ["a", "b", "c"]) assert.ok(existsSync(`public/preview/live2d/coast/look-${key}.jpg`), key);
   const wizard = readFileSync("src/components/bootstrap/wizard.tsx", "utf8"), settings = readFileSync("src/components/registry/settings-screen.tsx", "utf8");
-  assert.match(wizard, /<LookOfWorld language=\{language\} campaignId=\{campaignId\} preview=\{!!preview\} \/>/);
+  // WIZARD_POLISH_1 item 4: the wizard keeps the look's draft (draft/onDraft)
+  assert.match(wizard, /<LookOfWorld language=\{language\} campaignId=\{campaignId\} preview=\{!!preview\} draft=\{look\} onDraft=\{keepLook\} \/>/);
   assert.match(settings, /<LookOfWorld /);
   const route = readFileSync("src/app/api/visual-frame/route.ts", "utf8");
   assert.match(route, /case "pictures\.look\.candidates": return lookCandidates\(campaignId, input\);/);

@@ -18,6 +18,7 @@ import { parseWorldCatalog } from "../../lib/adventures/validation";
 import { adventureText } from "./text";
 import { usePending } from "./use-pending";
 import { worldListView } from "../bootstrap/world-list";
+import { guardEnter } from "../../lib/ui/enter-guard";
 import styles from "./adventures.module.css";
 
 export function WorldPicker({
@@ -318,6 +319,8 @@ function WorldCreator({
   return (
     <form
       className={styles.form}
+      // WIZARD_POLISH_1 item 3: Enter in the world's name field does not create the world.
+      onKeyDown={guardEnter}
       onSubmit={(event) => {
         event.preventDefault();
         if (frozen) return;

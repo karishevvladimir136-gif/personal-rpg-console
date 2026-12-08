@@ -78,7 +78,7 @@ test("the wizard's start becomes the first adventure's draft", () => {
   assert.match(wizard, /Писать как имя: \$\{properName\}/);
   const review = src("src/components/bootstrap/review.tsx");
   assert.match(review, /"Хиты" : field === "attack" \? "Атака \(модификатор\)" : field === "defense" \? "Защита" : "Навык \(модификатор\)"/, "the combat profile speaks Russian");
-  assert.match(review, /Время начала сцены/);
+  assert.match(review, /Сцена начинается/, "WIZARD_POLISH_1 item 5: the hour line");
 });
 
 test("the opening commit sets the campaign clock once; a replay and a later commit leave it alone", async () => {
