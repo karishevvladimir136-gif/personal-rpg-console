@@ -8,6 +8,36 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## PICTURE_COMPOSER_1 — «Compose a picture» (`claude/picture-composer-1`) — 2026-12-08
+
+Branch `claude/picture-composer-1` from `origin/claude/play-3` at 26d79826. MERGE_ROUND_1's later commits there are not
+merged; the planner merges after. Parts 1–3 of `docs/stages/PICTURE_COMPOSER_1.md` are done; **owner acceptance pending**.
+Report `docs/runs/picture-composer-1-report.md`; progress `docs/runs/picture-composer-1-progress.md`.
+
+- **The panel.** «Compose a picture» opens from three places: Classic's turn tools, the picture panel, and Story's
+  toolbar.
+  - Rows: the place, every person present (the hero first), and the items the last turn named. Each row has a toggle,
+    its anchor picture and one line of its record.
+  - The campaign's style card is always on. There is no upload.
+  - Models: the frames' model with its price, and a cheaper one beside it.
+  - Five aspects, and one free line for mood or composition.
+  - The button reads «Draw · $0.017», and the price changes as the choices change.
+- **The picture** lands as a frame of the current turn (versioned). In Story it opens over the story, as the scene does.
+  «Redraw» of a composed frame keeps the panel's choices.
+- **The brief** is the turn frame's brief with the hand's choices on top:
+  - the toggled anchors are the references, and the style's image always goes last;
+  - the free line is the director's note;
+  - the aspect sets the size;
+  - the identity locks are unchanged.
+
+  The last turn's text stays the scene, unless it names someone left out of the frame; then the line replaces it.
+- **Charge.** No model is called to compose, and no automatic check runs after, so the price shown is the whole charge.
+- **Proof.** Two compositions on FLUX.2 [klein] 9B: the hero and the clerk at the desk with the ledger, and the companion
+  alone at the water. The faces, the ledger and the places show. Shown $0.017 = charged $0.017 each. The stage spent
+  $0.102 of its $1 ceiling, on the ledger.
+- **Needs the owner:** klein's real fal price grows with the references, but the ledger charges a flat $0.017. Also the
+  defaults: the aspect, and which model the panel starts on. See the report.
+
 ## VIEWS_1 — the three views of the game screen (`claude/views-1`) — 2026-12-08
 
 Branch `claude/views-1` from `origin/claude/play-2b`, with hotfix f528635e (fast-forward). Implementation complete
