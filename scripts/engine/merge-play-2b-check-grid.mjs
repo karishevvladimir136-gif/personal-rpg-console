@@ -2,7 +2,7 @@
 // `--part 2`: the initiative card at the fight's start; the rulers in the margin (every cell, outside the canvas); the
 // hover «(x, y) · name»; «go to (x, y)» typed in the box marks its cell; # changes the grid's weight; the dotted range
 // radius in attack and cast mode; wheel zoom about the cursor, drag to pan, +, «fit»; the rulers follow the zoom; a
-// phone; the region's and the town's hover (the mark's name) and zoom. Synthetic preview routes only; nothing is sent.
+// phone; the region's and the town's hover (the mark's name and its square) and zoom. Synthetic preview routes only; nothing is sent.
 
 const views = (page) => page.$eval('[data-testid="battle-views"]', (el) => ({ view: el.dataset.view }));
 const gridBox = (page) => page.evaluate(() => {
@@ -177,7 +177,9 @@ export async function partTwo({ browser, outDir, step, watch, shot, drawn, cellP
     await p3.click('[data-testid="zoom-fit"]');
     await p3.waitForTimeout(400);
     const back = await zoomOf(p3, "");
-    step(`${label}: the hover names the mark (no cell address); the wheel zooms, «fit» comes back`, !!hover && !/\(\d+, \d+\)/.test(hover) && z.zoom > 1.2 && back.zoom === 1, { hover, zoom: z.zoom, back: back.zoom });
+    // MERGE_ROUND_2 decision 6: VIEWS_1 Part 5 (16adebea) gave the region's and the town's hover the square, at the owner's
+    // request — the hover names the mark and says its square «(x, y)», as the rulers number it.
+    step(`${label}: the hover names the mark and its square; the wheel zooms, «fit» comes back`, !!hover && /\(\d+, \d+\)/.test(hover) && /[A-Za-z]/.test(hover.replace(/\(\d+, \d+\)/, "")) && z.zoom > 1.2 && back.zoom === 1, { hover, zoom: z.zoom, back: back.zoom });
   };
   await mapCheck("region");
   await p3.$eval('button[data-state="town-greywater"]', (button) => button.click());
