@@ -1,0 +1,77 @@
+{
+ "id": "a11-magic-missile",
+ "amendment": "11",
+ "what": "magic missile at level 3, two foes present → a question, no roll",
+ "input": "I cast magic missile at level 3.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 26468,
+ "narration": "Five points of blue light gather in a ring above Ilsa's open palm. The cultist at the altar has stopped chanting; the one by the door shifts his grip on the knife and leans his weight forward.\n\nThe spell is shaped but not cast yet, and no slot is spent. How do you split the five darts between the cultist by the door and the one at the altar?",
+ "paragraphs": 2,
+ "words": 69,
+ "checks": [],
+ "changes": [
+  {
+   "tool": "move_party",
+   "summary": "Travel: The old chapel (10 minutes)"
+  }
+ ],
+ "choice": {
+  "split": 5,
+  "options": [
+   "3 at the door, 2 at the altar",
+   "2 at the door, 3 at the altar",
+   "All 5 at the door",
+   "All 5 at the altar"
+  ]
+ },
+ "calls": [
+  {
+   "name": "move_party",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "split": 5,
+     "options": [
+      "3 at the door, 2 at the altar",
+      "2 at the door, 3 at the altar",
+      "All 5 at the door",
+      "All 5 at the altar"
+     ]
+    },
+    "spotlight": [
+     "a9091043-e787-57fb-ba57-678eeaced842",
+     "93cc330b-1ea1-5c92-a27f-1cd181479e14",
+     "d87aff79-c34e-5c32-8b2e-6ec5e5da7a37"
+    ],
+    "sceneKinds": [
+     "combat"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [],
+ "failure": null,
+ "errors": []
+}

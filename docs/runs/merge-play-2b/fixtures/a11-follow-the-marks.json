@@ -1,0 +1,119 @@
+{
+ "id": "a11-follow-the-marks",
+ "amendment": "11 (threshold)",
+ "what": "«follow the marks» → the reply ends at the cellar door, open, with the question",
+ "input": "I follow the marks.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 63785,
+ "narration": "The marks lead around the end of the bar, past the cask racks, and stop at a square of flagstones cut cleaner than the rest, with an iron ring set flush in the middle. A trapdoor. The scratches start at its edge, three or four sets of them on top of each other, and run straight to the low door of the back passage. There's a smear of wet sand in one of the grooves, and sand doesn't come in through the front door.\n\nJoren puts his rag down. He doesn't come for you. He steps sideways and stands in front of the passage door with his arms folded, which leaves the trapdoor open to you. \"That's my side of the bar,\" he says. \"Cellar's beer and rats. You want a drink, I'll pour it. You want to stand back there, you'd best be on my wages.\" A man by the fire looks up from his cup, then looks back down at it.\n\nWhat do you do?",
+ "paragraphs": 3,
+ "words": 167,
+ "checks": [],
+ "changes": [
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 2 minutes"
+  },
+  {
+   "tool": "upsert_character",
+   "summary": "Joren: none → neutral"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "New place: Back passage of the Drowned Bell"
+  },
+  {
+   "tool": "upsert_place",
+   "summary": "New place: Cellar of the Drowned Bell"
+  },
+  {
+   "tool": "quest",
+   "summary": "Lead: Crates in the night"
+  }
+ ],
+ "choice": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Joren",
+    "present": true,
+    "relation": {
+     "note": "The innkeeper. He stepped between me and the back passage when I followed the drag marks.",
+     "group": "neutral"
+    },
+    "important": true,
+    "description": "Innkeeper of the Drowned Bell: broad, grey-stubbled, a bar rag always in hand. He keeps the bar and watches the door."
+   }
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Joren",
+     "Ilsa Venn"
+    ],
+    "npcRefused": true,
+    "sceneKinds": [
+     "exploration",
+     "mystery",
+     "conversation"
+    ],
+    "threadRefs": [
+     "crates"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [],
+ "failure": null,
+ "errors": []
+}

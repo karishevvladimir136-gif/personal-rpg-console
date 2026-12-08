@@ -1,0 +1,209 @@
+{
+ "id": "a12-temper-the-axe",
+ "amendment": "12 (thing's record)",
+ "what": "«temper her axe with the fluid» → an Arcana check → the property on the record",
+ "input": "I temper her axe with the fluid.",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 59416,
+ "narration": "Karlach looks at the vial, then at you. Then she lifts the greataxe off her knees and lays it on the table with a thud that rattles the mugs. \"If it explodes, I want it on record that I said yes.\" She leans in and turns the edge toward the firelight for you.\n\nThe script on the stopper is old forge-cant, a smith's prayer written backwards. You read it the way you'd read a recipe. Draw the fluid along the edge, cold steel only, and say the closing words before it stops steaming. You thumb out the stopper and the smell of hot iron fills the corner.",
+ "paragraphs": 2,
+ "words": 107,
+ "checks": [
+  {
+   "kind": "skill",
+   "reason": "Arcana: temper Karlach's greataxe with the hellblood before it stops steaming",
+   "actor": "Ilsa Venn",
+   "dice": [
+    17
+   ],
+   "kept": 17,
+   "modifier": 9,
+   "total": 26,
+   "dc": 13,
+   "success": true,
+   "natural": null,
+   "addends": [
+    {
+     "kind": "sheet",
+     "basis": "sheet: Arcana +7",
+     "value": 7,
+     "source": "Arcana"
+    },
+    {
+     "kind": "fiction",
+     "value": 2,
+     "source": "the forge-cant on the stopper, read in full"
+    }
+   ],
+   "damage": null
+  }
+ ],
+ "changes": [
+  {
+   "tool": "roll",
+   "summary": "Arcana: temper Karlach's greataxe with the hellblood before it stops steaming: 26 vs 13 — success"
+  },
+  {
+   "tool": "advance_time",
+   "summary": "Time passes: 10 minutes"
+  },
+  {
+   "tool": "item",
+   "summary": "Used: Vial of hellblood"
+  },
+  {
+   "tool": "item",
+   "summary": "Changed: Karlach's Greataxe → Hell-tempered Greataxe · +1d4 fire, magical"
+  }
+ ],
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true,
+   "arguments": {
+    "kind": "skill",
+    "skill": "Arcana",
+    "reason": "Arcana: temper Karlach's greataxe with the hellblood before it stops steaming",
+    "bonuses": [
+     {
+      "value": 2,
+      "source": "the forge-cant on the stopper, read in full"
+     }
+    ],
+    "formula": "1d20",
+    "actorRef": "Ilsa Venn",
+    "difficulty": "hard",
+    "visibility": "player"
+   }
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true,
+   "arguments": {
+    "action": "consume",
+    "reason": "Drawn along Karlach's greataxe to temper it",
+    "itemRef": "Vial of hellblood"
+   }
+  },
+  {
+   "name": "item",
+   "ok": true,
+   "arguments": {
+    "name": "Hell-tempered Greataxe",
+    "rule": {
+     "damage": "1d4",
+     "property": "magical",
+     "damageType": "fire"
+    },
+    "action": "modify",
+    "rarity": "magic",
+    "reason": "Tempered with the hellblood; the forge-cant rite took",
+    "itemRef": "Greataxe",
+    "properties": "1d12+4 slashing, heavy, two-handed; magical; +1d4 fire on a hit",
+    "description": "Karlach's greataxe, tempered by Ilsa with the cult's hellblood at the Drowned Bell. The edge is black, with a line of ember-light in the grain that brightens in Karlach's grip. Her infernal engine thrummed when it took."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Karlach",
+    "sheet": {
+     "attacks": [
+      "Hell-tempered Greataxe +7, 1d12+4 slashing +1d4 fire"
+     ]
+    },
+    "reason": "Her greataxe was tempered with hellblood"
+   }
+  },
+  {
+   "name": "upsert_character",
+   "ok": true,
+   "arguments": {
+    "ref": "Joren",
+    "present": true
+   }
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Karlach",
+     "Joren"
+    ],
+    "sceneKinds": [
+     "mystery",
+     "quiet"
+    ],
+    "nextTension": "tense",
+    "playerLikes": "Puts found magic straight to use on a companion's gear instead of holding it back to study.",
+    "playerMoment": false
+   }
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "arguments": {
+    "spotlight": [
+     "Ilsa Venn",
+     "Karlach",
+     "Joren"
+    ],
+    "sceneKinds": [
+     "mystery",
+     "quiet"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "unrecorded": [],
+ "things": [
+  {
+   "name": "Hell-tempered Greataxe",
+   "mechanics": "1d12+4 slashing, heavy, two-handed; magical; +1d4 fire on a hit"
+  },
+  {
+   "name": "Vial of hellblood",
+   "mechanics": "unknown; old scripts on the stopper speak of tempering steel"
+  }
+ ],
+ "failure": null,
+ "errors": []
+}
