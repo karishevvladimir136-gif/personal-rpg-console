@@ -370,3 +370,15 @@ region to the budget, PNGs on the GPU; $0). What stays for round 3: the amendmen
 (the verdict-like told outcome; the companion's tic once a scene), DM_PROMPT_DIET_1 proper (from the Part 3 table),
 TOKENS for the fight's room view, CODE_AUDIT_FABLE_1 before the show.
 
+## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
+
+«Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
+оно часто интересные моменты находило, неочевидные.» After MERGE_ROUND_2, beside the owner's own game: a player
+model (Opus; a second run with Astra for the contrast) with a persona and a goal, **not told the ten test items** —
+only «play, and after every turn write down anything odd: what did not match the records, where the DM decided for
+you, what was not told, where the language stumbled»; 50 turns on a synthetic campaign shaped like the owner's (a
+river port, a clerk, a companion, a boat), the DM on the round-2 layer, at least one fight inside; outputs: the
+player's turn-by-turn notes, its closing feedback, and apart from it a Haiku tally of the ten items and the eight
+language lines, so the player's feel sits beside the numbers. Ceiling ≈ $15 (50 DM turns + 50 player turns + the
+tally) — said in advance. Its findings join the owner's from his first fight in round 3.
+
