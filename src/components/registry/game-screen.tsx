@@ -32,6 +32,7 @@ import { GameplayCombat } from "../gameplay-combat";
 import { SessionPendingCompanion } from "../session-memory";
 import { currentFrameTurnId, FramesPanel, useOpeningFrame } from "./live-frames";
 import { DrawFrameButton, FramesSwitch, OpeningBatchLine } from "./frames-switch";
+import { PictureComposer } from "./picture-composer";
 import { SessionEnd } from "./session-end";
 import { useAddressee, useTurnAftermath } from "./turn-aftermath";
 import { useSessionMemory } from "../session-memory-runtime";
@@ -225,6 +226,8 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
       {/* VIEWS_1 item 9: a one-off — draws this turn's frame, changes no setting; works with frames «on request» too
           (MERGE_ROUND_1 item 4: the same button on every layout). */}
       <DrawFrameButton turnId={frameTurnId} disabled={!!preview} />
+      {/* PICTURE_COMPOSER_1: a picture composed by hand from the scene's records — a frame of this turn. */}
+      <PictureComposer data={data} play={play} live={live} where="tools" />
       {!preview && <FramesSwitch />}
       {(dmSettings?.depth || preview) && (
         // FIX_S4 item 6: the toggle says plainly whether it is on.

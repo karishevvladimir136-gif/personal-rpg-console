@@ -13,7 +13,9 @@ export type PicturesAction =
   /** MAPS_2 Part 2: the open fight's foe kinds without a token picture. */
   | "pictures.kinds"
   /** ENGINE_2D_3A: «The look of this world» — three candidates from the owner's words; the pick saved as the campaign style. */
-  | "pictures.look.candidates" | "pictures.look.save";
+  | "pictures.look.candidates" | "pictures.look.save"
+  /** PICTURE_COMPOSER_1: a picture composed by hand from the scene's records. */
+  | "pictures.compose";
 export type PicturesTransport = {
   board: (campaignId: string) => Promise<PictureBoard>;
   send: (action: PicturesAction, campaignId: string, input: unknown) => Promise<unknown>;

@@ -61,6 +61,9 @@ export type FrameBrief = {
   style: string;
   /** Only when the scene itself needs readable writing (a sign the narration quotes). */
   allowText?: boolean;
+  /** PICTURE_COMPOSER_1: the hand's one free line (mood or composition), said right after the scene as the director's
+   * note the shot follows. Absent everywhere else, so every other prompt is unchanged. */
+  note?: string | null;
 };
 
 /** The fixed reference order: each referenced person's face then figure (the hero first, in brief
@@ -123,8 +126,10 @@ export function compileFramePrompt(brief: FrameBrief, family: PromptFamily): str
   const where = clean(shot.where);
   const place = [where, time].filter(Boolean).join(", ");
   const setting = place ? `The setting: ${place}${weather ? `; ${weather}` : ""}` : weather ? `The weather: ${weather}` : "";
+  const note = clean(brief.note);
   const scene = [
     `A cinematic story illustration of one moment: ${clean(shot.action)}.`,
+    note ? `Director's note — the shot follows it: ${note}.` : "",
     setting ? sentence(setting) : "",
     shot.mood ? sentence(`Light and mood: ${shot.mood}`) : "",
     sentence(`Camera: ${shot.angle || "medium shot"}`),
@@ -259,6 +264,8 @@ export function compileRecordsFrame(input: {
   references: { id: string; role: ReferenceRole; entityId?: string | null; item?: string }[];
   maxReferences: number;
   worldMinutes?: number | null;
+  /** PICTURE_COMPOSER_1: the hand's free line as the director's note (see FrameBrief.note). */
+  note?: string | null;
 }): { prompt: string; referenceIds: string[] } {
   const people: BriefPerson[] = input.people.map((row, index) => {
     const hero = row.entity?.kind === "player";
@@ -279,6 +286,7 @@ export function compileRecordsFrame(input: {
   const prompt = compileFramePrompt({
     shot: input.shot, people, references, style: input.style,
     clock: input.worldMinutes === undefined || input.worldMinutes === null ? null : { timeOfDay: timeOfDay(input.worldMinutes) },
+    ...(input.note ? { note: input.note } : {}),
   }, promptFamily(input.modelId));
   return { prompt, referenceIds: references.map((row) => row.id) };
 }

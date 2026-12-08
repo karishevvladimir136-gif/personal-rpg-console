@@ -9,6 +9,7 @@ import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import { defaultPicturesTransport, type PicturesAction, type PicturesTransport } from "@/lib/ui/pictures-client";
 import { emptyPictureBoard, frameCaptionOf, frameFor, framesOfTurn, frameStatusText, openingAnchorTarget, pictureUrl, styleReferenceUrl, type PictureBoard, type PictureStyle, type PublicPicture } from "@/lib/visual-frame/pictures";
 import { firstParagraph, isKeyMoment, outOfGameOnly } from "@/lib/visual-frame/shot";
+import { PictureComposer } from "./picture-composer";
 import { registry as r, useCopy } from "./primitives";
 import f from "./live-frames.module.css";
 
@@ -270,6 +271,8 @@ export function FramesPanel({ data, play, live, chronicleHref, stage = false }: 
             <RefreshCw size={16} aria-hidden="true" />{shown || hiddenOnly ? c("Перерисовать", "Redraw") : c("Нарисовать кадр", "Draw a frame")}
           </button>
         )}
+        {/* PICTURE_COMPOSER_1: the hand's own frame of this turn (its «Redraw» keeps the panel's choices). */}
+        <PictureComposer data={data} play={play} live={live} where="panel" />
         {currentId && shown && (
           <input type="text" className={f.comment} value={comment} maxLength={300} disabled={pending || pictures.preview || current?.drawing} data-testid="redraw-comment"
             placeholder={c("Что изменить: «сделай ночь», «он без шлема»…", "What to change: «make it night», «no helmet»…")}

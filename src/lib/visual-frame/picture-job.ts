@@ -8,6 +8,7 @@ import { isUuid } from "../persistence/validation.ts";
 import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, generateFalImage, isContentRefusal, softenPrompt, type FalImageModelId, type FalReference } from "./fal-image.ts";
 import { generateOpenAIImage, type OpenAIImageModelId } from "./openai-image.ts";
 import { isOpenAIPictureModel, maxReferencesFor, parsePicture, pictureSizeFor, type PictureComposition, type PictureSubjectKind, type PictureTier, type PictureTrigger, type PublicPicture } from "./pictures.ts";
+import { composedSizeOf } from "./composer.ts";
 
 export type PictureRpcAction = "read" | "settings.save" | "style.save" | "style.activate" | "style.clear" | "picture.create" | "picture.update" | "picture.hide" | "picture.private" | "style.private" | "picture.brief" | "profile.save" | "picture.review";
 export type PictureJobContext = {
@@ -101,8 +102,9 @@ type Drawn = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "ima
 /** One request to whichever provider serves the model: fal's queue or OpenAI's images API. The
  * price comes back with the picture (fal at its list price, OpenAI from the reply's usage), so the
  * ledger and the daily cap see both the same way. */
-async function draw(model: string, prompt: string, composition: PictureComposition, references: FalReference[], options: PictureJobOptions): Promise<Drawn> {
-  const size = pictureSizeFor(model, composition);
+async function draw(model: string, prompt: string, composition: PictureComposition, references: FalReference[], options: PictureJobOptions, shot: unknown = null): Promise<Drawn> {
+  // PICTURE_COMPOSER_1: a composed picture is drawn at the aspect the hand chose (kept in its private shot)
+  const size = composedSizeOf(shot, model) ?? pictureSizeFor(model, composition);
   if (isOpenAIPictureModel(model)) {
     const [width, height] = FAL_SIZES[size];
     const result = await generateOpenAIImage(options.openAIApiKey ?? "", {
@@ -136,7 +138,7 @@ export async function runPictureJob(ctx: PictureJobContext, pictureId: string, o
   try {
     const references: FalReference[] = picture.referenceIds.length ? await loadReferences(ctx, picture.referenceIds) : [];
     const model = picture.model;
-    const call = (prompt: string, drawWith = model) => draw(drawWith, prompt, picture.composition, references, options);
+    const call = (prompt: string, drawWith = model) => draw(drawWith, prompt, picture.composition, references, options, picture.shot);
     let result: Drawn;
     try {
       result = await call(picture.prompt);

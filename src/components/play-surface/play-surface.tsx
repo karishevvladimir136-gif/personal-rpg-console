@@ -54,6 +54,7 @@ import { useTurnChoice } from "./choice-chips";
 import { NarrationNamesProvider, StoryText } from "../narration-names";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { SceneThumb, StoryPartyCards, StoryTools } from "./story-rail";
+import { aspectRatio, PictureComposer, type ComposedPicture } from "../registry/picture-composer";
 import { useStyleLook } from "./use-style-look";
 import { mapRefKey } from "@/lib/live2d/engine/lifecycle";
 import { activeStyle } from "@/lib/visual-frame/pictures";
@@ -276,6 +277,16 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [sceneOpen]);
+  // PICTURE_COMPOSER_1: a composed picture opens over the story as the scene does (Esc or × closes it; it stays in its turn)
+  const [composed, setComposed] = useState<ComposedPicture | null>(null);
+  useEffect(() => {
+    if (!composed) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setComposed(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [composed]);
+  const storyComposer = story
+    ? <PictureComposer data={data} play={play} live={liveView} where="story" className={s.toolChip} onQueued={(next) => { setSceneOpen(false); setComposed(next); }} /> : null;
   const [drawer, setDrawer] = useState<"journal" | "sheet" | null>(null);
   const [drawn, setDrawn] = useState<string | null>(null);
   const [ready, setReady] = useState<string | null>(null);
@@ -568,7 +579,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
                 beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls}
                 sendRequest={sendRequest}
                 inputTools={<>
-                  {story && <StoryTools campaignId={campaignId} dmSettings={dmSettings} settingsHref={href("settings")} savesHref={href("saves")} canSend={!busy} onContinue={() => sendSentence(c("Продолжай.", "Continue."))} />}
+                  {story && <StoryTools campaignId={campaignId} dmSettings={dmSettings} settingsHref={href("settings")} savesHref={href("saves")} composer={storyComposer} canSend={!busy} onContinue={() => sendSentence(c("Продолжай.", "Continue."))} />}
                   <span className={s.frameTools} data-testid="surface-frame-tools"><DrawFrameButton turnId={frameTurnId} className={s.toolChip} /><FramesSwitch /></span>
                 </>} />
             )}
@@ -606,6 +617,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           </div>
         </div>
       )}
+      {story && composed && <ComposedOverlay composed={composed} onClose={() => setComposed(null)} />}
       {drawer && (
         <aside className={s.drawer} aria-label={drawer === "journal" ? c("Журнал", "Journal") : c("Лист героя", "Hero sheet")} data-testid={`drawer-${drawer}`}>
           <div className={s.drawerHead}>
@@ -623,6 +635,31 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           )}
         </aside>
       )}
+    </div>
+  );
+}
+
+/** PICTURE_COMPOSER_1: the composed picture over the story, as the scene opens — drawing, then the picture at its own size,
+ * its caption; × or Esc or a click beside it closes it (the frame stays in its turn). */
+function ComposedOverlay({ composed, onClose }: { composed: ComposedPicture; onClose: () => void }) {
+  const c = useCopy();
+  const pictures = usePictures();
+  const picture = pictures?.board.pictures.find((row) => row.id === composed.pictureId) ?? null;
+  const url = picture?.status === "ready" && pictures ? pictures.urlFor(picture) : null;
+  const ratio = picture?.width && picture.height ? picture.width / picture.height : aspectRatio(composed.aspect);
+  return (
+    <div className={s.sceneOverlay} role="dialog" aria-modal="true" aria-label={c("Составленный кадр", "The composed picture")} data-testid="story-composed"
+      data-status={picture?.status ?? "queued"} data-ready={url ? "1" : "0"} onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className={s.sceneFrame} style={{ aspectRatio: `${ratio}`, width: `min(100%, calc((100dvh - 180px) * ${ratio}))` }}>
+        {url
+          // eslint-disable-next-line @next/next/no-img-element -- short-lived authenticated URLs
+          ? <img className={s.composedImage} src={url} alt={picture?.caption ?? c("Составленный кадр", "The composed picture")} />
+          : <div className={r.drawing} style={{ width: "100%", height: "100%" }} role="img" aria-label={c("Кадр рисуется", "The picture is being drawn")}>
+            {picture?.status === "failed" ? c("Кадр не вышел — можно нарисовать снова.", "The picture failed — you can draw it again.") : c("кадр рисуется…", "drawing the picture…")}
+          </div>}
+        {picture?.caption && url && <span className={s.composedCaption}>{picture.caption}</span>}
+        <button type="button" className={s.sceneClose} data-testid="story-composed-close" autoFocus onClick={onClose} aria-label={c("Закрыть кадр (Esc)", "Close the picture (Esc)")}>×</button>
+      </div>
     </div>
   );
 }
