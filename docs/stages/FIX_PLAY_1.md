@@ -70,6 +70,11 @@ The owner's claim is a regression: «раньше было лучше». Do not 
    the register and voice blocks, the same four turns, scored the same way; the text goes into the fixture and the
    report as the owner pasted it (his call, 00:02: «это же инструкция просто»). 4 calls ≈ $0.9. (e) against (f) tells
    whether the words matter or only the brevity.
+   **The owner's hypothesis (00:04), the one the table tests first:** the competitor is a thin instruction over the
+   model and reads like a BG3 script; ours is ≈ 9.5k tokens of layer-1 plus ≈ 6k of tool descriptions and ≈ 14k of
+   schema before the story begins — «может, мы просто перегружаем DM-модель, и её клинит». So every variant's row
+   carries **the instruction mass in tokens** (the system blocks before the story, measured, not estimated), and
+   the report plots readability against mass.
 8. **Score each answer** on five lines, by the stage's own reading and by one Haiku pass with the rubric (≈ $0.2):
    whole sentences in speech (no fragment runs: «Might keep them off. Might bring them in to look.»); no invented
    idiom (a phrase a dictionary does not hold: «it's my name on the next line»); no dialect contractions («I'll
