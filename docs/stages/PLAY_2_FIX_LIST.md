@@ -158,6 +158,9 @@ machine (RTX 5070, Edge):
   glyph). The plan already lists spells after items (`spellSubjects`, one picture per spell id), but at one per turn
   they never come. The opening batch includes the spells of the hero and the companions, after the items — ≈ 22
   more pictures ≈ $0.90 for this hero; under the daily cap, so the cap setting is shown beside the batch line.
+- The «draw a frame» button at the ribbon's foot switched the frames setting to «every» instead of drawing one
+  frame (23:28: «я нажал один раз, и оно теперь каждый ход генерит»). The button is a one-off; the setting is a
+  labelled control beside it («Frames: every turn / on request»), never changed by the button.
 
 ## F. The DM layer — [DM_PROMPT_DIET_1 first, then ROLL_CHECK_1]
 
@@ -214,6 +217,19 @@ machine (RTX 5070, Edge):
   what I said you could ask»). Their source is the voice layer — a «terse» speech profile read as «speak in
   fragments». Rule for DM_PROMPT_DIET_1: **terse is not elliptical** — a short line is still a whole sentence,
   understood on first read; the fixture turn is this NPC's two lines, one right and one wrong.
+- **Turns 5–6 (23:22–23:28).** «i dance like crazy» — item 2 (a loud act with people about → the world reacts) and
+  item 7 (an improvised, absurd action → played, not refused) both passed: the clerk watches three seconds, «I'll
+  not put that in the book», leaves fast for the gate without looking back; the companion, loud enough to carry:
+  «you've just told them we're here, and that we're mad … Might keep them off. Might bring them in to look»; the
+  notice bell stopped, past half seven, fog up the quay steps. Then the rod's daily fireball over the canal («the
+  needle in the gauge drops back») — a forty-foot hole in the fog, the reach of the canal seen for two heartbeats;
+  the turn frame drew it (the hero consistent to the goggles and the rod). **To check on the sheet:** the «Furnace
+  Heart fireball (daily)» counter must now be spent (items 8–9: a use lands on the record).
+- **The language the owner keeps calling «не очень»** — hypothesis to confirm with him on one line: not errors
+  but **period British idiom** («I'll not», «by the light, it's past half seven», «sidings») plus the clipped
+  fragments above. Colour for a native reader, friction on every second line for a non-native one. If confirmed:
+  the register setting gets a dialect axis — *plain = neutral English, no dialect contractions, whole sentences*;
+  «period British» a separate switch, off by default; the voice samples re-read for it.
 
 ## G. Order after the game
 
