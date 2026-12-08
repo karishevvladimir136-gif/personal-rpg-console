@@ -8,30 +8,30 @@ import { readFileSync } from "node:fs";
 import { speakerOf } from "../src/components/play-surface/ribbon-model.ts";
 
 const source = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
-const people = [{ id: "edric", name: "Edric Vane" }, { id: "tamsin", name: "Tamsin Hale" }, { id: "ilsa", name: "Landlady Ilsa" },
-  { id: "corwin", name: "Corwin Hale" }, { id: "doyle", name: "Sergeant Doyle" }, { id: "thorne", name: "Mr. Thorne" }, { id: "marta", name: "Марта Кожевник" }, { id: "tamsin-ru", name: "Тамсин Хейл" }];
+const people = [{ id: "edric", name: "Edric Vane" }, { id: "brenna", name: "Brenna Holt" }, { id: "ilsa", name: "Landlady Ilsa" },
+  { id: "corwin", name: "Corwin Hale" }, { id: "doyle", name: "Sergeant Doyle" }, { id: "thorne", name: "Mr. Thorne" }, { id: "marta", name: "Марта Кожевник" }, { id: "brenna-ru", name: "Бренна Холт" }];
 const who = (paragraph, previous = "") => speakerOf(paragraph, previous, people)?.id ?? null;
 
 test("any person on record speaks: a companion, an NPC by first name, by surname, by the word past the title", () => {
-  assert.equal(who("Tamsin rests a hand on the halberd. «We go down quiet, or not at all.»"), "tamsin");
+  assert.equal(who("Brenna rests a hand on the halberd. «We go down quiet, or not at all.»"), "brenna");
   assert.equal(who("Ilsa slides a cup across. «Barges are late,» she says."), "ilsa", "«Landlady Ilsa» is named «Ilsa»");
   assert.equal(who("Doyle taps the crate. «Not a railwayman's knot.»"), "doyle", "«Sergeant Doyle» is named «Doyle»");
   assert.equal(who("Thorne looks up from the ledger. «It does not add up.»"), "thorne");
   assert.equal(who("— Не сходится, — говорит Марта."), "marta");
   assert.equal(who("Марту передёргивает. «Не сходится, барин.»"), "marta", "Russian names decline");
-  assert.equal(who("Edric says: «Let's go now.»", "Tamsin turns to you."), "edric", "the hero is named too — never put on the one named before");
+  assert.equal(who("Edric says: «Let's go now.»", "Brenna turns to you."), "edric", "the hero is named too — never put on the one named before");
 });
 
 test("the name the sentence acts on is not the speaker; a line led by «she» is the one named before; no guess otherwise", () => {
   assert.equal(who("She glances at Corwin's table, then at the door. «Ask the Counting House.»"), null, "VIEWS_1's turn: Ilsa speaks, Corwin is looked at");
   assert.equal(who("She glances at Corwin's table. «Ask the Counting House.»", "Ilsa wipes the counter."), "ilsa");
   assert.equal(who("Ilsa snorts at Corwin. «Paper buys rum, love.»"), "ilsa");
-  assert.equal(who("«Wait for it,» Tamsin says to Doyle."), "tamsin");
-  assert.equal(who("Тамсин поворачивается к Марте. «Пойдём, пока светло.»"), "tamsin-ru");
-  assert.equal(who("Tamsin and Doyle exchange a look. «Now, then.»"), null, "two who act: no guess");
-  assert.equal(who("«North, by the canal.»", "«Where to?» Tamsin asks."), null, "a reply after another line of speech: no guess");
-  assert.equal(who("«The stairs, or the chute.»", "Tamsin turns to you."), "tamsin", "named in the paragraph before");
-  assert.equal(who("The cellar is quiet.", "Tamsin turns to you."), null, "no speech, no chip");
+  assert.equal(who("«Wait for it,» Brenna says to Doyle."), "brenna");
+  assert.equal(who("Бренна поворачивается к Марте. «Пойдём, пока светло.»"), "brenna-ru");
+  assert.equal(who("Brenna and Doyle exchange a look. «Now, then.»"), null, "two who act: no guess");
+  assert.equal(who("«North, by the canal.»", "«Where to?» Brenna asks."), null, "a reply after another line of speech: no guess");
+  assert.equal(who("«The stairs, or the chute.»", "Brenna turns to you."), "brenna", "named in the paragraph before");
+  assert.equal(who("The cellar is quiet.", "Brenna turns to you."), null, "no speech, no chip");
   assert.equal(who("«Not a railwayman's knot,» the sergeant says."), null, "a title alone does not tell two people apart");
 });
 

@@ -204,7 +204,7 @@ test("items 6–9 on the loop: a wand filed as an accessory is stored as a focus
       { name: "item", arguments: { action: "equip", itemRef: "wand" } },
       { name: "upsert_character", arguments: { ref: c.hero, reason: "the morning's preparation", sheet: { preparedMax: 1, spells: [{ name: "Shield", level: 1, prepared: true }] } } },
       { name: "upsert_character", arguments: { ref: c.hero, reason: "one more", sheet: { spells: [{ name: "Magic Missile", level: 1, prepared: true }] } } },
-      { name: "upsert_character", arguments: { localKey: "tamsin", name: "Tamsin Hale", kind: "companion", party: true, present: true, hp: 58, maxHp: 58,
+      { name: "upsert_character", arguments: { localKey: "brenna", name: "Brenna Holt", kind: "companion", party: true, present: true, hp: 58, maxHp: 58,
         sheet: { role: "Fighter", level: 7, skills: ["Perception +4"] } } },
       time(), finish()] }]);
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
@@ -224,7 +224,7 @@ test("items 6–9 on the loop: a wand filed as an accessory is stored as a focus
     assert.equal(sheets[1].result.ok, false, "the 2nd prepared spell over a maximum of 1 is refused");
     assert.match(sheets[1].result.reason, /prepares at most 1 spells; this call leaves 2 prepared/);
     assert.deepEqual(hero.character_sheet.spells.map((spell) => [spell.name, spell.prepared]), [["Shield", true]]);
-    const tamsin = await c.f.one("select character_sheet from public.rpg_entities where campaign_id=$1 and name='Tamsin Hale'", [c.cid]);
-    assert.equal(tamsin.character_sheet.role, "Fighter");
+    const brenna = await c.f.one("select character_sheet from public.rpg_entities where campaign_id=$1 and name='Brenna Holt'", [c.cid]);
+    assert.equal(brenna.character_sheet.role, "Fighter");
   } finally { await c.f.db.close(); }
 });

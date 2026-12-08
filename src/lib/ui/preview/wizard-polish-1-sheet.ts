@@ -65,7 +65,7 @@ export function polishSheetSnapshot(): CampaignSnapshot {
       spells: POLISH_SPELLS, preparedMax: 15 }),
   };
   const companion: Entity = {
-    ...hero, id: POLISH_SHEET_IDS.companion, kind: "companion", name: "Tamsin Hale", hp: 58, max_hp: 58, conditions: [],
+    ...hero, id: POLISH_SHEET_IDS.companion, kind: "companion", name: "Brenna Holt", hp: 58, max_hp: 58, conditions: [],
     details: "A broad-shouldered woman with a cropped grey braid and a halberd she calls the Gate. A veteran fighter of the yard watch; owes the hero a debt she will not name.",
     // The record keeps the skill bonus as a stat (the companion's stat block) — the plate shows passive perception from it.
     stats: { perception: 4 }, resources: { second_wind: 1, second_wind_max: 1, action_surge: 1, action_surge_max: 1 },
@@ -110,7 +110,7 @@ export function polishSheetSnapshot(): CampaignSnapshot {
     quests: firstPage,
     entities: [made, companion, ...base.entities.filter((row) => row.id !== hero.id && row.kind !== "companion")],
     storages: [...base.storages.map((row) => (row.id === POLISH_SHEET_IDS.heroBag ? { ...row, name: "Edric's satchel" } : row)),
-      { id: POLISH_SHEET_IDS.companionBag, campaign_id: base.campaign.id, revision: 1, updated_at: base.campaign.updated_at, name: "Tamsin's pack", kind: "companion", entity_id: companion.id }],
+      { id: POLISH_SHEET_IDS.companionBag, campaign_id: base.campaign.id, revision: 1, updated_at: base.campaign.updated_at, name: "Brenna's pack", kind: "companion", entity_id: companion.id }],
     items: [...base.items.filter((row) => row.owner_entity_id !== hero.id), ...things],
   };
 }
