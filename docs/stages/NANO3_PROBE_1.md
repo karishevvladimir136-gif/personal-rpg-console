@@ -4,7 +4,8 @@ Google released **Nano Banana 3** on 2026-12-08 (API id `gemini-nano-banana-3`; 
 half; layers — background / objects / text with the hidden parts filled; object-level edits by tap, doodle or prompt;
 recolour by hex; transparent backgrounds; consistency across several references and across edits; SVG out). The
 announcements say nothing about structure control (a sketch or a depth map held while painting), which is what our
-«the engine plans, the painter colours» path needs most (ENGINE_2D_3C: Sunburst strays from the sketch). Three of its
+«the engine plans, the painter colours» path needs most (ENGINE_2D_3C: Sunburst holds the sketch at a median 1.3 %
+displacement, Nano Banana Pro at 8.9 % — the bar Nano 3 has to clear is Sunburst's, not Nano Pro's). Three of its
 features land on our open problems anyway: layers could give **where the things are in a painting** (PINS without a
 vision pass), transparent backgrounds give **cut-out tokens and props**, an object edit gives **a lasting change of a
 place** for one edit's price. The owner (12:15): «поддерживаю». This stage measures; it changes no product code.
@@ -41,7 +42,7 @@ list at the end is answered in the planner's room: write it and stop.
    paintings of the same places from 3C.
 3. The measure, the same as 3C's: the pins' cells against the painting — each hotspot found by hand-and-eye on a contact
    sheet (and by Part B's layers where they work): how many of the sketch's things are where the sketch put them; a
-   count per picture and a mean per model. The question in one line: *does Nano 3 keep the plan better than Sunburst?*
+   count per picture and a mean per model. The question in one line: *does Nano 3 keep the plan at least as well as Sunburst (median ≤ 1.3 %, nothing lost)?*
 4. If the API offers any structure, mask or «keep layout» parameter (read the docs on the day; the announcements name
    masks as an input), run six of the twelve with it and report separately.
 

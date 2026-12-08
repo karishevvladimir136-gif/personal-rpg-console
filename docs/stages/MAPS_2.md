@@ -18,6 +18,13 @@ files), Part 3 ≤ $1.5 (real-DM proofs); OpenRouter pinned, keys by name, never
 the owner» list is answered in the planner's room: write it and stop.
 
 ## Part 1 — PINS: the pins by the painting (≤ $1)
+0. **First, the mapping, not the painter.** ENGINE_2D_3C measured GPT Image 2.5 Sunburst holding the sketch at a median
+   displacement of 1.3 % (3 of 35 things lost) against Nano Banana Pro's 8.9 % (11 lost) — so a pin in the canal where the
+   office is painted on the bank (the owner's game, 22:53) is more likely **our sketch-cell → painting-point mapping**
+   (the grid's perspective, the painting's crop or aspect) than the painter. Before any vision pass: on 3C's twelve
+   fixtures, whose measure gives each thing's found point, compare the pin the app would place with the measured point;
+   if the error is systematic (a scale, an offset, a perspective term), fix the mapping and re-measure — the vision pass
+   then corrects only the remainder. The report says which it was.
 1. After a painting lands, **a vision pass** (Haiku with the image; one call per painting) locates each hotspot by its
    name and record line in the painting — «where is the tally office?» → a normalised point and a confidence — and
    moves the pin; a pin the pass cannot find stays on the sketch cell and is marked «approx.» in its card. The same

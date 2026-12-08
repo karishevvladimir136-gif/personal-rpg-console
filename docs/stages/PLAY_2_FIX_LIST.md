@@ -112,8 +112,9 @@ machine (RTX 5070, Edge):
   scroll (the place's top-down with coordinate rulers, a scene thumbnail, the party) — the F&F form, which he called
   clean and unburdened. A fourth layout «Story» → VIEWS_1 Part 5.
 - **Map pins land on the wrong objects of the painting** (the office pin in the canal, the stack pin on the viaduct;
-  the Map page, 22:53): pins keep the sketch's grid cells, the painter moves things — the 3C finding again (Sunburst
-  strays from the sketch). Fix — its own small stage **[PINS_1]**, after SHADER_DIET_1, before the show, ≤ $1: after
+  the Map page, 22:53): pins keep the sketch's grid cells, the painter moves things — *corrected 12-08 12:2x: 3C
+  measured Sunburst holding the sketch at a median 1.3 % (Nano Pro 8.9 %), so the likelier cause is our cell →
+  painting-point mapping; MAPS_2 Part 1 checks the mapping first.* Fix — its own small stage **[PINS_1]**, after SHADER_DIET_1, before the show, ≤ $1: after
   a painting lands, a vision pass (Haiku, one call, ~$0.01) locates each hotspot by name in the painting and moves
   its pin; a pin the pass cannot find stays on the sketch cell and is marked «approx.»; the same pass moves the game
   screen's rings; proven on the twelve paintings of ENGINE_2D_3C/MERGE_PLAY_2 plus the owner's. The other way —
