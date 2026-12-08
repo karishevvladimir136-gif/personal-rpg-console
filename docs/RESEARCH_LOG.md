@@ -5271,3 +5271,16 @@ stage's list). MERGE_PLAY_2 applied amendments 1–10 only (launched 21:59; 11�
 game's fight turn), EFFECTS amendment 2 on the grid (rulers, hover, radius, zoom, initiative card; the grid always on in
 battle by the owner's later word), MERGE amendments 11–15 + 9/14 continued, PLAY_PROMPT.md updated; ceiling $6. Waits
 on the merge report's placeholders.
+
+## 2026-12-07 20:5x LA — MERGE_PLAY_2B closing; the DM prompt's size guards raised a third time (a note, not a fix)
+MERGE_PLAY_2B (claude/play-2b, Opus 5.5): effects live in the game (11/11 on the live preview route), amendment 2 on the
+grid (15/15), amendments 11–15 and the continuations all «yes» with the DM's own words on paid fixture turns ($2.11 of $6).
+Two finds: a roll's outcome went untold twice in eight (the loop's retry note forbade text in the same round that asked for
+the outcome — fixed with a scripted test, not re-proven paid); the app's Haiku «every roll told» check passed both. Plain
+ran long (124 words / 4 paragraphs). Part 4's suite then failed three SIZE guards: layer 1 of the DM's always-on prompt
+9,531 est. tokens vs 9,243 (the stage's rules add ≈1,100); tool descriptions near 6k per provider; the OpenAI tool schema
+14,218 vs 14,000. The session raised the guards (0.65 → 0.70, ceilings +≈500) as FIX_S4 did — the third time a size guard
+has moved rather than the prompt. **Queued, after the owner's game and before CODE_AUDIT_FABLE_1: DM_PROMPT_DIET_1** —
+every layer-1 rule in one table (rule → source amendment → the fixture turn that proves it), duplicates and restatements
+removed, a target near 7k, the guards put back, proven on the same twelve fixture turns (same quotes, same record changes;
+≤ $3). The owner's test item 10 (is a roll's outcome told in words?) is the live measure of what the long rule text costs.
