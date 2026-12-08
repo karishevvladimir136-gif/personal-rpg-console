@@ -110,11 +110,12 @@ machine (RTX 5070, Edge):
   the hero's and companions' town-map sprite is the portrait token at 32 px, not the TOWN walker's generic pixel figure.
 - The ribbon's foot: «Changes this turn · 1» overlaps the «DESCRIBE YOUR ACTION» label (23:12) — two lines on one
   baseline.
-- **The talk mode is sticky and its label is a cipher** (23:18). After one message routed to the companion, the
-  input stays addressed to her: a line «Tamsin Reed will answer — a scene in the world: time passes and the
-  companion remembers» with a button «I speak to the world». The owner: «тоже странно». Fix: after each companion
-  exchange the input returns to the world by itself (talking to her is an exception, not a state); the address is a
-  chip on the input — «To: the world» / «To: Tamsin» — toggled by a click, no sentence of mechanics.
+- **The address chip's label is a cipher** (23:18; corrected 23:22 — the mode is not sticky: `detectAddressee`,
+  `turn-aftermath.tsx:20`, reads each draft, and the owner's second message also began «tamsin, …»). The chip says
+  «Tamsin Reed will answer — a scene in the world: time passes and the companion remembers» with «I speak to the
+  world»: a sentence of mechanics where an address belongs. Fix: a chip on the input — «To: the world» / «To:
+  Tamsin» — toggled by a click; detection stays for a pure address («Name, …» with no action), and a draft with an
+  action verb («I go», «I ask him», «I take») is a story turn whatever name it opens with.
 - The painting itself is clean on the Map page (no overlay pass there): the breakage of A(7) is the GL overlay on
   the game screen only, not the painting.
 
@@ -203,6 +204,13 @@ machine (RTX 5070, Edge):
   with an action beyond speaking («I go», «I ask him», «I take») is a **story turn**, and the story DM voices the
   companion's reply inside it; only a pure address with no action goes to the talk channel. And an out-of-game
   note is an interface line under the prose, never italic text inside it.
+  Traced (23:22): companion mode runs the **same** DM loop and instructions with one added line — «The player
+  speaks to X … The companion answers in their own voice from what they know» (`dm-loop/context.ts:845`) — which is
+  exactly why the model would not walk to Pryce: the context named it a conversation. So the elliptical lines are
+  not the channel's: Pryce's came in a story turn, Tamsin's in talk («He's told you all he's going to», «you ask me
+  what I said you could ask»). Their source is the voice layer — a «terse» speech profile read as «speak in
+  fragments». Rule for DM_PROMPT_DIET_1: **terse is not elliptical** — a short line is still a whole sentence,
+  understood on first read; the fixture turn is this NPC's two lines, one right and one wrong.
 
 ## G. Order after the game
 
