@@ -1,0 +1,549 @@
+{
+  "at": "2026-12-08T08:25:23.757Z",
+  "model": "fal-ai/flux-2/klein/9b",
+  "licence": {
+    "fal-ai/flux-2/klein/9b": {
+      "page": "https://fal.ai/models/fal-ai/flux-2/klein/9b",
+      "line": "«Commercial use» (page badge); «Your request will cost $0.006 per megapixel.»"
+    },
+    "fal-ai/flux-2/klein/9b/edit": {
+      "page": "https://fal.ai/models/fal-ai/flux-2/klein/9b/edit",
+      "line": "«Commercial use» (page badge); «Requests cost $0.011 per megapixel of input and output.»"
+    }
+  },
+  "guardUsd": 0.8,
+  "dailyCap": 20,
+  "minutes": 0.48,
+  "batch": {
+    "status": "queued",
+    "total": 13,
+    "keys": [
+      "entity:afd023d9-8eaa-56bb-9cbe-d37f8b008dcf:portrait",
+      "entity:afd023d9-8eaa-56bb-9cbe-d37f8b008dcf:figure",
+      "entity:23041e71-fba0-46fa-acef-a9d8f0479a68:portrait",
+      "entity:23041e71-fba0-46fa-acef-a9d8f0479a68:figure",
+      "location:c2f584fd-bc73-58df-88b3-81a5bb47e527:location",
+      "item:ca45ba3d-1111-4459-be9b-d68442b4c84e:item",
+      "item:3e782ca8-0949-46b6-85fb-f998fe40f919:item",
+      "item:984b057c-fbf6-47d4-ba19-ea4c4fecdf08:item",
+      "item:48b5bd76-cc79-4dbe-be34-271b27b01719:item",
+      "item:bba9cbb1-ea25-5221-b63e-a21bd28a294d:item",
+      "spell:8b66a0a8-801b-472f-a6df-7531e2b97798:spell",
+      "spell:49fb477f-bd04-4b7f-81a6-e6f242eec3b9:spell",
+      "spell:d5684f53-9ce6-4b0d-bb63-d0ed0ffc5480:spell"
+    ],
+    "leftOut": 0,
+    "order": [
+      {
+        "key": "entity:afd023d9-8eaa-56bb-9cbe-d37f8b008dcf:portrait",
+        "reason": "portrait",
+        "name": "Rowan"
+      },
+      {
+        "key": "entity:afd023d9-8eaa-56bb-9cbe-d37f8b008dcf:figure",
+        "reason": "figure",
+        "name": "Rowan"
+      },
+      {
+        "key": "entity:23041e71-fba0-46fa-acef-a9d8f0479a68:portrait",
+        "reason": "portrait",
+        "name": "Tamsin Vale"
+      },
+      {
+        "key": "entity:23041e71-fba0-46fa-acef-a9d8f0479a68:figure",
+        "reason": "figure",
+        "name": "Tamsin Vale"
+      },
+      {
+        "key": "location:c2f584fd-bc73-58df-88b3-81a5bb47e527:location",
+        "reason": "place",
+        "name": "Wayside square"
+      },
+      {
+        "key": "item:ca45ba3d-1111-4459-be9b-d68442b4c84e:item",
+        "reason": "item",
+        "name": "Courier's satchel"
+      },
+      {
+        "key": "item:3e782ca8-0949-46b6-85fb-f998fe40f919:item",
+        "reason": "item",
+        "name": "Short sword"
+      },
+      {
+        "key": "item:984b057c-fbf6-47d4-ba19-ea4c4fecdf08:item",
+        "reason": "item",
+        "name": "Coil of rope"
+      },
+      {
+        "key": "item:48b5bd76-cc79-4dbe-be34-271b27b01719:item",
+        "reason": "item",
+        "name": "Storm lantern"
+      },
+      {
+        "key": "item:bba9cbb1-ea25-5221-b63e-a21bd28a294d:item",
+        "reason": "item",
+        "name": "compass"
+      },
+      {
+        "key": "spell:8b66a0a8-801b-472f-a6df-7531e2b97798:spell",
+        "reason": "spell",
+        "name": "Light"
+      },
+      {
+        "key": "spell:49fb477f-bd04-4b7f-81a6-e6f242eec3b9:spell",
+        "reason": "spell",
+        "name": "Mage Hand"
+      },
+      {
+        "key": "spell:d5684f53-9ce6-4b0d-bb63-d0ed0ffc5480:spell",
+        "reason": "spell",
+        "name": "Shield"
+      }
+    ]
+  },
+  "profilesFirst": {
+    "drafted": [
+      {
+        "at": "2026-12-08T08:24:54.834Z",
+        "subject": "afd023d9-8eaa-56bb-9cbe-d37f8b008dcf"
+      },
+      {
+        "at": "2026-12-08T08:24:54.837Z",
+        "subject": "23041e71-fba0-46fa-acef-a9d8f0479a68"
+      }
+    ],
+    "firstPictureQueuedAt": "2026-12-08T08:24:54.853+00:00",
+    "ok": true
+  },
+  "oneAfterAnother": true,
+  "progress": {
+    "done": 13,
+    "total": 13,
+    "drawing": false
+  },
+  "spentUsd": 0.221,
+  "boardTodayUsd": 0.221,
+  "pictures": 13,
+  "runs": [
+    {
+      "pictureId": "aa5d1df1-b40c-47de-8725-b04f228b99a8",
+      "subject": "entity:afd023d9-8eaa-56bb-9cbe-d37f8b008dcf",
+      "composition": "portrait",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.494,
+      "references": null
+    },
+    {
+      "pictureId": "f3ebb4e9-aabe-4152-911e-52e471dc0f64",
+      "subject": "entity:afd023d9-8eaa-56bb-9cbe-d37f8b008dcf",
+      "composition": "figure",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.352,
+      "references": null
+    },
+    {
+      "pictureId": "fdde5c49-e7e2-40bc-8883-1dfbaffbc9ac",
+      "subject": "entity:23041e71-fba0-46fa-acef-a9d8f0479a68",
+      "composition": "portrait",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.113,
+      "references": null
+    },
+    {
+      "pictureId": "c5549979-b434-4858-b9f0-5af446c7965a",
+      "subject": "entity:23041e71-fba0-46fa-acef-a9d8f0479a68",
+      "composition": "figure",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.244,
+      "references": null
+    },
+    {
+      "pictureId": "b3ff101c-9ba7-4a37-9953-a3f7a09027c4",
+      "subject": "location:c2f584fd-bc73-58df-88b3-81a5bb47e527",
+      "composition": "location",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 1.851,
+      "references": null
+    },
+    {
+      "pictureId": "411d1c25-4e4c-40ad-b2c1-336e5328228d",
+      "subject": "item:ca45ba3d-1111-4459-be9b-d68442b4c84e",
+      "composition": "item",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.043,
+      "references": null
+    },
+    {
+      "pictureId": "463e4e63-63d6-47c6-8a6b-241c7a058941",
+      "subject": "item:3e782ca8-0949-46b6-85fb-f998fe40f919",
+      "composition": "item",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.091,
+      "references": null
+    },
+    {
+      "pictureId": "32a24856-6950-43a4-b892-13e37106e902",
+      "subject": "item:984b057c-fbf6-47d4-ba19-ea4c4fecdf08",
+      "composition": "item",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 1.701,
+      "references": null
+    },
+    {
+      "pictureId": "e908326e-25d8-4c51-a053-25f852314c1d",
+      "subject": "item:48b5bd76-cc79-4dbe-be34-271b27b01719",
+      "composition": "item",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 3.348,
+      "references": null
+    },
+    {
+      "pictureId": "1f3ad1c3-a1c3-4171-a987-8ce21aec25c2",
+      "subject": "item:bba9cbb1-ea25-5221-b63e-a21bd28a294d",
+      "composition": "item",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 1.773,
+      "references": null
+    },
+    {
+      "pictureId": "e9a05f3d-fcb2-4431-ad68-b4aea92f44ed",
+      "subject": "spell:8b66a0a8-801b-472f-a6df-7531e2b97798",
+      "composition": "spell",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.208,
+      "references": null
+    },
+    {
+      "pictureId": "9e08c8e2-2cd8-4e16-b61a-189d4871d732",
+      "subject": "spell:49fb477f-bd04-4b7f-81a6-e6f242eec3b9",
+      "composition": "spell",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.246,
+      "references": null
+    },
+    {
+      "pictureId": "1ff3dd98-6915-4e1f-b72e-238ccf3fc086",
+      "subject": "spell:d5684f53-9ce6-4b0d-bb63-d0ed0ffc5480",
+      "composition": "spell",
+      "status": "ready",
+      "error": null,
+      "costUsd": 0.017,
+      "seconds": 2.201,
+      "references": null
+    }
+  ],
+  "files": [
+    {
+      "file": "01-portrait-rowan.jpg",
+      "composition": "portrait",
+      "subject": "Rowan",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:24:54.853+00:00",
+      "readyAt": "2026-12-08T08:24:57.351+00:00"
+    },
+    {
+      "file": "02-figure-rowan.jpg",
+      "composition": "figure",
+      "subject": "Rowan",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:24:57.371+00:00",
+      "readyAt": "2026-12-08T08:24:59.725+00:00"
+    },
+    {
+      "file": "03-portrait-tamsin-vale.jpg",
+      "composition": "portrait",
+      "subject": "Tamsin Vale",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:24:59.741+00:00",
+      "readyAt": "2026-12-08T08:25:01.855+00:00"
+    },
+    {
+      "file": "04-figure-tamsin-vale.jpg",
+      "composition": "figure",
+      "subject": "Tamsin Vale",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:01.869+00:00",
+      "readyAt": "2026-12-08T08:25:04.115+00:00"
+    },
+    {
+      "file": "05-location-wayside-square.jpg",
+      "composition": "location",
+      "subject": "Wayside square",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:04.13+00:00",
+      "readyAt": "2026-12-08T08:25:05.983+00:00"
+    },
+    {
+      "file": "06-item-courier-s-satchel.jpg",
+      "composition": "item",
+      "subject": "Courier's satchel",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:05.995+00:00",
+      "readyAt": "2026-12-08T08:25:08.041+00:00"
+    },
+    {
+      "file": "07-item-short-sword.jpg",
+      "composition": "item",
+      "subject": "Short sword",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:08.051+00:00",
+      "readyAt": "2026-12-08T08:25:10.143+00:00"
+    },
+    {
+      "file": "08-item-coil-of-rope.jpg",
+      "composition": "item",
+      "subject": "Coil of rope",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:10.159+00:00",
+      "readyAt": "2026-12-08T08:25:11.863+00:00"
+    },
+    {
+      "file": "09-item-storm-lantern.jpg",
+      "composition": "item",
+      "subject": "Storm lantern",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:11.874+00:00",
+      "readyAt": "2026-12-08T08:25:15.223+00:00"
+    },
+    {
+      "file": "10-item-compass.jpg",
+      "composition": "item",
+      "subject": "compass",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:15.259+00:00",
+      "readyAt": "2026-12-08T08:25:17.035+00:00"
+    },
+    {
+      "file": "11-spell-light.jpg",
+      "composition": "spell",
+      "subject": "Light",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:17.045+00:00",
+      "readyAt": "2026-12-08T08:25:19.254+00:00"
+    },
+    {
+      "file": "12-spell-mage-hand.jpg",
+      "composition": "spell",
+      "subject": "Mage Hand",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:19.268+00:00",
+      "readyAt": "2026-12-08T08:25:21.515+00:00"
+    },
+    {
+      "file": "13-spell-shield.jpg",
+      "composition": "spell",
+      "subject": "Shield",
+      "model": "fal-ai/flux-2/klein/9b",
+      "costUsd": 0.017,
+      "createdAt": "2026-12-08T08:25:21.526+00:00",
+      "readyAt": "2026-12-08T08:25:23.728+00:00"
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-08T08:24:57.355Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "aa5d1df1-b40c-47de-8725-b04f228b99a8",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2493,
+      "providerMs": 2483,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:24:59.728Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "f3ebb4e9-aabe-4152-911e-52e471dc0f64",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b/edit",
+      "references": 1,
+      "ms": 2352,
+      "providerMs": 2308,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:01.858Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "fdde5c49-e7e2-40bc-8883-1dfbaffbc9ac",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2113,
+      "providerMs": 2105,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:04.119Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "c5549979-b434-4858-b9f0-5af446c7965a",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b/edit",
+      "references": 1,
+      "ms": 2244,
+      "providerMs": 2204,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:05.986Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "b3ff101c-9ba7-4a37-9953-a3f7a09027c4",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 1851,
+      "providerMs": 1844,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:08.043Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "411d1c25-4e4c-40ad-b2c1-336e5328228d",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2043,
+      "providerMs": 2036,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:10.146Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "463e4e63-63d6-47c6-8a6b-241c7a058941",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2091,
+      "providerMs": 2084,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:11.865Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "32a24856-6950-43a4-b892-13e37106e902",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 1701,
+      "providerMs": 1693,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:15.226Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "e908326e-25d8-4c51-a053-25f852314c1d",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 3348,
+      "providerMs": 3340,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:17.037Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "1f3ad1c3-a1c3-4171-a987-8ce21aec25c2",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 1773,
+      "providerMs": 1767,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:19.257Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "e9a05f3d-fcb2-4431-ad68-b4aea92f44ed",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2208,
+      "providerMs": 2203,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:21.518Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "9e08c8e2-2cd8-4e16-b61a-189d4871d732",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2246,
+      "providerMs": 2240,
+      "costUsdMicros": 17000
+    },
+    {
+      "at": "2026-12-08T08:25:23.731Z",
+      "event": "picture_ready",
+      "campaignId": "0cf86d60-552e-48e3-a4ce-4af496f94a64",
+      "pictureId": "1ff3dd98-6915-4e1f-b72e-238ccf3fc086",
+      "kind": "anchor",
+      "model": "fal-ai/flux-2/klein/9b",
+      "endpoint": "fal-ai/flux-2/klein/9b",
+      "references": 0,
+      "ms": 2201,
+      "providerMs": 2195,
+      "costUsdMicros": 17000
+    }
+  ]
+}
