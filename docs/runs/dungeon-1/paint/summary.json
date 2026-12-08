@@ -1,0 +1,62 @@
+{
+  "stage": "DUNGEON_1 Part 3",
+  "painter": "fal-ai/nano-banana-pro",
+  "cap": 0.9,
+  "ceiling": 6,
+  "ceilingLeftBefore": 2.95302,
+  "walkTurns": 20,
+  "levels": [
+    {
+      "depth": 1,
+      "name": "the Upper Drift",
+      "grid": {
+        "cols": 40,
+        "rows": 30,
+        "feetPerCell": 5
+      },
+      "aspect": "4:3",
+      "sketchKey": "fd31fc784c4f3304649345e1",
+      "prompt": "Repaint this sketch as a hand-painted top-down battle map, seen straight from above, for a tabletop role-playing game. The place: the Upper Drift — galleries off a main drift, the works where the ore was. Keep the layout exactly as sketched: every wall, room, passage, doorway and object stays at the same place and size. Black is solid rock; warm grey is rough-hewn floor, the browner grey a narrower worked passage; blue is standing water; speckled grey is loose rubble; brown bars are wooden doors; striped cells are stairs; a black circle is a shaft; brown blocks are carts, crates and props; dark rings are iron braziers or lamps; green specks are cave fungus; dark round blobs are boulders. Even, flat, neutral light over everything — no torch glow, no light pools, no cast light, no fog. No people, no creatures, no bodies. No grid lines, no text, no labels, no frame, no compass. Crisp readable wall edges. Style: muted earth tones, fine painted texture of stone, timber and iron.",
+      "status": "painted",
+      "model": "fal-ai/nano-banana-pro",
+      "priceUsd": 0.15,
+      "elapsedMs": 17314,
+      "cut": true
+    },
+    {
+      "depth": 2,
+      "name": "the Deep Workings",
+      "grid": {
+        "cols": 30,
+        "rows": 24,
+        "feetPerCell": 5
+      },
+      "aspect": "4:3",
+      "sketchKey": "113a8c4bb9e90ebb95e4f6c1",
+      "prompt": "Repaint this sketch as a hand-painted top-down battle map, seen straight from above, for a tabletop role-playing game. The place: the Deep Workings — a stope worked out along the vein. Keep the layout exactly as sketched: every wall, room, passage, doorway and object stays at the same place and size. Black is solid rock; warm grey is rough-hewn floor, the browner grey a narrower worked passage; blue is standing water; speckled grey is loose rubble; brown bars are wooden doors; striped cells are stairs; a black circle is a shaft; brown blocks are carts, crates and props; dark rings are iron braziers or lamps; green specks are cave fungus; dark round blobs are boulders. Even, flat, neutral light over everything — no torch glow, no light pools, no cast light, no fog. No people, no creatures, no bodies. No grid lines, no text, no labels, no frame, no compass. Crisp readable wall edges. Style: muted earth tones, fine painted texture of stone, timber and iron.",
+      "status": "painted",
+      "model": "fal-ai/nano-banana-pro",
+      "priceUsd": 0.15,
+      "elapsedMs": 18617,
+      "cut": true
+    },
+    {
+      "depth": 3,
+      "name": "the Old Gallery",
+      "grid": {
+        "cols": 24,
+        "rows": 20,
+        "feetPerCell": 5
+      },
+      "aspect": "4:3",
+      "sketchKey": "82eacf96b0d4695fbf9498dc",
+      "prompt": "Repaint this sketch as a hand-painted top-down battle map, seen straight from above, for a tabletop role-playing game. The place: the Old Gallery — an older working the miners broke into. Keep the layout exactly as sketched: every wall, room, passage, doorway and object stays at the same place and size. Black is solid rock; warm grey is rough-hewn floor, the browner grey a narrower worked passage; blue is standing water; speckled grey is loose rubble; brown bars are wooden doors; striped cells are stairs; a black circle is a shaft; brown blocks are carts, crates and props; dark rings are iron braziers or lamps; green specks are cave fungus; dark round blobs are boulders. Even, flat, neutral light over everything — no torch glow, no light pools, no cast light, no fog. No people, no creatures, no bodies. No grid lines, no text, no labels, no frame, no compass. Crisp readable wall edges. Style: muted earth tones, fine painted texture of stone, timber and iron.",
+      "status": "painted",
+      "model": "fal-ai/nano-banana-pro",
+      "priceUsd": 0.15,
+      "elapsedMs": 17023,
+      "cut": true
+    }
+  ],
+  "spentUsd": 0.45
+}

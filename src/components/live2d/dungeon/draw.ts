@@ -51,8 +51,8 @@ export function drawDungeon(ctx: CanvasRenderingContext2D, view: DungeonView, fr
       ctx.fillRect(px(x), py(y), cell, cell);
       if (ch === ":") { ctx.fillStyle = memory ? INK.memoryLine : INK.rubble; for (const [dx, dy] of [[0.25, 0.3], [0.62, 0.55], [0.4, 0.78]]) { ctx.beginPath(); ctx.arc(px(x) + dx * cell, py(y) + dy * cell, cell * 0.09, 0, Math.PI * 2); ctx.fill(); } }
     }
-    // the remembered part, cold and flat: a wash over the painting too
-    if (memory) { ctx.fillStyle = options.painting ? "rgba(20,26,40,0.62)" : "rgba(0,0,0,0)"; ctx.fillRect(px(x), py(y), cell, cell); }
+    // the remembered part of a painting, cold and flat (the ink above has its own memory tones)
+    if (memory && options.painting) { ctx.fillStyle = "rgba(20,26,40,0.62)"; ctx.fillRect(px(x), py(y), cell, cell); }
   }
   // 2. The light, drawn as light: dim cells darker, warm pools round the flames, cut to the cells seen now.
   const seenPath = new Path2D();

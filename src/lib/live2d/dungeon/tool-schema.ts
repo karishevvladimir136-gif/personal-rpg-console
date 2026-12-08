@@ -17,6 +17,7 @@ export const DUNGEON_TOOL: DmToolDefinition = {
   name: "dungeon",
   strict: { anthropic: false, openai: false },
   description: "A dungeon level on a 5-ft grid, seen only as far as the party's light reaches; the server measures light and sight and shows the player only what they have seen. "
+    + "Use it for every place the party explores room by room — a dungeon, mine, cave, crypt, ruin, cellar: each level is a place of its own. "
     + "plan (at the first step down): the graph — nodes, links (loops, short cuts, secret ways), exits to the places above and below, entrance, the reason for the shape, dial; extend later by key. "
     + "room (the turn the party reaches a node): its areas, doors (a cell between two areas, or towards a node not laid yet), lights, features, contents (placed: there now), exitCells. "
     + "enter: the party onto the level, once move_party put them at its place. walk: to a known cell; stops when a placed foe comes into sight — fight there, on this grid. "
