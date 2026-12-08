@@ -79,6 +79,20 @@ The owner's claim is a regression: «раньше было лучше». Do not 
    subject-verb-object, present tense, one sensory detail per sentence, a companion line that offers two concrete
    actions, no idiom, no fragment — with **our** content (the three scraped squares, the chalked destination, the
    knot named: things from the records, which their text never has). «Their form, our matter.»
+   **The owner's exemplar of form (00:29), the rubric's positive anchor** — a competitor's turn he would have
+   written himself («нормальный текст из РПГ… без эйаизмов»); its content is generic and is not the exemplar, its
+   form is:
+   > You hold up the heavy Guild token so the moonlight catches its rough metal surface. Finnick leans forward and
+   > studies the mark carefully. He slides his sharp knife into his belt and gives you a respectful nod. "Tymora
+   > smiles on you tonight, friends," the halfling says quietly. He turns around and pulls a heavy iron lever hidden
+   > behind the crate. The cellar door unlocks with a loud click and swings open, revealing a dark stone staircase
+   > going down into the earth. … You follow her down the steps into a large, torch-lit cellar filled with tables,
+   > weapon racks, and quiet criminals playing cards. A human man with ink-stained fingers sits at a desk in the back
+   > corner, organizing blank parchment.
+   What it does: one action per sentence with one visible detail; concrete verbs (slides, pulls, unlocks, swings
+   open, taps, steps down); adjectives of material, colour and sound; no metaphor, no inversion, no fragment; the
+   companion acts rather than comments. The Haiku pass scores each variant's turn against this anchor for form
+   (0–10) beside the eight lines.
 8. **Score each answer** on eight lines, by the stage's own reading and by one Haiku pass with the rubric (≈ $0.2):
    **sentence shape** (mean length ≤ 16 words, ≥ 80 % simple sentences, 0 fragments); **visual concreteness** —
    adjectives of material, colour and size on concrete nouns («heavy metal stamp», «black ink», «red wax») count
