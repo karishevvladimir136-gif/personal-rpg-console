@@ -244,6 +244,14 @@ machine (RTX 5070, Edge):
   Amendment for MERGE_PLAY_2's set (16), with this turn as the fixture: the right answer stops at «looking straight
   down the reach at the quay, at you. What do you do?». New names in the turn («Cinder Row», «Varley — Combine
   constables») are the town seed's kind of thing.
+- **Turn 8 (23:33), «i use my magic senses to feel magic» — a ruling offered, not applied.** The DM did amendment 15
+  right in substance: no Detect Magic in the book → an Arcana check at normal difficulty, a cost (full attention
+  until the constable reaches the lamp), a ceiling (where, not what) — item 7 as designed. Then it asked «Do you
+  want to try it?» in an italic out-of-game paragraph instead of rolling. The owner: «снова сильно за меня … вот это
+  ну такое». Amendment 15-cont: **a ruling is applied, not offered** — the player's message was an action, so the
+  check is rolled in the same turn and the ruling's three lines (check, cost, ceiling) appear on the roll card;
+  «Void this roll» is the player's way back. A question is allowed only when the cost is a resource (a slot, a
+  daily use, an item), and then as a two-button chip under the prose, never a paragraph in it. Fixture: this turn.
 
 ## G. Order after the game
 
