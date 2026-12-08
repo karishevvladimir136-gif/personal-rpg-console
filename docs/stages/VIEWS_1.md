@@ -46,7 +46,7 @@ stop.
    10 s link timeout and fallback frame from the hotfix branch (f528635e) kept so a page never hangs. The split of
    the remaining shaders is **not** this stage: the hotfix measured the battle program at 26–41 s, the region at
    37–47 s and the battle room at 39 s on D3D11 (all < 2 s on Vulkan), so **SHADER_DIET_1** runs in parallel on the
-   shader files only (`src/lib/live2d-gl/*-shader.ts`, `glsl.ts`); this stage does not edit those files, and merges
+   shader files only (`src/lib/live2d-gl/*-shader.ts`, `glsl.ts`, `shapes-glsl.ts`, `effects-glsl.ts`); this stage does not edit those files, and merges
    nothing from it.
 6. The Scene's hotspot tooltip flips to the left of the point when it would overflow the right edge (bug 9); the
    ribbon shows the opening as its first entry (bug 8) — both small, both on this screen, both in.

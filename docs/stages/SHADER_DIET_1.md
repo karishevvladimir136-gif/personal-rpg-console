@@ -12,7 +12,7 @@ stage makes the programs link fast.
 Cloud session (`docs/CLOUD.md`, environment `rpg-console`, **Fable 5.2 if the session offers it — else Opus 5.5, and the
 report says which**; ultracode off; **set the autocompact threshold to the maximum before the first message**), branch
 **`claude/shader-diet-1` from `origin/claude/play-2b-hotfix`** (f528635e). **This stage edits only
-`src/lib/live2d-gl/*-shader.ts`, `src/lib/live2d-gl/glsl.ts`, `src/lib/live2d-gl/effects-glsl.ts` and their tests, plus
+`src/lib/live2d-gl/*-shader.ts`, `src/lib/live2d-gl/glsl.ts`, `src/lib/live2d-gl/shapes-glsl.ts`, `src/lib/live2d-gl/effects-glsl.ts` and their tests, plus
 one new check script** — VIEWS_1 runs in parallel on the renderers, the lifecycle and the surface, and the two merge
 after. Report `docs/runs/shader-diet-1-report.md`; progress `-progress.md`. English, briefly. Nothing to `main`; no
 force-push; no rewriting pushed commits. **Ceiling $0** — no paid model calls; every app, build, test and browser
@@ -58,6 +58,6 @@ table from his machine; any program the proxy could not bring under budget witho
 Read `docs/stages/SHADER_DIET_1.md`, `docs/stages/PLAY_2_FIX_LIST.md` (section A) and `docs/CLOUD.md` on
 `origin/claude/handoff`; the hotfix's commits on `origin/claude/play-2b-hotfix` and its notes line for Bug 6 in
 `docs/runs/play-2-owner-notes.md` on `origin/claude/play-2-owner-notes` if it exists. Branch `claude/shader-diet-1` from
-`origin/claude/play-2b-hotfix`. Only the shader files, `glsl.ts`, `effects-glsl.ts`, their tests and the new check
+`origin/claude/play-2b-hotfix`. Only the shader files, `glsl.ts`, `shapes-glsl.ts`, `effects-glsl.ts`, their tests and the new check
 script. Parts 1–3 in order; ceiling $0; every process with `APP_*` and `*_KEY` removed. Write
 `docs/runs/shader-diet-1-report.md` with the table; the «Needs the owner» list at the end — then stop.
