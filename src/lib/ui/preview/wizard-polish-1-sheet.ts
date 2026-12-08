@@ -3,7 +3,7 @@
 // furnace heart in the main hand, brass goggles on the head, a wand of lightning bolts filed as an accessory in the bag,
 // 15 of 15 spells prepared and one more in the book) and a 7th-level fighter companion whose record keeps a
 // «perception 4» stat. Every name and number is made up; nothing comes from a real campaign.
-import type { CampaignSnapshot, Entity, Item } from "../../persistence/contracts.ts";
+import type { CampaignSnapshot, Entity, Item, PinnedFact, Quest } from "../../persistence/contracts.ts";
 import type { PlaySnapshot } from "../../gameplay/contracts.ts";
 import type { SpellRecord } from "../../inventory/model.ts";
 import { universalSlots } from "../../inventory/model.ts";
@@ -35,6 +35,17 @@ const sheet = (value: Record<string, unknown>) => ({
   schemaVersion: 2, mode: "structured_rpg", background: "", tier: null, skills: [], abilities: [], limitations: [], saves: [], attacks: [],
   speed: "30 feet", armorClass: null, spells: [], preparedMax: null, ...value,
 }) as unknown as Entity["character_sheet"];
+
+/** The journal's first page as the paid seed wrote it for the owner-shaped opening (items 12–13; docs/runs/wizard-polish-1/
+ * journal-seed-yard.json, Haiku 5.5's answer, run 2) — one open quest and five leads, each pinned. */
+export const POLISH_FIRST_PAGE: { kind: "quest" | "thread"; title: string; description: string }[] = [
+  { kind: "quest", title: "Find the Missing Coal", description: "The Combine pays you to find where three crates of the yard's coal went, before the constables do. The choice of how to go about it is yours." },
+  { kind: "thread", title: "Unanswered Letter from Saltmarsh", description: "A letter from your sister in Saltmarsh sits unanswered in your coat." },
+  { kind: "thread", title: "Forty Crowns to Mother Gale", description: "You owe forty crowns to Mother Gale, the pawnbroker on Lock Street." },
+  { kind: "thread", title: "Ambrose Kell, the Dismissing Foreman", description: "You are looking for Ambrose Kell, the foreman who signed your dismissal." },
+  { kind: "thread", title: "Three Crates Short", description: "Abel Thorne counts three crates short in the ledger and has counted it twice." },
+  { kind: "thread", title: "The Untied Rope", description: "The rope on the last stack is not tied the way a railwayman ties it." },
+];
 
 export function polishSheetSnapshot(): CampaignSnapshot {
   const base = noirSample.snapshot();
@@ -84,8 +95,19 @@ export function polishSheetSnapshot(): CampaignSnapshot {
     item(POLISH_SHEET_IDS.mail, { name: "Splint mail", category: "armor", storage_id: POLISH_SHEET_IDS.companionBag, owner_entity_id: companion.id,
       equipped_entity_id: companion.id, equipped_slot: "body", mechanics: "AC 17" }),
   ];
+  const session = base.publicState.current_session_id ?? null;
+  const firstPage: Quest[] = POLISH_FIRST_PAGE.map((row, n) => ({ id: ID(90 + n), campaign_id: base.campaign.id, revision: 1, updated_at: base.campaign.updated_at,
+    title: row.title, description: row.description, status: "open", kind: row.kind, detail: { seed: "opening", ...(session ? { sinceSessionId: session } : {}) } }));
+  const pins: PinnedFact[] = firstPage.map((row, n) => ({ id: ID(190 + n), text: `${row.title}: ${row.description}`.slice(0, 300),
+    source: { kind: "quest", id: row.id }, at: base.campaign.updated_at }));
   return {
     ...base,
+    // the yard's names on the noir sample's frame (the screens read the campaign, the current place and session)
+    campaign: { ...base.campaign, title: "Greywater", subtitle: "Coal and Fog", pinned_facts: pins },
+    locations: base.locations.map((row) => (row.id === base.publicState.current_location_id
+      ? { ...row, name: "The Combine coal yard", description: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water." } : row)),
+    sessions: base.sessions.map((row) => (row.id === session ? { ...row, title: "Three crates short" } : row)),
+    quests: firstPage,
     entities: [made, companion, ...base.entities.filter((row) => row.id !== hero.id && row.kind !== "companion")],
     storages: [...base.storages.map((row) => (row.id === POLISH_SHEET_IDS.heroBag ? { ...row, name: "Edric's satchel" } : row)),
       { id: POLISH_SHEET_IDS.companionBag, campaign_id: base.campaign.id, revision: 1, updated_at: base.campaign.updated_at, name: "Tamsin's pack", kind: "companion", entity_id: companion.id }],

@@ -77,7 +77,7 @@ async function answer(route) {
 }
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 const errors = [];
 page.on("pageerror", (error) => errors.push(error.message));
 await page.route("**/api/**", answer);

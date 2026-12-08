@@ -196,7 +196,7 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
   // way) only a real opening text stays above the story.
   const anyTurn = !!play?.turns.length || !!live;
   const opening = mode === "game" && view.showOpening && (view.story || !anyTurn) && (
-    <article className={g.opening} data-testid="classic-opening">{view.story ? <StoryText text={view.story} />
+    <article className={g.opening}>{view.story ? <StoryText text={view.story} />
       : c("История готова начаться. Здесь появится первая сцена.", "Your story is ready to begin. The opening scene will appear here.")}</article>
   );
   const pictures = usePictures();

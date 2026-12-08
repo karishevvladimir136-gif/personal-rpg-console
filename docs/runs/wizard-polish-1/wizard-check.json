@@ -1,0 +1,183 @@
+{
+  "results": [
+    {
+      "part": "Part 1",
+      "name": "World: Enter in 0 field(s) and 0 text box(es) submits nothing",
+      "ok": true,
+      "detail": "requests 0, new lines 0/0, step «1 World pick or create»"
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero (words): Enter in 2 field(s) and 1 text box(es) submits nothing",
+      "ok": true,
+      "detail": "requests 0, new lines 1/1, step «2 Hero in your own words»"
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero (words): Enter never built the hero",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero: «← World» and back keeps the words",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero (sheet): Enter in 73 field(s) and 7 text box(es) submits nothing",
+      "ok": true,
+      "detail": "requests 0, new lines 7/7, step «2 Hero in your own words»"
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero (sheet): Enter in a sheet field never approved the hero (the owner's lost hero)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero: «← Your words» shows the words, the sheet kept",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero: back to the sheet without a second request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 2",
+      "name": "Hero sheet: a new spell at 15 of 15 comes unticked; the 16th tick is refused with the number",
+      "ok": true,
+      "detail": "(15 of 15) · «The class prepares at most 15 (15 are prepared) — untick another spell first.»"
+    },
+    {
+      "part": "Part 2",
+      "name": "Hero sheet: the added spell removed, the refusal gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Adventure: Enter in 0 field(s) and 3 text box(es) submits nothing",
+      "ok": true,
+      "detail": "requests 0, new lines 3/3, step «3 Adventure what we play»"
+    },
+    {
+      "part": "Part 1",
+      "name": "Adventure: no title asked again; the first adventure carries the campaign's title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Adventure «← Hero»: the approved hero, read-only, with his sheet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Hero «← World»: the campaign's world, fixed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Forward again: the adventure's text is still there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Adventure saved once",
+      "ok": true,
+      "detail": "creation.propose, creation.commit, adventure.prepare"
+    },
+    {
+      "part": "Part 1",
+      "name": "DM: Enter in 0 field(s) and 2 text box(es) submits nothing",
+      "ok": true,
+      "detail": "requests 0, new lines 2/2, step «4 DM model and depth»"
+    },
+    {
+      "part": "Part 1",
+      "name": "DM «←»/«→»: the three looks shown again, the pick kept, no redraw and no charge",
+      "ok": true,
+      "detail": "candidates requests 1"
+    },
+    {
+      "part": "Part 1",
+      "name": "Opening: the hour line reads the evening from the opening's words",
+      "ok": true,
+      "detail": "Evening · 19:00 — read from “lamps come on”"
+    },
+    {
+      "part": "Part 1",
+      "name": "Opening: no model pass when a word names the hour",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "First scene: Enter in 3 field(s) and 6 text box(es) submits nothing",
+      "ok": true,
+      "detail": "requests 0, new lines 6/6, step «5 First scene the opening — and play»"
+    },
+    {
+      "part": "Part 1",
+      "name": "Opening: Enter never started the game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Opening «← DM» and back: the proposed opening kept, no second request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "part": "Part 1",
+      "name": "Play: the opening committed once with the hour 19:00",
+      "ok": true,
+      "detail": "startMinutes 1140"
+    },
+    {
+      "part": "Part 1",
+      "name": "One proposal for the opening in the whole walk (none after «Play»)",
+      "ok": true,
+      "detail": "opening.propose 1"
+    },
+    {
+      "part": "Part 1",
+      "name": "The title was asked once in the whole wizard",
+      "ok": true,
+      "detail": "Campaign title"
+    },
+    {
+      "part": "Part 5",
+      "name": "No page error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "requests": [
+    "creation.propose",
+    "creation.commit",
+    "adventure.prepare",
+    "pictures.look.candidates",
+    "pictures.look.save",
+    "dm-settings",
+    "dm-settings",
+    "opening.propose",
+    "dm-settings",
+    "opening.commit"
+  ],
+  "unknown": [
+    "GET /api/workspace"
+  ]
+}

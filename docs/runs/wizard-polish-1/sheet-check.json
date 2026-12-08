@@ -1,0 +1,82 @@
+{
+ "base": "preview (isolated dev server)",
+ "passed": 15,
+ "total": 15,
+ "results": [
+  {
+   "name": "Doll: the rod of the Furnace Heart in the main hand",
+   "ok": true,
+   "detail": "main hand: Rod of the Furnace Heart"
+  },
+  {
+   "name": "Doll: the brass goggles on the head",
+   "ok": true,
+   "detail": "head: Brass goggles"
+  },
+  {
+   "name": "Inventory: the wand filed as an accessory is offered for refiling as a focus with its 7 charges",
+   "ok": true,
+   "detail": "These look misfiled: Wand of lightning bolts → focus, 7 charges Refile Keep as they are"
+  },
+  {
+   "name": "Inventory: the «Focus» filter holds the rod",
+   "ok": true,
+   "detail": "Focus 1"
+  },
+  {
+   "name": "Inventory: «Refile» files the wand as a focus; the chip is gone",
+   "ok": true,
+   "detail": "Focus 2, chips 0"
+  },
+  {
+   "name": "Inventory: the refiled wand keeps its 7 charges as a counter",
+   "ok": true,
+   "detail": "Charges: 7 / 7"
+  },
+  {
+   "name": "Doll: still the rod in hand and the goggles on the head after the refile",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Sheet: the rod's daily fireball is a counter",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Spells: 15 of 15 prepared",
+   "ok": true,
+   "detail": "prepared 15 of 15"
+  },
+  {
+   "name": "Companion: «Fighter, 7th level» under the name",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Companion: passive perception 14 (10 + 4)",
+   "ok": true,
+   "detail": "PASSIVE PERCEPTION 14"
+  },
+  {
+   "name": "Journal: the premise is the one open quest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Journal: the sheet's hooks and the opening's loose ends are leads",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Journal: every entry can be unpinned",
+   "ok": true,
+   "detail": "6 «Unpin» buttons"
+  },
+  {
+   "name": "No page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
