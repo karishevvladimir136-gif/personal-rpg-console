@@ -1,5 +1,9 @@
 # NANO3_PROBE_1 — does Google's Nano Banana 3 hold our plan, give us our pins, and cut out our tokens?
 
+> **Superseded 12-08 12:4x by `IMAGE_MODELS_PROBE_1.md`**, which keeps every part of this stage and adds GPT Image 2.6
+> (markup layer), Seedream 5.5 (native RGBA) and FLUX 3 Image (bounding boxes) on the same measure. Do not launch this
+> file; launch that one.
+
 Google released **Nano Banana 3** on 2026-12-08 (API id `gemini-nano-banana-3`; 1K $0.034, 2K $0.050 a picture, batch
 half; layers — background / objects / text with the hidden parts filled; object-level edits by tap, doodle or prompt;
 recolour by hex; transparent backgrounds; consistency across several references and across edits; SVG out). The

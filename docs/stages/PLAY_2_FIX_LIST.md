@@ -393,3 +393,11 @@ whether it holds the plan better than Sunburst. «Поддерживаю» → `
 ≤ $3, the key `APP_GEMINI_KEY` set by the owner, the terms quoted before the first call, no product code changed. If
 Parts A and B hold, PINS (MAPS_2) and the town's detail pass (TOWN_SEED_1) change their path in round 3.
 
+**12-08 12:30 — widened to `IMAGE_MODELS_PROBE_1.md` (≤ $6).** The planner's scan found three more autumn models on the
+same problem: GPT Image 2.6 (markup layer — boxes, arrows, labels over the input tell the model where things go; on
+OpenAI's API and fal), Seedream 5.5 (native RGBA, $0.03, on fal), FLUX 3 Image (bounding boxes on a 0–1000 grid; fal
+listing not confirmed). The owner: «нужно тестить их все… может, мы зря ебались с картами, а вот уже есть решение на
+стороне моделей». The stage's new Part B asks exactly that: can a marked sketch or a box list put every thing where the
+plan says (nothing lost, median under Sunburst 2.5's 1.3 %)? If yes, MAPS_2's mapping and vision pass become a check,
+not the source. One table, a row per model; the three answers: the painter for maps, for scenes, the cutter for tokens.
+
