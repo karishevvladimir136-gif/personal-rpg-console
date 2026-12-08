@@ -149,6 +149,8 @@ export function presentPeopleOf(input: { snapshot: CampaignSnapshot; heroId: str
 export function mapReady(input: { tree: CampaignSnapshot; placements: readonly MapPlacement[]; board: Live2dBoard; state: EngineRegionState }): boolean {
   const region = input.state.scale === "region" ? input.state.anchorId : regionAnchorOf(input.tree, input.placements, input.state.anchorId);
   const prep = regionMapOf(input.board, region)?.prep ?? input.board.regionMaps.find((row) => row.prep)?.prep ?? null;
+  // TOWN_SEED_1: a seeded settlement's map is painted from its plan — no prep needed
+  if (input.state.plan) return input.state.marks.some((row) => !row.way);
   return !!prep && input.state.marks.some((row) => !row.way);
 }
 /** a6: the map's sketch as the painter receives it — the party, the walk and the hover state taken out — and what the

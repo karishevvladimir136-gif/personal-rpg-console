@@ -165,8 +165,13 @@ export const mapRefKey = (ref: MapRef) => `map:${ref.scale}:${ref.anchorId ?? "k
  * words, the scale, the anchor and the seed — not the party, the walk, the language or what the party knows. A new
  * place on the map is a new key: the full chain again; nothing is painted twice for the same key. */
 export type MapSketchBody = { scale: "region" | "town"; anchorId: string | null; seed: string; terrain: readonly string[];
-  marks: readonly { locationId: string; x: number; y: number; placeKind: string | null; way: boolean }[]; routes: readonly { from: string; to: string; road: boolean }[] };
+  marks: readonly { locationId: string; x: number; y: number; placeKind: string | null; way: boolean }[]; routes: readonly { from: string; to: string; road: boolean }[];
+  /** TOWN_SEED_1 Part 3: a seeded settlement's plan — its painting is the plan painted, so its key is the plan's (the
+   * streets and the lots by name) and nothing else: a stop's kind or a way out never repaints it. */
+  plan?: { theme: string; size: string; tiles: readonly string[]; lots: readonly { name: string; rect: { x: number; y: number; w: number; h: number } }[] } };
 export function mapKey(state: MapSketchBody): string {
+  if (state.plan) return engineHash(JSON.stringify({ s: state.scale, a: state.anchorId, plan: [state.plan.theme, state.plan.size, engineHash(state.plan.tiles.join("\n"))],
+    lots: state.plan.lots.map((row) => [row.name, row.rect.x, row.rect.y, row.rect.w, row.rect.h]) }));
   return engineHash(JSON.stringify({ s: state.scale, a: state.anchorId, seed: state.seed, t: [...state.terrain].sort(),
     m: state.marks.map((row) => [row.locationId, row.x, row.y, row.placeKind, row.way]), r: state.routes.map((row) => [row.from, row.to, row.road]) }));
 }
