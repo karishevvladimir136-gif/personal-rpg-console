@@ -140,7 +140,9 @@ test("record changes become cards: gained, lost, hurt, healed; anything else sta
   assert.equal(changeToneOf({ tool: "quest", summary: "Quest: The Ferryman's debt" }), null);
   assert.equal(changeToneOf({ tool: "item", summary: "Equipped: Shield (off hand)" }), null);
   const cards = turnCards(turn({ changes: [{ tool: "item", ok: true, summary: "Gained: Rope" }, { tool: "quest", ok: true, summary: "Quest: X" }, { tool: "item", ok: true, summary: "Lost: Torch", voided: true }] }), { heroId: HERO });
-  assert.deepEqual(cards.map((row) => [row.kind, row.tone, row.text]), [["change", "gained", "Gained: Rope"]]);
+  // MERGE_PLAY_2B amendment 12 supersedes «anything else stays words»: every record change is a card in the changes card
+  // (a journal line too, toned «changed»); the voided line is still gone.
+  assert.deepEqual(cards.map((row) => [row.kind, row.tone, row.text]), [["change", "gained", "Gained: Rope"], ["change", "changed", "Quest: X"]]);
   const waiting = turnCards(turn({ status: "awaiting_confirmation", checks: [check({ interactive: true })] }), { heroId: HERO });
   assert.deepEqual(waiting, [], "the player's own die is theirs to reveal in the ribbon");
   const withdrawn = turnCards(turn({ checks: [check({ withdrawn: { by: "owner", reason: null } })] }), { heroId: HERO });

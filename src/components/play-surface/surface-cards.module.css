@@ -27,8 +27,23 @@
 .verdict[data-natural="fumble"] { color: var(--arcane, #ae93d6); }
 .sum { color: #efe6d4; font-family: var(--f-mono); font-size: 15px; white-space: nowrap; }
 .small { color: #cbbfa6; font-size: 13px; }
-.card[data-natural="crit"] { border-color: var(--brass-hi, #e7c47d); box-shadow: 0 0 0 1px #e7c47d55, 0 6px 18px #000a; }
-.card[data-natural="fumble"] { border-color: var(--arcane, #ae93d6); }
+/* MERGE_PLAY_2B (amendment 9 continued): a natural 20 lights the whole card's frame and corners in the party colour, a
+   natural 1 in the foe colour, dimmed; the glow fades over a second (reduced motion: the colour without the fade). The die
+   keeps its shape. */
+.card { position: relative; }
+.card[data-natural="crit"] { --crit: var(--crit-party, #64a998); }
+.card[data-natural="fumble"] { --crit: color-mix(in srgb, var(--crit-foe, #c9563f) 62%, #14110e); }
+.card[data-natural="crit"], .card[data-natural="fumble"] { border: 2px solid var(--crit); box-shadow: 0 0 0 1px var(--crit), 0 6px 18px #000a;
+  animation: crit-glow 1s ease-out both; }
+.corner { position: absolute; width: 14px; height: 14px; border: 0 solid var(--crit); pointer-events: none; }
+.corner[data-corner="tl"] { top: -4px; left: -4px; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 6px; }
+.corner[data-corner="tr"] { top: -4px; right: -4px; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 6px; }
+.corner[data-corner="bl"] { bottom: -4px; left: -4px; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 6px; }
+.corner[data-corner="br"] { bottom: -4px; right: -4px; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 6px; }
+.verdict[data-natural="crit"], .verdict[data-natural="fumble"] { color: var(--crit); text-transform: uppercase; font-size: 18px; letter-spacing: 0.06em; text-shadow: none; }
+@keyframes crit-glow { 0% { box-shadow: 0 0 26px 8px var(--crit), 0 0 0 1px var(--crit), 0 6px 18px #000a; } 100% { box-shadow: 0 0 0 1px var(--crit), 0 6px 18px #000a; } }
+@media (prefers-reduced-motion: reduce) { .card[data-natural="crit"], .card[data-natural="fumble"] { animation: none; } }
+.faceRows { display: flex; flex-direction: column; gap: 4px; }
 
 .damageCard { border-style: solid; }
 .damageHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -58,6 +73,19 @@
 .change[data-tone="hurt"] .changeMark { background: #c9563f33; color: var(--crimson, #c9563f); }
 .change[data-tone="healed"] .changeMark { background: #64a99833; color: var(--verdigris, #64a998); }
 .change[data-tone="hurt"] { border-color: #c9563f88; }
+/* MERGE_PLAY_2B amendment 12: the changes card — one line «3 changes» that opens into the cards. */
+.changes { display: flex; flex-direction: column; gap: 6px; }
+.changesHead { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border: 1px solid #6b5535; border-radius: 8px; background: #14110ef0;
+  color: #efe6d4; font: inherit; font-size: 14px; text-align: left; cursor: pointer; box-shadow: 0 4px 12px #0008; }
+.changesHead > span:first-child { flex: 1; }
+.changesList { display: flex; flex-direction: column; gap: 6px; }
+.changesPeek { color: #cbbfa6; font-size: 13px; }
+.changeText { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.pendingWord { color: #e0b56a; font-size: 12px; letter-spacing: 0.02em; }
+.change[data-tone="changed"] .changeMark { background: #c8a25a33; color: var(--brass-hi, #e7c47d); }
+.change[data-tone="pending"] { border-style: dashed; border-color: #e0b56a88; }
+.change[data-tone="pending"] .changeMark { background: #e0b56a22; color: #e0b56a; }
+.undo { flex: none; align-self: center; min-height: 28px; padding: 2px 8px; border: 1px solid #6b5535; border-radius: 6px; background: transparent; color: #e7c47d; font: inherit; font-size: 13px; cursor: pointer; }
 
 /* The turn toast: at the picture's top edge, centred, a few seconds. */
 .toast { position: absolute; z-index: 6; top: 52px; left: 50%; transform: translateX(-50%); padding: 8px 18px; border: 1px solid var(--brass-hi, #e7c47d); border-radius: 999px;

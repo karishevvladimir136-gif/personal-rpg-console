@@ -8,7 +8,7 @@ import { randomInt } from "node:crypto";
 import type { JsonObject, TurnInput } from "../contracts.ts";
 import type { Entity, EquipmentSlot, Item, ItemDetail, PublicProfile, Quest, QuestDetail, Storage } from "../../persistence/contracts.ts";
 import { ITEM_KINDS, SLOT_REMAP, coinOf, counterLabel, counterLabelled, equipPlan, equippedBonuses, needsUniversalSlots, potionCounter, sameStack,
-  universalSlots, walletOfStorage, counterKeyOf } from "../../inventory/model.ts";
+  universalSlots, walletOfStorage, counterKeyOf, itemMechanics, itemRuleOf, ruleLine, type ItemRevisedFrom } from "../../inventory/model.ts";
 import type { CheckAddend, RecordChange, RecordedCheck, RuntimeSource } from "../server-contracts.ts";
 import { recordServerRoll, stableGameplayId, withNatural } from "../dice.ts";
 import { basicProfile } from "../mechanics/profile.ts";
@@ -906,8 +906,10 @@ function upsertCharacter(shadow: ShadowState, args: Args, ctx: ToolContext): DmL
       reject(entity.kind === "npc" && args.kind === "companion", `${entity.name} cannot change from ${entity.kind} to ${String(args.kind)}.`);
       values.kind = "companion";
     }
+    const dispositionBefore = publicProfileOf(entity).relation?.group ?? null;
     const profile = profilePatch(shadow, args, entity, (values.kind as string | undefined) ?? entity.kind, args.description !== undefined ? str(args.description) : undefined);
     if (profile) values.public_profile = profile as unknown as JsonObject;
+    const dispositionAfter = entity.kind === "faction" ? dispositionBefore : profile?.relation?.group ?? dispositionBefore;
     if (args.stats !== undefined) values.stats = statsFrom(args, entity.stats);
     if (args.maxHp !== undefined || args.hp !== undefined) {
       const maxHp = int(args.maxHp) ?? entity.max_hp ?? int(args.hp);
@@ -938,7 +940,9 @@ function upsertCharacter(shadow: ShadowState, args: Args, ctx: ToolContext): DmL
       ...(settled ? { pendingDamage: `the ${settled} damage an opening attack dealt is subtracted: HP ${shadow.entity(entity.id)!.hp}/${shadow.entity(entity.id)!.max_hp}` } : {}),
       ...(gear.created.length ? { gear: gear.created, ...(gear.notEquipped.length ? { notEquipped: gear.notEquipped } : {}) } : {}),
       ...(args.statblock !== undefined && !gear.created.length ? gearHint(shadow, shadow.entity(entity.id)!, str(args.statblock)) : {}) },
-      `${(values.name as string) ?? entity.name} updated`, null, party && !wasInParty ? chip.companionJoins(ctx.language, (values.name as string) ?? entity.name) : null);
+      `${(values.name as string) ?? entity.name} updated`, null, party && !wasInParty ? chip.companionJoins(ctx.language, (values.name as string) ?? entity.name)
+        // MERGE_PLAY_2B: a disposition the hero sees changed is a record change the player reads («Rhylla: none → wary»).
+        : dispositionBefore !== dispositionAfter && dispositionAfter ? chip.disposition(ctx.language, (values.name as string) ?? entity.name, dispositionBefore, dispositionAfter) : null);
   }
   const name = str(args.name);
   reject(name.length > 0, "A new character needs a name.");
@@ -1239,9 +1243,23 @@ function mechanicsDetail(args: Args, detail: ItemDetail): ItemDetail {
     next.charges = { value, max };
   }
   if (args.attunement !== undefined) next.attunement = args.attunement === true;
+  // MERGE_PLAY_2B: the thing's rule (a revision carries what it does in the rules); fields given replace the stored ones.
+  if (args.rule !== undefined && args.rule && typeof args.rule === "object") {
+    const given = args.rule as Record<string, unknown>;
+    const rule = itemRuleOf({ ...(itemRuleOf(next.rule) ?? {}), ...given });
+    reject(rule, "rule needs at least one of bonus (not 0), damage (1d4), damageType or property.");
+    next.rule = rule;
+  }
   return next;
 }
-const MECHANIC_FIELDS = ["bonuses", "hands", "charges", "attunement"] as const;
+const MECHANIC_FIELDS = ["bonuses", "hands", "charges", "attunement", "rule"] as const;
+/** MERGE_PLAY_2B: a change that makes a thing magical — rarity magic set, or a «+1» in its new name or properties — must
+ * carry its rule (or its bonuses); the record refuses it otherwise. */
+function magicalChange(item: Item, values: JsonObject): boolean {
+  const plus = (text: unknown) => typeof text === "string" && /(^|[\s(])\+[1-3](?![\d])/u.test(text);
+  if (values.rarity === "magic" && item.rarity !== "magic") return true;
+  return plus(values.name) || plus(values.mechanics);
+}
 /** An identical stack of the same holder (fix run D, §6): the conservative rule of the model. */
 function stackFor(shadow: ShadowState, probe: Item): Item | null {
   return shadow.snapshot.items.find((row) => row.campaign_id === shadow.campaignId && row.id !== probe.id && sameStack(probe, row)) ?? null;
@@ -1403,17 +1421,31 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
       }
     }
     const mechanics = MECHANIC_FIELDS.some((field) => args[field] !== undefined);
-    reject(Object.keys(values).length > 0 || mechanics, "modify needs a new name, description, properties, category, rarity, bonuses, hands, charges or attunement.");
+    reject(Object.keys(values).length > 0 || mechanics, "modify needs a new name, description, properties, category, rarity, bonuses, hands, charges, attunement or rule.");
+    // MERGE_PLAY_2B: a revision carries its rule — a magical change with no rules field is refused, and the DM asks.
+    reject(!magicalChange(item, values) || args.rule !== undefined || Array.isArray(args.bonuses),
+      `A magical change to ${item.name} needs its rule on the record: rule.bonus (+1), rule.damage (an extra die, 1d4), rule.damageType or rule.property.`,
+      "Send the modify again with rule; if the story has not said what the change does, ask the player in one line and record it when they answer.");
     const note = str(args.reason);
     // The applier updates the row in place: remember the old name first.
     const previousName = item.name;
     const name = (values.name as string | undefined) ?? previousName;
-    values.detail = withHistory(mechanicsDetail(args, itemDetail(item)), shadow.now, "modified", `${previousName}${name !== previousName ? ` → ${name}` : ""}${note ? ` — ${note}` : ""}`) as unknown as JsonObject;
+    const before = itemMechanics(item);
+    const revised = mechanicsDetail(args, itemDetail(item)) as ItemDetail & { revisedFrom?: ItemRevisedFrom };
+    // What this revision replaced, for the owner's undo on the changes card (the last revision only).
+    revised.revisedFrom = { at: shadow.now, name: previousName, mechanics: item.mechanics, rarity: item.rarity ?? null, rule: before.rule, bonuses: before.bonuses };
+    const rule = itemRuleOf((revised as { rule?: unknown }).rule);
+    const ruleChanged = args.rule !== undefined && ruleLine(rule) !== ruleLine(before.rule);
+    values.detail = withHistory(revised, shadow.now, "modified", `${previousName}${name !== previousName ? ` → ${name}` : ""}${ruleChanged ? ` · ${ruleLine(rule, l)}` : ""}${note ? ` — ${note}` : ""}`) as unknown as JsonObject;
     shadow.apply({ family: "items", id: item.id, expectedRevision: item.revision, values });
-    return ok({ itemId: item.id, name, previousName, changed: Object.keys(values).filter((k) => k !== "detail") }, `${previousName} changed${name !== previousName ? ` → ${name}` : ""}${note ? ` (${note})` : ""}`,
+    const holder = owner && owner.kind !== "player" ? owner.name : null;
+    return ok({ itemId: item.id, name, previousName, changed: Object.keys(values).filter((k) => k !== "detail"), ...(rule ? { rule: ruleLine(rule) } : {}) },
+      `${previousName} changed${name !== previousName ? ` → ${name}` : ""}${ruleChanged ? ` · ${ruleLine(rule)}` : ""}${note ? ` (${note})` : ""}`,
       // MERGE_PLAY_2 a2 (the player: «"Changed: Bread and cheese" after I'd eaten some»): a line only when something the
       // player can read changed — a new name, the thing's properties, or a reason in words — and only for the party's things.
-      null, sideOurs(shadow, owner, item.storage_id) && (name !== previousName || !!note || mechanics || ["mechanics", "category", "rarity"].some((key) => key in values)) ? chip.itemModified(l, previousName, name, note) : null);
+      // MERGE_PLAY_2B: a revision with its rule reads «Karlach's greataxe: Hellblood greataxe, +1, +1d4 fire».
+      null, sideOurs(shadow, owner, item.storage_id) && (name !== previousName || !!note || mechanics || ["mechanics", "category", "rarity"].some((key) => key in values))
+        ? (ruleChanged ? chip.itemRevised(l, holder, previousName, name, ruleLine(rule, l)) : chip.itemModified(l, previousName, name, note)) : null);
   }
   if (action === "pledge" || action === "lend") {
     reject(item.owner_entity_id, `${item.name} belongs to nobody; only an owned thing can be pledged or lent.`);
@@ -2894,6 +2926,16 @@ export function spotlightPresence(shadow: ShadowState, spotlight: readonly strin
   return added;
 }
 
+/** MERGE_PLAY_2B amendment 11: the player's choice the turn ends on — its options (distinct, trimmed) and a split's count. */
+function choiceOf(value: unknown): { choice?: NonNullable<DmLoopMeta["choice"]> } {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  const row = value as { options?: unknown; split?: unknown };
+  const options = [...new Set((Array.isArray(row.options) ? row.options : []).map((option) => str(option).trim()).filter(Boolean))].slice(0, 6);
+  if (options.length < 2) return {};
+  const split = int(row.split);
+  return { choice: { options, ...(split !== null && split >= 2 && split <= 12 ? { split } : {}) } };
+}
+
 function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result: DmLoopReceiptResult; meta: DmLoopMeta } {
   const spotlight = ((args.spotlight as unknown[]) ?? []).flatMap((ref) => {
     try { return [shadow.resolve(ref, ["entities"], "spotlight").id]; } catch { return []; }
@@ -2909,7 +2951,8 @@ function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result
   const meta: DmLoopMeta = { sceneKinds: [...new Set((args.sceneKinds as DmLoopMeta["sceneKinds"]) ?? [])], spotlight: [...new Set(spotlight)],
     playerMoment: moment, playerMomentReason: moment ? gate!.reason : null, nextTension: tension, threads: [...new Set(threads)],
     playerLikes: likes.text, npcRefused: !!args.npcRefused,
-    ownerRule: args.ownerRule !== undefined && str(args.ownerRule).trim() ? str(args.ownerRule).trim().slice(0, 300) : null };
+    ownerRule: args.ownerRule !== undefined && str(args.ownerRule).trim() ? str(args.ownerRule).trim().slice(0, 300) : null,
+    ...choiceOf(args.choice) };
   shadow.finished = true;
   // FIX_S4 11c: the first turn that offered the errand, once (the clock line counts the lag from it).
   if (args.errandOffered === true && shadow.privateValue("fact", ERRAND_OFFERED_KEY) === null)

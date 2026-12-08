@@ -106,6 +106,10 @@ export function newFact(before: string, after: string, max = 140): string {
 
 /** Templates. `hero` tells whether the subject is the player's own character
  * (the chip speaks to the player: «Получено», not «У Рэя появилось»). */
+/** MERGE_PLAY_2B: the relation groups as a disposition reads them (the changes card's «Joren: wary → hostile»). */
+const DISPOSITION_EN: Record<string, string> = { none: "none", family: "family", ally: "friendly", murky: "wary", neutral: "neutral", foe: "hostile" };
+const DISPOSITION_RU: Record<string, string> = { none: "нет", family: "семья", ally: "дружелюбно", murky: "настороже", neutral: "нейтрально", foe: "враждебно" };
+
 export const chip = {
   /** MERGE_PLAY_2 a2: a thing left lying at the place (not «In the camp», Table session 3). */
   itemHere(l: ChipLanguage, name: string, n: number) {
@@ -154,6 +158,18 @@ export const chip = {
   itemModified(l: ChipLanguage, from: string, to: string, note: string) {
     const arrow = from === to ? to : `${from} → ${to}`;
     return l === "ru" ? `Изменено: ${arrow}${note ? ` (${note})` : ""}` : `Changed: ${arrow}${note ? ` (${note})` : ""}`;
+  },
+  /** MERGE_PLAY_2B: a thing's revision with its rule — «Karlach's greataxe: Hellblood greataxe · +1, +1d4 fire»; the
+   * hero's own thing goes without an owner. */
+  itemRevised(l: ChipLanguage, holder: string | null, from: string, to: string, rule: string) {
+    const head = holder ? (l === "ru" ? `${from} (${holder})` : `${holder}'s ${from}`) : from;
+    const now = to !== from ? `${to}${rule ? " · " : ""}` : "";
+    return l === "ru" ? `Изменено: ${head} → ${now}${rule}` : `Changed: ${head} → ${now}${rule}`;
+  },
+  /** MERGE_PLAY_2B: a disposition as the hero sees it changed — «Rhylla: none → wary». */
+  disposition(l: ChipLanguage, name: string, from: string | null, to: string) {
+    const word = (group: string | null) => (l === "ru" ? DISPOSITION_RU : DISPOSITION_EN)[group ?? "none"] ?? group ?? "";
+    return `${name}: ${word(from)} → ${word(to)}`;
   },
   itemEquipped(l: ChipLanguage, owner: string, hero: boolean, name: string, slot: string) {
     if (hero) return l === "ru" ? `Надето: ${name} (${slot.toLocaleLowerCase()})` : `Equipped: ${name} (${slot.toLocaleLowerCase()})`;

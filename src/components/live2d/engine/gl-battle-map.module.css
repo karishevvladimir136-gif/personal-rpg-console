@@ -22,6 +22,10 @@
 .grid[aria-pressed="true"] { opacity: 1; background: #3a2c17f0; }
 /* ENGINE_2D_3B Part 2: a figure's two-letter mark beside it (the battle map; the scene keeps .mark above its people). */
 .side { position: absolute; border-radius: 3px; background: #0d0c0bcc; color: #f6efe0; font-weight: 700; text-align: center; white-space: nowrap; }
+/* MERGE_PLAY_2B amendment 11: a split on the grid — the targets an option names light, each figure's count beside its mark. */
+.side[data-lit="1"] { box-shadow: 0 0 0 2px #e7c47d, 0 0 10px #e7c47d99 !important; }
+.dart { position: absolute; display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: #e7c47d; color: #14110e; font-size: 12px; font-weight: 800; pointer-events: none; }
+.dart[data-count="0"] { background: transparent; border: 1px dashed #e7c47d88; }
 /* MERGE_PLAY_2 a5: quiet hotspots — a small warm dot at rest (the campaign accent at 60 %), a ring that pulses once for a
    thing the DM named; the keyboard's buttons sit over the hotspots, invisible, and let the pointer through to the canvas. */
 .dot { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0.6; box-shadow: 0 0 2px #000a; }

@@ -1,0 +1,181 @@
+{
+ "base": "http://127.0.0.1:3118",
+ "at": "2026-12-08T03:37:37.784Z",
+ "part": "3",
+ "steps": [
+  {
+   "name": "crit: a natural 20 — the frame and four corners in the party colour, «CRITICAL SUCCESS», the glow over 1 s",
+   "ok": true,
+   "natural": "crit",
+   "border": "rgb(95, 174, 156)",
+   "width": "2px",
+   "animation": "surface-cards-module__c1imzW__crit-glow",
+   "duration": "1s",
+   "corners": 4,
+   "cornerColour": "rgb(95, 174, 156)",
+   "verdict": "CRITICAL SUCCESS"
+  },
+  {
+   "name": "crit damage: two rows — the dice rolled and their double",
+   "ok": true,
+   "rows": [
+    1,
+    1
+   ]
+  },
+  {
+   "name": "fumble: a natural 1 — the foe colour dimmed (not the party's), «CRITICAL FAILURE»; the die keeps its shape",
+   "ok": true,
+   "natural": "fumble",
+   "border": "color(srgb 0.535529 0.266039 0.174039)",
+   "width": "2px",
+   "animation": "surface-cards-module__c1imzW__crit-glow",
+   "duration": "1s",
+   "corners": 4,
+   "cornerColour": "color(srgb 0.535529 0.266039 0.174039)",
+   "verdict": "CRITICAL FAILURE"
+  },
+  {
+   "name": "fumble: the failure costs something on record — the card names «Joren: wary → hostile»",
+   "ok": true,
+   "count": "1",
+   "text": "1 change · wary → hostile▾"
+  },
+  {
+   "name": "changes: one collapsed line «5 changes», a glance at the first, «1 not recorded yet»",
+   "ok": true,
+   "open": "0",
+   "count": "5",
+   "head": "5 changes · Karlach's Greataxe → Hell…, none → wary …1 not recorded yet▾"
+  },
+  {
+   "name": "changes: opened, a card each — the revision named with its rule («+1, +1d4 fire») and an undo; the disposition; the place; the key",
+   "ok": true,
+   "tones": [
+    "changed",
+    "changed",
+    "changed",
+    "gained",
+    "pending"
+   ]
+  },
+  {
+   "name": "changes: a failed write reads «not recorded yet», the thing named",
+   "ok": true,
+   "tone": "pending",
+   "text": "…not recorded yetthe vial of hellblood",
+   "undo": false
+  },
+  {
+   "name": "changes: undo takes the revision back (the button goes)",
+   "ok": true,
+   "undone": 0
+  },
+  {
+   "name": "the tapped card flips to «✓ Rolled» once its die falls",
+   "ok": true,
+   "before": 0,
+   "rolled": "✓ Rolled"
+  },
+  {
+   "name": "the ribbon's first line is the hour from the campaign clock: «Day 2 · morning, about 7»",
+   "ok": true,
+   "text": "Day 2 · morning, about 7",
+   "first": true
+  },
+  {
+   "name": "choice: a split of five clicked «3 · 2» (a sixth click is past the total), sent as the player's sentence",
+   "ok": true,
+   "line": "3 · 2",
+   "disabled": true,
+   "sent": "I split them: 3 at the cultist by the door, 2 at the cultist at the altar."
+  },
+  {
+   "name": "choice: a door chip is the player's pick",
+   "ok": true,
+   "picked": "the right door"
+  },
+  {
+   "name": "names: the people, the place and the named thing link to their records (codex anchors)",
+   "ok": true,
+   "links": [
+    "location:preview-bell=Drowned Bell",
+    "entity:preview-karlach=Karlach",
+    "item:preview-axe=Hellblood greataxe",
+    "entity:preview-rhylla=Rhylla"
+   ]
+  },
+  {
+   "name": "a companion's spoken line carries the companion's chip (Karlach); a line without speech has none",
+   "ok": true,
+   "speakers": [
+    {
+     "speaker": null,
+     "chip": false
+    },
+    {
+     "speaker": "preview-karlach",
+     "chip": true
+    },
+    {
+     "speaker": null,
+     "chip": false
+    }
+   ]
+  },
+  {
+   "name": "reduced motion: the crit keeps the party colour, no fade",
+   "ok": true,
+   "border": "rgb(95, 174, 156)",
+   "animation": "none"
+  },
+  {
+   "name": "Russian: «КРИТИЧЕСКИЙ УСПЕХ», «День 2 · утро, около 7», «5 изменений»",
+   "ok": true,
+   "verdict": "КРИТИЧЕСКИЙ УСПЕХ",
+   "clock": "День 2 · утро, около 7",
+   "head": "5 изменений · Секира (Карлах) → Секира …, нет → настороже …1 ещё не записано▾"
+  },
+  {
+   "name": "grid split: the two targets light; each click adds a dart — «3 · 2 (5 of 5)»",
+   "ok": true,
+   "lit": [
+    "1d1d1d1d-0000-4000-8000-000000000302",
+    "1d1d1d1d-0000-4000-8000-000000000304"
+   ],
+   "darts": {
+    "1d1d1d1d-0000-4000-8000-000000000302": "3",
+    "1d1d1d1d-0000-4000-8000-000000000303": "0",
+    "1d1d1d1d-0000-4000-8000-000000000304": "2",
+    "1d1d1d1d-0000-4000-8000-000000000305": "0"
+   },
+   "note": "Split: 3 · 2 (5 of 5) · click a target to add one · Enter sends"
+  },
+  {
+   "name": "grid split: Enter on the picture sends the split as the sentence",
+   "ok": true,
+   "gridSent": "I split them: 3 at Хват, 2 at Косой."
+  },
+  {
+   "name": "phone: the cards and the changes card fit the width",
+   "ok": true,
+   "fits": true
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "no request leaves the site",
+   "ok": true,
+   "offsite": []
+  }
+ ],
+ "errors": [],
+ "offsite": [],
+ "browser": "chromium 159.0.8154.6",
+ "passed": 21,
+ "total": 21,
+ "firstFailing": null
+}

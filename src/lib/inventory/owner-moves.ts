@@ -20,6 +20,7 @@ import {
   ITEM_KINDS,
   kindLabel,
   needsUniversalSlots,
+  revisedFromOf,
   sameStack,
   SLOT_REMAP,
   universalSlots,
@@ -41,6 +42,8 @@ export type ItemPayload = {
   id: string; name: string; category: string; quantity: number; description: string; mechanics: string;
   owner_entity_id: string | null; storage_id: string; equipped_entity_id: string | null; equipped_slot: string | null;
   detail: ItemDetail;
+  /** MERGE_PLAY_2B: a revision's undo puts the rarity back (migration 78 admits it beside detail). */
+  rarity?: Item["rarity"] | null;
 };
 export type EntityPayload = Pick<Entity, "id" | "kind" | "name" | "details" | "hp" | "max_hp" | "stats" | "resources" | "conditions" | "equipment_slots">
   /** Only an owner's sheet edit carries the sheet (validated by the database). */
@@ -80,6 +83,30 @@ export function undoPayload(step: MoveStep): ItemPayload | EntityPayload | null 
     return "character_sheet" in step.payload ? { ...entityPayload(step.before), character_sheet: step.before.character_sheet ?? null } : entityPayload(step.before);
   return null;
 }
+/** MERGE_PLAY_2B amendment 12 (the changes card's undo): a thing's last revision taken back — its name, words, rarity and
+ * rule as the revision found them (`detail.revisedFrom`), the history line kept. Refused when the record holds no
+ * revision to take back (an older revision, or one already undone). */
+export function revisionUndoPlan(item: Item, context: MoveContext): MovePlan {
+  const ru = lang(context.language) === "ru";
+  const from = revisedFromOf(item);
+  if (!from) return { ok: false, reason: ru ? `У «${item.name}» нет изменения, которое можно отменить.` : `${item.name} has no revision to take back.` };
+  const detail = structuredClone(item.detail ?? {}) as ItemDetail & Record<string, unknown>;
+  delete detail.revisedFrom;
+  if (from.rule) detail.rule = from.rule; else delete detail.rule;
+  if (from.bonuses.length) detail.bonuses = from.bonuses; else delete detail.bonuses;
+  const note = ru ? `${item.name} → ${from.name} (отменено владельцем)` : `${item.name} → ${from.name} (undone by the owner)`;
+  const payload: ItemPayload = { ...itemPayload(item), name: from.name, mechanics: from.mechanics, rarity: from.rarity ?? null,
+    detail: withHistory(detail, context.at, "owner_undo", note) };
+  return { ok: true, steps: [{ operation: "item.save", before: item, payload }], note: ru ? `Изменение отменено: ${from.name}` : `Revision undone: ${from.name}` };
+}
+/** The thing a revision line of the turn names («Changed: Karlach's greataxe → Hellblood greataxe · +1»): the party's thing
+ * whose record keeps a revision and whose current name the line carries (the latest revision first). */
+export function revisedItemOf(items: readonly Item[], line: string): Item | null {
+  const text = line.toLocaleLowerCase();
+  const rows = items.filter((row) => row.quantity > 0 && revisedFromOf(row) && text.includes(row.name.toLocaleLowerCase()));
+  return rows.sort((a, b) => (revisedFromOf(b)?.at ?? 0) - (revisedFromOf(a)?.at ?? 0))[0] ?? null;
+}
+
 /** The history entry appended the way the server's `withHistory` does: the last 20 kept. */
 export function withHistory(detail: ItemDetail | undefined, at: number, event: string, note: string): ItemDetail {
   const base = structuredClone(detail ?? {});

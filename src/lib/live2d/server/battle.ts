@@ -8,6 +8,7 @@ import { runPictureJob, type Schedule } from "../../server/media/pictures-servic
 import { activeStyle, anchorFor, capRemaining, modelForTier, styleTextFor } from "../../visual-frame/pictures";
 import type { SceneSheet, SheetFeature } from "../contracts";
 import { battleMapOf, sceneOf } from "../contracts";
+import { TEXTURE_NOT_THINGS } from "../engine/lifecycle";
 import { briefOf, mustShow, sceneVerdict } from "../scene";
 import { checkScene, type Image } from "./vision";
 import { boardOf, live2dContext, type Live2dContext } from "./store";
@@ -39,6 +40,7 @@ export function battleBrief(sheet: SceneSheet, input: { placeName: string; style
     others.length ? `Also there: ${others.map(briefOf).join("; ")}.` : "",
     sheet.light ? `Light: ${sheet.light}.` : "",
     "MUST NOT SHOW: no people, no creatures, no tokens, no miniatures; no walls, doors, fences, pits, cover or furniture that the list above does not name; no grid lines, no text, no labels, no compass.",
+    TEXTURE_NOT_THINGS,
     sheet.never.length ? `MUST NOT SHOW: ${sheet.never.join("; ")}.` : "",
     input.correction?.missing.length ? `The previous attempt missed these; draw them unmistakably from above: ${input.correction.missing.map((row) => `${briefOf(row)} (${row.label})`).join("; ")}.` : "",
     input.correction?.contradictions.length ? `The previous attempt invented these; leave them out: ${input.correction.contradictions.join("; ")}.` : "",

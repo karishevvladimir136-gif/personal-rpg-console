@@ -173,6 +173,13 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       hands: opt({ type: "integer", minimum: 1, maximum: 2, description: "2: two-handed." }),
       charges: opt(object({ value: { type: "integer", minimum: 0, maximum: 1000 }, max: { type: "integer", minimum: 1, maximum: 1000 } })),
       attunement: opt({ type: "boolean", description: "Needs attunement (at most three worn)." }),
+      // MERGE_PLAY_2B (the continuations of amendment 12): a revision carries its rule; a magical change without one is refused.
+      rule: opt({ ...object({
+        bonus: opt({ type: "integer", minimum: -3, maximum: 3, description: "+1: to attack and damage rolls with it (a weapon) or to AC (armour, a shield)." }),
+        damage: opt({ type: "string", minLength: 3, maxLength: 8, pattern: "^[1-9][0-9]?[dк][1-9][0-9]?$", description: "An extra damage die it adds on a hit (1d4)." }),
+        damageType: opt(str("The damage type of that die or of its hits (fire, огонь).", 30)),
+        property: opt(str("A property the rules read (magical, silvered, finesse, light).", 60)),
+      }), description: "Create/modify: the rule of the thing or of its change — a magical change (rarity magic, a +N) must carry one." }),
       reason: opt(str("lose: what happened to it, in the campaign language (shown to the player); consume of a non-consumable: why it is used up; modify: what changed and why.", L.maxShortText)),
       condition: opt(str("pledge / lend: the terms of return in the campaign language (for example «вернёт за 16 монет»).", L.maxShortText)),
     }),
@@ -400,6 +407,11 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       npcRefused: opt({ type: "boolean", description: "True when a character refused, bargained down or walked away from the hero this turn." }),
       ownerRule: opt(str("Only a standing table rule the player wrote OUT OF GAME this turn, in one line; it becomes an owner-pinned fact. Never invented.", 300)),
       errandOffered: opt({ type: "boolean", description: "True when this turn put the adventure's errand (the call your act plan names) in front of the player — offered, not forced; the clock line counts from it." }),
+      // MERGE_PLAY_2B amendment 11: the turn ends on the player's choice — its options become chips in the ribbon.
+      choice: opt({ ...object({
+        options: { type: "array", minItems: 2, maxItems: 6, items: str("One option in the player's words («the cultist by the door», «the left door»).", 60) },
+        split: opt({ type: "integer", minimum: 2, maximum: 12, description: "When the choice is a split (darts, healing): how many to split." }),
+      }), description: "Only when the turn ends on a choice that is the player's (targets, a split, a door, a slot level): its options." }),
     }),
   },
 ];

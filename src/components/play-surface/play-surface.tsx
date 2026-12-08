@@ -40,7 +40,10 @@ import { usePlaceLifecycle } from "./use-place-lifecycle";
 import { useWalk } from "./use-walk";
 import { historyTurns, isBigReply, placeOnPicture, pulseKeysOf, speechLinesOf, topTurnId, turnSignals, turnToastOf, wordCount, type SpeechLine } from "./ribbon-model";
 import { turnCards } from "./turn-cards";
-import { DEFAULT_ACCENT, SpeechLines, SurfaceCards, TurnToast } from "./surface-cards";
+import { DEFAULT_ACCENT, SpeechLines, TurnToast } from "./surface-cards";
+import { EdgeCards } from "./edge-cards";
+import { useTurnChoice } from "./choice-chips";
+import { NarrationNamesProvider } from "../narration-names";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { useStyleLook } from "./use-style-look";
 import { mapRefKey } from "@/lib/live2d/engine/lifecycle";
@@ -295,6 +298,11 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // The saved story turn of the top (its narration names things and people; its record holds the rolls and changes).
   const savedTop = topTurn?.status === "committed" ? topTurn : null;
   const narration = savedTop?.narration ?? null;
+  // MERGE_PLAY_2B amendment 11: the choice the top turn ends on — chips in the ribbon; a split is also clicked on the grid,
+  // and Enter (or «Send») sends it as the sentence.
+  const [sendRequest, setSendRequest] = useState<{ text: string; n: number } | null>(null);
+  const sendSentence = useCallback((text: string) => { write(text); setSendRequest((prior) => ({ text, n: (prior?.n ?? 0) + 1 })); }, [write]);
+  const turnChoice = useTurnChoice(savedTop, write, sendSentence, c.language === "ru");
   // §6 item 3: a big reply this page watched arrive (never one only read back after a reload) opens the page until
   // the next turn; the key or the head's button flips it by hand.
   const signals = savedTop ? turnSignals(savedTop.changes) : turnSignals(liveTop?.changes);
@@ -354,7 +362,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const history = useMemo(() => historyTurns(turns, topId), [turns, topId]);
   // The campaign's accent (amendment 5: «a small warm dot … the campaign's accent»): the palette's warm side colour
   // (legible on the charcoal, sideColorsOf), bronze when the campaign has no look yet.
-  const accent = useMemo(() => sideColorsOf(look?.palette)?.foe ?? DEFAULT_ACCENT, [look]);
+  const sides = useMemo(() => sideColorsOf(look?.palette), [look]);
+  const accent = sides?.foe ?? DEFAULT_ACCENT;
   const companionRolls = dmSettings?.options?.companionRolls ?? "dm";
   const quietProps = { showAllHotspots: prefs.showAllHotspots, quietFocus: typing, accent };
 
@@ -370,7 +379,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           {scene && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
           {scene && <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><GlScene state={scene.state} variant={scene.state.picture ? "a" : "b"} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>}
           {region && <div className={s.gl}><GlRegion state={region} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
-          {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} /></div>}
+          {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
           {scene && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
           {!current && (
             <div className={s.notice} role="status" data-testid="surface-empty">
@@ -425,9 +434,10 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           )}
         </div>
         <div className={s.edge}>
-          <SurfaceCards cards={shownCards} accent={accent} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} />
+          <EdgeCards cards={shownCards} accent={accent} sides={sides} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} data={data} worldMinutes={play?.worldMinutes ?? 0} />
         </div>
-        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={initiativeCard}
+        <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
+        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{turnChoice.chips}</>}
           head={(
             <>
               <button type="button" className={s.headButton} data-testid="page-flip" aria-pressed={pageOpen} onClick={flipPage}
@@ -455,10 +465,12 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             {play && !play.startupPending && sessionClosed && <SessionEnd sessionId={session?.id ?? null} />}
             {play && !play.startupPending && !sessionClosed && (
               <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
-                beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls} />
+                beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls}
+                sendRequest={sendRequest} />
             )}
           </div>
         </Ribbon>
+        </NarrationNamesProvider>
       </section>
       {drawer && (
         <aside className={s.drawer} aria-label={drawer === "journal" ? c("Журнал", "Journal") : c("Лист героя", "Hero sheet")} data-testid={`drawer-${drawer}`}>

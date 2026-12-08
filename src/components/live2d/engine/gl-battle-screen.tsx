@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import type { EngineBattleState, EngineToken } from "@/lib/live2d/engine/battle-state";
 import { areaCells, type EffectArea } from "@/lib/live2d/engine/effects";
@@ -27,7 +27,17 @@ const SIDE_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#8f8573" } as co
 /** The range of the hero's attack by the weapon the class word gives (a bow 80 ft; a blade, a staff, an axe: reach 5 ft). */
 const attackFeet = (hero: EngineToken | undefined) => (weaponOf(hero?.role) === "bow" ? 80 : 5);
 
-export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cast, effectClock = null, reducedMotion = null, compact = false, markedCell = null }: {
+/** MERGE_PLAY_2B amendment 11: the player's split (darts, healing) picked on the grid — the targets light, each click on a
+ * figure adds one to it («3 · 2»), Enter sends the split as the sentence. */
+export type BattleSplit = {
+  total: number; used: number; line: string;
+  lit: (token: { name: string; initials: string }) => boolean;
+  countOf: (token: { name: string; initials: string }) => number;
+  add: (token: { name: string; initials: string }) => void;
+  send: () => void;
+};
+
+export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cast, effectClock = null, reducedMotion = null, compact = false, markedCell = null, split = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -41,8 +51,25 @@ export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cas
   compact?: boolean;
   /** MERGE_PLAY_2B: the cell the box names by its address. */
   markedCell?: CellXY | null;
+  /** MERGE_PLAY_2B amendment 11: a split the DM asked the player for. */
+  split?: BattleSplit | null;
 }) {
   const ru = state.language === "ru";
+  const splitting = !!split && !compact;
+  const sendRef = useRef(split?.send ?? null);
+  useEffect(() => { sendRef.current = split?.send ?? null; }, [split]);
+  useEffect(() => {
+    if (!splitting) return;
+    // Enter on the picture (no text field focused) sends the split as the sentence.
+    const onKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (event.key !== "Enter" || event.repeat || event.shiftKey || (target && (target.tagName === "TEXTAREA" || target.tagName === "INPUT" || target.isContentEditable))) return;
+      event.preventDefault();
+      sendRef.current?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [splitting]);
   const [mode, setMode] = useState<Mode>("move");
   const [hover, setHover] = useState<BattleHover | null>(null);
   const hero = state.tokens.find((row) => row.hero);
@@ -61,6 +88,11 @@ export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cas
   const order = (state.order ?? state.tokens.map((row) => row.id)).map((id) => state.tokens.find((row) => row.id === id)).filter((row): row is EngineToken => !!row);
 
   const pick = (thing: BattleHover) => {
+    if (splitting && split) {
+      const token = thing.kind === "token" ? state.tokens.find((row) => row.id === thing.tokenId) : null;
+      if (token && !token.hero) split.add(token);
+      return;
+    }
     if (active === "attack") {
       if (thing.kind !== "token" || thing.tokenId === hero?.id) return;
       onDraft(ru ? `Атакую: ${thing.name}.` : `I attack ${thing.name}.`);
@@ -90,8 +122,15 @@ export function GlBattleScreen({ state, onReady, onDrawn, onIntent, onDraft, cas
         </ol>
       )}
       <div className={s.stage}>
-        <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={onIntent} onHover={setHover} onPick={pick} aim={aim} aiming={active !== "move"}
-          effectClock={effectClock} reducedMotion={reducedMotion} bare={compact} markedCell={markedCell} />
+        <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={onIntent} onHover={setHover} onPick={pick} aim={splitting ? null : aim} aiming={splitting || active !== "move"}
+          effectClock={effectClock} reducedMotion={reducedMotion} bare={compact} markedCell={markedCell}
+          darts={splitting && split ? Object.fromEntries(state.tokens.filter((row) => !row.hero).map((row) => [row.id, { count: split.countOf(row), lit: split.lit(row) }])) : null} />
+        {splitting && split && (
+          <div className={s.splitNote} data-testid="split-note" role="status">
+            {ru ? `Раздел: ${split.line || "—"} (${split.used} из ${split.total}) · щелчок по цели добавляет · Enter — отправить`
+              : `Split: ${split.line || "—"} (${split.used} of ${split.total}) · click a target to add one · Enter sends`}
+          </div>
+        )}
         {/* MERGE_PLAY_2B (EFFECTS_1 amendment 2): the hover says the cell's address and what stands there — «(x, y) · name» */}
         {!compact && hover && <div className={s.hover} data-testid="hover-cell" data-cell={`${hover.x},${hover.y}`}>({hover.x}, {hover.y}){hover.name && <> · <span data-testid="hover-name">{hover.name}</span></>}</div>}
       </div>

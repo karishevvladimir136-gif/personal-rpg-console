@@ -120,8 +120,10 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null 
   /** A small action under the card (the allowed reroll). */
   footer?: ReactNode;
 }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [phase, setPhase] = useState<PlaybackPhase>(ready ? "ready" : "revealed");
+  // MERGE_PLAY_2B (amendment 9 continued): the card the player tapped flips to «✓ Rolled» once its die has fallen.
+  const [tapped, setTapped] = useState(false);
   // The turn went on without the tap («Дальше»): the result is told, so the card shows it.
   const [wasReady, setWasReady] = useState(ready);
   if (wasReady !== ready) {
@@ -134,8 +136,10 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null 
     playback.current = controller;
     return () => { controller.dispose(); playback.current = null; };
   }, [check.id, check.rollNumber, ready]);
-  const reveal = (replay = false) =>
-    playback.current?.play(window.matchMedia("(prefers-reduced-motion: reduce)").matches, replay);
+  const reveal = (replay = false) => {
+    if (!replay) setTapped(true);
+    return playback.current?.play(window.matchMedia("(prefers-reduced-motion: reduce)").matches, replay);
+  };
   const revealed = phase === "revealed";
   return (
     <section className={`gameplay-check moment-card ${revealed ? (check.success ? "success" : "failure") : "pending"} ${revealed && check.natural ? check.natural : ""}`}
@@ -143,6 +147,7 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null 
       <div className="moment-head">
         <span className="eyebrow">{check.actorName} · {t(checkKindLabels[check.kind])}</span>
         <h4 className="moment-title">{momentTitle(check, t)}</h4>
+        {tapped && revealed && <span className="moment-rolled" data-testid="card-rolled">✓ {language === "ru" ? "Брошено" : "Rolled"}</span>}
       </div>
       <div className="moment-body">
         <button type="button" className={`gameplay-die moment-die ${phase === "rolling" ? "is-rolling" : ""}`} disabled={phase !== "ready"}

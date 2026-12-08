@@ -15,7 +15,11 @@ import k from "./surface-cards.module.css";
 // (turn-cards.ts, ribbon-model.ts); nothing here rolls, and nothing private is read.
 
 export const DEFAULT_ACCENT = "#c8a25a";
-const accentStyle = (accent: string | null | undefined) => ({ "--card-accent": accent || DEFAULT_ACCENT }) as CSSProperties;
+/** MERGE_PLAY_2B (amendment 9 continued): the sides' colours a natural 20 (party) or a natural 1 (foe, dimmed) lights. */
+export type CardSides = { party: string; foe: string } | null;
+const DEFAULT_SIDES = { party: "#64a998", foe: "#c9563f" };
+const accentStyle = (accent: string | null | undefined, sides?: CardSides) => ({ "--card-accent": accent || DEFAULT_ACCENT,
+  "--crit-party": sides?.party ?? DEFAULT_SIDES.party, "--crit-foe": sides?.foe ?? DEFAULT_SIDES.foe }) as CSSProperties;
 
 function useVerdictWord() {
   const c = useCopy();
@@ -44,7 +48,7 @@ function Portrait({ actorId, name, initials }: { actorId: string; name: string; 
   );
 }
 
-export function RollCard({ card, accent }: { card: RollCardData; accent?: string | null }) {
+export function RollCard({ card, accent, sides }: { card: RollCardData; accent?: string | null; sides?: CardSides }) {
   const c = useCopy();
   const verdictWord = useVerdictWord();
   const source = useSource();
@@ -52,8 +56,11 @@ export function RollCard({ card, accent }: { card: RollCardData; accent?: string
   const title = card.title ?? kind;
   const bonuses = bonusLine(card.bonuses, source);
   const natural = card.natural === "crit" ? "crit" : card.natural === "fumble" ? "fumble" : null;
+  // MERGE_PLAY_2B: a natural 20 or 1 reads in capitals; the card's frame and corners carry the side's colour.
+  const verdict = natural === "crit" ? c("КРИТИЧЕСКИЙ УСПЕХ", "CRITICAL SUCCESS") : natural === "fumble" ? c("КРИТИЧЕСКИЙ ПРОВАЛ", "CRITICAL FAILURE") : verdictWord(card.verdict);
   return (
-    <section className={k.card} style={accentStyle(accent)} data-testid="roll-card" data-verdict={card.verdict} data-natural={natural ?? ""} aria-label={`${card.actorName} · ${title}: ${card.total}, ${verdictWord(card.verdict)}`}>
+    <section className={k.card} style={accentStyle(accent, sides)} data-testid="roll-card" data-verdict={card.verdict} data-natural={natural ?? ""} aria-label={`${card.actorName} · ${title}: ${card.total}, ${verdict}`}>
+      {natural && ["tl", "tr", "bl", "br"].map((corner) => <i key={corner} className={k.corner} data-corner={corner} aria-hidden="true" />)}
       <header className={k.head}>
         <Portrait actorId={card.actorId} name={card.actorName} initials={card.initials} />
         <span className={k.who}>
@@ -73,7 +80,7 @@ export function RollCard({ card, accent }: { card: RollCardData; accent?: string
           {card.die.other !== null && <span className={k.otherDie} title={c("второй куб (не взят)", "the other die (not kept)")}><DieFace sides={20} value={card.die.other} size={44} /></span>}
         </span>
         <span className={k.result}>
-          <b className={k.verdict} data-verdict={card.verdict} data-natural={natural ?? ""}>{verdictWord(card.verdict)}</b>
+          <b className={k.verdict} data-verdict={card.verdict} data-natural={natural ?? ""} data-testid="roll-verdict">{verdict}</b>
           <span className={k.sum}>{card.sumLine}</span>
           {card.natural === "fumble" && <span className={k.small}>{c("чистая единица", "a natural 1")}</span>}
           {card.natural === "crit" && <span className={k.small}>{c("чистая двадцатка", "a natural 20")}</span>}
@@ -86,7 +93,9 @@ export function RollCard({ card, accent }: { card: RollCardData; accent?: string
 export function DamageCard({ card, accent }: { card: DamageCardData; accent?: string | null }) {
   const c = useCopy();
   const faces = card.faces.length ? card.faces : [{ sides: null, value: card.total }];
-  const size = faces.length > 3 ? 44 : faces.length > 1 ? 52 : 60;
+  // MERGE_PLAY_2B: a critical's doubled dice as two rows — the dice rolled, and their double under them.
+  const rows = card.critical && faces.length >= 2 && faces.length % 2 === 0 ? [faces.slice(0, faces.length / 2), faces.slice(faces.length / 2)] : [faces];
+  const size = rows[0].length > 3 ? 44 : faces.length > 1 ? 52 : 60;
   return (
     <section className={`${k.card} ${k.damageCard}`} style={accentStyle(accent)} data-testid="damage-card" aria-label={c(`Урон: ${card.total}`, `Damage: ${card.total}`)}>
       <header className={k.damageHead}>
@@ -94,8 +103,12 @@ export function DamageCard({ card, accent }: { card: DamageCardData; accent?: st
         <b className={k.title}>{c("Урон", "Damage")}{card.damageType ? ` · ${card.damageType}` : ""}</b>
       </header>
       <div className={k.body}>
-        <span className={k.faceRow}>
-          {faces.map((face, index) => <DieFace key={index} sides={face.sides} value={face.value} size={size} tone="damage" />)}
+        <span className={k.faceRows}>
+          {rows.map((row, at) => (
+            <span key={at} className={k.faceRow} data-testid="damage-row">
+              {row.map((face, index) => <DieFace key={index} sides={face.sides} value={face.value} size={size} tone="damage" />)}
+            </span>
+          ))}
         </span>
         <span className={k.result}>
           <b className={k.damage}>{c(`${card.total} урона`, `${card.total} damage`)}</b>
@@ -107,33 +120,75 @@ export function DamageCard({ card, accent }: { card: DamageCardData; accent?: st
   );
 }
 
-export function ChangeCard({ card }: { card: ChangeCardData }) {
+/** What a change card's undo does, when the record allows one (a thing's last revision). */
+export type ChangeUndo = { label: string; run: () => void; busy?: boolean };
+
+export function ChangeCard({ card, undo }: { card: ChangeCardData; undo?: ChangeUndo | null }) {
   const c = useCopy();
-  const mark = { gained: "+", lost: "−", hurt: "♥", healed: "♥" }[card.tone];
-  const word = { gained: c("получено", "gained"), lost: c("потеряно", "lost"), hurt: c("ранен", "hurt"), healed: c("лечение", "healed") }[card.tone];
+  const mark = { gained: "+", lost: "−", hurt: "♥", healed: "♥", changed: "•", pending: "…" }[card.tone];
+  const word = { gained: c("получено", "gained"), lost: c("потеряно", "lost"), hurt: c("ранен", "hurt"), healed: c("лечение", "healed"),
+    changed: c("изменено", "changed"), pending: c("ещё не записано", "not recorded yet") }[card.tone];
   return (
     <div className={k.change} data-testid="change-card" data-tone={card.tone}>
       <span className={k.changeMark} aria-label={word}>{mark}</span>
-      <span>{card.text}</span>
+      <span className={k.changeText}>
+        {card.tone === "pending" && <small className={k.pendingWord}>{c("ещё не записано", "not recorded yet")}</small>}
+        {card.text}
+      </span>
+      {undo && <button type="button" className={k.undo} data-testid="change-undo" disabled={undo.busy} onClick={undo.run} title={undo.label}>{c("Отменить", "Undo")}</button>}
     </div>
   );
 }
 
-/** The cards of the latest turn at the picture's edge, in the record's order; folded by the reader for this turn. */
-export function SurfaceCards({ cards, accent, onClose }: { cards: readonly TurnCard[]; accent?: string | null; onClose?: () => void }) {
+/** MERGE_PLAY_2B amendment 12: the turn's record changes as one collapsed line «3 changes» that opens into their cards. */
+export function ChangesCard({ cards, undoOf }: { cards: readonly ChangeCardData[]; undoOf?: (card: ChangeCardData) => ChangeUndo | null }) {
+  const c = useCopy();
+  const [open, setOpen] = useState(false);
+  if (!cards.length) return null;
+  const n = cards.length;
+  const pending = cards.filter((card) => card.tone === "pending").length;
+  const label = c(`${n} ${plural(n, "изменение", "изменения", "изменений")}`, `${n} ${n === 1 ? "change" : "changes"}`);
+  return (
+    <div className={k.changes} data-testid="changes-card" data-open={open ? "1" : "0"} data-count={n}>
+      <button type="button" className={k.changesHead} aria-expanded={open} onClick={() => setOpen((value) => !value)} data-testid="changes-toggle">
+        <span>{label}{!open && <small className={k.changesPeek}> · {peek(cards)}</small>}</span>
+        {pending > 0 && <small className={k.pendingWord}>{c(`${pending} ещё не записано`, `${pending} not recorded yet`)}</small>}
+        <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+      </button>
+      {open && <div className={k.changesList}>{cards.map((card) => <ChangeCard key={card.key} card={card} undo={undoOf?.(card) ?? null} />)}</div>}
+    </div>
+  );
+}
+/** The collapsed line's glance at what changed (amendment 12 (4): «+ vial, + key …»). */
+const peek = (cards: readonly ChangeCardData[]) => {
+  const mark = { gained: "+", lost: "−", hurt: "♥", healed: "♥", changed: "", pending: "…" };
+  const short = (text: string) => { const bare = text.replace(/^[^:]{1,24}:\s*/u, ""); return bare.length > 26 ? `${bare.slice(0, 25)}…` : bare; };
+  return `${cards.slice(0, 2).map((card) => `${mark[card.tone]}${mark[card.tone] ? " " : ""}${short(card.text)}`).join(", ")}${cards.length > 2 ? " …" : ""}`;
+};
+const plural = (n: number, one: string, few: string, many: string) => {
+  const ten = n % 10, hundred = n % 100;
+  return ten === 1 && hundred !== 11 ? one : ten >= 2 && ten <= 4 && (hundred < 12 || hundred > 14) ? few : many;
+};
+
+/** The cards of the latest turn at the picture's edge, in the record's order (the record changes gathered into one
+ * changes card at the end); folded by the reader for this turn. */
+export function SurfaceCards({ cards, accent, sides, onClose, undoOf }: { cards: readonly TurnCard[]; accent?: string | null; sides?: CardSides; onClose?: () => void;
+  undoOf?: (card: ChangeCardData) => ChangeUndo | null }) {
   const c = useCopy();
   if (!cards.length) return null;
+  const changes = cards.filter((card): card is ChangeCardData => card.kind === "change");
   return (
     <div className={k.strip} data-testid="turn-cards" role="region" aria-label={c("Броски и изменения хода", "The turn's rolls and changes")}>
       {onClose && <button type="button" className={k.close} onClick={onClose} aria-label={c("Убрать карточки", "Put the cards away")}>×</button>}
       {cards.map((card) => {
         switch (card.kind) {
-          case "roll": return <RollCard key={card.key} card={card} accent={accent} />;
+          case "roll": return <RollCard key={card.key} card={card} accent={accent} sides={sides} />;
           case "damage": return <DamageCard key={card.key} card={card} accent={accent} />;
           case "line": return <p key={card.key} className={k.line} data-testid="card-line">{card.text}</p>;
-          case "change": return <ChangeCard key={card.key} card={card} />;
+          case "change": return null;
         }
       })}
+      <ChangesCard cards={changes} undoOf={undoOf} />
     </div>
   );
 }

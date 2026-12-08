@@ -36,3 +36,38 @@ no `{{…}}` placeholder, so the stage goes ahead. Session model: Opus 5.5 (Fabl
   die and modifier from a recorded initiative roll, else the sheet's Dexterity; no number the record lacks. It shows in
   the ribbon on the turn that opened the fight; folded, the turn-order row stays. Reduced motion: no roll-in.
 - Tests `tests/merge-play-2b-grid.test.mjs` 6/6; headless check part 2 15/15.
+
+## Part 3 — MERGE_PLAY_2 amendments 11–15 and the continuations (≤ $6)
+- **DM side** (`roles.ts`, `roles-ru.ts`, `narration-register.ts`, `context.ts`, `tools.ts`, `execute.ts`):
+  - New `MERGE_PLAY_2B_RULES` (EN and RU): the player's choice stays the player's (one question, nothing resolved); the
+    threshold (feet stop at a door or a new place, and the DM asks); a ruling, not a wall (the letter of a rule is the
+    ceiling, the cost named before the roll); a natural 20 / 1 lands on the record. They sit just before MERGE_PLAY_2's
+    block, so the length reminder still closes the players' rules.
+  - `finish_turn` takes `choice` (2–6 options, an optional split 2–12). It reaches the public turn through an additive
+    migration (`202612080901_merge_play_2b_choice.sql`, the public-turn projection wrapped once more).
+  - A thing's revision carries its rule (`item` `rule`: bonus, extra die, damage type, property). A magical change with
+    no rule is refused, and the DM is told to ask. The revision keeps what it replaced (`revisedFrom`) for the owner's
+    undo. The changes line names it: «Changed: Karlach's Greataxe → Hellblood greataxe · +1, +1d4 fire». The weapon's
+    +1 is added to a roll that names it.
+  - A disposition change is a record line: «Joren: wary → hostile».
+  - DM option `narration`: plain (default) or literary, a block in the frame. Companion initiative explained at its
+    level (the middle setting is the default).
+  - Painters: the texture clause («fill the floor and walls with texture, not things…; no object the sheet does not
+    name») in the scene and battle painters. The style-strip repaint of the inn and the square is recorded as pending
+    (only the fixture turns are paid in this stage).
+- **Surface:**
+  - Crit cards: frame and four corners in the side colour (nat 1: the foe colour, dimmed); verdict in capitals; a 1 s
+    glow (none with reduced motion); crit damage in two rows.
+  - The tapped card flips to «✓ Rolled».
+  - The changes card: a collapsed «n changes» line with a peek; open, one card each; undo on a thing's last revision
+    (through the owner's `item.save` route); «not recorded yet» for what the record checker found unrecorded.
+  - Choice chips in the ribbon (a split counts «3 · 2», Send). On the grid, the targets light, a click adds a dart and
+    Enter sends the split as the player's sentence (through the box's own send).
+  - Names in the narration link to their codex cards (people, known places, things that matter). A companion's spoken
+    line carries its avatar chip. Settings → «Narration: plain · literary».
+  - The hour line is the ribbon head's first line: «Day 2 · morning, about 7» (confirmed, unchanged).
+  - Found by the tests: a name starting with «The» linked the first «the» of a text (now English «the»/«and» are not
+    name stems); two options naming the same kind of figure no longer send a click to the first one.
+- Tests: `merge-play-2b-dm.test.mjs` 8/8, `merge-play-2b-surface.test.mjs` 12/12. Three older pins were updated to the
+  new wiring (the rule order, the accent read once, the ribbon's lead). Headless check part 3: 21/21
+  (`scripts/engine/merge-play-2b-check-turn.mjs`, `/preview/live2d/turn-2b` and the live fight with `&split=5`).

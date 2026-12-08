@@ -7,6 +7,9 @@ import { GlBattleScreen, type CastAim } from "./gl-battle-screen";
 import { GlBattleViews, type BattleRoom, type BattleView } from "./gl-battle-views";
 import { addressIntent } from "@/lib/live2d/engine/cell-address";
 import { InitiativeCard } from "@/components/play-surface/initiative-card";
+import { ChoiceChips } from "@/components/play-surface/choice-chips";
+import { optionOfToken, splitAdd, splitLine, splitSentence, splitUsed, targetOfToken, type SplitCounts, type TurnChoice } from "@/components/play-surface/choice-model";
+import type { BattleSplit } from "./gl-battle-screen";
 import type { InitiativeEntry } from "@/components/play-surface/initiative-cards";
 import s from "./engine.module.css";
 import own from "./gl-battle-screen.module.css";
@@ -20,8 +23,10 @@ export type EffectPreviewState = { id: string; label: string; state: EngineBattl
   /** MERGE_PLAY_2B: the initiative card of the turn that opened the fight (the surface shows it in the ribbon, once). */
   initiative?: InitiativeEntry[] };
 
-export function GlBattlePreview({ heading, note, states, initial, effectClock = null, reducedMotion = null, initialView = "grid" }: {
+export function GlBattlePreview({ heading, note, states, initial, effectClock = null, reducedMotion = null, initialView = "grid", splitTotal = 0 }: {
   heading: string; note: string; states: EffectPreviewState[]; initial: number; effectClock?: number | null; reducedMotion?: boolean | null; initialView?: BattleView;
+  /** MERGE_PLAY_2B amendment 11 (?split=N): the DM asked how to split N darts between the foes on the grid. */
+  splitTotal?: number;
 }) {
   const [index, setIndex] = useState(initial);
   const [replay, setReplay] = useState(0);
@@ -43,6 +48,14 @@ export function GlBattlePreview({ heading, note, states, initial, effectClock = 
   const markedCell = addressIntent(current.reach, action)?.cell ?? null;
   const [folded, setFolded] = useState<string | null>(null);
   const initiative = states[index].initiative;
+  // MERGE_PLAY_2B amendment 11: the split, as the surface keeps it (choice-chips.tsx) — the foes named as the options
+  const foes = current.tokens.filter((row) => row.side === "foe" && !row.down).slice(0, 2);
+  const choice: TurnChoice | null = splitTotal && foes.length >= 2 ? { options: foes.map((row) => row.name), split: splitTotal } : null;
+  const [counts, setCounts] = useState<SplitCounts>({});
+  const [sent, setSent] = useState<string | null>(null);
+  const split: BattleSplit | null = choice ? { total: splitTotal, used: splitUsed(counts), line: splitLine(counts),
+    lit: (token) => optionOfToken(choice, token) !== null, countOf: (token) => counts[targetOfToken(choice, token)] ?? 0,
+    add: (token) => setCounts((prior) => splitAdd(prior, targetOfToken(choice, token), splitTotal)), send: () => setSent(splitSentence(counts, ru)) } : null;
   return (
     <main className={s.page} data-renderer="gl-battle-effects" data-ready={ready ?? ""} data-state-key={current.key} data-drawn-key={drawn ?? ""} data-first-draw-ms={firstDrawMs ?? ""}>
       <div className={s.wrap}>
@@ -52,10 +65,12 @@ export function GlBattlePreview({ heading, note, states, initial, effectClock = 
           <button type="button" data-testid="replay" onClick={() => setReplay((value) => value + 1)}>{ru ? "↻ ещё раз" : "↻ again"}</button>
         </nav>
         {initiative && folded !== states[index].id && <InitiativeCard entries={initiative} sideColors={current.sideColors ?? null} reduced={!!reducedMotion} ru={ru} onFold={() => setFolded(states[index].id)} />}
+        {choice && <ChoiceChips choice={choice} counts={counts} onPick={(option) => setCounts((prior) => splitAdd(prior, option, splitTotal))} onSend={() => setSent(splitSentence(counts, ru))} />}
+        {sent && <p data-testid="split-sent" style={{ color: "#e7c47d", margin: "4px 0" }}>{sent}</p>}
         <div className={`${s.stage} ${own.frame}`} data-effects-total={current.effects?.length ?? 0}>
           {states[index].room
             ? <GlBattleViews key={`${states[index].id}:${replay}`} battle={current} room={states[index].room!} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction}
-              cast={states[index].cast} effectClock={effectClock} reducedMotion={reducedMotion} initialView={initialView} markedCell={markedCell} />
+              cast={states[index].cast} effectClock={effectClock} reducedMotion={reducedMotion} initialView={initialView} markedCell={markedCell} split={split} />
             : <GlBattleScreen key={`${states[index].id}:${replay}`} state={current} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={setAction} cast={states[index].cast}
               effectClock={effectClock} reducedMotion={reducedMotion} />}
         </div>

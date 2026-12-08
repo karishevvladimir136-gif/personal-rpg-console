@@ -19,6 +19,9 @@
 //     member is a player character with the hero's standing (their own Heroic Inspiration, their own player's allowed
 //     rerolls) and the DM's inputs speak of the company, never of «the hero» (company.ts). Off by default: the owner's
 //     single-hero table is unchanged. companyStart (its fix A2): the table's coin, the seat its order starts from.
+//   - narration (MERGE_PLAY_2B, amendment 14): «Narration: plain · literary» — plain by default (one or two paragraphs,
+//     one physical detail a beat, speech inline, a prompt at the end); literary keeps the fuller prose. A string key, so
+//     migration 73's bounded object takes it as it is (no new migration).
 export type DmOptions = {
   continuation: "same" | "lighter";
   instructions: "ru" | "en";
@@ -30,7 +33,10 @@ export type DmOptions = {
   company?: boolean;
   /** Multi-hero 1, fix A2: a company table's coin — which seat its order starts from (company.ts `companySeats`). */
   companyStart?: 0 | 1 | 2;
+  /** MERGE_PLAY_2B amendment 14: the narration's register. */
+  narration: DmNarration;
 };
+export type DmNarration = "plain" | "literary";
 export type DmMemoryPreset = "compact" | "standard" | "wide";
 /** The budgets (estimated tokens) of each «Память ведущего» preset: the recent scenes and exchanges read
  * verbatim, the private facts, the codex of people and the Character Models of the session's tail. `bucket`: how
@@ -41,9 +47,9 @@ export const MEMORY_PRESETS: Readonly<Record<DmMemoryPreset, { history: number; 
   standard: { history: 200_000, secrets: 10_500, codex: 50_000, models: 32_000, bucket: 40 },
   wide: { history: 380_000, secrets: 17_500, codex: 80_000, models: 48_000, bucket: 72 },
 });
-export const DM_OPTION_DEFAULTS: DmOptions = Object.freeze({ continuation: "same", instructions: "ru", companionRolls: "dm", secretsVisible: false, memory: "standard", pureSimulation: false });
+export const DM_OPTION_DEFAULTS: DmOptions = Object.freeze({ continuation: "same", instructions: "ru", companionRolls: "dm", secretsVisible: false, memory: "standard", pureSimulation: false, narration: "plain" });
 export const DM_OPTION_VALUES: { readonly [K in keyof DmOptions]: readonly DmOptions[K][] } = {
-  continuation: ["same", "lighter"], instructions: ["ru", "en"], companionRolls: ["dm", "player"], secretsVisible: [true, false], memory: ["compact", "standard", "wide"], pureSimulation: [true, false], company: [true, false], companyStart: [0, 1, 2],
+  continuation: ["same", "lighter"], instructions: ["ru", "en"], companionRolls: ["dm", "player"], secretsVisible: [true, false], memory: ["compact", "standard", "wide"], pureSimulation: [true, false], company: [true, false], companyStart: [0, 1, 2], narration: ["plain", "literary"],
 };
 
 /** The stored options with the defaults filled in; an unknown key or value (a newer or older row) is ignored. */

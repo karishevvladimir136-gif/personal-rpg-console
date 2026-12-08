@@ -53,7 +53,8 @@ export function createSnapshotTurnStore(payload: TurnSnapshotPayload): SnapshotT
       narration: committed?.narration ?? null, updated_at: new Date().toISOString(),
       ...(committed ? { changes: committed.receipts.filter((r) => r.result.ok && r.result.player).map((r) => ({ tool: r.call.name, ok: true as const, summary: r.result.ok ? r.result.player ?? "" : "" })),
         sceneKinds: committed.packet.dmLoop?.meta?.sceneKinds ?? [], playerMoment: committed.packet.dmLoop?.meta?.playerMoment ?? false,
-        nextTension: committed.packet.dmLoop?.meta?.nextTension ?? null, committedRevision: source.runtime.revision + 1 } : {}) };
+        nextTension: committed.packet.dmLoop?.meta?.nextTension ?? null, committedRevision: source.runtime.revision + 1,
+        ...(committed.packet.dmLoop?.meta?.choice ? { choice: committed.packet.dmLoop.meta.choice } : {}) } : {}) };
   };
   const guard = (given: TurnLease) => {
     if (!lease || !turn || given.operationId !== turn.input.operationId || given.token !== lease.token) throw new Error("replay: a stale lease");

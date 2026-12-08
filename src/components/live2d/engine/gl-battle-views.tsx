@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import type { EngineBattleState } from "@/lib/live2d/engine/battle-state";
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import type { FloorProjection, RoomPerson } from "@/lib/live2d-gl/effects-room";
-import { GlBattleScreen, type CastAim } from "./gl-battle-screen";
+import { GlBattleScreen, type BattleSplit, type CastAim } from "./gl-battle-screen";
 import type { CellXY } from "@/lib/live2d/engine/cell-address";
 import s from "./gl-battle-views.module.css";
 
@@ -21,13 +21,15 @@ export type BattleView = "grid" | "room";
 /** The corner card is shown on screens wider than this (on narrower ones it would cover too much of the picture). */
 export const CARD_MIN_WIDTH = 1200;
 
-export function GlBattleViews({ battle, room, onReady, onDrawn, onIntent, onDraft, cast, effectClock = null, reducedMotion = null, initialView = "grid", markedCell = null }: {
+export function GlBattleViews({ battle, room, onReady, onDrawn, onIntent, onDraft, cast, effectClock = null, reducedMotion = null, initialView = "grid", markedCell = null, split = null }: {
   /** MERGE_PLAY_2B: null when the place has no scene to stand the room in (no sheet yet): the grid alone, no flip. */
   battle: EngineBattleState; room: BattleRoom | null;
   onReady: (renderer: string) => void; onDrawn: (key: string) => void; onIntent: (message: { key: string; text: string }) => void; onDraft: (text: string) => void;
   cast?: CastAim; effectClock?: number | null; reducedMotion?: boolean | null; initialView?: BattleView;
   /** MERGE_PLAY_2B: the cell the box names by its address («go to (7, 3)»), marked on the grid. */
   markedCell?: CellXY | null;
+  /** MERGE_PLAY_2B amendment 11: a split the DM asked for, picked on the big grid. */
+  split?: BattleSplit | null;
 }) {
   const [view, setView] = useState<BattleView>(initialView);
   const [wide, setWide] = useState(false);
@@ -53,7 +55,7 @@ export function GlBattleViews({ battle, room, onReady, onDrawn, onIntent, onDraf
   // screen draws only the one on show
   const grid = (big: boolean) => (
     <div key="grid" className={big ? s.main : s.card} data-slot="grid" onClick={big ? undefined : flip} role={big ? undefined : "button"} aria-label={big ? undefined : (ru ? "Вид сверху" : "Top-down view")}>
-      <GlBattleScreen state={battle} onReady={big ? onReady : none} onDrawn={big ? onDrawn : none} onIntent={onIntent} onDraft={onDraft} cast={cast} effectClock={effectClock} reducedMotion={reducedMotion} compact={!big} markedCell={big ? markedCell : null} />
+      <GlBattleScreen state={battle} onReady={big ? onReady : none} onDrawn={big ? onDrawn : none} onIntent={onIntent} onDraft={onDraft} cast={cast} effectClock={effectClock} reducedMotion={reducedMotion} compact={!big} markedCell={big ? markedCell : null} split={big ? split : null} />
     </div>
   );
   const scene = (big: boolean) => room && (

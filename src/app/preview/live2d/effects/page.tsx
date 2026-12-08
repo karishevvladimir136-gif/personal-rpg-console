@@ -11,7 +11,8 @@ import type { BattleLook, PaintingManifest, TokenManifest } from "@/components/l
 /** EFFECTS_1: the battle's effects on our WebGL2 renderer — each replayed turn of the seven fixture fights plays its
  * effects once when opened. Behind LIVE2D_ENGINE_PREVIEW=1. ?state=ford-2…hall-2 &lang=ru|en &look=formula|tiles|painting
  * &figures=procedural|tokens &t=<seconds> (hold the effects' clock there: screenshots) &reduced=1 (reduced motion).
- * ?set=live (MERGE_PLAY_2B): the ford's rounds 1 → 2 → 3 through the live game's path (the server's recorder, the surface's builders).
+ * ?set=live (MERGE_PLAY_2B): the ford's rounds 1 → 2 → 3 through the live game's path (the server's recorder, the surface's builders);
+ *   &split=N: the DM asked how to split N darts between the two foes — chips above, clicks on the grid, Enter sends.
  * ?set=inn: Part 3's inn sequence (inn-0…inn-4) in both views, &view=grid|room the one it opens with (V flips). */
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     const live = liveFightStates(language, Date.now());
     return (
       <GlBattlePreview states={live} initial={Math.max(0, live.findIndex((row) => row.id === (query.state ?? "live-2")))} effectClock={clock} reducedMotion={query.reduced === "1" ? true : null}
-        initialView={query.view === "room" ? "room" : "grid"}
+        initialView={query.view === "room" ? "room" : "grid"} splitTotal={query.split && /^\d+$/.test(query.split) ? Math.min(12, Math.max(2, Number(query.split))) : 0}
         heading={ru ? "Бой в живой игре: эффекты с сервера" : "The fight in the live game: effects from the server"}
         note={ru ? "Очередь эффектов записана сервером при фиксации хода; поверхность читает её из встречи." : "The effect queue was written by the server at the turn's commit; the surface reads it from the encounter."} />
     );

@@ -77,13 +77,43 @@ export function guessKind(name: string): ItemKind {
 
 // --- item mechanics (detail) ---------------------------------------------------------------------------------
 export type ItemBonus = { to: string; value: number };
-export type ItemMechanics = { bonuses: ItemBonus[]; hands: 1 | 2; charges: { value: number; max: number } | null; attunement: boolean };
-type MechanicsDetail = ItemDetail & { bonuses?: ItemBonus[]; hands?: number; charges?: { value: number; max: number }; attunement?: boolean };
+/** MERGE_PLAY_2B: a thing's rule — what its revision does in the rules (a +1, an extra die, a damage type, a property). */
+export type ItemRule = { bonus?: number; damage?: string; damageType?: string; property?: string };
+/** What a revision replaced (so the owner can take it back from the changes card): the row's words and rules before it. */
+export type ItemRevisedFrom = { at: number; name: string; mechanics: string; rarity: Item["rarity"] | null; rule: ItemRule | null; bonuses: ItemBonus[] };
+export type ItemMechanics = { bonuses: ItemBonus[]; hands: 1 | 2; charges: { value: number; max: number } | null; attunement: boolean; rule: ItemRule | null };
+type MechanicsDetail = ItemDetail & { bonuses?: ItemBonus[]; hands?: number; charges?: { value: number; max: number }; attunement?: boolean; rule?: ItemRule; revisedFrom?: ItemRevisedFrom };
 export function itemMechanics(item: Pick<Item, "detail">): ItemMechanics {
   const detail = (item.detail ?? {}) as MechanicsDetail;
   const bonuses = Array.isArray(detail.bonuses) ? detail.bonuses.filter((row) => row && typeof row.to === "string" && Number.isInteger(row.value)) : [];
   const charges = detail.charges && Number.isInteger(detail.charges.value) && Number.isInteger(detail.charges.max) ? detail.charges : null;
-  return { bonuses, hands: detail.hands === 2 ? 2 : 1, charges, attunement: detail.attunement === true };
+  return { bonuses, hands: detail.hands === 2 ? 2 : 1, charges, attunement: detail.attunement === true, rule: itemRuleOf(detail.rule) };
+}
+/** A stored rule read back (an empty or malformed one is none). */
+export function itemRuleOf(value: unknown): ItemRule | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const row = value as Record<string, unknown>;
+  const rule: ItemRule = {};
+  if (Number.isInteger(row.bonus) && row.bonus !== 0) rule.bonus = row.bonus as number;
+  if (typeof row.damage === "string" && /^[1-9]\d?[dк][1-9]\d?$/u.test(row.damage)) rule.damage = row.damage;
+  if (typeof row.damageType === "string" && row.damageType.trim()) rule.damageType = row.damageType.trim().slice(0, 30);
+  if (typeof row.property === "string" && row.property.trim()) rule.property = row.property.trim().slice(0, 60);
+  return Object.keys(rule).length ? rule : null;
+}
+/** The rule in a line — «+1, +1d4 fire, magical» («+1, +1к4 огонь»): the changes card names the mechanical change. */
+export function ruleLine(rule: ItemRule | null | undefined, language: unknown = "en"): string {
+  if (!rule) return "";
+  const ru = lang(language) === "ru";
+  const die = rule.damage ? (ru ? rule.damage.replace("d", "к") : rule.damage.replace("к", "d")) : "";
+  const parts = [rule.bonus ? `${rule.bonus > 0 ? "+" : "−"}${Math.abs(rule.bonus)}` : "",
+    die ? `+${die}${rule.damageType ? ` ${rule.damageType}` : ""}` : rule.damageType ? (ru ? `урон: ${rule.damageType}` : `${rule.damageType} damage`) : "",
+    rule.property ?? ""].filter(Boolean);
+  return parts.join(", ");
+}
+/** The revision a thing's record keeps for the owner's undo (absent on a thing never revised). */
+export function revisedFromOf(item: Pick<Item, "detail">): ItemRevisedFrom | null {
+  const row = (item.detail as MechanicsDetail | undefined)?.revisedFrom;
+  return row && typeof row === "object" && typeof row.name === "string" ? row : null;
 }
 /** 5e: an attuned creature holds at most three attuned items. */
 export const ATTUNEMENT_LIMIT = 3;
@@ -135,6 +165,11 @@ export function equipPlan(owner: Pick<Entity, "id" | "name" | "equipment_slots">
   return { ok: true, slot, unequip };
 }
 
+/** The text names the thing: a word of its name (four letters or more, its stem — «секира» in «секирой») is in the text. */
+function namesThing(text: string, name: string): boolean {
+  const words = name.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4);
+  return words.some((word) => text.includes(word.slice(0, Math.max(4, word.length - 2))));
+}
 /** The bonuses of an actor's equipped items that match a roll's reason or skill (item 14: they reach the roll with
  * their source; a sheet line no longer folds them in). «все проверки» / «all checks» match every check. */
 export function equippedBonuses(items: readonly Item[], actorId: string, text: string): { source: string; value: number }[] {
@@ -148,6 +183,9 @@ export function equippedBonuses(items: readonly Item[], actorId: string, text: s
       const stems = to.split(/[\s,]+/).filter((word) => word.length >= 3).map((word) => word.slice(0, Math.max(3, word.length - 2)));
       if (everything || (stems.length && stems.every((stem) => wanted.includes(stem)))) out.push({ source: `${item.name} ${bonus.value >= 0 ? "+" : ""}${bonus.value}`, value: bonus.value });
     }
+    // MERGE_PLAY_2B: a weapon's rule bonus («+1») reaches an attack that names the weapon (its own word, declined or not).
+    const rule = itemMechanics(item).rule;
+    if (rule?.bonus && item.category === "weapon" && namesThing(wanted, item.name)) out.push({ source: `${item.name} ${rule.bonus >= 0 ? "+" : ""}${rule.bonus}`, value: rule.bonus });
   }
   return out;
 }

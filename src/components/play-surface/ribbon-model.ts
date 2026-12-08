@@ -109,6 +109,19 @@ export function speechLinesOf(narration: string | null | undefined, people: read
   return out;
 }
 
+/** MERGE_PLAY_2B amendment 12: who speaks in a paragraph — the one person the words outside the speech name, else the one
+ * the paragraph before names (a reply on its own line); null when nobody speaks or it is not clear. */
+export function speakerOf<T extends { name: string }>(paragraph: string, previous: string, people: readonly T[]): T | null {
+  const { parts, rest } = spoken(paragraph);
+  if (!parts.length) return null;
+  const rows = people.map((row) => ({ row, pattern: personPattern(row.name) })).filter((row) => row.pattern);
+  const named = (text: string) => rows.filter((row) => row.pattern!.test(text));
+  const here = named(rest);
+  if (here.length === 1) return here[0].row;
+  if (here.length > 1) return null;
+  const before = named(previous);
+  return before.length === 1 ? before[0].row : null;
+}
 /** Where a point of the place (0..1 of the picture) sits in the picture's box, the picture fitted whole and centred
  * (the renderer's own fit at rest; a zoomed view moves it, and the speech line is only a moment's note). */
 export function placeOnPicture(point: { x: number; y: number }, box: { width: number; height: number }, aspect: number): { left: number; top: number } {

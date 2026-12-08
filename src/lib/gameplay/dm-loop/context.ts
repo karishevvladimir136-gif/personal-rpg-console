@@ -43,6 +43,7 @@ import { allPlans } from "./plans.ts";
 import { voiceExamplesBlock, voiceLayer, voiceReminder, VOICE_TOKEN_CAP_DEFAULT, VOICE_TOKEN_CAP_MAX, VOICE_TOKEN_CAP_MIN } from "./voice.ts";
 import { parseLedger, type AttentionLedger } from "./ledger.ts";
 import { MEMORY_PRESETS, parseDmOptions } from "./options.ts";
+import { companionInitiative, narrationRegister } from "./narration-register.ts";
 import { itemMechanics, walletOfEntity, walletOfStorage } from "../../inventory/model.ts";
 import { deriveSheet5e, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
 import { dmSheetView } from "../../inventory/spell-records.ts";
@@ -86,9 +87,10 @@ export const DOSSIER_BUDGETS = {
 
 export type DossierLayerReport = { layer: number; budgetTokens: number; usedTokens: number; dropped: string[] };
 
-function describeStyle(style: Record<string, unknown> | null): string {
+function describeStyle(style: Record<string, unknown> | null, ru = false): string {
   if (!style) return "";
-  const lines = Object.entries(style).map(([key, value]) => `- ${key}: ${String(value)}`);
+  // MERGE_PLAY_2B amendment 12: the companions' level says what it means («Companion initiative», the middle by default).
+  const lines = Object.entries(style).map(([key, value]) => `- ${key}: ${String(value)}${key === "companionAgency" ? ` — ${companionInitiative(value, ru)}` : ""}`);
   return `DM Style (owner preferences for presentation; they guide tone and pacing, never override state or the player's agency):\n${lines.join("\n")}`;
 }
 
@@ -757,7 +759,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     parseDmOptions(source.dmOptions).pureSimulation ? "" : contentLayer(source, language),
     ru ? campaignLanguageRu() : `Campaign language: ${language}. Narrate and voice characters in ${language}; keep established names in the campaign's spelling.`,
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
-    describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null)].filter(Boolean).join("\n\n");
+    describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null, ru),
+    // MERGE_PLAY_2B amendment 14: «Narration: plain · literary» (plain by default).
+    narrationRegister(parseDmOptions(source.dmOptions).narration, ru)].filter(Boolean).join("\n\n");
   layers.push({ layer: 1, budgetTokens: DOSSIER_BUDGETS.layer1 + (examples.mode === "all" ? Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, source.voiceTokenCap ?? VOICE_TOKEN_CAP_DEFAULT)) : 0),
     usedTokens: estimateTokens(howToDm), dropped: [...(examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : []),
       // VOICE_EN_1: what the examples left out on purpose (counted, never silent).

@@ -216,6 +216,8 @@ export type PublicTurn = {
   spotlight?: string[];
   threads?: string[];
   nextTension?: "calm" | "tense" | "climax" | null;
+  /** MERGE_PLAY_2B amendment 11: the player's choice this turn ended on (migration 202612080901). */
+  choice?: { options: string[]; split?: number } | null;
   /** Owner-facing numbers of the turn (UI_DATA_NEEDS #5); no private content. */
   stats?: { requests: number; latencyMs: number; firstTextMs: number | null; costUsd: number; cacheReadShare: number | null; rejectedCalls: number; effort: string | null;
     /** Polish items 13–14: the first word from the player's send; the depth chosen and why. */

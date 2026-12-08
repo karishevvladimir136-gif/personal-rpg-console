@@ -23,7 +23,7 @@ export function writeSentence(input: { campaignId: string; timeline: TimelineFen
   return saveJournal(storage, journalKey(input.campaignId, "game", null, input.timeline), { ...journal, timeline: input.timeline, text: input.text });
 }
 
-export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm" }: {
+export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm", sendRequest = null }: {
   play: PlaySnapshot;
   nonce: number;
   onSaved: () => Promise<void>;
@@ -37,8 +37,25 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
   onSend?: (text: string) => void;
   /** The DM option «Броски спутников», as the text screen passes it. */
   companionRolls?: "dm" | "player";
+  /** MERGE_PLAY_2B amendment 11: a sentence to send as soon as the box holds it (the split's Enter or «Send» — a key or a
+   * button the player pressed to send, never a click on the picture). */
+  sendRequest?: { text: string; n: number } | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
+  const sendN = sendRequest?.n ?? 0;
+  const sendText = sendRequest?.text ?? "";
+  useEffect(() => {
+    if (!sendN || !sendText) return;
+    // the box remounts with the written draft; send once it holds exactly that sentence (a few frames at most)
+    let frame = 0, tries = 0;
+    const tick = () => {
+      const area = wrap.current?.querySelector("textarea");
+      if (area && !area.disabled && area.value.trim() === sendText.trim()) { area.form?.requestSubmit(); return; }
+      if (++tries < 40) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [sendN, sendText]);
   useEffect(() => {
     if (!focusNonce) return;
     const frame = requestAnimationFrame(() => {

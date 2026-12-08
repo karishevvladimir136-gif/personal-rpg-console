@@ -407,6 +407,13 @@ export function RegistrySettings({ data, more, preview }: {
                     onChange={(value) => void saveDepth({ options: { companionRolls: value as DmSettings["options"]["companionRolls"] } })} />
                   <p className={r.note} style={{ margin: 0 }}>{c("Кто бросает кубы за спутников. «Бросает ведущий» — сервер бросает сам, бросок виден одной строкой в рассказе, ход не ждёт. «Бросаю я» — бросок спутника приходит карточкой, как бросок героя, и ход ждёт тебя.",
                     "Who rolls the dice for the companions. «The DM rolls»: the server rolls, one line in the story, the turn does not wait. «I roll»: a companion's roll comes as a card like the hero's, and the turn waits for you.")}</p>
+                  {/* MERGE_PLAY_2B amendment 14: the narration's register. */}
+                  <span className={r.eyebrow}>{c("Рассказ", "Narration")}</span>
+                  <Segmented label={c("Рассказ", "Narration")} value={current?.options.narration ?? "plain"} disabled={saving || !current || !!chrome?.href}
+                    options={[{ value: "plain", label: c("просто", "plain") }, { value: "literary", label: c("литературно", "literary") }]}
+                    onChange={(value) => void saveDepth({ options: { narration: value as DmSettings["options"]["narration"] } })} />
+                  <p className={r.note} style={{ margin: 0 }}>{c("«Просто» — один-два абзаца, одна деталь на шаг, речь в строке, в конце — что делаешь; по умолчанию. «Литературно» — до трёх-четырёх абзацев, с образами и ритмом.",
+                    "«Plain»: one or two paragraphs, one detail per beat, speech inline, a prompt at the end; the default. «Literary»: up to three or four paragraphs, with images and rhythm.")}</p>
                 </div>
                 <Switch title={c("Показывать мне тайны ведущего", "Show me the DM's secrets")} hint={c("Открывает тайный слой в «Для владельца → Что видит ведущий»: досье, заметки, планы. Это спойлеры. По умолчанию выключено.", "Opens the private layers in «For the owner → What the DM sees»: the dossier, notes, plans. These are spoilers. Off by default.")}
                   checked={!!current?.options.secretsVisible} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { secretsVisible: value } })} />

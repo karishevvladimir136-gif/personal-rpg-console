@@ -5,10 +5,12 @@ export type NamedThing = { kind: "entity" | "location" | "item"; id: string; nam
 export type TextSegment = { text: string; link?: NamedThing };
 
 const wordsOf = (text: string) => text.toLocaleLowerCase().replace(/[«»"”“(),.!?;:—–-]/g, " ").split(/\s+/).filter(Boolean);
-/** Stems of a name's words: three letters at least; words of four letters or more lose their last letter,
- * so «Марта» matches «Марте», «Мокей» «Мокея», «Сельдь» «Сельди». */
+/** English small words a name may carry («The Drowned Bell») that would otherwise link the first «the» of a text. */
+const SMALL_WORDS = new Set(["the", "and"]);
+/** Stems of a name's words: three letters at least, the small words left out; words of four letters or more lose their
+ * last letter, so «Марта» matches «Марте», «Мокей» «Мокея», «Сельдь» «Сельди». */
 export function nameStemsOf(name: string) {
-  return wordsOf(name).filter((part) => part.length >= 3).map((part) => (part.length >= 4 ? part.slice(0, -1) : part));
+  return wordsOf(name).filter((part) => part.length >= 3 && !SMALL_WORDS.has(part)).map((part) => (part.length >= 4 ? part.slice(0, -1) : part));
 }
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

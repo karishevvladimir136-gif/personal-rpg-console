@@ -147,9 +147,13 @@ export function placePaintPrompt(input: { placeName: string; sheet: Pick<SceneSh
     things.length ? `The things, as drawn: ${things.join("; ")}.` : "",
     `Nothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. ${input.depth ? depthLine(sheet.light) : FLAT_LINE} Paint the flat colours as the real materials they stand for. ${light}`,
     sheet.never.length ? `Must not show: ${sheet.never.join("; ")}.` : "",
+    TEXTURE_NOT_THINGS,
     "No people, no figures, no text, no letters, no labels, no legend, no signature, no frame, no border.",
   ].filter(Boolean).join("\n").slice(0, 7900);
 }
+/** MERGE_PLAY_2 amendment 13 (MERGE_PLAY_2B item 7): density as texture, truth as things — the scene and battle painters
+ * fill the floor and walls with texture, never with a thing the sheet does not name (3B's rule kept). */
+export const TEXTURE_NOT_THINGS = "Fill the floor and walls with texture, not things — rubble, straw, soot, chains, stains, moss, cracked flags — nothing that a hand could pick up or hide behind; no object the sheet does not name.";
 
 // ---- MERGE_PLAY_2 a6: the maps enter the lifecycle (sketch → Nano edit with the map twin → the painting over the (b) render) ----
 

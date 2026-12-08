@@ -34,7 +34,8 @@ test("the surface meets the contracts: the look and the grade, the maps in the l
   assert.match(surface, /placements, mapOnScreen \}\)/, "the maps enter the place lifecycle (amendment 6)");
   assert.match(surface, /paintingOf \}\)/, "the region state carries the map's painting");
   assert.match(surface, /\{ hour: true \}/, "the ribbon's clock shows the hour (step 3)");
-  assert.match(surface, /sideColorsOf\(look\?\.palette\)\?\.foe \?\? DEFAULT_ACCENT/, "the hotspot dot takes the campaign's warm accent (amendment 5)");
+  // MERGE_PLAY_2B: the side colours are read once (the crit card takes them too); the accent is still the foe colour.
+  assert.match(surface, /const sides = useMemo\(\(\) => sideColorsOf\(look\?\.palette\), \[look\]\);\s+const accent = sides\?\.foe \?\? DEFAULT_ACCENT/, "the hotspot dot takes the campaign's warm accent (amendment 5)");
   assert.match(surface, /aria-hidden="true" inert><GlScene state=\{fading\.sketch\}/, "the layer fading out is not focusable");
   const lifecycle = read("src/components/play-surface/use-place-lifecycle.ts");
   assert.match(lifecycle, /send\("region\.prep", campaignId/, "amendment 10 (f): the region's prep is asked when a map first needs it");

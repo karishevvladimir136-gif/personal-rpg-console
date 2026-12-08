@@ -361,6 +361,16 @@
   display: grid;
   gap: 2px;
 }
+/* MERGE_PLAY_2B: the tapped card's «✓ Rolled». */
+.moment-rolled {
+  justify-self: start;
+  padding: 1px 8px;
+  border: 1px solid #64a99888;
+  border-radius: 999px;
+  color: #8fd1bf;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
 .moment-title {
   margin: 0;
   font: 22px/1.25 Georgia, serif;

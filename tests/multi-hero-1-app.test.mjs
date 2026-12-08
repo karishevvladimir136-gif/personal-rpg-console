@@ -57,7 +57,8 @@ const resources = async (c, id) => (await c.f.one("select resources from public.
 
 test("the option: absent by default, so the owner's stored options read exactly as before; parsed when a campaign sets it", () => {
   assert.equal("company" in DM_OPTION_DEFAULTS, false);
-  assert.deepEqual(parseDmOptions({}), { continuation: "same", instructions: "ru", companionRolls: "dm", secretsVisible: false, memory: "standard", pureSimulation: false });
+  // MERGE_PLAY_2B amendment 14: the narration register joined the defaults (plain, as the stage asks).
+  assert.deepEqual(parseDmOptions({}), { continuation: "same", instructions: "ru", companionRolls: "dm", secretsVisible: false, memory: "standard", pureSimulation: false, narration: "plain" });
   assert.equal(parseDmOptions({ company: true }).company, true);
   assert.equal(parseDmOptions({ company: "yes" }).company, undefined);
   assert.equal("companyStart" in DM_OPTION_DEFAULTS, false, "the coin: absent by default too");

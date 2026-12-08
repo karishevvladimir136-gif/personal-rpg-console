@@ -26,7 +26,7 @@ export type BattleHover = { kind: "token" | "feature" | "cell"; name: string | n
 /** MERGE_PLAY_2B: the rulers' margin along the map's top and left edges, CSS pixels (none on the corner card). */
 export const RULER_PX = 18;
 
-export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null }: {
+export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null, darts = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -46,6 +46,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   bare?: boolean;
   /** MERGE_PLAY_2B: the cell the box names by its address («go to (7, 3)»), marked as a click would mark it. */
   markedCell?: CellXY | null;
+  /** MERGE_PLAY_2B amendment 11: a split picked on the grid — each figure's count and whether an option names it (lit). */
+  darts?: Record<string, { count: number; lit: boolean }> | null;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   // MERGE_PLAY_2B: the canvas sits inside the rulers' margin (the numbers are never over the painting)
@@ -231,7 +233,10 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       {layout && (
         <div className={s.overlay} aria-hidden="true">
           {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
-          {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13,
+          {darts && marks.map((row) => darts[row.id] ? (
+            <span key={`dart-${row.id}`} className={s.dart} data-dart-of={row.id} data-lit={darts[row.id].lit ? "1" : "0"} data-count={darts[row.id].count}
+              style={{ left: row.left + row.width + 2, top: row.top - 2 }}>{darts[row.id].count > 0 ? darts[row.id].count : ""}</span>) : null)}
+          {marks.map((row) => <span key={row.id} className={s.side} data-mark={row.id} data-lit={darts?.[row.id]?.lit ? "1" : undefined} style={{ left: row.left, top: row.top, width: row.width, height: row.height, lineHeight: `${row.height}px`, fontSize: 13,
             visibility: walkingIds.has(row.id) ? "hidden" : undefined,
             // MERGE_PLAY_2 (owner decision 3): the mark's edge in its side's colour, the campaign's when it gives them
             ...(row.side === "party" || row.side === "foe" ? { boxShadow: `inset 0 -2px 0 ${(state.sideColors ?? DEFAULT_SIDE_COLORS)[row.side]}` } : {}) }} title={row.name}>{row.initials}</span>)}

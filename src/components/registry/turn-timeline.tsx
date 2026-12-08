@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Dices } from "lucide-react";
 import type { PublicTurn, ResumeInput, VisibleCheck } from "@/lib/gameplay/contracts";
+import { StoryText } from "../narration-names";
 import { cardState, rerollableCards, voidable, waitingCards } from "@/lib/gameplay/card-state";
 import {
   buildTurnTimeline,
@@ -151,7 +152,7 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
       case "text":
         return (
           <div key={item.key} className={`prose ${t.text}`}>
-            {item.text}{caretOn && item.key === lastText && <span className={t.caret} aria-hidden="true" />}
+            <StoryText text={item.text} />{caretOn && item.key === lastText && <span className={t.caret} aria-hidden="true" />}
           </div>
         );
       case "card":

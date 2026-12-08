@@ -40,15 +40,17 @@ export type DamageCardData = {
   damageType: string | null;
 };
 export type LineItem = { kind: "line"; key: string; text: string };
-export type ChangeTone = "gained" | "lost" | "hurt" | "healed";
-export type ChangeCardData = { kind: "change"; key: string; tone: ChangeTone; text: string };
+export type ChangeTone = "gained" | "lost" | "hurt" | "healed" | "changed" | "pending";
+/** MERGE_PLAY_2B amendment 12: a record change of the turn. `revision`: a thing's revision (the owner may take it back
+ * from the changes card when the record keeps what it replaced); `pending`: a write the record does not hold yet. */
+export type ChangeCardData = { kind: "change"; key: string; tone: ChangeTone; text: string; revision?: boolean };
 export type TurnCard = RollCardData | DamageCardData | LineItem | ChangeCardData;
 
 /** A damage roll as a public check may carry it once the server projects it (the receipt holds formula, dice and total);
  * the record today names only the total in the roll's line, which this reads otherwise. */
 export type PublicDamage = { formula?: string | null; dice?: readonly number[] | null; modifier?: number | null; total: number; critical?: boolean | null; type?: string | null };
 type CheckWithDamage = VisibleCheck & { damage?: PublicDamage | null };
-type CardTurn = Pick<PublicTurn, "id" | "status" | "narration" | "checks" | "changes">;
+type CardTurn = Pick<PublicTurn, "id" | "status" | "narration" | "checks" | "changes"> & { stats?: { unrecorded?: string[] } | null };
 
 export const initialsOf = (name: string) => name.split(/\s+/).map((word) => word[0] ?? "").join("").slice(0, 2).toUpperCase() || "?";
 const signed = (value: number) => `${value >= 0 ? "+" : "−"}${Math.abs(value)}`;
@@ -158,6 +160,22 @@ export function changeToneOf(change: { tool: string; summary: string }): ChangeT
   return null;
 }
 
+/** MERGE_PLAY_2B amendment 12: every change the record made this turn is a card — a thing, a disposition («Rhylla: none →
+ * wary»), a place marked known, a journal line, a counter — toned where it gains, loses, hurts or heals, «changed»
+ * otherwise. Rolls and the fight's attack lines have their own cards; time passing and travel are the clock's. */
+const NEUTRAL_TOOLS = new Set(["item", "upsert_character", "upsert_place", "quest", "meet", "holding", "resource", "money", "rest", "note_character"]);
+const REVISION = /^(?:Changed|Изменено):/u;
+export function changeCardTone(change: { tool: string; summary: string }): ChangeTone | null {
+  const tone = changeToneOf(change);
+  if (tone) return tone;
+  if (!NEUTRAL_TOOLS.has(change.tool)) return null;
+  // A thing equipped or put away is the doll's business, not a change of the thing; its revision is.
+  if (change.tool === "item" && !REVISION.test(change.summary.trim())) return null;
+  return "changed";
+}
+/** «не записано: седло Дирка» / «not recorded: the bandits' sabres» → the thing alone (the card says «not recorded yet»). */
+export const unrecordedText = (line: string) => line.replace(/^(?:не записано|not recorded)(?: yet)?:\s*/iu, "").trim();
+
 /** The roll line a recorded check made (the n-th line that begins with its actor and reason and then its total), or the
  * fight's attack line that names its actor and total. */
 function lineIndexOf(check: VisibleCheck, changes: NonNullable<PublicTurn["changes"]>, used: Set<number>, heroId: string | null): number {
@@ -196,8 +214,15 @@ export function turnCards(turn: CardTurn, options: { heroId: string | null; word
   // Step 3 (the player's note): the hero's changes without noise — a thing got and given up in the same turn nets out, a
   // repeated line is counted once (foldChanges, the same rule as the classic screen's list).
   foldChanges(changes.filter((change) => !change.withdrawn && !change.voided)).forEach((change, index) => {
-    const tone = changeToneOf(change);
-    if (tone) out.push({ kind: "change", key: `change:${turn.id}:${index}`, tone, text: change.summary.trim() });
+    const tone = changeCardTone(change);
+    if (tone) out.push({ kind: "change", key: `change:${turn.id}:${index}`, tone, text: change.summary.trim(),
+      ...(change.tool === "item" && REVISION.test(change.summary.trim()) ? { revision: true } : {}) });
+  });
+  // The continuation of amendment 12 (failed writes): what the record checker found the turn did not record is shown as
+  // «not recorded yet» — never handed to the player to fix by hand.
+  (turn.stats?.unrecorded ?? []).forEach((line, index) => {
+    const text = unrecordedText(line);
+    if (text) out.push({ kind: "change", key: `pending:${turn.id}:${index}`, tone: "pending", text });
   });
   return out;
 }

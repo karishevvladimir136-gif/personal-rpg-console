@@ -4,8 +4,10 @@
 // from the encounter, the room by record. Part 1: state → drawn → effects begun (grid and the room card) → a legal
 // cell's click → its sentence; V flips to the room and back; a phone has no card. Part 2 (when `--part 2`): the rulers,
 // the hover «(x, y) · name», the dotted radius while aiming, wheel zoom at the cursor, drag, «fit», the initiative card;
-// the region and town maps' hover and zoom. Writes <out-dir>/check.json and screenshots. Nothing is sent.
-//   node scripts/engine/merge-play-2b-check.mjs <base-url> <out-dir> [--part 1|2|all]
+// the region and town maps' hover and zoom. Part 3 (when `--part 3`): the crit cards, the changes card, «✓ Rolled», the
+// hour line, the choice chips and the split on the grid, the names and the companion's chip (merge-play-2b-check-turn.mjs).
+// Writes <out-dir>/check-part-<n>.json and screenshots. Nothing is sent.
+//   node scripts/engine/merge-play-2b-check.mjs <base-url> <out-dir> [--part 1|2|3|all]
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -101,6 +103,11 @@ if (part === "1" || part === "all") {
 if (part === "2" || part === "all") {
   const { partTwo } = await import("./merge-play-2b-check-grid.mjs");
   await partTwo({ browser, base, outDir, step, watch, shot, drawn, box, clear, cellPoint, url });
+}
+
+if (part === "3" || part === "all") {
+  const { partThree } = await import("./merge-play-2b-check-turn.mjs");
+  await partThree({ browser, base, outDir, step, watch, shot, drawn, box, clear, cellPoint, url });
 }
 
 step("no page errors", result.errors.length === 0, { errors: result.errors.slice(0, 5) });

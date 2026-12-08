@@ -175,6 +175,8 @@ export type DmLoopMeta = {
   ownerRule?: string | null;
   /** Stage C: receipt position → where in the told text that roll was made (the saved turn shows it in place). */
   textAt?: Record<string, number>;
+  /** MERGE_PLAY_2B amendment 11: the player's choice the turn ends on (chips in the ribbon; a split clicked on the grid). */
+  choice?: { options: string[]; split?: number } | null;
 };
 
 /** The shadow state's delta, persisted at every checkpoint so a resume rebuilds

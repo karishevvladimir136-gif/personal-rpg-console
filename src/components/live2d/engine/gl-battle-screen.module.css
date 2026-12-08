@@ -20,3 +20,5 @@
 /* the preview's frame: taller than the plain map (it holds the two bars) */
 .frame { aspect-ratio: auto; height: min(78vh, 760px); }
 @media (max-width: 640px) { .frame { height: min(82vh, 640px); } }
+/* MERGE_PLAY_2B amendment 11: the split's line while the player picks targets on the grid. */
+.splitNote { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 4px 12px; border: 1px solid #e7c47d88; border-radius: 999px; background: #14110ee6; color: #f3ead8; font-size: 13px; white-space: nowrap; pointer-events: none; }
