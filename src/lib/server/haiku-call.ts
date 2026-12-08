@@ -39,12 +39,5 @@ export async function haikuJson(request: { system: string; user: string; maxToke
   }
 }
 
-/** The first JSON object of a model's answer; null when there is none. */
-export function firstJsonObject(text: string): Record<string, unknown> | null {
-  const start = text.indexOf("{"), end = text.lastIndexOf("}");
-  if (start < 0 || end <= start) return null;
-  try {
-    const value = JSON.parse(text.slice(start, end + 1));
-    return value && typeof value === "object" && !Array.isArray(value) ? value as Record<string, unknown> : null;
-  } catch { return null; }
-}
+/** The first JSON object of a model's answer (pure; shared with the modules that read such answers). */
+export { firstJsonObject } from "../model-runtime/json-answer.ts";

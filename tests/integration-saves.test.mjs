@@ -67,6 +67,7 @@ const NEW_MIGRATIONS = [
   "202612080911_views_1_opening_batch.sql",
   "202612090101_fix_play_1_card_lines.sql",
   "202612090201_wizard_polish_1_focus.sql",
+  "202612090202_wizard_polish_1_journal_seed.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);
