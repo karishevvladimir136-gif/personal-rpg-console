@@ -396,6 +396,20 @@ seen / remembered — the unseen part never sent to the client), walking cell by
 output (whole or growing), the painter's battle-map style cut by the fog. Published battle maps: looked at for the
 style, never copied; buying packs not needed. ≤ $6, after round 2 merges.
 
+### K-close, 12-08 13:00 — round 2 read; the owner's nine answers; MERGE_ROUND_2 written
+Read whole: MERGE_ROUND_1 (closed, $2.95: (e) best of four-turn rows, form 5.0; b′ shows the fragments live in the
+Character Model's speech text; the mass hypothesis not what moves the score — variants differ by 1.4k of 34k; roll
+turns still told only after the refusal, 6 of 6), WIZARD_POLISH_1 (closed, $0.86), MAPS_2 (closed, $0.76; pins 109 →
+135 of 142), SHADER_DIET_2 (closed, $0; 13/4/3/4 passes, 0 pixels differ; closes on the owner's GPU run),
+PICTURE_COMPOSER_1 (closed), TOWN_SEED_1 (Part 3 done, 37/37, report pending), IMAGE_MODELS_PROBE_1 (Part 0: all six
+candidates offered on fal/OpenAI, no Gemini key needed; markup on 2.5 too; Seedream `/layerize`; FLUX 3
+`bounding_boxes`; FLUX 3.1 out 12-01, not run). The owner's answers to every «Needs the owner» list, 13:00: «везде
+да» — adopt (e) + drop speech from the Character Model; keep the refusal for «roll first»; sound with a direction kept
+as *heard*; seed pins all; kind tokens and the pins pass as priced; replace «Combine» in the fixture; name links by
+any word; `--use-angle=vulkan` for the show; six migrations with a fresh dump. → `MERGE_ROUND_2.md` (→ `claude/play-4`,
+≤ $4), launched when TOWN_SEED_1's report and DUNGEON_1 close. No new stages after DUNGEON_1 («мы больше ничего не
+будем писать»): merge, then PLAYTEST_MODEL_1, then the party into the mines; TOWN_SEED_2 after the merge.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
