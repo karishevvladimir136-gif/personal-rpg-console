@@ -429,7 +429,7 @@ WORLD_1: a world sheet built in a background job after «Play» (structured, val
 ≤ 400 tokens to the DM, the realm's page by tool), from the wizard's words or from the owner's own documents (a
 synthetic five-file fixture, never his files); lazy detail through TOWN_SEED_1's path; a world chain in the engine
 beside the region's; the continuous zoom with insets; the painter at world scale on 3C's measure; the show's path
-timed. Other people's worlds (Forgotten Realms, Exandria, Harry Potter) are not loaded or reproduced. ≤ $6; new files
+timed. The owner (13:46): the app is private and non-commercial, a fan campaign in a known setting is fine (F&F's fan Forgotten Realms game; his own campaign already) — the planner had overreached; the line is the repository: nothing of anyone's setting committed, fixtures invented. ≤ $6; new files
 only; MERGE_ROUND_2 takes it seventh. The owner's «no new stages» of 13:00 is lifted by him for this one.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)

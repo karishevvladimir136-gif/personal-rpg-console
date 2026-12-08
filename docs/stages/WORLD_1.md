@@ -34,11 +34,14 @@ through OpenRouter pinned, `allow_fallbacks: false`; Part 4's paintings on fal w
 name, never printed; every process with `APP_*` and `*_KEY` removed except the one that calls; synthetic fixtures
 only; `.env.local` never written; migrations additive only.
 
-**Worlds that are not ours.** The Forgotten Realms, Exandria, Harry Potter's world and the like are other people's
-lore under copyright: the stage does not load, summarise or reproduce them, and the product does not offer them. A
-world is **invented by the model** from the wizard's words, or **loaded from the owner's own documents** (Мир Шва's
-five files are the fixture shape — synthetic stand-ins in the repository, never the owner's files), or public domain
-(pre-1929: Oz, Barsoom, Pellucidar). Published fantasy maps are looked at for conventions (Part 1), never copied.
+**Other people's worlds — the owner's line (13:46): the app is private and non-commercial; a fan campaign in a known
+setting is fine, as Friends & Fables' fan Forgotten Realms game is, as the owner's own campaign already is.** So: a
+world the owner names in the wizard (Forgotten Realms, Exandria, any setting the model knows) is built by the model
+from its own knowledge, like any fan game; the wizard shows one line in the spirit of F&F's disclaimer («a fan
+setting; not affiliated with or endorsed by its owner; non-commercial») when a known setting is named. What stays out
+is the **repository**: no text, maps or fixtures of anyone's setting are committed, tests and fixtures use invented
+worlds only, and the product ships no bundled third-party lore. Published fantasy maps are looked at for conventions
+(Part 1), never copied.
 
 ## Part 1 — how fantasy world and region maps are drawn ($0)
 1. Look at published RPG world and region maps (the planner did not pick them; the session finds a dozen, lists
@@ -110,5 +113,5 @@ Read `docs/stages/WORLD_1.md` and `docs/CLOUD.md` on `origin/claude/handoff`; `s
 exists. Branch `claude/world-1` from `origin/claude/play-3`; new code in new files under `src/lib/world/`,
 `src/lib/live2d-gl/world-*` and `src/components/live2d/world/`, hooks into existing files a few lines each and named in
 the report; the region renderer not restructured. Parts 1–5 in order; ceiling $6; keys by name, never printed; every
-other process with `APP_*` and `*_KEY` removed; synthetic fixtures only; no other people's worlds loaded or reproduced;
-published maps looked at, never copied. Write `docs/runs/world-1-report.md`; «Needs the owner» at the end — then stop.
+other process with `APP_*` and `*_KEY` removed; synthetic fixtures only; nothing of anyone's setting committed;
+published maps looked at, never copied; fixtures invented worlds only. Write `docs/runs/world-1-report.md`; «Needs the owner» at the end — then stop.
