@@ -136,6 +136,11 @@ export function chargesFromText(text: string): { value: number; max: number } | 
     /(?:^|[^\p{L}\d])(once|twice|\d{1,2}|one|two|three)\s*(?:times?|uses?)?\s*(?:per|a|each)\s+(?:day|long rest)/u,
     // «1 раз в день», «2 раза в сутки»
     /(?:^|[^\p{L}\d])(\d{1,2}|один|два|три)\s+раз\p{L}*\s+(?:в|за)\s+(?:день|сутки)/u,
+    // «charges: 7», «заряды: 3»
+    /(?:charges|заряды)\s*:\s*(\d{1,3})(?!\d)/u,
+    // «max 3», «maximum 3», «(max. 3)», «макс. 3», «максимум 3» (the stage's «max N»)
+    // — a count of something else («max 3 creatures») is not a counter
+    /(?:^|[^\p{L}])(?:max(?:imum)?|макс(?:имум)?)\.?\s*(\d{1,3})(?=\s*(?:$|[^\p{L}\s\d]|uses?(?!\p{L})|заряд|раз))/u,
   ];
   for (const pattern of counts) {
     const match = pattern.exec(t);

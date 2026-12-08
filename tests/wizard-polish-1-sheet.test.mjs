@@ -76,12 +76,13 @@ test("item 8: on the doll a rod goes to the main hand, a wand to the off hand be
 });
 
 // --- item 7: charges from the thing's words --------------------------------------------------------------------------
-test("item 7: «1/day», «N charges», «max N charges», «recharges at dawn» are charges; a rope, rations or «+1» are not", () => {
+test("item 7: «1/day», «N charges», «max N», «recharges at dawn» are charges; a rope, rations or «+1» are not", () => {
   const cases = [
     ["Once per day you can cast fireball from it (1/day).", 1], ["A forked copper wand. 7 charges; it regains 1d6+1 expended charges daily at dawn.", 7],
     ["max 3 charges", 3], ["regains 1d6+1 charges at dawn; it has seven charges", 7], ["Recharges at dawn.", 1], ["Furnace Heart fireball (daily)", 1],
     ["3 заряда, восстанавливаются на рассвете", 3], ["1 раз в день", 1], ["2/long rest", 2], ["twice per day", 2],
-    ["A plain rope, 50 feet.", null], ["Daily rations", null], ["+1 to attack rolls", null], ["1d6+1 piercing", null],
+    ["Wand of lightning bolts (max 7)", 7], ["maximum 3", 3], ["Жезл, макс. 5", 5], ["charges: 4", 4],
+    ["A plain rope, 50 feet.", null], ["Daily rations", null], ["+1 to attack rolls", null], ["1d6+1 piercing", null], ["max 3 creatures", null], ["max HP +5", null],
   ];
   for (const [text, max] of cases) assert.deepEqual(chargesFromText(text), max === null ? null : { value: max, max }, text);
 });
