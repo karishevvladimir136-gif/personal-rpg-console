@@ -219,6 +219,7 @@ function speechText(snapshot: RuntimeSource["snapshot"], speech: NonNullable<Cha
  * first time a person speaks (note_character speech; the writer describes how they speak in the
  * ledger's people line and the bookkeeper records it). */
 export function speechProfilesBlock(source: RuntimeSource, input: TurnInput, models: Models, role: DmContextRole = "dm"): string {
+  if (source.promptVariant?.speechProfilesOff || source.promptVariant?.registerAndVoice) return "";
   const { snapshot, runtime } = source;
   const present = new Set(runtime.configuration?.presentEntityIds ?? []);
   const controlled = new Set(runtime.configuration?.controlledEntityIds ?? []);
@@ -746,7 +747,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // Polish group 7 / voice stage: the voice part of layer 1 and the owner's «Образцы голоса» by the
   // campaign's examples mode (five diverse passages, stable per session; or the whole bank up to the
   // cap) — cached with the role. The replay's «off» variant leaves the whole slot out (`voiceLayerOff`).
-  const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff };
+  // FIX_PLAY_1 Part 3 (the measurement only): an instruction in place of the register and voice blocks.
+  const replaced = source.promptVariant?.registerAndVoice?.trim() || "";
+  const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff || !!replaced };
   const voiceMode = source.voiceMode ?? (source.voiceExamplesOn ? "five" : "off");
   const voice = voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
   const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, { ...voiceOptions, language });
@@ -761,7 +764,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
     describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null, ru),
     // MERGE_PLAY_2B amendment 14: «Narration: plain · literary» (plain by default).
-    narrationRegister(parseDmOptions(source.dmOptions).narration, ru)].filter(Boolean).join("\n\n");
+    replaced || narrationRegister(parseDmOptions(source.dmOptions).narration, ru, { detailRuleOff: !!source.promptVariant?.detailRuleOff })].filter(Boolean).join("\n\n");
   layers.push({ layer: 1, budgetTokens: DOSSIER_BUDGETS.layer1 + (examples.mode === "all" ? Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, source.voiceTokenCap ?? VOICE_TOKEN_CAP_DEFAULT)) : 0),
     usedTokens: estimateTokens(howToDm), dropped: [...(examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : []),
       // VOICE_EN_1: what the examples left out on purpose (counted, never silent).

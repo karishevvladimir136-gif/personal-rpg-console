@@ -37,9 +37,11 @@ const REGISTER = {
 } as const;
 
 /** The register block of the DM's frame. */
-export function narrationRegister(register: DmNarration | null | undefined, ru: boolean): string {
+export function narrationRegister(register: DmNarration | null | undefined, ru: boolean, variant: { detailRuleOff?: boolean } = {}): string {
   const block = REGISTER[register === "literary" ? "literary" : "plain"];
-  return ru ? block.ru : block.en;
+  const text: string = ru ? block.ru : block.en;
+  // FIX_PLAY_1 Part 3, variant (c) of the measurement only: amendment 14-cont's line taken out.
+  return variant.detailRuleOff ? text.replace(/ One physical detail per beat — the thing the hero would notice first — then move on\.| Одна физическая деталь на шаг — то, что герой заметил бы первым, — и дальше\./u, "") : text;
 }
 
 const INITIATIVE = {

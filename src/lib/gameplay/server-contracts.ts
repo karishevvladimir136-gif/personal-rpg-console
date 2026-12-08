@@ -189,6 +189,10 @@ export type RuntimeSource = {
   /** The replay tool's «off» voice variant only (never set by the database): no voice layer,
    * no reminder, no examples — the prompt as it was before the voice stage. */
   voiceLayerOff?: boolean;
+  /** FIX_PLAY_1 Part 3: the language measurement's layer variants only (never set by the database): the speech
+   * profiles left out; the plain register's «one physical detail per beat» line left out (amendment 14-cont);
+   * an instruction put in place of the register and voice blocks. */
+  promptVariant?: { speechProfilesOff?: boolean; detailRuleOff?: boolean; registerAndVoice?: string | null } | null;
   ownerId: string;
   snapshot: CampaignSnapshot;
   runtime: PlaySnapshot;
