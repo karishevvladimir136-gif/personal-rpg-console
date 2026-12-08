@@ -34,6 +34,7 @@ import { untoldRollsMessage, visibleRolls, type RollCheckResult } from "../roll-
 import { advanceLedger, parseLedger, serializeLedger } from "../ledger.ts";
 import { advanceMetrics, parseMetrics, serializeMetrics } from "../metrics.ts";
 import { contentAfterTurn } from "../content-layer.ts";
+import { startTownSeed, townSeedAfterTurn } from "../town-seed.ts";
 import { parseDmOptions } from "../options.ts";
 import { chooseDepth, lowerEffort, parseDepthRange, parseDepthState, tensionSignals } from "../depth.ts";
 import { ledgerCheckState, ledgerChip, ledgerCorrectionMessage, type LedgerCheckResult, type LedgerCheckState } from "../ledger-check.ts";
@@ -243,6 +244,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const lastHint = [...source.runtime.turns].reverse().find((turn) => turn.status === "committed" && turn.nextTension !== undefined && turn.id !== operationId)?.nextTension ?? null;
     const turnTension = pin.depth?.tension ?? tensionSignals(source, input, lastHint).tension;
     const showDc = !!(source.snapshot.settings.values as { showDc?: boolean }).showDc;
+    // TOWN_SEED_1: when the hero's place waits for the town seed, its cheap-model request goes out with the turn.
+    const townSeedStart = deps.townSeed && !parseDmOptions(source.dmOptions).pureSimulation ? startTownSeed(deps.townSeed, source.snapshot, language, input.input) : null;
     if (loop.transcript.length === 0) {
       loop.transcript.push({ role: "user", text: context.user });
       for (const layer of context.layers)
@@ -660,6 +663,13 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const metrics = advanceMetrics(parseMetrics(source.privateState), loop.receipts, loop.meta, partyNames,
       shadow.snapshot.entities.filter((row) => row.kind === "player" || controlledIds.has(row.id)).map((row) => ({ hp: row.hp, maxHp: row.max_hp })));
     shadow.setPrivate("fact", "metrics", serializeMetrics(metrics.metrics));
+    // TOWN_SEED_1: the town seed of the place the turn ended at, and the heard-of places the narration named (before the
+    // content layer's step, so a seeded place gets its kind drawn with the rest). Never fails the turn.
+    if (deps.townSeed && !parseDmOptions(source.dmOptions).pureSimulation) {
+      const seeded = await townSeedAfterTurn({ provider: deps.townSeed, started: townSeedStart, shadow, before: source.snapshot, narration, operationId, language,
+        ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: 0, limits, language, tension: turnTension, receipts: [], showDc } });
+      if (seeded) diagnostic(seeded);
+    }
     // DM_LAYER_2: the content layer's step — the place visited, a new place's kind drawn by the dice, the empty-seed flag
     // (logged, never blocked). A campaign without a seed table, and a pure simulation, has none.
     const contentReport = parseDmOptions(source.dmOptions).pureSimulation ? null : contentAfterTurn({ before: source, store: shadow, operationId, random });

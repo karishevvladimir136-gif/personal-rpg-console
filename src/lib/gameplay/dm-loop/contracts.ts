@@ -150,7 +150,11 @@ export type DmLoopDiagnostic =
   | { kind: "check_voided"; id: string; by: "owner"; reason: string | null; requestId?: string; at?: string }
   | { kind: "corrections_told"; ids: string[] }
   /** DM_LAYER_2: the content layer's step after a turn — doors read, kinds drawn for new places, an empty-seed violation. */
-  | { kind: "content_layer"; doors: string[]; drawn: { place: string; kind: string }[]; violation: { turn: number; place: string; what: string } | null };
+  | { kind: "content_layer"; doors: string[]; drawn: { place: string; kind: string }[]; violation: { turn: number; place: string; what: string } | null }
+  /** TOWN_SEED_1: the town seed's reading of the hero's place (a settlement seeded, «not a settlement», or a failure),
+   * and the heard-of places the narration named. */
+  | { kind: "town_seed"; settlement: string | null; theme: string | null; places: string[]; refused: string[]; named: string[];
+      costUsd: number; error: string | null };
 
 export type DmLoopSceneKind = "combat" | "conversation" | "mystery" | "exploration" | "quiet" |
   "humor" | "trade" | "travel" | "other";

@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import type { CampaignSnapshot, Entity } from "@/lib/persistence/contracts";
-import { codexOf, currentPlace, currentSession, factionsOf, holdingsOf, journalOf, pinnedOf, placesOf, profileOf, questsOf, type JournalEntry } from "@/lib/ui/campaign-view";
+import { codexOf, currentPlace, currentSession, factionsOf, heardOfHere, holdingsOf, journalOf, pinnedOf, placesOf, profileOf, questsOf, type JournalEntry } from "@/lib/ui/campaign-view";
+import type { PlaceKnowledge } from "@/lib/gameplay/dm-loop/town-detail";
 import { itemRarity } from "@/lib/ui/rarity";
 import { useChrome, type CampaignScreenId } from "./shell";
 import { Art, Panel, Plate, registry as r, TabBar, useCopy, type Copy } from "./primitives";
@@ -21,6 +22,11 @@ function namedThingsOf(data: CampaignSnapshot): NamedThing[] {
     ...data.locations.filter((row) => row.status !== "rumored").map((row) => ({ kind: "location" as const, id: row.id, name: row.name })),
     ...data.items.filter((row) => row.quantity > 0 && itemRarity(row) && itemRarity(row) !== "common").map((row) => ({ kind: "item" as const, id: row.id, name: row.name })),
   ];
+}
+/** TOWN_SEED_1: the chip of a place the hero knows only by hearsay («heard of», a seeded place), by name («named») or
+ * by a rumour (any other unvisited place the DM wrote as a rumour). */
+function knowledgeWord(c: Copy, knowledge: PlaceKnowledge): string {
+  return knowledge === "heard_of" ? c("слышал", "heard of") : knowledge === "named" ? c("названо", "named") : c("слух", "rumour");
 }
 function LinkedText({ text, data, href }: { text: string; data: CampaignSnapshot; href: string }) {
   const segments = linkNames(text, namedThingsOf(data));
@@ -57,6 +63,7 @@ export function RegistryJournal({ data, tableNotes: givenNotes }: { data: Campai
   const journal = journalOf(data);
   const pinned = pinnedOf(data);
   const place = currentPlace(data);
+  const heard = heardOfHere(data);
   const session = currentSession(data);
   const entries = (rows: JournalEntry[], empty: string) => rows.length ? (
     <div className={r.stack}>
@@ -143,6 +150,19 @@ export function RegistryJournal({ data, tableNotes: givenNotes }: { data: Campai
           {goal && (
             <Panel eyebrow={c("Цель сейчас", "Current goal")}>
               <a className={r.questTitle} href={`#quest-${goal.id}`}>{goal.title}</a>
+            </Panel>
+          )}
+          {heard && (
+            <Panel eyebrow={c(`Слышал: ${heard.settlement.name}`, `Heard of in ${heard.settlement.name}`)}>
+              <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 6 }} data-testid="journal-heard-of">
+                {heard.places.map(({ location, knowledge }) => (
+                  <li key={location.id} data-knowledge={knowledge}>
+                    <Link href={`${codexHref}#${codexAnchor({ kind: "location", id: location.id })}`} className={s.codexLink}>{location.name}</Link>
+                    <span className={r.chip} style={{ marginLeft: 8 }}>{knowledgeWord(c, knowledge)}</span>
+                    {location.description && <span className={`${r.small} ${r.muted}`}> — {location.description}</span>}
+                  </li>
+                ))}
+              </ul>
             </Panel>
           )}
           {journal.threads.length > 0 && (
@@ -262,7 +282,7 @@ export function RegistryCodex({ data }: { data: CampaignSnapshot }) {
         <Panel eyebrow={c("Места", "Places")} action={<Link className={r.small} href={href("map")} style={{ color: "var(--brass)" }}>{c("Карта", "Map")}</Link>}>
           {places.length ? (
             <div className={s.entries}>
-              {places.map(({ location, current, rumored, goal }) => {
+              {places.map(({ location, current, knowledge, goal }) => {
                 const parent = location.detail?.parentId ? data.locations.find((row) => row.id === location.detail?.parentId) : null;
                 return (
                   <div key={location.id} className={s.entry} id={codexAnchor({ kind: "location", id: location.id })}>
@@ -270,7 +290,7 @@ export function RegistryCodex({ data }: { data: CampaignSnapshot }) {
                     <div>
                       <div className={r.row} style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
                         <b className={s.entryName}>{location.name}
-                          {rumored && <span className={r.chip} style={{ marginLeft: 8 }}>{c("слух", "rumour")}</span>}
+                          {knowledge !== "visited" && knowledge !== "known" && <span className={r.chip} style={{ marginLeft: 8 }} data-knowledge={knowledge}>{knowledgeWord(c, knowledge)}</span>}
                           {current && <span className={r.badge} style={{ marginLeft: 8 }}>{c("вы здесь", "you are here")}</span>}
                           {goal && <span className={r.badge} style={{ marginLeft: 8 }}>{c("цель", "goal")}</span>}
                         </b>

@@ -36,6 +36,7 @@ import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KE
 import { advanceLedger, parseLedger, serializeLedger } from "./ledger.ts";
 import { advanceMetrics, parseMetrics, serializeMetrics } from "./metrics.ts";
 import { contentAfterTurn } from "./content-layer.ts";
+import { startTownSeed, townSeedAfterTurn, type TownSeedProvider } from "./town-seed.ts";
 import { chooseDepth, EFFORT_ORDER, lowerEffort, parseDepthRange, parseDepthState, tensionSignals, type DepthRange } from "./depth.ts";
 import { executeDmLoopTool, recordOrder, storyMinuteOf } from "./execute.ts";
 import { chip } from "./receipt-text.ts";
@@ -97,6 +98,8 @@ export type DmLoopDependencies = {
     input?: TurnInput; source?: RuntimeSource;
     /** Voice stage part 5: the committed narration, for the asynchronous quotable-line check. */
     narration?: string }) => Promise<void>;
+  /** TOWN_SEED_1: the town seed's cheap-model reading of the hero's place (none: no seed; never fails the turn). */
+  townSeed?: TownSeedProvider;
   random?: (min: number, max: number) => number;
   observe?: (observation: DmLoopObservation) => void;
   /** Fix S4 run 1 (item 3): the owner's void of a roll, pinned as an owner fact the DM sees in every turn after. */
@@ -531,6 +534,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const lastHint = [...source.runtime.turns].reverse().find((turn) => turn.status === "committed" && turn.nextTension !== undefined && turn.id !== operationId)?.nextTension ?? null;
     const turnTension = pin.depth?.tension ?? tensionSignals(source, input, lastHint).tension;
     const showDc = !!(source.snapshot.settings.values as { showDc?: boolean }).showDc;
+    // TOWN_SEED_1: when the hero's place waits for the town seed, its cheap-model request goes out with the turn.
+    const townSeedStart = deps.townSeed && !parseDmOptions(source.dmOptions).pureSimulation ? startTownSeed(deps.townSeed, source.snapshot, language, input.input) : null;
     // Polish item 1: a displayed check whose outcome the model has not narrated
     // yet — on a resume, read from the transcript (text after the roll's results?).
     const outcomeAsked = () => loop.diagnostics.some((row) => row.kind === "outcome_asked");
@@ -883,6 +888,13 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const metrics = advanceMetrics(parseMetrics(source.privateState), loop.receipts, loop.meta, partyNames,
       shadow.snapshot.entities.filter((row) => row.kind === "player" || controlledIds.has(row.id)).map((row) => ({ hp: row.hp, maxHp: row.max_hp })));
     shadow.setPrivate("fact", "metrics", serializeMetrics(metrics.metrics));
+    // TOWN_SEED_1: the town seed of the place the turn ended at, and the heard-of places the narration named (before the
+    // content layer's step, so a seeded place gets its kind drawn with the rest). Never fails the turn.
+    if (deps.townSeed && !parseDmOptions(source.dmOptions).pureSimulation) {
+      const seeded = await townSeedAfterTurn({ provider: deps.townSeed, started: townSeedStart, shadow, before: source.snapshot, narration, operationId, language,
+        ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: 0, limits, language, tension: turnTension, receipts: [], showDc } });
+      if (seeded) diagnostic(seeded);
+    }
     // DM_LAYER_2: the content layer's step — the place visited, a new place's kind drawn by the dice, the empty-seed flag
     // (logged, never blocked). A campaign without a seed table, and a pure simulation, has none.
     const contentReport = parseDmOptions(source.dmOptions).pureSimulation ? null : contentAfterTurn({ before: source, store: shadow, operationId, random });

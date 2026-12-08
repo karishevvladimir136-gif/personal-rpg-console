@@ -5,6 +5,7 @@ import type {
   CreationProposal,
   HeroProposal,
   OpeningProposal,
+  OpeningReview,
   StartCommand,
 } from "./bootstrap-contracts.ts";
 import type { ProviderResult } from "../gameplay/server-contracts.ts";
@@ -105,6 +106,9 @@ export function createBootstrapService(
   // Fix S4 11l: after a committed opening (a companion it brought in takes its numbers from the hero's sheet); the
   // opening stands without it.
   afterOpening?: (opened: { campaignId: string }) => Promise<void>,
+  // TOWN_SEED_1 Part 1: before an opening commits, the town seed of its place (null: none, or no settlement); the
+  // commit writes it in the same transaction. The opening stands without it.
+  seedOpening?: (opening: { campaignId: string; draftId: string; review: OpeningReview; context: unknown }) => Promise<unknown | null>,
 ) {
   return {
     async perform(value: BootstrapCommand): Promise<unknown> {
@@ -176,7 +180,10 @@ export function createBootstrapService(
           draft.proposal,
           pinned.context,
         );
-      const result = await rpc(`${kind}.commit`, campaignId, command.input);
+      const townSeed = !creation && seedOpening
+        ? await seedOpening({ campaignId: campaignId!, draftId: command.input.draftId, review: command.input.review as OpeningReview, context: pinned.context }).catch(() => null)
+        : null;
+      const result = await rpc(`${kind}.commit`, campaignId, townSeed ? { ...command.input, townSeed } : command.input);
       if (creation) {
         const r = object(result, ["requestId", "campaignId", "heroId"]);
         ensure(r.requestId === command.input.requestId);

@@ -7,6 +7,9 @@ import { PersistenceError } from "./errors";
 import { createBootstrapService } from "../adventures/bootstrap-service.ts";
 import { createBootstrapProvider } from "./adventure-bootstrap-provider.ts";
 import { fakeOpeningProposal } from "../adventures/fake-opening.ts";
+import { openingSeedRequest, openingTownSeed } from "../gameplay/dm-loop/town-seed.ts";
+import { requestTownSeed } from "../gameplay/dm-loop/town-seed-model.ts";
+import { anthropicApiKey } from "./anthropic-endpoint.ts";
 import { fakeDmModelEnabled } from "./dm/model/fake.ts";
 import { createHeroDraftProvider } from "./hero-draft-provider.ts";
 import { HERO_DRAFT_DM } from "../adventures/hero-draft-request.ts";
@@ -119,5 +122,13 @@ export async function performBootstrap(command: BootstrapCommand) {
     ({ campaignId: cid, world }) => applyWorldRulesSystem(cid, world),
     // Fix S4 11l: a companion the opening brought in takes its HP and AC from the hero's sheet.
     ({ campaignId: cid }) => applySheetCompanions(cid),
+    // TOWN_SEED_1 Part 1: the opening's town seed (Haiku), written with the opening; none on the stand-in or without a key.
+    async ({ draftId, review, context }) => {
+      if (fakeDmModelEnabled() || !anthropicApiKey()) return null;
+      const request = openingSeedRequest(review, context);
+      if (!request) return null;
+      const answer = await requestTownSeed(anthropicApiKey(), request, { timeoutMs: 25_000 });
+      return answer.seed ? openingTownSeed(answer.seed, draftId) : null;
+    },
   ).perform(command);
 }

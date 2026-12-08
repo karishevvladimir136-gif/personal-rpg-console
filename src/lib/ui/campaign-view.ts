@@ -1,5 +1,6 @@
 // Presentation-only selectors over the public campaign projection.
 // No private DM state, no writes. Every screen of Stage 5 reads through here.
+import { currentSettlement, placeKnowledge, type PlaceKnowledge } from "../gameplay/dm-loop/town-detail.ts";
 import type {
   CampaignSnapshot,
   Entity,
@@ -463,15 +464,27 @@ export function turnStatsOf(turns: PublicTurn[], count = 20) {
     cacheReadShare: rows.filter((row) => row.cacheReadShare !== null).length ? rows.reduce((sum, row) => sum + (row.cacheReadShare ?? 0), 0) / rows.filter((row) => row.cacheReadShare !== null).length : null };
 }
 
-export type PlaceView = { location: Location; current: boolean; rumored: boolean; goal: boolean };
+export type PlaceView = { location: Location; current: boolean; rumored: boolean; goal: boolean;
+  /** TOWN_SEED_1: «heard of» (seeded, unnamed), «named» (seeded, named in play), visited, known or a rumour. */
+  knowledge: PlaceKnowledge };
 /** Known, visited and rumoured places (UI_DATA_NEEDS #10); a place tied to an open quest's goal is marked. */
 export function placesOf(data: CampaignSnapshot): PlaceView[] {
   const openQuests = new Set(data.quests.filter((row) => row.status === "open").map((row) => row.id));
   return data.locations
     .filter((row) => row.status === "known" || row.status === "visited" || row.status === "rumored")
     .map((location) => ({ location, current: location.id === data.publicState.current_location_id, rumored: location.status === "rumored",
-      goal: (location.detail?.questIds ?? []).some((id) => openQuests.has(id)) }))
+      goal: (location.detail?.questIds ?? []).some((id) => openQuests.has(id)), knowledge: placeKnowledge(location) }))
     .sort((a, b) => Number(b.current) - Number(a.current) || Number(a.rumored) - Number(b.rumored) || Number(b.location.status === "visited") - Number(a.location.status === "visited") || a.location.name.localeCompare(b.location.name));
+}
+
+/** TOWN_SEED_1: the places of the seeded settlement the hero stands in that the hero knows only by hearsay or by name
+ * (the journal's «Heard of here»), heard-of first; null outside a seeded settlement. */
+export function heardOfHere(data: CampaignSnapshot): { settlement: Location; places: PlaceView[] } | null {
+  const settlement = currentSettlement(data);
+  if (!settlement) return null;
+  const places = placesOf(data).filter((row) => row.location.detail?.parentId === settlement.id && (row.knowledge === "heard_of" || row.knowledge === "named"))
+    .sort((a, b) => Number(b.knowledge === "heard_of") - Number(a.knowledge === "heard_of") || a.location.name.localeCompare(b.location.name));
+  return places.length ? { settlement, places } : null;
 }
 
 /** The visible story of the current session: player inputs and narration, in order. */
