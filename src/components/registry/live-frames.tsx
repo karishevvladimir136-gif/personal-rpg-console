@@ -109,7 +109,9 @@ export function useLiveFrameTrigger(live: LiveTurnView | null, play: PlaySnapsho
 export function useOpeningFrame(data: CampaignSnapshot, play: PlaySnapshot | null) {
   const pictures = usePictures();
   const asked = useRef<string | null>(null);
-  const target = pictures && pictures.loaded && !pictures.preview && play && !play.startupPending
+  // VIEWS_1 item 10: with the opening batch on, the batch draws the starting place in its turn (one picture at a time).
+  const batch = pictures?.board.settings.autopilot;
+  const target = pictures && pictures.loaded && !pictures.preview && play && !play.startupPending && !(batch?.enabled && batch.openingBatch)
     ? openingAnchorTarget(pictures.board, data, play.turns) : null;
   const send = pictures?.send;
   useEffect(() => {
@@ -202,8 +204,9 @@ export function FramesPanel({ data, play, live, chronicleHref, stage = false }: 
   const shown = current?.picture ?? null;
   const earlier = gameTurns.slice().reverse().filter((turn) => turn.id !== currentId)
     .map((turn) => ({ turn, picture: frameFor(board, turn.id).picture })).filter((row) => row.picture).slice(0, 8);
-  const off = board.settings.frames === "off";
-  if (!shown && !current?.drawing && !hiddenOnly && !earlier.length && (off || !latestTurn)) return null;
+  // VIEWS_1 item 9: «off» reads «on request» — nothing drawn on its own, the button still draws; the panel says which.
+  const mode = board.settings.frames;
+  if (!shown && !current?.drawing && !hiddenOnly && !earlier.length && !latestTurn) return null;
   const act = async (action: PicturesAction, input: unknown) => {
     if (pictures.preview || pending) return null;
     setPending(true);
@@ -261,13 +264,13 @@ export function FramesPanel({ data, play, live, chronicleHref, stage = false }: 
         </p>
       )}
       <div className={f.tools}>
-        {currentId && !off && (
-          <button type="button" className={r.btnGhost} disabled={pending || pictures.preview || current?.drawing}
+        {currentId && (
+          <button type="button" className={r.btnGhost} disabled={pending || pictures.preview || current?.drawing} data-testid="panel-draw-frame"
             onClick={() => { const text = comment.trim(); setComment(""); void drawFrame(currentId, text); }}>
             <RefreshCw size={16} aria-hidden="true" />{shown || hiddenOnly ? c("Перерисовать", "Redraw") : c("Нарисовать кадр", "Draw a frame")}
           </button>
         )}
-        {currentId && !off && shown && (
+        {currentId && shown && (
           <input type="text" className={f.comment} value={comment} maxLength={300} disabled={pending || pictures.preview || current?.drawing} data-testid="redraw-comment"
             placeholder={c("Что изменить: «сделай ночь», «он без шлема»…", "What to change: «make it night», «no helmet»…")}
             aria-label={c("Комментарий к перерисовке", "Comment for the redraw")} onChange={(event) => setComment(event.target.value)} />
@@ -285,6 +288,9 @@ export function FramesPanel({ data, play, live, chronicleHref, stage = false }: 
         <Link className={r.btnGhost} href={chronicleHref}><BookOpen size={16} aria-hidden="true" />{c("Галерея", "Gallery")}</Link>
       </div>
       {answer && answer.turnId === currentId && <p className={f.line} role="status"><span>{answer.text}</span></p>}
+      <p className={f.line} data-testid="frames-mode" data-frames={mode}><span>{mode === "every" ? c("Кадры: на каждом ходу.", "Frames: every turn.")
+        : mode === "key" ? c("Кадры: только ключевые моменты; остальное — кнопкой.", "Frames: key moments only; the rest with the button.")
+        : c("Кадры: по запросу — «Нарисовать кадр» рисует кадр этого хода.", "Frames: on request — «Draw a frame» draws this turn's frame.")}</span></p>
       {earlier.length > 0 && (
         <details className={f.earlier}>
           <summary>{c(`Кадры прошлых ходов · ${earlier.length}`, `Frames of earlier turns · ${earlier.length}`)}</summary>
@@ -302,7 +308,7 @@ export function FramesPanel({ data, play, live, chronicleHref, stage = false }: 
         <FrameLightbox entries={entries} index={open} urlFor={pictures.urlFor} onIndex={setOpen} onClose={() => setOpen(null)} />
       )}
       <span className={`${r.note} ${f.line}`} style={{ color: "var(--muted)" }}>
-        {off ? c("Кадры выключены в настройках картинок.", "Frames are off in the picture settings.") : c("Ход никогда не ждёт кадр: картинка появляется, пока ведущий ещё пишет.", "A turn never waits for a frame: the picture appears while the DM is still writing.")}
+        {mode === "off" ? c("Сами по себе кадры не рисуются.", "No frame is drawn on its own.") : c("Ход никогда не ждёт кадр: картинка появляется, пока ведущий ещё пишет.", "A turn never waits for a frame: the picture appears while the DM is still writing.")}
       </span>
       {data.campaign.id ? null : null}
     </section>

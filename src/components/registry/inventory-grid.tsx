@@ -286,7 +286,9 @@ function Figure({ entity, figure, onRedraw }: { entity: Entity; figure: string |
         : (
           <div className={s.figureWait}>
             <span className={s.figurePortrait}><Art subject={{ kind: "entity", id: entity.id }} name={entity.name} position="center 20%" drawingLabel="…" /></span>
-            {anchor?.drawing && <span className={s.figureNote} role="status">{c("рисуется в полный рост…", "drawing the full figure…")}</span>}
+            {/* VIEWS_1 item 11: the portrait stands in for the figure — said under it, so it never reads as «cropped». */}
+            <span className={s.figureNote} role="status" data-testid="figure-not-drawn">{anchor?.drawing ? c("рисуется в полный рост…", "drawing the full figure…")
+              : c("полный рост ещё не нарисован", "full figure not drawn yet")}</span>
           </div>
         )}
       <div className={s.figureTools}>

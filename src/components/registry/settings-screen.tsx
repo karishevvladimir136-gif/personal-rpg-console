@@ -542,7 +542,7 @@ function PicturesBlock({ data, providers }: { data: CampaignSnapshot; providers:
           <div>
             <span className={r.eyebrow}>{c("Живые кадры", "Live frames")}</span>
             <Segmented label={c("Кадры", "Frames")} value={settings?.frames ?? "every"} disabled={disabled} onChange={(value) => set({ frames: value })}
-              options={[{ value: "every", label: c("На каждое действие", "Every action") }, { value: "key", label: c("Только ключевые", "Key moments only") }, { value: "off", label: c("Выкл", "Off") }]} />
+              options={[{ value: "every", label: c("На каждое действие", "Every action") }, { value: "key", label: c("Только ключевые", "Key moments only") }, { value: "off", label: c("По запросу (кнопкой)", "On request (the button)") }]} />
             <p className={r.note}>{c("Кадр рисуется по первому абзацу, пока ведущий ещё пишет; в «Твой момент» и на развязке боя — перерисовка лучшей моделью.", "A frame is drawn from the first paragraph while the DM is still writing; on «Your moment» and a fight's end a better model redraws it.")}</p>
           </div>
           <div>
@@ -569,6 +569,9 @@ function PicturesBlock({ data, providers }: { data: CampaignSnapshot; providers:
             checked={settings?.director ?? true} disabled={disabled} onChange={(value) => set({ director: value })} />
           <Switch title={c("Рисовать само", "Draw automatically")} hint={c("После хода, в фоне. Ход никогда не ждёт картинку.", "After a turn, in the background. A turn never waits for a picture.")}
             checked={!!settings?.autopilot.enabled} disabled={disabled} onChange={(value) => setAuto({ enabled: value })} />
+          {/* VIEWS_1 item 10: the starting set in one batch when the opening shows; afterwards two pictures per turn. */}
+          <Switch title={c("Стартовый набор сразу", "The starting set at once")} hint={c("Когда открывается вступление: портреты и фигуры, стартовое место, предметы, заклинания — одной очередью в пределах дневного лимита. Потом — по две картинки за ход.", "When the opening shows: portraits and figures, the starting place, items, spells — one queue within the daily cap. Afterwards two pictures per turn.")}
+            checked={settings?.autopilot.openingBatch ?? true} disabled={disabled || !settings?.autopilot.enabled} onChange={(value) => setAuto({ openingBatch: value })} />
           <Switch title={c("Новые предметы", "New items")} hint={c("Одна картинка на вид предмета", "One picture per item type")} checked={!!settings?.autopilot.items} disabled={disabled || !settings?.autopilot.enabled} onChange={(value) => setAuto({ items: value })} />
           <Switch title={c("Портреты героя и спутников", "Hero and companion portraits")} hint={c("Прохожим — по кнопке «Нарисовать»", "Others by the Draw button")} checked={!!settings?.autopilot.portraits} disabled={disabled || !settings?.autopilot.enabled} onChange={(value) => setAuto({ portraits: value })} />
           <Switch title={c("Фигуры героя и спутников в полный рост", "Full-length figures of the hero and companions")} hint={c("Для куклы, после портрета", "For the doll, after the portrait")} checked={!!settings?.autopilot.figures} disabled={disabled || !settings?.autopilot.enabled || !settings?.autopilot.portraits} onChange={(value) => setAuto({ figures: value })} />

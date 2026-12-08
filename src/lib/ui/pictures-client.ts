@@ -9,7 +9,7 @@ export type PicturesAction =
   | "pictures.style.save" | "pictures.style.activate" | "pictures.style.clear" | "pictures.hide"
   | "pictures.profile.save" | "pictures.profile.draft"
   /** Fix S3-accept Е1: the «Судьбы» cards' missing portraits, one batch. */
-  | "pictures.fates"
+  | "pictures.fates" | "pictures.opening"
   /** ENGINE_2D_3A: «The look of this world» — three candidates from the owner's words; the pick saved as the campaign style. */
   | "pictures.look.candidates" | "pictures.look.save";
 export type PicturesTransport = {

@@ -23,7 +23,7 @@ import {
   signedStyleReferenceUrl,
 } from "@/lib/server/media/pictures-store";
 import { lookCandidates, saveLook } from "@/lib/server/media/look";
-import { autopilotStep, draftVisualProfile, queueFatePortraits, requestAnchor, requestFrame, restyleCampaign, type Schedule } from "@/lib/server/media/pictures-service";
+import { autopilotStep, draftVisualProfile, queueFatePortraits, queueOpeningBatch, requestAnchor, requestFrame, restyleCampaign, type Schedule } from "@/lib/server/media/pictures-service";
 import { publicJson, errorResponse } from "@/lib/persistence/route-response";
 import { exactKeys } from "@/lib/visual-frame/real-frame";
 import { PersistenceError } from "@/lib/server/errors";
@@ -109,6 +109,8 @@ async function picturesAction(action: string, campaignId: string, input: unknown
     case "pictures.anchor": return requestAnchor(campaignId, input, schedule);
     case "pictures.autopilot": return autopilotStep(campaignId, schedule);
     case "pictures.fates": return queueFatePortraits(campaignId, input, schedule);
+    // VIEWS_1 item 10: the starting set in one batch, once the opening shows.
+    case "pictures.opening": return queueOpeningBatch(campaignId, schedule);
     case "pictures.restyle": return restyleCampaign(campaignId, input, schedule);
     case "pictures.settings": return savePictureSettings(campaignId, input);
     case "pictures.style.save": return savePictureStyle(campaignId, input);

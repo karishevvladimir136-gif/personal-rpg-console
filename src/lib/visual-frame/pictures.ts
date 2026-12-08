@@ -88,6 +88,8 @@ export type PictureAutopilot = {
   /** Legacy OpenAI path only: accept a finished picture without the owner's click when its review raised no warning. */
   autoAccept: boolean;
   provider: "fal" | "openai";
+  /** VIEWS_1 item 10: the whole starting set drawn in one batch once the opening shows (on by default). */
+  openingBatch: boolean;
 };
 export type PictureSettings = {
   frames: "every" | "key" | "off";
@@ -127,7 +129,7 @@ export type PictureBoard = {
 };
 
 export const defaultPictureAutopilot: PictureAutopilot = {
-  enabled: false, items: true, portraits: true, figures: true, places: true, holdings: true, autoAccept: true, provider: "fal",
+  enabled: false, items: true, portraits: true, figures: true, places: true, holdings: true, autoAccept: true, provider: "fal", openingBatch: true,
 };
 /** Polish 3 §5 (the owner's second blind page, 2026-10-18): the shot director is off by default. */
 export const defaultPictureSettings: PictureSettings = { frames: "every", quality: "fast", dailyCap: 60, autopilot: defaultPictureAutopilot, models: {}, director: false, timeZone: "UTC", revision: 0 };
@@ -183,7 +185,7 @@ export function parsePictureAutopilot(raw: unknown): PictureAutopilot {
     enabled: flag("enabled"), items: flag("items"), portraits: flag("portraits"), figures: flag("figures"), places: flag("places"),
     // Polish group 5: the legacy «OpenAI draws the anchors» choice routed every picture to a path that
     // cannot work; a stored "openai" reads as fal (OpenAI images come back as a Stage V model, per tier).
-    holdings: flag("holdings"), autoAccept: flag("autoAccept"), provider: "fal",
+    holdings: flag("holdings"), autoAccept: flag("autoAccept"), provider: "fal", openingBatch: flag("openingBatch"),
   };
 }
 export function parsePictureSettings(raw: unknown): PictureSettings {
@@ -449,24 +451,83 @@ export function sharedItemAnchor(board: Pick<PictureBoard, "pictures">, snapshot
   return own;
 }
 
-/** What the autopilot queues next: anchors nobody has drawn or tried, within the cap, one per call. */
-export function planAutopilot(snapshot: CampaignSnapshot, board: PictureBoard, limit = 1): AnchorPlan {
+/** An anchor nobody has drawn or tried: never retried on its own — one attempt per subject and composition per style
+ * version; an item type shares one picture. */
+function untried(board: PictureBoard, snapshot: CampaignSnapshot, { subject, composition }: AnchorPlan[number]) {
+  if (subject.kind === "item") {
+    const shared = sharedItemAnchor(board, snapshot, subject.id);
+    if (shared.picture || shared.drawing) return false;
+  }
+  const rows = picturesOf(board, subject, composition);
+  const style = activeStyle(board)?.id ?? null;
+  return !rows.some((row) => row.styleVersionId === style || row.status === "ready");
+}
+/** VIEWS_1 item 10 (fix list E): the autopilot's pace per committed snapshot once the starting set is drawn — two
+ * anchors, drawn one after the other (it was one: the starting set took ~15 turns). */
+export const AUTOPILOT_TURN_LIMIT = 2;
+/** What the autopilot queues next: anchors nobody has drawn or tried, within the cap, `limit` per call. */
+export function planAutopilot(snapshot: CampaignSnapshot, board: PictureBoard, limit = AUTOPILOT_TURN_LIMIT): AnchorPlan {
   const autopilot = board.settings.autopilot;
   if (!autopilot.enabled || autopilot.provider !== "fal") return [];
   const remaining = capRemaining(board);
   if (!remaining) return [];
   if (board.pictures.some((row) => row.kind === "anchor" && (row.status === "queued" || row.status === "generating"))) return [];
-  const next = anchorSet(snapshot, autopilot).filter(({ subject, composition }) => {
-    if (subject.kind === "item") {
-      const shared = sharedItemAnchor(board, snapshot, subject.id);
-      if (shared.picture || shared.drawing) return false;
-    }
-    const rows = picturesOf(board, subject, composition);
-    // Never retry on its own: one attempt per subject and composition per style version.
-    const style = activeStyle(board)?.id ?? null;
-    return !rows.some((row) => row.styleVersionId === style || row.status === "ready");
-  });
+  const next = anchorSet(snapshot, autopilot).filter((row) => untried(board, snapshot, row));
   return next.slice(0, Math.min(limit, remaining));
+}
+
+/** VIEWS_1 item 10: the starting set in the batch's order — the hero's portrait and figure, each companion's portrait and
+ * figure, the starting place (the one the opening stands in; the rest come turn by turn), the holdings, one picture per
+ * item type, then the spells of the hero and the companions. */
+export function openingSet(snapshot: CampaignSnapshot, autopilot: Pick<PictureAutopilot, "items" | "portraits" | "figures" | "places" | "holdings">): AnchorPlan {
+  const cid = snapshot.campaign.id;
+  const heroId = snapshot.entities.find((row) => row.campaign_id === cid && row.kind === "player")?.id ?? null;
+  const startId = snapshot.publicState.current_location_id;
+  const all = anchorSet(snapshot, { ...autopilot, places: false });
+  const start = autopilot.places && startId ? snapshot.locations.find((row) => row.id === startId && row.campaign_id === cid && (row.status === "visited" || row.status === "known")) ?? null : null;
+  const place: AnchorPlan = start ? [{ subject: { kind: "location", id: start.id }, composition: "location", name: start.name, description: start.description, reason: "place" }] : [];
+  const rank = (row: AnchorPlan[number]) => (row.reason === "portrait" || row.reason === "figure" ? (row.subject.id === heroId ? 0 : 1)
+    : row.reason === "place" ? 2 : row.reason === "holding" ? 3 : row.reason === "item" ? 4 : 5);
+  // a stable sort keeps each person's portrait before their figure and the items' newest-first order
+  return [...all, ...place].sort((a, b) => rank(a) - rank(b));
+}
+export type OpeningBatchPlan = {
+  /** What the batch draws, in order, within the cap. */
+  plan: AnchorPlan;
+  /** The people of the batch whose visual profile is not written yet: drafted first, from the records' words. */
+  profiles: { kind: "entity"; id: string }[];
+  /** The starting set the cap left out (drawn turn by turn afterwards). */
+  leftOut: number;
+};
+/** VIEWS_1 item 10: the opening batch — the starting set nobody has drawn or tried, within the daily cap. Empty when the
+ * autopilot is off, the batch setting is off, or the provider is not fal. */
+export function openingBatchPlan(snapshot: CampaignSnapshot, board: PictureBoard): OpeningBatchPlan {
+  const autopilot = board.settings.autopilot;
+  if (!autopilot.enabled || !autopilot.openingBatch || autopilot.provider !== "fal") return { plan: [], profiles: [], leftOut: 0 };
+  const open = openingSet(snapshot, autopilot).filter((row) => untried(board, snapshot, row));
+  // one picture per item type: the set already names one item per type
+  const plan = open.slice(0, capRemaining(board));
+  const people = [...new Set(plan.filter((row) => row.subject.kind === "entity" && (row.reason === "portrait" || row.reason === "figure")).map((row) => row.subject.id))];
+  return {
+    plan,
+    profiles: people.filter((id) => !profileFor(board, { kind: "entity", id })?.look.trim()).map((id) => ({ kind: "entity" as const, id })),
+    leftOut: open.length - plan.length,
+  };
+}
+/** The batch's key of one anchor (the panel's «N of M» counts them). */
+export const batchKey = (row: Pick<AnchorPlan[number], "subject" | "composition">) => `${row.subject.kind}:${row.subject.id}:${row.composition}`;
+/** VIEWS_1 item 10: the panel line's numbers — of the batch's anchors, how many are finished (ready or failed) and whether
+ * one is in work. */
+export function openingBatchProgress(board: Pick<PictureBoard, "pictures">, keys: readonly string[]) {
+  let done = 0, drawing = false;
+  for (const key of keys) {
+    const [kind, id, composition] = key.split(":");
+    if (!kind || !id || !composition) continue;
+    const rows = picturesOf(board, { kind, id } as PictureSubject, composition as PictureComposition);
+    if (rows.some((row) => row.status === "queued" || row.status === "generating")) drawing = true;
+    else if (rows.some((row) => row.status === "ready" || row.status === "failed")) done += 1;
+  }
+  return { done, total: keys.length, drawing };
 }
 
 /** Fix run after session 2 (item 29): the opening's frame. The approved opening is not a turn (a turn frame is briefed

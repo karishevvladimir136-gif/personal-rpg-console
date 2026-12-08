@@ -32,6 +32,7 @@ import { GameplayTurn } from "../gameplay-turn";
 import { GameplayCombat } from "../gameplay-combat";
 import { SessionPendingCompanion } from "../session-memory";
 import { currentFrameTurnId, FramesPanel, useOpeningFrame, usePictures } from "./live-frames";
+import { FramesSwitch, OpeningBatchLine } from "./frames-switch";
 import { SessionEnd } from "./session-end";
 import { useAddressee, useTurnAftermath } from "./turn-aftermath";
 import { useSessionMemory } from "../session-memory-runtime";
@@ -223,8 +224,9 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
         title={c("Вопрос ведущему вне истории", "A question to the DM outside the story")} onClick={() => setOoc((value) => !value)}>
         <HelpCircle size={18} aria-hidden="true" />
       </button>
-      <button type="button" className={r.iconBtn} disabled={!!preview || !pictures || !frameTurnId || pictures.board.settings.frames === "off"}
-        aria-label={c("Кадр сцены", "Scene frame")} title={c("Нарисовать или перерисовать кадр этой сцены", "Draw or redraw the frame of this scene")}
+      {/* VIEWS_1 item 9: a one-off — draws this turn's frame, changes no setting; works with frames «on request» too. */}
+      <button type="button" className={r.iconBtn} disabled={!!preview || !pictures || !frameTurnId} data-testid="draw-frame"
+        aria-label={c("Нарисовать кадр", "Draw a frame")} title={c("Нарисовать или перерисовать кадр этой сцены — один раз; настройку не меняет", "Draw or redraw the frame of this scene — once; changes no setting")}
         onClick={() => {
           if (!pictures || !frameTurnId) return;
           const turnId = frameTurnId;
@@ -236,6 +238,7 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
         }}>
         <ImageIcon size={18} aria-hidden="true" />
       </button>
+      {!preview && <FramesSwitch />}
       {(dmSettings?.depth || preview) && (
         // FIX_S4 item 6: the toggle says plainly whether it is on.
         <button type="button" className={r.chipButton} aria-pressed={boosted} aria-label={c("Важный ход", "Important turn")} data-testid="boost-toggle"
@@ -315,6 +318,7 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
           </div>
         </section>
         {/* Stage V: the frame of the current turn, drawn while the DM writes; past frames stay with their turns. */}
+        {!preview && <OpeningBatchLine data={data} play={play} />}
         <FramesPanel data={data} play={play} live={live} stage chronicleHref={chrome?.href?.("pictures" as CampaignScreenId) ?? `/campaigns/${encodeURIComponent(data.campaign.id)}/pictures`} />
         {diceOpen && (
           <section id="registry-dice-tray" className={g.tray} aria-label={c("Лоток с кубами", "Dice tray")}>

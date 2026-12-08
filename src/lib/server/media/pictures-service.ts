@@ -11,6 +11,7 @@ import { falSubjectPrompt } from "../../visual-frame/fal-image";
 import {
   activeStyle,
   anchorFor,
+  batchKey,
   capRemaining,
   compositionForEntity,
   COMPOSITIONS,
@@ -18,6 +19,7 @@ import {
   framesOfTurn,
   maxReferencesFor,
   modelForTier,
+  openingBatchPlan,
   picturesOf,
   planAutopilot,
   profileFor,
@@ -526,17 +528,83 @@ async function atlasPrompt(campaignId: string, snapshot: CampaignSnapshot, subje
   ].filter(Boolean).join("\n").slice(0, 8000);
 }
 
-/** One autopilot step after a committed snapshot: the next anchor the plan names, if any. */
+/** One autopilot step after a committed snapshot: the next anchors the plan names (VIEWS_1: two, drawn one after the
+ * other), if any. While the opening batch draws, the step waits for it. */
 export async function autopilotStep(campaignId: string, schedule: Schedule = detached) {
+  if (openingBatches.has(campaignId)) return { status: "busy" as const };
   const ctx = await picturesContext(campaignId);
   const board = await boardOf(ctx);
   const snapshot = await readCampaign(campaignId);
-  const [next] = planAutopilot(snapshot, board);
-  if (!next) return { status: "idle" as const };
-  const picture = await queueAnchor(ctx, board, snapshot, next.subject, next.composition, "autopilot", null);
-  if (!picture) return { status: "cap" as const };
-  schedule(() => runPictureJob(ctx, picture.id));
-  return { status: "queued" as const, picture, label: next.name };
+  const plan = planAutopilot(snapshot, board);
+  if (!plan.length) return { status: "idle" as const };
+  const queued: PublicPicture[] = [];
+  let remaining = capRemaining(board);
+  for (const next of plan) {
+    if (remaining <= 0) break;
+    const picture = await queueAnchor(ctx, { ...board, today: { ...board.today, count: board.settings.dailyCap - remaining } }, snapshot, next.subject, next.composition, "autopilot", null);
+    if (!picture) break;
+    queued.push(picture);
+    remaining -= 1;
+  }
+  if (!queued.length) return { status: "cap" as const };
+  schedule(async () => { for (const picture of queued) await runPictureJob(ctx, picture.id); });
+  return { status: "queued" as const, picture: queued[0], queued, label: plan[0].name };
+}
+
+/** VIEWS_1 item 10 (fix list E): the opening batch — the whole starting set in one batch within the daily cap, once the
+ * opening shows: every person's visual profile drafted first (from the records' words), then the anchors one after
+ * another in the set's order. Each anchor is queued just before it is drawn, so a figure takes the portrait drawn a
+ * moment before as its face reference, and every prompt reads the drafted look. One batch per campaign at a time
+ * (the `queueFatePortraits` pattern); the record of the running batch answers a second tab or a reload. */
+export type OpeningBatchStatus =
+  | { status: "off" | "idle" | "cap"; total: 0; keys: string[] }
+  | { status: "queued" | "busy"; total: number; keys: string[]; leftOut: number };
+const openingBatches = new Map<string, { keys: string[]; leftOut: number }>();
+export type OpeningBatchDeps = {
+  ctx: PicturesContext;
+  /** The campaign's records as the batch starts and again before each anchor (a turn may land meanwhile). */
+  read: () => Promise<CampaignSnapshot>;
+  draft?: (subject: { kind: "entity"; id: string }, board: PictureBoard, snapshot: CampaignSnapshot) => Promise<unknown>;
+  run?: (pictureId: string) => Promise<unknown>;
+};
+export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedule = detached): Promise<OpeningBatchStatus> {
+  const { ctx } = deps;
+  const running = openingBatches.get(ctx.campaignId);
+  if (running) return { status: "busy", total: running.keys.length, keys: running.keys, leftOut: running.leftOut };
+  const [board, snapshot] = await Promise.all([boardOf(ctx), deps.read()]);
+  const autopilot = board.settings.autopilot;
+  if (!autopilot.enabled || !autopilot.openingBatch || autopilot.provider !== "fal") return { status: "off", total: 0, keys: [] };
+  const { plan, profiles, leftOut } = openingBatchPlan(snapshot, board);
+  if (!plan.length) return { status: leftOut ? "cap" : "idle", total: 0, keys: [] };
+  const keys = plan.map(batchKey);
+  openingBatches.set(ctx.campaignId, { keys, leftOut });
+  log("picture_opening_batch", { campaignId: ctx.campaignId, anchors: plan.length, profiles: profiles.length, leftOut });
+  const draft = deps.draft ?? ((subject, b, s) => draftProfileFor(ctx, subject, b, s));
+  const run = deps.run ?? ((pictureId) => runPictureJob(ctx, pictureId));
+  schedule(async () => {
+    try {
+      for (const subject of profiles) {
+        await draft(subject, board, snapshot).catch((error) =>
+          log("profile_draft_failed", { campaignId: ctx.campaignId, message: String((error as Error)?.message ?? error).slice(0, 200) }));
+      }
+      for (const row of plan) {
+        const [now, records] = await Promise.all([boardOf(ctx), deps.read()]);
+        if (!capRemaining(now)) break;
+        // drawn meanwhile (a second tab, the opening's own frame) or gone from the records: the next one
+        if (!openingBatchPlan(records, now).plan.some((next) => batchKey(next) === batchKey(row))) continue;
+        const picture = await queueAnchor(ctx, now, records, row.subject, row.composition, "autopilot", null).catch(() => null);
+        if (!picture) continue;
+        await run(picture.id);
+      }
+    } finally {
+      openingBatches.delete(ctx.campaignId);
+    }
+  });
+  return { status: "queued", total: keys.length, keys, leftOut };
+}
+export async function queueOpeningBatch(campaignId: string, schedule: Schedule = detached) {
+  const ctx = await picturesContext(campaignId);
+  return openingBatchWith({ ctx, read: () => readCampaign(campaignId) }, schedule);
 }
 
 /** Fix S3-accept Е1: the portraits the chapter's «Судьбы» cards still need, in one batch — at the close (the digest) and
