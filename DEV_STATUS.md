@@ -8,6 +8,30 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## DUNGEON_1 — a dungeon level on a 5-ft grid, explored by light (`claude/dungeon-1`) — 2026-12-08
+
+Branch `claude/dungeon-1` from `origin/claude/play-3`. **Owner acceptance pending.** Report: `docs/runs/dungeon-1-report.md`.
+Progress: `docs/runs/dungeon-1-progress.md`.
+
+- **Part 1: the level record and the walk.**
+  - Levels, fog and explorations live in the records (one additive migration, `202612090231_dungeon_1_levels.sql`).
+  - The party walks cell by cell in its light.
+  - Doors open by intent; locked and secret doors open after a check.
+  - Foes in sight start the fight on the same grid.
+  - The Map tab draws the level on a canvas.
+- **Part 2: the DM lays the dungeon through one `dungeon` tool.**
+  - The graph comes whole at the first step; a room is laid in the turn the party reaches it; only consistency is refused.
+  - 5 live runs on Opus 5.5 ($3.87). Each found one fault, and each was fixed. Run 5 showed the whole path working.
+- **Part 3: painted from our own sketch, fog-cut on the server** ($0.45 for the three synthetic levels).
+  - In play the painting is opt-in (`RPG_DUNGEON_PAINT=1`); without it the map is drawn on the canvas.
+- **Part 4: the synthetic three-level mine.**
+  - A 20-turn scripted walk; every check passes; six screenshots.
+  - Preview: `/preview/live2d/dungeon?turn=N&paint=1`.
+- **Total: $4.32 of $6.** Final typecheck, lint, tests and build: see the report.
+- **Known limits:**
+  - Saves and timelines don't carry dungeon state.
+  - The dungeon save runs after the commit, not inside it.
+
 ## MERGE_ROUND_1 — round 1 in one branch (`claude/play-3`) — 2026-12-08
 
 Branch `claude/play-3` from `origin/claude/views-1`, with FIX_PLAY_1 and SHADER_DIET_1 merged into it and the room
