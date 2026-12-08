@@ -1,0 +1,68 @@
+{
+  "turn": 4,
+  "player": "Into the next room — I look around for anything the miners left.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "roll",
+      "ok": true
+    },
+    {
+      "name": "advance_time",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": false,
+      "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Rowan turns his shoulders sideways and pushes through the breach, torch first. The old stone on the far side is dry and level underfoot, a lot smoother than anything Greyfell ever cut. The moment he's through, the torch drops to a blue bead the size of a thumbnail, and the air going into his chest feels thick, as if it has no bottom to it.\n\nRowan failed the save against the bad air. He's dizzy and his head is pounding, and the longer he breathes the gallery's air, the worse it will get.",
+  "level": null,
+  "view": null,
+  "here": "Greyfell Mine, first level",
+  "onLevel": false,
+  "blockTokens": 0,
+  "block": "",
+  "usage": {
+    "requests": 3,
+    "inputTokens": 146354,
+    "outputTokens": 4181,
+    "cacheReadTokens": 133442,
+    "cacheWriteTokens": 13476,
+    "costUsd": 0.17658
+  }
+}

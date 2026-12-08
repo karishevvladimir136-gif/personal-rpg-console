@@ -21,6 +21,13 @@ export const cellArg = (v: unknown): Cell | null => (isCell(v) ? [v[0], v[1]] : 
 const cellsArg = (v: unknown): Cell[] => (Array.isArray(v) ? v.map(cellArg).filter((row): row is Cell => row !== null).slice(0, 400) : []);
 const rectsArg = (v: unknown) => (Array.isArray(v) ? v.map((row) => (isRecord(row) ? [row.x, row.y, row.w, row.h] : row)) : []);
 
+/** Long words kept whole: cut at the last space before the limit, marked with an ellipsis (the record keeps 240). */
+const clipWords = (text: string, max: number) => {
+  const flat = text.replace(/\s+/g, " ").trim();
+  if (flat.length <= max) return flat;
+  const cut = flat.slice(0, max - 1);
+  return `${cut.slice(0, cut.lastIndexOf(" ") > max / 2 ? cut.lastIndexOf(" ") : cut.length).replace(/[\s,;:—-]+$/, "")}…`;
+};
 /** plan: the graph — nodes, links, exits, the entrance, the reason for the shape, the dial — merged into the level by key. */
 export function applyPlan(level: Level, args: Args, locationOf: (ref: string) => string | null): Level {
   const nodes = Array.isArray(args.nodes) ? args.nodes.map((row) => parseNode(isRecord(row) ? { ...row, bearing: row.toward ? { toward: row.toward, feet: row.feet } : row.bearing } : row)).filter((row): row is LevelNode => row !== null) : [];
@@ -32,7 +39,7 @@ export function applyPlan(level: Level, args: Args, locationOf: (ref: string) =>
   return {
     ...level,
     name: typeof args.name === "string" && args.name.trim() ? args.name.trim().slice(0, 80) : level.name,
-    reason: typeof args.reason === "string" ? args.reason.trim().slice(0, 240) : level.reason,
+    reason: typeof args.reason === "string" ? clipWords(args.reason, 240) : level.reason,
     dial: args.dial === "whole" || args.dial === "growing" ? args.dial : level.dial,
     ambient: args.ambient === "bright" || args.ambient === "dim" || args.ambient === "dark" ? args.ambient : level.ambient,
     grid,

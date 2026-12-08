@@ -1,0 +1,214 @@
+{
+  "stage": "DUNGEON_1 Part 2",
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "cap": 0.8,
+  "ceiling": 6,
+  "turns": [
+    {
+      "turn": 1,
+      "player": "I take the job and go straight up to the old mine. At the adit mouth I light the torch and climb down into the first level, where the miners vanished. I want to explore it carefully, room by room.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "ok": true
+        },
+        {
+          "name": "note_character",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": false,
+          "reason": "Arguments of note_world are invalid: note_world.operation: missing."
+        },
+        {
+          "name": "note_world",
+          "ok": false,
+          "reason": "Arguments of note_world are invalid: note_world.operation: missing."
+        },
+        {
+          "name": "note_world",
+          "ok": false,
+          "reason": "Arguments of note_world are invalid: note_world.operation: missing."
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The notice is the third one down, pinned with a nail: *Three miners missing at the old Brandt workings. Wanted: someone to go down and find them. Paid on return.* The woman by the board has a lantern hooked on the post and a ledger under her arm. She pulls the notice off the nail and looks at your empty hands before she looks at your face.\n\n\"You're going tonight? Then you need something to see by.\" She takes two pitch torches and a tinderbox out of the satchel at her feet and hands them over. \"My name is Marta Vell. Dunn, Ilse and the Corrin boy went down two days ago and didn't come back up. Brandt says he didn't send them, but somebody did.\" She points the ledger at the dark hill to the north. \"Follow the cart track up and you can't miss it. The ladder off the shaft head goes down to the first level. Don't go any lower, because the second level has been flooded for five years.\" The pay is ten gold when you come back and tell her where they are, and twenty if you bring them up.\n\nThe track climbs for most of an hour. By the stars it is past one when the adit mouth shows up as a black square in a timber frame. A chain that used to bar it lies in the mud. Its padlock hangs open, and it wasn't broken; someone opened it with a key. Three sets of boot prints go in, and the mud around them has dried at the edges. None of them come back out.\n\nThe torch catches on the second strike. The adit is low enough that you have to stoop, and its props are grey with age. About sixty feet in, it opens onto a square shaft head with a windlass and its rope wound tight. A ladder is pinned to the shaft wall and goes straight down into the dark. On the timber collar someone has chalked *3 DOWN* and two short tally strokes. A cold draught comes up the shaft into your face, and from somewhere below you can hear water dripping steadily.\n\nThe ladder is in front of you. What do you do?",
+      "level": null,
+      "view": null,
+      "here": "Old Brandt workings — adit and shaft head",
+      "onLevel": false,
+      "blockTokens": 0,
+      "block": "",
+      "usage": {
+        "requests": 2,
+        "inputTokens": 89582,
+        "outputTokens": 9456,
+        "cacheReadTokens": 39930,
+        "cacheWriteTokens": 87456,
+        "costUsd": 0.55879
+      }
+    },
+    {
+      "turn": 2,
+      "player": "We go on along the main passage, slowly, the torch held high. Corwin watches our backs.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "dungeon",
+          "action": "plan",
+          "ok": true,
+          "said": "The graph of Brandt workings — first level: 7 nodes, 7 ways."
+        },
+        {
+          "name": "dungeon",
+          "action": "room",
+          "ok": true,
+          "said": "Laid: foot."
+        },
+        {
+          "name": "dungeon",
+          "action": "room",
+          "ok": true,
+          "said": "Laid: haulage."
+        },
+        {
+          "name": "move_party",
+          "ok": true
+        },
+        {
+          "name": "dungeon",
+          "action": "enter",
+          "ok": true,
+          "said": "The party stands at (20, 36)."
+        },
+        {
+          "name": "dungeon",
+          "action": "walk",
+          "ok": false,
+          "reason": "(20, 26) is a cell the party has not seen; walk to a cell they know."
+        },
+        {
+          "name": "dungeon",
+          "action": "walk",
+          "ok": true,
+          "said": "They walked 40 ft to (20, 28); 31 new cells seen."
+        },
+        {
+          "name": "dungeon",
+          "action": "promise",
+          "ok": true,
+          "said": "Recorded: it binds the graph."
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The ladder holds. The rungs are wet and gritty under your hands, and the drip gets louder as you go down about forty feet of shaft. At the bottom your boots land in ankle-deep water. Rusted rails start at the foot of the ladder and run off into the dark, and your compass puts them heading due north. Just to your left a square hole is cut into the floor with a ladder head sticking out of it. Two rungs down, the rungs disappear into black water that isn't moving. That's the way to the second level, and it's flooded, as Marta said.\n\nYou don't need luck to read the silt between the rails. Three sets of prints go north along the track. One is heavy, with hobnails. One is smaller and narrow. The third belongs to someone who scuffs his toes. None of them come back. You follow the rails slowly with the torch held high. The props here are in better shape than the ones in the adit, and they're still grey and dry. About forty feet in, a timber-framed opening appears in the right-hand wall, at about the height of a short man. The torchlight reaches a few feet inside and lands on a rack of tools, and on one pick head that is bright and new, with no rust on it at all.\n\nThen you hear it from ahead, somewhere north and deep in the rock. Three knocks, a pause, and then three more. They're faint, like stone hitting stone from a long way off. After that it's quiet, and the only sound left is the dripping behind you.\n\nThe opening is on your right and the passage keeps going north into the dark. What do you do?",
+      "level": {
+        "name": "Brandt workings — first level",
+        "depth": 1,
+        "dial": "whole",
+        "nodes": 7,
+        "links": 7,
+        "laid": [
+          "foot",
+          "winze"
+        ],
+        "contents": 1,
+        "grid": {
+          "cols": 40,
+          "rows": 40,
+          "feetPerCell": 5
+        }
+      },
+      "view": {
+        "counts": {
+          "seen": 61,
+          "known": 111,
+          "remembered": 50
+        },
+        "foes": 0,
+        "doors": 0
+      },
+      "here": "Brandt workings — first level",
+      "onLevel": true,
+      "blockTokens": 466,
+      "block": "Dungeon — Brandt workings — first level (level 1; 40 × 40 cells of 5 ft; the graph is the whole dungeon; the shape: A single haulage drift running north from the shaft foot to the old fall Brandt used as cover. Off it there's a tool stall and a vent crawl that loops round to the old working behind the sealed door. A fresh fall cuts the miners off from th).\nThe party (marching order): Rowan (20, 28) with a torch, 20 ft bright / 40 ft dim. In the passage Main haulage drift.\nThey see (say only this; the map shows the same): a passage (Main haulage drift) running north 40 ft as far as the light goes; Shaft foot: about 15 × 15 ft in the light; stairs up at (20, 36); Three sets of boot prints heading north at (20, 30).\nGraph: foot «Shaft foot» [entrance]; haulage «Main haulage drift»; stall «Tool stall» (not laid); winze «Flooded winze»; oldfall «The old fall» [setback] (not laid); door «The carved door» [puzzle] (not laid) landmark; oldworking «The old working» [climax] (not laid).\nWays: foot–haulage passage; foot–winze passage; haulage–stall door open; haulage–oldfall passage; oldfall–door collapse; door–oldworking door open; stall–oldworking crawl short cut; off the level: stairs up in foot at (20, 36).\nNot laid yet (lay each with dungeon room in the turn the party reaches it — its geometry, who is in it now, what it holds): stall behind the door at (21, 26); oldfall by the passage from haulage.\nYou told the player (these bind the graph): stall: A timber-framed opening in the east wall at about a short man's height. Inside is a rack of tools, and one pick head on it is bright and new..\nGrid cells are 5 ft, x to the east, y to the south (north is up). Rooms and passages are areas (rects x, y, w, h and loose cells) cut out of rock; a door takes its own cell between two areas (or between an area and a node not laid yet).",
+      "usage": {
+        "requests": 6,
+        "inputTokens": 304064,
+        "outputTokens": 6520,
+        "cacheReadTokens": 289272,
+        "cacheWriteTokens": 15460,
+        "costUsd": 0.26425
+      }
+    }
+  ],
+  "spentUsd": 0.82304,
+  "capReached": true,
+  "ceilingLeftBefore": 2.95302
+}
