@@ -7,11 +7,13 @@ Progress log: `docs/runs/dungeon-1-progress.md`.
 2. The DM builds the level through **one new tool, `dungeon`**. It lays out the whole map of rooms and ways at the first step, and fills in each room on the turn the party reaches it. The server only checks that the level is consistent (for example, that what was seen never changes); the design is the DM's.
 3. **Entering a room with foes starts the fight on the same grid**, with the party and the foes on their cells. After the fight the walk goes on from where everyone ended up.
 4. A level can be **painted from our own sketch**. The server cuts the painting down to the cells the party knows before anything leaves it. Light is drawn as light on top. In play the painting is off until the owner switches it on; without it, the map is drawn on the canvas.
-5. Cost **$4.32 of the $6 ceiling**. Final checks:
-   - typecheck: FILL;
-   - lint: FILL;
-   - tests: FILL;
-   - build: FILL.
+5. Cost **$4.32 of the $6 ceiling**. Final checks on the final code (keys removed from every process):
+   - typecheck: pass;
+   - lint: pass;
+   - tests: **3,415 passed, 0 failed, 28 skipped** (3,443 in all; the skipped ones need an isolated `PREVIEW_URL` or similar, as before this stage);
+   - build: pass.
+
+   The first full run found 3 failures in two existing tests that did not know the new hooks. They were fixed, and the full suite was run again, green.
 
 ## What was built (new files) and what was found (reused)
 
@@ -74,7 +76,7 @@ Progress log: `docs/runs/dungeon-1-progress.md`.
 - The PLAYTEST_MODEL_1 harness, so Part 4's 20-turn walk is scripted, as the spec allows.
 - Fable 5.2 was not offered on the door, so the DM turns ran on Opus 5.5.
 
-**Hooks into existing files** (+53 −13 lines across 10 files):
+**Hooks into existing files** (+56 −14 lines across 12 files):
 
 | File | Lines | What |
 |---|---|---|
@@ -88,6 +90,8 @@ Progress log: `docs/runs/dungeon-1-progress.md`.
 | `src/components/play-surface/play-surface.tsx` | +7 −1 | the dungeon map on the Map tab when the party stands on a level; its painting URL |
 | `tests/stage4-dossier.test.mjs` | +6 −4 | 18 tools; size ceilings 17,000 / 15,650 |
 | `tests/integration-saves.test.mjs` | +1 | the new migration's name |
+| `tests/astra-first-startup-gate.test.mjs` | +1 | the dungeon store among the stubbed modules |
+| `tests/dm-arch-two-pass.test.mjs` | +2 −1 | the writer's tools are roll, recall and dungeon |
 
 ## Part 2 — the DM laying the level (5 live runs, 18 DM turns, Opus 5.5)
 
@@ -207,7 +211,7 @@ All 20 turns, 39 dungeon calls, 0 refused (the full table is in `walk.json`).
 2. **Painting in play: yes or no.** Set `RPG_DUNGEON_PAINT=1` on the server to have the levels painted (about $0.15 per new room laid; the daily pictures cap is checked but does not count it). Leave it unset to keep the canvas map at $0.
 3. **Saves/timelines for dungeon state.** Needed before a save is loaded in a dungeon: should a later stage add it?
 4. **MERGE_ROUND_2.**
-   - The hooks are the 10 files above.
+   - The hooks are the 12 files above (8 source files, 4 tests).
    - Everything else is new files.
    - Only one migration, `202612090231_dungeon_1_levels.sql`, is added.
    - The map is canvas 2D, so it doesn't touch the engine's tokens or the room view that MAPS_2 and SHADER_DIET_2 are editing.

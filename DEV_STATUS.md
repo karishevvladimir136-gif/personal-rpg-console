@@ -27,7 +27,7 @@ Progress: `docs/runs/dungeon-1-progress.md`.
 - **Part 4: the synthetic three-level mine.**
   - A 20-turn scripted walk; every check passes; six screenshots.
   - Preview: `/preview/live2d/dungeon?turn=N&paint=1`.
-- **Total: $4.32 of $6.** Final typecheck, lint, tests and build: see the report.
+- **Total: $4.32 of $6.** Final checks: typecheck, lint and build pass; tests 3,415 passed, 0 failed, 28 skipped.
 - **Known limits:**
   - Saves and timelines don't carry dungeon state.
   - The dungeon save runs after the commit, not inside it.

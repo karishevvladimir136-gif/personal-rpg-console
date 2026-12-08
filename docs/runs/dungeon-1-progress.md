@@ -24,6 +24,8 @@ Branch `claude/dungeon-1` from `origin/claude/play-3` (aa8ad1aa). Report: `docs/
   - The 20-turn scripted walk of the synthetic three-level mine; its checks (`dungeon-1-walk`); per-turn counts (`walk.json`).
   - The preview `/preview/live2d/dungeon`.
   - Six screenshots (painted, fog-cut), taken against an isolated dev server on port 3417 with no keys.
-- **Part 5**: the report, the top of `DEV_STATUS.md`, and the final checks on the final code (results in the report).
+- **Part 5**: the report, the top of `DEV_STATUS.md`, and the final checks on the final code.
+  - Typecheck, lint and build pass.
+  - The first full suite run found 3 failures in two existing tests that did not know the hooks; after the fix: 3,415 passed, 0 failed, 28 skipped.
 
 Total spent: $4.32 of the $6 ceiling (`docs/runs/dungeon-1/ledger.jsonl`).
