@@ -89,7 +89,6 @@ vec3 fxLightAt(vec2 g) {
   }
   return sum;
 }
-bool inArea(ivec2 c, int slot) { ivec4 d = cellData(c); return c.x >= 0 && c.y >= 0 && c.x < uGrid.x && c.y < uGrid.y && ((d.b >> (1 + slot)) & 1) == 1; }
 
 ${MATERIAL}
 // ENGINE_2D_2 Part 4: a cell's surface — the atlas where a tile exists, else the formula. A tile spans 4 × 4 cells pixel for
@@ -156,9 +155,8 @@ vec3 feature(ivec4 d, vec2 g, vec2 local, ivec2 cell) {
   return surface(slot, sm, g, local, cell) * f.x * f.y * f.z;
 }
 
-vec3 fire(vec3 c, vec2 local) {
-  float t = uTime * 2.6;
-  float n = fbm(vec2(local.x * 4.0, local.y * 3.0 + t));
+// n: fbm(vec2(local.x * 4.0, local.y * 3.0 + uTime * 2.6)), taken by main() with the field's other noise
+vec3 fire(vec3 c, vec2 local, float n) {
   float shape = (1.0 - local.y) * 1.25 - abs(local.x - 0.5) * 1.6 + n * 0.55 - 0.45;
   if (shape > 0.0) {
     float h = clamp(shape * 2.2, 0.0, 1.0);
@@ -192,19 +190,30 @@ void main() {
   ivec4 d = cellData(cell);
   bool painted = uPaintOn == 1;
   vec3 c;
+  bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
+  bool water = painted && kindOf(d) == 3 && materialOf(d) == 3;
+  // SHADER_DIET_1: the field's own noise, once (one fbm in a loop of three): a formula cell's flame (fire) or a
+  // painting's water; over a painting, the fire's flicker and its tongues
+  float t2 = uTime * 2.6;
+  vec3 fn = vec3(0.0);
+  for (int j = 0; j < 3 + ROLL; j++) {
+    if (j == 0 ? !(water || (burning && !painted)) : !(painted && burning)) continue;
+    float v = fbm(j == 0 ? (painted ? g * 1.7 + uTime * 0.15 : vec2(local.x * 4.0, local.y * 3.0 + t2))
+      : j == 1 ? vec2(g.x * 3.0 + t2 * 0.7, g.y * 3.0 - t2) : vec2(fine.x * 5.0, fine.y * 4.0 + t2));
+    if (j == 0) fn.x = v; else if (j == 1) fn.y = v; else fn.z = v;
+  }
   if (painted) {
     // The painting is decoration under the truth: it gives the ground and how the features look; everything below —
     // fire, lamp, water's motion, light, sight, the legal moves, the tokens — is still drawn from the state, on top.
     c = gradePainting(texture(uPaint, g / vec2(uGrid)).rgb); // MERGE_PLAY_2 a4.1: pulled towards the campaign reference
-    if (kindOf(d) == 3 && materialOf(d) == 3) {
-      float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + fbm(g * 1.7 + uTime * 0.15) * 6.0) * 0.5 + 0.5;
+    if (water) {
+      float w = sin(g.x * 4.0 + g.y * 1.5 + uTime * 1.6 + fn.x * 6.0) * 0.5 + 0.5;
       c = c * (0.9 + 0.22 * w) + smoothstep(0.9, 1.0, w) * 0.1;
     }
   } else {
     c = feature(d, gq, local, cell); // the ground, or the feature on it (one surface() — see feature)
   }
-  bool burning = ((d.g >> 3) & 1) == 1, lit = ((d.g >> 4) & 1) == 1;
-  if (burning && !painted) c = fire(c, local);
+  if (burning && !painted) c = fire(c, local, fn.x);
   if (lit) {
     if (painted) { float dl = length(fine - 0.5); c += vec3(1.0, 0.85, 0.5) * 0.4 * smoothstep(0.5, 0.0, dl) * (0.85 + 0.15 * sin(uTime * 5.0)); }
     else c = lamp(c, local);
@@ -212,7 +221,9 @@ void main() {
 
   // Light: the cells' levels blended between centres — in bands over the art pixels, smooth over a painting; fire flickers.
   vec2 lc = (painted ? g : gq) - 0.5; ivec2 c0 = ivec2(floor(lc)); vec2 t = fract(lc);
-  float L = mix(mix(lightOf(c0), lightOf(c0 + ivec2(1, 0)), t.x), mix(lightOf(c0 + ivec2(0, 1)), lightOf(c0 + ivec2(1, 1)), t.x), t.y);
+  vec4 lv;
+  for (int k = 0; k < 4 + ROLL; k++) lv[k] = lightOf(c0 + ivec2(k & 1, k >> 1));
+  float L = mix(mix(lv.x, lv.y, t.x), mix(lv.z, lv.w, t.x), t.y);
   if (!painted) L = floor(L * 6.0 + 0.5) / 6.0;
   bool glowing = (burning && !painted) || (lit && !painted);
   // EFFECTS_1: a burst's light reaches the light pass for its duration (a fireball lights the cave), tinted its colour
@@ -223,10 +234,10 @@ void main() {
   if (painted && burning) {
     // Over a painting the fire is already painted: ours is its motion — a flickering glow and small tongues of flame,
     // added after the light so the dark round it does not dim them.
-    float t2 = uTime * 2.6, dl = length(fine - vec2(0.5, 0.55));
-    float flick = 0.55 + 0.45 * fbm(vec2(g.x * 3.0 + t2 * 0.7, g.y * 3.0 - t2));
+    float dl = length(fine - vec2(0.5, 0.55));
+    float flick = 0.55 + 0.45 * fn.y;
     c += vec3(1.0, 0.52, 0.16) * 0.55 * flick * smoothstep(0.62, 0.0, dl);
-    float tongue = (0.78 - fine.y) * 1.5 - abs(fine.x - 0.5) * 3.4 + fbm(vec2(fine.x * 5.0, fine.y * 4.0 + t2)) * 0.7 - 0.62;
+    float tongue = (0.78 - fine.y) * 1.5 - abs(fine.x - 0.5) * 3.4 + fn.z * 0.7 - 0.62;
     if (tongue > 0.0) c = mix(c, tongue > 0.22 ? vec3(1.0, 0.9, 0.5) : vec3(1.0, 0.6, 0.16), 0.7);
   }
   // Sight: what the hero cannot see is greyed and veiled.
@@ -234,12 +245,15 @@ void main() {
   // The grid (MERGE_PLAY_2B, EFFECTS_1 amendment 2 — the owner's later word supersedes ENGINE_2D_3B's «lines only round
   // the legal moves»): always on in battle, quiet lines one picture pixel wide; the # switch only makes them heavier.
   if (fine.x < line * (uGridAll == 1 ? 1.6 : 1.0) || fine.y < line * (uGridAll == 1 ? 1.6 : 1.0)) c *= uGridAll == 1 ? 0.7 : 0.88;
+  // The neighbours' reach bits (left, right, above, below), read once for the outlines below; off the grid reads 0.
+  ivec4 nb;
+  for (int k = 0; k < 4 + ROLL; k++) nb[k] = cellData(cell + (k < 2 ? ivec2(k * 2 - 1, 0) : ivec2(0, k * 2 - 5))).b;
   // The hero's legal moves: a breath of bronze and a thin outline (a line between two legal cells is drawn once).
   if ((d.b & 1) == 1) {
     bool strong = cell == uHover || cell == uPicked;
     c = mix(c, BRONZE, strong ? 0.4 : 0.07 + 0.03 * sin(uTime * 3.0));
     bool edge = fine.x < line || fine.y < line
-      || (fine.x > 1.0 - line && (cellData(cell + ivec2(1, 0)).b & 1) == 0) || (fine.y > 1.0 - line && (cellData(cell + ivec2(0, 1)).b & 1) == 0);
+      || (fine.x > 1.0 - line && (nb.y & 1) == 0) || (fine.y > 1.0 - line && (nb.w & 1) == 0);
     float rim = min(min(fine.x, 1.0 - fine.x), min(fine.y, 1.0 - fine.y));
     if (strong ? rim < line * 2.0 : edge) c = mix(c, BRONZE * 1.15, strong ? 0.95 : 0.6);
   }
@@ -248,16 +262,18 @@ void main() {
   for (int i = 0; i < ${MAX_FX}; i++) {
     if (i >= uFxCount) break;
     int slot = int(uFxC[i].y + 0.5);
-    if (int(uFxB[i].x + 0.5) != 2 || uFxC[i].y < -0.5 || !inArea(cell, slot)) continue;
+    if (int(uFxB[i].x + 0.5) != 2 || uFxC[i].y < -0.5 || ((d.b >> (1 + slot)) & 1) == 0) continue;
     float t = uFxB[i].z, k = uFxC[i].z > 0.999 && uFxB[i].z >= uFxB[i].w ? 1.0 : (1.0 - smoothstep(TEMPLATE * 0.7, TEMPLATE * 1.3, t)) * smoothstep(0.0, 0.08, t);
     vec3 tint = mix(fxLightColor(int(uFxB[i].y + 0.5)), BRONZE, 0.5);
-    bool edge = (fine.x < line * 2.0 && !inArea(cell - ivec2(1, 0), slot)) || (fine.x > 1.0 - line * 2.0 && !inArea(cell + ivec2(1, 0), slot))
-      || (fine.y < line * 2.0 && !inArea(cell - ivec2(0, 1), slot)) || (fine.y > 1.0 - line * 2.0 && !inArea(cell + ivec2(0, 1), slot));
+    ivec4 in4 = (nb >> (1 + slot)) & 1;
+    bool edge = (fine.x < line * 2.0 && in4.x == 0) || (fine.x > 1.0 - line * 2.0 && in4.y == 0)
+      || (fine.y < line * 2.0 && in4.z == 0) || (fine.y > 1.0 - line * 2.0 && in4.w == 0);
     c = mix(c, tint, (edge ? 0.85 : 0.16) * k);
   }
   if (((d.b >> 7) & 1) == 1) {
-    bool edge = ((cellData(cell - ivec2(1, 0)).b >> 7) & 1) == 0 && fine.x < line * 2.0 || ((cellData(cell + ivec2(1, 0)).b >> 7) & 1) == 0 && fine.x > 1.0 - line * 2.0
-      || ((cellData(cell - ivec2(0, 1)).b >> 7) & 1) == 0 && fine.y < line * 2.0 || ((cellData(cell + ivec2(0, 1)).b >> 7) & 1) == 0 && fine.y > 1.0 - line * 2.0;
+    ivec4 h4 = (nb >> 7) & 1;
+    bool edge = h4.x == 0 && fine.x < line * 2.0 || h4.y == 0 && fine.x > 1.0 - line * 2.0
+      || h4.z == 0 && fine.y < line * 2.0 || h4.w == 0 && fine.y > 1.0 - line * 2.0;
     c = mix(c, BRONZE * 1.1, edge ? 0.9 : 0.2);
   }
   if (uAim.w > 0.5) {
@@ -331,7 +347,7 @@ void main() {
       dir = normalize(B - A + vec2(1e-4, 0.0));
       vec2 h = mix(A, B, p);
       o = fxProjectile(el, fg, h, dir, min(1.6, length(h - A)), el == 9 ? 0.12 : 0.15 + 0.03 * s, t, seed);
-    } else if (kind == 1 || (kind == 2 && uFxC[i].y > -0.5 && inArea(cell, int(uFxC[i].y + 0.5)) && t > TEMPLATE * 0.5)) {
+    } else if (kind == 1 || (kind == 2 && uFxC[i].y > -0.5 && ((d.b >> (1 + int(uFxC[i].y + 0.5))) & 1) == 1 && t > TEMPLATE * 0.5)) {
       // a burst on its target, or an area's burst inside its cells (after its template): one fxBurst in the program
       bool area = kind == 2;
       vec2 at = area ? (fg - uFxD[i].xy) / (max(0.8, uFxD[i].z) + 0.5) : (fg - uFx[i].zw) / (0.6 + 0.22 * s);
