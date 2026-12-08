@@ -42,3 +42,16 @@ town with the corner inset, the Map page's world level, the preview `/preview/li
 The painter is the app's current map painter, `fal-ai/nano-banana-pro/edit`. Its page (fal.ai/models/fal-ai/nano-banana-pro/edit),
 read today, prints: «**License** | Commercial use permitted»; «**Watermarking** | SynthID digital watermarking on all
 outputs»; «Your request will cost **$0.15** per image.» The paintings are of an invented world, for this run's measure only.
+
+## Part 4 — done (2026-12-08, 23:20 UTC)
+- The painter: two paintings of the engine's flat world ($0.15 each), MAPS_2's pins pass on each ($0.0014 together).
+  The coastline holds (97.7 % / 98.2 % of pixels agree), the ranges hold; capitals found 4/4 and 2/4 by the trust line,
+  within 0.2–0.6 % where answered; seed 1 swapped a lake for a walled city. The engine's own drawing stays.
+- The show's path (`scripts/world-1/show.mjs`): the wizard on invented words («Oloray») → «Play» → the build seen
+  running at 35 s → ready at 154 s (the job 151 s, $0.335) → the world's first picture on the open Map page at 155 s.
+  The campaign has no town yet: two levels shot (region, world). The app's own hidden-layer prep and seeds ran too
+  ($0.344 + $0.106, existing behaviour). The Map page now asks again while the build runs.
+- Ledger: $1.838 of $6 (`docs/runs/world-1-ledger.json`). The paying server is stopped.
+
+## Part 5 — the report
+`docs/runs/world-1-report.md`; the top of `DEV_STATUS.md`; the gates' results are in the report's second line.

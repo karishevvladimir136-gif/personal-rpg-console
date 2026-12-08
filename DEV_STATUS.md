@@ -8,6 +8,26 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## WORLD_1 — the world: a sheet behind «Play», the engine's world scale, one zoom — 2026-12-08
+
+Branch `claude/world-1` from `origin/claude/play-3`. **Owner acceptance pending.** Report:
+`docs/runs/world-1-report.md`. Progress: `docs/runs/world-1-progress.md`. Spent $1.84 of $6.
+
+- **Part 1, the conventions: pass.** Fifteen published maps looked at and listed, none kept (`docs/runs/world-1/conventions.md`).
+- **Part 2, the world sheet: pass.**
+  - The five-file invented world runs through the World Library end to end. Three gaps found, not fixed: the job never reaches «completed»; only text and Markdown are read; nothing of a pack reached the DM before.
+  - A new campaign gets a world sheet in the background after «Play» (about 2½ minutes, $0.34, the campaign's own DM model). An existing campaign gets it from «Build the world» in Settings.
+  - The sheet is checked for consistency only. The DM reads a digest of at most 400 tokens and opens a realm's page with the `world_page` tool.
+  - Lazy detail is not wired to TOWN_SEED_1: that code is not on this branch.
+- **Part 3, the engine's world: pass.**
+  - A world chain beside the region's, three passes at 1 234 / 921 / 742 of the 5 917-token bar. The region renderer is not touched.
+  - One zoom world → region → town with the corner inset; the Map page gets a «World» level.
+  - The headless check at 1440 × 900 passes on every point (`scripts/world-1/check.mjs`).
+- **Part 4, the painter and the show: pass, with one gap.**
+  - The painter keeps the coastline (98 %) and the ranges but invents cities and rivers. The engine's own drawing stays.
+  - From «Play» to the world's first picture: 155 s on a campaign made by the wizard. That campaign has no town yet, so the run shows two levels; the three levels are proven on synthetic records.
+- **Next:** the owner's look at the world; whether the build stays automatic at «Play»; the meeting with TOWN_SEED_1, MAPS_2 and SHADER_DIET_2.
+
 ## MERGE_ROUND_1 — round 1 in one branch (`claude/play-3`) — 2026-12-08
 
 Branch `claude/play-3` from `origin/claude/views-1`, with FIX_PLAY_1 and SHADER_DIET_1 merged into it and the room
