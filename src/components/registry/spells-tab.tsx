@@ -13,7 +13,7 @@ import type { CampaignSnapshot, Entity } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import { isUnresolved } from "@/lib/gameplay/client-state";
 import type { SheetView } from "@/lib/ui/campaign-view";
-import { castLine, counterLabel, spellBook, type SpellRecord } from "@/lib/inventory/model";
+import { castLine, counterLabel, preparedOver, prepareRefusal, spellBook, type SpellRecord } from "@/lib/inventory/model";
 import { castSlot, concentrationOf, planSheet, type MoveContext, type MovePlan } from "@/lib/inventory/owner-moves";
 import { conversionPatch, schoolKey, spellTabView, type SchoolKey, type SpellGroup } from "@/lib/inventory/spell-records";
 import { usd } from "@/lib/visual-frame/fal-image";
@@ -90,6 +90,14 @@ export function SpellsTab({ entity, sheet, onCast, onPrepare }: {
   const [name, setName] = useState<string | null>(sheet.spells.find((spell) => spell.name === focus)?.name ?? sheet.spells.find((spell) => spell.level > 0 && castable(spell))?.name ?? sheet.spells[0]?.name ?? null);
   const chosen = sheet.spells.find((spell) => spell.name === name) ?? null;
   const max = view.preparedMax;
+  // WIZARD_POLISH_1 item 6: the class's maximum is a guard — one more tick over it is refused, with the number.
+  const [refused, setRefused] = useState<string | null>(null);
+  const prepare = (spell: SpellRecord, prepared: boolean) => {
+    const refusal = prepareRefusal(sheet.spells, max, spell, prepared, c.language);
+    setRefused(refusal);
+    if (!refusal) onPrepare(spell, prepared);
+  };
+  const over = preparedOver(sheet.spells, max, c.language);
   const tile = (spell: SpellRecord, toggle: boolean) => (
     <div key={spell.name} className={s.tileWrap}>
       <button type="button" className={s.tile} aria-pressed={spell.name === chosen?.name} data-off={view.preparing && spell.level > 0 && !spell.prepared ? "true" : undefined}
@@ -103,7 +111,7 @@ export function SpellsTab({ entity, sheet, onCast, onPrepare }: {
         {spell.name === focus && <span className={`${r.badgeAmber} ${s.now}`}>{c("сейчас", "now")}</span>}
       </button>
       {toggle && (
-        <button type="button" className={s.toggle} aria-pressed={spell.prepared === true} onClick={() => onPrepare(spell, !spell.prepared)}
+        <button type="button" className={s.toggle} aria-pressed={spell.prepared === true} onClick={() => prepare(spell, !spell.prepared)}
           aria-label={spell.prepared ? c(`${spell.name}: убрать из подготовленных`, `${spell.name}: unprepare`) : c(`${spell.name}: подготовить на сегодня`, `${spell.name}: prepare for today`)}>
           {spell.prepared ? <><Check size={14} aria-hidden="true" />{c("сегодня", "today")}</> : c("подготовить", "prepare")}
         </button>
@@ -126,6 +134,7 @@ export function SpellsTab({ entity, sheet, onCast, onPrepare }: {
       <Panel title={c("Заклинания", "Spells")} eyebrow={entity.name}
         action={view.preparing ? <span className={r.num}>{c(`подготовлено ${view.preparedCount}${max !== null ? ` из ${max}` : ""}`, `prepared ${view.preparedCount}${max !== null ? ` of ${max}` : ""}`)}</span> : undefined}>
         <div className={r.stack}>
+          {refused && <p className={r.note} role="status" data-prepared-refusal>{refused}</p>}
           {focus && <p className={s.focus}>{c("Концентрация", "Concentration")}: <b>{focus}</b></p>}
           {pending && <p className={r.note} role="status">{c("Заклинания из «Умений» станут карточками, как только закончится ход.", "The spells in «Abilities» become cards as soon as the turn ends.")}</p>}
           {view.slots.length > 0 && (
@@ -156,7 +165,7 @@ export function SpellsTab({ entity, sheet, onCast, onPrepare }: {
           {view.preparing && (
             <section className={s.section} aria-label={c("Подготовлено сегодня", "Prepared today")}>
               <div className={s.sectionHead}><span className={s.sectionName}><Check size={18} aria-hidden="true" />{c("Подготовлено сегодня", "Prepared today")}</span>
-                {max !== null && view.preparedCount > max && <span className={r.badgeAmber}>{c(`больше, чем позволяет лист (${max})`, `more than the sheet allows (${max})`)}</span>}</div>
+                {over && <span className={r.badgeAmber} data-prepared-over>{over}</span>}</div>
               {view.prepared.map((group) => level(group, false, c("На этом круге ничего не подготовлено.", "Nothing prepared at this level.")))}
               {!view.prepared.length && <p className={`${r.small} ${r.muted}`} style={{ margin: 0 }}>{c("Ничего не подготовлено — отметьте заклинания в книге.", "Nothing prepared — tick spells in the book.")}</p>}
             </section>
@@ -175,7 +184,7 @@ export function SpellsTab({ entity, sheet, onCast, onPrepare }: {
         </div>
       </Panel>
       {chosen ? <SpellCard key={chosen.name} spell={chosen} book={book} castable={castable(chosen)} onCast={onCast}
-        onPrepare={view.preparing && chosen.level > 0 ? (prepared) => onPrepare(chosen, prepared) : undefined} />
+        onPrepare={view.preparing && chosen.level > 0 ? (prepared) => prepare(chosen, prepared) : undefined} />
         : <Panel><p className={r.empty}>{c("Выберите заклинание.", "Pick a spell.")}</p></Panel>}
     </div>
   );

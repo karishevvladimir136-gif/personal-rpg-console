@@ -106,6 +106,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
         quantity: opt({ type: "integer", minimum: 1, maximum: L.maxItemQuantity }), equipped: opt({ type: "boolean" }), properties: opt(str("Damage, armour, effects.", L.maxShortText)) }),
         description: "With a stat block: what the person carries — weapons, armour, ammunition, things that matter." }),
       sheet: opt({ ...object({
+        role: opt(str("Class or calling in a few words (Fighter; Воин; Wizard, School of Evocation).", 120)),
         level: opt({ type: "integer", minimum: 0, maximum: 30 }), armorClass: opt({ type: "integer", minimum: 1, maximum: 40 }), speed: opt(str("Speed in words.", 80)),
         skills: opt({ type: "array", maxItems: 40, items: str("Восприятие +5", 200) }),
         saves: opt({ type: "array", maxItems: 12, items: str("Ловкость +4", 200) }),
@@ -156,7 +157,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   },
   {
     name: "item",
-    description: "Items: create (for an owner, the camp, or \"here\": loot found but not taken lies there), transfer (to another holder; a pledged or lent item given back returns), consume (use UP: food, a potion, a torch — never taking off, putting away or giving), equip, unequip (taken off, kept), lose (gone: dropped, broken, stolen — reason says how), modify (the same item changes; identity and history kept), pledge / lend (the owner keeps title; ownerRef is the holder, condition the terms), split. Identical stacks of one owner merge. Properties: free text.",
+    description: "Items: create (for an owner, the camp, or \"here\": loot found but not taken lies there), transfer (to another holder; a pledged or lent item given back returns), consume (use UP: food, a potion, a torch — never taking off, putting away or giving), equip, unequip (taken off, kept), lose (gone: dropped, broken, stolen — reason says how), modify (the same item changes; identity and history kept), pledge / lend (the owner keeps title; ownerRef is the holder, condition the terms), split. Identical stacks of one owner merge. Properties: free text. Kinds: a rod, wand, staff, orb or crystal is a focus (held in a hand); goggles, spectacles, a monocle are an accessory (worn on the head); charges in the text («7 charges», «1/day») become the item's charges.",
     strict: { anthropic: false },
     parameters: object({
       action: { type: "string", enum: ["create", "transfer", "consume", "equip", "unequip", "split", "lose", "modify", "pledge", "lend"] },

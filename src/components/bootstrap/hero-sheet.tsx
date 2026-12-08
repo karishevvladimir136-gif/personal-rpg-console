@@ -9,7 +9,7 @@ import {
   abilityLabel, abilityModifier, heroAbilities, heroLimits, signed, slotsForKind, walletCodes,
   type HeroCoin, type HeroCounter, type HeroItem, type HeroReview,
 } from "../../lib/adventures/hero-draft";
-import { ITEM_KINDS, kindLabel, universalSlots, type SpellRecord } from "../../lib/inventory/model";
+import { ITEM_KINDS, kindLabel, preparedCount, prepareRefusal, universalSlots, type SpellRecord } from "../../lib/inventory/model";
 import { splitDraftNotes } from "../../lib/adventures/sheet-records";
 import r from "../registry/registry.module.css";
 import w from "./wizard.module.css";
@@ -155,6 +155,14 @@ export function HeroSheetReview({ value, onChange, language, questions, notes, i
   const structured = sheet.mode === "structured_rpg";
   const attributes = sheet.attributes ?? null;
   const spells = sheet.spells ?? [];
+  // WIZARD_POLISH_1 item 6: a tick over the class's maximum is refused, with the number.
+  const [refused, setRefused] = useState<string | null>(null);
+  const changeSpell = (index: number, next: SpellRecord) => {
+    const refusal = prepareRefusal(spells, sheet.preparedMax, { ...spells[index], level: next.level }, next.prepared === true, language);
+    setRefused(refusal);
+    if (!refusal) set({ spells: spells.map((row, j) => (j === index ? next : row)) });
+  };
+  const room = sheet.preparedMax === null || sheet.preparedMax === undefined || preparedCount(spells) < sheet.preparedMax;
   const items = value.possessions;
   const setItems = (next: HeroItem[]) => onChange({ ...value, possessions: next });
   const setCounters = (next: HeroCounter[]) => onChange({ ...value, counters: next });
@@ -233,14 +241,16 @@ export function HeroSheetReview({ value, onChange, language, questions, notes, i
 
       {structured && (
         <section className={w.box} aria-label={ru ? "Заклинания" : "Spells"}>
-          <div className={w.boxHead}><h3 className={w.boxTitle}>{ru ? "Заклинания" : "Spells"}</h3><span className={w.help}>{ru ? `${spells.length} · галочка — подготовлено` : `${spells.length} · tick — prepared`}</span></div>
+          <div className={w.boxHead}><h3 className={w.boxTitle}>{ru ? "Заклинания" : "Spells"}</h3><span className={w.help} data-prepared-count>{ru ? `${spells.length} · галочка — подготовлено${sheet.preparedMax != null ? ` (${preparedCount(spells)} из ${sheet.preparedMax})` : ""}`
+            : `${spells.length} · tick — prepared${sheet.preparedMax != null ? ` (${preparedCount(spells)} of ${sheet.preparedMax})` : ""}`}</span></div>
+          {refused && <p className={w.warn} role="status" data-prepared-refusal>{refused}</p>}
           {[...spells].map((spell, index) => ({ spell, index })).sort((a, b) => a.spell.level - b.spell.level).map(({ spell, index }) => (
             <SpellRow key={index} spell={spell} language={language}
-              onChange={(next) => set({ spells: spells.map((row, j) => (j === index ? next : row)) })}
-              onRemove={() => set({ spells: spells.filter((_, j) => j !== index) })} />
+              onChange={(next) => changeSpell(index, next)}
+              onRemove={() => { setRefused(null); set({ spells: spells.filter((_, j) => j !== index) }); }} />
           ))}
           <div className={w.row}><button type="button" className={r.btnGhost} disabled={spells.length >= heroLimits.spells}
-            onClick={() => set({ spells: [...spells, { name: "", level: 1, prepared: true }] })}>{ru ? "Добавить заклинание" : "Add a spell"}</button></div>
+            onClick={() => set({ spells: [...spells, { name: "", level: 1, prepared: room }] })}>{ru ? "Добавить заклинание" : "Add a spell"}</button></div>
         </section>
       )}
 

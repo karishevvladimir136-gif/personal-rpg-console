@@ -14,10 +14,15 @@ import type {
 } from "./bootstrap-contracts.ts";
 import type { CharacterSheetV2 } from "../inventory/sheet.ts";
 import {
+  chargesFromText,
   coinOf,
   coins5e,
-  guessKind,
+  fileKind,
   ITEM_KINDS,
+  kindLabel,
+  obviousKind,
+  preparedOver,
+  wornOnHead,
   SLOT_IDS,
   universalSlots,
   type ItemKind,
@@ -364,13 +369,27 @@ export function normalizeHeroDraft(v: Record<string, unknown>, input: Pick<Creat
     const name = clean(r.name, 200);
     if (!name) { unnamed++; continue; }
     const quantity = within(r.quantity ?? r.count ?? 1, 1, heroLimits.quantity) ?? 1;
-    const kind: ItemKind = (ITEM_KINDS as readonly string[]).includes(String(r.kind)) ? r.kind as ItemKind : guessKind(name);
+    const given: ItemKind = (ITEM_KINDS as readonly string[]).includes(String(r.kind)) ? r.kind as ItemKind : fileKind(name);
+    // WIZARD_POLISH_1 item 8: a rod, a wand, a staff filed as an accessory is a focus; goggles filed as gear an accessory.
+    const kind: ItemKind = obviousKind(name, given) ?? given;
+    if (kind !== given) notes.push(ru ? `«${name}»: вид — ${kindLabel(kind, language)} (у ведущего было «${kindLabel(given, language)}»).`
+      : `“${name}”: filed as ${kindLabel(kind, language)} (the DM had ${kindLabel(given, language)}).`);
     const same = items.find((row) => row.name.toLocaleLowerCase() === name.toLocaleLowerCase());
     if (same) { same.quantity = Math.min(heroLimits.quantity, same.quantity + quantity); same.slot = null; continue; }
     if (items.length >= heroLimits.items) { extra++; continue; }
-    const slot = typeof r.slot === "string" && (SLOT_IDS as readonly string[]).includes(r.slot) ? r.slot as SlotId : null;
+    let slot = typeof r.slot === "string" && (SLOT_IDS as readonly string[]).includes(r.slot) ? r.slot as SlotId : null;
     if (typeof r.slot === "string" && r.slot && !slot && r.slot !== "none") notes.push(ru ? `«${name}»: слота «${r.slot}» нет — вещь в сумке.` : `“${name}”: there is no slot “${r.slot}” — it is in the pack.`);
-    items.push({ name, description: cleanBlock(r.description, heroLimits.itemDescription), quantity, kind, slot, mechanics: mechanicsLine(r), detail: readDetail(r) });
+    // Worn goggles or a circlet go on the head (the head hint); a worn thing refiled goes where its new kind is held.
+    if (slot && wornOnHead(name) && slot !== "head" && slotAccepts("head", kind)) slot = "head";
+    else if (slot && kind !== given && !slotAccepts(slot, kind)) slot = slotsForKind(kind)[0] ?? null;
+    const detail = readDetail(r);
+    const description = cleanBlock(r.description, heroLimits.itemDescription), mechanics = mechanicsLine(r);
+    // WIZARD_POLISH_1 item 7: charges its words name («1/day», «7 charges», «max 3 charges», «recharges at dawn»).
+    if (!detail.charges && !["consumable", "ammunition"].includes(kind)) {
+      const charges = chargesFromText(`${name}. ${mechanics}. ${description}`);
+      if (charges) detail.charges = charges;
+    }
+    items.push({ name, description, quantity, kind, slot, mechanics, detail });
   }
   if (unnamed) notes.push(ru ? `Вещей без названия: ${unnamed} — не вошли.` : `${unnamed} thing(s) without a name left out.`);
   if (extra) notes.push(ru ? `Вещей больше ${heroLimits.items}: ${extra} не вошли.` : `More than ${heroLimits.items} things: ${extra} left out.`);
@@ -706,6 +725,9 @@ export function heroBlockedReason(review: HeroReview, language: Lang): string | 
     const label = universalSlots(language).find((slot) => slot.id === twice)?.label ?? twice;
     return ru ? `В слоте «${label}» две вещи — сними одну.` : `Two things in “${label}” — take one off.`;
   }
+  // WIZARD_POLISH_1 item 6: the class's maximum of prepared spells is a guard, with the number.
+  const over = preparedOver(review.sheet.spells ?? [], review.sheet.preparedMax, language);
+  if (over) return over;
   const keys = review.counters.filter((row) => row.label.trim()).map((row) => counterKeyFrom(row.key, row.label));
   if (new Set(keys).size !== keys.length) return ru ? "Два счётчика с одним названием — переименуй один." : "Two counters have the same name — rename one.";
   try { parseHeroReview(heroReviewForCommit(review)); } catch {

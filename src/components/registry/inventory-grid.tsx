@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, type DragEvent } from "react";
-import { ArrowLeftRight, Backpack, Check, FlaskConical, Gem, KeyRound, Package, Shield, Shirt, Sword, Target, Wrench, X, type LucideIcon } from "lucide-react";
+import { useState, useSyncExternalStore, type DragEvent } from "react";
+import { ArrowLeftRight, Backpack, Check, FlaskConical, Gem, KeyRound, Package, Shield, Shirt, Sword, Target, WandSparkles, Wrench, X, type LucideIcon } from "lucide-react";
 import type { CampaignSnapshot, Entity, Item } from "@/lib/persistence/contracts";
 import { inventoryCategoryLabel, inventoryItemLabel } from "@/lib/live-inventory-view";
 import { itemRarity } from "@/lib/ui/rarity";
 import { dollLayout, type SlotView } from "@/lib/ui/campaign-view";
 import { ITEM_KINDS, itemMechanics, kindLabel } from "@/lib/inventory/model";
-import { canUse, canWear, cellState, inGroup, kindFilter, shownHistory, type KindGroupId } from "@/lib/inventory/grid";
+import { canUse, canWear, cellState, inGroup, kindFilter, shownHistory, type KindGroupId, type RefileOffer } from "@/lib/inventory/grid";
 import { loanMark, slotsFor, type MoveTarget } from "@/lib/inventory/owner-moves";
 import { anchorFor } from "@/lib/visual-frame/pictures";
 import { usePictures } from "./live-frames";
@@ -60,12 +60,61 @@ export function InventoryGrid({ view, items, viewerId, selectedId, filter, onFil
   );
 }
 
+// --- the one-time refile chip (WIZARD_POLISH_1 items 7–8) ----------------------------------------------------------
+const keptKey = (campaignId: string) => `rpg:refile-kept:${campaignId}`;
+const keptCache = new Map<string, readonly string[]>();
+const keptListeners = new Set<() => void>();
+function readKept(campaignId: string): readonly string[] {
+  const cached = keptCache.get(campaignId);
+  if (cached) return cached;
+  let value: readonly string[] = [];
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(keptKey(campaignId)) ?? "[]");
+    if (Array.isArray(parsed)) value = parsed.filter((row): row is string => typeof row === "string");
+  } catch { /* private mode: nothing kept */ }
+  keptCache.set(campaignId, value);
+  return value;
+}
+const subscribeKept = (listener: () => void) => { keptListeners.add(listener); return () => { keptListeners.delete(listener); }; };
+/** The things whose refile the owner declined on this device (the chip never asks about them again); null before the
+ * page knows (the server's render shows no chip). */
+export function useRefileKept(campaignId: string): [readonly string[] | null, (ids: readonly string[]) => void] {
+  const kept = useSyncExternalStore(subscribeKept, () => readKept(campaignId), () => null);
+  const keep = (ids: readonly string[]) => {
+    const next = [...new Set([...readKept(campaignId), ...ids])].slice(-400);
+    keptCache.set(campaignId, next);
+    try { window.localStorage.setItem(keptKey(campaignId), JSON.stringify(next)); } catch { /* private mode */ }
+    for (const listener of keptListeners) listener();
+  };
+  return [kept, keep];
+}
+/** The chip over «Carried»: the things that look misfiled (a rod filed as an accessory → focus; goggles filed as gear →
+ * accessory) or whose own words name charges the record does not keep — «Refile» saves them all, «Keep as they are»
+ * hides the chip for these things for good. */
+export function RefileChip({ offers, busy, onApply, onKeep }: { offers: readonly RefileOffer[]; busy: boolean; onApply: () => void; onKeep: () => void }) {
+  const c = useCopy();
+  if (!offers.length) return null;
+  const line = (offer: RefileOffer) => [offer.kind ? `→ ${kindLabel(offer.kind, c.language)}` : null,
+    offer.charges ? c(`зарядов: ${offer.charges.max}`, `${offer.charges.max} charge${offer.charges.max === 1 ? "" : "s"}`) : null].filter(Boolean).join(", ");
+  return (
+    <div className={r.note} role="status" data-refile-chip>
+      <span>{c("Похоже, разложено не так: ", "These look misfiled: ")}
+        {offers.map((offer, index) => <span key={offer.itemId}>{index ? " · " : ""}<b>{offer.name}</b> {line(offer)}</span>)}</span>
+      <span className={r.row} style={{ marginTop: 6 }}>
+        <button type="button" className={r.btnGhost} disabled={busy} onClick={onApply} data-refile-apply>{c("Переложить", "Refile")}</button>
+        <button type="button" className={r.btnGhost} disabled={busy} onClick={onKeep} data-refile-keep>{c("Оставить как есть", "Keep as they are")}</button>
+      </span>
+    </div>
+  );
+}
+
 // --- things ----------------------------------------------------------------------------------------------------
 /** A glyph for the kinds and the common category words records use; anything else gets the generic box. */
 const CATEGORY_GLYPHS: Record<string, LucideIcon> = {
-  weapon: Sword, armour: Shield, clothing: Shirt, jewelry: Gem, consumable: FlaskConical, tool: Wrench, ammunition: Target, key: KeyRound, gear: Backpack, other: Package,
+  weapon: Sword, focus: WandSparkles, armour: Shield, clothing: Shirt, jewelry: Gem, consumable: FlaskConical, tool: Wrench, ammunition: Target, key: KeyRound, gear: Backpack, other: Package,
 };
 const CATEGORY_WORDS: [RegExp, keyof typeof CATEGORY_GLYPHS][] = [
+  [/focus|wand|\brod\b/i, "focus"],
   [/weapon|blade|firearm|gun/i, "weapon"],
   [/armou?r|shield/i, "armour"],
   [/cloth|wear/i, "clothing"],

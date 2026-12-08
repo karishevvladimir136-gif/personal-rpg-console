@@ -15,10 +15,10 @@ type Lang = "ru" | "en";
 const lang = (value: unknown): Lang => (value === "ru" ? "ru" : "en");
 
 // --- kinds and slots -----------------------------------------------------------------------------------------
-export const ITEM_KINDS = ["weapon", "shield", "armor", "clothing", "jewelry", "accessory", "ammunition", "consumable", "tool", "gear", "misc"] as const;
+export const ITEM_KINDS = ["weapon", "focus", "shield", "armor", "clothing", "jewelry", "accessory", "ammunition", "consumable", "tool", "gear", "misc"] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 const KIND_WORDS: Record<ItemKind, [string, string]> = {
-  weapon: ["оружие", "weapon"], shield: ["щит", "shield"], armor: ["доспех", "armor"], clothing: ["одежда", "clothing"],
+  weapon: ["оружие", "weapon"], focus: ["фокусировка", "focus"], shield: ["щит", "shield"], armor: ["доспех", "armor"], clothing: ["одежда", "clothing"],
   jewelry: ["украшение", "jewelry"], accessory: ["аксессуар", "accessory"], ammunition: ["боеприпасы", "ammunition"],
   consumable: ["расходуемое", "consumable"], tool: ["инструмент", "tool"], gear: ["снаряжение", "gear"], misc: ["разное", "misc"],
 };
@@ -29,11 +29,13 @@ export function kindLabel(kind: string, language: unknown): string {
 
 export const SLOT_IDS = ["head", "amulet", "cloak", "body", "gloves", "belt", "boots", "ring_left", "ring_right", "hand", "offhand"] as const;
 export type SlotId = (typeof SLOT_IDS)[number];
-/** The doll (items 14, 27, 33): Baldur's Gate-like, no «Ноги»; each slot names the kinds it takes. */
+/** The doll (items 14, 27, 33): Baldur's Gate-like, no «Ноги»; each slot names the kinds it takes. WIZARD_POLISH_1 item 8:
+ * the hands hold a focus (a rod, a wand, a staff, an orb), the head takes an accessory or a jewel (goggles, a monocle, a
+ * circlet) besides a helm or a hat. The same set as `rpg_private.universal_slots` (migration 202612090201). */
 export function universalSlots(language: unknown): EquipmentSlot[] {
   const ru = lang(language) === "ru";
   return [
-    { id: "head", label: ru ? "Голова" : "Head", accepts: ["armor", "clothing"] },
+    { id: "head", label: ru ? "Голова" : "Head", accepts: ["armor", "clothing", "accessory", "jewelry"] },
     { id: "amulet", label: ru ? "Амулет" : "Amulet", accepts: ["jewelry", "accessory"] },
     { id: "cloak", label: ru ? "Плащ" : "Cloak", accepts: ["clothing", "armor"] },
     { id: "body", label: ru ? "Броня / одежда" : "Armor / clothing", accepts: ["armor", "clothing"] },
@@ -42,19 +44,23 @@ export function universalSlots(language: unknown): EquipmentSlot[] {
     { id: "boots", label: ru ? "Сапоги" : "Boots", accepts: ["armor", "clothing"] },
     { id: "ring_left", label: ru ? "Кольцо (левая)" : "Ring (left)", accepts: ["jewelry"] },
     { id: "ring_right", label: ru ? "Кольцо (правая)" : "Ring (right)", accepts: ["jewelry"] },
-    { id: "hand", label: ru ? "Основная рука" : "Main hand", accepts: ["weapon", "tool"] },
-    { id: "offhand", label: ru ? "Вторая рука" : "Off hand", accepts: ["weapon", "shield", "tool", "gear"] },
+    { id: "hand", label: ru ? "Основная рука" : "Main hand", accepts: ["weapon", "focus", "tool"] },
+    { id: "offhand", label: ru ? "Вторая рука" : "Off hand", accepts: ["weapon", "shield", "focus", "tool", "gear"] },
   ];
 }
 /** Older slot ids → the new set; null: the slot is gone and its item comes off (kept in the inventory). */
 export const SLOT_REMAP: Readonly<Record<string, SlotId | null>> = Object.freeze({
   neck: "amulet", talisman: "amulet", ring1: "ring_left", ring2: "ring_right", legs: null,
 });
-/** A record whose slots are not the eleven (older records, or none yet) gets them; an object or a faction never. */
+const CURRENT_ACCEPTS = new Map(universalSlots("en").map((slot) => [slot.id, slot.accepts]));
+/** A record whose slots are not the eleven (older records, or none yet) gets them; an object or a faction never.
+ * WIZARD_POLISH_1: so does a record whose eleven are older than the current set (a head that takes no accessory, a
+ * hand that holds no focus) — the new set only adds kinds, so what it wears stays where it is. */
 export function needsUniversalSlots(entity: Pick<Entity, "kind" | "equipment_slots">): boolean {
   if (!["player", "companion", "npc"].includes(entity.kind)) return false;
   const ids = entity.equipment_slots.map((slot) => slot.id);
-  return ids.length !== SLOT_IDS.length || SLOT_IDS.some((id) => !ids.includes(id));
+  if (ids.length !== SLOT_IDS.length || SLOT_IDS.some((id) => !ids.includes(id))) return true;
+  return entity.equipment_slots.some((slot) => (CURRENT_ACCEPTS.get(slot.id) ?? []).some((kind) => !(slot.accepts ?? []).includes(kind)));
 }
 
 /** The kind a thing most likely is, by its head noun only (the owner confirms on the review; an existing
@@ -73,6 +79,71 @@ export function guessKind(name: string): ItemKind {
     "sword", "dagger", "knife", "axe", "mace", "hammer", "spear", "staff", "bow", "crossbow", "scimitar", "rapier", "pistol")) return "weapon";
   if (has("набор", "инструмент", "отмычк", "kit", "tools", "picks")) return "tool";
   return "gear";
+}
+
+/** WIZARD_POLISH_1 item 8: the kind a new thing is filed under when its record names none (the hero draft, the DM's
+ * things): a rod, a wand, an orb, a crystal, a staff (not a quarterstaff) is a focus — before the bolts of «wand of
+ * lightning bolts»; goggles, spectacles, a monocle an accessory worn on the head; a circlet, a diadem a jewel; anything
+ * else as `guessKind` says (which stays the same rule as the database's `guess_item_kind`). */
+export function fileKind(name: string): ItemKind {
+  const n = name.toLocaleLowerCase();
+  if (/(зель|эликсир|potion|elixir|свиток|scroll)/u.test(n)) return "consumable";
+  if (FOCUS_WORDS.test(n) || (STAFF_WORDS.test(n) && !/quarter|боев/u.test(n))) return "focus";
+  if (EYEWEAR_WORDS.test(n)) return "accessory";
+  if (/(circlet|diadem|tiara|диадем|тиар)/u.test(n)) return "jewelry";
+  return guessKind(name);
+}
+/** A focus by its name: a rod, a wand, an orb, a crystal (a staff is the separate STAFF_WORDS: a quarterstaff stays a weapon). */
+const FOCUS_WORDS = /(^|[^\p{L}])(rods?|wands?|orbs?|crystals?|sceptres?|scepters?|totems?|жезл\p{L}*|палоч\p{L}*|скипетр\p{L}*|кристалл\p{L}*|сфер[аыуе]|тотем\p{L}*)($|[^\p{L}])/u;
+const STAFF_WORDS = /(^|[^\p{L}])(staff|staves|посох\p{L}*)($|[^\p{L}])/u;
+const EYEWEAR_WORDS = /(^|[^\p{L}])(goggles|spectacles|monocles?|eyeglasses|lenses|pince-nez|очк[иоа]\p{L}*|монокл\p{L}*|пенсне|линз\p{L}*)($|[^\p{L}])/u;
+/** Goggles, spectacles, a monocle, a circlet: the name points at the head (the hero draft and the doll's slot rule). */
+export function wornOnHead(name: string): boolean {
+  const n = name.toLocaleLowerCase();
+  return EYEWEAR_WORDS.test(n) || /(circlet|diadem|tiara|диадем|тиар|обруч)/u.test(n);
+}
+/** WIZARD_POLISH_1 item 8: the kind an existing record should obviously have instead of its own — a rod, a wand, an orb
+ * filed as an accessory or gear is a focus (a staff too, unless it was filed as a weapon: a quarterstaff); goggles or
+ * spectacles filed as gear are an accessory. Null: the record's kind stands (any doubt keeps it). The one-time refile
+ * chip offers these; the hero draft and the DM's `item create` file new things by the same rule. */
+export function obviousKind(name: string, category: string): ItemKind | null {
+  const n = name.toLocaleLowerCase();
+  if (/(зель|эликсир|potion|elixir|свиток|scroll)/u.test(n)) return null;
+  if (FOCUS_WORDS.test(n) && ["accessory", "jewelry", "gear", "misc", "tool", "weapon", "ammunition"].includes(category)) return "focus";
+  if (STAFF_WORDS.test(n) && !/quarter|боев/u.test(n) && ["accessory", "jewelry", "gear", "misc", "tool"].includes(category)) return "focus";
+  if (EYEWEAR_WORDS.test(n) && ["gear", "misc", "tool", "weapon"].includes(category)) return "accessory";
+  return null;
+}
+
+/** WIZARD_POLISH_1 item 7: a thing's charges from its own words — «1/day», «once per day», «7 charges», «max 3 charges»,
+ * «recharges at dawn» (one use a day when no number is given), «3 заряда», «1 раз в день». Null: the text names none. */
+export function chargesFromText(text: string): { value: number; max: number } | null {
+  const t = ` ${text.toLocaleLowerCase().replace(/\s+/g, " ")} `;
+  const n = (word: string): number | null => {
+    const number = Number(word);
+    if (Number.isInteger(number)) return number;
+    return ({ once: 1, one: 1, twice: 2, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+      один: 1, одна: 1, два: 2, две: 2, три: 3, четыре: 4, пять: 5, шесть: 6, семь: 7, восемь: 8, девять: 9, десять: 10 } as Record<string, number>)[word] ?? null;
+  };
+  const counts = [
+    // «7 charges», «max 3 charges», «up to 10 charges», «has seven charges»
+    /(?:^|[^\p{L}\d+])(\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten)\s+charges?\b/u,
+    // «3 заряда», «семь зарядов»
+    /(?:^|[^\p{L}\d+])(\d{1,3}|один|два|три|четыре|пять|шесть|семь|восемь|девять|десять)\s+заряд\p{L}*/u,
+    // «1/day», «2 / long rest», «1/день»
+    /(?:^|[^\p{L}\d])(\d{1,2})\s*\/\s*(?:day|long rest|dawn|день|сутки|долгий отдых)/u,
+    // «once per day», «twice a day», «3 times per day», «2 uses per long rest»
+    /(?:^|[^\p{L}\d])(once|twice|\d{1,2}|one|two|three)\s*(?:times?|uses?)?\s*(?:per|a|each)\s+(?:day|long rest)/u,
+    // «1 раз в день», «2 раза в сутки»
+    /(?:^|[^\p{L}\d])(\d{1,2}|один|два|три)\s+раз\p{L}*\s+(?:в|за)\s+(?:день|сутки)/u,
+  ];
+  for (const pattern of counts) {
+    const match = pattern.exec(t);
+    const max = match ? n(match[1]) : null;
+    if (max !== null && max >= 1 && max <= 1000) return { value: max, max };
+  }
+  if (/(\(daily\)|\bonce daily\b|\brecharges? (?:daily |each day )?at dawn\b|восстанавлива\p{L}* на рассвете)/u.test(t)) return { value: 1, max: 1 };
+  return null;
 }
 
 // --- item mechanics (detail) ---------------------------------------------------------------------------------
@@ -125,7 +196,7 @@ const SLOT_WORDS: [string[], string[]][] = [
   [["cloak"], ["плащ", "накидк", "cloak", "cape", "mantle"]],
   [["gloves"], ["перчат", "наруч", "рукавиц", "gloves", "gauntlet", "bracer"]],
   [["boots"], ["сапог", "ботин", "башмак", "boots", "shoes"]],
-  [["head"], ["шлем", "шляп", "капюшон", "корон", "диадем", "очки", "helm", "hat", "hood", "crown", "goggles"]],
+  [["head"], ["шлем", "шляп", "капюшон", "корон", "диадем", "обруч", "очки", "монокл", "пенсне", "helm", "hat", "hood", "crown", "circlet", "goggles", "spectacles", "monocle", "pince-nez"]],
   [["belt"], ["пояс", "ремен", "belt"]],
   [["body"], ["кольчу", "доспех", "латы", "кирас", "бригантин", "панцир", "рубах", "куртк", "мантия", "роба", "камзол", "armor", "armour", "mail", "breastplate", "robe", "shirt", "coat", "jerkin"]],
 ];
@@ -412,6 +483,28 @@ export function spellBook(spells: readonly SpellRecord[], resources: Record<stri
       prepared: rows.filter((spell) => spell.prepared).length };
   });
 }
+/** WIZARD_POLISH_1 item 6: how many levelled spells are prepared (a cantrip is always ready, never counted). */
+export function preparedCount(spells: readonly unknown[] | null | undefined): number {
+  return (spells ?? []).filter((row) => !!row && typeof row === "object" && Number((row as SpellRecord).level) > 0 && (row as SpellRecord).prepared === true).length;
+}
+/** The class's maximum is a guard: one more tick over it is refused, with the number; null — the tick stands. An untick,
+ * a cantrip, an already prepared spell or a sheet with no maximum are never refused. */
+export function prepareRefusal(spells: readonly SpellRecord[], preparedMax: number | null | undefined, spell: Pick<SpellRecord, "level" | "prepared">,
+  prepared: boolean, language: unknown): string | null {
+  if (!prepared || spell.prepared === true || spell.level <= 0 || preparedMax === null || preparedMax === undefined) return null;
+  const count = preparedCount(spells);
+  if (count < preparedMax) return null;
+  return lang(language) === "ru" ? `Подготовить можно не больше ${preparedMax} (подготовлено ${count}) — сначала снимите отметку с другого заклинания.`
+    : `The class prepares at most ${preparedMax} (${count} are prepared) — untick another spell first.`;
+}
+/** A sheet already over its maximum (a draft, an older record): the line that says by how many; null when it is not. */
+export function preparedOver(spells: readonly SpellRecord[], preparedMax: number | null | undefined, language: unknown): string | null {
+  const count = preparedCount(spells);
+  if (preparedMax === null || preparedMax === undefined || count <= preparedMax) return null;
+  return lang(language) === "ru" ? `Подготовлено ${count}, а класс готовит не больше ${preparedMax} — снимите отметку с ${count - preparedMax}.`
+    : `${count} spells are prepared; the class prepares ${preparedMax} — untick ${count - preparedMax}.`;
+}
+
 /** The line «Колдовать» puts into the action box. */
 export function castLine(spell: SpellRecord, slotLevel: number | null, language: unknown): string {
   const ru = lang(language) === "ru";

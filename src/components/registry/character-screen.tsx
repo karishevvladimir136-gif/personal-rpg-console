@@ -8,22 +8,22 @@ import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import { characterViewModel } from "@/lib/character-view-model";
 import { appendToComposerDraft, draftStorage } from "@/lib/ui/composer-draft";
 import {
-  equipmentOf, heroOf, holdingsNavLabel, holdingsOf, inventoryOf, mountsOf, partyOf, placePilesOf, sheetOf, sheetPlates,
+  equipmentOf, heroOf, holdingsNavLabel, holdingsOf, inventoryOf, mountsOf, partyOf, placePilesOf, sheetOf, sheetPlates, sheetSubtitle,
   type SheetView,
 } from "@/lib/ui/campaign-view";
 import { derivedSheetOf, manualArmourClass, sheetLabels5e, signed, type DerivedSave } from "@/lib/live2d/battle/rules-5e";
 import { ITEM_KINDS, walletOfEntity, walletParts, type Wallet } from "@/lib/inventory/model";
-import type { KindGroupId } from "@/lib/inventory/grid";
+import { refileOffers, type KindGroupId } from "@/lib/inventory/grid";
 import type { SheetPatch } from "@/lib/inventory/sheet";
 import {
-  applyPlan, entityPayload, hasSpellSlots, planEquip, planKind, planMoney, planMove, planSheet, planUnequip, sheetCounters,
+  applyPlan, entityPayload, hasSpellSlots, itemChargeCounters, planEquip, planKind, planMoney, planMove, planRefile, planSheet, planUnequip, sheetCounters,
   undoPayload, type MovePlan, type MoveStep, type MoveTarget,
 } from "@/lib/inventory/owner-moves";
 import type { PictureComposition } from "@/lib/visual-frame/pictures";
 import { ClientPersistenceError, createMutationAttempt } from "@/lib/persistence/client";
 import { useOptionalCampaignData } from "../persistence-context";
 import { RedrawAnchor } from "./redraw-anchor";
-import { Doll, InventoryGrid, ItemCard } from "./inventory-grid";
+import { Doll, InventoryGrid, ItemCard, RefileChip, useRefileKept } from "./inventory-grid";
 import { useChrome, type CampaignScreenId } from "./shell";
 import { SpellsTab, useSpellConversion } from "./spells-tab";
 import { conversionPatch } from "@/lib/inventory/spell-records";
@@ -182,6 +182,8 @@ export function RegistryCharacter({ data, play = null, initialTab = "char", prev
   // Fix S3-accept В1: the party's «Умения» spell prose turns into spell records once (the owner's sheet correction).
   useSpellConversion({ view, people: members, play, preview: !!chrome?.href, busy: moves.busy, run: moves.run,
     ctx: { language: view.campaign.language, at: play?.worldMinutes ?? 0, newId: () => crypto.randomUUID() } });
+  // WIZARD_POLISH_1 items 7–8: the things whose refile the owner declined (the chip asks once).
+  const [refileKept, keepRefile] = useRefileKept(view.campaign.id);
   const href = (screen: CampaignScreenId) => chrome?.href?.(screen) ?? `/campaigns/${encodeURIComponent(data.campaign.id)}/${screen}`;
   const entity = members.find((row) => row.id === selectedId) ?? members[0] ?? null;
   if (!entity) return <Panel><p className={r.empty}>{c("В кампании пока нет героя.", "This campaign has no hero yet.")}</p></Panel>;
@@ -262,14 +264,15 @@ export function RegistryCharacter({ data, play = null, initialTab = "char", prev
   // numbers); stub zeros never show («Навык 0» disappears); a number the sheet already gives is not repeated.
   const tiles = sheetPlates(view, entity, model.derivedStats).map((plate) => ({ ...plate, label: plate.translated ? plate.label : c.label(plate.label) }));
   const derived = derivedSheetOf(view, entity);
-  const counters = sheetCounters(entity, c.language);
+  // WIZARD_POLISH_1 item 7: the charges of the things this person holds are counters of the sheet too.
+  const counters = [...sheetCounters(entity, c.language), ...itemChargeCounters(view.items, entity, c.language)];
   const stats = (
     <Panel label={c("Характеристики", "Characteristics")}>
       <div className={r.stack}>
         <div className={r.stack} style={{ gap: 4 }}>
           <h1 className={s.name}>{entity.name}</h1>
           <div className={s.lineRow}>
-            <span className={r.muted}>{[sheet.role, sheet.level !== null ? c.t("Level {level}", { level: sheet.level }) : null, sheet.tier].filter(Boolean).join(" · ")}</span>
+            <span className={r.muted} data-sheet-subtitle>{sheetSubtitle(entity, c.language)}</span>
             {entity.conditions.length > 0 && <span className={r.badgeAmber}>{entity.conditions.join(", ")}</span>}
           </div>
         </div>
@@ -317,9 +320,18 @@ export function RegistryCharacter({ data, play = null, initialTab = "char", prev
       onPick={(thing) => pick(thing, holder.key)} onDragStart={setDragId} onDragEnd={() => setDragId(null)} dragging={!!dragId}
       onDrop={holder.target ? (id) => dropOn(holder, id) : undefined} empty={holder.kind === "place" ? c("Ничего не лежит.", "Nothing lies here.") : undefined} />
   );
+  // WIZARD_POLISH_1 items 7–8: the one-time pass over the carried things — the obvious refiles and the charges in their words.
+  const offersFor = (items: Item[]) => (refileKept ? refileOffers(items).filter((offer) => !refileKept.includes(offer.itemId)) : []);
+  const refile = (items: Item[]) => {
+    const offers = offersFor(items);
+    return <RefileChip offers={offers} busy={moves.busy} onApply={() => void moves.run(planRefile(view, offers, ctx))} onKeep={() => keepRefile(offers.map((offer) => offer.itemId))} />;
+  };
   const inventory = (
     <Panel label={c("Инвентарь", "Inventory")} title={c("Вещи при себе", "Carried")} action={<WalletLine wallet={own.wallet} compact />}>
-      {grid(own)}
+      <div className={r.stack} style={{ gap: 10 }}>
+        {refile(own.items)}
+        {grid(own)}
+      </div>
     </Panel>
   );
   const bag = (
@@ -328,6 +340,7 @@ export function RegistryCharacter({ data, play = null, initialTab = "char", prev
         {bagHolder.kind === "person" && bagHolder.entity
           ? <MoneyLine person={bagHolder.entity} people={people} onSend={(to, amounts) => moves.run(planMoney(view, bagHolder.entity!.id, to, amounts, ctx))} />
           : <WalletLine wallet={bagHolder.wallet} />}
+        {bagHolder.kind === "person" && refile(bagHolder.items)}
         {grid(bagHolder)}
       </div>
     </Panel>

@@ -177,7 +177,9 @@ test("В1: prepared toggle — «Подготовлено сегодня» and �
   // The tab on screen: three sections, a toggle from the book, a school filter, the pips, the card with its history.
   const tabSource = src("src/components/registry/spells-tab.tsx");
   for (const words of ["\"Заговоры\"", "\"Подготовлено сегодня\"", "\"Книга заклинаний\"", "\"Все школы\"", "\"История\"", "\"Колдовать\"", "\"подготовить\""]) assert.ok(tabSource.includes(words), words);
-  assert.match(tabSource, /onPrepare\(spell, !spell\.prepared\)/);
+  // WIZARD_POLISH_1 item 6: the toggle goes through the class's maximum (`prepare`), then the owner's sheet edit.
+  assert.match(tabSource, /prepare\(spell, !spell\.prepared\)/);
+  assert.match(tabSource, /if \(!refusal\) onPrepare\(spell, prepared\)/);
   assert.match(tabSource, /<Pips left=\{group\.slots\.value\}/);
   const screen = src("src/components/registry/character-screen.tsx");
   assert.match(screen, /import \{ SpellsTab, useSpellConversion \} from "\.\/spells-tab"/);

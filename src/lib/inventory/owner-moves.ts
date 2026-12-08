@@ -18,6 +18,7 @@ import {
   counterLabelled,
   equipPlan,
   ITEM_KINDS,
+  itemMechanics,
   kindLabel,
   needsUniversalSlots,
   revisedFromOf,
@@ -302,6 +303,29 @@ export function planKind(data: Snapshot, itemId: string, kind: string, ctx: Move
   return { ok: true, steps: draft.steps, note: ru ? `«${item.name}»: ${kindLabel(kind, "ru")}` : `${item.name}: ${kindLabel(kind, "en")}` };
 }
 
+/** WIZARD_POLISH_1 items 7–8, the one-time refile chip: the things it lists get their obvious kind and the charges
+ * their own words name, in one save each (a worn thing whose slot does not take the new kind comes off). */
+export function planRefile(data: Snapshot, offers: readonly { itemId: string; kind: string | null; charges: { value: number; max: number } | null }[], ctx: MoveContext): MovePlan {
+  const ru = lang(ctx.language) === "ru";
+  const draft = new Draft(data);
+  const done: string[] = [];
+  for (const offer of offers) {
+    const item = draft.item(offer.itemId);
+    if (!item || item.quantity <= 0) continue;
+    const kind = offer.kind && (ITEM_KINDS as readonly string[]).includes(offer.kind) && offer.kind !== item.category ? offer.kind : null;
+    const charges = offer.charges && !itemMechanics(item).charges && offer.charges.max >= 1 ? { value: Math.min(offer.charges.value, offer.charges.max), max: offer.charges.max } : null;
+    if (!kind && !charges) continue;
+    const wearer = draft.entity(item.equipped_entity_id);
+    const keeps = !kind || !wearer || slotsFor(wearer, data.campaign.language).some((slot) => slot.id === item.equipped_slot && slot.accepts.includes(kind));
+    const note = [kind ? kindLabel(kind, ctx.language) : null, charges ? (ru ? `зарядов: ${charges.max}` : `${charges.max} charges`) : null].filter(Boolean).join(", ");
+    draft.saveItem(item.id, { ...(kind ? { category: kind } : {}), ...(keeps ? {} : { equipped_entity_id: null, equipped_slot: null }),
+      ...(charges ? { detail: { ...structuredClone(item.detail ?? {}), charges } as ItemDetail } : {}) }, [{ event: "owner_refile", note }], ctx.at);
+    done.push(`${item.name} — ${note}`);
+  }
+  if (!done.length) return fail(ru ? "Перекладывать нечего." : "Nothing to refile.");
+  return { ok: true, steps: draft.steps, note: `${ru ? "Переложено" : "Refiled"}: ${done.join("; ")}` };
+}
+
 // --- moving things -------------------------------------------------------------------------------------------
 /** Where a thing goes: a character (its bag; a bag is made when it has none) or a storage (a place, a base). */
 export type MoveTarget = { entityId: string } | { storageId: string };
@@ -444,6 +468,17 @@ export function sheetCounters(entity: Pick<Entity, "resources" | "public_profile
     rows.push({ key, label: counterLabel(entity, key, language), labelled: counterLabelled(entity, key), value, max: Number.isFinite(max) ? max : null });
   }
   return rows;
+}
+/** WIZARD_POLISH_1 item 7: the charges of the things a person holds or wears, as counters of the sheet (the thing's name
+ * is the label; the inventory card shows the same pips). A thing a sheet counter already names («Furnace Heart fireball
+ * (daily)» for the Rod of the Furnace Heart) is not counted twice. */
+export function itemChargeCounters(items: readonly Item[], entity: Pick<Entity, "id" | "resources" | "public_profile">, language: unknown): CounterView[] {
+  const labels = sheetCounters(entity, language).map((row) => row.label.toLocaleLowerCase());
+  const stems = (name: string) => name.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4).map((word) => word.slice(0, Math.max(4, word.length - 2)));
+  const named = (name: string) => { const own = stems(name); return labels.some((label) => own.filter((stem) => label.includes(stem)).length >= Math.min(2, own.length)); };
+  return items.filter((item) => item.quantity > 0 && (item.owner_entity_id === entity.id || item.equipped_entity_id === entity.id) && itemMechanics(item).charges && !named(item.name))
+    .sort((a, b) => a.name.localeCompare(b.name))
+    .map((item) => ({ key: `item:${item.id}`, label: item.name, labelled: true, value: itemMechanics(item).charges!.value, max: itemMechanics(item).charges!.max }));
 }
 /** Whether a record keeps spell slots (the spells tab shows their pips even before any spell is recorded). */
 export function hasSpellSlots(entity: Pick<Entity, "resources">): boolean {

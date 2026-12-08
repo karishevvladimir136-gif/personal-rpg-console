@@ -3,7 +3,7 @@
 // («Надеть» only for a thing worn on a slot, «Использовать» only for a consumable or a thing whose record says how it is
 // used), and which history lines are worth showing. Pure: no server imports, no item names.
 import type { EquipmentSlot, Item, ItemDetail } from "../persistence/contracts.ts";
-import { itemMechanics } from "./model.ts";
+import { chargesFromText, itemMechanics, obviousKind, type ItemKind } from "./model.ts";
 import { loanMark, slotsFor, type Snapshot } from "./owner-moves.ts";
 
 type Lang = "ru" | "en";
@@ -12,6 +12,8 @@ const lang = (value: unknown): Lang => (value === "ru" ? "ru" : "en");
 // --- the type filter (А1): всё / оружие / доспех / украшения / расходуемое / снаряжение / инструмент / разное ----------
 export const KIND_GROUPS = [
   { id: "weapon", kinds: ["weapon"], ru: "Оружие", en: "Weapons" },
+  // WIZARD_POLISH_1 item 8: a rod, a wand, a staff, an orb — held in a hand, beside the weapons.
+  { id: "focus", kinds: ["focus"], ru: "Фокусировки", en: "Focus" },
   // Clothing is worn on the body's slots (a mage's robe is the body's armour), so it sits with the armour.
   { id: "armor", kinds: ["armor", "shield", "clothing"], ru: "Доспех", en: "Armour" },
   { id: "jewelry", kinds: ["jewelry", "accessory"], ru: "Украшения", en: "Jewellery" },
@@ -25,6 +27,7 @@ export type KindGroupId = (typeof KIND_GROUPS)[number]["id"];
 
 /** An older record's own category word (weapons, potion, quest item…) → the group its words say; anything else is «разное». */
 const CATEGORY_WORDS: [RegExp, KindGroupId][] = [
+  [/focus|wand|\brod\b|фокус|жезл/i, "focus"],
   [/weapon|blade|firearm|gun|оруж/i, "weapon"],
   [/armou?r|shield|cloth|wear|доспех|одежд|щит/i, "armor"],
   [/jewel|accessor|ring|amulet|украш|кольц|амулет/i, "jewelry"],
@@ -64,7 +67,7 @@ export function cellState(view: Pick<Snapshot, "campaign" | "entities" | "storag
 // --- the card's buttons (А4) ---------------------------------------------------------------------------------------
 /** The kinds a person wears or holds on the doll. Gear, tools, ammunition, consumables and odds and ends have no
  * «Надеть» (a torch can still be dragged into the off hand, a tool into the main hand). */
-const WORN_KINDS = ["weapon", "shield", "armor", "clothing", "jewelry", "accessory"];
+const WORN_KINDS = ["weapon", "focus", "shield", "armor", "clothing", "jewelry", "accessory"];
 /** «Надеть» only for a thing of a worn kind that one of the wearer's slots takes. */
 export function canWear(item: Pick<Item, "category">, slots: readonly EquipmentSlot[]): boolean {
   return WORN_KINDS.includes(item.category) && slots.some((slot) => slot.accepts.includes(item.category));
@@ -99,4 +102,21 @@ export function shownHistory(item: Pick<Item, "description" | "detail">): Histor
     return !!note && (note === description || (note.length >= 150 && description.startsWith(note)));
   };
   return [...(item.detail?.history ?? [])].filter((entry) => entry && typeof entry.event === "string" && !repeats(entry)).reverse();
+}
+
+// --- the one-time refile pass (WIZARD_POLISH_1 items 7–8) ------------------------------------------------------------
+/** What the refile chip offers for one thing: its obvious kind (a rod filed as an accessory → focus; goggles filed as
+ * gear → accessory) and/or the charges its own words name when the record keeps none («7 charges», «1/day»). */
+export type RefileOffer = { itemId: string; name: string; kind: ItemKind | null; charges: { value: number; max: number } | null };
+export function refileOffers(items: readonly Item[]): RefileOffer[] {
+  const out: RefileOffer[] = [];
+  for (const item of items) {
+    if (item.quantity <= 0) continue;
+    const kind = obviousKind(item.name, item.category);
+    const filed = kind ?? item.category;
+    const charges = itemMechanics(item).charges || ["consumable", "ammunition"].includes(filed) ? null
+      : chargesFromText(`${item.name}. ${item.mechanics} ${item.description}`);
+    if (kind || charges) out.push({ itemId: item.id, name: item.name, kind, charges });
+  }
+  return out;
 }

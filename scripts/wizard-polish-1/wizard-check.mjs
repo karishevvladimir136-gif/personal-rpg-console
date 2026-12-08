@@ -5,7 +5,8 @@
 // request is answered 404 and listed). On every step: Enter is pressed in every one-line field (nothing is submitted, the
 // step does not move) and in every text box (a new line); «←» goes back to the previous step and what was entered is
 // still there; the title is asked once; the three looks come back without a redraw; the opening's hour line reads
-// «Evening · 19:00» from the opening's words and the commit carries it.
+// «Evening · 19:00» from the opening's words and the commit carries it. Part 2: on the hero sheet (15 of 15 prepared) a
+// 16th tick is refused with the number.
 //   PREVIEW_URL=http://127.0.0.1:3311 node --experimental-transform-types scripts/wizard-polish-1/wizard-check.mjs [--out=docs/runs/wizard-polish-1]
 // The server: `next dev` or `next start` with LIVE2D_ENGINE_PREVIEW=1, no .env.local, APP_* and *_KEY removed.
 import { createRequire } from "node:module";
@@ -145,6 +146,27 @@ check("Part 1", "Hero: «← Your words» shows the words, the sheet kept", (awa
 await click("Back to the sheet →");
 await main.getByRole("button", { name: "Approve the hero" }).waitFor();
 check("Part 1", "Hero: back to the sheet without a second request", sentCount("creation.propose") === 1);
+// Part 2 item 6: the wizard draft prepares 15 of 15 — a 16th tick is refused with the number, nothing changes.
+const spellBox = main.locator('section[aria-label="Spells"]');
+const preparedOf = async () => (await spellBox.locator("[data-prepared-count]").innerText()).match(/\(\d+ of \d+\)/)?.[0] ?? "";
+const preparedBefore = await preparedOf();
+await spellBox.getByRole("button", { name: "Add a spell" }).click();
+await settle();
+const spellNames = await spellBox.getByLabel("Spell", { exact: true }).all();
+let added = -1;
+for (const [index, field] of spellNames.entries()) if ((await field.inputValue()) === "") added = index;
+const addedBox = spellBox.getByLabel("Prepared", { exact: true }).nth(added);
+const addedUnticked = added >= 0 && !(await addedBox.isChecked());
+await addedBox.click();
+await settle();
+const refusal = (await spellBox.locator("[data-prepared-refusal]").innerText().catch(() => "")).trim();
+check("Part 2", "Hero sheet: a new spell at 15 of 15 comes unticked; the 16th tick is refused with the number",
+  addedUnticked && !(await addedBox.isChecked()) && /at most 15/.test(refusal) && preparedBefore === "(15 of 15)" && (await preparedOf()) === preparedBefore,
+  `${preparedBefore} · «${refusal}»`);
+await spellBox.getByRole("button", { name: "remove", exact: true }).nth(added).click();
+await settle();
+check("Part 2", "Hero sheet: the added spell removed, the refusal gone", (await spellBox.getByLabel("Spell", { exact: true }).count()) === spellNames.length - 1
+  && (await spellBox.locator("[data-prepared-refusal]").count()) === 0);
 await page.screenshot({ path: path.join(outDir, "wizard-hero-step-1440.png"), fullPage: true });
 await click("Approve the hero");
 await page.getByRole("heading", { name: "What do we play?" }).waitFor({ timeout: 30_000 });

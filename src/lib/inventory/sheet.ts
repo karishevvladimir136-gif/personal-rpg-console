@@ -25,7 +25,7 @@ export type CharacterSheetV2 = {
 };
 export type AnySheet = CharacterSheetV1 | CharacterSheetV2;
 /** What a call may change: the fields given replace the stored ones; spells are added or updated by name. */
-export type SheetPatch = Partial<Pick<CharacterSheetV2, "level" | "armorClass" | "speed" | "skills" | "saves" | "attacks" | "abilities" | "preparedMax">> & {
+export type SheetPatch = Partial<Pick<CharacterSheetV2, "role" | "level" | "armorClass" | "speed" | "skills" | "saves" | "attacks" | "abilities" | "preparedMax">> & {
   /** Fix S3-accept В1: a spell's `history` given as one line (the DM's «переписано со свитка») is appended to its history. */
   spells?: (Omit<SpellRecord, "history"> & { history?: string[] | string })[];
 };
@@ -82,6 +82,8 @@ export function patchSheet(current: AnySheet | null | undefined, patch: SheetPat
   if (patch.armorClass !== undefined) next.armorClass = bounded(patch.armorClass, 1, 40);
   if (patch.preparedMax !== undefined) next.preparedMax = bounded(patch.preparedMax, 0, 60);
   if (patch.speed !== undefined) next.speed = text(patch.speed, 80) ?? null;
+  // WIZARD_POLISH_1 item 9: a companion's class («Fighter»), so the sheet's subtitle reads «Fighter, 7th level».
+  if (patch.role !== undefined) next.role = text(patch.role, 120) ?? next.role ?? null;
   for (const [key, max] of [["skills", 40], ["saves", 12], ["attacks", 12], ["abilities", 40]] as const) {
     const given = lines(patch[key], max);
     if (given) next[key] = given;
