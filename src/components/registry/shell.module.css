@@ -136,6 +136,59 @@
   font-size: 13px;
   color: var(--muted);
 }
+/* VIEWS_1 Part 5: the «Story» layout folds the menu to its icons on the game screen — each label stays for screen readers
+   and as the icon's tooltip; the brand is the campaign's initial; the DM box is the story's own chip under the input. */
+.brandMark {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .app[data-nav="icons"] {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .app[data-nav="icons"] .nav {
+    padding: 12px 6px;
+    gap: 10px;
+  }
+  .app[data-nav="icons"] .brand {
+    padding: 0 0 10px;
+    justify-items: center;
+  }
+  .app[data-nav="icons"] .brandMark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--brass-dim);
+    border-radius: 50%;
+    font-family: var(--f-display);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--brass);
+  }
+  .app[data-nav="icons"] .brandEyebrow,
+  .app[data-nav="icons"] .brandTitle,
+  .app[data-nav="icons"] .brandSub,
+  .app[data-nav="icons"] .dm {
+    display: none;
+  }
+  .app[data-nav="icons"] .link {
+    justify-content: center;
+    padding: 0;
+  }
+  .app[data-nav="icons"] .link > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .app[data-nav="icons"] .more > summary {
+    justify-content: center;
+    padding: 0;
+    font-size: 0;
+  }
+}
 .main {
   min-width: 0;
   display: flex;

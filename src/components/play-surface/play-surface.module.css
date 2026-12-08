@@ -94,6 +94,61 @@
   color: #efe6d4; font: inherit; font-size: 13px; cursor: pointer; }
 .cornerBack:focus-visible { outline: 2px solid var(--brass-hi, #e7c47d); outline-offset: -2px; }
 
+/* VIEWS_1 Part 5: the place from above and the town map start under the view bar on a wide screen — their top ruler's
+   numbers are never under the tabs (the scene's painting stays full-bleed, the bar over it). */
+@media (min-width: 761px) {
+  .surface:not([data-layout="story"])[data-page="closed"]:not([data-view="scene"]):not([data-view="battle"]) .picture > .gl { top: 52px; }
+}
+
+/* VIEWS_1 Part 5 (item 12a): «Story» — the story column in the middle, one reading measure wide (504 px: about 70
+   characters of the 17 px prose, measured by the headless check), the input a card in it at the same width with its
+   toolbar under the text box; the rail at the
+   right with its own scroll: the place from above, the scene's thumbnail, the party's cards. Nothing else on screen. */
+.surface[data-layout="story"] .stage { background: var(--panel, #171411); }
+.surface[data-layout="story"] .ribbon { --story-col: 504px; grid-column: 1; border-left: 0; background: transparent;
+  --pad-l: max(16px, calc((100cqw - 360px - var(--story-col)) / 2)); --pad-r: var(--pad-l); }
+.surface[data-layout="story"] .ribbon :global(.gameplay-channel) > form { bottom: 12px; margin: auto 0 12px; padding: 10px 12px 8px; border: 1px solid #6b5535; border-radius: 12px;
+  background: #1d1813; box-shadow: 0 8px 26px #000a; }
+.surface[data-layout="story"] .ribbon textarea { min-height: 3.2em; }
+.storyTools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.toolChip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border: 1px solid #6b5535; border-radius: 999px; background: #14110e; color: #cbbfa6;
+  font: inherit; font-size: 13px; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.toolChip:hover, .toolChip:focus-visible { border-color: var(--gold); color: var(--gold); }
+.toolChip[aria-pressed="true"] { border-color: var(--brass-dim, #8d7142); color: var(--brass-hi, #e7c47d); }
+.toolChip:disabled { opacity: 0.45; cursor: default; }
+.rail { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 12px; border-left: 1px solid var(--line); background: #12100d; scrollbar-width: thin; }
+.railHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; color: var(--brass-dim, #8d7142); font-family: var(--f-mono); font-size: 12px; font-weight: 400;
+  letter-spacing: 0.08em; text-transform: uppercase; }
+.railTitle { color: #f3ead8; font-family: var(--f-display); font-size: 15px; letter-spacing: 0; text-transform: none; }
+.surface[data-layout="story"] .picture { grid-column: auto; grid-row: auto; flex: 0 0 auto; min-height: 0; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 8px; background: #0d0c0b; }
+.surface[data-layout="story"][data-view="battle"] .picture { aspect-ratio: 3 / 4; }
+.surface[data-layout="story"] .row { max-width: calc(100% - 16px); bottom: 6px; }
+.sceneThumb { position: relative; flex: 0 0 auto; display: block; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #0d0c0b;
+  color: #efe6d4; font: inherit; cursor: zoom-in; }
+.sceneThumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sceneThumb:hover, .sceneThumb:focus-visible { border-color: var(--gold); }
+.sceneThumb:disabled { cursor: default; opacity: 0.6; }
+.thumbWait { display: grid; place-items: center; height: 100%; padding: 12px; color: #a99c84; font-size: 13px; text-align: center; }
+.thumbLabel { position: absolute; left: 6px; bottom: 6px; padding: 2px 8px; border-radius: 999px; background: #14110ee6; color: #efe6d4; font-size: 12px; }
+.party { display: flex; flex-direction: column; gap: 8px; }
+.partyCard { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #171411; }
+.partyCard b { color: #f3ead8; font-family: var(--f-display); font-size: 15px; font-weight: 600; }
+.partyDisc { display: grid; place-items: center; width: 44px; height: 44px; box-sizing: border-box; border: 2px solid #3a9b93; border-radius: 50%; background: #2a3a38; color: #f6efe0;
+  font-weight: 700; font-size: 18px; }
+.partyDisc[data-hero="1"] { border-color: #d9b45a; }
+.partyBody { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 13px; }
+.partyConditions { color: #e0a96a; }
+.partyState { color: #a99c84; font-style: italic; }
+/* the scene, opened from the thumbnail, over the story (the scrim or Esc closes it) */
+.sceneOverlay { position: absolute; z-index: 20; inset: 0; display: grid; place-items: center; padding: 24px; border-radius: 10px; background: #0b0a09e6; }
+.sceneFrame { position: relative; width: min(100%, calc((100dvh - 180px) * 16 / 9)); max-height: 100%; overflow: hidden; border: 1px solid var(--brass-dim, #8d7142); border-radius: 10px;
+  box-shadow: 0 16px 40px #000c; }
+.sceneTitle { position: absolute; z-index: 3; top: 8px; left: 8px; padding: 4px 10px; border-radius: 6px; background: #14110ecc; color: #f3ead8; font-family: var(--f-display); font-size: 16px; pointer-events: none; }
+.sceneClose { position: absolute; z-index: 5; top: 8px; right: 8px; width: 36px; height: 36px; border: 1px solid #6b5535; border-radius: 50%; background: #14110ee6; color: #efe6d4;
+  font: inherit; font-size: 20px; line-height: 1; cursor: pointer; }
+.sceneClose:hover, .sceneClose:focus-visible { border-color: var(--gold); color: var(--gold); }
+
 /* Drawers: the journal and the sheet at the side (desktop), a sheet from below (phone). */
 .drawer { min-width: 0; min-height: 0; overflow: auto; margin-left: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel, #171411); }
 .drawerHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
@@ -110,6 +165,9 @@
     border: 0; border-radius: 0; box-shadow: none; transition: height 0.18s ease; }
   .edge, .surface[data-page="open"] .edge { position: static; grid-column: 1; grid-row: 2; align-self: stretch; justify-self: stretch; width: auto; max-height: none; margin: 0; border-bottom: 1px solid var(--line); }
   .ribbon, .surface[data-page="open"] .ribbon { --pad-l: 12px; --pad-r: 12px; grid-column: 1; grid-row: 3; border-left: 0; }
+  /* VIEWS_1 Part 5: on a phone the Story layout is the story alone (the rail would push it off the screen) */
+  .surface[data-layout="story"] .ribbon { --pad-l: 12px; --pad-r: 12px; grid-row: 1 / -1; }
+  .surface[data-layout="story"] .rail { display: none; }
   .surface[data-typing="yes"] .picture, .surface[data-page="open"] .picture { aspect-ratio: auto; height: 64px; }
   .surface[data-typing="yes"] .gl, .surface[data-page="open"] .gl { inset: auto 0; top: 50%; height: calc(100vw * 9 / 16); transform: translateY(-50%); }
   .surface[data-typing="yes"] .picture > :not(.gl):not(.bar) { display: none; }

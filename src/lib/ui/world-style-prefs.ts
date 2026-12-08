@@ -4,7 +4,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 // MERGE_PLAY_2 contract 4 (amendments 4.1, 5, 7): the play surface's per-campaign preferences, kept on this device —
 // the grade's pull strength (0–1, default 0.6), «Show all hotspots», the word count past which a reply opens the page
-// (N = 180; 0 = never), and the layout slider's position (2D / hybrid / classic). Nothing here is on record: these are
+// (N = 180; 0 = never), and the layout slider's position (2D / hybrid / classic / story). Nothing here is on record: these are
 // how this device shows the records, never what the records say. The pure parsers are tested in
 // tests/merge-play-2-surface.test.mjs.
 
@@ -31,23 +31,29 @@ export function parseWorldStylePrefs(raw: string | null | undefined): WorldStyle
 }
 
 /** Amendment 7 / TWO_HANDS §6 item 4: the layout slider's positions — the picture's share and the ribbon's. Classic is
- * the play screen as it was (the picture's share 0: the classic screen is mounted instead of the surface). */
-export type SurfaceLayout = "2d" | "hybrid" | "classic";
-export const SURFACE_LAYOUTS: readonly SurfaceLayout[] = ["2d", "hybrid", "classic"];
+ * the play screen as it was (the picture's share 0: the classic screen is mounted instead of the surface).
+ * VIEWS_1 Part 5: «Story», an experiment — the story column in the middle (the ribbon's share), a rail at the right with
+ * its own scroll (the place from above, the scene's thumbnail, the party's cards; the picture's share, 25 %). */
+export type SurfaceLayout = "2d" | "hybrid" | "classic" | "story";
+export const SURFACE_LAYOUTS: readonly SurfaceLayout[] = ["2d", "hybrid", "classic", "story"];
 export const LAYOUT_SPLIT: Readonly<Record<SurfaceLayout, { picture: number; ribbon: number }>> = {
   "2d": { picture: 70, ribbon: 30 },
   hybrid: { picture: 50, ribbon: 50 },
   classic: { picture: 0, ribbon: 100 },
+  story: { picture: 25, ribbon: 75 },
 };
 
 /** The campaign's stored position; with none, the device's old «Text only» switch means classic; else 2D (the default). */
 export function parseLayout(raw: string | null | undefined, legacyTextOnly: string | null | undefined = null): SurfaceLayout {
-  if (raw === "2d" || raw === "hybrid" || raw === "classic") return raw;
+  if (raw === "2d" || raw === "hybrid" || raw === "classic" || raw === "story") return raw;
   return legacyTextOnly === "1" ? "classic" : "2d";
 }
 
-/** The slider's grid columns for a surface position (classic has no surface). */
+/** The slider's grid columns for a surface position (classic has no surface). Story: the story column first (it takes
+ * what is left and centres its reading measure in it), the rail after it, 360 px (play-surface.module.css reads the
+ * same width to centre the story). */
 export function layoutColumns(layout: SurfaceLayout): string {
+  if (layout === "story") return "minmax(0, 1fr) 360px";
   const split = LAYOUT_SPLIT[layout];
   return split.picture ? `minmax(0, ${split.picture}fr) minmax(320px, ${split.ribbon}fr)` : "minmax(0, 1fr)";
 }

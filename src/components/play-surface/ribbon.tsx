@@ -72,16 +72,18 @@ export function Ribbon({ clock, head, lead, history, children, campaignId, compa
   );
 }
 
-/** §6 item 4: the layout slider — 2D (picture 70 / ribbon 30), hybrid (50 / 50), classic (the play screen as it is). The
+/** §6 item 4: the layout slider — 2D (picture 70 / ribbon 30), hybrid (50 / 50), classic (the play screen as it is), and
+ * (VIEWS_1 Part 5) story (the story column in the middle, the rail at the right). The
  * TWO_HANDS_1 checks press `surface-toggle` for «Text only» and again to come back: on the surface it is the classic
  * stop, on the classic screen the stop that returns to the surface. */
 export function LayoutSlider({ layout, onChange, back = "2d" }: { layout: SurfaceLayout; onChange: (next: SurfaceLayout) => void; back?: Exclude<SurfaceLayout, "classic"> }) {
   const c = useCopy();
-  const words: Record<SurfaceLayout, string> = { "2d": "2D", hybrid: c("Пополам", "Hybrid"), classic: c("Текст", "Classic") };
+  const words: Record<SurfaceLayout, string> = { "2d": "2D", hybrid: c("Пополам", "Hybrid"), classic: c("Текст", "Classic"), story: c("История", "Story") };
   const hints: Record<SurfaceLayout, string> = {
     "2d": c("Картина 70 %, лента ответа 30 %", "Picture 70%, the reply's ribbon 30%"),
     hybrid: c("Картина и лента пополам", "Picture and ribbon half and half"),
     classic: c("Только текст: игровой экран как раньше", "Text only: the play screen as it was"),
+    story: c("История в центре; справа карта места, сцена и отряд", "The story in the middle; the place's map, the scene and the party at the right"),
   };
   const toggle = (option: SurfaceLayout) => (layout === "classic" ? option === back : option === "classic");
   return (

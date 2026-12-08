@@ -23,7 +23,7 @@ export function writeSentence(input: { campaignId: string; timeline: TimelineFen
   return saveJournal(storage, journalKey(input.campaignId, "game", null, input.timeline), { ...journal, timeline: input.timeline, text: input.text });
 }
 
-export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm", sendRequest = null }: {
+export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm", sendRequest = null, inputTools }: {
   play: PlaySnapshot;
   nonce: number;
   onSaved: () => Promise<void>;
@@ -40,6 +40,8 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
   /** MERGE_PLAY_2B amendment 11: a sentence to send as soon as the box holds it (the split's Enter or «Send» — a key or a
    * button the player pressed to send, never a click on the picture). */
   sendRequest?: { text: string; n: number } | null;
+  /** VIEWS_1 Part 5: the «Story» layout's small toolbar, in the input card's send row under the text box. */
+  inputTools?: ReactNode;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
   const sendN = sendRequest?.n ?? 0;
@@ -78,7 +80,7 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
       }}>
       <GameplayComposer key={`surface:${nonce}`} play={play} mode="game" companionId={null} compact followLatest onSaved={onSaved}
         onLiveView={onLiveView} showLiveView={false} beforeInput={beforeInput} resolveSend={resolveSend} onDraftText={onDraftText} turnFrames={false}
-        companionRolls={companionRolls} />
+        companionRolls={companionRolls} inputTools={inputTools} />
     </div>
   );
 }

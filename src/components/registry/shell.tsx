@@ -52,6 +52,7 @@ import {
 } from "@/lib/ui/campaign-view";
 import { longRestEnds } from "@/lib/gameplay/world-day";
 import { effortLabel } from "@/lib/ui/effort";
+import { useSurfaceLayout } from "@/lib/ui/world-style-prefs";
 import { useCopy, registry as r } from "./primitives";
 import { LiveImages } from "./live-images";
 import { VisualAutopilot } from "./visual-autopilot";
@@ -130,6 +131,8 @@ export function CampaignShell({ children }: { children: ReactNode }) {
   const [longRests, setLongRests] = useState("");
   const clockValue = useMemo(() => ({ minutes, set: (next: number | null, rests = "") => { setMinutes(next); setLongRests(rests); } }), [minutes]);
   const dm = useDmSettings(data?.campaign.id);
+  // VIEWS_1 Part 5: in the «Story» layout the game screen's menu folds to its icons (the story column takes the middle)
+  const { layout: surfaceLayout } = useSurfaceLayout(data?.campaign.id ?? "");
   if (!data) return <>{children}</>;
   const campaign = data.campaign;
   const holdings = holdingsOf(data);
@@ -171,8 +174,9 @@ export function CampaignShell({ children }: { children: ReactNode }) {
   const model = dmModelLabel(dm);
   const shortModel = dmModelLabel(dm, true);
   const effort = dm?.dmTurn?.reasoning;
+  const iconNav = surfaceLayout === "story" && active?.id === "game";
   const link = (item: NavItem, onClick?: () => void) => (
-    <Link key={item.id} href={href(item.id)} className={s.link} aria-current={active?.id === item.id ? "page" : undefined} onClick={onClick}>
+    <Link key={item.id} href={href(item.id)} className={s.link} aria-current={active?.id === item.id ? "page" : undefined} onClick={onClick} title={iconNav ? item.label : undefined}>
       <item.icon size={20} strokeWidth={1.6} aria-hidden="true" />
       <span>{item.label}</span>
     </Link>
@@ -184,10 +188,11 @@ export function CampaignShell({ children }: { children: ReactNode }) {
   return (
     <ClockContext.Provider value={clockValue}>
      <Music campaignId={campaign.id}>
-      <div className={`${s.app} ${largeText ? "large-text" : ""}`}>
+      <div className={`${s.app} ${largeText ? "large-text" : ""}`} data-nav={iconNav ? "icons" : "full"}>
         <a className={s.skip} href="#main">{c("К содержимому", "Skip to content")}</a>
         <nav className={s.nav} aria-label={c("Разделы кампании", "Campaign sections")}>
-          <Link className={s.brand} href={chrome?.libraryHref?.("campaigns") ?? "/campaigns"}>
+          <Link className={s.brand} href={chrome?.libraryHref?.("campaigns") ?? "/campaigns"} title={iconNav ? campaign.title : undefined}>
+            <span className={s.brandMark} aria-hidden="true">{(campaign.title.trim()[0] ?? "·").toLocaleUpperCase()}</span>
             <span className={s.brandEyebrow}>Personal RPG Console</span>
             <span className={s.brandTitle}>{campaign.title}</span>
             <span className={s.brandSub}>{[c("Кампания", "Campaign"), hero?.name].filter(Boolean).join(" · ")}</span>

@@ -13,7 +13,8 @@ import { DIE_SIDES, dieGlyph, parseDiceFormula, pointsAttr } from "../src/compon
 // ---- the layout slider and the preferences (contract 4) ----
 
 test("the layout slider: 2D 70/30, hybrid 50/50, classic 0/100; remembered per campaign, the old «Text only» as classic", () => {
-  assert.deepEqual(SURFACE_LAYOUTS, ["2d", "hybrid", "classic"]);
+  // VIEWS_1 Part 5 added the fourth position, «Story» (the three others stay as they were)
+  assert.deepEqual(SURFACE_LAYOUTS, ["2d", "hybrid", "classic", "story"]);
   assert.deepEqual(LAYOUT_SPLIT["2d"], { picture: 70, ribbon: 30 });
   assert.deepEqual(LAYOUT_SPLIT.hybrid, { picture: 50, ribbon: 50 });
   assert.deepEqual(LAYOUT_SPLIT.classic, { picture: 0, ribbon: 100 });

@@ -49,6 +49,7 @@ import { EdgeCards } from "./edge-cards";
 import { useTurnChoice } from "./choice-chips";
 import { NarrationNamesProvider } from "../narration-names";
 import { LayoutSlider, Ribbon } from "./ribbon";
+import { SceneThumb, StoryPartyCards, StoryTools } from "./story-rail";
 import { useStyleLook } from "./use-style-look";
 import { mapRefKey } from "@/lib/live2d/engine/lifecycle";
 import { activeStyle } from "@/lib/visual-frame/pictures";
@@ -133,6 +134,9 @@ function useBoxSize(ref: RefObject<HTMLElement | null>) {
   return size;
 }
 
+/** The renderers' callbacks where nothing listens (the Story layout's scene, opened over the story). */
+const ignore = () => {};
+
 /** A key pressed outside any text field (the page flip's key never fights typing). */
 const typingTarget = (target: EventTarget | null) => {
   const element = target as HTMLElement | null;
@@ -147,6 +151,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const pictures = usePictures();
   const campaignId = data.campaign.id;
   const language: EngineLanguage = c.language === "ru" ? "ru" : "en";
+  // VIEWS_1 Part 5: «Story» — the story column in the middle; the rail at the right holds the place from above, the scene's
+  // thumbnail (it opens the scene over the story) and the party's cards; nothing else on the screen.
+  const story = layout === "story";
   const href = (screen: CampaignScreenId) => chrome?.href?.(screen) ?? `/campaigns/${encodeURIComponent(campaignId)}/${screen}`;
   // MERGE_PLAY_2 contract 4: Settings → World style on this device (the grade's strength, «Show all hotspots», N).
   const prefs = useWorldStylePrefs(campaignId);
@@ -192,7 +199,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
     if (committed > lastCommitted.current) void refreshRecords?.().catch(() => {});
     lastCommitted.current = committed;
   }, [committed, refreshRecords]);
-  const view = walk.view ?? (chosen && chosen.basis === basis ? chosen.view : auto);
+  // VIEWS_1 Part 5: the Story rail's map is the place from above (in a fight, the fight; on a walk, the walk's map)
+  const storyPlace = useMemo((): SurfaceView | null => (story && !fighting && currentId ? { kind: "place", locationId: currentId } : null), [story, fighting, currentId]);
+  const view = walk.view ?? storyPlace ?? (chosen && chosen.basis === basis ? chosen.view : auto);
   const choose = (next: SurfaceView) => { setChosen({ view: next, basis }); setPicked(null); };
   const mapView = useMemo(() => mapViewOf({ tree, placements }), [tree, placements]);
   // VIEWS_1 Part 3: the third tab is «Town» in a settlement, «Region» outside one
@@ -239,6 +248,14 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const [focusNonce, setFocusNonce] = useState(0);
   const [note, setNote] = useState<string | null>(null);
   const [picked, setPicked] = useState<Picked | null>(null);
+  // VIEWS_1 Part 5: the scene opened from the Story rail's thumbnail (over the story; Esc or × closes it)
+  const [sceneOpen, setSceneOpen] = useState(false);
+  useEffect(() => {
+    if (!sceneOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setSceneOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sceneOpen]);
   const [drawer, setDrawer] = useState<"journal" | "sheet" | null>(null);
   const [drawn, setDrawn] = useState<string | null>(null);
   const [ready, setReady] = useState<string | null>(null);
@@ -290,6 +307,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
 
   const write = useCallback((text: string) => {
     setPicked(null);
+    // a sentence written from the opened scene goes to the box under the story: the scene closes to show it
+    setSceneOpen(false);
     if (busy || !writeSentence({ campaignId, timeline: data.timeline, text })) {
       setNote(c("Ведущий ещё пишет: фраза не вставлена, нажми ещё раз, когда ход закончится.", "The DM is still writing: the sentence was not put in; click again when the turn is done."));
       return;
@@ -342,7 +361,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const fightStarted = signals.fightStarted;
   const bigAuto = !!liveTop && isBigReply({ words: wordCount(liveTop.text || topTurn?.narration || ""), threshold: prefs.bigReplyWords, ...signals });
   const [flip, setFlip] = useState<{ turnId: string | null; open: boolean } | null>(null);
-  const pageOpen = flip && flip.turnId === topId ? flip.open : bigAuto;
+  // (the Story layout has no picture to fold away: the page is its normal state)
+  const pageOpen = !story && (flip && flip.turnId === topId ? flip.open : bigAuto);
   const flipPage = useCallback(() => setFlip({ turnId: topId, open: !pageOpen }), [topId, pageOpen]);
   const flipRef = useRef(flipPage);
   useEffect(() => { flipRef.current = flipPage; }, [flipPage]);
@@ -402,6 +422,77 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const accent = sides?.foe ?? DEFAULT_ACCENT;
   const companionRolls = dmSettings?.options?.companionRolls ?? "dm";
   const quietProps = { showAllHotspots: prefs.showAllHotspots, quietFocus: typing, accent };
+  // the clicked thing's verbs: on the picture, or over the scene opened from the Story rail
+  const actionRow = picked && (
+    <div className={s.row} role="group" aria-label={picked.thing.label} data-testid="action-row">
+      <b>{picked.thing.label}</b>
+      {picked.verbs.map((verb) => (
+        <button key={verb} type="button" data-verb={verb} onClick={() => { const text = intentSentence(picked.thing, verb, language).text; write(text); if (verb === "go" && picked.destination) { setHeading({ id: picked.destination, basis }); sentFor.current = { id: picked.destination, text }; } }}>{VERB_WORDS[language][verb]}</button>
+      ))}
+      <button type="button" className={s.close} aria-label={c("Закрыть", "Close")} onClick={() => setPicked(null)}>×</button>
+    </div>
+  );
+  const pictureBox = (
+    <div className={s.picture} ref={pictureRef} data-testid="surface-picture">
+      {scene && view.kind === "scene" && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
+      {/* VIEWS_1 Part 2: a painted place is its painting, still — no GL pass over it; before the painting lands, the sketch */}
+      {scene && view.kind === "scene" && (scene.state.picture
+        ? <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><PaintedScene state={{ ...scene.state, picture: scene.state.picture }} tokens={sceneTokens} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>
+        : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>)}
+      {/* VIEWS_1 Part 1: the Map tab — the place from above, everyone present on their cells */}
+      {scene && topDown && view.kind === "place" && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+      {region && <div className={s.gl}><GlRegion state={region} fill hero={heroDisc} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
+      {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
+      {scene && view.kind === "scene" && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
+      {!current && (
+        <div className={s.notice} role="status" data-testid="surface-empty">
+          <div>
+            <p>{view.kind === "scene" || view.kind === "place"
+              ? c("Ведущий описывает это место; набросок появится, как только лист сцены будет записан. Ход можно писать как обычно.", "The DM is setting this place down; the sketch appears as soon as its scene sheet is written. Write your turn as usual.")
+              : view.kind === "battle" ? c("Бой ещё не разложен на клетки.", "The fight is not on a grid yet.")
+                : c("Записи ещё не дают карты.", "The records do not give a map yet.")}</p>
+            {view.kind !== "map" && !story && <button type="button" className={r.btnGhost} onClick={() => choose(mapView)}>{townWord}</button>}
+          </div>
+        </div>
+      )}
+      {!story && <div className={s.bar}>
+        <div className={s.tabs} role="group" aria-label={c("Вид", "View")}>
+          <button type="button" data-view-tab="map" aria-pressed={view.kind === "place"} disabled={!currentId} onClick={() => currentId && choose({ kind: "place", locationId: currentId })}
+            title={c("Это место сверху, по клеткам", "This place from above, on the grid")}>{c("Карта", "Map")}</button>
+          <button type="button" data-view-tab="scene" aria-pressed={view.kind === "scene"} disabled={!currentId} onClick={() => currentId && choose({ kind: "scene", locationId: currentId })}
+            title={c("Картина этого места", "The painting of this place")}>{c("Сцена", "Scene")}</button>
+          <button type="button" data-view-tab="town" aria-pressed={view.kind === "map"} onClick={() => choose(mapView)}
+            title={mapView.kind === "map" && mapView.scale === "town" ? c("Поселение, где вы сейчас", "The settlement you are in") : c("Край вокруг", "The region around")}>{townWord}</button>
+          {fighting && <button type="button" data-view-tab="battle" aria-pressed={view.kind === "battle"} onClick={() => choose({ kind: "battle" })}>{c("Бой", "Battle")}</button>}
+        </div>
+        <span className={s.title}>{title}</span>
+        {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
+        {region && region.crumbs.length > 1 && (
+          <nav className={s.crumbs} aria-label={c("Уровни карты", "Map levels")}>
+            {region.crumbs.map((row, i) => (i < region.crumbs.length - 1
+              ? <span key={`${row.scale}-${row.anchorId}`}><button type="button" data-crumb={row.scale} onClick={() => choose({ kind: "map", scale: row.scale, anchorId: row.anchorId })}>{row.name}</button> ›</span>
+              : <b key={`${row.scale}-${row.anchorId}`}>{row.name}</b>))}
+          </nav>
+        )}
+        <span className={s.spacer} />
+        <button type="button" className={s.barButton} aria-pressed={drawer === "journal"} data-drawer-button="journal" onClick={() => setDrawer((open) => (open === "journal" ? null : "journal"))}>{c("Журнал", "Journal")}</button>
+        <button type="button" className={s.barButton} aria-pressed={drawer === "sheet"} data-drawer-button="sheet" onClick={() => setDrawer((open) => (open === "sheet" ? null : "sheet"))}>{c("Лист", "Sheet")}</button>
+      </div>}
+      <TurnToast toast={toast} />
+      {!story && scene && (view.kind === "scene" || view.kind === "place") && scene.state.exits.length > 0 && !picked && (
+        <div className={s.exits} aria-label={c("Выходы", "Ways out")}>
+          {scene.state.exits.map((row) => <button key={row.locationId} type="button" data-exit={row.locationId} onClick={() => onIntent({ key: scene.state.key, text: row.intent })}>→ {row.name}</button>)}
+        </div>
+      )}
+      {!(story && sceneOpen) && actionRow}
+      {pageOpen && (
+        // The picture as a corner card while the page is open: a click brings it back.
+        <button type="button" className={s.cornerBack} data-testid="corner-card" onClick={flipPage} aria-label={c("Вернуть картину", "Bring the picture back")}>
+          <span>{c("Картина ⤢", "Picture ⤢")}</span>
+        </button>
+      )}
+    </div>
+  );
 
   return (
     <div className={s.surface} data-drawer={drawer ? "open" : "closed"} data-testid="play-surface" data-view={viewName} data-layout={layout}
@@ -409,87 +500,25 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       data-state-key={stateKey} data-drawn-key={drawn ?? ""} data-still={painted ? "1" : "0"} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
       data-location={view.kind === "scene" || view.kind === "place" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
       data-picture={scene?.state.picture ? "yes" : "no"} data-map-stage={mapStage} data-map-painting={region?.painting ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
-      data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""}>
+      data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""} data-scene-open={story && sceneOpen ? "1" : "0"}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout) } as CSSProperties}>
-        <div className={s.picture} ref={pictureRef} data-testid="surface-picture">
-          {scene && view.kind === "scene" && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
-          {/* VIEWS_1 Part 2: a painted place is its painting, still — no GL pass over it; before the painting lands, the sketch */}
-          {scene && view.kind === "scene" && (scene.state.picture
-            ? <div className={`${s.gl} ${fading ? s.fadeIn : ""}`}><PaintedScene state={{ ...scene.state, picture: scene.state.picture }} tokens={sceneTokens} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>
-            : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>)}
-          {/* VIEWS_1 Part 1: the Map tab — the place from above, everyone present on their cells */}
-          {scene && topDown && view.kind === "place" && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
-          {region && <div className={s.gl}><GlRegion state={region} fill hero={heroDisc} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
-          {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
-          {scene && view.kind === "scene" && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
-          {!current && (
-            <div className={s.notice} role="status" data-testid="surface-empty">
-              <div>
-                <p>{view.kind === "scene" || view.kind === "place"
-                  ? c("Ведущий описывает это место; набросок появится, как только лист сцены будет записан. Ход можно писать как обычно.", "The DM is setting this place down; the sketch appears as soon as its scene sheet is written. Write your turn as usual.")
-                  : view.kind === "battle" ? c("Бой ещё не разложен на клетки.", "The fight is not on a grid yet.")
-                    : c("Записи ещё не дают карты.", "The records do not give a map yet.")}</p>
-                {view.kind !== "map" && <button type="button" className={r.btnGhost} onClick={() => choose(mapView)}>{townWord}</button>}
-              </div>
-            </div>
-          )}
-          <div className={s.bar}>
-            <div className={s.tabs} role="group" aria-label={c("Вид", "View")}>
-              <button type="button" data-view-tab="map" aria-pressed={view.kind === "place"} disabled={!currentId} onClick={() => currentId && choose({ kind: "place", locationId: currentId })}
-                title={c("Это место сверху, по клеткам", "This place from above, on the grid")}>{c("Карта", "Map")}</button>
-              <button type="button" data-view-tab="scene" aria-pressed={view.kind === "scene"} disabled={!currentId} onClick={() => currentId && choose({ kind: "scene", locationId: currentId })}
-                title={c("Картина этого места", "The painting of this place")}>{c("Сцена", "Scene")}</button>
-              <button type="button" data-view-tab="town" aria-pressed={view.kind === "map"} onClick={() => choose(mapView)}
-                title={mapView.kind === "map" && mapView.scale === "town" ? c("Поселение, где вы сейчас", "The settlement you are in") : c("Край вокруг", "The region around")}>{townWord}</button>
-              {fighting && <button type="button" data-view-tab="battle" aria-pressed={view.kind === "battle"} onClick={() => choose({ kind: "battle" })}>{c("Бой", "Battle")}</button>}
-            </div>
-            <span className={s.title}>{title}</span>
-            {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
-            {region && region.crumbs.length > 1 && (
-              <nav className={s.crumbs} aria-label={c("Уровни карты", "Map levels")}>
-                {region.crumbs.map((row, i) => (i < region.crumbs.length - 1
-                  ? <span key={`${row.scale}-${row.anchorId}`}><button type="button" data-crumb={row.scale} onClick={() => choose({ kind: "map", scale: row.scale, anchorId: row.anchorId })}>{row.name}</button> ›</span>
-                  : <b key={`${row.scale}-${row.anchorId}`}>{row.name}</b>))}
-              </nav>
-            )}
-            <span className={s.spacer} />
-            <button type="button" className={s.barButton} aria-pressed={drawer === "journal"} data-drawer-button="journal" onClick={() => setDrawer((open) => (open === "journal" ? null : "journal"))}>{c("Журнал", "Journal")}</button>
-            <button type="button" className={s.barButton} aria-pressed={drawer === "sheet"} data-drawer-button="sheet" onClick={() => setDrawer((open) => (open === "sheet" ? null : "sheet"))}>{c("Лист", "Sheet")}</button>
-          </div>
-          <TurnToast toast={toast} />
-          {scene && (view.kind === "scene" || view.kind === "place") && scene.state.exits.length > 0 && !picked && (
-            <div className={s.exits} aria-label={c("Выходы", "Ways out")}>
-              {scene.state.exits.map((row) => <button key={row.locationId} type="button" data-exit={row.locationId} onClick={() => onIntent({ key: scene.state.key, text: row.intent })}>→ {row.name}</button>)}
-            </div>
-          )}
-          {picked && (
-            <div className={s.row} role="group" aria-label={picked.thing.label} data-testid="action-row">
-              <b>{picked.thing.label}</b>
-              {picked.verbs.map((verb) => (
-                <button key={verb} type="button" data-verb={verb} onClick={() => { const text = intentSentence(picked.thing, verb, language).text; write(text); if (verb === "go" && picked.destination) { setHeading({ id: picked.destination, basis }); sentFor.current = { id: picked.destination, text }; } }}>{VERB_WORDS[language][verb]}</button>
-              ))}
-              <button type="button" className={s.close} aria-label={c("Закрыть", "Close")} onClick={() => setPicked(null)}>×</button>
-            </div>
-          )}
-          {pageOpen && (
-            // The picture as a corner card while the page is open: a click brings it back.
-            <button type="button" className={s.cornerBack} data-testid="corner-card" onClick={flipPage} aria-label={c("Вернуть картину", "Bring the picture back")}>
-              <span>{c("Картина ⤢", "Picture ⤢")}</span>
-            </button>
-          )}
-        </div>
+        {!story && pictureBox}
+        {!story && (
         <div className={s.edge}>
           <EdgeCards cards={shownCards} accent={accent} sides={sides} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} data={data} worldMinutes={play?.worldMinutes ?? 0} />
         </div>
+        )}
         <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
-        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={initiativeCard || turnChoice.chips ? <>{initiativeCard}{turnChoice.chips}</> : null}
+        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{turnChoice.chips}</>}
           opening={openingText}
           head={(
             <>
-              <button type="button" className={s.headButton} data-testid="page-flip" aria-pressed={pageOpen} onClick={flipPage}
-                title={c("Страница ↔ картина (клавиша F, когда поле ввода не выбрано)", "Page ↔ picture (the F key, when the text box is not focused)")}>
-                {pageOpen ? c("Картина", "Picture") : c("Страница", "Page")} <kbd>F</kbd>
-              </button>
+              {!story && (
+                <button type="button" className={s.headButton} data-testid="page-flip" aria-pressed={pageOpen} onClick={flipPage}
+                  title={c("Страница ↔ картина (клавиша F, когда поле ввода не выбрано)", "Page ↔ picture (the F key, when the text box is not focused)")}>
+                  {pageOpen ? c("Картина", "Picture") : c("Страница", "Page")} <kbd>F</kbd>
+                </button>
+              )}
               <LayoutSlider layout={layout} onChange={onLayout} />
             </>
           )}>
@@ -514,12 +543,37 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             {play && !play.startupPending && !sessionClosed && (
               <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
                 beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls}
-                sendRequest={sendRequest} />
+                sendRequest={sendRequest}
+                inputTools={story ? <StoryTools campaignId={campaignId} dmSettings={dmSettings} settingsHref={href("settings")} canSend={!busy} onContinue={() => sendSentence(c("Продолжай.", "Continue."))} /> : undefined} />
             )}
           </div>
         </Ribbon>
         </NarrationNamesProvider>
+        {story && (
+          <aside className={s.rail} data-testid="story-rail" aria-label={c("Карта, сцена и отряд", "Map, scene and party")}>
+            <h3 className={s.railHead}>
+              <span>{c("Карта", "Map")}</span> <span className={s.railTitle}>{title}</span>
+              {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
+            </h3>
+            {pictureBox}
+            {scene && <SceneThumb picture={scene.state.picture ?? null} title={scene.state.title} painting={placeStage?.painting === "asked"} disabled={false} onOpen={() => setSceneOpen(true)} />}
+            <StoryPartyCards data={data} play={play} portraitOf={portraitOf} />
+          </aside>
+        )}
       </section>
+      {story && sceneOpen && scene && (
+        <div className={s.sceneOverlay} role="dialog" aria-modal="true" aria-label={c(`Сцена: ${scene.state.title}`, `Scene: ${scene.state.title}`)} data-testid="story-scene"
+          data-still={scene.state.picture ? "1" : "0"} onClick={(event) => { if (event.target === event.currentTarget) setSceneOpen(false); }}>
+          <div className={s.sceneFrame} style={{ aspectRatio: `${aspect}` }}>
+            {scene.state.picture
+              ? <div className={s.gl}><PaintedScene state={{ ...scene.state, picture: scene.state.picture }} tokens={sceneTokens} onReady={ignore} onDrawn={ignore} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>
+              : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={ignore} onDrawn={ignore} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>}
+            {actionRow}
+            <span className={s.sceneTitle}>{scene.state.title}</span>
+            <button type="button" className={s.sceneClose} data-testid="story-scene-close" autoFocus onClick={() => setSceneOpen(false)} aria-label={c("Закрыть сцену (Esc)", "Close the scene (Esc)")}>×</button>
+          </div>
+        </div>
+      )}
       {drawer && (
         <aside className={s.drawer} aria-label={drawer === "journal" ? c("Журнал", "Journal") : c("Лист героя", "Hero sheet")} data-testid={`drawer-${drawer}`}>
           <div className={s.drawerHead}>
