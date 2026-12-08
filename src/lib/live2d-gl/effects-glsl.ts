@@ -19,10 +19,9 @@ const vec3 = (rgb: [number, number, number]) => `vec3(${rgb.map((v) => v.toFixed
 
 export const EFFECTS_GLSL = `
 const float FX_PI = 3.14159265;
-vec3 fxLightColor(int el) {
-${EFFECT_ELEMENTS.map((row, i) => `  if (el == ${i}) return ${vec3(LIGHT_COLOR[row])};`).join("\n")}
-  return vec3(1.0);
-}
+// SHADER_DIET_1: the colours as a table (a chain of ifs was a copy of every colour at each call site on Direct3D 11)
+const vec3 FX_LIGHT[${EFFECT_ELEMENTS.length}] = vec3[${EFFECT_ELEMENTS.length}](${EFFECT_ELEMENTS.map((row) => vec3(LIGHT_COLOR[row])).join(", ")});
+vec3 fxLightColor(int el) { return el >= 0 && el < ${EFFECT_ELEMENTS.length} ? FX_LIGHT[el] : vec3(1.0); }
 float fxPeak(int el) {
 ${EFFECT_ELEMENTS.map((row, i) => `  if (el == ${i}) return ${PEAK_SECONDS[row].toFixed(3)};`).join("\n")}
   return 0.2;
@@ -155,6 +154,9 @@ float fxLight(int el, float t, float D, float s) {
   return 0.0;
 }
 
+// a missile's mote, by element (fire … poison; the rest pale)
+const vec3 FX_MOTE[8] = vec3[8](vec3(1.0, 0.6, 0.18), vec3(0.7, 0.88, 1.0), vec3(0.85, 0.9, 1.0), vec3(0.55, 0.95, 0.25),
+  vec3(0.82, 0.74, 1.0), vec3(1.0, 0.9, 0.55), vec3(0.45, 0.15, 0.55), vec3(0.62, 0.82, 0.25));
 /** A missile in flight: its head at h, flying along dir (unit), with a trail behind it of length trail; size its head's
  * radius; p, h in the same units. Steel is an arrow (a shaft, a bright tip); the rest are lit motes with a trail. */
 vec4 fxProjectile(int el, vec2 p, vec2 h, vec2 dir, float trail, float size, float t, float seed) {
@@ -170,15 +172,18 @@ vec4 fxProjectile(int el, vec2 p, vec2 h, vec2 dir, float trail, float size, flo
     o = fxOver(o, vec4(vec3(0.82, 0.8, 0.76), 1.0) * fletch);
     return fxOver(o, vec4(vec3(1.0, 0.97, 0.85), 1.0) * tip);
   }
-  vec3 col = el == 0 ? vec3(1.0, 0.6, 0.18) : el == 1 ? vec3(0.7, 0.88, 1.0) : el == 2 ? vec3(0.85, 0.9, 1.0) : el == 3 ? vec3(0.55, 0.95, 0.25)
-    : el == 4 ? vec3(0.82, 0.74, 1.0) : el == 5 ? vec3(1.0, 0.9, 0.55) : el == 6 ? vec3(0.45, 0.15, 0.55) : el == 7 ? vec3(0.62, 0.82, 0.25) : vec3(0.9, 0.9, 0.9);
+  vec3 col = el >= 0 && el < 8 ? FX_MOTE[el] : vec3(0.9, 0.9, 0.9);
   float r = length(d) / size;
   float core = 1.0 - smoothstep(0.35, 0.75, r);
   float halo = exp(-r * 1.7) * 0.75;
   float tail = 0.0;
   if (behind > 0.0 && behind < trail) {
     float k = 1.0 - behind / trail, w = size * (0.25 + 0.6 * k);
-    float jag = el == 0 ? (fbm(vec2(behind * 6.0 - t * 8.0, seed)) - 0.5) * size * 0.8 : el == 2 ? (noise(vec2(behind * 9.0, seed + floor(t * 30.0))) - 0.5) * size * 1.4 : 0.0;
+    // fire's trail wavers by an fbm, lightning's by one noise: the same octave loop for both (one noise in the program)
+    float v = 0.0, a = el == 0 ? 0.5 : 1.0;
+    vec2 np = el == 0 ? vec2(behind * 6.0 - t * 8.0, seed) : vec2(behind * 9.0, seed + floor(t * 30.0));
+    for (int i = 0; i < 3 + ROLL; i++) { if (el != 0 && (el != 2 || i > 0)) continue; v += a * noise(np); np *= 2.03; a *= 0.5; }
+    float jag = el == 0 ? (v - 0.5) * size * 0.8 : el == 2 ? (v - 0.5) * size * 1.4 : 0.0;
     tail = (1.0 - smoothstep(w * 0.4, w, abs(d.x * dir.y - d.y * dir.x + jag))) * k * 0.85;
   }
   vec4 o = vec4(col, 1.0) * clamp(max(tail, halo), 0.0, 1.0);

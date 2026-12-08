@@ -483,7 +483,7 @@ async function inPage({ vertex, fragment, frames, nonce, keep }) {
   if (parallel) while (!gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR)) await new Promise((resolve) => setTimeout(resolve, 2));
   const linked = gl.getProgramParameter(program, gl.LINK_STATUS);
   const linkMs = performance.now() - t0;
-  if (!linked) return { renderer, linkMs, error: (gl.getProgramInfoLog(program) || gl.getShaderInfoLog(fs) || "link failed").slice(0, 2000) };
+  if (!linked) return { renderer, linkMs, error: (gl.getShaderInfoLog(fs) || gl.getShaderInfoLog(vs) || gl.getProgramInfoLog(program) || "link failed").trim().slice(0, 2000) };
   const translated = debug ? (debug.getTranslatedShaderSource(fs) || "").length : null;
   gl.useProgram(program);
   const buffer = gl.createBuffer();
