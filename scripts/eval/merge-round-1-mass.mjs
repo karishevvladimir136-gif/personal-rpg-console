@@ -18,7 +18,7 @@ const HAIKU = "claude-haiku-5-5";
 /** The input tokens Haiku counts for this body (system blocks without cache marks, tools, the messages). */
 async function count({ system = [], tools = [], messages = [{ role: "user", content: "." }] }) {
   const door = anthropicEndpoint();
-  const plain = (block) => { const { cache_control: _drop, ...rest } = block; return rest; };
+  const plain = (block) => Object.fromEntries(Object.entries(block).filter(([key]) => key !== "cache_control"));
   const body = { model: door.modelId(HAIKU), max_tokens: 1, thinking: { type: "disabled" }, output_config: { effort: "low" }, messages };
   if (system.length) body.system = system.map(plain);
   if (tools.length) body.tools = tools.map(plain);
