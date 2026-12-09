@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   appHealthFromResponse, appProcessSpec, excludedPortOverlap, listenersOnlyLoopback,
-  parseCredentials, parseDotEnv, privatePort, runStartup, shouldStartApp,
+  parseCredentials, parseDotEnv, privatePort, runStartup, shouldStartApp, showBrowserSpec,
   supabaseReady, validateLocalConfiguration,
 } from "../scripts/local-start.mjs";
 
@@ -86,4 +86,17 @@ test("startup uses Docker then Supabase then app, and reuses a healthy app", asy
   calls.length = 0;
   await assert.rejects(runStartup(make("other")), /Port 3000/);
   assert.deepEqual(calls, ["docker", "supabase", "probe"]);
+});
+
+test("the show's browser is Edge on ANGLE Vulkan in its own profile, else the default browser", () => {
+  const env = { "ProgramFiles(x86)": "C:\\Program Files (x86)", ProgramFiles: "C:\\Program Files", LOCALAPPDATA: "C:\\Users\\o\\AppData\\Local" };
+  const edge = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+  const spec = showBrowserSpec(env, (path) => path === edge);
+  assert.equal(spec.file, edge);
+  assert.equal(spec.args[0], "--use-angle=vulkan");
+  assert.ok(spec.args.includes("--user-data-dir=C:\\Users\\o\\AppData\\Local\\PersonalRpgConsole\\show-edge"));
+  assert.equal(spec.args.at(-1), "http://127.0.0.1:3000/campaigns");
+  const fallback = showBrowserSpec(env, () => false);
+  assert.equal(fallback.file, "cmd.exe");
+  assert.match(fallback.args.at(-1), /start "" "http:\/\/127\.0\.0\.1:3000\/campaigns"/);
 });

@@ -1,7 +1,7 @@
 import { spawn, execFile as execFileCallback } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { dirname, isAbsolute, join, resolve, win32 } from "node:path";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 
@@ -309,9 +309,26 @@ async function ensureSupabase(apiKey) {
     throw new StartupError("Supabase did not pass database, Auth, API, and loopback checks. Startup stopped without resetting data.");
 }
 
+// The show's safety line (MERGE_ROUND_2 decision 9): Edge with ANGLE on Vulkan, where every GL program linked under
+// 2 s on the owner's GPU while Direct3D 11 did not. Its own profile folder, so the flag holds even when Edge is
+// already open (a running Edge would otherwise take the URL and ignore the flag). No Edge: the default browser.
+export function showBrowserSpec(env, exists = existsSync) {
+  const url = `${APP_URL}/campaigns`;
+  const edge = [env["ProgramFiles(x86)"], env.ProgramFiles, env.LOCALAPPDATA]
+    .filter(Boolean)
+    .map((base) => win32.join(base, "Microsoft", "Edge", "Application", "msedge.exe"))
+    .find((candidate) => exists(candidate));
+  if (edge && env.LOCALAPPDATA) {
+    const profile = win32.join(env.LOCALAPPDATA, "PersonalRpgConsole", "show-edge");
+    return { file: edge, args: ["--use-angle=vulkan", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", url], verbatim: false, hide: false };
+  }
+  return { file: "cmd.exe", args: ["/d", "/s", "/c", `start "" "${url}"`], verbatim: true, hide: true };
+}
+
 function startBrowser() {
-  const child = spawn("cmd.exe", ["/d", "/s", "/c", `start "" "${APP_URL}/campaigns"`], {
-    detached: true, stdio: "ignore", windowsHide: true, windowsVerbatimArguments: true,
+  const spec = showBrowserSpec(process.env);
+  const child = spawn(spec.file, spec.args, {
+    detached: true, stdio: "ignore", windowsHide: spec.hide, windowsVerbatimArguments: spec.verbatim,
   });
   child.unref();
 }
