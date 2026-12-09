@@ -1,6 +1,6 @@
 # CHECK_TURN_1 — report (`claude/check-turn-1`)
 
-1. **Branch** `claude/check-turn-1` from `origin/claude/play-4` at e43b4f8e. The final code is `9592e0a8`; this report, the progress file and `DEV_STATUS.md` are in the commit after it.
+1. **Branch** `claude/check-turn-1` from `origin/claude/play-4` at e43b4f8e. The final code is `70a39f60`; this report, the progress file and `DEV_STATUS.md` are in the commit after it.
 2. **Parts:**
    - **Part 1 pass:** `ask_check` ends the turn on the hero's check; the Roll button rolls it on the server; the outcome is the next turn. Combat's own attack and damage are not on the button (see Part 1, item 3).
    - **Part 2 pass:** one SVG + CSS die for every shape, d100 as two d10s, the tumble, the 20 and the 1 with their own word and flash. 60 fps was not measured (headless here).
@@ -42,6 +42,7 @@
   - The Story card fits a narrow ribbon.
   - The verdict waits until the die has settled.
   - An attack's headline says «Hit» / «Miss», like its band.
+  - The new labels keep the owner's 13 px floor (helper text 14 px).
 - **Not measured:** 60 fps on the owner's GPU and on software GL. The tumble is CSS transforms on one SVG; the planner checks it on the owner's GPU.
 
 ## Part 3 — checks counted, before and after ($0)
@@ -105,7 +106,12 @@ Records: [`check-turn-1/language/`](check-turn-1/language/) (run 2) and [`langua
 
 Also: [every shape](check-turn-1/screens/0-every-shape.png).
 
-**Gates on 9592e0a8:** typecheck passed. Lint passed with zero warnings. Build passed. Full suite: SUITE_LINE
+**Gates on 70a39f60:** typecheck passed. Lint passed with zero warnings. Build passed. Full suite: SUITE_LINE
+
+- **The first full run (on 9592e0a8) failed 5 of 3,574,** all from this stage. Each is fixed in 70a39f60:
+  - Five new labels were under the owner's 13 px floor. The Ask card's note is helper text, now 14 px.
+  - MERGE_ROUND_2's dungeon-saves test pinned its migration as the last one. It now applies the later migration after its own and checks that nothing after it touches the saves or the dungeon.
+  - Two tests pinned the old DC line. The DC now sits in the difficulty block and still shows only when it is not null.
 
 **The tool list's mass** (the dossier's estimate, `tests/stage4-dossier.test.mjs`):
 
