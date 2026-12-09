@@ -185,3 +185,69 @@ Beside her, Dunne breathes out through his nose.
 "Office man," he says, barely above a whisper. "One of the seniors. I've seen him at the scale by day."
 
 It is a little after eight by the light. The Patient Ann's well is still dark.
+
+## Turn 11 — council
+
+> "Dunne, does that senior have a name? I want it in the book.
+
+Dunne keeps his eyes on the lit window. He takes a while to answer.
+
+"No," he whispers. "I've seen him at the scale by day, weighing the wool. He never wrote my name down and I never asked his." He shifts the cudgel on his thighs. "I'll not give you a guess for your book."
+
+He tips his head a little toward the Hesketts' lamp, where Nell sits.
+
+"The lad's on this wharf every day. He'll know what the seniors are called. Or Pell will, in the morning."
+
+He goes quiet again and looks back at the steps, where the poleman is still working at the lashings.
+
+## Turn 12 — the player
+
+> I keep my eyes on the stern corner of the black lighter. When the tarp comes back off her name board, I try to read the name, or any family mark painted or cut there.
+
+The poleman works the lashings loose one by one, from the stern corner toward the stair. Each time he frees a rope he coils it and lays it on the step beside him. Then he takes the corner of the tarpaulin in both hands and folds it forward over the sacks, a yard at a time.
+
+The stern board comes out from under it.
+
+The Office window throws a square of yellow light onto the top of the steps. The light reaches the bottom stair and the poleman's back, but only the edge of it falls on the boat. The stern board sits low, close to the water, mostly in shadow. Wenna can see that it is a board, and that something is painted on it in a pale colour. At this distance, in this light, she cannot make out the letters yet.
+
+Up in the window, the man in the dark coat has taken the weights off the scale's hook and set them in a row on the counter.
+
+Wenna keeps her eyes on the stern board and tries to read it.
+
+*Check card: Perception: read the name board or family mark on the black lighter's stern, at night, in the edge of the Office window's light [Roll]*
+
+## Turn 13 — roll
+
+> 🎲 Perception: read the name board or family mark on the black lighter's stern, at night, in the edge of the Office window's light
+
+Wenna keeps her eyes on the stern board, but the light will not help her. The yellow from the window stops a foot short of the board. Below that line the paint is only a pale mark on dark wood. She can see that there are letters, and perhaps something cut into the wood under them. She cannot read either one. The boat shifts on the current, and the board turns a little further into shadow.
+
+At the bottom of the steps, the poleman stops folding the tarpaulin. He bends, gets his arms around the first sack and heaves it onto his shoulder. He leans under the weight, more than a sack of that size should make a man lean. He climbs the steps slowly with one hand on the wall. At the top, the man in the dark coat holds the Office door open for him. Through the window Wenna sees the sack go up onto the hook of the great beam-scale. The man in the dark coat starts setting the weights on the other pan, one at a time. The poleman comes back down the steps for the next sack. The boat lies open at the stern with nobody on her. Beside Wenna, Dunne has not moved. By the light it is about eight.
+
+What do you do?
+
+*Wenna Corr · Perception: read the name board or family mark on the black lighter's stern, at night, in the edge of the Office window's light: 12 vs 13 — failure*
+
+## Turn 14 — the player
+
+> I touch Dunne's arm and point him to stay and watch. When the poleman next goes up the steps with a sack, I slip out of the well and along the dark edge of the wharf toward the Office steps, keeping below the window's light, to read that stern board up close.
+
+Dunne feels her hand on his arm and follows her pointing finger. He gives one small nod and stays where he is, with the cudgel across his thighs.
+
+At the Office steps the poleman gets the next sack onto his shoulder. He leans under it and starts up the stair with one hand on the wall. His back is to the wharf.
+
+Wenna goes over the gunwale onto the stone. She keeps low and stays at the very edge of the wharf, where the bollards and coiled lines throw their shadows. The Hesketts' lamp is behind her. Ahead, the Office window throws its square of yellow light across the top of the steps. She stays below the line where that light ends. The Office is about a hundred feet off. The poleman is halfway up the stair. He climbs slowly, and he will be coming back down.
+
+*Check card: Stealth: get along the dark wharf edge to the Office steps unseen while the poleman is up the stair and the clerk is at the window [Roll]*
+
+## Turn 15 — roll
+
+> 🎲 Stealth: get along the dark wharf edge to the Office steps unseen while the poleman is up the stair and the clerk is at the window
+
+Wenna keeps to the shadow of the bollards all the way along the wharf. Nobody looks out. Up in the window, the man in the dark coat has his back to the glass and is setting weights on the pan. At the head of the steps she crouches at the wharf edge, just past where the yellow light ends. The black lighter's stern is right below her, close enough to touch with the boathook.
+
+From here she can read the board. The paint is pale and worn, and it says *Ellen Fenn*. A mark is cut into the wood under the name: a fish-hook inside a ring. Every pilot on the river knows that mark. It is the Fenn family's. Next to her knee, the stern sacks lie open under the folded tarpaulin. They are tied at the neck with tarred cord. Then the Office door creaks open above her. Boots scrape on the top stair. The poleman is coming back down for the next sack, and he will be on the bottom step in a few breaths.
+
+What do you do?
+
+*Wenna Corr · Stealth: get along the dark wharf edge to the Office steps unseen while the poleman is up the stair and the clerk is at the window: 16 vs 13 — success*

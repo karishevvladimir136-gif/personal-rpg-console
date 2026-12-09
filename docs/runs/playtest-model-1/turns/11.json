@@ -1,0 +1,217 @@
+{
+ "n": 11,
+ "kind": "council",
+ "mode": "companion",
+ "playerWrote": "[Council] \"Dunne, does that senior have a name? I want it in the book.\"",
+ "playerAskedAgain": null,
+ "sent": "\"Dunne, does that senior have a name? I want it in the book.",
+ "notes": {
+  "noticed": "A senior clerk, broad, fifty or more, with grey side-whiskers and a hard-brimmed hat, has his own key to the Office. He lets himself in at night, after Pell has gone, and goes straight to the beam-scale. So the unlit ore is being weighed off the books, or onto a separate book. That may be the red-spined ledger, but Pell locked that in the cupboard and has the key, so either there is a second key or a different book. Pell said the seniors come in at the ninth hour; this one works in the dark as well. The poleman is unlashing the tarp from the stern corner, the same corner that hides the name board.",
+  "mismatch": "\"A little after eight by the light\" comes up again at full dark, and the clock says 19:49, which is before eight. The man is \"about a hundred feet off\" in the story but 110 ft on the map. Nell and the poleman have both dropped off the map list, though Nell is a lamplit boy 60 ft away. The Party panel still shows AC 14, not the promised 15.",
+  "wanted": "Keep the clock and the narration in step, and don't tell the hour \"by the light\" when there is none. Keep everyone who is present on the map, especially Nell, who could be in danger here. Dunne has seen this man by day, so he might know a name, or I'd like a short note that he doesn't.",
+  "aboutTurn": 10
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "9fcadf32-c06f-4478-8753-a93c6fbb4b93",
+  "narration": "Dunne keeps his eyes on the lit window. He takes a while to answer.\n\n\"No,\" he whispers. \"I've seen him at the scale by day, weighing the wool. He never wrote my name down and I never asked his.\" He shifts the cudgel on his thighs. \"I'll not give you a guess for your book.\"\n\nHe tips his head a little toward the Hesketts' lamp, where Nell sits.\n\n\"The lad's on this wharf every day. He'll know what the seniors are called. Or Pell will, in the morning.\"\n\nHe goes quiet again and looks back at the steps, where the poleman is still working at the lashings.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 1 minute"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "boat",
+    "name": "The unlit loaded lighter at the Office steps",
+    "bearing": {
+     "feet": 100,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "Lit Office window",
+    "bearing": {
+     "feet": 100,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "Hesketts' lamp",
+    "bearing": {
+     "feet": 60,
+     "direction": "w"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation",
+   "mystery"
+  ],
+  "threads": [],
+  "stats": {
+   "effort": "medium",
+   "costUsd": 0.155216,
+   "requests": 1,
+   "latencyMs": 17731,
+   "depthReason": "a council line (light call)",
+   "firstTextMs": 8638,
+   "firstWordMs": 8886,
+   "depthTension": "tense",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1189,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "known",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1190,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "known",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1189,
+    1190
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.028964,
+  "appUsdInWindow": 0.155216,
+  "dmTurnUsd": 0.155216
+ },
+ "sentAt": "2026-12-09T05:54:33.892Z",
+ "doneAt": "2026-12-09T05:54:52.284Z"
+}

@@ -1,0 +1,273 @@
+{
+ "n": 13,
+ "kind": "roll",
+ "mode": "game",
+ "playerWrote": "[Roll]",
+ "playerAskedAgain": null,
+ "sent": "🎲 Perception: read the name board or family mark on the black lighter's stern, at night, in the edge of the Office window's light",
+ "notes": {
+  "noticed": "The poleman coils each freed lashing and lays it on the step, so he's careful and practised. The senior clerk has taken the weights off the scale's hook and set them out in a row on the counter. That's an odd thing to do before weighing, and it may mean he's swapping in other weights or making the scale read light. The stern board has pale paint on it, but it's mostly in shadow.",
+  "mismatch": "The lighter and the window are back to 110 ft NW, after 100 ft N last turn, and we haven't moved. The Journal says the clerk came \"a little after eight\", but the clock read 19:49 then and reads 19:55 now. Nell has dropped off the map list again. The Party panel still shows AC 14 against the promised 15.",
+  "wanted": "The check card should show the actual DC number, not just \"hard\". I'd also have liked a word on whether Wenna's pilot's eye for boats counts at all here, since she might know a hull by its build even without the name.",
+  "aboutTurn": 12
+ },
+ "steps": [
+  {
+   "step": "continue",
+   "why": "the turn paused for the player (the die's click continues it)"
+  }
+ ],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "9aefff31-bc92-40d3-a31f-41b304fa3536",
+  "narration": "Wenna keeps her eyes on the stern board, but the light will not help her. The yellow from the window stops a foot short of the board. Below that line the paint is only a pale mark on dark wood. She can see that there are letters, and perhaps something cut into the wood under them. She cannot read either one. The boat shifts on the current, and the board turns a little further into shadow.\n\nAt the bottom of the steps, the poleman stops folding the tarpaulin. He bends, gets his arms around the first sack and heaves it onto his shoulder. He leans under the weight, more than a sack of that size should make a man lean. He climbs the steps slowly with one hand on the wall. At the top, the man in the dark coat holds the Office door open for him. Through the window Wenna sees the sack go up onto the hook of the great beam-scale. The man in the dark coat starts setting the weights on the other pan, one at a time. The poleman comes back down the steps for the next sack. The boat lies open at the stern with nobody on her. Beside Wenna, Dunne has not moved. By the light it is about eight.\n\nWhat do you do?",
+  "told": null,
+  "checks": [
+   {
+    "dc": 13,
+    "id": "f1310b66-dd95-5c5b-86f0-b907dbb3221b",
+    "dice": [
+     9
+    ],
+    "kept": 9,
+    "kind": "skill",
+    "total": 12,
+    "reason": "Perception: read the name board or family mark on the black lighter's stern, at night, in the edge of the Office window's light",
+    "actorId": "9391cd8c-f2d0-53fa-9fe4-b5e1f6c911b4",
+    "addends": [
+     {
+      "kind": "sheet",
+      "basis": "sheet: Perception +3",
+      "value": 3,
+      "source": "Perception"
+     }
+    ],
+    "bonuses": [],
+    "success": false,
+    "modifier": 3,
+    "resolved": true,
+    "actorName": "Wenna Corr",
+    "advantage": "normal",
+    "canReroll": false,
+    "difficulty": "hard",
+    "rollNumber": 1,
+    "interactive": true
+   }
+  ],
+  "changes": [
+   {
+    "at": 0,
+    "ok": true,
+    "tool": "roll",
+    "summary": "Perception: read the name board or family mark on the black lighter's stern, at night, in the edge of the Office window's light: 12 vs 13 — failure"
+   },
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 5 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Ore Lighters at the Office Steps After Dark” — A little after eight a senior clerk in a dark coat let himself into the shut Office with his own keys. About eight the poleman began carryi…"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": {
+   "outcome": {
+    "f1310b66-dd95-5c5b-86f0-b907dbb3221b": "Wenna keeps her eyes on the stern board, but the light will not help her."
+   }
+  },
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "boat",
+    "name": "Unlit lighter at the Office steps, stern uncovered, name board unreadable",
+    "moving": true,
+    "bearing": {
+     "feet": 110,
+     "direction": "nw"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "The lit Office window: beam-scale with a sack on the hook, clerk weighing",
+    "bearing": {
+     "feet": 110,
+     "direction": "nw"
+    }
+   },
+   {
+    "kind": "boat",
+    "name": "The Hesketts' lighter, green-painted stern, lamp lit",
+    "bearing": {
+     "feet": 70,
+     "direction": "w"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "mystery",
+   "exploration"
+  ],
+  "threads": [
+   "cdfe63c2-984a-56c4-b833-b95a27b86f49"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.3804556,
+   "requests": 2,
+   "latencyMs": 46453,
+   "checkerUsd": 0.000525,
+   "depthReason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 5701,
+   "firstWordMs": 6469,
+   "depthTension": "tense",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.484
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1195,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "known",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1200,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "known",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1195,
+    1200
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.019877,
+  "appUsdInWindow": 0.380456,
+  "dmTurnUsd": 0.3804556
+ },
+ "sentAt": "2026-12-09T05:55:57.926Z",
+ "doneAt": "2026-12-09T05:56:49.301Z"
+}
