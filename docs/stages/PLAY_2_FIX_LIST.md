@@ -874,6 +874,30 @@ whole and sorted; the owner backed the sort. **To implement — eight,** placed:
 Held: the blind pair against F&F (once, after the diet), NPC voice (after the mine), fewer calls a turn (after
 Part A's breakdown), a cheaper bookkeeper (the October rule stands: only if the records are no worse).
 
+### K-close 6, 12-09 01:0x — LOOT_1, LEVELING_1 and the playtest's second run read whole
+**LOOT_1** (b2d5b940; $2.57 of $4; suite 3,594/1 → fixed; 21 tools, +830 tokens; notes 548–686 a turn in the mine):
+the ledger, budget (DMG 2024 table, generous ×1.5 default), slots, seeding, validator, `loot` tool, the gained thumb —
+all built. Proof: 17 seeded, 17 found, 0 refused; the DM laid out the ledger's things every time and invented no
+coins-only finds. **The miss: in 0 of 3 live searches the DM told what it found; 0 of 14 fragments told in the
+story** — it writes 17–33 words, calls `loot`, then bookkeeping; a told guard with a note did not move it (twice a
+bare `finish_turn`). The session recommends (c): the server lays the search out before the DM writes, as
+CHECK_TURN_1 did for the roll. It did not name `src/lib/progression` / `adventure-loot` (the planner's K-add 15 miss
+stands: settle in MERGE_ROUND_3). Saves do not carry the ledger yet; «owed» steps per level until leveling is merged.
+**LEVELING_1** (59e08bcf; $1.42 of $3): `lv_state` record, XP bar, the «Level up» card that waits like Roll, server
+rolls the hit die; milestones decide, XP shows; bands are the place's own; `combat start` rated low/moderate/high/
+deadly, refused only past High ×1.5 unless `deliberate`; homebrew strays reported. Proof: 26 scripted turns, all
+behaviours; one real bug (quest-closed beat left XP behind) found and fixed; live 8 turns: foreshadowing, a fight
+built within budget, an award by tool, the level-up told after the click without numbers. Seam for LOOT_1:
+`lootOwedLevel()`. Not seen in a browser. It read `src/lib/progression` and said: the older Astra loop's — which
+answers K-add 15 for leveling: retired, not reused. 21st tool again (`level`).
+**PLAYTEST run 2** (dae01455; 48 turns, $29.39): no fight — the money ran out one turn short; the «second session»
+was the *run's* sitting, not an app session end: «Закончить сессию» was never pressed, no digest ran — **so K-add
+14 (6) holds as written, and the 5.1 doubt of 00:49 is withdrawn.** The out-of-game «?» answers 409 on that
+campaign (state, not code; the rewind runs through it). The dungeon tool refused 5 of 9 and 3 of 3 map calls on the
+new level («seen cells never change» — right, but the reason should say where new floor may start). Form 4.33;
+words 274 → 411 a turn; dialect 2.1 a turn at the farm. Both verdicts about the frame: AC, purse, Dunne off the map,
+the hour «by the light» underground, «hard» with no number.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
