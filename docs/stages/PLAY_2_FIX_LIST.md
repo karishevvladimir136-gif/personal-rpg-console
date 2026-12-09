@@ -593,6 +593,13 @@ refused only deadly-beyond-factor unless `deliberate`); a homebrew foe's numbers
 the fiction foreshadows a deep place. ≤ $3, after LOOT_1 lands.
 
 ### K-add 12, 12-08 23:25 — «должно быть жарко»: the fight's feel, read from the table → FIGHT_FEEL_1 (after LEVELING_1)
+**Written 12-08 23:5x as `FIGHT_FEEL_1.md`** (≤ $5, after LEVELING_1): the contour from the stat block on the server,
+target choice, morale by event, the want, the action-oriented boss with a scripted plan the bookkeeper checks, roles,
+objectives, the telegraph, terrain and clocks, reinforcements, rests not free; the stakes — High for set-pieces, no
+planned exit, Saves / Heroic modes, a death as a scene, the killing blow the player's; proof on scripted fights with
+counts and three live fights against the Beregost exemplar. `LEVELING_1.md` amended the same hour: a band is the
+place's own (the villain's keep stays level 10 whoever knocks — «прокачаюсь, вернусь, дам пизды»), the first-visit
+lock only where the plan gave a range.
 The owner: F&F's fights are «абсолютно никакие»; ours in Beregost «меня завалили — и это было прикольно, насыщенно;
 противники тебя хотели завалить»; «сложно, но интересно; хороший DM отыгрывает босса так, что игроки рыгают»; «до
 20 уровня спокойно». Critical Role's campaigns ran 115, 141 and 121 episodes (Wikipedia; at ~4 h each, 450–560

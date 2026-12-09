@@ -50,11 +50,14 @@ additive only; new code in new files under `src/lib/leveling/`, hooks named.
    sheet's new features are picked there. Not in the middle of a DM turn.
 
 ## Part 3 — bands and budgets ($0)
-4. **Places have bands, the world does not scale.** A region, a settlement, a dungeon level gets a band (a level
-   range) when it is planned — WORLD_1's realm peril and the danger lens, the DM-only plan's distances («harder
-   farther»), the dungeon's depth (level 3 of the mine deeper than level 1). **A band locks on first visit** (Skyrim's
-   rule): a place the party saw at level 3 stays a level-3 place; the rats stay rats; coming back at 8 is easy, and
-   that is the reward.
+4. **Places have bands, the world does not scale.** A region, a settlement, a dungeon level gets a band when it is
+   planned — WORLD_1's realm peril and the danger lens, the DM-only plan's distances («harder farther»), the
+   dungeon's depth (level 3 of the mine deeper than level 1). **The band is the place's own, never the party's level
+   at the visit** (the owner, 23:53: «если он пришёл к замку злодея на третьем уровне — замок не должен стать замком
+   третьего уровня»): the villain's keep is a level-10 place whoever knocks, and a level-3 party that walks in is
+   beaten and comes back at 10 — «ладно, прокачаюсь, вернусь, дам пизды» — which is the point. Skyrim's lock on first
+   visit applies only where the plan gave a *range* (a nameless cave 2–5): the first visit picks the number inside
+   it and it stays. The rats stay rats; a level-2 place at level 8 is easy, and that is the reward too.
 5. **Fights are built on the band's budget.** `combat start` is checked against the 2024 DMG budget: the band's
    level × the party's size for Low / Moderate / High; the fight's XP total (the stat blocks) is **reported** to the
    DM as low / moderate / high / deadly and **refused only when deadly beyond the band's High by more than a factor
