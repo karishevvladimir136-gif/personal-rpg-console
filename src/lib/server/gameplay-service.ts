@@ -30,6 +30,8 @@ import { checkLedger } from "../gameplay/dm-loop/ledger-check";
 import { checkRollsTold } from "../gameplay/dm-loop/roll-check";
 import { requestTownSeed } from "../gameplay/dm-loop/town-seed-model";
 import type { TownSeedRequest } from "../gameplay/dm-loop/town-seed";
+import { withWorldPlaces } from "../world/town-join";
+import { readPublicWorld } from "../world/server/service";
 import { awaitFirstTurnPrep, prepSchedulable, schedulePrep } from "./hidden-layer-prep";
 import { scheduleFightFold } from "./note-fold";
 import { scheduleBattleBackground } from "../live2d/server/battle-schedule";
@@ -164,7 +166,8 @@ function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: Su
     // Fix run B3 (item 60): every roll the player saw is told (both modes).
     rollCheck: (input) => checkRollsTold(anthropicApiKey(), input),
     // TOWN_SEED_1 Part 1: the town seed — a settlement the party enters gets its heard-of places (none on the stand-in).
-    ...(!fakeDmModelEnabled() && anthropicApiKey() ? { townSeed: (request: TownSeedRequest) => requestTownSeed(anthropicApiKey(), request) } : {}),
+    // PLAY_4_LANDING_1: a capital or town of the world sheet the party reaches is seeded as that settlement.
+    ...(!fakeDmModelEnabled() && anthropicApiKey() ? { townSeed: withWorldPlaces((request: TownSeedRequest) => requestTownSeed(anthropicApiKey(), request), () => readPublicWorld(campaignId)) } : {}),
     // Fix S4 run 1 (item 3): the owner's void of a roll is pinned as an owner fact (the DM sees it in every turn after).
     pinCorrection: async (text) => (await dossierService(ownerId, campaignId)).pin(text),
     // DUNGEON_1: the dungeon levels and explorations, read after the claim; saved first after the commit.
