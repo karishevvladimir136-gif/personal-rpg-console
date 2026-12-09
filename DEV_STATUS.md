@@ -8,6 +8,22 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## LEVELING_1 — the level: milestones decide, XP shows; places have bands (`claude/leveling-1`) — 2026-12-09
+
+Branch `claude/leveling-1` from `origin/claude/play-4` at 1e0bb61c. **Owner acceptance pending.** Report:
+`docs/runs/leveling-1-report.md`. Progress: `docs/runs/leveling-1-progress.md`. Spent $1.42 of $3.
+
+- **Part 1:** inventory written. Before this stage there was no XP anywhere in the DM loop, no CR and no fight check.
+- **Part 2:** milestones decide, XP shows. A beat in the DM's plan gives a level; fights and small capped awards fill the
+  bar. A «Level up» card waits like the Roll button; the server rolls the hit die and writes the sheet. LOOT_1's seam:
+  `lootOwedLevel` in `src/lib/leveling/progress.ts`.
+- **Part 3:** places have their own bands (a range locks on the first visit). `combat start` is checked against the 2024
+  DMG budget: reported low / moderate / high / deadly, refused only past the band's High × 1.5 unless `deliberate`.
+  Homebrew strays are reported.
+- **Part 4:** proof on the port and the mine, all checks pass; one bug found and fixed. Live: foreshadowing, a fight
+  within budget, an award by tool, the level-up told after the click.
+- **Needs the owner:** the cap (12), the pace, the deadly factor (×1.5), the 21st tool, rolled or average hit points.
+
 ## PLAYTEST_MODEL_1 — a model plays the campaign (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4`, continued from a2b8fe00. **Owner acceptance pending.** Report:

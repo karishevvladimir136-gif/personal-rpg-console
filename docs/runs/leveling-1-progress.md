@@ -71,3 +71,15 @@ The numbers in `src/lib/leveling/tables.ts`, each checked against a published so
   was a mistake», Skyrim's way «much, much better». The lock on first visit is Skyrim's encounter zones (UESP: a zone's
   level is set at the first visit within its min/max and then stays) — not in the interview itself.
 - **BG3's acts as bands** — no official Larian table; the guides: cap 12, Act 1 about levels 1–5, Act 2 5–9, Act 3 8–12.
+
+## Parts 2–5 — log
+
+- **Parts 2–3** (1abceb11): `src/lib/leveling/` — the tables, the record `lv_state`, the pace, the progress reader and
+  the LOOT_1 seam (`lootOwedLevel`), the budget check, the bands, the `level` tool, the card's server step, the bar and
+  the card. Hooks named in the report. The 20-tool cap: the compiler now counts strict tools (the plan's words);
+  `level` is strict on neither provider — the owner decides (report, «Needs the owner» 4).
+- **Part 4** (256fc20a): the proof (26 scripted turns on the port and the mine) found one bug, fixed: a beat reached
+  through its closed quest now lifts the stored XP. Live: two runs, 8 turns, 17 requests, $1.42 at list. Run 1's
+  fight turn became a stealth check and its level-up turn was stopped by the guard's worst case at the 64 000-token
+  ceiling; run 2 put the level-up first and capped `max_tokens` at 12 000 in the harness.
+- **Part 5**: `docs/runs/leveling-1-report.md`; gates in the report; `DEV_STATUS.md` top section.
