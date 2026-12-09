@@ -130,7 +130,7 @@ PLAY_4_LANDING_1 Part 5's checks (MERGE_ROUND_2 Part 4's list), against the buil
 
 | Check | Result | As before |
 |---|---|---|
-| MAPS_2 (`scripts/maps-2/check.mjs`) | MAPS2_RESULT | 24/24 |
+| MAPS_2 (`scripts/maps-2/check.mjs`) | 24/24 | 24/24 |
 | MAPS_2 tokens (dry) | OK (constable, dock hand, cutthroat, wolf) | OK |
 | Wizard | 27/27 | 27/27 |
 | Sheet | 15/15 | 15/15 |
