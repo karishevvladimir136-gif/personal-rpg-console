@@ -8,6 +8,37 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## PLAY_4_LANDING_1 — WORLD_1 lands on play-4, the 2D load fixed (`claude/play-4`) — 2026-12-09
+
+Branch `claude/play-4`, continued from e43b4f8e. **Owner acceptance pending.** Report:
+`docs/runs/play-4-landing-1-report.md`. Progress: `docs/runs/play-4-landing-1-progress.md`. Spent $0.575974 of $1.5.
+
+- **What play-4 holds now:** everything of MERGE_ROUND_2, plus WORLD_1 (c076e4db): the world sheet behind «Play», the
+  engine's world scale, one zoom world → region → town, the DM's `world_page` tool.
+- **Part 1, WORLD_1 lands: pass.**
+  - The merge kept both sides of every conflict. The DM loop's files carry WORLD_1's hook lines only.
+  - WORLD_1's two borrowings are imports: SHADER_DIET_2's `chainPlan`, MAPS_2's pins pass.
+  - A capital or town of the world sheet the party reaches becomes a settlement and gets TOWN_SEED_1's seed, so the zoom has its town level.
+  - The World Library reads PDF (`unpdf`, the one new dependency), DOCX and EPUB. Approving a pack ends its job «completed».
+  - A campaign is not yet bound to its world's packs (gap iii): not a few lines.
+  - WORLD_1's check 16/16 and its tests 20/20 on the merge.
+- **Part 2, the save-load fault: fixed.** Loading a save (or switching timeline) in a campaign with a 2D scene sheet,
+  points of interest or a battle map failed on a foreign key. Saves now carry those rows and a load writes them back
+  (`202612101502_play_4_landing_1_live2d_saves.sql`). **play-3 has the same fault.**
+- **Part 3, the town's water check: fixed.** Water is read by hue, not darkness. Seedream's port passes (0.435 → 0.984); the
+  floor is unchanged. «The Combine Office» is «Brassward Office».
+- **Part 4, the language:** (e adopted) on t5 and tc; on four turns its mean form is 4.50 ((e) 5.00) and speech has no
+  fragments. Rows in `docs/runs/merge-round-2/table.md`. The mass before the story is 37,927 tokens: CHECK_TURN_1's baseline.
+- **Migrations for the owner's database:** the nine of MERGE_ROUND_2, then `202612101401_world_sheet.sql`,
+  `202612101501_play_4_landing_1_library_formats.sql`, `202612101502_play_4_landing_1_live2d_saves.sql` — twelve, in
+  that order; the report lists them.
+- **Gates on the final code:** typecheck 0 errors; lint 0 problems; build OK; full suite 3,561 passed, 0 failed, 28 skipped (on ccbd9cd8; the first run's 3 failures were two pinned tests, fixed there).
+  `gl-check --compare e43b4f8e`: all 9 programs give the same pixels. WORLD_1's check 16/16. Every stage check of
+  MERGE_ROUND_2 Part 4 gives the same result as there: MAPS_2 24/24, wizard 27/27, sheet 15/15, face chip 17/17,
+  TOWN_SEED_1 29/29 (painted 37/37), composer 24/24, views-1 46/46, fix-play-1 10/10, MERGE_PLAY_2 town 11/11;
+  MERGE_PLAY_2B under SwiftShader as before (Part 3 20/21, Parts 1–2 time out on a click).
+- **Next:** the owner's look; CHECK_TURN_1 on this branch.
+
 ## MERGE_ROUND_2 — round 2 in one branch (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4` from `origin/claude/play-3` (20230632). **Owner acceptance pending.** Report:
