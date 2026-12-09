@@ -100,6 +100,8 @@ async function answer(route) {
   if (method === "GET" && at === `${campaign}/map-layout`) return json(route, views1MapLayout());
   if (method === "GET" && at === `${campaign}/dm-settings`) return json(route, views1DmSettings);
   if (method === "GET" && at === `${campaign}/memory`) return json(route, { timeline: views1Play().timeline, campaignId: CID, runtimeRevision: 5, currentBoundary: null, sessions: [] });
+  // DUNGEON_1 (merged in play-4): the play surface asks for the party's dungeon level; the synthetic inn has none
+  if (method === "GET" && at === `${campaign}/dungeon`) return json(route, { here: null, levels: [] });
   if (at === "/api/visual-frame") {
     if (method === "GET" && action === "pictures") return json(route, board());
     if (method === "GET" && action === "picture") return file(route, url.searchParams.get("pictureId"));
@@ -186,7 +188,9 @@ await panel.locator('[data-testid="compose-line"]').fill("tense");
 await toggle(I.ilsa);
 button = await priced();
 const refsNow = Number(await panel.getAttribute("data-references"));
-check("1", "The price follows the choice, live", button.micros === composerPriceUsdMicros(KLEIN, "4:3", refsNow) && button.text === "Draw · $0.017", `«${button.text}» with ${refsNow} references`);
+// MERGE_ROUND_2 decision 11: klein is priced as fal bills its edit — megapixels of output and of the references, at
+// $0.011 a megapixel, rounded up (4:3 with three references: $0.044; it was $0.017 before the decision)
+check("1", "The price follows the choice, live", button.micros === composerPriceUsdMicros(KLEIN, "4:3", refsNow) && button.text === `Draw · ${priceLabel(composerPriceUsdMicros(KLEIN, "4:3", refsNow), true)}`, `«${button.text}» with ${refsNow} references`);
 const hintSteer = await panel.locator('[data-testid="compose-hint"]').textContent();
 await toggle(I.corwin);
 const hintReplace = { text: await panel.locator('[data-testid="compose-hint"]').textContent(), replaced: await panel.locator('[data-testid="compose-hint"]').getAttribute("data-replaced") };

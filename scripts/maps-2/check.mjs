@@ -153,6 +153,8 @@ async function answerRequest(route) {
   if (method === "GET" && at_ === `${campaign}/dm-settings`) return json(route, views1DmSettings);
   if (method === "POST" && at_ === `${campaign}/turns`) return json(route, { error: { code: "unavailable" } }, 503);
   if (method === "GET" && at_ === `${campaign}/memory`) return json(route, { timeline: views1Play().timeline, campaignId: CID, runtimeRevision: 5, currentBoundary: null, sessions: [] });
+  // DUNGEON_1 (merged in play-4): the play surface asks for the party's dungeon level; the synthetic town has none
+  if (method === "GET" && at_ === `${campaign}/dungeon`) return json(route, { here: null, levels: [] });
   if (at_ === "/api/visual-frame") {
     if (method === "GET" && action === "pictures") return json(route, pictures(frames));
     if (method === "GET" && action === "picture") return file(route, url.searchParams.get("pictureId"));
