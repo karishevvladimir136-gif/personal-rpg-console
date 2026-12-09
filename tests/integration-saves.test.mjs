@@ -81,6 +81,8 @@ const NEW_MIGRATIONS = [
   "202612101502_play_4_landing_1_live2d_saves.sql",
   // CHECK_TURN_1: the open check in the turn's records (the public turn's projection carries it).
   "202612110101_check_turn_1_ask.sql",
+  // LEVELING_1: the level bar and the «Level up» card on the public turn (the projection wrapped once more).
+  "202612120101_leveling_1_public_turn.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);

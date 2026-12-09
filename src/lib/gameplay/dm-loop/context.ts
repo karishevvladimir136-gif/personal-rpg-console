@@ -25,6 +25,8 @@ import type { RuntimeSource } from "../server-contracts.ts";
 import type { Entity, PublicProfile, Quest } from "../../persistence/contracts.ts";
 import { battlefield } from "./battlefield.ts";
 import { dungeonPart } from "../../live2d/dungeon/context-part.ts";
+import { levelingPart } from "../../leveling/context-part.ts";
+import { isLevelingKey } from "../../leveling/record.ts";
 import { cardForRole, pinnedCraftForStage, type ContextCard } from "../dm-craft-context.ts";
 import { tableNotesOf, tableNotesText } from "./table-notes.ts";
 import { clockLine, currentActNumber } from "./clock.ts";
@@ -434,7 +436,7 @@ function pinnedFacts(source: RuntimeSource): Budgeted {
 
 const RESERVED_FACTS = new Set(["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", TIME_CHECK_KEY, HIDDEN_LAYER_KEY]);
 // Findings S3 §6: a person's voice block travels in their card (peopleModels), never in the general notes.
-const serverKept = (_kind: string, key: string) => key.startsWith("world_") || key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key);
+const serverKept = (_kind: string, key: string) => isLevelingKey(key) || key.startsWith("world_") || key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key);
 /** Fix run B1/B2: the owner's secrets and the hidden layer head the private notes and are never budget-dropped; the
  * notes follow in priority order (open clocks and consequences, open facts newest first, closed ones last) with their
  * validity, so a budget drops the closed notes first. */
@@ -833,7 +835,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const pureSimulation = parseDmOptions(source.dmOptions).pureSimulation;
   const contentPart: Budgeted = { text: pureSimulation ? "" : contentTail(source, snapshot.settings.values.language === "ru"), dropped: [], used: 0 };
   const tailParts = [peopleModels(source, input, models), journal(source, "open"), tableNotes(source), privateSecrets(source, input), contentPart, offScreenPlans(source),
-    playerLikes(source), attentionLedger(source, ledger), battlefield(source), dungeonPart(source)];
+    playerLikes(source), attentionLedger(source, ledger), battlefield(source), dungeonPart(source), levelingPart(source, input.operationId)];
   const living = stableParts.map((part) => part.text).filter(Boolean).join("\n\n")
     || "No dossier yet. Start it as the story needs: note_character for people who matter, note_world for secrets and plans, quest for the journal.";
   const tailBase = tailParts.map((part) => part.text).filter(Boolean).join("\n\n")

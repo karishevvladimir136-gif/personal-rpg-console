@@ -1,0 +1,66 @@
+/* LEVELING_1 Part 2: the level bar and the «Level up» card, in the campaign's palette (--card-accent), like the Roll card. */
+.bar {
+  --lv-ink: var(--card-accent, #c8a25a);
+  display: grid;
+  gap: 4px;
+  width: min(360px, 100%);
+  color: #e9dfc8;
+  font: 500 14px/1.2 system-ui, sans-serif;
+}
+.barTop { display: flex; justify-content: space-between; gap: 10px; }
+.barTop b { color: #f6ead0; }
+.num { font-variant-numeric: tabular-nums; color: #cfc4ad; }
+.tube { height: 6px; border-radius: 3px; background: #ffffff1c; overflow: hidden; }
+.fill { display: block; height: 100%; background: var(--lv-ink); transition: width 400ms ease; }
+.recent { margin: 0; color: #a99f8a; font-size: 14px; }
+
+.card {
+  --lv-ink: var(--card-accent, #c8a25a);
+  display: grid;
+  gap: 10px;
+  width: min(360px, 100%);
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--lv-ink) 70%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--lv-ink) 14%, #15191c), #101315);
+  color: #efe6d2;
+  box-shadow: 0 10px 28px #0008;
+}
+.head { display: grid; gap: 2px; }
+.eyebrow {
+  color: color-mix(in srgb, var(--lv-ink) 80%, #fff);
+  font: 600 11px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title { margin: 0; font: 600 17px/1.25 Georgia, "Times New Roman", serif; }
+.hp { margin: 0; font: 700 18px/1.2 Georgia, serif; color: #f6ead0; }
+.features { display: grid; gap: 2px; margin: 0; padding: 0 0 0 16px; font-size: 14px; color: #d9cfae; }
+.choice { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; }
+.choice legend { padding: 0; margin-bottom: 2px; color: #cfc4ad; font-size: 14px; }
+.options { display: flex; flex-wrap: wrap; gap: 6px; }
+.option {
+  padding: 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--lv-ink) 50%, transparent);
+  border-radius: 8px;
+  background: transparent;
+  color: #efe6d2;
+  font: 500 14px/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.option[aria-pressed="true"] { background: color-mix(in srgb, var(--lv-ink) 35%, transparent); border-color: var(--lv-ink); }
+.option:focus-visible, .take:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.take {
+  justify-self: stretch;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--lv-ink);
+  color: #16130c;
+  font: 700 15px/1 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.take:hover:not(:disabled) { filter: brightness(1.08); }
+.take:disabled { cursor: default; opacity: 0.7; }
+.note { color: #a99f8a; font-size: 14px; }

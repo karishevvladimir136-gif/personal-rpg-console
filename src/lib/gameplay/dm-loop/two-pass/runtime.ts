@@ -58,6 +58,8 @@ export const WRITER_CUT_BY_CAP = "Your last message ran into the output limit an
 import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KEY } from "../time-words.ts";
 import { companyOn, companyRequest } from "../company.ts";
 import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askTail, askUntoldRefusal, mergeMeta, tailNarrates } from "../check-turn.ts";
+import { answerLevelUp, levelUpOpening } from "../../../leveling/level-up.ts";
+import { levelingAtTurnEnd } from "../../../leveling/turn.ts";
 import type { OwnRollIds } from "../standing-roll.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
 import { CardPressRefused, checkMarks, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "../check-corrections.ts";
@@ -273,7 +275,11 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       live({ type: "status", status: "awaiting_confirmation" });
       return store.getPublic(input.campaignId, operationId);
     }
-    const opening = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
+    // LEVELING_1: the «Level up» card's line — the level is taken here, on the server (the hit die rolled), as a receipt.
+    const levelUp = await answerLevelUp({ turn: input, loop, shadow, lease, recordDmTool, live: (summary) => live({ type: "tool", name: "level", ok: true, summary }),
+      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon } });
+    const answered = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
+    const opening = levelUpOpening(levelUp, answered, ru) ?? answered;
     if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
       loop.transcript.unshift({ role: "user", text: opening });
       for (const layer of context.layers)
@@ -765,6 +771,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
     if (moved) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
+    // LEVELING_1: the first visit locks a place's band; the turn carries the player's bar and card.
+    const leveling = levelingAtTurnEnd(shadow, operationId);
+    if (leveling) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), leveling };
     await persist("generating");
     // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
     try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }

@@ -459,9 +459,9 @@ test("the World Engine bridge projects plans into threads; the state validates; 
   } finally { await c.f.db.close(); }
 });
 
-test("tool descriptions stay compact: twenty tools, their descriptions under 6k tokens per provider", () => {
+test("tool descriptions stay compact: twenty-one tools (twenty strict), their descriptions under 6k tokens per provider", () => {
   const openai = JSON.stringify(dmLoopToolset.openai), anthropic = JSON.stringify(dmLoopToolset.anthropic);
-  assert.equal(dmLoopToolset.openai.length, 20, "fix run B2 added recall; DUNGEON_1 the dungeon; WORLD_1 world_page; CHECK_TURN_1 ask_check");
+  assert.equal(dmLoopToolset.openai.length, 21, "fix run B2 added recall; DUNGEON_1 the dungeon; WORLD_1 world_page; CHECK_TURN_1 ask_check; LEVELING_1 level (strict on neither provider)");
   // Stage 2b shipped about 5.6k (OpenAI) / 5.1k (Anthropic) estimated tokens; Stage 4 adds the dossier fields;
   // the polish stage adds the roll's bonuses and the speech profile (the schema sits in the cached prefix).
   // Fix run A3/B2/B3: the roll's damage, recall, note_world close, rest's restore, finish_turn's ownerRule (≈ +450).
@@ -487,6 +487,8 @@ test("tool descriptions stay compact: twenty tools, their descriptions under 6k 
   // e43b4f8e, 17 493 / 16 065 with them (+577 / +522).
   // PLAYTEST_MODEL_1 Part 0: WORLD_1 and CHECK_TURN_1 together on claude/play-4 — 17 604 / 16 176; the ceilings keep the
   // margin of about 500.
-  assert.ok(estimateTokens(openai) < 18100, `openai tool schema ${estimateTokens(openai)} tokens`);
-  assert.ok(estimateTokens(anthropic) < 16680, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
+  // LEVELING_1: the level tool (161 words of description; 658 / 590 with its fields) and combat's cr, homebrew, attack, dpr
+  // and deliberate (+143 / +121) — 18 405 / 16 886 on claude/leveling-1; the ceilings keep the margin of about 500.
+  assert.ok(estimateTokens(openai) < 18900, `openai tool schema ${estimateTokens(openai)} tokens`);
+  assert.ok(estimateTokens(anthropic) < 17390, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
 });

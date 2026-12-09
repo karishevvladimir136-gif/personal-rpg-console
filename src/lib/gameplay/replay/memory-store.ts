@@ -61,7 +61,9 @@ export function createSnapshotTurnStore(payload: TurnSnapshotPayload): SnapshotT
         // MAPS_2 Part 3 (migration 202612090211): the things in sight at the end of the turn
         ...(Array.isArray(committed.packet.dmLoop?.meta?.inSight) ? { inSight: committed.packet.dmLoop.meta.inSight } : {}),
         // CHECK_TURN_1 (migration 202612110101): the check the turn ended on
-        ...(committed.packet.dmLoop?.meta?.askedCheck ? { askedCheck: committed.packet.dmLoop.meta.askedCheck } : {}) } : {}) };
+        ...(committed.packet.dmLoop?.meta?.askedCheck ? { askedCheck: committed.packet.dmLoop.meta.askedCheck } : {}),
+        // LEVELING_1 (migration 202612120101): the bar and the card
+        ...(committed.packet.dmLoop?.meta?.leveling ? { leveling: committed.packet.dmLoop.meta.leveling } : {}) } : {}) };
   };
   const guard = (given: TurnLease) => {
     if (!lease || !turn || given.operationId !== turn.input.operationId || given.token !== lease.token) throw new Error("replay: a stale lease");

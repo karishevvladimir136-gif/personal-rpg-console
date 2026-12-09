@@ -47,3 +47,27 @@ atomically with the turn and are replay-safe; server-kept keys are filtered out 
 `context.ts` (`serverKept`). The public turn carries what the server projects from `dmLoop.meta` (CHECK_TURN_1's
 `askedCheck`, migration `202612110101_check_turn_1_ask.sql`). The Roll card's answer turn (`check-turn.ts`) runs a
 server-made tool call as the turn's first receipt before the DM speaks.
+
+## The reading, re-read (before Part 2)
+
+The numbers in `src/lib/leveling/tables.ts`, each checked against a published source on 2026-12-09:
+- **XP budget per character (2024), Low / Moderate / High, levels 1–20** — SRD 5.2 (CC, Wizards) p. 202, «Combat Encounters»
+  (media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.pdf); the same table on Roll20's 2024 DMG «Plan Encounters»
+  and in the EN World thread «New DMG encounter building math vs 2014». D&D Beyond's «Creating combat encounters…» post:
+  750 XP per level-5 character at Moderate; a Skeleton 50 XP, a Wraith 1,800. Spend: multiply by the characters,
+  subtract each stat block's XP, as close as possible without going over; **no multiplier for the number of monsters**
+  (EN World, «D&D has done away with the adventuring day», 2024-10-16: the 2014 adventuring day is gone).
+- **XP by CR, 0–30** — SRD 5.2 p. 253 (and the 2014 Basic Rules). CR 0 is 0 or 10 (the stat block says; the default here is 10).
+- **XP to reach each level, proficiency by level** — SRD 5.2 p. 23.
+- **«Monster statistics by CR»** — the 2024 DMG prints no such table (Alphastream, 2025-03-26; the SRD 5.2 has none);
+  the 2014 DMG pp. 274–275 table as reproduced in the published discussion (Loreify's CR calculator; spot-checked
+  against others) is used. Sly Flourish's Lazy GM table (CC BY 4.0) was read as the alternative and not used.
+- **The pace** — D&D Beyond forum «How many sessions to UP one level?» (2022): the most common answer 3 sessions a level,
+  then 4; the 2014 DMG quoted there: level 2 after the first session, 3 after another, 4 after two more, then two or three
+  sessions a level. «Level Up Frequency» (2022): fast to 3, then every 2–4 sessions.
+- **The player's moment** — PC Gamer's headline on Critical Role campaign 4 (the body did not load); Nerdist
+  (2025-12-16): players pre-roll hit points, pick their options, and choose when in the narrative to take the level.
+- **Scaling was a mistake** — GamesRadar's and VideoGamer's pieces on Bruce Nesmith (2025): «the world levelling with you
+  was a mistake», Skyrim's way «much, much better». The lock on first visit is Skyrim's encounter zones (UESP: a zone's
+  level is set at the first visit within its min/max and then stays) — not in the interview itself.
+- **BG3's acts as bands** — no official Larian table; the guides: cap 12, Act 1 about levels 1–5, Act 2 5–9, Act 3 8–12.

@@ -174,8 +174,11 @@ function walk(schema: DmSchema, path: string, depth: number, stats: Stats, probl
 /** Compile once, at startup. Throws DmToolSchemaError listing every problem. */
 export function compileToolset(tools: readonly DmToolDefinition[]): CompiledToolset {
   const problems: string[] = [];
-  if (tools.length > strictLimits.maxTools)
-    problems.push(`${tools.length} strict tools exceed the limit of ${strictLimits.maxTools}`);
+  // LEVELING_1: the cap counts the strict tools, as the plan words it («≤ 20 строгих инструментов») and the providers limit
+  // them; a tool strict on neither provider (LEVELING_1's `level`) is outside it.
+  const strictTools = tools.filter((tool) => tool.strict?.anthropic !== false || tool.strict?.openai !== false).length;
+  if (strictTools > strictLimits.maxTools)
+    problems.push(`${strictTools} strict tools exceed the limit of ${strictLimits.maxTools}`);
   const names = new Set<string>();
   const stats: Stats = { optional: 0, union: 0, properties: 0, depth: 0, enumValues: 0, text: 0 };
   // Anthropic's optional/union limits apply across its strict tools only; an

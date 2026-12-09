@@ -40,6 +40,9 @@ import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battl
 import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
+import { levelTool, LEVEL_UP_CALL, heroLevelGuard } from "../../leveling/tool.ts";
+import { checkFightStart, fightXpAtEnd } from "../../leveling/fight.ts";
+import { isLevelingKey } from "../../leveling/record.ts";
 import type { AskedCheck } from "../asked-check.ts";
 
 export type ToolContext = {
@@ -954,6 +957,8 @@ function upsertCharacter(shadow: ShadowState, args: Args, ctx: ToolContext): DmL
         "Use resource for HP and counters, item for possessions.");
       const reason = str(args.reason);
       reject(reason.length > 0, "A change of the hero's sheet or conditions needs a reason (shown to the player).");
+      // LEVELING_1: where leveling runs, the hero's level comes through the player's «Level up» card, never the sheet.
+      heroLevelGuard(shadow, entity, patch?.level);
       const before = entity.character_sheet as AnySheet | null | undefined;
       const sheet = patch ? sheetAfter(before, patch, ctx.language) : null;
       // WIZARD_POLISH_1 item 6: the class's maximum of prepared spells is a guard — a call that prepares more is refused.
@@ -2424,6 +2429,8 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       .map((row) => [entityOf(shadow, row.actorRef, "hp.actorRef").id, { current: int(row.current) ?? 0, max: int(row.max) ?? 1, ac: int(row.ac), resist: wordList(row.resist), immune: wordList(row.immune), vulnerable: wordList(row.vulnerable), moveMaxFeet: int(row.moveMaxFeet),
         // MAPS_2 Part 2: the stat block's name, public (the kind's token picture)
         kind: typeof row.kind === "string" ? row.kind.normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 40) : "" }]));
+    // LEVELING_1: the fight against the place's band budget — reported, refused only when deadly beyond the owner's factor.
+    const budget = opened ? null : checkFightStart(shadow, args, ctx, { encounterId: id, locationId: field.locationId });
     const initiativeOf = new Map(placed.map((row) => [row.entity.id, row.initiative]));
     // Order: initiative totals when given (party first on ties), else the party first as before.
     const ordered = [...participants].sort((a, b) => ((initiativeOf.get(b.id) ?? -99) - (initiativeOf.get(a.id) ?? -99)) || (Number(partyIds.has(b.id)) - Number(partyIds.has(a.id))));
@@ -2488,8 +2495,8 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
     void started;
     const order = fighters.map((row) => `${row.name}${row.combatant.initiative !== null ? ` (${row.combatant.initiative})` : ""}`);
     return ok({ encounterId: id, order, active: (ambusher ?? fighters[0])?.name ?? null, grid: field.grid, mapped: fighters.some((row) => row.placement.x !== null), ...(ambusher ? { opening: ambusher.name } : {}),
-      ...(opened ? { completedOpenedFight: true } : {}) },
-      `Combat begins: ${order.join(", ")}${ambusher ? `; the party's planned opening resolves before initiative: ${ambusher.name} acts first (it does not spend the round-1 action), then next_turn goes to the top of the order` : ""}${opened ? "; the fight this turn's first attack opened is completed — its rolls, damage and log stand (never roll them again)" : ""}`,
+      ...(opened ? { completedOpenedFight: true } : {}), ...(budget ? { budget: budget.value } : {}) },
+      `${budget ? `${budget.line} ` : ""}Combat begins: ${order.join(", ")}${ambusher ? `; the party's planned opening resolves before initiative: ${ambusher.name} acts first (it does not spend the round-1 action), then next_turn goes to the top of the order` : ""}${opened ? "; the fight this turn's first attack opened is completed — its rolls, damage and log stand (never roll them again)" : ""}`,
       null, chip.combatStart(l, participants.map((p) => p.name)));
   }
   reject(active, "No encounter is active.", "Start one with combat start.");
@@ -2733,7 +2740,10 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
   shadow.apply({ family: "encounters", id: active.id, expectedRevision: null, values: { status: "ended", outcome, public_field: fieldJson(field),
     ...(args.summary !== undefined ? { public_summary: str(args.summary) } : {}) } });
   const cardLine = l === "ru" ? `Итог: ${card.rounds} р., нанесено ${card.dealt}, получено ${card.taken}${card.closeCalls.length ? `, на грани: ${card.closeCalls.join(", ")}` : ""}` : `Card: ${card.rounds} rounds, dealt ${card.dealt}, taken ${card.taken}${card.closeCalls.length ? `, close calls: ${card.closeCalls.join(", ")}` : ""}`;
-  return ok({ encounterId: active.id, outcome, card }, `Combat ends: ${outcome}. ${cardLine}`, null, `${chip.combatEnd(l, outcome)} · ${cardLine}`);
+  // LEVELING_1: the fight's XP (its stat blocks', per character), unless the party escaped.
+  const earned = fightXpAtEnd(shadow, ctx, active.id, outcome);
+  return ok({ encounterId: active.id, outcome, card, ...(earned?.xp ? { xp: earned.xp } : {}) }, `Combat ends: ${outcome}. ${cardLine}${earned?.line ?? ""}`, null,
+    `${chip.combatEnd(l, outcome)} · ${cardLine}${earned?.chip ? ` · ${earned.chip}` : ""}`);
 }
 
 // --- holdings --------------------------------------------------------------
@@ -2882,7 +2892,7 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
     reject(/^\d{1,6}$/.test(value), `A clock's value is a whole number (its current position, for example "2"), not text: "${value.slice(0, 60)}".`,
       "Set the clock to a number, or advance it with operation \"advance\" and amount; keep its description in a fact note with the same key.");
   reject(!["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", HIDDEN_LAYER_KEY].includes(key) && !key.startsWith("plan_") && !key.startsWith("act_") &&
-    !key.includes(ARCHIVE_INFIX), "That key is kept by the server.");
+    !key.includes(ARCHIVE_INFIX) && !isLevelingKey(key), "That key is kept by the server.");
   if (kind === "clock") { shadow.setPrivate(kind, key, value); return ok({ kind, key }, "DM note updated"); }
   // Fix run B2 (5): «true since» now; a different text over an open note keeps the old one, closed, under an archive key.
   const previous = parseNoteValue(shadow.privateValue(kind, key));
@@ -3130,6 +3140,7 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "combat": executed = { result: combatTool(candidate, args, ctx) }; break;
       case "holding": executed = { result: holdingTool(candidate, args, ctx) }; break;
       case "dungeon": { const done = dungeonTool(candidate, args, ctx); executed = { result: ok(done.value as unknown as JsonObject, done.summary) }; break; }
+      case "level": executed = { result: levelTool(candidate, args, ctx, call.id.startsWith(`${LEVEL_UP_CALL}:`)) }; break;
       case "finish_turn": executed = finishTurn(candidate, args, ctx); break;
       default: throw new ToolReject(`Unknown tool "${call.name}".`);
     }
