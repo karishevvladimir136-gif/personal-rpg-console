@@ -23,8 +23,8 @@ model; `get_session` reports Opus 5.5 configured and served). Spent **$1.630183 
    - The two language turns scored 4 and 4, against round 2's 5 and 6.
    - They ran 266 and 224 words, against 97 and 46.
    - Item 9's $0.6 allowance covered t1 and t2 only.
-5. **Gates:** typecheck, zero-warning lint and build pass. SUITE_SHORT The stage checks are below. Two things need the owner
-   first:
+5. **Gates pass.** Typecheck, zero-warning lint and build pass. The full suite: 3,611 of 3,639 passed, 0 failed, 28 skipped.
+   Every stage check matches the earlier runs or does better. Two things need the owner first:
    - LOOT_1's migration has the **same version, 202612120101**, as this stage's. One must be renamed at the merge.
    - The playtest campaign's out-of-game 409 still blocks the take-back there.
 
@@ -121,7 +121,13 @@ Screens:
 
 ## Gates and stage checks on the final code
 
-- Typecheck: 0 errors. Lint (`eslint . --max-warnings 0`): 0 problems. Build: passes. Suite: GATES_SUITE.
+- Typecheck: 0 errors. Lint: 0 errors, 0 warnings. Build: passes. It was built from af2994b5, and the app's source is the
+  same on the final code.
+- **The full suite on 8adfec6f** (the last code commit; only this report changed after it): 3,639 tests. 3,611 passed,
+  **0 failed**, 0 cancelled, 28 skipped.
+  - The first full run found one failure, which was mine: `tests/dm-loop-limits.test.mjs` pinned the implicit finish's meta
+    exactly.
+  - Item 5 now lists Oswin, named and present in the narration, in sight. The test expects that since 8adfec6f.
 - `tests/astra-first-startup-gate.test.mjs` passes 6/6. The playtest's gates saw it fail: its stubs lacked the new rewind
   module, and that was fixed in e50bcb67.
 

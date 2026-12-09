@@ -31,7 +31,10 @@ Progress: `docs/runs/play-4-fixes-2-progress.md`. Model: Opus 5.5. Spent $1.6301
   item 9 re-score gave form 4 and 4 against round 2's 5 and 6 (one pass, t1 and t2 only).
 - **Migration:** `202612120101_play_4_fixes_2_rewind.sql` (additive). **LOOT_1's `202612120101_loot_1_ledger.sql` has the same
   version**, so one must be renamed at the merge. Apply to the owner's database only after a fresh full dump.
-- **Gates on the final code:** GATES_LINE
+- **Gates on the final code:**
+  - Typecheck 0 errors, lint 0 problems, build passes.
+  - The full suite on 8adfec6f: 3,611 passed, 0 failed, 28 skipped of 3,639.
+  - Every stage check is as before or better: MAPS_2 24/24; `gl-check` same pixels; MERGE_PLAY_2B Part 2 now 15/15.
 - **Next:** the owner's acceptance. Then the LOOT_1 merge with the rename, then the playtest campaign's out-of-game 409 (the
   take-back rides on it).
 

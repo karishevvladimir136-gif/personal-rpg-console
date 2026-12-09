@@ -17,7 +17,7 @@ Branch `claude/play-4` from 1e0bb61c. Report: [`play-4-fixes-2-report.md`](play-
 | Item 9: the layer's two lines; t1 and t2 re-scored ($0.651) | done, 3 tests; t5 and tc not run | 22c209d7, 40862725, c60fbd58 |
 | Item 10: the fragments curve ($0) | done | 40862725 |
 | Part 3: four live turns ($0.979), screens 8/8 | done | af2994b5 |
-| Part 3: the full suite and the stage checks on the final code | done (report's gates) | — |
+| Part 3: the full suite (3,611 passed, 0 failed) and the stage checks on the final code | done | 8adfec6f |
 | Part 4: the report | done | — |
 
 Spent $1.630183 of $2 ([`costs.md`](play-4-fixes-2/costs.md)).
