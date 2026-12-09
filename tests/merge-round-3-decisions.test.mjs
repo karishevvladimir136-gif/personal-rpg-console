@@ -10,7 +10,7 @@ import { emptyLedger } from "../src/lib/loot/ledger.ts";
 import { parseSeedAnswer } from "../src/lib/loot/seed.ts";
 import { lootSavePayload, parseLootRead } from "../src/lib/loot/records.ts";
 import { askAnswerLine } from "../src/lib/gameplay/asked-check.ts";
-import { plainSearch, searchCheck } from "../src/lib/gameplay/dm-loop/search-first.ts";
+import { plainSearch, searchCheck, searchTarget } from "../src/lib/gameplay/dm-loop/search-first.ts";
 
 const finish = { name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false } };
 const noCheck = async () => ({ untold: [], undeclared: [], costUsdMicros: 0, error: null });
@@ -55,6 +55,21 @@ test("decision 8: the search words — a plain search and a search check are rea
   assert.ok(searchCheck({ skill: "Investigation", reason: "Investigation: the loose stone" }));
   assert.ok(searchCheck({ skill: null, reason: "Perception: anything hidden in the reeds" }));
   assert.ok(!searchCheck({ skill: "Persuasion", reason: "Persuasion: the gate" }));
+});
+
+test("decision 8: what is searched — the body the line names, else the party's room; a filler word never names a body", () => {
+  // MERGE_ROUND_3 Part 5's dry run: «With the two of them dead, I search the scavengers' camp» searched the crossbowman's
+  // body (its label «a scavenger with a crossbow» shared the line's «with»); the camp is the room
+  const thing = (key, where, slot = "trimmings") => ({ key, status: "seeded", slot, where: { levelId: "L1", placeId: null, node: null, foe: null, label: "", ...where } });
+  const things = [thing("bolt", { foe: "scav-2", node: "gallery", label: "a scavenger with a crossbow (the timbered gallery)" }, "foe"),
+    thing("hoard", { node: "gallery", label: "the timbered gallery" })];
+  assert.deepEqual(searchTarget(things, "L1", null, "With the two of them dead, I search the scavengers' camp: the bedrolls, the crates.", "gallery"), { node: "gallery" });
+  assert.deepEqual(searchTarget(things, "L1", null, "I search the crossbow man's body.", "gallery"), { foe: "scav-2" }, "a word of the body's own name still names it");
+  assert.deepEqual(searchTarget(things, "L1", null, "I search the room.", null), {}, "not a dungeon level: the place");
+  // on a dungeon level only the party's room: in a passage (no room) nothing is searched by the server; in the gallery, the gallery
+  assert.equal(searchTarget(things, "L1", null, "I search the scavengers' camp.", null, true), null, "a level is never searched whole");
+  assert.deepEqual(searchTarget(things, "L1", null, "I search the scavengers' camp.", "gallery", true), { node: "gallery" });
+  assert.equal(searchTarget(things, "L1", null, "I search the crossbow man's body.", "store", true), null, "a body in another room is not the party's");
 });
 
 async function seededCampaign() {

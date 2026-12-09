@@ -27,7 +27,13 @@ const SEARCH_CHECK = /investigation|perception|search|расслед|анали�
 export const plainSearch = (line: string) => SEARCH.test(line);
 export const searchCheck = (ask: { skill: string | null; reason: string }) => SEARCH_CHECK.test(`${ask.skill ?? ""} ${ask.reason}`);
 
-const words = (text: string) => text.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4);
+/** Words a body's name and the player's line can share without naming the body (the live proof: «With the two of them
+ * dead, I search the scavengers' camp» named «a scavenger with a crossbow» by its «with»). */
+const FILLER = new Set(["with", "from", "that", "this", "them", "they", "their", "there", "then", "than", "what", "whatever", "when", "where", "which", "while",
+  "have", "into", "onto", "over", "under", "near", "about", "some", "each", "every", "other", "still", "just", "only", "also", "here", "were", "been", "will",
+  "would", "could", "should", "your", "yours", "mine", "dead",
+  "этот", "этого", "эта", "этой", "того", "тот", "чтобы", "потом", "через", "после", "около", "возле", "рядом", "когда", "где", "тоже", "ещё", "уже", "только", "мёртв", "мертвы"]);
+const words = (text: string) => text.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4 && !FILLER.has(word));
 /** The party's room on a dungeon level: the node of the area under the leader's cell. */
 function partyNode(dungeon: ToolContext["dungeon"], here: string): string | null {
   const level = dungeon?.levels.find((row) => row.locationId === here);
@@ -37,15 +43,18 @@ function partyNode(dungeon: ToolContext["dungeon"], here: string): string | null
   return area?.node ?? null;
 }
 
-/** What to search: the body the line names, else the party's room on a level, else the place (null: nothing seeded here). */
-export function searchTarget(things: readonly LootThing[], here: string, parent: string | null, line: string, node: string | null): { foe?: string; node?: string } | null {
+/** What to search: the body the line names, else the party's room on a level, else the place (null: nothing seeded here).
+ * On a dungeon level (`onLevel`) only the party's own room and the bodies in it: a level is never searched whole (the live
+ * proof's dry run: the party in a passage, «search the camp» laid out the ring behind the shut winze door). */
+export function searchTarget(things: readonly LootThing[], here: string, parent: string | null, line: string, node: string | null, onLevel = false): { foe?: string; node?: string } | null {
   const seeded = things.filter((row) => row.status === "seeded");
-  const bodies = seeded.filter((row) => row.where.foe && (row.where.levelId === here || row.where.placeId === here));
+  const bodies = seeded.filter((row) => row.where.foe && (row.where.levelId === here || row.where.placeId === here) && (!onLevel || (!!node && row.where.node === node)));
   const said = new Set(words(line));
   const body = bodies.find((row) => words(row.where.label.replace(/\(.*\)/u, "")).some((word) => said.has(word)));
   if (body) return { foe: body.where.foe! };
   const loose = seeded.filter((row) => !row.where.foe && (row.where.levelId === here || row.where.placeId === here || (!!parent && row.where.placeId === parent && row.slot === "odd")));
   if (node && loose.some((row) => row.where.node === node)) return { node };
+  if (onLevel) return bodies.length ? { foe: bodies[0].where.foe! } : null;
   if (loose.length) return {};
   return bodies.length ? { foe: bodies[0].where.foe! } : null;
 }
@@ -65,7 +74,8 @@ export async function searchFirst(input: { source: RuntimeSource; turn: TurnInpu
   const place = shadow.snapshot.locations.find((row) => row.id === here);
   const parentId = (place?.detail as { parentId?: unknown } | null | undefined)?.parentId;
   const ledger = replayLoot(ctx.loot, ctx.receipts);
-  const target = searchTarget(ledger.things, here, typeof parentId === "string" ? parentId : null, turn.input, partyNode(ctx.dungeon, here));
+  const onLevel = !!ctx.dungeon?.levels.some((row) => row.locationId === here);
+  const target = searchTarget(ledger.things, here, typeof parentId === "string" ? parentId : null, turn.input, partyNode(ctx.dungeon, here), onLevel);
   if (!target) return null;
   const call: DmLoopToolCall = { id: `${SEARCH_FIRST_CALL}:${turn.operationId}`, name: "loot", arguments: { action: "search", ...target } };
   const executed = executeDmLoopTool(shadow, call, { ...ctx, toolCalls: loop.receipts.length, receipts: loop.receipts });
