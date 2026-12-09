@@ -15,7 +15,7 @@ ceiling at $30. Below, «the first session» is turns 1–39 and «the second se
 ## The five lines
 
 1. **Part 0 passes.** `check-turn-1` is merged into play-4 with the owner's three settings. CHECK_TURN_1's checks pass and so do
-   the landing's. Gates on the final code (with PLAY_4_FIXES_2 merged): typecheck 0 errors; lint 0 problems; the full suite and the build are running (GATES_PENDING).
+   the landing's. Gates on the final code (dae01455, with PLAY_4_FIXES_2 merged): typecheck 0 errors; lint 0 problems; build passes; the suite 3,619 tests — 3,586 passed, 2 failed, 3 cancelled, 28 skipped. The 2 failures are `tests/astra-first-startup-gate.test.mjs` (tests 150–151, «Unexpected module ./saves/rewind»): PLAY_4_FIXES_2 item 2 (a10c63e5) added that import to `gameplay-service.ts` and the test's module stubs do not list it — that stage's to fix. The 3 cancelled are `tests/d2a-composition.test.mjs` (the World Lab composer's 1 ms timeout tests, «Promise resolution is still pending but the event loop has already resolved»); they cancel the same way on d876b70b, whose full run passed them earlier today, so no later commit caused them — the test leans on an unreferenced timer and its outcome depends on the moment, not the code. Nothing from this stage is among them.
 2. **Part 1: 48 turns of 50, in two sessions. A dungeon level from turn 47; no fight.** All 48 turns committed through the app's
    own loop.
    - The first session ended at the $22 ceiling after turn 39, at Thorley's farm on the Pit Road.
@@ -636,3 +636,7 @@ place). 415 fit no tally column. Sections 1–3 are the first session's; section
       PLAY_4_FIXES_2.
     - The tally model's quotes are uneven: for example, it took Dunne's words for the hero's on turn 36. The counts are a guide;
       the quotes settle them.
+14. **Two gate failures and three cancellations, none from this stage.** `tests/astra-first-startup-gate.test.mjs` fails twice on
+    «Unexpected module ./saves/rewind»: PLAY_4_FIXES_2's rewind import needs adding to that test's stub list. Three World Lab composer
+    timeout tests in `tests/d2a-composition.test.mjs` were cancelled, and they cancel the same way on the earlier commit that passed
+    them. They should await the abort rather than lean on a 1 ms unreferenced timer.
