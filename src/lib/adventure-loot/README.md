@@ -1,3 +1,8 @@
+> **Older loop (Astra) — retired for the DM loop.** The DM loop's loot is `src/lib/loot/` (and its leveling is
+> `src/lib/leveling/`); this module belongs to the older `astra-primary-v1` campaigns. Nothing here is deleted. The DM
+> loop imports nothing from it directly; `runtime.ts` (with its state, public and validation files) reaches it only
+> through `dm-loop/shadow.ts` → `astra-ordered-effects.ts` → `astra-mechanics.ts` → `mechanics/resolve.ts` (MERGE_ROUND_3 seam 6).
+
 # Bounded loot integration adapter
 
 This server-side leaf returns ordinary `LoopPlan` values. It never commits, calls

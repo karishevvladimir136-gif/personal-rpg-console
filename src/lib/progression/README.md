@@ -1,3 +1,8 @@
+> **Older loop (Astra) — retired for the DM loop.** The DM loop's leveling is `src/lib/leveling/` (and its loot is
+> `src/lib/loot/`); this module belongs to the older `astra-primary-v1` campaigns. Nothing here is deleted. The DM loop
+> imports one thing directly, `settlement-core.ts` (`settledItemTransfer`, in `dm-loop/execute.ts`); `planning.ts` reaches
+> it only through `dm-loop/shadow.ts` → `astra-ordered-effects.ts` → `astra-settlement.ts` (MERGE_ROUND_3 seam 6).
+
 # Bounded reward and progression planning
 
 These server-only pure functions consume an authorized `LoopContext` and fenced

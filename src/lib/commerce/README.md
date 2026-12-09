@@ -1,3 +1,8 @@
+> **Older loop (Astra) — retired for the DM loop.** The DM loop's loot and money are `src/lib/loot/` (and its leveling
+> `src/lib/leveling/`); this module belongs to the older `astra-primary-v1` campaigns. Nothing here is deleted. The DM
+> loop imports nothing from it directly; `validation.ts` reaches it only through `adventure-loot/runtime.ts` (see that
+> README) (MERGE_ROUND_3 seam 6).
+
 # Commerce authority
 
 This server-only domain reuses `Entity.resources`, canonical `Item` and `Storage`
