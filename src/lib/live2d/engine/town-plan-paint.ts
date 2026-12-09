@@ -42,7 +42,7 @@ const THEME_WORDS: Record<TownTheme, string> = {
 };
 const KIND_WORDS: Partial<Record<PlaceKind, string>> = {
   square: "the square", market: "the market square", inn: "an inn", temple: "a church", hall: "a public hall", guild: "a guild hall", office: "an office building",
-  bank: "a bank", yard: "a yard", basin: "the canal basin", quay: "a quay", dock: "a dock", warehouse: "a warehouse", bridge: "the bridge", lighthouse: "a lighthouse on its rock",
+  bank: "a bank", yard: "a yard", basin: "the canal basin", quay: "a quay", dock: "a dock", warehouse: "a warehouse", bridge: "the bridge", viaduct: "the railway viaduct", lighthouse: "a lighthouse on its rock",
   gate: "a town gate", road: "the road out of town", mill: "a mill", mine: "a mine head", station: "the railway station", manor: "a manor house", castle: "the castle",
   barracks: "barracks", workshop: "a workshop", works: "the works", smithy: "a smithy", park: "a park", tower: "a tower", school: "a school", hospital: "a hospital",
   prison: "a prison", shop: "a shop", house: "a house", building: "a building",

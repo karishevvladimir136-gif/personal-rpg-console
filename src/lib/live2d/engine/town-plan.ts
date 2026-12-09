@@ -441,7 +441,10 @@ function placeLots(net: Network, districts: PlanDistrict[], places: readonly Pla
         continue;
       }
     }
-    const own = (["basin", "bridge", "lighthouse", "gate", "castle", "yard", "quay"] as PlaceKind[]).includes(place.kind) ? special(place.kind)
+    // a viaduct (or a «bridge» the seed named a viaduct) stands on the rail's crossing, not on a street lot
+    const viaduct = place.kind === "viaduct" || (place.kind === "bridge" && /viaduct|виадук/iu.test(place.name));
+    const own = viaduct ? special("viaduct")
+      : (["basin", "bridge", "lighthouse", "gate", "castle", "yard", "quay"] as PlaceKind[]).includes(place.kind) ? special(place.kind)
       : place.kind === "works" || place.kind === "mill" ? special("works") : null;
     if (own) { take(place, own, nearestWalk(g, centreOf(own)), district); continue; }
     // A lot on a street: in its district, by the place it stands near, by the square / the water / the rail / the hill
@@ -455,7 +458,7 @@ function placeLots(net: Network, districts: PlanDistrict[], places: readonly Pla
       if (near) score -= dist(c, centreOf(near.rect)) * 2.2;
       if (NEAR_SQUARE.includes(place.kind)) score -= dist(c, sq) * (place.kind === "inn" || place.kind === "market" ? 1.6 : 0.6);
       if (NEAR_WATER.includes(place.kind) && waterTiles.length) score -= nearest(c, waterTiles) * 1.5;
-      if (INDUSTRY.includes(place.kind) && railTiles.length) score -= nearest(c, railTiles) * 1.2;
+      if ((INDUSTRY.includes(place.kind) || viaduct) && railTiles.length) score -= nearest(c, railTiles) * (viaduct ? 3 : 1.2);
       if (HIGH.includes(place.kind)) score -= c.y * 0.9;
       // keep lots apart a little, and off the very edge
       for (const l of lots) if (dist(c, centreOf(l.rect)) < 5) score -= 12;
@@ -509,6 +512,8 @@ export function planTown(input: PlanInput): TownPlan {
     : walledCity(r, input.size, water);
   if (!net.special.bridge?.length) net.special.bridge = components(net.g, TILE.bridge);
   if (!net.special.quay?.length) net.special.quay = components(net.g, TILE.quay).filter((rect) => rect.w * rect.h >= 3);
+  // MERGE_ROUND_2 decision 16: the rail's crossing over the water is the viaduct's own lot
+  if (!net.special.viaduct?.length) net.special.viaduct = components(net.g, TILE.viaduct);
   const districts: PlanDistrict[] = (input.districts.length ? input.districts : [{ key: "a", name: "", side: "centre" as TownSide }])
     .map((d) => ({ ...d, zone: zoneOf(d.side, input.theme, net.water) }));
   const lots = placeLots(net, districts, input.places);

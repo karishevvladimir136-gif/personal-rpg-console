@@ -110,3 +110,30 @@ test("decision 14: the proof's three lines name «Gull Rock Lighthouse» — the
   assert.equal(narrationNamesPlace("За мостом начинается Угольный рынок.", "Угольный рынок"), true);
   assert.equal(narrationNamesPlace("Баржи ждут у Угольного.", "Угольный рынок", ["Железный мост"]), true, "RU: the kind word dropped, said as a name");
 });
+
+// ---- decision 16: the viaduct kind takes the rail crossing's lot (TOWN_SEED_1's small fix) ----------------------------
+
+test("decision 16: a viaduct stands on the rail's crossing over the river — as its own kind, or as the «bridge» the proof's seed called it", async () => {
+  const { planTown, planJoined, tileAt, TILE } = await import("../src/lib/live2d/engine/town-plan.ts");
+  const { kindFromName, PLACE_KINDS } = await import("../src/lib/gameplay/dm-loop/town-detail.ts");
+  assert.ok(PLACE_KINDS.includes("viaduct"), "the seed may name the kind");
+  assert.equal(kindFromName("Ironmouth Railway Viaduct"), "viaduct");
+  assert.equal(kindFromName("Железнодорожный виадук"), "viaduct");
+  assert.equal(kindFromName("The Iron Bridge"), "bridge");
+  const middle = (lot) => ({ x: lot.rect.x + Math.floor((lot.rect.w - 1) / 2), y: lot.rect.y + Math.floor((lot.rect.h - 1) / 2) });
+  for (const kind of ["bridge", "viaduct"]) {
+    // the proof town (TOWN_SEED_1 Part 4): the seed called «Ironmouth Railway Viaduct» a bridge
+    const plan = planTown({ seed: `viaduct-${kind}`, theme: "river_port", size: "medium",
+      districts: [{ key: "q", name: "The Quays", side: "riverside" }, { key: "y", name: "Yard Row", side: "west" }, { key: "m", name: "Market Ward", side: "centre" }, { key: "h", name: "Chapel Hill", side: "uphill" }],
+      places: [{ id: "yard", name: "Number Four Yard", kind: "yard", district: "y", near: null }, { id: "ex", name: "Coal Exchange", kind: "market", district: "m", near: null },
+        { id: "rock", name: "Gull Rock Lighthouse", kind: "lighthouse", district: "q", near: null }, { id: "via", name: "Ironmouth Railway Viaduct", kind, district: "h", near: null },
+        { id: "br", name: "The Iron Bridge", kind: "bridge", district: "m", near: null }, { id: "inn", name: "The Anchor Inn", kind: "inn", district: "m", near: null },
+        { id: "road", name: "Ironmouth Road", kind: "road", district: "h", near: null }] });
+    const lot = (id) => plan.lots.find((row) => row.placeId === id);
+    const at = middle(lot("via"));
+    assert.equal(tileAt(plan, at.x, at.y), TILE.viaduct, `${kind}: the viaduct's stop is on the viaduct, not at a road's end`);
+    const bridge = middle(lot("br"));
+    assert.equal(tileAt(plan, bridge.x, bridge.y), TILE.bridge, `${kind}: the road bridge keeps the bridge`);
+    assert.deepEqual(planJoined(plan), { ok: true, cut: [] }, `${kind}: every door still reaches the square`);
+  }
+});

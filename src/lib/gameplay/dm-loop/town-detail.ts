@@ -12,7 +12,7 @@ export type TownSide = typeof TOWN_SIDES[number];
 /** What a seeded place is, for its lot on the plan (the inn on the square, the office by the yard by the basin). */
 export const PLACE_KINDS = [
   "square", "market", "inn", "temple", "hall", "guild", "office", "bank", "yard", "basin", "quay", "dock", "warehouse",
-  "bridge", "lighthouse", "gate", "road", "mill", "mine", "station", "manor", "castle", "barracks", "workshop", "works",
+  "bridge", "viaduct", "lighthouse", "gate", "road", "mill", "mine", "station", "manor", "castle", "barracks", "workshop", "works",
   "smithy", "park", "tower", "school", "hospital", "prison", "shop", "house", "building",
 ] as const;
 export type PlaceKind = typeof PLACE_KINDS[number];
@@ -81,7 +81,7 @@ export function currentSettlement(snapshot: Pick<CampaignSnapshot, "locations" |
 
 const KIND_WORDS: [PlaceKind, RegExp][] = [
   ["lighthouse", /lighthouse|light ?house|маяк/u], ["inn", /\b(inn|tavern|alehouse|pub|hostel|lodging)|трактир|таверн|корчм|постоял/u],
-  ["temple", /chapel|church|temple|shrine|abbey|cathedral|bethel|часовн|церк|храм|собор|монастыр/u], ["bridge", /bridge|мост/u],
+  ["temple", /chapel|church|temple|shrine|abbey|cathedral|bethel|часовн|церк|храм|собор|монастыр/u], ["viaduct", /viaduct|виадук/u], ["bridge", /bridge|мост/u],
   ["market", /market|exchange|bazaar|рынок|базар|ярмар/u], ["square", /square|plaza|green|площад/u], ["basin", /basin|harbour|harbor|бассейн|гавань/u],
   ["quay", /quay|wharf|pier|jetty|пристан|причал|набережн/u], ["dock", /dock|slip|верф|док/u], ["warehouse", /warehouse|store ?house|склад|амбар/u],
   ["office", /office|counting|контор|бюро|управлени/u], ["station", /station|halt|вокзал|станци/u], ["gate", /gate|ворот/u],
