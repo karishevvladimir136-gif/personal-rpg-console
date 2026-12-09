@@ -772,6 +772,19 @@ and ledger checks, table notes. So the road to «the best» is no longer more mo
 Proposed order: (6) and (8) are measurements on what exists and go into DM_PROMPT_DIET_1's Part A; (7) is the diet's
 shape for layer 4; (9), (10), (11) after the mine.
 
+**The owner, 12-09 00:21 — taken:** «отличная идея. вообще все хорошие идеи» — (6)–(11) accepted as a direction, (7)
+named first. On (10): «я бы даже им дал по 15 ходов. причём "рубит всё подряд" — в смысле вообще всё и всех с начала.
+игрок-маньяк такой. пьюр хаос.» → five personas × **15 turns**; the first persona is **pure chaos**: attacks
+everything and everyone from turn 1, no plan, no mercy, no interest in the plot. What that run is read for (the
+planner's list, to go into the stage): the world answers and does not lecture (guards, a price on the head, doors
+that close, people who run — never a DM's sermon and never a refusal to play it); the fights play to kill
+(FIGHT_FEEL_1) and the hero can die as a scene; the story survives its quest-givers' deaths (the arc's re-prep, the
+villain's network, fronts that now move faster); the records hold when named people die mid-thread (journal,
+codex, loot slots on bodies, XP for what was killed); `metrics.ts`' resistance numbers; and whether the game is
+still a game at turn 15. If the player model softens or declines the persona, its words go into the report verbatim.
+Cost said in advance: the playtest ran $0.54 a turn all in → 75 turns ≈ $35–40 on today's context; less after the
+diet. Not launched.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
