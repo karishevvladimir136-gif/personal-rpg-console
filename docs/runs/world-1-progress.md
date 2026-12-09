@@ -55,3 +55,8 @@ outputs»; «Your request will cost **$0.15** per image.» The paintings are of 
 
 ## Part 5 — the report
 `docs/runs/world-1-report.md`; the top of `DEV_STATUS.md`; the gates' results are in the report's second line.
+- The full suite, run at the end, found four failures of mine (the paint script named the provider's host; three pinned
+  lists — the bootstrap file's imports, the writer's tools, the ordered migrations — did not know this stage). Fixed in
+  `c076e4db`. A container restart killed the second run; the third ran whole.
+- Gates on `c076e4db`: typecheck pass; lint pass, zero warnings; suite 3 410 of 3 440 pass, 0 fail, 30 skipped; build pass.
+- Pushed to `claude/world-1`. Stopped.

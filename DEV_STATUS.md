@@ -26,6 +26,7 @@ Branch `claude/world-1` from `origin/claude/play-3`. **Owner acceptance pending.
 - **Part 4, the painter and the show: pass, with one gap.**
   - The painter keeps the coastline (98 %) and the ranges but invents cities and rivers. The engine's own drawing stays.
   - From «Play» to the world's first picture: 155 s on a campaign made by the wizard. That campaign has no town yet, so the run shows two levels; the three levels are proven on synthetic records.
+- **Gates on `c076e4db`:** typecheck, lint (zero warnings) and build pass; the full suite 3,410 of 3,440 pass, 0 fail, 30 skipped.
 - **Next:** the owner's look at the world; whether the build stays automatic at «Play»; the meeting with TOWN_SEED_1, MAPS_2 and SHADER_DIET_2.
 
 ## MERGE_ROUND_1 — round 1 in one branch (`claude/play-3`) — 2026-12-08
