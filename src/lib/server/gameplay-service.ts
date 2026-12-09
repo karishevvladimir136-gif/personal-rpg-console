@@ -421,7 +421,7 @@ export async function submitTurn(campaignId: string, value: unknown) {
         if (!pins.some((pin) => pin.text.trim() === text)) await dossier.pin(text);
       },
       // PLAY_4_FIXES_2 item 2: «take it back» loads the save from before the last game turn.
-      rewindTurn: async (_asked, note) => rewindLastGameTurn(user.id, campaignId, (await store.readPlay(campaignId)).turns, note) });
+      rewindTurn: async (asked, note) => rewindLastGameTurn(user.id, campaignId, (await store.readPlay(campaignId)).turns, note, undefined, asked.operationId) });
   }
   return runTurn(input, {
     store,

@@ -34,6 +34,8 @@ export const SINCE_PLAY_2B = [
   "202612120103_leveling_1_public_turn.sql",
   // MERGE_ROUND_3 Part 2 seam 5: saves carry the loot ledger (and the rewind point the dungeon's and the loot's save).
   "202612120104_merge_round_3_loot_saves.sql",
+  // MERGE_ROUND_3 Part 2 decision 10: a take-back carries the DM's answer over as one line on the restored timeline.
+  "202612120105_merge_round_3_take_back_line.sql",
 ];
 
 test("no two migration files share a version", () => {
@@ -55,6 +57,6 @@ test("play-2b's 103 migrations are on disk unchanged, and none after them sorts 
 
 test("the list pinned here is the list on disk, in file order (sixteen since play-2b, plus Part 2's)", () => {
   assert.deepEqual(files.slice(PLAY_2B.count), SINCE_PLAY_2B);
-  assert.equal(SINCE_PLAY_2B.length, 17);
+  assert.equal(SINCE_PLAY_2B.length, 18);
   assert.deepEqual([...SINCE_PLAY_2B].sort(), SINCE_PLAY_2B, "in file order");
 });
