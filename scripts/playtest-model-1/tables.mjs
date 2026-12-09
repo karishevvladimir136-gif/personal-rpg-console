@@ -55,9 +55,14 @@ function flags(row) {
 }
 const kindWord = (kind) => (kind === "line" ? "" : kind === "roll" ? "**Roll** " : kind === "council" ? "**Council** " : kind === "chip" ? "**Chip** " : kind.startsWith("scripted") ? "**Script → mine** " : kind.startsWith("script fallback") ? "**Script fallback** " : `${kind} `);
 
+// the second session (the owner, 12-08 23:49): from the turn after the table's out-of-game word
+const tableWord = existsSync(path.join(dir, "table-word.json")) ? JSON.parse(readFileSync(path.join(dir, "table-word.json"), "utf8")) : null;
+const split = tableWord ? tableWord.after + 1 : null;
+
 // ---- the turn table ----
 const table = ["| Turn | What the player did | Check asked · rolled | Fight | Level | The player's note on the turn | The tally's flags |", "|---|---|---|---|---|---|---|"];
 for (const t of turns) {
+  if (split && t.n === split) table.push(`| — | **Out of game, the table's word** (the second session begins): ${cell(tableWord.word, 160)} | — | | | ${tableWord.pinned ? "the app's out-of-game question answered HTTP 409 and stayed pending (no model call; cancelled with the app's Cancel); the word went to the DM as an owner-pinned fact" : "the DM answered out of game; the story did not move"} | |`);
   const dm = t.dm ?? {};
   const asked = dm.askedCheck ? `asked: ${cell(dm.askedCheck.reason, 60)}` : "";
   const rolled = (dm.checks ?? []).map((c) => `${cell(c.reason ?? c.kind, 40)} ${c.total}${c.dc != null ? ` vs ${c.dc}` : ""} ${c.success ? "✓" : "✗"}`).join("; ");
@@ -68,9 +73,10 @@ writeFileSync(path.join(dir, "table.md"), `# The turn table\n\nOne row per DM tu
 
 // ---- the tally, per turn and in total ----
 const rows = tally.turns.filter((row) => !row.error);
+function totalsOf(rows) {
 const sum = (fn) => rows.reduce((total, row) => total + (fn(row) ?? 0), 0);
 const mean = (fn) => { const values = rows.map(fn).filter((v) => typeof v === "number"); return values.length ? values.reduce((a, b) => a + b, 0) / values.length : null; };
-const totals = {
+return {
   turns: rows.length,
   form: mean((r) => r.language.form), meanWords: mean((r) => r.language.shape.meanWords), simple: mean((r) => r.language.shape.simpleShare),
   fragments: sum((r) => r.language.shape.fragments), speech: sum((r) => r.language.speechWhole), idiom: sum((r) => r.language.idiom), dialect: sum((r) => r.language.dialect),
@@ -82,6 +88,9 @@ const totals = {
   asked: rows.filter((r) => r.items.detail.askedCheck).length, closed: rows.filter((r) => r.items.detail.closed).length, withChips: rows.filter((r) => r.items.detail.chips.length).length,
   tallyUsd: sum((r) => r.usd),
 };
+}
+const totals = totalsOf(rows);
+const sessions = split ? [[`turns 1–${split - 1}`, totalsOf(rows.filter((r) => r.n < split))], [`turns ${split}–${Math.max(...rows.map((r) => r.n))}`, totalsOf(rows.filter((r) => r.n >= split))]] : [];
 const pct = (x) => (x == null ? "—" : `${Math.round(x * 100)} %`);
 const fix = (x, d = 1) => (x == null ? "—" : x.toFixed(d));
 const perTurn = ["| Turn | Form | Mean words · simple · fragments | Visual + / − | Specific resolved / named | Speech · idiom · dialect | Words | Intensifiers | Told | Ten items (count) |", "|---|---|---|---|---|---|---|---|---|---|"];
@@ -112,12 +121,13 @@ const mr2 = [
   ["(e), MERGE_ROUND_2", "5.00", "10.1", "75 %", rate(1, 4), rate(0, 4), rate(1, 4), "+1.00 / −0.50", "86 % (37/43)", "122", "1 of 2", "—"],
   ["(e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1", "4.50", "12.6", "59 %", rate(0, 4), rate(0, 4), rate(3, 4), "+1.75 / −0.25", "79 % (37/47)", "108", "2 of 3", "—"],
 ];
-const n = totals.turns;
-const ours = [`**this run**`, fix(totals.form, 2), fix(totals.meanWords), pct(totals.simple), rate(totals.speech, n), rate(totals.idiom, n), rate(totals.dialect, n),
-  `+${(totals.visualFor / n).toFixed(2)} / −${(totals.visualAgainst / n).toFixed(2)}`, `${pct(totals.resolved / Math.max(1, totals.named))} (${totals.resolved}/${totals.named})`, fix(totals.words, 0), `${totals.told} of ${totals.rolls}`, String(totals.intensifiers)];
+const oursOf = (label, t) => { const n = t.turns; return [label, fix(t.form, 2), fix(t.meanWords), pct(t.simple), rate(t.speech, n), rate(t.idiom, n), rate(t.dialect, n),
+  `+${(t.visualFor / n).toFixed(2)} / −${(t.visualAgainst / n).toFixed(2)}`, `${pct(t.resolved / Math.max(1, t.named))} (${t.resolved}/${t.named})`, fix(t.words, 0), `${t.told} of ${t.rolls}`, String(t.intensifiers)]; };
+const ours = [oursOf(`**this run${split ? ", all turns" : ""}**`, totals), ...sessions.map(([label, t]) => oursOf(`this run, ${label}`, t))];
 const compare = ["| Rows (MERGE_ROUND_2: 4 synthetic turns each) | Mean form | Mean sentence (words) | Simple | Speech fragments / turn | Idiom / turn | Dialect / turn | Visual / turn | Specific resolved | Words / turn | Told outcome | Intensifiers |", "|---|---|---|---|---|---|---|---|---|---|---|---|",
-  ...[...mr2, ours].map((row) => `| ${row.join(" | ")} |`)];
-const itemsTable = ["| Item | Count | Turns with it |", "|---|---|---|", ...Object.entries(ITEM_LABEL).map(([key, label]) => `| ${label} | ${totals.items[key]} | ${totals.itemTurns[key]} of ${totals.turns} |`)];
+  ...[...mr2, ...ours].map((row) => `| ${row.join(" | ")} |`)];
+const itemsTable = [`| Item | Count | Turns with it |${sessions.map(([label]) => ` ${label} |`).join("")}`, `|---|---|---|${sessions.map(() => "---|").join("")}`,
+  ...Object.entries(ITEM_LABEL).map(([key, label]) => `| ${label} | ${totals.items[key]} | ${totals.itemTurns[key]} of ${totals.turns} |${sessions.map(([, t]) => ` ${t.items[key]} in ${t.itemTurns[key]} of ${t.turns} |`).join("")}`)];
 writeFileSync(path.join(dir, "tally.md"), `# The tally
 
 The tally model (the small model pass 3 used) read every DM turn twice, through the run's door (OpenRouter pinned to Anthropic):
@@ -166,7 +176,7 @@ From the two ledgers: the app's door preload (every DM call) and the run's door 
   - Campaign creation and the world sheet before turn 1: $${(appTotal - appTurnsUsd).toFixed(4)}. This includes background work between turns that fell outside a turn's window.
   - The turns' windows: $${appTurnsUsd.toFixed(4)}.
 - **The run:** ${Object.entries(byPart).map(([k, v]) => `${k} $${v.toFixed(4)}`).join(" · ")}.
-- **Total: $${(appTotal + Object.values(byPart).reduce((a, b) => a + b, 0)).toFixed(4)}** of the $22 ceiling (the owner's, from 12-08 21:57; $16 before it).
+- **Total: $${(appTotal + Object.values(byPart).reduce((a, b) => a + b, 0)).toFixed(4)}** of the $30 ceiling (the owner's, from 12-08 23:49; $22 from 12-08 21:57, $16 before that).
 - Providers seen: ${providers.join(", ") || "—"}. Refused or stopped calls: ${refused.length}.
 
 ${costRows.join("\n")}

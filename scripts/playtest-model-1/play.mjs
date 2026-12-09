@@ -159,16 +159,17 @@ if (args.includes("--close")) {
   const { play, snap, dungeon } = await read();
   const last = storyTurns(play).at(-1);
   const screen = screenOf({ turn: last, snap, play, dungeon });
+  const closeOut = opt("--close-out", "closing-feedback.md");
   const notes = await askPlayer(screen, `Turn ${state.turnsDone} — the game master answered.`, `notes ${state.turnsDone}`);
   writeNotes(state.turnsDone, notes);
-  const header = "The session ends here; the game is over for today. Out of game now, to the people who make this app, in your own words: what was good, what was wrong, what would you change first — and the five moments of the game that stayed with you. Write as much as you like; no side-file format this time.";
+  const header = `The ${closeOut === "closing-feedback.md" ? "" : "second "}session ends here; the game is over for today. Out of game now, to the people who make this app, in your own words: what was good, what was wrong, what would you change first — and the five moments of the game that stayed with you. Write as much as you like; no side-file format this time.`;
   state.messages.push({ role: "user", text: header });
   const reply = await door.ask({ model: MODELS.opus, system: [{ type: "text", text: PLAYER_SYSTEM, cache_control: { type: "ephemeral" } }],
     messages: state.messages.map((m, i) => ({ role: m.role, content: [{ type: "text", text: m.text, ...(i === state.messages.length - 1 ? { cache_control: { type: "ephemeral" } } : {}) }] })),
-    maxTokens: 2500, reserve: 0.25, label: "closing feedback" });
+    maxTokens: Number(opt("--close-tokens", "2500")), reserve: 0.4, label: `closing feedback (${closeOut})` });
   state.messages.push({ role: "assistant", text: reply.text });
   save();
-  writeFileSync(`${out}/closing-feedback.md`, `# The player's closing feedback (asked once, after turn ${state.turnsDone})\n\n> ${header}\n\n${reply.stopReason === "refusal" ? "REFUSAL (verbatim):\n\n" : ""}${reply.text.trim()}\n`);
+  writeFileSync(`${out}/${closeOut}`, `# The player's closing feedback (${closeOut === "closing-feedback.md" ? "asked once" : "asked once more"}, after turn ${state.turnsDone})\n\n> ${header}\n\n${reply.stopReason === "refusal" ? "REFUSAL (verbatim):\n\n" : ""}${reply.text.trim()}\n`);
   log(`closing feedback written (${reply.usd} USD)`);
   process.exit(0);
 }
@@ -178,6 +179,48 @@ function writeNotes(after, notes) {
 }
 if (!existsSync(`${out}/side-file.md`)) writeFileSync(`${out}/side-file.md`, `# The player's side file\n\nThree lines after every turn (turn 0 is the opening), as the player wrote them. The player was told only to play and to keep this file.\n`);
 if (!existsSync(`${out}/transcript.md`)) writeFileSync(`${out}/transcript.md`, `# Transcript\n\nThe player's lines and the DM's public turns, as the screen showed them.\n`);
+
+// The owner (12-08 23:49): the push toward the mine comes as an out-of-game word from the table, not as the player's
+// line. It goes to the DM as an out-of-game turn (the composer's «A question outside the story»: the campaign's own
+// model answers, the story does not move), and to the player, marked out of game, at the head of its next screen.
+const TABLE_WORD = opt("--table-word", null);
+let resumeHeader = null;
+if (TABLE_WORD && !state.tableWord) {
+  const before = await read();
+  const sentAt = new Date().toISOString();
+  log(`table word → out of game: ${TABLE_WORD.slice(0, 160)}`);
+  const sent = await sendTurn(before.play, TABLE_WORD, "ooc", null);
+  const after = await read();
+  const turn = sent.result && sent.result.id ? sent.result : (after.play.turns ?? []).find((t) => t.id === sent.operationId) ?? null;
+  const answer = (turn?.narration ?? turn?.told ?? "").trim();
+  const appUsd = ledgerRows(appLedger).filter((r) => r.at >= sentAt).reduce((sum, r) => sum + (r.usd ?? 0), 0);
+  state.tableWord = { after: state.turnsDone, word: TABLE_WORD, answer, status: turn?.status ?? null, appUsd: Number(appUsd.toFixed(6)) };
+  writeFileSync(`${out}/table-word.json`, JSON.stringify({ ...state.tableWord, steps: sent.steps, operationId: sent.operationId,
+    diff: diff(records(before.snap, before.play, before.dungeon), records(after.snap, after.play, after.dungeon)) }, null, 1) + "\n");
+  appendFileSync(`${out}/transcript.md`, `\n## Out of game, after turn ${state.turnsDone} — the table's word (the second session begins)\n\n> ${TABLE_WORD}\n\n${answer || `(no answer; status ${turn?.status ?? "unknown"})`}\n`);
+  appendFileSync(`${out}/turns.costs.jsonl`, JSON.stringify({ n: `ooc after ${state.turnsDone}`, appUsd: state.tableWord.appUsd, dmTurnUsd: turn?.stats?.costUsd ?? null, playerUsd: 0 }) + "\n");
+  save();
+  log(`table word answered: ${turn?.status ?? "?"}; app $${appUsd.toFixed(4)}`);
+}
+// Run 2 (12-09): the out-of-game question answered 409 and stayed pending, with no model call. After the claim, the
+// server's own timeline check failed: the turn's stored source carried no timeline fence, which the game turns' sources
+// do. The turn was cancelled through the app's own Cancel. The word then goes to the DM as an owner-pinned fact (the
+// dossier's pin, which the DM sees on every turn) and to the player at the head of its next screen.
+const TABLE_PIN = opt("--table-word-pin", null);
+if (TABLE_PIN && state.tableWord && state.tableWord.status !== "committed" && !state.tableWord.pinned) {
+  await call(`/api/campaigns/${cid}/dossier`, { action: "pin", text: TABLE_PIN });
+  const pins = (await call(`/api/campaigns/${cid}`)).campaign?.pinned_facts ?? [];
+  const pin = pins.find((row) => row.text === TABLE_PIN) ?? null;
+  if (!pin) throw new Error("the table's word was not pinned");
+  state.tableWord = { ...state.tableWord, outOfGame: "HTTP 409; the turn stayed pending (no model call) and was cancelled through the app's own Cancel",
+    pinned: { text: TABLE_PIN, id: pin.id ?? null, at: new Date().toISOString() } };
+  const file = `${out}/table-word.json`;
+  writeFileSync(file, JSON.stringify({ ...JSON.parse(readFileSync(file, "utf8")), outOfGame: state.tableWord.outOfGame, pinned: state.tableWord.pinned }, null, 1) + "\n");
+  appendFileSync(`${out}/transcript.md`, `\nThe out-of-game question answered HTTP 409 and stayed pending: the DM never saw it, and no model was called. It was cancelled with the app's own Cancel. The table's word went to the DM as a pinned fact instead, which the DM sees on every turn:\n\n> ${TABLE_PIN}\n`);
+  save();
+  log(`table word pinned for the DM (the out-of-game question answered 409): ${TABLE_PIN.slice(0, 120)}`);
+}
+if (state.tableWord && !state.tableWordShown) resumeHeader = `The next session begins where the last one stopped. A word from the table, out of game — the game master has it too: «${state.tableWord.word}»${state.tableWord.answer ? `\n\nThe game master answered the table, out of game: «${state.tableWord.answer}»` : ""}\n\nThe screen:`;
 
 while (state.turnsDone < TURNS) {
   const n = state.turnsDone + 1;
@@ -192,10 +235,11 @@ while (state.turnsDone < TURNS) {
   if (spent.app + worst > APP_GUARD) { log(`stop before turn ${n}: the app has spent ${spent.app.toFixed(4)}; the next turn's worst case ${worst.toFixed(2)} would pass the app's guard ${APP_GUARD}`); break; }
   if (spent.app + spent.run + worst + KEEP_FOR_PART_2 > CEILING) { log(`stop before turn ${n}: ${(spent.app + spent.run).toFixed(4)} spent; the next turn's worst case ${worst.toFixed(2)} and Part 2's ${KEEP_FOR_PART_2} would pass ${CEILING}`); break; }
   let reply;
-  try { reply = await askPlayer(screen, n === 1 ? "The game begins. The screen:" : `Turn ${n - 1} — the game master answered. The screen:`, `turn ${n}`); }
+  try { reply = await askPlayer(screen, n === 1 ? "The game begins. The screen:" : resumeHeader ?? `Turn ${n - 1} — the game master answered. The screen:`, `turn ${n}`); }
   catch (error) { log(`player call failed before turn ${n}: ${error.message}`); if (error.stop || error.ceiling) break; throw error; }
   if (reply.refusal) { log(`the player refused (verbatim): ${reply.refusal}`); writeFileSync(`${out}/player-refusal.txt`, reply.refusal); break; }
-  writeNotes(n - 1, reply);
+  writeNotes(resumeHeader ? `${n - 1} (read again when the second session began)` : n - 1, reply);
+  if (resumeHeader) { resumeHeader = null; state.tableWordShown = true; }
   save();
 
   // What goes in: the Roll click, the council, a chip, the scripted nudge to the mine, or the player's line as typed.

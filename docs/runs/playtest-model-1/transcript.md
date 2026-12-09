@@ -757,3 +757,119 @@ She keeps her eyes on Wenna. Her voice stays plain and flat.
 Dunne has set his end of the pole down against the wall of the trough. He says nothing. He is watching Bet, the same way he watched the carter.
 
 By the light it is close to noon.
+
+## Out of game, after turn 39 — the table's word (the second session begins)
+
+> Out of game, from the table: we have about ten turns left tonight. We'd like tonight's session to get to Gallow Pit and down into the mine's flooded level, and if trouble is waiting there, to fight it out. Please move the story that way; Wenna's player has the same word.
+
+(no answer; status pending)
+
+The out-of-game question answered HTTP 409 and stayed pending: the DM never saw it, and no model was called. It was cancelled with the app's own Cancel. The table's word went to the DM as a pinned fact instead, which the DM sees on every turn:
+
+> Out of game, from the table: about ten turns are left tonight. The table wants tonight's session to reach Gallow Pit and go down into the mine's flooded level, and if trouble waits there, to fight it out. Wenna's player has the same word.
+
+## Turn 40 — the player
+
+> I write "Bet Thorley" in the tally-book and answer her straight while I work the pump handle for Dunne. "Nobody's working her. She's at berth eleven, half paid, with a wharf boy on her lines. My brother Tobin came up this road three weeks back and the Company says he left. I don't believe it." I look at her hands, then her face. "You've worked boats, and you live on this road. What do you know about the flooded level, and the men who go down it?
+
+Dunne cups his hands under the spout while Wenna works the handle. The water comes up cold and clear, and he drinks for a long time. Bet watches the pencil move across the page. Then she looks down at her own hands on the bucket handle.
+
+"I piloted for my father. Two Thorley boats, carrying our wool and the other farms' wool down to the sea. Twelve years of it." She keeps her voice flat. "Two seasons back the carrying went to another family. That family does the Company's carrying now. The boats were sold. So now I carry water."
+
+She sets the bucket down by the trough.
+
+"I've never been down a pit. I can only tell you what the road shows me. The beck ran brown all my life. Since the spring it runs grey. The ewes won't drink from it, so we pump." She nods up the road toward the hill. "Men walk up this road with a bag on their shoulder. I see one or two most weeks. The carters come back down every day. The men don't."
+
+Dunne lifts his head from the spout.
+
+"One did," Bet says. "About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, and his clothes were wet through. It hadn't rained that day. I called to him. He didn't stop and he didn't look round. He was past the gate before my light reached his face."
+
+She looks at the long ash pole leaning against the trough, then back at Wenna.
+
+"Half paid, and nobody working her. When the fee's found, who takes the Patient Ann down the river?"
+
+By the light it is noon.
+
+## Turn 41 — the player
+
+> If you'll take the bow, Bet, you do. Half the Ann's earnings until Tobin's home." I shoulder my end of the pole. "Was it the Fenns took your carrying? Tell me that, and we'll be on up the hill before the light goes.
+
+Bet does not answer at once. She looks at the pole on Wenna's shoulder, then down the road toward the valley.
+
+"It was the Fenns," she says. "They went to the Company's agent and offered to carry for a penny a ton less than anyone else on the river. The Fellowship let it stand. My father kept the boats one more year on wool alone, and then he sold them to pay the shearers." She wipes her hands on her coat. "I've not said that to a Corr before. I've not had cause to."
+
+She picks up the second bucket and sets it beside the first.
+
+"I'll take the bow. Half the earnings until your brother's home. When he's home, we talk again." She says it the way a person reads out terms. "My father sends forty bales down at shearing. He'd sooner pay a Corr boat than a Fenn one, so that's a season's carriage for the Ann. Send word when you're back down. I'll be at berth eleven the day the word comes."
+
+She goes into the house. The dogs lift their heads and then put them down again. She comes back with a cloth bundle tied at the corners and holds it out to Wenna. Inside is a round loaf and a heel of hard cheese.
+
+"For the road. Don't buy the Company's bread."
+
+Dunne takes his end of the pole off the trough. As they go out through the gate, he looks back once at Bet. She is already carrying the buckets to the house.
+
+"She brought a Thorley boat under the old bridge in the spring flood, the year your mother died," he says. "I watched her do it from the wharf. I'll not say a word against that."
+
+The road climbs all afternoon. The walls end, and the hill above them is bare grass and rock with no sheep on it. The beck stays grey on their right and gets narrower. They eat half the loaf and some of the cheese sitting on a stone by the road, and they drink from a clear spring that runs out of the bank. Dunne goes more slowly on the last steep pitches. He does not ask to stop.
+
+An hour before they reach the top, they can hear the pump-engine. It is a slow, heavy thump, then a hiss, then the thump again. It does not stop.
+
+By the light it is about seven when the road comes over the brow. Gallow Pit lies below them in a wide, shallow bowl in the hilltop, about a quarter of a mile across.
+
+On the left, the pump-engine house is a tall stone building with a brick chimney. Black smoke comes out of the chimney. A wooden beam rocks up and down out of a gap in its wall, and grey water runs from a culvert at its foot into the beck. Next to it stands the winding-house, with a timber headframe over a shaft and a big wheel at the top. The wheel is still. Grey spoil heaps cover the middle of the bowl. Wooden rails run between them.
+
+On the far side, the adit opens into the hillside. It is a square, timbered mouth about seven feet high, and a lamp hangs inside it. Beside the adit is a heap of sacked ore with a cart standing by it. That is the lower dump. A black board is nailed to a post next to the dump. Above the adit, on a shelf of the hill, there is a stone house with a slate roof, and its two front windows are lit. To the right is a long, low timber building with a stovepipe. Smoke comes out of the stovepipe, and men are sitting on a bench outside its door.
+
+A line of men is coming out of the adit mouth. There are six of them, carrying lamps. Their clothes are dark with wet from the waist down. They walk toward the long building and do not talk. At the head of the adit a man in a short coat stands with a slate in his hand. He makes a mark on it as each man goes past him.
+
+Nobody has looked up at the brow of the road yet. Wenna and Dunne are about six hundred feet from the adit, with the pole between them and the light going.
+
+What do you do?
+
+## Turn 42 — the player
+
+> While the tallyman watches his wet crew walk off to the barracks, I lay the pole down behind the nearest spoil heap and go along the rails in the failing light to the crew board by the lower dump. Dunne stays at my back. I look for Tobin's name, rubbed out or not, on the bottom row.
+
+Wenna lays the long pole and the coil of line flat in the lee of the nearest spoil heap, where the grey stone hides them from the road. Dunne crouches beside her for a moment, then follows her down into the bowl.
+
+The rails run between the heaps. They are wooden, worn down in the middle, with grey mud packed between the sleepers. The heaps stand higher than a man on both sides and block the view of the adit. The pump-engine thumps and hisses off to the left, louder now. It covers the sound of their boots on the gravel.
+
+The light is nearly gone. The last heap ends about sixty feet from the lower dump. From its corner Wenna can see the open ground ahead. The sacked ore stands in a heap with the cart beside it, and the black board is on its post by the near end. The chalk on it shows pale in the dusk, but from here she cannot read it. The adit mouth is about thirty feet past the board, with its lamp burning inside.
+
+The tallyman is still at the head of the adit. He has his back half turned. He is watching the last of the wet crew go up the path toward the barracks, and he holds his slate against his chest. If he turns around, he will be looking straight across the ground between the heap and the board.
+
+Dunne stops at her shoulder, against the heap, and lets her go first.
+
+*Check card: Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her [Roll]*
+
+## Turn 43 — roll
+
+> 🎲 Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her
+
+Wenna leaves the corner of the heap and crosses the open ground. Halfway over, her boot lands on a loose plank between the rails. It tips up and drops back with a loud crack, in the gap between two thumps of the engine. The tallyman turns round. He sees her clearly against the grey heap, and he keeps his eyes on her while she covers the last few steps to the board. Up close the chalk is easy to read. The top rows list crews by name: *Dump*, *Engine*, *Winding*. The bottom row is headed *BELOW — WET DRIFT*. Under it four names have been rubbed out. The chalk is smeared, but the letters still show through the smear, and beside each name is a small chalked figure. She has had no time yet to read which names they are.
+
+The tallyman comes over from the adit head with the slate under his arm. He stops about fifteen feet from her. He is in his thirties, with a lamp-black thumb and a short coat buttoned against the evening. He looks at her boathook, then at her face. He has not looked toward the heap where Dunne is crouching.
+
+"That's the Company's board," he says. "You're not on it. Are you here to be taken on, or what are you after?"
+
+*Wenna Corr · Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her: 5 vs 13 — failure*
+
+## Turn 44 — the player
+
+> I don't lie, since I'd make a poor job of it. I keep my eyes on the smeared names while I answer. "I'm after my brother, Tobin Corr. The Company says he left, and I say he didn't." I read down the rubbed-out row for his name. "What's yours, tallyman? And what do those figures beside the names stand for?
+
+The chalk on the bottom row has been rubbed with a palm, not washed. Wenna reads down under the heading *BELOW — WET DRIFT*. The first name is too smeared to read. The second is *A. ROWE*. The third is *T. CORR*. The letters are pale under the smear, but they are Tobin's initial and their name. The fourth name begins with a *J*, and the rest is gone.
+
+A figure is chalked beside each name. Beside *T. CORR* the newest figure reads *9/10*. An older figure shows through under it, smeared out: *7/4*.
+
+The tallyman watches her read it. When she says *didn't*, his eyes go once to the adit mouth. Then they come back to her.
+
+"Platt," he says. "Ezra Platt. I count men in and out of that hole, and that's all I do."
+
+He shifts the slate under his arm.
+
+"The figures are what a man owes. Shillings and pence. They come down from the house and I chalk them up." He looks at the *T. CORR* line and not at her. "A name rubbed out is off my board. Where the man went is for the agent to say. It's not for me."
+
+The light is almost gone. The lamp inside the adit throws a yellow patch onto the wet ground at its mouth. Over to the left the pump-engine thumps and hisses. Sixty feet back, the corner of the spoil heap is dark, and nothing moves there.
+
+"You're not on the board, and you're not on my slate," Platt says. "You can go up to the house and put it to Master Kell. He's in. Or you can go back down the road tonight. You can't stand at the Company's board after dark." He waits. "Which is it?"
