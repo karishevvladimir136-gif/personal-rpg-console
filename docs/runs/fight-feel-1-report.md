@@ -66,7 +66,7 @@ All new logic is in `src/lib/fight/` (new files):
 | `contour.ts` | brute / skirmisher / sniper-ambusher / caster / mindless / plain (Ammann's pattern); plan and sense from INT and WIS; want (from the DM, then the Character Model, then the kind); the one line, EN and RU |
 | `targets.ts` | the suggested target (the smart pick the caster, the wounded, the light-bearer, the one who hurt it; the simple the nearest) |
 | `morale.ts` | the WIS save (DC 10, 15 for the disciplined; the mindless and fanatic never roll), the response by contour |
-| `band.ts` | `fightBand(...)` — **the seam LEVELING_1 fills** (today: the party's own levels); the 2024 DMG XP budget; the deadly factor (1.5) |
+| `band.ts` | `fightBand(...)` — **the seam LEVELING_1 fills** (today: the party's own levels, and a rest's danger only on a dungeon level); the 2024 DMG XP budget; the deadly factor (1.5) |
 | `state.ts` | the fight's private note `npc.fight_<encounter>` (compact JSON, always under 6,000 characters) |
 | `hooks.ts` | `withFight` around `combat` / `roll` / `resource` / `rest` — reads the fight after each call, rolls morale, sets the pauses, refuses the few things it must refuse (once each) |
 | `tool-schema.ts` | the combat tool's new fields (telegraph, plan; start's objective, plan, clocks, reinforcements, fightKind, deliberate; the hp row's scores, traits, CR, villain actions, tactic, want, breaks) |
@@ -96,6 +96,28 @@ No migration: the settings ride in the existing DM options row (migration 73).
   three death saves, and the battle screen showed them dying. The hook now writes «dead» through the combat tool.
 - **A DEX foe with no known attack no longer gets a bow it does not have.** The contour gave one to a ghoul. Its
   line now reads «from 40 ft if it has a bow».
+
+**Four fixes from the full test suite** (Part 5). Four older tests failed on the first full run, all from this
+stage's changes:
+- **A safe long rest is rolled for danger only on a dungeon level.** The first version rolled a d6 on any long rest
+  outside a town (a 1 interrupted it), overriding the DM's «safe» on every road. That broke an older test (a safe long
+  rest refills the spell slots), and it went past the stage's words, «a long rest *in a dangerous band*». Now a
+  dungeon level rolls (1–2 on a d6 interrupts). Anywhere else the DM's «safe» stands until LEVELING_1's band names the
+  place's encounter chance, through the same `fightBand`.
+- **An older test met the new morale roll** (`tests/fix-s3-pre-1.test.mjs`, the split's attack card). The hero's
+  arrow takes 7 of Пузо's 9 HP, which is a heavy blow, so the server rolls Пузо's morale. The card line now ends
+  «· Пузо не выдерживает и бежит», and the log gains that line after the blow. This is the stage's behaviour; the test
+  now pins the morale die (a 1) and expects the break.
+- **The ford ambush** (`tests/live2d-fights.test.mjs`) met two changes:
+  - The morale roll after the hero's heavy blow. The test pins Yan's die to hold (a 20), so he swings back as the
+    scenario has it.
+  - **A wipe refused the DM's next combat call.** The lone hero dropped to 0, so «the party has fallen», and the hook
+    refused the next call once, as it does after a death. The spec ends the turn only on a death; on a wipe it asks
+    for the rollback offer *after* the scene. A lone hero at 0 HP rolling death saves is ordinary play, so a wipe now
+    stops nothing. The DM gets the line (no one stands; tell it as a scene; the death saves go on; in Saves mode, offer
+    the rollback after), and the player gets the chip. The killing blow and a death still end the turn.
+- **The hp row's new fields moved before `kind`** in `tools.ts`, so an older test reading that source line holds
+  (`tests/maps-2-tokens.test.mjs`). The schema is the same; only the order of the fields changed.
 
 ## The contour table (stat block → line)
 
@@ -162,7 +184,7 @@ The same function gives these lines for blocks shaped like the Beregost fight's 
   - the killing-blow setting turned off;
   - the once-only pauses;
   - the deadly refusal and `deliberate`;
-  - the rest's danger roll;
+  - the rest's danger roll (on a dungeon level; elsewhere the DM's «safe» stands);
   - the dead condition after three failed saves.
 
 ## Part 4 — the three live fights (item 18): not played
@@ -277,6 +299,8 @@ played.
 
    Then `--fight boss --cap 1.4` and `--fight loss --cap 1.1`, each with its own `FIGHT_FEEL_1_PART`.
 2. **The modes' default:** Saves (the rollback offered after a wipe) for every campaign, Heroic by choice. Keep it?
+   A wipe is everyone in the party at 0 HP, the dying included. For a lone hero that is the first drop: the player
+   sees the rollback chip while the death saves still run. Say if the chip should wait until the hero is dead.
 3. **The deadly factor: 1.5 × the High budget.** Beyond it, `combat start` is refused once unless the DM says
    `deliberate` (the ossuary fight says it). Is 1.5 right, or should a set-piece allow more?
 4. **The killing blow:** on by default. It is asked only for a significant foe: the boss, a person with a Character
@@ -290,10 +314,12 @@ played.
 7. **The dead condition:** a companion's third failed death save now writes «dead» through the combat tool. The
    combat tool itself still leaves «dying» outside a fight hook. Should the combat tool do it everywhere, in the fix
    stage?
-8. **No migration** in this stage. The two settings live in the DM options row (migration 73).
-9. **Merging with LEVELING_1:**
-   - `fightBand` in `src/lib/fight/band.ts` is the one function to fill. Today it takes the party's own levels, and
-     returns the XP thresholds and the deadly factor.
-   - The combat tool's description and the lean layer have new lines. If LEVELING_1 or PLAY_4_FIXES_2 touched
-     `tools.ts`, `lean-layer.ts` or `context.ts`, the merge needs a look there, and the tool-mass test's ceilings may
-     need to move together.
+8. **A rest's danger outside a dungeon:** none until LEVELING_1's band gives each place its chance. Should an open-road
+   camp roll 1 in 6 before then?
+9. **No migration** in this stage. The two settings live in the DM options row (migration 73).
+10. **Merging with LEVELING_1:**
+    - `fightBand` in `src/lib/fight/band.ts` is the one function to fill. Today it takes the party's own levels, and
+      returns the XP thresholds, the deadly factor and the rest's danger (a dungeon level only).
+    - The combat tool's description and the lean layer have new lines. If LEVELING_1 or PLAY_4_FIXES_2 touched
+      `tools.ts`, `lean-layer.ts` or `context.ts`, the merge needs a look there, and the tool-mass test's ceilings may
+      need to move together.

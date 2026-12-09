@@ -1690,7 +1690,7 @@
           "Tam"
         ],
         "wipe": {
-          "op": "f855647a-159e-40ca-8f3c-e520afa01112",
+          "op": "30f17c39-31a4-4517-a37a-f8f537a6ce5f",
           "mode": "saves",
           "round": 2
         },
@@ -1799,7 +1799,7 @@
               "name": "combat",
               "action": "attack",
               "ok": true,
-              "dm": "Ghoul 1 attacks Rowan: 24 vs AC 14 — hit, 30 piercing damage; Rowan HP 24 → 0/24 (down, dying: death saves follow). Narrate it.\nThe party has fallen. The turn ends on the scene — the circumstances decide (who stands, who can carry, what the foe wants). Saves mode: after the scene, never before, offer the rollback — to the fight's start or N turns back.",
+              "dm": "Ghoul 1 attacks Rowan: 24 vs AC 14 — hit, 30 piercing damage; Rowan HP 24 → 0/24 (down, dying: death saves follow). Narrate it.\nThe party has fallen — no one stands. Tell it as a scene — the circumstances decide (who stands, who can carry, what the foe wants); the death saves go on. Saves mode: after the scene, never before, offer the rollback — to the fight's start or N turns back.",
               "player": "Ghoul 1 → Rowan: 24 vs AC 14 · hit, 30 damage · The party has fallen. You may load the save from before this fight, or a few turns back."
             }
           ]

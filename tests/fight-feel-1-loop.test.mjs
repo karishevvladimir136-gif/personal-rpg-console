@@ -4,6 +4,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { FIGHTS, fightParty, runFight } from "./fight-feel-1-fixture.mjs";
+import { LEVEL1_PLAN, LEVEL1_ADIT } from "../src/lib/live2d/dungeon/mine-fixture.ts";
+import { parseDungeonRecords, baseOf, savePayload } from "../src/lib/live2d/dungeon/records.ts";
 
 const fight = (name) => FIGHTS.find((row) => row.name === name);
 const lines = (log, turn) => log[turn - 1].receipts.map((row) => `${row.ok ? "" : "REFUSED "}${row.dm}`).join("\n");
@@ -100,11 +102,11 @@ test("reinforcements: a guard's broken morale is the call; the second group arri
   assert.deepEqual(counts.reinforcements, [{ arrived: true, due: 3 }]);
 });
 
-test("the party falls: a death ends the turn as a scene, a wipe in Saves mode offers the rollback after, and the advancing call is refused once", async () => {
+test("the party falls: a death ends the turn as a scene, a wipe in Saves mode offers the rollback after and stops nothing", async () => {
   const { log, counts } = await runFight(fight("the party falls"));
   assert.match(lines(log, 2), /Tam is dead\. The turn ends on it — tell it as a scene/);
   assert.match(log[2].context.followUp, /Tam died last turn: this turn is the party's/);
-  assert.match(lines(log, 3), /The party has fallen\. The turn ends on the scene — the circumstances decide .* Saves mode: after the scene, never before, offer the rollback/);
+  assert.match(lines(log, 3), /The party has fallen — no one stands\. Tell it as a scene — the circumstances decide .*; the death saves go on\. Saves mode: after the scene, never before, offer the rollback/);
   assert.match(players(log, 3), /You may load the save from before this fight, or a few turns back/);
   assert.match(log[3].context.followUp, /The party fell last turn\. Saves mode: now, outside the fiction, offer the rollback/);
   assert.deepEqual(counts.deaths, ["Tam"]);
@@ -151,7 +153,7 @@ test("the pause is once-only: after a killing-blow ask the next blow is refused 
   } finally { await c.f.db.close(); }
 });
 
-test("a deadly fight beyond the factor is refused once with the way to keep it (deliberate); a safe long rest in a wild place rolls the band's chance", async () => {
+test("a deadly fight beyond the factor is refused once with the way to keep it (deliberate); a safe long rest rolls the band's chance on a dungeon level, and the DM's «safe» stands elsewhere", async () => {
   const c = await fightParty();
   try {
     const finish = { name: "finish_turn", arguments: { sceneKinds: ["combat"], spotlight: [], playerMoment: false } };
@@ -165,14 +167,31 @@ test("a deadly fight beyond the factor is refused once with the way to keep it (
     assert.match(receipts[1].result.reason, /This fight is deadly beyond the factor: 1800 XP against the band's High 800 × 1\.5/);
     assert.equal(receipts[2].result.ok, true, "deliberate: the DM keeps it");
     assert.match(receipts[2].result.summary, /budget: 1800 XP .*: above high/);
-    // the rest: d6 at or under 1 in a wild place (not a settlement, not a dungeon level) — the fixture's die is pinned
     await c.turn("We end it.", [{ text: "Done.", toolCalls: [{ name: "combat", arguments: { action: "end", outcome: "escape", summary: "They run." } }, finish] }]);
-    const rest = await c.turn("We camp.", [{ text: "Night.", toolCalls: [{ name: "rest", arguments: { kind: "long", safe: true } }, finish] }], { dice: [1] });
+    // the rest in the wild: the DM's «safe» stands — no roll until LEVELING_1's band names the place's chance
+    const camp = await c.turn("We camp.", [{ text: "Night.", toolCalls: [{ name: "rest", arguments: { kind: "long", safe: true } }, finish] }], { dice: [1] });
+    const wild = (await c.row(camp.input.operationId)).checkpoint.dmLoop.receipts[0];
+    assert.equal(wild.result.ok, true, JSON.stringify(wild.result));
+    assert.doesNotMatch(wild.result.summary, /d6 =/, "no danger roll outside a dungeon level");
+    assert.equal(wild.result.value.safe, true);
+    // on a dungeon level: d6 at or under 2 — the fixture's die is pinned
+    const rpg = (action, payload = {}) => c.f.one("select public.rpg_dungeon($1,$2,$3,$4::jsonb) result", [c.owner, c.cid, action, JSON.stringify(payload)]).then((row) => row.result);
+    const deps = { dungeon: async () => baseOf(parseDungeonRecords(await rpg("read"))),
+      afterCommit: async (event) => { if (event.dungeon) await rpg("turn.save", savePayload(event.operationId, event.dungeon.before, event.dungeon.after)); } };
+    const surface = (await c.state()).publicState.current_location_id;
+    const plan = { ...LEVEL1_PLAN, levelRef: "mine1", exits: [{ ...LEVEL1_PLAN.exits[0], toRef: surface }, { ...LEVEL1_PLAN.exits[1], toRef: "mine2" }] };
+    const down = await c.turn("We climb down.", [{ text: "The adit.", toolCalls: [
+      { name: "upsert_place", arguments: { localKey: "mine1", name: "The Upper Drift", description: "The mine's first level.", status: "visited", parentRef: surface } },
+      { name: "upsert_place", arguments: { localKey: "mine2", name: "The Lower Workings", description: "Below the winze.", status: "rumored", parentRef: "mine1" } },
+      { name: "dungeon", arguments: plan }, { name: "dungeon", arguments: { ...LEVEL1_ADIT, levelRef: "mine1" } },
+      { name: "move_party", arguments: { placeRef: "mine1", minutes: 10 } }, { name: "dungeon", arguments: { action: "enter", cell: [4, 15] } }, finish] }], { deps });
+    assert.equal(down.result.status, "committed", JSON.stringify(c.errors));
+    const rest = await c.turn("We rest in the drift.", [{ text: "Night.", toolCalls: [{ name: "rest", arguments: { kind: "long", safe: true } }, finish] }], { dice: [1], deps });
     const r = (await c.row(rest.input.operationId)).checkpoint.dmLoop.receipts[0];
     assert.equal(r.result.ok, true, JSON.stringify(r.result));
-    assert.match(r.result.summary, /The rest is interrupted: d6 = 1 \(≤ 1, the place's danger\)/);
+    assert.match(r.result.summary, /The rest is interrupted: d6 = 1 \(≤ 2, the place's danger\)/);
     assert.equal(r.result.value.safe, false, "an interrupted rest recovers nothing");
-    const quiet = await c.turn("We camp again.", [{ text: "Night.", toolCalls: [{ name: "rest", arguments: { kind: "long", safe: true } }, finish] }], { dice: [5] });
-    assert.match((await c.row(quiet.input.operationId)).checkpoint.dmLoop.receipts[0].result.summary, /d6 = 5 \(> 1\) — the night passes quietly/);
+    const quiet = await c.turn("We rest again.", [{ text: "Night.", toolCalls: [{ name: "rest", arguments: { kind: "long", safe: true } }, finish] }], { dice: [5], deps });
+    assert.match((await c.row(quiet.input.operationId)).checkpoint.dmLoop.receipts[0].result.summary, /d6 = 5 \(> 2\) — the night passes quietly/);
   } finally { await c.f.db.close(); }
 });

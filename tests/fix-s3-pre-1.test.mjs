@@ -82,7 +82,7 @@ test("part 1: in the split, the writer's attack in an open fight is resolved on 
       { parts: [{ text: "Ярвен натягивает тетиву —" }, { toolCall: { name: "roll", arguments: { formula: "1d20+5", kind: "attack", actorRef: c.hero, targetRef: "Пузо",
         weapon: "лук", damage: "1d6+3", damageType: "колющий", ranged: true, dc: 18, reason: "Лук: в Пузо за валуном", visibility: "player" } } }] },
       { text: ` — стрела входит Пузо в плечо.\n\n${LEDGER}` },
-    ], [{ text: "", toolCalls: [time(), finish()] }], { dice: [14, 4] });
+    ], [{ text: "", toolCalls: [time(), finish()] }], { dice: [14, 4, 1] }); // the third die: Пузо's morale (FIGHT_FEEL_1)
     assert.equal(shot.result.status, "committed", JSON.stringify(c.errors));
     const [attack] = await receiptsOf(c, shot);
     assert.equal(attack.result.ok, true, attack.result.reason);
@@ -98,13 +98,15 @@ test("part 1: in the split, the writer's attack in an open fight is resolved on 
     assert.equal(attack.result.check.kind, "attack", "the hero's attack is a card");
     assert.equal(attack.result.check.dc, 15);
     assert.equal(attack.result.check.success, true);
-    assert.equal(attack.result.player, `${heroName} → Пузо: 19 против КД 15 · попал, 7 урона (укрытие наполовину: +2 к КД)`, "the card line names every applied rule, as the single DM's");
+    // FIGHT_FEEL_1: 7 of 9 in one blow is a heavy blow — the server rolls the foe's morale (d20 = 1) and Пузо breaks
+    assert.equal(attack.result.player, `${heroName} → Пузо: 19 против КД 15 · попал, 7 урона (укрытие наполовину: +2 к КД) · Пузо не выдерживает и бежит`, "the card line names every applied rule, as the single DM's");
     const play = await c.f.runtime(c.cid, "play");
     const encounter = play.encounters.find((row) => row.status === "active");
     const puzo = play.participants.find((row) => row.public_name === "Пузо");
     assert.equal(puzo.public_resources.hp.current, 2, "the map's bar moved with the shot");
     assert.equal((await c.state()).entities.find((row) => row.name === "Пузо").hp, 2, "and the record");
-    assert.match(encounter.public_field.log.at(-1).result, /19 против КД 15 · попал, 7 урона → Пузо/);
+    assert.match(encounter.public_field.log.at(-2).result, /19 против КД 15 · попал, 7 урона → Пузо/);
+    assert.equal(encounter.public_field.log.at(-1).result, "Пузо не выдерживает и бежит", "the morale break follows the blow in the log");
     assert.deepEqual(puzo.public_resources.attacks ?? [], [], "a foe's memory holds only its own attacks");
     const hero = play.participants.find((row) => row.entity_id === c.hero);
     assert.deepEqual(hero.public_resources.attacks, [{ name: "лук", bonus: 5, damage: "1d6+3", damageType: "колющий" }], "the fight remembers the bow's numbers");

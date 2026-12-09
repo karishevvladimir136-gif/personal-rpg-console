@@ -89,7 +89,7 @@ test("morale: DC 10, 15 disciplined; the mindless and the fanatic never roll; a 
 
 test("the budget: the 2024 DMG's rows, the default by kind, deadly beyond the factor, the boss never Low; the band is the seam", () => {
   const band = fightBand({ party: [{ name: "Rowan", character_sheet: { level: 3 } }, { name: "Tam", character_sheet: { level: 3 } }], settlement: false });
-  assert.deepEqual([band.level, band.source, band.restDanger], [3, "party", 1], "until LEVELING_1: the party's level");
+  assert.deepEqual([band.level, band.source, band.restDanger], [3, "party", 0], "until LEVELING_1: the party's level; the wild's chance is the place band's");
   assert.deepEqual(budgetOf(band), { low: 300, moderate: 450, high: 800 });
   assert.equal(fightBand({ party: [], settlement: true }).restDanger, 0);
   assert.equal(fightBand({ party: [], onDungeonLevel: true }).restDanger, 2);

@@ -39,15 +39,16 @@ const levelOf = (entity: PartyMember): number | null => {
 };
 
 /**
- * THE SEAM (LEVELING_1): the band of the fight at `placeId`. Today — the party's level; the rest danger from what the
- * place is (a dungeon level or an unsafe wild place rolls; a settlement does not).
+ * THE SEAM (LEVELING_1): the band of the fight at `placeId`. Today — the party's level; the rest danger only on a
+ * dungeon level (a d6 at or under 2). Anywhere else the DM's own `safe` stands until the place's band names its
+ * encounter chance (a settlement never rolls).
  * LEVELING_1 replaces the body with the place's band: `{ level: band.level, characters, source: "place", restDanger: band.encounterChance }`.
  */
 export function fightBand(input: { party: readonly PartyMember[]; placeId?: string | null; onDungeonLevel?: boolean; settlement?: boolean }): Band {
   const characters = input.party.flatMap((member) => { const level = levelOf(member); return level !== null ? [{ name: member.name, level }] : []; });
   const level = characters.length ? Math.max(1, Math.round(characters.reduce((sum, row) => sum + row.level, 0) / characters.length)) : 1;
   return { level, characters: characters.length ? characters : input.party.slice(0, 1).map((member) => ({ name: member.name, level })), source: "party",
-    restDanger: input.settlement ? 0 : input.onDungeonLevel ? 2 : 1 };
+    restDanger: input.onDungeonLevel && !input.settlement ? 2 : 0 };
 }
 
 /** The band's budget for the whole party at each difficulty. */

@@ -243,8 +243,8 @@ function afterCall(shadow: ShadowState, call: { name: string }, args: Args, ctx:
     state.wipe = { op: ctx.operationId, mode, round: after.round };
     state.pause = { op: ctx.operationId, kind: "wipe", who: party.map((r) => r.name).join(", "), refused: false };
     out.lines.push(mode === "heroic"
-      ? (ru ? "Партия пала. Режим «Героический»: мёртвый — мёртв; ход кончается сценой. Решают обстоятельства: кто стоит, кто может унести, чего хочет враг." : "The party has fallen. Heroic mode: dead is dead; the turn ends on the scene. The circumstances decide: who stands, who can carry, what the foe wants.")
-      : (ru ? "Партия пала. Ход кончается сценой — решают обстоятельства (кто стоит, кто унесёт, чего хочет враг). Режим «Сохранения»: после сцены, не раньше, предложи откат — к началу боя или на N ходов назад; никогда не вмешивайся до." : "The party has fallen. The turn ends on the scene — the circumstances decide (who stands, who can carry, what the foe wants). Saves mode: after the scene, never before, offer the rollback — to the fight's start or N turns back."));
+      ? (ru ? "Партия пала — на ногах никого. Режим «Героический»: мёртвый — мёртв. Расскажи сценой — решают обстоятельства: кто стоит, кто может унести, чего хочет враг; спасброски от смерти идут дальше." : "The party has fallen — no one stands. Heroic mode: dead is dead. Tell it as a scene — the circumstances decide: who stands, who can carry, what the foe wants; the death saves go on.")
+      : (ru ? "Партия пала — на ногах никого. Расскажи сценой — решают обстоятельства (кто стоит, кто унесёт, чего хочет враг); спасброски от смерти идут дальше. Режим «Сохранения»: после сцены, не раньше, предложи откат — к началу боя или на N ходов назад; никогда не вмешивайся до." : "The party has fallen — no one stands. Tell it as a scene — the circumstances decide (who stands, who can carry, what the foe wants); the death saves go on. Saves mode: after the scene, never before, offer the rollback — to the fight's start or N turns back."));
     if (mode === "saves") out.player.push(ru ? "Партия пала. Можно загрузить сохранение перед этим боем или на несколько ходов раньше." : "The party has fallen. You may load the save from before this fight, or a few turns back.");
   }
   // the foes' wounds and falls
@@ -511,11 +511,12 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
     if (!before || !state) throw new ToolReject(`combat ${action}: no fight with the stage's state is active.`, "Start one with combat start.");
     return action === "telegraph" ? telegraphAction(shadow, args, ctx, before, state, combat) : planAction(shadow, args, ctx, before, state, combat);
   }
-  // a turn that ends on a killing-blow ask, a death or a wipe: the next blow or turn is refused once in the same turn
+  // a turn that ends on a killing-blow ask or a death: the next blow or turn is refused once in the same turn. A wipe stops
+  // nothing (the spec ends the turn on a death, and offers the rollback after a wipe): a fallen hero's death saves go on.
   const advancing = (call.name === "combat" && (action === "attack" || action === "next_turn" || action === "move")) || (call.name === "roll" && (args.kind === "attack" || (args.kind === "save" && typeof args.damage === "string")));
-  if (state?.pause && state.pause.op === ctx.operationId && advancing && !refusedBefore(ctx, `pause:${state.pause.kind}`)) {
+  if (state?.pause && state.pause.kind !== "wipe" && state.pause.op === ctx.operationId && advancing && !refusedBefore(ctx, `pause:${state.pause.kind}`)) {
     const why = state.pause.kind === "killing-blow" ? (ru ? `добивающий удар по ${state.pause.who} — за игроком` : `the killing blow on ${state.pause.who} is the player's`)
-      : state.pause.kind === "death" ? (ru ? `${state.pause.who} мёртв — это сцена` : `${state.pause.who} is dead — that is a scene`) : (ru ? "партия пала — это сцена" : "the party has fallen — that is a scene");
+      : (ru ? `${state.pause.who} мёртв — это сцена` : `${state.pause.who} is dead — that is a scene`);
     throw new ToolReject(`${ONCE}pause:${state.pause.kind} ${ru ? `Ход кончается здесь: ${why}. Закончи ход сейчас (finish_turn).` : `The turn ends here: ${why}. Finish the turn now (finish_turn).`}`,
       ru ? "Если ты всё же продолжаешь, повтори вызов — второй пройдёт." : "If you go on anyway, call it again — the second one goes through.");
   }
