@@ -246,7 +246,8 @@ test("a DC the DM gave is on the card only where the setting shows DCs; hidden, 
     const hidden = await askingTurn(c, { difficulty: undefined, dc: 15, reason: "Deception: a second story for the guard" });
     assert.equal(hidden.result.askedCheck.dc, null, "hidden DCs: no number on the card");
     assert.equal(hidden.result.askedCheck.difficulty, "very_hard", "15 is nearest the very_hard rung (16)");
-    assert.equal(hidden.result.askedCheck.roll.dc, 15, "the answer still rolls against the number the DM gave");
+    // PLAY_4_FIXES_2 item 7: the hidden number is out of the public turn; a private fact keeps it for the answer
+    assert.equal(hidden.result.askedCheck.roll.dc, undefined, "the public roll carries no number");
     const receipt = (await c.row(hidden.input.operationId)).checkpoint.dmLoop.receipts.find((r) => r.call.name === "ask_check" && r.result.ok);
     assert.equal(receipt.result.value.dc, 15, "the DM's own tool result keeps its number");
   } finally { await c.f.db.close(); }

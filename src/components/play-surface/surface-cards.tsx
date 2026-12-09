@@ -90,7 +90,8 @@ export function RollCard({ card, accent, sides }: { card: RollCardData; accent?:
           {card.natural === "crit" && <span className={k.small}>{c("чистая двадцатка", "a natural 20")}</span>}
         </span>
       </div>
-      {!card.target && <DifficultyBlock difficulty={card.difficulty ?? null} dc={null} />}
+      {/* PLAY_4_FIXES_2 item 7: the difficulty's words stay beside the DC in the corner (an attack's AC has none) */}
+      {card.target?.label !== "AC" && <DifficultyBlock difficulty={card.difficulty ?? null} dc={null} />}
       {/* FIX_PLAY_1: a ruling's three lines, the card's «Outcome:» line, or the DM's silence on it — never a silent pass. */}
       {card.ruling && (card.ruling.check || card.ruling.cost || card.ruling.ceiling) && (
         <dl className={k.ruling} data-testid="card-ruling">

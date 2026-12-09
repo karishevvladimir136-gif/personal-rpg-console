@@ -195,7 +195,7 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
         {turn.status === "committed" && turn.askedCheck && (
           <p className={t.asked} role="note" data-testid="asked-line">
             🎲 {c("Проверка", "Check")}: {turn.askedCheck.reason}
-            {(turn.askedCheck.dc !== null || turn.askedCheck.difficulty) && <> · {turn.askedCheck.dc !== null ? c(`СЛ ${turn.askedCheck.dc}`, `DC ${turn.askedCheck.dc}`) : askDifficultyWords(turn.askedCheck.difficulty, c.ru)}</>}
+            {(turn.askedCheck.dc !== null || turn.askedCheck.difficulty) && <> · {[askDifficultyWords(turn.askedCheck.difficulty, c.ru), turn.askedCheck.dc !== null ? c(`СЛ ${turn.askedCheck.dc}`, `DC ${turn.askedCheck.dc}`) : null].filter(Boolean).join(", ")}</>}
           </p>
         )}
         {/* FIX_PLAY_1 Part 2 item 6: the DM's out-of-game notes are not prose — an interface line under it, grey, labelled. */}

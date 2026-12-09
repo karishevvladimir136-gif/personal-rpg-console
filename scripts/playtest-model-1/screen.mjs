@@ -15,7 +15,8 @@ export function screenOf({ turn, openingText, snap, play, dungeon }) {
   if (checks.length) {
     lines.push("", "[Dice cards]");
     for (const c of checks) {
-      const target = c.dc !== null && c.dc !== undefined ? ` against ${c.dc}` : c.difficulty ? ` against ${DIFF_WORD[c.difficulty] ?? c.difficulty}` : "";
+      const words = c.difficulty ? DIFF_WORD[c.difficulty] ?? c.difficulty : null;
+      const target = c.dc !== null && c.dc !== undefined ? ` against DC ${c.dc}${words ? ` (${words})` : ""}` : words ? ` against ${words}` : "";
       const verdict = c.natural === "crit" ? "CRITICAL SUCCESS" : c.natural === "fumble" ? "CRITICAL FAILURE" : c.kind === "attack" ? (c.success ? "HIT" : "MISS") : c.success ? "SUCCESS" : "FAILURE";
       lines.push(`- ${c.actorName} · ${c.reason ?? c.kind}: d20 ${c.dice.join("/")} ${signed(c.modifier)} = ${c.total}${target} — ${verdict}`);
       const outcome = turn.cardLines?.outcome?.[c.id];

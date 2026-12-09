@@ -11,13 +11,15 @@ import type { TurnInput, VisibleCheck } from "../contracts.ts";
 import { askBefore, askResultLine, type AskedCheck } from "../asked-check.ts";
 import { isDisplayedCheck, visibleChecks } from "../dice.ts";
 import type { DmLoopCheckpoint, DmLoopDiagnostic, DmLoopMeta, DmLoopReceipt, DmLoopReceiptResult, DmLoopToolCall } from "./contracts.ts";
-import { ASK_ROLL_CALL, ASK_TAIL_CHARS, executeDmLoopTool, type ToolContext } from "./execute.ts";
+import { ASK_ROLL_CALL, ASK_TAIL_CHARS, executeDmLoopTool, hiddenDcKey, type ToolContext } from "./execute.ts";
 import { ShadowState } from "./shadow.ts";
 import { rollToolOutput, type OwnRollIds } from "./standing-roll.ts";
 
-/** The answer turn's own roll call: the asked check's `roll`, named by the ask. */
-export function answerRollCall(ask: AskedCheck): DmLoopToolCall {
-  return { id: `${ASK_ROLL_CALL}:${ask.id}`, name: "roll", arguments: structuredClone(ask.roll) as DmLoopToolCall["arguments"] };
+/** The answer turn's own roll call: the asked check's `roll`, named by the ask; a hidden DC's number (PLAY_4_FIXES_2
+ * item 7: kept out of the public turn) comes back from its private fact. */
+export function answerRollCall(ask: AskedCheck, hiddenDc: number | null = null): DmLoopToolCall {
+  const args = structuredClone(ask.roll) as DmLoopToolCall["arguments"];
+  return { id: `${ASK_ROLL_CALL}:${ask.id}`, name: "roll", arguments: hiddenDc !== null && args.dc === undefined ? { ...args, dc: hiddenDc } : args };
 }
 /** Whether a receipt is the answer turn's roll of the asked check (made by the server, never by the model). */
 export function isAnswerReceipt(receipt: Pick<DmLoopReceipt, "call">): boolean {
@@ -108,7 +110,8 @@ export async function answerAskedCheck(input: {
     return { asked, receipt: null, pause: false };
   }
   if (recorded) return { asked, receipt: recorded, pause: false };
-  const call = answerRollCall(asked.ask);
+  const hidden = Number(input.shadow.privateValue("fact", hiddenDcKey(asked.ask.id)));
+  const call = answerRollCall(asked.ask, Number.isInteger(hidden) && hidden > 0 ? hidden : null);
   const executed = executeDmLoopTool(input.shadow, call, input.ctx);
   const receipt = await input.recordDmTool(input.lease, loop.receipts.length, call, executed.result);
   loop.receipts.push(receipt);

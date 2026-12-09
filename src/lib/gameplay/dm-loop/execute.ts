@@ -37,6 +37,7 @@ import { fightCard, type Fighter as BattleFighter } from "../../live2d/battle/ba
 import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRule } from "../../live2d/battle/rules.ts";
 import { conditionsText } from "../../live2d/battle/words.ts";
 import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
+import { darknessRuling } from "../../live2d/battle/light-5e.ts";
 import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { namesThread, sameSubject, subjectWords } from "../journal-subject.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
@@ -521,6 +522,13 @@ function roll(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptR
     sheetBasis = bonus.basis;
     addends.push({ source: bonus.source.replace(/\s[+−-]\d+$/u, "") || skill, value: bonus.value, kind: "sheet", basis: bonus.basis });
   }
+  // PLAY_4_FIXES_2 item 8: darkness is the rules module's in 5e (light-5e.ts) — advantage to the one who hides, disadvantage
+  // to the one who seeks, never a flat bonus from the fiction for it.
+  const light = kindText !== "attack" && actor ? darknessRuling({ system: shadow.snapshot.settings.values.rulesSystem, skill: str(args.skill), reason: str(args.reason),
+    bonuses: Array.isArray(args.bonuses) ? (args.bonuses as { source: unknown; value: unknown }[]).map((row) => ({ source: str(row?.source), value: int(row?.value) ?? 0 })) : [],
+    advantage: str(args.advantage) === "advantage" || str(args.advantage) === "disadvantage" ? str(args.advantage) as "advantage" | "disadvantage" : "normal",
+    advantageReason: str(args.advantageReason) || null, language: ctx.language === "ru" ? "ru" : "en" }) : null;
+  if (light) args = { ...args, bonuses: light.bonuses, advantage: light.advantage, advantageReason: light.advantageReason ?? "" };
   // The fiction's bonuses (tools, help, prepared gear, position), capped as a sum.
   const bonuses: { source: string; value: number }[] = [];
   let clipped = false;
@@ -612,6 +620,7 @@ function roll(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptR
   const bonusLine = (die: number) => ({
     ...(naturalHint(die) ? { hint: naturalHint(die)! } : {}),
     ...(clipped ? { note: `The fiction's bonuses are capped at ±${FICTION_BONUS_CAP} in total.` } : {}),
+    ...(light ? { darkness: light.note } : {}),
     ...(droppedModifier && droppedModifier !== weaponBonus ? { modifierDropped: `The formula's ${droppedModifier > 0 ? "+" : ""}${droppedModifier} was dropped: ${named && weaponBonus !== null ? `${named.source} gives the bonus` : "the sheet's skill or stat already gives the bonus"} (never both).` } : {}),
   });
   if (isCheck) {
@@ -666,6 +675,9 @@ function roll(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptR
 export const ASK_ROLL_CALL = "ask-roll";
 /** PLAY_4_FIXES_2 item 4: the call id of the payment the server makes for the player's own words (stated-payment.ts). */
 export const STATED_PAYMENT_ID = "stated-payment";
+/** PLAY_4_FIXES_2 item 7: the private fact holding the number of an asked check whose DC the campaign hides (the public
+ * turn's `askedCheck.roll` carries no `dc` then; the answer turn reads it here). */
+export const hiddenDcKey = (askId: string) => `asked_dc_${askId}`;
 /** The text a reply may still carry after ask_check without counting as narration that went on (a short line such as
  * «Roll for it.»): longer text after the call is the outcome told before the roll. */
 export const ASK_TAIL_CHARS = 80;
@@ -698,16 +710,24 @@ function askCheck(shadow: ShadowState, args: Args, ctx: ToolContext): { result: 
   // gave is kept on the card only where the setting shows DCs; hidden, the card names the nearest rung in words. The
   // answer's roll keeps the number (the server rolls against it).
   const givenDc = int(args.dc);
-  const askedCheck: AskedCheck = { id: stableGameplayId(ctx.input.operationId, "ask"), actorId: actor.id, actorName: actor.name, kind,
+  // PLAY_4_FIXES_2 item 7: in a 5e campaign the card shows the number as well when the DM gave the difficulty in words
+  // (the ladder's «hard» is 13, which a 5e player reads as 20); the words stay beside it. Hidden DCs (the setting) keep
+  // the number off the card and out of the public turn: a number the DM gave goes into a private fact the answer reads.
+  const fifth = isFifthEdition(shadow.snapshot.settings.values.rulesSystem);
+  const id = stableGameplayId(ctx.input.operationId, "ask");
+  const hiddenDc = !ctx.showDc && givenDc !== null;
+  if (hiddenDc) shadow.setPrivate("fact", hiddenDcKey(id), String(givenDc));
+  const askedCheck: AskedCheck = { id, actorId: actor.id, actorName: actor.name, kind,
     reason: str(args.reason), skill: args.skill !== undefined ? str(args.skill) || null : null,
-    difficulty: check.difficulty ?? (givenDc !== null && !ctx.showDc ? difficultyWordOf(givenDc) : null),
-    dc: ctx.showDc ? givenDc : null, modifier: check.modifier, addends: check.addends ?? [], advantage: check.advantage,
-    advantageReason: check.advantageReason ?? null, roll: call };
+    difficulty: check.difficulty ?? (hiddenDc ? difficultyWordOf(givenDc) : null),
+    dc: ctx.showDc && (givenDc !== null || fifth) ? check.dc : null, modifier: check.modifier, addends: check.addends ?? [], advantage: check.advantage,
+    advantageReason: check.advantageReason ?? null, roll: hiddenDc ? Object.fromEntries(Object.entries(call).filter(([key]) => key !== "dc")) as JsonObject : call };
   shadow.finished = true;
   const meta: DmLoopMeta = { sceneKinds: [], spotlight: [actor.id], playerMoment: false, playerMomentReason: null, askedCheck };
   const sign = check.modifier >= 0 ? "+" : "−";
   const value: JsonObject = { asked: true, actor: actor.name, reason: askedCheck.reason, difficulty: askedCheck.difficulty, dc: givenDc,
     modifier: check.modifier, modifierSource: str((probe.value as { modifierSource?: unknown }).modifierSource) || null,
+    advantage: check.advantage, ...(str((probe.value as { darkness?: unknown }).darkness) ? { darkness: str((probe.value as { darkness?: unknown }).darkness) } : {}),
     note: "The turn ends here: the player rolls on the card, and the next turn starts with the result. Write nothing more now." };
   // No player line: the card is the asked check itself (the public turn's `askedCheck`), never a chip beside it.
   return { result: ok(value, `${actor.name}: check asked — ${askedCheck.reason} (${sign}${Math.abs(check.modifier)}${askedCheck.difficulty ? `, ${askedCheck.difficulty}` : givenDc !== null ? `, dc ${givenDc}` : ""}); the turn ends on it`), meta };
