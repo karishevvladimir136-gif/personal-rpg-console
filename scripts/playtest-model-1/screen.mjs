@@ -45,6 +45,11 @@ export function screenOf({ turn, openingText, snap, play, dungeon }) {
   }
   const party = snap.entities.filter((e) => e.kind === "player" || e.kind === "companion");
   lines.push("", "[Party]", ...party.map((e) => `- ${e.name}: HP ${e.hp}/${e.max_hp}, AC ${e.derived?.ac?.value ?? e.stats?.defense ?? "?"}${e.conditions?.length ? `, ${e.conditions.map((c) => c.name ?? c).join(", ")}` : ""}`));
+  // PLAY_4_FIXES_2 item 4: the purse, as the party panel shows it (the records' money).
+  const hero = party.find((e) => e.kind === "player");
+  const coin = Object.entries(hero?.resources ?? {}).filter(([key, value]) => key.startsWith("currency_") && !/_(?:max|min)$/.test(key) && Number(value) > 0)
+    .map(([key, value]) => `${value} ${key.slice("currency_".length).replaceAll("_", " ")}`);
+  if (hero) lines.push(`Purse: ${coin.length ? coin.join(" · ") : "empty"}`);
   const place = snap.locations.find((l) => l.id === snap.publicState?.current_location_id);
   lines.push("", "[Place]", `${place?.name ?? "—"} · ${clock(play.worldMinutes)}`);
   if (dungeon?.here) lines.push("(The map shows a dungeon level: lit cells, remembered cells, and the unknown under fog.)");

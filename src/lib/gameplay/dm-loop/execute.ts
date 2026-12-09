@@ -8,7 +8,7 @@ import { randomInt } from "node:crypto";
 import type { JsonObject, TurnInput } from "../contracts.ts";
 import type { Entity, EquipmentSlot, Item, ItemDetail, PublicProfile, Quest, QuestDetail, Storage } from "../../persistence/contracts.ts";
 import { ITEM_KINDS, SLOT_REMAP, chargesFromText, coinOf, obviousKind, preparedCount, counterLabel, counterLabelled, equipPlan, equippedBonuses, needsUniversalSlots, potionCounter, sameStack,
-  universalSlots, walletOfStorage, counterKeyOf, itemMechanics, itemRuleOf, ruleLine, type ItemRevisedFrom } from "../../inventory/model.ts";
+  universalSlots, walletOfStorage, walletOfEntity, walletParts, counterKeyOf, itemMechanics, itemRuleOf, ruleLine, type ItemRevisedFrom } from "../../inventory/model.ts";
 import type { CheckAddend, RecordChange, RecordedCheck, RuntimeSource } from "../server-contracts.ts";
 import { recordServerRoll, stableGameplayId, withNatural } from "../dice.ts";
 import { basicProfile } from "../mechanics/profile.ts";
@@ -664,6 +664,8 @@ function roll(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptR
 /** CHECK_TURN_1 Part 1: the id of the answer turn's own roll call — the asked check rolled by the server as the turn's
  * first receipt (never a call the model made). */
 export const ASK_ROLL_CALL = "ask-roll";
+/** PLAY_4_FIXES_2 item 4: the call id of the payment the server makes for the player's own words (stated-payment.ts). */
+export const STATED_PAYMENT_ID = "stated-payment";
 /** The text a reply may still carry after ask_check without counting as narration that went on (a short line such as
  * «Roll for it.»): longer text after the call is the outcome told before the roll. */
 export const ASK_TAIL_CHARS = 80;
@@ -1644,6 +1646,20 @@ function setBalance(shadow: ShadowState, holder: Holder, label: string, amount: 
   shadow.apply({ family: "storages", id: now.id, expectedRevision: now.revision, values: { detail: { ...(now.detail ?? {}), wallet } as unknown as JsonObject } });
 }
 /** The coin's label: a 5e coin word → its code (зм, см…); any other currency → the campaign's canonical word. */
+/** PLAY_4_FIXES_2 item 4: the purse after a spend or gain, on the card line — the hero's «Purse: 7 pennies», a
+ * companion's or the camp's with its name (PLAYTEST_MODEL_1 turn 26: «−2 shillings» and no balance). */
+function purseAfter(shadow: ShadowState, holder: Holder | Entity, language: ChipLanguage): string {
+  const entity = "kind" in holder ? holder : holder.entity;
+  const wallet = entity ? walletOfEntity(shadow.entity(entity.id) ?? entity) : walletOfStorage(shadow.storage((holder as Holder).storage!.id)!);
+  // In words, as the money line itself reads (fix S4 run 1, 11o): «Purse: 8 silver», «Кошелёк: 13 монет».
+  const parts = walletParts(wallet, language).map((part) => currencyAmount(language, part.amount, part.label));
+  const coin = parts.length ? parts.join(" · ") : language === "ru" ? "пусто" : "empty";
+  if (entity && isHero(entity)) return `${language === "ru" ? "Кошелёк" : "Purse"}: ${coin}`;
+  const name = entity?.name ?? (holder as Holder).name;
+  return language === "ru" ? `Кошелёк (${name}): ${coin}` : `${name}'s purse: ${coin}`;
+}
+const withPurse = (line: string | null, purse: string) => (line ? `${line} · ${purse}` : null);
+
 function moneyLabel(shadow: ShadowState, word: unknown): string {
   const coin = coinOf(str(word), shadow.snapshot.settings.values.language);
   return coin ? coin.code : currencyKey(shadow, word).label;
@@ -1663,6 +1679,15 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   const label = moneyLabel(shadow, args.currency);
   const amount = int(args.amount);
   reject(amount !== null && amount >= 1 && amount <= L.maxMoneyPerCall, `amount must be between 1 and ${L.maxMoneyPerCall}.`);
+  // PLAY_4_FIXES_2 item 4: the payment the player wrote was paid by the server before the DM's turn; the same coin from the
+  // hero again is that payment recorded twice.
+  const stated = (ctx.receipts ?? []).find((row) => row.call.id === STATED_PAYMENT_ID && row.result.ok);
+  if (stated && (action === "transfer" || action === "spend")) {
+    const was = stated.call.arguments as { amount?: unknown; currency?: unknown };
+    const payer = args.fromRef !== undefined ? holderOf(shadow, args.fromRef, "fromRef") : null;
+    reject(!(payer?.entity && isHero(payer.entity) && was.amount === amount && moneyLabel(shadow, was.currency) === label),
+      `Already paid: the server paid this as the player wrote it (${stated.result.ok ? stated.result.player ?? stated.result.summary : ""}).`, "Do not record it again; tell it as paid.");
+  }
   const fmt = (n: number) => `${n} ${label}`;
   const sum = currencyAmount(ctx.language, amount, label);
   if (action === "transfer") {
@@ -1687,7 +1712,8 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
       ...(settled ? { settlesQuest: settled.title, note: `This payment counts as the reward of "${settled.title}"; it will not be paid again.` } : openJobHint(shadow, from.entity, to.entity)) },
       `${from.name} pays ${to.name} ${fmt(amount)}${settled ? ` (reward for "${settled.title}")` : ""}`,
       // MERGE_PLAY_2 a2: a payment between other people is no line in the hero's changes.
-      null, ours(shadow, from.entity) || ours(shadow, to.entity) ? chip.moneyPaid(ctx.language, sum, from.name, isHero(from.entity), to.name, isHero(to.entity), settled ? settled.title : null) : null);
+      null, ours(shadow, from.entity) || ours(shadow, to.entity) ? withPurse(chip.moneyPaid(ctx.language, sum, from.name, isHero(from.entity), to.name, isHero(to.entity), settled ? settled.title : null),
+        purseAfter(shadow, isHero(to.entity) || (!isHero(from.entity) && ours(shadow, to.entity) && !ours(shadow, from.entity)) ? to : from, ctx.language)) : null);
   }
   if (action === "grant") {
     const to = holderOf(shadow, args.toRef, "toRef");
@@ -1713,7 +1739,7 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     shadow.setPrivate("fact", `${PAID_GRANT}${shadow.operationId.slice(0, 8)}_${ctx.toolCalls}`,
       JSON.stringify({ source, reason: plainText(reason), currency: label, amount, to: to.name }));
     return ok({ currency: label, amount, to: to.name, balance, reason }, `${to.name} receives ${fmt(amount)} (${reason})`,
-      null, !ours(shadow, to.entity) ? null : to.entity ? chip.moneyReceived(ctx.language, sum, to.name, isHero(to.entity), reason) : chip.moneyReceived(ctx.language, sum, to.name, false, reason));
+      null, !ours(shadow, to.entity) ? null : withPurse(chip.moneyReceived(ctx.language, sum, to.name, !!to.entity && isHero(to.entity), reason), purseAfter(shadow, to, ctx.language)));
   }
   reject(action === "spend", `Unknown money action "${action}".`);
   const from = holderOf(shadow, args.fromRef, "fromRef");
@@ -1721,7 +1747,7 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   reject(have >= amount, `Not enough ${label}: ${from.name} has ${have}, this costs ${amount}.`);
   setBalance(shadow, from, label, have - amount);
   return ok({ currency: label, amount, from: from.name, balance: have - amount, reason: str(args.reason) }, `${from.name} spends ${fmt(amount)}${args.reason ? ` (${str(args.reason)})` : ""}`,
-    null, ours(shadow, from.entity) ? chip.moneySpent(ctx.language, sum, from.name, isHero(from.entity), str(args.reason)) : null);
+    null, ours(shadow, from.entity) ? withPurse(chip.moneySpent(ctx.language, sum, from.name, isHero(from.entity), str(args.reason)), purseAfter(shadow, from, ctx.language)) : null);
 }
 
 // --- resource --------------------------------------------------------------
@@ -2036,7 +2062,8 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   const rewardForPlayer = [terms.currency && terms.amount ? currencyAmount(ctx.language, terms.amount, terms.currency) : null,
     ...terms.items.map((item) => `${item.name}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`), terms.note].filter(Boolean).join(", ");
   return ok(paid, `${recipient.name} receives the reward for "${quest.title}": ${rewardText(terms)}${paid.completed ? " (quest completed)" : ""}`,
-    null, chip.rewardPaid(ctx.language, recipient.name, isHero(recipient), quest.title, rewardForPlayer));
+    null, terms.currency && terms.amount ? withPurse(chip.rewardPaid(ctx.language, recipient.name, isHero(recipient), quest.title, rewardForPlayer), purseAfter(shadow, recipient, ctx.language))
+      : chip.rewardPaid(ctx.language, recipient.name, isHero(recipient), quest.title, rewardForPlayer));
 }
 
 // --- rest ------------------------------------------------------------------

@@ -58,8 +58,9 @@ export function currencyAmount(language: ChipLanguage, amount: number, label: st
     if (/[жшщч]$/.test(last)) return join(pluralRu(amount, last, `${last}а`, `${last}ей`));
     return join(last);
   }
-  if (amount === 1) return join(last.replace(/s$/, "") || last);
-  return join(/s$/.test(last) ? last : `${last}s`);
+  // PLAY_4_FIXES_2 item 4: «1 penny», not «1 pennie»; «2 pennies», not «2 pennys».
+  if (amount === 1) return join(last.replace(/([^aeiou])ies$/u, "$1y").replace(/s$/, "") || last);
+  return join(/s$/.test(last) ? last : /[^aeiou]y$/u.test(last) ? `${last.slice(0, -1)}ies` : `${last}s`);
 }
 
 /** The genitive of a Russian name for «Вещи Марты»; a name the rule cannot

@@ -163,8 +163,9 @@ test("the player's chips speak the campaign language and never show private roll
     assert.ok(lines.includes("Новое место: Понтонный рынок"), JSON.stringify(lines));
     assert.ok(lines.includes("Слух о месте: Чёрный волнорез"), JSON.stringify(lines));
     assert.ok(lines.includes("Получено: Буханка"), JSON.stringify(lines));
-    assert.ok(lines.includes("+15 монет (плата за прошлую работу)"), JSON.stringify(lines));
-    assert.ok(lines.includes("−2 монеты (хлеб)"), JSON.stringify(lines));
+    // PLAY_4_FIXES_2 item 4: every spend or gain carries the purse after it.
+    assert.ok(lines.some((line) => /^\+15 монет \(плата за прошлую работу\) · Кошелёк: \d+ монет\p{L}*$/u.test(line)), JSON.stringify(lines));
+    assert.ok(lines.some((line) => /^−2 монеты \(хлеб\) · Кошелёк: \d+ монет\p{L}*$/u.test(line)), JSON.stringify(lines));
     assert.ok(lines.some((line) => /^Хиты: \d+ → \d+ из \d+ \(порез о мидии\)$/.test(line)), JSON.stringify(lines));
     assert.ok(lines.includes("Долг: Сорок монет Марте"), JSON.stringify(lines));
     assert.ok(lines.includes("Зацепка: Ящик у Чёрного волнореза"), JSON.stringify(lines));
@@ -228,7 +229,7 @@ test("money in the world's own currency: Russian names and inflections, mixed ca
     assert.equal(hero.resources["currency_монеты"], 62 + 94);
     assert.equal(state.quests.find((row) => row.title === "Ящик с «Сельди»").status, "complete");
     const turn = await publicTurn(c, paid.input.operationId);
-    assert.ok(summaries(turn).includes("Награда за «Ящик с «Сельди»»: 94 монеты"), JSON.stringify(turn.changes));
+    assert.ok(summaries(turn).includes("Награда за «Ящик с «Сельди»»: 94 монеты · Кошелёк: 156 монет"), JSON.stringify(turn.changes));
     // The other order works too, on a second job.
     const again = await c.turn("Вторая работа.", [
       { text: "Марта кивает. ", toolCalls: [

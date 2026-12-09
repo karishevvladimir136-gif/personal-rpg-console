@@ -52,10 +52,11 @@ import {
   registry as r,
   ThinBar,
   useCopy,
+  WalletLine,
   type Copy,
 } from "./primitives";
 import g from "./game.module.css";
-import { counterLabel } from "@/lib/inventory/model";
+import { counterLabel, walletOfEntity } from "@/lib/inventory/model";
 
 export type GamePreview = {
   play: PlaySnapshot;
@@ -415,6 +416,8 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
           </Panel>
         )}
         <Panel eyebrow={c("Партия", "Party")} action={<Link className={r.small} href={href("party")} style={{ color: "var(--brass)" }}>{c("все", "all")}</Link>}>
+          {/* PLAY_4_FIXES_2 item 4: the purse on the party panel — the records' money, after every spend and gain. */}
+          {hero && <div data-testid="party-purse"><WalletLine wallet={walletOfEntity(hero)} /></div>}
           {present.length ? present.map(({ entity }) => (
             <Link key={entity.id} className={g.member} href={href("party")}>
               <Avatar subject={{ kind: "entity", id: entity.id }} name={entity.name} small />

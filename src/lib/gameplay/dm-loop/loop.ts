@@ -51,6 +51,7 @@ import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, t
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
 import { rerollableCards } from "../card-state.ts";
 import { recordTurnEffects } from "./fight-effects.ts";
+import { payStated, statedPaymentLine } from "./stated-payment.ts";
 import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
 
 export { DM_LOOP_RUNTIME } from "./contracts.ts";
@@ -168,6 +169,12 @@ export function heroIdOf(source: RuntimeSource): OwnRollIds {
   if (companyOn(source.dmOptions)) return playerCharacterIds(source.snapshot.entities.filter((row) => row.campaign_id === source.snapshot.campaign.id),
     source.runtime.configuration?.controlledEntityIds ?? []);
   return source.snapshot.entities.find((row) => row.kind === "player" && row.campaign_id === source.snapshot.campaign.id)?.id ?? null;
+}
+/** PLAY_4_FIXES_2 item 4: whose purse a stated payment comes from — the controlled player character. */
+function heroOfSource(source: RuntimeSource): string | null {
+  const ids = source.runtime.configuration?.controlledEntityIds ?? [];
+  const rows = source.snapshot.entities.filter((row) => row.kind === "player" && row.campaign_id === source.snapshot.campaign.id);
+  return (rows.find((row) => ids.includes(row.id)) ?? rows[0])?.id ?? null;
 }
 /** Fix S3-pre 2: the player's line when it declares an action a roll may decide (a game turn; a council line never). */
 export function declaredLine(input: { mode: string; input: string }): string {
@@ -580,7 +587,13 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       return store.getPublic(input.campaignId, operationId);
     }
     if (answerShown(source, answer) && !loop.transcript.some((message) => message.role === "assistant" && message.text.trim())) outcomePending = true;
-    const opening = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
+    // PLAY_4_FIXES_2 item 4: a payment the player's own deed makes («I count two coppers into his palm») is paid here, on the
+    // server, before the DM's first word (a resume finds the receipt); the DM's opening says it is paid.
+    const paid = await payStated({ source, turn: input, loop, shadow, lease, recordDmTool, heroId: heroOfSource(source),
+      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon },
+      live: (receipt) => { if (receipt.result.ok && receipt.result.player) live({ type: "tool", name: "money", ok: true, summary: receipt.result.player, action: String(receipt.call.arguments.action ?? "") }); } });
+    const paidLine = paid ? `${statedPaymentLine(paid, ru)}\n\n` : "";
+    const opening = `${paidLine}${answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user}`;
     // (A card the table withdrew while the answer waited put its note first: the opening goes before it.)
     if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
       loop.transcript.unshift({ role: "user", text: opening });
