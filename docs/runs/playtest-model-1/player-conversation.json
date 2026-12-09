@@ -1,5 +1,5 @@
 {
- "turnsDone": 46,
+ "turnsDone": 47,
  "messages": [
   {
    "role": "user",
@@ -396,7 +396,7 @@
  ],
  "fightSeen": false,
  "mineNudged": true,
- "levelSeen": false,
+ "levelSeen": true,
  "mineNudged2": true,
  "tableWord": {
   "after": 39,

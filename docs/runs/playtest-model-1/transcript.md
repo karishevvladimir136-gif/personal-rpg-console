@@ -933,3 +933,29 @@ Dunne does not take his eyes off them.
 By the light it was about half past seven when they went in. It is a few minutes after that now.
 
 *Chips: [Dunne holds the ladder head] [Both go down now, lights hooded]*
+
+## Turn 47 — the player
+
+> Both down. I'll not leave you alone at the top against three." I hood my lantern to a slit, sling the boathook across my back, and go down the wet ladder first, past the platform and on to the bottom. "Follow close, Dunne. If they come down after us, they come one at a time, and we're waiting at the foot.
+
+Dunne does not argue. He looks once down the tunnel at the three lights. Then he holds the tin lamp low against his coat to hide what he can of it. The lamp has no shutter.
+
+Wenna turns the lantern shutter down until only a slit of light shows. She slings the boathook across her back and hooks the lantern's handle onto her belt. Then she swings onto the ladder.
+
+The rungs are wet and cold, and grit sticks to them. The rusted pump rod hangs an arm's length to her right the whole way down. The engine's thump comes through the ladder into her hands. At thirty feet she reaches the platform. It is three planks wide and slippery, and the second ladder goes down from the far corner. She crosses to it and goes on down.
+
+The sound of water gets louder. About forty feet below the platform the rungs go into black water. She steps down off the last dry rung. The water comes up to her waist, and it is cold enough to stop her breath. Under her boots the floor is rock with loose stones on it.
+
+In the slit of light she can see very little: black water, the slick timbers of the shaft wall, and the end of the pump rod where it goes under the surface. The water is not still. It pushes slowly against her legs from the west and moves on past her toward the east. On that side a square black opening leads off through the rock. That is the mouth of the wet drift, and the water is running into it.
+
+From somewhere down the drift, a long way off, comes the sound of a pick on rock. It strikes three times, stops, then strikes twice more.
+
+The ladder creaks above her, and Dunne comes down slowly with his lamp held against his coat. He steps off into the water beside her. He grunts at the cold and says nothing.
+
+Then light falls into the shaft from far above. Wenna looks up. At the top, about seventy feet over her head, the square of the shaft head has turned yellow. Three lanterns have reached it. One of them comes to the edge, and a man's head and shoulders lean out over the hole with it. The light does not reach the bottom. But Dunne's lamp is an open flame, and it can be seen from up there.
+
+The man at the top stays leaning over the edge, looking down.
+
+By the light it is a little before eight.
+
+What do you do?
