@@ -2,7 +2,7 @@
 // words of our own (scripts/eval/fixtures/merge-round-1-variant-e.txt, byte for byte in English) — is layer 1's text in
 // place of the register block and the voice layer: the voice prose, its reminder, the voice examples, the speech profiles
 // and the dialect line all stay out. And speech is dropped from the Character Model (b′'s finding: the fragments live in
-// the profile's speech text). The owner's «literary» switch still turns the register (his own option, MERGE_PLAY_2B
+// the profile's speech text). The owner's «literary» switch still turns the register (the owner's own option, MERGE_PLAY_2B
 // amendment 14): with it on, the literary register stands where the lean layer would. The layer before this decision
 // stays reachable only through the language measurement's `promptVariant.legacyVoiceLayer` (never set by the database).
 import type { RuntimeSource } from "../server-contracts.ts";

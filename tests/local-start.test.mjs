@@ -89,12 +89,12 @@ test("startup uses Docker then Supabase then app, and reuses a healthy app", asy
 });
 
 test("the show's browser is Edge on ANGLE Vulkan in its own profile, else the default browser", () => {
-  const env = { "ProgramFiles(x86)": "C:\\Program Files (x86)", ProgramFiles: "C:\\Program Files", LOCALAPPDATA: "C:\\Users\\o\\AppData\\Local" };
+  const env = { "ProgramFiles(x86)": "C:\\Program Files (x86)", ProgramFiles: "C:\\Program Files", LOCALAPPDATA: "D:\\AppData\\Local" };
   const edge = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
   const spec = showBrowserSpec(env, (path) => path === edge);
   assert.equal(spec.file, edge);
   assert.equal(spec.args[0], "--use-angle=vulkan");
-  assert.ok(spec.args.includes("--user-data-dir=C:\\Users\\o\\AppData\\Local\\PersonalRpgConsole\\show-edge"));
+  assert.ok(spec.args.includes("--user-data-dir=D:\\AppData\\Local\\PersonalRpgConsole\\show-edge"));
   assert.equal(spec.args.at(-1), "http://127.0.0.1:3000/campaigns");
   const fallback = showBrowserSpec(env, () => false);
   assert.equal(fallback.file, "cmd.exe");
