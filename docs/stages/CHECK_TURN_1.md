@@ -20,7 +20,9 @@ rolls; the outcome is the next turn.** The server's refusal stays as the safety 
 
 Cloud session (`docs/CLOUD.md`, environment `rpg-console`, Fable 5.2 if offered — else Opus 5.5, and the report says
 which; ultracode off; autocompact threshold to the maximum before the first message), branch **`claude/check-turn-1`
-from `origin/claude/play-4`** (after MERGE_ROUND_2's report; the planner names the commit at launch). Report
+from `origin/claude/play-4` at e43b4f8e** (MERGE_ROUND_2's report commit). PLAY_4_LANDING_1 works on play-4 itself at the
+same time (WORLD_1's merge, the save-load fault, the water score) and touches the DM loop only on WORLD_1's hook lines;
+keep your edits to the roll/check path so that the two merge clean. Report
 `docs/runs/check-turn-1-report.md`; progress `-progress.md`. English, briefly. Nothing to `main`; no force-push.
 **Ceiling $4** (Part 4's DM turns through OpenRouter pinned, `allow_fallbacks: false`); keys by name, never printed;
 every process with `APP_*` and `*_KEY` removed except the one that calls; `.env.local` never written; synthetic
@@ -88,10 +90,9 @@ fixtures only; migrations additive only.
     before and after (the new tool's words); «Needs the owner» — then stop.
 
 ## Launch prompt
-(The planner fills play-4's commit at launch.)
 Read `docs/stages/CHECK_TURN_1.md` and `docs/CLOUD.md` on `origin/claude/handoff`; `src/lib/gameplay/dm-loop/`
 (`tools.ts` `roll`, `execute.ts`, `loop.ts`, `lean-layer.ts`), `src/components/play-surface/surface-cards.*` and
 `docs/runs/merge-round-2-report.md` on `origin/claude/play-4` for what exists. Branch `claude/check-turn-1` from
-`origin/claude/play-4` at `<commit>`. Parts 1–5 in order; ceiling $4; keys by name, never printed; every other process
+`origin/claude/play-4` at e43b4f8e. Parts 1–5 in order; ceiling $4; keys by name, never printed; every other process
 with `APP_*` and `*_KEY` removed; synthetic fixtures only; the server's refusal kept as the safety net; nothing to main,
 no force-push. Write `docs/runs/check-turn-1-report.md`; «Needs the owner» at the end — then stop.

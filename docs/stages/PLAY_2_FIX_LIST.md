@@ -481,6 +481,16 @@ turn ends on the check and the player rolls (the refusal kept as the net); the d
 with its tumble and the crit flash; the when-to-ask rule in the layer (the Basic Rules: a chance of failure and an
 uncertain outcome; fail forward) and its count before/after; the language re-scored so the form holds.
 
+### K-close 2, 12-08 18:3x — MERGE_ROUND_2 read; play-4 stands; two stages beside it
+MERGE_ROUND_2 closed: play-4 d1b31f86/e43b4f8e, $1.66 of $5, 3,526/0/28; six merges, sixteen decisions, (f) on
+four turns 4.75 vs (e) 5.00, (e adopted) 5.5 on two turns; nine migrations (7 and 9 together). Its findings that
+must land before the playtest: **loading a save fails once a campaign has a 2D scene sheet** (a foreign key from the
+live2d tables to the places, since October — maybe on play-3 too, i.e. the owner's 2D campaigns today); Seedream's
+town fails the water check that scores dark roofs as water (the check is the suspect); (e adopted) t5/tc unrun by
+$0.25. → `PLAY_4_LANDING_1.md` (on play-4 itself: WORLD_1's merge with its borrowings replaced and the join with
+TOWN_SEED_1, the save fault, the water score, the two turns; ≤ $1.5) beside `CHECK_TURN_1.md` (from e43b4f8e;
+≤ $4). Then PLAYTEST_MODEL_1 on their meeting, then the owner's game in the mines.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
