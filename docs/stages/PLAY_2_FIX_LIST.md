@@ -729,6 +729,49 @@ tools; (C) Haiku's table plus a column «what the DM did not know and should hav
 memory; ≤ $8. Beregost's «ни одной галлюцинации» says the records and the invariants hold; the diet removes what the
 model reads and does not use, never what it needs.
 
+### K-add 14, 12-09 00:1x — «лучший AI DM в мире»: the planner's ideas, PROPOSED (nothing here is launched; the owner's word decides)
+Said at 00:08 (five, the owner: «отличные идеи»): (1) a **plateau test** — a campaign state synthesised to its caps,
+ten turns on it (turn 200 today, ≈ $5); (2) a **facts-of-the-scene table** (~150 tokens, last before the input: day
+and hour, open deadlines with dates, the purse, the hero's promises) — the playtest's three complaints are numbers
+kept in the DM's head; (3) the four-turn measure as **one command on every merge** ($1); (4) a **cache and cost
+audit** (the turn's first call writes ≈ 42k of cache; $0.35 → $0.60 a turn); (5) the **model player as a regular
+run**. (1)–(3) proposed for DM_PROMPT_DIET_1; (4)–(5) after the mine.
+
+Said at 00:2x, after the planner looked at `dm-loop/` on play-4 (03f775f1) before answering: the craft of the table
+is **already built** — fronts with clocks and portents (`fronts.ts`), arcs, the villain, dispositions and the
+spotlight (`arcs.ts`), seeds by place (`seeds.ts`), the between-session prep and digest with the notebook, the
+player's likes and the DM's observations, the attention ledger, the variety counter, NPC inner voices, the quotable
+and ledger checks, table notes. So the road to «the best» is no longer more modules; it is whether they work
+**together** and how we know. Six, by value:
+- **(6) The playtest never crossed a session boundary.** 39 turns were one session; the report names no digest and no
+  front. Fronts advance «between sessions, by the digest and by nothing else»; the notebook and the arc's re-prep
+  live there too. The whole «world moves» half has not been exercised by the model player, and a long sitting of the
+  owner's leaves the world standing. To check first (not checked: whether a session closes by itself after a pause —
+  in the code the planner saw only the owner's button, `registry/session-end.tsx`). Proposal: the plateau test and
+  every model-player run cross at least two session ends; and decide whether in-game time (a long rest, a journey of
+  days) should tick the fronts as well as a session end.
+- **(7) One «this turn» card instead of N hints.** Each module puts its hint in its own block in its own place
+  (a landed portent, the attention ledger's oldest thread, the variety counter, a quotable flag, a due plan — and
+  from tonight loot owed, the level-up moment, the fight's contour). The DM reads them at equal weight. A small
+  deterministic assembler: every module hands its hint with a priority and an age; the tail of the context carries
+  at most three, ranked, in one card. No new agent — a queue in code.
+- **(8) Module health from the records.** Per module, from receipts and facts only: how often it spoke, how often
+  the next turns did what it asked (a portent shown within three turns; a late thread sounded; a flagged line not
+  repeated), whether the player's notes mention the effect. Free on the playtest's database. What never changes play
+  leaves the prompt — that is the diet's sharpest knife.
+- **(9) «Flag this turn» → a replay case.** One click and one line from the owner on a turn he dislikes or loves; the
+  server keeps the turn's save point and his words (his database, never the repository). A command replays the
+  flagged turns on a new branch and shows the old text beside the new against his remark. His ear becomes the
+  regression suite; `Teach DM` already turns a remark into a craft card — this checks the card worked.
+- **(10) Player personas for the model player.** One persona found 486 things. The exam of a DM is other players:
+  one who attacks everything, one who waits to be led, a rules lawyer, one who leaves the plot, one who talks to
+  every NPC. Five short runs (8 turns each) instead of one long; the tally per persona.
+- **(11) A blind pair against F&F** on one premise — the only honest reading of «the best in the world». The owner
+  plays the same opening there and here (ten turns); the two texts stripped of interface go to three readers (the
+  owner, GPT-6 in the room, a Haiku rubric from the DM codex) without labels. Repeated after each big merge.
+Proposed order: (6) and (8) are measurements on what exists and go into DM_PROMPT_DIET_1's Part A; (7) is the diet's
+shape for layer 4; (9), (10), (11) after the mine.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
