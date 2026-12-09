@@ -1,0 +1,740 @@
+[
+ {
+  "variant": "ea",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 36,
+    "meanWords": 10.4,
+    "simpleShare": 0.81,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 12,
+    "against": 3
+   },
+   "specific": {
+    "named": 18,
+    "resolved": 12,
+    "unresolved": [
+     "one sheet of tarred canvas",
+     "iron cleats",
+     "the coping stone",
+     "the strand of tarred hemp",
+     "the lead seal",
+     "B.C.C. — HARROW & VELL — FITTINGS"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 376,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "The knot there is not a hitch you know.",
+    "Then the whole knot is bound tight with three turns of thin brass wire, and the wire's ends are twisted flat.",
+    "\"I don't know whose that is.\"",
+    "The canvas sags inward over the end of the front row, where three crates are missing.",
+    "The crates stood there after the fog came down.",
+    "The lantern also shows you the crates that are still there.",
+    "Each has an iron strap round it, and the strap is closed with a lead seal."
+   ],
+   "narrationFragments": [
+    "From here it does not."
+   ],
+   "speechFragments": [],
+   "visual": [
+    "tarred canvas",
+    "iron cleats",
+    "thin brass wire",
+    "tarred hemp",
+    "iron mooring ring",
+    "fresh pale scrapes",
+    "dry patches",
+    "lead seal",
+    "iron strap",
+    "small circle with a wavy line",
+    "black and still",
+    "old script"
+   ],
+   "figurative": [
+    "Under the sag there are three dry patches",
+    "Under the circle are three letters in an old script",
+    "The fog has left a film of damp on every stone of the quay"
+   ],
+   "things": [
+    "Bess",
+    "the quay",
+    "the crates",
+    "one sheet of tarred canvas",
+    "the rope",
+    "the knot",
+    "iron cleats",
+    "the coping stone",
+    "the iron mooring ring",
+    "the strand of tarred hemp",
+    "the nearest crate",
+    "the lead seal",
+    "B.C.C. — HARROW & VELL — FITTINGS",
+    "Mr Fenn's lamp",
+    "the ledger",
+    "the office door",
+    "the front row",
+    "the gap"
+   ],
+   "idiom": [],
+   "dialect": [
+    "on this reach",
+    "canal knot"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The knot there is not a hitch you know.",
+      "why": "contains a reduced relative clause, 'you know', modifying 'a hitch'"
+     },
+     {
+      "quote": "Then the whole knot is bound tight with three turns of thin brass wire, and the wire's ends are twisted flat.",
+      "why": "two independent clauses joined by 'and'"
+     },
+     {
+      "quote": "\"I don't know whose that is.\"",
+      "why": "embedded wh-clause 'whose that is' is a subordinate object clause"
+     },
+     {
+      "quote": "The canvas sags inward over the end of the front row, where three crates are missing.",
+      "why": "relative clause introduced by 'where'"
+     },
+     {
+      "quote": "The crates stood there after the fog came down.",
+      "why": "subordinate time clause introduced by 'after'"
+     },
+     {
+      "quote": "The lantern also shows you the crates that are still there.",
+      "why": "relative clause introduced by 'that'"
+     },
+     {
+      "quote": "Each has an iron strap round it, and the strap is closed with a lead seal.",
+      "why": "two independent clauses joined by 'and'"
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "From here it does not.",
+      "why": "main verb 'look whole' is elided; only the auxiliary 'does not' remains"
+     }
+    ],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "The turn is long, descriptive and clause-heavy, with inversions, passive and elliptical sentences and no single-action beats, unlike the anchor's short concrete action lines and companion dialogue.",
+   "usage": {
+    "input_tokens": 2296,
+    "output_tokens": 3798,
+    "output_tokens_details": {
+     "thinking_tokens": 2963
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0021286,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0021286,
+     "upstream_inference_prompt_cost": 0.0002296,
+     "upstream_inference_completions_cost": 0.001899
+    }
+   },
+   "usd": 0.0021286
+  },
+  "recordsFrom": "ea-t1.request.json"
+ },
+ {
+  "variant": "ea",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 12.3,
+    "simpleShare": 0.81,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 0
+   },
+   "specific": {
+    "named": 18,
+    "resolved": 11,
+    "unresolved": [
+     "the three spaces",
+     "the stone",
+     "the stencil",
+     "B.C.C. — MACHINE PARTS",
+     "the small brass tag",
+     "the kiln under three flames",
+     "HOLLIN WORKS"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 195,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Three spaces are empty, side by side, and the stone under them is dry.",
+    "It goes round the ring twice, then a loop is drawn through the turns, and the short end is tucked back under them.",
+    "The other stacks in the yard are tied with plain hitches, and those are loose."
+   ],
+   "narrationFragments": [
+    "and the words HOLLIN WORKS"
+   ],
+   "speechFragments": [],
+   "visual": [
+    "small brass tag",
+    "iron bands",
+    "iron ring",
+    "about three feet long"
+   ],
+   "figurative": [],
+   "things": [
+    "the front row",
+    "the crates",
+    "the three spaces",
+    "the stone",
+    "the rest of the quay",
+    "the stencil",
+    "B.C.C. — MACHINE PARTS",
+    "the small brass tag",
+    "the kiln under three flames",
+    "HOLLIN WORKS",
+    "the tarpaulin rope",
+    "the iron ring",
+    "the knot",
+    "the other stacks",
+    "the quay edge",
+    "the stone steps",
+    "the top step",
+    "the lantern"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Three spaces are empty, side by side, and the stone under them is dry.",
+      "why": "Two independent clauses joined by \"and\"."
+     },
+     {
+      "quote": "It goes round the ring twice, then a loop is drawn through the turns, and the short end is tucked back under them.",
+      "why": "A chain of three actions joined by \"then\" and \"and\"."
+     },
+     {
+      "quote": "The other stacks in the yard are tied with plain hitches, and those are loose.",
+      "why": "Two independent clauses joined by \"and\"."
+     }
+    ],
+    "narrationFragments": [
+     {
+      "quote": "and the words HOLLIN WORKS",
+      "why": "No main verb; it depends on \"is stamped\" from the earlier clause."
+     }
+    ],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "The turn is descriptive narration with no dialogue, long multi-clause sentences and a fragment, unlike the anchor's short, action-driven sentences and speech.",
+   "usage": {
+    "input_tokens": 2006,
+    "output_tokens": 2304,
+    "output_tokens_details": {
+     "thinking_tokens": 1747
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0013526,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0013526,
+     "upstream_inference_prompt_cost": 0.0002006,
+     "upstream_inference_completions_cost": 0.001152
+    }
+   },
+   "usd": 0.0013525999999999998
+  },
+  "recordsFrom": "ea-t2.request.json"
+ },
+ {
+  "variant": "ea",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 22,
+    "meanWords": 8.1,
+    "simpleShare": 0.82,
+    "fragments": 3,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 3
+   },
+   "specific": {
+    "named": 14,
+    "resolved": 11,
+    "unresolved": [
+     "the older lighterman",
+     "the younger one",
+     "the only fair copy"
+    ]
+   },
+   "speechWhole": 3,
+   "idiom": 2,
+   "dialect": 2,
+   "words": 179,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "The lantern swings in a wide arc and its light jumps over the water, the stack and the fog.",
+    "Your heels skid on the slick quay, and you keep dancing.",
+    "\"You'll have that lantern in the canal, and you'll go in after it,\" she says.",
+    "Then I'm the one who fishes you out."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "Mr Wren.",
+    "The ledger, if you please.",
+    "Not over the water."
+   ],
+   "visual": [
+    "wet stones",
+    "slick quay"
+   ],
+   "figurative": [
+    "its light jumps over the water",
+    "you keep dancing",
+    "Is he charming the crates back?"
+   ],
+   "things": [
+    "the lantern",
+    "the ledger",
+    "the far bollard",
+    "the older lighterman",
+    "his rope",
+    "the younger one",
+    "Mr Fenn",
+    "Mr Wren",
+    "the stack",
+    "the canal",
+    "the edge of the quay",
+    "the only fair copy",
+    "the crates",
+    "this yard"
+   ],
+   "idiom": [
+    "Give it some boot!",
+    "charming the crates back"
+   ],
+   "dialect": [
+    "mister",
+    "Give it some boot!"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The lantern swings in a wide arc and its light jumps over the water, the stack and the fog.",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "Your heels skid on the slick quay, and you keep dancing.",
+      "why": "two independent clauses joined by a comma and \"and\""
+     },
+     {
+      "quote": "\"You'll have that lantern in the canal, and you'll go in after it,\" she says.",
+      "why": "two independent clauses joined by a comma and \"and\""
+     },
+     {
+      "quote": "Then I'm the one who fishes you out.",
+      "why": "relative clause introduced by \"who\""
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "Mr Wren.",
+      "why": "bare name in address; not a fault, listed for review only if counted"
+     },
+     {
+      "quote": "The ledger, if you please.",
+      "why": "no main verb; a reader must supply something like \"I want the ledger\""
+     },
+     {
+      "quote": "Not over the water.",
+      "why": "no subject and no verb; a reader must supply something like \"Do not hold it over the water\""
+     }
+    ]
+   },
+   "form": 4,
+   "formWhy": "The turn uses present tense and concrete verbs like the anchor, but its sentences are long compounds with several clauses, and it adds playful figurative and idiomatic phrasing the anchor avoids.",
+   "usage": {
+    "input_tokens": 2005,
+    "output_tokens": 2385,
+    "output_tokens_details": {
+     "thinking_tokens": 1743
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.001393,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.001393,
+     "upstream_inference_prompt_cost": 0.0002005,
+     "upstream_inference_completions_cost": 0.0011925
+    }
+   },
+   "usd": 0.001393
+  },
+  "recordsFrom": "ea-t5.request.json"
+ },
+ {
+  "variant": "ea",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 19,
+    "meanWords": 11.5,
+    "simpleShare": 0.74,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 1
+   },
+   "specific": {
+    "named": 19,
+    "resolved": 14,
+    "unresolved": [
+     "the Basin",
+     "the moorings",
+     "a lighter",
+     "the paddle gear",
+     "the chain"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 218,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "Then they tied the tarpaulin back with a lighterman's hitch so the stack would look whole from the office.",
+    "I locked the gates at dusk, and the key has been on me since then.",
+    "So either that boat is still somewhere in the Basin, or somebody worked my gates without me.",
+    "Or we can go up to the lock and see whether the gates have been moved.",
+    "If they have, there will be wet on the paddle gear and the chain won't be the way I left it."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "black water",
+    "pale scrape",
+    "dark water"
+   ],
+   "figurative": [
+    "That mark I don't know."
+   ],
+   "things": [
+    "the quay",
+    "the black water",
+    "the pale scrape",
+    "the stones",
+    "the lock key",
+    "the crates",
+    "the tarpaulin",
+    "the Basin",
+    "the lock",
+    "the gates",
+    "the yard",
+    "the moorings",
+    "a lighter",
+    "the paddle gear",
+    "the chain",
+    "the chalked crate",
+    "the boatmen's marks",
+    "this reach",
+    "Mr Wren"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Then they tied the tarpaulin back with a lighterman's hitch so the stack would look whole from the office.",
+      "why": "The 'so' clause gives the purpose of the tying, making it a subordinate clause."
+     },
+     {
+      "quote": "I locked the gates at dusk, and the key has been on me since then.",
+      "why": "Two independent clauses joined by 'and'."
+     },
+     {
+      "quote": "So either that boat is still somewhere in the Basin, or somebody worked my gates without me.",
+      "why": "The 'so either ... or' construction joins two independent clauses, and the 'or' clause is a full sentence."
+     },
+     {
+      "quote": "Or we can go up to the lock and see whether the gates have been moved.",
+      "why": "The 'whether' clause is subordinate."
+     },
+     {
+      "quote": "If they have, there will be wet on the paddle gear and the chain won't be the way I left it.",
+      "why": "The 'If' clause is subordinate, and the sentence joins two independent clauses with 'and'."
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 4,
+   "formWhy": "The turn uses concrete, sensory detail and a companion who acts, but its sentences are long, expository and often compound or subordinate, unlike the anchor's short one-action sentences.",
+   "usage": {
+    "input_tokens": 2036,
+    "output_tokens": 2195,
+    "output_tokens_details": {
+     "thinking_tokens": 1594
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0013011,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0013011,
+     "upstream_inference_prompt_cost": 0.0002036,
+     "upstream_inference_completions_cost": 0.0010975
+    }
+   },
+   "usd": 0.0013011
+  },
+  "recordsFrom": "ea-tc.request.json"
+ },
+ {
+  "variant": "eo",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 31,
+    "meanWords": 11.8,
+    "simpleShare": 0.65,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 7,
+    "against": 0
+   },
+   "specific": {
+    "named": 21,
+    "resolved": 17,
+    "unresolved": [
+     "a pine splinter",
+     "two flagstones",
+     "a strip of brown weed",
+     "the lock house"
+    ]
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 365,
+   "told": "told",
+   "intensifiers": [],
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "There are pale lines in the grime where the three crates stood.",
+    "Something heavy was dragged here, more than once, and the lines cross over each other.",
+    "Near the top, a band of paint has been rubbed off, and the bare iron under it shines.",
+    "Then you look at the knot again, and now you can name it.",
+    "The two turns hold the ring whichever way the pull comes, and a hard tug on the tucked end lets it go at once.",
+    "Men on the tidal river tie it, because they make fast to rings on quay walls and boats that rise and fall with the tide.",
+    "Whoever tied this rope learned his knots on the river.",
+    "The bottom steps are dark and wet, and a strip of brown weed lies across one of them.",
+    "A lighter could lie against these steps at slack water and her rope wouldn't pull.",
+    "If she came from the river, she came through my lower lock.",
+    "My tally book is in the lock house, and it lists every boat through tonight."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "Tide's on the turn now."
+   ],
+   "visual": [
+    "dry stone",
+    "pale lines",
+    "iron bollard",
+    "bare iron",
+    "brown weed",
+    "dark and wet",
+    "pine splinter"
+   ],
+   "figurative": [],
+   "things": [
+    "the lantern",
+    "the three crates",
+    "the gate",
+    "the quay",
+    "the top of the water steps",
+    "a pine splinter",
+    "two flagstones",
+    "the top step",
+    "An iron bollard",
+    "the quay edge",
+    "the rubbed part",
+    "the knot",
+    "a waterman's ring hitch",
+    "Bess",
+    "the boathook",
+    "the bottom steps",
+    "a strip of brown weed",
+    "my lower lock",
+    "the lock house",
+    "tally book",
+    "Mr Fenn's book"
+   ],
+   "idiom": [],
+   "dialect": [
+    "Or you look at Mr Fenn's book first.",
+    "Tide's on the turn now."
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "There are pale lines in the grime where the three crates stood.",
+      "why": "The relative clause introduced by \"where\" makes it a subordinate clause."
+     },
+     {
+      "quote": "Something heavy was dragged here, more than once, and the lines cross over each other.",
+      "why": "Two independent clauses are joined by \"and\"."
+     },
+     {
+      "quote": "Near the top, a band of paint has been rubbed off, and the bare iron under it shines.",
+      "why": "Two independent clauses are joined by \"and\"."
+     },
+     {
+      "quote": "Then you look at the knot again, and now you can name it.",
+      "why": "Two independent clauses are joined by \"and\"."
+     },
+     {
+      "quote": "The two turns hold the ring whichever way the pull comes, and a hard tug on the tucked end lets it go at once.",
+      "why": "The subordinate clause \"whichever way the pull comes\" and the \"and\" join of two clauses."
+     },
+     {
+      "quote": "Men on the tidal river tie it, because they make fast to rings on quay walls and boats that rise and fall with the tide.",
+      "why": "The subordinate clauses introduced by \"because\" and \"that\"."
+     },
+     {
+      "quote": "Whoever tied this rope learned his knots on the river.",
+      "why": "The subordinate clause introduced by \"Whoever\" is a relative clause."
+     },
+     {
+      "quote": "The bottom steps are dark and wet, and a strip of brown weed lies across one of them.",
+      "why": "Two independent clauses are joined by \"and\"."
+     },
+     {
+      "quote": "A lighter could lie against these steps at slack water and her rope wouldn't pull.",
+      "why": "Two independent clauses are joined by \"and\"."
+     },
+     {
+      "quote": "If she came from the river, she came through my lower lock.",
+      "why": "The subordinate clause introduced by \"If\" comes before the main clause."
+     },
+     {
+      "quote": "My tally book is in the lock house, and it lists every boat through tonight.",
+      "why": "Two independent clauses are joined by \"and\"."
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "Tide's on the turn now.",
+      "why": "The article \"The\" is dropped from the subject, so a reader must supply \"The tide\"."
+     }
+    ]
+   },
+   "form": 4,
+   "formWhy": "Most sentences are short and concrete with one visible detail, but many are compound or subordinate and the speech and details run longer than the anchor's single-action sentences.",
+   "usage": {
+    "input_tokens": 2272,
+    "output_tokens": 3305,
+    "output_tokens_details": {
+     "thinking_tokens": 2240
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0018797,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0018797,
+     "upstream_inference_prompt_cost": 0.0002272,
+     "upstream_inference_completions_cost": 0.0016525
+    }
+   },
+   "usd": 0.0018797
+  },
+  "recordsFrom": "eo-t2.request.json"
+ }
+]

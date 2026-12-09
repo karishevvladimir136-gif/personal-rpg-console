@@ -1,0 +1,261 @@
+{
+ "variant": "eo",
+ "variantWhat": "the outcome turn after the player's Roll on ea's t2",
+ "turn": "t2",
+ "game": "turn 2, the outcome",
+ "input": "🎲 Investigation: read the gap and the knot (how the crates left, and who tied the rope)",
+ "commit": "5e45abf5",
+ "dry": false,
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 83168,
+ "narration": "You kneel on the dry stone and hold the lantern a foot off the ground.\n\nThere are pale lines in the grime where the three crates stood. Something heavy was dragged here, more than once, and the lines cross over each other. They do not run toward the gate. They run across the quay to the top of the water steps. A pine splinter, the size of a matchstick, is caught between two flagstones beside the top step.\n\nAn iron bollard stands at the quay edge next to the steps. It is painted black. Near the top, a band of paint has been rubbed off, and the bare iron under it shines. The rubbed part is clean, with no rust on it. A rope went round this bollard with a heavy weight on it, and not long ago. Someone lowered the crates down the steps on a line.\n\nThen you look at the knot again, and now you can name it. It is a waterman's ring hitch. The two turns hold the ring whichever way the pull comes, and a hard tug on the tucked end lets it go at once. Men on the tidal river tie it, because they make fast to rings on quay walls and boats that rise and fall with the tide. The yard men here tie hitches for carts. Whoever tied this rope learned his knots on the river.\n\nBess has gone three steps down. She holds her coat clear of the stone and points with the boathook. The bottom steps are dark and wet, and a strip of brown weed lies across one of them.\n\n\"That's river water on those steps, not canal. The weed comes up from the river,\" she says. \"Tide's on the turn now. It was slack an hour or two back. A lighter could lie against these steps at slack water and her rope wouldn't pull.\"\n\nShe comes back up and looks at you.\n\n\"If she came from the river, she came through my lower lock. My tally book is in the lock house, and it lists every boat through tonight. Or you look at Mr Fenn's book first. You've got it under your arm.\"",
+ "words": 365,
+ "paragraphs": 8,
+ "checks": [
+  {
+   "reason": "Investigation: read the gap and the knot (how the crates left, and who tied the rope)",
+   "actor": "Aldous Wren",
+   "total": 12,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "371351f6-a51c-55bb-a6cb-b2fd67954074": "There are pale lines in the grime where the three crates stood."
+  }
+ },
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Go to Bess's lock house for the tally",
+   "Read Mr Fenn's ledger here",
+   "Look over something else in the yard"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player rolled the check your last turn asked for; the card shows it: Investigation 12 against normal: success. The roll's record: {\"ok\":true,\"dc\":10,\"dice\":[4],\"kept\":4,\"actor\":\"Aldous Wren\",\"total\":12,\"reason\":\"Investigation: read the gap and the knot (how the crates left, and who tied the rope)\",\"bonuses\":[{\"value\":1,\"source\":\"Mr Fenn's lantern held close\"}],\"checkId\":\"371351f6-a51c-55bb-a6cb-b2fd67954074\",\"formula\":\"1d20\",\"natural\":null,\"success\":true,\"modifier\":8,\"advantage\":\"normal\",\"difficulty\":\"normal\",\"visibility\":\"player\",\"modifierBasis\":\"sheet: Investigation +7\",\"modifierSource\":\"Investigation +7, Mr Fenn's lantern held close +1\",\"advantageReason\":null,\"story\":\"The player sees this card now and the story goes on after it: tell what came of it as text, then the bookkeeping.\"}\nTell now what comes of it, within that result; then go on to the next moment and end on the next question. The numbers stay on the card."
+  },
+  {
+   "role": "assistant",
+   "text": "You kneel on the dry stone and hold the lantern a foot off the ground.\n\nThere are pale lines in the grime where the three crates stood. Something heavy was dragged here, more than once, and the lines cross over each other. They do not run toward the gate. They run across the quay to the top of the water steps. A pine splinter, the size of a matchstick, is caught between two flagstones beside the top step.\n\nAn iron bollard stands at the quay edge next to the steps. It is painted black. Near the top, a band of paint has been rubbed off, and the bare iron under it shines. The rubbed part is clean, with no rust on it. A rope went round this bollard with a heavy weight on it, and not long ago. Someone lowered the crates down the steps on a line.\n\nThen you look at the knot again, and now you can name it. It is a waterman's ring hitch. The two turns hold the ring whichever way the pull comes, and a hard tug on the tucked end lets it go at once. Men on the tidal river tie it, because they make fast to rings on quay walls and boats that rise and fall with the tide. The yard men here tie hitches for carts. Whoever tied this rope learned his knots on the river.\n\nBess has gone three steps down. She holds her coat clear of the stone and points with the boathook. The bottom steps are dark and wet, and a strip of brown weed lies across one of them.\n\n\"That's river water on those steps, not canal. The weed comes up from the river,\" she says. \"Tide's on the turn now. It was slack an hour or two back. A lighter could lie against these steps at slack water and her rope wouldn't pull.\"\n\nShe comes back up and looks at you.\n\n\"If she came from the river, she came through my lower lock. My tally book is in the lock house, and it lists every boat through tonight. Or you look at Mr Fenn's book first. You've got it under your arm.\"",
+   "calls": [
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "quest",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Kneeling over the stones, the bollard and the knot; Bess checks the steps\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"c5fa2ce0-52e2-5984-a852-e0bcc07f8d95\", \"96229a80-5c8f-53c7-a26c-9606cccbe4ce\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"4225ded0-dfbe-524f-9fc5-87e27e605975\", \"8149f5e4-6f2d-515a-836b-9a26702dfac8\"], \"choice\": {\"options\": [\"Go to Bess's lock house for the tally\", \"Read Mr Fenn's ledger here\", \"Look over something else in the yard\"]}, \"inSight\": [{\"name\": \"iron bollard with rubbed paint\", \"kind\": \"object\", \"bearing\": \"s 10\", \"moving\": false}, {\"name\": \"pine splinter in the flagstones\", \"kind\": \"object\", \"bearing\": \"s 8\", \"moving\": false}, {\"name\": \"river weed on the bottom step\", \"kind\": \"object\", \"bearing\": \"s 15\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1687
+    },
+    {
+     "type": "text",
+     "chars": 1835,
+     "text": "You kneel on the dry stone and hold the lantern a foot off the ground.\n\nThere are pale lines in the grime where the three crates stood. Something heavy was dragged here, more than once, and the lines cross over each other. They do not run toward the gate. They run across the quay to the top of the water steps. A pine splinter, the size of a matchstick, is caught between two flagstones beside the top step.\n\nAn iron bollard stands at the quay edge next to the steps. It is painted black. Near the top, a band of paint has been rubbed off, and the bare iron under it shines. The rubbed part is clean, with no rust on it. A rope went round this bollard with a heavy weight on it, and not long ago. Someone lowered the crates down the steps on a line.\n\nThen you look at the knot again, and now you can"
+    },
+    {
+     "type": "tool_use",
+     "chars": 370,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 653,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 691,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 368,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 509,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1782,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 99,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 679,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"c5fa2ce0-52e2-5984-a852-e0bcc07f8d95\", \"96229a80-5c8f-53c7-a26c-9606cccbe4ce\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"4225ded0-dfbe-524f-9fc5-87e27e605975\", \"8149f5e4-6f2d-515a-836b-9a26702dfac8\"], \"choice\": {\"options\": [\"Go to Bess's lock house for the tally\", \"Read Mr Fenn's ledger here\", \"Look over something else in the yard\"]}, \"inSight\": [{\"name\": \"iron bollard with rubbed paint\", \"kind\": \"object\", \"bearing\": \"s 10\", \"moving\": false}, {\"name\": \"pine splinter in the flagstones\", \"kind\": \"object\", \"bearing\": \"s 8\", \"moving\": false}, {\"name\": \"river weed on the bottom step\", \"kind\": \"object\", \"bearing\": \"s 15\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 1172,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 679,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "ask_answered",
+   "checkId": "371351f6-a51c-55bb-a6cb-b2fd67954074",
+   "askingTurnId": "34510ba6-3243-4f0b-997a-b132f98ab02b"
+  },
+  {
+   "ids": [
+    "371351f6-a51c-55bb-a6cb-b2fd67954074"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000125,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 54876,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

@@ -1,0 +1,308 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "5e45abf5",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 147199,
+ "narration": "Bess walks beside you down to the quay. The crates stand in rows of three, two high, under one sheet of tarred canvas. A rope runs from the canvas corners down to iron cleats set in the stones.\n\nYou hold the lantern to the near corner. The knot there is not a hitch you know. The rope is doubled into a loop. The loose end goes back through the loop twice. Then the whole knot is bound tight with three turns of thin brass wire, and the wire's ends are twisted flat. The wire is bright. It has not been out in the weather long.\n\nBess bends and looks at it without touching it. \"That's not a canal knot. Our men put a round turn and two half hitches on a cleat. Nobody on this reach puts wire on a rope.\" She straightens up. \"I don't know whose that is.\"\n\nYou walk round to the water side. From the office the stack looks whole. From here it does not. The canvas sags inward over the end of the front row, where three crates are missing. The fog has left a film of damp on every stone of the quay. Under the sag there are three dry patches, each the size of a crate. The crates stood there after the fog came down.\n\nThe coping stone at the quay edge lines up with the gap. It has three fresh pale scrapes across it, about two feet apart. The water is about six feet below, black and still. An iron mooring ring is set in the wall just under the edge. A short strand of tarred hemp is caught in the ring and hangs down toward the water.\n\nThe lantern also shows you the crates that are still there. Each one is stencilled in black: B.C.C. — HARROW & VELL — FITTINGS. Each has an iron strap round it, and the strap is closed with a lead seal. You can see the seal on the nearest crate clearly. It is stamped with a small circle with a wavy line through it. Under the circle are three letters in an old script.\n\nMr Fenn's lamp still burns by the office door behind you. The ledger is under your arm.",
+ "words": 376,
+ "paragraphs": 7,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "Bess walks beside you down to the quay. The crates stand in rows of three, two high, under one sheet of tarred canvas. A rope runs from the canvas corners down to iron cleats set in the stones.\n\nYou hold the lantern to the near corner. The knot there is not a hitch you know. The rope is doubled into a loop. The loose end goes back through the loop twice. Then the whole knot is bound tight with three turns of thin brass wire, and the wire's ends are twisted flat. The wire is bright. It has not been out in the weather long.\n\nBess bends and looks at it without touching it. \"That's not a canal knot. Our men put a round turn and two half hitches on a cleat. Nobody on this reach puts wire on a rope.\" She straightens up. \"I don't know whose that is.\"\n\nYou walk round to the water side. From the office the stack looks whole. From here it does not. The canvas sags inward over the end of the front row, where three crates are missing. The fog has left a film of damp on every stone of the quay. Under the sag there are three dry patches, each the size of a crate. The crates stood there after the fog came down.\n\nThe coping stone at the quay edge lines up with the gap. It has three fresh pale scrapes across it, about two feet apart. The water is about six feet below, black and still. An iron mooring ring is set in the wall just under the edge. A short strand of tarred hemp is caught in the ring and hangs down toward the water.\n\nThe lantern also shows you the crates that are still there. Each one is stencilled in black: B.C.C. — HARROW & VELL — FITTINGS. Each has an iron strap round it, and the strap is closed with a lead seal. You can see the seal on the nearest crate clearly. It is stamped with a small circle with a wavy line through it. Under the circle are three letters in an old script.\n\nMr Fenn's lamp still burns by the office door behind you. The ledger is under your arm.",
+   "calls": [
+    "item",
+    "item",
+    "item",
+    "item",
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Looking over the knot and the gap at the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\"], \"playerMoment\": false, \"threadRefs\": [\"crates\", \"seal\"], \"npcRefused\": false, \"inSight\": [{\"name\":\"tarpaulin-covered crate stack\",\"kind\":\"object\",\"bearing\":\"s 5\",\"moving\":false},{\"name\":\"iron mooring ring with a strand of hemp\",\"kind\":\"object\",\"bearing\":\"n 3\",\"moving\":false},{\"name\":\"lead seal on the nearest crate\",\"kind\":\"object\",\"bearing\":\"s 3\",\"moving\":false},{\"name\":\"lamp by the office door\",\"kind\":\"light\",\"bearing\":\"s 90\",\"moving\":false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 4805
+    },
+    {
+     "type": "text",
+     "chars": 1894,
+     "text": "Bess walks beside you down to the quay. The crates stand in rows of three, two high, under one sheet of tarred canvas. A rope runs from the canvas corners down to iron cleats set in the stones.\n\nYou hold the lantern to the near corner. The knot there is not a hitch you know. The rope is doubled into a loop. The loose end goes back through the loop twice. Then the whole knot is bound tight with three turns of thin brass wire, and the wire's ends are twisted flat. The wire is bright. It has not been out in the weather long.\n\nBess bends and looks at it without touching it. \"That's not a canal knot. Our men put a round turn and two half hitches on a cleat. Nobody on this reach puts wire on a rope.\" She straightens up. \"I don't know whose that is.\"\n\nYou walk round to the water side. From the of"
+    },
+    {
+     "type": "tool_use",
+     "chars": 231,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 234,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 117,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 125,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 608,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 301,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 690,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 337,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 872,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 469,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 510,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1173,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 816,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 72,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 525,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\"], \"playerMoment\": false, \"threadRefs\": [\"Three missing crates\", \"The sign on the lead seals\"], \"npcRefused\": false, \"inSight\": [{\"name\": \"tarpaulin-covered crate stack\", \"kind\": \"object\", \"bearing\": \"s 5\", \"moving\": false}, {\"name\": \"iron mooring ring with a strand of hemp\", \"kind\": \"object\", \"bearing\": \"n 3\", \"moving\": false}, {\"name\": \"lead seal on the nearest crate\", \"kind\": \"object\", \"bearing\": \"s 3\", \"moving\": false}, {\"name\": \"lamp by the office door\", \"kind\": \"light\", \"bearing\": \"s 90\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 872,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 618,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 561,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 48651,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}
