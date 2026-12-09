@@ -74,6 +74,18 @@ under `src/lib/loot/` with named hooks into the dungeon plan, the town seed, the
    fragment, who holds it, and the running count against the tier's budget. The budget is the DMG 2024 table scaled
    to the party's level and the campaign's pace (the owner may set «sparse / table / generous» in Settings; «table»
    is the default).
+2a. **Open-ended play: the budget is per character level, never per place** (the owner's question, 22:55 — «количество
+   предметов на уровень игрока или на уровень шахты?»). The DMG table is already per level gained, whatever the
+   number of places. The ledger keeps **owed = the budget up to the party's level − found**; a level or a settlement,
+   when planned, takes **a share of what is owed**, never a fixed count. So: places skipped make the next richer
+   (the owner's «заброшенный дом — там, возможно, что-то есть»); a party that strips everything keeps finding
+   trimmings and definite things while the changing things thin until the level rises; a rarity above the tier does
+   not exist in the budget, so no legendary at level 2 by construction. **The pace knob defaults to «generous»**
+   (×1.5 the table; BG3-like — the owner: «перебор прикольных предметов лучше, чем недобор, но не засыпать
+   легендарками»), with «table» and «sparse» beside it. **Builds:** the seeding call knows the party's and the
+   companions' sheets; of three seeded things one is for a build not at the table (a choice between rings, a trade,
+   a companion's claim). **Merchants:** a settlement's shop is seeded from the owed share too — one or two things at
+   the records' prices; buying is a way to get.
 3. **The slots** — where a thing is seeded, by rule, when the place or level is planned (DUNGEON_1's graph at the
    first step down; TOWN_SEED_1's seed on first entry; a foe's stat block when the fight is laid):
    - **the foe's gear**: a foe who fights with a thing *has* that thing and it can be taken — the weapon in the
@@ -118,6 +130,8 @@ under `src/lib/loot/` with named hooks into the dungeon plan, the town seed, the
     rarity · line · fragment · where); the budget check against the tier; a scripted walk (DUNGEON_1's harness) that
     searches rooms with passed and failed checks, kills the scavenger (its weapon lootable), opens the hidden hatch —
     **the counts: things found · of them named with a line · of them changing something · trimmings only**, by room.
+    **And «did the player find it»:** seeded N by slot; the scripted player searches by the rule; found / seeded by
+    slot, and apart — not found because not searched, against searched and not laid out (the second is a fault).
 11. **Six live DM turns** (≈ $1.5, Opus 5.5 pinned) on that mine: a search, a failed search, the foe's body, the
     hidden hatch, a companion's claim, an Arcana ask about the ring — does the DM lay out the ledger's things and not
     invent coins-only; are the lines in things; does the fragment come in one piece.
