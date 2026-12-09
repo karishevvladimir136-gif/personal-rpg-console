@@ -211,7 +211,8 @@ test("Part 2: the sizes and the walker — 40 px discs on the place from above (
   assert.match(region, /data-testid="region-companion"/);
   assert.match(region, /borderColor: HERO_RING/);
   const renderer = src("src/lib/live2d-gl/region-renderer.ts");
-  assert.match(renderer, /gl\.uniform4f\(loc\.uParty, party\?\.x \?\? 0, party\?\.y \?\? 0, party && figure \? 1 : 0, 0\);/);
+  // MERGE_ROUND_2: SHADER_DIET_2's passes set each uniform through `put` — the same line, the setter's new form
+  assert.match(renderer, /put\("uParty", "4f", \[party\?\.x \?\? 0, party\?\.y \?\? 0, party && figure \? 1 : 0, 0\]\);/);
   assert.match(renderer, /setFigure: \(shown\) => \{ if \(shown !== figure\) \{ figure = shown; dirty = true; \} \},/);
   assert.match(src("src/components/play-surface/play-surface.tsx"), /<GlRegion state=\{region\} fill hero=\{heroDisc\} companions=\{companionDiscs\} sideColor=\{sides\?\.party \?\? null\}/);
 });
