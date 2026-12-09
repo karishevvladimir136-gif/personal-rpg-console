@@ -36,6 +36,8 @@ export const SINCE_PLAY_2B = [
   "202612120104_merge_round_3_loot_saves.sql",
   // MERGE_ROUND_3 Part 2 decision 10: a take-back carries the DM's answer over as one line on the restored timeline.
   "202612120105_merge_round_3_take_back_line.sql",
+  // MERGE_ROUND_3 Part 2 decision 11: the claim's source stamped with the timeline fence (the out-of-game 409).
+  "202612120106_merge_round_3_claim_fence.sql",
 ];
 
 test("no two migration files share a version", () => {
@@ -57,6 +59,6 @@ test("play-2b's 103 migrations are on disk unchanged, and none after them sorts 
 
 test("the list pinned here is the list on disk, in file order (sixteen since play-2b, plus Part 2's)", () => {
   assert.deepEqual(files.slice(PLAY_2B.count), SINCE_PLAY_2B);
-  assert.equal(SINCE_PLAY_2B.length, 18);
+  assert.equal(SINCE_PLAY_2B.length, 19);
   assert.deepEqual([...SINCE_PLAY_2B].sort(), SINCE_PLAY_2B, "in file order");
 });

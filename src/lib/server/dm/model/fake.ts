@@ -48,7 +48,12 @@ export function createFakeDmModel(selection: { providerId: string; modelId: stri
     // The untold roll: the player's message gets a line and the roll; every later request (the roll's result, the
     // refused finish_turn, the loop's ask for the outcome) only finishes, with no text after the card.
     const rollNow = actor !== null && request.messages.at(-1)?.role === "user" && UNTOLD_ROLL.test(said);
-    const text = !hasFinish
+    // MERGE_ROUND_3 decision 11: an out-of-game question (or Teach DM) asks for its own JSON answer; the stand-in gave the
+    // digest's, so every such question failed «validation» on the sandbox.
+    const outOfGame = !hasFinish && request.system.some((block) => block.text.includes("out-of-game question or feedback from the player"));
+    const text = outOfGame
+      ? JSON.stringify({ narration: `(Out of game) ${said ? `You asked: «${said}». ` : ""}The sandbox game master is a stand-in: it notes the question and changes nothing.`, guidanceProposal: null, teachingCandidate: null })
+      : !hasFinish
       ? `{"recap":"Sandbox digest: the session was played on the stand-in game master.","title":"Sandbox session","notebook":"","plans":[]}`
       : actor !== null ? (rollNow ? `${opener} You look the place over for anything out of order.` : "")
       : `${opener} ${said ? `You said: «${said}». ` : ""}The world answers plainly — this is the sandbox game master, a stand-in that keeps the loop turning without a model. What do you do next?`;

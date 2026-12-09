@@ -1,0 +1,383 @@
+{
+ "at": "2026-12-09T20:21:38.619Z",
+ "cid": "dbb8d153-bb37-4b15-95fa-4fc66080aebc",
+ "campaign": [
+  {
+   "step": "world",
+   "worldId": "fc93f88b-0ce7-414e-a2aa-5149d3aeaa9b",
+   "title": "The Ommer Valley",
+   "premiseChars": 1672
+  },
+  {
+   "step": "hero",
+   "heroId": "1aa73ab7-e8a2-587c-a5d1-3f80ce062adb",
+   "rebuilt": false,
+   "sheet": {
+    "role": null,
+    "level": 3,
+    "skills": 5,
+    "abilities": 0,
+    "items": 0
+   }
+  },
+  {
+   "step": "documents",
+   "documents": [
+    {
+     "title": "The Ommer Valley — canon",
+     "status": "canon",
+     "chars": 1365
+    },
+    {
+     "title": "DM Guide",
+     "status": "reference",
+     "chars": 522
+    },
+    {
+     "title": "The Ommer Valley",
+     "status": "canon",
+     "chars": 1672
+    }
+   ]
+  },
+  {
+   "step": "adventure",
+   "title": "The Patient Ann",
+   "premiseChars": 340,
+   "wishesChars": 443
+  },
+  {
+   "step": "dm",
+   "split": "claude-opus-5-5 writes, claude-opus-5-5 records",
+   "depth": {
+    "min": "high",
+    "max": "xhigh"
+   },
+   "options": {
+    "continuation": "same",
+    "instructions": "en",
+    "companionRolls": "dm",
+    "secretsVisible": false,
+    "memory": "standard",
+    "pureSimulation": false,
+    "narration": "plain"
+   }
+  },
+  {
+   "step": "craft",
+   "activated": 0
+  },
+  {
+   "step": "media",
+   "pictures": "frames off, autopilot off",
+   "music": "off"
+  },
+  {
+   "step": "opening",
+   "proposals": 1,
+   "location": "The crossroads by the old road",
+   "actors": []
+  }
+ ],
+ "first": {
+  "operationId": "b7e92634-2ec7-4ec7-9e1c-63d6f15ce1b1",
+  "http": 200,
+  "firstBody": "{\"status\":409,\"error\":{\"code\":\"conflict\",\"message\":\"conflict\"},\"turnStatus\":null}",
+  "body": null,
+  "turn": {
+   "status": "committed",
+   "narration": "{\"recap\":\"Sandbox digest: the session was played on the stand-in game master.\",\"title\":\"Sandbox session\",\"notebook\":\"\",\"plans\":[]} {\"recap\":\"Sandbox digest: the session was played on the stand-in game"
+  },
+  "stored": {
+   "status": "committed",
+   "failure": null,
+   "retryable": false,
+   "leased": false,
+   "sourced": true
+  }
+ },
+ "results": [
+  {
+   "n": 2,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 3,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 4,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 5,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 6,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 7,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 8,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 9,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 10,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 11,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 12,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 13,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 14,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 15,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 16,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 17,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 18,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 19,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 20,
+   "mode": "ooc",
+   "status": "committed",
+   "rewinds": [
+    "Taken back: the night march up the Pit Road"
+   ],
+   "epoch": 2
+  },
+  {
+   "n": 21,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 22,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 23,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 24,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 25,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 26,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 27,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 28,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 29,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 30,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 31,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 32,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 33,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 34,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 35,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 36,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 37,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 38,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 39,
+   "mode": "game",
+   "status": "committed"
+  }
+ ],
+ "asked1": {
+  "operationId": "89b9853b-e2e6-4ec5-9fbf-bbee7c800943",
+  "http": 200,
+  "firstBody": null,
+  "body": null,
+  "turn": {
+   "status": "committed",
+   "narration": "(Out of game) You asked: «Player (out of game): Out of game, from the table: we have about ten turns left tonight. We'd like tonight's session to get to Gallow Pit and down into the mine». The sandbox"
+  },
+  "stored": {
+   "status": "committed",
+   "failure": null,
+   "retryable": false,
+   "leased": false,
+   "sourced": true
+  }
+ },
+ "dungeon": {
+  "status": "committed",
+  "levels": 1
+ },
+ "asked2": {
+  "operationId": "5a6b8f13-3df8-43e9-99e3-617eeb4795ea",
+  "http": 200,
+  "firstBody": null,
+  "body": null,
+  "turn": {
+   "status": "committed",
+   "narration": "(Out of game) You asked: «Player (out of game): Out of game: a probe question after the dungeon level — is the map current?». The sandbox game master is a stand-in: it notes the question and changes n"
+  },
+  "stored": {
+   "status": "committed",
+   "failure": null,
+   "retryable": false,
+   "leased": false,
+   "sourced": true
+  }
+ },
+ "state": {
+  "committed": 45,
+  "fence": {
+   "epoch": 2,
+   "timelineId": "5d964b8c-0b4f-4a63-a978-5b4fd2d4391e"
+  },
+  "timelines": 2
+ },
+ "steps": [
+  {
+   "at": "2026-12-09T20:21:12.970Z",
+   "line": "world created"
+  },
+  {
+   "at": "2026-12-09T20:21:13.504Z",
+   "line": "campaign dbb8d153-bb37-4b15-95fa-4fc66080aebc created (the hero drafted by the wizard's DM)"
+  },
+  {
+   "at": "2026-12-09T20:21:15.318Z",
+   "line": "media: {\"pictures\":\"frames off, autopilot off\",\"music\":\"off\"}"
+  },
+  {
+   "at": "2026-12-09T20:21:15.680Z",
+   "line": "opening committed"
+  },
+  {
+   "at": "2026-12-09T20:21:21.874Z",
+   "line": "turn 1 over HTTP: 200 committed"
+  },
+  {
+   "at": "2026-12-09T20:21:27.732Z",
+   "line": "turn 20, the take-back (in process): committed; rewound: [\"Taken back: the night march up the Pit Road\"]; the march gone: true; epoch 2"
+  },
+  {
+   "at": "2026-12-09T20:21:36.695Z",
+   "line": "turns 2–39 laid: 38 committed of 38"
+  },
+  {
+   "at": "2026-12-09T20:21:37.352Z",
+   "line": "the out-of-game question after turn 39 (HTTP): 200 · turn committed · stored {\"status\":\"committed\",\"failure\":null,\"retryable\":false,\"leased\":false,\"sourced\":true}"
+  },
+  {
+   "at": "2026-12-09T20:21:37.999Z",
+   "line": "the dungeon level (scripted): committed; levels on record: 1"
+  },
+  {
+   "at": "2026-12-09T20:21:38.617Z",
+   "line": "the out-of-game question after the dungeon level (HTTP): 200 · turn committed · stored {\"status\":\"committed\",\"failure\":null,\"retryable\":false,\"leased\":false,\"sourced\":true}"
+  }
+ ]
+}

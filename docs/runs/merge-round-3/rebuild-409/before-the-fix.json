@@ -1,0 +1,381 @@
+{
+ "at": "2026-12-09T20:19:46.993Z",
+ "cid": "3a483ad2-9c6c-4fec-be08-bf107aaf236b",
+ "campaign": [
+  {
+   "step": "world",
+   "worldId": "2eadefcc-4397-439e-8a4f-93721995f5ef",
+   "title": "The Ommer Valley",
+   "premiseChars": 1672
+  },
+  {
+   "step": "hero",
+   "heroId": "186a7332-1a68-52cf-ae2f-67cb56dd9871",
+   "rebuilt": false,
+   "sheet": {
+    "role": null,
+    "level": 3,
+    "skills": 5,
+    "abilities": 0,
+    "items": 0
+   }
+  },
+  {
+   "step": "documents",
+   "documents": [
+    {
+     "title": "DM Guide",
+     "status": "reference",
+     "chars": 522
+    },
+    {
+     "title": "The Ommer Valley",
+     "status": "canon",
+     "chars": 1672
+    },
+    {
+     "title": "The Ommer Valley — canon",
+     "status": "canon",
+     "chars": 1365
+    }
+   ]
+  },
+  {
+   "step": "adventure",
+   "title": "The Patient Ann",
+   "premiseChars": 340,
+   "wishesChars": 443
+  },
+  {
+   "step": "dm",
+   "split": "claude-opus-5-5 writes, claude-opus-5-5 records",
+   "depth": {
+    "min": "high",
+    "max": "xhigh"
+   },
+   "options": {
+    "continuation": "same",
+    "instructions": "en",
+    "companionRolls": "dm",
+    "secretsVisible": false,
+    "memory": "standard",
+    "pureSimulation": false,
+    "narration": "plain"
+   }
+  },
+  {
+   "step": "craft",
+   "activated": 0
+  },
+  {
+   "step": "media",
+   "pictures": "frames off, autopilot off",
+   "music": "off"
+  },
+  {
+   "step": "opening",
+   "proposals": 1,
+   "location": "The crossroads by the old road",
+   "actors": []
+  }
+ ],
+ "first": {
+  "operationId": "6a9d0253-6bf9-4454-aed8-1b3bc5e97101",
+  "http": "committed",
+  "firstBody": "{\"status\":409,\"error\":{\"code\":\"conflict\",\"message\":\"conflict\"}}",
+  "body": "{\"status\":\"committed\",\"id\":\"6a9d0253-6bf9-4454-aed8-1b3bc5e97101\",\"mode\":\"game\",\"input\":\"Mooring. The Patient Ann, Corr's boat.\\\" I set my tally-book on the counter and open it to a clean line. \\\"And your name, master clerk, before we go on?\",\"stats\":{\"effort\":\"high\",\"costUsd\":0.00308,\"requests\":3,\"latencyMs\":3,\"depthReason\":\"no tension signal; the base of the range (deep only for «важный ход», a ",
+  "turn": {
+   "status": "committed",
+   "narration": "{\"recap\":\"Sandbox digest: the session was played on the stand-in game master.\",\"title\":\"Sandbox session\",\"notebook\":\"\",\"plans\":[]} {\"recap\":\"Sandbox digest: the session was played on the stand-in game"
+  },
+  "stored": {
+   "status": "committed",
+   "failure": null,
+   "retryable": false,
+   "leased": false,
+   "sourced": true
+  }
+ },
+ "results": [
+  {
+   "n": 2,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 3,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 4,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 5,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 6,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 7,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 8,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 9,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 10,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 11,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 12,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 13,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 14,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 15,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 16,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 17,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 18,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 19,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 20,
+   "mode": "ooc",
+   "status": "threw conflict (TurnError)",
+   "rewinds": [],
+   "epoch": 1
+  },
+  {
+   "n": 21,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 22,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 23,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 24,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 25,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 26,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 27,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 28,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 29,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 30,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 31,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 32,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 33,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 34,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 35,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 36,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 37,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 38,
+   "mode": "game",
+   "status": "committed"
+  },
+  {
+   "n": 39,
+   "mode": "game",
+   "status": "committed"
+  }
+ ],
+ "asked1": {
+  "operationId": "bfb62a1a-405e-4db3-b7cb-6e92a042746b",
+  "http": 409,
+  "firstBody": "{\"status\":409,\"error\":{\"code\":\"conflict\",\"message\":\"conflict\"}}",
+  "body": "{\"status\":409,\"error\":{\"code\":\"conflict\",\"message\":\"conflict\"}}",
+  "turn": {
+   "status": "pending",
+   "narration": ""
+  },
+  "stored": {
+   "status": "pending",
+   "failure": null,
+   "retryable": false,
+   "leased": true,
+   "sourced": true
+  }
+ },
+ "dungeon": {
+  "status": "committed",
+  "levels": 1
+ },
+ "asked2": {
+  "operationId": "35663c27-1dd4-42c4-85b8-e97afb8189e8",
+  "http": 409,
+  "firstBody": "{\"status\":409,\"error\":{\"code\":\"conflict\",\"message\":\"conflict\"}}",
+  "body": "{\"status\":409,\"error\":{\"code\":\"conflict\",\"message\":\"conflict\"}}",
+  "turn": {
+   "status": "pending",
+   "narration": ""
+  },
+  "stored": {
+   "status": "pending",
+   "failure": null,
+   "retryable": false,
+   "leased": true,
+   "sourced": true
+  }
+ },
+ "state": {
+  "committed": 43,
+  "fence": {
+   "epoch": 1,
+   "timelineId": "8285ebb0-b0fc-4caf-a588-bab6657c0613"
+  },
+  "timelines": 1
+ },
+ "steps": [
+  {
+   "at": "2026-12-09T20:19:05.354Z",
+   "line": "world created"
+  },
+  {
+   "at": "2026-12-09T20:19:05.788Z",
+   "line": "campaign 3a483ad2-9c6c-4fec-be08-bf107aaf236b created (the hero drafted by the wizard's DM)"
+  },
+  {
+   "at": "2026-12-09T20:19:07.318Z",
+   "line": "media: {\"pictures\":\"frames off, autopilot off\",\"music\":\"off\"}"
+  },
+  {
+   "at": "2026-12-09T20:19:07.638Z",
+   "line": "opening committed"
+  },
+  {
+   "at": "2026-12-09T20:19:16.128Z",
+   "line": "turn 1 over HTTP: committed committed"
+  },
+  {
+   "at": "2026-12-09T20:19:22.925Z",
+   "line": "turn 20, the take-back (in process): threw conflict (TurnError); rewound: []; the march gone: false; epoch 1"
+  },
+  {
+   "at": "2026-12-09T20:19:31.518Z",
+   "line": "turns 2–39 laid: 37 committed of 38"
+  },
+  {
+   "at": "2026-12-09T20:19:39.028Z",
+   "line": "the out-of-game question after turn 39 (HTTP): 409 · turn pending · stored {\"status\":\"pending\",\"failure\":null,\"retryable\":false,\"leased\":true,\"sourced\":true}"
+  },
+  {
+   "at": "2026-12-09T20:19:39.640Z",
+   "line": "the dungeon level (scripted): committed; levels on record: 1"
+  },
+  {
+   "at": "2026-12-09T20:19:46.991Z",
+   "line": "the out-of-game question after the dungeon level (HTTP): 409 · turn pending · stored {\"status\":\"pending\",\"failure\":null,\"retryable\":false,\"leased\":true,\"sourced\":true}"
+  }
+ ]
+}

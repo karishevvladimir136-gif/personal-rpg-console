@@ -98,9 +98,9 @@ export function playerFiles() {
 
 const json = (value) => JSON.parse(JSON.stringify(value));
 
-export async function createCampaign({ log = console.log } = {}) {
+export async function createCampaign({ log = console.log, allowStandIn = false } = {}) {
   const steps = [];
-  await signIn();
+  await signIn({ allowStandIn });
   const worlds = await call("/api/worlds");
   const world = (await call("/api/worlds", json(createWorldAttempt(worlds, { title: WORLD_NAME, premise: SETTING, packVersionIds: [] })))).world;
   steps.push({ step: "world", worldId: world.id, title: world.title, premiseChars: SETTING.length });

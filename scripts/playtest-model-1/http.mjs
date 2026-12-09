@@ -19,11 +19,11 @@ export async function call(path, payload, { method, timeoutMs = 600_000, allow =
   try { return { status: response.status, ...JSON.parse(text) }; } catch { return { status: response.status, text }; }
 }
 
-/** The first page signs the trusted local owner in. */
-export async function signIn() {
+/** The first page signs the trusted local owner in. MERGE_ROUND_3 decision 11: a rebuild at $0 may run on the stand-in. */
+export async function signIn({ allowStandIn = false } = {}) {
   const health = await fetch(`${BASE}/api/local-launch/health`).then((r) => r.json()).catch(() => null);
   if (health?.trustedLocalOwner !== true) throw new Error(`the sandbox app is not running at ${BASE}`);
-  if (health.standIn) throw new Error("the sandbox app is on the stand-in DM; this run needs the real one");
+  if (health.standIn && !allowStandIn) throw new Error("the sandbox app is on the stand-in DM; this run needs the real one");
   await fetch(`${BASE}/campaigns`, { redirect: "manual" }).then(async (r) => {
     for (const cookie of r.headers.getSetCookie()) { const pair = cookie.split(";")[0], split = pair.indexOf("="); jar.set(pair.slice(0, split), pair.slice(split + 1)); }
   }).catch(() => {});
