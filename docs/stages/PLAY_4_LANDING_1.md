@@ -31,6 +31,14 @@ each hook to WORLD_1's own lines so that CHECK_TURN_1 merges clean.**
    settlement record and gets TOWN_SEED_1's seed on first entry, as any settlement does — so the show's zoom has its
    third level once the party reaches a town. One test: the synthetic world's capital clicked → the intent → a
    scripted DM turn moves the party there → the seed runs (Haiku stub) → the Town tab draws the plan.
+4a. **The World Library's two gaps** (WORLD_1 report, Part 2 and «Needs the owner» 5), so that «three books of a
+   setting» can be loaded as the owner means it: (i) the compile job reaches `completed` when the owner approves the
+   pack (today it stays `awaiting_review` for ever); (ii) **PDF, DOCX and EPUB sources are read** — the schema already
+   names them; extract their text on the server with what the repository has (`pdf-parse` / `mammoth` / an epub
+   reader if present in `node_modules`, else the lightest dependency the lockfile allows — say which), images stay
+   out. Tests: the synthetic five-file world saved once as PDF and once as EPUB compiles to the same pack as the
+   Markdown; an approved pack ends `completed`. A campaign made in a world with packs gets its binding (gap iii) if it
+   is a few lines; else say so.
 4. WORLD_1's checks on the merge: `scripts/world-1/check.mjs` every point; `tests/world-1-*.test.mjs` 20/20; the
    preview `/preview/live2d/world` at the three levels, screenshots.
 
