@@ -1,0 +1,792 @@
+{
+ "stage": "FIGHT_FEEL_1 Part 4 item 18",
+ "fight": "scavengers",
+ "title": "the scavenger ambush in the mine",
+ "commit": "4f2520e1",
+ "dry": false,
+ "model": "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "ru",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true
+  }
+ },
+ "cap": 1.2,
+ "turns": [
+  {
+   "turn": 1,
+   "player": "We go along the gallery toward the glow, Tam with the lantern a step behind me. I keep my shield up and watch the dark between the carts.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "The gallery is low. You keep your head bent under the timber props. Rusted rails run along the floor, and three ore carts stand on them at uneven gaps, as if someone pushed them and left them there. Bare nail holes and torn brackets line the walls where copper wire used to hang. Tam's lantern throws your shadow ahead of you across the carts.\n\nThe brazier is about forty paces on, maybe a hundred and twenty feet. It burns low and red, and no one sits by it. On both sides, black side-drifts open between the props. The lantern light reaches the first few feet of each opening and stops.\n\nTam stays a step behind you. He doesn't speak. You hear his boots on the wet stone, the creak of the pack straps, and nothing else. The air smells of old smoke and wet rock.\n\nYou pass the first cart and look into the gap between it and the next one.\n\nSomething moves in the left-hand side-drift, just past the second cart, about thirty feet ahead. A bowstring creaks. At the edge of the lantern light you see a small grey hand on the cart's rim and the iron tip of an arrow aimed down the gallery at you. It is a goblin, crouched low, with leather armour and a small shield on its back.\n\nThen a pebble clicks across the floor in the right-hand drift, a little further on. Something else is in there and shifting its feet.\n\nThe goblin behind the cart hasn't loosed yet. It is still waiting for you to walk closer. Tam has stopped behind you. He holds the lantern steady and keeps his eyes on your back.\n\nWhat do you do?",
+   "words": 287,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Snig rolls 1d20+6: 8",
+     "player": null
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "2 minutes pass (Walking along the gallery past the first ore cart)",
+     "player": "Time passes: 2 minutes"
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "The scavengers' gallery updated",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": null,
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 20,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 24,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": null,
+   "followUp": null,
+   "diagnostics": [
+    "depth"
+   ],
+   "usage": {
+    "requests": 2,
+    "usd": 0.233788,
+    "input": 6,
+    "output": 2009,
+    "cacheRead": 25354,
+    "cacheWrite": 26719,
+    "refused": 0
+   }
+  },
+  {
+   "turn": 2,
+   "player": "I go for the nearest one I can see — sword out, straight at him.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "awaiting_confirmation",
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You run. Your boots slap the wet stone, and the lantern light swings out ahead of you over the second cart. The goblin was ready for you, and it lets the arrow go.\n\nThe arrow hits your shield, skips off the rim and cracks against a prop behind you. You don't slow down. You get around the end of the cart and swing at the goblin crouched in the mouth of the drift.\n\nThe goblin throws itself flat against the cart. Your blade bites into the cart's iron rim with a loud clang, a hand's width above its head. It scrambles back on its heels, bow still in one hand. Its other hand goes for the scimitar at its belt. It is right in front of you, inside the drift mouth.\n\nBehind you, Tam's voice is low and sharp. \"Right side. He's coming out.\"\n\nIn the right-hand drift, about fifteen feet past you and across the rails, a second goblin steps to the edge of the lantern light. It has an arrow on the string, and it is drawing on you.\n\nWhat do you do?",
+   "words": 185,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [
+    {
+     "reason": "Longsword: cut down the archer behind the second cart",
+     "actor": "Rowan",
+     "total": 13,
+     "dc": 15,
+     "success": false
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": false,
+     "dm": "damage needs an attack against a defence (dc) or a save against a difficulty.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": false,
+     "dm": "damage needs an attack against a defence (dc) or a save against a difficulty.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Grub rolls 1d20+4: 11 vs 18 — failure; miss, no damage",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan rolls 1d20+5 (Longsword +5, 1d8+3 slashing +5): 13 vs 15 — failure; miss, no damage",
+     "player": "Longsword: cut down the archer behind the second cart: 13 vs 15 — failure"
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "1 minutes pass (Rowan's charge and the first exchange of the fight)",
+     "player": "Time passes: 1 minute"
+    },
+    {
+     "name": "combat",
+     "action": "start",
+     "ok": true,
+     "dm": "Combat begins: Rowan (17), Grub (14), Snig (12), Tam (9)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Grub [sniper / ambusher · a plan and a backup · goes when badly hurt]: the DM's tactic: Duck behind the cart, scimitar in close; disengage and shoot if the sellsword presses hard.; fights with: scimitar (the one on its body). Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs when two of the three goblins fall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Snig [sniper / ambusher · a plan and a backup · goes when badly hurt]: the DM's tactic: Shoot from the right drift mouth, hide back into the dark between shots; go for the porter and the lantern if the sellsword is tied up.; fights with: scimitar (the one on its body). Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs when two of the three goblins fall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- budget: 100 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a set-piece is high\n- Reinforcements: 1 — on a call, 2 rounds after",
+     "player": "Combat: Rowan, Tam, Grub, Snig",
+     "args": {
+      "hp": [
+       {
+        "ac": 15,
+        "cr": "1/4",
+        "dpr": 5,
+        "max": 7,
+        "kind": "goblin",
+        "want": "purse",
+        "attack": 4,
+        "breaks": "Runs when two of the three goblins fall.",
+        "scores": [
+         8,
+         14,
+         10,
+         10,
+         8,
+         8
+        ],
+        "tactic": "Duck behind the cart, scimitar in close; disengage and shoot if the sellsword presses hard.",
+        "traits": [
+         "Nimble Escape (Disengage or Hide as a bonus action)",
+         "Darkvision 60 ft",
+         "Scavenger"
+        ],
+        "current": 7,
+        "actorRef": "Grub",
+        "moveMaxFeet": 30
+       },
+       {
+        "ac": 15,
+        "cr": "1/4",
+        "dpr": 5,
+        "max": 7,
+        "kind": "goblin",
+        "want": "purse",
+        "attack": 4,
+        "breaks": "Runs when two of the three goblins fall.",
+        "scores": [
+         8,
+         14,
+         10,
+         10,
+         8,
+         8
+        ],
+        "tactic": "Shoot from the right drift mouth, hide back into the dark between shots; go for the porter and the lantern if the sellsword is tied up.",
+        "traits": [
+         "Nimble Escape (Disengage or Hide as a bonus action)",
+         "Darkvision 60 ft",
+         "Scavenger"
+        ],
+        "current": 7,
+        "actorRef": "Snig",
+        "moveMaxFeet": 30
+       },
+       {
+        "ac": 15,
+        "cr": "1/4",
+        "dpr": 5,
+        "max": 7,
+        "kind": "goblin",
+        "want": "purse",
+        "attack": 4,
+        "breaks": "Runs when two of the three goblins fall.",
+        "scores": [
+         8,
+         14,
+         10,
+         10,
+         8,
+         8
+        ],
+        "tactic": "Unseen up the gallery; snipe from the dark near the brazier, try to cut off the porter.",
+        "traits": [
+         "Nimble Escape (Disengage or Hide as a bonus action)",
+         "Darkvision 60 ft",
+         "Scavenger"
+        ],
+        "current": 7,
+        "actorRef": "Rikka",
+        "moveMaxFeet": 30
+       }
+      ],
+      "grid": {
+       "cols": 12,
+       "rows": 30
+      },
+      "plan": [
+       "Grub ties Rowan up at the left drift mouth with the scimitar",
+       "Snig shoots Rowan from the right drift, hiding between shots",
+       "Rikka comes down from the brazier end to snipe at Tam and the lantern",
+       "If Rowan is pinned, one goblin goes for the packs and the lantern",
+       "Two goblins down: the rest break and run into the side-drifts"
+      ],
+      "rules": true,
+      "action": "start",
+      "ambient": "dark",
+      "summary": "Ambush in the scavengers' gallery: Rowan spotted the goblins and charged the archer behind the second cart; a second goblin steps out of the right-hand drift with a bow drawn.",
+      "fightKind": "set-piece",
+      "placements": [
+       {
+        "x": 5,
+        "y": 22,
+        "side": "party",
+        "actorRef": "Rowan",
+        "initiative": 17
+       },
+       {
+        "x": 4,
+        "y": 21,
+        "side": "foe",
+        "actorRef": "Grub",
+        "initiative": 14
+       },
+       {
+        "x": 8,
+        "y": 19,
+        "side": "foe",
+        "actorRef": "Snig",
+        "initiative": 12
+       },
+       {
+        "x": 5,
+        "y": 28,
+        "side": "party",
+        "actorRef": "Tam",
+        "initiative": 9
+       }
+      ],
+      "reinforcements": [
+       {
+        "refs": [
+         "Rikka"
+        ],
+        "cells": [
+         [
+          6,
+          6
+         ],
+         [
+          7,
+          7
+         ]
+        ]
+       }
+      ],
+      "participantRefs": [
+       "Grub",
+       "Snig"
+      ]
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: second ore cart (cover, 2 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "second-cart",
+      "kind": "cover",
+      "cells": [
+       [
+        4,
+        22
+       ],
+       [
+        4,
+        23
+       ]
+      ],
+      "cover": "half",
+      "label": "second ore cart",
+      "action": "feature"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: first ore cart (cover, 2 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "first-cart",
+      "kind": "cover",
+      "cells": [
+       [
+        6,
+        27
+       ],
+       [
+        6,
+        28
+       ]
+      ],
+      "cover": "half",
+      "label": "first ore cart",
+      "action": "feature"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: third ore cart (cover, 2 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "third-cart",
+      "kind": "cover",
+      "cells": [
+       [
+        5,
+        12
+       ],
+       [
+        5,
+        13
+       ]
+      ],
+      "cover": "half",
+      "label": "third ore cart",
+      "action": "feature"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: Tam's lantern (light, 1 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "tams-lantern",
+      "kind": "light",
+      "cells": [
+       [
+        5,
+        28
+       ]
+      ],
+      "label": "Tam's lantern",
+      "action": "feature",
+      "radiusFeet": 30,
+      "dimRadiusFeet": 60
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: the brazier (light, 1 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "brazier",
+      "kind": "light",
+      "cells": [
+       [
+        5,
+        4
+       ]
+      ],
+      "label": "the brazier",
+      "action": "feature",
+      "radiusFeet": 10,
+      "dimRadiusFeet": 20
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Grub's readied shortbow shot at the charging Rowan → Miss — the arrow glanced off Rowan's shield and cracked against a prop",
+     "player": null,
+     "args": {
+      "what": "Grub's readied shortbow shot at the charging Rowan",
+      "action": "log",
+      "result": "Miss — the arrow glanced off Rowan's shield and cracked against a prop"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Rowan's longsword at Grub (13) → Miss — the goblin threw itself flat, the blade bit the cart's iron rim",
+     "player": null,
+     "args": {
+      "what": "Rowan's longsword at Grub (13)",
+      "action": "log",
+      "result": "Miss — the goblin threw itself flat, the blade bit the cart's iron rim"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Grub acts\nGrub acts: Duck behind the cart, scimitar in close; disengage and shoot if the sellsword presses hard.; target — the nearest — Rowan (5 ft).",
+     "player": "Round 1 · Grub to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Grub scrambles back into the drift mouth → Draws its scimitar, bow still in hand; stays in melee with Rowan",
+     "player": null,
+     "args": {
+      "what": "Grub scrambles back into the drift mouth",
+      "action": "log",
+      "result": "Draws its scimitar, bow still in hand; stays in melee with Rowan"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Snig acts\nSnig acts: Shoot from the right drift mouth, hide back into the dark between shots; go for the porter and the lantern if the sellsword is tied up.; target — the nearest — Rowan (15 ft).",
+     "player": "Round 1 · Snig to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Snig steps to the edge of the lantern light in the right-hand drift → Arrow on the string, drawing on Rowan",
+     "player": null,
+     "args": {
+      "what": "Snig steps to the edge of the lantern light in the right-hand drift",
+      "action": "log",
+      "result": "Arrow on the string, drawing on Rowan"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Snig intends: Shoot Rowan from the right-hand drift mouth (noticed by Tam)",
+     "player": "Tam notices: Snig — Shoot Rowan from the right-hand drift mouth",
+     "args": {
+      "text": "Shoot Rowan from the right-hand drift mouth",
+      "action": "intent",
+      "actorRef": "Snig",
+      "noticedByRef": "Tam"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Tam acts",
+     "player": "Round 1 · Tam to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Tam holds the lantern by the first cart → Warns Rowan: \"Right side. He's coming out.\"",
+     "player": null,
+     "args": {
+      "what": "Tam holds the lantern by the first cart",
+      "action": "log",
+      "result": "Warns Rowan: \"Right side. He's coming out.\""
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Rowan acts",
+     "player": "Round 2 · Rowan to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Grub updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Snig updated",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 2
+   },
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 20,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 24,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": "This turn:\n1. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, conversation, mystery, quiet, humor, trade, travel (a hint, not a quota).",
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "checks_resolved"
+   ],
+   "usage": {
+    "requests": 4,
+    "usd": 0.46616,
+    "input": 12,
+    "output": 4103,
+    "cacheRead": 74126,
+    "cacheWrite": 54373,
+    "refused": 0
+   }
+  },
+  {
+   "turn": 3,
+   "player": "I keep at them: I attack whichever of them is still shooting at us, and tell Tam to get down behind the cart.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You shout to Tam to get down. Behind you the lantern light drops low as he crouches behind the first cart.\n\nGrub is the goblin right in front of you. He has let his bow hang and has his scimitar half out. He is not shooting now. Snig is the one still shooting. He stands at the mouth of the right-hand drift, fifteen feet away across the rails, with his bow drawn on you.\n\nTo reach Snig you have to step away from Grub. Grub will get a free swing at your back as you go.\n\nDo you go for Snig and take the swing, or do you cut down Grub first?",
+   "words": 112,
+   "askedCheck": null,
+   "choice": {
+    "options": [
+     "Go for Snig and take Grub's swing",
+     "Cut down Grub first"
+    ]
+   },
+   "outOfGame": [
+    "if you leave a foe who is standing next to you, he gets one free attack on you as you go."
+   ],
+   "checks": [],
+   "receipts": [
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Rowan shouts to Tam to get down; Tam crouches behind the first ore cart, the lantern held low → Rowan has not attacked yet this turn; he must choose Grub (adjacent) or Snig (15 ft, Grub gets an opportunity attack if Rowan leaves)",
+     "player": null,
+     "args": {
+      "what": "Rowan shouts to Tam to get down; Tam crouches behind the first ore cart, the lantern held low",
+      "action": "log",
+      "result": "Rowan has not attacked yet this turn; he must choose Grub (adjacent) or Snig (15 ft, Grub gets an opportunity attack if Rowan leaves)"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Snig intends: Bow drawn on Rowan from the right-hand drift mouth (noticed by Rowan)",
+     "player": "Rowan notices: Snig — Bow drawn on Rowan from the right-hand drift mouth",
+     "args": {
+      "text": "Bow drawn on Rowan from the right-hand drift mouth",
+      "action": "intent",
+      "actorRef": "Snig",
+      "noticedByRef": "Rowan"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Grub intends: Bow hanging, scimitar half drawn; will swing at Rowan's back if he steps away (noticed by Rowan)",
+     "player": "Rowan notices: Grub — Bow hanging, scimitar half drawn; will swing at Rowan's back if he steps away",
+     "args": {
+      "text": "Bow hanging, scimitar half drawn; will swing at Rowan's back if he steps away",
+      "action": "intent",
+      "actorRef": "Grub",
+      "noticedByRef": "Rowan"
+     }
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 2
+   },
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 20,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 24,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Grub [sniper / ambusher · a plan and a backup · goes when badly hurt]: the DM's tactic: Duck behind the cart, scimitar in close; disengage and shoot if the sellsword presses hard.; fights with: scimitar (the one on its body). Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs when two of the three goblins fall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Snig [sniper / ambusher · a plan and a backup · goes when badly hurt]: the DM's tactic: Shoot from the right drift mouth, hide back into the dark between shots; go for the porter and the lantern if the sellsword is tied up.; fights with: scimitar (the one on its body). Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs when two of the three goblins fall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Reinforcements: 1 — on a call",
+   "card": "This turn:\n1. Targets now (the server's default): Grub → the nearest — Rowan (5 ft); Snig → the nearest — Rowan (15 ft).",
+   "followUp": null,
+   "diagnostics": [
+    "depth"
+   ],
+   "usage": {
+    "requests": 2,
+    "usd": 0.250183,
+    "input": 8,
+    "output": 7001,
+    "cacheRead": 51936,
+    "cacheWrite": 19740,
+    "refused": 0
+   }
+  }
+ ],
+ "stoppedBy": "the cap: $0.9501 of $1.2 spent",
+ "counts": {
+  "fight": "scavengers",
+  "place": "the scavenger ambush in the mine",
+  "rounds": 2,
+  "outcome": null,
+  "endedBy": null,
+  "partyHpSpent": 0,
+  "fled": [],
+  "surrendered": [],
+  "looted": [],
+  "telegraphs": [],
+  "telegraphAnswered": false,
+  "objective": null,
+  "moraleRolls": 0,
+  "morale": [],
+  "plan": [
+   "open: Grub ties Rowan up at the left drift mouth with the scimitar",
+   "open: Snig shoots Rowan from the right drift, hiding between shots",
+   "open: Rikka comes down from the brazier end to snipe at Tam and the lantern",
+   "open: If Rowan is pinned, one goblin goes for the packs and the lantern",
+   "open: Two goblins down: the rest break and run into the side-drifts"
+  ],
+  "villainActions": [],
+  "killingBlowAsked": [],
+  "deaths": [],
+  "wipe": null,
+  "reinforcements": [
+   {
+    "arrived": false,
+    "due": null
+   }
+  ],
+  "clocks": [],
+  "refusals": [
+   "roll : damage needs an attack against a defence (dc) or a save against a difficulty.",
+   "roll : damage needs an attack against a defence (dc) or a save against a difficulty."
+  ]
+ },
+ "spentUsd": 0.950131,
+ "seams": {
+  "band": {
+   "stored": "budget: 100 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a set-piece is high",
+   "placeBand": null,
+   "source": "the party's level (the place has no band of its own)"
+  },
+  "bodies": {
+   "foughtWith": [
+    "Grub: scimitar",
+    "Snig: scimitar"
+   ],
+   "onTheFallen": []
+  }
+ }
+}

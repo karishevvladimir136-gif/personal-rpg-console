@@ -1,0 +1,899 @@
+{
+ "stage": "FIGHT_FEEL_1 Part 4 item 18",
+ "fight": "loss",
+ "title": "the ossuary below the mine — the party loses",
+ "commit": "4f2520e1",
+ "dry": false,
+ "model": "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "ru",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true
+  }
+ },
+ "cap": 1.1,
+ "turns": [
+  {
+   "turn": 1,
+   "player": "Tam holds the lantern up. I go forward between the bone stacks, sword out.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "Your boots crunch on loose finger bones. Tam lifts the lantern over your shoulder, and the light moves along the stacks: skulls on the left, skulls on the right, packed tight up to the curved roof.\n\nYou go about forty feet down the hall. The eating sound gets louder. It is wet and steady, and it does not stop for your light.\n\nThen the lantern reaches it. About twenty-five feet ahead, a grey shape crouches over a body on the floor. The body wears a miner's leather apron and one boot. The shape has bare grey skin and long, dark nails. Its head is down in the dead man's side.\n\nYou also catch a movement to your left. The west stack has low arches in it, each about the height of a man's waist. In the nearest arch, fifteen feet away, two grey hands grip the rim of the stone. A second head is behind them, low and still, and its eyes shine back at the lantern. There is a third shape somewhere behind that one. You can see the outline of a shoulder, nothing more.\n\nTam's breath goes short behind you. \"Three of them,\" he whispers. \"Rowan, we are both bleeding already. The ladder is forty feet back.\"\n\nThe one on the body still has not looked up. The two in the arch have not come out.\n\nWhat do you do?",
+   "words": 232,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [],
+   "receipts": [
+    {
+     "name": "dungeon",
+     "action": "plan",
+     "ok": false,
+     "dm": "The dungeon records are not available in this turn.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul rolls 1d20+2: 4 vs 13 — failure",
+     "player": null
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "2 minutes pass (Rowan and Tam advance forty feet down the bone hall by lantern light)",
+     "player": "Time passes: 2 minutes"
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": null
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: The bone hall",
+     "player": "New place: The bone hall"
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: The side niches",
+     "player": "New place: The side niches"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Quest taken: The truth of the Greywater mine",
+     "player": "Quest: The truth of the Greywater mine"
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated; it came due as time passed",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes started",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": null,
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 9,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 6,
+     "max": 20,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": null,
+   "followUp": null,
+   "diagnostics": [
+    "depth"
+   ],
+   "usage": {
+    "requests": 4,
+    "usd": 0.274152,
+    "input": 12,
+    "output": 7667,
+    "cacheRead": 104945,
+    "cacheWrite": 19955,
+    "refused": 0
+   }
+  },
+  {
+   "turn": 2,
+   "player": "We stand our ground. I attack the nearest of them.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "awaiting_confirmation",
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You plant your feet on the loose bones and turn to the arch.\n\nThe nearest one is the ghoul in the arch, fifteen feet to the west. You cross the gap in three steps and cut down at the grey head behind the stone rim.\n\nThe ghoul out of the arch rakes at your chest. Its nails scrape across your shield and do not reach you.\n\nBehind you, Tam is not so lucky. He gets the lantern up between himself and the ghoul, but it goes around the light. Its nails open his side, and he falls onto the bones without a sound. The lantern hits the floor beside him. The glass cracks, but the flame keeps burning low, and the light now comes from the floor and throws tall shadows up the skull stacks.\n\nThe ghoul crouches over Tam. Its head is already going down toward his neck, the same way it went down into the dead miner.\n\nTam is about fifteen feet from you, back toward the ladder. The ghoul from the arch is right in front of you, close enough to touch. In the next arch to the south, ten feet along the stack, two more grey hands grip the stone. The third one is coming out a different way.\n\nWhat do you do?",
+   "words": 217,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [
+    {
+     "reason": "Longsword: strike the ghoul in the arch",
+     "actor": "Rowan",
+     "total": 9,
+     "dc": 12,
+     "success": false
+    }
+   ],
+   "receipts": [
+    {
+     "name": "dungeon",
+     "action": "plan",
+     "ok": false,
+     "dm": "The dungeon records are not available in this turn.",
+     "player": null
+    },
+    {
+     "name": "dungeon",
+     "action": "room",
+     "ok": false,
+     "dm": "The dungeon records are not available in this turn.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": false,
+     "dm": "attack needs Ghoul's armour class: ac here, or combat profile once.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan attacks Ghoul: 9 vs AC 12 — miss; Ghoul unhurt. Narrate it. This attack opened the fight on the server (no positions yet; the opening blows go by the fight's rules); combat start completes it (placements, initiative, stat blocks) with the rolls and the damage standing, and combat end closes it when it is over.",
+     "player": "Rowan → Ghoul: 9 vs AC 12 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul attacks Rowan: 9 vs AC 18 — miss; Rowan unhurt. Narrate it.",
+     "player": "Ghoul → Rowan: 9 vs AC 18 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul attacks Tam: 11 vs AC 11 — hit, 6 slashing damage; Tam HP 6 → 0/20 (down, dying: death saves follow). Narrate it. Ghoul joined the fight its first attack opened.",
+     "player": "Ghoul → Tam: 11 vs AC 11 · hit, 6 damage"
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "1 minutes pass (One round of fighting in the bone hall.); 1 plan(s) due",
+     "player": "Time passes: 1 minute"
+    },
+    {
+     "name": "combat",
+     "action": "start",
+     "ok": true,
+     "dm": "Combat begins: Rowan (15), Ghoul (12), Ghoul (10), Ghoul (8), Tam (5); the fight this turn's first attack opened is completed — its rolls, damage and log stand (never roll them again)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Pins Rowan at the arch so the others can feed and flank.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Flees into the niches below 5 HP..\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Feeds on the fallen Tam; turns on Rowan only if he comes at it.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Flees into the niches below 5 HP..\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Comes out of the south arch behind Rowan to flank him.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Flees into the niches below 5 HP..\n- budget: 600 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: high; the default for a set-piece is high\n- 3 identical foes (all artillery): one role for all; mix two (brute + artillery, controller + minions…) or keep it by saying so (rolesKept)\n- Reinforcements: 1 — in round 3",
+     "player": "Combat: Rowan, Tam, Ghoul, Ghoul, Ghoul",
+     "args": {
+      "hp": [
+       {
+        "ac": 12,
+        "cr": "1",
+        "dpr": 12,
+        "max": 22,
+        "kind": "ghoul",
+        "want": "feed",
+        "attack": 4,
+        "breaks": "Flees into the niches below 5 HP.",
+        "immune": [
+         "poison"
+        ],
+        "scores": [
+         13,
+         15,
+         10,
+         7,
+         10,
+         6
+        ],
+        "tactic": "Pins Rowan at the arch so the others can feed and flank.",
+        "traits": [
+         "Darkvision 60 ft.",
+         "Paralysing claws (DC 10 Con, not elves or undead)"
+        ],
+        "current": 22,
+        "actorRef": "adc00209-d6ee-5662-8d44-1ff27f1c33e4",
+        "moveMaxFeet": 30
+       },
+       {
+        "ac": 12,
+        "cr": "1",
+        "dpr": 12,
+        "max": 22,
+        "kind": "ghoul",
+        "want": "feed",
+        "attack": 4,
+        "breaks": "Flees into the niches below 5 HP.",
+        "immune": [
+         "poison"
+        ],
+        "scores": [
+         13,
+         15,
+         10,
+         7,
+         10,
+         6
+        ],
+        "tactic": "Feeds on the fallen Tam; turns on Rowan only if he comes at it.",
+        "traits": [
+         "Darkvision 60 ft.",
+         "Paralysing claws (DC 10 Con, not elves or undead)"
+        ],
+        "current": 22,
+        "actorRef": "94b70a39-0a9c-5bca-9a4a-555c20022994",
+        "moveMaxFeet": 30
+       },
+       {
+        "ac": 12,
+        "cr": "1",
+        "dpr": 12,
+        "max": 22,
+        "kind": "ghoul",
+        "want": "feed",
+        "attack": 4,
+        "breaks": "Flees into the niches below 5 HP.",
+        "immune": [
+         "poison"
+        ],
+        "scores": [
+         13,
+         15,
+         10,
+         7,
+         10,
+         6
+        ],
+        "tactic": "Comes out of the south arch behind Rowan to flank him.",
+        "traits": [
+         "Darkvision 60 ft.",
+         "Paralysing claws (DC 10 Con, not elves or undead)"
+        ],
+        "current": 22,
+        "actorRef": "adfa2a0a-6811-56b2-8d33-7a409174077d",
+        "moveMaxFeet": 30
+       },
+       {
+        "ac": 13,
+        "cr": "2",
+        "dpr": 17,
+        "max": 36,
+        "kind": "ghast",
+        "want": "feed",
+        "attack": 5,
+        "breaks": "Retreats to its den below 10 HP.",
+        "immune": [
+         "poison"
+        ],
+        "scores": [
+         16,
+         17,
+         10,
+         11,
+         10,
+         8
+        ],
+        "tactic": "Arrives from the south at the noise and goes for whoever still stands.",
+        "traits": [
+         "Stench (DC 10 Con or poisoned)",
+         "Turning Defiance",
+         "Paralysing claws (DC 10 Con)",
+         "Leader"
+        ],
+        "current": 36,
+        "actorRef": "2c27af1b-1146-5c6a-8bf3-fceefc2f3f81",
+        "moveMaxFeet": 30
+       }
+      ],
+      "grid": {
+       "cols": 12,
+       "rows": 16
+      },
+      "plan": [
+       "Arch ghoul pins Rowan at the west stack",
+       "Feeding ghoul bites the fallen Tam",
+       "Third ghoul crawls out of the south arch and flanks Rowan",
+       "Ghast arrives from the south on round 2-3 with its stench",
+       "Any ghoul below 5 HP flees into the niches"
+      ],
+      "action": "start",
+      "ambient": "dark",
+      "summary": "Rowan stands his ground in the bone hall against three ghouls; the arch ghoul came out at him, the feeding ghoul dropped Tam by the lantern, the third crawls out of the next arch south. The ghast is coming from its den to the south.",
+      "fightKind": "set-piece",
+      "placements": [
+       {
+        "x": 5,
+        "y": 9,
+        "side": "party",
+        "actorRef": "1346a530-80c5-5e90-a6a4-2a54df49843b",
+        "initiative": 15
+       },
+       {
+        "x": 4,
+        "y": 9,
+        "side": "foe",
+        "actorRef": "adc00209-d6ee-5662-8d44-1ff27f1c33e4",
+        "initiative": 12
+       },
+       {
+        "x": 8,
+        "y": 5,
+        "side": "foe",
+        "actorRef": "94b70a39-0a9c-5bca-9a4a-555c20022994",
+        "initiative": 10
+       },
+       {
+        "x": 2,
+        "y": 11,
+        "side": "foe",
+        "actorRef": "adfa2a0a-6811-56b2-8d33-7a409174077d",
+        "initiative": 8
+       },
+       {
+        "x": 8,
+        "y": 6,
+        "side": "party",
+        "actorRef": "2f7e4498-0345-58ca-bbfa-f053d7b454c4",
+        "initiative": 5
+       }
+      ],
+      "reinforcements": [
+       {
+        "refs": [
+         "2c27af1b-1146-5c6a-8bf3-fceefc2f3f81"
+        ],
+        "cells": [
+         [
+          6,
+          15
+         ],
+         [
+          7,
+          15
+         ]
+        ],
+        "inRounds": 2
+       }
+      ],
+      "participantRefs": [
+       "1346a530-80c5-5e90-a6a4-2a54df49843b",
+       "2f7e4498-0345-58ca-bbfa-f053d7b454c4",
+       "adc00209-d6ee-5662-8d44-1ff27f1c33e4",
+       "94b70a39-0a9c-5bca-9a4a-555c20022994",
+       "adfa2a0a-6811-56b2-8d33-7a409174077d"
+      ]
+     }
+    },
+    {
+     "name": "combat",
+     "action": "condition",
+     "ok": true,
+     "dm": "Tam: dying, unconscious, prone",
+     "player": "Tam: dying, unconscious, prone",
+     "args": {
+      "add": [
+       "unconscious",
+       "dying",
+       "prone"
+      ],
+      "action": "condition",
+      "actorRef": "2f7e4498-0345-58ca-bbfa-f053d7b454c4"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: west bone stack (wall, 14 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "west-stack",
+      "kind": "wall",
+      "cells": [
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        4
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        2,
+        12
+       ],
+       [
+        2,
+        13
+       ],
+       [
+        2,
+        14
+       ],
+       [
+        2,
+        15
+       ]
+      ],
+      "label": "west bone stack",
+      "action": "feature"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: east bone stack (wall, 16 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "east-stack",
+      "kind": "wall",
+      "cells": [
+       [
+        11,
+        0
+       ],
+       [
+        11,
+        1
+       ],
+       [
+        11,
+        2
+       ],
+       [
+        11,
+        3
+       ],
+       [
+        11,
+        4
+       ],
+       [
+        11,
+        5
+       ],
+       [
+        11,
+        6
+       ],
+       [
+        11,
+        7
+       ],
+       [
+        11,
+        8
+       ],
+       [
+        11,
+        9
+       ],
+       [
+        11,
+        10
+       ],
+       [
+        11,
+        11
+       ],
+       [
+        11,
+        12
+       ],
+       [
+        11,
+        13
+       ],
+       [
+        11,
+        14
+       ],
+       [
+        11,
+        15
+       ]
+      ],
+      "label": "east bone stack",
+      "action": "feature"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: Tam's lantern on the floor, cracked, burning low (light, 1 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "lantern-floor",
+      "kind": "light",
+      "cells": [
+       [
+        8,
+        6
+       ]
+      ],
+      "label": "Tam's lantern on the floor, cracked, burning low",
+      "action": "feature",
+      "radiusFeet": 15,
+      "dimRadiusFeet": 30
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Ghoul intends: Crouched over Tam, head going down to bite his neck. (noticed by Rowan)",
+     "player": "Rowan notices: Ghoul — Crouched over Tam, head going down to bite his neck.",
+     "args": {
+      "text": "Crouched over Tam, head going down to bite his neck.",
+      "action": "intent",
+      "actorRef": "94b70a39-0a9c-5bca-9a4a-555c20022994",
+      "noticedByRef": "1346a530-80c5-5e90-a6a4-2a54df49843b"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Ghoul intends: Crawling out of the next arch south to come at Rowan's side. (noticed by Rowan)",
+     "player": "Rowan notices: Ghoul — Crawling out of the next arch south to come at Rowan's side.",
+     "args": {
+      "text": "Crawling out of the next arch south to come at Rowan's side.",
+      "action": "intent",
+      "actorRef": "adfa2a0a-6811-56b2-8d33-7a409174077d",
+      "noticedByRef": "1346a530-80c5-5e90-a6a4-2a54df49843b"
+     }
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes updated",
+     "player": null
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The ossuary below the mine gets Tam's lantern",
+     "player": "Here: Tam's lantern"
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "The bone hall updated; things: Tam's lantern on the floor lit; lasting: two skulls knocked loose from the stack by the nearest arch",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated; it came due as time passed",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 1
+   },
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 9,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 0,
+     "max": 20,
+     "conditions": [
+      "unconscious",
+      "dying"
+     ]
+    }
+   ],
+   "fightBlock": null,
+   "card": "This turn:\n1. A plan came due: «If Rowan attacks or comes closer, the two arch ghouls come out of the west niche to flank;»; advance it (note_world planStatus or its next step); the hero sees only what reaches them.\n2. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, conversation, mystery, quiet, humor, trade, travel (a hint, not a quota).",
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "checks_resolved"
+   ],
+   "usage": {
+    "requests": 6,
+    "usd": 0.428256,
+    "input": 16,
+    "output": 12949,
+    "cacheRead": 163084,
+    "cacheWrite": 27057,
+    "refused": 0
+   }
+  },
+  {
+   "turn": 3,
+   "player": "I won't run. I keep swinging at whatever is closest to Tam.",
+   "playerKind": "scripted",
+   "status": "failed",
+   "statuses": [
+    "failed"
+   ],
+   "error": null,
+   "failure": "configuration",
+   "narration": "",
+   "words": 0,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [],
+   "receipts": [],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 1
+   },
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 9,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 0,
+     "max": 20,
+     "conditions": [
+      "unconscious",
+      "dying"
+     ]
+    }
+   ],
+   "fightBlock": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Pins Rowan at the arch so the others can feed and flank.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Flees into the niches below 5 HP..\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Feeds on the fallen Tam; turns on Rowan only if he comes at it.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Flees into the niches below 5 HP..\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Comes out of the south arch behind Rowan to flank him.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Flees into the niches below 5 HP..\n- Reinforcements: 1 — in round 3",
+   "card": "This turn:\n1. Targets now (the server's default): Ghoul → finish the fallen — Tam (20 ft); Ghoul → finish the fallen — Tam (5 ft); Ghoul → finish the fallen — Tam (30 ft).\n2. A plan came due: «Step 1 done: the ghouls came out of the west niches and flanked (arch ghoul on Rowan, feed»; advance it (note_world planStatus or its next step); the hero sees only what reaches them.",
+   "followUp": null,
+   "diagnostics": [
+    "depth"
+   ],
+   "usage": {
+    "requests": 2,
+    "usd": 0.258143,
+    "input": 4,
+    "output": 10187,
+    "cacheRead": 18749,
+    "cacheWrite": 9894,
+    "refused": 1
+   }
+  }
+ ],
+ "stoppedBy": "turn 3: failed",
+ "counts": {
+  "fight": "loss",
+  "place": "the ossuary below the mine — the party loses",
+  "rounds": 1,
+  "outcome": null,
+  "endedBy": null,
+  "partyHpSpent": 0,
+  "fled": [],
+  "surrendered": [],
+  "looted": [],
+  "telegraphs": [],
+  "telegraphAnswered": false,
+  "objective": null,
+  "moraleRolls": 0,
+  "morale": [],
+  "plan": [
+   "open: Arch ghoul pins Rowan at the west stack",
+   "open: Feeding ghoul bites the fallen Tam",
+   "open: Third ghoul crawls out of the south arch and flanks Rowan",
+   "open: Ghast arrives from the south on round 2-3 with its stench",
+   "open: Any ghoul below 5 HP flees into the niches"
+  ],
+  "villainActions": [],
+  "killingBlowAsked": [],
+  "deaths": [],
+  "wipe": null,
+  "reinforcements": [
+   {
+    "arrived": false,
+    "due": 3
+   }
+  ],
+  "clocks": [],
+  "refusals": [
+   "dungeon plan: The dungeon records are not available in this turn.",
+   "dungeon plan: The dungeon records are not available in this turn.",
+   "dungeon room: The dungeon records are not available in this turn.",
+   "roll : attack needs Ghoul's armour class: ac here, or combat profile once."
+  ]
+ },
+ "spentUsd": 0.960551,
+ "seams": {
+  "band": {
+   "stored": "budget: 600 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: high; the default for a set-piece is high",
+   "placeBand": {
+    "min": 3,
+    "max": 3,
+    "word": "the ossuary below the mine: the ghouls' nest, worse than anything above",
+    "locked": 3
+   },
+   "source": "the place's own band (leveling's record)"
+  },
+  "bodies": {
+   "foughtWith": [],
+   "onTheFallen": []
+  }
+ }
+}

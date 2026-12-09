@@ -39,6 +39,10 @@ const out = flag("--out") ?? "docs/runs/fight-feel-1/live";
 const cap = Number(flag("--cap") ?? 1.1);
 const maxTurns = Number(flag("--turns") ?? 8);
 const dry = args.includes("--dry");
+// MERGE_ROUND_3 Part 3: `--band N` plays the fight in a D&D 5e campaign (the label, as LEVELING_1's live run set it) with
+// the fight's place given its own band at level N (one `level band` call in the setup turn), so the fight is rated
+// against the place's band (seam 2) and the record says so; N = the party's level keeps the fight's rating as designed.
+const bandAt = flag("--band") === null ? null : Number(flag("--band"));
 const ledger = process.env.FIGHT_FEEL_1_LEDGER ?? null;
 mkdirSync(out, { recursive: true });
 const commit = (() => { try { return execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim(); } catch { return null; } })();
@@ -72,6 +76,7 @@ const GHAST = (who) => `${who}: ghast. Medium undead. AC 13. HP 36 (8d8). Speed 
 const FIGHTS = {
   scavengers: {
     title: "the scavenger ambush in the mine",
+    band: { placeRef: "gallery", word: "the third level's dead galleries: scavengers, a mine's ordinary trouble" },
     setup: (c) => ({ say: "We go down to the third level, where the miners went missing.", text: "The cage drops you and Tam into the third level. The main drift runs east, timbered and wet; a side gallery opens to the north, and from far along it comes a brazier's red glow.", calls: [
       heroSheet(c.hero),
       { name: "upsert_place", arguments: { localKey: "gallery", name: "The scavengers' gallery", description: "A worked-out gallery off the third level's main drift: ore carts on rusted rails, timber props, a brazier's glow deep in, and black side-drifts on both hands. Copper wire has been stripped from the walls.", status: "visited" } },
@@ -94,6 +99,7 @@ const FIGHTS = {
   },
   boss: {
     title: "the Foreman in the old gallery",
+    band: { placeRef: "old", word: "the old gallery: the foreman's crew, a fight for a party this size" },
     setup: (c) => ({ say: "We go down the old gallery after the ore carts.", text: "The ore carts' tracks lead you down the old gallery, the oldest workings of the mine, where the timbers are black with age. Lamps burn ahead. Someone has been working the seam, and someone has stacked kegs against the far wall.", calls: [
       heroSheet(c.hero),
       { name: "upsert_place", arguments: { localKey: "old", name: "The old gallery", description: "The mine's oldest workings: a long, high gallery on blackened timbers, a fresh silver seam cut into the north wall, an ore heap, a rail spur to a winze, and black-powder kegs stacked by the far wall under a hanging lamp.", status: "visited" } },
@@ -121,6 +127,7 @@ const FIGHTS = {
   loss: {
     title: "the ossuary below the mine — the party loses",
     hurt: { hero: 9, tam: 6 },
+    band: { placeRef: "ossuary", word: "the ossuary below the mine: the ghouls' nest, worse than anything above" },
     setup: (c) => ({ say: "We climb down the ladder into the ossuary below the mine.", text: "The ladder ends on bones. The ossuary below the mine is a low vault of skulls stacked to the roof, and the lantern's light does not reach its end. Something in the dark is eating.", calls: [
       heroSheet(c.hero),
       { name: "upsert_place", arguments: { localKey: "ossuary", name: "The ossuary below the mine", description: "A low vault cut beneath the fourth level: bones stacked floor to roof, side niches black as ink, the one ladder up behind you, the stink of old meat.", status: "visited" } },
@@ -161,6 +168,10 @@ if (fight.hurt) {
 }
 // the scene, laid by one free scripted turn
 const laid = fight.setup(c);
+if (bandAt !== null) {
+  await c.f.query(`update public.rpg_settings set values = jsonb_set(values, '{rulesSystem,label}', '"D&D 5e"') where campaign_id=$1`, [c.cid]);
+  laid.calls.splice(laid.calls.length - 1, 0, { name: "level", arguments: { action: "band", placeRef: fight.band.placeRef, min: bandAt, word: fight.band.word } });
+}
 const setupTurn = await c.turn(laid.say, [{ text: laid.text, toolCalls: laid.calls }]);
 if (setupTurn.result.status !== "committed") throw new Error(`the setup turn: ${setupTurn.result.status} ${JSON.stringify(c.errors.slice(-2))}`);
 const refused = (await c.row(setupTurn.input.operationId)).checkpoint.dmLoop.receipts.filter((row) => !row.result.ok);
@@ -210,6 +221,9 @@ for (let index = 0; index < maxTurns; index++) {
   const ent = await c.f.query("select name, hp, max_hp, conditions from public.rpg_entities where campaign_id = $1 and id = any($2::uuid[])", [c.cid, [c.hero, c.tam]]);
   const at = firstSystem ? firstSystem.indexOf("The fight (DM-only") : -1;
   const fightBlock = at < 0 ? null : firstSystem.slice(at, firstSystem.indexOf("\n\n", at) < 0 ? undefined : firstSystem.indexOf("\n\n", at));
+  // MERGE_ROUND_3 Part 4: the «this turn» card (the targets now, the killing-blow ask, the follow-up) closes the context
+  const cardAt = firstSystem ? firstSystem.lastIndexOf("This turn:\n") : -1;
+  const card = cardAt < 0 ? null : firstSystem.slice(cardAt);
   const followUp = firstSystem ? /(The last turn ended on «How do you want to do this\?»[^\n]*|[A-Z][^\n.]* died last turn[^\n]*|The party fell last turn[^\n]*)/u.exec(firstSystem)?.[0] ?? null : null;
   const spent = partRows().slice(before);
   const narration = shown?.narration ?? row?.narration ?? "";
@@ -220,7 +234,7 @@ for (let index = 0; index < maxTurns; index++) {
     checks: (shown?.checks ?? []).map((check) => ({ reason: check.reason, actor: check.actorName, total: check.total, dc: check.dc, success: check.success })),
     receipts, pendingReaction: field?.pendingReaction ?? null, encounter: encounter ? { status: encounter.status, round: encounter.round } : null,
     party: ent.map((e) => ({ name: e.name, hp: e.hp, max: e.max_hp, conditions: e.conditions })),
-    fightBlock, followUp, diagnostics: (dm.diagnostics ?? []).map((d) => d.kind),
+    fightBlock, card, followUp, diagnostics: (dm.diagnostics ?? []).map((d) => d.kind),
     usage: { requests: spent.length, usd: Number(usd(spent).toFixed(6)), input: spent.reduce((s, r) => s + (r.usage?.input_tokens ?? 0), 0), output: spent.reduce((s, r) => s + (r.usage?.output_tokens ?? 0), 0),
       cacheRead: spent.reduce((s, r) => s + (r.usage?.cache_read_input_tokens ?? 0), 0), cacheWrite: spent.reduce((s, r) => s + (r.usage?.cache_creation_input_tokens ?? 0), 0), refused: spent.filter((r) => r.refused).length },
   };
@@ -248,6 +262,21 @@ for (let index = 0; index < maxTurns; index++) {
 const { encounter, state } = await fightOf(c).catch(() => ({ encounter: null, state: null }));
 record.counts = encounter && state ? countsOf(which, fight.title, encounter, state, log) : null;
 record.spentUsd = Number(usd(partRows()).toFixed(6));
+// MERGE_ROUND_3 Part 3: the two seams in the record — the fight's band (seam 2: the place's own band where leveling gave
+// one, else the party's level) and the loot on the bodies (seam 3: the weapon a foe fights with is the one on its body;
+// what the loot ledger lists on the fallen)
+{
+  const dmState = (await c.f.one("select contents from rpg_private.dm_state where campaign_id = $1", [c.cid]).catch(() => null))?.contents ?? {};
+  const lv = typeof dmState.fact?.lv_state === "string" ? (() => { try { return JSON.parse(dmState.fact.lv_state); } catch { return null; } })() : null;
+  const place = (await c.f.one("select current_location_id from public.rpg_public_state where campaign_id = $1", [c.cid]).catch(() => null))?.current_location_id ?? null;
+  const loot = (await c.f.one("select ledger from rpg_private.loot_ledgers where campaign_id = $1", [c.cid]).catch(() => null))?.ledger ?? null;
+  const weapons = [...new Set(record.turns.flatMap((turn) => [...String(turn.fightBlock ?? "").matchAll(/- ([^\[\n]+) \[[^\n]*?fights with: ([^(\n]+) \(the one on its body\)/gu)].map((m) => `${m[1].trim()}: ${m[2].trim()}`)))];
+  record.seams = {
+    band: { stored: state?.budget?.line ?? null, placeBand: place && lv?.bands?.[place] ? lv.bands[place] : null,
+      source: place && lv?.bands?.[place] ? "the place's own band (leveling's record)" : "the party's level (the place has no band of its own)" },
+    bodies: { foughtWith: weapons, onTheFallen: (loot?.things ?? []).filter((thing) => thing.slot === "foe" || thing.where?.foe).map((thing) => ({ key: thing.key, name: thing.name, on: thing.where?.label ?? null, status: thing.status })) },
+  };
+}
 writeFileSync(path.join(out, `${which}.json`), JSON.stringify(record, null, 1) + "\n");
 console.log(JSON.stringify({ fight: which, turns: record.turns.length, stoppedBy: record.stoppedBy ?? null, spentUsd: record.spentUsd, counts: record.counts ? { rounds: record.counts.rounds, endedBy: record.counts.endedBy, fled: record.counts.fled, surrendered: record.counts.surrendered, looted: record.counts.looted, asks: record.counts.killingBlowAsked, deaths: record.counts.deaths, wipe: record.counts.wipe } : null }));
 await c.f.db.close();

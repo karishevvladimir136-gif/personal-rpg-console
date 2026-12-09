@@ -103,15 +103,24 @@ globalThis.fetch = async function guarded(input, init = {}) {
     write({ ...base, ms: Date.now() - started, usage, provider: value?.provider ?? null, usd: Number((usage.cost ?? tokenUsd(body.model, usage)).toFixed(6)), priced: usage.cost !== undefined ? "openrouter" : "list" });
     return new Response(text, { status: response.status, statusText: response.statusText, headers: response.headers });
   }
-  // A stream: one copy to the app, one read here for the usage (message_start, message_delta).
+  // A stream: one copy to the app, one read here for the usage (message_start, message_delta). MERGE_ROUND_3 Part 3: the
+  // row is written (and the reservation released) at `message_stop`, when the usage is whole — not when the connection
+  // closes, which can come later than the next request (the loss fight's bookkeeper was refused on the writer's still-open
+  // reservation, and the process ended before either row was written).
   const [mine, theirs] = response.body.tee();
   void (async () => {
-    const usage = {}; let provider = null, buffer = "";
+    const usage = {}; let provider = null, buffer = "", written = false;
+    const done = () => {
+      if (written) return;
+      written = true;
+      release();
+      write({ ...base, ms: Date.now() - started, usage, provider, usd: Number((usage.cost ?? tokenUsd(body.model, usage)).toFixed(6)), priced: usage.cost !== undefined ? "openrouter" : "list" });
+    };
     const reader = mine.getReader(), decoder = new TextDecoder();
     try {
       for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
+        const { done: end, value } = await reader.read();
+        if (end) break;
         buffer += decoder.decode(value, { stream: true });
         let at;
         while ((at = buffer.indexOf("\n")) >= 0) {
@@ -121,11 +130,11 @@ globalThis.fetch = async function guarded(input, init = {}) {
           if (event.type === "message_start") { Object.assign(usage, event.message?.usage ?? {}); provider = event.message?.provider ?? provider; }
           if (event.type === "message_delta" && event.usage) Object.assign(usage, event.usage);
           if (event.provider) provider = event.provider;
+          if (event.type === "message_stop") done();
         }
       }
     } catch { /* the app's copy decides */ }
-    release();
-    write({ ...base, ms: Date.now() - started, usage, provider, usd: Number((usage.cost ?? tokenUsd(body.model, usage)).toFixed(6)), priced: usage.cost !== undefined ? "openrouter" : "list" });
+    done();
   })();
   return new Response(theirs, { status: response.status, statusText: response.statusText, headers: response.headers });
 };

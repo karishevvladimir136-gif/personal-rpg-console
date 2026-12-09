@@ -1,0 +1,368 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "4f2520e1",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 117706,
+ "narration": "Mr Fenn lets go of the lantern and the ledger.",
+ "words": 10,
+ "paragraphs": 1,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "ad0f02fa-1180-55de-8b5e-17517f00e15f",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the knot and the gap at the quay edge",
+   "bonuses": [
+    {
+     "value": 1,
+     "source": "Mr Fenn's lantern held close"
+    }
+   ],
+   "formula": "1d20",
+   "actorRef": "019b618f-371e-5d04-897e-6c529729e1fe",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the knot and the gap at the quay edge",
+  "actorId": "019b618f-371e-5d04-897e-6c529729e1fe",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   },
+   {
+    "kind": "fiction",
+    "value": 1,
+    "source": "Mr Fenn's lantern held close"
+   }
+  ],
+  "modifier": 8,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "Mr Fenn lets go of the lantern and the ledger.",
+   "calls": [
+    "item",
+    "item",
+    "item",
+    "item"
+   ],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2938
+    },
+    {
+     "type": "text",
+     "chars": 46,
+     "text": "Mr Fenn lets go of the lantern and the ledger."
+    },
+    {
+     "type": "tool_use",
+     "chars": 285,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 258,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 126,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 129,
+     "name": "item"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "quest",
+    "note_world",
+    "note_world",
+    "upsert_character",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 5, \"reason\": \"Walking down to the stack and looking it over\"}"
+    },
+    {
+     "name": "ask_check",
+     "arguments": "{\"reason\": \"Investigation: read the knot and the gap at the quay edge\", \"actorRef\": \"Aldous Wren\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"bonuses\": [{\"source\": \"Mr Fenn's lantern held close\", \"value\": 1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 42
+    },
+    {
+     "type": "thinking",
+     "chars": 192
+    },
+    {
+     "type": "tool_use",
+     "chars": 407,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 249,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 379,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 365,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 694,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 591,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 319,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 888,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 920,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 70,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 205,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Silas Fenn's identity is established and does not change in play.\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\", \"knot\"], \"inSight\": [{\"name\": \"Silas Fenn\", \"kind\": \"person\", \"bearing\": \"s 40\", \"moving\": false}, {\"name\": \"Bess Coldwater\", \"kind\": \"person\", \"bearing\": \"n 5\", \"moving\": false}, {\"name\": \"iron bollard\", \"kind\": \"object\", \"bearing\": \"n 5\", \"moving\": false}, {\"name\": \"crate stack under tarpaulin\", \"kind\": \"object\", \"bearing\": \"e 5\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 693,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 588,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 470,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 50180,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

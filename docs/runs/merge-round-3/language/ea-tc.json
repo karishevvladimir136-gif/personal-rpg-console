@@ -1,0 +1,181 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "4f2520e1",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 28847,
+ "narration": "Bess crouches by the pale scrape on the quay stones and runs her thumb along it. Then she stands up and looks out at the fog on the water.\n\n\"A boat came in low and tied up here. That scrape is the right height for a lighter. Whoever tied that hitch works the barges. A clerk wouldn't tie it, and a carter wouldn't either.\"\n\nShe lifts the lock key on its cord.\n\n\"The top lock is shut at night, and I have the key. If they went upriver, they had to wait at the gate, and someone would have seen them. If they went down, they're still somewhere on this reach. There are only so many places to tie up a lighter.\"\n\nShe nods back toward the office, where Mr Fenn stands with his hand flat on the empty nail.\n\n\"We can do one of two things. We can walk the towpath now and look at every lighter moored between here and the lower lock, while the fog still covers us. Or we can ask Mr Fenn who put that chalk mark on the crate he still has. He's a clerk who knows his count. I'd want to know why there's a mark in his yard that isn't in his book.\"\n\nShe lets the key drop against her coat.\n\n\"Which one do you want to do first?\"",
+ "words": 227,
+ "paragraphs": 8,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the towpath and check the lighters",
+   "Ask Mr Fenn about the chalk mark"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (9fa1ecd8-dddf-5e7f-8f89-8293cc850531). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess crouches by the pale scrape on the quay stones and runs her thumb along it. Then she stands up and looks out at the fog on the water.\n\n\"A boat came in low and tied up here. That scrape is the right height for a lighter. Whoever tied that hitch works the barges. A clerk wouldn't tie it, and a carter wouldn't either.\"\n\nShe lifts the lock key on its cord.\n\n\"The top lock is shut at night, and I have the key. If they went upriver, they had to wait at the gate, and someone would have seen them. If they went down, they're still somewhere on this reach. There are only so many places to tie up a lighter.\"\n\nShe nods back toward the office, where Mr Fenn stands with his hand flat on the empty nail.\n\n\"We can do one of two things. We can walk the towpath now and look at every lighter moored between here and the lower lock, while the fog still covers us. Or we can ask Mr Fenn who put that chalk mark on the crate he still has. He's a clerk who knows his count. I'd want to know why there's a mark in his yard that isn't in his book.\"\n\nShe lets the key drop against her coat.\n\n\"Which one do you want to do first?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"A short talk with Bess on the quay\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\",\"mystery\"], \"spotlight\": [\"9fa1ecd8-dddf-5e7f-8f89-8293cc850531\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Walk the towpath and check the lighters\",\"Ask Mr Fenn about the chalk mark\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 704
+    },
+    {
+     "type": "text",
+     "chars": 1116,
+     "text": "Bess crouches by the pale scrape on the quay stones and runs her thumb along it. Then she stands up and looks out at the fog on the water.\n\n\"A boat came in low and tied up here. That scrape is the right height for a lighter. Whoever tied that hitch works the barges. A clerk wouldn't tie it, and a carter wouldn't either.\"\n\nShe lifts the lock key on its cord.\n\n\"The top lock is shut at night, and I have the key. If they went upriver, they had to wait at the gate, and someone would have seen them. If they went down, they're still somewhere on this reach. There are only so many places to tie up a lighter.\"\n\nShe nods back toward the office, where Mr Fenn stands with his hand flat on the empty nail.\n\n\"We can do one of two things. We can walk the towpath now and look at every lighter moored betwee"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1380,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 59,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 236,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\", \"mystery\"], \"spotlight\": [\"9fa1ecd8-dddf-5e7f-8f89-8293cc850531\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Walk the towpath and check the lighters\", \"Ask Mr Fenn about the chalk mark\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 934,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 236,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 43699,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

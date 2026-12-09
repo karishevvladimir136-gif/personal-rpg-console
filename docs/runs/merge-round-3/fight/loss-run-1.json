@@ -1,0 +1,114 @@
+{
+ "stage": "FIGHT_FEEL_1 Part 4 item 18",
+ "fight": "loss",
+ "title": "the ossuary below the mine — the party loses",
+ "commit": "4f2520e1",
+ "dry": false,
+ "model": "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "ru",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true
+  }
+ },
+ "cap": 1.1,
+ "turns": [
+  {
+   "turn": 1,
+   "player": "Tam holds the lantern up. I go forward between the bone stacks, sword out.",
+   "playerKind": "scripted",
+   "status": "failed",
+   "statuses": [
+    "failed"
+   ],
+   "error": null,
+   "failure": "configuration",
+   "narration": "",
+   "words": 0,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [],
+   "receipts": [
+    {
+     "name": "dungeon",
+     "action": "plan",
+     "ok": false,
+     "dm": "The dungeon records are not available in this turn.",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": null,
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 9,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 6,
+     "max": 20,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": null,
+   "followUp": null,
+   "diagnostics": [
+    "depth"
+   ],
+   "usage": {
+    "requests": 1,
+    "usd": 0,
+    "input": 0,
+    "output": 0,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "refused": 1
+   }
+  }
+ ],
+ "stoppedBy": "turn 1: failed",
+ "counts": null,
+ "spentUsd": 0,
+ "seams": {
+  "band": {
+   "stored": null,
+   "placeBand": {
+    "min": 3,
+    "max": 3,
+    "word": "the ossuary below the mine: the ghouls' nest, worse than anything above",
+    "locked": 3
+   },
+   "source": "the place's own band (leveling's record)"
+  },
+  "bodies": {
+   "foughtWith": [],
+   "onTheFallen": []
+  }
+ }
+}

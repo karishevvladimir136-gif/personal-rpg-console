@@ -1,0 +1,976 @@
+{
+ "stage": "FIGHT_FEEL_1 Part 4 item 18",
+ "fight": "boss",
+ "title": "the Foreman in the old gallery",
+ "commit": "4f2520e1",
+ "dry": false,
+ "model": "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "ru",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true
+  }
+ },
+ "cap": 1.4,
+ "turns": [
+  {
+   "turn": 1,
+   "player": "I walk out into the lamplight with my sword drawn. \"Vane. The reeve wants to know where her miners went.\"",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "The three men at the seam stop working, and the picks go quiet. A big man with a grey beard and a leather apron turns to face you. He rests his pick-axe on his shoulder. This is Garrick Vane, the foreman. He stands about thirty feet from you.\n\nBehind him the north wall has been freshly cut. The exposed rock is pale grey and bright in the lamplight. It is not copper. It is silver. An ore cart sits loaded on a rail spur that runs to a square black shaft in the floor. That is the winze. At the far wall, about sixty feet off, kegs are stacked under the hanging lamp. A coil of fuse lies on the top keg.\n\n\"The reeve sends a sellsword down at midnight to ask me that,\" Vane says. He does not move. \"Firedamp in the lower drift, three weeks back. I lost four men. I bricked the drift up so I would not lose more. She has my report.\"\n\nThe younger man on his right has a crossbow on his back. He slides the strap off his shoulder.\n\n\"Coll. Leave it,\" Vane says, without looking at him. Coll does not leave it. He holds the crossbow low at his hip and starts to span it. The other man takes a pick in both hands and steps to the left, toward the cart. Each step puts the cart a little more between you and him.\n\n\"Put the sword up,\" Vane says. \"I will show you the wall I built. Then you can tell her yourself.\"\n\nBehind you, Tam speaks low. \"The night carts take the bridge road. Not the smelter road. I've watched them go.\"\n\nWhat do you do?",
+   "words": 286,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [],
+   "receipts": [
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "2 minutes pass (The confrontation with Vane at the seam.)",
+     "player": "Time passes: 2 minutes"
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane updated",
+     "player": "Garrick Vane: none → wary"
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Pit Hand Coll updated",
+     "player": "Pit Hand Coll: none → hostile"
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Pit Hand Brann updated",
+     "player": "Pit Hand Brann: none → hostile"
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": false,
+     "dm": "Garrick Vane's identity is established and does not change in play.",
+     "player": null
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: The winze",
+     "player": "New place: The winze"
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: The lower drift (a rumour)",
+     "player": "A rumour of a place: The lower drift"
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: The bridge road (a rumour)",
+     "player": "A rumour of a place: The bridge road"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Quest taken: The truth of the Greywater mine (reward: The reeve pays for the truth.)",
+     "player": "Quest: The truth of the Greywater mine (reward: The reeve pays for the truth.)"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: The night carts on the bridge road",
+     "player": "Lead: The night carts on the bridge road"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: The bricked-up lower drift",
+     "player": "Lead: The bricked-up lower drift"
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated; it came due as time passed",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": false,
+     "dm": "Unknown content mark \"disposition_garrick_vane\".",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane's character notes updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM content mark: disposition recorded",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": null,
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 24,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 20,
+     "max": 20,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": null,
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "records_retry_asked"
+   ],
+   "usage": {
+    "requests": 2,
+    "usd": 0.253703,
+    "input": 8,
+    "output": 8795,
+    "cacheRead": 49978,
+    "cacheWrite": 13410,
+    "refused": 0
+   }
+  },
+  {
+   "turn": 2,
+   "player": "I go straight for Vane.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "awaiting_confirmation",
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You cross the gallery floor at a run. Vane takes the pick-axe off his shoulder and sets his feet.\n\nColl shoots from the hip. The bolt goes past your shoulder and hits a timber behind you.\n\nBrann swings at your left side. You catch the pick on your shield, and the point skids off the rim.\n\nVane works the pick-axe in short, hard strokes. The first one comes down at your head, and you take it on the shield. The second one goes low for your knee. You step back, and it hits the rock floor and throws sparks. A dagger is in his left hand now, and he thrusts it under your shield arm. The links of your mail stop the point. None of them has drawn blood.\n\nVane is in front of you, close enough to touch. Brann is at your left, with his back to the cart. Coll is about ten feet behind Vane. He has dropped to one knee and is spanning the crossbow again. Back along the gallery, Tam has pressed himself against the wall. He holds the lantern low and keeps out of Coll's line.\n\n\"Last chance to walk out,\" Vane says. He is not out of breath.\n\nWhat do you do?",
+   "words": 208,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [
+    {
+     "reason": "Longsword: the charge at Vane",
+     "actor": "Rowan",
+     "total": 5,
+     "dc": 15,
+     "success": false
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": false,
+     "dm": "attack needs Garrick Vane's armour class: ac here, or combat profile once.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan attacks Garrick Vane: 5 vs AC 15 — miss; Garrick Vane unhurt. Narrate it. This attack opened the fight on the server (no positions yet; the opening blows go by the fight's rules); combat start completes it (placements, initiative, stat blocks) with the rolls and the damage standing, and combat end closes it when it is over.",
+     "player": "Rowan → Garrick Vane: 5 vs AC 15 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Pit Hand Coll attacks Rowan: 7 vs AC 18 — miss; Rowan unhurt. Narrate it. (Crossbow bolts 20 → 19) Pit Hand Coll joined the fight its first attack opened.",
+     "player": "Pit Hand Coll → Rowan: 7 vs AC 18 · miss · Crossbow bolts: 20 → 19"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Pit Hand Brann attacks Rowan: 8 vs AC 18 — miss; Rowan unhurt. Narrate it. Pit Hand Brann joined the fight its first attack opened.",
+     "player": "Pit Hand Brann → Rowan: 8 vs AC 18 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane attacks Rowan: 12 vs AC 18 — miss; Rowan unhurt. Narrate it.",
+     "player": "Garrick Vane → Rowan: 12 vs AC 18 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane attacks Rowan: 13 vs AC 18 — miss; Rowan unhurt. Narrate it.",
+     "player": "Garrick Vane → Rowan: 13 vs AC 18 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane attacks Rowan: 15 vs AC 18 — miss; Rowan unhurt. Narrate it.",
+     "player": "Garrick Vane → Rowan: 15 vs AC 18 · miss"
+    },
+    {
+     "name": "combat",
+     "action": "start",
+     "ok": true,
+     "dm": "Combat begins: Rowan (15), Pit Hand Coll (13), Pit Hand Brann (11), Garrick Vane (9), Tam (8); the fight this turn's first attack opened is completed — its rolls, damage and log stand (never roll them again)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Pit Hand Coll [brute · a plan and a backup · goes when badly hurt]: the DM's tactic: Stay behind Vane, kneel and shoot the crossbow.; fights with: crossbow (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs if Vane falls or flees..\n- Pit Hand Brann [brute · a plan and a backup · goes when badly hurt]: the DM's tactic: Flank Rowan's left from the cart with the pick.; fights with: crossbow (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs if badly hurt or Vane flees..\n- Garrick Vane [skirmisher · adapts when the plan fails · goes when badly hurt · leads the band]: the DM's tactic: Press Rowan in melee with short, hard strokes; keep the pit hands on his flanks.; fights with: dagger (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: At half HP or with both pit hands down: runs for the kegs (fuse, tinderbox) and the winze..\n- budget: 500 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: high; the default for a boss is high\n- Objective: Vane keeps Rowan from leaving the gallery alive; failing that, escapes down the winze.",
+     "player": "Combat: Rowan, Tam, Garrick Vane, Pit Hand Coll, Pit Hand Brann",
+     "args": {
+      "hp": [
+       {
+        "ac": 15,
+        "cr": "2",
+        "dpr": 20,
+        "max": 65,
+        "kind": "foreman",
+        "want": "kill",
+        "attack": 5,
+        "breaks": "At half HP or with both pit hands down: runs for the kegs (fuse, tinderbox) and the winze.",
+        "scores": [
+         15,
+         16,
+         14,
+         14,
+         11,
+         14
+        ],
+        "tactic": "Press Rowan in melee with short, hard strokes; keep the pit hands on his flanks.",
+        "traits": [
+         "Multiattack (2 pick-axe, 1 dagger)",
+         "Parry (+2 AC vs one melee attack)",
+         "Leader",
+         "Knows the winze and black powder"
+        ],
+        "current": 65,
+        "actorRef": "ecf11bb7-f80a-5ad1-b313-6ab9cc996390"
+       },
+       {
+        "ac": 12,
+        "cr": "1/8",
+        "dpr": 5,
+        "max": 11,
+        "kind": "pit hand",
+        "want": "kill",
+        "attack": 3,
+        "breaks": "Runs if Vane falls or flees.",
+        "scores": [
+         13,
+         12,
+         12,
+         10,
+         10,
+         10
+        ],
+        "tactic": "Stay behind Vane, kneel and shoot the crossbow.",
+        "current": 11,
+        "actorRef": "36fa296d-99b5-5163-812e-672886d405fe"
+       },
+       {
+        "ac": 12,
+        "cr": "1/8",
+        "dpr": 4,
+        "max": 11,
+        "kind": "pit hand",
+        "want": "kill",
+        "attack": 3,
+        "breaks": "Runs if badly hurt or Vane flees.",
+        "scores": [
+         13,
+         12,
+         12,
+         10,
+         10,
+         10
+        ],
+        "tactic": "Flank Rowan's left from the cart with the pick.",
+        "current": 11,
+        "actorRef": "2b43160c-2129-5375-868b-c7d84b1e9652"
+       }
+      ],
+      "grid": {
+       "cols": 14,
+       "rows": 18
+      },
+      "plan": [
+       "Round 1: Coll shoots, Brann flanks from the cart, Vane meets the charge.",
+       "Vane and Brann pin Rowan between them while Coll reloads and shoots.",
+       "If Vane drops to half or loses both pit hands, he breaks for the kegs and the winze.",
+       "Light the fuse and go down the winze, bringing the gallery down behind him."
+      ],
+      "action": "start",
+      "ambient": "dim",
+      "summary": "Rowan charges Garrick Vane at the silver seam in the old gallery; Coll shoots from the hip, Brann closes from the cart side, Vane meets him with pick-axe and dagger.",
+      "fightKind": "boss",
+      "objective": {
+       "text": "Vane keeps Rowan from leaving the gallery alive; failing that, escapes down the winze."
+      },
+      "placements": [
+       {
+        "x": 6,
+        "y": 9,
+        "side": "party",
+        "actorRef": "618d8172-8a23-5e49-af0f-c2cf3bb4bbb5",
+        "initiative": 15
+       },
+       {
+        "x": 6,
+        "y": 6,
+        "side": "foe",
+        "actorRef": "36fa296d-99b5-5163-812e-672886d405fe",
+        "initiative": 13
+       },
+       {
+        "x": 5,
+        "y": 9,
+        "side": "foe",
+        "actorRef": "2b43160c-2129-5375-868b-c7d84b1e9652",
+        "initiative": 11
+       },
+       {
+        "x": 6,
+        "y": 8,
+        "side": "foe",
+        "actorRef": "ecf11bb7-f80a-5ad1-b313-6ab9cc996390",
+        "initiative": 9
+       },
+       {
+        "x": 6,
+        "y": 15,
+        "side": "party",
+        "actorRef": "afe90dfe-cf3c-58d5-8a5c-d75a2d8a5e87",
+        "initiative": 8
+       }
+      ],
+      "participantRefs": [
+       "ecf11bb7-f80a-5ad1-b313-6ab9cc996390",
+       "36fa296d-99b5-5163-812e-672886d405fe",
+       "2b43160c-2129-5375-868b-c7d84b1e9652"
+      ]
+     }
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The old gallery gets Crossbow bolt",
+     "player": "Here: Crossbow bolt"
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan resolved",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane's character notes updated",
+     "player": null
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "1 minutes pass (The first exchange of the fight in the old gallery.); 1 plan(s) due",
+     "player": "Time passes: 1 minute"
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Pit Hand Coll acts\nPit Hand Coll acts: Stay behind Vane, kneel and shoot the crossbow.; target — the nearest — Rowan (15 ft).",
+     "player": "Round 1 · Pit Hand Coll to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Pit Hand Brann acts\nPit Hand Brann acts: Flank Rowan's left from the cart with the pick.; target — the nearest — Rowan (5 ft).",
+     "player": "Round 1 · Pit Hand Brann to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Garrick Vane acts\nGarrick Vane acts: Press Rowan in melee with short, hard strokes; keep the pit hands on his flanks.; target — the nearest — Rowan (5 ft).",
+     "player": "Round 1 · Garrick Vane to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Tam acts",
+     "player": "Round 1 · Tam to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Tam → presses himself against the wall, lantern low, out of Coll's line",
+     "player": null,
+     "args": {
+      "what": "Tam",
+      "action": "log",
+      "result": "presses himself against the wall, lantern low, out of Coll's line"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Rowan acts",
+     "player": "Round 2 · Rowan to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Pit Hand Coll intends: Kneeling behind Vane, spanning the crossbow for another shot. (noticed by Rowan)",
+     "player": "Rowan notices: Pit Hand Coll — Kneeling behind Vane, spanning the crossbow for another shot.",
+     "args": {
+      "text": "Kneeling behind Vane, spanning the crossbow for another shot.",
+      "action": "intent",
+      "actorRef": "36fa296d-99b5-5163-812e-672886d405fe",
+      "noticedByRef": "618d8172-8a23-5e49-af0f-c2cf3bb4bbb5"
+     }
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 2
+   },
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 24,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 20,
+     "max": 20,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": null,
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "checks_resolved"
+   ],
+   "usage": {
+    "requests": 6,
+    "usd": 0.416449,
+    "input": 18,
+    "output": 9444,
+    "cacheRead": 178460,
+    "cacheWrite": 38034,
+    "refused": 0
+   }
+  },
+  {
+   "turn": 3,
+   "player": "I keep on him — I won't let him get to the kegs.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "awaiting_confirmation",
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You keep your shield on Vane's pick-axe and cut at him with the longsword.\n\nColl's bolt comes from the left of Vane's shoulder. It hits the top rim of your shield and glances off into the dark.\n\nBrann comes round the end of the cart and swings low. The point of his pick gets in under your shield and punches through the mail at your left hip. You feel it go in and pull out.\n\nVane sees you turn for Brann. His pick-axe comes down at your right shoulder and you are late with the shield. The iron point tears through the links and into the muscle under them. Your sword arm goes hot, and blood runs inside your sleeve. He follows with a second stroke at your head, but it is wild, and you get the shield up in time. His dagger comes in under your arm again and scrapes along the mail.\n\nYou are bleeding from the hip and the shoulder. Vane steps in close with the pick-axe raised. Brann is at your left with his pick drawn back. Coll is still on one knee about fifteen feet away, and he is spanning the crossbow again.\n\nFrom back along the gallery, Tam calls out. \"Rowan! There's three of them. Get your back to a wall.\"\n\nWhat do you do?",
+   "words": 221,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [
+    {
+     "reason": "Longsword: press Vane and keep him from the kegs",
+     "actor": "Rowan",
+     "total": 16,
+     "dc": 15,
+     "success": true
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan attacks Garrick Vane: 16 vs AC 15 — hit, 8 slashing damage; Garrick Vane HP 65 → 57/65 (lightly wounded). Narrate it.",
+     "player": "Rowan → Garrick Vane: 16 vs AC 15 · hit, 8 damage"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Pit Hand Coll attacks Rowan: 17 vs AC 18 — miss; Rowan unhurt. Narrate it. (Crossbow bolts 19 → 18)",
+     "player": "Pit Hand Coll → Rowan: 17 vs AC 18 · miss · Crossbow bolts: 19 → 18"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Pit Hand Brann attacks Rowan: 19 vs AC 18 — hit, 6 piercing damage; Rowan HP 24 → 18/24 (lightly wounded). Narrate it.",
+     "player": "Pit Hand Brann → Rowan: 19 vs AC 18 · hit, 6 damage"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane attacks Rowan: 24 vs AC 18 — hit, 11 piercing damage; Rowan HP 18 → 7/24 (bloodied). Narrate it.",
+     "player": "Garrick Vane → Rowan: 24 vs AC 18 · hit, 11 damage"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane attacks Rowan: 7 vs AC 18 — miss; Rowan unhurt. Narrate it.",
+     "player": "Garrick Vane → Rowan: 7 vs AC 18 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane attacks Rowan: 8 vs AC 18 — miss; Rowan unhurt. Narrate it.",
+     "player": "Garrick Vane → Rowan: 8 vs AC 18 · miss"
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The old gallery gets Spent crossbow bolt",
+     "player": "Here: Spent crossbow bolt"
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Garrick Vane intends: Steps in close with the pick-axe raised to finish the bleeding sellsword. (noticed by Rowan)",
+     "player": "Rowan notices: Garrick Vane — Steps in close with the pick-axe raised to finish the bleeding sellsword.",
+     "args": {
+      "text": "Steps in close with the pick-axe raised to finish the bleeding sellsword.",
+      "action": "intent",
+      "actorRef": "ecf11bb7-f80a-5ad1-b313-6ab9cc996390",
+      "noticedByRef": "618d8172-8a23-5e49-af0f-c2cf3bb4bbb5"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Pit Hand Brann intends: At Rowan's left with the pick drawn back for another low swing. (noticed by Rowan)",
+     "player": "Rowan notices: Pit Hand Brann — At Rowan's left with the pick drawn back for another low swing.",
+     "args": {
+      "text": "At Rowan's left with the pick drawn back for another low swing.",
+      "action": "intent",
+      "actorRef": "2b43160c-2129-5375-868b-c7d84b1e9652",
+      "noticedByRef": "618d8172-8a23-5e49-af0f-c2cf3bb4bbb5"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Pit Hand Coll intends: On one knee, spanning the crossbow again. (noticed by Rowan)",
+     "player": "Rowan notices: Pit Hand Coll — On one knee, spanning the crossbow again.",
+     "args": {
+      "text": "On one knee, spanning the crossbow again.",
+      "action": "intent",
+      "actorRef": "36fa296d-99b5-5163-812e-672886d405fe",
+      "noticedByRef": "618d8172-8a23-5e49-af0f-c2cf3bb4bbb5"
+     }
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Garrick Vane's character notes updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam updated",
+     "player": null
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Pit Hand Coll acts\nPit Hand Coll acts: Stay behind Vane, kneel and shoot the crossbow.; target — the wounded — Rowan (15 ft).",
+     "player": "Round 2 · Pit Hand Coll to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Pit Hand Brann acts\nPit Hand Brann acts: Flank Rowan's left from the cart with the pick.; target — the wounded — Rowan (5 ft).",
+     "player": "Round 2 · Pit Hand Brann to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Garrick Vane acts\nGarrick Vane acts: Press Rowan in melee with short, hard strokes; keep the pit hands on his flanks.; target — the wounded — Rowan (5 ft).",
+     "player": "Round 2 · Garrick Vane to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Tam acts",
+     "player": "Round 2 · Tam to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Tam → Stays against the wall out of Coll's line and calls to Rowan to get his back to a wall.",
+     "player": null,
+     "args": {
+      "what": "Tam",
+      "action": "log",
+      "result": "Stays against the wall out of Coll's line and calls to Rowan to get his back to a wall."
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 3: Rowan acts",
+     "player": "Round 3 · Rowan to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "0 minutes pass (A few seconds of the second round in the old gallery.)",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 3
+   },
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 7,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 20,
+     "max": 20,
+     "conditions": []
+    }
+   ],
+   "fightBlock": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Pit Hand Coll [brute · a plan and a backup · goes when badly hurt]: the DM's tactic: Stay behind Vane, kneel and shoot the crossbow.; fights with: crossbow (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs if Vane falls or flees..\n- Pit Hand Brann [brute · a plan and a backup · goes when badly hurt]: the DM's tactic: Flank Rowan's left from the cart with the pick.; fights with: crossbow (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs if badly hurt or Vane flees..\n- Garrick Vane [skirmisher · adapts when the plan fails · goes when badly hurt · leads the band]: the DM's tactic: Press Rowan in melee with short, hard strokes; keep the pit hands on his flanks.; fights with: dagger (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: At half HP or with both pit hands down: runs for the kegs (fuse, tinderbox) and the winze..\n- Objective: Vane keeps Rowan from leaving the gallery alive; failing that, escapes down the winze. — open",
+   "card": "This turn:\n1. The killing blow is the player's: if the hero's blow drops Garrick Vane, end the turn on «How do you want to do this?» — do not tell the blow. Targets now (the server's default): Pit Hand Coll → the nearest — Rowan (15 ft); Pit…\n2. A plan came due: Garrick Vane — «Vane keeps pressing Rowan in melee. If he drops to half his HP (32) or loses both pit hand»; advance it (note_world planStatus or its next step); the hero sees only what reaches them.",
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "checks_resolved"
+   ],
+   "usage": {
+    "requests": 9,
+    "usd": 0.44007,
+    "input": 22,
+    "output": 8678,
+    "cacheRead": 359306,
+    "cacheWrite": 38686,
+    "refused": 0
+   }
+  },
+  {
+   "turn": 4,
+   "player": "I attack Vane again, shield first, and try to drive him away from the powder.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "Vane stands right in front of you with the pick-axe raised. The kegs are behind him and off to his right, up the gallery under the hanging lamp, and Coll kneels between him and that wall. From where you stand, a push sends Vane straight back, which is toward the powder. To drive him away from it, you would first have to get round to his right, onto the keg side. That means stepping out of reach of Brann's pick, and Brann gets a free swing at you as you go.\n\nBrann is at your left with his pick drawn back. Vane watches your shield.\n\nWhich do you want: the sword cut, the shield shove, or both? And if you shove, do you push from where you stand or step round first?",
+   "words": 132,
+   "askedCheck": null,
+   "choice": {
+    "options": [
+     "Sword cut from where I stand",
+     "Shield shove from where I stand",
+     "Step round to the keg side, then shove",
+     "Action Surge: shove and cut"
+    ]
+   },
+   "outOfGame": [
+    "a shove takes your one attack. It is your Athletics against his, and it moves him back 5 feet. Your Action Surge would let you shove and cut this turn, and while you stay next to him, he gives you a free cut if he breaks away."
+   ],
+   "checks": [],
+   "receipts": [
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 3
+   },
+   "party": [
+    {
+     "name": "Rowan",
+     "hp": 7,
+     "max": 24,
+     "conditions": []
+    },
+    {
+     "name": "Tam",
+     "hp": 20,
+     "max": 20,
+     "conditions": []
+    }
+   ],
+   "fightBlock": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Pit Hand Coll [brute · a plan and a backup · goes when badly hurt]: the DM's tactic: Stay behind Vane, kneel and shoot the crossbow.; fights with: crossbow (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs if Vane falls or flees..\n- Pit Hand Brann [brute · a plan and a backup · goes when badly hurt]: the DM's tactic: Flank Rowan's left from the cart with the pick.; fights with: crossbow (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs if badly hurt or Vane flees..\n- Garrick Vane [skirmisher · adapts when the plan fails · goes when badly hurt · leads the band]: the DM's tactic: Press Rowan in melee with short, hard strokes; keep the pit hands on his flanks.; fights with: dagger (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: At half HP or with both pit hands down: runs for the kegs (fuse, tinderbox) and the winze..\n- Objective: Vane keeps Rowan from leaving the gallery alive; failing that, escapes down the winze. — open",
+   "card": "This turn:\n1. The killing blow is the player's: if the hero's blow drops Garrick Vane, end the turn on «How do you want to do this?» — do not tell the blow. Targets now (the server's default): Pit Hand Coll → the wounded — Rowan (15 ft); Pit Hand Brann → the wounded — Rowan (5 ft); Garrick Vane → the wounded — Rowan (5 ft).",
+   "followUp": null,
+   "diagnostics": [
+    "depth"
+   ],
+   "usage": {
+    "requests": 2,
+    "usd": 0.239894,
+    "input": 6,
+    "output": 7739,
+    "cacheRead": 70572,
+    "cacheWrite": 13951,
+    "refused": 0
+   }
+  }
+ ],
+ "stoppedBy": "the cap: $1.3501 of $1.4 spent",
+ "counts": {
+  "fight": "boss",
+  "place": "the Foreman in the old gallery",
+  "rounds": 3,
+  "outcome": null,
+  "endedBy": null,
+  "partyHpSpent": 17,
+  "fled": [],
+  "surrendered": [],
+  "looted": [],
+  "telegraphs": [],
+  "telegraphAnswered": false,
+  "objective": "Vane keeps Rowan from leaving the gallery alive; failing that, escapes down the winze.: open",
+  "moraleRolls": 0,
+  "morale": [],
+  "plan": [
+   "open: Round 1: Coll shoots, Brann flanks from the cart, Vane meets the charge.",
+   "open: Vane and Brann pin Rowan between them while Coll reloads and shoots.",
+   "open: If Vane drops to half or loses both pit hands, he breaks for the kegs and the winze.",
+   "open: Light the fuse and go down the winze, bringing the gallery down behind him."
+  ],
+  "villainActions": [],
+  "killingBlowAsked": [],
+  "deaths": [],
+  "wipe": null,
+  "reinforcements": [],
+  "clocks": [],
+  "refusals": [
+   "note_character : Garrick Vane's identity is established and does not change in play.",
+   "note_world : Unknown content mark \"disposition_garrick_vane\".",
+   "roll : attack needs Garrick Vane's armour class: ac here, or combat profile once."
+  ]
+ },
+ "spentUsd": 1.350116,
+ "seams": {
+  "band": {
+   "stored": "budget: 500 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: high; the default for a boss is high",
+   "placeBand": {
+    "min": 3,
+    "max": 3,
+    "word": "the old gallery: the foreman's crew, a fight for a party this size",
+    "locked": 3
+   },
+   "source": "the place's own band (leveling's record)"
+  },
+  "bodies": {
+   "foughtWith": [
+    "Pit Hand Coll: crossbow",
+    "Pit Hand Brann: crossbow",
+    "Garrick Vane: dagger"
+   ],
+   "onTheFallen": []
+  }
+ }
+}

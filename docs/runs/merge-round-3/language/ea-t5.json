@@ -1,0 +1,208 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "4f2520e1",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 40623,
+ "narration": "You dance on the wet quay stones. The lantern swings in a wide arc, and its light jumps over the crates, the water and the fog. The ledger flaps open in your other hand.\n\nMr Fenn takes a quick step forward with both hands out. \"Mr Wren. The book, please. Mind the book. Those stones are wet.\"\n\nBess moves to stand between you and the edge of the quay. \"Keep away from the water, Mr Wren,\" she says. \"It's cold, and I'm not fishing you out.\"\n\nAt the far bollard, the younger lighterman laughs and starts clapping in time. The older one keeps hold of his rope and does not laugh. He watches you for a moment. Then his eyes go to the gap in the stack, and they stay there.",
+ "words": 131,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "You dance on the wet quay stones. The lantern swings in a wide arc, and its light jumps over the crates, the water and the fog. The ledger flaps open in your other hand.\n\nMr Fenn takes a quick step forward with both hands out. \"Mr Wren. The book, please. Mind the book. Those stones are wet.\"\n\nBess moves to stand between you and the edge of the quay. \"Keep away from the water, Mr Wren,\" she says. \"It's cold, and I'm not fishing you out.\"\n\nAt the far bollard, the younger lighterman laughs and starts clapping in time. The older one keeps hold of his rope and does not laugh. He watches you for a moment. Then his eyes go to the gap in the stack, and they stay there.",
+   "calls": [
+    "note_character",
+    "note_character",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Aldous dances on the quay\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\"], \"spotlight\": [\"Aldous Wren\",\"Bess Coldwater\",\"Silas Fenn\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"playerLikes\": \"Breaks the investigation mood with sudden silly actions. Enjoys seeing how the world reacts to the hero acting oddly.\", \"inSight\": [{\"name\":\"Silas Fenn\",\"kind\":\"person\",\"bearing\":\"s 6\",\"moving\":false},{\"name\":\"younger lighterman, clapping\",\"kind\":\"person\",\"bearing\":\"e 60\",\"moving\":false},{\"name\":\"older lighterman with a coil of rope\",\"kind\":\"person\",\"bearing\":\"e 60\",\"moving\":false},{\"name\":\"the crate stack under its tarpaulin\",\"kind\":\"object\",\"bearing\":\"n 20\",\"moving\":false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 987
+    },
+    {
+     "type": "text",
+     "chars": 669,
+     "text": "You dance on the wet quay stones. The lantern swings in a wide arc, and its light jumps over the crates, the water and the fog. The ledger flaps open in your other hand.\n\nMr Fenn takes a quick step forward with both hands out. \"Mr Wren. The book, please. Mind the book. Those stones are wet.\"\n\nBess moves to stand between you and the edge of the quay. \"Keep away from the water, Mr Wren,\" she says. \"It's cold, and I'm not fishing you out.\"\n\nAt the far bollard, the younger lighterman laughs and starts clapping in time. The older one keeps hold of his rope and does not laugh. He watches you for a moment. Then his eyes go to the gap in the stack, and they stay there."
+    },
+    {
+     "type": "tool_use",
+     "chars": 690,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 665,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 346,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 50,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 618,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\", \"Silas Fenn\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"inSight\": [{\"name\": \"Silas Fenn\", \"kind\": \"person\", \"bearing\": \"s 6\", \"moving\": false}, {\"name\": \"younger lighterman, clapping\", \"kind\": \"person\", \"bearing\": \"e 60\", \"moving\": false}, {\"name\": \"older lighterman with a coil of rope\", \"kind\": \"person\", \"bearing\": \"e 60\", \"moving\": false}, {\"name\": \"the crate stack under its tarpaulin\", \"kind\": \"object\", \"bearing\": \"n 20\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 681,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 623,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 484,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 50246,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

@@ -1,0 +1,23 @@
+{
+ "measured": "2026-12-09T21:06:34.281Z",
+ "by": "claude-haiku-5-5 usage.input_tokens, max_tokens 1, minus the baseline of «.» alone (7 tokens)",
+ "baseline": 7,
+ "rows": [
+  {
+   "variant": "ea",
+   "dump": "lang-requests/ea-t1.request.json",
+   "massTokens": 43580,
+   "layerOneTokens": 12677,
+   "toolsAndCampaignTokens": 30903,
+   "chars": {
+    "layerOne": 39093,
+    "campaign": 587,
+    "tools": 73605
+   }
+  }
+ ],
+ "whole": {
+  "dump": "lang-requests/ea-t1.request.json",
+  "haikuTokens": 48246
+ }
+}

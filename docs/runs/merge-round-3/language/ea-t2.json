@@ -1,0 +1,304 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "4f2520e1",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 70543,
+ "narration": "The gap is in the water-side row, on the bottom tier, three crates wide. The crates above it sit on two planks laid across the space. From the yard side the stack looks whole. The tarpaulin has been pulled back over the gap and tied down again.\n\nThe knot is in the corner rope. It is a hitch with the loose end passed through its own loop twice and pulled flat against the canvas. The rope is wet to the knot and dry above it. Next to the gap, the quay edge has an iron mooring ring in the stone.\n\nBess looks at the knot and says nothing yet.\n\nYou hold the lantern low over the gap and the planks to read what else is there.",
+ "words": 126,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "694a1eaf-30f8-5104-aeee-79f40329b701",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the gap, the planks and the quay edge for how the crates left",
+   "bonuses": [
+    {
+     "value": 1,
+     "source": "the yard lantern held low"
+    }
+   ],
+   "formula": "1d20",
+   "actorRef": "a5cc436c-174a-5465-81bb-201051f6319c",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the gap, the planks and the quay edge for how the crates left",
+  "actorId": "a5cc436c-174a-5465-81bb-201051f6319c",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   },
+   {
+    "kind": "fiction",
+    "value": 1,
+    "source": "the yard lantern held low"
+   }
+  ],
+  "modifier": 8,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The gap is in the water-side row, on the bottom tier, three crates wide. The crates above it sit on two planks laid across the space. From the yard side the stack looks whole. The tarpaulin has been pulled back over the gap and tied down again.\n\nThe knot is in the corner rope. It is a hitch with the loose end passed through its own loop twice and pulled flat against the canvas. The rope is wet to the knot and dry above it. Next to the gap, the quay edge has an iron mooring ring in the stone.\n\nBess looks at the knot and says nothing yet.\n\nYou hold the lantern low over the gap and the planks to read what else is there.",
+   "calls": [
+    "item",
+    "item",
+    "item",
+    "item",
+    "upsert_place",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"reason\": \"Investigation: read the gap, the planks and the quay edge for how the crates left\", \"actorRef\": \"Aldous Wren\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"bonuses\": [{\"source\":\"the yard lantern held low\",\"value\":1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1263
+    },
+    {
+     "type": "text",
+     "chars": 624,
+     "text": "The gap is in the water-side row, on the bottom tier, three crates wide. The crates above it sit on two planks laid across the space. From the yard side the stack looks whole. The tarpaulin has been pulled back over the gap and tied down again.\n\nThe knot is in the corner rope. It is a hitch with the loose end passed through its own loop twice and pulled flat against the canvas. The rope is wet to the knot and dry above it. Next to the gap, the quay edge has an iron mooring ring in the stone.\n\nBess looks at the knot and says nothing yet.\n\nYou hold the lantern low over the gap and the planks to read what else is there."
+    },
+    {
+     "type": "tool_use",
+     "chars": 165,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 281,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 130,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 131,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 236,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 558,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 587,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 442,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 855,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 861,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 226,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"missing_crates\"], \"inSight\": [{\"name\": \"Bess Coldwater\", \"kind\": \"person\", \"bearing\": \"s 5\", \"moving\": false}, {\"name\": \"Silas Fenn\", \"kind\": \"person\", \"bearing\": \"s 40\", \"moving\": false}, {\"name\": \"tarpaulined crate stack\", \"kind\": \"object\", \"bearing\": \"n 5\", \"moving\": false}, {\"name\": \"iron mooring ring\", \"kind\": \"object\", \"bearing\": \"n 10\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 553,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 494,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 473,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 49513,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}
