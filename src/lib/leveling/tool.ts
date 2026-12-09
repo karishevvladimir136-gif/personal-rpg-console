@@ -179,7 +179,10 @@ function takeLevel(shadow: ShadowState, args: Args, ctx: ToolContext, record: Le
   const sides = offer?.hitDie ?? dice.hitDie;
   const picks = (Array.isArray(args.picks) ? args.picks : []).map((row) => ({ label: str((row as { label?: unknown }).label, 80), option: str((row as { option?: unknown }).option, 120) }));
   reject(picksValid({ choices: offer?.choices ?? [] }, picks), "The card's choices were not all answered with their own options.");
-  const die = ctx.random(1, sides + 1);
+  // MERGE_ROUND_3 decision 7: rolled on the card, a 1 rerolled once (the second roll stands, a 1 included)
+  const first = ctx.random(1, sides + 1);
+  const die = first === 1 ? ctx.random(1, sides + 1) : first;
+  const rerolled = first === 1 ? " (a 1, rerolled)" : "";
   const gain = Math.max(1, die + dice.con);
   const before = sheetOf(hero) as AnySheet | null;
   const lines = [...(offer?.features ?? []), ...picks.map((pick) => `${pick.label}: ${pick.option}`)].map((line) => `${ctx.language === "ru" ? "Ур." : "Lv"} ${level} — ${line}`.slice(0, 200));
@@ -190,16 +193,17 @@ function takeLevel(shadow: ShadowState, args: Args, ctx: ToolContext, record: Le
   const hp = Math.min(maxHp, (hero.hp ?? hero.max_hp ?? 0) + gain);
   shadow.apply({ family: "entities", id: hero.id, expectedRevision: hero.revision,
     values: { character_sheet: sheet as unknown as JsonObject, ...(hero.max_hp !== null ? { max_hp: maxHp, hp } : {}) } });
-  record.taken = [...record.taken, { level: level!, turn, die, sides, con: dice.con, gain, picks: picks.map((pick) => `${pick.label}: ${pick.option}`) }];
+  record.taken = [...record.taken, { level: level!, turn, die, sides, con: dice.con, gain, picks: picks.map((pick) => `${pick.label}: ${pick.option}`), ...(first === 1 ? { rerolled: 1 } : {}) }];
   record.levelTurn = turn;
   record.offer = null;
   writeRecord(shadow, record);
   const con = dice.con ? ` ${dice.con < 0 ? "−" : "+"} ${Math.abs(dice.con)}` : "";
   const ru = ctx.language === "ru";
-  const hpText = hero.max_hp !== null ? (ru ? `хиты +${gain} (к${sides}: ${die}${con ? `${con} Тел` : ""}) — ${maxHp}` : `hit points +${gain} (d${sides}: ${die}${con ? `${con} Con` : ""}) — ${maxHp}`)
-    : (ru ? `хиты +${gain} (к${sides}: ${die}${con ? `${con} Тел` : ""})` : `hit points +${gain} (d${sides}: ${die}${con ? `${con} Con` : ""})`);
-  return ok({ kind: "take", level: level!, die, sides, con: dice.con, gain, maxHp: hero.max_hp !== null ? maxHp : null, features: offer?.features ?? [], picks: picks.map((pick) => `${pick.label}: ${pick.option}`) },
-    `${hero.name} takes level ${level}: hit points +${gain} (d${sides} rolled ${die}${con}${hero.max_hp !== null ? `, now ${maxHp}` : ""})${lines.length ? `; on the sheet: ${lines.join("; ")}` : ""}.`,
+  const rolled = first === 1 ? (ru ? `1 → ${die}` : `1 → ${die}`) : `${die}`;
+  const hpText = hero.max_hp !== null ? (ru ? `хиты +${gain} (к${sides}: ${rolled}${con ? `${con} Тел` : ""}) — ${maxHp}` : `hit points +${gain} (d${sides}: ${rolled}${con ? `${con} Con` : ""}) — ${maxHp}`)
+    : (ru ? `хиты +${gain} (к${sides}: ${rolled}${con ? `${con} Тел` : ""})` : `hit points +${gain} (d${sides}: ${rolled}${con ? `${con} Con` : ""})`);
+  return ok({ kind: "take", level: level!, die, sides, con: dice.con, gain, maxHp: hero.max_hp !== null ? maxHp : null, features: offer?.features ?? [], picks: picks.map((pick) => `${pick.label}: ${pick.option}`), ...(first === 1 ? { rerolled: 1 } : {}) },
+    `${hero.name} takes level ${level}: hit points +${gain} (d${sides} rolled ${die}${rerolled}${con}${hero.max_hp !== null ? `, now ${maxHp}` : ""})${lines.length ? `; on the sheet: ${lines.join("; ")}` : ""}.`,
     `${ru ? `${hero.name}: ${level}-й уровень` : `${hero.name}: level ${level}`} · ${hpText}`);
 }
 

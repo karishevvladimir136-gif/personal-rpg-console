@@ -10,8 +10,9 @@ export const LEVELING_KEY = "lv_state";
 /** Private keys this module owns: kept out of the DM's general notes and out of note_world's reach. */
 export const isLevelingKey = (key: string) => key.startsWith("lv_");
 
-/** The owner's choices, with their defaults (Needs the owner: the cap, the pace, the deadly factor). */
-export const DEFAULT_CAP = 12;
+/** The owner's choices, with their defaults. MERGE_ROUND_3 decision 7 (the owner, 12-09): the cap is 20 — the DM's budget
+ * and the bands hold the balance, not a ceiling; the pace as built; the deadly factor 1.5. */
+export const DEFAULT_CAP = 20;
 export const DEFAULT_DEADLY_FACTOR = 1.5;
 
 export type BeatRecord = {
@@ -37,7 +38,9 @@ export type BandRecord = {
 export type AwardRecord = { turn: number; xp: number; kind: "fight" | "award" | "beat"; why: string };
 export type OfferRecord = { level: number; features: string[]; choices: { label: string; options: string[] }[]; hitDie: number | null };
 export type FightRecord = { encounterId: string; foes: { id: string; name: string; cr: string; xp: number }[]; rating: string; bandLevel: number };
-export type TakenRecord = { level: number; turn: number; die: number; sides: number; con: number; gain: number; picks: string[] };
+export type TakenRecord = { level: number; turn: number; die: number; sides: number; con: number; gain: number; picks: string[];
+  /** Decision 7: the first roll when it was a 1 (rerolled once; `die` is the roll that stands). */
+  rerolled?: number };
 
 export type LevelingRecord = {
   version: 1;
@@ -94,7 +97,7 @@ export function parseRecord(raw: unknown): LevelingRecord {
   out.levelTurn = int(v.levelTurn, 0, 0);
   out.taken = (Array.isArray(v.taken) ? v.taken : []).flatMap((t) => (isRecord(t) ? [{ level: int(t.level, 2, 2, MAX_LEVEL), turn: int(t.turn, 0, 0),
     die: int(t.die, 1, 1, 12), sides: int(t.sides, 8, 4, 12), con: int(t.con, 0, -5, 10), gain: int(t.gain, 1, 1, 30),
-    picks: (Array.isArray(t.picks) ? t.picks : []).map((p) => str(p, 200)).filter(Boolean).slice(0, 4) }] : [])).slice(-MAX_LEVEL);
+    picks: (Array.isArray(t.picks) ? t.picks : []).map((p) => str(p, 200)).filter(Boolean).slice(0, 4), ...(t.rerolled === 1 ? { rerolled: 1 } : {}) }] : [])).slice(-MAX_LEVEL);
   return out;
 }
 

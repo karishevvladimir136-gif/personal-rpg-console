@@ -60,6 +60,7 @@ import { applyWizardCompanion, wizardCompanionLine } from "./wizard-companion-st
 import { inSightOf, settleInSight } from "../things-in-sight.ts";
 import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
 import { answerLevelUp, levelUpOpening } from "../../leveling/level-up.ts";
+import { searchFirst, searchFirstLine } from "./search-first.ts";
 import { levelingAtTurnEnd } from "../../leveling/turn.ts";
 
 export { DM_LOOP_RUNTIME } from "./contracts.ts";
@@ -617,10 +618,14 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     // LEVELING_1: the «Level up» card's line — the level is taken here, on the server (the hit die rolled), as a receipt.
     const levelUp = await answerLevelUp({ turn: input, loop, shadow, lease, recordDmTool, live: (summary) => live({ type: "tool", name: "level", ok: true, summary }),
       ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon } });
+    // MERGE_ROUND_3 decision 8: a search (the answer to a search check, or a plain search) is laid out by the server here.
+    const searched = await searchFirst({ source, turn: input, loop, shadow, lease, recordDmTool, answer,
+      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot } });
+    if (searched?.result.ok) live({ type: "tool", name: "loot", ok: true, summary: searched.result.summary });
     const answered = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
-    // MERGE_ROUND_3: the three server steps before the DM's first word, in order — the stated payment, the wizard's
-    // companion, the level taken on the card; the opening carries each one's line, then the player's (or the card's) line.
-    const opening = `${companionLine}${paidLine}${levelUpOpening(levelUp, answered, ru) ?? answered}`;
+    // MERGE_ROUND_3: the server steps before the DM's first word, in order — the stated payment, the wizard's companion, the
+    // level taken on the card, the search; the opening carries each one's line around the player's (or the card's) line.
+    const opening = `${companionLine}${paidLine}${levelUpOpening(levelUp, answered, ru) ?? answered}${searched ? `\n\n${searchFirstLine(searched, ru)}` : ""}`;
     // (A card the table withdrew while the answer waited put its note first: the opening goes before it.)
     if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
       loop.transcript.unshift({ role: "user", text: opening });

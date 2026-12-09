@@ -63,6 +63,7 @@ import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KE
 import { companyOn, companyRequest } from "../company.ts";
 import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askTail, askUntoldRefusal, mergeMeta, tailNarrates } from "../check-turn.ts";
 import { answerLevelUp, levelUpOpening } from "../../../leveling/level-up.ts";
+import { searchFirst, searchFirstLine } from "../search-first.ts";
 import { levelingAtTurnEnd } from "../../../leveling/turn.ts";
 import type { OwnRollIds } from "../standing-roll.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
@@ -290,9 +291,13 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     // LEVELING_1: the «Level up» card's line — the level is taken here, on the server (the hit die rolled), as a receipt.
     const levelUp = await answerLevelUp({ turn: input, loop, shadow, lease, recordDmTool, live: (summary) => live({ type: "tool", name: "level", ok: true, summary }),
       ctx: stepCtx() });
+    // MERGE_ROUND_3 decision 8: a search (the answer to a search check, or a plain search) is laid out by the server here.
+    const searched = await searchFirst({ source, turn: input, loop, shadow, lease, recordDmTool, answer, ctx: { ...stepCtx(), loot: informed.loot } });
+    if (searched?.result.ok) live({ type: "tool", name: "loot", ok: true, summary: searched.result.summary });
     const answered = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
-    // MERGE_ROUND_3: the companion's and the payment's lines, then the level taken on the card (or the player's line).
-    const opening = `${companionReceipt ? `${wizardCompanionLine(companionReceipt, ru)}\n\n` : ""}${paid ? `${statedPaymentLine(paid, ru)}\n\n` : ""}${levelUpOpening(levelUp, answered, ru) ?? answered}`;
+    // MERGE_ROUND_3: the companion's and the payment's lines, then the level taken on the card (or the player's line), then
+    // what the server's search laid out.
+    const opening = `${companionReceipt ? `${wizardCompanionLine(companionReceipt, ru)}\n\n` : ""}${paid ? `${statedPaymentLine(paid, ru)}\n\n` : ""}${levelUpOpening(levelUp, answered, ru) ?? answered}${searched ? `\n\n${searchFirstLine(searched, ru)}` : ""}`;
     if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
       loop.transcript.unshift({ role: "user", text: opening });
       for (const layer of context.layers)
