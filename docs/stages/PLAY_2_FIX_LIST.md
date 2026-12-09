@@ -832,6 +832,34 @@ opens and the save loads; (c) no migration version on play-5 below the last one 
 run: no new stages are written; he plays the mine for three evenings and flags turns; the next round is cut from his
 flags. The planner holds to it — a new idea in those days goes into this list as a line, not into a stage file.
 
+### K-add 16, 12-09 00:5x — «как нам ещё оптимальнее сделать?» — six more for the context's architecture (PROPOSED, for DM_PROMPT_DIET_1)
+Ground, read before answering: the playtest's second run closed (dae01455, 08:43Z): 48 turns, $29.39 of $30, the
+app's 232 calls ≈ 4.8 a turn; a DM turn $0.38 (turns 2–10) → $0.51 (30–39) → $0.82 (40–48), «now about $0.85»; turn
+40 paid $0.95 for a cache gone cold over the break. (Only the cost section read so far — the report whole is next.)
+In code (play-4): in the two-pass mode the **writer reads the full dossier** (`two-pass/runtime.ts`: «writer — the
+full dossier with the writer role»; its toolset is three tools), the bookkeeper reads its role + the dossier's three
+layers without canon or history; the DM's page names records by UUID (`{ id: row.id, … }`).
+1. **Two pages, designed apart.** The writer's page: role, the lean layer, the scene packet (2), the last exchanges,
+   the facts table, the turn card — a target of 10–15k. The bookkeeper's page: records, IDs, the nineteen tools.
+   The expensive model reads the small page; the bookkeeper may be a cheaper one if the records hold (the old
+   question, now with a reason). This is the shape F&F's page has, with our server behind it.
+2. **The scene packet — the unit of caching.** Built once when a scene opens (the place, the people present in
+   full, the threads and seeds that touch this place), byte-identical until the scene changes; the per-turn tail is
+   only the facts table, the card and the last exchanges. Blocks ordered strictly by how rarely they change
+   (campaign → session → scene → turn), so a person entering does not break the cache of everything after.
+3. **A fold at the scene's end, not only the session's.** When the party moves or time jumps, the bookkeeper's
+   closing call writes the scene's 100–150 words (what happened, what was promised, what changed); verbatim history
+   keeps the current scene and the one before. The fold never changes afterwards — stable for the cache.
+4. **Fewer calls a turn.** ≈ 4.8 calls a turn, each re-reading the page. Not yet broken down by kind (writer,
+   bookkeeper, tool rounds, checks, retries) — Part A does it. Then: attach beforehand what the DM predictably asks
+   for (names in the player's line matched against the codex → their pages), and let one round carry several tool
+   calls.
+5. **Short handles instead of UUIDs** on the DM's page and in its tool calls (p1, n7 — mapped by the server each
+   turn): fewer tokens in and out, and fewer near-miss IDs (`shadow.ts` already repairs those).
+6. **The share of thinking in a turn's price** — unmeasured. Every turn thinks at the base of the owner's range;
+   output is the dear side. Measure thinking tokens per turn before touching the setting; the owner's rule «one
+   notch below max» stands unless the number argues.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
