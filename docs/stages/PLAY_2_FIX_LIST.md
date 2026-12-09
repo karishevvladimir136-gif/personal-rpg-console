@@ -808,6 +808,14 @@ about 25 craft modules in `dm-loop/`. By imports almost nothing is dead (13 file
 - Housekeeping after MERGE_ROUND_3: this list (817 lines, K-add 1–15) folded into one page «the state of the game»
   and archived; the 135 one-off evals replaced by the standing command.
 
+**The owner, 12-09 00:28–00:30 — on K-add 14/15:** the «this turn» card — «вот эта ещё хорошая идея» (second time) →
+the queue goes into **MERGE_ROUND_3**, where loot, leveling and the fight meet, so their three hints enter through
+one card from the start; the older hint-givers move onto it in the diet. Priorities, top down: what breaks a promise
+if unsaid (a deadline running out, a portent already late) → what is happening now (the fight's contour) → what the
+player is owed (loot owed, the level-up moment) → the rest by age; three lines a turn at most, waiting raises
+priority. The cache and cost audit — «хорошая идея». The facts-of-the-scene table — «хорошая идея» → the diet's
+first fix. LANDING_1 — «?»: explained in the room in plain words; his word still open.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
