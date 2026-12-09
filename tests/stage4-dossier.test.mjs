@@ -459,9 +459,9 @@ test("the World Engine bridge projects plans into threads; the state validates; 
   } finally { await c.f.db.close(); }
 });
 
-test("tool descriptions stay compact: twenty-one tools, their descriptions under 6k tokens per provider", () => {
+test("tool descriptions stay compact: twenty-two tools (nineteen strict), their descriptions under 6k tokens per provider", () => {
   const openai = JSON.stringify(dmLoopToolset.openai), anthropic = JSON.stringify(dmLoopToolset.anthropic);
-  assert.equal(dmLoopToolset.openai.length, 21, "fix run B2 added recall; DUNGEON_1 the dungeon; WORLD_1 world_page; CHECK_TURN_1 ask_check; LOOT_1 loot");
+  assert.equal(dmLoopToolset.openai.length, 22, "fix run B2 added recall; DUNGEON_1 the dungeon; WORLD_1 world_page; CHECK_TURN_1 ask_check; LOOT_1 loot; LEVELING_1 level (loot and level strict on neither provider)");
   // Stage 2b shipped about 5.6k (OpenAI) / 5.1k (Anthropic) estimated tokens; Stage 4 adds the dossier fields;
   // the polish stage adds the roll's bonuses and the speech profile (the schema sits in the cached prefix).
   // Fix run A3/B2/B3: the roll's damage, recall, note_world close, rest's restore, finish_turn's ownerRule (≈ +450).
@@ -489,6 +489,10 @@ test("tool descriptions stay compact: twenty-one tools, their descriptions under
   // margin of about 500.
   // LOOT_1: the loot tool, lean like the dungeon's (non-strict on both providers; the parsers keep the bounds) — +936 / +830,
   // 18 540 / 17 006 on claude/loot-1; the ceilings keep the margin of about 460.
-  assert.ok(estimateTokens(openai) < 19000, `openai tool schema ${estimateTokens(openai)} tokens`);
-  assert.ok(estimateTokens(anthropic) < 17480, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
+  // LEVELING_1: the level tool (161 words of description; 658 / 590 with its fields) and combat's cr, homebrew, attack, dpr
+  // and deliberate (+143 / +121) — 18 405 / 16 886 on claude/leveling-1; the ceilings keep the margin of about 500.
+  // MERGE_ROUND_3 Part 1.2: LOOT_1 and LEVELING_1 together on claude/play-5 — 19 341 / 17 717
+  // (scripts/merge-round-3/tool-mass.mjs); the ceilings keep the margin of about 500.
+  assert.ok(estimateTokens(openai) < 19850, `openai tool schema ${estimateTokens(openai)} tokens`);
+  assert.ok(estimateTokens(anthropic) < 18220, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
 });

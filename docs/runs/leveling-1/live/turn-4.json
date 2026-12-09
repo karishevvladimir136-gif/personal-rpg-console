@@ -1,0 +1,42 @@
+{
+  "turn": 4,
+  "label": "level-up narrated",
+  "player": "⬆ Level up: 2",
+  "status": "failed",
+  "failure": "provider",
+  "calls": [
+    {
+      "id": "level-up:2",
+      "name": "level",
+      "action": "take",
+      "ok": true,
+      "args": {
+        "level": 2,
+        "picks": [],
+        "action": "take"
+      },
+      "said": "Rowan takes level 2: hit points +3 (d10 rolled 1 + 2, now 15); on the sheet: Lv 2 — Action Surge (one use per rest); Lv 2 — Tactical Mind.",
+      "chip": "Rowan: level 2 · hit points +3 (d10: 1 + 2 Con) — 15"
+    }
+  ],
+  "narration": "",
+  "progress": {
+    "level": 1,
+    "earned": 2,
+    "xp": 300,
+    "next": 900
+  },
+  "lootOwedLevel": 2,
+  "bar": null,
+  "sheet": {
+    "level": 1,
+    "maxHp": 12
+  },
+  "usage": {
+    "requests": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cacheReadTokens": 0,
+    "costUsd": 0
+  }
+}

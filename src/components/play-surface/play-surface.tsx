@@ -52,6 +52,8 @@ import { DEFAULT_ACCENT, SpeechLines, TurnToast } from "./surface-cards";
 import { EdgeCards } from "./edge-cards";
 import { useTurnChoice } from "./choice-chips";
 import { AskCard } from "../dice/ask-card";
+import { LevelBar, LevelUpCard } from "../leveling/level-up-card";
+import { levelingOf } from "@/lib/leveling/view";
 import { arrivedOnPage } from "../dice/die-roll";
 import { openAskOf } from "@/lib/gameplay/asked-check";
 import { NarrationNamesProvider, StoryText } from "../narration-names";
@@ -400,6 +402,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // CHECK_TURN_1 Part 1: the turn ended on the hero's check — its card waits in the ribbon for the player's Roll.
   const openAsk = useMemo(() => openAskOf(turns), [turns]);
   const askCard = openAsk ? <AskCard key={openAsk.ask.id} ask={openAsk.ask} busy={busy} rolling={openAsk.state === "rolling"} onRoll={sendSentence} /> : null;
+  // LEVELING_1 Part 2: the level bar, and the «Level up» card waiting for the player's moment (never mid-turn).
+  const level = useMemo(() => levelingOf(turns), [turns]);
+  const levelCard = level ? <>{level.leveling.card && <LevelUpCard key={`${level.leveling.heroId}:${level.leveling.card.level}`} leveling={level.leveling} busy={busy} taking={level.taking} onTake={sendSentence} />}<LevelBar leveling={level.leveling} /></> : null;
   // §6 item 3: a big reply this page watched arrive (never one only read back after a reload) opens the page until
   // the next turn; the key or the head's button flips it by hand.
   const signals = savedTop ? turnSignals(savedTop.changes) : turnSignals(liveTop?.changes);
@@ -558,7 +563,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         </div>
         )}
         <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
-        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{askCard}{turnChoice.chips}</>}
+        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{askCard}{levelCard}{turnChoice.chips}</>}
           opening={openingText ? <StoryText text={openingText} /> : null}
           head={(
             <>

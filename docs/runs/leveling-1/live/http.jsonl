@@ -1,0 +1,4 @@
+{"at":"2026-12-09T08:34:59.768Z","status":200,"requestBytes":121830,"model":"anthropic/claude-opus-5.5","pinned":{"order":["anthropic"],"allow_fallbacks":false},"provider":"openrouter","endpointHost":"openrouter.ai"}
+{"at":"2026-12-09T08:35:50.568Z","status":200,"requestBytes":124740,"model":"anthropic/claude-opus-5.5","pinned":{"order":["anthropic"],"allow_fallbacks":false},"provider":"openrouter","endpointHost":"openrouter.ai"}
+{"at":"2026-12-09T08:36:51.810Z","status":200,"requestBytes":143161,"model":"anthropic/claude-opus-5.5","pinned":{"order":["anthropic"],"allow_fallbacks":false},"provider":"openrouter","endpointHost":"openrouter.ai"}
+{"at":"2026-12-09T08:36:57.392Z","status":200,"requestBytes":133441,"model":"anthropic/claude-opus-5.5","pinned":{"order":["anthropic"],"allow_fallbacks":false},"provider":"openrouter","endpointHost":"openrouter.ai"}

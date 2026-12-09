@@ -1,0 +1,358 @@
+{
+  "turn": 2,
+  "label": "fight within budget",
+  "player": "No talking — we charge them before he can shoot. I go for the tall one with the crossbow; Corwin shoots the heavy man.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "roll",
+      "ok": true,
+      "chip": "Initiative: the charge down the rails: 5"
+    },
+    {
+      "name": "roll",
+      "ok": true,
+      "chip": "Corwin Hale: Initiative: Corwin: 8"
+    },
+    {
+      "name": "roll",
+      "ok": true
+    },
+    {
+      "name": "roll",
+      "ok": true
+    },
+    {
+      "name": "roll",
+      "ok": true
+    },
+    {
+      "name": "combat",
+      "action": "start",
+      "ok": true,
+      "args": {
+        "hp": [
+          {
+            "ac": 12,
+            "cr": "1/8",
+            "max": 11,
+            "kind": "scavenger with a crossbow",
+            "current": 11,
+            "actorRef": "tall",
+            "moveMaxFeet": 30
+          },
+          {
+            "ac": 12,
+            "cr": "1/8",
+            "max": 11,
+            "kind": "heavy scavenger",
+            "current": 11,
+            "actorRef": "heavy",
+            "moveMaxFeet": 30
+          },
+          {
+            "ac": 12,
+            "cr": "1/8",
+            "max": 11,
+            "kind": "scavenger with a knife",
+            "current": 11,
+            "actorRef": "knife",
+            "moveMaxFeet": 30
+          }
+        ],
+        "grid": {
+          "cols": 16,
+          "rows": 8
+        },
+        "action": "start",
+        "ambient": "dark",
+        "summary": "Scavengers looting the dead miners' gear in the Upper Drift; Rowan charges down the rails, Corwin shoots from the ladder foot.",
+        "placements": [
+          {
+            "x": 2,
+            "y": 4,
+            "side": "party",
+            "actorRef": "Rowan",
+            "initiative": 5
+          },
+          {
+            "x": 1,
+            "y": 5,
+            "side": "party",
+            "actorRef": "Corwin Hale",
+            "initiative": 8
+          },
+          {
+            "x": 10,
+            "y": 3,
+            "side": "foe",
+            "actorRef": "tall",
+            "initiative": 8
+          },
+          {
+            "x": 10,
+            "y": 5,
+            "side": "foe",
+            "actorRef": "heavy",
+            "initiative": 9
+          },
+          {
+            "x": 11,
+            "y": 4,
+            "side": "foe",
+            "actorRef": "knife",
+            "initiative": 11
+          }
+        ]
+      },
+      "said": "Budget: 75 XP against the band's level 2 for 2 (low 200 / moderate 300 / high 400): low. Combat begins: Scavenger with a knife (11), Heavy scavenger (9), Corwin Hale (8), Tall scavenger (8), Rowan (5)",
+      "chip": "Combat: Rowan, Corwin Hale, Tall scavenger, Heavy scavenger, Scavenger with a knife"
+    },
+    {
+      "name": "combat",
+      "action": "feature",
+      "ok": true,
+      "args": {
+        "op": "add",
+        "key": "brazier",
+        "kind": "light",
+        "cells": [
+          [
+            12,
+            5
+          ]
+        ],
+        "label": "brazier by the handcart",
+        "action": "feature",
+        "radiusFeet": 15,
+        "dimRadiusFeet": 30
+      },
+      "said": "Feature added: brazier by the handcart (light, 1 cells)"
+    },
+    {
+      "name": "combat",
+      "action": "feature",
+      "ok": true,
+      "args": {
+        "op": "add",
+        "key": "torch",
+        "kind": "light",
+        "cells": [
+          [
+            1,
+            5
+          ]
+        ],
+        "label": "Corwin's torch",
+        "action": "feature",
+        "radiusFeet": 20,
+        "dimRadiusFeet": 40
+      },
+      "said": "Feature added: Corwin's torch (light, 1 cells)"
+    },
+    {
+      "name": "combat",
+      "action": "feature",
+      "ok": true,
+      "args": {
+        "op": "add",
+        "key": "handcart",
+        "kind": "cover",
+        "cells": [
+          [
+            12,
+            3
+          ],
+          [
+            12,
+            4
+          ]
+        ],
+        "cover": "half",
+        "label": "handcart piled with miners' gear",
+        "action": "feature"
+      },
+      "said": "Feature added: handcart piled with miners' gear (cover, 2 cells)"
+    },
+    {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "args": {
+        "x": 5,
+        "y": 4,
+        "action": "move",
+        "actorRef": "knife"
+      },
+      "said": "Scavenger with a knife moves to (5, 4): 30 ft, 0 ft left"
+    },
+    {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "args": {
+        "action": "next_turn"
+      },
+      "said": "Round 1: Heavy scavenger acts",
+      "chip": "Round 1 · Heavy scavenger to act"
+    },
+    {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "args": {
+        "x": 4,
+        "y": 5,
+        "action": "move",
+        "actorRef": "heavy"
+      },
+      "said": "Heavy scavenger moves to (4, 5): 30 ft, 0 ft left"
+    },
+    {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "args": {
+        "action": "next_turn"
+      },
+      "said": "Round 1: Corwin Hale acts",
+      "chip": "Round 1 · Corwin Hale to act"
+    },
+    {
+      "name": "combat",
+      "action": "attack",
+      "ok": true,
+      "args": {
+        "action": "attack",
+        "damage": "1d8+3",
+        "ranged": true,
+        "reason": "Corwin: longbow at the heavy man",
+        "actorRef": "Corwin Hale",
+        "targetRef": "heavy",
+        "damageType": "piercing",
+        "attackBonus": 5
+      },
+      "said": "Corwin Hale attacks Heavy scavenger: 16 vs AC 12 — hit, 8 piercing damage; Heavy scavenger HP 11 → 3/11 (bloodied). Narrate it.",
+      "chip": "Corwin Hale → Heavy scavenger: 16 vs AC 12 · hit, 8 damage"
+    },
+    {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "args": {
+        "action": "next_turn"
+      },
+      "said": "Round 1: Tall scavenger acts",
+      "chip": "Round 1 · Tall scavenger to act"
+    },
+    {
+      "name": "combat",
+      "action": "attack",
+      "ok": true,
+      "args": {
+        "action": "attack",
+        "damage": "1d8+1",
+        "ranged": true,
+        "reason": "Tall scavenger: crossbow at Rowan",
+        "actorRef": "tall",
+        "targetRef": "Rowan",
+        "damageType": "piercing",
+        "attackBonus": 3
+      },
+      "said": "Tall scavenger attacks Rowan: 17 vs AC 11 — hit, 8 piercing damage; Rowan HP 15 → 7/15 (bloodied). Narrate it.",
+      "chip": "Tall scavenger → Rowan: 17 vs AC 11 · hit, 8 damage"
+    },
+    {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "args": {
+        "action": "next_turn"
+      },
+      "said": "Round 1: Rowan acts",
+      "chip": "Round 1 · Rowan to act"
+    },
+    {
+      "name": "resource",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "action": "consume",
+      "ok": true,
+      "chip": "Corwin Hale uses: Arrows, 19 left"
+    },
+    {
+      "name": "item",
+      "action": "consume",
+      "ok": true,
+      "chip": "Tall scavenger uses: Crossbow bolts, 11 left"
+    },
+    {
+      "name": "combat",
+      "action": "intent",
+      "ok": true,
+      "args": {
+        "text": "Reloading the crossbow behind the handcart for another shot.",
+        "action": "intent",
+        "actorRef": "tall",
+        "noticedByRef": "Rowan"
+      },
+      "said": "Tall scavenger intends: Reloading the crossbow behind the handcart for another shot. (noticed by Rowan)",
+      "chip": "Rowan notices: Tall scavenger — Reloading the crossbow behind the handcart for another shot."
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": false,
+      "said": "REFUSED: The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+    }
+  ],
+  "narration": "Rowan breaks into a run along the rails. His boots ring on the iron. Corwin stops at the foot of the ladder, plants his feet and nocks an arrow.\n\nCorwin's arrow struck home. The heavy man has lost much of his strength, but he is still on his feet with the bar in his hands. He is bloodied, not out of the fight.\n\nRound one has reached Rowan's turn and stops here. The knife man is in front of him on the rails. The wounded heavy man is on his left. The crossbowman is reloading behind the handcart.",
+  "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 300,
+    "next": 900
+  },
+  "lootOwedLevel": 2,
+  "bar": {
+    "level": 2,
+    "earned": 2,
+    "xp": 300,
+    "next": 900,
+    "card": false
+  },
+  "sheet": {
+    "level": 2,
+    "maxHp": 15
+  },
+  "usage": {
+    "requests": 10,
+    "inputTokens": 546217,
+    "outputTokens": 10480,
+    "cacheReadTokens": 527708,
+    "costUsd": 0.40895
+  },
+  "askedCheck": null
+}

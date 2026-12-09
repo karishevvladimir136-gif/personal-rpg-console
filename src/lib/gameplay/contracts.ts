@@ -1,6 +1,7 @@
 import type { TimelineFence } from "../saves/contracts.ts";
 import type { ThingInSight } from "./things-in-sight.ts";
 import type { AskedCheck } from "./asked-check.ts";
+import type { PublicLeveling } from "../leveling/public.ts";
 // Lead-owned PUBLIC transport contract. Never add private fields or provider payloads.
 export type Json =
   null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -232,6 +233,9 @@ export type PublicTurn = {
   /** CHECK_TURN_1 Part 1 (migration 202612110101): the check this turn ended on — the player rolls it on the card and the
    * next game turn starts with the result (asked-check.ts). Public by nature: the card shows it before the roll. */
   askedCheck?: AskedCheck | null;
+  /** LEVELING_1 (migration 202612120103): the bar and the «Level up» card at the end of this turn — the level, the XP shown,
+   * the card when a level waits; never a beat or a band (src/lib/leveling/public.ts). */
+  leveling?: PublicLeveling | null;
   /** Owner-facing numbers of the turn (UI_DATA_NEEDS #5); no private content. */
   stats?: { requests: number; latencyMs: number; firstTextMs: number | null; costUsd: number; cacheReadShare: number | null; rejectedCalls: number; effort: string | null;
     /** Polish items 13–14: the first word from the player's send; the depth chosen and why. */

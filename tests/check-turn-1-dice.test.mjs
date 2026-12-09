@@ -73,7 +73,8 @@ test("the wiring: the Ask card in the ribbon sends the answer line; the cards ta
   const surface = read("src/components/play-surface/play-surface.tsx");
   assert.match(surface, /openAskOf\(turns\)/);
   assert.match(surface, /<AskCard [^>]*onRoll=\{sendSentence\}/);
-  assert.match(surface, /lead=\{<>\{initiativeCard\}\{askCard\}\{turnChoice\.chips\}<\/>\}/);
+  // (LEVELING_1 puts the Level up card after the Ask card)
+  assert.match(surface, /lead=\{<>\{initiativeCard\}\{askCard\}(\{levelCard\})?\{turnChoice\.chips\}<\/>\}/);
   assert.match(surface, /"--card-accent": accent/);
   const card = read("src/components/dice/ask-card.tsx");
   assert.match(card, /onRoll\(askAnswerLine\(ask\)\)/);

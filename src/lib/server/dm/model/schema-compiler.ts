@@ -174,12 +174,12 @@ function walk(schema: DmSchema, path: string, depth: number, stats: Stats, probl
 /** Compile once, at startup. Throws DmToolSchemaError listing every problem. */
 export function compileToolset(tools: readonly DmToolDefinition[]): CompiledToolset {
   const problems: string[] = [];
-  // The cap counts the tools each provider receives as strict; a tool that is
-  // non-strict on both (the dungeon and loot tools) does not count.
-  const strictCount = Math.max(tools.filter((tool) => tool.strict?.anthropic !== false).length,
-    tools.filter((tool) => tool.strict?.openai !== false).length);
-  if (strictCount > strictLimits.maxTools)
-    problems.push(`${strictCount} strict tools exceed the limit of ${strictLimits.maxTools}`);
+  // LEVELING_1 / LOOT_1 (merged in MERGE_ROUND_3): the cap counts the strict tools, as the plan words it («≤ 20 строгих
+  // инструментов») and the providers limit them; a tool strict on neither provider (the dungeon, `loot`, `level`) is outside
+  // it. A tool strict on either provider counts (the stricter of the two branches' counts).
+  const strictTools = tools.filter((tool) => tool.strict?.anthropic !== false || tool.strict?.openai !== false).length;
+  if (strictTools > strictLimits.maxTools)
+    problems.push(`${strictTools} strict tools exceed the limit of ${strictLimits.maxTools}`);
   const names = new Set<string>();
   const stats: Stats = { optional: 0, union: 0, properties: 0, depth: 0, enumValues: 0, text: 0 };
   // Anthropic's optional/union limits apply across its strict tools only; an

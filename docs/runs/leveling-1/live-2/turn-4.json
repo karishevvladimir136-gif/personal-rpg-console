@@ -1,0 +1,70 @@
+{
+  "turn": 4,
+  "label": "award by tool (the roll)",
+  "player": "🎲 Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "roll",
+      "ok": true,
+      "chip": "Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there: 21 vs 10 — success"
+    },
+    {
+      "name": "advance_time",
+      "ok": true,
+      "chip": "Time passes: 10 minutes"
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "level",
+      "action": "award",
+      "ok": true,
+      "args": {
+        "xp": 25,
+        "action": "award",
+        "reason": "Got the winch working again"
+      },
+      "said": "+25 XP (Got the winch working again); the bar: 362/900.",
+      "chip": "+25 experience — Got the winch working again"
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The chain is heavy, but Rowan keeps his weight on the haft and walks the links over the sprocket one tooth at a time. The last link drops into place and stays there. The loop pulls tight. He picks up the two iron weights one after the other and hangs them on the hook at the end of the chain. The chain takes the weight, and the drum turns a little against the pawl before the ratchet catches it. Rowan lifts the cage off its keeps and lets the drum out a few clicks. The cage sinks a few feet into the shaft and hangs still. The rope is taut, and the weights rise a little as the cage goes down. When he pulls the cage back up, it comes easily and settles onto its keeps with a knock of wood on wood.\n\nCorwin holds the torch over the shaft mouth. The light reaches the cage's floor and a short way down the timbered sides, and then there is only black. He does not lean any closer. \"It works, then,\" he says. \"This is the main shaft, not the one that thing went down. I still don't know where it comes out. Do we ride it down, or do we take the news up top first?\" Rowan's wounded side aches from the lifting.",
+  "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 362,
+    "next": 900
+  },
+  "lootOwedLevel": 2.103,
+  "bar": {
+    "level": 2,
+    "earned": 2,
+    "xp": 362,
+    "next": 900,
+    "card": false
+  },
+  "sheet": {
+    "level": 2,
+    "maxHp": 15
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 51703,
+    "outputTokens": 1933,
+    "cacheReadTokens": 41150,
+    "costUsd": 0.1012
+  },
+  "askedCheck": null
+}

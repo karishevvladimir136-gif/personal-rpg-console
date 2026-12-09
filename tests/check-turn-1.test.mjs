@@ -89,7 +89,7 @@ test("the answer's card stands before the text: its offset is 0", () => {
 
 test("the tool: beside roll, last before finish_turn; the layer's lines in both languages after the measured words", () => {
   const names = dmLoopTools.map((tool) => tool.name);
-  assert.equal(names.length, 21, "with WORLD_1's world_page on play-4 and LOOT_1's loot");
+  assert.equal(names.length, 22, "with WORLD_1's world_page on play-4, LOOT_1's loot and LEVELING_1's level (both strict on neither provider: outside the 20 strict)");
   assert.equal(names.indexOf("ask_check"), names.indexOf("finish_turn") - 1);
   assert.match(dmLoopTools.find((tool) => tool.name === "roll").description, /The hero's own uncertain attempt is ask_check's/);
   assert.ok(leanLayer("English", false).startsWith(`${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} `), "PLAY_4_FIXES_2 item 9's two lines follow");
@@ -105,8 +105,9 @@ test("the tool: beside roll, last before finish_turn; the layer's lines in both 
   assert.match(CHECK_TURN_LINES_RU, /половина с исходом — один-два абзаца/);
 });
 
-test("the projection's migration is the last, after MERGE_ROUND_2's", () => {
+test("the projection's migration comes after MERGE_ROUND_2's", () => {
   const files = readdirSync(new URL("../supabase/migrations/", import.meta.url)).filter((name) => name.endsWith(".sql")).sort();
+  // LEVELING_1's projection (202612120103, the level bar and card) wraps this one and sorts after it.
   assert.ok(files.includes("202612110101_check_turn_1_ask.sql"), "CHECK_TURN_1's migration is in the list (later stages add theirs after it)");
   assert.ok(files.indexOf("202612110101_check_turn_1_ask.sql") > files.indexOf("202612100401_merge_round_2_dungeon_saves.sql"));
   const sql = readFileSync(new URL("../supabase/migrations/202612110101_check_turn_1_ask.sql", import.meta.url), "utf8");

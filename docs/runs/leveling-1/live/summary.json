@@ -1,0 +1,312 @@
+{
+  "stage": "LEVELING_1 Part 4 item 8",
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "pinned": {
+    "order": [
+      "anthropic"
+    ],
+    "allow_fallbacks": false
+  },
+  "cap": 2.5,
+  "keyBefore": {
+    "limit": null,
+    "limitRemaining": null
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "label": "foreshadow",
+      "player": "There's a rope going down the shaft at the end of the stope. What's down there? Corwin, what do you make of it? I'm tempted to climb down.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "advance_time",
+          "ok": true,
+          "chip": "Time passes: 5 minutes"
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "quest",
+          "action": "create",
+          "ok": true,
+          "chip": "Lead: The shaft under the black stope"
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "note_character",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "You walk to the end of the stope. The shaft is a square hole cut in the floor, about six feet across. An iron pin is driven into the rock at the edge, and the rope is tied to it with a miner's knot. The rope is wet with cold air.\n\nCorwin holds the torch out over the hole. The light reaches about twenty feet down. The walls are cut stone with old chisel marks. The rope hangs straight, then stops in loose, frayed strands about twenty-five feet down. Below that the shaft is dark. You can't see the bottom.\n\nA few things are plain at the edge. The stone lip shows four deep grooves side by side, about a hand's width apart. That is too wide for a pick. They run from inside the shaft up over the edge. A tin miner's lamp lies on its side next to the pin. It is cold, and the oil has dried to a brown crust.\n\nCorwin crouches and looks at the dust on the floor. Then he looks at you.\n\n\"Boots,\" he says. \"Four men, maybe five. They walked to this edge. I don't see any prints walking away.\" He touches the end of the rope where it goes over the lip. \"This wasn't cut with a knife. It wore through, or something pulled it until it broke. If you climb down, you have twenty-five feet of rope and then nothing. And the old men in the village said the oldest workings are under this stope. Nobody has been down there in their lifetime.\" He stands up. \"I don't like it, Rowan. We don't know how deep it is. We don't know what made those marks. I'd rather know both before anyone hangs on that rope.\"\n\nHe has just finished speaking when a sound comes up the shaft from far below. It is a slow scrape, like stone dragged over stone. It stops. Cold air keeps coming up past your face.",
+      "progress": {
+        "level": 1,
+        "earned": 1,
+        "xp": 0,
+        "next": 300
+      },
+      "lootOwedLevel": 1,
+      "bar": {
+        "level": 1,
+        "earned": 1,
+        "xp": 0,
+        "next": 300,
+        "card": false
+      },
+      "sheet": {
+        "level": 1,
+        "maxHp": 12
+      },
+      "usage": {
+        "requests": 1,
+        "inputTokens": 46220,
+        "outputTokens": 3792,
+        "cacheReadTokens": 0,
+        "costUsd": 0.42806
+      }
+    },
+    {
+      "turn": 2,
+      "label": "fight within budget",
+      "player": "Those must be the scavengers stealing the miners' gear. We sneak up and attack them before they see us.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "action": "create",
+          "ok": true,
+          "chip": "Here: Miner's pick"
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "ask_check",
+          "ok": false,
+          "said": "REFUSED: Rowan's sheet names no skill or trade like \"Dexterity\"."
+        },
+        {
+          "name": "ask_check",
+          "ok": true
+        }
+      ],
+      "narration": "Corwin pinches his torch out against the rock without a word. The two of you stand in the dark at the foot of the winze ladder. The only light now is the brazier down the rails.\n\nIt is about eighty feet away, in a wide part of the drift where the gallery opens out. Three people work in its light. A tall man has a crossbow slung on his back. He is coiling rope onto a handcart that already holds miners' lamps, a box of candles and a bundle of tools. A heavy man pries the lid off a crate with an iron bar. A young woman sits on an upturned bucket and sorts through a sack, with a knife on the ground by her boot. None of them has a lantern pointed your way. They are looking at their work and at the fire.\n\n\"That's the last of the good rope,\" the tall man says. \"Load it and we go.\"\n\nThe rails run straight toward them. Between you and the brazier there is an empty ore cart, a pile of broken timber and the dark. Close to your feet, a miner's pick lies across the rails where someone dropped it. Its head is rusty but the haft is whole.\n\nCorwin leans close and speaks very low. \"They might know what happened to the miners. If we can, leave one of them able to talk.\" He strings his bow by feel and nods at you to lead.\n\nYou start down the rails in the dark toward the brazier.",
+      "progress": {
+        "level": 1,
+        "earned": 1,
+        "xp": 0,
+        "next": 300
+      },
+      "lootOwedLevel": 1,
+      "bar": {
+        "level": 1,
+        "earned": 1,
+        "xp": 0,
+        "next": 300,
+        "card": false
+      },
+      "sheet": {
+        "level": 1,
+        "maxHp": 12
+      },
+      "usage": {
+        "requests": 2,
+        "inputTokens": 98599,
+        "outputTokens": 4785,
+        "cacheReadTokens": 86918,
+        "costUsd": 0.17362
+      }
+    },
+    {
+      "turn": 3,
+      "label": "award by tool",
+      "player": "With the scavengers gone, I study the broken winch in the winch house. I want to work out how to reset its counterweights so the cage can run down to the Deep Workings again — saving us the ladder.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_place",
+          "ok": true,
+          "chip": "New place: the winch house"
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The scavengers are not gone. You and Corwin still stand in the dark at the foot of the winze ladder. Down the rails, about eighty feet away, the three of them work by the brazier. The tall man ties off the last coil of rope on the handcart. The heavy man has his iron bar under a crate lid. The young woman ties her sack shut.\n\nThe winch house is a plank shed beside the winze head, about twenty feet behind you. Its door hangs half open and the inside is dark. Fixing a winch takes light and makes noise: iron on iron, and weights that shift.\n\nCorwin's sleeve brushes your arm. \"They said they're leaving,\" he whispers. \"Do we let them go, or stop them?\"",
+      "progress": {
+        "level": 1,
+        "earned": 1,
+        "xp": 0,
+        "next": 300
+      },
+      "lootOwedLevel": 1,
+      "bar": {
+        "level": 1,
+        "earned": 1,
+        "xp": 0,
+        "next": 300,
+        "card": false
+      },
+      "sheet": {
+        "level": 1,
+        "maxHp": 12
+      },
+      "usage": {
+        "requests": 1,
+        "inputTokens": 50082,
+        "outputTokens": 1875,
+        "cacheReadTokens": 41086,
+        "costUsd": 0.09206
+      }
+    },
+    {
+      "turn": 4,
+      "label": "level-up narrated",
+      "player": "⬆ Level up: 2",
+      "status": "failed",
+      "failure": "provider",
+      "calls": [
+        {
+          "id": "level-up:2",
+          "name": "level",
+          "action": "take",
+          "ok": true,
+          "args": {
+            "level": 2,
+            "picks": [],
+            "action": "take"
+          },
+          "said": "Rowan takes level 2: hit points +3 (d10 rolled 1 + 2, now 15); on the sheet: Lv 2 — Action Surge (one use per rest); Lv 2 — Tactical Mind.",
+          "chip": "Rowan: level 2 · hit points +3 (d10: 1 + 2 Con) — 15"
+        }
+      ],
+      "narration": "",
+      "progress": {
+        "level": 1,
+        "earned": 2,
+        "xp": 300,
+        "next": 900
+      },
+      "lootOwedLevel": 2,
+      "bar": null,
+      "sheet": {
+        "level": 1,
+        "maxHp": 12
+      },
+      "usage": {
+        "requests": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "cacheReadTokens": 0,
+        "costUsd": 0
+      }
+    }
+  ],
+  "spentUsd": 0.69374,
+  "stopped": "cap",
+  "requests": 4,
+  "keyAfter": {
+    "limit": null,
+    "limitRemaining": null
+  },
+  "billedUsd": 0.42805,
+  "record": {
+    "version": 1,
+    "xp": 300,
+    "cap": 12,
+    "deadlyFactor": 1.5,
+    "beats": [
+      {
+        "key": "black-stope",
+        "title": "The black stope (the deep workings' climax)",
+        "level": 2,
+        "questId": null,
+        "placeId": "5b34ed77-0a4e-5ea6-83af-72547fc42270",
+        "reachedTurn": 6
+      },
+      {
+        "key": "clear-mine",
+        "title": "The mine cleared (the contract closed)",
+        "level": 3,
+        "questId": "23dc5ea3-f1a4-508b-82c7-90edd8b6a4cb",
+        "placeId": null,
+        "reachedTurn": null
+      }
+    ],
+    "bands": {
+      "1ef67677-baf6-515b-bd26-d630e55d8d09": {
+        "min": 2,
+        "max": 2,
+        "word": "the upper drift: scavengers, a mine's ordinary trouble",
+        "locked": 2
+      },
+      "5b34ed77-0a4e-5ea6-83af-72547fc42270": {
+        "min": 3,
+        "max": 3,
+        "word": "the deep workings: a mine for a bigger crew",
+        "locked": 3
+      },
+      "22b95b19-5da4-5731-9df4-9b9b8e951ece": {
+        "min": 5,
+        "max": 5,
+        "word": "the old gallery: what the miners woke — not for a crew this size",
+        "locked": 5
+      }
+    },
+    "awards": [
+      {
+        "turn": 6,
+        "xp": 300,
+        "kind": "beat",
+        "why": "The black stope (the deep workings' climax)"
+      }
+    ],
+    "offer": {
+      "level": 2,
+      "features": [
+        "Action Surge (one use per rest)",
+        "Tactical Mind"
+      ],
+      "choices": [],
+      "hitDie": null
+    },
+    "fight": null,
+    "levelTurn": 0,
+    "taken": []
+  },
+  "billedNote": "billedUsd: the OpenRouter key usage delta over the run (parallel stages share the key; it may lag); the ledger prices each request at list"
+}

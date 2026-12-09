@@ -85,6 +85,8 @@ const NEW_MIGRATIONS = [
   "202612120101_play_4_fixes_2_rewind.sql",
   // LOOT_1: the campaign's private loot ledger, its versions and the operations that saved it.
   "202612120102_loot_1_ledger.sql",
+  // LEVELING_1: the level bar and the «Level up» card on the public turn (the projection wrapped once more).
+  "202612120103_leveling_1_public_turn.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);

@@ -1,0 +1,66 @@
+{
+  "turn": 2,
+  "label": "fight within budget",
+  "player": "Those must be the scavengers stealing the miners' gear. We sneak up and attack them before they see us.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "item",
+      "action": "create",
+      "ok": true,
+      "chip": "Here: Miner's pick"
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "ask_check",
+      "ok": false,
+      "said": "REFUSED: Rowan's sheet names no skill or trade like \"Dexterity\"."
+    },
+    {
+      "name": "ask_check",
+      "ok": true
+    }
+  ],
+  "narration": "Corwin pinches his torch out against the rock without a word. The two of you stand in the dark at the foot of the winze ladder. The only light now is the brazier down the rails.\n\nIt is about eighty feet away, in a wide part of the drift where the gallery opens out. Three people work in its light. A tall man has a crossbow slung on his back. He is coiling rope onto a handcart that already holds miners' lamps, a box of candles and a bundle of tools. A heavy man pries the lid off a crate with an iron bar. A young woman sits on an upturned bucket and sorts through a sack, with a knife on the ground by her boot. None of them has a lantern pointed your way. They are looking at their work and at the fire.\n\n\"That's the last of the good rope,\" the tall man says. \"Load it and we go.\"\n\nThe rails run straight toward them. Between you and the brazier there is an empty ore cart, a pile of broken timber and the dark. Close to your feet, a miner's pick lies across the rails where someone dropped it. Its head is rusty but the haft is whole.\n\nCorwin leans close and speaks very low. \"They might know what happened to the miners. If we can, leave one of them able to talk.\" He strings his bow by feel and nods at you to lead.\n\nYou start down the rails in the dark toward the brazier.",
+  "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 0,
+    "next": 300
+  },
+  "lootOwedLevel": 1,
+  "bar": {
+    "level": 1,
+    "earned": 1,
+    "xp": 0,
+    "next": 300,
+    "card": false
+  },
+  "sheet": {
+    "level": 1,
+    "maxHp": 12
+  },
+  "usage": {
+    "requests": 2,
+    "inputTokens": 98599,
+    "outputTokens": 4785,
+    "cacheReadTokens": 86918,
+    "costUsd": 0.17362
+  }
+}

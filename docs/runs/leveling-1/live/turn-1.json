@@ -1,0 +1,66 @@
+{
+  "turn": 1,
+  "label": "foreshadow",
+  "player": "There's a rope going down the shaft at the end of the stope. What's down there? Corwin, what do you make of it? I'm tempted to climb down.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true,
+      "chip": "Time passes: 5 minutes"
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "action": "create",
+      "ok": true,
+      "chip": "Lead: The shaft under the black stope"
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "note_character",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "You walk to the end of the stope. The shaft is a square hole cut in the floor, about six feet across. An iron pin is driven into the rock at the edge, and the rope is tied to it with a miner's knot. The rope is wet with cold air.\n\nCorwin holds the torch out over the hole. The light reaches about twenty feet down. The walls are cut stone with old chisel marks. The rope hangs straight, then stops in loose, frayed strands about twenty-five feet down. Below that the shaft is dark. You can't see the bottom.\n\nA few things are plain at the edge. The stone lip shows four deep grooves side by side, about a hand's width apart. That is too wide for a pick. They run from inside the shaft up over the edge. A tin miner's lamp lies on its side next to the pin. It is cold, and the oil has dried to a brown crust.\n\nCorwin crouches and looks at the dust on the floor. Then he looks at you.\n\n\"Boots,\" he says. \"Four men, maybe five. They walked to this edge. I don't see any prints walking away.\" He touches the end of the rope where it goes over the lip. \"This wasn't cut with a knife. It wore through, or something pulled it until it broke. If you climb down, you have twenty-five feet of rope and then nothing. And the old men in the village said the oldest workings are under this stope. Nobody has been down there in their lifetime.\" He stands up. \"I don't like it, Rowan. We don't know how deep it is. We don't know what made those marks. I'd rather know both before anyone hangs on that rope.\"\n\nHe has just finished speaking when a sound comes up the shaft from far below. It is a slow scrape, like stone dragged over stone. It stops. Cold air keeps coming up past your face.",
+  "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 0,
+    "next": 300
+  },
+  "lootOwedLevel": 1,
+  "bar": {
+    "level": 1,
+    "earned": 1,
+    "xp": 0,
+    "next": 300,
+    "card": false
+  },
+  "sheet": {
+    "level": 1,
+    "maxHp": 12
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 46220,
+    "outputTokens": 3792,
+    "cacheReadTokens": 0,
+    "costUsd": 0.42806
+  }
+}
