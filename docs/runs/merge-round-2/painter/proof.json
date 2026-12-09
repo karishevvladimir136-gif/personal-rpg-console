@@ -1,0 +1,140 @@
+{
+ "scene": {
+  "file": "docs/runs/merge-round-2/painter/scene-inn-seedream.jpg",
+  "sketch": "docs/runs/engine-2d-3a/sketch/inn-sketch.png",
+  "style": "public/preview/live2d/greywater/style.jpg",
+  "model": "bytedance/seedream/v5.5/text-to-image",
+  "endpoint": "bytedance/seedream/v5.5/edit",
+  "asked": "1280x720",
+  "got": "1280x720 jpeg",
+  "refs": 2,
+  "usd": 0.054,
+  "billableUnits": "1.8",
+  "listed": "$0.03 per units",
+  "requestId": "01a25833-7c98-7030-a33f-c1b44a26bfc6",
+  "elapsedMs": 27102,
+  "prompt": "Paint over the first image. It is a flat layout sketch of one place in a fantasy role-playing game: every shape in it is a thing standing exactly where it is.\nTurn it into a finished painting in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nOnly this palette: dark grey (#60605c), muted brown (#56524b), cool grey (#81878f), cool grey (#959da6), dark muted brown (#48423a), dark grey (#70706b), dark muted brown (#352f2a), cool grey (#aeb5bc); muted, dim, overcast; no bright greens, no bright blues, no bright reds.\nThe place: The Drowned Lantern. The common room of a quay inn: an oak door to the wharf, a long counter, barrels, a stone hearth, a wheel chandelier with candles, stairs up.\nThe things, as drawn: Quay door (A heavy door, barred) — left, middle; Counter (The landlady keeps behind it) — middle, middle; Barrels (Ale from upriver) — left, middle; Hearth (A fire is laid and lit) — right, back; Wheel chandelier (Its candles burn) — middle, back; Candle table (A mug and a candle) — right, middle; Stairs (Up to the rooms) — right, back.\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. The camera at eye level, a three-quarter view; depth and perspective; the light from the sources in the sketch (the hearth, the chandelier's candles, a candle on a table); every thing stays where the sketch puts it. Paint the flat colours as the real materials they stand for. The light: the hearth, the chandelier's candles, a candle on a table. Time of day: day; weather: clear.\nMust not show: windows on the river; musicians.\nFill the floor and walls with texture, not things — rubble, straw, soot, chains, stains, moss, cracked flags — nothing that a hand could pick up or hide behind; no object the sheet does not name.\nNo people, no figures, no text, no letters, no labels, no legend, no signature, no frame, no border."
+ },
+ "town": {
+  "file": "docs/runs/merge-round-2/painter/town-port-seedream.jpg",
+  "planRender": "docs/runs/merge-round-2/painter/town-port-plan.jpg",
+  "style": "public/preview/live2d/greywater/style-map.jpg",
+  "model": "bytedance/seedream/v5.5/text-to-image",
+  "endpoint": "bytedance/seedream/v5.5/edit",
+  "asked": "1280x768",
+  "got": "1280x768 png",
+  "refs": 2,
+  "usd": 0.054,
+  "billableUnits": "1.8",
+  "listed": "$0.03 per units",
+  "requestId": "01a25834-108a-7a21-a658-58ce9d470fe1",
+  "elapsedMs": 24139,
+  "drift": {
+   "pass": false,
+   "moved": 0,
+   "unclear": 0,
+   "water": {
+    "planTiles": 819,
+    "kept": 0.737,
+    "extra": 0.491,
+    "iou": 0.431,
+    "contrast": 27.147
+   },
+   "reason": "drift: water IoU 0.431 < 0.6",
+   "lots": [
+    {
+     "name": "Number Four Yard",
+     "kind": "yard",
+     "movedCells": 0.25,
+     "match": 0.224,
+     "still": 0.051
+    },
+    {
+     "name": "The Combine Office",
+     "kind": "office",
+     "movedCells": 0.25,
+     "match": 0.362,
+     "still": 0.265
+    },
+    {
+     "name": "The Canal Basin",
+     "kind": "basin",
+     "movedCells": 0,
+     "match": 0.49,
+     "still": 0.49
+    },
+    {
+     "name": "Gull Rock Lighthouse",
+     "kind": "lighthouse",
+     "movedCells": 0,
+     "match": 0.493,
+     "still": 0.493
+    },
+    {
+     "name": "The Iron Bridge",
+     "kind": "bridge",
+     "movedCells": 0,
+     "match": 0.522,
+     "still": 0.522
+    },
+    {
+     "name": "The Lamp and Anchor",
+     "kind": "inn",
+     "movedCells": 1.875,
+     "match": 0.346,
+     "still": 0.144
+    },
+    {
+     "name": "Coal Market",
+     "kind": "market",
+     "movedCells": 0.125,
+     "match": 0.16,
+     "still": 0.142
+    },
+    {
+     "name": "Bargemen's Guild Hall",
+     "kind": "guild",
+     "movedCells": 0.25,
+     "match": 0.269,
+     "still": 0.055
+    },
+    {
+     "name": "The Mines Road",
+     "kind": "road",
+     "movedCells": 0,
+     "match": 0.511,
+     "still": 0.511
+    }
+   ]
+  },
+  "app": "the app fails the row (the drift check gates it); the render stays",
+  "prompt": "Paint over the first image. It is the street plan of a river port: stone quays along the river, a walled canal basin with a lock, warehouses, a railway with sidings and a viaduct over the river, the estuary, seen from straight above like a map. Keep exactly this bird's-eye view and frame: no horizon, no sky, no perspective.\nKeep every street, square, quay, railway line, bridge, the water and every building plot exactly where the plan has them, at the same size and outline; add no street and no building, remove nothing.\nMake it a finished hand-painted town map in the style of the second image (its brushwork and colours only, none of its contents) (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text): roofs of slate and tile with chimneys on the house blocks, cobbled streets, stone quays, water with ripples, texture in the fields.\nThe town's places, each only once and only on its own plot where the plan marks it: a yard on the left; an office building on the left; the canal basin in the middle; a lighthouse on its rock at the bottom right; the bridge at the bottom right; an inn in the middle; the market square at the top; a guild hall in the middle.\nOnly this palette: dark grey (#60605c), muted brown (#56524b), cool grey (#81878f), cool grey (#959da6), dark muted brown (#48423a), dark grey (#70706b), dark muted brown (#352f2a), cool grey (#aeb5bc); muted, dim, overcast; no bright greens, no bright blues, no bright reds.\nNo people, no text, no letters, no labels, no legend, no compass rose, no signature, no frame, no border."
+ },
+ "token": {
+  "file": "docs/runs/merge-round-2/painter/token-canal-wolf.png",
+  "note": "resized to 512 px for the repository (PNG, alpha kept); the original size is `got`",
+  "style": "public/preview/live2d/greywater/style.jpg",
+  "model": "google/nano-banana-3",
+  "endpoint": "google/nano-banana-3/edit",
+  "got": "1024x1024 png",
+  "contentType": "image/png",
+  "refs": 1,
+  "usd": 0.051275,
+  "billableUnits": "0.051275435",
+  "listed": "$1 per units",
+  "rowCostUsdMicros": 51275,
+  "requestId": "01a25835-36b2-78e3-8a10-95a81469f162",
+  "alpha": {
+   "channel": true,
+   "clearShare": 0.527,
+   "partialShare": 0.067,
+   "corners": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "prompt": "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; cut out on a transparent background: no ground, no floor, no cast shadow, no frame, no rim, no border, no white edge.\nSubject: canal wolf.\nDescription: A lean grey wolf that hunts the canal banks at dusk: its coat matted with river silt, one ear torn, yellow eyes.\nArt style: hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text\nNo text, letters, captions, watermarks or UI elements in the image.\nReferences: the first reference image sets the art style."
+ }
+}
