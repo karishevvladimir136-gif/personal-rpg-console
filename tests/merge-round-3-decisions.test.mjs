@@ -2,7 +2,6 @@
 // the loop fixture's campaign on disposable PGlite with a scripted DM; no model is called.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { DEFAULT_CAP, emptyRecord, parseRecord } from "../src/lib/leveling/record.ts";
 import { levelUpLine } from "../src/lib/leveling/public.ts";
