@@ -75,6 +75,8 @@ const NEW_MIGRATIONS = [
   "202612100401_merge_round_2_dungeon_saves.sql",
   // WORLD_1: the world sheet (one row a build; a finished build never changes).
   "202612101401_world_sheet.sql",
+  // PLAY_4_LANDING_1 item 4a: the compiler's first-draft check reads PDF, DOCX and EPUB sources' extracted text.
+  "202612101501_play_4_landing_1_library_formats.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);

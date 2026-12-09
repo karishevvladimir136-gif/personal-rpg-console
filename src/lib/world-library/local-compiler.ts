@@ -59,7 +59,8 @@ export function extractTextSources(
     const record = parseLibraryRecord(source, ownerId);
     ensure(
       record.kind === "source" &&
-        ["txt", "md"].includes(record.body.format) &&
+        // PLAY_4_LANDING_1 item 4a: a PDF, DOCX or EPUB source is read as its extracted text
+        ["txt", "md", "pdf", "docx", "epub"].includes(record.body.format) &&
         record.body.original.kind === "text",
     );
     return record;

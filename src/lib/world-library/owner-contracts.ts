@@ -78,6 +78,8 @@ export type OwnerSourceInput = {
   visibility: "public" | "private";
   knowledge: "source" | "future_source";
 };
+/** PLAY_4_LANDING_1 item 4a: a PDF, DOCX or EPUB file (base64); the server extracts its text. */
+export type OwnerSourceFileInput = Omit<OwnerSourceInput, "format" | "text"> & { format: "pdf" | "docx" | "epub"; data: string };
 export type OwnerCompileInput = {
   action: "compiler.start";
   operationId: string;
@@ -152,6 +154,7 @@ export type OwnerPackApproveInput = {
 };
 export type OwnerLibraryCommand =
   | OwnerSourceInput
+  | OwnerSourceFileInput
   | OwnerDescribeInput
   | OwnerRefineInput
   | OwnerCompilerRetryInput

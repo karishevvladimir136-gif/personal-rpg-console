@@ -56,14 +56,15 @@ test("the two sources' disagreement over Kestrelmark's capital is a contradictio
   assert.equal(conflict.resolution, null);
 });
 
-test("the owner approves the pack (conflicts and unknowns reviewed); the job itself stays at awaiting_review — nothing sets it to completed", async () => {
+// PLAY_4_LANDING_1 item 4a (i): the gap this test found is closed — the approval ends the job «completed».
+test("the owner approves the pack (conflicts and unknowns reviewed); the job ends «completed»", async () => {
   const { f, pack, job } = await compileOrrowen();
   const approved = await f.service.execute(approveInput(pack));
   const detail = await f.service.pack(approved.versionId);
   assert.equal(detail.body.status, "approved");
   assert.deepEqual(detail.body.approval.reviewedConflictIds, pack.body.contradictions.map((row) => row.id));
   const after = (await f.service.read()).jobs.find((row) => row.id === job.id);
-  assert.equal(after.status, "awaiting_review");
+  assert.equal(after.status, "completed");
 });
 
 test("the sheet is built from the pack: the sources' realms and capitals keep their names, marked «pack»; what the model adds is «invented»", async () => {

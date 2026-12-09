@@ -69,6 +69,9 @@ export const WORLD_LIBRARY_RU: Record<string, string> = {
     "Историческая версия доступна только для чтения. Для исправления выберите последнюю версию.",
   "Source title": "Название источника",
   "Choose a TXT or Markdown file": "Выберите файл TXT или Markdown",
+  "Or a PDF, DOCX or EPUB file (its text is read on the server; pictures are left out)":
+    "Или файл PDF, DOCX или EPUB (текст прочитает сервер; картинки не читаются)",
+  "Choose a PDF, DOCX or EPUB file under 25 MB.": "Выберите файл PDF, DOCX или EPUB до 25 МБ.",
   "Choose a UTF-8 TXT or Markdown file under 1 MB.":
     "Выберите файл TXT или Markdown в UTF-8 размером до 1 МБ.",
   "Use non-empty text up to 250,000 characters, without null bytes.":

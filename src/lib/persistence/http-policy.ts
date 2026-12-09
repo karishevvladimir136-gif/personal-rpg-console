@@ -26,7 +26,8 @@ export class RequestError extends Error {
     this.code = code;
   }
 }
-export async function readWriteRequest(request: Request): Promise<unknown> {
+/** `limit`: the body's bytes (1 MB; the World Library's file sources take more — PLAY_4_LANDING_1 item 4a). */
+export async function readWriteRequest(request: Request, limit = 1_000_000): Promise<unknown> {
   const origin = request.headers.get("origin");
   if (!origin || origin !== new URL(request.url).origin)
     throw new RequestError("forbidden");
@@ -35,7 +36,6 @@ export async function readWriteRequest(request: Request): Promise<unknown> {
     "application/json"
   )
     throw new RequestError("validation");
-  const limit = 1_000_000;
   if (Number(request.headers.get("content-length")) > limit)
     throw new RequestError("validation");
   if (!request.body) throw new RequestError("validation");

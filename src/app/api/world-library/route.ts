@@ -34,7 +34,8 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
-    const input = await readWriteRequest(request);
+    // PLAY_4_LANDING_1 item 4a: a PDF, DOCX or EPUB source travels as base64 (a 25 MB file is about 34 MB of it).
+    const input = await readWriteRequest(request, 36_000_000);
     const service = await ownerLibraryService();
     return publicJson(await service.execute(input));
   } catch (cause) {

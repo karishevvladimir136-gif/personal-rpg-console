@@ -523,6 +523,40 @@ function SourceEditor({
               }}
             />
           </label>
+          <label>
+            {" "}
+            {t("Or a PDF, DOCX or EPUB file (its text is read on the server; pictures are left out)")}{" "}
+            <input
+              type="file"
+              accept=".pdf,.docx,.epub,application/pdf,application/epub+zip,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+              onChange={async (event) => {
+                const file = event.target.files?.[0];
+                event.target.value = "";
+                if (!file) return;
+                setFileError("");
+                const format = /\.(pdf|docx|epub)$/i.exec(file.name)?.[1].toLowerCase() as "pdf" | "docx" | "epub" | undefined;
+                if (!format || file.size > 25_000_000) {
+                  setFileError("Choose a PDF, DOCX or EPUB file under 25 MB.");
+                  return;
+                }
+                const bytes = new Uint8Array(await file.arrayBuffer());
+                let binary = "";
+                for (let at = 0; at < bytes.length; at += 0x8000)
+                  binary += String.fromCharCode(...bytes.subarray(at, at + 0x8000));
+                await save({
+                  action: "source.save",
+                  sourceId: detail?.id ?? null,
+                  expectedVersionId: detail?.versionId ?? null,
+                  title: draft.title || file.name.replace(/\.(pdf|docx|epub)$/i, ""),
+                  format,
+                  data: btoa(binary),
+                  author: draft.author.trim() || null,
+                  visibility: draft.visibility,
+                  knowledge: draft.knowledge,
+                });
+              }}
+            />
+          </label>
           {fileError && (
             <p role="alert" className={styles.error}>
               {t(fileError)}

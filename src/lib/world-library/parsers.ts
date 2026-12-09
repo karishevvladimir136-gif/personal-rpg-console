@@ -180,7 +180,8 @@ export function parseSource(value: unknown): SourceBody {
       gaps: list(e.gaps, shortText, 100),
     },
   };
-  ensure(original.kind !== "text" || ["txt", "md"].includes(result.format));
+  // PLAY_4_LANDING_1 item 4a: a PDF, DOCX or EPUB source keeps its extracted text (the pictures stay out).
+  ensure(original.kind !== "text" || ["txt", "md", "pdf", "docx", "epub"].includes(result.format));
   ensure(
     !result.provenance || (original.kind === "text" && result.format === "txt"),
   );

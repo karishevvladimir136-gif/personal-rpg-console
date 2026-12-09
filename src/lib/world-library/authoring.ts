@@ -18,6 +18,7 @@ import { parseLibraryRecord, parsePack, sha256 } from "./parsers.ts";
 import { advanceCompilerJob } from "./compiler.ts";
 import type { AssistedCompiler } from "./assisted-contracts.ts";
 import { createAssistedAuthoring } from "./assisted-authoring.ts";
+import { EXTRACTED_FORMATS, extractSourceText, ExtractionError } from "./extract.ts";
 import {
   compileTextDraft,
   libraryId,
@@ -37,6 +38,19 @@ import {
   text,
   uuid,
 } from "./validation.ts";
+
+/** PLAY_4_LANDING_1 item 4a: a file's bytes (base64, at most about 30 MB) and its text. An unreadable file is a
+ * validation error, never an empty source. */
+async function extractFile(format: unknown, data: unknown) {
+  const kind = literal(format, EXTRACTED_FORMATS);
+  ensure(typeof data === "string" && data.length > 0 && data.length <= 40_000_000 && /^[A-Za-z0-9+/]+={0,2}$/.test(data));
+  try {
+    return await extractSourceText(kind, new Uint8Array(Buffer.from(data, "base64")));
+  } catch (error) {
+    if (error instanceof ExtractionError) ensure(false);
+    throw error;
+  }
+}
 
 const sourceSummary = (r: TypedRecord<"source">): OwnerSourceSummary => ({
   id: r.id,
@@ -219,6 +233,9 @@ export function createOwnerLibraryAuthoring(
     if (action === "compiler.retry") return assisted.retry(input);
     if (action === "source.save" || action === "source.describe") {
       const describe = action === "source.describe";
+      // PLAY_4_LANDING_1 item 4a: a PDF, DOCX or EPUB file comes as `data` (base64) in place of `text`; its text is
+      // extracted here and kept as the source's text, the source keeping its own format.
+      const file = !describe && Object.hasOwn(input, "data");
       const v = object(input, [
         "action",
         "operationId",
@@ -226,7 +243,7 @@ export function createOwnerLibraryAuthoring(
         "expectedVersionId",
         "title",
         ...(describe ? ["language"] : ["format"]),
-        "text",
+        file ? "data" : "text",
         ...(describe ? [] : ["author"]),
         "visibility",
         "knowledge",
@@ -240,7 +257,8 @@ export function createOwnerLibraryAuthoring(
         : null;
       ensure(!previous || previous.id === sourceId, "scope");
       ensure(!previous || !!previous.body.provenance === describe, "conflict");
-      const original = text(v.text, 250_000);
+      const extracted = file ? await extractFile(v.format, v.data) : null;
+      const original = extracted ? extracted.text : text(v.text, 250_000);
       const row = record(
         "source",
         sourceId ?? libraryId(`${ownerId}:${op}:source`),
@@ -248,7 +266,7 @@ export function createOwnerLibraryAuthoring(
         {
           schemaVersion: 1,
           title: text(v.title, 240),
-          format: describe ? "txt" : literal(v.format, ["txt", "md"] as const),
+          format: describe ? "txt" : file ? literal(v.format, EXTRACTED_FORMATS) : literal(v.format, ["txt", "md"] as const),
           digest: sha256(original),
           original: { kind: "text", text: original },
           attribution: {
@@ -270,8 +288,8 @@ export function createOwnerLibraryAuthoring(
             : {}),
           extraction: {
             version: LOCAL_COMPILER_VERSION,
-            status: "complete",
-            gaps: [],
+            status: extracted?.status ?? "complete",
+            gaps: extracted?.gaps ?? [],
           },
         },
         previous,
@@ -702,7 +720,19 @@ export function createOwnerLibraryAuthoring(
         );
       }
     }
-    return put(op, proposed);
+    const approved = await put(op, proposed);
+    // PLAY_4_LANDING_1 item 4a (i): the job that drafted the pack ends «completed» once the owner approves it (before,
+    // it stayed «awaiting_review» for ever). Its own operation, derived from the approval's, so a replay writes nothing.
+    if (body.compilerJobVersionId) {
+      const job = await store.get("compiler_job", body.compilerJobVersionId);
+      const current = latest(await store.read({ kind: "compiler_job", id: job.id }))[0];
+      if (current?.kind === "compiler_job" && current.body.status === "awaiting_review") {
+        const completeOp = libraryId(`${ownerId}:${op}:${current.id}:complete`);
+        await put(completeOp, advanceCompilerJob(current as TypedRecord<"compiler_job">, libraryId(`${ownerId}:${completeOp}:version`),
+          { status: "completed", checkpoints: current.body.checkpoints, errorCode: null }));
+      }
+    }
+    return approved;
   }
   return { read, source, pack, execute };
 }
