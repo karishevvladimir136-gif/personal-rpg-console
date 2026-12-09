@@ -628,8 +628,19 @@ turn, the objective lost → a WIS save DC 10/15, a failure breaks the creature 
 never break. Angry GM: «build fair, play fair, play to win» — monsters played too clever or too stupid both spoil
 it; behaviour from the stat block, not from the INT number. For us: the contour computed from the stat block on
 the server and handed to the DM as one line; morale as a server check on events; «loot, don't pursue» as the
-detail that makes a fight alive. The Beregost fight is not in the planner's memory (the app's chronicle, the
-owner's database); the owner sends the turn, the planner files it in the room as the exemplar.
+detail that makes a fight alive. **The Beregost fight is the exemplar, and it is in the repository**: `docs/runs/session2-owner-notes.md`, items
+60–65 and the verdict (2026-10-19, James Worgen, session 2): the plan — the sergeant on a signal, the prisoner
+sent to oil the barracks (the companion's idea), Lightning Bolt at the Grey through the window; the Grey Misty-Steps
+out and answers with Scorching Ray — natural 20, 23 and 20 against AC 13 — the hero down; death saves, one of the
+session's rerolls spent («иначе кампания тут бы и закончилась… жёстко, но зато честно»); the companion does what the
+player hinted — finishes the foe (13 on 13 HP), drags the hero out of the caster's sight, pours the potion (4 HP);
+**the boss withdraws**; after it the payoffs (the ring, «Крицы в третьей!», the captives turn on the robber). The
+owner: «враги действительно хотят убить героя, и убили-таки — это классно», «это не Мэри Сью». By the reading: a foe
+with a plan and a backup, hitting to kill, morale by event; a bounded luck resource; the companion from the hint;
+consequences after. What was broken then: no reaction offered (Shield available, nobody asked — CHECK_TURN_1's pause
+now), damage deferred to the next turn, the death-save card before the text. And item 82 of the same night (22:33):
+«после боя в шахте ничего интересного — ни талисмана +1, ни меча, только свиток» — the loot complaint is two months
+old; LOOT_1 pays that debt.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
