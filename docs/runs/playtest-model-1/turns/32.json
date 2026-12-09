@@ -1,0 +1,263 @@
+{
+ "n": 32,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I unbutton my coat and put the folded paper in his hand, low-voiced. \"Look at it in the light. Pell won't name what shines, but no Company cargo's been written in the silver column all season. Kell, the agent, wrote Tobin off as gone eleven days back. Pell will hold off the chain if we bring him a sack straight from the hill before nine on the day after tomorrow. You carried Gallow ore, Dunne. How heavy is a sack, and can the two of us get one down a day's road?\"",
+ "playerAskedAgain": null,
+ "sent": "I unbutton my coat and put the folded paper in his hand, low-voiced. \"Look at it in the light. Pell won't name what shines, but no Company cargo's been written in the silver column all season. Kell, the agent, wrote Tobin off as gone eleven days back. Pell will hold off the chain if we bring him a sack straight from the hill before nine on the day after tomorrow. You carried Gallow ore, Dunne. How heavy is a sack, and can the two of us get one down a day's road?",
+ "notes": {
+  "noticed": "The wharf is busy now. Wool bales are going to the hoist-beams and a lighter is casting off, so anyone could see us talking. Nell is splicing an eye and looked up once. Dunne's eyes are red from his watch, and he wants to see the grit in daylight before anything else. He has carried Gallow ore, so he can likely tell me what a sack weighs, which the game master hasn't answered.",
+  "mismatch": "Changes says I folded the receipt \"with the grit\", but the grit paper was buttoned in my coat, not in the tally-book. A hundred feet took five minutes of travel again. The clock says 06:50 and the story says \"about seven\", which is close but not the same. Dunne and Nell are both in the scene and neither is on the map. My purse, which should be 9 pennies, still isn't shown. The Party panel still shows AC 14, not 15.",
+  "wanted": "Show coin after spending. Keep people who are in the scene on the map. Since the game master hasn't answered the sack's weight, I'll ask Dunne in the story. If he knows, that settles whether two of us can carry one down a day's road.",
+  "aboutTurn": 31
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "c02c8ee7-53e2-4789-8725-7cc1449766a2",
+  "narration": "Dunne takes the paper over to the gunwale, where the light comes off the water. He opens it flat on his knee and bends over it. He does not touch the grit this time. He tilts the paper one way and then the other.\n\nThe white flecks shine, go dull, and shine again.\n\n\"That's not what we carried,\" he says. He folds it shut along her creases and hands it back. \"Your father's ore never did that. Keep it buttoned up.\"\n\nHe listens to the rest without moving. When she gets to Kell writing Tobin off eleven days back, his jaw sets. He says nothing about it.\n\n\"A Gallow sack was about a hundredweight in your father's day. A man could get one on his back and up a plank. He couldn't walk a day's road with it.\" He looks down the wharf at the Office steps. \"And last night that poleman leaned under his sacks more than a hundredweight should make him lean. You saw that the same as me.\"\n\nHe rubs his eyes with the heel of his hand.\n\n\"The road is a day up and a day down. If we go this morning, we're on the hill by dark. That gives us tomorrow up there, and then we walk down through the night to be at Pell's door at the bell. I can do it. I'll be slow on the last miles, and I'll not pretend I won't be.\"\n\nHe holds up two thick fingers.\n\n\"There are two ways to get the sack down. We carry it on foot, slung on a pole between the two of us, the whole road. That's hard, but nobody sees it but us. Or we take the Ann up to Beckfoot first. That's a mile against a slow river, and the two of us can pole her that far. Then we only carry the sack down the beck to her, and the river does the rest.\" He looks at the bollard and the bow line. \"But then she lies at Beckfoot with nobody aboard while we're on the hill. That's where the Company's lighters load. The Fenns load there.\"\n\nHe lowers his hand.\n\n\"I'd sooner have her here, where the lad watches her and the Office can see her. But the choice is yours. Which is it?\"\n\nBy the light it is about seven. The lighter that was casting off has gone out past the warehouses. The men are still carrying wool bales to the hoist-beams.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 10 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Folded paper of ore grit (Dunne saw the grit by daylight and handed it back; Wenna has it in her coat again.)"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “A Sack of Ore for Pell” — Accepted at the morning counter on day 2: «I'll bring it.» Osric Pell asked for one sack of the Company's ore taken from the hill, as it co…"
+   }
+  ],
+  "choice": {
+   "options": [
+    "On foot, the sack slung on a pole",
+    "Pole the Ann up to Beckfoot"
+   ]
+  },
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "cart",
+    "name": "Men carrying wool bales from two carts to the hoist-beams",
+    "moving": true,
+    "bearing": {
+     "feet": 150,
+     "direction": "e"
+    }
+   },
+   {
+    "kind": "person",
+    "name": "Nell on his bollard by the Hesketts' boat, splicing rope",
+    "bearing": {
+     "feet": 40,
+     "direction": "w"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation",
+   "quiet"
+  ],
+  "threads": [
+   "8a45e8ff-7a12-508d-8a4a-4c30e5f7d506",
+   "be5da76d-5342-5ab8-84d9-298095bb7b3d",
+   "486d3e7a-e700-413c-a820-6ca20063155c",
+   "4acd8855-7e56-4c8a-b656-f55019129bb3"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.5093462,
+   "requests": 2,
+   "latencyMs": 66148,
+   "checkerUsd": 0.00041,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 17729,
+   "firstWordMs": 18186,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.464
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1850,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1860,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1850,
+    1860
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.033074,
+  "appUsdInWindow": 0.509346,
+  "dmTurnUsd": 0.5093462
+ },
+ "sentAt": "2026-12-09T06:25:55.340Z",
+ "doneAt": "2026-12-09T06:27:04.751Z"
+}

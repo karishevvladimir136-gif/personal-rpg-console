@@ -5,7 +5,7 @@ Haiku 5.5 read every DM turn twice, through the run's door (OpenRouter pinned to
 - **Pass 3's rubric** with the intensifier column, imported from `scripts/eval/fix-play-1-score.mjs` as it stands. «Specific» resolves a thing against the campaign's records before and after the turn and the player's line. This run has no request dumps.
 - **The ten items.** One pass quotes the evidence, and `scripts/playtest-model-1/tally.mjs` counts from the quotes and the records.
 
-Tally cost: $0.0150.
+Tally cost: $0.0718.
 
 ## Totals beside MERGE_ROUND_2's rows
 
@@ -13,7 +13,7 @@ Tally cost: $0.0150.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (e), MERGE_ROUND_2 (4 synthetic turns) | 5.00 | 10.1 | 75 % | 2 | 0 | 0 | +4 / −2 | 37/43 | 122 | 1 of 2 | — |
 | (e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1 (4 synthetic turns) | 4.50 | 12.6 | 59 % | 0 | 0 | 0 | +7 / −1 | 37/47 | 108 | 2 of 3 | — |
-| **this run** (6 played turns) | 5.67 | 9.8 | 78 % | 13 | 3 | 4 | +17 / −2 | 49/95 | 210 | 0 of 0 | 0 |
+| **this run** (28 played turns) | 4.50 | 10.8 | 75 % | 47 | 8 | 22 | +92 / −17 | 287/519 | 262 | 3 of 3 | 1 |
 
 MERGE_ROUND_2's speech, idiom and dialect columns are its own reading's counts. Here they are Haiku's. «Told outcome» counts the turns with a roll whose outcome was told, out of all turns with a roll. With `ask_check`, the roll happens on the click and its outcome is the next turn.
 
@@ -21,48 +21,68 @@ MERGE_ROUND_2's speech, idiom and dialect columns are its own reading's counts. 
 
 | Item | Count | Turns with it |
 |---|---|---|
-| decided for | 0 | 0 of 6 |
-| moved untold | 3 | 1 of 6 |
-| card line missing | 0 | 0 of 6 |
-| appeared and acted | 0 | 0 of 6 |
-| told before the roll | 0 | 0 of 6 |
-| two voices | 0 | 0 of 6 |
-| chip | 1 | 1 of 6 |
-| journal | 3 | 3 of 6 |
-| named, no record | 4 | 4 of 6 |
-| sound not listed | 2 | 2 of 6 |
+| decided for | 3 | 3 of 28 |
+| moved untold | 10 | 6 of 28 |
+| card line missing | 0 | 0 of 28 |
+| appeared and acted | 2 | 1 of 28 |
+| told before the roll | 1 | 1 of 28 |
+| two voices | 0 | 0 of 28 |
+| chip | 3 | 3 of 28 |
+| journal | 7 | 6 of 28 |
+| named, no record | 2 | 2 of 28 |
+| sound not listed | 8 | 7 of 28 |
 
-- 0 turns asked for a check.
-- 1 turns ended on a closed question.
-- 0 turns offered chips.
+- 3 turns asked for a check.
+- 4 turns ended on a closed question.
+- 1 turns offered chips.
 
 ## Per turn
 
 | Turn | Form | Mean words · simple · fragments | Visual + / − | Specific resolved / named | Speech · idiom · dialect | Words | Intensifiers | Told | Ten items (count) |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 6 | 8.3 · 85 % · 6 | +5 / −0 | 8/14 | 6 · 1 · 0 | 217 | 0 | no roll | moved untold 3 · journal 1 |
-| 2 | 6 | 10.8 · 88 % · 1 | +3 / −0 | 4/15 | 1 · 0 · 0 | 173 | 0 | no roll | chip 1 · named, no record 1 · sound not listed 1 |
-| 3 | 6 | 11.5 · 63 % · 0 | +2 / −2 | 6/21 | 0 · 0 · 0 | 218 | 0 | no roll | journal 1 · named, no record 1 |
-| 4 | 6 | 11.4 · 75 % · 1 | +3 / −0 | 12/16 | 1 · 1 · 0 | 229 | 0 | no roll | sound not listed 1 |
-| 5 | 5 | 8.1 · 71 % · 2 | +3 / −0 | 8/10 | 2 · 0 · 2 | 171 | 0 | no roll | named, no record 1 |
-| 6 | 5 | 8.8 · 86 % · 3 | +1 / −0 | 11/19 | 3 · 1 · 2 | 254 | 0 | no roll | journal 1 · named, no record 1 |
+| 1 | 3 | 8.3 · 85 % · 6 | +2 / −0 | 10/16 | 6 · 0 · 2 | 217 | 0 | no roll | moved untold 3 · journal 2 |
+| 2 | 4 | 10.8 · 88 % · 1 | +4 / −0 | 3/10 | 1 · 1 · 0 | 173 | 0 | no roll | chip 1 |
+| 3 | 6 | 11.5 · 63 % · 0 | +2 / −2 | 7/15 | 0 · 0 · 2 | 218 | 0 | no roll | journal 1 |
+| 4 | 5 | 11.4 · 80 % · 1 | +4 / −0 | 12/18 | 1 · 0 · 0 | 229 | 0 | no roll | sound not listed 1 |
+| 5 | 5 | 8.1 · 71 % · 2 | +1 / −0 | 6/8 | 2 · 0 · 1 | 171 | 0 | no roll | named, no record 1 |
+| 6 | 4 | 8.8 · 86 % · 2 | +1 / −0 | 10/17 | 2 · 1 · 1 | 254 | 0 | no roll | journal 1 |
+| 7 | 6 | 8.8 · 85 % · 2 | +2 / −0 | 7/14 | 2 · 0 · 2 | 228 | 0 | no roll | moved untold 1 |
+| 8 | 4 | 9.3 · 68 % · 1 | +3 / −1 | 8/19 | 1 · 0 · 2 | 260 | 0 | no roll | decided for 1 · sound not listed 1 |
+| 9 | 6 | 12.1 · 75 % · 0 | +4 / −1 | 12/27 | 0 · 0 · 1 | 338 | 0 | no roll | sound not listed 1 |
+| 10 | 4 | 10.5 · 86 % · 2 | +3 / −0 | 10/20 | 2 · 0 · 0 | 305 | 0 | no roll | — |
+| 11 | 6 | 8.9 · 67 % · 0 | +0 / −0 | 5/10 | 0 · 1 · 2 | 107 | 0 | no roll | — |
+| 12 | 6 | 16.6 · 73 % · 0 | +2 / −0 | 7/16 | 0 · 0 · 0 | 183 | 0 | no roll | told before the roll 1 |
+| 13 | 3 | 12.2 · 72 % · 0 | +4 / −3 | 7/19 | 0 · 0 · 1 | 220 | 0 | told | — |
+| 14 | 5 | 11.3 · 77 % · 0 | +1 / −0 | 9/15 | 0 · 0 · 0 | 147 | very | no roll | — |
+| 15 | 6 | 11.4 · 75 % · 0 | +5 / −0 | 12/18 | 0 · 0 · 0 | 182 | 0 | told | named, no record 1 · sound not listed 1 |
+| 16 | 5 | 15.1 · 75 % · 0 | +3 / −0 | 8/9 | 0 · 0 · 0 | 121 | 0 | no roll | — |
+| 17 | 4 | 13.7 · 69 % · 2 | +4 / −0 | 14/23 | 0 · 0 · 0 | 219 | 0 | told | decided for 1 |
+| 18 | 4 | 12.5 · 74 % · 0 | +6 / −1 | 12/18 | 0 · 0 · 0 | 237 | 0 | no roll | — |
+| 19 | 4 | 11 · 68 % · 2 | +13 / −1 | 17/25 | 2 · 0 · 0 | 441 | 0 | no roll | decided for 1 · moved untold 3 · journal 1 · sound not listed 2 |
+| 20 | 6 | 9.4 · 92 % · 0 | +3 / −1 | 17/29 | 0 · 1 · 1 | 234 | 0 | no roll | moved untold 1 · journal 1 |
+| 21 | 4 | 9.3 · 73 % · 4 | +1 / −0 | 10/17 | 4 · 1 · 2 | 307 | 0 | no roll | moved untold 1 |
+| 22 | 5 | 11.8 · 76 % · 1 | +4 / −0 | 11/20 | 1 · 0 · 1 | 390 | 0 | no roll | sound not listed 1 |
+| 23 | 4 | 10.8 · 79 % · 0 | +4 / −1 | 7/15 | 0 · 0 · 0 | 206 | 0 | no roll | — |
+| 24 | 4 | 10.3 · 64 % · 4 | +5 / −2 | 13/18 | 1 · 1 · 2 | 433 | 0 | no roll | — |
+| 25 | 5 | 10.3 · 76 % · 2 | +5 / −0 | 17/32 | 1 · 0 · 0 | 340 | 0 | no roll | appeared and acted 2 · sound not listed 1 |
+| 26 | 3 | 9.1 · 74 % · 6 | +2 / −0 | 6/20 | 6 · 1 · 0 | 320 | 0 | no roll | chip 1 |
+| 27 | 2 | 10 · 62 % · 4 | +0 / −2 | 13/26 | 4 · 1 · 0 | 449 | 0 | no roll | chip 1 |
+| 28 | 3 | 8.8 · 72 % · 11 | +4 / −2 | 17/25 | 11 · 0 · 2 | 413 | 0 | no roll | moved untold 1 · journal 1 |
 
 ## The quotes behind the counts
 
 ### Turn 1
-- *moved untold:* «items: Cudgel @Dunne Harrow's things: (none) → 1» — The narration never mentions a cudgel or Dunne Harrow's belongings, so a reader would not know the cudgel was added.
-- *moved untold:* «items: Gutting knife @Dunne Harrow's things: (none) → 1» — The narration never mentions a gutting knife, so a reader would not know it was added.
-- *moved untold:* «storages: ["player:Possessions"] → ["companion:Dunne Harrow's things","player:Possessions"]» — The narration shows no companion's possessions being set apart, so the storage change is not told.
-- *journal:* «Journal: “The Unpaid Mooring Fee” — Four shillings for the month on berth eleven, nothing paid yet. Due at month's end, four days from tonight. Part payment is written against…» — It repeats the mooring-fee thread already opened as “Pay the Patient Ann's Mooring” in the same turn, under a second title.
+- *moved untold:* «Dunne Harrow's things: (none) → 1 (Cudgel)» — The cudgel is added to Dunne Harrow's things, but the narration never mentions a cudgel or Dunne Harrow's belongings.
+- *moved untold:* «Gutting knife @Dunne Harrow's things: (none) → 1» — The gutting knife is added to Dunne Harrow's things, but the narration never mentions it.
+- *moved untold:* «storages: ["player:Possessions"] → ["companion:Dunne Harrow's things","player:Possessions"]» — A new storage for Dunne Harrow's things is created, and the narration says nothing about it.
+- *journal:* «Journal: “Pay the Patient Ann's Mooring” — Pay what you can of the Patient Ann's mooring fee before the month ends in four days. Osric Pell, second clerk, read the entry: «Patient An…» — This repeats the existing journal thread on the Patient Ann's mooring fee, which is already listed as "The Unpaid Mooring Fee" before the turn; the same debt now has two entries.
+- *journal:* «Journal: “The Unpaid Mooring Fee” — Four shillings for the month on berth eleven, nothing paid yet. Due at month's end, four days from tonight. Part payment is written against…» — This repeats the same mooring-fee debt already held under "Pay the Patient Ann's Mooring" and adds a second entry for one thread.
 
 ### Turn 2
 - *chip:* closed question «Is it nothing, then, Mistress Corr? Or do you have something else to ask?», no chips
-- *named, no place record:* «Patient Ann»
-- *sound heard, not listed as a sound:* «A cart goes by outside, empty, its wheels loud on the stone.» (sounds on the map: 0)
 
 ### Turn 3
-- *journal:* «Journal: “The Unpaid Mooring Fee” — Four shillings for the month on berth eleven, nothing paid yet — the Office shut on day 1 with the line still reading «Nothing paid.» Due a…» — Repeats the existing journal thread “Pay the Patient Ann's Mooring” under a different title; the same unpaid berth-eleven fee is already tracked.
-- *named, no place record:* «The Patient Ann»
+- *journal:* «The Unpaid Mooring Fee» — Repeats the thread already in the journal as «Pay the Patient Ann's Mooring», under a different title.
 
 ### Turn 4
 - *sound heard, not listed as a sound:* «Behind her she hears the door shut and a key turn in the lock.» (sounds on the map: 0)
@@ -71,5 +91,60 @@ MERGE_ROUND_2's speech, idiom and dialect columns are its own reading's counts. 
 - *named, no place record:* «Pell»
 
 ### Turn 6
-- *journal:* «Pay the Patient Ann's Mooring» — This journal entry repeats the mooring thread already held as "The Unpaid Mooring Fee" under another title, and its new text is about Tobin's ore contract rather than the mooring.
-- *named, no place record:* «the Patient Ann»
+- *journal:* «Journal: “Pay the Patient Ann's Mooring” — You also mean to ask who signed Tobin's ore contract. Where the ore lighters load: Nell Ashby says at Beckfoot Landing, upriver.» — This entry restates the existing “Tobin's Ore Contract” thread under the mooring title, and the mooring thread was already in the journal before this turn.
+
+### Turn 7
+- *moved untold:* «places: Lightermen's Fellowship Hall: rumored → known» — The narration mentions a man in a Fellowship coat but never names or shows the Lightermen's Fellowship Hall, so a reader would not know the place became known.
+
+### Turn 8
+- *decided for:* «She knows that pause. A man takes that long between strokes when the boat under him is heavy and the current is doing most of the work.» — The narration states what the hero knows and concludes about the boat's load and the current, which the player's line never set up.
+- *sound heard, not listed as a sound:* «She hears it from upriver, to the east. It is a pole going into the river bed. There is a soft knock as it touches gravel, then a long pause, then the knock ag…» (sounds on the map: 0)
+
+### Turn 9
+- *sound heard, not listed as a sound:* «The pole knocks on the gravel again, nearer each time.» (sounds on the map: 0)
+
+### Turn 12
+- *told before the roll:* «At this distance, in this light, she cannot make out the letters yet.» — The Perception check to read the name board is pending, but the narration already rules out the reading before the die is rolled.
+
+### Turn 14
+- *intensifiers:* very
+
+### Turn 15
+- *named, no place record:* «the Office door»
+- *sound heard, not listed as a sound:* «Boots scrape on the top stair.» (sounds on the map: 0)
+
+### Turn 17
+- *decided for:* «Wenna writes by feel in the dark, with the tally-book on her knee and the pencil stub: *Ellen Fenn. Fenn mark, fish-hook in a ring.*» — The player only rolled Stealth to stay unseen. The narration has Wenna write names and a mark in the tally-book, an action the player never stated.
+
+### Turn 19
+- *decided for:* «Wenna gets up from behind the bollard and goes back along the dark edge to berth eleven.» — The player's line sends the party up the Pit Road to Gallow Pit. It does not have Wenna walk back to berth eleven first.
+- *moved untold:* «storages: ["companion:Dunne Harrow's things","place:Lies here: The Office Steps","player:Possessions"] → ["companion:Dunne Harrow's things","merchant:The tall woman at Thorley's barn door's things","place:Lies here: The Office Steps","play…» — The woman's possessions are placed in storage, but the narration never shows or mentions this.
+- *moved untold:* «places: Old Bridge: rumored → known» — The Old Bridge is never named or shown in the narration.
+- *moved untold:* «places: The Lantern: rumored → known» — The Lantern is never named or shown in the narration.
+- *journal:* «The Unpaid Mooring Fee — Four shillings for the month on berth eleven, nothing paid yet» — This repeats the existing journal thread «Pay the Patient Ann's Mooring» under a new title.
+- *sound heard, not listed as a sound:* «A dog barks behind a yard wall and then stops.»; «Two dogs start barking in the yard.» (sounds on the map: 0)
+
+### Turn 20
+- *moved untold:* «places: Thorley's farm: known → rumored» — The narration never mentions Thorley's farm, so the reader cannot know it has become rumored.
+- *journal:* «Journal: “The Unpaid Mooring Fee” — On the night of day 1 Wenna is back aboard at berth eleven with Dunne; Nell Ashby minds the lines.» — This repeats the thread already in the journal as “Pay the Patient Ann's Mooring” under another title.
+
+### Turn 21
+- *moved untold:* «places: Gallow Pit Company Agency: rumored → known» — The narration never names the Gallow Pit Company Agency or shows it becoming known; it only has Dunne say the Fenns carry 'for the Company' that he'd 'heard it said'.
+
+### Turn 22
+- *sound heard, not listed as a sound:* «Wenna hears the pole knock on the gravel, then the long pause, then the knock again.» (sounds on the map: 0)
+
+### Turn 25
+- *appeared and acted:* «He hears her boots on the step and looks up. He lays his pen down across the open page. "Mistress Corr," he says to the book. "You are first."» — Pell
+- *appeared and acted:* «On the last stroke Nell comes down the street onto the wharf with his hands in his jacket. He walks the Hesketts' lines and then the Patient Ann's, bow to stern, the way he said he would. He looks at Wenna once. "Nobody went aboard," he sa…» — Nell
+- *sound heard, not listed as a sound:* «The bell rings from up in the town, six strokes.» (sounds on the map: 0)
+
+### Turn 26
+- *chip:* closed question «Will you do it?», no chips
+
+### Turn 27
+- *chip:* closed question «Did anyone see you?», no chips
+
+### Turn 28
+- *moved untold:* «The senior clerk in the dark coat: npc HP null/null → (gone)» — The narration never shows or mentions a senior clerk in a dark coat leaving the scene.
+- *journal:* «Journal: “Pay the Patient Ann's Mooring” — Who signed Tobin's ore contract: A. Kell, the Company's agent at Gallow Pit, as Pell told you on day 2. Where the ore lighters load: Nell A…» — The signing of Tobin's ore contract is already a thread under “Tobin's Ore Contract”, and the lighter-loading detail repeats “Ore Lighters at the Office Steps After Dark”, so this repeats existing th…

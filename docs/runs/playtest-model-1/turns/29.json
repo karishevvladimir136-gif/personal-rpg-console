@@ -1,0 +1,284 @@
+{
+ "n": 29,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I write \"Marten Blythe, senior tally clerk\" and \"Aubrey Kell, agent, stone house above the adit\" under Pell's name, then look up. \"You said eleven days twice, Master Pell. Which line was eleven days ago, the taking-on or the leaving? And on which morning must the sack be on your scale before nine?\"",
+ "playerAskedAgain": null,
+ "sent": "I write \"Marten Blythe, senior tally clerk\" and \"Aubrey Kell, agent, stone house above the adit\" under Pell's name, then look up. \"You said eleven days twice, Master Pell. Which line was eleven days ago, the taking-on or the leaving? And on which morning must the sack be on your scale before nine?",
+ "notes": {
+  "noticed": "Pell has given me two names. The night clerk is Master Marten Blythe, senior tally clerk, who has had his own key for nineteen years. The Company's agent is Master Aubrey Kell, who lives in the stone house above the adit and signs every contract and every \"left the contract\" line. The second line, \"Left the contract. Advance owed, six shillings. Board and tools owed, one shilling and four pence\", came down eleven days ago. Tobin went up about three weeks ago, so roughly ten days passed between him going up and the Company calling him gone. Nobody told Pell that Tobin came down. Pell's warning about Nell (\"boys talk to anyone who gives them a penny\") may mean Nell is in danger, or that he could be bought.",
+  "mismatch": "Pell says \"I wrote the line myself, eleven days ago\", and then says the first line was written when Tobin went up and the second came down eleven days ago. Both lines can't be eleven days old, and the gap matters for when Tobin vanished. \"Pay the Patient Ann's Mooring\" was updated in Changes but isn't in the Journal list. Pell is still not on the map, my purse balance is still not shown, and the Party panel still shows AC 14, not 15.",
+  "wanted": "Clear dates for both contract lines, since they are the timeline of the mystery. One line in the story or out of game fixing the deadline, so I know which morning the sack must be on Pell's scale before nine.",
+  "aboutTurn": 28
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "5d0d3d08-4d42-4fa7-b639-31ff086fcc92",
+  "narration": "Pell waits until her pencil stops before he answers. He answers the questions in order.\n\n\"The taking-on was three weeks ago. The Company's list came down the day your brother went up, and I wrote his line from it that afternoon. The leaving was eleven days ago. That was a second paper, in Master Kell's hand. I wrote it under the first line.\" He stops. \"Between the two lines there are ten days. The Company paper does not say what he did in them.\"\n\nHe pulls the receipt pad toward him, turns over the slip he cut for her, and writes on the back in the same small hand. Then he pushes it across the counter.\n\n*Month's end. Day after tomorrow. Before the ninth hour.*\n\n\"The morning of month's end, Mistress Corr. That is the day after tomorrow, not the morning after it. On the morning after it, the chain goes on.\" He looks at the slip and not at her. \"I open the door at the morning bell. From the bell until nine, the scale is mine. After nine, it is not.\"\n\nHe takes the lamp down off its hook, though the window is already grey with daylight, and turns the wick down until it goes out. The clock-candle on the shelf has burned a little more than halfway to its ring. Outside, a cart goes by on the wharf stones, the first one of the day.\n\n\"Is there anything else you need from this counter before the seniors come?\"",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 10 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Mooring receipt for the Patient Ann (Pell wrote the sack's deadline on the back of the receipt.)"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Tally-book (Wenna wrote Blythe's and Kell's names under Pell's.)"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Tobin's Ore Contract” — Day 2, about half past six, Osric Pell recited the Company book line from memory, a line he wrote himself. The taking-on line was written t…"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “A Sack of Ore for Pell” — It must not come from a boat or from the Office steps: a sack from the steps has already been weighed by someone else and his figure is alr…"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "object",
+    "name": "The empty beam-scale",
+    "bearing": {
+     "feet": 20,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "Clock-candle on the shelf, past halfway to its ring",
+    "bearing": {
+     "feet": 12,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "Grey daylight through the window",
+    "bearing": {
+     "feet": 10,
+     "direction": "s"
+    }
+   },
+   {
+    "kind": "sound",
+    "name": "First cart of the day on the wharf stones",
+    "moving": true,
+    "bearing": {
+     "feet": 40,
+     "direction": "s"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation"
+  ],
+  "threads": [
+   "4acd8855-7e56-4c8a-b656-f55019129bb3",
+   "8a45e8ff-7a12-508d-8a4a-4c30e5f7d506",
+   "03e865e1-c464-5bc6-9d23-c43aa70403ef"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.80777,
+   "requests": 2,
+   "latencyMs": 57078,
+   "checkerUsd": 0.000383,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 14574,
+   "firstWordMs": 15105,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1830,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1840,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1830,
+    1840
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.241951,
+  "appUsdInWindow": 0.80777,
+  "dmTurnUsd": 0.80777
+ },
+ "sentAt": "2026-12-09T06:22:56.355Z",
+ "doneAt": "2026-12-09T06:23:56.863Z"
+}

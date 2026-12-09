@@ -1,0 +1,294 @@
+{
+ "n": 34,
+ "kind": "scripted (no dungeon level by turn 33: the script's player heads for the mine a second time)",
+ "mode": "game",
+ "playerWrote": "I count two coppers into his palm. \"Now. You've kept your word so far, Nell.\" Then I go back to Dunne and lift my end of the pole. \"Have you any coin on you, Dunne? I've seven pennies left for the both of us.\"",
+ "playerAskedAgain": null,
+ "sent": "We go up the hill to Gallow Pit now, and into the mine.",
+ "notes": {
+  "noticed": "Nell bargains plainly, two pennies for two days of watching, and asks whether he's paid now or later. \"I'll not look, so it'll be true\" fits a boy who won't lie but will keep quiet. The pole is ash and iron-shod, so it's strong enough to sling a hundredweight. We now carry the spare 30 ft line and the pole. Nobody on the busy wharf seems to be watching us leave.",
+  "mismatch": "Dunne says \"Two men and a sack\". That's only a turn of phrase, but Wenna is a woman. My sheet already lists 50 ft of hemp rope, so the spare line is extra weight we may not need. Nell and Dunne have both dropped off the map again. My purse should be 9 pennies, but it still isn't shown. The Party panel still shows AC 14, not 15.",
+  "wanted": "Show the purse balance whenever coin changes hands, which matters now with 9 pennies for two days' food. Before the walk starts, a line on what we have to eat and whether Dunne has any coin of his own.",
+  "aboutTurn": 33
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "87608381-5d09-450b-aaf4-404c7ac4706d",
+  "narration": "Nell does not wait for an answer about the pennies. \"When you're back, then,\" he says to the splice. \"I'll keep count.\" He does not look up as they go.\n\nWenna and Dunne carry the long pole between them, with the coil of spare line looped over it. They go up the street from the wharf and through the town. The shops are opening and a baker's boy is taking down shutters. At the top of the town the cobbles end, and the Pit Road climbs north out of the valley. It is packed earth and stone with deep cart ruts. The ground at the edges is still soft from the rain earlier in the week.\n\nThe hedges give way to dry-stone walls within the first hour. Sheep graze on the slopes. Gallow Beck comes in on the right and runs beside the road. The sky is grey and flat, and there is no wind.\n\nThe road crosses the beck on a stone bridge, and Wenna can see the water clearly by daylight. The beck is low. A wide band of bare stones lies on each side of the water. The water is grey, not the brown of a hill stream after rain. Just below the bridge the beck bends, and on the outer bank there is a line of grey silt about a foot above the water. It runs along the bank as far as she can see downstream. Wenna knows that kind of line from the river. The water stood that high in the last few days, and then it dropped. The silt is fresh and has no grass growing through it.\n\nDunne stops on the bridge and looks at the silt line, then at the bare stones. He says nothing. He shifts the end of the pole on his shoulder, and they go on.\n\nHis pace is steady, but slower than it was on the wharf. He has not slept since yesterday night.\n\nBy the light it is about nine. The road bends around a shoulder of the hill ahead. A cart comes around that bend, about three hundred feet off, heading down toward them. It is a two-wheeled cart with one brown horse, and it sits low on its axle. A grey tarpaulin is lashed over the load, which is lumpy in the shape of sacks. A man walks at the horse's head with the reins in his hand. He wears a carter's smock and a wide hat. He has seen them, and he does not slow down.\n\nThe road is wide enough for one cart. The beck runs on the right, and a stone wall stands on the left.\n\nWhat do you do?",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Nell Minds the Patient Ann” — Two pennies.» He settled when he gets paid himself: «When you're back, then. I'll keep count.» You owe him two pennies when you come back."
+   },
+   {
+    "ok": true,
+    "tool": "move_party",
+    "summary": "Travel: Pit Road (1 hour 55 minutes)"
+   },
+   {
+    "ok": true,
+    "tool": "meet",
+    "summary": "New person: The carter on the Pit Road"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "cart",
+    "name": "Loaded ore cart with one brown horse, grey tarpaulin over sacks",
+    "moving": true,
+    "bearing": {
+     "feet": 300,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "Dry-stone wall along the left of the road",
+    "bearing": {
+     "feet": 10,
+     "direction": "w"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "travel",
+   "exploration"
+  ],
+  "threads": [
+   "9001d514-9b60-5c53-836b-f1af838c7d1e",
+   "8a45e8ff-7a12-508d-8a4a-4c30e5f7d506",
+   "4acd8855-7e56-4c8a-b656-f55019129bb3"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.6000291999999999,
+   "requests": 2,
+   "latencyMs": 93930,
+   "checkerUsd": 0.000514,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 29169,
+   "firstWordMs": 29685,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.426
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1865,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Possessions": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Pit Road",
+   "minutes": 1980,
+   "people": {
+    "The carter on the Pit Road": "npc HP null/null",
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Possessions": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The carter on the Pit Road's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "place": [
+    "Berth Eleven, main wharf",
+    "Pit Road"
+   ],
+   "minutes": [
+    1865,
+    1980
+   ],
+   "people": {
+    "The carter on the Pit Road": [
+     null,
+     "npc HP null/null"
+    ]
+   },
+   "items": {
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": [
+     null,
+     1
+    ]
+   },
+   "storages": [
+    [
+     "companion:Dunne Harrow's things",
+     "merchant:The tall woman at Thorley's barn door's things",
+     "place:Lies here: The Office Steps",
+     "player:Possessions"
+    ],
+    [
+     "companion:Dunne Harrow's things",
+     "merchant:The carter on the Pit Road's things",
+     "merchant:The tall woman at Thorley's barn door's things",
+     "place:Lies here: The Office Steps",
+     "player:Possessions"
+    ]
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.033154,
+  "appUsdInWindow": 0.600029,
+  "dmTurnUsd": 0.6000291999999999
+ },
+ "sentAt": "2026-12-09T06:28:41.995Z",
+ "doneAt": "2026-12-09T06:30:20.138Z"
+}

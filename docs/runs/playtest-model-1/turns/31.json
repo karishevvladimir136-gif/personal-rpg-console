@@ -1,0 +1,252 @@
+{
+ "n": 31,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I fold the receipt into my tally-book with the grit and nod to him. \"Day after tomorrow, before nine. Thank you, Master Pell.\" Then I go out and walk straight back down the wharf to the Patient Ann and Dunne.",
+ "playerAskedAgain": null,
+ "sent": "I fold the receipt into my tally-book with the grit and nod to him. \"Day after tomorrow, before nine. Thank you, Master Pell.\" Then I go out and walk straight back down the wharf to the Patient Ann and Dunne.",
+ "notes": {
+  "noticed": "Nobody has put a name down for the Patient Ann. A chained boat is sold at the chain to the highest bidder, who gives his name only on the day of sale. So the man with the knotted cord can't be traced through the Office. He measured her early so he'd be ready to bid on the day. Pell keeps reminding me of the time and that the hill is a day's walk, so he wants me gone before the seniors arrive. A second cart has gone by, and the wharf is waking up.",
+  "mismatch": "The Journal quotes the mooring book as «Received of W. Due at month's end». That drops \"Corr, two shillings. Two shillings outstanding\" from what Pell read aloud, so the record is garbled. \"The Unpaid Mooring Fee\" is updated again but still isn't in the Journal list. Pell is still not on the map. My purse, which should be 9 pennies, still isn't shown. The Party panel still shows AC 14, not 15.",
+  "wanted": "Journal quotes copied in full, not cut mid-line. A single note out of game confirming day 4 as the deadline. The weight of a sack of ore, which I've now asked about three times. It matters before we set off.",
+  "aboutTurn": 30
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "52de9015-d274-4149-a34d-7408ce366d36",
+  "narration": "Pell does not look up. \"Before nine, Mistress Corr,\" he says to the mooring book. He has the pen in his hand before she reaches the door.\n\nOutside, the mist has mostly lifted off the river. Two carts stand at the warehouses with their tailboards down, and men are carrying wool bales to the hoist-beams. Further down the wharf a lighter is casting off, and her pilot calls to the bow. Nobody looks twice at Wenna.\n\nShe walks the hundred feet back to berth eleven. Nell is on his bollard by the Hesketts' boat, splicing an eye into the end of a rope. He looks up once as she goes by, then goes back to it.\n\nDunne is sitting on the Patient Ann's gunwale, the same as last night, with the cudgel by his boot. He stands up when he sees her coming. His eyes are red at the rims from the watch.\n\nHe waits until she is close enough to talk low.\n\n\"You were in there a while.\" He looks at the tally-book in her hand, then at her coat. \"There's light now. Let me see that grit. And tell me what the clerk said.\"\n\nBy the light it is about seven.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Mooring receipt for the Patient Ann (Wenna folded the receipt into her tally-book with the grit as she left Pell's counter.)"
+   },
+   {
+    "ok": true,
+    "tool": "move_party",
+    "summary": "Travel: Berth Eleven, main wharf (5 minutes)"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "cart",
+    "name": "Two carts at the warehouses, men carrying wool bales to the hoist-beams",
+    "bearing": {
+     "feet": 150,
+     "direction": "e"
+    }
+   },
+   {
+    "kind": "boat",
+    "name": "A lighter casting off, her pilot calling to the bow",
+    "moving": true,
+    "bearing": {
+     "feet": 200,
+     "direction": "w"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "quiet"
+  ],
+  "threads": [
+   "8a45e8ff-7a12-508d-8a4a-4c30e5f7d506"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.4570912,
+   "requests": 2,
+   "latencyMs": 41602,
+   "checkerUsd": 0.000338,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 10431,
+   "firstWordMs": 10934,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.46
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1845,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1850,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "place": [
+    "The Staithe Office, main wharf of Hollin Staithe",
+    "Berth Eleven, main wharf"
+   ],
+   "minutes": [
+    1845,
+    1850
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.031872,
+  "appUsdInWindow": 0.457091,
+  "dmTurnUsd": 0.4570912
+ },
+ "sentAt": "2026-12-09T06:24:59.114Z",
+ "doneAt": "2026-12-09T06:25:43.839Z"
+}

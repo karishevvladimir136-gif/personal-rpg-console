@@ -519,3 +519,129 @@ He opens his eyes.
 He turns his head to the clock-candle. It has burned about a third of the way to the next ring.
 
 "It is not long past the half hour after six, Mistress Corr. The seniors come in at nine."
+
+## Turn 29 — the player
+
+> I write "Marten Blythe, senior tally clerk" and "Aubrey Kell, agent, stone house above the adit" under Pell's name, then look up. "You said eleven days twice, Master Pell. Which line was eleven days ago, the taking-on or the leaving? And on which morning must the sack be on your scale before nine?
+
+Pell waits until her pencil stops before he answers. He answers the questions in order.
+
+"The taking-on was three weeks ago. The Company's list came down the day your brother went up, and I wrote his line from it that afternoon. The leaving was eleven days ago. That was a second paper, in Master Kell's hand. I wrote it under the first line." He stops. "Between the two lines there are ten days. The Company paper does not say what he did in them."
+
+He pulls the receipt pad toward him, turns over the slip he cut for her, and writes on the back in the same small hand. Then he pushes it across the counter.
+
+*Month's end. Day after tomorrow. Before the ninth hour.*
+
+"The morning of month's end, Mistress Corr. That is the day after tomorrow, not the morning after it. On the morning after it, the chain goes on." He looks at the slip and not at her. "I open the door at the morning bell. From the bell until nine, the scale is mine. After nine, it is not."
+
+He takes the lamp down off its hook, though the window is already grey with daylight, and turns the wick down until it goes out. The clock-candle on the shelf has burned a little more than halfway to its ring. Outside, a cart goes by on the wharf stones, the first one of the day.
+
+"Is there anything else you need from this counter before the seniors come?"
+
+## Turn 30 — the player
+
+> One thing more, Master Pell. Has anyone put their name down at this counter to buy the Patient Ann if she's chained?
+
+Pell does not open any book. He answers at once, in the same flat voice.
+
+"No, Mistress Corr. Nobody has put a name down at this counter. Nobody has asked me about her." He squares the mooring book with the edge of the counter. "The Office does not take names for a boat that is not under notice. The Patient Ann is not under notice. She is half paid."
+
+He goes on, because she asked and it is the rule.
+
+"If a boat is chained, her name goes on the board by the door with the word *seized*. The Tollmaster sets the day of sale. She is sold at the chain, on the wharf, to whoever bids highest. The bidder gives his name on that day, not before. Then the bid is written in the great ledger." He stops. "That is how it is written. I do not know of any other way."
+
+He looks at the clock-candle. It has burned about two-thirds of the way to its ring. Outside, a second cart goes by on the wharf stones, and somebody shouts to a horse.
+
+"It is about a quarter to seven," he says to the counter. "The hill is a day's walk."
+
+He says nothing more. The beam-scale hangs empty, and the night's weights stand in their rack.
+
+Nothing else happens at the counter unless you want it to.
+
+## Turn 31 — the player
+
+> I fold the receipt into my tally-book with the grit and nod to him. "Day after tomorrow, before nine. Thank you, Master Pell." Then I go out and walk straight back down the wharf to the Patient Ann and Dunne.
+
+Pell does not look up. "Before nine, Mistress Corr," he says to the mooring book. He has the pen in his hand before she reaches the door.
+
+Outside, the mist has mostly lifted off the river. Two carts stand at the warehouses with their tailboards down, and men are carrying wool bales to the hoist-beams. Further down the wharf a lighter is casting off, and her pilot calls to the bow. Nobody looks twice at Wenna.
+
+She walks the hundred feet back to berth eleven. Nell is on his bollard by the Hesketts' boat, splicing an eye into the end of a rope. He looks up once as she goes by, then goes back to it.
+
+Dunne is sitting on the Patient Ann's gunwale, the same as last night, with the cudgel by his boot. He stands up when he sees her coming. His eyes are red at the rims from the watch.
+
+He waits until she is close enough to talk low.
+
+"You were in there a while." He looks at the tally-book in her hand, then at her coat. "There's light now. Let me see that grit. And tell me what the clerk said."
+
+By the light it is about seven.
+
+## Turn 32 — the player
+
+> I unbutton my coat and put the folded paper in his hand, low-voiced. "Look at it in the light. Pell won't name what shines, but no Company cargo's been written in the silver column all season. Kell, the agent, wrote Tobin off as gone eleven days back. Pell will hold off the chain if we bring him a sack straight from the hill before nine on the day after tomorrow. You carried Gallow ore, Dunne. How heavy is a sack, and can the two of us get one down a day's road?
+
+Dunne takes the paper over to the gunwale, where the light comes off the water. He opens it flat on his knee and bends over it. He does not touch the grit this time. He tilts the paper one way and then the other.
+
+The white flecks shine, go dull, and shine again.
+
+"That's not what we carried," he says. He folds it shut along her creases and hands it back. "Your father's ore never did that. Keep it buttoned up."
+
+He listens to the rest without moving. When she gets to Kell writing Tobin off eleven days back, his jaw sets. He says nothing about it.
+
+"A Gallow sack was about a hundredweight in your father's day. A man could get one on his back and up a plank. He couldn't walk a day's road with it." He looks down the wharf at the Office steps. "And last night that poleman leaned under his sacks more than a hundredweight should make him lean. You saw that the same as me."
+
+He rubs his eyes with the heel of his hand.
+
+"The road is a day up and a day down. If we go this morning, we're on the hill by dark. That gives us tomorrow up there, and then we walk down through the night to be at Pell's door at the bell. I can do it. I'll be slow on the last miles, and I'll not pretend I won't be."
+
+He holds up two thick fingers.
+
+"There are two ways to get the sack down. We carry it on foot, slung on a pole between the two of us, the whole road. That's hard, but nobody sees it but us. Or we take the Ann up to Beckfoot first. That's a mile against a slow river, and the two of us can pole her that far. Then we only carry the sack down the beck to her, and the river does the rest." He looks at the bollard and the bow line. "But then she lies at Beckfoot with nobody aboard while we're on the hill. That's where the Company's lighters load. The Fenns load there."
+
+He lowers his hand.
+
+"I'd sooner have her here, where the lad watches her and the Office can see her. But the choice is yours. Which is it?"
+
+By the light it is about seven. The lighter that was casting off has gone out past the warehouses. The men are still carrying wool bales to the hoist-beams.
+
+*Chips: [On foot, the sack slung on a pole] [Pole the Ann up to Beckfoot]*
+
+## Turn 33 — the player
+
+> On foot. The Ann stays here, where Nell and the Office can see her." I take a spare length of line and our longest pole from her well for the sling, then stop by Nell's bollard. "Same penny tonight and tomorrow, Nell. And if anyone asks where I've gone, you haven't seen.
+
+Wenna goes down into the well. The spare line is coiled under the stern deck, about thirty feet of old hemp, sound and dry. She lifts out the longest pole, ash, shod with iron at the foot and worn smooth where hands have held it. Dunne takes the other end from her as it comes over the gunwale and weighs it in his hands.
+
+"Long for a sling," he says. "It'll ride steady, though. Two men and a sack in the middle." He lays it along the wharf stones and goes back aboard for his coat.
+
+Nell is splicing an eye into the end of his rope when she reaches his bollard. He keeps the strands pinned under his thumb while she talks, and he does not look up until she has finished.
+
+"Tonight and tomorrow. That's dark and the bell, twice. Two pennies." He tucks the strand under and pulls it tight. "Do I get them now, or when you're back?"
+
+Then he looks at the pole on the stones, and at Dunne coming off the boat with his coat on and the cudgel in his hand.
+
+"If anyone asks, I'll say I didn't see which way you went." He goes back to the splice. "I'll not look, so it'll be true."
+
+Up the wharf, the men are still carrying wool bales from the carts to the hoist-beams. By the light it is a little after seven.
+
+## Turn 34 — scripted (no dungeon level by turn 33: the script's player heads for the mine a second time)
+
+> We go up the hill to Gallow Pit now, and into the mine.
+
+Nell does not wait for an answer about the pennies. "When you're back, then," he says to the splice. "I'll keep count." He does not look up as they go.
+
+Wenna and Dunne carry the long pole between them, with the coil of spare line looped over it. They go up the street from the wharf and through the town. The shops are opening and a baker's boy is taking down shutters. At the top of the town the cobbles end, and the Pit Road climbs north out of the valley. It is packed earth and stone with deep cart ruts. The ground at the edges is still soft from the rain earlier in the week.
+
+The hedges give way to dry-stone walls within the first hour. Sheep graze on the slopes. Gallow Beck comes in on the right and runs beside the road. The sky is grey and flat, and there is no wind.
+
+The road crosses the beck on a stone bridge, and Wenna can see the water clearly by daylight. The beck is low. A wide band of bare stones lies on each side of the water. The water is grey, not the brown of a hill stream after rain. Just below the bridge the beck bends, and on the outer bank there is a line of grey silt about a foot above the water. It runs along the bank as far as she can see downstream. Wenna knows that kind of line from the river. The water stood that high in the last few days, and then it dropped. The silt is fresh and has no grass growing through it.
+
+Dunne stops on the bridge and looks at the silt line, then at the bare stones. He says nothing. He shifts the end of the pole on his shoulder, and they go on.
+
+His pace is steady, but slower than it was on the wharf. He has not slept since yesterday night.
+
+By the light it is about nine. The road bends around a shoulder of the hill ahead. A cart comes around that bend, about three hundred feet off, heading down toward them. It is a two-wheeled cart with one brown horse, and it sits low on its axle. A grey tarpaulin is lashed over the load, which is lumpy in the shape of sacks. A man walks at the horse's head with the reins in his hand. He wears a carter's smock and a wide hat. He has seen them, and he does not slow down.
+
+The road is wide enough for one cart. The beck runs on the right, and a stone wall stands on the left.
+
+What do you do?

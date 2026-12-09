@@ -1,0 +1,273 @@
+{
+ "n": 30,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "\"One thing more, Master Pell. Has anyone put their name down at this counter to buy the Patient Ann if she's chained?\"",
+ "playerAskedAgain": null,
+ "sent": "One thing more, Master Pell. Has anyone put their name down at this counter to buy the Patient Ann if she's chained?",
+ "notes": {
+  "noticed": "The timeline is now clear. Tobin was taken on three weeks ago, and Kell wrote \"left the contract\" eleven days ago, so ten days in between are unaccounted for. Pell wrote the deadline on the back of my receipt: the morning of month's end, the day after tomorrow, before nine. That means we're up the hill today, have a sack tonight or tomorrow, come down tomorrow, and put it on his scale early on day 4. He put the lamp out by hand, so he is ending the meeting.",
+  "mismatch": "On day 1 Pell said the fee was due \"four days from tonight\", which would be day 5. Now month's end is the day after tomorrow, day 4. The game master has settled on day 4 without saying the first figure was wrong. The cart \"goes by\" in the story but is marked \"heard, not seen\". My purse should be 9 pennies, but it still isn't shown. Pell is still not on the map, and the Party panel still shows AC 14, not 15.",
+  "wanted": "A one-line note out of game confirming day 4 as the deadline and setting aside the earlier \"four days from tonight\". The carrying weight of a sack of ore, which I've now asked about twice.",
+  "aboutTurn": 29
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "91b84da7-a3b7-45a1-a097-5a3535037955",
+  "narration": "Pell does not open any book. He answers at once, in the same flat voice.\n\n\"No, Mistress Corr. Nobody has put a name down at this counter. Nobody has asked me about her.\" He squares the mooring book with the edge of the counter. \"The Office does not take names for a boat that is not under notice. The Patient Ann is not under notice. She is half paid.\"\n\nHe goes on, because she asked and it is the rule.\n\n\"If a boat is chained, her name goes on the board by the door with the word *seized*. The Tollmaster sets the day of sale. She is sold at the chain, on the wharf, to whoever bids highest. The bidder gives his name on that day, not before. Then the bid is written in the great ledger.\" He stops. \"That is how it is written. I do not know of any other way.\"\n\nHe looks at the clock-candle. It has burned about two-thirds of the way to its ring. Outside, a second cart goes by on the wharf stones, and somebody shouts to a horse.\n\n\"It is about a quarter to seven,\" he says to the counter. \"The hill is a day's walk.\"\n\nHe says nothing more. The beam-scale hangs empty, and the night's weights stand in their rack.\n\nNothing else happens at the counter unless you want it to.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 5 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “The Unpaid Mooring Fee” — On day 2 at the morning bell you paid two shillings. The mooring book now reads «Received of W. Due at month's end.» The other two shilling…"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "object",
+    "name": "The empty beam-scale",
+    "bearing": {
+     "feet": 20,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "The night's weights in their rack",
+    "bearing": {
+     "feet": 18,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "Clock-candle on the shelf, two-thirds to its ring",
+    "bearing": {
+     "feet": 12,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "Grey daylight through the window",
+    "bearing": {
+     "feet": 10,
+     "direction": "s"
+    }
+   },
+   {
+    "kind": "sound",
+    "name": "Second cart on the wharf stones, a man shouting to a horse",
+    "moving": true,
+    "bearing": {
+     "feet": 40,
+     "direction": "s"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation"
+  ],
+  "threads": [
+   "fcb7eda5-b11c-4fa5-aba1-fc6b6ec24a04",
+   "03e865e1-c464-5bc6-9d23-c43aa70403ef"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.4607386,
+   "requests": 2,
+   "latencyMs": 38685,
+   "checkerUsd": 0.000249,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 8078,
+   "firstWordMs": 8478,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.459
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1840,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1845,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1840,
+    1845
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.032696,
+  "appUsdInWindow": 0.460738,
+  "dmTurnUsd": 0.4607386
+ },
+ "sentAt": "2026-12-09T06:24:08.361Z",
+ "doneAt": "2026-12-09T06:24:48.923Z"
+}
