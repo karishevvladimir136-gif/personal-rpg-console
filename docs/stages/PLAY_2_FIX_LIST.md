@@ -539,6 +539,25 @@ ends the DM's turn on the Initiative card; the player clicks for the party (real
 foes roll on the server at once, the order forms on the card, the first turn follows — the same turn → roll → turn
 as `ask_check`. The owner's house rule (a declared opening resolves before initiative) is kept.
 
+### K-add 10, 12-08 22:27 — «люди любят лут» → LOOT_1 (after the playtest)
+The owner on F&F's cellar: broke in under the estate, killed three, passed Investigation twice — 15 silver, a key, a
+sealed letter, nothing else. «Ни прикольного предмета, ни апгрейда, ни брони — ноль награды; это убивает кайф. Вот в
+чём прекрасен BG3: постоянно находишь какую-то странную прикольную хуйню.» (And in his own Beregost game it was
+better once — the planner has not read that turn; the owner may show it as the exemplar.) The planner's reading: the
+key and the letter are plot, not reward; the coins are nothing; the cause is mechanical — their DM has no «what is
+here» in the records and invents loot on the turn, and a model inventing on the turn gives the average: coins, a
+key, a note. BG3's way: a thing is always a *specific* thing with a line (not «a ring» but «a ring with a name
+scratched inside, warm to the touch»); every container holds something definite; the rare is rare and has a
+character; the reward follows the risk and the wit. **LOOT_1:** (1) loot is **seeded ahead, not invented in the
+turn** — DUNGEON_1's nodes already carry a room's contents and places carry hotspots; add «what is worth finding
+here» at the dungeon's and the place's level and on a significant foe (the scarred courier carries *his* thing, not
+coins), from the campaign's DM-only secrets; on a search with a passed check the DM lays it out; (2) a value ladder
+from the campaign's system (5e common / uncommon / rare…) with the norm: a fight or a room with risk gives at least
+one named thing with a line; coins are a trimming, never the reward; a loot ledger against repeats; (3) the thing is
+drawn by the items autopilot and arrives on the «gained» card with its thumb (K-add 3); (4) the measure per fight or
+search: things found · of them named with a line · of them usable, against «coins only». Reading before writing:
+the DMG on treasure, BG3's item-driven environmental storytelling, the psychology of reward.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
