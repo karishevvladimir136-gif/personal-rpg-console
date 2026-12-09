@@ -10,7 +10,7 @@
    - DM turns: 23 calls, $2.586071.
    - Haiku scoring: 15 calls, $0.018449.
    - Everything else: $0.
-4. **Full suite:** SUITE_LINE
+4. **Full suite:** 3,546 passed, 0 failed, 28 skipped (3,574) on 70a39f60. The baseline on e43b4f8e was 3,526 / 0 / 28; the 20 more passing tests are this stage's.
 5. **Model:** Opus 5.5 wrote the stage (Fable 5.2 was not offered).
 
 ## Part 1 — the turn ends on the check
@@ -106,7 +106,7 @@ Records: [`check-turn-1/language/`](check-turn-1/language/) (run 2) and [`langua
 
 Also: [every shape](check-turn-1/screens/0-every-shape.png).
 
-**Gates on 70a39f60:** typecheck passed. Lint passed with zero warnings. Build passed. Full suite: SUITE_LINE
+**Gates on 70a39f60:** typecheck passed. Lint passed with zero warnings. Build passed. Full suite: 3,546 passed, 0 failed, 28 skipped (3,574).
 
 - **The first full run (on 9592e0a8) failed 5 of 3,574,** all from this stage. Each is fixed in 70a39f60:
   - Five new labels were under the owner's 13 px floor. The Ask card's note is helper text, now 14 px.
