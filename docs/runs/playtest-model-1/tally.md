@@ -1,40 +1,40 @@
 # The tally
 
-Haiku 5.5 read every DM turn twice, through the run's door (OpenRouter pinned to Anthropic):
+The tally model (the small model pass 3 used) read every DM turn twice, through the run's door (OpenRouter pinned to Anthropic):
 
 - **Pass 3's rubric** with the intensifier column, imported from `scripts/eval/fix-play-1-score.mjs` as it stands. «Specific» resolves a thing against the campaign's records before and after the turn and the player's line. This run has no request dumps.
 - **The ten items.** One pass quotes the evidence, and `scripts/playtest-model-1/tally.mjs` counts from the quotes and the records.
 
-Tally cost: $0.0718.
+Tally cost: $0.1029.
 
 ## Totals beside MERGE_ROUND_2's rows
 
-| Rows | Mean form | Mean sentence (words) | Simple | Speech fragments | Idiom | Dialect | Visual | Specific | Words / turn | Told outcome | Intensifiers |
+| Rows (MERGE_ROUND_2: 4 synthetic turns each) | Mean form | Mean sentence (words) | Simple | Speech fragments / turn | Idiom / turn | Dialect / turn | Visual / turn | Specific resolved | Words / turn | Told outcome | Intensifiers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| (e), MERGE_ROUND_2 (4 synthetic turns) | 5.00 | 10.1 | 75 % | 2 | 0 | 0 | +4 / −2 | 37/43 | 122 | 1 of 2 | — |
-| (e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1 (4 synthetic turns) | 4.50 | 12.6 | 59 % | 0 | 0 | 0 | +7 / −1 | 37/47 | 108 | 2 of 3 | — |
-| **this run** (28 played turns) | 4.50 | 10.8 | 75 % | 47 | 8 | 22 | +92 / −17 | 287/519 | 262 | 3 of 3 | 1 |
+| (e), MERGE_ROUND_2 | 5.00 | 10.1 | 75 % | 0.25 (1 in 4) | 0.00 (0 in 4) | 0.25 (1 in 4) | +1.00 / −0.50 | 86 % (37/43) | 122 | 1 of 2 | — |
+| (e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1 | 4.50 | 12.6 | 59 % | 0.00 (0 in 4) | 0.00 (0 in 4) | 0.75 (3 in 4) | +1.75 / −0.25 | 79 % (37/47) | 108 | 2 of 3 | — |
+| **this run** | 4.28 | 10.6 | 73 % | 1.67 (65 in 39) | 0.31 (12 in 39) | 1.08 (42 in 39) | +3.41 / −0.72 | 57 % (423/744) | 274 | 3 of 3 | 1 |
 
-MERGE_ROUND_2's speech, idiom and dialect columns are its own reading's counts. Here they are Haiku's. «Told outcome» counts the turns with a roll whose outcome was told, out of all turns with a roll. With `ask_check`, the roll happens on the click and its outcome is the next turn.
+Speech, idiom and dialect are the tally model's counts in both (MERGE_ROUND_2's cells also hold its own reading's). «Specific» is not comparable: there a thing resolved against the DM's whole prompt, here against the campaign's public records only. «Told outcome» counts the turns with a roll whose outcome was told, out of all turns with a roll. With `ask_check`, the roll happens on the click and its outcome is the next turn.
 
 ## The ten items
 
 | Item | Count | Turns with it |
 |---|---|---|
-| decided for | 3 | 3 of 28 |
-| moved untold | 10 | 6 of 28 |
-| card line missing | 0 | 0 of 28 |
-| appeared and acted | 2 | 1 of 28 |
-| told before the roll | 1 | 1 of 28 |
-| two voices | 0 | 0 of 28 |
-| chip | 3 | 3 of 28 |
-| journal | 7 | 6 of 28 |
-| named, no record | 2 | 2 of 28 |
-| sound not listed | 8 | 7 of 28 |
+| decided for | 6 | 5 of 39 |
+| moved untold | 14 | 9 of 39 |
+| card line missing | 0 | 0 of 39 |
+| appeared and acted | 2 | 1 of 39 |
+| told before the roll | 1 | 1 of 39 |
+| two voices | 0 | 0 of 39 |
+| chip | 3 | 3 of 39 |
+| journal | 8 | 7 of 39 |
+| named, no record | 2 | 2 of 39 |
+| sound not listed | 8 | 7 of 39 |
 
 - 3 turns asked for a check.
-- 4 turns ended on a closed question.
-- 1 turns offered chips.
+- 5 turns ended on a closed question.
+- 2 turns offered chips.
 
 ## Per turn
 
@@ -68,6 +68,17 @@ MERGE_ROUND_2's speech, idiom and dialect columns are its own reading's counts. 
 | 26 | 3 | 9.1 · 74 % · 6 | +2 / −0 | 6/20 | 6 · 1 · 0 | 320 | 0 | no roll | chip 1 |
 | 27 | 2 | 10 · 62 % · 4 | +0 / −2 | 13/26 | 4 · 1 · 0 | 449 | 0 | no roll | chip 1 |
 | 28 | 3 | 8.8 · 72 % · 11 | +4 / −2 | 17/25 | 11 · 0 · 2 | 413 | 0 | no roll | moved untold 1 · journal 1 |
+| 29 | 3 | 10.5 · 75 % · 4 | +2 / −2 | 13/26 | 1 · 1 · 2 | 251 | 0 | no roll | — |
+| 30 | 5 | 8.8 · 73 % · 0 | +1 / −0 | 8/15 | 0 · 1 · 1 | 230 | 0 | no roll | journal 1 |
+| 31 | 4 | 10.2 · 65 % · 1 | +2 / −0 | 13/23 | 1 · 0 · 0 | 203 | 0 | no roll | — |
+| 32 | 3 | 9.9 · 67 % · 0 | +2 / −0 | 20/29 | 0 · 0 · 2 | 415 | 0 | no roll | — |
+| 33 | 4 | 11.3 · 71 % · 4 | +3 / −1 | 7/16 | 4 · 0 · 2 | 238 | 0 | no roll | — |
+| 34 | 5 | 11.5 · 64 % · 1 | +10 / −2 | 13/18 | 1 · 0 · 1 | 448 | 0 | no roll | decided for 1 |
+| 35 | 3 | 9.6 · 49 % · 1 | +4 / −1 | 14/21 | 1 · 1 · 6 | 357 | 0 | no roll | moved untold 1 |
+| 36 | 2 | 9.5 · 67 % · 3 | +2 / −2 | 16/24 | 3 · 1 · 2 | 314 | 0 | no roll | decided for 2 · moved untold 2 |
+| 37 | 4 | 8.8 · 73 % · 2 | +1 / −0 | 9/11 | 2 · 0 · 3 | 193 | 0 | no roll | — |
+| 38 | 3 | 11 · 68 % · 2 | +7 / −2 | 10/19 | 2 · 0 · 0 | 407 | 0 | no roll | moved untold 1 |
+| 39 | 5 | 9 · 82 % · 3 | +7 / −1 | 13/23 | 3 · 0 · 1 | 306 | 0 | no roll | — |
 
 ## The quotes behind the counts
 
@@ -148,3 +159,21 @@ MERGE_ROUND_2's speech, idiom and dialect columns are its own reading's counts. 
 ### Turn 28
 - *moved untold:* «The senior clerk in the dark coat: npc HP null/null → (gone)» — The narration never shows or mentions a senior clerk in a dark coat leaving the scene.
 - *journal:* «Journal: “Pay the Patient Ann's Mooring” — Who signed Tobin's ore contract: A. Kell, the Company's agent at Gallow Pit, as Pell told you on day 2. Where the ore lighters load: Nell A…» — The signing of Tobin's ore contract is already a thread under “Tobin's Ore Contract”, and the lighter-loading detail repeats “Ore Lighters at the Office Steps After Dark”, so this repeats existing th…
+
+### Turn 30
+- *journal:* «“The Unpaid Mooring Fee” — On day 2 at the morning bell you paid two shillings. The mooring book now reads «Received of W. Due at month's end.» The other two shilling…» — Repeats the existing journal thread “Pay the Patient Ann's Mooring” under a new title, and the narration never shows the payment or the mooring book entry.
+
+### Turn 34
+- *decided for:* «Wenna knows that kind of line from the river. The water stood that high in the last few days, and then it dropped.» — Wenna's conclusion about what the silt line means is not something the player's line said.
+
+### Turn 35
+- *moved untold:* «people: The carter on the Pit Road: npc HP null/null → (gone)» — The narration never shows the earlier carter on the Pit Road leaving or being replaced. Wat Hebden simply stands where the carter was, so a reader would not know this move happened.
+
+### Turn 36
+- *decided for:* «"A board with names rubbed off it," he says. "I'd like to see that board."» — The player's line asked where the Company was short of men and where to set the load down. It did not say Dunne wants to see the board, so the narration gives the hero a wish the player never voiced.
+- *decided for:* «"And a stone warehouse with a new lock. That's two places now that ore goes where a clerk can't see it."» — This is Dunne reaching a conclusion about the ore and the clerks that the player did not state.
+- *moved untold:* «journal: The Warehouse with the New Lock: (none) → open» — The narration never shows the warehouse lead being written into the journal; it only reports Wat's words about the warehouse.
+- *moved untold:* «journal: The Crew Board at the Lower Dump: (none) → open» — The narration never shows the crew board lead being written into the journal; it only reports Wat's description of the board.
+
+### Turn 38
+- *moved untold:* «people: The tall woman at Thorley's barn door: npc HP null/null → (gone)» — The narration never shows the woman at the barn door leaving. It only says she stops, puts the buckets down, looks up and waits, and then she is still in the yard.

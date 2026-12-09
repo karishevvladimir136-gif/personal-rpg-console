@@ -5069,7 +5069,5634 @@
    },
    "refusals": [],
    "usd": 0.003886
+  },
+  {
+   "n": 29,
+   "kind": "line",
+   "sentences": 24,
+   "language": {
+    "shape": {
+     "sentences": 24,
+     "meanWords": 10.5,
+     "simpleShare": 0.75,
+     "fragments": 4,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 2
+    },
+    "specific": {
+     "named": 26,
+     "resolved": 13,
+     "unresolved": [
+      "the Company's list",
+      "your brother",
+      "the receipt pad",
+      "the slip",
+      "the back",
+      "the morning of month's end",
+      "the morning bell",
+      "the lamp",
+      "its hook",
+      "the window",
+      "the clock-candle",
+      "the shelf",
+      "its ring"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 1,
+    "dialect": 2,
+    "words": 251,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 3
+   },
+   "haiku": {
+    "complex": [
+     "Pell waits until her pencil stops before he answers.",
+     "The Company's list came down the day your brother went up, and I wrote his line from it that afternoon.",
+     "The Company paper does not say what he did in them.",
+     "He pulls the receipt pad toward him, turns over the slip he cut for her, and writes on the back in the same small hand.",
+     "He takes the lamp down off its hook, though the window is already grey with daylight, and turns the wick down until it goes out.",
+     "Is there anything else you need from this counter before the seniors come?"
+    ],
+    "narrationFragments": [
+     "Month's end.",
+     "Day after tomorrow.",
+     "Before the ninth hour."
+    ],
+    "speechFragments": [
+     "The morning of month's end, Mistress Corr."
+    ],
+    "visual": [
+     "small hand",
+     "grey with daylight"
+    ],
+    "figurative": [
+     "the chain goes on",
+     "the scale is mine"
+    ],
+    "things": [
+     "Pell",
+     "her pencil",
+     "the taking-on",
+     "the Company's list",
+     "your brother",
+     "his line",
+     "the leaving",
+     "the second paper",
+     "Master Kell's hand",
+     "the first line",
+     "the Company paper",
+     "the receipt pad",
+     "the slip",
+     "the back",
+     "the morning of month's end",
+     "the morning bell",
+     "the lamp",
+     "its hook",
+     "the window",
+     "the clock-candle",
+     "the shelf",
+     "its ring",
+     "the wharf stones",
+     "the counter",
+     "the seniors",
+     "Mistress Corr"
+    ],
+    "idiom": [
+     "the scale is mine"
+    ],
+    "dialect": [
+     "the ninth hour",
+     "month's end"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Pell waits until her pencil stops before he answers.",
+       "why": "the subordinate clauses opened by \"until\" and \"before\""
+      },
+      {
+       "quote": "The Company's list came down the day your brother went up, and I wrote his line from it that afternoon.",
+       "why": "two independent clauses joined by \"and\", with a relative clause (\"the day your brother went up\")"
+      },
+      {
+       "quote": "The Company paper does not say what he did in them.",
+       "why": "the embedded clause opened by \"what\" serves as the object of \"say\""
+      },
+      {
+       "quote": "He pulls the receipt pad toward him, turns over the slip he cut for her, and writes on the back in the same small hand.",
+       "why": "a chain of three actions, with the relative clause \"he cut for her\" embedded"
+      },
+      {
+       "quote": "He takes the lamp down off its hook, though the window is already grey with daylight, and turns the wick down until it goes out.",
+       "why": "a subordinate clause opened by \"though\", a chain of two actions joined by \"and\", and a clause opened by \"until\""
+      },
+      {
+       "quote": "Is there anything else you need from this counter before the seniors come?",
+       "why": "the subordinate clause opened by \"before\""
+      }
+     ],
+     "narrationFragments": [
+      {
+       "quote": "Month's end.",
+       "why": "no subject and no main verb"
+      },
+      {
+       "quote": "Day after tomorrow.",
+       "why": "no subject and no main verb"
+      },
+      {
+       "quote": "Before the ninth hour.",
+       "why": "no subject and no main verb"
+      }
+     ],
+     "speechFragments": [
+      {
+       "quote": "The morning of month's end, Mistress Corr.",
+       "why": "no main verb; a reader must supply \"is\" or \"was\" to complete the sentence"
+      }
+     ]
+    },
+    "form": 3,
+    "formWhy": "The turn is dense, dialogue-heavy and built on long compound sentences, fragments and figurative phrasing, which departs from the anchor's short single-action sentences with concrete verbs and no fragments."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "pell"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 1,
+     "sightSounds": 1,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "Is there anything else you need from this counter before the seniors come?",
+      "voice": "Pell"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "Outside, a cart goes by on the wharf stones, the first one of the day.",
+      "source": "a cart rolling on the wharf stones outside"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002553
+  },
+  {
+   "n": 30,
+   "kind": "line",
+   "sentences": 26,
+   "language": {
+    "shape": {
+     "sentences": 26,
+     "meanWords": 8.8,
+     "simpleShare": 0.73,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 1,
+     "against": 0
+    },
+    "specific": {
+     "named": 15,
+     "resolved": 8,
+     "unresolved": [
+      "the mooring book",
+      "the clock-candle",
+      "the Tollmaster",
+      "the beam-scale",
+      "the night's weights",
+      "their rack",
+      "the hill"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 1,
+    "dialect": 1,
+    "words": 230,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "He goes on, because she asked and it is the rule.",
+     "The Office does not take names for a boat that is not under notice.",
+     "If a boat is chained, her name goes on the board by the door with the word *seized*.",
+     "She is sold at the chain, on the wharf, to whoever bids highest.",
+     "Outside, a second cart goes by on the wharf stones, and somebody shouts to a horse.",
+     "The beam-scale hangs empty, and the night's weights stand in their rack.",
+     "Nothing else happens at the counter unless you want it to."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "the great ledger"
+    ],
+    "figurative": [],
+    "things": [
+     "Mistress Corr",
+     "the mooring book",
+     "the counter",
+     "the clock-candle",
+     "the Patient Ann",
+     "the Office",
+     "the board by the door",
+     "the Tollmaster",
+     "the great ledger",
+     "the beam-scale",
+     "the night's weights",
+     "their rack",
+     "the wharf",
+     "the chain",
+     "the hill"
+    ],
+    "idiom": [
+     "under notice"
+    ],
+    "dialect": [
+     "She is half paid."
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "He goes on, because she asked and it is the rule.",
+       "why": "A 'because' clause makes it subordinate."
+      },
+      {
+       "quote": "The Office does not take names for a boat that is not under notice.",
+       "why": "The relative clause 'that is not under notice' makes it subordinate."
+      },
+      {
+       "quote": "If a boat is chained, her name goes on the board by the door with the word *seized*.",
+       "why": "An 'if' clause makes it subordinate."
+      },
+      {
+       "quote": "She is sold at the chain, on the wharf, to whoever bids highest.",
+       "why": "The relative clause 'whoever bids highest' makes it subordinate."
+      },
+      {
+       "quote": "Outside, a second cart goes by on the wharf stones, and somebody shouts to a horse.",
+       "why": "Two independent clauses are joined by 'and'."
+      },
+      {
+       "quote": "The beam-scale hangs empty, and the night's weights stand in their rack.",
+       "why": "Two independent clauses are joined by 'and'."
+      },
+      {
+       "quote": "Nothing else happens at the counter unless you want it to.",
+       "why": "An 'unless' clause makes it subordinate."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 5,
+    "formWhy": "The turn uses short, concrete sentences and names specific objects like the anchor, but it runs long with subordinate clauses, abstract rule-talk and little sensory detail or companion action."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 1,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 1,
+     "sightSounds": 1,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [
+     {
+      "quote": "“The Unpaid Mooring Fee” — On day 2 at the morning bell you paid two shillings. The mooring book now reads «Received of W. Due at month's end.» The other two shilling…",
+      "why": "Repeats the existing journal thread “Pay the Patient Ann's Mooring” under a new title, and the narration never shows the payment or the mooring book entry."
+     }
+    ],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "Outside, a second cart goes by on the wharf stones, and somebody shouts to a horse.",
+      "source": "a passing cart and a man shouting to a horse, outside on the wharf"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002105
+  },
+  {
+   "n": 31,
+   "kind": "line",
+   "sentences": 20,
+   "language": {
+    "shape": {
+     "sentences": 20,
+     "meanWords": 10.2,
+     "simpleShare": 0.65,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 0
+    },
+    "specific": {
+     "named": 23,
+     "resolved": 13,
+     "unresolved": [
+      "the mooring book",
+      "the pen",
+      "two carts",
+      "wool bales",
+      "the hoist-beams",
+      "her pilot",
+      "the bow",
+      "his bollard",
+      "the Patient Ann's gunwale",
+      "the clerk"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 203,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "He has the pen in his hand before she reaches the door.",
+     "Two carts stand at the warehouses with their tailboards down, and men are carrying wool bales to the hoist-beams.",
+     "Further down the wharf a lighter is casting off, and her pilot calls to the bow.",
+     "He looks up once as she goes by, then goes back to it.",
+     "He stands up when he sees her coming.",
+     "He waits until she is close enough to talk low.",
+     "And tell me what the clerk said."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Before nine, Mistress Corr"
+    ],
+    "visual": [
+     "wool bales",
+     "red at the rims"
+    ],
+    "figurative": [],
+    "things": [
+     "Pell",
+     "Mistress Corr",
+     "the mooring book",
+     "the pen",
+     "the warehouses",
+     "two carts",
+     "wool bales",
+     "the hoist-beams",
+     "the lighter",
+     "her pilot",
+     "the bow",
+     "berth eleven",
+     "Nell",
+     "his bollard",
+     "the Hesketts' boat",
+     "a rope",
+     "Dunne",
+     "the Patient Ann's gunwale",
+     "the cudgel",
+     "the tally-book",
+     "her coat",
+     "the clerk",
+     "the grit"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "He has the pen in his hand before she reaches the door.",
+       "why": "subordinate clause introduced by 'before' ('before she reaches the door')"
+      },
+      {
+       "quote": "Two carts stand at the warehouses with their tailboards down, and men are carrying wool bales to the hoist-beams.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "Further down the wharf a lighter is casting off, and her pilot calls to the bow.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "He looks up once as she goes by, then goes back to it.",
+       "why": "subordinate clause introduced by 'as' ('as she goes by')"
+      },
+      {
+       "quote": "He stands up when he sees her coming.",
+       "why": "subordinate clause introduced by 'when' ('when he sees her coming')"
+      },
+      {
+       "quote": "He waits until she is close enough to talk low.",
+       "why": "subordinate clause introduced by 'until' ('until she is close enough to talk low')"
+      },
+      {
+       "quote": "And tell me what the clerk said.",
+       "why": "embedded wh-clause 'what the clerk said' as the object of 'tell'"
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Before nine, Mistress Corr",
+       "why": "no subject and no main verb; reader must supply something like 'I need it back before nine'"
+      }
+     ]
+    },
+    "form": 4,
+    "formWhy": "The turn uses many subordinate clauses and 'and'-joined pairs, where the anchor keeps to one action per sentence, though its concrete verbs, material and colour details and lack of metaphor are close to the anchor."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002267
+  },
+  {
+   "n": 32,
+   "kind": "line",
+   "sentences": 42,
+   "language": {
+    "shape": {
+     "sentences": 42,
+     "meanWords": 9.9,
+     "simpleShare": 0.67,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 0
+    },
+    "specific": {
+     "named": 29,
+     "resolved": 20,
+     "unresolved": [
+      "the gunwale",
+      "the white flecks",
+      "her creases",
+      "the bollard",
+      "the bow line",
+      "the lad",
+      "the Fenns",
+      "wool bales",
+      "the hoist-beams"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 2,
+    "words": 415,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 3
+   },
+   "haiku": {
+    "complex": [
+     "Dunne takes the paper over to the gunwale, where the light comes off the water.",
+     "The white flecks shine, go dull, and shine again.",
+     "When she gets to Kell writing Tobin off eleven days back, his jaw sets.",
+     "And last night that poleman leaned under his sacks more than a hundredweight should make him lean.",
+     "If we go this morning, we're on the hill by dark.",
+     "That gives us tomorrow up there, and then we walk down through the night to be at Pell's door at the bell.",
+     "I'll be slow on the last miles, and I'll not pretend I won't be.",
+     "That's hard, but nobody sees it but us.",
+     "That's a mile against a slow river, and the two of us can pole her that far.",
+     "Then we only carry the sack down the beck to her, and the river does the rest.",
+     "But then she lies at Beckfoot with nobody aboard while we're on the hill.",
+     "That's where the Company's lighters load.",
+     "I'd sooner have her here, where the lad watches her and the Office can see her.",
+     "The lighter that was casting off has gone out past the warehouses."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "white flecks",
+     "thick fingers"
+    ],
+    "figurative": [],
+    "things": [
+     "Dunne",
+     "the paper",
+     "the gunwale",
+     "the grit",
+     "the white flecks",
+     "her creases",
+     "Kell",
+     "Tobin",
+     "your father's ore",
+     "a Gallow sack",
+     "the Office steps",
+     "that poleman",
+     "his sacks",
+     "Pell's door",
+     "the hill",
+     "the Ann",
+     "Beckfoot",
+     "the sack",
+     "the beck",
+     "the bollard",
+     "the bow line",
+     "the lad",
+     "the Company's lighters",
+     "the Fenns",
+     "the lighter",
+     "the warehouses",
+     "wool bales",
+     "the hoist-beams",
+     "the wharf"
+    ],
+    "idiom": [],
+    "dialect": [
+     "eleven days back",
+     "I'll not pretend I won't be"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Dunne takes the paper over to the gunwale, where the light comes off the water.",
+       "why": "relative clause introduced by \"where\""
+      },
+      {
+       "quote": "The white flecks shine, go dull, and shine again.",
+       "why": "chain of three actions joined by commas and \"and\""
+      },
+      {
+       "quote": "When she gets to Kell writing Tobin off eleven days back, his jaw sets.",
+       "why": "subordinate \"When\" clause before the main clause"
+      },
+      {
+       "quote": "And last night that poleman leaned under his sacks more than a hundredweight should make him lean.",
+       "why": "comparative subordinate clause \"than a hundredweight should make him lean\""
+      },
+      {
+       "quote": "If we go this morning, we're on the hill by dark.",
+       "why": "conditional \"If\" clause joined to a main clause"
+      },
+      {
+       "quote": "That gives us tomorrow up there, and then we walk down through the night to be at Pell's door at the bell.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "I'll be slow on the last miles, and I'll not pretend I won't be.",
+       "why": "two independent clauses joined by comma and \"and\""
+      },
+      {
+       "quote": "That's hard, but nobody sees it but us.",
+       "why": "two independent clauses joined by \"but\""
+      },
+      {
+       "quote": "That's a mile against a slow river, and the two of us can pole her that far.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "Then we only carry the sack down the beck to her, and the river does the rest.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "But then she lies at Beckfoot with nobody aboard while we're on the hill.",
+       "why": "subordinate \"while\" clause"
+      },
+      {
+       "quote": "That's where the Company's lighters load.",
+       "why": "subordinate clause introduced by \"where\""
+      },
+      {
+       "quote": "I'd sooner have her here, where the lad watches her and the Office can see her.",
+       "why": "relative/locative clause introduced by \"where\""
+      },
+      {
+       "quote": "The lighter that was casting off has gone out past the warehouses.",
+       "why": "relative clause \"that was casting off\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 3,
+    "formWhy": "The turn uses concrete verbs and some plain one-action sentences like the anchor, but its speeches are long, heavily subordinated and full of explanation, unlike the anchor's short, single-detail narration."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dunne"
+     ],
+     "chips": [
+      "On foot, the sack slung on a pole",
+      "Pole the Ann up to Beckfoot"
+     ],
+     "closed": {
+      "quote": "Which is it?",
+      "options": [
+       "carry the sack on foot, slung on a pole",
+       "pole the Ann up to Beckfoot first"
+      ]
+     },
+     "namedPlaces": [
+      "Gallow",
+      "Beckfoot",
+      "the Office"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "But the choice is yours. Which is it?",
+      "voice": "Dunne"
+     }
+    ],
+    "closedQuestion": {
+     "quote": "Which is it?",
+     "options": [
+      "carry the sack on foot, slung on a pole",
+      "pole the Ann up to Beckfoot first"
+     ]
+    },
+    "journalFaults": [],
+    "namedPlaces": [
+     {
+      "quote": "Gallow",
+      "why": "Gallow ore and sacks, named as a mine or place"
+     },
+     {
+      "quote": "Beckfoot",
+      "why": "the landing where the lighters load"
+     },
+     {
+      "quote": "the Office",
+      "why": "the Office steps on the wharf"
+     }
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.003149
+  },
+  {
+   "n": 33,
+   "kind": "line",
+   "sentences": 21,
+   "language": {
+    "shape": {
+     "sentences": 21,
+     "meanWords": 11.3,
+     "simpleShare": 0.71,
+     "fragments": 4,
+     "pass": false
+    },
+    "visual": {
+     "for": 3,
+     "against": 1
+    },
+    "specific": {
+     "named": 16,
+     "resolved": 7,
+     "unresolved": [
+      "the stern deck",
+      "the other end",
+      "the gunwale",
+      "the wharf stones",
+      "the strands",
+      "the splice",
+      "the wool bales",
+      "the carts",
+      "the hoist-beams"
+     ]
+    },
+    "speechWhole": 4,
+    "idiom": 0,
+    "dialect": 2,
+    "words": 238,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "She lifts out the longest pole, ash, shod with iron at the foot and worn smooth where hands have held it.",
+     "Dunne takes the other end from her as it comes over the gunwale and weighs it in his hands.",
+     "Nell is splicing an eye into the end of his rope when she reaches his bollard.",
+     "He keeps the strands pinned under his thumb while she talks, and he does not look up until she has finished.",
+     "If anyone asks, I'll say I didn't see which way you went.",
+     "I'll not look, so it'll be true."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Long for a sling",
+     "Two men and a sack in the middle.",
+     "Tonight and tomorrow.",
+     "Two pennies."
+    ],
+    "visual": [
+     "old hemp",
+     "shod with iron at the foot",
+     "worn smooth"
+    ],
+    "figurative": [
+     "Up the wharf"
+    ],
+    "things": [
+     "the well",
+     "the spare line",
+     "the stern deck",
+     "the longest pole",
+     "the other end",
+     "the gunwale",
+     "the wharf stones",
+     "his coat",
+     "his rope",
+     "his bollard",
+     "the strands",
+     "the cudgel",
+     "the splice",
+     "the wool bales",
+     "the carts",
+     "the hoist-beams"
+    ],
+    "idiom": [],
+    "dialect": [
+     "I'll not look",
+     "That's dark and the bell, twice."
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "She lifts out the longest pole, ash, shod with iron at the foot and worn smooth where hands have held it.",
+       "why": "the subordinate clause \"where hands have held it\" makes it not simple"
+      },
+      {
+       "quote": "Dunne takes the other end from her as it comes over the gunwale and weighs it in his hands.",
+       "why": "the subordinate clause \"as it comes over the gunwale\" makes it not simple"
+      },
+      {
+       "quote": "Nell is splicing an eye into the end of his rope when she reaches his bollard.",
+       "why": "the subordinate clause \"when she reaches his bollard\" makes it not simple"
+      },
+      {
+       "quote": "He keeps the strands pinned under his thumb while she talks, and he does not look up until she has finished.",
+       "why": "the subordinate clauses \"while she talks\" and \"until she has finished\" make it not simple"
+      },
+      {
+       "quote": "If anyone asks, I'll say I didn't see which way you went.",
+       "why": "the subordinate clause \"If anyone asks\" makes it not simple"
+      },
+      {
+       "quote": "I'll not look, so it'll be true.",
+       "why": "two independent clauses joined by \"so\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Long for a sling",
+       "why": "no subject or main verb; should be \"It is long for a sling\""
+      },
+      {
+       "quote": "Two men and a sack in the middle.",
+       "why": "no subject or main verb; should be \"There are two men and a sack in the middle\""
+      },
+      {
+       "quote": "Tonight and tomorrow.",
+       "why": "no subject or main verb; should be \"It is tonight and tomorrow\" or similar"
+      },
+      {
+       "quote": "Two pennies.",
+       "why": "no subject or main verb; should be \"It is two pennies\" or \"The fee is two pennies\""
+      }
+     ]
+    },
+    "form": 4,
+    "formWhy": "Present tense and concrete verbs echo the anchor, but many sentences are long, subordinate-heavy, fragmentary in speech, and one phrase is inverted, unlike the anchor's one-action sentences."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002423
+  },
+  {
+   "n": 34,
+   "kind": "scripted (no dungeon level by turn 33: the script's player heads for the mine a second time)",
+   "sentences": 39,
+   "language": {
+    "shape": {
+     "sentences": 39,
+     "meanWords": 11.5,
+     "simpleShare": 0.64,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 10,
+     "against": 2
+    },
+    "specific": {
+     "named": 18,
+     "resolved": 13,
+     "unresolved": [
+      "the pennies",
+      "the splice",
+      "the bare stones",
+      "the grey tarpaulin",
+      "the stone wall"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 0,
+    "dialect": 1,
+    "words": 448,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "He does not look up as they go.",
+     "The shops are opening and a baker's boy is taking down shutters.",
+     "At the top of the town the cobbles end, and the Pit Road climbs north out of the valley.",
+     "The sky is grey and flat, and there is no wind.",
+     "The road crosses the beck on a stone bridge, and Wenna can see the water clearly by daylight.",
+     "Just below the bridge the beck bends, and on the outer bank there is a line of grey silt about a foot above the water.",
+     "It runs along the bank as far as she can see downstream.",
+     "The water stood that high in the last few days, and then it dropped.",
+     "He shifts the end of the pole on his shoulder, and they go on.",
+     "His pace is steady, but slower than it was on the wharf.",
+     "It is a two-wheeled cart with one brown horse, and it sits low on its axle.",
+     "A grey tarpaulin is lashed over the load, which is lumpy in the shape of sacks.",
+     "He has seen them, and he does not slow down.",
+     "The beck runs on the right, and a stone wall stands on the left."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "When you're back, then,"
+    ],
+    "visual": [
+     "grey silt",
+     "bare stones",
+     "deep cart ruts",
+     "packed earth",
+     "stone bridge",
+     "dry-stone walls",
+     "brown horse",
+     "grey tarpaulin",
+     "stone wall",
+     "wide hat"
+    ],
+    "figurative": [
+     "a shoulder of the hill",
+     "The hedges give way to dry-stone walls"
+    ],
+    "things": [
+     "Nell",
+     "the pennies",
+     "the splice",
+     "Wenna",
+     "Dunne",
+     "the long pole",
+     "the coil of spare line",
+     "the wharf",
+     "the Pit Road",
+     "Gallow Beck",
+     "the stone bridge",
+     "the silt line",
+     "the bare stones",
+     "the cart",
+     "the brown horse",
+     "the grey tarpaulin",
+     "the carter",
+     "the stone wall"
+    ],
+    "idiom": [],
+    "dialect": [
+     "yesterday night"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "He does not look up as they go.",
+       "why": "The subordinate clause \"as they go\" makes it complex."
+      },
+      {
+       "quote": "The shops are opening and a baker's boy is taking down shutters.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "At the top of the town the cobbles end, and the Pit Road climbs north out of the valley.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "The sky is grey and flat, and there is no wind.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "The road crosses the beck on a stone bridge, and Wenna can see the water clearly by daylight.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "Just below the bridge the beck bends, and on the outer bank there is a line of grey silt about a foot above the water.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "It runs along the bank as far as she can see downstream.",
+       "why": "The subordinate clause \"as far as she can see\" makes it complex."
+      },
+      {
+       "quote": "The water stood that high in the last few days, and then it dropped.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "He shifts the end of the pole on his shoulder, and they go on.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "His pace is steady, but slower than it was on the wharf.",
+       "why": "The clause \"than it was on the wharf\" and the join \"but\" make it complex."
+      },
+      {
+       "quote": "It is a two-wheeled cart with one brown horse, and it sits low on its axle.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "A grey tarpaulin is lashed over the load, which is lumpy in the shape of sacks.",
+       "why": "The relative clause introduced by \"which\" makes it complex."
+      },
+      {
+       "quote": "He has seen them, and he does not slow down.",
+       "why": "Two independent clauses are joined by \", and\"."
+      },
+      {
+       "quote": "The beck runs on the right, and a stone wall stands on the left.",
+       "why": "Two independent clauses are joined by \", and\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "When you're back, then,",
+       "why": "It is a subordinate clause with no main clause, so there is no main verb to complete it."
+      }
+     ]
+    },
+    "form": 5,
+    "formWhy": "The turn is present tense with concrete material and colour details like the anchor, but its sentences are often long compound ones joined by \"and\" and it has little dialogue or single-action sentences."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Pit Road",
+      "Gallow Beck"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "Wenna knows that kind of line from the river. The water stood that high in the last few days, and then it dropped.",
+      "why": "Wenna's conclusion about what the silt line means is not something the player's line said."
+     }
+    ],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "Pit Road",
+     "Gallow Beck"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.003327
+  },
+  {
+   "n": 35,
+   "kind": "line",
+   "sentences": 37,
+   "language": {
+    "shape": {
+     "sentences": 37,
+     "meanWords": 9.6,
+     "simpleShare": 0.49,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 4,
+     "against": 1
+    },
+    "specific": {
+     "named": 21,
+     "resolved": 14,
+     "unresolved": [
+      "the hill",
+      "the axle",
+      "the ruts",
+      "the reins",
+      "the bridle",
+      "the dump",
+      "the yard"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 1,
+    "dialect": 6,
+    "words": 357,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 3
+   },
+   "haiku": {
+    "complex": [
+     "He lifts the reins and the brown horse stops with its nose almost level with Wenna.",
+     "Close up, the cart sits so low that the axle is a hand's width from the ruts.",
+     "The horse's flanks are dark with sweat, though the morning is cool.",
+     "He looks at the long pole, then at Dunne, then back at her.",
+     "He rubs the horse's neck while he thinks about it.",
+     "I haul from the dump to the Staithe by the load and I sleep at home.",
+     "The men on the hill, I see them across the yard and that's all.",
+     "There's forty or fifty of them, and they come and go.",
+     "The Company takes a man on as a carter, or a hewer, or whatever it writes down.",
+     "Then it puts him where it's short.",
+     "If your brother went up three weeks back, he could be anywhere on that hill.",
+     "Then his face sours, and he talks faster.",
+     "This is a thing he has said before.",
+     "If he's up there, he's eating dear.",
+     "A loaf costs three times what it costs in the Staithe, and every man buys from them, because there's nobody else selling.",
+     "I take my own bread up in the morning and I bring the crust home.",
+     "They pay well, so they say.",
+     "The horse shifts its weight and the cart creaks.",
+     "He is looking at the axle, at how low it rides."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Out of Gallow Beck, down the bottom end."
+    ],
+    "visual": [
+     "brown horse",
+     "red face",
+     "dark with sweat",
+     "wide hat"
+    ],
+    "figurative": [
+     "his face sours"
+    ],
+    "things": [
+     "Wat Hebden",
+     "Gallow Beck",
+     "the Staithe",
+     "the Company",
+     "the hill",
+     "the bridge",
+     "the brown horse",
+     "the cart",
+     "the axle",
+     "the ruts",
+     "the reins",
+     "the bridle",
+     "the long pole",
+     "Dunne",
+     "Wenna",
+     "Tobin",
+     "the bread table",
+     "the dump",
+     "the road",
+     "the wall",
+     "the yard"
+    ],
+    "idiom": [
+     "Well, they take it back at the bread table."
+    ],
+    "dialect": [
+     "I haul from the dump",
+     "eating dear",
+     "There's forty or fifty of them",
+     "down the bottom end",
+     "I've a load to get down",
+     "mind"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "He lifts the reins and the brown horse stops with its nose almost level with Wenna.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "Close up, the cart sits so low that the axle is a hand's width from the ruts.",
+       "why": "subordinate clause introduced by 'that' (so...that)"
+      },
+      {
+       "quote": "The horse's flanks are dark with sweat, though the morning is cool.",
+       "why": "concessive subordinate clause introduced by 'though'"
+      },
+      {
+       "quote": "He looks at the long pole, then at Dunne, then back at her.",
+       "why": "chain of three actions"
+      },
+      {
+       "quote": "He rubs the horse's neck while he thinks about it.",
+       "why": "subordinate clause introduced by 'while'"
+      },
+      {
+       "quote": "I haul from the dump to the Staithe by the load and I sleep at home.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "The men on the hill, I see them across the yard and that's all.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "There's forty or fifty of them, and they come and go.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "The Company takes a man on as a carter, or a hewer, or whatever it writes down.",
+       "why": "relative clause introduced by 'whatever'"
+      },
+      {
+       "quote": "Then it puts him where it's short.",
+       "why": "subordinate clause introduced by 'where'"
+      },
+      {
+       "quote": "If your brother went up three weeks back, he could be anywhere on that hill.",
+       "why": "conditional subordinate clause introduced by 'If'"
+      },
+      {
+       "quote": "Then his face sours, and he talks faster.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "This is a thing he has said before.",
+       "why": "reduced relative clause ('a thing he has said')"
+      },
+      {
+       "quote": "If he's up there, he's eating dear.",
+       "why": "conditional subordinate clause introduced by 'If'"
+      },
+      {
+       "quote": "A loaf costs three times what it costs in the Staithe, and every man buys from them, because there's nobody else selling.",
+       "why": "relative clause 'what it costs', joined by 'and', plus subordinate clause introduced by 'because'"
+      },
+      {
+       "quote": "I take my own bread up in the morning and I bring the crust home.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "They pay well, so they say.",
+       "why": "subordinate clause introduced by 'so'"
+      },
+      {
+       "quote": "The horse shifts its weight and the cart creaks.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "He is looking at the axle, at how low it rides.",
+       "why": "subordinate clause introduced by 'how'"
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Out of Gallow Beck, down the bottom end.",
+       "why": "no subject and no main verb"
+      }
+     ]
+    },
+    "form": 3,
+    "formWhy": "The turn is long, speech-heavy and built from compound and subordinate sentences with dialect and figurative phrasing, unlike the anchor's short, single-action sentences with concrete verbs and no subordination."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "wat hebden"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Gallow Beck",
+      "the Staithe"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "people: The carter on the Pit Road: npc HP null/null → (gone)",
+      "why": "The narration never shows the earlier carter on the Pit Road leaving or being replaced. Wat Hebden simply stands where the carter was, so a reader would not know this move happened."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "I've a load to get down. Was there anything else?",
+      "voice": "Wat Hebden"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "Gallow Beck",
+     "the Staithe"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.003107
+  },
+  {
+   "n": 36,
+   "kind": "line",
+   "sentences": 33,
+   "language": {
+    "shape": {
+     "sentences": 33,
+     "meanWords": 9.5,
+     "simpleShare": 0.67,
+     "fragments": 3,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 2
+    },
+    "specific": {
+     "named": 24,
+     "resolved": 16,
+     "unresolved": [
+      "the bridle",
+      "the mouth of the adit",
+      "the crews chalked on it",
+      "the night watchman",
+      "my ticket",
+      "the tarpaulin",
+      "the ruts",
+      "the bend"
+     ]
+    },
+    "speechWhole": 3,
+    "idiom": 1,
+    "dialect": 2,
+    "words": 314,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 2
+   },
+   "haiku": {
+    "complex": [
+     "Every week there's a name or two rubbed off the bottom row and nobody chalked in.",
+     "A man can walk up there and get taken on that day, if he'll go down.",
+     "The night watchman opens up and I back her in.",
+     "He signs my ticket and I go home.",
+     "What happens to it after that, I've never asked.",
+     "He clicks his tongue, and the horse leans into the collar.",
+     "The cart creaks forward a foot, and he checks it.",
+     "The cart rolls past them, so close that the tarpaulin brushes the end of the long pole.",
+     "Dunne watches the cart until the road dips and hides it.",
+     "That's two places now that ore goes where a clerk can't see it.",
+     "By the light it is a little after nine, and the pit is most of a day's walk further on."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Short of men?",
+     "Underground.",
+     "And a stone warehouse with a new lock."
+    ],
+    "visual": [
+     "stone warehouse",
+     "low and grey"
+    ],
+    "figurative": [
+     "the road dips and hides it",
+     "the men below"
+    ],
+    "things": [
+     "Wat",
+     "the horse",
+     "the cart",
+     "the bridle",
+     "the lower dump",
+     "the mouth of the adit",
+     "the board",
+     "the crews chalked on it",
+     "the bottom row",
+     "the Staithe",
+     "the Company warehouse",
+     "Warehouse Row",
+     "the new lock",
+     "the back door",
+     "the night watchman",
+     "my ticket",
+     "the tarpaulin",
+     "the long pole",
+     "the ruts",
+     "the bridge",
+     "the bend",
+     "the beck",
+     "the pit",
+     "Dunne"
+    ],
+    "idiom": [
+     "the men below"
+    ],
+    "dialect": [
+     "a name or two",
+     "back her in"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Every week there's a name or two rubbed off the bottom row and nobody chalked in.",
+       "why": "Two independent clauses joined by 'and' (there's a name... and nobody chalked in)."
+      },
+      {
+       "quote": "A man can walk up there and get taken on that day, if he'll go down.",
+       "why": "Subordinate 'if' clause ('if he'll go down')."
+      },
+      {
+       "quote": "The night watchman opens up and I back her in.",
+       "why": "Two independent clauses with different subjects joined by 'and'."
+      },
+      {
+       "quote": "He signs my ticket and I go home.",
+       "why": "Two clauses with different subjects (he signs... and I go home) joined by 'and'."
+      },
+      {
+       "quote": "What happens to it after that, I've never asked.",
+       "why": "Noun clause 'What happens to it after that' acts as subject, a subordinate clause."
+      },
+      {
+       "quote": "He clicks his tongue, and the horse leans into the collar.",
+       "why": "Two independent clauses joined by a comma and 'and'."
+      },
+      {
+       "quote": "The cart creaks forward a foot, and he checks it.",
+       "why": "Two independent clauses joined by a comma and 'and'."
+      },
+      {
+       "quote": "The cart rolls past them, so close that the tarpaulin brushes the end of the long pole.",
+       "why": "Subordinate 'that' clause introduced by 'so close that'."
+      },
+      {
+       "quote": "Dunne watches the cart until the road dips and hides it.",
+       "why": "Subordinate 'until' clause."
+      },
+      {
+       "quote": "That's two places now that ore goes where a clerk can't see it.",
+       "why": "Subordinate clauses introduced by 'that' and 'where'."
+      },
+      {
+       "quote": "By the light it is a little after nine, and the pit is most of a day's walk further on.",
+       "why": "Two independent clauses joined by a comma and 'and'."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Short of men?",
+       "why": "No subject or main verb; a reader must supply 'Are you short of men?'"
+      },
+      {
+       "quote": "Underground.",
+       "why": "No subject or main verb; a reader must supply something like 'It's short underground.'"
+      },
+      {
+       "quote": "And a stone warehouse with a new lock.",
+       "why": "No main verb; a reader must supply 'I'd like to see a stone warehouse...' or similar."
+      }
+     ]
+    },
+    "form": 2,
+    "formWhy": "The turn is long, third-person, and built from compound and subordinate sentences with abstract talk, unlike the anchor's short, one-action sentences with concrete verbs and no figurative or fragmentary phrasing."
+   },
+   "items": {
+    "decidedFor": 2,
+    "movedUntold": 2,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Warehouse Row",
+      "Staithe"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "\"A board with names rubbed off it,\" he says. \"I'd like to see that board.\"",
+      "why": "The player's line asked where the Company was short of men and where to set the load down. It did not say Dunne wants to see the board, so the narration gives the hero a wish the player never voiced."
+     },
+     {
+      "quote": "\"And a stone warehouse with a new lock. That's two places now that ore goes where a clerk can't see it.\"",
+      "why": "This is Dunne reaching a conclusion about the ore and the clerks that the player did not state."
+     }
+    ],
+    "movedUntold": [
+     {
+      "quote": "journal: The Warehouse with the New Lock: (none) → open",
+      "why": "The narration never shows the warehouse lead being written into the journal; it only reports Wat's words about the warehouse."
+     },
+     {
+      "quote": "journal: The Crew Board at the Lower Dump: (none) → open",
+      "why": "The narration never shows the crew board lead being written into the journal; it only reports Wat's description of the board."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "Warehouse Row",
+     "Staithe"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.003959
+  },
+  {
+   "n": 37,
+   "kind": "council",
+   "sentences": 22,
+   "language": {
+    "shape": {
+     "sentences": 22,
+     "meanWords": 8.8,
+     "simpleShare": 0.73,
+     "fragments": 2,
+     "pass": false
+    },
+    "visual": {
+     "for": 1,
+     "against": 0
+    },
+    "specific": {
+     "named": 11,
+     "resolved": 9,
+     "unresolved": [
+      "the lad",
+      "the bend"
+     ]
+    },
+    "speechWhole": 2,
+    "idiom": 0,
+    "dialect": 3,
+    "words": 193,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "I bought ale for men so they'd talk to me about the lad.",
+     "There's water all the way up, and it's free.",
+     "If there's bread at the Company table, we buy one loaf between us and make it last.",
+     "He thinks about it a little longer before he says the rest.",
+     "If they take you on up there, they feed you against your wages.",
+     "That's how Wat's Company keeps its men."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Not much.",
+     "About what you have."
+    ],
+    "visual": [
+     "copper pennies"
+    ],
+    "figurative": [],
+    "things": [
+     "Dunne",
+     "the copper pennies",
+     "the Lantern counter",
+     "the lad",
+     "the pole",
+     "the road",
+     "the bend",
+     "the beck",
+     "the Company table",
+     "Wat's Company",
+     "that paper"
+    ],
+    "idiom": [],
+    "dialect": [
+     "We'll not buy",
+     "I'd not put our names",
+     "beck"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "I bought ale for men so they'd talk to me about the lad.",
+       "why": "The 'so' clause ('so they'd talk to me about the lad') is a subordinate purpose clause."
+      },
+      {
+       "quote": "There's water all the way up, and it's free.",
+       "why": "Two independent clauses are joined by 'and' after a comma."
+      },
+      {
+       "quote": "If there's bread at the Company table, we buy one loaf between us and make it last.",
+       "why": "The 'If' clause is subordinate, and the main clause chains two actions ('buy' and 'make')."
+      },
+      {
+       "quote": "He thinks about it a little longer before he says the rest.",
+       "why": "The 'before' clause is subordinate."
+      },
+      {
+       "quote": "If they take you on up there, they feed you against your wages.",
+       "why": "The 'If' clause is subordinate to the main clause."
+      },
+      {
+       "quote": "That's how Wat's Company keeps its men.",
+       "why": "The 'how' clause is a subordinate clause introduced by 'how'."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Not much.",
+       "why": "No subject or main verb; a reader must supply something like 'It's not much'."
+      },
+      {
+       "quote": "About what you have.",
+       "why": "No subject or main verb; a reader must supply something like 'It's about what you have.'"
+      }
+     ]
+    },
+    "form": 4,
+    "formWhy": "The turn has concrete actions and some material detail like the anchor, but its speech runs long with explanatory clauses and several fragments, unlike the anchor's short, one-action sentences."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "the Lantern"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "the Lantern"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002159
+  },
+  {
+   "n": 38,
+   "kind": "line",
+   "sentences": 37,
+   "language": {
+    "shape": {
+     "sentences": 37,
+     "meanWords": 11,
+     "simpleShare": 0.68,
+     "fragments": 2,
+     "pass": false
+    },
+    "visual": {
+     "for": 7,
+     "against": 2
+    },
+    "specific": {
+     "named": 19,
+     "resolved": 10,
+     "unresolved": [
+      "the side stream",
+      "the gully",
+      "the colours",
+      "the farmhouse",
+      "the lean-to",
+      "the wool bales",
+      "the buckets",
+      "Thorley's",
+      "the pump"
+     ]
+    },
+    "speechWhole": 2,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 407,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 3
+   },
+   "haiku": {
+    "complex": [
+     "Wenna has the front end and Dunne has the back.",
+     "The road turns round the shoulder of the hill and climbs, and the beck stays on their right the whole way.",
+     "Where the beck runs over flat rock, the rock is grey too.",
+     "Whatever turns the beck grey is coming down from higher up.",
+     "He stops for a moment, looks at the place where the colours meet, and walks on.",
+     "His breathing gets heavier on the steep pitches, and twice he shifts the pole from one shoulder to the other.",
+     "By the light it is close to noon when the road levels off.",
+     "Below the road on the left there is a stone farmhouse and a long barn with a slate roof, and a wooden gate opens onto the road.",
+     "She stops when the dogs start, puts the buckets down, and looks up at the road.",
+     "She is about sixty feet off, and she waits.",
+     "Dunne lowers his end of the pole until the iron foot rests on the road.",
+     "They sell to the pit, or they used to."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Wool farm.",
+     "Thorley's"
+    ],
+    "visual": [
+     "grey and fresh",
+     "brown and clear",
+     "black-and-white dogs",
+     "stone farmhouse",
+     "slate roof",
+     "wooden gate",
+     "iron foot"
+    ],
+    "figurative": [
+     "Then the grey takes over.",
+     "Below the road on the left there is a stone farmhouse"
+    ],
+    "things": [
+     "the pole",
+     "Wenna",
+     "Dunne",
+     "the beck",
+     "the silt line",
+     "the side stream",
+     "the gully",
+     "the colours",
+     "the road",
+     "the farmhouse",
+     "the barn",
+     "the lean-to",
+     "the wool bales",
+     "the yard",
+     "the woman",
+     "the buckets",
+     "Thorley's",
+     "the pit",
+     "the pump"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Wenna has the front end and Dunne has the back.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "The road turns round the shoulder of the hill and climbs, and the beck stays on their right the whole way.",
+       "why": "two independent clauses joined by \"and\", with a comma"
+      },
+      {
+       "quote": "Where the beck runs over flat rock, the rock is grey too.",
+       "why": "subordinate clause opened by \"Where\""
+      },
+      {
+       "quote": "Whatever turns the beck grey is coming down from higher up.",
+       "why": "subordinate clause opened by \"Whatever\""
+      },
+      {
+       "quote": "He stops for a moment, looks at the place where the colours meet, and walks on.",
+       "why": "chain of three actions, plus the relative clause opened by \"where\""
+      },
+      {
+       "quote": "His breathing gets heavier on the steep pitches, and twice he shifts the pole from one shoulder to the other.",
+       "why": "two independent clauses joined by \"and\", with a comma"
+      },
+      {
+       "quote": "By the light it is close to noon when the road levels off.",
+       "why": "subordinate clause opened by \"when\""
+      },
+      {
+       "quote": "Below the road on the left there is a stone farmhouse and a long barn with a slate roof, and a wooden gate opens onto the road.",
+       "why": "two independent clauses joined by \"and\", with a comma"
+      },
+      {
+       "quote": "She stops when the dogs start, puts the buckets down, and looks up at the road.",
+       "why": "subordinate clause opened by \"when\"; chain of three actions"
+      },
+      {
+       "quote": "She is about sixty feet off, and she waits.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "Dunne lowers his end of the pole until the iron foot rests on the road.",
+       "why": "subordinate clause opened by \"until\""
+      },
+      {
+       "quote": "They sell to the pit, or they used to.",
+       "why": "two clauses joined by \"or\", the second elliptical"
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Wool farm.",
+       "why": "no subject or main verb; \"It's a\" or \"This is a\" is missing"
+      },
+      {
+       "quote": "Thorley's",
+       "why": "no subject or main verb; \"This is Thorley's\" is missing"
+      }
+     ]
+    },
+    "form": 3,
+    "formWhy": "The turn uses long compound and subordinate sentences with several actions per sentence and many non-anchor descriptive clauses, unlike the anchor's short single-action sentences, though it does use concrete material and colour details."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Thorley's"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "people: The tall woman at Thorley's barn door: npc HP null/null → (gone)",
+      "why": "The narration never shows the woman at the barn door leaving. It only says she stops, puts the buckets down, looks up and waits, and then she is still in the yard."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "Thorley's"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.003327
+  },
+  {
+   "n": 39,
+   "kind": "line",
+   "sentences": 34,
+   "language": {
+    "shape": {
+     "sentences": 34,
+     "meanWords": 9,
+     "simpleShare": 0.82,
+     "fragments": 3,
+     "pass": false
+    },
+    "visual": {
+     "for": 7,
+     "against": 1
+    },
+    "specific": {
+     "named": 23,
+     "resolved": 13,
+     "unresolved": [
+      "the dogs",
+      "the doorstep",
+      "the gate",
+      "the post",
+      "the bucket",
+      "the other bucket",
+      "the stone trough",
+      "the water",
+      "the iron shoe",
+      "the lead mine"
+     ]
+    },
+    "speechWhole": 3,
+    "idiom": 0,
+    "dialect": 1,
+    "words": 306,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "The woman looks at Wenna for a moment longer before she answers.",
+     "She picks up one bucket and leaves the other where it stands.",
+     "She walks to the gate, lifts the loop of rope off the post and swings the gate open.",
+     "She looks at it longer than she looked at either of them.",
+     "\"If you're up here on the Pit Road with her pole, who's working your boat?\"",
+     "He is watching Bet, the same way he watched the carter."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "\"Bet Thorley.\"",
+     "\"Corr.\"",
+     "\"The Patient Ann.\""
+    ],
+    "visual": [
+     "iron pump",
+     "a long handle",
+     "stone trough",
+     "long ash pole",
+     "iron shoe",
+     "weathered face",
+     "cracked across the knuckles"
+    ],
+    "figurative": [
+     "Those are rope hands."
+    ],
+    "things": [
+     "Wenna",
+     "Bet Thorley",
+     "the dogs",
+     "the doorstep",
+     "the gate",
+     "the loop of rope",
+     "the post",
+     "the bucket",
+     "the other bucket",
+     "the pump",
+     "the yard",
+     "the stone trough",
+     "the water",
+     "the long ash pole",
+     "the iron shoe",
+     "the Corr boat",
+     "the main wharf",
+     "the Patient Ann",
+     "old Corr",
+     "the Pit Road",
+     "Dunne",
+     "the carter",
+     "the lead mine"
+    ],
+    "idiom": [],
+    "dialect": [
+     "for walking"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "The woman looks at Wenna for a moment longer before she answers.",
+       "why": "subordinate clause introduced by \"before\""
+      },
+      {
+       "quote": "She picks up one bucket and leaves the other where it stands.",
+       "why": "subordinate clause introduced by \"where\""
+      },
+      {
+       "quote": "She walks to the gate, lifts the loop of rope off the post and swings the gate open.",
+       "why": "chain of three actions joined by commas and \"and\""
+      },
+      {
+       "quote": "She looks at it longer than she looked at either of them.",
+       "why": "comparative clause \"than she looked at either of them\" with its own subject and verb"
+      },
+      {
+       "quote": "\"If you're up here on the Pit Road with her pole, who's working your boat?\"",
+       "why": "subordinate clauses introduced by \"if\" and \"who\""
+      },
+      {
+       "quote": "He is watching Bet, the same way he watched the carter.",
+       "why": "comparative clause \"the same way he watched the carter\" with its own subject and verb"
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "\"Bet Thorley.\"",
+       "why": "bare name with the subject and verb (\"My name is\") missing, a reader must complete it as a self-introduction"
+      },
+      {
+       "quote": "\"Corr.\"",
+       "why": "bare surname with no subject or verb; must be completed (e.g. \"There's a Corr boat\")"
+      },
+      {
+       "quote": "\"The Patient Ann.\"",
+       "why": "noun phrase with no verb; must be completed (e.g. \"It's the Patient Ann\")"
+      }
+     ]
+    },
+    "form": 5,
+    "formWhy": "The turn uses concrete verbs and physical detail like the anchor, but its sentences are often longer and more subordinated, it has speech fragments and a figurative \"rope hands,\" and the companion's comments run longer than the anchor's brisk single actions."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "bet thorley"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Pit Road"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "If you're up here on the Pit Road with her pole, who's working your boat?",
+      "voice": "Bet Thorley"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "Pit Road"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002768
   }
  ],
- "notes": []
+ "notes": [
+  {
+   "after": 0,
+   "quote": "The opening is tight and in tone.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 0,
+   "quote": "the way he watches weather",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 0,
+   "quote": "the Patient Ann is probably on it",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "The clerk has left his ledger open",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "The Party panel gives Wenna AC 26",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "two entries for the same thing",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "\"Tobin's Share of the Boat\" is listed as a quest",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "The Party panel's numbers should match the character sheet",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "the Journal should have one entry per thread",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "I'd also have liked a beat for passing the boat's lines on the walk up the wharf",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "Pell is telling me something without saying it.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 3,
+   "quote": "The map entries now give real distances",
+   "column": "namedPlace",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 3,
+   "quote": "He locked it in the cupboard, and the key is in his waistcoat pocket.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "The Party panel still shows AC 14",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "the Defence style is still missing",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "\"You asked him nothing\"",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "\"The Clerk's Unclosed Ledger\" and \"The Red-Spined Ledger\" now track the same book",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "the two mooring entries are still duplicates",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "Those two empty turns were my fault.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "I'd rather the game master had stopped out of game and asked whether I meant to wait",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "Losing the chance to pay tonight is a real cost",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "The game master honoured my line-checking habit well",
+   "column": "specific",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 4,
+   "quote": "Pell's lamp went up into the town without stopping",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "A wharf boy two berths down looked up when the Office door shut",
+   "column": "appearedActed",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Dunne has his cudgel across his knees",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "took 10 minutes of travel",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "The narration has switched from \"you\" to \"Wenna\" in the third person.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "The boy is in the story but not on the map list",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Keep the voice steady, either \"you\" or \"Wenna\" but not both.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Travel time should fit the distance.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Anyone the story names as present should show on the map.",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Wenna writes down \"Nell Ashby\".",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "watches who comes out of the Office, not the door, so he notices people",
+   "column": "specific",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 5,
+   "quote": "He knows Pell's habits, which makes him a likely source on the wharf.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 5,
+   "quote": "He won't look at Dunne.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Nell is usually a girl's name",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "The Place still reads \"Berth Eleven\"",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "The boy still isn't on the map list.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "The Place line should follow me when I move",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "people in the scene should appear on the map",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "a quiet fix would be better than leaving it to confuse later",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Nell saw Tobin leave alone at the morning bell with a canvas bag",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The ore lighters load at Beckfoot, upriver",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Nell looked at the Patient Ann's stern and nearly said something.",
+   "column": "decidedFor",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Dunne is watching the Office steps now.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The canon says the Ommer is navigable by lighters from Hollin Staithe *down* to the sea.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "My sheet says Tobin went to *cart* ore, but now the ore is coming by river.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The Journal filed the Beckfoot answer under \"Pay the Patient Ann's Mooring\" instead of the contract or ore-lighter threads.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Losing the penny to Nell was recorded properly.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 6,
+   "quote": "a short out-of-game note on whether the river above the Staithe is navigable",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Journal entries should go under the thread they belong to.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "a big man who wasn't old came along in a Fellowship coat",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "He measured the Patient Ann's length and beam with a knotted cord and wrote it in a little book.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "He kept his hat down.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Nell reads it as someone sizing her up to buy her",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Dunne wasn't aboard then.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Now he's on his feet with the cudgel out",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "A Fellowship man measuring a Fellowship family's boat behind its owners' backs goes against how the Fellowship is described",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Dunne \"stays with the boat\" in the brief, yet he was away that afternoon.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "I'll ask him where he was.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "\"The Unpaid Mooring Fee\" has dropped out of the Journal.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Clearing the duplicate is good, but nothing said so.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "When a Journal entry is merged or removed, a line in Changes saying so.",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Nell's reluctance paid off with a real clue",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 7,
+   "quote": "Dunne standing up makes the wharf feel watched",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 8,
+   "quote": "Dunne says nobody came near the Patient Ann after Pell left.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "An unlit, heavily loaded lighter is drifting down from the east, close to the north bank, one man poling slowly.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "so the Office steps are likely where she ties up.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The game master let Wenna read the boat from the pole's rhythm without a roll, which is right for a pilot.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 8,
+   "quote": "Nell is now on the map.",
+   "column": "namedPlace",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 8,
+   "quote": "but the canon still says the river is navigable only from the Staithe down to the sea.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "Dunne asks what Nell said, and the story cuts in before I can tell him.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "I need to tell him soon about the measuring and his absence that afternoon.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "A word on how dark it is and what cover there is.",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "Can we watch the steps from the Patient Ann's well without being seen, or will the Hesketts' lamp give us away?",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "That decides whether I need a Stealth-type roll, and Wenna has no Stealth skill.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "She sits lower than any wool boat, which is what a cargo of lead ore would do.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "Her name board is covered on purpose, and the poleman waits without knocking, so he expects to be met.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "The lamp coming down from the town may be Pell's, since he went up that way with a lamp.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "If so, that goes against Nell's \"Pell's gone home by then\".",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "By the light it is near eight\" doesn't work at full dark",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "The poleman is listed as a new person but isn't on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "Nell, a boy sitting in lamplight 60 ft away, goes unmentioned while a smuggler ties up nearby.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "A pilot who sees a lighter pass at twenty feet could read her build: the square stern, whose yard built her, any family mark on her.",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "or a Perception card if it's uncertain.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "A senior clerk, broad, fifty or more, with grey side-whiskers and a hard-brimmed hat, has his own key to the Office.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "He lets himself in at night, after Pell has gone, and goes straight to the beam-scale.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "So the unlit ore is being weighed off the books, or onto a separate book.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Pell locked that in the cupboard and has the key, so either there is a second key or a different book.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Pell said the seniors come in at the ninth hour; this one works in the dark as well.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "The poleman is unlashing the tarp from the stern corner, the same corner that hides the name board.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "A little after eight by the light\" comes up again at full dark, and the clock says 19:49",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "The man is \"about a hundred feet off\" in the story but 110 ft on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Nell and the poleman have both dropped off the map list, though Nell is a lamplit boy 60 ft away.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Keep the clock and the narration in step, and don't tell the hour \"by the light\" when there is none.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Keep everyone who is present on the map, especially Nell, who could be in danger here.",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Dunne has seen this man by day, so he might know a name, or I'd like a short note that he doesn't.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Dunne won't guess a name for the book.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "That fits him: silent until he is sure.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "He suggests asking Nell or Pell in the morning.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The poleman is still unlashing at the stern corner, so the name board may be uncovered soon.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Council is meant to happen \"between the story's turns\", but it took a minute of story time.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "the lighter and window went from 110 ft NW to 100 ft N.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The Hesketts' lamp is now 60 ft W, where it was 70 ft before.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Nell has dropped off the map list again, even though Dunne pointed at him.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Council lines should cost no story time, or there should be a note on how they are counted.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The map should stay steady while we sit still.",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "It would also help to show what the poleman's unlashing is uncovering.",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The poleman coils each freed lashing and lays it on the step, so he's careful and practised.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 12,
+   "quote": "The senior clerk has taken the weights off the scale's hook and set them out in a row on the counter.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "That's an odd thing to do before weighing, and it may mean he's swapping in other weights or making the scale read light.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The stern board has pale paint on it, but it's mostly in shadow.",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The lighter and the window are back to 110 ft NW, after 100 ft N last turn, and we haven't moved.",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The Journal says the clerk came \"a little after eight\", but the clock read 19:49 then and reads 19:55 now.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "Nell has dropped off the map list again.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The check card should show the actual DC number, not just \"hard\".",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "a word on whether Wenna's pilot's eye for boats counts at all here",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "The sacks bow the poleman more than their size should, so it is heavy ore and a lot of it, weighed in a shut Office by a senior with his own key.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "There is something cut into the stern board under the painted letters, which could be a family mark.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "The Fellowship knows every mark, so it would tie the boat to a family.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Each time the poleman carries a sack up the steps, the boat is left with nobody on her.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "The check card said \"hard\", but the DC was 13, which is easier than a medium check in 5e.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "\"By the light it is about eight\" comes up again, with no light to tell the hour by.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "The moored lighter is tagged \"moving\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Nell is still missing from the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "the Party panel still shows AC 14 against the promised 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "The failed roll was handled well: the board turned into shadow, and the open boat gives me a new choice.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 13,
+   "quote": "I'd still like the real DC shown on the card",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "a word on whether creeping along the wharf needs a Stealth roll, since Wenna has no Stealth skill.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The poleman's back is to the wharf and he climbs slowly, so I have one trip up and down to work in.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The card counts DEX only, which is right since Wenna has no Stealth skill, and gives a +2 for the dark edge.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 14,
+   "quote": "Dunne stays put as I asked.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 14,
+   "quote": "The Hesketts' lighter is now 30 ft SE and \"behind her\".",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "It was west of berth eleven and the Office lies NW, so by going toward the Office I should be passing it, not leaving it to the southeast.",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The Office is still 100 ft away after two minutes of moving.",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "My route goes right past Nell's bollard under the Hesketts' lamp, but he isn't mentioned or on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The Place still reads \"Berth Eleven\".",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The real DC on the card again",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "a note on whether the +2 stands in for advantage.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "a line on Nell as I pass him in the lamplight, since he's the one most likely to give me away, or to be seen.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The black lighter is the *Ellen Fenn*, and the fish-hook-in-a-ring mark cut under the name belongs to the Fenn family.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "So a Fellowship family boat is running Company ore at night, unlit and unnamed, to a shut Office.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "That may tie in with the man in the Fellowship coat who measured the Patient Ann.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The stern sacks are tied at the neck with tarred cord.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The Place line has finally moved with me, to the Office Steps.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 15,
+   "quote": "The card called the check \"hard\", but the DC was 13 again, the same number as the \"hard\" Perception check.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Nell's bollard is on my route under the Hesketts' lamp, yet he still isn't mentioned or on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Dunne isn't on the map either.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The Party panel still shows AC 14 against the promised 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The real DC printed on the card, and labels that match the number.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "A line on Nell as I passed him.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Otherwise this paid off well: a clean success, a real clue, and the poleman coming down at once, so I have to choose quickly.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 16,
+   "quote": "The poleman comes down faster without a sack, so I have little time.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "My cover is only a two-foot iron bollard with a coil of old line at its foot.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "I get advantage because his eyes are used to the lit Office and I'm below the light line.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "Last check the same darkness gave a flat +2.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "This time it gives advantage, so the same cover is being handled two different ways.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "He was 15 ft away last turn, and after a minute of coming down he is still 15 ft away.",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "The card still says \"hard\" with no DC shown.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "Dunne and Nell are missing from the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "the Party panel still shows AC 14 instead of the promised 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "One rule for darkness, either a bonus or advantage, not both on different turns.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "The real DC printed on the card.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "A word on whether a two-foot post can really hide a crouching grown woman.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 16,
+   "quote": "Without that, the advantage feels generous.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "The senior clerk writes in a book that lies open on the counter.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "The red-spined ledger is locked in the cupboard and Pell has the key, so this is likely a second book.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "The *Ellen Fenn* still has ten or more sacks under the tarp, each tied at the neck with tarred cord.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "The poleman lifts each one with a grunt.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "The name and the Fenn mark are now in my tally-book.",
+   "column": "journalThread",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 17,
+   "quote": "The Stealth card again said \"hard\" for a DC of 13.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "Dunne is in the story, a dark shape in the well, but not on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "Nell is gone from both the story and the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "\"A little after eight\" now matches the 20:09 clock, which is better.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 17,
+   "quote": "The real DC printed on each card.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "Anyone the story mentions shown on the map.",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "A word on how long I can stay here before Dunne or the poleman's return makes it too risky.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 17,
+   "quote": "Besides that, the game master is keeping the pressure up well.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 18,
+   "quote": "The sacks hold real lead ore, broken rock with nothing else mixed in.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "So the secret isn't what's in the sacks.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "It's that they're weighed at night, off the day books, in a Fenn boat.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "The sacking is cold and damp.",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "That may only be river air, but it could mean the ore comes from the wet lower workings the Company has been pumping.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "The clerk has put down his pen and is lifting the last weight off the pan.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "Wenna \"lies flat on the top step\" and reaches down to the stern.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "\"Lifting the last weight\" sounds like the weighing is done, yet ten or more sacks are still in the boat.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "this time there's no Stealth card, though last time the same moment needed one.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "Dunne and Nell are missing from the map again.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "Make clear where Wenna is: top step, wharf edge, or behind the bollard.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "Make the same moment ask for the same check each time, or say why it doesn't.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "Tell me whether the clerk is finishing for the night, so I know how much time I have.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "The beck runs thin, with a wide band of bare stones on each side, even though there was rain earlier in the week.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "If the beck is that low, ore lighters may not be loading at Beckfoot at all, which would undercut what \"everyone knows\".",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "Dunne says the tall woman with the hay fork at Thorley's wool farm is called Thorley.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "The grit is still in my fist, and I haven't seen its colour yet.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "The game master took that as setting out up the Pit Road",
+   "column": "decidedFor",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "four hours and nineteen minutes passed in one turn.",
+   "column": "decidedFor",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "That gives up the morning counter with Pell, which Wenna promised to keep and which is our best way to the red ledger.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "It also leaves the mooring fee unpaid, Nell and the boat unwatched, and Wenna's report to Dunne skipped as \"he hears her out\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "The \"Unpaid Mooring Fee\" entry is back in the Changes after it was quietly dropped.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "The game master should stop at the boat and ask what Wenna does next, not choose a night march for her.",
+   "column": "decidedFor",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "A move this big, one that costs a day and a promised meeting, should be the player's choice.",
+   "column": "decidedFor",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 19,
+   "quote": "If the game master thought I meant to go to the pit, a one-line out-of-game check would have fixed it.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "The game master took the rewind cleanly, with an out-of-game note, and put us back at the boat with the *Ellen Fenn* still at the steps.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 20,
+   "quote": "The grit is now a real item, so I can look at its colour in the Hesketts' lamplight.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 20,
+   "quote": "Nell looked up once as I passed and then went back to his rope.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "Dunne is finally asking for my report.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "The Place clock still reads day 2, 00:31, while the story says \"a little after eight\", so the clock wasn't rolled back with the scene.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "\"Tobin's Ore Contract\" says \"updated\" without saying whether the Pit Road entry was removed.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "\"The Unpaid Mooring Fee\" is changed again but isn't in the Journal list.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "The *Ellen Fenn* still has \"ten or so\" sacks even though the poleman carried another one up.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "When a rewind happens, roll back the clock and the Journal entries too, and say so in the Changes.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "Otherwise the record keeps a night walk that didn't happen.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "Fixing the AC at last would help too.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 21,
+   "quote": "Dunne was at the Lantern two afternoons ago, asking whether anyone had seen Tobin come down off the hill.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 21,
+   "quote": "He left the boat alone for two hours or more, and he owns it plainly.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 21,
+   "quote": "He won't name the big man without proof, which fits him.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 21,
+   "quote": "His reading of the night weighing is that the cargo is weighed after dark to keep the weights from the day clerks.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 21,
+   "quote": "The game master now gives me a two-button Choice, which is clearer than guessing what my action means.",
+   "column": "chip",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 20,
+   "quote": "The Place clock still reads day 2, 00:31 after the rewind, while the story is a little after eight on day 1.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 21,
+   "quote": "Dunne says the chain goes on \"in five days\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 21,
+   "quote": "That actually fits: the fee is due in four days and the chain goes on the morning after.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 21,
+   "quote": "\"Ten or so\" sacks has become \"a little under ten\", which is closer.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 21,
+   "quote": "Fix the clock to match the rewind.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 21,
+   "quote": "The Choice buttons are a good idea, but they shouldn't stop me from answering outside them.",
+   "column": "chip",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 21,
+   "quote": "I'm going to split the night, and I'd like the game master to take that as it comes.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "Every sack was weighed one by one and then carried back aboard.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "The *Ellen Fenn* unloaded nothing.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "The point was to get a weight written in the counter book, not to land the ore.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "She then went west, downriver toward the sea, not back up to Beckfoot.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "The clerk tried the locked door once before leaving, so he is careful.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "Nell checked both boats' lines before going home and did not look into the well.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "The game master handled the split watch well and offered to skip to the bell.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 22,
+   "quote": "Changes says \"the camp loses: Ore sacks\", but the sacks were never ours, so that line reads as a bookkeeping slip.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "The Place clock still shows day 2, 00:31, though the story says a little before ten on day 1.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "It has stayed wrong since the rewind.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "The story tells the hour \"by the stars\", but earlier at the Office there was no word of a clear sky.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "Fix the clock after the rewind.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "Keep the item lines to things the party actually holds.",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 22,
+   "quote": "I liked the \"nothing else happens unless you want it to\" line, because it hands the pace back to me.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 23,
+   "quote": "The grit is grey and leaves the usual lead smear, but white flecks in it catch the lamplight.",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "Wenna says Gallow Pit ore dust was always dull.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "So this ore may not be the old Gallow ore.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "It could be richer stuff, perhaps silver-bearing, from the newly pumped lower levels.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "That would explain why it is weighed at night, off the day books.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "Wenna's own memory of the ore was used to make the clue, which is fair for a pilot who has carried it.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 23,
+   "quote": "The story puts the lamp about forty feet off, but the map shows it 10 ft SW.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 20,
+   "quote": "The Place clock still reads day 2, 00:31 when it should be a little after ten on day 1, and it hasn't been fixed since the rewind.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "The hour is told \"by the stars\" again with no word on the sky.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 18,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "A note on whether Wenna could tell what the flecks are, or a check card for it.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "She isn't a miner, so I'd expect her to need someone who knows ore, and a hint about who that might be would help.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 23,
+   "quote": "And fix the clock at last.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 24,
+   "quote": "Dunne carried Gallow ore with my father",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 24,
+   "quote": "He won't guess what the shine is, which fits him.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 24,
+   "quote": "it's his call and in character",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 24,
+   "quote": "The Place clock still reads day 2, 00:31",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 24,
+   "quote": "The hour is told \"by the stars\" again with no word on the sky.",
+   "column": "visual",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 24,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 24,
+   "quote": "The lamp is now 40 ft in both the story and the map, so that one is fixed.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 24,
+   "quote": "Correct the clock before the bell",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 24,
+   "quote": "show what Nell saw at the morning bell and whether anything changed at the Office overnight",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "Pell is alone at the counter, as he hinted.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "The cupboard under it is shut, and the red-spined ledger is not out.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "The night's weights are back in their rack.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "There is a faint grey smear on the wet step where a sack was set down.",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 25,
+   "quote": "The book the man in the dark coat wrote in at night is not mentioned anywhere in the room.",
+   "column": "specific",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "The bell was six strokes and the seniors come at the ninth hour",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "Nell kept his word.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 25,
+   "quote": "The clock is right again at day 2, 06:00.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 25,
+   "quote": "the long rest is logged as 5 hours 25 minutes",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "In the story Wenna slept from a little after ten.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "Pell is in the story but not on the map list",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "Dunne isn't placed at all",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "The mist is tagged \"object, moving\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 24,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "Work out the rest from story time, not the stuck clock.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "Show Pell on the map when he's the only person in the room.",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 25,
+   "quote": "Give a word on whether the night clerk's counter book is anywhere in sight",
+   "column": "specific",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "Pell read the receipt aloud: two shillings paid, two outstanding, signed O. Pell.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "He can hold back the seizure notice for seven days past month's end",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "He wants a sack of Company ore taken straight from the hill",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "He means to compare it against the night weighings.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "He has guessed I'm going up the hill and says he won't ask why.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "That's the second time he's looked me in the face.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 26,
+   "quote": "My purse should now be 9 pennies (2s 9d less 2s), but Changes doesn't show the balance.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "\"The Unpaid Mooring Fee\" was updated but isn't in the Journal list",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "\"Pay the Patient Ann's Mooring\" has dropped off it.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "The quest puts month's end at day 4, which may be a day early.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "Pell is still not on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "the Party panel still shows AC 14, not 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "a sack can't reach his scale before the ninth hour today",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "Show the coin left after a payment.",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "Say what a sack of ore weighs and how two people carry it a day down the hill.",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "Make clear which morning Pell means, since the deadline depends on it.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "Pell gives the rule plainly.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 27,
+   "quote": "Silver in a cargo means the Crown takes a tenth",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "One clerk keeps the night page and signs it",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "so he is afraid of the night clerk.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "The timing works if we leave now",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "On day 1 Pell said the fee was due \"four days from tonight\", which would be day 5.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "Dunne said the chain goes on \"in five days\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "so the deadline has lost a day.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "\"Ore Lighters at the Office Steps After Dark\" has dropped off the Journal list",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "Pell is still not on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "My purse balance is still not shown",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "the Party panel still shows AC 14, not 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "Settle the deadline with a single date",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "When a Journal entry is retired, say so in the Changes.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "a hint of how heavy a sack of ore is",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "Pell has given me two names.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "The night clerk is Master Marten Blythe, senior tally clerk",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "The Company's agent is Master Aubrey Kell",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "The second line, \"Left the contract.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "Tobin went up about three weeks ago",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "Nobody told Pell that Tobin came down.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "Pell's warning about Nell",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "\"I wrote the line myself, eleven days ago\"",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "\"Pay the Patient Ann's Mooring\" was updated in Changes but isn't in the Journal list.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "Pell is still not on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "my purse balance is still not shown",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "the Party panel still shows AC 14, not 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "Clear dates for both contract lines",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 28,
+   "quote": "One line in the story or out of game fixing the deadline",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "The timeline is now clear.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 29,
+   "quote": "so ten days in between are unaccounted for.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "Pell wrote the deadline on the back of my receipt",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "That means we're up the hill today",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "He put the lamp out by hand",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "On day 1 Pell said the fee was due \"four days from tonight\"",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 27,
+   "quote": "Now month's end is \"the day after tomorrow\", day 4.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "The game master has settled on day 4 without saying the first figure was wrong.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "The cart \"goes by\" in the story but is marked \"heard, not seen\".",
+   "column": "sound",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "My purse should be 9 pennies, but it still isn't shown.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "Pell is still not on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 26,
+   "quote": "the Party panel still shows AC 14, not 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "A one-line note out of game confirming day 4 as the deadline",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 29,
+   "quote": "The carrying weight of a sack of ore, which I've now asked about twice.",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "Nobody has put a name down for the Patient Ann.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "A chained boat is sold at the chain to the highest bidder",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "He measured her early so he'd be ready to bid on the day.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "Pell keeps reminding me of the time",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "A second cart has gone by, and the wharf is waking up.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "«Received of W. Due at month's end»",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "drops \"Corr, two shillings. Two shillings outstanding\" from what Pell read aloud",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "\"The Unpaid Mooring Fee\" is updated again but still isn't in the Journal list.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "Pell is still not on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "My purse, which should be 9 pennies, still isn't shown.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "The Party panel still shows AC 14, not 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "Journal quotes copied in full, not cut mid-line.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "A single note out of game confirming day 4 as the deadline.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "The weight of a sack of ore, which I've now asked about three times.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 30,
+   "quote": "It matters before we set off.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "The wharf is busy now.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "Nell is splicing an eye and looked up once.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "Dunne's eyes are red from his watch",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "He has carried Gallow ore, so he can likely tell me what a sack weighs",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "Changes says I folded the receipt \"with the grit\"",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "A hundred feet took five minutes of travel again.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "The clock says 06:50 and the story says \"about seven\"",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "Dunne and Nell are both in the scene and neither is on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "Show coin after spending.",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "Keep people who are in the scene on the map.",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "I'll ask Dunne in the story.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 31,
+   "quote": "If he knows, that settles whether two of us can carry one down a day's road.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "Dunne puts a Gallow sack at about a hundredweight",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "the new ore may be heavier for its size",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "Dunne is honest that he'll be slow on the last miles.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "Nell is on the map at last.",
+   "column": "namedPlace",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 32,
+   "quote": "Beckfoot is \"a mile against a slow river\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "The plan walks us down through the night of day 3 to reach Pell at the bell on day 4.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "there is still no out-of-game line setting aside \"four days from tonight\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "Dunne isn't on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "a line on what we carry and whether we need food for two days on 9 pennies",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "I'd also like the walk not skipped over in one jump",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "Nell bargains plainly, two pennies for two days of watching",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "\"I'll not look, so it'll be true\" fits a boy who won't lie but will keep quiet.",
+   "column": "dialect",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 33,
+   "quote": "The pole is ash and iron-shod, so it's strong enough to sling a hundredweight.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "We now carry the spare 30 ft line and the pole.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "Nobody on the busy wharf seems to be watching us leave.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "Dunne says \"Two men and a sack\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "My sheet already lists 50 ft of hemp rope, so the spare line is extra weight we may not need.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "Nell and Dunne have both dropped off the map again.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "Show the purse balance whenever coin changes hands",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "a line on what we have to eat",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 33,
+   "quote": "whether Dunne has any coin of his own.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "The beck runs grey, not brown.",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "A fresh silt line sits a foot above the water, with no grass through it",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "That doesn't look like rain.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "Dunne saw the line too and kept quiet.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "A low-sitting Company cart is coming down with sacks under a tarp",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "Tobin went up as a carter, so this man may have worked beside him.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "The road is one cart wide, so we will have to give way.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "I counted two coppers into Nell's palm \"now\".",
+   "column": "decidedFor",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "the Journal records that we owe him two pennies.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "My question to Dunne about whether he has any coin got no answer.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "The purse should be 7 pennies if I paid Nell, or 9 if I didn't, and it still isn't shown.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "Ore was said to go by lighter from Beckfoot, but here it comes by cart down the Pit Road.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "Dunne is still not on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "Honour what I said I did. I paid Nell, so take the two pennies off my purse.",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "Give Dunne's answer about coin, since food for two days hangs on it.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 34,
+   "quote": "Stopping the walk at a real encounter instead of skipping to the pit was good, and I'd like more of that.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 35,
+   "quote": "Wenna writes \"Wat Hebden, out of Gallow Beck, bottom end\" in her tally-book.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "He says the Company puts a man \"where it's short\", whatever his contract says.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "So Tobin, taken on as a carter, could have been sent below ground",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "The bread table sells loaves at three times the Staithe price",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "The horse sweats on a cool morning and the axle rides a hand's width off the ruts",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "Wat says he hauls \"from the dump to the Staithe\" by cart.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "Nell said the Company's ore loads onto lighters at Beckfoot, and last night's ore came down by boat.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "\"Gallow Beck\" was the stream, and now it is also a place he lives.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "\"The Night Page and the Silver Column\" has dropped off the Journal list without a note.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "Dunne still hasn't answered about coin.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "The purse still isn't shown",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 32,
+   "quote": "the Party panel still shows AC 14, not 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "A clear answer on where carted ore ends up at the Staithe.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "A note when a Journal entry drops off the list.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 35,
+   "quote": "Wat is a good roadside NPC with his own grudge, and he fits the money-and-debt tone.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 36,
+   "quote": "Wat loads at the lower dump by the adit mouth.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "every week a name or two is rubbed off the bottom row, the men below, and nobody is chalked in to replace them",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "That board may show whether Tobin was sent underground.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "Carted ore goes to the Company warehouse, the last stone one on Warehouse Row with a new lock on the back door.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "A night watchman signs Wat's ticket there, so that ore never reaches the Office scale at all.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "The two new leads, the crew board and the warehouse, are in Changes but not in the Journal list.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "The list seems to show only ten entries and drops the rest without saying so.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "the pit is still \"most of a day's walk further on\"",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "the story doesn't say what time we'll arrive.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "Dunne has still not answered whether he has any coin.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "My purse still isn't shown (7 or 9 pennies, depending on whether Nell's pay counted).",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "The Party panel still shows AC 14, not 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "Show the full Journal, or say when entries are hidden.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "Give an answer on coin and food before we reach a hill where bread costs three times the Staithe price.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "Wat was a good encounter: he had his own grievance and gave two concrete leads without a roll.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 37,
+   "quote": "Dunne has only a few coppers, \"about what you have\".",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "He says the rest went on ale at the Lantern yesterday, buying drinks for men so they'd talk about Tobin, and none of them knew anything.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "His plan is to drink free water from the beck, buy one loaf between us at the Company table, and not sign on to be fed against wages.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "That fits Wat's grudge: the Company keeps its men through debt.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "The council took no story time this time, so the clock stayed at 09:10.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "Two turns ago Dunne said he was at the Lantern \"two days back, in the afternoon\", asking after Tobin. Now he says he spent his coin there \"yesterday\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "He gave no number for his pennies, so our food money is still fuzzy.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "My own purse still isn't shown (7 or 9 pennies, depending on whether Nell's pay counted).",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "The crew board and warehouse leads are still missing from the Journal list.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 36,
+   "quote": "The Party panel still shows AC 14, not 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "A combined purse figure for the party, even a rough one, now that food is a real constraint.",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "A clear word on whether Dunne went to the Lantern twice.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 37,
+   "quote": "When we reach the pit, stop at its edge so I can choose how we go in, rather than skipping straight to the yard.",
+   "column": "decidedFor",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "The grey comes down from higher up.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "The clear side stream turns grey once it joins the beck, which points to the pit's pumped water rather than rain.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "Thorley's farm sells wool, and maybe once sold to the pit, so they've watched the Company longer than Wat.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "They'd also be the first to notice the beck going grey.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "The out-of-game note on why there were no dice was clear and fair.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 38,
+   "quote": "This scene repeats the rewound one almost word for word",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "it's odd to see the deleted night return as noon.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "The shepherd is a \"new person\", yet only his dog is on the map.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "The Journal still shows only ten entries, and the crew board and warehouse leads are hidden.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "Our purse is still not shown",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "the Party panel still shows AC 14, not 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "Repeated places can get fresh wording, so the rewind doesn't leak through.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "A full Journal, or a note that some entries are folded away.",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "Bet Thorley is about thirty, and it's her father's farm.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "Her hands are rope hands, not a farm girl's, so she has worked boats.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "She knows the Patient Ann by her high bow sheer and knows old Corr built her.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "\"Water costs nobody anything up here, not yet\" sounds like a hint about the Company and the water, or about the grey beck.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "She looked longest at the lighter's pole and asked straight out who is working our boat.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "That could be concern, or someone else's interest in the Ann.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "The pump water is clear while the beck is grey.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "There is no \"New person\" line for Bet in Changes, though there was one for Wat and the shepherd.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "The tally-book wasn't updated with her name.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "The Journal list still shows only ten entries, so the crew board and warehouse leads are still hidden.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 38,
+   "quote": "Our purse is still not shown, and the Party panel still shows AC 14, not 15.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "Bet added as a person, and her name noted.",
+   "column": "cardMissing",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "A little more on what she is to the river, which her hands and her question make me want to know.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "quote": "Otherwise this is a strong scene: she reads us from the pole, the way Wenna would read a stranger's boat.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  }
+ ]
 }

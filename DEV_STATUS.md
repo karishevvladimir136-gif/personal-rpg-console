@@ -8,6 +8,42 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## PLAYTEST_MODEL_1 — a model plays the campaign (`claude/play-4`) — 2026-12-09
+
+Branch `claude/play-4`, continued from a2b8fe00. **Owner acceptance pending.** Report:
+`docs/runs/playtest-model-1-report.md`. Progress: `docs/runs/playtest-model-1-progress.md`. Spent $21.18 of $22 (the owner's
+raise from $16).
+
+- **Part 0: pass.**
+  - `origin/claude/check-turn-1` is merged (184e307a) with the owner's three settings (0de15822):
+    - the knot example is out;
+    - the outcome half is «one or two paragraphs»;
+    - the Ask card follows the hidden-DC setting.
+  - CHECK_TURN_1's screens 10/10 and tests 15/15. WORLD_1 16/16. The water rescore matches the landing's. Focused suites 134/134.
+- **Part 1: partial, 39 turns of 50.**
+  - The player model played through the app's own loop on the sandbox. All 39 turns committed; the three checks were asked and
+    rolled by the Roll click.
+  - $22 bought 39 turns: DM turns grew from $0.38 to $0.51 as the story lengthened.
+  - **No fight and no dungeon level.** The party was on the Pit Road at noon on day 2. The script's push toward the mine on turn 19
+    was taken back by the player out of game.
+- **Part 2: done.** The player's closing feedback is whole: «The storytelling earns trust, and the interface spends it.» The tally
+  covers all 39 turns:
+  - form 4.28 (the adopted layer 4.50);
+  - 274 words a turn;
+  - speech fragments 1.7 and dialect 1.1 a turn;
+  - «moved untold» 14 and the journal 8.
+
+  Two in three of the player's observations fit no tally column. First among them: an AC promised as 15 and shown as 14, a clock
+  not rolled back after a rewind, a drifting deadline, and no purse on screen.
+- **Found:**
+  - The hero draft double-counts armour (AC 26), and the derived AC drops the Defence style.
+  - Two migrations share the version 202612090201, which the Supabase CLI refuses.
+  - A companion's numbers in the hero text do not reach its record.
+- **Migration for the owner's database** (additive): `202612110101_check_turn_1_ask.sql`, applied only after a fresh full dump.
+- **Gates on the final code:** GATES_LINE
+- **Next:** the owner's answers to the report's «Needs the owner», including whether to play turns 40–50 into the mine
+  (about $7).
+
 ## PLAY_4_LANDING_1 — WORLD_1 lands on play-4, the 2D load fixed (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4`, continued from e43b4f8e. **Owner acceptance pending.** Report:

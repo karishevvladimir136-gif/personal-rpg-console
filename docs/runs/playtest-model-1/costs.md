@@ -2,11 +2,11 @@
 
 From the two ledgers: the app's door preload (every DM call) and the run's door (the player and the tally). Both price at OpenRouter's `usage.cost` where it is given.
 
-- **The app:** $16.8950 in 155 calls.
-  - Campaign creation and the world sheet before turn 1: $0.9338. This includes background work between turns that fell outside a turn's window.
-  - The turns' windows: $15.9612.
-- **The run:** part1 $1.2376 · part2 $0.0920.
-- **Total: $18.2246** of the $16 ceiling.
+- **The app:** $19.2170 in 178 calls.
+  - Campaign creation and the world sheet before turn 1: $0.6714. This includes background work between turns that fell outside a turn's window.
+  - The turns' windows: $18.5455.
+- **The run:** part1 $1.3792 · part2 $0.1231 · part1 (notes) $0.3198 · part1 (closing feedback) $0.1074 · part2 (notes) $0.0319.
+- **Total: $21.1785** of the $22 ceiling (the owner's, from 12-08 21:57; $16 before it).
 - Providers seen: Anthropic. Refused or stopped calls: 0.
 
 | Turn | DM turn (its own figure) | App's ledger in the turn's window | Player | Tally |
@@ -39,9 +39,14 @@ From the two ledgers: the app's door preload (every DM call) and the run's door 
 | 26 | $0.538 | $0.538 | $0.035 | $0.003 |
 | 27 | $0.512 | $0.512 | $0.039 | $0.003 |
 | 28 | $0.577 | $0.577 | $0.038 | $0.004 |
-| 29 | $0.808 | $0.808 | $0.242 | — |
-| 30 | $0.461 | $0.461 | $0.033 | — |
-| 31 | $0.457 | $0.457 | $0.032 | — |
-| 32 | $0.509 | $0.509 | $0.033 | — |
-| 33 | $0.511 | $0.511 | $0.038 | — |
-| 34 | $0.600 | $0.600 | $0.033 | — |
+| 29 | $0.808 | $0.808 | $0.242 | $0.003 |
+| 30 | $0.461 | $0.461 | $0.033 | $0.002 |
+| 31 | $0.457 | $0.457 | $0.032 | $0.002 |
+| 32 | $0.509 | $0.509 | $0.033 | $0.003 |
+| 33 | $0.511 | $0.511 | $0.038 | $0.002 |
+| 34 | $0.600 | $0.600 | $0.033 | $0.003 |
+| 35 | $0.602 | $0.602 | $0.042 | $0.003 |
+| 36 | $0.568 | $0.568 | $0.038 | $0.004 |
+| 37 | $0.179 | $0.179 | $0.035 | $0.002 |
+| 38 | $0.659 | $0.659 | $0.032 | $0.003 |
+| 39 | $0.576 | $0.576 | $0.036 | $0.003 |

@@ -105,19 +105,22 @@ for (const row of tally.turns) {
   if (row.language.intensifiers?.length) lines.push(`- *intensifiers:* ${row.language.intensifiers.join(", ")}`);
   if (lines.length) quotes.push(`### Turn ${row.n}\n${lines.join("\n")}`);
 }
-// MERGE_ROUND_2's summary rows (docs/runs/merge-round-2/table.md), the two the round adopted and measured last
+// MERGE_ROUND_2's summary rows (docs/runs/merge-round-2/table.md): the two the round adopted and measured last. Its
+// speech / idiom / dialect cells read «own (tally model)»; the tally model's counts are compared here, per turn.
+const rate = (count, turns) => (turns ? `${(count / turns).toFixed(2)} (${count} in ${turns})` : "—");
 const mr2 = [
-  ["(e), MERGE_ROUND_2 (4 synthetic turns)", "5.00", "10.1", "75 %", "2", "0", "0", "+4 / −2", "37/43", "122", "1 of 2", "—"],
-  ["(e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1 (4 synthetic turns)", "4.50", "12.6", "59 %", "0", "0", "0", "+7 / −1", "37/47", "108", "2 of 3", "—"],
+  ["(e), MERGE_ROUND_2", "5.00", "10.1", "75 %", rate(1, 4), rate(0, 4), rate(1, 4), "+1.00 / −0.50", "86 % (37/43)", "122", "1 of 2", "—"],
+  ["(e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1", "4.50", "12.6", "59 %", rate(0, 4), rate(0, 4), rate(3, 4), "+1.75 / −0.25", "79 % (37/47)", "108", "2 of 3", "—"],
 ];
-const ours = [`**this run** (${totals.turns} played turns)`, fix(totals.form, 2), fix(totals.meanWords), pct(totals.simple), String(totals.speech), String(totals.idiom), String(totals.dialect),
-  `+${totals.visualFor} / −${totals.visualAgainst}`, `${totals.resolved}/${totals.named}`, fix(totals.words, 0), `${totals.told} of ${totals.rolls}`, String(totals.intensifiers)];
-const compare = ["| Rows | Mean form | Mean sentence (words) | Simple | Speech fragments | Idiom | Dialect | Visual | Specific | Words / turn | Told outcome | Intensifiers |", "|---|---|---|---|---|---|---|---|---|---|---|---|",
+const n = totals.turns;
+const ours = [`**this run**`, fix(totals.form, 2), fix(totals.meanWords), pct(totals.simple), rate(totals.speech, n), rate(totals.idiom, n), rate(totals.dialect, n),
+  `+${(totals.visualFor / n).toFixed(2)} / −${(totals.visualAgainst / n).toFixed(2)}`, `${pct(totals.resolved / Math.max(1, totals.named))} (${totals.resolved}/${totals.named})`, fix(totals.words, 0), `${totals.told} of ${totals.rolls}`, String(totals.intensifiers)];
+const compare = ["| Rows (MERGE_ROUND_2: 4 synthetic turns each) | Mean form | Mean sentence (words) | Simple | Speech fragments / turn | Idiom / turn | Dialect / turn | Visual / turn | Specific resolved | Words / turn | Told outcome | Intensifiers |", "|---|---|---|---|---|---|---|---|---|---|---|---|",
   ...[...mr2, ours].map((row) => `| ${row.join(" | ")} |`)];
 const itemsTable = ["| Item | Count | Turns with it |", "|---|---|---|", ...Object.entries(ITEM_LABEL).map(([key, label]) => `| ${label} | ${totals.items[key]} | ${totals.itemTurns[key]} of ${totals.turns} |`)];
 writeFileSync(path.join(dir, "tally.md"), `# The tally
 
-Haiku 5.5 read every DM turn twice, through the run's door (OpenRouter pinned to Anthropic):
+The tally model (the small model pass 3 used) read every DM turn twice, through the run's door (OpenRouter pinned to Anthropic):
 
 - **Pass 3's rubric** with the intensifier column, imported from \`scripts/eval/fix-play-1-score.mjs\` as it stands. «Specific» resolves a thing against the campaign's records before and after the turn and the player's line. This run has no request dumps.
 - **The ten items.** One pass quotes the evidence, and \`scripts/playtest-model-1/tally.mjs\` counts from the quotes and the records.
@@ -128,7 +131,7 @@ Tally cost: $${totals.tallyUsd.toFixed(4)}.
 
 ${compare.join("\n")}
 
-MERGE_ROUND_2's speech, idiom and dialect columns are its own reading's counts. Here they are Haiku's. «Told outcome» counts the turns with a roll whose outcome was told, out of all turns with a roll. With \`ask_check\`, the roll happens on the click and its outcome is the next turn.
+Speech, idiom and dialect are the tally model's counts in both (MERGE_ROUND_2's cells also hold its own reading's). «Specific» is not comparable: there a thing resolved against the DM's whole prompt, here against the campaign's public records only. «Told outcome» counts the turns with a roll whose outcome was told, out of all turns with a roll. With \`ask_check\`, the roll happens on the click and its outcome is the next turn.
 
 ## The ten items
 
@@ -163,7 +166,7 @@ From the two ledgers: the app's door preload (every DM call) and the run's door 
   - Campaign creation and the world sheet before turn 1: $${(appTotal - appTurnsUsd).toFixed(4)}. This includes background work between turns that fell outside a turn's window.
   - The turns' windows: $${appTurnsUsd.toFixed(4)}.
 - **The run:** ${Object.entries(byPart).map(([k, v]) => `${k} $${v.toFixed(4)}`).join(" · ")}.
-- **Total: $${(appTotal + Object.values(byPart).reduce((a, b) => a + b, 0)).toFixed(4)}** of the $16 ceiling.
+- **Total: $${(appTotal + Object.values(byPart).reduce((a, b) => a + b, 0)).toFixed(4)}** of the $22 ceiling (the owner's, from 12-08 21:57; $16 before it).
 - Providers seen: ${providers.join(", ") || "—"}. Refused or stopped calls: ${refused.length}.
 
 ${costRows.join("\n")}

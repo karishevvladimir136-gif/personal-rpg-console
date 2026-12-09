@@ -1,5 +1,5 @@
 // PLAYTEST_MODEL_1 Part 1: a model plays fifty turns through the app's own loop on the sandbox (port 3100). The player is
-// Opus 5.5 with a persona and a goal the DM does not have; it is told only to play — one action or one line a turn — and,
+// the player model, with a persona and a goal the DM does not have; it is told only to play — one action or one line a turn — and,
 // after every turn, to write three lines in a side file (what it noticed; what did not match what it was told before;
 // what it would have wanted the DM to do differently) and to say nothing of them in the game. It is not told what is
 // being tested.
@@ -133,6 +133,28 @@ async function sendTurn(play, line, mode, companionId) {
 // ---- the run ----
 
 await signIn();
+// The closing answer was cut at its 2,500-token cap (run 1): the same answer is continued, not asked again — the cut
+// text goes back as the start of the player's own turn and the model goes on from it; if the door refuses that,
+// one line asks it to go on from the cut.
+if (args.includes("--close-continue")) {
+  const partial = state.messages.at(-1);
+  if (partial?.role !== "assistant") throw new Error("no cut closing answer to continue");
+  const toApi = (rows) => rows.map((m, i) => ({ role: m.role, content: [{ type: "text", text: m.text, ...(i === rows.length - 1 ? { cache_control: { type: "ephemeral" } } : {}) }] }));
+  const system = [{ type: "text", text: PLAYER_SYSTEM, cache_control: { type: "ephemeral" } }];
+  let reply, how = "continued from the cut text";
+  try { reply = await door.ask({ model: MODELS.opus, system, messages: toApi([...state.messages.slice(0, -1), { role: "assistant", text: partial.text.trimEnd() }]), maxTokens: 4000, reserve: 0.25, label: "closing feedback (continued)" }); }
+  catch (error) {
+    if (error.stop || error.ceiling) throw error;
+    how = `asked to go on from the cut (the door refused the continuation: ${String(error.message).slice(0, 120)})`;
+    reply = await door.ask({ model: MODELS.opus, system, messages: toApi([...state.messages, { role: "user", text: `Your answer was cut off after: «${partial.text.trimEnd().slice(-120)}». Please go on from exactly there.` }]), maxTokens: 4000, reserve: 0.25, label: "closing feedback (go on)" });
+  }
+  partial.text = partial.text.trimEnd() + reply.text;
+  save();
+  const file = `${out}/closing-feedback.md`;
+  writeFileSync(file, readFileSync(file, "utf8").replace(/\n*$/u, "") + reply.text + `\n\n---\n*The answer stopped at the script's 2,500-token cap, mid-word. The text above runs on from the cut without a break: it was ${how}, at ${reply.usd} USD, stop reason «${reply.stopReason}».*\n`);
+  log(`closing feedback continued (${reply.usd} USD, ${reply.stopReason})`);
+  process.exit(0);
+}
 if (args.includes("--close")) {
   const { play, snap, dungeon } = await read();
   const last = storyTurns(play).at(-1);

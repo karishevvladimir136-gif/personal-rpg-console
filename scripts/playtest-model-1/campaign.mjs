@@ -3,7 +3,7 @@
 // written for this run only — not Greywater, not Sarn, nothing of the owner's campaign. It is made the way the owner makes
 // one: the wizard's own steps, over HTTP, on the sandbox app (scripts/eval/dm-layer-2/world.mjs did the same steps in
 // process): the world, «Who are you?» drafted by the wizard's DM, the canon and the guide, the wishes (DM-only), the
-// adventure with its companion, the owner's DM settings («Opus writes — Opus records», depth high → extra high), pictures
+// adventure with its companion, the owner's DM settings (the writer and bookkeeper split, depth high → extra high), pictures
 // and the soundtrack off, the opening. «Play» then starts the world sheet's build and the journal's first page; the
 // opening's port gets its town seed.
 //   node scripts/playtest-model-1/campaign.mjs --out docs/runs/playtest-model-1

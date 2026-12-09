@@ -1,11 +1,11 @@
 // PLAYTEST_MODEL_1 Part 2: the tally beside the feel. On every DM turn of the run (docs/runs/playtest-model-1/turns/NN.json):
 //   • the eight language lines and the form score — pass 3's rubric with the intensifier column, imported as it stands
-//     (scripts/eval/fix-play-1-score.mjs): Haiku quotes, the lines are counted from the quotes;
+//     (scripts/eval/fix-play-1-score.mjs): the tally model quotes, the lines are counted from the quotes;
 //   • the ten items of PLAY_2_FIX_LIST §J as PLAYTEST_MODEL_1 item 7 names them, counted per turn from the transcript
-//     and the records: one Haiku pass quotes the evidence for each (the turn's narration, the player's line, the
+//     and the records: one pass of the tally model quotes the evidence for each (the turn's narration, the player's line, the
 //     [Changes] list, the records' diff, the things in sight, the chips, the journal before the turn), and the counts
 //     are made here from the quotes and the records — so every count can be checked against a quote.
-// Then each line of the player's side file is sorted by Haiku into the tally's columns (or «no column»), for the
+// Then each line of the player's side file is sorted by the tally model into the tally's columns (or «no column»), for the
 // side-by-side of item 8. Every call goes through the run's door (OpenRouter pinned to Anthropic, the run's ledger,
 // the stage's ceiling across both ledgers).
 //   node scripts/playtest-model-1/tally.mjs --dir docs/runs/playtest-model-1 --ledger <run.jsonl> --app-ledger <app.jsonl>
@@ -22,7 +22,7 @@ const dry = args.includes("--dry");
 const notesOnly = args.includes("--notes-only");
 const range = opt("--turns", null)?.split("-").map(Number) ?? null;
 const door = dry ? null : createDoor({ ledger: opt("--ledger", null), appLedger: opt("--app-ledger", null), ceiling: Number(opt("--ceiling", "22")), part: "part2" });
-// Haiku at adaptive thinking, «medium» — as pass 3 ran it (without it the rubric pass quoted every sentence)
+// the tally model at adaptive thinking, «medium» — as pass 3 ran it (without it the rubric pass quoted every sentence)
 const THINK = { thinking: { type: "adaptive" }, output_config: { effort: "medium" } };
 
 const wordsOf = (text) => (String(text ?? "").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length;

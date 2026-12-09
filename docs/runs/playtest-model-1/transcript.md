@@ -645,3 +645,115 @@ By the light it is about nine. The road bends around a shoulder of the hill ahea
 The road is wide enough for one cart. The beck runs on the right, and a stone wall stands on the left.
 
 What do you do?
+
+## Turn 35 — the player
+
+> I step us in against the wall with the pole upright to let him pass. As he comes level, I raise a hand. "Morning. I'm Wenna Corr, of the Staithe. What's your name, carter? And did you know my brother Tobin? He came up to cart for the Company three weeks back.
+
+The carter sees them step in against the wall. He lifts the reins and the brown horse stops with its nose almost level with Wenna. Close up, the cart sits so low that the axle is a hand's width from the ruts. The horse's flanks are dark with sweat, though the morning is cool.
+
+He keeps one hand on the bridle. He is about forty, with a red face and a three-day beard under the wide hat.
+
+"Wat Hebden. Out of Gallow Beck, down the bottom end." He looks at the long pole, then at Dunne, then back at her. "Corr. That's a river name. I don't know any Tobin."
+
+He rubs the horse's neck while he thinks about it.
+
+"I don't live up there, mind. I haul from the dump to the Staithe by the load and I sleep at home. The men on the hill, I see them across the yard and that's all. There's forty or fifty of them, and they come and go." He shrugs. "The Company takes a man on as a carter, or a hewer, or whatever it writes down. Then it puts him where it's short. If your brother went up three weeks back, he could be anywhere on that hill."
+
+Then his face sours, and he talks faster. This is a thing he has said before.
+
+"I'll tell you one thing for nothing. If he's up there, he's eating dear. The Company keeps the only bread on the hill. A loaf costs three times what it costs in the Staithe, and every man buys from them, because there's nobody else selling. I take my own bread up in the morning and I bring the crust home." He spits to one side of the road. "They pay well, so they say. Well, they take it back at the bread table."
+
+The horse shifts its weight and the cart creaks. Wat looks down the road toward the bridge.
+
+"I've a load to get down. Was there anything else?"
+
+Beside her, Dunne is looking at the cart, not at the carter. He is looking at the axle, at how low it rides.
+
+## Turn 36 — the player
+
+> One thing more, Wat, and you can go. Where's the Company short of men just now? And where at the Staithe do you set this load down?
+
+Wat looks up the road the way he came, toward the bend.
+
+"Short of men? Underground. They're always short underground." He keeps his hand on the bridle. "I load at the lower dump. It's down by the mouth of the adit. There's a board by the dump with the crews chalked on it. Every week there's a name or two rubbed off the bottom row and nobody chalked in. The bottom row is the men below. A man can walk up there and get taken on that day, if he'll go down."
+
+He clicks his tongue, and the horse leans into the collar. The cart creaks forward a foot, and he checks it.
+
+"At the Staithe I set it down at the Company warehouse. It's the last one on Warehouse Row, the stone one with the new lock on the back door. The night watchman opens up and I back her in. He signs my ticket and I go home. What happens to it after that, I've never asked."
+
+He lets the horse go. The cart rolls past them, so close that the tarpaulin brushes the end of the long pole. The wheels grind in the ruts. Wat does not look back. In a minute he is past the bridge and going on down toward the valley.
+
+Dunne watches the cart until the road dips and hides it.
+
+"A board with names rubbed off it," he says. "I'd like to see that board." He shifts the pole on his shoulder. "And a stone warehouse with a new lock. That's two places now that ore goes where a clerk can't see it."
+
+The road ahead bends round the shoulder of the hill. The beck runs low and grey on the right. By the light it is a little after nine, and the pit is most of a day's walk further on.
+
+What do you do?
+
+## Turn 37 — council
+
+> "Before we go on, Dunne, you didn't answer me. Have you any coin? I've a few pennies, and Wat says bread on the hill costs three times the Staithe price. I'd rather know now what we'll eat for two days.
+
+Dunne stops and puts his free hand in his coat. He brings out a few copper pennies and looks at them in his palm. He does not count them out loud.
+
+"Not much. About what you have." He puts them back. "The rest went over the Lantern counter yesterday. I bought ale for men so they'd talk to me about the lad. None of them had anything to tell."
+
+He shifts the pole on his shoulder and looks up the road toward the bend.
+
+"We'll not buy at three times the price for two days. We can't." He nods at the beck. "There's water all the way up, and it's free. If there's bread at the Company table, we buy one loaf between us and make it last. A man can work a day on half a loaf. I've done it."
+
+He thinks about it a little longer before he says the rest.
+
+"If they take you on up there, they feed you against your wages. That's how Wat's Company keeps its men. I'd not put our names on that paper to get fed."
+
+By the light it is a little after nine.
+
+## Turn 38 — the player
+
+> Agreed. One loaf, beck water, and no names on their paper." I settle my end of the pole on my shoulder and walk on round the shoulder of the hill, keeping an eye on the beck and its silt line as we climb.
+
+They walk on with the pole between them. Wenna has the front end and Dunne has the back. The road turns round the shoulder of the hill and climbs, and the beck stays on their right the whole way.
+
+The silt line goes up the valley with them. It stays about a foot above the water at every bend, grey and fresh, with no grass growing through it. Where the beck runs over flat rock, the rock is grey too. About an hour past the bridge a small side stream comes down a gully from the west and joins the beck. The side stream is brown and clear, the colour a hill stream should be after rain. For a few yards the two colours run side by side. Then the grey takes over. Whatever turns the beck grey is coming down from higher up.
+
+Dunne sees it too. He stops for a moment, looks at the place where the colours meet, and walks on.
+
+He says nothing for a long while. His breathing gets heavier on the steep pitches, and twice he shifts the pole from one shoulder to the other. No more carts come down. A shepherd far up on the slope whistles to a dog and does not look their way.
+
+By the light it is close to noon when the road levels off. They are about halfway up. Below the road on the left there is a stone farmhouse and a long barn with a slate roof, and a wooden gate opens onto the road. Wool bales are stacked under a lean-to by the barn. Two black-and-white dogs come off the doorstep and bark at the gate.
+
+A woman is crossing the yard from the barn to the house with a bucket in each hand. She is tall and wears a man's coat with the sleeves turned back. She stops when the dogs start, puts the buckets down, and looks up at the road. She does not call out. She is about sixty feet off, and she waits.
+
+Dunne lowers his end of the pole until the iron foot rests on the road.
+
+"Thorley's," he says quietly. "Wool farm. They sell to the pit, or they used to." He wipes his face with his sleeve. "There's a pump in that yard. It's clean water, not the beck."
+
+The pit is still half a day's walk ahead. The dogs keep barking.
+
+What do you do?
+
+## Turn 39 — the player
+
+> I lift a hand and call down, plain and not too loud: "Good day to you. Wenna Corr, of the Staithe, walking up to the pit. May we draw a drink at your pump, mistress? And what's your name?
+
+The woman looks at Wenna for a moment longer before she answers. Then she whistles once, short and low. Both dogs stop barking and go back to the doorstep. They lie down there and keep their eyes on the road.
+
+"Bet Thorley. It's my father's farm." She picks up one bucket and leaves the other where it stands. "The pump's free. Water costs nobody anything up here, not yet."
+
+She walks to the gate, lifts the loop of rope off the post and swings the gate open. Then she steps back to let them through. Up close she is about thirty, with a weathered face and her hair tied back under a cloth. The hands on the bucket handle are hard and cracked across the knuckles. They are not a farm girl's hands. Those are rope hands.
+
+The pump stands in the middle of the yard. It is an iron pump with a long handle, set over a stone trough. The water in the trough is clear.
+
+Bet looks at the long ash pole on their shoulders and the iron shoe at its foot. She looks at it longer than she looked at either of them.
+
+"That's a lighter's pole. You don't carry that to a lead mine for walking." She sets her bucket down by the trough. "Corr. There's a Corr boat on the main wharf. The Patient Ann. Old Corr built her himself, with a high sheer at the bow."
+
+She keeps her eyes on Wenna. Her voice stays plain and flat.
+
+"If you're up here on the Pit Road with her pole, who's working your boat?"
+
+Dunne has set his end of the pole down against the wall of the trough. He says nothing. He is watching Bet, the same way he watched the carter.
+
+By the light it is close to noon.
