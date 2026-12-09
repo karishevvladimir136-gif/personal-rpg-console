@@ -444,6 +444,11 @@ say in things: material, size, mark; what needs a roll, say after the roll» —
 that (e)+line keeps 5.5 and the told-before-roll column stays at zero. The merge's Part 3 shows the mass is the
 tools (37.5k with `dungeon` and `world_page`), not the layer; the diet of DM_PROMPT_DIET_1 is of the tool list's
 words, measured the same way.
+The owner's ear, 17:57, on (e)'s best line: «*He stands very still with his hands empty* — так не говорят; был бы
+*still* просто». Both texts are better than before, «но ещё пока не Friends & Fables». The tell is the intensifier
+and the pretty tail: «very», «quite», «so», «for a long moment», a fact dressed up at the end of the sentence. So the
+DIET line has a third clause — **no intensifiers, no dressed tails; a fact stands by itself** — and the scorer gets a
+column that counts them (a word list, no judgement), so the line's effect is a number.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
