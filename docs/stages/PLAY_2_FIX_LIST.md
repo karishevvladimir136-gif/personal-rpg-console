@@ -530,6 +530,15 @@ painter is fed the turn's narration whole, the portraits, the style picture; (2)
 things named in the text found in the picture / of; (3) when to paint by itself: a turn with a check, a fight, a new
 door or a new face — not every turn; the place picture stays as it is.
 
+### K-add 9, 12-08 22:13 — «ролл по инициативе — тоже хорошая идея перед боем» → INITIATIVE_CARD
+F&F at the fight's start: «Give me a moment to set up the encounter», then an **Initiative Rolled** card — every
+combatant with its portrait, die + bonus = total, sorted, allies blue and foes red. Ours on play-4: the server holds
+the order, but the DM passes each one's rolled total as a number in `combat start`; the player sees the order on the
+battle screen, never the roll. After the playtest, beside ROLL_CARD (the die component exists): the fight's start
+ends the DM's turn on the Initiative card; the player clicks for the party (real d20s, the bonus from the sheet), the
+foes roll on the server at once, the order forms on the card, the first turn follows — the same turn → roll → turn
+as `ask_check`. The owner's house rule (a declared opening resolves before initiative) is kept.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
