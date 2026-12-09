@@ -503,6 +503,14 @@ the hidden-DC setting; a choice is a right ending for a council turn; combat's t
 through the app's own loop, the player model told only to play and keep a side file; Haiku tally beside the feel;
 ≤ $16).
 
+### K-add 7, 12-08 22:00 — F&F's random map: «лучше бы они её не рисовали»
+The owner on F&F's Silvershield Estate turn: «отличный текст, но ужасная карта, рандомная — ужасно сбивает». The DM's
+words name the eastern corner of the wall and an iron grate set low in the stone; the map is a generator's manor
+with none of it. The principle, in the list for every map and picture we show: **a map that does not match the
+words is worse than no map** — ours is drawn from the records (the plan, the hotspots, the things in sight; the
+painter over our own sketch), and what the records do not hold is not drawn. When the painter cannot hold the
+sketch, the engine's drawing stands (WORLD_1's answer); when nothing is known, fog, not invention.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
