@@ -27,6 +27,13 @@ Branch `claude/play-4`, from `a2b8fe00`. The report is [`playtest-model-1-report
   - The loop stops before a turn could cross either guard.
   - The mine nudge moved from turn 40 to turn 18, so a fight and a dungeon level fit in the turns the money buys.
 
+- **The owner raised the ceiling to $22 (12-08 21:57).** All fifty turns are to run, with about $1 kept for Part 2. The nudge stays
+  at turn 18, and there is no Astra run in this session.
+  - The loop will stop itself at its $16 guards; nothing is killed mid-turn.
+  - Then the app restarts with its guard raised and the loop resumes at a $22 ceiling.
+  - Part 2 costs about $0.45 in practice, so $0.8 is kept for it.
+  - The next turn's worst case is now the dearest of the last ten turns, with a $0.60 floor.
+
 ## Part 2 — script ready
 - `scripts/playtest-model-1/tally.mjs`: pass 3's rubric (imported as it stands) plus one Haiku pass quoting the ten items. Every
   count can be traced to a quote. The side file's lines are sorted into the tally's columns.

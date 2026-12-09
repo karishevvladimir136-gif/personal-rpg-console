@@ -36,6 +36,7 @@ const KEEP_FOR_PART_2 = Number(opt("--keep", "0.6"));
 const NUDGE_AT = Number(opt("--nudge-at", "40"));
 // The app's own guard (MERGE_PLAY_2_GUARD_USD of the app process): the loop stops before a turn could reach it mid-turn.
 const APP_GUARD = Number(opt("--app-guard", "Infinity"));
+const WORST_FLOOR = Number(opt("--worst-floor", "1.2"));
 const door = createDoor({ ledger, appLedger, ceiling: CEILING, part: "part1" });
 mkdirSync(`${out}/turns`, { recursive: true });
 const campaign = JSON.parse(readFileSync(`${out}/campaign.json`, "utf8"));
@@ -160,7 +161,8 @@ while (state.turnsDone < TURNS) {
   if (!last && n === 1) appendFileSync(`${out}/transcript.md`, `\n## Turn 0 — the opening\n\n${openingText}\n`);
   const screen = screenOf({ turn: last, openingText, ...before });
   // Money: the DM turn's worst case and Part 2's share are kept back before a turn starts.
-  const spent = door.spent(), worst = Math.max(1.2, ...ledgerRows(`${out}/turns.costs.jsonl`).map((r) => r.appUsd ?? 0)) ;
+  // the next turn's worst case: the dearest of the last ten turns (the floor --worst-floor, $1.20 by default)
+  const spent = door.spent(), worst = Math.max(WORST_FLOOR, ...ledgerRows(`${out}/turns.costs.jsonl`).slice(-10).map((r) => r.appUsd ?? 0));
   if (spent.app + worst > APP_GUARD) { log(`stop before turn ${n}: the app has spent ${spent.app.toFixed(4)}; the next turn's worst case ${worst.toFixed(2)} would pass the app's guard ${APP_GUARD}`); break; }
   if (spent.app + spent.run + worst + KEEP_FOR_PART_2 > CEILING) { log(`stop before turn ${n}: ${(spent.app + spent.run).toFixed(4)} spent; the next turn's worst case ${worst.toFixed(2)} and Part 2's ${KEEP_FOR_PART_2} would pass ${CEILING}`); break; }
   let reply;
