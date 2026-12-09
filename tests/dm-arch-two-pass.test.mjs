@@ -128,7 +128,8 @@ test("a plain turn: the narration streams without the ledger, the bookkeeper's r
     // The writer saw only roll; the bookkeeper everything but roll, and the ledger in its brief.
     // Fix run B2: the writer also reads its private notes (recall), records nothing.
     // DUNGEON_1: the writer also walks the party on a dungeon level (the map is the story's), records nothing else.
-    assert.deepEqual(played.writer.requests[0].toolset.tools.map((t) => t.name), ["roll", "recall", "dungeon"]);
+    // CHECK_TURN_1: the writer ends its story on the hero's check (ask_check)
+    assert.deepEqual(played.writer.requests[0].toolset.tools.map((t) => t.name), ["roll", "recall", "dungeon", "ask_check"]);
     assert.ok(!played.bookkeeper.requests[0].toolset.tools.some((t) => t.name === "roll"));
     assert.ok(played.bookkeeper.requests[0].toolset.tools.some((t) => t.name === "finish_turn"));
     const brief = played.bookkeeper.requests[0].messages[0].text;

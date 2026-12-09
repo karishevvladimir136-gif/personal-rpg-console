@@ -459,9 +459,9 @@ test("the World Engine bridge projects plans into threads; the state validates; 
   } finally { await c.f.db.close(); }
 });
 
-test("tool descriptions stay compact: eighteen tools, their descriptions under 6k tokens per provider", () => {
+test("tool descriptions stay compact: nineteen tools, their descriptions under 6k tokens per provider", () => {
   const openai = JSON.stringify(dmLoopToolset.openai), anthropic = JSON.stringify(dmLoopToolset.anthropic);
-  assert.equal(dmLoopToolset.openai.length, 18, "fix run B2 added recall; DUNGEON_1 the dungeon");
+  assert.equal(dmLoopToolset.openai.length, 19, "fix run B2 added recall; DUNGEON_1 the dungeon; CHECK_TURN_1 ask_check");
   // Stage 2b shipped about 5.6k (OpenAI) / 5.1k (Anthropic) estimated tokens; Stage 4 adds the dossier fields;
   // the polish stage adds the roll's bonuses and the speech profile (the schema sits in the cached prefix).
   // Fix run A3/B2/B3: the roll's damage, recall, note_world close, rest's restore, finish_turn's ownerRule (≈ +450).
@@ -481,6 +481,8 @@ test("tool descriptions stay compact: eighteen tools, their descriptions under 6
   // 16 502 / 15 132 on claude/dungeon-1; the ceilings keep the margin of about 500.
   // MERGE_ROUND_2: both together (MAPS_2's kind and inSight, DUNGEON_1's tool) — 16 902 / 15 529 on claude/play-4; the
   // ceilings keep the margin of about 500.
-  assert.ok(estimateTokens(openai) < 17400, `openai tool schema ${estimateTokens(openai)} tokens`);
-  assert.ok(estimateTokens(anthropic) < 16050, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
+  // CHECK_TURN_1: ask_check (72 words of description, 83 of its fields) and one sentence in roll's — 16 916 / 15 543 at
+  // e43b4f8e, 17 493 / 16 065 with them (+577 / +522); the ceilings keep the margin of about 500.
+  assert.ok(estimateTokens(openai) < 18000, `openai tool schema ${estimateTokens(openai)} tokens`);
+  assert.ok(estimateTokens(anthropic) < 16600, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
 });

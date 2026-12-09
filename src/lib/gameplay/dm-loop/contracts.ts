@@ -9,6 +9,7 @@ import type { TimelineFence } from "../../saves/contracts.ts";
 import type { DmEffort, DmMessage, DmProviderId } from "../../server/dm/model/contracts.ts";
 import type { DmLoopTurnLimits } from "./limits.ts";
 import type { ThingInSight } from "../things-in-sight.ts";
+import type { AskedCheck } from "../asked-check.ts";
 
 export const DM_LOOP_RUNTIME = "dm-loop-v1" as const;
 export type DmLoopRuntimeId = typeof DM_LOOP_RUNTIME;
@@ -155,7 +156,14 @@ export type DmLoopDiagnostic =
   /** TOWN_SEED_1: the town seed's reading of the hero's place (a settlement seeded, «not a settlement», or a failure),
    * and the heard-of places the narration named. */
   | { kind: "town_seed"; settlement: string | null; theme: string | null; places: string[]; refused: string[]; named: string[];
-      adopted?: string[]; costUsd: number; error: string | null };
+      adopted?: string[]; costUsd: number; error: string | null }
+  /** CHECK_TURN_1 Part 1: this turn rolled the check the previous turn asked for (the Roll button's line), as its first
+   * receipt; or the player wrote instead and the check was withdrawn (the DM was told). */
+  | { kind: "ask_answered"; askingTurnId: string; checkId: string }
+  | { kind: "ask_withdrawn"; askingTurnId: string }
+  /** CHECK_TURN_1 Part 1: a reply went on narrating after ask_check — refused once with the reason (`refused`), or, the
+   * second time, accepted with the text after it left out; `chars` is the text after the call. */
+  | { kind: "ask_narrated"; chars: number; refused: boolean };
 
 export type DmLoopSceneKind = "combat" | "conversation" | "mystery" | "exploration" | "quiet" |
   "humor" | "trade" | "travel" | "other";
@@ -199,6 +207,9 @@ export type DmLoopMeta = {
   /** MAPS_2 Part 3 (migration 202612090211): the things in the hero's sight at the end of the turn that are not records,
    * each with its bearing from the hero — the place's map from above draws the latest turn's list. */
   inSight?: ThingInSight[] | null;
+  /** CHECK_TURN_1 Part 1: the check the turn ended on — the player rolls it on the card; the outcome is the next turn
+   * (asked-check.ts; the public turn carries it as `askedCheck`). */
+  askedCheck?: AskedCheck | null;
 };
 /** FIX_PLAY_1 Part 2 (amendment 15-cont): a ruling on an improvised action — the check, its cost and its ceiling. */
 export type DmRuling = { check: string; cost: string; ceiling: string };
@@ -242,7 +253,9 @@ export type DmLoopLiveEvent =
    * the campaign language; `action` the tool's action when it has one. */
   | { type: "tool"; name: string; ok: boolean; summary: string; action?: string;
       /** Fix S3-accept В1: a party member's counter after the call (a spent spell slot), so the open screens dim it at once. */
-      counter?: { entityId: string; key: string; value: number; max: number | null } }
+      counter?: { entityId: string; key: string; value: number; max: number | null };
+      /** CHECK_TURN_1: the card of the asked check rolled at the start of the answer turn (the die on the live screen). */
+      check?: import("../contracts.ts").VisibleCheck }
   /** finish_turn handed the decisive description to the player (server-checked). */
   | { type: "moment"; reason: string | null }
   /** `recording` (polish 3 §2): the writer's text is complete and the bookkeeper records; the

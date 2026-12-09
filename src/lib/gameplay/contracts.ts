@@ -1,5 +1,6 @@
 import type { TimelineFence } from "../saves/contracts.ts";
 import type { ThingInSight } from "./things-in-sight.ts";
+import type { AskedCheck } from "./asked-check.ts";
 // Lead-owned PUBLIC transport contract. Never add private fields or provider payloads.
 export type Json =
   null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -228,6 +229,9 @@ export type PublicTurn = {
   /** MAPS_2 Part 3 (migration 202612090211): the things in the hero's sight at the end of the turn that are not records
    * (a boat, a stranger, a light), with a bearing from the hero; the place's map from above draws the latest turn's list. */
   inSight?: ThingInSight[] | null;
+  /** CHECK_TURN_1 Part 1 (migration 202612110101): the check this turn ended on — the player rolls it on the card and the
+   * next game turn starts with the result (asked-check.ts). Public by nature: the card shows it before the roll. */
+  askedCheck?: AskedCheck | null;
   /** Owner-facing numbers of the turn (UI_DATA_NEEDS #5); no private content. */
   stats?: { requests: number; latencyMs: number; firstTextMs: number | null; costUsd: number; cacheReadShare: number | null; rejectedCalls: number; effort: string | null;
     /** Polish items 13–14: the first word from the player's send; the depth chosen and why. */

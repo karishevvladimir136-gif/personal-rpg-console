@@ -39,6 +39,7 @@ import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battl
 import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
+import type { AskedCheck } from "../asked-check.ts";
 
 export type ToolContext = {
   input: TurnInput;
@@ -656,6 +657,51 @@ function roll(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptR
   // A hit on the hero or a companion is theirs to see even when the attacker's roll is private.
   const player = rolledChip ? withAmmunition(withDamageChip(ctx.language, rolledChip, damage), ammunition) : damage?.player ?? null;
   return withInspiration(ok(value, `${actor?.name ?? "The DM"} rolls ${str(args.formula)}${sourceText ? ` (${sourceText})` : ""}: ${total}${dc !== null ? ` vs ${dc} — ${success ? "success" : "failure"}` : ""}${damage ? `; ${damage.summary}` : ""}`, null, player), inspired, ctx.language);
+}
+
+/** CHECK_TURN_1 Part 1: the id of the answer turn's own roll call — the asked check rolled by the server as the turn's
+ * first receipt (never a call the model made). */
+export const ASK_ROLL_CALL = "ask-roll";
+/** The text a reply may still carry after ask_check without counting as narration that went on (a short line such as
+ * «Roll for it.»): longer text after the call is the outcome told before the roll. */
+export const ASK_TAIL_CHARS = 80;
+
+/** CHECK_TURN_1 Part 1: a check the player's character makes ends the DM's turn. Nothing is rolled here: the check is
+ * validated by `roll` itself on a copy of the state that is thrown away (its refusals are the ask's: an unknown skill, a
+ * bad bonus, a missing difficulty), and the card's numbers before the roll come from that probe — the modifier and each
+ * part of it with its source. The open check is the turn's meta (`askedCheck`); the turn is finished (finish_turn is
+ * implied; one that comes as well only adds its own fields). One open check a turn. */
+function askCheck(shadow: ShadowState, args: Args, ctx: ToolContext): { result: DmLoopReceiptResult; meta: DmLoopMeta } {
+  reject(!ctx.receipts.some((row) => row.call.name === "ask_check" && row.result.ok), "This turn already ends on a check: one open check a turn.",
+    "Write nothing more; the player rolls the open check, and its outcome is the next turn.");
+  const actor = entityOf(shadow, args.actorRef, "actorRef");
+  reject(actor.campaign_id === shadow.campaignId && shadow.configuration().controlledEntityIds.includes(actor.id),
+    `${actor.name} is not a character the player plays: an NPC's or the world's roll is roll's, and it stays private.`,
+    "Roll it with roll now, or ask for the check of the hero.");
+  reject(args.difficulty !== undefined || args.dc !== undefined, "A check needs its difficulty: difficulty in words (or dc).",
+    "Very easy needs no check at all: then just say what happens.");
+  const kind = str(args.kind) === "save" ? "save" : "skill";
+  reject(kind === "save" || (args.damage === undefined && args.halfOnSave === undefined), "damage and halfOnSave belong to a saving throw (kind save).");
+  const call = Object.fromEntries(Object.entries({ formula: "1d20", reason: str(args.reason), actorRef: actor.id, visibility: "player", kind,
+    skill: args.skill, difficulty: args.difficulty, dc: args.dc, bonuses: args.bonuses, advantage: args.advantage,
+    advantageReason: args.advantageReason, damage: args.damage, halfOnSave: args.halfOnSave }).filter(([, value]) => value !== undefined)) as JsonObject;
+  // The probe: roll as the answer will run it, on a copy, with a fixed die (never shown, never kept).
+  const probe = roll(shadow.clone(), call, { ...ctx, checks: [], random: (min, max) => Math.max(min, Math.min(10, max - 1)) });
+  reject(probe.ok && probe.check, `${actor.name}'s check could not be read as a check of the player's.`,
+    "Name the skill as the sheet names it, a difficulty, and the hero as actorRef.");
+  const check = probe.check;
+  const askedCheck: AskedCheck = { id: stableGameplayId(ctx.input.operationId, "ask"), actorId: actor.id, actorName: actor.name, kind,
+    reason: str(args.reason), skill: args.skill !== undefined ? str(args.skill) || null : null, difficulty: check.difficulty ?? null,
+    dc: int(args.dc), modifier: check.modifier, addends: check.addends ?? [], advantage: check.advantage,
+    advantageReason: check.advantageReason ?? null, roll: call };
+  shadow.finished = true;
+  const meta: DmLoopMeta = { sceneKinds: [], spotlight: [actor.id], playerMoment: false, playerMomentReason: null, askedCheck };
+  const sign = check.modifier >= 0 ? "+" : "−";
+  const value: JsonObject = { asked: true, actor: actor.name, reason: askedCheck.reason, difficulty: askedCheck.difficulty, dc: askedCheck.dc,
+    modifier: check.modifier, modifierSource: str((probe.value as { modifierSource?: unknown }).modifierSource) || null,
+    note: "The turn ends here: the player rolls on the card, and the next turn starts with the result. Write nothing more now." };
+  // No player line: the card is the asked check itself (the public turn's `askedCheck`), never a chip beside it.
+  return { result: ok(value, `${actor.name}: check asked — ${askedCheck.reason} (${sign}${Math.abs(check.modifier)}${askedCheck.difficulty ? `, ${askedCheck.difficulty}` : askedCheck.dc !== null ? `, dc ${askedCheck.dc}` : ""}); the turn ends on it`), meta };
 }
 
 /** Fix S4 11v (one Inspiration rule — the DM had granted it by mood: twice in eight sessions, withheld on two natural
@@ -3054,6 +3100,7 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
     let executed: ExecutedTool;
     switch (call.name) {
       case "roll": executed = { result: roll(candidate, args, ctx) }; break;
+      case "ask_check": executed = askCheck(candidate, args, ctx); break;
       case "query_state": executed = { result: queryState(candidate, args) }; break;
       case "recall": executed = { result: recall(candidate, args) }; break;
       case "upsert_character": executed = { result: upsertCharacter(candidate, args, ctx) }; break;
