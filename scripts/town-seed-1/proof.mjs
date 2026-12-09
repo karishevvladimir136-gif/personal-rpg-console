@@ -66,7 +66,7 @@ const EXAMPLE = {
 const DRY_SEED = { settlement: { name: "Ironmouth Basin", is: "new", line: "A coal-and-canal port where the Iron river meets the estuary.", theme: "river_port", size: "medium",
   districts: [{ key: "q", name: "The Quays", side: "riverside" }, { key: "y", name: "Yard Row", side: "west" }, { key: "m", name: "Market Ward", side: "centre" }] },
 current: { district: "y", kind: "yard" },
-places: ["The Combine Office:office:y", "The Canal Basin:basin:q", "Gull Rock Lighthouse:lighthouse:q", "The Iron Bridge:bridge:m", "The Lamp and Anchor:inn:m", "Coal Market:market:m"]
+places: ["Brassward Office:office:y", "The Canal Basin:basin:q", "Gull Rock Lighthouse:lighthouse:q", "The Iron Bridge:bridge:m", "The Lamp and Anchor:inn:m", "Coal Market:market:m"]
   .map((row) => { const [name, kind, district] = row.split(":"); return { name, line: "", district, kind, near: "", basis: "landmark" }; }) };
 
 const record = { commit, dry, model: dry ? "stand-in" : `${OPUS.modelId} (${OPUS.reasoning})`, door: dry ? null : "OpenRouter pinned to Anthropic (merge-play-2-door.mjs)", steps: [] };

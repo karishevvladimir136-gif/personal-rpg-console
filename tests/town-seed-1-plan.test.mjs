@@ -79,7 +79,7 @@ test("TOWN_SEED_1 Part 2: the river port's places stand where they fit — the o
   const { snapshot } = townSeedSnapshot("port");
   const plan = planOf("port");
   const lot = (name) => plan.lots.find((row) => row.name === name);
-  const yard = lot("Number Four Yard"), office = lot("The Combine Office"), basin = lot("The Canal Basin"), inn = lot("The Lamp and Anchor"), market = lot("Coal Market");
+  const yard = lot("Number Four Yard"), office = lot("Brassward Office"), basin = lot("The Canal Basin"), inn = lot("The Lamp and Anchor"), market = lot("Coal Market");
   const road = lot("The Mines Road"), light = lot("Gull Rock Lighthouse"), bridge = lot("The Iron Bridge");
   assert.ok(gap(office.rect, yard.rect) <= 3, `the office by the yard (${gap(office.rect, yard.rect)} tiles)`);
   assert.ok(gap(yard.rect, basin.rect) <= 6, `the yard by the basin (${gap(yard.rect, basin.rect)} tiles)`);

@@ -1,10 +1,15 @@
 // TOWN_SEED_1 Part 3: how far a painting strayed from its plan ($0, pure). For every lot of the plan, the plan's own render
 // around the lot (the lot and two tiles round it, as edges) is looked for in the painting within ±10 tiles; the offset of
 // the best match (a little in favour of no offset, so a regular grid does not match the next block) is how far the stop's
-// place moved — more than two ruler squares (8 tiles) is a fail. The water: each plan tile's painted colour is sorted
-// into «water» or «land» by the nearer of the two means the plan's own water and land tiles give; the share of the plan's
-// water that stayed water and of the painted water that the plan has (and their overlap, IoU) say whether the river and
-// the basin are where the plan put them.
+// place moved — more than two ruler squares (8 tiles) is a fail. The water: each plan tile's painted colour is read as
+// «water» or «land» by its hue (waterTiles below); the share of the plan's water that stayed water and of the painted water
+// that the plan has (and their overlap, IoU) say whether the river and the basin are where the plan put them.
+// PLAY_4_LANDING_1 Part 3: the water was read by the nearer of the two mean colours (the plan's water tiles', its land
+// tiles') — darkness more than hue, so dark roofs read as water (the plan against itself scored 0.85–0.88) and a painting
+// with slate-grey roofs and grey-blue water failed with its water in place (Seedream's port, IoU 0.43). Now a tile is
+// water when its colour leans blue — its blue above the mean of its red and green, at a cyan-to-blue hue — by at least half
+// what the plan's own water tiles lean in this painting (never less than WATER_HUE.floor). Brightness does not enter it.
+// The floor (IoU ≥ 0.6) is unchanged.
 // MERGE_ROUND_2 decision 11: moved here from the stage's script (scripts/town-seed-1/drift.mjs re-exports it) so the app's
 // own painter is gated by the same check: a painting over the plan that moves a stop more than two cells (or loses the
 // water) fails and the town keeps its plan's render.
@@ -17,7 +22,31 @@ export type DriftPicture = { width: number; height: number; data: ArrayLike<numb
 type Box = { x: number; y: number; w: number; h: number };
 export type LotDrift = { name: string; kind: string; cell: { x: number; y: number }; still: number; match: number; moved: { tiles: { x: number; y: number }; cells: number };
   verdict: "kept" | "moved" | "unclear" };
-export type PlanDrift = { lots: LotDrift[]; water: { planTiles: number; kept: number; extra: number; iou: number; contrast: number } | null; moved: number; unclear: number; pass: boolean };
+/** `lean`: the median blue lean of the plan's water tiles in the painting; `contrast`: that less the land tiles' median. */
+export type PlanDrift = { lots: LotDrift[]; water: { planTiles: number; kept: number; extra: number; iou: number; contrast: number; lean: number } | null; moved: number; unclear: number; pass: boolean };
+/** The water's hue: a tile is water when its colour's hue is within [from, to] degrees (cyan to blue) and its blue lean is
+ * at least half the plan's water tiles' median lean, never under `floor` (0–255). */
+export const WATER_HUE = { from: 160, to: 260, floor: 6 } as const;
+/** How far a colour leans blue: its blue above the mean of its red and green. Grey, brown, red and green are ≤ 0 however
+ * dark or light they are. */
+export const blueLean = (rgb: ArrayLike<number>) => rgb[2] - (rgb[0] + rgb[1]) / 2;
+/** The hue in degrees (0 red, 120 green, 240 blue); -1 for a grey. */
+function hueOf(rgb: ArrayLike<number>): number {
+  const [r, g, b] = [rgb[0], rgb[1], rgb[2]], max = Math.max(r, g, b), c = max - Math.min(r, g, b);
+  if (c < 1e-6) return -1;
+  const h = max === r ? ((g - b) / c) % 6 : max === g ? (b - r) / c + 2 : (r - g) / c + 4;
+  return (h * 60 + 360) % 360;
+}
+const median = (list: number[]) => { const v = [...list].sort((a, b) => a - b); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : 0; };
+/** Which tiles of the painting read as water, by hue against the plan's water mask (`wet`, one flag a tile; `colours`, the
+ * painted mean colour of each tile in the same order). */
+export function waterTiles(colours: ArrayLike<number>[], wet: boolean[]): { painted: boolean[]; lean: number; contrast: number } {
+  const leans = colours.map(blueLean);
+  const lean = median(leans.filter((_, i) => wet[i])), dryLean = median(leans.filter((_, i) => !wet[i]));
+  const threshold = Math.max(WATER_HUE.floor, lean / 2);
+  const painted = colours.map((rgb, i) => { const h = hueOf(rgb); return leans[i] >= threshold && h >= WATER_HUE.from && h <= WATER_HUE.to; });
+  return { painted, lean, contrast: lean - dryLean };
+}
 
 /** A picture (RGBA rows) box-averaged to the map art's size. */
 export function toArt(picture: DriftPicture): Float32Array {
@@ -80,24 +109,18 @@ export function planDrift(plan: TownPlan, painting: DriftPicture): PlanDrift {
       // the plan's own picture still there at the lot (a strong match without moving) is kept, whatever matches elsewhere
       verdict: still >= 0.45 ? "kept" : best.raw < 0.12 ? "unclear" : cells > 2 ? "moved" : "kept" };
   });
-  // the water
-  const wet = (c: string) => c === TILE.water || c === TILE.basin;
+  // the water, by hue (waterTiles)
   const tileMean = (x: number, y: number) => { let r = 0, g = 0, b = 0; for (let yy = y * 4; yy < y * 4 + 4; yy++) for (let xx = x * 4; xx < x * 4 + 4; xx++) { const o = (yy * ART.width + xx) * 3; r += paintRgb[o]; g += paintRgb[o + 1]; b += paintRgb[o + 2]; } return [r / 16, g / 16, b / 16]; };
-  const means = { wet: [0, 0, 0, 0], dry: [0, 0, 0, 0] };
-  const cells: { wet: boolean; m: number[] }[] = [];
-  for (let y = 0; y < plan.rows; y++) for (let x = 0; x < plan.cols; x++) {
-    const c = plan.tiles[y][x], m = tileMean(x, y), key = wet(c) ? "wet" : "dry";
-    cells.push({ wet: wet(c), m });
-    for (let k = 0; k < 3; k++) means[key][k] += m[k];
-    means[key][3]++;
-  }
+  const colours: number[][] = [], wet: boolean[] = [];
+  for (let y = 0; y < plan.rows; y++) for (let x = 0; x < plan.cols; x++) { colours.push(tileMean(x, y)); wet.push(plan.tiles[y][x] === TILE.water || plan.tiles[y][x] === TILE.basin); }
+  const planTiles = wet.filter(Boolean).length;
   let water: PlanDrift["water"] = null;
-  if (means.wet[3] && means.dry[3]) {
-    const mw = means.wet.slice(0, 3).map((v) => v / means.wet[3]), md = means.dry.slice(0, 3).map((v) => v / means.dry[3]);
-    const d = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  if (planTiles && planTiles < wet.length) {
+    const read = waterTiles(colours, wet);
     let both = 0, planOnly = 0, paintOnly = 0;
-    for (const cell of cells) { const painted = d(cell.m, mw) < d(cell.m, md); if (cell.wet && painted) both++; else if (cell.wet) planOnly++; else if (painted) paintOnly++; }
-    water = { planTiles: means.wet[3], kept: round(both / means.wet[3]), extra: round(paintOnly / Math.max(1, both + paintOnly)), iou: round(both / (both + planOnly + paintOnly)), contrast: round(d(mw, md)) };
+    wet.forEach((isWet, i) => { const painted = read.painted[i]; if (isWet && painted) both++; else if (isWet) planOnly++; else if (painted) paintOnly++; });
+    water = { planTiles, kept: round(both / planTiles), extra: round(paintOnly / Math.max(1, both + paintOnly)), iou: round(both / (both + planOnly + paintOnly)),
+      contrast: round(read.contrast), lean: round(read.lean) };
   }
   const moved = lots.filter((row) => row.verdict === "moved").length, unclear = lots.filter((row) => row.verdict === "unclear").length;
   return { lots, water, moved, unclear, pass: moved === 0 && (!water || water.iou >= 0.6) };

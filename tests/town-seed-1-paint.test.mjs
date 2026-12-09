@@ -144,9 +144,10 @@ test("TOWN_SEED_1 Part 3: the drift check — the plan itself keeps every stop; 
     const kept = planDrift(plan, same);
     assert.equal(kept.pass, true, `${key}: the plan against itself passes`);
     assert.ok(kept.lots.every((lot) => lot.verdict === "kept"));
-    // the plan against itself: every water tile found; a few dark roofs read as water too (the check's floor is 0.6)
+    // the plan against itself: every water tile found, and (PLAY_4_LANDING_1 Part 3: water read by hue) no dark roof
+    // reads as water any more — 1.0, where the nearer-mean score gave 0.85–0.88
     assert.equal(kept.water.kept, 1, `${key}: the water is where the plan has it`);
-    assert.ok(kept.water.iou > 0.8);
+    assert.equal(kept.water.iou, 1);
     const moved = planDrift(plan, shift(same, 10, 3));
     assert.equal(moved.pass, false, `${key}: moved ten tiles across, three down — a fail`);
     assert.ok(moved.lots.filter((lot) => lot.verdict === "moved").length >= Math.ceil(plan.lots.length * 0.75), `${key}: most stops read as moved`);

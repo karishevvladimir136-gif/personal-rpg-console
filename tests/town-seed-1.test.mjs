@@ -36,7 +36,7 @@ export const RIVER_PORT_SEED = {
       { key: "h", name: "Chapel Hill", side: "uphill" }] },
   current: { district: "y", kind: "yard" },
   places: [
-    { name: "The Combine Office", line: "Where the coal combine pays its crews.", district: "y", kind: "office", near: "Number Four Yard", basis: "landmark" },
+    { name: "Brassward Office", line: "Where the Brassward pays its crews.", district: "y", kind: "office", near: "Number Four Yard", basis: "landmark" },
     { name: "The Canal Basin", line: "The black water where the barges turn.", district: "q", kind: "basin", near: "", basis: "story" },
     { name: "Gull Rock Lighthouse", line: "Its beam turns over the estuary every night.", district: "q", kind: "lighthouse", near: "", basis: "landmark" },
     { name: "The Iron Bridge", line: "The only road bridge over the river.", district: "m", kind: "bridge", near: "", basis: "landmark" },

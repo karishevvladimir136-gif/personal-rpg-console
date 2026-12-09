@@ -1,0 +1,425 @@
+{
+ "at": "2026-12-09T03:09:06.204Z",
+ "floor": 0.6,
+ "rows": [
+  {
+   "town": "port",
+   "painter": "the plan itself",
+   "file": null,
+   "final": true,
+   "old": {
+    "kept": 1,
+    "extra": 0.152,
+    "iou": 0.848
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 1,
+    "extra": 0,
+    "iou": 1,
+    "contrast": 99.666,
+    "lean": 48.59
+   },
+   "pass": {
+    "old": null,
+    "new": null
+   }
+  },
+  {
+   "town": "village",
+   "painter": "the plan itself",
+   "file": null,
+   "final": true,
+   "old": {
+    "kept": 1,
+    "extra": 0.118,
+    "iou": 0.882
+   },
+   "new": {
+    "planTiles": 545,
+    "kept": 1,
+    "extra": 0,
+    "iou": 1,
+    "contrast": 104.537,
+    "lean": 48.648
+   },
+   "pass": {
+    "old": null,
+    "new": null
+   }
+  },
+  {
+   "town": "market",
+   "painter": "the plan itself",
+   "file": null,
+   "final": true,
+   "old": {
+    "kept": 1,
+    "extra": 0.124,
+    "iou": 0.876
+   },
+   "new": {
+    "planTiles": 539,
+    "kept": 1,
+    "extra": 0,
+    "iou": 1,
+    "contrast": 104.473,
+    "lean": 48.643
+   },
+   "pass": {
+    "old": null,
+    "new": null
+   }
+  },
+  {
+   "town": "industrial",
+   "painter": "the plan itself",
+   "file": null,
+   "final": true,
+   "old": null,
+   "new": null,
+   "pass": {
+    "old": null,
+    "new": null
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/port-s0.5-v2.jpg",
+   "final": true,
+   "old": {
+    "kept": 0.993,
+    "extra": 0.183,
+    "iou": 0.812
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 0.983,
+    "extra": 0.004,
+    "iou": 0.979,
+    "contrast": 83.672,
+    "lean": 37.449
+   },
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "village",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/village-s0.5-v2.jpg",
+   "final": true,
+   "old": {
+    "kept": 0.994,
+    "extra": 0.158,
+    "iou": 0.838
+   },
+   "new": {
+    "planTiles": 545,
+    "kept": 0.982,
+    "extra": 0,
+    "iou": 0.982,
+    "contrast": 92.199,
+    "lean": 41.971
+   },
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "market",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/market-s0.5-v2.jpg",
+   "final": true,
+   "old": {
+    "kept": 0.987,
+    "extra": 0.256,
+    "iou": 0.737
+   },
+   "new": {
+    "planTiles": 539,
+    "kept": 0.957,
+    "extra": 0.01,
+    "iou": 0.949,
+    "contrast": 86.305,
+    "lean": 35.221
+   },
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "industrial",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/industrial-s0.5-v2.jpg",
+   "final": true,
+   "old": null,
+   "new": null,
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/port-s0.3-probe.jpg",
+   "final": false,
+   "old": {
+    "kept": 1,
+    "extra": 0.156,
+    "iou": 0.844
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 1,
+    "extra": 0,
+    "iou": 1,
+    "contrast": 92.779,
+    "lean": 45.357
+   },
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/port-s0.5-probe.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.995,
+    "extra": 0.183,
+    "iou": 0.813
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 0.983,
+    "extra": 0.004,
+    "iou": 0.979,
+    "contrast": 83.412,
+    "lean": 37.287
+   },
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/port-s0.6-probe.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.987,
+    "extra": 0.304,
+    "iou": 0.689
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 0.945,
+    "extra": 0.014,
+    "iou": 0.933,
+    "contrast": 74.211,
+    "lean": 30.293
+   },
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/port-s0.7-probe.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.967,
+    "extra": 0.449,
+    "iou": 0.541
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 0.904,
+    "extra": 0.121,
+    "iou": 0.803,
+    "contrast": 54.398,
+    "lean": 17.613
+   },
+   "moved": 1,
+   "pass": {
+    "old": false,
+    "new": false
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/port-s0.55.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.99,
+    "extra": 0.292,
+    "iou": 0.703
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 0.949,
+    "extra": 0.032,
+    "iou": 0.92,
+    "contrast": 70.469,
+    "lean": 27.596
+   },
+   "moved": 1,
+   "pass": {
+    "old": false,
+    "new": false
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/port-s0.55-v2.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.989,
+    "extra": 0.309,
+    "iou": 0.686
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 0.944,
+    "extra": 0.035,
+    "iou": 0.913,
+    "contrast": 73.895,
+    "lean": 28.895
+   },
+   "moved": 1,
+   "pass": {
+    "old": false,
+    "new": false
+   }
+  },
+  {
+   "town": "village",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/village-s0.55.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.998,
+    "extra": 0.187,
+    "iou": 0.812
+   },
+   "new": {
+    "planTiles": 545,
+    "kept": 0.938,
+    "extra": 0.01,
+    "iou": 0.929,
+    "contrast": 84.342,
+    "lean": 34.5
+   },
+   "moved": 2,
+   "pass": {
+    "old": false,
+    "new": false
+   }
+  },
+  {
+   "town": "village",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/village-s0.55-v2.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.998,
+    "extra": 0.22,
+    "iou": 0.779
+   },
+   "new": {
+    "planTiles": 545,
+    "kept": 0.938,
+    "extra": 0.01,
+    "iou": 0.929,
+    "contrast": 84.457,
+    "lean": 34.5
+   },
+   "moved": 1,
+   "pass": {
+    "old": false,
+    "new": false
+   }
+  },
+  {
+   "town": "market",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/market-s0.55.jpg",
+   "final": false,
+   "old": {
+    "kept": 0.987,
+    "extra": 0.178,
+    "iou": 0.813
+   },
+   "new": {
+    "planTiles": 539,
+    "kept": 0.918,
+    "extra": 0.024,
+    "iou": 0.898,
+    "contrast": 82.947,
+    "lean": 32.484
+   },
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "industrial",
+   "painter": "Z-Image Turbo",
+   "file": "docs/runs/town-seed-1/paintings/industrial-s0.55.jpg",
+   "final": false,
+   "old": null,
+   "new": null,
+   "moved": 0,
+   "pass": {
+    "old": true,
+    "new": true
+   }
+  },
+  {
+   "town": "port",
+   "painter": "Seedream 5.5 edit",
+   "file": "docs/runs/merge-round-2/painter/town-port-seedream.jpg",
+   "final": true,
+   "old": {
+    "kept": 0.741,
+    "extra": 0.488,
+    "iou": 0.435
+   },
+   "new": {
+    "planTiles": 819,
+    "kept": 0.985,
+    "extra": 0.001,
+    "iou": 0.984,
+    "contrast": 20.932,
+    "lean": 14.432
+   },
+   "moved": 0,
+   "pass": {
+    "old": false,
+    "new": true
+   }
+  }
+ ]
+}

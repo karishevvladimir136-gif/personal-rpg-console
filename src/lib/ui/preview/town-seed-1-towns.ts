@@ -45,7 +45,7 @@ export const TOWN_SEED_TOWNS: FixtureTown[] = [
       { key: "h", name: "Chapel Hill", side: "uphill" }],
     current: { name: "Number Four Yard", line: "Coal dust over the cranes and the crew board.", kind: "yard", district: "y", status: "visited" },
     places: [
-      { name: "The Combine Office", line: "Where the coal combine pays its crews.", kind: "office", district: "y", near: "Number Four Yard", status: "rumored" },
+      { name: "Brassward Office", line: "Where the Brassward pays its crews.", kind: "office", district: "y", near: "Number Four Yard", status: "rumored" },
       { name: "The Canal Basin", line: "The black water where the barges turn.", kind: "basin", district: "q", status: "rumored" },
       { name: "Gull Rock Lighthouse", line: "Its beam turns over the estuary every night.", kind: "lighthouse", district: "q", status: "rumored" },
       { name: "The Iron Bridge", line: "The only road bridge over the river.", kind: "bridge", district: "m", status: "rumored" },
