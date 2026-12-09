@@ -92,6 +92,8 @@ const KIND_WORDS: [PlaceKind, RegExp][] = [
   ["castle", /castle|keep|citadel|замок|крепост|кремл/u], ["manor", /manor|hall house|усадьб|поместь/u], ["tower", /tower|башн/u],
   ["park", /park|garden|сад|парк/u], ["yard", /\byard|staithe|двор/u], ["shop", /shop|store|лавк|магазин/u], ["house", /house|lodgings|cottage|дом|изба/u],
 ];
+/** Whether one word of a name is a kind word («Lighthouse», «Inn», «Bridge», «рынок»…). */
+export const isKindWord = (word: string): boolean => KIND_WORDS.some(([, words]) => words.test(word.toLocaleLowerCase()));
 /** A place's kind from its name (a place the DM added without the seed): the first word that names a kind; else a building. */
 export function kindFromName(name: string): PlaceKind {
   const lower = name.toLocaleLowerCase();

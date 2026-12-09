@@ -77,7 +77,9 @@ test("TOWN_SEED_1 Part 1: the answer is checked — districts, kinds, 6–10 pla
 
 test("TOWN_SEED_1 Part 1: «named» needs every distinctive word of the name; a stray «the» names nothing", () => {
   assert.equal(narrationNamesPlace("Across the water the Gull Rock lighthouse turns its beam.", "Gull Rock Lighthouse"), true);
-  assert.equal(narrationNamesPlace("The light on Gull Rock turns.", "Gull Rock Lighthouse"), false);
+  // MERGE_ROUND_2 decision 14 (TOWN_SEED_1's (b)): the kind word is not required — «Gull Rock» names the lighthouse
+  assert.equal(narrationNamesPlace("The light on Gull Rock turns.", "Gull Rock Lighthouse"), true);
+  assert.equal(narrationNamesPlace("The light on the rock turns.", "Gull Rock Lighthouse"), false);
   assert.equal(narrationNamesPlace("You walk past the lighthouse.", "The Lighthouse"), true);
   assert.equal(narrationNamesPlace("The rain comes on the wind.", "The Iron Bridge"), false);
   assert.equal(narrationNamesPlace("За мостом начинается Угольный рынок.", "Угольный рынок"), true);

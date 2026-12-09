@@ -15,7 +15,7 @@ export {
   placeChain, placeKnowledge, townOf,
 } from "./town-detail.ts";
 export type { SeedPlace, TownSeed, NoTown, PlaceKind, PlaceKnowledge, PlaceTown, SettlementTown, TownDetail, TownDistrict, TownSide, TownSize, TownTheme } from "./town-detail.ts";
-import { districtFromWords, kindFromName, PLACE_KINDS, SEED_MAX_PLACES, TOWN_SIDES, TOWN_SIZES, TOWN_THEMES, isSeededPlace, isSettlement, parentOf, placeChain, townOf,
+import { districtFromWords, isKindWord, kindFromName, PLACE_KINDS, SEED_MAX_PLACES, TOWN_SIDES, TOWN_SIZES, TOWN_THEMES, isSeededPlace, isSettlement, parentOf, placeChain, townOf,
   type NoTown, type SeedPlace, type TownSeed, type PlaceTown, type SettlementTown, type TownDistrict, type TownSize, type TownTheme } from "./town-detail.ts";
 
 /** Whether the place the hero stands in still waits for the seed's reading: none of it or its parents is a seeded
@@ -240,17 +240,40 @@ export function adoptTownPlaces(shadow: ShadowState): string[] {
 
 const STOP = new Set(["the", "of", "a", "an", "at", "on", "in", "by", "and", "to", "old", "new", "great", "little", "upper", "lower",
   "в", "на", "у", "и", "с", "за", "под", "над", "при", "старый", "старая", "старое", "новый", "новая", "новое", "большой", "малый"]);
-/** Whether the narration names the place: every distinctive word of its name (stem-matched), so «the lighthouse» names
- * «The Lighthouse» and «the light on Gull Rock» names «Gull Rock Light», while a stray «the» names nothing. */
-export function narrationNamesPlace(narration: string, name: string): boolean {
-  const words = name.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 3 && !STOP.has(word));
+const nameWords = (name: string) => name.split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 3 && !STOP.has(word.toLocaleLowerCase()));
+const stemOf = (word: string) => { const w = word.toLocaleLowerCase(); return w.length >= 6 ? w.slice(0, -2) : w.length >= 4 ? w.slice(0, -1) : w; };
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** The word starts a sentence: nothing before it but the text's start or a sentence's end (quotes and dashes skipped). */
+const sentenceStart = (narration: string, at: number) => /(^|[.!?…:\n])[\s«»"“”„'‘’()\[\]—–-]*$/u.test(narration.slice(0, at));
+/** The capitalised words of the narration that do not start a sentence: the ones it uses as names. */
+function namedWords(narration: string): string[] {
+  const out: string[] = [];
+  for (const match of narration.matchAll(/(?<![\p{L}\p{N}])\p{Lu}[\p{L}\p{N}]*/gu))
+    if (match[0].length >= 3 && !STOP.has(match[0].toLocaleLowerCase()) && !sentenceStart(narration, match.index!)) out.push(match[0]);
+  return out;
+}
+const said = (text: string, word: string, capital: boolean) =>
+  new RegExp(`(^|[^\\p{L}])${capital ? escape(word[0]!.toLocaleUpperCase()) + escape(stemOf(word).slice(1)) : escape(stemOf(word))}`, "u")
+    .test(capital ? text : text.toLocaleLowerCase());
+
+/** Whether the narration names the place (MERGE_ROUND_2 decision 14 = TOWN_SEED_1's (b) + (c)):
+ * - every distinctive word of its name (stem-matched), so «the lighthouse» names «The Lighthouse»;
+ * - or every distinctive word but the kind words, said as a name (capitalised, one of them past a sentence's start),
+ *   so «the lamp on Gull Rock» names «Gull Rock Lighthouse» while «Coal barges…» does not name «Coal Exchange»;
+ * - or a capitalised short form, not starting a sentence, that is a word of this name and of no other place of the
+ *   town (`others`: the settlement and its other places), so «The Rock's lit» names «Gull Rock Lighthouse».
+ * A stray «the» names nothing. */
+export function narrationNamesPlace(narration: string, name: string, others: readonly string[] = []): boolean {
+  const words = nameWords(name);
   if (!words.length) return false;
-  const lower = narration.toLocaleLowerCase();
-  return words.every((w) => {
-    const stem = w.length >= 6 ? w.slice(0, -2) : w.length >= 4 ? w.slice(0, -1) : w;
-    const escaped = stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    return new RegExp(`(^|[^\\p{L}])${escaped}`, "u").test(lower);
-  });
+  if (words.every((word) => said(narration, word, false))) return true;
+  const asNames = namedWords(narration).map((word) => word.toLocaleLowerCase());
+  const namesWord = (named: string, word: string) => named.startsWith(stemOf(word));
+  const proper = words.filter((word) => !isKindWord(word));
+  if (proper.length && proper.length < words.length && proper.every((word) => said(narration, word, true))
+    && proper.some((word) => asNames.some((named) => namesWord(named, word)))) return true;
+  const elsewhere = others.flatMap(nameWords);
+  return asNames.some((named) => words.some((word) => namesWord(named, word)) && !elsewhere.some((word) => namesWord(named, word)));
 }
 
 /** After a turn: every heard-of place of a seeded settlement whose name the narration says becomes «named» (known).
@@ -264,7 +287,9 @@ export function lightNamedPlaces(shadow: ShadowState, before: Pick<CampaignSnaps
     const old = was.get(place.id);
     if (place.status !== "rumored" || !isSeededPlace(townOf(place))) continue;
     if (!seededNow.has(place.id) && (!old || old.revision !== place.revision)) continue;
-    if (!narrationNamesPlace(narration, place.name)) continue;
+    const parent = parentOf(place);
+    const town = shadow.snapshot.locations.filter((row) => row.id !== place.id && (row.id === parent || (parent && parentOf(row) === parent)));
+    if (!narrationNamesPlace(narration, place.name, town.map((row) => row.name))) continue;
     shadow.apply({ family: "locations", id: place.id, expectedRevision: place.revision, values: { status: "known" } });
     lit.push(place.name);
   }

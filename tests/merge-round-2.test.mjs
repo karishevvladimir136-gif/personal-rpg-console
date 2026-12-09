@@ -75,3 +75,38 @@ test("decision 1: a Russian campaign on Russian instructions reads the Russian l
     assert.doesNotMatch(layer1, /Регистр рассказа|Speech: neutral English/u);
   } finally { await ru.f.db.close(); }
 });
+
+// ---- decision 14: a place lights «named» on a unique short name (TOWN_SEED_1's (b) + (c)) ----------------------------
+
+test("decision 14: the proof's three lines name «Gull Rock Lighthouse» — the full name, «Gull Rock» without the kind word, «the Rock» as the town's one Rock", async () => {
+  const { narrationNamesPlace } = await import("../src/lib/gameplay/dm-loop/town-seed.ts");
+  // TOWN_SEED_1's proof town: the settlement, the party's yard and the eight seeded places (docs/runs/town-seed-1/proof)
+  const town = ["Ironmouth", "Number Four Yard", "Coal Exchange", "Gull Rock Lighthouse", "Ironmouth Lock", "Ironmouth Market Square",
+    "Ironmouth Railway Viaduct", "Ironmouth Road", "St Cuthbert's Church", "The Anchor Inn"];
+  const others = (name) => town.filter((row) => row !== name);
+  const lines = [
+    "Beyond the lock gates the river runs toward the estuary; the railway viaduct crosses the skyline upstream, and far out at the mouth the Gull Rock lighthouse is beginning to show its light.",
+    "Out past the lock gates the tide is on the turn, and far down the estuary the lamp on Gull Rock flickers into life.",
+    "The Rock's lit, so the tide's coming in.",
+  ];
+  for (const line of lines) {
+    assert.equal(narrationNamesPlace(line, "Gull Rock Lighthouse", others("Gull Rock Lighthouse")), true, line);
+    // nothing else of the town lights from these lines: «lock gates», «railway viaduct», «Ironmouth» are not unique names
+    for (const name of town.slice(2).filter((row) => row !== "Gull Rock Lighthouse"))
+      assert.equal(narrationNamesPlace(line, name, others(name)), false, `${name} ← ${line}`);
+  }
+  // (b) without (c): the words left after the kind word must be said as a name, so a common word lights nothing
+  assert.equal(narrationNamesPlace("Coal barges wait in the basin; the coal dust is everywhere.", "Coal Exchange", others("Coal Exchange")), false);
+  assert.equal(narrationNamesPlace("The clerk runs off toward the Exchange.", "Coal Exchange", others("Coal Exchange")), true, "a unique capitalised short form");
+  // (c) only when unique: a second Rock in the town and «the Rock» names neither
+  const rocks = [...town, "Rock Street"];
+  assert.equal(narrationNamesPlace(lines[2], "Gull Rock Lighthouse", rocks.filter((row) => row !== "Gull Rock Lighthouse")), false);
+  assert.equal(narrationNamesPlace(lines[2], "Rock Street", rocks.filter((row) => row !== "Rock Street")), false);
+  // a word that starts a sentence is not taken for a name
+  assert.equal(narrationNamesPlace("Rock and rain, all the way down.", "Gull Rock Lighthouse", others("Gull Rock Lighthouse")), false);
+  // the strict rule still holds as before
+  assert.equal(narrationNamesPlace("You walk past the lighthouse.", "The Lighthouse"), true);
+  assert.equal(narrationNamesPlace("The rain comes on the wind.", "The Iron Bridge"), false);
+  assert.equal(narrationNamesPlace("За мостом начинается Угольный рынок.", "Угольный рынок"), true);
+  assert.equal(narrationNamesPlace("Баржи ждут у Угольного.", "Угольный рынок", ["Железный мост"]), true, "RU: the kind word dropped, said as a name");
+});
