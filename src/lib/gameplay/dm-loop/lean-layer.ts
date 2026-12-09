@@ -8,6 +8,7 @@
 import type { RuntimeSource } from "../server-contracts.ts";
 import { narrationRegister } from "./narration-register.ts";
 import { parseDmOptions } from "./options.ts";
+import { fightLines } from "../../fight/layer.ts";
 
 export const LEAN_LAYER_EN = "Write in plain, clear English that anyone can follow on the first read. Use no metaphors, no idioms and no flourishes. Say directly what the hero sees, hears and does. Keep the sentences short. When people speak, they speak in whole sentences, with a subject and a verb. Numbers go on the card, never in the prose.";
 
@@ -26,10 +27,11 @@ export const CHECK_TURN_LINES_EN = "When the outcome is uncertain and failure wo
 export const CHECK_TURN_LINES_RU = "Когда исход неясен и неудача что-то значит, попроси проверку и остановись: бросает игрок, а исход ты скажешь в следующем ходу. Ходы короткие: проверка режет ход на две короткие половины, и половина с исходом — один-два абзаца. Ложь стражнику, подъём под дождём, прочесть лицо незнакомца — проверки. Что ясно — просто скажи: незапертая дверь, пройти через двор. Что на виду, говори вещами: материал, размер, метка; что требует броска — после броска. Без усилителей и без нарядных хвостов: факт стоит сам по себе.";
 
 /** The lean layer in the instructions' language: the Russian text for Russian instructions; otherwise the English text
- * naming the campaign's language (an English campaign reads the measured words exactly), then the check-turn lines. */
+ * naming the campaign's language (an English campaign reads the measured words exactly), then the check-turn lines and
+ * FIGHT_FEEL_1's fight lines (`src/lib/fight/layer.ts`). */
 export function leanLayer(language: "Russian" | "English", ru: boolean): string {
-  if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU}`;
-  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN}`;
+  if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${fightLines(true)}`;
+  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN} ${fightLines(false)}`;
 }
 
 /** The measurement's way back to the layer as it was before decision 1 (the register block, the voice layer, the speech

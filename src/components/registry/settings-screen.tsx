@@ -21,6 +21,7 @@ import { readImageAsDataUrl } from "@/lib/ui/pictures-client";
 import { activeStyle, DEFAULT_TIER_MODELS, modelForTier, PICTURE_MODELS, pictureCostUsdMicros, pictureModel, STYLE_PRESETS, stylePreset, styleTextFor, styleVersions, type PictureAutopilot, type PictureSettings, type PictureTier, type PublicPicture } from "@/lib/visual-frame/pictures";
 import { usePictures } from "./live-frames";
 import { effortLabel } from "@/lib/ui/effort";
+import { FIGHT_SETTING_WORDS as FW, type FightMode } from "@/lib/fight/options";
 import { useChrome, useDmSettings, type CampaignScreenId } from "./shell";
 import { useAutopilot } from "./visual-autopilot";
 import { MusicBlock } from "./music-settings";
@@ -420,6 +421,14 @@ export function RegistrySettings({ data, more, preview }: {
                     hint={c("Выключено (по умолчанию): речь — нейтральный английский, целыми фразами, без диалектных сокращений («I'll not», «half seven») и оборотов эпохи. Включено: у говорящих бывают немногие приметы британской речи того времени, и в ход идут образцы голоса с говором.",
                       "Off (the default): speech is neutral English in whole sentences — no dialect contractions («I'll not», «half seven»), no period idiom. On: speakers may carry a few marks of period British speech, and the voice samples in dialect are used.")}
                     checked={!!current?.options.periodBritish} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { periodBritish: value } })} />
+                  {/* FIGHT_FEEL_1 items 14–15 (src/lib/fight/options.ts): the mode when the party falls, and the killing blow's ask. */}
+                  <span className={r.eyebrow}>{c(...FW.modeTitle)}</span>
+                  <Segmented label={c(...FW.modeTitle)} value={current?.options.fightMode ?? "saves"} disabled={saving || !current || !!chrome?.href}
+                    options={[{ value: "saves", label: c(...FW.saves) }, { value: "heroic", label: c(...FW.heroic) }]}
+                    onChange={(value) => void saveDepth({ options: { fightMode: value as FightMode } })} />
+                  <p className={r.note} style={{ margin: 0 }}>{c(...FW.modeHint)}</p>
+                  <Switch title={c(...FW.killingBlowTitle)} hint={c(...FW.killingBlowHint)}
+                    checked={current?.options.killingBlow !== false} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { killingBlow: value } })} />
                 </div>
                 <Switch title={c("Показывать мне тайны ведущего", "Show me the DM's secrets")} hint={c("Открывает тайный слой в «Для владельца → Что видит ведущий»: досье, заметки, планы. Это спойлеры. По умолчанию выключено.", "Opens the private layers in «For the owner → What the DM sees»: the dossier, notes, plans. These are spoilers. Off by default.")}
                   checked={!!current?.options.secretsVisible} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { secretsVisible: value } })} />

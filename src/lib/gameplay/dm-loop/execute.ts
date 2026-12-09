@@ -41,6 +41,7 @@ import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
 import type { AskedCheck } from "../asked-check.ts";
+import { withFight, type FightContext } from "../../fight/hooks.ts";
 
 export type ToolContext = {
   input: TurnInput;
@@ -3101,6 +3102,10 @@ export function storyMinuteOf(call: { id: string; name: string }, calls: readonl
   return later > 0 ? clock - later : null;
 }
 
+/** FIGHT_FEEL_1: the fight layer's view of the turn (src/lib/fight/hooks.ts). */
+const fightContext = (ctx: ToolContext): FightContext => ({ language: ctx.language, operationId: ctx.input.operationId, random: ctx.random, receipts: ctx.receipts,
+  dungeonLocations: ctx.dungeon?.levels.map((level) => level.locationId) ?? [] });
+
 /** Run one call. Shadow mutations of a rejected call are discarded. */
 export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx: ToolContext): ExecutedTool {
   if (ctx.toolCalls >= turnCallCap(ctx.limits))
@@ -3111,7 +3116,8 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
     const args = parseArgs(call.name, call.arguments);
     let executed: ExecutedTool;
     switch (call.name) {
-      case "roll": executed = { result: roll(candidate, args, ctx) }; break;
+      // FIGHT_FEEL_1: roll, resource, rest and combat run inside the fight layer's hook (src/lib/fight/hooks.ts withFight).
+      case "roll": executed = { result: withFight(candidate, call, args, fightContext(ctx), () => roll(candidate, args, ctx), (a) => combatTool(candidate, a, ctx)) }; break;
       case "ask_check": executed = askCheck(candidate, args, ctx); break;
       case "query_state": executed = { result: queryState(candidate, args) }; break;
       case "recall": executed = { result: recall(candidate, args) }; break;
@@ -3121,13 +3127,13 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "move_party": executed = { result: moveParty(candidate, args, ctx) }; break;
       case "item": executed = { result: itemTool(candidate, args, ctx) }; break;
       case "money": executed = { result: moneyTool(candidate, args, ctx) }; break;
-      case "resource": { const result = resourceTool(candidate, args, ctx); const counter = liveCounterOf(candidate, args); executed = { result, ...(counter ? { counter } : {}) }; break; }
+      case "resource": { const result = withFight(candidate, call, args, fightContext(ctx), () => resourceTool(candidate, args, ctx), (a) => combatTool(candidate, a, ctx)); const counter = liveCounterOf(candidate, args); executed = { result, ...(counter ? { counter } : {}) }; break; }
       case "quest": executed = { result: questTool(candidate, args, ctx) }; break;
       case "advance_time": executed = { result: advanceTime(candidate, args, ctx) }; break;
-      case "rest": executed = { result: restTool(candidate, args, ctx) }; break;
+      case "rest": executed = { result: withFight(candidate, call, args, fightContext(ctx), () => restTool(candidate, args, ctx), (a) => combatTool(candidate, a, ctx)) }; break;
       case "note_character": executed = { result: noteCharacter(candidate, args, ctx) }; break;
       case "note_world": executed = { result: noteWorld(candidate, args) }; break;
-      case "combat": executed = { result: combatTool(candidate, args, ctx) }; break;
+      case "combat": executed = { result: withFight(candidate, call, args, fightContext(ctx), () => combatTool(candidate, args, ctx), (a) => combatTool(candidate, a, ctx)) }; break;
       case "holding": executed = { result: holdingTool(candidate, args, ctx) }; break;
       case "dungeon": { const done = dungeonTool(candidate, args, ctx); executed = { result: ok(done.value as unknown as JsonObject, done.summary) }; break; }
       case "finish_turn": executed = finishTurn(candidate, args, ctx); break;

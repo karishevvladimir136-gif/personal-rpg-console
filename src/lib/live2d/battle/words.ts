@@ -4,7 +4,7 @@
 
 export const CONDITION_RU: Readonly<Record<string, string>> = {
   dying: "при смерти", unconscious: "без сознания", concentrating: "концентрируется", surprised: "застигнут врасплох",
-  fled: "бежал", surrendered: "сдался", hidden: "скрыт", prone: "лежит", paralysed: "парализован", paralyzed: "парализован",
+  fled: "бежал", surrendered: "сдался", broken: "дрогнул", hidden: "скрыт", prone: "лежит", paralysed: "парализован", paralyzed: "парализован",
   poisoned: "отравлен", frightened: "напуган", grappled: "схвачен", restrained: "опутан", stunned: "оглушён",
   blinded: "ослеплён", deafened: "оглох", invisible: "невидим", incapacitated: "недееспособен", dead: "мёртв",
   // Fix S3-accept Г3: the effects the 5e rules module counts in the AC.

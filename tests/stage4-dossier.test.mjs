@@ -487,6 +487,9 @@ test("tool descriptions stay compact: twenty tools, their descriptions under 6k 
   // e43b4f8e, 17 493 / 16 065 with them (+577 / +522).
   // PLAYTEST_MODEL_1 Part 0: WORLD_1 and CHECK_TURN_1 together on claude/play-4 — 17 604 / 16 176; the ceilings keep the
   // margin of about 500.
-  assert.ok(estimateTokens(openai) < 18100, `openai tool schema ${estimateTokens(openai)} tokens`);
-  assert.ok(estimateTokens(anthropic) < 16680, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
+  // FIGHT_FEEL_1: the combat tool's fight words (telegraph, plan; the start's objective, plan, clocks, reinforcements, the
+  // budget's kind; the hp row's scores, traits, CR, villain actions and the DM's overrules) — 18 555 / 16 989 at
+  // 1e0bb61c + the stage (+951 / +813); the ceilings keep the margin of about 500.
+  assert.ok(estimateTokens(openai) < 19050, `openai tool schema ${estimateTokens(openai)} tokens`);
+  assert.ok(estimateTokens(anthropic) < 17490, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
 });

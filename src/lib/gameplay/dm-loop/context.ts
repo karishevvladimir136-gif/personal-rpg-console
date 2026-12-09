@@ -25,6 +25,7 @@ import type { RuntimeSource } from "../server-contracts.ts";
 import type { Entity, PublicProfile, Quest } from "../../persistence/contracts.ts";
 import { battlefield } from "./battlefield.ts";
 import { dungeonPart } from "../../live2d/dungeon/context-part.ts";
+import { fightPart } from "../../fight/context-part.ts";
 import { cardForRole, pinnedCraftForStage, type ContextCard } from "../dm-craft-context.ts";
 import { tableNotesOf, tableNotesText } from "./table-notes.ts";
 import { clockLine, currentActNumber } from "./clock.ts";
@@ -833,7 +834,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const pureSimulation = parseDmOptions(source.dmOptions).pureSimulation;
   const contentPart: Budgeted = { text: pureSimulation ? "" : contentTail(source, snapshot.settings.values.language === "ru"), dropped: [], used: 0 };
   const tailParts = [peopleModels(source, input, models), journal(source, "open"), tableNotes(source), privateSecrets(source, input), contentPart, offScreenPlans(source),
-    playerLikes(source), attentionLedger(source, ledger), battlefield(source), dungeonPart(source)];
+    playerLikes(source), attentionLedger(source, ledger), battlefield(source), fightPart(source), dungeonPart(source)];
   const living = stableParts.map((part) => part.text).filter(Boolean).join("\n\n")
     || "No dossier yet. Start it as the story needs: note_character for people who matter, note_world for secrets and plans, quest for the journal.";
   const tailBase = tailParts.map((part) => part.text).filter(Boolean).join("\n\n")
