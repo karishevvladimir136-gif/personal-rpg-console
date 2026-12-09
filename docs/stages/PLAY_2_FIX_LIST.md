@@ -518,6 +518,18 @@ words is worse than no map** — ours is drawn from the records (the plan, the h
 painter over our own sketch), and what the records do not hold is not drawn. When the painter cannot hold the
 sketch, the engine's drawing stands (WORLD_1's answer); when nothing is known, fog, not invention.
 
+### K-add 8, 12-08 22:07 — F&F's picture of the moment: «это прям то, что в тексте» → SCENE_MOMENT
+The owner on F&F's tunnel picture: «супер консистенси изображения — это прям то, что в тексте; модель Sunburst, но
+они его правильно кормят». Everything the turn names is in the picture — four lights, cobwebs, puddles, the oak door
+with black iron bands ajar, red light from the crack, the boots' silhouette behind it, Karlach's back to the wall
+with the greataxe, the bullywug casting — and the faces are the portraits'. The feed, not the model: the turn's
+narration whole + the party's portraits as references + the style. Ours paints the *place* (§0: the Scene is the
+state of the place) and a *moment* only on «Compose a picture» (PICTURE_COMPOSER_1); whether the composer gets the
+turn's text verbatim — not checked. **SCENE_MOMENT** (after the playtest; Seedream $0.054 a picture): (1) the moment
+painter is fed the turn's narration whole, the portraits, the style picture; (2) the measure is the pins' kind —
+things named in the text found in the picture / of; (3) when to paint by itself: a turn with a check, a fight, a new
+door or a new face — not every turn; the place picture stays as it is.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
