@@ -91,6 +91,9 @@ export type FeedbackResult = {
   withdrawChecks?: { id: string; reason: string | null }[];
   /** FIX_S4 item 1: a fact of the hero's story settled in this out-of-game exchange (pinned as an owner fact). */
   tableFact?: string | null;
+  /** PLAY_4_FIXES_2 item 2: the player asked out of game to take back their last turn — what is undone, in the DM's words;
+   * after this answer commits, the server loads the save from before that turn (`rpg_rewind`). */
+  rewind?: string | null;
 };
 export type ProviderUsage = {
   model: string;
@@ -425,6 +428,8 @@ export type TurnDependencies = {
   withdrawChecks?: (input: TurnInput, requests: { id: string; reason: string | null }[]) => Promise<unknown>;
   /** FIX_S4 item 1: the fact an out-of-game answer settled, pinned before the answer commits (never fails it). */
   pinTableFact?: (input: TurnInput, fact: string) => Promise<unknown>;
+  /** PLAY_4_FIXES_2 item 2: the rewind an out-of-game answer asked for, after the answer commits (never fails it). */
+  rewindTurn?: (input: TurnInput, note: string) => Promise<unknown>;
 };
 export type ModelBudget = {
   model: string;

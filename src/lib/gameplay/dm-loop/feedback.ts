@@ -26,6 +26,14 @@ const FEEDBACK_INSTRUCTIONS = `This is an out-of-game question or feedback from 
 FIX_S4 item 1 — a fact settled here: when this exchange settles a fact of the hero's story (the owner says what his hero said, did or is; you state a fact about the hero and the owner agrees), add "tableFact": "that fact in one line, in the campaign language" — it becomes an owner-pinned fact you see in every turn after, and the owner sees it pinned; otherwise leave it out. Never a secret, never a guess, never something the owner disputes.
 Rules for teachingCandidate: campaign_style changes one to three of the seven fields and leaves the rest null; global_craft is only for a lesson the player explicitly wants for every campaign, must contain no campaign names, facts, secrets or identifiers, and keeps guidance under 1600 characters per language. When unsure, teachingCandidate is null. Nothing here takes effect until the owner approves it.`;
 
+/** PLAY_4_FIXES_2 item 2: the rewind line of the instructions (out-of-game questions only). */
+export const REWIND_INSTRUCTION = `A take-back: when the player asks to take back their last turn (it did not do what they meant: «take it back», «rewind», «undo that»), add "rewind": "what is undone, in a few words" to your JSON and say in your answer that it is taken back. The server then loads the save from before that turn: the clock, the places, the journal and the things go back with it. Never narrate the undone turn again from memory.`;
+export function parseRewind(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const line = value.replace(/\s+/g, " ").trim().slice(0, 300);
+  return line.length >= 3 ? line : null;
+}
+
 const signed = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n)}`;
 
 /** The waiting cards in the answer's context, and the one field that may withdraw them (null: no card waits). */
@@ -81,7 +89,7 @@ export function loopFeedbackProvider(model: DmModel, effort: DmEffort, base: DmP
       // Fix S4 run 1: an out-of-game question while a card waits sees the waiting cards (never on Teach DM).
       const cards = input.mode === "ooc" ? waitingCardsBlock(source.runtime.turns) : null;
       const waitingIds = new Set(input.mode === "ooc" ? waitingCardsOf(source.runtime.turns).map(({ check }) => check.id) : []);
-      const system: DmSystemBlock[] = [...prefix, { text: `${now.text}\n\n${FEEDBACK_INSTRUCTIONS}${cards ? `\n\n${cards}` : ""}`, cache: false }];
+      const system: DmSystemBlock[] = [...prefix, { text: `${now.text}\n\n${FEEDBACK_INSTRUCTIONS}${input.mode === "ooc" ? `\n${REWIND_INSTRUCTION}` : ""}${cards ? `\n\n${cards}` : ""}`, cache: false }];
       const messages: DmMessage[] = [{ role: "user", text: `Player (out of game): ${input.input}` }];
       const started = performance.now();
       let text = "";
@@ -98,13 +106,15 @@ export function loopFeedbackProvider(model: DmModel, effort: DmEffort, base: DmP
       catch { parsed = { narration: text.trim().slice(0, 6000) || "…", guidanceProposal: null, teachingCandidate: null }; }
       // The withdrawals are this runtime's own field: read apart from the shared feedback schema, checked against the
       // cards that wait now (the server checks them once more when it records them).
-      const { withdrawChecks: named, tableFact: fact, ...rest } = parsed && typeof parsed === "object" && !Array.isArray(parsed)
-        ? parsed as Record<string, unknown> : { withdrawChecks: undefined, tableFact: undefined };
+      const { withdrawChecks: named, tableFact: fact, rewind: rewound, ...rest } = parsed && typeof parsed === "object" && !Array.isArray(parsed)
+        ? parsed as Record<string, unknown> : { withdrawChecks: undefined, tableFact: undefined, rewind: undefined };
       const withdrawals = parseWithdrawals(named, waitingIds);
       // FIX_S4 item 1: a fact of the hero's story settled out of game (out-of-game questions only, never Teach DM).
       const tableFact = input.mode === "ooc" ? parseTableFact(fact) : null;
+      // PLAY_4_FIXES_2 item 2: a take-back, out-of-game questions only (never Teach DM, never while a card waits).
+      const rewind = input.mode === "ooc" && !waitingIds.size ? parseRewind(rewound) : null;
       const output: FeedbackResult = { ...parseFeedback(parsed && typeof parsed === "object" && !Array.isArray(parsed) ? rest : parsed),
-        ...(withdrawals.length ? { withdrawChecks: withdrawals } : {}), ...(tableFact ? { tableFact } : {}) };
+        ...(withdrawals.length ? { withdrawChecks: withdrawals } : {}), ...(tableFact ? { tableFact } : {}), ...(rewind ? { rewind } : {}) };
       return { output, usage: { model: model.modelId, inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, calls: 1,
         latencyMs: Math.round(performance.now() - started), cachedInputTokens: usage.cacheReadTokens, reasoningTokens: usage.reasoningTokens ?? undefined } };
     },

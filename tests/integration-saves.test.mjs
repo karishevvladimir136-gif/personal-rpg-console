@@ -81,6 +81,8 @@ const NEW_MIGRATIONS = [
   "202612101502_play_4_landing_1_live2d_saves.sql",
   // CHECK_TURN_1: the open check in the turn's records (the public turn's projection carries it).
   "202612110101_check_turn_1_ask.sql",
+  // PLAY_4_FIXES_2 item 2: a rewind point after every committed dm-loop game turn; rpg_rewind loads the one before a turn.
+  "202612120101_play_4_fixes_2_rewind.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);

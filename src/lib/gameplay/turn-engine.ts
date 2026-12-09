@@ -175,6 +175,9 @@ async function execute(
       const waiting = source.runtime.turns.some((turn) => turn.id !== input.operationId && turn.status === "awaiting_confirmation");
       if (input.mode === "ooc" && dependencies.pinTableFact && checkpoint.feedback.tableFact && committed.status === "committed" && !waiting)
         await dependencies.pinTableFact(input, checkpoint.feedback.tableFact).catch(() => {});
+      // PLAY_4_FIXES_2 item 2: «take it back» goes through the saves — after the answer, never while a card waits.
+      if (input.mode === "ooc" && dependencies.rewindTurn && checkpoint.feedback.rewind && committed.status === "committed" && !waiting)
+        await dependencies.rewindTurn(input, checkpoint.feedback.rewind).catch(() => {});
       return committed;
     }
     const logic = await dependencies.prepareWorldLogic?.(
