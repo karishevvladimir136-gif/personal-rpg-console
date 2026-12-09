@@ -474,6 +474,12 @@ next turn; (k) carries it, and the probe counts «asked for a check at the right
 a toast — not the object. One CSS/SVG component, $0, in the polish after the playtest, as one chain with the check
 that ends the turn: the DM asks → the card with the bonus and the Roll button → the die spins, stops, the number, a
 flash on 20 and 1 → the outcome next turn. Reduced-motion honoured; numbers on the card, never in the prose.
+**→ `CHECK_TURN_1.md` (18:14, ≤ $4, from play-4 after the merge, before the playtest).** The owner: «соберём поправки
+после мерджа… это сильно влияет на качество игры… ходы меньше, но чётко заканчиваются на проверке… броски разных
+кубиков, чтобы кубик был соответствен по форме… анимация у нас устаревшая… проверки чаще и к месту». One stage: the
+turn ends on the check and the player rolls (the refusal kept as the net); the die as an object by shape, d4–d100,
+with its tumble and the crit flash; the when-to-ask rule in the layer (the Basic Rules: a chance of failure and an
+uncertain outcome; fail forward) and its count before/after; the language re-scored so the form holds.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
