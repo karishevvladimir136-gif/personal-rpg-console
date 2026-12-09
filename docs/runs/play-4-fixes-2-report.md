@@ -128,7 +128,22 @@ Screens:
 PLAY_4_LANDING_1 Part 5's checks (MERGE_ROUND_2 Part 4's list), against the built app on an isolated port with no
 `.env.local`:
 
-STAGE_CHECKS
+| Check | Result | As before |
+|---|---|---|
+| MAPS_2 (`scripts/maps-2/check.mjs`) | MAPS2_RESULT | 24/24 |
+| MAPS_2 tokens (dry) | OK (constable, dock hand, cutthroat, wolf) | OK |
+| Wizard | 27/27 | 27/27 |
+| Sheet | 15/15 | 15/15 |
+| Face chip | 17/17 | 17/17 |
+| TOWN_SEED_1, and painted | 29/29, 37/37 | 29/29, 37/37 |
+| Picture composer | 24/24 | 24/24 |
+| VIEWS_1 | 46/46 | 46/46 |
+| FIX_PLAY_1 | 10/10 | 10/10 |
+| MERGE_PLAY_2 town | 11/11 | 11/11 |
+| WORLD_1 | all passed (16/16) | 16/16 |
+| CHECK_TURN_1's screens | 10/10 | 10/10 |
+| MERGE_PLAY_2B under SwiftShader | Part 3 20/21: the grid split's Enter is slower than the check's 5 s wait. Part 1: a click timed out (30 s). Part 2: **15/15** | Part 3 20/21; Parts 1–2 timed out on clicks |
+| `gl-check --compare e43b4f8e` (SwiftShader) | All 9 programs **same pixels** | same pixels |
 
 ## Migrations
 
