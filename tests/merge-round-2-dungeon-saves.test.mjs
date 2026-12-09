@@ -38,7 +38,11 @@ const versions = async (f, cid) => ({
 test("decision 13: a save on level 1, more exploration and level 2, then the load — fog and level as at the save; a save before the mine has no level; each timeline reads its own line", async () => {
   const f = await fixture();
   try {
-    assert.equal(f.files.at(-1), MIGRATION, "the migration sorts last");
+    // CHECK_TURN_1: a later additive migration may follow (202612110101 wraps the public turn's projection); none after
+    // this one touches the saves or the dungeon.
+    assert.ok(f.files.includes(MIGRATION), "the migration is applied");
+    for (const later of f.files.slice(f.files.indexOf(MIGRATION) + 1))
+      assert.doesNotMatch(await readFile(new URL(later, f.folder), "utf8"), /rpg_saves|dungeon/i, `${later} leaves the saves and the dungeon alone`);
     const w = await world(f);
     const dungeon = (action, payload = {}) => rpgDungeon(f, f.owner, w.cid, action, payload);
     const read = () => records(f, f.owner, w.cid);
@@ -139,8 +143,9 @@ test("decision 13: a save on level 1, more exploration and level 2, then the loa
 test("decision 13: where a level existed before this migration, the load works again; a save from before it carries no dungeon, and undoing the load brings the level back", async () => {
   // Every migration but this one: DUNGEON_1's level on a place, then a save (its manifest has no dungeon rows).
   const all = (await readdir(new URL("../supabase/migrations/", import.meta.url))).filter((name) => name.endsWith(".sql")).sort();
-  assert.equal(all.at(-1), MIGRATION);
-  const f = await fixture(all.length - 1);
+  const at = all.indexOf(MIGRATION);
+  assert.ok(at >= 0);
+  const f = await fixture(at);
   try {
     const w = await world(f);
     const state = mineWalkState(MINE_WALK.slice(0, 1));
@@ -151,6 +156,8 @@ test("decision 13: where a level existed before this migration, the load works a
     const loadOld = async () => f.saves(w.cid, "load", await f.command(w.cid, { saveId, label: "Old", recovery: false }));
     await assert.rejects(loadOld(), /dungeon_levels/, "before the migration a level blocks every load");
     await f.db.exec(await readFile(new URL(MIGRATION, f.folder), "utf8"));
+    // and the migrations after it (CHECK_TURN_1's), in order
+    for (const later of all.slice(at + 1)) await f.db.exec(await readFile(new URL(later, f.folder), "utf8"));
     assert.equal((await f.one("select count(*)::int n from rpg_private.dungeon_exploration_versions where campaign_id=$1", [w.cid])).n, 1,
       "the stored exploration is backfilled into its history");
     await loadOld();

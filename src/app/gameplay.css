@@ -536,7 +536,7 @@
   background: #0e1315;
 }
 .moment-dc small {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #9b9483;
@@ -596,7 +596,7 @@
   gap: 8px 14px;
 }
 .moment-damage small {
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #c98a7c;

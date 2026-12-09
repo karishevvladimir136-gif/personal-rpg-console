@@ -22,9 +22,9 @@
 .body { display: flex; align-items: center; gap: 14px; }
 .side { display: grid; gap: 6px; min-width: 0; }
 .bonus { margin: 0; font: 700 20px/1 Georgia, serif; color: #f6ead0; }
-.addends { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: #cfc4ad; }
+.addends { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: #cfc4ad; }
 .addends b { color: #f6ead0; font-variant-numeric: tabular-nums; }
-.advantage { margin: 0; font-size: 12px; color: #d9cfae; }
+.advantage { margin: 0; font-size: 13px; color: #d9cfae; }
 .roll {
   justify-self: stretch;
   padding: 10px 14px;
@@ -39,4 +39,4 @@
 .roll:hover:not(:disabled) { filter: brightness(1.08); }
 .roll:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .roll:disabled { cursor: default; opacity: 0.7; }
-.note { color: #a99f8a; font-size: 11px; }
+.note { color: #a99f8a; font-size: 14px; } /* helper text: the owner's 14 px floor (F2 item 5) */

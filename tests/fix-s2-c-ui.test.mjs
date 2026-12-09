@@ -163,7 +163,9 @@ test("the roll card shows every addend: the sheet and gear, each bonus of the fi
   assert.deepEqual(checkAddends({ modifier: -1, bonuses: [{ source: "mud", value: -2 }] }, "sheet"), [{ source: "sheet", value: 1 }, { source: "mud", value: -2 }]);
   const dice = src("src/components/gameplay-dice.tsx");
   assert.match(dice, /checkAddends\(check, c\("лист и снаряжение", "sheet and gear"\), \{ formula: c\("формула", "formula"\), cap: c\("предел бонусов", "bonus cap"\) \}\)/);
-  assert.match(dice, /check\.dc !== null \? t\("DC \{value\}"/, "the DC shows only when the campaign shows it");
+  // CHECK_TURN_1 Part 2: the DC moved into the difficulty's own block; the number still shows only when it is there.
+  assert.match(dice, /<DifficultyBlock difficulty=\{check\.difficulty\} dc=\{check\.dc\} \/>/);
+  assert.match(dice, /dc !== null && dc !== undefined && <span className="moment-dc-number">\{t\("DC \{value\}"/, "the DC shows only when the campaign shows it");
   assert.match(dice, /advantageReason/, "advantage and why");
   assert.match(dice, /ready = check\.interactive/, "a saved card shows its result; only a waiting turn asks for the tap");
 });
