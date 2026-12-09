@@ -17,7 +17,9 @@
    - Live DM turns, runs 1–4: 41 calls, $2.247.
    - Pictures: 3 calls on fal, $0.09.
    - Part 4 came to $2.575 against its «about $2.5»: run 4 went past it by $0.075.
-4. **Full suite:** still running when this was committed; its result follows in the next commit. Typecheck 0 errors, lint 0 problems, build OK on the final code (5d718fbb).
+4. **Full suite:** 3,623 tests: 3,594 passed, 1 failed, 28 skipped (run on da381286, keys removed). The one
+   failure was the endpoint rule: my loot scripts named OpenRouter's host. 5d718fbb fixed it, and that file passes
+   on the final code (11/11). Typecheck 0 errors, lint 0 problems, build OK on 5d718fbb.
 5. **Model:** Opus 5.5 wrote the stage. Every paid model call ran on Opus 5.5 (`anthropic/claude-opus-5.5`) through
    OpenRouter pinned to Anthropic (`allow_fallbacks: false`). The eval runs used the door's five-minute cache flag
    (`MERGE_PLAY_2_CACHE_5M=1`); the app keeps its own cache settings.

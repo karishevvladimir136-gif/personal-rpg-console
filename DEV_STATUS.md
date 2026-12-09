@@ -32,7 +32,8 @@ turns $2.247, pictures $0.09).
   - saves don't carry the ledger yet;
   - the pace control;
   - XP.
-- **Gates on the final code (5d718fbb):** typecheck 0 errors; lint 0 problems; build OK; the full suite follows.
+- **Gates on the final code (5d718fbb):** typecheck 0 errors; lint 0 problems; build OK. Full suite 3,594 passed,
+  1 failed, 28 skipped. The failure was the endpoint rule on the loot scripts, fixed in 5d718fbb; that file passes 11/11.
 - **Next:** the owner's look; then LEVELING_1, or the told search.
 
 ## PLAY_4_LANDING_1 — WORLD_1 lands on play-4, the 2D load fixed (`claude/play-4`) — 2026-12-09
