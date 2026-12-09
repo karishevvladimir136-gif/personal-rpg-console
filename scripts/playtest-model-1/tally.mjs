@@ -21,7 +21,7 @@ const dir = opt("--dir", "docs/runs/playtest-model-1");
 const dry = args.includes("--dry");
 const notesOnly = args.includes("--notes-only");
 const range = opt("--turns", null)?.split("-").map(Number) ?? null;
-const door = dry ? null : createDoor({ ledger: opt("--ledger", null), appLedger: opt("--app-ledger", null), ceiling: Number(opt("--ceiling", "16")), part: "part2" });
+const door = dry ? null : createDoor({ ledger: opt("--ledger", null), appLedger: opt("--app-ledger", null), ceiling: Number(opt("--ceiling", "22")), part: "part2" });
 // Haiku at adaptive thinking, «medium» — as pass 3 ran it (without it the rubric pass quoted every sentence)
 const THINK = { thinking: { type: "adaptive" }, output_config: { effort: "medium" } };
 
