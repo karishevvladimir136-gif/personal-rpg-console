@@ -173,7 +173,7 @@ export function heroIdOf(source: RuntimeSource): OwnRollIds {
   return source.snapshot.entities.find((row) => row.kind === "player" && row.campaign_id === source.snapshot.campaign.id)?.id ?? null;
 }
 /** PLAY_4_FIXES_2 item 4: whose purse a stated payment comes from — the controlled player character. */
-function heroOfSource(source: RuntimeSource): string | null {
+export function heroOfSource(source: RuntimeSource): string | null {
   const ids = source.runtime.configuration?.controlledEntityIds ?? [];
   const rows = source.snapshot.entities.filter((row) => row.kind === "player" && row.campaign_id === source.snapshot.campaign.id);
   return (rows.find((row) => ids.includes(row.id)) ?? rows[0])?.id ?? null;

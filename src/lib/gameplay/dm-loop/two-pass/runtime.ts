@@ -17,6 +17,9 @@
 // resume by the turn's own pin.
 import { createHash } from "node:crypto";
 import { dropRestatedRollAside, presentable } from "../presentation.ts";
+import { payStated, statedPaymentLine } from "../stated-payment.ts";
+import { applyWizardCompanion, wizardCompanionLine } from "../wizard-companion-step.ts";
+import { inSightOf, settleInSight } from "../../things-in-sight.ts";
 import type { JsonObject as JsonObjectValue, PublicTurn, ResumeInput, TurnInput } from "../../contracts.ts";
 import type { RecordedCheck, RuntimeSource, TurnClaim } from "../../server-contracts.ts";
 import { withUnifiedMemory } from "../../../memory/unified-context.ts";
@@ -49,7 +52,7 @@ import { dungeonSave } from "../../../live2d/dungeon/tool.ts";
 import type { DmSplit } from "../settings.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "../contracts.ts";
-import { cardLinesOf, combatEnded, combatStarted, continuation, declaredLine, dmOutputCap, executeDmLoopTurn, heroIdOf, joinText, leaseHeartbeat, narrationNames, outcomeCardsOf, pausesForPlayer, plainCutMessage, retriableRejection, retryClaimable, rollTextOffsets, shiftedOffsets, tableCommand, type DmLoopDependencies } from "../loop.ts";
+import { cardLinesOf, combatEnded, combatStarted, continuation, declaredLine, dmOutputCap, executeDmLoopTurn, heroIdOf, heroOfSource, joinText, leaseHeartbeat, narrationNames, outcomeCardsOf, pausesForPlayer, plainCutMessage, retriableRejection, retryClaimable, rollTextOffsets, shiftedOffsets, tableCommand, type DmLoopDependencies } from "../loop.ts";
 import { outcomeRetryMessage, outcomeVerdicts, withoutOutOfGame } from "../roll-outcome.ts";
 import { placeThingChanges } from "../place-things.ts";
 
@@ -273,7 +276,13 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       live({ type: "status", status: "awaiting_confirmation" });
       return store.getPublic(input.campaignId, operationId);
     }
-    const opening = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
+    // PLAY_4_FIXES_2 items 4 and 6, as the single loop has them: the payment the player's own words make is paid before the
+    // writer's first word, and the companion set in the wizard is written to the record once (each a receipt of its own).
+    const stepCtx = () => ({ input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon });
+    const paid = await payStated({ source, turn: input, loop, shadow, lease, recordDmTool, heroId: heroOfSource(source), ctx: stepCtx(),
+      live: (receipt) => { if (receipt.result.ok && receipt.result.player) live({ type: "tool", name: "money", ok: true, summary: receipt.result.player, action: String(receipt.call.arguments.action ?? "") }); } });
+    const companionReceipt = await applyWizardCompanion({ source, turn: input, loop, shadow, lease, recordDmTool, heroId: heroOfSource(source), ctx: stepCtx() });
+    const opening = `${companionReceipt ? `${wizardCompanionLine(companionReceipt, ru)}\n\n` : ""}${paid ? `${statedPaymentLine(paid, ru)}\n\n` : ""}${answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user}`;
     if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
       loop.transcript.unshift({ role: "user", text: opening });
       for (const layer of context.layers)
@@ -760,6 +769,16 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), met };
       for (const person of met) live({ type: "tool", name: "meet", ok: true, summary: person.player });
     }
+    // PLAY_4_FIXES_2 item 5, as the single loop has it: the things in sight as the turn keeps them.
+    const sightBefore = inSightOf(source.runtime.turns.filter((turn) => turn.status === "committed" && turn.mode === "game" && turn.id !== operationId).at(-1)?.inSight);
+    const settled = settleInSight({ said: loop.meta?.inSight ?? null, last: sightBefore, narration,
+      people: shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction" && row.kind !== "player")
+        .map((row) => ({ id: row.id, name: row.name, present: present.has(row.id), party: controlledIds.has(row.id) })),
+      partyMoved: loop.receipts.some((receipt) => receipt.result.ok && receipt.call.name === "move_party")
+        || shadow.snapshot.publicState.current_location_id !== source.snapshot.publicState.current_location_id,
+      fight: (shadow.runtime.encounters ?? []).some((row) => row.status === "active") });
+    if (settled.things && JSON.stringify(settled.things) !== JSON.stringify(loop.meta?.inSight ?? null))
+      loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), inSight: settled.things };
     // Stage C: each of the writer's rolls in its place in the told text (the writer's messages; the ledger comes last).
     const textAt = shiftedOffsets(rollTextOffsets(loop.transcript, loop.receipts), moved ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };

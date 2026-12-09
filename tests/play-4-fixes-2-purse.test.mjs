@@ -86,3 +86,45 @@ test("item 4 in the DM loop: turn 34 — the server pays Nell before the DM's fi
     assert.match(JSON.stringify(broke.model.requests[0].messages[0]), /the payment did not go through: Not enough shillings/);
   } finally { await c.f.db.close(); }
 });
+
+// The playtest ran on the owner's split (the writer and the bookkeeper): the same server steps run there.
+test("items 4 and 5 on the writer and bookkeeper split: turn 34's payment is paid before the writer's first word; the bookkeeper's second record is refused; a named person on record joins the map", async () => {
+  const { loopCampaign } = await import("./dm-loop-fixture.mjs");
+  const { runTwoPassTurn } = await import("../src/lib/gameplay/dm-loop/two-pass/index.ts");
+  const { createScriptedDmModel } = await import("../src/lib/gameplay/dm-loop/scripted-model.ts");
+  const c = await loopCampaign({ language: "en" });
+  try {
+    await c.f.query("update public.rpg_entities set resources = resources || '{\"currency_pennies\": 8}'::jsonb, revision = revision + 1 where id = $1", [c.hero]);
+    const met = await c.turn("I walk down to the steps.", [{ text: "Nell splices a line on the steps. ", toolCalls: [
+      { name: "upsert_character", arguments: { name: "Nell Ashby", kind: "npc", present: true, localKey: "nell" } },
+      { name: "finish_turn", arguments: { sceneKinds: ["conversation"], spotlight: [], playerMoment: false,
+        inSight: [{ name: "the black lighter", kind: "boat", bearing: "n 100", moving: false }] } }] }]);
+    assert.equal(met.result.status, "committed", JSON.stringify(c.errors));
+    const writer = createScriptedDmModel([{ text: "Nell closes his hand on the coins and nods. The black lighter still lies off the wharf, her lamp dark.\n\n<ledger>\ntime: 1 minute\n</ledger>" }],
+      { providerId: "anthropic", modelId: "claude-opus-5-5" });
+    const bookkeeper = createScriptedDmModel([{ text: "", toolCalls: [
+      { name: "money", arguments: { action: "transfer", fromRef: c.hero, toRef: "Nell Ashby", amount: 2, currency: "pennies" } },
+      { name: "finish_turn", arguments: { sceneKinds: ["conversation"], spotlight: [], playerMoment: false,
+        inSight: [{ name: "the black lighter", kind: "boat", bearing: "n 110", moving: true }] } }] }],
+      { providerId: "anthropic", modelId: "claude-opus-5-5" });
+    const base = await c.deps(writer, { rollCheck: noCheckSplit });
+    const deps = { ...base, pin: async (claim) => ({ ...(await base.pin(claim)), providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high" }),
+      bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: bookkeeper } };
+    const input = await c.input(`I count two coppers into his palm. "Now. You've kept your word so far, Nell."`);
+    const result = await runTwoPassTurn(input, deps);
+    assert.equal(result.status, "committed", JSON.stringify(c.errors));
+    const receipts = (await c.row(input.operationId)).checkpoint.dmLoop.receipts;
+    assert.equal(receipts[0].call.id, "stated-payment");
+    assert.equal(receipts[0].result.player, "−2 pennies → Nell Ashby · Purse: 6 pennies");
+    assert.match(JSON.stringify(writer.requests[0].messages[0]), /Paid as the player wrote it \(the server applied it before you\)/);
+    const twice = receipts.find((r) => r.call.name === "money" && r.call.id !== "stated-payment");
+    assert.equal(twice.result.ok, false, "the bookkeeper's record of the same payment");
+    const rows = (await c.dump()).entities.map((row) => (typeof row === "string" ? JSON.parse(row) : row));
+    assert.equal(rows.find((row) => row.id === c.hero).resources.currency_pennies, 6);
+    const sight = result.inSight ?? [];
+    const lighter = sight.find((thing) => thing.name === "the black lighter");
+    assert.deepEqual([lighter.bearing, !!lighter.moving], [{ direction: "n", feet: 100 }, false], "a moored boat stays where it was and is not moving");
+    assert.ok(sight.some((thing) => thing.name === "Nell Ashby"), "Nell, named in the scene, is on the map");
+  } finally { await c.f.db.close(); }
+});
+const noCheckSplit = async () => ({ untold: [], undeclared: [], costUsdMicros: 0, error: null });
