@@ -56,7 +56,8 @@ Leave out a field that does not apply (change for a trimming; coins for a thing)
 export function lootSeedUser(request: SeedRequest): string {
   const pace = request.pace ?? request.ledger.pace;
   const budget = budgetAt(request.progress, pace, ledgerCounts(request.ledger), PLACE_SHARE);
-  const short = behind(budget.rows);
+  // behind the table only once the party has left a place (at the first place nothing could have been found yet)
+  const short = request.ledger.scopes.some((row) => row.closed) ? behind(budget.rows) : null;
   const flags = [...request.ledger.scopes.filter((row) => row.flag).slice(-3).map((row) => `- ${row.flag}`), ...(short ? [`- ${short}`] : [])];
   const names = request.ledger.things.map((row) => row.name).slice(-60);
   const slots = request.slots.map((slot) => {
