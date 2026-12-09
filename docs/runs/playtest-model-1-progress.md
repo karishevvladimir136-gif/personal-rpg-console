@@ -52,3 +52,26 @@ Branch `claude/play-4`, from `a2b8fe00`. The report is [`playtest-model-1-report
 - The report: `docs/runs/playtest-model-1-report.md`. The tables: `playtest-model-1/table.md`, `tally.md` and `costs.md`.
 - DEV_STATUS has a section at the top.
 - Spent $21.18 of $22.
+
+## Run 2 — turns 40–48 (the owner, 12-08 23:49) — done
+- The ceiling is $30 in all. The push toward the mine is to come as an out-of-game word from the table, not as the player's
+  line. Pulled 1e0bb61c first; the sandbox's own copy maps the renamed migration back, so its history still matches.
+- **The table's word** went in as the composer's out-of-game question. It answered HTTP 409 and stayed pending, with no model
+  call. I cancelled it with the app's Cancel and pinned the word for the DM instead; the player read it at the head of its
+  screen.
+- **Turns 40–47** ran on the $0.90 reserve for Part 2. Turn 47 reached «The drowned level (depth 1)». The loop stopped itself
+  before turn 48.
+- **Turn 48** ran alone, with $0.55 kept: Part 2 had cost $0.58 the first time, $0.32 of it the last notes on a cold cache,
+  and the cache is warm right after a turn. No fight.
+- **During the run** another session pushed PLAY_4_FIXES_2 to play-4. My push was rejected once; I merged without force. The
+  sandbox kept serving the older build to the end.
+- **Part 2:**
+  - the closing feedback asked once more, whole ($0.08);
+  - the tally of turns 40–48 and the second session's notes ($0.04);
+  - the tables rebuilt, split by session.
+- **After the run:**
+  - probes on the sandbox database and on PGlite found the 409's mechanism: the claim's source has no timeline fence on this
+    campaign only;
+  - one probe out-of-game turn was begun and cancelled on the sandbox;
+  - the sandbox is stopped, its data kept.
+- Spent $29.39 of $30.

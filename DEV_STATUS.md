@@ -11,8 +11,8 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 ## PLAYTEST_MODEL_1 — a model plays the campaign (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4`, continued from a2b8fe00. **Owner acceptance pending.** Report:
-`docs/runs/playtest-model-1-report.md`. Progress: `docs/runs/playtest-model-1-progress.md`. Spent $21.18 of $22 (the owner's
-raise from $16).
+`docs/runs/playtest-model-1-report.md`. Progress: `docs/runs/playtest-model-1-progress.md`. Spent $29.39 of $30: the first
+session $21.18 of $22, then the owner's raise for turns 40–50 (12-08 23:49).
 
 - **Part 0: pass.**
   - `origin/claude/check-turn-1` is merged (184e307a) with the owner's three settings (0de15822):
@@ -20,29 +20,39 @@ raise from $16).
     - the outcome half is «one or two paragraphs»;
     - the Ask card follows the hidden-DC setting.
   - CHECK_TURN_1's screens 10/10 and tests 15/15. WORLD_1 16/16. The water rescore matches the landing's. Focused suites 134/134.
-- **Part 1: partial, 39 turns of 50.**
-  - The player model played through the app's own loop on the sandbox. All 39 turns committed; the three checks were asked and
-    rolled by the Roll click.
-  - $22 bought 39 turns: DM turns grew from $0.38 to $0.51 as the story lengthened.
-  - **No fight and no dungeon level.** The party was on the Pit Road at noon on day 2. The script's push toward the mine on turn 19
-    was taken back by the player out of game.
-- **Part 2: done.** The player's closing feedback is whole: «The storytelling earns trust, and the interface spends it.» The tally
-  covers all 39 turns:
-  - form 4.28 (the adopted layer 4.50);
-  - 274 words a turn;
-  - speech fragments 1.7 and dialect 1.1 a turn;
-  - «moved untold» 14 and the journal 8.
-
-  Two in three of the player's observations fit no tally column. First among them: an AC promised as 15 and shown as 14, a clock
-  not rolled back after a rewind, a drifting deadline, and no purse on screen.
+- **Part 1: 48 turns of 50, in two sessions. A dungeon level from turn 47; no fight.**
+  - The player model played through the app's own loop on the sandbox. All 48 turns committed. The four checks were asked and
+    then rolled by the Roll click.
+  - The first session (turns 1–39) ended at $22 on the Pit Road.
+  - In the second session (turns 40–48) the table's word, out of game, asked for the pit, the flooded level and a fight. The
+    party reached «The drowned level (depth 1)» on turn 47. The $30 ceiling stopped the run after turn 48, with Kell's men on
+    the ladders behind them.
+- **Part 2: done.** Both closing feedbacks are whole.
+  - First: «The storytelling earns trust, and the interface spends it.»
+  - Second: «The story earned the fight. Next session, make sure the numbers can carry it, and open it on the first turn.»
+  - The tally of 48 turns:
+    - form 4.33 (the adopted layer 4.50);
+    - 274 words a turn, then 411 in the second session;
+    - dialect 2.1 a turn in the second session;
+    - «moved untold» 23 and «decided for» 11.
 - **Found:**
-  - The hero draft double-counts armour (AC 26), and the derived AC drops the Defence style.
-  - Two migrations shared the version 202612090201, which the Supabase CLI refuses — fixed 12-09: `maps_2_kind_tokens` is 202612090200 now (the order is unchanged).
-  - A companion's numbers in the hero text do not reach its record.
-- **Migration for the owner's database** (additive): `202612110101_check_turn_1_ask.sql`, applied only after a fresh full dump.
-- **Gates on the final code:** typecheck 0 errors; lint 0 problems; build OK; full suite 3,610 tests: 3,582 passed, 0 failed, 28 skipped (on 3914b52c). An earlier full run had one failure, `anthropic-providers-1`'s rule that only the endpoint helper names a door's host; the run's door now goes through that helper (24164bc9).
-- **Next:** the owner's answers to the report's «Needs the owner», including whether to play turns 40–50 into the mine
-  (about $7).
+  - **The out-of-game question answered HTTP 409 on this campaign.**
+    - The claim returns the turn's source without its timeline fence. The app's check refuses it before any model call, and
+      the turn stays pending.
+    - A fresh test database commits the same question with identical database functions, so it is this campaign's state.
+    - PLAY_4_FIXES_2's rewind rides on this question.
+    - The table's word reached the DM as an owner-pinned fact instead.
+  - The dungeon tool refused the DM's map calls 8 times on turns 47–48. On turn 48 the DM gave up and told the player the map
+    may lag.
+  - The hero draft double-counts armour (AC 26), and the derived AC drops the Defence style (PLAY_4_FIXES_2 item 1 addresses it;
+    the sandbox ran the older build).
+  - Two migrations shared the version 202612090201 — fixed 12-09 by 1e0bb61c.
+  - A companion's numbers in the hero text do not reach its record, and the companion is never on the map.
+- **Migrations for the owner's database** (additive, applied only after a fresh full dump): `202612110101_check_turn_1_ask.sql`
+  (CHECK_TURN_1) and `202612120101_play_4_fixes_2_rewind.sql` (PLAY_4_FIXES_2).
+- **Gates on the final code:** Gates on the final code (with PLAY_4_FIXES_2 merged): typecheck 0 errors; lint 0 problems; the full suite and the build are running (GATES_PENDING).
+- **Next:** the owner's answers to the report's «Needs the owner»: first the 409, then whether to play on from turn 49 for the
+  fight (about $0.85 a DM turn).
 
 ## PLAY_4_LANDING_1 — WORLD_1 lands on play-4, the 2D load fixed (`claude/play-4`) — 2026-12-09
 

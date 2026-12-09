@@ -66,7 +66,7 @@ for (const t of turns) {
   const dm = t.dm ?? {};
   const asked = dm.askedCheck ? `asked: ${cell(dm.askedCheck.reason, 60)}` : "";
   const rolled = (dm.checks ?? []).map((c) => `${cell(c.reason ?? c.kind, 40)} ${c.total}${c.dc != null ? ` vs ${c.dc}` : ""} ${c.success ? "✓" : "✗"}`).join("; ");
-  const level = t.level ? (t.records?.after?.dungeon ?? []).find((l) => l.includes("the party is here"))?.replace(" — the party is here", "") ?? "yes" : "";
+  const level = t.level ? (t.records?.after?.dungeon ?? []).find((l) => l.includes("the party is here"))?.replace(" — the party is here", "") ?? (t.records?.after?.dungeon ?? [])[0] ?? "yes" : "";
   table.push(`| ${t.n} | ${kindWord(t.kind)}${cell(t.sent, 110)} | ${[asked, rolled && `rolled: ${rolled}`].filter(Boolean).join(" · ") || "—"} | ${t.fight ? "yes" : ""} | ${cell(level, 40)} | ${cell(noteOf(t.n), 220)} | ${flags(tallyOf.get(t.n))} |`);
 }
 writeFileSync(path.join(dir, "table.md"), `# The turn table\n\nOne row per DM turn. «The player's note» is the first sentence of its «Did not match» (≠) and «Wanted» (→) lines about that turn, or of «Noticed» when both were empty. The side file holds them whole. «The tally's flags» lists the ten items that counted on the turn, then the form score and any language faults. [\`tally.md\`](tally.md) has the quotes behind each one.\n\n${table.join("\n")}\n`);
