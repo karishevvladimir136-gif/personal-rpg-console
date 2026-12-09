@@ -39,7 +39,7 @@ const sheet = (value: Record<string, unknown>) => ({
 /** The journal's first page as the paid seed wrote it for the owner-shaped opening (items 12–13; docs/runs/wizard-polish-1/
  * journal-seed-yard.json, Haiku 5.5's answer, run 2) — one open quest and five leads, each pinned. */
 export const POLISH_FIRST_PAGE: { kind: "quest" | "thread"; title: string; description: string }[] = [
-  { kind: "quest", title: "Find the Missing Coal", description: "The Combine pays you to find where three crates of the yard's coal went, before the constables do. The choice of how to go about it is yours." },
+  { kind: "quest", title: "Find the Missing Coal", description: "The Brassward pays you to find where three crates of the yard's coal went, before the constables do. The choice of how to go about it is yours." },
   { kind: "thread", title: "Unanswered Letter from Saltmarsh", description: "A letter from your sister in Saltmarsh sits unanswered in your coat." },
   { kind: "thread", title: "Forty Crowns to Mother Gale", description: "You owe forty crowns to Mother Gale, the pawnbroker on Lock Street." },
   { kind: "thread", title: "Ambrose Kell, the Dismissing Foreman", description: "You are looking for Ambrose Kell, the foreman who signed your dismissal." },
@@ -52,7 +52,7 @@ export function polishSheetSnapshot(): CampaignSnapshot {
   const hero = base.entities.find((row) => row.id === POLISH_SHEET_IDS.hero)!;
   const made: Entity = {
     ...hero, name: "Edric Vane", hp: 62, max_hp: 62, conditions: [],
-    details: "A lean man of forty in a soot-grey coat, brass goggles pushed up on his brow, a burn scar across the back of his right hand. Former tally clerk of the Combine yards.",
+    details: "A lean man of forty in a soot-grey coat, brass goggles pushed up on his brow, a burn scar across the back of his right hand. Former tally clerk of the Brassward yards.",
     stats: {},
     resources: { spell_slots_1: 4, spell_slots_1_max: 4, spell_slots_2: 3, spell_slots_2_max: 3, spell_slots_3: 3, spell_slots_3_max: 3, spell_slots_4: 3, spell_slots_4_max: 3,
       spell_slots_5: 2, spell_slots_5_max: 2, furnace_heart_fireball: 1, furnace_heart_fireball_max: 1, currency_gp: 180 },
@@ -105,7 +105,7 @@ export function polishSheetSnapshot(): CampaignSnapshot {
     // the yard's names on the noir sample's frame (the screens read the campaign, the current place and session)
     campaign: { ...base.campaign, title: "Greywater", subtitle: "Coal and Fog", pinned_facts: pins },
     locations: base.locations.map((row) => (row.id === base.publicState.current_location_id
-      ? { ...row, name: "The Combine coal yard", description: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water." } : row)),
+      ? { ...row, name: "The Brassward coal yard", description: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water." } : row)),
     sessions: base.sessions.map((row) => (row.id === session ? { ...row, title: "Three crates short" } : row)),
     quests: firstPage,
     entities: [made, companion, ...base.entities.filter((row) => row.id !== hero.id && row.kind !== "companion")],

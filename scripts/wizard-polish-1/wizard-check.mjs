@@ -173,7 +173,7 @@ await click("Approve the hero");
 await page.getByRole("heading", { name: "What do we play?" }).waitFor({ timeout: 30_000 });
 
 // 3 · Adventure
-const premise = "The Combine pays Edric to find where three crates of the yard's coal went, before the constables do.";
+const premise = "The Brassward pays Edric to find where three crates of the yard's coal went, before the constables do.";
 await main.locator("textarea").first().fill(premise);
 await enterEverywhere("Adventure");
 check("Part 1", "Adventure: no title asked again; the first adventure carries the campaign's title",

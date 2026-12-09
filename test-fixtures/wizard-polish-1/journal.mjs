@@ -18,12 +18,12 @@ export const SALTREACH = {
 
 /** A synthetic opening shaped like the owner's first game (a clerk, a ledger, a knot) — nothing from the owner's records. */
 export const YARD = {
-  world: { title: "Greywater", premise: "A canal town of coal barges, steam cranes and fog, where the Combine's constables keep the locks and every crate is counted twice." },
+  world: { title: "Greywater", premise: "A canal town of coal barges, steam cranes and fog, where the Brassward's constables keep the locks and every crate is counted twice." },
   name: "Edric Vane",
-  description: "Edric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.",
-  caps: ["a wizard of the tenth level", "a former tally clerk of the Combine yards"], limits: ["frail in a brawl"], item: "brass goggles",
-  adventure: "The Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation.",
-  location: "The Combine coal yard",
+  description: "Edric Vane, a wizard of the tenth level and a former tally clerk of the Brassward yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.",
+  caps: ["a wizard of the tenth level", "a former tally clerk of the Brassward yards"], limits: ["frail in a brawl"], item: "brass goggles",
+  adventure: "The Brassward pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation.",
+  location: "The Brassward coal yard",
   situation: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water.",
   npc: "Abel Thorne",
   narration: "Fog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?",

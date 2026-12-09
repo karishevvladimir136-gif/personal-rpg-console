@@ -18,7 +18,7 @@ import { loopCampaign } from "./dm-loop-fixture.mjs";
 
 const source = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const ctx = () => ({ language: "en", at: 600, newId: (() => { let n = 0; return () => `00000000-0000-4000-8000-${String(++n).padStart(12, "0")}`; })() });
-const input = { name: "Edric Vane", description: "A wizard of the Combine yards.", language: "en" };
+const input = { name: "Edric Vane", description: "A wizard of the Brassward yards.", language: "en" };
 
 // --- item 8: the focus kind and the head ----------------------------------------------------------------------------
 test("item 8: `focus` is a kind held in either hand; the head takes an accessory or a jewel; the Carried filter has «Focus» beside the weapons", () => {

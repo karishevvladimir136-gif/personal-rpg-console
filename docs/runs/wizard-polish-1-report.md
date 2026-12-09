@@ -107,8 +107,10 @@ dockside inn, and «Greywater», shaped like the owner's game (a clerk, a ledger
 - **The prompt was tightened:** write to the hero as «you»; add no detail of your own; plain scene-setting is not a lead;
   the premise is never also a lead.
 - **Run 2** (2 calls, $0.00056) is clean. The owner-shaped page:
-  - Quest **Find the Missing Coal** — «The Combine pays you to find where three crates of the yard's coal went, before
+  - Quest **Find the Missing Coal** — «The Brassward pays you to find where three crates of the yard's coal went, before
     the constables do.»
+    *(MERGE_ROUND_2 decision 8: the fixture's «Combine» is replaced by the invented «Brassward» in the fixture, both
+    seed records and the journal screenshot; the records' texts were edited after the run, the calls were not repeated.)*
   - Leads: **Unanswered Letter from Saltmarsh** · **Forty Crowns to Mother Gale** · **Ambrose Kell, the Dismissing
     Foreman** · **Three Crates Short** · **The Untied Rope**.
 

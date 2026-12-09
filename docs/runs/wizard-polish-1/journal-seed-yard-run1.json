@@ -6,22 +6,22 @@
   "language": "en",
   "hero": {
    "name": "Edric Vane",
-   "sheet": "Edric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles"
+   "sheet": "Edric Vane, a wizard of the tenth level and a former tally clerk of the Brassward yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles"
   },
   "premise": {
    "title": "First Adventure",
-   "text": "The Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation."
+   "text": "The Brassward pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation."
   },
   "opening": "Fog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?"
  },
  "request": {
   "system": "You open the journal of a tabletop role-playing campaign — the hero's own notebook — at the moment the first scene is approved. From three texts — the hero's sheet (the player's own words about the hero), the adventure's premise (what the table agreed to play) and the opening scene (what the hero has just seen and heard) — write the journal's first page:\n1. quest: ONE open quest — the adventure's premise as the hero's task, as the hero knows it: a short title (2–6 words) and one or two plain sentences: what the hero is to do, for whom, and what is at stake. Null when there is no premise.\n2. leads: at most 6 open leads the hero can pull, each a short title (2–6 words) and one plain sentence:\n   - from the sheet: each hook the sheet itself names — a letter, a debt, a name, a promise, someone the hero is looking for or who is looking for the hero — one lead each; only hooks the sheet states;\n   - from the opening: each thing the opening shows that is unresolved or does not add up — a count that comes up short, a knot nobody here would tie, a stranger watching, a door that should be locked — one lead each.\nRules: only what the hero knows from these texts. A lead says what was seen or owed and why it is open — never what it means, who did it, or any answer, culprit, secret or motive the texts do not state. Nothing the three texts do not contain; no rules or game terms; no item lists; nothing about the hero's spells or gear unless the sheet makes it a hook. Every lead differs from the quest and from the other leads. Write the titles and sentences in English.\nAnswer with one JSON object only: {\"quest\": {\"title\": \"…\", \"text\": \"…\"} or null, \"leads\": [{\"title\": \"…\", \"text\": \"…\", \"from\": \"sheet\" or \"opening\"}]}",
-  "user": "HERO: Edric Vane\n\nTHE HERO'S SHEET (the player's words):\nEdric Vane, a wizard of the tenth level and a former tally clerk of the Combine yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles\n\nTHE ADVENTURE'S PREMISE («First Adventure»):\nThe Combine pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation.\n\nTHE OPENING SCENE:\nFog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?",
+  "user": "HERO: Edric Vane\n\nTHE HERO'S SHEET (the player's words):\nEdric Vane, a wizard of the tenth level and a former tally clerk of the Brassward yards. A letter from my sister in Saltmarsh sits unanswered in my coat. I owe forty crowns to Mother Gale, the pawnbroker on Lock Street. I am looking for Ambrose Kell, the foreman who signed my dismissal. I am frail in a brawl. I carry brass goggles.\nCarries: brass goggles\n\nTHE ADVENTURE'S PREMISE («First Adventure»):\nThe Brassward pays Edric to find where three crates of the yard's coal went, before the constables do. Open choices; no fixed explanation.\n\nTHE OPENING SCENE:\nFog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. I've counted it twice.» The rope on the last stack is not tied the way a railwayman ties it. Behind you the notice bell rings for the change of shift. What do you do?",
   "maxTokens": 900
  },
  "answer": [
   {
-   "text": "{\"quest\": {\"title\": \"Find the Missing Coal\", \"text\": \"The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.\"}, \"leads\": [{\"title\": \"Unanswered Letter from Saltmarsh\", \"text\": \"A letter from Edric's sister in Saltmarsh remains unanswered in his coat, and its contents are not yet known to him.\", \"from\": \"sheet\"}, {\"title\": \"Forty Crowns to Mother Gale\", \"text\": \"Edric owes forty crowns to Mother Gale, the pawnbroker on Lock Street, a debt that is still outstanding.\", \"from\": \"sheet\"}, {\"title\": \"Ambrose Kell, the Foreman\", \"text\": \"Edric is looking for Ambrose Kell, the foreman who signed his dismissal, and has not yet found him.\", \"from\": \"sheet\"}, {\"title\": \"Three Crates Short\", \"text\": \"Abel Thorne's ledger counts three crates fewer than it should, and he has counted twice without explaining the gap.\", \"from\": \"opening\"}, {\"title\": \"Rope Not Tied Like a Railwayman's\", \"text\": \"The rope on the last stack is knotted in a way no railwayman would tie, and nobody has accounted for it.\", \"from\": \"opening\"}, {\"title\": \"Watchers at the Change of Shift\", \"text\": \"The notice bell rang for the change of shift as the fog lifted, and the quay's comings and goings at that hour are unexplained.\", \"from\": \"opening\"}]}",
+   "text": "{\"quest\": {\"title\": \"Find the Missing Coal\", \"text\": \"The Brassward has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.\"}, \"leads\": [{\"title\": \"Unanswered Letter from Saltmarsh\", \"text\": \"A letter from Edric's sister in Saltmarsh remains unanswered in his coat, and its contents are not yet known to him.\", \"from\": \"sheet\"}, {\"title\": \"Forty Crowns to Mother Gale\", \"text\": \"Edric owes forty crowns to Mother Gale, the pawnbroker on Lock Street, a debt that is still outstanding.\", \"from\": \"sheet\"}, {\"title\": \"Ambrose Kell, the Foreman\", \"text\": \"Edric is looking for Ambrose Kell, the foreman who signed his dismissal, and has not yet found him.\", \"from\": \"sheet\"}, {\"title\": \"Three Crates Short\", \"text\": \"Abel Thorne's ledger counts three crates fewer than it should, and he has counted twice without explaining the gap.\", \"from\": \"opening\"}, {\"title\": \"Rope Not Tied Like a Railwayman's\", \"text\": \"The rope on the last stack is knotted in a way no railwayman would tie, and nobody has accounted for it.\", \"from\": \"opening\"}, {\"title\": \"Watchers at the Change of Shift\", \"text\": \"The notice bell rang for the change of shift as the fog lifted, and the quay's comings and goings at that hour are unexplained.\", \"from\": \"opening\"}]}",
    "usage": {
     "inputTokens": 967,
     "outputTokens": 529
@@ -37,7 +37,7 @@
   "entries": [
    {
     "title": "Find the Missing Coal",
-    "description": "The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
+    "description": "The Brassward has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
     "kind": "quest",
     "from": "premise"
    },
@@ -139,7 +139,7 @@
    "kind": "quest",
    "status": "open",
    "title": "Find the Missing Coal",
-   "description": "The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
+   "description": "The Brassward has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
    "sinceSessionId": "7add2a44-31c9-56df-b8e6-6dbbddd2f526"
   },
   {
@@ -153,7 +153,7 @@
  ],
  "pins": [
   {
-   "text": "Find the Missing Coal: The Combine has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
+   "text": "Find the Missing Coal: The Brassward has hired Edric to discover where three crates of the yard's coal went, before the constables do. The matter is his to settle, and the coal's whereabouts are still unknown.",
    "source": {
     "id": "d2427100-a2e7-42f5-b180-f7804a4f9660",
     "kind": "quest"

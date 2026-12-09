@@ -12,7 +12,7 @@ const at = "2026-12-08T18:00:00.000Z";
 
 export const wizard1World: PublicWorld = {
   id: WIZARD_1_IDS.world, versionId: WIZARD_1_IDS.worldVersion, version: 1, title: "Greywater",
-  premise: "A canal town of coal barges, steam cranes and fog, where the Combine's constables keep the locks and every crate is counted twice.",
+  premise: "A canal town of coal barges, steam cranes and fog, where the Brassward's constables keep the locks and every crate is counted twice.",
   packVersionIds: [],
 };
 export const wizard1Worlds: WorldCatalog = { worlds: [wizard1World], packs: [] };
@@ -20,7 +20,7 @@ export const wizard1Worlds: WorldCatalog = { worlds: [wizard1World], packs: [] }
 /** The DM's answer for the hero (the shape a real hero draft has). Sixteen prepared spells for a maximum of fifteen. */
 export const wizard1HeroAnswer = {
   mode: "structured_rpg", role: "Wizard, 10th level, School of Evocation", level: 10,
-  background: "A former tally clerk of the Combine yards who left with a ledger nobody else could balance.",
+  background: "A former tally clerk of the Brassward yards who left with a ledger nobody else could balance.",
   abilities: { strength: 8, dexterity: 14, constitution: 14, intelligence: 20, wisdom: 12, charisma: 10 },
   proficiencyBonus: 4, hp: 62, armorClass: 15, speed: "30 feet",
   saves: ["Intelligence save +9", "Wisdom save +5"],
@@ -56,7 +56,7 @@ export const wizard1HeroAnswer = {
 
 export const wizard1HeroWords = {
   name: "edric vane",
-  description: "Edric Vane, wizard 10 (evocation), INT 20. A former tally clerk of the Combine yards.\nCarries the Rod of the Furnace Heart (1/day fireball), brass goggles on the brow, a wand of lightning bolts (7 charges).",
+  description: "Edric Vane, wizard 10 (evocation), INT 20. A former tally clerk of the Brassward yards.\nCarries the Rod of the Furnace Heart (1/day fireball), brass goggles on the brow, a wand of lightning bolts (7 charges).",
   title: "Coal and Fog",
 };
 
@@ -89,7 +89,7 @@ export function wizard1OpeningDraft(start: StartCommand): OpeningDraft {
     kind: "opening", draftId: start.input.requestId, command: start, usage: { model: "claude-opus-5-5", inputTokens: 0, outputTokens: 0, latencyMs: 0 },
     proposal: {
       schemaVersion: 1,
-      location: { name: "The Combine coal yard", description: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water." },
+      location: { name: "The Brassward coal yard", description: "A cinder yard on the canal, crates stacked in rows, a steam crane idle over the water." },
       situation: "The yard clerk has counted the morning's tally twice and it still comes up three crates short.",
       narration: "Fog lifts off the canal as the lamps come on along the quay. Abel Thorne, the yard clerk, holds the ledger out to you with both hands. «Three crates short, Mr Vane. Three. And the rope on the last stack is not tied the way a railwayman ties it.» Behind you the notice bell rings for the change of shift. What do you do?",
       actors: [

@@ -13,7 +13,7 @@ import { YARD } from "../test-fixtures/wizard-polish-1/journal.mjs";
 
 const source = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const ANSWER = {
-  quest: { title: "Three crates of coal", text: "The Combine pays you to find where three crates of the yard's coal went, before the constables do." },
+  quest: { title: "Three crates of coal", text: "The Brassward pays you to find where three crates of the yard's coal went, before the constables do." },
   leads: [
     { title: "The ledger is three short", text: "Abel Thorne counted the morning's tally twice and it still comes up three crates short.", from: "opening" },
     { title: "Not a railwayman's knot", text: "The rope on the last stack is tied in a way no railwayman ties it.", from: "opening" },
