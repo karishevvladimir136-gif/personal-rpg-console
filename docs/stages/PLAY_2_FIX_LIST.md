@@ -706,6 +706,29 @@ continues to 50 with the fight and the level (ceiling raised to $30); → `PLAY_
 through the saves, the journal whole, the purse, the map's people, the companion's numbers from the wizard, the DC
 number in 5e campaigns, one rule for darkness, two layer lines, the fragments curve; ≤ $2).
 
+### K-add 13, 12-09 00:02 — the architecture of the DM's context over a long campaign → DM_PROMPT_DIET_1 (before the mine, after the five land)
+The owner: «представь кампанию на 200 ходов… мы же для этого писали memory-систему; как это должно работать на
+большой кампании?» The planner read `dm-loop/context.ts`: four budgeted layers — (1) role, turn rules, craft cards
+12k; (2) guide 6k, **canon 40k**, reference 6k, packet 6k; (3) party 4k, **codex 30k**, **Character Models 16k**,
+journal 4k, secrets 3.5k, adventure 8k, memory 4k…; (4) memory 6k, **recent scenes verbatim 30k + exchanges 15k**;
+what a budget drops is named, never lost; between sessions the digest («Ранее в…»), memory folds, `recall`. So the
+context does not grow without bound — it **plateaus when every budget is full, ≈ 150–180k**; a new campaign is 38k;
+the playtest's turn 39 was ≈ 60–70k and the fragments were 1.7 a turn. The budgets were set on «more text means
+better play» (polish item 8); the language table says the opposite. The principle to move to, already done for the
+world (digest ≤ 400 + `world_page`) and the dungeon (the block only on a level): **the DM reads what the scene needs;
+everything else is a page it can open.** (1) canon 40k → a 1–2k digest + pages by `recall`; (2) codex + models by
+presence under a hard cap ≈ 8k (full in the scene, the core if mentioned, one line otherwise); (3) history 45k
+verbatim → ≈ 12k verbatim + a rolling digest of the current session (memory engaged inside a session, not only
+between); (4) situational tool sets — `combat` only in a fight, `dungeon` on a level, `world_page` with a sheet
+(−5–6k outside a fight; the tool-cache reset to be measured); (5) the writer and the bookkeeper read different
+things in the two-pass mode — check the writer does not carry the whole dossier; (6) layer 1 audited line by line:
+rules stay, advice the model already knows goes. Target: **a plateau of 45–60k, form ≥ 5 at turn 39.** The stage,
+with numbers: (A) per-block tokens at turns 1 / 20 / 39 of the playtest (the records exist) against the form; (B)
+four variants on the same turns and a 20-turn replay — as is / history 12k + digest / canon by pages / situational
+tools; (C) Haiku's table plus a column «what the DM did not know and should have», so the diet does not eat the
+memory; ≤ $8. Beregost's «ни одной галлюцинации» says the records and the invariants hold; the diet removes what the
+model reads and does not use, never what it needs.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
