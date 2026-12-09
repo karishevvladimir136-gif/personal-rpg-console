@@ -211,7 +211,7 @@ export type DmLoopMeta = {
   /** CHECK_TURN_1 Part 1: the check the turn ended on — the player rolls it on the card; the outcome is the next turn
    * (asked-check.ts; the public turn carries it as `askedCheck`). */
   askedCheck?: AskedCheck | null;
-  /** LEVELING_1 (migration 202612120101): the player's bar and «Level up» card at the end of the turn (src/lib/leveling/public.ts). */
+  /** LEVELING_1 (migration 202612120103): the player's bar and «Level up» card at the end of the turn (src/lib/leveling/public.ts). */
   leveling?: PublicLeveling | null;
 };
 /** FIX_PLAY_1 Part 2 (amendment 15-cont): a ruling on an improvised action — the check, its cost and its ceiling. */

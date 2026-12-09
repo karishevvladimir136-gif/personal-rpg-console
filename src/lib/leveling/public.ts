@@ -1,5 +1,5 @@
 // LEVELING_1 Part 2: what the player sees of the level — the bar and the «Level up» card — projected by the server onto the
-// turn (`dmLoop.meta.leveling`, public through migration 202612120101). Never a beat, a band or the plan: those stay in the
+// turn (`dmLoop.meta.leveling`, public through migration 202612120103). Never a beat, a band or the plan: those stay in the
 // private record. The card's answer line is the one the «Level up» button sends; the server recognises it and takes the
 // level on the next turn, before the DM speaks (like the Roll card's). Pure and client-safe: the screen and the server
 // read the same rules here.

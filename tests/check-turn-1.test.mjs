@@ -107,7 +107,7 @@ test("the tool: beside roll, last before finish_turn; the layer's lines in both 
 
 test("the projection's migration comes after MERGE_ROUND_2's", () => {
   const files = readdirSync(new URL("../supabase/migrations/", import.meta.url)).filter((name) => name.endsWith(".sql")).sort();
-  // LEVELING_1's projection (202612120101, the level bar and card) wraps this one and sorts after it.
+  // LEVELING_1's projection (202612120103, the level bar and card) wraps this one and sorts after it.
   assert.ok(files.includes("202612110101_check_turn_1_ask.sql"));
   assert.ok(files.indexOf("202612110101_check_turn_1_ask.sql") > files.indexOf("202612100401_merge_round_2_dungeon_saves.sql"));
   const sql = readFileSync(new URL("../supabase/migrations/202612110101_check_turn_1_ask.sql", import.meta.url), "utf8");
