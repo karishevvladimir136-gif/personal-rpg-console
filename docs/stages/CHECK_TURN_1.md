@@ -35,8 +35,12 @@ fixtures only; migrations additive only.
 2. **The player rolls.** The card shows the reason, the bonuses with their sources, the difficulty in words, and the
    Roll button; the click rolls **on the server** (fair dice, a receipt as `roll` gives), the result goes on the card,
    and the next DM turn starts by itself with the result as its input («Persuasion 23 against hard: success; natural
-   20») — the player types nothing. The DM narrates the outcome in that turn and goes on. Undo of the DM turn returns
-   to the open check, not before it.
+   20») — the player types nothing. The DM narrates the outcome in that turn and goes on — **turn → roll → turn**, the owner's
+   reading of 18:23: one turn cut in half by the die, both halves short, and the second half continues the scene (on
+   F&F's crit the guard gives the way and the patrols' hours — the crit gives more than was asked, fail forward in
+   reverse) and ends on the next question. **The gap between the halves is the player's window:** the open check waits
+   for the click, and the player may still type instead («I say nothing after all») — then the check is withdrawn and
+   the DM takes the line as a new turn. Undo of the DM turn returns to the open check, not before it.
 3. **What stays with `roll`:** NPC and world rolls (private), damage after a hit, anything the player does not roll.
    **Combat:** the player's own attack and damage rolls go through the same card and button (the attack's d20, then
    the weapon's dice) where COMBAT's loop asks the player; the combat loop is not restructured — the report says
