@@ -1,5 +1,6 @@
 "use client";
 
+import { foldList } from "@/lib/ui/journal-fold";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { createAdventureTransport } from "@/lib/adventures/client";
@@ -102,7 +103,9 @@ export function CurrentAdventure({
             {openLeads.length > 0 && (
               <div className={styles.currentAdventureLeads}>
                 <strong>{language === "ru" ? "Открытые нити" : "Open leads"}</strong>
-                <ul>{openLeads.slice(0, 4).map((quest) => <li key={quest.id}>{quest.title}</li>)}</ul>
+                <ul>{foldList(openLeads, 4, language).shown.map((quest) => <li key={quest.id}>{quest.title}</li>)}</ul>
+                {foldList(openLeads, 4, language).marker && <details><summary>{foldList(openLeads, 4, language).marker}</summary>
+                  <ul>{foldList(openLeads, 4, language).folded.map((quest) => <li key={quest.id}>{quest.title}</li>)}</ul></details>}
               </div>
             )}
             <Link href={`/campaigns/${snapshot.campaign.id}/game`} className={styles.currentAdventureContinue}>

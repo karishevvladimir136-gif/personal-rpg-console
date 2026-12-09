@@ -38,6 +38,7 @@ import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRu
 import { conditionsText } from "../../live2d/battle/words.ts";
 import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
 import { parseInSight, sightLine } from "../things-in-sight.ts";
+import { namesThread, sameSubject, subjectWords } from "../journal-subject.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
 import type { AskedCheck } from "../asked-check.ts";
@@ -1137,7 +1138,7 @@ function upsertPlace(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopR
  * the new title; "" when none of these moved (the bare «updated» stays for that). */
 export function questFact(l: ChipLanguage, quest: Pick<Quest, "title" | "description" | "detail">, values: JsonObject): string {
   const parts: string[] = [];
-  if (typeof values.description === "string") { const added = newFact(quest.description ?? "", values.description); if (added) parts.push(added); }
+  if (typeof values.description === "string") { const added = newFact(quest.description ?? "", values.description, 160); if (added) parts.push(added); }
   const was = (quest.detail as QuestDetail | undefined)?.steps ?? [];
   const now = (values.detail as QuestDetail | undefined)?.steps;
   if (now) {
@@ -1148,7 +1149,8 @@ export function questFact(l: ChipLanguage, quest: Pick<Quest, "title" | "descrip
   }
   if (typeof values.title === "string" && values.title !== quest.title && !parts.length) parts.push(l === "ru" ? `теперь «${values.title}»` : `now “${values.title}”`);
   const text = parts.join("; ");
-  return text.length > 160 ? `${text.slice(0, 159).trimEnd()}…` : text;
+  // PLAY_4_FIXES_2 item 3: the new sentences are whole already (newFact); only a runaway line is cut.
+  return text.length > 400 ? `${text.slice(0, 399).trimEnd()}…` : text;
 }
 
 /** MERGE_PLAY_2 a10: upsert_place `things` — a thing of the place in words and its state now (the sheet's own states). */
@@ -1848,6 +1850,37 @@ function rewardText(terms: RewardTerms | null): string {
     ...terms.items.map((item) => `${item.name}${item.quantity > 1 ? ` ×${item.quantity}` : ""}`), terms.note]
     .filter(Boolean).join(", ");
 }
+// ---- PLAY_4_FIXES_2 item 3: one entry per subject ----
+const journalKey = (title: string) => title.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+/** A merge leaves its mark in the turn's local keys (kept by clones, retries and the persisted delta): the same title
+ * created again in this turn is the DM's word that it is a different thing. */
+const mergedMark = (title: string) => `merged:${journalKey(title)}`;
+function openEntries(shadow: ShadowState): Quest[] {
+  return shadow.snapshot.quests.filter((row) => row.campaign_id === shadow.campaignId && row.status === "open" && (row.kind ?? "quest") !== "arc");
+}
+/** The open entry a new title duplicates (the same subject), unless the DM asked for it apart. */
+function journalTwin(shadow: ShadowState, title: string): Quest | null {
+  const key = journalKey(title);
+  if (shadow.localKeys.has(mergedMark(title))) return null;
+  return openEntries(shadow).find((row) => journalKey(row.title) === key || sameSubject(row.title, title)) ?? null;
+}
+/** Whether a text names an entry: any content word of its title (a possessive's name too), not only the head. */
+function namesEntry(text: string, title: string): boolean {
+  const words = new Set((text.toLocaleLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []).map((word) => (word.length > 4 && /[^s]s$/u.test(word) ? word.slice(0, -1) : word)));
+  const names = [...subjectWords(title), ...(title.match(/[\p{L}]+(?=['’]s\b)/gu) ?? []).map((word) => word.toLocaleLowerCase())];
+  return names.some((word) => word.length >= 3 && words.has(word)) || namesThread(text, title);
+}
+function mergeIntoTwin(shadow: ShadowState, ctx: ToolContext, twin: Quest, title: string, description: string, key: string | null): DmLoopReceiptResult {
+  shadow.bindLocalKey(mergedMark(title), { family: "quests", id: twin.id });
+  const added = description ? newFact(twin.description ?? "", description, 2000) : "";
+  if (added) shadow.apply({ family: "quests", id: twin.id, expectedRevision: twin.revision, values: { description: `${twin.description ?? ""}\n${added}`.trim() } });
+  if (key) { try { shadow.bindLocalKey(key, { family: "quests", id: twin.id }); } catch { /* the key is the DM's own; the twin keeps its own */ } }
+  const ru = ctx.language === "ru";
+  return ok({ id: twin.id, title: twin.title, mergedFrom: title, status: "open" },
+    `Merged into the open entry “${twin.title}” (the same subject as “${title}”)${added ? ": its new lines are kept there" : ""}. Refer to it as ${twin.id}. If “${title}” is a different thing, call quest create again with the same title in this turn: it is then opened apart.`,
+    null, ru ? `Журнал: «${title}» объединено с «${twin.title}»${added ? ` — ${newFact("", added, 160)}` : ""}` : `Journal: “${title}” merged into “${twin.title}”${added ? ` — ${newFact("", added, 160)}` : ""}`);
+}
+
 function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
   const action = str(args.action);
   const kindArg = args.kind !== undefined ? str(args.kind) : null;
@@ -1875,12 +1908,18 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     const title = str(args.title);
     reject(title.length > 0, "quest create needs a title.");
     const kind = kindArg ?? "quest";
+    // PLAY_4_FIXES_2 item 3: an entry with the subject of an open one is the same entry («The Red-Spined Ledger» while
+    // «The Clerk's Unclosed Ledger» is open): its new words go into the open one, and the card says so. The same create
+    // again in this turn opens it after all (the DM's word that it is a different thing).
+    const twin = kind === "arc" || args.reward !== undefined ? null : journalTwin(shadow, title);
+    if (twin) return mergeIntoTwin(shadow, ctx, twin, title, str(args.description), localKey(args.localKey));
     reject(kind !== "arc" || !shadow.snapshot.quests.some((row) => row.campaign_id === shadow.campaignId && row.kind === "arc" && row.status === "open"),
       "The campaign already has an open main arc.", "Update it with quest update (steps, description) or complete it first.");
     const issuer = args.issuerRef !== undefined ? entityOf(shadow, args.issuerRef, "issuerRef") : null;
     const terms = kind === "quest" ? parseReward(shadow, args.reward, issuer?.id ?? null) : null;
     reject(kind === "quest" || args.reward === undefined, "Only a quest (kind quest) carries reward terms.");
-    const key = localKey(args.localKey) ?? title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 60);
+    const keyWanted = localKey(args.localKey) ?? title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 60);
+    const key = shadow.localKeys.has(mergedMark(title)) ? `${keyWanted}-apart` : keyWanted;
     const id = shadow.newId(`quest:${key}`);
     reject(!shadow.quest(id), `The local key "${key}" already names a quest in this turn.`);
     const reward = rewardText(terms);
@@ -1930,6 +1969,14 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     // MERGE_PLAY_2 a3: the journal line says what changed — the new sentences of the description, a step done or added,
     // a new title — read before the applier updates the row in place.
     const fact = questFact(ctx.language, quest, values);
+    // PLAY_4_FIXES_2 item 3: an update filed under the wrong entry (turn 6: Beckfoot and Tobin's contract under «Pay the
+    // Patient Ann's Mooring») — the new words name another open entry's subject and nothing of this one's.
+    if (typeof values.description === "string" && (quest.kind ?? "quest") !== "arc") {
+      const added = newFact(quest.description ?? "", values.description, 2000);
+      const other = added && !namesEntry(added, quest.title) ? openEntries(shadow).find((row) => row.id !== quest.id && namesThread(added, row.title) && !sameSubject(row.title, quest.title)) : null;
+      reject(!other, `These new lines name “${other?.title}” and nothing of “${quest.title}”.`,
+        `Update “${other?.title}” (questRef ${other?.id}) with them; if they belong here, say in them how they bear on ${quest.title}.`);
+    }
     if (Object.keys(values).length) shadow.apply({ family: "quests", id: quest.id, expectedRevision: quest.revision, values });
     return ok({ id: quest.id, title: (values.title as string) ?? quest.title }, `${(quest.kind ?? "quest") === "quest" ? "Quest" : "Journal"} updated: ${(values.title as string) ?? quest.title}${fact ? ` — ${fact}` : " (no new fact in words: write it into description)"}`,
       null, Object.keys(values).length ? chip.questUpdated(ctx.language, quest.kind ?? "quest", (values.title as string) ?? quest.title, fact) : null);

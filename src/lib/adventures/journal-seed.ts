@@ -9,6 +9,7 @@
 import type { AdventureCatalog } from "./contracts.ts";
 import type { CampaignSnapshot, Entity, Quest } from "../persistence/contracts.ts";
 import { firstJsonObject } from "../model-runtime/json-answer.ts";
+import { sameSubject } from "../gameplay/journal-subject.ts";
 
 export type JournalSeedInput = {
   language: "en" | "ru";
@@ -85,6 +86,9 @@ const keyOf = (value: string) => value.toLocaleLowerCase().replace(/[^\p{L}\p{N}
 export function parseJournalSeed(value: Record<string, unknown> | null, existing: readonly Pick<Quest, "title" | "status">[] = []): JournalSeedEntry[] {
   if (!value) return [];
   const taken = new Set(existing.filter((row) => row.status === "open").map((row) => keyOf(row.title)));
+  // PLAY_4_FIXES_2 item 3: one entry per subject — «Pay the Patient Ann's Mooring» and «The Unpaid Mooring Fee» were both
+  // seeded before turn 1; the second is the first's subject (journal-subject.ts, the DM's quest tool merges the same way).
+  const titles = existing.filter((row) => row.status === "open").map((row) => row.title);
   const out: JournalSeedEntry[] = [];
   const add = (raw: unknown, kind: JournalSeedEntry["kind"], from: JournalSeedEntry["from"]) => {
     if (!raw || typeof raw !== "object") return;
@@ -93,8 +97,9 @@ export function parseJournalSeed(value: Record<string, unknown> | null, existing
     const description = flat(row.text ?? row.description, 400);
     if (!title || title.length < 2 || !description) return;
     const key = keyOf(title);
-    if (!key || taken.has(key)) return;
+    if (!key || taken.has(key) || titles.some((other) => sameSubject(other, title))) return;
     taken.add(key);
+    titles.push(title);
     out.push({ title, description, kind, from });
   };
   add(value.quest, "quest", "premise");
