@@ -1,0 +1,138 @@
+{
+  "ask": "hatch-crawl",
+  "what": "the hidden hatch: through the crawl",
+  "phase": "answer",
+  "player": "🎲 Athletics: squeeze over the slumped rock at the bend without bringing the rotten frame down",
+  "status": "committed",
+  "failure": null,
+  "error": null,
+  "askedCheck": {
+    "reason": "Investigation: clear the spoil heap and find what the plank belongs to",
+    "skill": "Investigation",
+    "difficulty": "normal",
+    "dc": null
+  },
+  "checks": [
+    {
+      "reason": "Athletics: squeeze over the slumped rock at the bend without bringing the rotten frame down",
+      "total": 22,
+      "success": true,
+      "dice": [
+        17
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "name": "roll",
+      "ok": true,
+      "player": "Athletics: squeeze over the slumped rock at the bend without bringing the rotten frame down: 22 vs 10 — success"
+    },
+    {
+      "name": "dungeon",
+      "action": "room",
+      "node": "sump",
+      "ok": false,
+      "reason": "The area \"sump-crawl\" names neither its node nor its link."
+    },
+    {
+      "name": "dungeon",
+      "action": "room",
+      "node": "sump",
+      "ok": true
+    },
+    {
+      "name": "dungeon",
+      "action": "walk",
+      "ok": false,
+      "reason": "(12, 23) is a cell the party has not seen; walk to a cell they know."
+    },
+    {
+      "name": "dungeon",
+      "action": "walk",
+      "ok": false,
+      "reason": "(6, 21) is a cell the party has not seen; walk to a cell they know."
+    },
+    {
+      "name": "advance_time",
+      "ok": true,
+      "player": "Time passes: 10 minutes"
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "ask_check",
+      "ok": true
+    }
+  ],
+  "found": [],
+  "fragments": [],
+  "gained": [
+    "Athletics: squeeze over the slumped rock at the bend without bringing the rotten frame down: 22 vs 10 — success",
+    "Time passes: 10 minutes"
+  ],
+  "requests": [
+    {
+      "request": 1,
+      "stop": "tool_use",
+      "words": 65,
+      "tools": [
+        "roll"
+      ],
+      "text": "Rowan pulls himself over the slumped rock with his forearms flat and his back low, and he never touches the timber. The frame stays up. Corwin follows the same way, holding the torch out ahead of him. Past the bend the crawl drops for another ten feet. Then the roof lifts and the two of them come out into a chamber where they can stand."
+    },
+    {
+      "request": 2,
+      "stop": "tool_use",
+      "words": 0,
+      "tools": [],
+      "text": ""
+    },
+    {
+      "request": 3,
+      "stop": "tool_use",
+      "words": 0,
+      "tools": [],
+      "text": ""
+    },
+    {
+      "request": 4,
+      "stop": "tool_use",
+      "words": 0,
+      "tools": [],
+      "text": ""
+    },
+    {
+      "request": 5,
+      "stop": "tool_use",
+      "words": 0,
+      "tools": [
+        "advance_time"
+      ],
+      "text": ""
+    }
+  ],
+  "diagnostics": [
+    "depth",
+    "ask_answered",
+    "checks_resolved",
+    "expensive_turn"
+  ],
+  "narration": "Rowan pulls himself over the slumped rock with his forearms flat and his back low, and he never touches the timber. The frame stays up. Corwin follows the same way, holding the torch out ahead of him. Past the bend the crawl drops for another ten feet. Then the roof lifts and the two of them come out into a chamber where they can stand.",
+  "narrationWords": 65,
+  "lootBlock": {
+    "words": 472,
+    "tokens": 686,
+    "text": "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.\n- [marsh-luckstone] hidden, node store; hidden: show the cue, found on a passed check: Tobin's Luckstone (uncommon), A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script. — Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.. Scene: the foreman's ledger, open in the strongbox; a loose stone behind the kegs; the luckstone.\n- [marens-oilskin] hidden, node sump; hidden: show the cue, found on a passed check: Maren's Oilskin (uncommon), A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots. — Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.. Scene: a hatch under the spoil; a folded note in a woman's round hand; the oilskin.\n- [undertow] boss, node gallery: Undertow (rare), A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head. — +2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.. (found)\n- [winze-ring] odd, node winze: Climber's Ruby (common), A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years. — Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.. Scene: a skeleton on the ladder; a broken sword; the ring.\n- [scavengers-hoard] trimmings, node gallery: The Scavengers' Take (mundane), A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats. — 140 gp. (found)\n- [gallery-healing-potion] trimmings, node gallery: Potion of Healing (mundane), A stoppered brown vial of red fluid, sealed with candle wax.. (found)\n- [gallery-rope] trimmings, node gallery: Hempen Rope (50 feet) (mundane), A coil of tarred hemp rope with an iron grapple knotted to one end.. (found)\n- [foe-scav-2-crossbow] foe, on a scavenger with a crossbow (the timbered gallery); on the body: Crossbow — a scavenger with a crossbow (mundane), a scavenger with a crossbow. (found)\nBudget: Party level 3 (pace generous); owed by the DMG 2024 table up to this level, less what was found: common 6.75 (1 lying unfound), uncommon 4.5 (2 lying unfound), rare 0.13. May be placed now: common 6, uncommon 3; not yet in the budget: very-rare, legendary."
+  },
+  "usage": {
+    "requests": 5,
+    "inputTokens": 253356,
+    "outputTokens": 3530,
+    "cacheReadTokens": 243151,
+    "cacheWriteTokens": 10193,
+    "costUsd": 0.17024
+  }
+}

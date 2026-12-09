@@ -1,0 +1,42 @@
+{
+  "stage": "LOOT_1 Part 4 item 12",
+  "model": "fal-ai/flux-2-pro",
+  "style": "ink and wash with watercolour, muted earth tones, a lantern's warm light",
+  "cap": 0.5,
+  "pictures": [
+    {
+      "key": "undertow",
+      "name": "Undertow",
+      "status": "drawn",
+      "file": "docs/runs/loot-1/pictures/undertow.jpg",
+      "width": 1024,
+      "height": 1024,
+      "priceUsd": 0.03,
+      "elapsedMs": 14229,
+      "prompt": "A single object on dark velvet, three-quarter view, soft shadow, centered, nothing else in frame.\nSubject: Undertow.\nDescription: A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head.\nArt style: ink and wash with watercolour, muted earth tones, a lantern's warm light\nNo text, letters, captions, watermarks or UI elements in the image."
+    },
+    {
+      "key": "marens-oilskin",
+      "name": "Maren's Oilskin",
+      "status": "drawn",
+      "file": "docs/runs/loot-1/pictures/marens-oilskin.jpg",
+      "width": 1024,
+      "height": 1024,
+      "priceUsd": 0.03,
+      "elapsedMs": 10980,
+      "prompt": "A single object on dark velvet, three-quarter view, soft shadow, centered, nothing else in frame.\nSubject: Maren's Oilskin.\nDescription: A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots.\nArt style: ink and wash with watercolour, muted earth tones, a lantern's warm light\nNo text, letters, captions, watermarks or UI elements in the image."
+    },
+    {
+      "key": "winze-ring",
+      "name": "Climber's Ruby",
+      "status": "drawn",
+      "file": "docs/runs/loot-1/pictures/winze-ring.jpg",
+      "width": 1024,
+      "height": 1024,
+      "priceUsd": 0.03,
+      "elapsedMs": 21593,
+      "prompt": "A single object on dark velvet, three-quarter view, soft shadow, centered, nothing else in frame.\nSubject: Climber's Ruby.\nDescription: A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years.\nArt style: ink and wash with watercolour, muted earth tones, a lantern's warm light\nNo text, letters, captions, watermarks or UI elements in the image."
+    }
+  ],
+  "spentUsd": 0.09
+}

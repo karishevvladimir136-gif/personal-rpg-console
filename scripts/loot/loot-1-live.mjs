@@ -13,7 +13,10 @@
 // reserved against --hard (what is left of the stage's $4 after the door's ledger, less the pictures' reserve); --cap
 // stops new asks once this run has spent it (an ask's own check answer still runs within --hard), to keep Part 4 near
 // its $2.5. Run 1 (the failed search) stopped on a hard line of $2.1 that one reservation could not fit under; run 2
-// played the other five asks (--only).
+// played the other five asks (--only). Run 3 (search, hatch-crawl, claim, arcana) stopped when the arcana answer's last
+// request could not reserve its worst case. Run 4 asks with --out-cap 16000: the requests' own output allowance is set
+// to 16 000 tokens for this process (the app's is 64 000; no request of runs 1–3 wrote more than ~4 000), so the
+// reservation is the worst case of what is asked; and the claim gets the oilskin in hand first (toSump, scripted, $0).
 //   MERGE_PLAY_2_LEDGER=<file> MERGE_PLAY_2_GUARD_USD=4 MERGE_PLAY_2_CACHE_5M=1 \
 //     node --import ./scripts/engine/merge-play-2-door.mjs scripts/loot/loot-1-live.mjs --cap 1.15 --hard 3.25 --out docs/runs/loot-1/live/run-2 \
 //     --only search,foe-body,hidden-hatch,claim,arcana
@@ -28,7 +31,7 @@ import { dmModels, dmRequestReservation } from "../../src/lib/model-runtime/dm-m
 import { dmLoopLimits } from "../../src/lib/gameplay/dm-loop/limits.ts";
 import { estimateTokens } from "../../src/lib/gameplay/dm-loop/tokens.ts";
 import { askAnswerLine } from "../../src/lib/gameplay/asked-check.ts";
-import { LEVEL1_PLAN, LEVEL1_ADIT, LEVEL1_STORE, LEVEL1_GALLERY, MINE_IDS, walkToward } from "../../src/lib/live2d/dungeon/mine-fixture.ts";
+import { LEVEL1_PLAN, LEVEL1_ADIT, LEVEL1_STORE, LEVEL1_GALLERY, LEVEL1_SUMP, MINE_IDS, walkToward } from "../../src/lib/live2d/dungeon/mine-fixture.ts";
 import { parseDungeonRecords, baseOf, savePayload } from "../../src/lib/live2d/dungeon/records.ts";
 import { parseLootRead, lootSavePayload } from "../../src/lib/loot/records.ts";
 import { levelSeedRequest, levelsToSeed, seedScope, partyOf } from "../../src/lib/loot/seeding.ts";
@@ -48,6 +51,8 @@ const cap = Number(opt("--cap", "1.8"));
 const hard = Number(opt("--hard", "2.1"));
 const out = opt("--out", dry ? "/tmp/claude-0/s/872701297702/scratchpad/loot-1-live-dry" : "docs/runs/loot-1/live");
 const only = opt("--only", null); // a comma list of ask keys (a rerun of some)
+const outCap = opt("--out-cap", null); // this process's output allowance per request (run 4: 16000)
+if (outCap) dmLoopLimits.maxOutputTokens = Number(outCap);
 mkdirSync(out, { recursive: true });
 const words = (text) => String(text ?? "").split(/\s+/).filter(Boolean).length;
 const SEED_REPLY = JSON.parse(readFileSync("docs/runs/loot-1/seed-replies.json", "utf8"))[`level:${MINE_IDS.level1}`];
@@ -247,6 +252,30 @@ async function replayHatch() {
   await script(told.player, told.narration, []);
 }
 
+/** Run 4: the crawl and the sump as a scripted DM tells them ($0) — the hatch found on a passed check, the crawl and the
+ * sump laid, the oilskin searched on a passed check and taken by Rowan — so the companion's claim has a thing in hand. */
+async function toSump() {
+  if (playedNow.has("hatch-crawl")) return null;
+  await script("I clear the rest of the spoil and feel along the planks for the hatch's edge.", "Under the spoil, tarred planks with an iron ring.", [
+    { name: "roll", arguments: { formula: "1d20+0", reason: "Investigation: the hatch under the spoil", actorRef: "Rowan", visibility: "player", difficulty: "normal" } },
+  ], [17], [{ text: "Rowan's fingers find the hatch's edge, and the planks come up on the ring: a crawl, low and wet, runs east under the rock.", toolCalls: [
+    { name: "dungeon", arguments: { action: "door", door: "crawl-hatch", act: "find" } },
+    { name: "dungeon", arguments: { ...LEVEL1_SUMP, levelRef: undefined } },
+    { name: "dungeon", arguments: { action: "door", door: "crawl-hatch", act: "open" } },
+  ] }]);
+  await script("We go through the crawl on our elbows, Corwin behind me with the torch.", "The crawl runs east, wet and low, and opens on a flooded sump.", await clicksTo([19, 19], 14));
+  const base = await ledgerNow();
+  const oilskin = base.ledger.things.find((row) => row.where.node === "sump" && row.change && row.status === "seeded");
+  if (!oilskin) return null;
+  await script("I search the sump, the ledge above the water first.", "Rowan works along the ledge with the torch held low.", [
+    { name: "roll", arguments: { formula: "1d20+0", reason: "Investigation: the sump's ledge", actorRef: "Rowan", visibility: "player", difficulty: "normal" } },
+  ], [16], [{ text: `On the ledge, a hatch lined with tarred planks; in it, under a note in a woman's round hand, ${oilskin.name}: ${oilskin.line} ${oilskin.fragments[0] ?? ""} Rowan takes it.`, toolCalls: [
+    { name: "loot", arguments: { action: "search", node: "sump" } },
+    { name: "loot", arguments: { action: "take", thing: oilskin.key } },
+  ] }]);
+  return oilskin;
+}
+
 // ---- the six asks ----
 const ASKS = [
   { key: "failed-search", what: "a failed search", before: toStore, roll: 4, line: "I search the powder store: the kegs, the strongbox, the shelf, the floor under them.",
@@ -262,7 +291,7 @@ const ASKS = [
   { key: "hatch-crawl", what: "the hidden hatch: through the crawl", before: replayHatch, roll: 17, line: "We go through the crawl on our elbows, Corwin behind me with the torch, to wherever it comes out, and search the place.",
     dry: { ask: [{ name: "loot", arguments: { action: "search", node: "sump" } }, { name: "ask_check", arguments: { reason: "Investigation: search the flooded sump", actorRef: "Rowan", skill: "Investigation", difficulty: "normal" } }],
       answerText: "On a ledge above the water: Maren's Oilskin, black sealskin.", answer: [{ name: "loot", arguments: { action: "search", node: "sump" } }, { name: "loot", arguments: { action: "take", thing: "marens-oilskin" } }, finish] } },
-  { key: "claim", what: "a companion's claim", roll: 15, line: "I wring the water out of the oilskin. Corwin, you have been looking at it since the sump. Do you want it?",
+  { key: "claim", what: "a companion's claim", before: toSump, roll: 15, line: "I wring the water out of the oilskin. Corwin, you have been looking at it since the sump. Do you want it?",
     dry: { ask: [finish] } },
   { key: "arcana", what: "an Arcana ask about the ring", before: toWinze, roll: 16, line: "I turn the ruby ring over in the torchlight. Arcana: what is it, and whose was it?",
     dry: { ask: [{ name: "ask_check", arguments: { reason: "Arcana: the ruby ring", actorRef: "Rowan", skill: "Arcana", difficulty: "normal" } }],
@@ -348,7 +377,7 @@ for (const ask of ASKS) {
 const end = (await ledgerNow()).ledger;
 const items = await c.f.query("select i.name, i.rarity, i.category, e.name holder, i.description from public.rpg_items i left join public.rpg_entities e on e.id = i.owner_entity_id where i.campaign_id=$1 and i.name not ilike '%compass%' order by i.name", [c.cid]);
 const summary = {
-  stage: "LOOT_1 Part 4 item 11", dry, model: dry ? "scripted" : `${selection.providerId}/${selection.modelId}`, door, cap, hard,
+  stage: "LOOT_1 Part 4 item 11", dry, model: dry ? "scripted" : `${selection.providerId}/${selection.modelId}`, door, cap, hard, outputCap: dmLoopLimits.maxOutputTokens,
   seeding, scripted: scripted.map((row) => ({ text: row.text, status: row.status, refused: row.refused })),
   turns: turns.map((row) => ({ ask: row.ask, phase: row.phase, status: row.status, asked: row.askedCheck?.reason ?? null, loot: row.calls.filter((r) => r.name === "loot").map((r) => `${r.action}${r.thing ? ` ${r.thing}` : ""}${r.node ? ` @${r.node}` : ""}${r.foe ? ` foe:${r.foe}` : ""}:${r.ok ? "ok" : `refused (${r.reason})`}`),
     other: row.calls.filter((r) => r.name !== "loot").map((r) => `${r.name}${r.action ? ` ${r.action}` : ""}:${r.ok ? "ok" : "refused"}`), found: row.found.map((t) => t.key), fragments: row.fragments.map((f) => `${f.key}: ${f.inNarration.verdict}`),

@@ -47,7 +47,7 @@ import { ShadowState } from "./shadow.ts";
 import { dmLoopTools } from "./tools.ts";
 import { dungeonSave, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { lootSave } from "../../loot/tool.ts";
-import { untoldFinds, untoldFindsRefusal } from "../../loot/told.ts";
+import { isUntoldFindsAsk, untoldFinds, untoldFindsAsk, untoldFindsRefusal } from "../../loot/told.ts";
 import type { LootBase } from "../../loot/records.ts";
 import type { Ledger } from "../../loot/ledger.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
@@ -696,6 +696,14 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             loop.transcript.push({ role: "user", text: N.PENDING_OUTCOME });
             outcomeAskedNow = true;
           }
+          // LOOT_1 (told.ts): a finish_turn refused in this round for untold finds is followed by its own note, as the roll's
+          // outcome is (the refusal alone was answered with a bare finish_turn on the live search).
+          const findsRefused = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === FINDS_REFUSED));
+          const findsUntold = findsRefused ? loop.diagnostics.find((row) => row.kind === "loot_untold") : undefined;
+          if (!pause && findsUntold?.kind === "loot_untold") {
+            shadow.finished = false;
+            loop.transcript.push({ role: "user", text: untoldFindsAsk(instructionsRu(source) ? "ru" : "en", findsUntold.things) });
+          }
           // The OpenAI habit of a finish_turn round of its own is folded into the
           // final bookkeeping message (stage 3 §4); Opus batches finish_turn itself.
           if (!shadow.finished && !pause && pin.providerId === "openai" && loop.text.trim() && foldsFinish(last.toolCalls, loop.receipts)) {
@@ -716,8 +724,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
               // FIX_PLAY_1: a finish_turn refused in this round for an untold roll is the same ask as «narrate the outcome»,
               // so the note must not forbid the text either.
               const outcomeRefusedNow = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === OUTCOME_REFUSED));
-              const findsRefusedNow = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === FINDS_REFUSED));
-              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow || outcomeRefusedNow, findsPending: findsRefusedNow }) });
+              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow || outcomeRefusedNow, findsPending: findsRefused }) });
               shadow.finished = false;
             }
           }
@@ -743,7 +750,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // lighter continuation the stage A probe's fight twice answered it with a bare finish_turn, the rolls never told.
         const lastAsk = loop.transcript.at(-1);
         // FIX_PLAY_1: a finish_turn refused for an untold roll asks the same as «narrate the outcome» — at the same depth.
-        const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW || lastAsk.text === askNarrateNow(ru)
+        const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW || lastAsk.text === askNarrateNow(ru) || isUntoldFindsAsk(lastAsk.text)
           : lastAsk?.role === "tool_results" && lastAsk.results.some((result) => result.isError
             && loop.receipts.some((row) => row.call.id === result.callId && !row.result.ok && (row.result.summary === OUTCOME_REFUSED || row.result.summary === FINDS_REFUSED)));
         const planned = loop.requests > 0 && pin.continuationEffort && !narrationAsked ? pin.continuationEffort : pin.effort;

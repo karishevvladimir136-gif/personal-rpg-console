@@ -1,0 +1,60 @@
+{
+  "ask": "claim",
+  "what": "a companion's claim",
+  "phase": "ask",
+  "player": "I wring the water out of the oilskin. Corwin, you have been looking at it since the sump. Do you want it?",
+  "status": "committed",
+  "failure": null,
+  "error": null,
+  "askedCheck": null,
+  "checks": [],
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true,
+      "player": "Time passes: 2 minutes"
+    },
+    {
+      "name": "note_character",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "found": [],
+  "fragments": [],
+  "gained": [
+    "Time passes: 2 minutes"
+  ],
+  "requests": [
+    {
+      "request": 1,
+      "stop": "tool_use",
+      "words": 166,
+      "tools": [
+        "advance_time"
+      ],
+      "text": "Very little water comes out. The water runs off the oiled skin in beads and drips onto the ledge. The inside of the shawl is dry, and so is the canvas patch at the shoulder.\n\nCorwin looks at it a moment longer, then shakes his head.\n\n\"No. I was looking at the knots on the hem. They're tied small and even, like somebody did them all in one sitting.\" He lifts his left arm, the one that holds the bow. \"But I don't want it. Oiled skin creaks when you draw, and a hood cuts off what you see at the sides. I'd sooner hear and see.\"\n\nHe nods at the black water of the sump.\n\n\"You're the one who goes first through the wet places. If there's more water further on, you should be the one wearing it. She put it in a dry hatch for a reason. Somebody was meant to use it.\"\n\nHe puts his eye back on the dark past the torchlight."
+    }
+  ],
+  "diagnostics": [
+    "depth"
+  ],
+  "narration": "Very little water comes out. The water runs off the oiled skin in beads and drips onto the ledge. The inside of the shawl is dry, and so is the canvas patch at the shoulder.\n\nCorwin looks at it a moment longer, then shakes his head.\n\n\"No. I was looking at the knots on the hem. They're tied small and even, like somebody did them all in one sitting.\" He lifts his left arm, the one that holds the bow. \"But I don't want it. Oiled skin creaks when you draw, and a hood cuts off what you see at the sides. I'd sooner hear and see.\"\n\nHe nods at the black water of the sump.\n\n\"You're the one who goes first through the wet places. If there's more water further on, you should be the one wearing it. She put it in a dry hatch for a reason. Somebody was meant to use it.\"\n\nHe puts his eye back on the dark past the torchlight.",
+  "narrationWords": 166,
+  "lootBlock": {
+    "words": 412,
+    "tokens": 605,
+    "text": "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.\n- [marsh-luckstone] hidden, node store; hidden: show the cue, found on a passed check: Tobin's Luckstone (uncommon), A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script. — Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.. Scene: the foreman's ledger, open in the strongbox; a loose stone behind the kegs; the luckstone.\n- [undertow] boss, node gallery: Undertow (rare), A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head. — +2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.. (found)\n- [winze-ring] odd, node winze: Climber's Ruby (common), A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years. — Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.. Scene: a skeleton on the ladder; a broken sword; the ring.\n- [scavengers-hoard] trimmings, node gallery: The Scavengers' Take (mundane), A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats. — 140 gp. (found)\n- [gallery-healing-potion] trimmings, node gallery: Potion of Healing (mundane), A stoppered brown vial of red fluid, sealed with candle wax.. (found)\n- [gallery-rope] trimmings, node gallery: Hempen Rope (50 feet) (mundane), A coil of tarred hemp rope with an iron grapple knotted to one end.. (found)\n- [foe-scav-2-crossbow] foe, on a scavenger with a crossbow (the timbered gallery); on the body: Crossbow — a scavenger with a crossbow (mundane), a scavenger with a crossbow.\n- HELD: [marens-oilskin] Maren's Oilskin — 2 more piece(s) of its story: loot lore when the hero asks or a check (Arcana, History) reads it.\nBudget: Party level 3 (pace generous); owed by the DMG 2024 table up to this level, less what was found: common 6.75 (1 lying unfound), uncommon 3.5 (1 lying unfound), rare 0.13. May be placed now: common 6, uncommon 3; not yet in the budget: very-rare, legendary."
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 48672,
+    "outputTokens": 2209,
+    "cacheReadTokens": 40890,
+    "cacheWriteTokens": 7778,
+    "costUsd": 0.09126
+  }
+}

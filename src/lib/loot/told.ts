@@ -49,3 +49,14 @@ export function untoldFindsRefusal(language: "ru" | "en", names: readonly string
     : { reason: `The things laid out are not told — the player reads nothing of them: ${list}.`,
       hint: "Narrate them now, as text, in things (the line, the material, the mark; the first fragment in one piece), then call finish_turn again." };
 }
+
+/** The note after that refusal, as the roll's untold outcome has its own (run 3's search: the refusal alone, as a tool
+ * error, was answered with a bare finish_turn). Its opening marks it for the loop's depth (`isUntoldFindsAsk`). */
+const ASK_OPENING = { ru: "Игрок не прочёл, что найдено:", en: "The player has not read what was laid out:" } as const;
+export function untoldFindsAsk(language: "ru" | "en", names: readonly string[]): string {
+  const list = names.join("; ");
+  return language === "ru"
+    ? `${ASK_OPENING.ru} ${list}. Расскажи эти вещи сейчас, текстом, на языке кампании — каждую как вещь (строка, материал, метка; первый фрагмент целиком), в границах того, что сказал loot. Потом закрой ход.`
+    : `${ASK_OPENING.en} ${list}. Narrate those things now, as text, in the campaign language — each as a thing (its line, the material, the mark; the first fragment in one piece), within what the loot results said. Then finish the turn.`;
+}
+export const isUntoldFindsAsk = (text: string) => text.startsWith(ASK_OPENING.ru) || text.startsWith(ASK_OPENING.en);

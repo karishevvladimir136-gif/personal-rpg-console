@@ -450,6 +450,9 @@ test("the live run's camp search: things laid out and never told refuse finish_t
     assert.equal(finishes[0].result.ok, false);
     assert.match(finishes[0].result.reason, /not told .* Bone Flute/);
     assert.equal(finishes[1].result.ok, true, "told, the turn closes");
+    // the refusal is followed by its own note (run 3: the refusal alone was answered with a bare finish_turn)
+    const asked = JSON.stringify(one.model.requests[1].messages);
+    assert.match(asked, /The player has not read what was laid out: Bone Flute\. Narrate those things now/);
     // a held thing with story left gets its line in the notes
     const held = parseLootRead(await rpg("read")).ledger;
     const ledger = { ...held, things: held.things.map((row) => ({ ...row, status: "taken", told: 1, itemId: "i1", holderId: c.hero })) };
