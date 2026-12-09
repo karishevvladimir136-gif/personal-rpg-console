@@ -76,9 +76,12 @@ const inFlight = new Set<string>();
 /** Paint a level's current sketch once (no retry), as a picture row of the campaign under the daily cap: «kept» when this
  * sketch already has its painting, «cap» when the day's pictures are spent (nothing asked of the painter). The row records
  * the model, the cost (a painting fal charged for that could not be read too) and the painting's path; its error says a
- * code only, never the level. `pathOf`: where the sketch's painting is kept. */
+ * code only, never the level. `pathOf`: where the sketch's painting is kept — under the campaign's pictures (the picture
+ * table takes no other path for a row's pixels); `legacyPathOf`: where DUNGEON_1's opt-in paintings were kept (read, never
+ * written: a sketch painted there is «kept»). */
 export async function paintDungeonWith(deps: { ctx: PictureJobContext; timeline: () => Promise<{ timelineId: string; epoch: number } | null>; falKey: string;
-  fetcher?: typeof fetch; sleep?: (ms: number) => Promise<void>; timeoutMs?: number }, input: { locationId: string; level: Level; pathOf: (key: string) => string }): Promise<DungeonPaintAnswer> {
+  fetcher?: typeof fetch; sleep?: (ms: number) => Promise<void>; timeoutMs?: number },
+  input: { locationId: string; level: Level; pathOf: (key: string) => string; legacyPathOf?: (key: string) => string }): Promise<DungeonPaintAnswer> {
   const { ctx } = deps;
   if (!deps.falKey) return { status: "off" };
   if (!input.level.areas.length) return { status: "none" };
@@ -87,7 +90,7 @@ export async function paintDungeonWith(deps: { ctx: PictureJobContext; timeline:
   const sketch = sketchFor(input.level, styleTextFor(board, ""));
   const path = input.pathOf(sketch.key);
   if (inFlight.has(path)) return { status: "painting" };
-  if (await ctx.storage.get(path)) return { status: "kept" };
+  if (await ctx.storage.get(path) || (input.legacyPathOf && await ctx.storage.get(input.legacyPathOf(sketch.key)))) return { status: "kept" };
   if (!capRemaining(board)) return { status: "cap" };
   const timeline = await deps.timeline();
   if (!timeline) return { status: "none" };

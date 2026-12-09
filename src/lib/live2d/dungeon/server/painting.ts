@@ -11,8 +11,10 @@ import { cutPainting, dungeonPaintOn, paintDungeonWith, sketchFor, type DungeonP
 // MERGE_ROUND_2 decision 12: painting in play is on by default (Seedream over the level's own sketch, paint.ts) — off when
 // the server sets RPG_DUNGEON_PAINT=0 (or off/false/no) or holds no FAL_KEY; then the map stays drawn on the canvas and
 // nothing is spent. Each painting is a picture row of the campaign: its cost counts toward the pictures' daily cap, and
-// a spent cap refuses it (paintDungeonWith). The fog-cut is as it was.
-const pathOf = (ownerId: string, campaignId: string, locationId: string, key: string) => `${ownerId}/${campaignId}/dungeon/${locationId}/${key}.png`;
+// a spent cap refuses it (paintDungeonWith). A new painting is kept under the campaign's pictures (the only place the
+// picture table takes a row's pixels); a painting DUNGEON_1 kept at its own path is still read. The fog-cut is as it was.
+const pathOf = (campaignId: string, locationId: string, key: string) => `${campaignId}/pictures/dungeon/${locationId}/${key}.png`;
+const legacyPathOf = (ownerId: string, campaignId: string, locationId: string, key: string) => `${ownerId}/${campaignId}/dungeon/${locationId}/${key}.png`;
 
 async function levelOf(campaignId: string, locationId: string) {
   const ctx = await picturesContext(campaignId);
@@ -27,7 +29,8 @@ export async function readDungeonPainting(campaignId: string, locationId: string
   const { ctx, level, exploration } = await levelOf(campaignId, locationId);
   if (!level || !exploration) return null;
   const board = await boardOf(ctx);
-  const stored = await ctx.storage.get(pathOf(ctx.ownerId, campaignId, locationId, sketchFor(level, styleTextFor(board, "")).key));
+  const key = sketchFor(level, styleTextFor(board, "")).key;
+  const stored = (await ctx.storage.get(pathOf(campaignId, locationId, key))) ?? (await ctx.storage.get(legacyPathOf(ctx.ownerId, campaignId, locationId, key)));
   return stored ? cutPainting(stored.bytes, level, exploration) : null;
 }
 
@@ -38,5 +41,5 @@ export async function paintDungeonLevel(campaignId: string, locationId: string):
   const { ctx, level } = await levelOf(campaignId, locationId);
   if (!level) return { status: "none" };
   return paintDungeonWith({ ctx, falKey: process.env.FAL_KEY ?? "", timeline: () => readCampaign(campaignId).then((snapshot) => snapshot.timeline ?? null) },
-    { locationId, level, pathOf: (key) => pathOf(ctx.ownerId, campaignId, locationId, key) });
+    { locationId, level, pathOf: (key) => pathOf(campaignId, locationId, key), legacyPathOf: (key) => legacyPathOf(ctx.ownerId, campaignId, locationId, key) });
 }
