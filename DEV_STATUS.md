@@ -23,6 +23,8 @@ Branch `claude/leveling-1` from `origin/claude/play-4` at 1e0bb61c. **Owner acce
 - **Part 4:** proof on the port and the mine, all checks pass; one bug found and fixed. Live: foreshadowing, a fight
   within budget, an award by tool, the level-up told after the click.
 - **Needs the owner:** the cap (12), the pace, the deadly factor (×1.5), the 21st tool, rolled or average hit points.
+- **Gates on the final code:** typecheck 0 errors; lint 0 problems; build OK; full suite 3,625 tests: 3,597 passed, 0 failed,
+  28 skipped (on e2e2bd2d; the first run's 4 failures were earlier stages' pinned text, fixed there).
 
 ## PLAYTEST_MODEL_1 — a model plays the campaign (`claude/play-4`) — 2026-12-09
 

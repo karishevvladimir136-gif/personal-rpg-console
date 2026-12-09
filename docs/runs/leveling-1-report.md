@@ -160,7 +160,13 @@ What went wrong in run 1, and the fixes for run 2:
 
 ## Gates (final code)
 
-Typecheck: pass. Lint: pass, zero warnings. Full tests and build: running at the time of this commit; their results follow in the next commit.
+On `e2e2bd2d` (the final code): typecheck 0 errors; lint 0 problems (zero warnings); build OK; full suite 3,625 tests:
+3,597 passed, 0 failed, 28 skipped.
+
+The first full run (on `59e08bcf`) had 4 failures, all of them earlier stages' pinned text that my changes moved:
+the live script named OpenRouter's host itself (it now takes the host from the endpoint helper); the combat tool's new
+fields broke a pinned line (they now sit before `kind`); and two pins of the ribbon's card row did not know the new
+Level up card (they now accept it). Fixed in `e2e2bd2d`.
 
 ## Known limits
 
