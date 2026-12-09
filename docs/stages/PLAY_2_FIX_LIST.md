@@ -832,7 +832,7 @@ opens and the save loads; (c) no migration version on play-5 below the last one 
 run: no new stages are written; he plays the mine for three evenings and flags turns; the next round is cut from his
 flags. The planner holds to it — a new idea in those days goes into this list as a line, not into a stage file.
 
-### K-add 16, 12-09 00:5x — «как нам ещё оптимальнее сделать?» — six more for the context's architecture (PROPOSED, for DM_PROMPT_DIET_1)
+### K-add 16, 12-09 00:45 — «как нам ещё оптимальнее сделать?» — six more for the context's architecture (PROPOSED, for DM_PROMPT_DIET_1)
 Ground, read before answering: the playtest's second run closed (dae01455, 08:43Z): 48 turns, $29.39 of $30, the
 app's 232 calls ≈ 4.8 a turn; a DM turn $0.38 (turns 2–10) → $0.51 (30–39) → $0.82 (40–48), «now about $0.85»; turn
 40 paid $0.95 for a cache gone cold over the break. (Only the cost section read so far — the report whole is next.)
