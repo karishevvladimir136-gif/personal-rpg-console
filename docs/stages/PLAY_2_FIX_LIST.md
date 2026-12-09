@@ -816,6 +816,18 @@ player is owed (loot owed, the level-up moment) → the rest by age; three lines
 priority. The cache and cost audit — «хорошая идея». The facts-of-the-scene table — «хорошая идея» → the diet's
 first fix. LANDING_1 — «?»: explained in the room in plain words; his word still open.
 
+**12-09 00:3x — LANDING_1 withdrawn; the planner's correction.** The owner: «последний раз мы запустили через Claude
+Code, ты дал промпт на запуск». Read on play-4: his test games run on the **sandbox** (`docs/PLAY_PROMPT.md`, one local
+Claude Code session; app on :3100), and `scripts/sandbox-start.mjs` on an existing sandbox runs
+`supabase migration up --local` — «your sandbox data is kept», the pending migrations land by themselves. So K-add
+15's «thirteen migrations by hand» was wrong for the game he plays: the hand checklist (RELEASE_CHECKLIST.md) is for
+his real project on :3000, which the mine does not touch. Pending since `claude/play-2b` (his last play branch, 103
+migrations): fourteen on play-4 today, FIXES_2's rewind among them. What stays true: a duplicate version would have
+stopped that `migration up` — renamed on 12-08 (1e0bb61c). → MERGE_ROUND_3 carries, as MERGE_PLAY_2B's Part 4 did:
+(a) `docs/PLAY_PROMPT.md` rewritten for `claude/play-5` and the mine; (b) a test of exactly his path — a database at
+play-2b's 103 migrations with a campaign and a save, then every later migration in file order, then the campaign
+opens and the save loads; (c) no migration version on play-5 below the last one of play-2b, none twice.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
