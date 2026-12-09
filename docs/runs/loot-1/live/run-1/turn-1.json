@@ -1,0 +1,65 @@
+{
+  "ask": "failed-search",
+  "what": "a failed search",
+  "phase": "ask",
+  "player": "I search the powder store: the kegs, the strongbox, the shelf, the floor under them.",
+  "status": "committed",
+  "failure": null,
+  "error": null,
+  "askedCheck": {
+    "reason": "Investigation: find why the full keg was dragged away from the wall",
+    "skill": "Investigation",
+    "difficulty": "normal",
+    "dc": null
+  },
+  "checks": [],
+  "calls": [
+    {
+      "name": "loot",
+      "action": "search",
+      "node": "store",
+      "ok": true,
+      "said": "Something is hidden here (1): show the cue, then end the turn on ask_check (Investigation or Perception); search again in the outcome turn."
+    },
+    {
+      "name": "advance_time",
+      "ok": true,
+      "player": "Time passes: 10 minutes"
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "quest",
+      "action": "create",
+      "ok": true,
+      "player": "Lead: T. Marsh, foreman"
+    },
+    {
+      "name": "ask_check",
+      "ok": true
+    }
+  ],
+  "found": [],
+  "fragments": [],
+  "gained": [
+    "Time passes: 10 minutes",
+    "Lead: T. Marsh, foreman"
+  ],
+  "narration": "The two kegs stand against the back wall. Both are sealed with pitch, and each has a burned brand on its lid: GREYWATER. One is heavy and full. The other sloshes when you tip it, so water has got into it. The shelf holds a row of fuses. The cord has gone black and soft and breaks when you touch it.\n\nCorwin stays in the doorway with his back to the drift. He glances at your torch, then at the kegs. \"Keep that flame up high near the powder. Wet or not.\"",
+  "narrationWords": 92,
+  "lootBlock": {
+    "words": 442,
+    "tokens": 637,
+    "text": "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.\n- [marsh-luckstone] hidden, node store; hidden: show the cue, found on a passed check: Tobin's Luckstone (uncommon), A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script. — Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.. Scene: the foreman's ledger, open in the strongbox; a loose stone behind the kegs; the luckstone.\n- [marens-oilskin] hidden, node sump; hidden: show the cue, found on a passed check: Maren's Oilskin (uncommon), A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots. — Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.. Scene: a hatch under the spoil; a folded note in a woman's round hand; the oilskin.\n- [undertow] boss, node gallery: Undertow (rare), A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head. — +2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon..\n- [winze-ring] odd, node winze: Climber's Ruby (common), A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years. — Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.. Scene: a skeleton on the ladder; a broken sword; the ring.\n- [scavengers-hoard] trimmings, node gallery: The Scavengers' Take (mundane), A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats. — 140 gp.\n- [gallery-healing-potion] trimmings, node gallery: Potion of Healing (mundane), A stoppered brown vial of red fluid, sealed with candle wax..\n- [gallery-rope] trimmings, node gallery: Hempen Rope (50 feet) (mundane), A coil of tarred hemp rope with an iron grapple knotted to one end..\nBudget: Party level 3 (pace generous); owed by the DMG 2024 table up to this level, less what was found: common 6.75 (1 lying unfound), uncommon 4.5 (2 lying unfound), rare 1.13 (1 lying unfound). May be placed now: common 6, uncommon 3; not yet in the budget: very-rare, legendary."
+  },
+  "usage": {
+    "requests": 2,
+    "inputTokens": 91766,
+    "outputTokens": 2139,
+    "cacheReadTokens": 45181,
+    "cacheWriteTokens": 46579,
+    "costUsd": 0.28474
+  }
+}

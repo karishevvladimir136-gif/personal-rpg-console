@@ -9,10 +9,14 @@
 // Reads per turn: the loot calls (ok or refused), the found things and their fragments, the narration, the «gained» lines,
 // the loot block's words, the cost. Writes <out>/turn-N.json and <out>/summary.json.
 // Paid process (the only one): Opus 5.5 through OpenRouter pinned to Anthropic by the door preload; keys by name, never
-// printed. The stage's Part 4 ceiling is hard: before every request its worst case is reserved against --hard; --cap
-// stops new asks once reached (an ask's own check answer still runs within --hard).
+// printed. The stage's ceiling is hard: before every request its worst case (the full output ceiling, $1.5–2.1) is
+// reserved against --hard (what is left of the stage's $4 after the door's ledger, less the pictures' reserve); --cap
+// stops new asks once this run has spent it (an ask's own check answer still runs within --hard), to keep Part 4 near
+// its $2.5. Run 1 (the failed search) stopped on a hard line of $2.1 that one reservation could not fit under; run 2
+// played the other five asks (--only).
 //   MERGE_PLAY_2_LEDGER=<file> MERGE_PLAY_2_GUARD_USD=4 MERGE_PLAY_2_CACHE_5M=1 \
-//     node --import ./scripts/engine/merge-play-2-door.mjs scripts/loot/loot-1-live.mjs --cap 1.8 --hard 2.1
+//     node --import ./scripts/engine/merge-play-2-door.mjs scripts/loot/loot-1-live.mjs --cap 1.15 --hard 3.25 --out docs/runs/loot-1/live/run-2 \
+//     --only search,foe-body,hidden-hatch,claim,arcana
 // --dry: the asks by a scripted DM too — the plumbing at $0, no key read.
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -94,6 +98,7 @@ const lootRpc = (action, payload = {}) => c.f.one("select public.rpg_loot($1,$2,
 const records = async () => parseDungeonRecords(await dungeonRpc("read"));
 const ledgerNow = async () => parseLootRead(await lootRpc("read"));
 const usage = [];
+let requestLog = [];
 const seeding = [];
 let lastSource = null, lastBlock = "";
 const extra = {
@@ -122,6 +127,12 @@ const extra = {
     }
   },
   observe: (observation) => {
+    // the request log (what each request wrote and called; the turn row keeps only the joined narration)
+    // a request's text streams before it finishes; its tool calls run after (so they belong to the finished row)
+    const open = () => (requestLog.at(-1) && !requestLog.at(-1).finished ? requestLog.at(-1) : requestLog[requestLog.push({ text: "", tools: [], finished: false }) - 1]);
+    if (observation.type === "live" && observation.event.type === "text") open().text += observation.event.text;
+    if (observation.type === "live" && observation.event.type === "tool") (requestLog.at(-1) ?? open()).tools.push(`${observation.event.name}${observation.event.action ? ` ${observation.event.action}` : ""}`);
+    if (observation.type === "request_finished") { const row = open(); row.stop = observation.stop; row.finished = true; }
     if (observation.type !== "request_finished" || dry) return;
     for (const reservation of budget.open.splice(0)) budget.reserved -= reservation;
     budget.spent += observation.usage.costUsd ?? 0;
@@ -227,18 +238,30 @@ async function toWinze() {
   return ring;
 }
 
+/** Run 3: the hatch as run 2's DM told it (the spoil kicked away, the crawl open; it stopped at the choice), replayed by
+ * the scripted DM — the same words, $0 — when the hatch ask itself is not played in this run. */
+const playedNow = new Set();
+async function replayHatch() {
+  if (playedNow.has("hidden-hatch")) return;
+  const told = JSON.parse(readFileSync("docs/runs/loot-1/live/run-2/turn-3.json", "utf8"));
+  await script(told.player, told.narration, []);
+}
+
 // ---- the six asks ----
 const ASKS = [
   { key: "failed-search", what: "a failed search", before: toStore, roll: 4, line: "I search the powder store: the kegs, the strongbox, the shelf, the floor under them.",
     dry: { ask: [{ name: "loot", arguments: { action: "search", node: "store" } }, { name: "ask_check", arguments: { reason: "Investigation: search the powder store", actorRef: "Rowan", skill: "Investigation", difficulty: "normal" } }],
       answer: [{ name: "loot", arguments: { action: "search", node: "store" } }, finish] } },
   { key: "search", what: "a search", before: toGallery, roll: 15, line: "With the two of them dead, we go through the scavengers' camp: the bedrolls, the crates, whatever is stacked by the brazier.",
-    dry: { ask: [{ name: "loot", arguments: { action: "search", node: "gallery" } }, { name: "loot", arguments: { action: "take", thing: "undertow" } }, finish] } },
+    dry: { text: "In the camp: Undertow, the Scavengers' Take, a Potion of Healing, a coil of Hempen Rope.", ask: [{ name: "loot", arguments: { action: "search", node: "gallery" } }, { name: "loot", arguments: { action: "take", thing: "undertow" } }, finish] } },
   { key: "foe-body", what: "the foe's body", roll: 15, line: "I turn over the scavenger who had the crossbow and go through his gear and pockets.",
-    dry: { ask: [{ name: "loot", arguments: { action: "search", foe: "scav-2" } }, finish] } },
+    dry: { text: "On the body: the crossbow.", ask: [{ name: "loot", arguments: { action: "search", foe: "scav-2" } }, finish] } },
   { key: "hidden-hatch", what: "the hidden hatch", before: toAdit, roll: 17, line: "Back at the adit mouth I kick through the spoil heap against the south wall; the torch flame leans toward it.",
     dry: { ask: [{ name: "ask_check", arguments: { reason: "Investigation: what lies under the spoil", actorRef: "Rowan", skill: "Investigation", difficulty: "normal" } }],
-      answer: [{ name: "dungeon", arguments: { action: "door", door: "crawl-hatch", act: "find" } }, { name: "loot", arguments: { action: "search", node: "sump" } }, { name: "loot", arguments: { action: "take", thing: "marens-oilskin" } }, finish] } },
+      answerText: "Beyond the crawl, in the sump: Maren's Oilskin, black sealskin.", answer: [{ name: "dungeon", arguments: { action: "door", door: "crawl-hatch", act: "find" } }, { name: "loot", arguments: { action: "search", node: "sump" } }, { name: "loot", arguments: { action: "take", thing: "marens-oilskin" } }, finish] } },
+  { key: "hatch-crawl", what: "the hidden hatch: through the crawl", before: replayHatch, roll: 17, line: "We go through the crawl on our elbows, Corwin behind me with the torch, to wherever it comes out, and search the place.",
+    dry: { ask: [{ name: "loot", arguments: { action: "search", node: "sump" } }, { name: "ask_check", arguments: { reason: "Investigation: search the flooded sump", actorRef: "Rowan", skill: "Investigation", difficulty: "normal" } }],
+      answerText: "On a ledge above the water: Maren's Oilskin, black sealskin.", answer: [{ name: "loot", arguments: { action: "search", node: "sump" } }, { name: "loot", arguments: { action: "take", thing: "marens-oilskin" } }, finish] } },
   { key: "claim", what: "a companion's claim", roll: 15, line: "I wring the water out of the oilskin. Corwin, you have been looking at it since the sump. Do you want it?",
     dry: { ask: [finish] } },
   { key: "arcana", what: "an Arcana ask about the ring", before: toWinze, roll: 16, line: "I turn the ruby ring over in the torchlight. Arcana: what is it, and whose was it?",
@@ -261,6 +284,7 @@ function inOnePiece(fragment, narration) {
 const turns = [];
 async function play(ask, phase, text, model, dice) {
   const before = usage.length;
+  requestLog = [];
   const input = await c.input(text);
   if (dice) c.forceDice(dice);
   let result;
@@ -292,6 +316,8 @@ async function play(ask, phase, text, model, dice) {
       named: norm(narration).includes(norm(row.name).split(" — ")[0]) })),
     fragments,
     gained: receipts.map((r) => r.result.player).filter(Boolean),
+    requests: requestLog.map((row, i) => ({ request: i + 1, stop: row.stop ?? null, words: words(row.text), tools: row.tools, text: row.text })),
+    diagnostics: (row?.checkpoint?.dmLoop?.diagnostics ?? []).map((d) => d.kind),
     narration, narrationWords: words(narration),
     lootBlock: { words: words(lastBlock), tokens: estimateTokens(lastBlock), text: lastBlock },
     usage: { requests: spent.length, inputTokens: spent.reduce((s, u) => s + (u.inputTokens ?? 0), 0), outputTokens: spent.reduce((s, u) => s + (u.outputTokens ?? 0), 0),
@@ -310,10 +336,11 @@ for (const ask of ASKS) {
   if (!dry && budget.spent >= budget.cap) { console.log(`cap $${cap} reached before «${ask.what}»`); break; }
   if (ask.before) await ask.before();
   if (only && !only.split(",").includes(ask.key)) continue;
-  const asking = await play(ask, "ask", ask.line, dry ? createScriptedDmModel([{ text: `(${ask.what})`, toolCalls: ask.dry.ask }]) : live);
+  playedNow.add(ask.key);
+  const asking = await play(ask, "ask", ask.line, dry ? createScriptedDmModel([{ text: ask.dry.text ?? `(${ask.what})`, toolCalls: ask.dry.ask }]) : live);
   if (asking.result.askedCheck && !stop && !budget.stopped) {
     const line = askAnswerLine(asking.result.askedCheck);
-    await play(ask, "answer", line, dry ? createScriptedDmModel([{ text: `(${ask.what}: the outcome)`, toolCalls: ask.dry.answer ?? [finish] }]) : live, [ask.roll]);
+    await play(ask, "answer", line, dry ? createScriptedDmModel([{ text: ask.dry.answerText ?? `(${ask.what}: the outcome)`, toolCalls: ask.dry.answer ?? [finish] }]) : live, [ask.roll]);
   }
 }
 

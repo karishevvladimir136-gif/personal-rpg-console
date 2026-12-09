@@ -134,6 +134,8 @@ export type DmLoopDiagnostic =
       disagreed?: number }
   /** FIX_PLAY_1 Part 1 (roll-outcome.ts): a roll card with no told outcome after it — the one retry asked, with the cards. */
   | { kind: "outcome_retry"; cards: string[]; last: number; /** the retry went back as finish_turn refused (single loop) */ refused?: true }
+  /** LOOT_1 (loot/told.ts): finish_turn refused once because the things a loot call laid out were not told. */
+  | { kind: "loot_untold"; things: string[] }
   /** FIX_PLAY_1 Part 1: the retry also left these cards untold — the turn is accepted with the interface line under each. */
   | { kind: "outcome_untold"; cards: string[] }
   | { kind: "ledger_checked"; misses: string[]; costUsd: number; error: string | null }

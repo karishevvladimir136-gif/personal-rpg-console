@@ -1,0 +1,206 @@
+{
+  "stage": "LOOT_1 Part 4 item 11",
+  "dry": false,
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "cap": 1.8,
+  "hard": 2.1,
+  "seeding": [
+    {
+      "level": "the Upper Drift",
+      "party": {
+        "line": "Rowan — Fighter (Battle Master); level 3; attacks: Longsword +5, 1d8+3 slashing, Light crossbow +4, 1d8+2 piercing; AC 16; abilities: Second Wind, Action Surge | Corwin Hale (companion) — Ranger (Hunter); level 3; attacks: Longbow +6, 1d8+4 piercing, Shortsword +6, 1d6+4 piercing; AC 14; 2 spells; abilities: Favored Enemy, Hunter's Mark",
+        "level": 3,
+        "progress": 3
+      },
+      "slots": [
+        "hidden-store",
+        "hidden-sump",
+        "boss-gallery",
+        "odd",
+        "trimmings"
+      ],
+      "accepted": [
+        "marsh-luckstone",
+        "marens-oilskin",
+        "undertow",
+        "winze-ring",
+        "scavengers-hoard",
+        "gallery-healing-potion",
+        "gallery-rope"
+      ],
+      "refused": [],
+      "adjusted": [],
+      "empty": []
+    }
+  ],
+  "scripted": [
+    {
+      "text": "I take the mine job. Corwin Hale, the ranger the organiser named, comes with me.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "We climb down the adit of the Greywater mine, torch lit.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Along the drift to the store door; Corwin works the lock.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "We step into the powder store.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Back out to the drift and east to the bend.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Round the bend, carefully.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Toward the glow.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "We step into the camp.",
+      "status": "committed",
+      "refused": []
+    }
+  ],
+  "turns": [
+    {
+      "ask": "failed-search",
+      "phase": "ask",
+      "status": "committed",
+      "asked": "Investigation: find why the full keg was dragged away from the wall",
+      "loot": [
+        "search @store:ok"
+      ],
+      "other": [
+        "advance_time:ok",
+        "upsert_place:ok",
+        "quest create:ok",
+        "ask_check:ok"
+      ],
+      "found": [],
+      "fragments": [],
+      "gained": [
+        "Time passes: 10 minutes",
+        "Lead: T. Marsh, foreman"
+      ],
+      "costUsd": 0.28474,
+      "requests": 2,
+      "lootBlockTokens": 637
+    },
+    {
+      "ask": "failed-search",
+      "phase": "answer",
+      "status": "committed",
+      "asked": null,
+      "loot": [],
+      "other": [
+        "roll:ok",
+        "advance_time:ok",
+        "note_world:ok",
+        "finish_turn:ok"
+      ],
+      "found": [],
+      "fragments": [],
+      "gained": [
+        "Investigation: find why the full keg was dragged away from the wall: 4 vs 10 — failure",
+        "Time passes: 10 minutes"
+      ],
+      "costUsd": 0.06491,
+      "requests": 1,
+      "lootBlockTokens": 637
+    },
+    {
+      "ask": "search",
+      "phase": "ask",
+      "status": "failed",
+      "asked": null,
+      "loot": [],
+      "other": [],
+      "found": [],
+      "fragments": [],
+      "gained": [],
+      "costUsd": 0,
+      "requests": 0,
+      "lootBlockTokens": 681
+    }
+  ],
+  "ledgerEnd": [
+    {
+      "key": "marsh-luckstone",
+      "slot": "hidden",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "marens-oilskin",
+      "slot": "hidden",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "undertow",
+      "slot": "boss",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "winze-ring",
+      "slot": "odd",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "scavengers-hoard",
+      "slot": "trimmings",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "gallery-healing-potion",
+      "slot": "trimmings",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "gallery-rope",
+      "slot": "trimmings",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "foe-scav-2-crossbow",
+      "slot": "foe",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    }
+  ],
+  "items": [],
+  "spentUsd": 0.34965,
+  "requests": 3,
+  "stop": "hard ceiling"
+}

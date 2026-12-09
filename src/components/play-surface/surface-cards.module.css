@@ -85,6 +85,7 @@
 .changesList { display: flex; flex-direction: column; gap: 6px; }
 .changesPeek { color: #cbbfa6; font-size: 13px; }
 .changeText { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.changeThumb { flex: none; width: 44px; height: 44px; border-radius: 6px; object-fit: cover; border: 1px solid #6b5535; background: #0c0a08; }
 .pendingWord { color: #e0b56a; font-size: 13px; letter-spacing: 0.02em; }
 .change[data-tone="changed"] .changeMark { background: #c8a25a33; color: var(--brass-hi, #e7c47d); }
 .change[data-tone="pending"] { border-style: dashed; border-color: #e0b56a88; }

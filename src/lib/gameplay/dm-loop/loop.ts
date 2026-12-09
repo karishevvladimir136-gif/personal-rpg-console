@@ -47,6 +47,7 @@ import { ShadowState } from "./shadow.ts";
 import { dmLoopTools } from "./tools.ts";
 import { dungeonSave, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { lootSave } from "../../loot/tool.ts";
+import { untoldFinds, untoldFindsRefusal } from "../../loot/told.ts";
 import type { LootBase } from "../../loot/records.ts";
 import type { Ledger } from "../../loot/ledger.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
@@ -412,6 +413,8 @@ export function narrationNames(narration: string, name: string): boolean {
 
 /** FIX_PLAY_1: the summary of a finish_turn refused because a roll's outcome is not told (the retry as a refused call). */
 const OUTCOME_REFUSED = "finish_turn: the roll's outcome is not told";
+/** LOOT_1 (told.ts): the summary of a finish_turn refused because the things a loot call laid out are not told. */
+const FINDS_REFUSED = "finish_turn: the things laid out are not told";
 const PENDING_OUTCOME = "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn.";
 /** Item 5: a model that stops after the narration without finish_turn loses the scene kinds, the
  * tension and the refusal hint; it is asked once for the closing bookkeeping. */
@@ -429,8 +432,9 @@ export function retriableRejection(call: { name: string; arguments: Record<strin
  * MERGE_PLAY_2B (found on the fixture turns): when the same round has just asked for a roll's untold outcome, the retry
  * note must not forbid the text — «no more narration text» after «narrate the outcome» left the natural 1 and the
  * tempering untold (the model obeys the last note). */
-export function rejectedCallsMessage(rejected: { name: string; reason: string }[], options: { outcomePending?: boolean } = {}): string {
-  const close = options.outcomePending ? "tell the outcome of the roll as text, as asked above, then finish_turn again" : "then finish_turn again; no more narration text";
+export function rejectedCallsMessage(rejected: { name: string; reason: string }[], options: { outcomePending?: boolean; findsPending?: boolean } = {}): string {
+  const close = options.outcomePending ? "tell the outcome of the roll as text, as asked above, then finish_turn again"
+    : options.findsPending ? "tell the things laid out as text, as asked above, then finish_turn again" : "then finish_turn again; no more narration text";
   return `The server rejected ${rejected.length === 1 ? "one call" : `${rejected.length} calls`} of your last message. Fix each as the reason says and resend them in your next message, ${close}:\n` +
     rejected.map((row) => `- ${row.name}: ${row.reason}`).join("\n");
 }
@@ -622,11 +626,17 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             return rows.length ? { rows, lines } : null; })() : null;
         if (untold) diagnostic({ kind: "outcome_retry", cards: untold.rows.map((row) => row.checkId), last: untold.rows.filter((row) => row.last).length, refused: true });
         const refusal = untold ? outcomeRefusal(instructionsRu(source) ? "ru" : "en", untold.rows.map((row) => untold.lines.get(row.checkId) ?? "")) : null;
+        // LOOT_1 (told.ts): the things this turn's loot calls laid out and the narration never told — refused once a turn.
+        const finds = !refusal && call.name === "finish_turn" && !loop.diagnostics.some((row) => row.kind === "loot_untold")
+          ? untoldFinds(loop.receipts, stripToolMarkup(loop.text)) : null;
+        if (finds?.refuse) diagnostic({ kind: "loot_untold", things: finds.untold });
+        const findsRefusal = finds?.refuse ? untoldFindsRefusal(instructionsRu(source) ? "ru" : "en", finds.untold) : null;
         // CHECK_TURN_1: an ask whose reply went on narrating after it is refused once (the text after it is not kept); an ask
         // while a roll the player saw stands untold waits for that outcome.
         const askRefusal = call.name !== "ask_check" ? null : askNarrated.has(call.id) ? askNarratedRefusal(askNarrated.get(call.id)!, ru)
           : outcomePending ? askUntoldRefusal(ru) : null;
         const executed = refusal ? { result: { ok: false as const, ...refusal, summary: OUTCOME_REFUSED } }
+          : findsRefusal ? { result: { ok: false as const, ...findsRefusal, summary: FINDS_REFUSED } }
           : askRefusal ? { result: askRefusal }
           : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
             narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot });
@@ -706,7 +716,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
               // FIX_PLAY_1: a finish_turn refused in this round for an untold roll is the same ask as «narrate the outcome»,
               // so the note must not forbid the text either.
               const outcomeRefusedNow = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === OUTCOME_REFUSED));
-              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow || outcomeRefusedNow }) });
+              const findsRefusedNow = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === FINDS_REFUSED));
+              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow || outcomeRefusedNow, findsPending: findsRefusedNow }) });
               shadow.finished = false;
             }
           }
@@ -734,7 +745,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // FIX_PLAY_1: a finish_turn refused for an untold roll asks the same as «narrate the outcome» — at the same depth.
         const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW || lastAsk.text === askNarrateNow(ru)
           : lastAsk?.role === "tool_results" && lastAsk.results.some((result) => result.isError
-            && loop.receipts.some((row) => row.call.id === result.callId && !row.result.ok && row.result.summary === OUTCOME_REFUSED));
+            && loop.receipts.some((row) => row.call.id === result.callId && !row.result.ok && (row.result.summary === OUTCOME_REFUSED || row.result.summary === FINDS_REFUSED)));
         const planned = loop.requests > 0 && pin.continuationEffort && !narrationAsked ? pin.continuationEffort : pin.effort;
         // Fix run A1: the request after a cut thinks one level lower (the plan is made; long thinking cut it).
         const effort = cutRecovery ? lowerEffort(planned) : planned;

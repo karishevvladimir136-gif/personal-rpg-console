@@ -1,0 +1,40 @@
+{
+  "ask": "arcana",
+  "what": "an Arcana ask about the ring",
+  "phase": "ask",
+  "player": "I turn the ruby ring over in the torchlight. Arcana: what is it, and whose was it?",
+  "status": "committed",
+  "failure": null,
+  "error": null,
+  "askedCheck": {
+    "reason": "Arcana: work out what the ruby ring does and what kind of person wore it",
+    "skill": "Arcana",
+    "difficulty": "normal",
+    "dc": null
+  },
+  "checks": [],
+  "calls": [
+    {
+      "name": "ask_check",
+      "ok": true
+    }
+  ],
+  "found": [],
+  "fragments": [],
+  "gained": [],
+  "narration": "Rowan holds the ring close to the torch. The band is heavy bronze. The inside is worn flat and smooth, as if it gripped an iron rung for years. The ruby is small and dull. It is set low in a plain claw mount, with no maker's mark on the bronze. Behind him the skeleton is still on the ladder, one hand now open.\n\nCorwin glances at the ring, then goes back to watching the shaft.\n\nTo work out what the stone does, Rowan would need to know some magic. That is not his trade.",
+  "narrationWords": 95,
+  "lootBlock": {
+    "words": 402,
+    "tokens": 595,
+    "text": "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.\n- [marsh-luckstone] hidden, node store; hidden: show the cue, found on a passed check: Tobin's Luckstone (uncommon), A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script. — Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.. Scene: the foreman's ledger, open in the strongbox; a loose stone behind the kegs; the luckstone.\n- [marens-oilskin] hidden, node sump; hidden: show the cue, found on a passed check: Maren's Oilskin (uncommon), A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots. — Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.. Scene: a hatch under the spoil; a folded note in a woman's round hand; the oilskin.\n- [undertow] boss, node gallery: Undertow (rare), A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head. — +2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.. (found)\n- [scavengers-hoard] trimmings, node gallery: The Scavengers' Take (mundane), A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats. — 140 gp. (found)\n- [gallery-healing-potion] trimmings, node gallery: Potion of Healing (mundane), A stoppered brown vial of red fluid, sealed with candle wax.. (found)\n- [gallery-rope] trimmings, node gallery: Hempen Rope (50 feet) (mundane), A coil of tarred hemp rope with an iron grapple knotted to one end.. (found)\n- [foe-scav-2-crossbow] foe, on a scavenger with a crossbow (the timbered gallery); on the body: Crossbow — a scavenger with a crossbow (mundane), a scavenger with a crossbow. (found)\nBudget: Party level 3 (pace generous); owed by the DMG 2024 table up to this level, less what was found: common 5.75, uncommon 4.5 (2 lying unfound), rare 0.13. May be placed now: common 6, uncommon 3; not yet in the budget: very-rare, legendary."
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 50506,
+    "outputTokens": 730,
+    "cacheReadTokens": 41470,
+    "cacheWriteTokens": 9032,
+    "costUsd": 0.06807
+  }
+}

@@ -33,9 +33,12 @@ export function lootPart(source: Source): { text: string; dropped: string[]; use
   const hero = source.snapshot.entities.find((row) => row.kind === "player");
   const progress = recordProgress(hero), level = Math.floor(progress);
   const waking = ledger.things.filter((row) => row.status === "taken" && row.opens?.level && !row.woken && row.opens.level <= level);
+  // the live run's Arcana ask: a held thing with story left had no line here, so the DM read the item and invented the
+  // rest — a held thing whose pieces are not all told gets one short line (lore is how the next piece is told)
+  const storied = ledger.things.filter((row) => row.status === "taken" && row.told < row.fragments.length).slice(0, 6);
   // item 2b (i): a boss's or a hidden place's slot here that the seeding left empty is owed
   const owed = ledger.scopes.filter((row) => !row.closed && row.placeId === here).flatMap((row) => row.owedSlots);
-  if (!lying.length && !waking.length && !owed.length) return { text: "", dropped: [], used: 0 };
+  if (!lying.length && !waking.length && !owed.length && !storied.length) return { text: "", dropped: [], used: 0 };
   const ru = source.snapshot.settings.values.language === "ru";
   const budget = budgetAt(progress, ledger.pace, ledgerCounts(ledger));
   const lines = [
@@ -43,6 +46,7 @@ export function lootPart(source: Source): { text: string; dropped: string[]; use
     ...lying.map(lineOf),
     ...owed.map((row) => `- OWED: the ${row.slot} slot at ${row.label} holds nothing yet — when the party gets there, loot seed one thing that changes something (slot ${row.slot}${row.node ? `, node ${row.node}` : ""}); the server sets its rarity.`),
     ...waking.map((row) => `- WAKES NOW: [${row.key}] ${row.name} — ${row.opens!.text}: tell it, and loot wake.`),
+    ...storied.map((row) => `- HELD: [${row.key}] ${row.name} — ${row.fragments.length - row.told} more piece(s) of its story: loot lore when the hero asks or a check (Arcana, History) reads it.`),
     `Budget: ${budgetLine(budget)}`,
     ru ? "Write the things in Russian." : "",
   ].filter(Boolean);

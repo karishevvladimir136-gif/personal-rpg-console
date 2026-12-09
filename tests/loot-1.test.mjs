@@ -420,3 +420,40 @@ test("the live run's dry pass: a thing is named only by its name in a row; the s
   assert.match(room.value.said, /On the bodies here: .* search each with foe \(scav-2\)/);
   assert.deepEqual(call(base, [], { action: "search", foe: "scav-2" }).value.found.map((row) => row.key), [crossbow.key]);
 });
+
+test("the live run's camp search: things laid out and never told refuse finish_turn once; the HELD line points to lore", async () => {
+  const { untoldFinds } = await import("../src/lib/loot/told.ts");
+  const found = (things) => [{ call: { name: "loot", arguments: { action: "search" } }, result: { ok: true, value: { found: things } } }];
+  const blade = { key: "undertow", name: "Undertow", line: "A longsword with a river-blackened blade", change: "+2 Longsword" };
+  const coins = { key: "hoard", name: "The Scavengers' Take", line: "A lead-lined powder tin stuffed with mixed coin" };
+  assert.deepEqual(untoldFinds(found([blade, coins]), "Corwin keeps his bow in his hand. You start with the camp."), { untold: ["Undertow", "The Scavengers' Take"], refuse: true });
+  assert.equal(untoldFinds(found([blade, coins]), "Under the bedroll lies a longsword, its blade river-black.").refuse, false, "the trimmings may go untold when the thing is told");
+  assert.equal(untoldFinds(found([coins]), "A powder tin rattles with coin.").refuse, false);
+  assert.equal(untoldFinds([], "Nothing.").refuse, false);
+  const c = await loopCampaign();
+  try {
+    const rpg = (action, payload = {}) => c.f.one("select public.rpg_loot($1,$2,$3,$4::jsonb) result", [c.owner, c.cid, action, JSON.stringify(payload)]).then((row) => row.result);
+    const here = (await c.state()).publicState.current_location_id;
+    const slots = [{ key: "odd", slot: "odd", where: { levelId: null, node: null, foe: null, placeId: here, questRef: null, label: "here" }, why: "odd", changing: false, scene: true, foe: null }];
+    const things = parseSeedAnswer(JSON.stringify({ things: [{ slot: "odd", key: "bone-flute", name: "Bone Flute", rarity: "uncommon", category: "misc", placeId: here, line: "A flute of a heron's bone.",
+      change: { kind: "ability", text: "once a day, calms a beast that hears it" }, fragments: ["A shepherd's.", "Played at a drowning."], scene: [{ what: "a drowned hat", line: "on the reeds" }, { what: "a crook", line: "snapped" }] }] }),
+    slots, { partyLevel: 1, source: "seed", scope: `settlement:${here}` }).things;
+    await rpg("save", lootSavePayload(randomUUID(), { ledger: emptyLedger(), revision: null }, { ...emptyLedger(), things: things.map((row) => ({ ...row, scope: null })) }));
+    const deps = { loot: async () => parseLootRead(await rpg("read")), afterCommit: async (event) => { if (event.loot) await rpg("save", lootSavePayload(event.operationId, event.loot.before, event.loot.after)); } };
+    const one = await c.turn("I search the reeds.", [
+      { text: "You wade into the reeds.", toolCalls: [{ name: "loot", arguments: { action: "search" } }, finish] },
+      { text: "Among them, a Bone Flute: a heron's bone. A shepherd's.", toolCalls: [finish] },
+    ], { deps });
+    assert.equal(one.result.status, "committed", JSON.stringify(c.errors));
+    const receipts = (await c.row(one.input.operationId)).checkpoint.dmLoop.receipts;
+    const finishes = receipts.filter((row) => row.call.name === "finish_turn");
+    assert.equal(finishes[0].result.ok, false);
+    assert.match(finishes[0].result.reason, /not told .* Bone Flute/);
+    assert.equal(finishes[1].result.ok, true, "told, the turn closes");
+    // a held thing with story left gets its line in the notes
+    const held = parseLootRead(await rpg("read")).ledger;
+    const ledger = { ...held, things: held.things.map((row) => ({ ...row, status: "taken", told: 1, itemId: "i1", holderId: c.hero })) };
+    const notes = lootPart({ loot: { ledger, revision: 1 }, snapshot: { publicState: { current_location_id: "elsewhere" }, locations: [], entities: [], settings: { values: { language: "en" } } } });
+    assert.match(notes.text, /HELD: \[bone-flute\] Bone Flute — 1 more piece\(s\) of its story: loot lore/);
+  } finally { await c.f.db.close(); }
+});
