@@ -1,0 +1,92 @@
+{
+  "base": "an isolated next dev on 127.0.0.1 (no .env.local, keys removed)",
+  "shots": [
+    {
+      "file": "1-initiative-1440.png",
+      "url": "fight=ff1-boss&round=1",
+      "what": "the initiative ribbon at the boss fight's start (Rowan 14, the Foreman 12, the Pit Hand 10, Tam 7)"
+    },
+    {
+      "file": "2-telegraph-1440.png",
+      "url": "fight=ff1-boss&round=2",
+      "what": "the telegraph: the Foreman's big move, a round ahead, on his card (noticed by Rowan)"
+    },
+    {
+      "file": "3-reaction-pause-1440.png",
+      "url": "fight=ff1-boss&round=3",
+      "what": "the reaction pause: the telegraphed keg lands and the server asks the hero's answer first"
+    },
+    {
+      "file": "4-morale-break-1440.png",
+      "url": "fight=ff1-leader&round=3",
+      "what": "a morale break on the leader's fall: the sergeant down, Toll-man 1 breaks and falls back"
+    },
+    {
+      "file": "5-killing-blow-1440.png",
+      "url": "fight=ff1-boss&round=6",
+      "what": "the killing blow: the Foreman down by the hero's hand; the turn ended on «How do you want to do this?»"
+    },
+    {
+      "file": "6-wipe-1440.png",
+      "url": "fight=ff1-wipe&round=4",
+      "what": "the wipe: Tam dead, Rowan down; Saves mode offers the rollback in the next turn (the DM's line, outside the fiction)"
+    }
+  ],
+  "results": [
+    {
+      "name": "1-initiative: Combat · round 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1-initiative: 14[\\s\\S]*Rowan[\\s\\S]*12[\\s\\S]*The Foreman",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "2-telegraph: thumbs the fuse of a powder keg",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3-reaction-pause: kick the keg back",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3-reaction-pause: dive behind the timbers",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4-morale-break: morale",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "4-morale-break: broken",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "5-killing-blow: The Foreman",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "6-wipe: Rowan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "6-wipe: Tam",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
