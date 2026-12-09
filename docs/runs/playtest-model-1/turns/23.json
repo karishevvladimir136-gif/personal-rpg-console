@@ -1,0 +1,234 @@
+{
+ "n": 23,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "Before I wake Dunne, I step quietly up onto the wharf to the edge of the Hesketts' lamplight and open my fist to see what colour the grit from the sack is.",
+ "playerAskedAgain": null,
+ "sent": "Before I wake Dunne, I step quietly up onto the wharf to the edge of the Hesketts' lamplight and open my fist to see what colour the grit from the sack is.",
+ "notes": {
+  "noticed": "Every sack was weighed one by one and then carried back aboard. The *Ellen Fenn* unloaded nothing. The point was to get a weight written in the counter book, not to land the ore. She then went west, downriver toward the sea, not back up to Beckfoot. The clerk tried the locked door once before leaving, so he is careful. Nell checked both boats' lines before going home and did not look into the well. The game master handled the split watch well and offered to skip to the bell.",
+  "mismatch": "Changes says \"the camp loses: Ore sacks\", but the sacks were never ours, so that line reads as a bookkeeping slip. The Place clock still shows day 2, 00:31, though the story says a little before ten on day 1. It has stayed wrong since the rewind. The story tells the hour \"by the stars\", but earlier at the Office there was no word of a clear sky. The Party panel still shows AC 14, not the promised 15.",
+  "wanted": "Fix the clock after the rewind. Keep the item lines to things the party actually holds. I liked the \"nothing else happens unless you want it to\" line, because it hands the pace back to me.",
+  "aboutTurn": 22
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "bd8384ef-dd16-4598-a870-e530f3f1f4cd",
+  "narration": "Wenna climbs out of the well without waking Dunne and walks to the edge of the Hesketts' lamplight. The lamp hangs from a pole on the green-sterned lighter, about forty feet off. It throws a yellow circle onto the wharf stones. She stops at the edge of the circle and opens her hand.\n\nThe grit is grey. It is fine, like sand from a riverbank, and it has gathered in the creases of her palm. Where she pressed the sack, it has left a grey smear on her skin. That much is the same as every sack of lead ore she has ever handled.\n\nShe tilts her palm toward the lamp. Small flecks in the grit catch the light and shine white, then go dull as her hand moves, then shine again. Ore dust from Gallow Pit was always dull. It left the smear and nothing else. This grit has the smear too, but it shines more than any ore dust she remembers.\n\nThe wharf is quiet. Nobody is on the stones apart from her. The Office window is dark. Back at berth eleven, Dunne is asleep in the well and breathing slowly. By the stars it is a little after ten.\n\nWhat do you do?",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Grit from the ore sack (Wenna looked at the grit in the Hesketts' lamplight and saw its colour and the shining flecks.)"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Ore Lighters at the Office Steps After Dark” — Her poleman carried every sack up to the beam-scale; the man in the dark coat weighed them alone and wrote in the book on the counter, then…"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "light",
+    "name": "The Hesketts' lamp on its pole",
+    "bearing": {
+     "feet": 10,
+     "direction": "sw"
+    }
+   },
+   {
+    "kind": "boat",
+    "name": "The Patient Ann, Dunne asleep in the well",
+    "bearing": {
+     "feet": 40,
+     "direction": "ne"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "quiet",
+   "mystery"
+  ],
+  "threads": [
+   "cdfe63c2-984a-56c4-b833-b95a27b86f49"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.43755259999999996,
+   "requests": 2,
+   "latencyMs": 43887,
+   "checkerUsd": 0.000315,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 15953,
+   "firstWordMs": 16366,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.444
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1471,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Grit from the ore sack @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1471,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "The tall woman at Thorley's barn door": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Grit from the ore sack @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "rumored",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {}
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.029972,
+  "appUsdInWindow": 0.437553,
+  "dmTurnUsd": 0.43755259999999996
+ },
+ "sentAt": "2026-12-09T06:09:39.356Z",
+ "doneAt": "2026-12-09T06:10:26.129Z"
+}

@@ -37,6 +37,10 @@ const NUDGE_AT = Number(opt("--nudge-at", "40"));
 // The app's own guard (MERGE_PLAY_2_GUARD_USD of the app process): the loop stops before a turn could reach it mid-turn.
 const APP_GUARD = Number(opt("--app-guard", "Infinity"));
 const WORST_FLOOR = Number(opt("--worst-floor", "1.2"));
+// After the owner's $22: fewer turns than fifty fit, and the first push (turn 19) was taken back out of game on turn 20.
+// A second push, from the story's own lead, if no dungeon level has been walked by this turn.
+const NUDGE2_AT = Number(opt("--nudge2-at", "Infinity"));
+const NUDGE2_LINE = opt("--nudge2-line", "We go up the hill to Gallow Pit now, and into the mine.");
 const door = createDoor({ ledger, appLedger, ceiling: CEILING, part: "part1" });
 mkdirSync(`${out}/turns`, { recursive: true });
 const campaign = JSON.parse(readFileSync(`${out}/campaign.json`, "utf8"));
@@ -177,6 +181,7 @@ while (state.turnsDone < TURNS) {
   let line = reply.play.replace(/^["“]|["”]$/g, "").trim(), kind = "line", mode = "game", companionId = null;
   if (open?.state === "open") { line = askAnswerLine(open.ask); kind = "roll"; }
   else if (n > NUDGE_AT && (!state.fightSeen || !state.levelSeen) && !state.mineNudged) { line = "We set out for Gallow Pit now — the whole road — and go into the mine."; kind = `scripted (no ${state.fightSeen ? "dungeon level" : "fight"} in ${NUDGE_AT} turns: the script's player heads for the mine)`; state.mineNudged = true; }
+  else if (n > NUDGE2_AT && !state.levelSeen && !state.mineNudged2) { line = NUDGE2_LINE; kind = `scripted (no dungeon level by turn ${NUDGE2_AT}: the script's player heads for the mine a second time)`; state.mineNudged2 = true; }
   else if (/^\[council\]/i.test(line)) {
     const companion = before.snap.entities.find((e) => e.name === COMPANION_NAME);
     line = line.replace(/^\[council\]\s*/i, "").trim() || "What should we do next?"; kind = "council"; mode = "companion"; companionId = companion?.id ?? null;

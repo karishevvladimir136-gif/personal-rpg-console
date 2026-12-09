@@ -1,0 +1,260 @@
+{
+ "n": 16,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I ease back from the steps and flatten into the shadow behind the nearest bollard, below the light line, and keep dead still while the poleman comes down. \"Ellen Fenn, Fenn mark\" goes in the book when he's back up the stair.",
+ "playerAskedAgain": null,
+ "sent": "I ease back from the steps and flatten into the shadow behind the nearest bollard, below the light line, and keep dead still while the poleman comes down. \"Ellen Fenn, Fenn mark\" goes in the book when he's back up the stair.",
+ "notes": {
+  "noticed": "The black lighter is the *Ellen Fenn*, and the fish-hook-in-a-ring mark cut under the name belongs to the Fenn family. So a Fellowship family boat is running Company ore at night, unlit and unnamed, to a shut Office. That may tie in with the man in the Fellowship coat who measured the Patient Ann. The stern sacks are tied at the neck with tarred cord. The Place line has finally moved with me, to the Office Steps.",
+  "mismatch": "The card called the check \"hard\", but the DC was 13 again, the same number as the \"hard\" Perception check. Nell's bollard is on my route under the Hesketts' lamp, yet he still isn't mentioned or on the map. Dunne isn't on the map either. The Party panel still shows AC 14 against the promised 15.",
+  "wanted": "The real DC printed on the card, and labels that match the number. A line on Nell as I passed him. Otherwise this paid off well: a clean success, a real clue, and the poleman coming down at once, so I have to choose quickly.",
+  "aboutTurn": 15
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "b76a3d60-612f-455e-b1e1-b55865880d2a",
+  "narration": "Wenna draws back from the edge of the steps. The nearest bollard is an iron post about two feet high, with a coil of someone's old line lying at its foot. She gets down behind it on the wet stone, below the line where the window light ends, and goes still.\n\nBoots come down the stair, one step at a time. The poleman has no sack this time, and he comes down faster. His shadow drops over the bottom stairs from the lamp in the window behind him. He is about fifteen feet from her now. In a breath or two he will be on the bottom step, facing the boat, with the bollard just at the edge of his sight.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 1 minute"
+   }
+  ],
+  "choice": null,
+  "askedCheck": {
+   "dc": null,
+   "id": "3d1bcda9-5472-59bd-bc26-b5ec3c148361",
+   "kind": "skill",
+   "roll": {
+    "kind": "skill",
+    "reason": "Stealth: stay unseen behind the bollard while the poleman comes down the steps",
+    "bonuses": [
+     {
+      "value": 2,
+      "source": "Dexterity"
+     }
+    ],
+    "formula": "1d20",
+    "actorRef": "9391cd8c-f2d0-53fa-9fe4-b5e1f6c911b4",
+    "advantage": "advantage",
+    "difficulty": "hard",
+    "visibility": "player",
+    "advantageReason": "He comes out of the lamplit Office into the dark, and she is below the light line"
+   },
+   "skill": null,
+   "reason": "Stealth: stay unseen behind the bollard while the poleman comes down the steps",
+   "actorId": "9391cd8c-f2d0-53fa-9fe4-b5e1f6c911b4",
+   "addends": [
+    {
+     "kind": "fiction",
+     "value": 2,
+     "source": "Dexterity"
+    }
+   ],
+   "modifier": 2,
+   "actorName": "Wenna Corr",
+   "advantage": "advantage",
+   "difficulty": "hard",
+   "advantageReason": "He comes out of the lamplit Office into the dark, and she is below the light line"
+  },
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "boat",
+    "name": "The black lighter «Ellen Fenn», unattended below the steps",
+    "bearing": {
+     "feet": 5,
+     "direction": "w"
+    }
+   },
+   {
+    "kind": "person",
+    "name": "The poleman coming down the Office steps empty-handed",
+    "moving": true,
+    "bearing": {
+     "feet": 15,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "The lit Office window, clerk at the beam-scale with his back to the glass",
+    "bearing": {
+     "feet": 20,
+     "direction": "n"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "exploration",
+   "mystery"
+  ],
+  "threads": [
+   "cdfe63c2-984a-56c4-b833-b95a27b86f49"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.368763,
+   "requests": 2,
+   "latencyMs": 28124,
+   "checkerUsd": 0.000298,
+   "depthReason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 10905,
+   "firstWordMs": 11260,
+   "depthTension": "tense",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.458
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Office Steps",
+   "minutes": 1205,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Ore sacks at the Ellen Fenn's stern @Lies here: The Office Steps": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The Office Steps",
+   "minutes": 1206,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Ore sacks at the Ellen Fenn's stern @Lies here: The Office Steps": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1205,
+    1206
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.026302,
+  "appUsdInWindow": 0.368763,
+  "dmTurnUsd": 0.368763
+ },
+ "sentAt": "2026-12-09T05:59:10.521Z",
+ "doneAt": "2026-12-09T05:59:41.181Z"
+}

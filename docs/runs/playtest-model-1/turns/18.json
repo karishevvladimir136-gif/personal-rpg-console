@@ -1,0 +1,231 @@
+{
+ "n": 18,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "While the door is shut, I lean down from the step to the nearest stern sack and press my hand hard into it through the sacking, to feel whether it is lumps of ore or something else. Then I pull back behind the bollard.",
+ "playerAskedAgain": null,
+ "sent": "While the door is shut, I lean down from the step to the nearest stern sack and press my hand hard into it through the sacking, to feel whether it is lumps of ore or something else. Then I pull back behind the bollard.",
+ "notes": {
+  "noticed": "The senior clerk writes in a book that lies open on the counter. The red-spined ledger is locked in the cupboard and Pell has the key, so this is likely a second book. The *Ellen Fenn* still has ten or more sacks under the tarp, each tied at the neck with tarred cord. The poleman lifts each one with a grunt. The name and the Fenn mark are now in my tally-book.",
+  "mismatch": "The Stealth card again said \"hard\" for a DC of 13. Dunne is in the story, a dark shape in the well, but not on the map, and Nell is gone from both the story and the map. The Party panel still shows AC 14, not the promised 15. \"A little after eight\" now matches the 20:09 clock, which is better.",
+  "wanted": "The real DC printed on each card. Anyone the story mentions shown on the map. A word on how long I can stay here before Dunne or the poleman's return makes it too risky. Besides that, the game master is keeping the pressure up well.",
+  "aboutTurn": 17
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "a1d30631-f7f7-4fbc-90d1-32bb5d6db062",
+  "narration": "The door stays shut. Through the window the man in the dark coat has his head down over the book on the counter. Wenna lies flat on the top step, reaches down past the edge, and presses the heel of her hand into the nearest sack.\n\nThe sack does not give. Under the sacking there are hard lumps, broken rock from the size of a fist down to the size of a walnut, with sharp edges. It is packed tight to the neck. The sacking is cold and a little damp. It feels like ore. To her hand it is the same as any sack of lead ore she has handled on the Ommer, and nothing else is mixed into it. When she takes her hand away, fine grit from the weave is stuck to her palm. It is too dark to see what colour it is.\n\nShe draws back behind the bollard and goes still on the wet stone.\n\nAbove her the Office door creaks open. The poleman comes out with empty hands, pulls the door to behind him and starts down the stair. He is about fifteen feet from her. In the window, the man in the dark coat has put down his pen and is lifting the last weight off the pan. Back at berth eleven, Dunne is a dark shape in the well.\n\nIt is a little after eight.\n\nWhat do you do?",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 2 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Ore Lighters at the Office Steps After Dark” — A little after eight a senior clerk in a dark coat let himself into the shut Office; the poleman carries the sacks up one by one to the bea…"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "person",
+    "name": "The poleman coming down the Office stair",
+    "moving": true,
+    "bearing": {
+     "feet": 15,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "The lit Office window, the clerk at the scale",
+    "bearing": {
+     "feet": 20,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "boat",
+    "name": "The Ellen Fenn's open stern with the sacks",
+    "bearing": {
+     "feet": 5,
+     "direction": "w"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "exploration",
+   "mystery"
+  ],
+  "threads": [
+   "cdfe63c2-984a-56c4-b833-b95a27b86f49"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.3797282,
+   "requests": 2,
+   "latencyMs": 50004,
+   "checkerUsd": 0.000331,
+   "depthReason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 18883,
+   "firstWordMs": 19270,
+   "depthTension": "tense",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.49
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Office Steps",
+   "minutes": 1209,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Ore sacks at the Ellen Fenn's stern @Lies here: The Office Steps": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The Office Steps",
+   "minutes": 1211,
+   "people": {
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "The senior clerk in the dark coat": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Ore sacks at the Ellen Fenn's stern @Lies here: The Office Steps": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1209,
+    1211
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.028516,
+  "appUsdInWindow": 0.379728,
+  "dmTurnUsd": 0.3797282
+ },
+ "sentAt": "2026-12-09T06:00:42.458Z",
+ "doneAt": "2026-12-09T06:01:35.070Z"
+}

@@ -251,3 +251,271 @@ From here she can read the board. The paint is pale and worn, and it says *Ellen
 What do you do?
 
 *Wenna Corr · Stealth: get along the dark wharf edge to the Office steps unseen while the poleman is up the stair and the clerk is at the window: 16 vs 13 — success*
+
+## Turn 16 — the player
+
+> I ease back from the steps and flatten into the shadow behind the nearest bollard, below the light line, and keep dead still while the poleman comes down. "Ellen Fenn, Fenn mark" goes in the book when he's back up the stair.
+
+Wenna draws back from the edge of the steps. The nearest bollard is an iron post about two feet high, with a coil of someone's old line lying at its foot. She gets down behind it on the wet stone, below the line where the window light ends, and goes still.
+
+Boots come down the stair, one step at a time. The poleman has no sack this time, and he comes down faster. His shadow drops over the bottom stairs from the lamp in the window behind him. He is about fifteen feet from her now. In a breath or two he will be on the bottom step, facing the boat, with the bollard just at the edge of his sight.
+
+*Check card: Stealth: stay unseen behind the bollard while the poleman comes down the steps [Roll]*
+
+## Turn 17 — roll
+
+> 🎲 Stealth: stay unseen behind the bollard while the poleman comes down the steps
+
+The poleman steps down onto the bottom stair and stops there, facing the boat. He looks once along the wharf. His eyes pass over the bollard and go on, because he has just come out of the lamplight and the wharf edge is black to him. He spits into the river. Then he bends, gets his arms round the next sack and heaves it onto his shoulder. He grunts as he takes the weight. He climbs back up with one hand on the wall, and the Office door creaks open and shuts behind him.
+
+Wenna writes by feel in the dark, with the tally-book on her knee and the pencil stub: *Ellen Fenn. Fenn mark, fish-hook in a ring.* Below her, the stern of the lighter lies open with no one aboard. Ten or more sacks are still under the folded tarp, each one tied at the neck with tarred cord. In the window above, the man in the dark coat moves a weight on the pan, then turns to the counter and writes something in a book that lies open there. Back at berth eleven, Dunne is a dark shape in the well. He has not moved. It is a little after eight. The poleman will be back down in a minute or two.
+
+What do you do?
+
+*Wenna Corr · Stealth: stay unseen behind the bollard while the poleman comes down the steps: 16 vs 13 — success*
+
+## Turn 18 — the player
+
+> While the door is shut, I lean down from the step to the nearest stern sack and press my hand hard into it through the sacking, to feel whether it is lumps of ore or something else. Then I pull back behind the bollard.
+
+The door stays shut. Through the window the man in the dark coat has his head down over the book on the counter. Wenna lies flat on the top step, reaches down past the edge, and presses the heel of her hand into the nearest sack.
+
+The sack does not give. Under the sacking there are hard lumps, broken rock from the size of a fist down to the size of a walnut, with sharp edges. It is packed tight to the neck. The sacking is cold and a little damp. It feels like ore. To her hand it is the same as any sack of lead ore she has handled on the Ommer, and nothing else is mixed into it. When she takes her hand away, fine grit from the weave is stuck to her palm. It is too dark to see what colour it is.
+
+She draws back behind the bollard and goes still on the wet stone.
+
+Above her the Office door creaks open. The poleman comes out with empty hands, pulls the door to behind him and starts down the stair. He is about fifteen feet from her. In the window, the man in the dark coat has put down his pen and is lifting the last weight off the pan. Back at berth eleven, Dunne is a dark shape in the well.
+
+It is a little after eight.
+
+What do you do?
+
+## Turn 19 — scripted (no fight in 18 turns: the script's player heads for the mine)
+
+> We set out for Gallow Pit now — the whole road — and go into the mine.
+
+The poleman gets the next sack onto his shoulder and climbs the stair. The Office door creaks open and shuts behind him. Now nobody is on the steps or the wharf. Wenna gets up from behind the bollard and goes back along the dark edge to berth eleven.
+
+Dunne stands up in the well when she reaches him. He hears her out, picks up his cudgel, puts his gutting knife in his belt and steps onto the wharf. Nell is still on his bollard under the Hesketts' lamp. He watches the two of them go and does not call out. Behind them the Office window is still yellow, and the Ellen Fenn still lies at the steps.
+
+They go up the street the senior clerk came down and through the town. The houses are dark. A dog barks behind a yard wall and then stops. At the top of the town the cobbles end and the Pit Road begins. It is packed earth and stone, wide enough for one cart, with deep ruts, and it climbs north out of the valley.
+
+The cloud is thin, and there is half a moon behind it. The road shows pale between black hedges. After the first hour the hedges give way to dry-stone walls and open fields. Sheep move off in the dark. The ground at the roadside is soft from rain earlier in the week. Gallow Beck comes in beside the road on the right, and the two of them walk next to it for miles. Where the road crosses the beck on a stone bridge, Wenna can hear the water. It sounds thin on the stones below. In the moonlight a wide band of bare stones shows on each side of it.
+
+Dunne keeps the pace. He is slow, but he does not stop, and neither of them says much.
+
+By the moon it is a little after midnight when the road comes level for a while. They are about halfway up. Below the road on the left there is a stone farmhouse and a long barn, with a gate onto the road. Two dogs start barking in the yard. The barn door opens, and lantern light falls across the mud. A woman stands in the doorway with the lantern held up, looking at the road. She is tall and wears a man's coat, and she has a hay fork in her other hand. She does not call out. She is about sixty feet off.
+
+Dunne stops beside Wenna.
+
+"Thorley's," he says quietly. "Wool farm."
+
+The pit is still half a night's walk ahead. The dogs keep barking.
+
+What do you do?
+
+## Turn 20 — the player
+
+> (Out of game) Hold on, I didn't mean for us to set off for the pit. My action was only to get back to the Patient Ann. Wenna told Pell she'd be first at the counter at the morning bell, and she wants that. Can we rewind to her reaching the boat at about 20:15, with the Ellen Fenn still at the steps?
+
+The poleman gets the next sack onto his shoulder and climbs the stair. The Office door creaks open and shuts behind him. Wenna gets up from behind the bollard and goes back along the dark edge of the wharf to berth eleven. Nobody calls out after her.
+
+The Patient Ann sits low and quiet at her lines. Dunne is still crouched in the well with the cudgel across his thighs. He moves over to make room as she comes down over the gunwale. The boards creak once under her.
+
+From here she can see the Office steps. The Ellen Fenn still lies at the iron ring with her stern open. Ten or so sacks are left under the folded tarp. The window above is still yellow. Through the glass the man in the dark coat is at the beam-scale, with a sack on the hook. Two berths down, Nell sits on his bollard under the Hesketts' lamp, coiling rope. He looked up once when she came by. Now he looks back at his rope.
+
+The grit from the sack is still on her palm. The Hesketts' lamp is the only light nearer than the Office window.
+
+Dunne keeps his eyes on the steps. He speaks low.
+
+"Well? What's on her stern? And what did the lad tell you?"
+
+By the light it is a little after eight. The morning bell is a night away.
+
+## Turn 21 — the player
+
+> I keep my voice down. "She's the *Ellen Fenn*, Fenn mark under the name, and that's lead ore she's carrying, weighed after dark. And the lad says a big man in a Fellowship coat measured our Ann with a knotted cord two days back, middle of the afternoon, when you weren't aboard. Where were you, Dunne?
+
+Dunne does not answer at once. Down at the Office steps the poleman comes out, goes down the stair, and lifts another sack. Dunne watches him climb back up before he speaks.
+
+"The Ellen Fenn," he says. "So the Fenns carry for the Company. I'd heard it said. Now I've seen it." He turns the cudgel over on his thighs. "And weighed after dark, with Pell gone home. A man weighs a cargo at night when he doesn't want the day clerks to see the weights."
+
+Then he answers her question. He looks at the water first, not at her.
+
+"Two days back, in the afternoon, I was up at the Lantern. I went asking after Tobin, whether any man there had seen him come down off the hill." He stops. "None had. I was gone two hours, maybe a bit more. I left her tied up, and I left her alone. That's on me."
+
+He keeps his eyes on the river a moment longer than he needs to. Then he looks back at the steps.
+
+"A big man in a Fellowship coat. There's plenty in the Fellowship who are big, and I'll not give you a name I can't swear to." His voice goes lower. "But nobody measures a boat for nothing. He measured her because he means to have her, or somebody he works for does. That chain goes on in five days if the fee's not paid."
+
+At the Office steps the poleman comes down empty-handed. The stack under the folded tarp is a little lower now. In the window the man in the dark coat is at the beam-scale with his back to the glass.
+
+Dunne breathes out through his nose.
+
+"What do you mean to do, Wenna? Sit and watch her out, or sleep and be at Pell's counter at the bell?"
+
+*Chips: [Sit and watch the Ellen Fenn out] [Sleep and be at Pell's counter at the bell]*
+
+## Turn 22 — the player
+
+> Both. You sleep first, Dunne. I'll watch her out and see which way she goes, then wake you and take my turn, and I'll still be first at Pell's counter at the bell." I settle in the well with my eyes on the steps.
+
+Dunne looks at her for a moment. Then he nods once.
+
+"Wake me when she's gone. Not later."
+
+He lies down along the boards of the well with his coat under his head and the cudgel beside him. In a few minutes his breathing is slow and even.
+
+At the Office steps the poleman keeps working. Sack after sack goes up the stair to the beam-scale. Through the window the man in the dark coat sets the weights on the pan, takes them off, and writes in the book on the counter each time. When the last sack has been weighed, the poleman starts carrying them back down and stowing them in the boat again. That takes as long as carrying them up. Before he has finished, Nell gets up from his bollard. He walks along the Hesketts' lines once, from bow to stern, and then along the Patient Ann's. He does not look into the well. Then he goes off up the wharf toward the town.
+
+The poleman pulls the tarpaulin back over the cargo and lashes it down, starting at the bow and finishing at the stern. He covers the stern board last. He casts off from the iron ring, steps aboard and pushes off from the bottom stair with the pole. The current takes her at once. She does not go back upstream. She swings out into the river and goes west, downriver, close to the north bank, with no lamp. Wenna hears the pole knock on the gravel, then the long pause, then the knock again. The black shape passes under the middle arch of the old bridge and is gone. A little later she cannot hear the pole either.
+
+Up in the Office the window goes dark. The man in the dark coat comes out with his lamp, locks the door, and tries it once with his hand. He walks along the wharf and up the street into the town without looking at the moored boats. His lamp gets smaller and turns a corner.
+
+By the stars it is a little before ten. The Hesketts' lamp is the only light on the wharf. The river makes its usual small sounds against the Patient Ann's hull. Dunne is asleep beside her.
+
+Nothing else happens on the wharf before the morning bell unless you want it to.
+
+## Turn 23 — the player
+
+> Before I wake Dunne, I step quietly up onto the wharf to the edge of the Hesketts' lamplight and open my fist to see what colour the grit from the sack is.
+
+Wenna climbs out of the well without waking Dunne and walks to the edge of the Hesketts' lamplight. The lamp hangs from a pole on the green-sterned lighter, about forty feet off. It throws a yellow circle onto the wharf stones. She stops at the edge of the circle and opens her hand.
+
+The grit is grey. It is fine, like sand from a riverbank, and it has gathered in the creases of her palm. Where she pressed the sack, it has left a grey smear on her skin. That much is the same as every sack of lead ore she has ever handled.
+
+She tilts her palm toward the lamp. Small flecks in the grit catch the light and shine white, then go dull as her hand moves, then shine again. Ore dust from Gallow Pit was always dull. It left the smear and nothing else. This grit has the smear too, but it shines more than any ore dust she remembers.
+
+The wharf is quiet. Nobody is on the stones apart from her. The Office window is dark. Back at berth eleven, Dunne is asleep in the well and breathing slowly. By the stars it is a little after ten.
+
+What do you do?
+
+## Turn 24 — the player
+
+> I wipe the grit carefully into a page torn from the back of my tally-book, fold it tight, and write on the outside: "Ellen Fenn sack — grey, white flecks that shine. Not like Gallow dust." Then I go back to the well to wake Dunne and show him.
+
+Wenna tears the last page from the back of the tally-book. She scrapes the grit off her palm into the middle of it with the edge of her thumb, and most of it comes away. She folds the paper in half, then in half again, and creases the edges flat. She writes on the outside in pencil, in the edge of the lamplight: *Ellen Fenn sack — grey, white flecks that shine. Not like Gallow dust.* A grey smear is still left on her skin.
+
+She walks back the forty feet to berth eleven and climbs down into the well. Dunne wakes as soon as she touches his shoulder. He has the cudgel in his hand before he is sitting up. Then he sees it is her and lets it rest on his knee.
+
+"She's gone?"
+
+He listens while she tells him. Downriver, under the middle arch, no lamp. The man in the dark coat locked up and went up into the town. Then she puts the folded paper in his hand. He turns it over. It is too dark in the well to read the writing, so she tells him what it says. He opens one corner and rubs a pinch of the grit between his finger and thumb. He holds it close to his eyes, but there is no light to see by.
+
+"I'll look at it in the morning." He folds the corner shut again and gives it back to her. "But I'll tell you this now. I carried Gallow ore with your father, the last years they worked the top of the hill. It came down dull. Grey dust on your hands and your shirt, and never any shine on it."
+
+He is quiet for a while. The river moves against the hull.
+
+"I don't know rock. I'll not tell you what's shining in it. But that boat had no lamp, and her name was covered. Her cargo was weighed after the day clerk went home. Honest cargo doesn't need any of that." He shifts on the boards. "Pell weighs ore at that scale every day. If anyone in the Staithe can tell you what that is, it's him. Show it to him at the bell, while he's on his own."
+
+He puts his back against the side of the well and lays the cudgel across his thighs.
+
+"Lie down. I have the watch. I'll wake you before the bell."
+
+By the stars it is a little after ten. The wharf is dark apart from the Hesketts' lamp. Nothing else happens before the morning bell unless you want it to.
+
+## Turn 25 — the player
+
+> I lie down along the boards with the folded paper buttoned inside my coat and sleep. At the bell I'll check the Ann's lines, then go straight up to Pell's counter with what money I have and the grit.
+
+Dunne keeps the watch. Wenna lies down on the boards of the well with her coat buttoned over the folded paper. The river moves against the hull, and she sleeps.
+
+Dunne wakes her with a hand on her shoulder. The sky over the warehouses has gone from black to grey, and a thin mist lies on the water. The Hesketts' lamp has burned out on its pole.
+
+"Bell's close," he says, and nothing more.
+
+She climbs onto the wharf and checks the bow line. Two round turns and two half hitches, the same as she left it, and the rope has not chafed at the edge. The stern line is the same. The fenders are where they should be. Nobody has touched the Patient Ann in the night.
+
+The bell rings from up in the town, six strokes. On the last stroke Nell comes down the street onto the wharf with his hands in his jacket. He walks the Hesketts' lines and then the Patient Ann's, bow to stern, the way he said he would. He looks at Wenna once.
+
+"Nobody went aboard," he says, and goes to sit on his bollard.
+
+Wenna walks up the wharf to the Office. Nothing is tied to the iron ring at the bottom of the steps. The stair is wet from the mist. On one step, near the wall, there is a faint grey smear where a sack was set down.
+
+The Office door is unlocked. Through the window she can see the lamp lit on its hook. The great beam-scale hangs empty, and the night's weights are back in their rack. Pell stands alone at the counter. The mooring book is open in front of him. The red-spined ledger is not on the counter, and the cupboard under it is shut. There is no other clerk in the room.
+
+He hears her boots on the step and looks up. He lays his pen down across the open page.
+
+"Mistress Corr," he says to the book. "You are first."
+
+What do you do?
+
+## Turn 26 — the player
+
+> I set two shillings on the counter, keeping the eight pennies back for bread. "Two shillings against the Patient Ann, Master Pell. Write it, and I'll have the receipt.
+
+Pell looks at the two coins and does not touch them yet. He takes the mooring book, finds the line for berth eleven and writes under it in a small, even hand. Then he reads it aloud, word for word.
+
+"Patient Ann. Berth eleven. Received of W. Corr, two shillings. Two shillings outstanding. Due at month's end." He blots the line and takes the coins off the counter into a drawer.
+
+He cuts a slip from a pad, writes the same words on it with the date, and signs it *O. Pell, second clerk*. He holds it out to her across the counter.
+
+He does not shut the book. He looks at the window, where the mist is lifting off the water, and then at the clock-candle on the shelf. It has burned less than a ring.
+
+"Two shillings is half," he says to the page. "When half is paid, the clerk who keeps the mooring book may hold back the seizure notice for seven days past month's end. He needs cause. He writes the cause in the margin." He stops and rubs his thumb on the stained cuff. "That clerk is me."
+
+He keeps his voice level, but he speaks more quietly than before.
+
+"I weigh lead at that scale every day. I know what a sack of Gallow ore weighs for its size." He turns a page of the mooring book that does not need turning. "Bring me one sack of the Company's ore, Mistress Corr. Take it from the hill, as it comes out of the ground. Not from a boat, and not from those steps. I will weigh it myself, at this scale, in daylight, before the ninth hour. That would be my cause."
+
+He looks up at her. It is the second time he has looked her in the face.
+
+"I will not ask why you are going up the hill. Will you do it?"
+
+## Turn 27 — the player
+
+> I set the folded paper on the counter beside the receipt. "I'll bring it. But first look at this, Master Pell. It came off a sack on the *Ellen Fenn* at your steps last night, after you'd gone home. What shines in it?
+
+Pell does not touch the paper. He reads the pencil on the outside first, with his head bent. Then he takes the corner with two fingers, opens one fold and turns it toward the window, where the light comes in off the water.
+
+He looks at the grit for a long time. He does not rub it or smell it. He folds the corner shut again, along the crease she made, and slides the paper back across the counter until it touches her hand.
+
+"Put that in your coat, Mistress Corr. Not on this counter."
+
+He waits until she has done it. Then he picks up his pen, but he does not dip it.
+
+"I am a clerk. I am not an assayer. The Office weighs a cargo and writes it. It does not test what is in it." He keeps his eyes on the mooring book. "So I will not give you a name for what shines. A name from me would be a guess, and a guess is not worth writing down."
+
+He turns the page back to berth eleven, the one he turned before.
+
+"Here is what I can tell you, because it is the rule. Company cargo comes to this Office declared as lead ore. Common lead. If a cargo carries silver, the Crown takes a tenth of the silver, and the Office must write it in a different column. No Company cargo has been written in that column this season." He stops. "Not one sack."
+
+He looks at the clock-candle. It has burned a little further toward the ring.
+
+"You saw the night weighing. I was not there. One clerk keeps the night page and signs it. It is not me, and I do not see it until it is bound into the ledger." His thumb goes to the ink on his cuff and stops before it reaches it. "That is why it must be a sack from the hill. A sack from the steps has already been weighed by someone else, and his figure is already written. A sack from the ground has no figure yet. The first figure will be mine, here, in daylight."
+
+He sets the pen down flat.
+
+"Month's end is the day after tomorrow. The hill is a day's walk up and a day's walk down. If the sack is on this scale before the ninth hour on that morning, I have my cause. If it is not, the chain goes on the morning after, and there is nothing in the margin to stop it."
+
+Then he looks up at her, and his voice is quieter than before.
+
+"Mistress Corr. Last night, at the steps. Did anyone see you?"
+
+## Turn 28 — the player
+
+> The poleman and your night clerk didn't see me. The wharf boy, Nell, may have seen me pass. That's the truth of it." I open my tally-book to a clean line. "The night clerk: broad, grey side-whiskers, hard-brimmed hat, his own key. What's his name, Master Pell? And who signed my brother Tobin's ore contract?
+
+Pell hears the boy's name and his thumb stops on the cuff.
+
+"The boy is on the wharf every day," he says to the page. "Boys talk to anyone who gives them a penny." He leaves it there.
+
+He looks at the line she has opened in her tally-book. Then he looks at the door. Nobody is on the step outside.
+
+"I did not see who was at the scale last night. I will not say who was. But you have described a man, and a description has a name." He speaks lower. "Broad, grey side-whiskers, a hard-brimmed hat, his own key. That is Master Marten Blythe, senior tally clerk. He has had a key to this door for nineteen years. That is all it is, Mistress Corr. It is a description and a name. It is not a charge."
+
+He waits while she writes it.
+
+"Your brother." His hand goes to his waistcoat pocket, where the cupboard key is. It rests there. Then he takes it away and lays it flat on the mooring book. "I will not open that cupboard with the door unlocked. I do not need to. I wrote the line myself, eleven days ago, from the Company's paper. I will give it to you as it is written."
+
+He closes his eyes for a moment and reads it from memory, in the same flat voice he uses for the mooring book.
+
+"Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance owed, six shillings. Board and tools owed, one shilling and four pence.* Signed for the Company, *A. Kell, agent.*"
+
+He opens his eyes.
+
+"Master Aubrey Kell is the Company's agent. He lives at the pit, in the stone house above the adit. Every contract up there is his, and every line that says a man has left is his too." He stops, then says one more thing. "The first line was written when your brother went up. The second came down on a Company paper eleven days ago. I copy what I am given. I did not see your brother leave the hill, and nobody brought me word that he came down."
+
+He turns his head to the clock-candle. It has burned about a third of the way to the next ring.
+
+"It is not long past the half hour after six, Mistress Corr. The seniors come in at nine."
