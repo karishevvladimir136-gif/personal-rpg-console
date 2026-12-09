@@ -21,3 +21,4 @@ From e43b4f8e. Ceiling $1.5.
 | 12-09 | Part 4: the rows added to `docs/runs/merge-round-2/table.md` (e adopted now on four turns: mean form 4.50; speech fragments 0 · 0) | $0 |
 | 12-09 | Part 1: WORLD_1's check on the final build 16/16 (`play-4-landing-1/world/check.json`, the three levels at 2×); `tests/world-1-*.test.mjs` 20/20 | $0 |
 | 12-09 | Part 5: typecheck 0 errors; lint 0 problems; build OK. Stage checks under way on an isolated server (port 3100, no `.env.local`, no keys) | $0 |
+| 12-09 | Part 5: every stage check of MERGE_ROUND_2 Part 4 on the final build, the same results as there (`play-4-landing-1/checks.md`); gl-check vs e43b4f8e: same pixels | $0 |
