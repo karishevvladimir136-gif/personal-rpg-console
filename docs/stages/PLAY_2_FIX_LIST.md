@@ -432,6 +432,19 @@ beside the region's; the continuous zoom with insets; the painter at world scale
 timed. The owner (13:46): the app is private and non-commercial, a fan campaign in a known setting is fine (F&F's fan Forgotten Realms game; his own campaign already) — the planner had overreached; the line is the repository: nothing of anyone's setting committed, fixtures invented. ≤ $6; new files
 only; MERGE_ROUND_2 takes it seventh. The owner's «no new stages» of 13:00 is lifted by him for this one.
 
+### K-add 5, 12-08 17:5x — the style read by eye: (e) vs (f) on t1, t2, t5 → the one line of DM_PROMPT_DIET_1
+The owner: «проверим стилем, это субъективнее» — the same turns read side by side from the merge's records (synthetic
+Greywater). t1/t2 (the crates): the sentence shapes are twins; (f) is *generous with things* — the knot one hand can
+free, dry squares on wet stone, the scrape on the lip, the stamped tag, «metal packed in straw» — and (e) gives four
+lines and «nothing found». But (e)'s t2 is the turn *before* the roll and (f) told the whole outcome unrolled. t5
+(«i dance like crazy»): (e) makes a scene — three voices in character and a light blinking twice in the fog; (f) rolls,
+drops the lantern, nobody speaks. Agreed with the owner: **form and speech from (e); the generosity of things from
+(f), after the roll, never instead of it.** DM_PROMPT_DIET_1 = one line added to the lean layer — «what is in view,
+say in things: material, size, mark; what needs a roll, say after the roll» — re-scored on the same four turns so
+that (e)+line keeps 5.5 and the told-before-roll column stays at zero. The merge's Part 3 shows the mass is the
+tools (37.5k with `dungeon` and `world_page`), not the layer; the diet of DM_PROMPT_DIET_1 is of the tool list's
+words, measured the same way.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
