@@ -67,7 +67,8 @@ test("persistent dice only presents recorded server checks; replay cannot make n
   assert.match(dice, /VisibleCheck/);
   assert.match(dice, /check\.kept/);
   assert.match(dice, /check\.total/);
-  assert.match(dice, /check\.dc !== null/);
+  assert.match(dice, /dc=\{check\.dc\}/); // CHECK_TURN_1: the difficulty block shows the DC only when it is not null
+  assert.match(dice, /dc !== null && dc !== undefined/);
   assert.match(dice, /prefers-reduced-motion/);
   assert.doesNotMatch(
     dice,

@@ -79,6 +79,8 @@ const NEW_MIGRATIONS = [
   "202612101501_play_4_landing_1_library_formats.sql",
   // PLAY_4_LANDING_1 Part 2: saves carry the 2D rows; a load writes them back (the place records' foreign keys).
   "202612101502_play_4_landing_1_live2d_saves.sql",
+  // CHECK_TURN_1: the open check in the turn's records (the public turn's projection carries it).
+  "202612110101_check_turn_1_ask.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);

@@ -51,6 +51,9 @@ import { turnCards } from "./turn-cards";
 import { DEFAULT_ACCENT, SpeechLines, TurnToast } from "./surface-cards";
 import { EdgeCards } from "./edge-cards";
 import { useTurnChoice } from "./choice-chips";
+import { AskCard } from "../dice/ask-card";
+import { arrivedOnPage } from "../dice/die-roll";
+import { openAskOf } from "@/lib/gameplay/asked-check";
 import { NarrationNamesProvider, StoryText } from "../narration-names";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { SceneThumb, StoryPartyCards, StoryTools } from "./story-rail";
@@ -394,6 +397,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const [sendRequest, setSendRequest] = useState<{ text: string; n: number } | null>(null);
   const sendSentence = useCallback((text: string) => { write(text); setSendRequest((prior) => ({ text, n: (prior?.n ?? 0) + 1 })); }, [write]);
   const turnChoice = useTurnChoice(savedTop, write, sendSentence, c.language === "ru");
+  // CHECK_TURN_1 Part 1: the turn ended on the hero's check — its card waits in the ribbon for the player's Roll.
+  const openAsk = useMemo(() => openAskOf(turns), [turns]);
+  const askCard = openAsk ? <AskCard key={openAsk.ask.id} ask={openAsk.ask} busy={busy} rolling={openAsk.state === "rolling"} onRoll={sendSentence} /> : null;
   // §6 item 3: a big reply this page watched arrive (never one only read back after a reload) opens the page until
   // the next turn; the key or the head's button flips it by hand.
   const signals = savedTop ? turnSignals(savedTop.changes) : turnSignals(liveTop?.changes);
@@ -421,7 +427,10 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const cardWords = useMemo(() => ({ sheet: c("лист и снаряжение", "sheet and gear"), formula: c("формула", "formula"), cap: c("предел бонусов", "bonus cap") }), [c]);
   const cards = useMemo(() => (topTurn ? turnCards(topTurn, { heroId: hero?.id ?? null, words: cardWords }) : []), [topTurn, hero?.id, cardWords]);
   const [cardsGone, setCardsGone] = useState<string | null>(null);
-  const shownCards = topTurn && cardsGone !== topTurn.id ? cards : [];
+  // CHECK_TURN_1 Part 2: the dice of a turn this page watched arrive tumble once; a turn read back after a reload is settled.
+  const freshTop = !!topTurn && arrivedOnPage(topTurn.created_at);
+  const shownCards = useMemo(() => (topTurn && cardsGone !== topTurn.id ? cards.map((card) => (freshTop && (card.kind === "roll" || card.kind === "damage") ? { ...card, fresh: true } : card)) : []),
+    [topTurn, cardsGone, cards, freshTop]);
   // §6 item 2: the things the narration names pulse once; the people's lines go by their figures.
   const hotspots = scene?.state.hotspots;
   const pulseList = useMemo(() => (hotspots ? pulseKeysOf(narration, hotspots) : []), [narration, hotspots]);
@@ -541,7 +550,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       data-location={view.kind === "scene" || view.kind === "place" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
       data-picture={scene?.state.picture ? "yes" : "no"} data-map-stage={mapStage} data-map-painting={region?.painting ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
       data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""} data-scene-open={story && sceneOpen ? "1" : "0"}>
-      <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout) } as CSSProperties}>
+      <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout), "--card-accent": accent } as CSSProperties}>
         {!story && pictureBox}
         {!story && (
         <div className={s.edge}>
@@ -549,7 +558,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         </div>
         )}
         <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
-        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{turnChoice.chips}</>}
+        <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{askCard}{turnChoice.chips}</>}
           opening={openingText ? <StoryText text={openingText} /> : null}
           head={(
             <>

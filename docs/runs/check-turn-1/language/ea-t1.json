@@ -1,0 +1,299 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "5db5971c",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 80616,
+ "narration": "Mr Fenn lets go of both. The ledger is heavy, bound in green cloth and damp at the corners. Bess walks beside you to the edge of the quay.\n\nThe stack is made of pale pine crates, each about three feet long, stencilled \"B.C.C.\" with a number. They stand in two rows, one on the yard side and one on the water side. The water-side row has a gap three crates wide at the end nearest the edge. Soot lies on every plank except three squares where the crates stood, and those squares are lighter than the boards around them. The squares stop about a foot short of the quay edge. Nothing scrapes back toward the yard gate. Over the edge the canal is black, about four feet down.\n\nThe tarpaulin has been pulled back over the gap and tied off to an iron ring set in the stone. The rope is tarred hemp. The knot is a tight lump the size of a fist. Its loose end is tucked back through itself and bound with a twist of thin brass wire.\n\nBess crouches by the ring and keeps her hands off it. \"That's not a yard knot,\" she says. \"The yard lads tie a half hitch and walk off.\"\n\nYou lift the lantern and lean in to read the knot and the boards.",
+ "words": 224,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "f6925f9a-e9fd-56e1-8a48-bf117fdcb62a",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the knot and the empty boards by lantern light",
+   "formula": "1d20",
+   "actorRef": "044a38eb-42b7-59fc-ab7c-13c722cb10a2",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the knot and the empty boards by lantern light",
+  "actorId": "044a38eb-42b7-59fc-ab7c-13c722cb10a2",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "ask_check",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "Mr Fenn lets go of both. The ledger is heavy, bound in green cloth and damp at the corners. Bess walks beside you to the edge of the quay.\n\nThe stack is made of pale pine crates, each about three feet long, stencilled \"B.C.C.\" with a number. They stand in two rows, one on the yard side and one on the water side. The water-side row has a gap three crates wide at the end nearest the edge. Soot lies on every plank except three squares where the crates stood, and those squares are lighter than the boards around them. The squares stop about a foot short of the quay edge. Nothing scrapes back toward the yard gate. Over the edge the canal is black, about four feet down.\n\nThe tarpaulin has been pulled back over the gap and tied off to an iron ring set in the stone. The rope is tarred hemp. The knot is a tight lump the size of a fist. Its loose end is tucked back through itself and bound with a twist of thin brass wire.\n\nBess crouches by the ring and keeps her hands off it. \"That's not a yard knot,\" she says. \"The yard lads tie a half hitch and walk off.\"\n\nYou lift the lantern and lean in to read the knot and the boards.",
+   "calls": [
+    "item",
+    "item",
+    "item",
+    "item",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 3, \"reason\": \"walking down to the stack and looking it over\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 3443
+    },
+    {
+     "type": "text",
+     "chars": 1129,
+     "text": "Mr Fenn lets go of both. The ledger is heavy, bound in green cloth and damp at the corners. Bess walks beside you to the edge of the quay.\n\nThe stack is made of pale pine crates, each about three feet long, stencilled \"B.C.C.\" with a number. They stand in two rows, one on the yard side and one on the water side. The water-side row has a gap three crates wide at the end nearest the edge. Soot lies on every plank except three squares where the crates stood, and those squares are lighter than the boards around them. The squares stop about a foot short of the quay edge. Nothing scrapes back toward the yard gate. Over the edge the canal is black, about four feet down.\n\nThe tarpaulin has been pulled back over the gap and tied off to an iron ring set in the stone. The rope is tarred hemp. The kno"
+    },
+    {
+     "type": "tool_use",
+     "chars": 249,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 204,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 111,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 107,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 438,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 885,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 855,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1204,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1065,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 70,
+     "name": "advance_time"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character"
+   ],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 318
+    },
+    {
+     "type": "tool_use",
+     "chars": 756,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 686,
+     "name": "note_character"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"reason\": \"Investigation: read the knot and the empty boards by lantern light\", \"actorRef\": \"Aldous Wren\", \"skill\": \"Investigation\", \"difficulty\": \"normal\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 150,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 48709,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

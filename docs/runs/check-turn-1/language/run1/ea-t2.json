@@ -1,0 +1,338 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "5e45abf5",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 109113,
+ "narration": "The gap is in the front row, the row nearest the water. The crates there stand two high. The ones left are pine, about three feet long, with iron bands. Three spaces are empty, side by side, and the stone under them is dry. The fog has made the rest of the quay wet.\n\nEach crate has a stencil on its side: B.C.C. — MACHINE PARTS. A small brass tag is nailed to the end of each one. The tag is stamped with a kiln under three flames, and the words HOLLIN WORKS.\n\nThe tarpaulin rope runs down to an iron ring set in the stone. It goes round the ring twice, then a loop is drawn through the turns, and the short end is tucked back under them. The knot is neat and pulled tight. The other stacks in the yard are tied with plain hitches, and those are loose.\n\nBess goes to the quay edge. Stone steps lead down to the water there. She stands at the top step and looks down.\n\nTo read more than this from the stones and the rope, you have to kneel with the lantern and look closely.",
+ "words": 195,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "2bc306ea-1c20-5e4e-97f8-d798acc90863",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the gap and the knot (how the crates left, and who tied the rope)",
+   "bonuses": [
+    {
+     "value": 1,
+     "source": "Mr Fenn's lantern held close"
+    }
+   ],
+   "formula": "1d20",
+   "actorRef": "c5fa2ce0-52e2-5984-a852-e0bcc07f8d95",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the gap and the knot (how the crates left, and who tied the rope)",
+  "actorId": "c5fa2ce0-52e2-5984-a852-e0bcc07f8d95",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   },
+   {
+    "kind": "fiction",
+    "value": 1,
+    "source": "Mr Fenn's lantern held close"
+   }
+  ],
+  "modifier": 8,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The gap is in the front row, the row nearest the water. The crates there stand two high. The ones left are pine, about three feet long, with iron bands. Three spaces are empty, side by side, and the stone under them is dry. The fog has made the rest of the quay wet.\n\nEach crate has a stencil on its side: B.C.C. — MACHINE PARTS. A small brass tag is nailed to the end of each one. The tag is stamped with a kiln under three flames, and the words HOLLIN WORKS.\n\nThe tarpaulin rope runs down to an iron ring set in the stone. It goes round the ring twice, then a loop is drawn through the turns, and the short end is tucked back under them. The knot is neat and pulled tight. The other stacks in the yard are tied with plain hitches, and those are loose.\n\nBess goes to the quay edge. Stone steps lead down to the water there. She stands at the top step and looks down.\n\nTo read more than this from the stones and the rope, you have to kneel with the lantern and look closely.",
+   "calls": [
+    "upsert_place",
+    "item",
+    "item",
+    "item",
+    "item",
+    "quest",
+    "quest",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 5, \"reason\": \"Looking over the stack by lantern\"}"
+    },
+    {
+     "name": "ask_check",
+     "arguments": "{\"reason\": \"Investigation: read the gap and the knot (how the crates left, and who tied the rope)\", \"actorRef\": \"c5fa2ce0-52e2-5984-a852-e0bcc07f8d95\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"bonuses\": [{\"source\":\"Mr Fenn's lantern held close\",\"value\":1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 3512
+    },
+    {
+     "type": "text",
+     "chars": 974,
+     "text": "The gap is in the front row, the row nearest the water. The crates there stand two high. The ones left are pine, about three feet long, with iron bands. Three spaces are empty, side by side, and the stone under them is dry. The fog has made the rest of the quay wet.\n\nEach crate has a stencil on its side: B.C.C. — MACHINE PARTS. A small brass tag is nailed to the end of each one. The tag is stamped with a kiln under three flames, and the words HOLLIN WORKS.\n\nThe tarpaulin rope runs down to an iron ring set in the stone. It goes round the ring twice, then a loop is drawn through the turns, and the short end is tucked back under them. The knot is neat and pulled tight. The other stacks in the yard are tied with plain hitches, and those are loose.\n\nBess goes to the quay edge. Stone steps lead "
+    },
+    {
+     "type": "tool_use",
+     "chars": 663,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 209,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 181,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 136,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 132,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 350,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 285,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 244,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 772,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 503,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1050,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 963,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 58,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 258,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"c5fa2ce0-52e2-5984-a852-e0bcc07f8d95\", \"96229a80-5c8f-53c7-a26c-9606cccbe4ce\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\", \"the-knot-on-the-tarpaulin\", \"hollin-works-tags\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 704,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 578,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 246,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 48042,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

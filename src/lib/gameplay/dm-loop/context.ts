@@ -949,8 +949,8 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
     ? `Сцена: ${place ? `${place.name}. ` : ""}${worldDay(runtime.worldMinutes, longRestEnds(runtime.restRecords))}, ${partOfDay(runtime.worldMinutes, "ru")}. Здесь: ${presentNames || "отряд"}.`
     : `The scene: ${place ? `${place.name}. ` : ""}${worldDay(runtime.worldMinutes, longRestEnds(runtime.restRecords))}, ${partOfDay(runtime.worldMinutes, snapshot.campaign.language === "ru" ? "ru" : "en")}. Present: ${presentNames || "the party"}.`;
   const councilText = [
-    ru ? "Совет отряда: герой говорит со спутником между ходами истории. Отвечай за спутника его голосом, из того, что он знает и чего хочет, и по его собственному суждению — он может не согласиться с героем; один обмен репликами; слушатели вставляют слово, когда это их дело. Больше ничего не рассказывай: ни новых событий, ни бросков; запиши только то, что изменил разговор (note_character, note_world), и минуты, которые он занял (advance_time), потом finish_turn."
-      : `Party council: the hero speaks with a companion between the story's turns. Answer as the companion, in their own voice, from what they know and want and by their own judgement — they may disagree with the hero; one exchange; the listeners may add a line when it is theirs to say. Narrate nothing else: no new events, no rolls; record only what the talk changed (note_character, note_world) and the minutes it took (advance_time), then finish_turn.`,
+    ru ? "Совет отряда: герой говорит со спутником между ходами истории. Отвечай за спутника его голосом, из того, что он знает и чего хочет, и по его собственному суждению — он может не согласиться с героем; один обмен репликами; слушатели вставляют слово, когда это их дело. Больше ничего не рассказывай: ни новых событий, ни своих бросков; запиши только то, что изменил разговор (note_character, note_world), и минуты, которые он занял (advance_time), потом finish_turn. Если разговор оставляет открытым то, что герой мог бы знать или понять, но ещё не знает (метка, имя, прочесть спутника, вспомнить), исход неясен и ошибка что-то стоит, — закончи на ask_check об этом вместо finish_turn: ответ спутника остаётся, бросает игрок."
+      : `Party council: the hero speaks with a companion between the story's turns. Answer as the companion, in their own voice, from what they know and want and by their own judgement — they may disagree with the hero; one exchange; the listeners may add a line when it is theirs to say. Narrate nothing else: no new events, no rolls of your own; record only what the talk changed (note_character, note_world) and the minutes it took (advance_time), then finish_turn. When the talk leaves open something the hero could know or work out and does not yet (a mark, a name, a read of the companion, a recollection), the outcome is uncertain and a wrong answer would cost, end on ask_check for it instead of finish_turn: the companion's answer stands, the player rolls.`,
     party.text,
     people.length ? `The people in this talk (their private Character Models — what they know, want and hide):\n${people.join("\n")}` : "",
     sceneLine,
@@ -967,7 +967,9 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
 }
 
 /** The tools of the party council: notes and time, then the close (fix run A3). */
-export const COUNCIL_TOOLS = ["note_character", "note_world", "advance_time", "finish_turn"] as const;
+// CHECK_TURN_1: a council line may end on the hero's check (a read of the companion, a recollection) — the Roll button's
+// answer is the next game turn.
+export const COUNCIL_TOOLS = ["note_character", "note_world", "advance_time", "finish_turn", "ask_check"] as const;
 
 /** Private strings (12+ characters) that appear literally in a public text and
  * are not themselves public. A diagnostic, never a turn failure (stage task §5).

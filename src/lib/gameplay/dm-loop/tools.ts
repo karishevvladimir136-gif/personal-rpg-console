@@ -1,4 +1,5 @@
-// The dm-loop-v1 tool set: sixteen tools (plan §3), one neutral schema each.
+// The dm-loop-v1 tool set: sixteen tools (plan §3), one neutral schema each; nineteen now, the last added being
+// CHECK_TURN_1's `ask_check` (the check that ends the turn, beside `roll`).
 // Stage 4 extends them with actions and fields instead of adding tools (plan
 // §11, the rpg-mcp lesson): quest kinds, public relations, factions, rumours,
 // rarity, holding details, off-screen plans, episode folding, tension hints.
@@ -40,7 +41,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
     // Polish group 2 added skill, difficulty, bonuses and advantageReason: past
     // Anthropic's 24 optional strict parameters, so the roll is non-strict there.
     strict: { anthropic: false },
-    description: `Roll dice on the server with a receipt: any formula (1d20+5, 2d6, 1d100). A single d20 with a difficulty is a check. A party member's check is the player's: the card shows the reason, each bonus with its source, advantage and why, the difficulty in words; an NPC's or the world's roll stays private. Bonuses: skill (the sheet's own words; the server reads the number, or +2 / +4 / +6 for named / good / master) or modifierField; bonuses [{source, value}] from the fiction (sum capped at ±6); worn items add their own. Difficulty: ${LADDER_TEXT}; very easy is no roll, and a person who can notice or answer the attempt puts it at hard at least. A natural 20 succeeds; a natural 1 fails, no extra harm. An attack (kind attack): actorRef, targetRef, weapon (the weapon or spell — its bonus and damage come from the sheet, the gear or this fight), damage, damageType, ranged; while a fight is open the server resolves it on the battlefield — the target's armour class (dc only when none is known: the bare AC, never with cover), cover, distance, conditions, crits and resistances — takes the hit points and logs it; narrate the result.`,
+    description: `Roll dice on the server with a receipt: any formula (1d20+5, 2d6, 1d100). A single d20 with a difficulty is a check. The hero's own uncertain attempt is ask_check's (the player rolls it); roll is for the rest. A party member's check is the player's: the card shows the reason, each bonus with its source, advantage and why, the difficulty in words; an NPC's or the world's roll stays private. Bonuses: skill (the sheet's own words; the server reads the number, or +2 / +4 / +6 for named / good / master) or modifierField; bonuses [{source, value}] from the fiction (sum capped at ±6); worn items add their own. Difficulty: ${LADDER_TEXT}; very easy is no roll, and a person who can notice or answer the attempt puts it at hard at least. A natural 20 succeeds; a natural 1 fails, no extra harm. An attack (kind attack): actorRef, targetRef, weapon (the weapon or spell — its bonus and damage come from the sheet, the gear or this fight), damage, damageType, ranged; while a fight is open the server resolves it on the battlefield — the target's armour class (dc only when none is known: the bare AC, never with cover), cover, distance, conditions, crits and resistances — takes the hit points and logs it; narrate the result.`,
     parameters: object({
       formula: str("Dice formula like 1d20+3, 2d6, 1d100. Up to 20 dice of up to 1000 sides, optional +/- modifier.", 32),
       reason: str("The moment in words, in the campaign language: the skill or approach and what is at stake (for example «Скрытность: подслушать через щель»). Shown on the player's roll card.", L.maxShortText),
@@ -410,6 +411,28 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   },
   // DUNGEON_1: the dungeon level seen as far as the torch reaches (src/lib/live2d/dungeon).
   DUNGEON_TOOL,
+  // CHECK_TURN_1 Part 1: the check the player's character makes ends the turn; the player rolls on the card; the outcome is
+  // the next turn (src/lib/gameplay/asked-check.ts). A tool of its own beside roll, not a mode of it: roll keeps its meaning
+  // (rolled now, told now) for the world's and the NPCs' rolls, damage and the fight, and this one says by its name that
+  // nothing is rolled yet and the turn stops here.
+  {
+    name: "ask_check",
+    strict: { anthropic: false },
+    description: `End the turn on the hero's own uncertain attempt: narrate up to the moment, call this last and write nothing after it — the turn ends (finish_turn implied), the player rolls on the card, and the next turn opens with the result for you to tell. One a turn. Fields as roll's; kind save for a saving throw (damage, halfOnSave). NPC and world rolls, damage and attacks stay with roll and combat.`,
+    parameters: object({
+      reason: str("The moment in words, in the campaign language («Persuasion: get past the guard»); on the card.", L.maxShortText),
+      actorRef: ref("The hero (a companion only when the player rolls for the companions)."),
+      skill: opt(str("As the sheet names it.", 80)),
+      difficulty: opt({ type: "string", enum: [...DIFFICULTY_WORDS], description: "In words, on the card." }),
+      dc: opt({ type: "integer", minimum: 1, maximum: 40, description: "A number instead of words." }),
+      bonuses: opt({ type: "array", maxItems: 4, items: object({ source: str("Its source.", 80), value: { type: "integer", minimum: -6, maximum: 6 } }), description: "From the fiction." }),
+      advantage: opt({ type: "string", enum: ["normal", "advantage", "disadvantage"] }),
+      advantageReason: opt(str("Why.", 160)),
+      kind: opt({ type: "string", enum: ["skill", "save"] }),
+      damage: opt(str("A save's harm (2d6), full on a failure.", 32)),
+      halfOnSave: opt({ type: "boolean", description: "A success takes half." }),
+    }),
+  },
   {
     name: "finish_turn",
     description: "Call once when the narration is complete: the kinds of scene, who and which threads were in focus, whether you hand the decisive moment to the player (playerMoment: only after a SUCCESSFUL player-visible roll that decides a tense or climactic scene; the turn ends with an invitation and the player describes the moment within the accepted result; refused on any other turn), how tense the next turn is (nextTension; the depth of thinking follows it), and a short playerLikes note when you learned something new about what the player enjoys.",

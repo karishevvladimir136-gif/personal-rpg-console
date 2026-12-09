@@ -20,6 +20,10 @@
 .otherDie { margin-left: -10px; opacity: 0.55; }
 .faceRow { display: flex; flex-wrap: wrap; gap: 4px; max-width: 170px; }
 .result { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* CHECK_TURN_1: held while the die tumbles, then in */
+.result { transition: opacity 180ms ease-out; }
+.result[data-hold] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .result { transition: none; } }
 .verdict { font-family: var(--f-display); font-size: 22px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.1; }
 .verdict[data-verdict="hit"], .verdict[data-verdict="success"] { color: var(--verdigris, #64a998); }
 .verdict[data-verdict="miss"], .verdict[data-verdict="failure"] { color: var(--crimson, #c9563f); }
@@ -48,7 +52,7 @@
 .damageCard { border-style: solid; }
 .damageHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .damage { color: #e08a4f; font-family: var(--f-display); font-size: 22px; font-weight: 700; line-height: 1.1; }
-.damageSum { color: #e8a273; }
+.damageSum { color: #e8a273; white-space: normal; } /* CHECK_TURN_1: four dice and a modifier wrap instead of running off the card */
 
 /* The dice: the body in charcoal, the edges in the accent, the number in parchment; crit gold, a natural 1 violet. */
 .die { flex: none; overflow: visible; }

@@ -2,8 +2,9 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { useCopy, useSubjectImage } from "../registry/primitives";
-import { DieFace } from "./die-face";
-import type { ChangeCardData, DamageCardData, RollCardData, TurnCard, Verdict } from "./turn-cards";
+import { DieRoll, useTumble } from "../dice/die-roll";
+import { DifficultyBlock } from "../gameplay-dice";
+import type { ChangeCardData, DamageCardData, Fresh, RollCardData, TurnCard, Verdict } from "./turn-cards";
 import { bonusLine } from "./turn-cards";
 import type { SpeechLine } from "./ribbon-model";
 import k from "./surface-cards.module.css";
@@ -58,6 +59,8 @@ export function RollCard({ card, accent, sides }: { card: RollCardData; accent?:
   const natural = card.natural === "crit" ? "crit" : card.natural === "fumble" ? "fumble" : null;
   // MERGE_PLAY_2B: a natural 20 or 1 reads in capitals; the card's frame and corners carry the side's colour.
   const verdict = natural === "crit" ? c("КРИТИЧЕСКИЙ УСПЕХ", "CRITICAL SUCCESS") : natural === "fumble" ? c("КРИТИЧЕСКИЙ ПРОВАЛ", "CRITICAL FAILURE") : verdictWord(card.verdict);
+  // CHECK_TURN_1 Part 2: the die tumbles once when the card first comes up on this page, then settles on the record's number.
+  const { rolling } = useTumble(card.key, !!(card as Fresh).fresh);
   return (
     <section className={k.card} style={accentStyle(accent, sides)} data-testid="roll-card" data-verdict={card.verdict} data-natural={natural ?? ""} aria-label={`${card.actorName} · ${title}: ${card.total}, ${verdict}`}>
       {natural && ["tl", "tr", "bl", "br"].map((corner) => <i key={corner} className={k.corner} data-corner={corner} aria-hidden="true" />)}
@@ -76,16 +79,18 @@ export function RollCard({ card, accent, sides }: { card: RollCardData; accent?:
       {bonuses && <p className={k.bonuses}>{bonuses}</p>}
       <div className={k.body}>
         <span className={k.dice}>
-          <DieFace sides={card.die.sides} value={card.die.value} size={76} tone={natural} />
-          {card.die.other !== null && <span className={k.otherDie} title={c("второй куб (не взят)", "the other die (not kept)")}><DieFace sides={20} value={card.die.other} size={44} /></span>}
+          <DieRoll dice={[{ sides: card.die.sides, value: card.die.value }]} rolling={rolling} tone={rolling ? null : natural} size={76} />
+          {card.die.other !== null && <span className={k.otherDie} title={c("второй куб (не взят)", "the other die (not kept)")}><DieRoll dice={[{ sides: 20, value: card.die.other }]} rolling={rolling} tone="dropped" size={44} /></span>}
         </span>
-        <span className={k.result}>
+        {/* CHECK_TURN_1: the verdict and the sum wait for the die to settle */}
+        <span className={k.result} data-hold={rolling ? "1" : undefined}>
           <b className={k.verdict} data-verdict={card.verdict} data-natural={natural ?? ""} data-testid="roll-verdict">{verdict}</b>
           <span className={k.sum}>{card.sumLine}</span>
           {card.natural === "fumble" && <span className={k.small}>{c("чистая единица", "a natural 1")}</span>}
           {card.natural === "crit" && <span className={k.small}>{c("чистая двадцатка", "a natural 20")}</span>}
         </span>
       </div>
+      {!card.target && <DifficultyBlock difficulty={card.difficulty ?? null} dc={null} />}
       {/* FIX_PLAY_1: a ruling's three lines, the card's «Outcome:» line, or the DM's silence on it — never a silent pass. */}
       {card.ruling && (card.ruling.check || card.ruling.cost || card.ruling.ceiling) && (
         <dl className={k.ruling} data-testid="card-ruling">
@@ -106,6 +111,8 @@ export function DamageCard({ card, accent }: { card: DamageCardData; accent?: st
   // MERGE_PLAY_2B: a critical's doubled dice as two rows — the dice rolled, and their double under them.
   const rows = card.critical && faces.length >= 2 && faces.length % 2 === 0 ? [faces.slice(0, faces.length / 2), faces.slice(faces.length / 2)] : [faces];
   const size = rows[0].length > 3 ? 44 : faces.length > 1 ? 52 : 60;
+  // CHECK_TURN_1 Part 2: several dice of one formula roll together, then sum.
+  const { rolling } = useTumble(card.key, !!(card as Fresh).fresh);
   return (
     <section className={`${k.card} ${k.damageCard}`} style={accentStyle(accent)} data-testid="damage-card" aria-label={c(`Урон: ${card.total}`, `Damage: ${card.total}`)}>
       <header className={k.damageHead}>
@@ -116,11 +123,11 @@ export function DamageCard({ card, accent }: { card: DamageCardData; accent?: st
         <span className={k.faceRows}>
           {rows.map((row, at) => (
             <span key={at} className={k.faceRow} data-testid="damage-row">
-              {row.map((face, index) => <DieFace key={index} sides={face.sides} value={face.value} size={size} tone="damage" />)}
+              <DieRoll dice={row} rolling={rolling} tone="damage" size={size} />
             </span>
           ))}
         </span>
-        <span className={k.result}>
+        <span className={k.result} data-hold={rolling ? "1" : undefined}>
           <b className={k.damage}>{c(`${card.total} урона`, `${card.total} damage`)}</b>
           {card.sumLine && <span className={`${k.sum} ${k.damageSum}`}>{card.sumLine}</span>}
           {card.critical && <span className={k.small}>{c("крит: кости вдвойне", "critical: dice doubled")}</span>}

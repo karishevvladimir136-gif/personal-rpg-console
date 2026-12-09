@@ -57,6 +57,7 @@ import { placeThingChanges } from "../place-things.ts";
 export const WRITER_CUT_BY_CAP = "Your last message ran into the output limit and was cut off. Pick up exactly where it stopped — the text so far has already reached the player, so nothing needs repeating — bring the narration to its end, then close with the ledger. The limit is still close: spend little of it on thinking.";
 import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KEY } from "../time-words.ts";
 import { companyOn, companyRequest } from "../company.ts";
+import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askTail, askUntoldRefusal, mergeMeta, tailNarrates } from "../check-turn.ts";
 import type { OwnRollIds } from "../standing-roll.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
 import { CardPressRefused, checkMarks, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "../check-corrections.ts";
@@ -80,9 +81,11 @@ export type TwoPassDependencies = DmLoopDependencies & {
 /** The writer's one tool and the bookkeeper's fifteen. */
 /** The writer's tools: the dice, and (fix run B2) recall — a read of the private notes, nothing recorded. */
 // DUNGEON_1: and the dungeon walk — what the torch shows decides the next sentence. WORLD_1: and a page of the world sheet.
-export const isWriterTool = (name: string) => name === "roll" || name === "recall" || name === "dungeon" || name === "world_page";
+// CHECK_TURN_1: and ask_check — the writer ends its story on the player's check (the bookkeeper still records the turn).
+export const isWriterTool = (name: string) =>
+  name === "roll" || name === "recall" || name === "dungeon" || name === "world_page" || name === "ask_check";
 export const writerToolset = compileToolset(dmLoopTools.filter((tool) => isWriterTool(tool.name)));
-export const bookkeeperToolset = compileToolset(dmLoopTools.filter((tool) => tool.name !== "roll"));
+export const bookkeeperToolset = compileToolset(dmLoopTools.filter((tool) => tool.name !== "roll" && tool.name !== "ask_check"));
 
 /** Bench observations of the split, reported through `observe` beside the loop's own. The
  * ledger travels on `writer_finished` for the server's private consumers only (never the player). */
@@ -250,12 +253,6 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const showDc = !!(source.snapshot.settings.values as { showDc?: boolean }).showDc;
     // TOWN_SEED_1: when the hero's place waits for the town seed, its cheap-model request goes out with the turn.
     const townSeedStart = deps.townSeed && !parseDmOptions(source.dmOptions).pureSimulation ? startTownSeed(deps.townSeed, source.snapshot, language, input.input) : null;
-    if (loop.transcript.length === 0) {
-      loop.transcript.push({ role: "user", text: context.user });
-      for (const layer of context.layers)
-        if (layer.dropped.length || layer.usedTokens > layer.budgetTokens)
-          loop.diagnostics.push({ kind: "dossier_budget", layer: layer.layer, budgetTokens: layer.budgetTokens, usedTokens: layer.usedTokens, dropped: layer.dropped });
-    }
     const persist = async (status: "generating" | "awaiting_confirmation") => {
       loop.shadow = shadow.delta();
       checkpoint.dmLoop = loop;
@@ -265,21 +262,43 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       loop.diagnostics.push(entry);
       observe({ type: "diagnostic", operationId, diagnostic: entry });
     };
+    // CHECK_TURN_1: the answer to the check the last turn asked for (check-turn.ts, the single loop's rule).
+    const ru = instructionsRu(source);
+    const answer = await answerAskedCheck({ source, turn: input, loop, checks: checkpoint.checks, shadow, lease, recordDmTool, diagnostic: (entry) => diagnostic(entry),
+      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon },
+      pauses: (check) => pausesForPlayer(source, check),
+      live: (check, summary) => live({ type: "tool", name: "roll", ok: true, summary, ...(check ? { check } : {}) }) });
+    if (answer.pause) {
+      await persist("awaiting_confirmation");
+      live({ type: "status", status: "awaiting_confirmation" });
+      return store.getPublic(input.campaignId, operationId);
+    }
+    const opening = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
+    if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
+      loop.transcript.unshift({ role: "user", text: opening });
+      for (const layer of context.layers)
+        if (layer.dropped.length || layer.usedTokens > layer.budgetTokens)
+          loop.diagnostics.push({ kind: "dossier_budget", layer: layer.layer, budgetTokens: layer.budgetTokens, usedTokens: layer.usedTokens, dropped: layer.dropped });
+    }
     const asked = (kind: DmLoopCheckpoint["diagnostics"][number]["kind"]) => loop.diagnostics.some((row) => row.kind === kind);
-    let outcomePending = false;
+    let outcomePending = answerShown(source, answer) && !loop.transcript.some((message) => message.role === "assistant" && message.text.trim());
+    /** CHECK_TURN_1: the writer's ask_check calls whose message went on narrating after them (call id → characters). */
+    const askNarrated = new Map<string, number>();
     const executeCalls = async (calls: DmToolCall[], phase: "writer" | "bookkeeper") => {
       let pause = false;
       // Stage C (item 53): the writer's pause names its dice; the bookkeeper's pass already reads «записывает».
       const work = phase === "writer" ? workOf(calls.filter((call) => !loop.receipts.some((row) => row.call.id === call.id)).map((call) => call.name)) : [];
       if (work.length) live({ type: "working", tools: work });
-      for (const call of recordOrder(calls)) {
+      for (const call of askLast(recordOrder(calls))) {
         if (loop.receipts.some((row) => row.call.id === call.id)) continue;
         const toolCall = { id: call.id, name: call.name, arguments: parseArguments(call) as DmLoopReceipt["call"]["arguments"] };
         // The writer may only roll; the bookkeeper never rolls (their toolsets say so; this guards a stray call).
-        const allowed = phase === "writer" ? isWriterTool(call.name) : call.name !== "roll";
+        const allowed = phase === "writer" ? isWriterTool(call.name) : call.name !== "roll" && call.name !== "ask_check";
+        const askRefusal = phase !== "writer" || call.name !== "ask_check" ? null : askNarrated.has(call.id) ? askNarratedRefusal(askNarrated.get(call.id)!, ru)
+          : outcomePending ? askUntoldRefusal(ru) : null;
         // Time passing is written first; the other calls keep the minute they had in the model's order.
         shadow.recordAt = storyMinuteOf(call, calls, loop.receipts, shadow.worldMinutes);
-        const executed = allowed ? executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
+        const executed = askRefusal ? { result: askRefusal } : allowed ? executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
           narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon })
           : { result: { ok: false as const, reason: `The ${phase} has no tool "${call.name}".`, hint: null, summary: `${call.name}: not available in this pass` } };
         shadow.recordAt = null;
@@ -291,7 +310,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           if (pausesForPlayer(source, check)) pause = true;
           if (isDisplayedCheck(source, check)) outcomePending = true;
         }
-        if ("meta" in executed && executed.meta) loop.meta = executed.meta;
+        if ("meta" in executed && executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
+        // The writer's ask ends the story, not the turn: the bookkeeper still records it and closes it.
+        if (phase === "writer" && call.name === "ask_check") shadow.finished = false;
         if (loop.receipts.length === limits.toolCallsPerTurn) diagnostic({ kind: "record_batch", calls: loop.receipts.length });
         if (loop.receipts.length === turnCallCap(limits)) diagnostic({ kind: "tool_cap_reached", calls: loop.receipts.length });
         observe({ type: "tool_receipt", operationId, receipt });
@@ -341,6 +362,10 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       let roundText = "";
       let shownRound = "";
       let partStart = true;
+      // CHECK_TURN_1: once the writer asked for the check (in this request or an earlier one), what it writes after is
+      // held from the player; only the ledger of it is kept.
+      const askedBefore = phase === "writer" && !!loop.meta?.askedCheck;
+      let askAt: number | null = askedBefore ? 0 : null;
       const gate = createLedgerGate();
       const toolCalls: DmToolCall[] = [];
       let usage: DmLoopUsageEntry | null = null;
@@ -368,13 +393,15 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             if (firstTextMs === null) firstTextMs = Math.round(now() - started);
             roundText += event.text;
             if (phase !== "writer") continue; // the bookkeeper's text never reaches the player
+            if (askAt !== null) continue;
             const visible = gate.push(event.text);
             if (visible.trim() && firstWordMs === null && firstRound && !loop.text.trim() && !shownRound.trim() &&
               !loop.usage.some((entry) => entry.firstWordMs != null)) firstWordMs = Math.max(0, Date.now() - sentAt);
             if (visible.trim()) outcomePending = false;
             show(visible);
           } else if (event.type === "tool_call") {
-            if (phase === "writer") show(gate.flush());
+            if (phase === "writer" && askAt === null) show(gate.flush());
+            if (phase === "writer" && event.name === "ask_check" && askAt === null) askAt = roundText.length;
             partStart = true;
             toolCalls.push({ id: event.id, name: event.name, arguments: event.arguments });
           } else if (event.type === "usage") {
@@ -384,7 +411,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             stop = event;
           }
         }
-        if (phase === "writer") show(gate.flush());
+        if (phase === "writer" && askAt === null) show(gate.flush());
       } catch (error) {
         // A broken stream after text reached the player: what was shown stays shown; the retry
         // (below) or the player's «Повторить» continues from the checkpoint.
@@ -414,6 +441,21 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       loop.usage.push(entry);
       loop.requests++;
       observe({ type: "request_finished", operationId, request: loop.requests, usage: entry, stop: stop.reason });
+      // CHECK_TURN_1: the writer's text after its ask is not kept — its ledger is; a narration that went on is refused once.
+      if (askAt !== null) {
+        const { kept, tail } = askTail(roundText, askAt);
+        const split = splitLedger(tail);
+        const chars = split.narration.replace(/\s+/gu, " ").trim().length;
+        if (chars) {
+          const refused = !askedBefore && tailNarrates(split.narration) && !loop.diagnostics.some((row) => row.kind === "ask_narrated" && row.refused);
+          diagnostic({ kind: "ask_narrated", chars, refused });
+          if (refused) for (const call of toolCalls) if (call.name === "ask_check") askNarrated.set(call.id, chars);
+        }
+        if (tail.trim()) {
+          const ledgerAt = tail.search(/<ledger>/iu);
+          roundText = `${kept}${split.found && ledgerAt >= 0 ? `\n\n${tail.slice(ledgerAt).trim()}` : ""}`;
+        }
+      }
       // Fix run A6: a request the cap cut before it wrote anything leaves no (invalid) empty assistant message.
       if (roundText.trim() || toolCalls.length) loop.transcript.push({ role: "assistant", text: roundText, toolCalls, native: stop.native });
       return { toolCalls, stop, roundText, shownRound };
@@ -453,6 +495,14 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           if (pause) {
             live({ type: "status", status: "awaiting_confirmation" });
             return store.getPublic(input.campaignId, operationId);
+          }
+          // CHECK_TURN_1: the story ends on the accepted ask — the writer sends its ledger if it has not, and nothing more.
+          if (loop.meta?.askedCheck && last.toolCalls.some((call) => call.name === "ask_check" && loop.receipts.some((row) => row.call.id === call.id && row.result.ok))) {
+            const soFar = loop.transcript.filter((m) => m.role === "assistant").reduce((text, m) => joinText(text, m.text), "");
+            if (splitLedger(soFar).found || asked("ledger_asked") || !loop.text.trim()) break;
+            diagnostic({ kind: "ledger_asked" });
+            loop.transcript.push({ role: "user", text: WN.LEDGER });
+            await persist("generating");
           }
           continue;
         }
@@ -519,10 +569,10 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           // Fix run B3 (item 60): every roll the player saw is told — checked in code before the bookkeeper; one
           // continuation (no new ledger) when the story skipped one. FIX_PLAY_1: a second opinion now — only the declared
           // actions it finds go back; its untold rolls are recorded.
-          if (deps.rollCheck && !asked("rolls_checked") && writerRequests + 1 < limits.modelRequestsPerTurn) {
+          if (deps.rollCheck && !asked("rolls_checked") && !loop.meta?.askedCheck && writerRequests + 1 < limits.modelRequestsPerTurn) {
             // Fix S3-pre 2: the fight's attacks count, the hero's own rolls are marked, the player's declared actions are read.
             const rolls = visibleRolls(standingReceipts(loop.receipts, loop.diagnostics), heroIdOf(source), checkpoint.checks, loop.diagnostics);
-            const declared = declaredLine(input);
+            const declared = answer.asked?.answered ? "" : declaredLine(input);
             if (rolls.length || declared) {
               const check = await deps.rollCheck({ narration: splitLedger(soFar).narration, rolls: rolls.map((roll) => roll.line), language, ...(declared ? { playerInput: declared } : {}),
                 heroRolls: rolls.flatMap((roll, index) => (roll.hero ? [index + 1] : [])) })

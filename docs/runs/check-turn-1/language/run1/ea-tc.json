@@ -1,0 +1,181 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "143084ce",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 38577,
+ "narration": "Bess steps closer to the edge of the quay and looks down at the black water. Then she looks at the pale scrape on the stones.\n\n\"A boat came alongside here. They slid the crates over the edge and into it. Then they tied the tarpaulin back with a lighterman's hitch so the stack would look whole from the office.\"\n\nShe lifts the lock key on its cord. \"A loaded boat can't leave the Basin at night without going through my lock. I locked the gates at dusk, and the key has been on me since then. So either that boat is still somewhere in the Basin, or somebody worked my gates without me.\"\n\nShe nods toward the dark water past the end of the yard. \"That gives us two ways. We can walk the moorings and look for a lighter riding low, with fresh paint scraped off her side. Or we can go up to the lock and see whether the gates have been moved. If they have, there will be wet on the paddle gear and the chain won't be the way I left it.\"\n\nShe looks at the chalked crate. \"That mark I don't know. It isn't one of the boatmen's marks on this reach.\" She turns back to you. \"Which one first, Mr Wren?\"",
+ "words": 218,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the moorings",
+   "Go up to the lock"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (0387dbbf-f52f-5cd7-8c74-0d79c9517d8b). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess steps closer to the edge of the quay and looks down at the black water. Then she looks at the pale scrape on the stones.\n\n\"A boat came alongside here. They slid the crates over the edge and into it. Then they tied the tarpaulin back with a lighterman's hitch so the stack would look whole from the office.\"\n\nShe lifts the lock key on its cord. \"A loaded boat can't leave the Basin at night without going through my lock. I locked the gates at dusk, and the key has been on me since then. So either that boat is still somewhere in the Basin, or somebody worked my gates without me.\"\n\nShe nods toward the dark water past the end of the yard. \"That gives us two ways. We can walk the moorings and look for a lighter riding low, with fresh paint scraped off her side. Or we can go up to the lock and see whether the gates have been moved. If they have, there will be wet on the paddle gear and the chain won't be the way I left it.\"\n\nShe looks at the chalked crate. \"That mark I don't know. It isn't one of the boatmen's marks on this reach.\" She turns back to you. \"Which one first, Mr Wren?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Talking with Bess at the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\",\"mystery\"], \"spotlight\": [\"0387dbbf-f52f-5cd7-8c74-0d79c9517d8b\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Walk the moorings\",\"Go up to the lock\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 859
+    },
+    {
+     "type": "text",
+     "chars": 1094,
+     "text": "Bess steps closer to the edge of the quay and looks down at the black water. Then she looks at the pale scrape on the stones.\n\n\"A boat came alongside here. They slid the crates over the edge and into it. Then they tied the tarpaulin back with a lighterman's hitch so the stack would look whole from the office.\"\n\nShe lifts the lock key on its cord. \"A loaded boat can't leave the Basin at night without going through my lock. I locked the gates at dusk, and the key has been on me since then. So either that boat is still somewhere in the Basin, or somebody worked my gates without me.\"\n\nShe nods toward the dark water past the end of the yard. \"That gives us two ways. We can walk the moorings and look for a lighter riding low, with fresh paint scraped off her side. Or we can go up to the lock and"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1557,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 55,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 199,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\", \"mystery\"], \"spotlight\": [\"0387dbbf-f52f-5cd7-8c74-0d79c9517d8b\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Walk the moorings\", \"Go up to the lock\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 1122,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 199,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 42220,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

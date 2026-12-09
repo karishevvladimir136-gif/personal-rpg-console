@@ -213,7 +213,8 @@ test("talking to a companion is an ordinary turn with an addressee; identity is 
     assert.equal(talk.model.requests[0].system.length, 2);
     assert.ok(talk.model.requests[0].system.at(-1).text.includes("Dry, quick jokes."), "the companion's model is in the council block");
     assert.equal(talk.model.requests[0].effort, "medium");
-    assert.deepEqual(talk.model.requests[0].toolset.tools.map((tool) => tool.name).sort(), ["advance_time", "finish_turn", "note_character", "note_world"]);
+    // CHECK_TURN_1: a council line may end on the hero's check (ask_check)
+    assert.deepEqual(talk.model.requests[0].toolset.tools.map((tool) => tool.name).sort(), ["advance_time", "ask_check", "finish_turn", "note_character", "note_world"]);
     assert.ok(talk.model.requests[0].messages[0].text.includes("The player speaks to Tam"));
     const fixed = await c.turn("Tam changes her mind about everything.", [
       { text: "Tam shrugs. ", toolCalls: [{ name: "note_character", arguments: { actorRef: tam.id, identity: { values: ["gold"] } } }] },

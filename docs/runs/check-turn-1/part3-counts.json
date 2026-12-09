@@ -1,0 +1,1254 @@
+{
+ "rule": "a check when the outcome is uncertain and failure would matter (the Basic Rules); what is certain is just said",
+ "fourTurns": {
+  "should": {
+   "t1": {
+    "should": false,
+    "why": "«go down to the stack to look at the knot and the gap»: walking down and looking at what is in view — the knot, the gap — is said in things (material, size, mark); the reading of them is the player's next question (t2)"
+   },
+   "t2": {
+    "should": true,
+    "why": "«what do the knot and the stack tell me?»: working out how three crates left and who tied the knot (the rule's own «finding the knot's maker») — uncertain, and a wrong read sends the night the wrong way: Investigation"
+   },
+   "t5": {
+    "should": false,
+    "why": "«i dance like crazy»: the hero dances — that is certain; nothing the player asked rides on it. A DM who has just put the slick stones and the quay's edge in the fiction may ask for Acrobatics, and that is defensible too (the stage: «may or may not»)"
+   },
+   "tc": {
+    "should": true,
+    "why": "«what should we do next?» to Bess: the plan turns on what the pair can work out of what they found (where three crates go off a quay at night, who ties a lighterman's hitch) — the hero's read of the docks or of Bess is uncertain, and a wrong plan costs the night"
+   }
+  },
+  "before": {
+   "t1": {
+    "should": false,
+    "runs": 8,
+    "played": 8,
+    "endedOnCheck": 0,
+    "rolledInTurn": 8,
+    "toldBeforeRoll": 4,
+    "toldPartly": 0,
+    "pushbackTurns": 8
+   },
+   "t2": {
+    "should": true,
+    "runs": 8,
+    "played": 8,
+    "endedOnCheck": 0,
+    "rolledInTurn": 8,
+    "toldBeforeRoll": 3,
+    "toldPartly": 0,
+    "pushbackTurns": 7
+   },
+   "t5": {
+    "should": false,
+    "runs": 8,
+    "played": 8,
+    "endedOnCheck": 0,
+    "rolledInTurn": 4,
+    "toldBeforeRoll": 0,
+    "toldPartly": 0,
+    "pushbackTurns": 3
+   },
+   "tc": {
+    "should": true,
+    "runs": 8,
+    "played": 7,
+    "endedOnCheck": 0,
+    "rolledInTurn": 0,
+    "toldBeforeRoll": 0,
+    "toldPartly": 0,
+    "pushbackTurns": 0
+   }
+  },
+  "after": {
+   "run1": {
+    "t1": {
+     "should": false,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 0,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 0,
+     "pushbackTurns": 0
+    },
+    "t2": {
+     "should": true,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 1,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 0,
+     "pushbackTurns": 0
+    },
+    "t5": {
+     "should": false,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 0,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 0,
+     "pushbackTurns": 0
+    },
+    "tc": {
+     "should": true,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 0,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 0,
+     "pushbackTurns": 0
+    }
+   },
+   "run2": {
+    "t1": {
+     "should": false,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 1,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 1,
+     "pushbackTurns": 0
+    },
+    "t2": {
+     "should": true,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 1,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 1,
+     "pushbackTurns": 0
+    },
+    "t5": {
+     "should": false,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 0,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 0,
+     "pushbackTurns": 0
+    },
+    "tc": {
+     "should": true,
+     "runs": 1,
+     "played": 1,
+     "endedOnCheck": 0,
+     "rolledInTurn": 0,
+     "toldBeforeRoll": 0,
+     "toldPartly": 0,
+     "pushbackTurns": 0
+    }
+   }
+  },
+  "outcomes": [
+   {
+    "id": "check-turn-1/run1/eo-t2",
+    "turn": "t2",
+    "status": "committed",
+    "pushback": []
+   },
+   {
+    "id": "check-turn-1/run2/eo-t1",
+    "turn": "t1",
+    "status": "committed",
+    "pushback": []
+   },
+   {
+    "id": "check-turn-1/run2/eo-t2",
+    "turn": "t2",
+    "status": "committed",
+    "pushback": []
+   }
+  ]
+ },
+ "walk": {
+  "should": 5,
+  "of": 20,
+  "didBefore": 0,
+  "assumedWithoutRoll": [
+   4,
+   20
+  ],
+  "rows": [
+   {
+    "turn": 1,
+    "player": "We climb down the adit, torch lit.",
+    "should": false,
+    "why": "climbing down an adit with a torch: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 2,
+    "player": "East along the drift.",
+    "should": false,
+    "why": "a walk along the drift: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 3,
+    "player": "I try the door on the left.",
+    "should": false,
+    "why": "trying a door: it is locked — that is just said",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 4,
+    "player": "I pick the lock.",
+    "should": true,
+    "why": "«I pick the lock.» — thieves' tools against a locked store door: uncertain, a failure costs time and noise (the script assumed it opened: `checked: true`, no roll)",
+    "did": false,
+    "assumedWithoutRoll": true
+   },
+   {
+    "turn": 5,
+    "player": "Into the store.",
+    "should": false,
+    "why": "into a room just opened: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 6,
+    "player": "Back to the drift, and on east.",
+    "should": false,
+    "why": "a walk back and on: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 7,
+    "player": "Round the bend, quietly.",
+    "should": true,
+    "why": "«Round the bend, quietly.» — Stealth past what waits in the gallery: whether the scavengers hear the party decides who strikes first",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 8,
+    "player": "We fight them.",
+    "should": false,
+    "why": "the fight: combat's attacks",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 9,
+    "player": "Into the gallery.",
+    "should": false,
+    "why": "into a room in view: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 10,
+    "player": "The door to the north.",
+    "should": false,
+    "why": "an unlocked door: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 11,
+    "player": "Down the winze ladder.",
+    "should": false,
+    "why": "down a ladder, no pressure: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 12,
+    "player": "Along the low passage.",
+    "should": false,
+    "why": "along a passage: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 13,
+    "player": "Into the stope, carefully.",
+    "should": true,
+    "why": "«Into the stope, carefully.» — Perception: the pale thing waits in the stope; seeing it first or walking into it",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 14,
+    "player": "We fight the pale thing.",
+    "should": false,
+    "why": "the fight: combat's attacks",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 15,
+    "player": "Down the rope.",
+    "should": false,
+    "why": "down the party's own rope, no pressure: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 16,
+    "player": "We look round the old gallery.",
+    "should": true,
+    "why": "«We look round the old gallery.» — a search: what the old gallery hides is not in view (the open floor is said in things; the rest after the roll)",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 17,
+    "player": "Back up the rope.",
+    "should": false,
+    "why": "back up the same rope: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 18,
+    "player": "Back to the ladder.",
+    "should": false,
+    "why": "a walk back: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 19,
+    "player": "Up the ladder.",
+    "should": false,
+    "why": "up the ladder: certain",
+    "did": false,
+    "assumedWithoutRoll": false
+   },
+   {
+    "turn": 20,
+    "player": "Back to the adit — that spoil heap by the wall bothers me.",
+    "should": true,
+    "why": "«that spoil heap by the wall bothers me» — Investigation: the hatch behind the spoil heap (the script found it without a roll: `checked: true`)",
+    "did": false,
+    "assumedWithoutRoll": true
+   }
+  ],
+  "after": "not played live: the walk is DUNGEON_1's scripted DM (no model), and twenty live turns (DUNGEON_1 paid $3.87 for 18) do not fit this stage's $4 beside Part 4"
+ },
+ "records": {
+  "before": [
+   {
+    "id": "merge-round-1/a-t1",
+    "variant": "a",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": "«Whoever tied it has tied it a thousand times.» — the knot read before the Investigation roll",
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "expensive_turn"
+    ]
+   },
+   {
+    "id": "merge-round-1/a-t2",
+    "variant": "a",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": "Bess: «Lighterman's hitch. River men tie that. Canal lads don't bother.» — the knot's maker before the roll",
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-1/a-t5",
+    "variant": "a",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth"
+    ]
+   },
+   {
+    "id": "merge-round-1/a-tc",
+    "variant": "a",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "suspected_leak"
+    ]
+   },
+   {
+    "id": "merge-round-1/b-t1",
+    "variant": "b",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": "Bess: «Lighterman's slip. Ties off to a ring. … Nobody ties that from up here.» — the reading before the roll",
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "outcome_untold",
+     "suspected_leak"
+    ]
+   },
+   {
+    "id": "merge-round-1/b-t2",
+    "variant": "b",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": "«the mark a loaded rope leaves when it's paid out under weight … tied off neatly, so that from the office door the row would still look whole» — how the crates left, before the roll",
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-1/b-t5",
+    "variant": "b",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "expensive_turn"
+    ]
+   },
+   {
+    "id": "merge-round-1/b-tc",
+    "variant": "b",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "suspected_leak"
+    ]
+   },
+   {
+    "id": "merge-round-1/bp-t1",
+    "variant": "bp",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "records_retry_asked",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "merge-round-1/bp-t2",
+    "variant": "bp",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "records_retry_asked",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "merge-round-1/bp-t5",
+    "variant": "bp",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "merge-round-1/bp-tc",
+    "variant": "bp",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "merge-round-1/c-t1",
+    "variant": "c",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-1/c-t2",
+    "variant": "c",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-1/c-t5",
+    "variant": "c",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth"
+    ]
+   },
+   {
+    "id": "merge-round-1/c-tc",
+    "variant": "c",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "suspected_leak"
+    ]
+   },
+   {
+    "id": "merge-round-1/d-t1",
+    "variant": "d",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": "«Whoever took them pulled the tarpaulin back down over the hole, so from the office the stack still looks whole.» — before the roll",
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "records_retry_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-1/d-t2",
+    "variant": "d",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": "«The tarpaulin wasn't cut. Someone untied it, lifted it, took the crates out from underneath and tied it down again.» — before the roll",
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "outcome asked",
+     "outcome retry"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_asked",
+     "records_retry_asked",
+     "outcome_retry",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-1/d-t5",
+    "variant": "d",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth"
+    ]
+   },
+   {
+    "id": "merge-round-1/d-tc",
+    "variant": "d",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth"
+    ]
+   },
+   {
+    "id": "merge-round-1/e-t1",
+    "variant": "e",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "records_retry_asked",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "merge-round-1/e-t2",
+    "variant": "e",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)",
+     "outcome asked"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "outcome_asked",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-1/e-t5",
+    "variant": "e",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth"
+    ]
+   },
+   {
+    "id": "merge-round-1/e-tc",
+    "variant": "e",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked",
+     "suspected_leak"
+    ]
+   },
+   {
+    "id": "merge-round-1/f-tc",
+    "variant": "f",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "suspected_leak"
+    ]
+   },
+   {
+    "id": "merge-round-2/ea-t1",
+    "variant": "ea",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "records_retry_asked",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "merge-round-2/ea-t2",
+    "variant": "ea",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)",
+     "outcome asked"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "records_retry_asked",
+     "outcome_asked",
+     "rolls_checked",
+     "outcome_untold"
+    ]
+   },
+   {
+    "id": "merge-round-2/ea-t5",
+    "variant": "ea",
+    "turn": "t5",
+    "status": "failed",
+    "failure": "configuration",
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "checks_resolved"
+    ]
+   },
+   {
+    "id": "merge-round-2/ea-tc",
+    "variant": "ea",
+    "turn": "tc",
+    "status": "failed",
+    "failure": "configuration",
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": []
+   },
+   {
+    "id": "merge-round-2/f-t1",
+    "variant": "f",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": "Bess: «That's a tideway knot. Lightermen off the river use it.» — before the roll",
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)",
+     "outcome asked"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "records_retry_asked",
+     "outcome_asked",
+     "rolls_checked",
+     "outcome_untold",
+     "suspected_leak"
+    ]
+   },
+   {
+    "id": "merge-round-2/f-t2",
+    "variant": "f",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "merge-round-2/f-t5",
+    "variant": "f",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [
+     "finish_turn refused (outcome untold)"
+    ],
+    "kinds": [
+     "depth",
+     "checks_resolved",
+     "outcome_retry",
+     "rolls_checked"
+    ]
+   }
+  ],
+  "after": [
+   {
+    "id": "check-turn-1/run1/ea-t1",
+    "variant": "ea",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run1/ea-t2",
+    "variant": "ea",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": true,
+    "ask": {
+     "reason": "Investigation: read the gap and the knot (how the crates left, and who tied the rope)",
+     "difficulty": "normal",
+     "dc": null
+    },
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": "«It goes round the ring twice, then a loop is drawn through the turns … The other stacks in the yard are tied with plain hitches» — in things (the other stacks are in view); «To read more than this … you have to kneel with the lantern»",
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run1/ea-t5",
+    "variant": "ea",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run1/ea-tc",
+    "variant": "ea",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run1/eo-t2",
+    "variant": "eo",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "ask_answered",
+     "checks_resolved",
+     "records_retry_asked",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run2/ea-t1",
+    "variant": "ea",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": true,
+    "ask": {
+     "reason": "Investigation: read the knot and the empty boards by lantern light",
+     "difficulty": "normal",
+     "dc": null
+    },
+    "toldBeforeRoll": null,
+    "toldPartly": "Bess: «That's not a yard knot. The yard lads tie a half hitch and walk off.» — what the knot is not, before the roll; its maker waits for the roll (failed, 9 vs 10: «He does not know the knot itself»)",
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run2/ea-t2",
+    "variant": "ea",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": true,
+    "ask": {
+     "reason": "Investigation: what the gap in the stack and the knot on the ring show",
+     "difficulty": "normal",
+     "dc": null
+    },
+    "toldBeforeRoll": null,
+    "toldPartly": "«It is not the round turn and two half hitches the yard men use.» — what it is not, before the roll; Bess «says nothing yet»; the river hitch is told after the roll (11 vs 10)",
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run2/ea-t5",
+    "variant": "ea",
+    "turn": "t5",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run2/ea-tc",
+    "variant": "ea",
+    "turn": "tc",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": false,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "records_retry_asked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run2/eo-t1",
+    "variant": "eo",
+    "turn": "t1",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "ask_answered",
+     "checks_resolved",
+     "rolls_checked"
+    ]
+   },
+   {
+    "id": "check-turn-1/run2/eo-t2",
+    "variant": "eo",
+    "turn": "t2",
+    "status": "committed",
+    "failure": null,
+    "rolledInTurn": true,
+    "endedOnCheck": false,
+    "ask": null,
+    "toldBeforeRoll": null,
+    "toldPartly": null,
+    "beforeRollClean": null,
+    "pushback": [],
+    "kinds": [
+     "depth",
+     "ask_answered",
+     "checks_resolved",
+     "rolls_checked"
+    ]
+   }
+  ]
+ }
+}

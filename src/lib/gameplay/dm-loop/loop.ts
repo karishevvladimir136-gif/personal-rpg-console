@@ -51,6 +51,7 @@ import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, t
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
 import { rerollableCards } from "../card-state.ts";
 import { recordTurnEffects } from "./fight-effects.ts";
+import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
 
 export { DM_LOOP_RUNTIME } from "./contracts.ts";
 
@@ -298,6 +299,8 @@ export function joinText(previous: string, next: string): string {
  * so a paused and continued turn keeps it; the saved turn shows each roll in its place. Receipt position → offset. */
 export function rollTextOffsets(transcript: { role: string; text?: string; toolCalls?: { id: string }[] }[], receipts: DmLoopReceipt[]): Record<string, number> {
   const out: Record<string, number> = {};
+  // CHECK_TURN_1: the answer turn's roll of the asked check stands before its text (the outcome is told after it).
+  for (const receipt of receipts) if (receipt.result.ok && isAnswerReceipt(receipt)) out[String(receipt.position)] = 0;
   let text = "";
   for (const message of transcript) {
     if (message.role !== "assistant") continue;
@@ -326,7 +329,7 @@ export function outcomeCardsOf(source: RuntimeSource, loop: Pick<DmLoopCheckpoin
     const args = receipt.call.arguments as Record<string, unknown>;
     const target = typeof args.targetRef === "string" ? source.snapshot.entities.find((row) => row.id === args.targetRef)?.name ?? args.targetRef : null;
     lines.set(check.id, shown.get(receipt.position) ?? check.reason ?? "");
-    return { checkId: check.id, at: offsets.get(receipt.position) ?? Number.MAX_SAFE_INTEGER, title: check.reason ?? "",
+    return { checkId: check.id, at: isAnswerReceipt(receipt) ? 0 : offsets.get(receipt.position) ?? Number.MAX_SAFE_INTEGER, title: check.reason ?? "",
       extra: [typeof args.weapon === "string" ? args.weapon : "", target ?? ""].filter(Boolean) };
   });
   return { cards, lines };
@@ -554,16 +557,6 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       loop.transcript.forEach((message, index) => { if (message.role === "tool_results" && message.results.some((r) => displayed.has(r.callId))) last = index; });
       return last >= 0 && !loop.transcript.slice(last + 1).some((message) => message.role === "assistant" && message.text.trim());
     })();
-    if (loop.transcript.length === 0) {
-      loop.transcript.push({ role: "user", text: context.user });
-      // Fix run A5 (item 85): every budget drop reaches the log with its layer (it was in the checkpoint only).
-      for (const layer of context.layers)
-        if (layer.dropped.length || layer.usedTokens > layer.budgetTokens) {
-          const entry = { kind: "dossier_budget" as const, layer: layer.layer, budgetTokens: layer.budgetTokens, usedTokens: layer.usedTokens, dropped: layer.dropped };
-          loop.diagnostics.push(entry);
-          observe({ type: "diagnostic", operationId, diagnostic: entry });
-        }
-    }
     const persist = async (status: "generating" | "awaiting_confirmation") => {
       loop.shadow = shadow.delta();
       checkpoint.dmLoop = loop;
@@ -573,13 +566,41 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       loop.diagnostics.push(entry);
       observe({ type: "diagnostic", operationId, diagnostic: entry });
     };
+    // CHECK_TURN_1: a turn after a check the last turn asked for — the Roll button's line rolls it here, on the server,
+    // as the turn's first receipt (a resume finds it: never rolled twice), and the DM's opening message is the result;
+    // any other line withdraws it, and the DM hears so before the line.
+    const ru = instructionsRu(source);
+    const answer: AnswerStep = await answerAskedCheck({ source, turn: input, loop, checks: checkpoint.checks, shadow, lease, recordDmTool, diagnostic: (entry) => diagnostic(entry),
+      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon },
+      pauses: (check) => pausesForPlayer(source, check),
+      live: (check, summary) => live({ type: "tool", name: "roll", ok: true, summary, ...(check ? { check } : {}) }) });
+    if (answer.pause) {
+      await persist("awaiting_confirmation");
+      live({ type: "status", status: "awaiting_confirmation" });
+      return store.getPublic(input.campaignId, operationId);
+    }
+    if (answerShown(source, answer) && !loop.transcript.some((message) => message.role === "assistant" && message.text.trim())) outcomePending = true;
+    const opening = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
+    // (A card the table withdrew while the answer waited put its note first: the opening goes before it.)
+    if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
+      loop.transcript.unshift({ role: "user", text: opening });
+      // Fix run A5 (item 85): every budget drop reaches the log with its layer (it was in the checkpoint only).
+      for (const layer of context.layers)
+        if (layer.dropped.length || layer.usedTokens > layer.budgetTokens) {
+          const entry = { kind: "dossier_budget" as const, layer: layer.layer, budgetTokens: layer.budgetTokens, usedTokens: layer.usedTokens, dropped: layer.dropped };
+          loop.diagnostics.push(entry);
+          observe({ type: "diagnostic", operationId, diagnostic: entry });
+        }
+    }
+    /** CHECK_TURN_1: ask_check calls of this request whose reply went on narrating after them (call id → characters). */
+    const askNarrated = new Map<string, number>();
     /** Execute the calls of one assistant message; recorded ones are replayed. */
     const executeCalls = async (calls: DmToolCall[]) => {
       let pause = false;
       // Stage C (item 53): the pause names what the DM does now (dice, records, a lookup) — kinds only.
       const work = workOf(calls.filter((call) => !loop.receipts.some((row) => row.call.id === call.id)).map((call) => call.name));
       if (work.length) live({ type: "working", tools: work });
-      for (const call of recordOrder(calls)) {
+      for (const call of askLast(recordOrder(calls))) {
         if (loop.receipts.some((row) => row.call.id === call.id)) continue;
         const toolCall = { id: call.id, name: call.name, arguments: parseArguments(call) as DmLoopReceipt["call"]["arguments"] };
         // Time passing is written first; the other calls keep the minute they had in the model's order.
@@ -592,7 +613,12 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             return rows.length ? { rows, lines } : null; })() : null;
         if (untold) diagnostic({ kind: "outcome_retry", cards: untold.rows.map((row) => row.checkId), last: untold.rows.filter((row) => row.last).length, refused: true });
         const refusal = untold ? outcomeRefusal(instructionsRu(source) ? "ru" : "en", untold.rows.map((row) => untold.lines.get(row.checkId) ?? "")) : null;
+        // CHECK_TURN_1: an ask whose reply went on narrating after it is refused once (the text after it is not kept); an ask
+        // while a roll the player saw stands untold waits for that outcome.
+        const askRefusal = call.name !== "ask_check" ? null : askNarrated.has(call.id) ? askNarratedRefusal(askNarrated.get(call.id)!, ru)
+          : outcomePending ? askUntoldRefusal(ru) : null;
         const executed = refusal ? { result: { ok: false as const, ...refusal, summary: OUTCOME_REFUSED } }
+          : askRefusal ? { result: askRefusal }
           : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
             narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon });
         shadow.recordAt = null;
@@ -604,7 +630,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           if (pausesForPlayer(source, check)) pause = true;
           if (isDisplayedCheck(source, check)) outcomePending = true;
         }
-        if (executed.meta) loop.meta = executed.meta;
+        if (executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
         if (loop.receipts.length === limits.toolCallsPerTurn) diagnostic({ kind: "record_batch", calls: loop.receipts.length });
         if (loop.receipts.length === turnCallCap(limits)) diagnostic({ kind: "tool_cap_reached", calls: loop.receipts.length });
         observe({ type: "tool_receipt", operationId, receipt });
@@ -643,7 +669,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           // before writing (Opus tends to put text last) is asked for the text.
           if (shadow.finished && !loop.text.trim()) {
             shadow.finished = false;
-            loop.transcript.push({ role: "user", text: N.NARRATE_NOW });
+            loop.transcript.push({ role: "user", text: loop.meta?.askedCheck ? askNarrateNow(ru) : N.NARRATE_NOW });
           } else if (shadow.finished && outcomePending && !outcomeAsked()) {
             // Polish item 1: the turn ended on a roll with no narration after it; ask once for the outcome.
             shadow.finished = false;
@@ -697,7 +723,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // lighter continuation the stage A probe's fight twice answered it with a bare finish_turn, the rolls never told.
         const lastAsk = loop.transcript.at(-1);
         // FIX_PLAY_1: a finish_turn refused for an untold roll asks the same as «narrate the outcome» — at the same depth.
-        const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW
+        const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW || lastAsk.text === askNarrateNow(ru)
           : lastAsk?.role === "tool_results" && lastAsk.results.some((result) => result.isError
             && loop.receipts.some((row) => row.call.id === result.callId && !row.result.ok && row.result.summary === OUTCOME_REFUSED));
         const planned = loop.requests > 0 && pin.continuationEffort && !narrationAsked ? pin.continuationEffort : pin.effort;
@@ -724,6 +750,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // like the text of a new request: a paragraph break after a finished
         // sentence, nothing after an interrupted one (polish, item 23 and the Мокей turn).
         let partStart = true;
+        // CHECK_TURN_1: where this request's ask_check came in its text; what it writes after it is held back from the stream.
+        let askAt: number | null = null;
         const toolCalls: DmToolCall[] = [];
         let usage: DmLoopUsageEntry | null = null;
         let stop: Extract<Awaited<ReturnType<DmModel["stream"]>> extends AsyncIterable<infer E> ? E : never, { type: "stop" }> | null = null;
@@ -735,6 +763,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
               if (firstTextMs === null) firstTextMs = Math.round(now() - started);
               if (firstWordMs === null && event.text.trim() && !loop.text.trim() && !roundText.trim() &&
                 !loop.usage.some((entry) => entry.firstWordMs != null)) firstWordMs = Math.max(0, Date.now() - sentAt);
+              if (askAt !== null) { roundText += event.text; continue; }
               if (event.text.trim()) outcomePending = false;
               // The live stream gets exactly what the saved narration will have
               // between this request's text and the previous one (joinText).
@@ -752,6 +781,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
               }
             } else if (event.type === "tool_call") {
               partStart = true;
+              if (event.name === "ask_check" && askAt === null) askAt = roundText.length;
               toolCalls.push({ id: event.id, name: event.name, arguments: event.arguments });
             } else if (event.type === "usage") {
               usage = { providerId: pin.providerId, modelId: pin.modelId, effort, ...event.usage,
@@ -788,6 +818,18 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         observe({ type: "request_finished", operationId, request: loop.requests, usage: entry, stop: stop.reason });
         cutRecovery = false;
         const cut = stop.reason === "max_tokens";
+        // CHECK_TURN_1: the text after the ask is never kept — a line of narration that went on is refused once with the
+        // reason (the call is not executed), a short line («Roll.») is only left out.
+        if (askAt !== null) {
+          const { kept, tail } = askTail(roundText, askAt);
+          if (tail.trim()) {
+            const chars = tail.replace(/\s+/gu, " ").trim().length;
+            const refused = tailNarrates(tail) && !loop.diagnostics.some((row) => row.kind === "ask_narrated" && row.refused);
+            diagnostic({ kind: "ask_narrated", chars, refused });
+            if (refused) for (const call of toolCalls) if (call.name === "ask_check") askNarrated.set(call.id, chars);
+            roundText = kept;
+          }
+        }
         // A request the cap cut before it wrote anything leaves no assistant message (an empty one is invalid).
         if (roundText.trim() || toolCalls.length) loop.transcript.push({ role: "assistant", text: roundText, toolCalls, native: stop.native });
         loop.text = joinText(loop.text, roundText);
@@ -843,10 +885,12 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         }
       }
       if (!deps.rollCheck || loop.diagnostics.some((row) => row.kind === "rolls_checked") || loop.requests >= limits.modelRequestsPerTurn || !loop.text.trim()) break;
+      // CHECK_TURN_1: a turn that ends on the asked check has its declared action in the check itself.
+      if (loop.meta?.askedCheck) break;
       // Fix S3-pre 2: the fight's attack cards count; the hero's own rolls are marked; the player's declared actions are read.
       const standing = standingReceipts(loop.receipts, loop.diagnostics);
       const rolls = visibleRolls(standing, heroIdOf(source), checkpoint.checks, loop.diagnostics);
-      const declared = declaredLine(input);
+      const declared = answer.asked?.answered ? "" : declaredLine(input);
       if (!rolls.length && !declared) break;
       const check = await deps.rollCheck({ narration: loop.text, rolls: rolls.map((roll) => roll.line), language, ...(declared ? { playerInput: declared } : {}),
         heroRolls: rolls.flatMap((roll, index) => (roll.hero ? [index + 1] : [])) })

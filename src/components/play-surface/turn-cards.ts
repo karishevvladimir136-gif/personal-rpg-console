@@ -27,6 +27,8 @@ export type RollCardData = {
   sumLine: string;
   verdict: Verdict;
   natural: "crit" | "fumble" | null;
+  /** CHECK_TURN_1 Part 2: the difficulty in words, for its own block on the card (the number stays in `target`). */
+  difficulty?: VisibleCheck["difficulty"] | null;
   /** FIX_PLAY_1: the card's «Outcome:» line (the first sentence the DM told after it), the DM's silence on it (the
    * interface line), a ruling's three lines (amendment 15-cont). Absent on turns before the stage. */
   outcome?: string | null;
@@ -50,6 +52,8 @@ export type ChangeTone = "gained" | "lost" | "hurt" | "healed" | "changed" | "pe
  * from the changes card when the record keeps what it replaced); `pending`: a write the record does not hold yet. */
 export type ChangeCardData = { kind: "change"; key: string; tone: ChangeTone; text: string; revision?: boolean };
 export type TurnCard = RollCardData | DamageCardData | LineItem | ChangeCardData;
+/** CHECK_TURN_1 Part 2: a roll or damage card whose turn this page watched arrive tumbles once before it settles. */
+export type Fresh = { fresh?: boolean };
 
 /** A damage roll as a public check may carry it once the server projects it (the receipt holds formula, dice and total);
  * the record today names only the total in the roll's line, which this reads otherwise. */
@@ -90,7 +94,7 @@ export function rollCardOf(check: VisibleCheck, heroId: string | null, words: Ad
     target: check.dc === null || check.dc === undefined ? null : { label: check.kind === "attack" ? "AC" : "DC", value: check.dc },
     die: { sides: 20, value: check.kept, other },
     modifier: check.modifier, total: check.total, sumLine: sumLine([check.kept], check.modifier, check.total),
-    verdict: verdictOf(check), natural: check.natural ?? null,
+    verdict: verdictOf(check), natural: check.natural ?? null, difficulty: check.difficulty ?? null,
   };
 }
 

@@ -1,0 +1,42 @@
+/* CHECK_TURN_1 Part 1: the asked check before the roll, in the campaign's palette (--card-accent). */
+.card {
+  --ask-ink: var(--card-accent, #c8a25a);
+  display: grid;
+  gap: 10px;
+  width: min(360px, 100%);
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--ask-ink) 70%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ask-ink) 14%, #15191c), #101315);
+  color: #efe6d2;
+  box-shadow: 0 10px 28px #0008;
+}
+.head { display: grid; gap: 2px; }
+.eyebrow {
+  color: color-mix(in srgb, var(--ask-ink) 80%, #fff);
+  font: 600 11px/1.2 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.title { margin: 0; font: 600 17px/1.25 Georgia, "Times New Roman", serif; }
+.body { display: flex; align-items: center; gap: 14px; }
+.side { display: grid; gap: 6px; min-width: 0; }
+.bonus { margin: 0; font: 700 20px/1 Georgia, serif; color: #f6ead0; }
+.addends { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: #cfc4ad; }
+.addends b { color: #f6ead0; font-variant-numeric: tabular-nums; }
+.advantage { margin: 0; font-size: 13px; color: #d9cfae; }
+.roll {
+  justify-self: stretch;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ask-ink);
+  color: #16130c;
+  font: 700 15px/1 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.roll:hover:not(:disabled) { filter: brightness(1.08); }
+.roll:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.roll:disabled { cursor: default; opacity: 0.7; }
+.note { color: #a99f8a; font-size: 14px; } /* helper text: the owner's 14 px floor (F2 item 5) */

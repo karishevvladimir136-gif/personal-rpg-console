@@ -1,0 +1,238 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "5e45abf5",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 60372,
+ "narration": "Your boots slap the wet stones. The lantern swings in a wide arc and its light jumps over the water, the stack and the fog. The ledger flaps open in your other hand. Your heels skid on the slick quay, and you keep dancing.\n\nAt the far bollard, the older lighterman drops his rope and laughs out loud. He starts clapping on the beat. \"Go on, mister! Give it some boot!\"\n\nThe younger one does not clap. He shakes his head and goes back to coiling his rope.\n\nMr Fenn takes a quick step forward with his hand out. \"Mr Wren. The ledger, if you please. Not over the water. That is the only fair copy in this yard.\"\n\nBess moves without hurry. She stands between you and the edge of the quay, close enough to grab your sleeve. \"You'll have that lantern in the canal, and you'll go in after it,\" she says. \"Then I'm the one who fishes you out.\"\n\nThe older lighterman is still clapping. \"Is that a spell, then? Is he charming the crates back?\"",
+ "words": 179,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Your boots slap the wet stones. The lantern swings in a wide arc and its light jumps over the water, the stack and the fog. The ledger flaps open in your other hand. Your heels skid on the slick quay, and you keep dancing.\n\nAt the far bollard, the older lighterman drops his rope and laughs out loud. He starts clapping on the beat. \"Go on, mister! Give it some boot!\"\n\nThe younger one does not clap. He shakes his head and goes back to coiling his rope.\n\nMr Fenn takes a quick step forward with his hand out. \"Mr Wren. The ledger, if you please. Not over the water. That is the only fair copy in this yard.\"\n\nBess moves without hurry. She stands between you and the edge of the quay, close enough to grab your sleeve. \"You'll have that lantern in the canal, and you'll go in after it,\" she says. \"Then I'm the one who fishes you out.\"\n\nThe older lighterman is still clapping. \"Is that a spell, then? Is he charming the crates back?\"",
+   "calls": [
+    "item",
+    "item",
+    "note_character",
+    "note_character",
+    "item",
+    "item",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Aldous dances on the quay\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\",\"quiet\"], \"spotlight\": [\"6fb18145-6ad4-55c3-bac8-3c0742a83173\",\"aa165e98-59c3-522f-99a9-ba5d7a93f542\",\"8177973e-ca1b-5cda-8a5b-040b8f20ec2e\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"inSight\": [{\"name\":\"older lighterman, clapping\",\"kind\":\"person\",\"bearing\":\"e 40\",\"moving\":false},{\"name\":\"younger lighterman, coiling rope\",\"kind\":\"person\",\"bearing\":\"e 45\",\"moving\":false},{\"name\":\"the covered crate stack\",\"kind\":\"object\",\"bearing\":\"w 20\",\"moving\":false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1935
+    },
+    {
+     "type": "text",
+     "chars": 933,
+     "text": "Your boots slap the wet stones. The lantern swings in a wide arc and its light jumps over the water, the stack and the fog. The ledger flaps open in your other hand. Your heels skid on the slick quay, and you keep dancing.\n\nAt the far bollard, the older lighterman drops his rope and laughs out loud. He starts clapping on the beat. \"Go on, mister! Give it some boot!\"\n\nThe younger one does not clap. He shakes his head and goes back to coiling his rope.\n\nMr Fenn takes a quick step forward with his hand out. \"Mr Wren. The ledger, if you please. Not over the water. That is the only fair copy in this yard.\"\n\nBess moves without hurry. She stands between you and the edge of the quay, close enough to grab your sleeve. \"You'll have that lantern in the canal, and you'll go in after it,\" she says. \"Th"
+    },
+    {
+     "type": "tool_use",
+     "chars": 291,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 187,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1368,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1189,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 165,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 151,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 50,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 478,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\", \"quiet\"], \"spotlight\": [\"6fb18145-6ad4-55c3-bac8-3c0742a83173\", \"aa165e98-59c3-522f-99a9-ba5d7a93f542\", \"8177973e-ca1b-5cda-8a5b-040b8f20ec2e\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"inSight\": [{\"name\": \"older lighterman, clapping\", \"kind\": \"person\", \"bearing\": \"e 40\", \"moving\": false}, {\"name\": \"younger lighterman, coiling rope\", \"kind\": \"person\", \"bearing\": \"e 45\", \"moving\": false}, {\"name\": \"the covered crate stack\", \"kind\": \"object\", \"bearing\": \"w 20\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 771,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 706,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 478,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 48753,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

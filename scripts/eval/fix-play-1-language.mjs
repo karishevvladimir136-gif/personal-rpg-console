@@ -13,6 +13,9 @@
 //        (scripts/eval/fixtures/merge-round-1-variant-e.txt), everything else of the layer kept.
 // MERGE_ROUND_2 Part 3 adds:
 //   (ea) (e) as adopted — the app's default layer on play-4: the lean layer, speech out of the Character Models.
+// CHECK_TURN_1 Part 4 adds `--answer`: when the measured turn ends on the hero's check (`ask_check`), the player's click is
+// played headless — the next game turn with the check's answer line (asked-check.ts), the server's roll as its first
+// receipt — and recorded as variant «<first letter>o» (ea → eo-<turn>.json; its first request as eo-<turn>.request.json).
 // `--requests <dir>` writes each turn's first DM request (the provider body: system blocks, tools, messages) to <dir>, so
 // the instruction mass can be counted (scripts/eval/merge-round-1-mass.mjs); keep that dir outside the repo.
 // Each (variant, turn) is a fresh campaign on disposable PGlite (tests/dm-loop-fixture.mjs), its scene laid by free
@@ -34,6 +37,7 @@ import { runCampaignTurn, resumeCampaignTurn } from "../../src/lib/gameplay/dm-l
 import { createScriptedDmModel } from "../../src/lib/gameplay/dm-loop/scripted-model.ts";
 import { checkRollsTold } from "../../src/lib/gameplay/dm-loop/roll-check.ts";
 import { anthropicApiKey } from "../../src/lib/server/anthropic-endpoint.ts";
+import { askAnswerLine } from "../../src/lib/gameplay/asked-check.ts";
 
 const hook = registerHooks({ resolve(specifier, context, nextResolve) {
   return specifier === "server-only" ? { url: "data:text/javascript,export%20{}", shortCircuit: true } : nextResolve(specifier, context);
@@ -47,6 +51,7 @@ const out = flag("--out") ?? "docs/runs/fix-play-1/language";
 const variants = (flag("--variants") ?? "a,b,c").split(",");
 const turns = flag("--turns")?.split(",") ?? null;
 const dry = args.includes("--dry");
+const answerAsks = args.includes("--answer");
 const requestsDir = flag("--requests");
 if (requestsDir) mkdirSync(requestsDir, { recursive: true });
 const rollCheckOn = !dry;
@@ -176,14 +181,19 @@ for (const variantId of variants) {
       const settings = await c.settings.read();
       record.settings = { runtime: settings.runtime, dmTurn: settings.dmTurn, split: settings.split ? { writer: settings.split.writer, bookkeeper: settings.split.bookkeeper } : null,
         narration: settings.options?.narration ?? "plain", rollCheck: rollCheckOn ? "app" : "off" };
-      const stand = createScriptedDmModel([{ text: "The stand-in DM nods.", toolCalls: [finish()] }]);
+      // `--dry --answer`: the stand-in ends the measured turn on the hero's check and tells the outcome after the click
+      const stand = createScriptedDmModel(dry && answerAsks ? [
+        { text: "You crouch at the gap with the lantern.", toolCalls: [{ name: "ask_check", arguments: { actorRef: c.hero, kind: "skill", skill: "Investigation",
+          reason: "Investigation: read the gap and the knot", difficulty: "normal" } }] },
+        { text: "The stand-in DM tells what the roll found.", toolCalls: [finish()] }] : [{ text: "The stand-in DM nods.", toolCalls: [finish()] }]);
       // the first request's system text, kept only as a fingerprint of which blocks the variant sent (never the text)
       let firstSystem = null;
+      let dumpAs = variantId;
       const seen = (inner) => ({ providerId: inner.providerId, modelId: inner.modelId, stream(request) {
         if (firstSystem === null) {
           firstSystem = request.system.map((block) => block.text).join("\n\n");
           // MERGE_ROUND_1: the first request as the provider gets it, for the instruction mass (outside the repo)
-          if (requestsDir) writeFileSync(path.join(requestsDir, `${variantId}-${turn.id}.request.json`), JSON.stringify({ ...anthropicRequestBody("claude-opus-5-5", request), stream: false }) + "\n");
+          if (requestsDir) writeFileSync(path.join(requestsDir, `${dumpAs}-${turn.id}.request.json`), JSON.stringify({ ...anthropicRequestBody("claude-opus-5-5", request), stream: false }) + "\n");
         }
         return inner.stream(request);
       } });
@@ -197,7 +207,11 @@ for (const variantId of variants) {
         rollCheck: rollCheckOn ? appRollCheck : noCheck }));
       const companionId = turn.companion ? (await c.state()).entities.find((row) => row.name === turn.companion)?.id ?? null : null;
       if (turn.companion && !companionId) throw new Error(`no ${turn.companion}`);
-      const input = await c.input(turn.input, turn.companion ? "companion" : "game", companionId, []);
+      // one turn played to its end (a pause for the player's die is clicked through, as before) and its record filled in
+      const play = async (line, mode, who, into, started) => {
+      firstSystem = null;
+      dumpAs = into.variant;
+      const input = await c.input(line, mode, who, []);
       let result = await runCampaignTurn(input, await depsOf());
       const statuses = [result.status];
       for (let n = 0; result.status === "awaiting_confirmation" && n < 6; n++) {
@@ -207,6 +221,7 @@ for (const variantId of variants) {
       const shown = await c.f.runtime(c.cid, "get", { operationId: input.operationId });
       const row = await c.row(input.operationId);
       const dm = row.checkpoint?.dmLoop ?? {};
+      const record = into;
       Object.assign(record, {
         pin: dm.pin ? { providerId: dm.pin.providerId, modelId: dm.pin.modelId, effort: dm.pin.effort, bookkeeper: dm.pin.bookkeeper ?? null } : null,
         statuses, status: shown.status, ms: Date.now() - started, narration: shown.narration ?? "",
@@ -214,11 +229,13 @@ for (const variantId of variants) {
         paragraphs: (shown.narration ?? "").split(/\n+/).filter((line) => line.trim()).length,
         checks: (shown.checks ?? []).map((check) => ({ reason: check.reason, actor: check.actorName, total: check.total, dc: check.dc, success: check.success })),
         cardLines: shown.cardLines ?? null, outOfGame: shown.outOfGame ?? null, choice: shown.choice ?? null,
+        // CHECK_TURN_1: the check the turn ended on (the card the player rolls), as the public turn carries it
+        askedCheck: shown.askedCheck ?? null,
         calls: (dm.receipts ?? []).map((receipt) => ({ name: receipt.call.name, ok: receipt.result?.ok ?? null, reason: receipt.result?.ok === false ? receipt.result.reason : undefined })),
         transcript: (dm.transcript ?? []).map((entry) => ({ role: entry.role, text: typeof entry.text === "string" ? entry.text.slice(0, 2500) : undefined,
           calls: Array.isArray(entry.toolCalls) ? entry.toolCalls.map((call) => call.name) : undefined,
           // Part 4: the deciding calls' arguments (the roll's ruling, finish_turn's choice), for the report's reading
-          args: Array.isArray(entry.toolCalls) ? entry.toolCalls.filter((call) => ["roll", "finish_turn", "advance_time"].includes(call.name))
+          args: Array.isArray(entry.toolCalls) ? entry.toolCalls.filter((call) => ["roll", "ask_check", "finish_turn", "advance_time"].includes(call.name))
             .map((call) => ({ name: call.name, arguments: String(call.arguments ?? "").slice(0, 1500) })) : undefined,
           // Part 4: the reply's own content blocks as the provider sent them (types and sizes; text blocks quoted), to see
           // whether a reply carried text the loop did not keep
@@ -236,6 +253,19 @@ for (const variantId of variants) {
           bessSpeech: /canal warden; terse and dry/.test(firstSystem) },
         failure: shown.failure ?? null, errors: c.errors.slice(-3),
       });
+      return shown;
+      };
+      const shown = await play(turn.input, turn.companion ? "companion" : "game", companionId, record, started);
+      // CHECK_TURN_1 Part 4: the player's click on the card, headless — the next game turn with the answer line
+      if (answerAsks && shown.status === "committed" && shown.askedCheck) {
+        const outcome = { variant: `${variantId[0]}o`, variantWhat: `the outcome turn after the player's Roll on ${variantId}'s ${turn.id}`, turn: turn.id, game: `${turn.game}, the outcome`,
+          input: askAnswerLine(shown.askedCheck), commit, dry };
+        try { await play(outcome.input, "game", null, outcome, Date.now()); }
+        catch (error) { outcome.error = String(error?.stack ?? error).slice(0, 1500); }
+        writeFileSync(path.join(out, `${outcome.variant}-${turn.id}.json`), JSON.stringify(outcome, null, 1) + "\n");
+        results.push({ variant: outcome.variant, turn: turn.id, status: outcome.status ?? null, words: outcome.words, checks: outcome.checks?.length, error: outcome.error?.slice(0, 300) });
+        console.log(JSON.stringify(results.at(-1)));
+      }
     } catch (error) {
       record.error = String(error?.stack ?? error).slice(0, 1500);
     }

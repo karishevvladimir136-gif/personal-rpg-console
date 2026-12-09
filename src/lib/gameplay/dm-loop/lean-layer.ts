@@ -13,11 +13,20 @@ export const LEAN_LAYER_EN = "Write in plain, clear English that anyone can foll
 
 export const LEAN_LAYER_RU = "Пиши простым, ясным русским языком, понятным любому с первого прочтения. Без метафор, без идиом и без украшений. Прямо говори, что герой видит, слышит и делает. Предложения короткие. Когда люди говорят, они говорят целыми предложениями, с подлежащим и сказуемым. Числа — на карточке, никогда в прозе.";
 
+// CHECK_TURN_1 Part 1 item 4: the check that ends the turn, in the layer's own few words; and DM_PROMPT_DIET_1's line
+// (PLAY_2_FIX_LIST K-add 5, the owner's 17:5x) with its third clause — things after the roll, never instead of it, and no
+// intensifiers. After the measured sixty words, which stay byte for byte as MERGE_ROUND_1 measured them. Part 3 item 8:
+// the table's examples (the Basic Rules' «chance of failure, uncertain outcome»): what is a check, what is just said.
+// Part 4 (run 2): «both halves short» (Part 1 item 2) — run 1's turns ran two to four times longer than (e) adopted's.
+export const CHECK_TURN_LINES_EN = "When the outcome is uncertain and failure would matter, ask for the check and stop: the player rolls, and you tell the outcome next turn. Keep turns short: a check cuts one into two short halves. A lie to a guard, a climb in the rain, reading a stranger's face, finding who tied a knot: checks. What is certain, just say: an unlocked door, a walk across a yard. What is in view, say in things: material, size, mark; what needs a roll, say after the roll. No intensifiers, no dressed tails: a fact stands by itself.";
+
+export const CHECK_TURN_LINES_RU = "Когда исход неясен и неудача что-то значит, попроси проверку и остановись: бросает игрок, а исход ты скажешь в следующем ходу. Ходы короткие: проверка режет ход на две короткие половины. Ложь стражнику, подъём под дождём, прочесть лицо незнакомца, понять, кто вязал узел, — проверки. Что ясно — просто скажи: незапертая дверь, пройти через двор. Что на виду, говори вещами: материал, размер, метка; что требует броска — после броска. Без усилителей и без нарядных хвостов: факт стоит сам по себе.";
+
 /** The lean layer in the instructions' language: the Russian text for Russian instructions; otherwise the English text
- * naming the campaign's language (an English campaign reads the measured words exactly). */
+ * naming the campaign's language (an English campaign reads the measured words exactly), then the check-turn lines. */
 export function leanLayer(language: "Russian" | "English", ru: boolean): string {
-  if (ru) return LEAN_LAYER_RU;
-  return language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`);
+  if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU}`;
+  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN}`;
 }
 
 /** The measurement's way back to the layer as it was before decision 1 (the register block, the voice layer, the speech

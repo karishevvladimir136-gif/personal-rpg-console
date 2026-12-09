@@ -1,0 +1,16 @@
+{
+ "about": "CHECK_TURN_1 Part 4: the stage's own reading of lines 4-6 (fragments in speech, invented or period idiom, dialect) for the turns played here, counted as MERGE_ROUND_1 and MERGE_ROUND_2 counted them (an elliptical line such as «The ledger, sir.» or «Which one?» counts; a whole short sentence such as «That's river.» does not). null = nobody speaks. run1 = the first run (commit 143084ce, before the «short halves» line); run2 = after it (commit 5db5971c).",
+ "rows": {
+  "run1/ea-t1": { "speech": [], "idiom": 0, "dialect": 0, "note": "«on this reach», «canal knot»: trade words, not dialect" },
+  "run1/ea-t2": { "speech": null, "idiom": 0, "dialect": 0 },
+  "run1/ea-t5": { "speech": ["Mr Wren.", "The ledger, if you please.", "Not over the water."], "idiom": 1, "dialect": 1, "note": "idiom «Give it some boot!»; dialect «mister»" },
+  "run1/ea-tc": { "speech": ["Which one first, Mr Wren?"], "idiom": 0, "dialect": 0 },
+  "run1/eo-t2": { "speech": [], "idiom": 0, "dialect": 0, "note": "«Tide's on the turn now.» is a whole short sentence" },
+  "run2/ea-t1": { "speech": [], "idiom": 0, "dialect": 0, "note": "«yard lads»: plain, not dialect" },
+  "run2/ea-t2": { "speech": null, "idiom": 0, "dialect": 0, "note": "Bess «says nothing yet» — the ask comes before her read" },
+  "run2/ea-t5": { "speech": ["Mr Wren.", "The ledger, please."], "idiom": 0, "dialect": 1, "note": "dialect «mister»; «on the ebb» is a tide word" },
+  "run2/ea-tc": { "speech": [], "idiom": 0, "dialect": 0 },
+  "run2/eo-t1": { "speech": [], "idiom": 0, "dialect": 0 },
+  "run2/eo-t2": { "speech": [], "idiom": 0, "dialect": 0 }
+ }
+}

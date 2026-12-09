@@ -1,0 +1,284 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "5db5971c",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 81820,
+ "narration": "You dance on the wet quay stones, away from the edge. The lantern swings in one hand and the ledger flaps in the other. The light jumps across the bollards, the fog and the black water.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud and starts clapping in time. The older one keeps his hands on his rope.\n\n\"Is that what they teach you at the college, mister?\" he calls.\n\nMr Fenn takes a step forward with his own lantern raised. \"Mr Wren. The ledger, please. It is the Company's book, and the stones are wet.\"\n\nBess has not moved from your shoulder. She watches your feet, not your face.\n\n\"Mind the edge, Wren,\" she says. \"The tide is on the ebb. I am not fishing you out of it tonight.\"\n\nThe younger lighterman is still grinning. The older one has put his rope down and is looking at you with plain interest now, the way men look at something they will tell the story of later. Neither of them looks ready to leave.\n\nNothing else happens on the quay unless you want it to.",
+ "words": 193,
+ "paragraphs": 8,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "move_party",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "You dance on the wet quay stones, away from the edge. The lantern swings in one hand and the ledger flaps in the other. The light jumps across the bollards, the fog and the black water.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud and starts clapping in time. The older one keeps his hands on his rope.\n\n\"Is that what they teach you at the college, mister?\" he calls.\n\nMr Fenn takes a step forward with his own lantern raised. \"Mr Wren. The ledger, please. It is the Company's book, and the stones are wet.\"\n\nBess has not moved from your shoulder. She watches your feet, not your face.\n\n\"Mind the edge, Wren,\" she says. \"The tide is on the ebb. I am not fishing you out of it tonight.\"\n\nThe younger lighterman is still grinning. The older one has put his rope down and is looking at you with plain interest now, the way men look at something they will tell the story of later. Neither of them looks ready to leave.\n\nNothing else happens on the quay unless you want it to.",
+   "calls": [
+    "item",
+    "item",
+    "quest",
+    "quest",
+    "quest",
+    "upsert_place",
+    "note_character",
+    "note_character",
+    "note_world",
+    "item",
+    "item",
+    "move_party",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\",\"quiet\"], \"spotlight\": [\"b2a090fb-4907-5bf4-86ab-1dd5df80b546\",\"7091daeb-2af3-5c16-bdf2-8c772b3da15b\",\"fb739703-f942-5519-b377-e41e977c8d8e\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\",\"ohp\",\"nail\"], \"inSight\": [{\"name\":\"older lighterman, rope set down\",\"kind\":\"person\",\"bearing\":\"e 60\",\"moving\":false},{\"name\":\"younger lighterman, grinning\",\"kind\":\"person\",\"bearing\":\"e 65\",\"moving\":false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2894
+    },
+    {
+     "type": "text",
+     "chars": 1016,
+     "text": "You dance on the wet quay stones, away from the edge. The lantern swings in one hand and the ledger flaps in the other. The light jumps across the bollards, the fog and the black water.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud and starts clapping in time. The older one keeps his hands on his rope.\n\n\"Is that what they teach you at the college, mister?\" he calls.\n\nMr Fenn takes a step forward with his own lantern raised. \"Mr Wren. The ledger, please. It is the Company's book, and the stones are wet.\"\n\nBess has not moved from your shoulder. She watches your feet, not your face.\n\n\"Mind the edge, Wren,\" she says. \"The tide is on the ebb. I am not fishing you out of it tonight.\"\n\nThe younger lighterman is still grinning. The older one has put his "
+    },
+    {
+     "type": "tool_use",
+     "chars": 307,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 252,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 583,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 272,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 268,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 388,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1352,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1191,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 532,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 141,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 135,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 31,
+     "name": "move_party"
+    },
+    {
+     "type": "tool_use",
+     "chars": 433,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\", \"quiet\"], \"spotlight\": [\"b2a090fb-4907-5bf4-86ab-1dd5df80b546\", \"7091daeb-2af3-5c16-bdf2-8c772b3da15b\", \"fb739703-f942-5519-b377-e41e977c8d8e\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"3358399f-7e02-5741-990a-d7a39669a946\", \"fcaf9476-83b3-59de-946e-12194ee99e2e\", \"574dc9fb-3ec2-5ad4-9c4f-b11aefcb556d\"], \"inSight\": [{\"name\": \"older lighterman, rope set down\", \"kind\": \"person\", \"bearing\": \"e 60\", \"moving\": false}, {\"name\": \"younger lighterman, grinning\", \"kind\": \"person\", \"bearing\": \"e 65\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 808,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 807,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 528,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 48811,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

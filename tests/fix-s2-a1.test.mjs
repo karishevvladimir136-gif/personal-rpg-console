@@ -380,7 +380,8 @@ test("A3: a council line is a light call — the role layer and one small block,
     assert.match(request.system[1].text, /Party council/);
     assert.match(request.system[1].text, /Tam \(.*speaks\)[\s\S]*get paid on time/);
     assert.doesNotMatch(request.system[1].text, /listens\)[^\n]*Garrick|Garrick \([^)]*listens/, "the hero is never a listener");
-    assert.deepEqual(request.toolset.tools.map((tool) => tool.name).sort(), ["advance_time", "finish_turn", "note_character", "note_world"]);
+    // CHECK_TURN_1: a council line may end on the hero's check (ask_check)
+    assert.deepEqual(request.toolset.tools.map((tool) => tool.name).sort(), ["advance_time", "ask_check", "finish_turn", "note_character", "note_world"]);
     assert.equal(request.effort, "medium");
     const full = join.model.requests[0];
     assert.equal(request.system[0].text, full.system[0].text, "the role layer is the turns' own (its cache is shared)");

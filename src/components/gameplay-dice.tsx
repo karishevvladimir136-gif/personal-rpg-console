@@ -7,6 +7,9 @@ import { checkAddends } from "@/lib/ui/turn-timeline";
 import { useLanguage } from "./language-context";
 import { useCopy } from "./registry/primitives";
 import { Badge, Button } from "./ui";
+import { DieRoll } from "./dice/die-roll";
+import { sumText } from "./dice/die-model";
+import { parseDiceFormula } from "./play-surface/dice-glyphs";
 import turnStyles from "./registry/turn.module.css";
 
 // The roll card as a moment in the story (polish group 2): the reason in words,
@@ -32,9 +35,6 @@ const difficultyLabels: Record<NonNullable<VisibleCheck["difficulty"]>, string> 
   nearly_impossible: "a nearly impossible task",
 };
 
-/** Faces shown while the die tumbles: a fixed sequence, never a random source. */
-const TUMBLE_FACES = [7, 14, 3, 19, 11, 2, 16, 8, 20, 5, 12, 1, 17, 9, 13, 4, 18, 6, 10, 15];
-
 export function momentTitle(check: VisibleCheck, t: (key: string) => string) {
   return check.reason?.trim() || t(checkKindLabels[check.kind]);
 }
@@ -47,26 +47,12 @@ function sourceLabel(source: string, label: (phrase: string) => string): string 
   return viaCapital !== capital ? viaCapital : label(source);
 }
 
-function D20({ value, phase, natural }: { value: number; phase: PlaybackPhase; natural: VisibleCheck["natural"] }) {
-  const [face, setFace] = useState(0);
-  useEffect(() => {
-    if (phase !== "rolling") return;
-    const timer = window.setInterval(() => setFace((index) => (index + 1) % TUMBLE_FACES.length), 80);
-    return () => window.clearInterval(timer);
-  }, [phase]);
-  const shown = phase === "revealed" ? value : phase === "rolling" ? TUMBLE_FACES[face] : "?";
-  return (
-    <svg viewBox="0 0 200 220" className={`d20-art moment-d20 ${phase === "revealed" && natural === "crit" ? "is-crit" : ""} ${phase === "revealed" && natural === "fumble" ? "is-fumble" : ""}`} aria-hidden="true">
-      <path d="M100 8 185 58 185 160 100 211 15 160 15 58Z" fill="#1b2022" stroke="#b99358" strokeWidth="2" />
-      <path d="M100 8 100 43 15 58 47 162 15 160M100 43 185 58 153 162 185 160M47 162 100 211 153 162M100 43 47 162 153 162Z" fill="none" stroke="#aa8549" />
-      <text x="100" y="123" textAnchor="middle" fill="#e4d3af" fontSize="43">{shown}</text>
-    </svg>
-  );
-}
-
 function Verdict({ check }: { check: VisibleCheck }) {
   const { t } = useLanguage();
-  const word = check.natural === "crit" ? t("Critical!") : check.natural === "fumble" ? t("A natural one") : check.success ? t("Success") : t("Failure");
+  const c = useCopy();
+  // CHECK_TURN_1: an attack's headline agrees with its band (HIT / MISS), not «Success».
+  const word = check.natural === "crit" ? t("Critical!") : check.natural === "fumble" ? t("A natural one")
+    : check.kind === "attack" ? (check.success ? c("Попадание", "Hit") : c("Промах", "Miss")) : check.success ? t("Success") : t("Failure");
   return (
     <div className={`moment-verdict ${check.success ? "success" : "failure"}`}>
       <span className="moment-word">{word}</span>
@@ -100,21 +86,54 @@ function Breakdown({ check, revealed }: { check: VisibleCheck; revealed: boolean
   );
 }
 
-function Difficulty({ check }: { check: VisibleCheck }) {
+/** CHECK_TURN_1 Part 2: the difficulty in its own block — the words large; the number only when the DM gave one (and the
+ * campaign shows it: `dc` is null otherwise). */
+export function DifficultyBlock({ difficulty, dc }: { difficulty: VisibleCheck["difficulty"] | null | undefined; dc: number | null | undefined }) {
   const { t } = useLanguage();
   const c = useCopy();
-  if (!check.difficulty && check.dc === null) return null;
-  const words = check.difficulty ? t(difficultyLabels[check.difficulty]) : null;
-  // The number shows only when the campaign's «show DC» setting allows it (dc is null otherwise).
+  if (!difficulty && (dc === null || dc === undefined)) return null;
+  const words = difficulty ? t(difficultyLabels[difficulty]) : null;
   return (
-    <Badge>
-      {[words ? c(`Сложность: ${words}`, `Difficulty: ${words}`) : null, check.dc !== null ? t("DC {value}", { value: check.dc }) : null].filter(Boolean).join(" · ")}
-    </Badge>
+    <div className="moment-dc" data-testid="card-difficulty">
+      <small>{c("Сложность", "Difficulty")}</small>
+      {words && <b>{words}</b>}
+      {dc !== null && dc !== undefined && <span className="moment-dc-number">{t("DC {value}", { value: dc })}</span>}
+    </div>
   );
 }
 
-export function GameplayCheck({ check, ready = check.interactive, footer = null, outcome = null, ruling = null }: {
+/** CHECK_TURN_1 Part 2: the verdict across the card; a natural 20 or 1 is its own word, and the card flashes once. */
+function VerdictBand({ check }: { check: VisibleCheck }) {
+  const c = useCopy();
+  const word = check.natural === "crit" ? c("КРИТИЧЕСКИЙ УСПЕХ", "CRITICAL SUCCESS") : check.natural === "fumble" ? c("КРИТИЧЕСКИЙ ПРОВАЛ", "CRITICAL FAILURE")
+    : check.kind === "attack" ? (check.success ? c("ПОПАДАНИЕ", "HIT") : c("ПРОМАХ", "MISS")) : check.success ? c("УСПЕХ", "SUCCESS") : c("ПРОВАЛ", "FAILURE");
+  return <div className="moment-band" data-natural={check.natural ?? undefined} data-success={check.success ? "1" : "0"} data-testid="card-verdict">{word}</div>;
+}
+
+type Damage = { formula?: string | null; dice?: readonly number[] | null; modifier?: number | null; total: number; type?: string | null };
+/** The damage the check carried (an attack's hit, a save's harm): its dice in their shape, rolled together, and the sum. */
+function DamageDice({ damage, rolling }: { damage: Damage; rolling: boolean }) {
+  const c = useCopy();
+  const parsed = parseDiceFormula(damage.formula ?? null);
+  const dice = damage.dice ?? [];
+  if (!dice.length) return null;
+  const modifier = damage.modifier ?? parsed?.modifier ?? 0;
+  return (
+    <div className="moment-damage" data-testid="card-damage">
+      <small>{c("Урон", "Damage")}{damage.type ? ` · ${damage.type}` : ""}</small>
+      <DieRoll dice={dice.map((value) => ({ sides: parsed?.sides ?? null, value }))} rolling={rolling} tone="damage" size={54} />
+      <span className="moment-sum">{sumText(dice, modifier, damage.total)}</span>
+    </div>
+  );
+}
+
+/** The answer cards that already fell on this page (CHECK_TURN_1): a re-render or the Story re-opened shows them settled. */
+const autoRolled = new Set<string>();
+
+export function GameplayCheck({ check, ready = check.interactive, footer = null, outcome = null, ruling = null, autoRoll = false }: {
   check: VisibleCheck;
+  /** CHECK_TURN_1: the player already pressed Roll on the asked check — the die falls at once, no second tap. */
+  autoRoll?: boolean;
   /** The die waits for the player's tap (the turn waits for the player); a saved card shows its result. */
   ready?: boolean;
   /** A small action under the card (the allowed reroll). */
@@ -144,7 +163,21 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null,
     if (!replay) setTapped(true);
     return playback.current?.play(window.matchMedia("(prefers-reduced-motion: reduce)").matches, replay);
   };
+  useEffect(() => {
+    // CHECK_TURN_1: the Roll button was the tap. A card that waits falls at once; a saved one (the outcome turn this page
+    // watched arrive) tumbles once and settles — never again on this page.
+    if (!autoRoll || autoRolled.has(check.id)) return;
+    const frame = window.requestAnimationFrame(() => {
+      autoRolled.add(check.id);
+      playback.current?.play(window.matchMedia("(prefers-reduced-motion: reduce)").matches, !ready);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [autoRoll, ready, check.id, check.rollNumber]);
   const revealed = phase === "revealed";
+  const rolling = phase === "rolling";
+  const keptAt = check.dice.indexOf(check.kept);
+  const twoDice = check.advantage !== "normal" && check.dice.length > 1;
+  const damage = (check as VisibleCheck & { damage?: Damage | null }).damage ?? null;
   return (
     <section className={`gameplay-check moment-card ${revealed ? (check.success ? "success" : "failure") : "pending"} ${revealed && check.natural ? check.natural : ""}`}
       aria-label={momentTitle(check, t)}>
@@ -154,10 +187,14 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null,
         {tapped && revealed && <span className="moment-rolled" data-testid="card-rolled">✓ {language === "ru" ? "Брошено" : "Rolled"}</span>}
       </div>
       <div className="moment-body">
-        <button type="button" className={`gameplay-die moment-die ${phase === "rolling" ? "is-rolling" : ""}`} disabled={phase !== "ready"}
-          onClick={() => reveal()} aria-label={t("Roll the die")}>
-          <D20 value={check.kept} phase={phase} natural={check.natural ?? null} />
-        </button>
+        <span className="moment-die-col">
+          <button type="button" className="gameplay-die moment-die" disabled={phase !== "ready"}
+            onClick={() => reveal()} aria-label={t("Roll the die")}>
+            <DieRoll dice={(twoDice ? check.dice : [check.kept]).map((value) => ({ sides: 20, value: phase === "ready" ? null : value }))}
+              dropped={twoDice ? (keptAt === 0 ? 1 : 0) : null} rolling={rolling} tone={revealed ? check.natural ?? null : null} size={twoDice ? 92 : 104} />
+          </button>
+          {revealed && <span className="moment-sum" data-testid="card-sum">{sumText([check.kept], check.modifier, check.total)}</span>}
+        </span>
         <div className="moment-side">
           {revealed ? (
             <div role="status" aria-live="polite">
@@ -167,14 +204,16 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null,
             <p className="muted moment-hint">{phase === "rolling" ? t("Rolling…") : t("The die is cast on the server; tap it to see how it fell.")}</p>
           )}
           <Breakdown check={check} revealed={revealed} />
+          <DifficultyBlock difficulty={check.difficulty} dc={check.dc} />
           <div className="moment-tags">
-            <Difficulty check={check} />
             {check.advantage !== "normal" && (
               <Badge>{[t(check.advantage === "advantage" ? "Advantage" : "Disadvantage"), check.advantageReason?.trim()].filter(Boolean).join(": ")}</Badge>
             )}
           </div>
         </div>
       </div>
+      {revealed && <VerdictBand check={check} />}
+      {(revealed || rolling) && damage && <DamageDice damage={damage} rolling={rolling} />}
       {ruling && (ruling.check || ruling.cost || ruling.ceiling) && (
         <dl className="moment-ruling" data-testid="card-ruling">
           {ruling.check && <><dt>{language === "ru" ? "Проверка" : "Check"}</dt><dd>{ruling.check}</dd></>}

@@ -1,0 +1,61 @@
+{
+  "results": [
+    {
+      "name": "the turn ends on the ask: its card in the ribbon names the check, the bonus with its sources, the difficulty in words",
+      "ok": true,
+      "detail": "{\"text\":\"Check · ArdalInsight: read Ilsa's face?d20 + 3+ 1 Wisdom+ 2 ProficiencyDifficultya hard taskRollOr write something else — the check is withdrawn.\",\"difficulty\":\"Difficultya hard task\",\"addends\":\"+ 1 Wisdom+ 2 Proficiency\",\"die\":\"d20, not rolled yet\"}"
+    },
+    {
+      "name": "the Roll button sends the check's answer line as a game turn",
+      "ok": true,
+      "detail": "{\"mode\":\"game\",\"input\":\"🎲 Insight: read Ilsa's face\"}"
+    },
+    {
+      "name": "after the click the card's dice keep turning until the outcome turn is saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the outcome's roll card tumbles once when the turn arrives",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "it settles on the server's number: 20 + 3 = 23, the verdict across the card in its own word",
+      "ok": true,
+      "detail": "ArdalInsight: read Ilsa's face+1 Wisdom · +2 Proficiency20CRITICAL SUCCESS20 + 3 = 23a natural 20Difficultya hard task"
+    },
+    {
+      "name": "the ask card is gone once the outcome turn is saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the outcome turn's narration follows the card in the ribbon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the Story card's natural 20: «CRITICAL SUCCESS» across the card",
+      "ok": true,
+      "detail": "CRITICAL SUCCESS"
+    },
+    {
+      "name": "a d8 damage roll: the d8's own shape, «6 + 3 = 9»",
+      "ok": true,
+      "detail": "{\"text\":\"Damage66 + 3 = 9\",\"d8\":true}"
+    },
+    {
+      "name": "no page error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "unknown": [
+    "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/dungeon",
+    "GET /api/music?state",
+    "GET /api/music?scene"
+  ]
+}

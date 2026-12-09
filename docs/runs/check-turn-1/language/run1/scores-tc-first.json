@@ -1,0 +1,145 @@
+[
+ {
+  "variant": "ea",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 17,
+    "meanWords": 9.2,
+    "simpleShare": 0.59,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 17,
+    "resolved": 14,
+    "unresolved": [
+     "the Basin",
+     "the moored lighters",
+     "three crates under a cover"
+    ]
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 155,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Bess keeps her eyes on the water while she answers.",
+    "The hitch is a lighterman's, and that scrape is where a gunwale rubbed the stones.",
+    "I shut the lower lock at dark, and nobody has asked me to open it.",
+    "So that boat hasn't left the Basin, unless someone else has a key.",
+    "It isn't any lighterman's sign I've seen on this reach.",
+    "Or we go to my lock first and make sure it's still shut and nobody has touched it.",
+    "If the lock's been opened, there's no point searching the Basin."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [
+    "Two ways, Mr Wren.",
+    "O.H.P."
+   ],
+   "visual": [],
+   "figurative": [],
+   "things": [
+    "the water",
+    "the lock key",
+    "the chalk on the crate",
+    "the crate",
+    "the hitch",
+    "the scrape",
+    "a gunwale",
+    "the stones",
+    "the lower lock",
+    "the Basin",
+    "O.H.P.",
+    "the quay",
+    "your lantern",
+    "the moored lighters",
+    "three crates under a cover",
+    "this reach",
+    "Mr Wren"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Bess keeps her eyes on the water while she answers.",
+      "why": "The subordinate clause introduced by \"while\" makes it not simple."
+     },
+     {
+      "quote": "The hitch is a lighterman's, and that scrape is where a gunwale rubbed the stones.",
+      "why": "Two independent clauses are joined by \"and\", and the second contains a subordinate clause introduced by \"where\"."
+     },
+     {
+      "quote": "I shut the lower lock at dark, and nobody has asked me to open it.",
+      "why": "Two independent clauses are joined by \"and\"."
+     },
+     {
+      "quote": "So that boat hasn't left the Basin, unless someone else has a key.",
+      "why": "The subordinate clause introduced by \"unless\" makes it not simple."
+     },
+     {
+      "quote": "It isn't any lighterman's sign I've seen on this reach.",
+      "why": "The relative clause \"I've seen on this reach\" modifies \"sign\", so the sentence is not simple."
+     },
+     {
+      "quote": "Or we go to my lock first and make sure it's still shut and nobody has touched it.",
+      "why": "Two independent clauses are joined by \"Or\"."
+     },
+     {
+      "quote": "If the lock's been opened, there's no point searching the Basin.",
+      "why": "The conditional clause introduced by \"If\" makes it not simple."
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     {
+      "quote": "Two ways, Mr Wren.",
+      "why": "No main verb; a reader must supply something like \"There are two ways\"."
+     },
+     {
+      "quote": "O.H.P.",
+      "why": "No subject or verb; it is a bare label that a reader must link to \"that mark\"."
+     }
+    ]
+   },
+   "form": 3,
+   "formWhy": "The turn is built from long, subordinated, dialogue-heavy sentences with few concrete single-action beats, unlike the anchor's short, one-action sentences and visible sensory detail.",
+   "usage": {
+    "input_tokens": 1962,
+    "output_tokens": 2855,
+    "output_tokens_details": {
+     "thinking_tokens": 2083
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0016237,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0016237,
+     "upstream_inference_prompt_cost": 0.0001962,
+     "upstream_inference_completions_cost": 0.0014275
+    }
+   },
+   "usd": 0.0016237
+  },
+  "recordsFrom": "ea-tc.request.json"
+ }
+]
