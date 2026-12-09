@@ -641,6 +641,23 @@ consequences after. What was broken then: no reaction offered (Shield available,
 now), damage deferred to the next turn, the death-save card before the text. And item 82 of the same night (22:33):
 «после боя в шахте ничего интересного — ни талисмана +1, ни меча, только свиток» — the loot complaint is two months
 old; LOOT_1 pays that debt.
+23:36, «чтобы прям потно было, чтобы хотелось думать… в обычных AI RPG бои — Мэри Сью, нам такое нельзя; что
+ещё?» — five more for FIGHT_FEEL_1: (7) **roles in one fight, not five of the same** — brute + artillery +
+controller (web, shove, darkness) + leader (4e's roles); the fight-seeding call mixes at least two roles, the server
+checks it; boss + minions is the special case; (8) **an objective beyond «kill them all»** — hold the door three
+rounds, get out with the prisoner, stop the fire, catch him before the bridge, break the ritual — set in `combat
+start`, it changes whom to hit first (Colville: the guard fight becomes a chase); (9) **telegraph the big move** —
+the boss declares it a round ahead («the mage is weaving — a ball of fire between his hands») and the player has a
+round to answer (Counterspell, a shove, cover): MCDM's and Dark Souls' «warn, then punish»; the Grey's natural 20 was
+fair, with a telegraph it is also the player's choice; (10) **the foe knows whom to hit** — INT average or better →
+the caster, the wounded, the lantern-bearer; low → the nearest or the one who struck it; one line of the contour;
+(11) **resources are not free** — 5e's balance assumes several fights between rests; a long rest in a mine can be
+interrupted, potions are counted, slots honest (already); **reinforcements and the alarm** — a second fight before
+the first ends. And on losing, from the owner's own rule («никакой безвыходности ради безвыходности»): **losing is
+not a party wipe** — capture, a thing lost, a companion carried off, a broken plan and a retreat — fail forward in
+combat, so the DM may hit for real because defeat is a turn of the story, not the campaign's end. Why ours cannot
+be Mary Sue: the dice, the foes' HP, the reaction pause, and now the contour and morale all live on the server; the
+model only narrates and cannot talk the server round.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
