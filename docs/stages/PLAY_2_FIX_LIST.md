@@ -557,6 +557,13 @@ one named thing with a line; coins are a trimming, never the reward; a loot ledg
 drawn by the items autopilot and arrives on the «gained» card with its thumb (K-add 3); (4) the measure per fight or
 search: things found · of them named with a line · of them usable, against «coins only». Reading before writing:
 the DMG on treasure, BG3's item-driven environmental storytelling, the psychology of reward.
+22:30, the second search (a hidden lockbox under the forge): a crested dagger (evidence), a jug of the fluid (plot),
+30 gold, a basic healing potion. The owner: «нет тут ничего такого, где ты такой — ебать». So two more rules for
+LOOT_1: **the hidden place always holds the thing that changes something** — a new ability for the hero (a dagger
+that *feels* infernal iron and is used as a compass in the estate), or a thing with a secret and a history, or the
+only one of its kind; the clue lies beside it, never instead of it; the potion and the coins are trimmings. And
+**loot is social**: Karlach wants the potion («toss me that, I'm bleeding») — a companion with a sheet may ask for or
+claim a found thing, and that is a turn, not background.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
