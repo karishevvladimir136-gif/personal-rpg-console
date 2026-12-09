@@ -825,3 +825,19 @@ A line of men is coming out of the adit mouth. There are six of them, carrying l
 Nobody has looked up at the brow of the road yet. Wenna and Dunne are about six hundred feet from the adit, with the pole between them and the light going.
 
 What do you do?
+
+## Turn 42 — the player
+
+> While the tallyman watches his wet crew walk off to the barracks, I lay the pole down behind the nearest spoil heap and go along the rails in the failing light to the crew board by the lower dump. Dunne stays at my back. I look for Tobin's name, rubbed out or not, on the bottom row.
+
+Wenna lays the long pole and the coil of line flat in the lee of the nearest spoil heap, where the grey stone hides them from the road. Dunne crouches beside her for a moment, then follows her down into the bowl.
+
+The rails run between the heaps. They are wooden, worn down in the middle, with grey mud packed between the sleepers. The heaps stand higher than a man on both sides and block the view of the adit. The pump-engine thumps and hisses off to the left, louder now. It covers the sound of their boots on the gravel.
+
+The light is nearly gone. The last heap ends about sixty feet from the lower dump. From its corner Wenna can see the open ground ahead. The sacked ore stands in a heap with the cart beside it, and the black board is on its post by the near end. The chalk on it shows pale in the dusk, but from here she cannot read it. The adit mouth is about thirty feet past the board, with its lamp burning inside.
+
+The tallyman is still at the head of the adit. He has his back half turned. He is watching the last of the wet crew go up the path toward the barracks, and he holds his slate against his chest. If he turns around, he will be looking straight across the ground between the heap and the board.
+
+Dunne stops at her shoulder, against the heap, and lets her go first.
+
+*Check card: Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her [Roll]*
