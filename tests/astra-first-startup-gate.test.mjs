@@ -77,6 +77,8 @@ function serviceFixture({ sheet = structured, pinned = null, takeover = false,
     "../persistence/validation": { isUuid: () => true },
     "../saves/fence": { isTimelineFence: () => true },
     "./saves/store": { createSaveStore: () => ({ fence: async () => ({ timelineId: "timeline", epoch: 1 }) }) },
+    // PLAY_4_FIXES_2 item 2: the out-of-game take-back (never reached here).
+    "./saves/rewind": { rewindLastGameTurn: async () => { throw new Error("rewind is not part of this test"); } },
     "./dm": { createTurnStore: () => store },
     "./astra-first-status": { readAstraFirstOpeningStatus: async (_campaignId, timeline) => {
       calls.openingReads++;

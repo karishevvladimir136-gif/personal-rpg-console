@@ -14,6 +14,7 @@ import type {
 import type { NewHeroResult, PublicWorld } from "../../lib/adventures/contracts";
 import { heroBlockedReason, heroReviewForCommit, heroLimits, initialHeroReview, parseHeroReview } from "../../lib/adventures/hero-draft";
 import { capitalizedName } from "../../lib/adventures/wizard-text";
+import { companionLine, companionOf, withCompanionLine, type WizardCompanion } from "../../lib/adventures/wizard-companion";
 import { guardEnter } from "../../lib/ui/enter-guard";
 import r from "../registry/registry.module.css";
 import { useBootstrap } from "./use-bootstrap";
@@ -25,7 +26,9 @@ export type HeroCreated = NewHeroResult & { name: string; role: string | null; l
   /** WIZARD_POLISH_1 item 2: the approved sheet, shown read-only when the owner comes back to the hero step. */
   review?: HeroReview | null };
 /** WIZARD_POLISH_1 item 2: what the owner typed on the hero step, kept by the wizard while he goes back and forth. */
-export type HeroWords = { title: string; name: string; description: string; language: Lang | null };
+export type HeroWords = { title: string; name: string; description: string; language: Lang | null;
+  /** PLAY_4_FIXES_2 item 6: who goes with the hero — name, role, the numbers (null: as the DM sees fit). */
+  companion?: WizardCompanion | null };
 
 export function HeroStep({ language, world, persistPending = true, transport, preview, onDirty, onCreated, dmLabel, words, onWords, onBack }: {
   language: Lang;
@@ -53,7 +56,8 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
     [chosenLanguage, setCampaignLanguage] = useState<Lang | null>(words?.language ?? null);
   // WIZARD_POLISH_1 item 2: «← Your words» from the sheet shows the words again; the sheet the DM built stays.
   const [rereading, setRereading] = useState(false);
-  useEffect(() => { onWords?.({ title, name, description, language: chosenLanguage }); }, [title, name, description, chosenLanguage, onWords]);
+  const [companion, setCompanion] = useState<WizardCompanion>(words?.companion ?? { name: "", role: "", numbers: "" });
+  useEffect(() => { onWords?.({ title, name, description, language: chosenLanguage, companion }); }, [title, name, description, chosenLanguage, companion, onWords]);
   // The interface language until the owner picks another (the interface may settle its language after the first render).
   const campaignLanguage: Lang = chosenLanguage ?? language;
   const draft = workflow.draft?.kind === "creation" ? workflow.draft : null;
@@ -72,16 +76,22 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
     await onCreated({ ...result, name: final?.name ?? hero?.input.name ?? name, role: final?.sheet.role ?? null,
       language: hero?.input.language ?? campaignLanguage, title: hero?.input.title ?? title, review: final });
   };
-  const commit = (final: HeroReview) => {
+  const commit = (reviewed: HeroReview) => {
     if (!hero || frozen) return;
+    const kept = companionOf(hero.input.description);
+    const line = kept ? companionLine(kept, hero.input.language) : null;
+    const final = line ? { ...reviewed, description: withCompanionLine(reviewed.description.slice(0, heroLimits.description - line.length - 2), line) } : reviewed;
     if (preview) { void committed({ requestId: hero.draftId, campaignId: "00000000-0000-4000-8000-000000000000", heroId: "00000000-0000-4000-8000-000000000001" }); return; }
     void workflow.execute({ action: "creation.commit", input: { requestId: crypto.randomUUID(), draftId: hero.draftId, review: final } }, committed);
   };
   const propose = () => {
     if (!world || frozen || !name.trim() || !description.trim()) return;
     const campaignTitle = title.trim() || `${name.trim()} · ${world.title}`.slice(0, 200);
+    // PLAY_4_FIXES_2 item 6: the companion goes in as one fixed line of the hero's text; the first turn writes it to the record.
+    const line = companionLine(companion, campaignLanguage);
+    const words = withCompanionLine(description.slice(0, heroLimits.description - (line ? line.length + 2 : 0)), line);
     void workflow.execute({ action: "creation.propose", input: { requestId: crypto.randomUUID(), worldId: world.id, worldVersion: world.version,
-      title: campaignTitle, name: name.trim(), description, language: campaignLanguage } }, committed);
+      title: campaignTitle, name: name.trim(), description: words, language: campaignLanguage } }, committed);
   };
   if (draft && !hero)
     return (
@@ -108,6 +118,23 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
           <textarea required rows={10} style={{ minHeight: 240 }} maxLength={heroLimits.description} value={description} onChange={(event) => setDescription(event.target.value)}
             placeholder={ru ? "Своими словами: кто он, класс и уровень, характеристики, умения, заклинания, вещи и деньги — сколько хочешь подробностей. Числа, которые ты напишешь, останутся как есть."
               : "In your own words: who the hero is, class and level, scores, skills, spells, things and money — as much detail as you like. The numbers you write are kept as they are."} /></label>
+        {/* PLAY_4_FIXES_2 item 6: the companion's numbers reach the companion's record (Dunne's never did). */}
+        <fieldset className={w.stack} style={{ border: 0, margin: 0, padding: 0, minWidth: 0, gap: 8 }} data-testid="wizard-companion">
+          <span className={w.lead}><b>{ru ? "Спутник (по желанию)" : "Companion (optional)"}</b></span>
+          <div className={w.grid2}>
+            <label className={w.field}><span>{ru ? "Имя" : "Name"}</span>
+              <input maxLength={80} value={companion.name} onChange={(event) => setCompanion({ ...companion, name: event.target.value })} /></label>
+            <label className={w.field}><span>{ru ? "Кто он герою" : "Role"}</span>
+              <input maxLength={160} value={companion.role} onChange={(event) => setCompanion({ ...companion, role: event.target.value })}
+                placeholder={ru ? "Например: отставной морпех, телохранитель" : "For example: a retired marine, her bodyguard"} /></label>
+          </div>
+          <label className={w.field}><span>{ru ? "Числа" : "Numbers"}</span>
+            <input maxLength={240} value={companion.numbers ?? ""} disabled={companion.numbers === null} onChange={(event) => setCompanion({ ...companion, numbers: event.target.value })}
+              placeholder={ru ? "Хиты 22, КД 13, дубинка +4 (1к6+2)" : "HP 22, AC 13, cudgel +4 (1d6+2)"} /></label>
+          <label className={w.help} style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input type="checkbox" checked={companion.numbers === null} onChange={(event) => setCompanion({ ...companion, numbers: event.target.checked ? null : "" })} />
+            {ru ? "Числа — на усмотрение ведущего" : "Numbers as the DM sees fit"}</label>
+        </fieldset>
         <div className={w.grid2}>
           <label className={w.field}><span>{ru ? "Название кампании" : "Campaign title"}</span>
             <input maxLength={200} value={title} placeholder={name.trim() && world ? `${name.trim()} · ${world.title}` : ""} onChange={(event) => setTitle(event.target.value)} /></label>

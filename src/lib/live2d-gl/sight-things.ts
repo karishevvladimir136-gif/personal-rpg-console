@@ -48,10 +48,15 @@ export function withThingsInSight(place: PlaceTopDown, list: unknown): PlaceWith
     return null;
   };
   const out: PlaceThing[] = [];
+  const drawn = new Set(place.tokens.map((row) => row.entityId).filter(Boolean));
   things.forEach((thing: ThingInSight, index) => {
+    // A person on record already standing on the place (a present person's disc) is not drawn twice.
+    if (thing.entityId && drawn.has(thing.entityId)) return;
     let cell: { x: number; y: number };
     let beyond: PlaceThing["beyond"] = null;
     if ("cell" in thing.bearing) cell = { x: Math.min(cols - 1, thing.bearing.cell[0]), y: Math.min(rows - 1, thing.bearing.cell[1]) };
+    // PLAY_4_FIXES_2 item 5: a person on record in the scene with no bearing stands beside the party.
+    else if ("near" in thing.bearing) cell = { ...from };
     else {
       const [dx, dy] = COMPASS_STEP[thing.bearing.direction];
       const steps = Math.round(thing.bearing.feet / FEET_PER_CELL);

@@ -109,7 +109,7 @@ export async function payStated(input: { source: RuntimeSource; turn: TurnInput;
   const { loop, shadow, turn } = input;
   const recorded = loop.receipts.find(isStatedPayment);
   if (recorded) return recorded;
-  if ((turn.mode !== "game" && turn.mode !== "companion") || !input.heroId || loop.receipts.some((row) => row.call.name !== "roll")) return null;
+  if ((turn.mode !== "game" && turn.mode !== "companion") || !input.heroId || loop.receipts.some((row) => row.call.name !== "roll" && row.call.id !== "wizard-companion")) return null;
   const configuration = input.source.runtime.configuration;
   const people = shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "player" && row.kind !== "faction"
     && (configuration?.presentEntityIds ?? []).includes(row.id)).map((row) => ({ id: row.id, name: row.name }));

@@ -52,6 +52,8 @@ import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correction
 import { rerollableCards } from "../card-state.ts";
 import { recordTurnEffects } from "./fight-effects.ts";
 import { payStated, statedPaymentLine } from "./stated-payment.ts";
+import { applyWizardCompanion, wizardCompanionLine } from "./wizard-companion-step.ts";
+import { inSightOf, settleInSight } from "../things-in-sight.ts";
 import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
 
 export { DM_LOOP_RUNTIME } from "./contracts.ts";
@@ -593,7 +595,11 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon },
       live: (receipt) => { if (receipt.result.ok && receipt.result.player) live({ type: "tool", name: "money", ok: true, summary: receipt.result.player, action: String(receipt.call.arguments.action ?? "") }); } });
     const paidLine = paid ? `${statedPaymentLine(paid, ru)}\n\n` : "";
-    const opening = `${paidLine}${answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user}`;
+    // PLAY_4_FIXES_2 item 6: the companion the player set in the wizard's hero step, written to the record once.
+    const companionReceipt = await applyWizardCompanion({ source, turn: input, loop, shadow, lease, recordDmTool, heroId: heroOfSource(source),
+      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon } });
+    const companionLine = companionReceipt ? `${wizardCompanionLine(companionReceipt, ru)}\n\n` : "";
+    const opening = `${companionLine}${paidLine}${answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user}`;
     // (A card the table withdrew while the answer waited put its note first: the opening goes before it.)
     if (!loop.transcript.some((message) => message.role === "assistant" || (message.role === "user" && message.text === opening))) {
       loop.transcript.unshift({ role: "user", text: opening });
@@ -1000,6 +1006,17 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), met };
       for (const person of met) live({ type: "tool", name: "meet", ok: true, summary: person.player });
     }
+    // PLAY_4_FIXES_2 item 5: the things in sight as the turn keeps them — the people on record the narration names in the
+    // scene, «moving» only where the story says so, an unmoved thing at its last bearing while the party stays.
+    const sightBefore = inSightOf(source.runtime.turns.filter((turn) => turn.status === "committed" && turn.mode === "game" && turn.id !== operationId).at(-1)?.inSight);
+    const settled = settleInSight({ said: loop.meta?.inSight ?? null, last: sightBefore, narration,
+      people: shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction" && row.kind !== "player")
+        .map((row) => ({ id: row.id, name: row.name, present: present.has(row.id), party: controlledIds.has(row.id) })),
+      partyMoved: loop.receipts.some((receipt) => receipt.result.ok && receipt.call.name === "move_party")
+        || shadow.snapshot.publicState.current_location_id !== source.snapshot.publicState.current_location_id,
+      fight: (shadow.runtime.encounters ?? []).some((row) => row.status === "active") });
+    const sightChanged = !!settled.things && JSON.stringify(settled.things) !== JSON.stringify(loop.meta?.inSight ?? null);
+    if (sightChanged) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), inSight: settled.things };
     const textAt = shiftedOffsets(rollTextOffsets(loop.transcript, loop.receipts), offTable.notes.length && narration === offTable.text ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
@@ -1009,7 +1026,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const expensive = expensiveTurn(loop);
     if (expensive) diagnostic(expensive);
     // The commit keeps the checkpoint as last persisted: the leak diagnostics and the people met must be in it.
-    if (met.length || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold")) await persist("generating");
+    if (met.length || sightChanged || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold")) await persist("generating");
     // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
     try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
     const result = await store.commit(lease, {

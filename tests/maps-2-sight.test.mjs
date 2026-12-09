@@ -123,16 +123,18 @@ test("the loop (PGlite): «i wait» — the boat and the figure on the turn reco
       { name: "a gull", kind: "animal", bearing: "up the canal", moving: true },
     ] })] }], { deps: { rollCheck: noCheck } });
     assert.equal(first.result.status, "committed", JSON.stringify(c.errors));
+    // PLAY_4_FIXES_2 item 5: a person on record listed in sight stays on the list, bound to the record (it was dropped
+    // «already a record», and the playtest's Nell and Pell were never on the map).
     assert.deepEqual(first.result.inSight, [
       { name: "a flat unlit lighter", kind: "boat", bearing: { direction: "n", feet: 200 } },
       { name: "the figure at the stern", kind: "person", bearing: { direction: "n", feet: 200 } },
+      { name: npcName, kind: "person", bearing: { direction: "w", feet: 10 }, entityId: c.npc },
     ], "the public turn carries the list");
     const receipt = (await c.row(first.input.operationId)).checkpoint.dmLoop.receipts.find((row) => row.call.name === "finish_turn");
     assert.equal(receipt.result.ok, true, "the finish is accepted");
-    assert.deepEqual(receipt.result.value.inSight, ["a flat unlit lighter (boat, n 200 ft)", "the figure at the stern (person, n 200 ft)"]);
-    assert.equal(receipt.result.value.inSightDropped.length, 2);
-    assert.match(receipt.result.value.inSightDropped[0], /already a record/);
-    assert.match(receipt.result.value.inSightDropped[1], /^a gull: bearing must be a compass point/);
+    assert.deepEqual(receipt.result.value.inSight, ["a flat unlit lighter (boat, n 200 ft)", "the figure at the stern (person, n 200 ft)", `${npcName} (person, w 10 ft)`]);
+    assert.equal(receipt.result.value.inSightDropped.length, 1);
+    assert.match(receipt.result.value.inSightDropped[0], /^a gull: bearing must be a compass point/);
 
     // the next turn's current state shows the last turn's list; this turn lists the lighter again, under way
     const second = await c.turn("I raise a hand to the figure.", [{ text: "The figure does not wave back. A pole knocks on wood and the lighter begins to move up the reach.", toolCalls: [finish({ inSight: [
