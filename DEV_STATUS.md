@@ -8,6 +8,22 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## CHECK_TURN_1 — the turn ends on the check; the player rolls; the die is an object (`claude/check-turn-1`) — 2026-12-09
+
+Branch `claude/check-turn-1` from `origin/claude/play-4` at e43b4f8e. **Owner acceptance pending.** Report:
+`docs/runs/check-turn-1-report.md`. Cost $2.604520 of $4. Opus 5.5 wrote the stage (Fable 5.2 was not offered).
+
+- **`ask_check`** is a new DM tool beside `roll`. The DM narrates up to the moment and calls it last, and the turn ends.
+  - The Ask card in the ribbon has one **Roll** button. The server rolls (a receipt), and the next turn tells the outcome by itself.
+  - Typing something else withdraws the check. `roll` stays for NPC and world rolls, damage and the fight.
+- **The die is an object:** SVG + CSS for every shape (d100 is two d10s). It tumbles for 820 ms. A 20 and a 1 have their own word and flash. See `/preview/dice` (behind `LIVE2D_ENGINE_PREVIEW=1`).
+- **The proof:**
+  - t2 ended on its check in both runs; tc never did (a two-way choice instead).
+  - The form held on t1 + t2 (5.50 = (e) adopted's 5.50); the four-turn mean is 5.00.
+  - No intensifiers. 0 server pushbacks, against 18 of 20 roll turns before.
+- **Migration for the owner's database** (additive): `202612110101_check_turn_1_ask.sql`. It is applied only after a fresh full dump.
+- **Next:** the owner's answers to the report's «Needs the owner».
+
 ## MERGE_ROUND_2 — round 2 in one branch (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4` from `origin/claude/play-3` (20230632). **Owner acceptance pending.** Report:
