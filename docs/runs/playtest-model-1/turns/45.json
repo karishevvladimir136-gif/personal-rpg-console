@@ -1,0 +1,368 @@
+{
+ "n": 45,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "\"Neither.\" I put my finger on the 9/10. \"Kell wrote my brother off at seven and four, eleven days back. Somebody's charged him two and six since. A man who's left doesn't eat your bread, Master Platt. He's below.\" I take the hooded lantern off my belt and light it. \"Chalk me on the bottom row if you need to. I'm going down the wet drift.\"",
+ "playerAskedAgain": null,
+ "sent": "Neither.\" I put my finger on the 9/10. \"Kell wrote my brother off at seven and four, eleven days back. Somebody's charged him two and six since. A man who's left doesn't eat your bread, Master Platt. He's below.\" I take the hooded lantern off my belt and light it. \"Chalk me on the bottom row if you need to. I'm going down the wet drift.",
+ "notes": {
+  "noticed": "Tobin's name is on the *BELOW — WET DRIFT* row, rubbed out. The older figure, 7/4, matches Kell's paper exactly: six shillings advance plus one and four for board and tools. The newer figure is 9/10, so his debt kept growing after Kell wrote that he'd left. Someone was still charging him bread and board, which means he was still on the hill, probably below. Platt's eyes went to the adit when I said \"didn't\". He won't say more, but he gave that away.",
+  "mismatch": "Nothing contradicts the story here, and the 7/4 tying back to Pell's recital is good, careful work. Platt finally has a name and is on the map, but Dunne still isn't. Our purse is still not shown, and the Party panel still shows AC 14, not the promised 15.",
+  "wanted": "With about five turns left and the table asking for the flooded level, I'm choosing the quickest honest way into the adit. I'd like the descent and whatever waits in the wet drift to come straight after, not another round at the house with Kell.",
+  "aboutTurn": 44
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "b306d3be-fbbc-4aa0-ba4e-0202db8a7bd0",
+  "narration": "Platt looks at the figure under her finger. He does not argue about it.\n\n\"I chalk what comes down from the house,\" he says. \"I don't add it up.\"\n\nWenna opens the tinderbox, strikes a spark into the tinder and lights the hooded lantern. She opens the shutter to its widest. The light falls across the board, the ore sacks and Platt's boots. He watches her do it and does not move.\n\n\"I'll not chalk you. You're not a hand. The hands go down with the shift at ten.\" He stops. \"If you go into that hole, I have to tell the house. I'm paid for that as well as the count.\"\n\nBehind her there is a crunch of gravel. Dunne has come out from the corner of the last spoil heap. He crosses the open ground at his own slow pace, steps over the loose plank and stops at Wenna's shoulder. He has the cudgel in his hand. Platt sees him and takes one step back.\n\n\"Two of you,\" Platt says. He looks up the slope at the lit windows of the stone house. Then he speaks lower, and he does not look at either of them.\n\n\"The adit runs level as far as the old engine shaft. The wet drift is below that, down the ladders. At the foot of the ladders the water comes up to a man's waist.\"\n\nHe turns and walks up the path toward the agent's house with the slate under his arm. He does not run, and he does not look back. The path is about eighty feet long and steep. He is a third of the way up.\n\nDunne watches him go.\n\n\"He's gone to fetch them,\" he says. \"I'll go in behind you and watch our backs.\"\n\nThe adit mouth is thirty feet ahead. It is square and lined with black timber props, and it is a little taller than a man. A lamp hangs on a hook just inside. Two wooden rails run in along the floor, and next to them a channel cut in the rock carries a thin stream of grey water out over the lip. Cold air comes out of the tunnel, colder than the evening. It smells of wet stone. Through the rock under her feet she can feel the pump-engine's thump. Past the hanging lamp, the tunnel runs straight into the hill and goes dark after about forty feet.\n\nBy the light it is about half past seven. It is nearly full dark.\n\nWhat do you do?",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 5 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Hooded lantern (Wenna took it off her belt at the crew board and lit it from the tinderbox, shutter opened wide, to go down the wet drift.)"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "equip",
+    "summary": "Equipped: Hooded lantern (off hand)"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_place",
+    "summary": "New place: The adit"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_place",
+    "summary": "New place: The old engine shaft"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_place",
+    "summary": "New place: The drowned level"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “The Crew Board at the Lower Dump” — Dunne: «I'd like to see that board.» Day 2 about 19:20, read up close at dusk: the bottom row is headed «BELOW — WET DRIFT», four names rub…"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Tobin's Ore Contract” — Osric Pell recited the Company book: taken on three weeks ago; posted as «left the contract» eleven days ago on Kell's paper. Day 2 ~19:20…"
+   }
+  ],
+  "choice": {
+   "options": [
+    "Go into the adit now, Dunne behind",
+    "Take the hanging lamp too",
+    "Wait and watch the path to the house"
+   ]
+  },
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "light",
+    "name": "Lamp hanging on a hook inside the adit mouth",
+    "bearing": {
+     "feet": 30,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "light",
+    "name": "Lit windows of the agent's house above the adit",
+    "bearing": {
+     "feet": 80,
+     "direction": "ne"
+    }
+   },
+   {
+    "kind": "cart",
+    "name": "Heap of sacked ore with the cart beside it",
+    "bearing": {
+     "feet": 10,
+     "direction": "e"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "Black crew board on its post",
+    "bearing": {
+     "feet": 3,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "sound",
+    "name": "Thump of the pump-engine through the rock",
+    "bearing": {
+     "feet": 300,
+     "direction": "w"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation",
+   "exploration"
+  ],
+  "threads": [],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.776199,
+   "requests": 2,
+   "latencyMs": 155079,
+   "checkerUsd": 0.00045,
+   "depthReason": "the player's input opens a decisive moment; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 43575,
+   "firstWordMs": 44143,
+   "depthTension": "climax",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.405
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The lower dump",
+   "minutes": 2600,
+   "people": {
+    "Wat Hebden": "npc HP null/null",
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "The shepherd on the slope": "npc HP null/null",
+    "Osric Pell": "npc HP 8/8",
+    "Ezra Platt": "npc HP null/null",
+    "The Staithe Office": "faction HP null/null",
+    "Bet Thorley": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Bet Thorley's bread and cheese @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Lies here: Gallow Pit": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Lies here: Gallow Pit": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The carter on the Pit Road's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: Gallow Pit",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "known",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "visited",
+    "The Company warehouse": "known",
+    "The pump-engine house": "known",
+    "The miners' barracks": "known",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The winding-house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "The spoil heaps": "visited",
+    "Gallow Pit": "visited",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "The lower dump": "visited",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "The Grey Beck": "open",
+    "The Wet Man on the Pit Road": "open",
+    "Tobin's Share of the Boat": "open",
+    "Bet Thorley Takes the Bow": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Company's Bread Table": "open",
+    "The Red-Spined Ledger": "open",
+    "The Warehouse with the New Lock": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "The Crew Board at the Lower Dump": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The lower dump",
+   "minutes": 2605,
+   "people": {
+    "Wat Hebden": "npc HP null/null",
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "The shepherd on the slope": "npc HP null/null",
+    "Osric Pell": "npc HP 8/8",
+    "Ezra Platt": "npc HP null/null",
+    "The Staithe Office": "faction HP null/null",
+    "Bet Thorley": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Bet Thorley's bread and cheese @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Lies here: Gallow Pit": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Lies here: Gallow Pit": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The carter on the Pit Road's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: Gallow Pit",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "known",
+    "The adit": "known",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "visited",
+    "The Company warehouse": "known",
+    "The pump-engine house": "known",
+    "The miners' barracks": "known",
+    "Main Wharf": "known",
+    "The drowned level": "known",
+    "The agent's house": "known",
+    "The winding-house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "The old engine shaft": "known",
+    "The spoil heaps": "visited",
+    "Gallow Pit": "visited",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "The lower dump": "visited",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "The Grey Beck": "open",
+    "The Wet Man on the Pit Road": "open",
+    "Tobin's Share of the Boat": "open",
+    "Bet Thorley Takes the Bow": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Company's Bread Table": "open",
+    "The Red-Spined Ledger": "open",
+    "The Warehouse with the New Lock": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "The Crew Board at the Lower Dump": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    2600,
+    2605
+   ],
+   "places": {
+    "The adit": [
+     null,
+     "known"
+    ],
+    "The drowned level": [
+     null,
+     "known"
+    ],
+    "The old engine shaft": [
+     null,
+     "known"
+    ]
+   }
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.041753,
+  "appUsdInWindow": 0.776199,
+  "dmTurnUsd": 0.776199
+ },
+ "sentAt": "2026-12-09T08:14:52.918Z",
+ "doneAt": "2026-12-09T08:17:31.319Z"
+}

@@ -873,3 +873,35 @@ He shifts the slate under his arm.
 The light is almost gone. The lamp inside the adit throws a yellow patch onto the wet ground at its mouth. Over to the left the pump-engine thumps and hisses. Sixty feet back, the corner of the spoil heap is dark, and nothing moves there.
 
 "You're not on the board, and you're not on my slate," Platt says. "You can go up to the house and put it to Master Kell. He's in. Or you can go back down the road tonight. You can't stand at the Company's board after dark." He waits. "Which is it?"
+
+## Turn 45 — the player
+
+> Neither." I put my finger on the 9/10. "Kell wrote my brother off at seven and four, eleven days back. Somebody's charged him two and six since. A man who's left doesn't eat your bread, Master Platt. He's below." I take the hooded lantern off my belt and light it. "Chalk me on the bottom row if you need to. I'm going down the wet drift.
+
+Platt looks at the figure under her finger. He does not argue about it.
+
+"I chalk what comes down from the house," he says. "I don't add it up."
+
+Wenna opens the tinderbox, strikes a spark into the tinder and lights the hooded lantern. She opens the shutter to its widest. The light falls across the board, the ore sacks and Platt's boots. He watches her do it and does not move.
+
+"I'll not chalk you. You're not a hand. The hands go down with the shift at ten." He stops. "If you go into that hole, I have to tell the house. I'm paid for that as well as the count."
+
+Behind her there is a crunch of gravel. Dunne has come out from the corner of the last spoil heap. He crosses the open ground at his own slow pace, steps over the loose plank and stops at Wenna's shoulder. He has the cudgel in his hand. Platt sees him and takes one step back.
+
+"Two of you," Platt says. He looks up the slope at the lit windows of the stone house. Then he speaks lower, and he does not look at either of them.
+
+"The adit runs level as far as the old engine shaft. The wet drift is below that, down the ladders. At the foot of the ladders the water comes up to a man's waist."
+
+He turns and walks up the path toward the agent's house with the slate under his arm. He does not run, and he does not look back. The path is about eighty feet long and steep. He is a third of the way up.
+
+Dunne watches him go.
+
+"He's gone to fetch them," he says. "I'll go in behind you and watch our backs."
+
+The adit mouth is thirty feet ahead. It is square and lined with black timber props, and it is a little taller than a man. A lamp hangs on a hook just inside. Two wooden rails run in along the floor, and next to them a channel cut in the rock carries a thin stream of grey water out over the lip. Cold air comes out of the tunnel, colder than the evening. It smells of wet stone. Through the rock under her feet she can feel the pump-engine's thump. Past the hanging lamp, the tunnel runs straight into the hill and goes dark after about forty feet.
+
+By the light it is about half past seven. It is nearly full dark.
+
+What do you do?
+
+*Chips: [Go into the adit now, Dunne behind] [Take the hanging lamp too] [Wait and watch the path to the house]*
