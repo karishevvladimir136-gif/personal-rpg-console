@@ -389,3 +389,34 @@ test("the foe's gear is laid by rule when the fight is laid; a thing on a node t
   const things = parseSeedAnswer(JSON.stringify({ things: [{ slot: "trimmings", key: "lost-hoard", name: "Lost hoard", rarity: "mundane", category: "misc", node: "nowhere", line: "Coins.", coins: { amount: 5, currency: "gp" } }] }), levelSlots(L1), { partyLevel: 3, source: "seed" }).things;
   assert.match(checkSeed(things, levelSlots(L1), emptyLedger(), 3).refused[0].reason, /name its node: one of adit/);
 });
+
+test("the live run's dry pass: a thing is named only by its name in a row; the sheet's level counts; a foe's thing is on the body", async () => {
+  const { narrationNamesThing } = await import("../src/lib/loot/tool.ts");
+  const { recordLevel, recordProgress } = await import("../src/lib/loot/budget.ts");
+  // «The Scavengers' Take» lit as found by «scavengers» and «takes» in a scripted line: the name's words in a row now
+  assert.equal(narrationNamesThing("Corwin's first arrow takes the crossbowman; both scavengers lie dead.", "The Scavengers' Take"), false);
+  assert.equal(narrationNamesThing("the scavengers take the rope", "The Scavengers' Take"), false, "the name's capitals kept");
+  assert.equal(narrationNamesThing("In the tin: the Scavengers' Take, coin and scrip.", "The Scavengers' Take"), true);
+  assert.equal(narrationNamesThing("the undertow pulls at your boots", "Undertow"), false);
+  assert.equal(narrationNamesThing("Underneath the timbers, a box.", "Undertow"), false, "a word whole, not its stem");
+  assert.equal(narrationNamesThing("At your hip hangs Undertow.", "Undertow"), true);
+  assert.equal(narrationNamesThing("Crossbow bolts litter the floor.", "Crossbow — a scavenger with a crossbow"), false, "a one-word name at a sentence's start names nothing");
+  assert.equal(narrationNamesThing("Под бочками — камнем удачи Тобина кто-то подпер полку.", "Камень удачи Тобина"), true, "a Russian case");
+  assert.equal(narrationNamesThing("камень удачи тобина", "Камень удачи Тобина"), false);
+  // the level: the bootstrap hero keeps none in its stats; a level up raises the sheet's — the notes read 1 before
+  assert.equal(recordLevel({ stats: {}, character_sheet: { level: 3 } }), 3);
+  assert.equal(recordLevel({ stats: { level: 2 }, character_sheet: { level: 4 } }), 4);
+  assert.equal(recordLevel({ stats: {} }), null);
+  assert.equal(recordProgress({ stats: { xp: 1800 }, character_sheet: { level: 3 } }), progressOf(3, 1800));
+  const hero = { id: "hero", name: "Ardal", kind: "player", stats: {}, character_sheet: { level: 3 } };
+  const notes = lootPart({ loot: { ledger: seed1().ledger, revision: 1 }, snapshot: { publicState: { current_location_id: L1.locationId },
+    locations: places.map((row) => ({ id: row.id, name: row.id, detail: { parentId: row.parentId } })), entities: [hero], settings: { values: { language: "en" } } } });
+  assert.match(notes.text, /Party level 3/);
+  // a foe's thing is on the body: the room's search names the body; the body's own search lays it out
+  const base = { ledger: seed1().ledger, revision: 1 };
+  const crossbow = base.ledger.things.find((row) => row.where.foe === "scav-2");
+  const room = call(base, [], { action: "search", node: crossbow.where.node });
+  assert.ok(!room.value.found.some((row) => row.key === crossbow.key), "not laid out by the room's search");
+  assert.match(room.value.said, /On the bodies here: .* search each with foe \(scav-2\)/);
+  assert.deepEqual(call(base, [], { action: "search", foe: "scav-2" }).value.found.map((row) => row.key), [crossbow.key]);
+});

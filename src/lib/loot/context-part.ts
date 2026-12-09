@@ -2,14 +2,14 @@
 // settlement's odd thing), what the party holds that wakes now, and the tier's budget in one line. Empty when the ledger
 // holds nothing here. DM-private: built only where the DM's private context is (never in the council or a public DTO).
 // Measured words.
-import { budgetAt, budgetLine, progressOf } from "./budget.ts";
+import { budgetAt, budgetLine, recordProgress } from "./budget.ts";
 import { ledgerCounts, type LootThing } from "./ledger.ts";
 import type { LootBase } from "./records.ts";
 
 type Source = {
   loot?: LootBase | null;
   snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; name: string; detail?: unknown }[];
-    entities: readonly { id: string; kind?: string; stats?: Record<string, number> | null }[]; settings: { values: { language?: string } } };
+    entities: readonly { id: string; kind?: string; stats?: Record<string, unknown> | null; character_sheet?: unknown }[]; settings: { values: { language?: string } } };
 };
 const parentOf = (detail: unknown) => { const id = (detail as { parentId?: unknown } | null | undefined)?.parentId; return typeof id === "string" ? id : null; };
 
@@ -31,8 +31,7 @@ export function lootPart(source: Source): { text: string; dropped: string[]; use
   const lying = ledger.things.filter((row) => row.status !== "taken" && row.status !== "lost"
     && (row.where.levelId === here || row.where.placeId === here || (!!parent && row.where.placeId === parent && row.slot === "odd"))).slice(0, 12);
   const hero = source.snapshot.entities.find((row) => row.kind === "player");
-  const xp = hero?.stats?.xp ?? hero?.stats?.experience;
-  const progress = progressOf(hero?.stats?.level ?? 1, typeof xp === "number" ? xp : null), level = Math.floor(progress);
+  const progress = recordProgress(hero), level = Math.floor(progress);
   const waking = ledger.things.filter((row) => row.status === "taken" && row.opens?.level && !row.woken && row.opens.level <= level);
   // item 2b (i): a boss's or a hidden place's slot here that the seeding left empty is owed
   const owed = ledger.scopes.filter((row) => !row.closed && row.placeId === here).flatMap((row) => row.owedSlots);

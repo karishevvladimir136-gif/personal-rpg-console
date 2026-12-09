@@ -5,8 +5,7 @@
 // player gets is written in the turn itself, through the item and money tools' own paths (the inventory row and the
 // «gained» card). A rejected call returns the reason to the model; the turn goes on.
 import { ToolReject } from "../gameplay/dm-loop/shadow.ts";
-import { narrationNamesPlace } from "../gameplay/dm-loop/town-seed.ts";
-import { budgetAt, budgetLine, progressOf } from "./budget.ts";
+import { budgetAt, budgetLine, recordProgress } from "./budget.ts";
 import { closeScopes, counts, ledgerCounts, nameKey, openPlaces, placesOf, SLOTS, thingsAt, type Ledger, type LootThing, type Scope, type Slot } from "./ledger.ts";
 import { emptyLootBase, type LootBase } from "./records.ts";
 import { foeGear } from "./foe-gear.ts";
@@ -63,11 +62,7 @@ export function partyLevelOf(shadow: Pick<LootShadow, "snapshot" | "partyIds">):
 }
 /** Item 2b (ii): the party's progress — the hero's level plus the XP share of the next when the record keeps XP. */
 export function partyProgressOf(shadow: Pick<LootShadow, "snapshot" | "partyIds">): number {
-  const hero = shadow.snapshot.entities.find((row) => row.id === shadow.partyIds()[0]);
-  const level = hero?.stats?.level;
-  if (typeof level !== "number" || level <= 0) return 1;
-  const xp = hero?.stats?.xp ?? hero?.stats?.experience;
-  return progressOf(level, typeof xp === "number" ? xp : null);
+  return recordProgress(shadow.snapshot.entities.find((row) => row.id === shadow.partyIds()[0]));
 }
 /** Where the party stands, and the place above it (a level's mine, a place's settlement). */
 function hereOf(shadow: LootShadow): { here: string | null; parent: string | null } {
@@ -132,13 +127,17 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
         try { ids = [foe, shadow.resolve(foe, ["entities"], "foe").id]; } catch { /* a level's content key */ }
         pool = ledger.things.filter((row) => row.where.foe && (ids.includes(row.where.foe) || nameKey(row.where.label).startsWith(nameKey(foe))));
       } else if (node) pool = pool.filter((row) => row.where.node === node);
-      const open = pool.filter((row) => row.status === "seeded");
+      // a foe's thing is on the body: a search of the room names the body; the body's own search (foe) lays it out
+      const seeded = pool.filter((row) => row.status === "seeded");
+      const open = foe ? seeded : seeded.filter((row) => !row.where.foe);
+      const bodies = foe ? [] : seeded.filter((row) => row.where.foe);
+      const onBody = bodies.length ? ` On the bodies here: ${[...new Set(bodies.map((row) => row.where.label))].join(", ")} — search each with foe (${[...new Set(bodies.map((row) => row.where.foe))].join(", ")}).` : "";
       // 2b (i): a boss's or a hidden place's slot here left empty by the seeding is owed — the DM seeds it now
       const owed = foe ? [] : ledger.scopes.filter((row) => !row.closed && (row.placeId === here)).flatMap((row) => row.owedSlots).filter((row) => !node || row.node === node);
       const owing = owed.length ? ` Owed here: ${owed.map((row) => `the ${row.slot} slot at ${row.label}`).join(", ")} — loot seed it (slot ${owed[0].slot}${owed[0].node ? `, node ${owed[0].node}` : ""}) with a thing that changes something; the server sets its rarity.` : "";
       if (!open.length) {
         const done = pool.filter((row) => row.status !== "seeded").map((row) => row.name);
-        return { value: { action: "search", found: [], said: `${done.length ? `Found here before: ${done.join(", ")}.` : "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."}${owing}`, ops: [] },
+        return { value: { action: "search", found: [], said: `${done.length ? `Found here before: ${done.join(", ")}.` : bodies.length ? "Nothing else lies loose here." : "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."}${owing}${onBody}`, ops: [] },
           summary: "loot search: nothing seeded here", player: null };
       }
       const ops: LootOp[] = [], found: ReturnType<typeof show>[] = [], stays: string[] = [];
@@ -150,7 +149,7 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
         ops.push({ key: thing.key, set: { status: "found", foundTurn: turn, told: Math.max(thing.told, fragment ? 1 : 0) } });
         found.push(show(thing, fragment));
       }
-      const said = [found.length ? `Found: ${found.map((row) => row.name).join(", ")} — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over.` : "", owing.trim(),
+      const said = [found.length ? `Found: ${found.map((row) => row.name).join(", ")} — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over.` : "", owing.trim(), onBody.trim(),
         stays.length ? (failed ? `It stays hidden: ${stays.join(", ")} (a second try costs something — time, noise, a tool — or a rival comes for it).`
           : `Something is hidden here (${stays.length}): show the cue, then end the turn on ask_check (Investigation or Perception); search again in the outcome turn.`) : ""].filter(Boolean).join(" ");
       return { value: { action: "search", found, ...(stays.length ? { stays: stays.length } : {}), said, ops }, summary: `loot search: ${found.length} found, ${stays.length} stay`, player: null };
@@ -245,12 +244,35 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
   }
 }
 
-/** Part 3 item 9: a thing on the ledger that the narration names (every distinctive word of its name) lights as found. */
+const escapeText = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** A word of a thing's name as the narration may say it: a Russian word by its stem (cases change the ending, a vowel
+ * may drop: Камень → камнем); any other word whole, a plural or a possessive allowed. */
+const wordPattern = (word: string) => /\p{Script=Cyrillic}/u.test(word)
+  ? `${escapeText(word.length >= 6 ? word.slice(0, -3) : word.length >= 4 ? word.slice(0, -1) : word)}\\p{L}*`
+  : `${escapeText(word)}(?:['’]s|s['’]?|es|['’])?`;
+/** Whether the narration names a thing: the words of its name in a row, in order (an ending may change: a plural, a
+ * possessive, a Russian case), its leading article and anything after a dash left out; every capitalised word of the
+ * name but the first (sentence case: «Камень удачи Тобина») capitalised in the narration too; a one-word name only as a
+ * name (capitalised, not a sentence's first word: «Crossbow bolts litter the floor» names nothing).
+ * Stricter than the town seed's place rule: «The Scavengers' Take» is not named by «scavengers» and «takes» apart. */
+export function narrationNamesThing(narration: string, name: string): boolean {
+  const core = name.split(/\s+[—–]\s+/u)[0]!.replace(/^(the|a|an)\s+/iu, "");
+  const words = core.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  if (!words.length || (words.length === 1 && !/^\p{Lu}/u.test(words[0]!))) return false;
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])${words.map((word) => `(${wordPattern(word)})`).join("[^\\p{L}\\p{N}]{1,3}")}(?![\\p{L}\\p{N}])`, "giu");
+  for (const match of narration.matchAll(pattern)) {
+    const said = match.slice(1);
+    if (words.length === 1 && /(^|[.!?…:\n])[\s«»"“”„'‘’()\[\]—–-]*$/u.test(narration.slice(0, match.index!))) continue;
+    if (words.every((word, i) => (i === 0 && words.length > 1) || !/^\p{Lu}/u.test(word) || /^\p{Lu}/u.test(said[i]!))) return true;
+  }
+  return false;
+}
+
+/** Part 3 item 9: a thing on the ledger that the narration names (narrationNamesThing) lights as found. */
 export function namedOps(ledger: Ledger, narration: string, here: string | null, turn: string | null): LootOp[] {
   if (!narration || !here) return [];
-  const names = ledger.things.map((row) => row.name);
   return ledger.things.filter((row) => row.status === "seeded" && row.slot !== "hidden" && (row.where.levelId === here || row.where.placeId === here)
-    && narrationNamesPlace(narration, row.name, names.filter((name) => name !== row.name)))
+    && narrationNamesThing(narration, row.name))
     .map((row) => ({ key: row.key, set: { status: "found" as const, foundTurn: turn } }));
 }
 
@@ -258,12 +280,12 @@ export function namedOps(ledger: Ledger, narration: string, here: string | null,
  * the gear of the foes the turn laid (`levels`: the dungeon's levels after the turn; foe-gear.ts), and the places the
  * party has left closed (their unfound things stop holding the budget; null: nothing changed, or the ledger was not read). */
 export function lootSave(base: LootBase | null | undefined, receipts: readonly Receipt[], narration: string,
-  snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; detail?: unknown }[]; entities?: readonly { kind?: string; stats?: Record<string, number> | null }[] },
+  snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; detail?: unknown }[]; entities?: readonly { kind?: string; stats?: Record<string, unknown> | null; character_sheet?: unknown }[] },
   turn: string | null, levels: readonly Level[] = []): { before: LootBase; after: Ledger } | null {
   if (!base) return null;
   const here = snapshot.publicState.current_location_id;
   const replayed = replayLoot(base, receipts);
-  const level = Math.max(1, Math.min(20, Math.floor(snapshot.entities?.find((row) => row.kind === "player")?.stats?.level ?? 1)));
+  const level = Math.max(1, Math.min(20, Math.floor(recordProgress(snapshot.entities?.find((row) => row.kind === "player")))));
   const geared = levels.length ? foeGear(replayed, levels, level) ?? replayed : replayed;
   const named = applyOps(geared, namedOps(geared, narration, here, turn));
   const after = here ? closeScopes(named, openPlaces(placesOf(snapshot.locations), here), turn ?? "") : named;

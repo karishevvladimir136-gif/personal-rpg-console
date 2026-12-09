@@ -50,6 +50,19 @@ export function progressOf(level: number, xp: number | null = null): number {
   const from = XP_THRESHOLDS[l - 1], to = XP_THRESHOLDS[l];
   return l + Math.max(0, Math.min(0.99, (xp - from) / (to - from)));
 }
+type CharacterRecord = { stats?: Record<string, unknown> | null; character_sheet?: unknown } | null | undefined;
+const numberOf = (value: unknown) => (typeof value === "number" && Number.isFinite(value) && value > 0 ? value : null);
+/** A character's level as the records keep it: the sheet's (a level up raises it through upsert_character sheet) or the
+ * stat block's, the higher of the two; null when neither holds one. One reader for the seeding, the tool and the notes. */
+export function recordLevel(row: CharacterRecord): number | null {
+  const sheet = numberOf((row?.character_sheet as { level?: unknown } | null | undefined)?.level), stats = numberOf(row?.stats?.level);
+  return sheet === null && stats === null ? null : Math.round(Math.max(sheet ?? 0, stats ?? 0));
+}
+/** A character's progress by its record: its level (else 1) and the XP share of the next when the record keeps XP. */
+export function recordProgress(row: CharacterRecord): number {
+  const xp = numberOf(row?.stats?.xp) ?? numberOf(row?.stats?.experience);
+  return progressOf(recordLevel(row) ?? 1, xp);
+}
 /** The things of a rarity one level brings: the tier's count over the tier's levels, at the pace. */
 export function perLevel(level: number, rarity: Rarity, pace: Pace): number {
   const tier = tierOf(clampLevel(level)), [from, to] = TIER_LEVELS[tier];

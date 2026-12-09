@@ -7,7 +7,7 @@ import type { Level } from "../live2d/dungeon/level.ts";
 import type { RuntimeSource } from "../gameplay/server-contracts.ts";
 import { hiddenLayerOf, ownerSecretsText } from "../gameplay/dm-loop/private-notes.ts";
 import { currentSettlement, isSeededPlace, townOf } from "../gameplay/dm-loop/town-detail.ts";
-import { progressOf } from "./budget.ts";
+import { recordLevel, recordProgress } from "./budget.ts";
 import { placesOf, type Ledger } from "./ledger.ts";
 import { applySeed, parseSeedAnswer, seeded, type SeedOutcome, type SeedRequest } from "./seed.ts";
 import { levelSlots, settlementSlots } from "./slots.ts";
@@ -24,9 +24,8 @@ export function partyOf(source: Pick<RuntimeSource, "snapshot" | "runtime">): { 
   const party = source.snapshot.entities.filter((row) => row.kind === "player" || (row.kind === "companion" && controlled.has(row.id)));
   const hero = party.find((row) => row.kind === "player") ?? party[0];
   const sheetOf = (row: (typeof party)[number]) => (row.character_sheet ?? null) as { role?: string | null; level?: number | null; attacks?: string[]; armorClass?: number | null; abilities?: string[]; spells?: unknown[] } | null;
-  const levelOf = (row: (typeof party)[number] | undefined) => (row ? row.stats?.level ?? sheetOf(row)?.level ?? null : null);
-  const level = Math.max(1, Math.min(20, Math.round(levelOf(hero) ?? 1)));
-  const xp = hero?.stats?.xp ?? hero?.stats?.experience ?? null;
+  const levelOf = (row: (typeof party)[number] | undefined) => recordLevel(row);
+  const level = Math.max(1, Math.min(20, levelOf(hero) ?? 1));
   const line = party.map((row) => {
     const sheet = sheetOf(row), lvl = levelOf(row);
     const bits = [sheet?.role, lvl ? `level ${lvl}` : null, sheet?.attacks?.length ? `attacks: ${sheet.attacks.slice(0, 2).join(", ")}` : null,
@@ -34,7 +33,7 @@ export function partyOf(source: Pick<RuntimeSource, "snapshot" | "runtime">): { 
       sheet?.abilities?.length ? `abilities: ${sheet.abilities.slice(0, 2).join(", ")}` : null].filter(Boolean);
     return `${row.name}${row.kind === "companion" ? " (companion)" : ""}${bits.length ? ` — ${bits.join("; ")}` : ""}`.slice(0, 300);
   }).join(" | ");
-  return { line: line || "the hero", level, progress: progressOf(level, typeof xp === "number" ? xp : null) };
+  return { line: line || "the hero", level, progress: Math.max(level, recordProgress(hero)) };
 }
 const whereOf = (snapshot: Snapshot) => ({ places: placesOf(snapshot.locations), here: snapshot.publicState.current_location_id });
 function secretsOf(source: Pick<RuntimeSource, "privateState" | "dmSecrets">, extra: string): string {
