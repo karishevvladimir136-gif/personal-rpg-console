@@ -841,3 +841,15 @@ The tallyman is still at the head of the adit. He has his back half turned. He i
 Dunne stops at her shoulder, against the heap, and lets her go first.
 
 *Check card: Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her [Roll]*
+
+## Turn 43 — roll
+
+> 🎲 Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her
+
+Wenna leaves the corner of the heap and crosses the open ground. Halfway over, her boot lands on a loose plank between the rails. It tips up and drops back with a loud crack, in the gap between two thumps of the engine. The tallyman turns round. He sees her clearly against the grey heap, and he keeps his eyes on her while she covers the last few steps to the board. Up close the chalk is easy to read. The top rows list crews by name: *Dump*, *Engine*, *Winding*. The bottom row is headed *BELOW — WET DRIFT*. Under it four names have been rubbed out. The chalk is smeared, but the letters still show through the smear, and beside each name is a small chalked figure. She has had no time yet to read which names they are.
+
+The tallyman comes over from the adit head with the slate under his arm. He stops about fifteen feet from her. He is in his thirties, with a lamp-black thumb and a short coat buttoned against the evening. He looks at her boathook, then at her face. He has not looked toward the heap where Dunne is crouching.
+
+"That's the Company's board," he says. "You're not on it. Are you here to be taken on, or what are you after?"
+
+*Wenna Corr · Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her: 5 vs 13 — failure*
