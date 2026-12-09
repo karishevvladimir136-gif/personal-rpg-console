@@ -50,7 +50,7 @@ session $21.18 of $22, then the owner's raise for turns 40–50 (12-08 23:49).
   - A companion's numbers in the hero text do not reach its record, and the companion is never on the map.
 - **Migrations for the owner's database** (additive, applied only after a fresh full dump): `202612110101_check_turn_1_ask.sql`
   (CHECK_TURN_1) and `202612120101_play_4_fixes_2_rewind.sql` (PLAY_4_FIXES_2).
-- **Gates on the final code:** Gates on the final code (with PLAY_4_FIXES_2 merged): typecheck 0 errors; lint 0 problems; the full suite and the build are running (GATES_PENDING).
+- **Gates on the final code** (dae01455, with PLAY_4_FIXES_2 merged): typecheck 0 errors; lint 0 problems; build passes; the suite 3,619 tests — 3,586 passed, 2 failed, 3 cancelled, 28 skipped. The 2 failures are `tests/astra-first-startup-gate.test.mjs` (tests 150–151, «Unexpected module ./saves/rewind»): PLAY_4_FIXES_2 item 2 (a10c63e5) added that import to `gameplay-service.ts` and the test's module stubs do not list it — that stage's to fix. The 3 cancelled are `tests/d2a-composition.test.mjs` (the World Lab composer's 1 ms timeout tests, «Promise resolution is still pending but the event loop has already resolved»); they cancel the same way on d876b70b, whose full run passed them earlier today, so no later commit caused them — the test leans on an unreferenced timer and its outcome depends on the moment, not the code. Nothing from this stage is among them.
 - **Next:** the owner's answers to the report's «Needs the owner»: first the 409, then whether to play on from turn 49 for the
   fight (about $0.85 a DM turn).
 
