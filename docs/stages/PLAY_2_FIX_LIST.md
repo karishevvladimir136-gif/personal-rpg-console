@@ -564,6 +564,19 @@ that *feels* infernal iron and is used as a compass in the estate), or a thing w
 only one of its kind; the clue lies beside it, never instead of it; the potion and the coins are trimmings. And
 **loot is social**: Karlach wants the potion («toss me that, I'm bleeding») — a companion with a sheet may ask for or
 claim a found thing, and that is a turn, not background.
+22:39: «изучи всё про лут сейчас — и LOOT_1 до игры в шахте; не каждый — мега-артефакт: кольцо +2 к защите, сапоги с
+misty step; если злодей бьёт мечом — меч у него есть; баланс по актам, как в BG3». The planner read (12-08 22:4x): the
+DMG 2024 «Magic Items Awarded by Level» table is the budget (2024 expects more items than 2014; numbers not verified
+by the planner — the session takes them from the published discussion); Larian: hand-crafted beats random («random
+was often confusing… did not save us much time»), big not small (+4.5 % is «not cool»; halves and doubles; act-one
+items pair with act-three abilities); Sly Flourish: a story in one fragment, picked from the campaign's secrets at the
+hand-over; Wargamer: pool the bandits' coins into one hoard, arm the key foe with a named item (Backbiter), treasure
+as a challenge; Destiny's psychology: anticipation is most of the pleasure, the cue must be visible before the box
+opens, a searched room is never empty of something definite. → `LOOT_1.md` (branch from play-4 at 0de15822, beside
+the playtest; the ledger with the tier's budget; the slots — the foe's gear, the hidden place that always changes
+something, the boss's thing, the quest's reward, the odd thing, the trimmings pooled; the seeding call validated for
+budget only; the `loot` tool lays out what is seeded; loot is social; the proof on the synthetic mine with counts;
+≤ $4). Merges into play-4 after the playtest, before the mine.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
