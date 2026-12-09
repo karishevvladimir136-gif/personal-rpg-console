@@ -679,6 +679,26 @@ weight, and the next turn is the party's — what they do now; never a line in t
 be Mary Sue: the dice, the foes' HP, the reaction pause, and now the contour and morale all live on the server; the
 model only narrates and cannot talk the server round.
 
+### K-close 4, 12-08 23:5x — PLAYTEST_MODEL_1 read: «the storytelling earns trust, and the interface spends it»
+39 turns of 50 ($21.18 of $22; a DM turn grew from $0.35 to $0.60 as the story lengthened; no fight, no level — the
+money ran out at Thorley's farm on the Pit Road). The player praised the tone, the clues worked out by watching (the
+sacks carried back aboard, the white flecks, the two-coloured beck), people who want things, its habits honoured, a
+failed roll that moved the scene, a rewind taken cleanly; its five moments are all people and clues. The frame
+failed it: AC promised 15 and shown 14 for 39 turns (the draft counts armour as a bonus → 26; the correction drops
+the Defence style); the rewind left the clock at «day 2, 00:31» through an evening of day 1 and the undone farm scene
+came back word for word; the journal duplicated, capped at ten, cut quotes; the purse never shown in a campaign
+about money, «two pennies now» recorded as a debt; the deadline drifted; «hard» = DC 13 read as a 5e «hard» = 20,
+the number asked for six times; darkness +2 once and advantage next; people in the scene missing from the map; the
+voice slid from «you» to «Wenna». Both «decided for» cases came from the script (the push toward the mine sent in
+the player's name); the player's lesson stands: confirm a move that costs hours or breaks a promise. What the player
+never noticed and the tally did: **speech fragments returned at length — 1.7 a turn over 39 (0 over 4 in round 2)**,
+dialect 1.1 a turn, turns 274 words; a sound with a direction never drawn as heard; «moved untold» 14. Urgent: two
+migrations shared the version 202612090201 — the Supabase CLI refuses the pair; **renamed by the planner on play-4
+(1e0bb61c): `202612090200_maps_2_kind_tokens.sql`**. The owner (23:49): «всё давай, да; и переименуй» → the playtest
+continues to 50 with the fight and the level (ceiling raised to $30); → `PLAY_4_FIXES_2.md` on play-4 (AC, the rewind
+through the saves, the journal whole, the purse, the map's people, the companion's numbers from the wizard, the DC
+number in 5e campaigns, one rule for darkness, two layer lines, the fragments curve; ≤ $2).
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
