@@ -1,0 +1,301 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "5db5971c",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 85677,
+ "narration": "The crates are pine, about three feet on each side, stencilled \"B.C.C.\" with a number in black paint. They stand three high. On the water side the top row is three crates short. Someone has pulled the tarpaulin back down over the space, so from the office the stack looks whole.\n\nA rope runs from the eyelets of the tarpaulin to an iron ring set in the quay stone. The knot on the ring is wet and pulled hard. It is not the round turn and two half hitches the yard men use.\n\nBess leans over your shoulder, looks at the knot, and says nothing yet.\n\nYou lift the edge of the tarpaulin and hold the lantern into the space.",
+ "words": 120,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "2724f451-63d6-5a97-afb8-2cc324852a74",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: what the gap in the stack and the knot on the ring show",
+   "formula": "1d20",
+   "actorRef": "3a078035-0750-59ae-b1d8-8d173e957907",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: what the gap in the stack and the knot on the ring show",
+  "actorId": "3a078035-0750-59ae-b1d8-8d173e957907",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The crates are pine, about three feet on each side, stencilled \"B.C.C.\" with a number in black paint. They stand three high. On the water side the top row is three crates short. Someone has pulled the tarpaulin back down over the space, so from the office the stack looks whole.\n\nA rope runs from the eyelets of the tarpaulin to an iron ring set in the quay stone. The knot on the ring is wet and pulled hard. It is not the round turn and two half hitches the yard men use.\n\nBess leans over your shoulder, looks at the knot, and says nothing yet.\n\nYou lift the edge of the tarpaulin and hold the lantern into the space.",
+   "calls": [
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "item",
+    "item",
+    "item",
+    "item",
+    "quest",
+    "advance_time",
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 5, \"reason\": \"looking over the stack by the water\"}"
+    },
+    {
+     "name": "ask_check",
+     "arguments": "{\"reason\": \"Investigation: what the gap in the stack and the knot on the ring show\", \"actorRef\": \"Aldous Wren\", \"skill\": \"Investigation\", \"difficulty\": \"normal\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2172
+    },
+    {
+     "type": "text",
+     "chars": 619,
+     "text": "The crates are pine, about three feet on each side, stencilled \"B.C.C.\" with a number in black paint. They stand three high. On the water side the top row is three crates short. Someone has pulled the tarpaulin back down over the space, so from the office the stack looks whole.\n\nA rope runs from the eyelets of the tarpaulin to an iron ring set in the quay stone. The knot on the ring is wet and pulled hard. It is not the round turn and two half hitches the yard men use.\n\nBess leans over your shoulder, looks at the knot, and says nothing yet.\n\nYou lift the edge of the tarpaulin and hold the lantern into the space."
+    },
+    {
+     "type": "tool_use",
+     "chars": 816,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 645,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1116,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 871,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 234,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 111,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 154,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 126,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 416,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 60,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 154,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"Aldous Wren\", \"Bess Coldwater\"], \"playerMoment\": false, \"threadRefs\": [\"crates\"], \"npcRefused\": false, \"inSight\": [{\"name\": \"stack of crates under a tarpaulin\", \"kind\": \"object\", \"bearing\": \"n 5\", \"moving\": false}, {\"name\": \"iron mooring ring with the knotted rope\", \"kind\": \"object\", \"bearing\": \"n 5\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 272
+    },
+    {
+     "type": "tool_use",
+     "chars": 624,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 576,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 351,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 48100,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

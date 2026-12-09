@@ -1,0 +1,204 @@
+{
+ "variant": "eo",
+ "variantWhat": "the outcome turn after the player's Roll on ea's t1",
+ "turn": "t1",
+ "game": "turn 1, the outcome",
+ "input": "🎲 Investigation: read the knot and the empty boards by lantern light",
+ "commit": "5db5971c",
+ "dry": false,
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 37420,
+ "narration": "Aldous holds the lantern close and turns the knot in the light. The hemp is pulled tight and even all the way round, with no slack and no second try. Whoever tied it ties knots every day. The tar is still soft where the rope bends, and it comes off black on his glove, so the knot was tied in the last few hours. The twist of wire is bright brass with no green on it. It was cut from a new coil.\n\nHe does not know the knot itself. It is not in any book he has read. The boards show him nothing more than the three clean squares.\n\nBess looks at the wire, not the rope. \"I don't know that one either,\" she says. \"But nobody spends good brass wire on a tarp. That was done on purpose. Somebody wanted it known, or it's a habit.\"\n\nShe stands up and wipes her hands on her oilskin, though she never touched anything. \"There are two things I can do from here. I can go up to the lock and ask Dunnet whether anything came through after dark. Or we go down the iron ladder at the end of the quay and look at the edge from the water side. Which do you want?\"\n\nBehind you, the office lamp is still lit, and Mr Fenn stands in the doorway with his arms folded.",
+ "words": 233,
+ "paragraphs": 5,
+ "checks": [
+  {
+   "reason": "Investigation: read the knot and the empty boards by lantern light",
+   "actor": "Aldous Wren",
+   "total": 9,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "39b28f23-2050-5e69-919e-c789a6f9d4f6": "Aldous holds the lantern close and turns the knot in the light."
+  }
+ },
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Ask Dunnet at the lock",
+   "Go down the iron ladder",
+   "Something else"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player rolled the check your last turn asked for; the card shows it: Investigation 9 against normal: failure. The roll's record: {\"ok\":true,\"dc\":10,\"dice\":[2],\"kept\":2,\"actor\":\"Aldous Wren\",\"total\":9,\"reason\":\"Investigation: read the knot and the empty boards by lantern light\",\"bonuses\":[],\"checkId\":\"39b28f23-2050-5e69-919e-c789a6f9d4f6\",\"formula\":\"1d20\",\"natural\":null,\"success\":false,\"modifier\":7,\"advantage\":\"normal\",\"difficulty\":\"normal\",\"visibility\":\"player\",\"modifierBasis\":\"sheet: Investigation +7\",\"modifierSource\":\"Investigation +7\",\"advantageReason\":null,\"story\":\"The player sees this card now and the story goes on after it: tell what came of it as text, then the bookkeeping.\"}\nTell now what comes of it, within that result; then go on to the next moment and end on the next question. The numbers stay on the card."
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous holds the lantern close and turns the knot in the light. The hemp is pulled tight and even all the way round, with no slack and no second try. Whoever tied it ties knots every day. The tar is still soft where the rope bends, and it comes off black on his glove, so the knot was tied in the last few hours. The twist of wire is bright brass with no green on it. It was cut from a new coil.\n\nHe does not know the knot itself. It is not in any book he has read. The boards show him nothing more than the three clean squares.\n\nBess looks at the wire, not the rope. \"I don't know that one either,\" she says. \"But nobody spends good brass wire on a tarp. That was done on purpose. Somebody wanted it known, or it's a habit.\"\n\nShe stands up and wipes her hands on her oilskin, though she never touched anything. \"There are two things I can do from here. I can go up to the lock and ask Dunnet whether anything came through after dark. Or we go down the iron ladder at the end of the quay and look at the edge from the water side. Which do you want?\"\n\nBehind you, the office lamp is still lit, and Mr Fenn stands in the doorway with his arms folded.",
+   "calls": [
+    "upsert_character",
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 5, \"reason\": \"Examining the knot and the boards by lantern\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\",\"exploration\"], \"spotlight\": [\"044a38eb-42b7-59fc-ab7c-13c722cb10a2\",\"34a21a8f-abea-51b1-ba70-5e2fdbc476d1\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"8bbd32dc-e8cb-5c96-b242-c06adffb7194\"], \"choice\": {\"options\":[\"Ask Dunnet at the lock\",\"Go down the iron ladder\",\"Something else\"]}, \"inSight\": [{\"name\":\"Mr Fenn in the lit office doorway\",\"kind\":\"person\",\"bearing\":\"s 60\",\"moving\":false},{\"name\":\"black canal water below the quay\",\"kind\":\"object\",\"bearing\":\"n 5\",\"moving\":false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 879
+    },
+    {
+     "type": "text",
+     "chars": 1148,
+     "text": "Aldous holds the lantern close and turns the knot in the light. The hemp is pulled tight and even all the way round, with no slack and no second try. Whoever tied it ties knots every day. The tar is still soft where the rope bends, and it comes off black on his glove, so the knot was tied in the last few hours. The twist of wire is bright brass with no green on it. It was cut from a new coil.\n\nHe does not know the knot itself. It is not in any book he has read. The boards show him nothing more than the three clean squares.\n\nBess looks at the wire, not the rope. \"I don't know that one either,\" she says. \"But nobody spends good brass wire on a tarp. That was done on purpose. Somebody wanted it known, or it's a habit.\"\n\nShe stands up and wipes her hands on her oilskin, though she never touche"
+    },
+    {
+     "type": "tool_use",
+     "chars": 156,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 303,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 271,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 671,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 421,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 69,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 515,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "ask_answered",
+   "checkId": "39b28f23-2050-5e69-919e-c789a6f9d4f6",
+   "askingTurnId": "fab166e0-1bf4-40ec-9ec0-5d4e5bbf4568"
+  },
+  {
+   "ids": [
+    "39b28f23-2050-5e69-919e-c789a6f9d4f6"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 1,
+   "costUsd": 0.000089,
+   "disagreed": 1,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 54348,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

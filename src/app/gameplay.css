@@ -607,3 +607,16 @@
     animation: none;
   }
 }
+
+/* CHECK_TURN_1: the card in a narrow column (the ribbon): the die and the total shrink, the verdict wraps — nothing runs
+   off the card's edge. */
+.moment-card { container-type: inline-size; }
+.moment-verdict { flex-wrap: wrap; row-gap: 2px; }
+.moment-die-col svg { max-width: 100%; height: auto; }
+@container (max-width: 400px) {
+  .moment-body { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+  .moment-die { width: 84px; }
+  .moment-total { font-size: 30px; }
+  .moment-word { font-size: 22px; }
+  .moment-sum { font-size: 15px; }
+}

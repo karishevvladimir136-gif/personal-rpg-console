@@ -82,7 +82,8 @@ export function RollCard({ card, accent, sides }: { card: RollCardData; accent?:
           <DieRoll dice={[{ sides: card.die.sides, value: card.die.value }]} rolling={rolling} tone={rolling ? null : natural} size={76} />
           {card.die.other !== null && <span className={k.otherDie} title={c("второй куб (не взят)", "the other die (not kept)")}><DieRoll dice={[{ sides: 20, value: card.die.other }]} rolling={rolling} tone="dropped" size={44} /></span>}
         </span>
-        <span className={k.result}>
+        {/* CHECK_TURN_1: the verdict and the sum wait for the die to settle */}
+        <span className={k.result} data-hold={rolling ? "1" : undefined}>
           <b className={k.verdict} data-verdict={card.verdict} data-natural={natural ?? ""} data-testid="roll-verdict">{verdict}</b>
           <span className={k.sum}>{card.sumLine}</span>
           {card.natural === "fumble" && <span className={k.small}>{c("чистая единица", "a natural 1")}</span>}
@@ -126,7 +127,7 @@ export function DamageCard({ card, accent }: { card: DamageCardData; accent?: st
             </span>
           ))}
         </span>
-        <span className={k.result}>
+        <span className={k.result} data-hold={rolling ? "1" : undefined}>
           <b className={k.damage}>{c(`${card.total} урона`, `${card.total} damage`)}</b>
           {card.sumLine && <span className={`${k.sum} ${k.damageSum}`}>{card.sumLine}</span>}
           {card.critical && <span className={k.small}>{c("крит: кости вдвойне", "critical: dice doubled")}</span>}

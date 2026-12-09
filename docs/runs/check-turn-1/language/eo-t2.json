@@ -1,0 +1,178 @@
+{
+ "variant": "eo",
+ "variantWhat": "the outcome turn after the player's Roll on ea's t2",
+ "turn": "t2",
+ "game": "turn 2, the outcome",
+ "input": "🎲 Investigation: what the gap in the stack and the knot on the ring show",
+ "commit": "5db5971c",
+ "dry": false,
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 38151,
+ "narration": "The lantern light goes into the space where the top row stood. The crates below have a film of damp on their lids, but there are three dry squares on them, each about three feet across. The missing crates sat there until not long ago.\n\nOn the stone of the quay there are two pale scrape lines, each about a foot long, where something heavy was dragged. They run from the stack to the edge of the quay and stop there. Below the edge is black water. On the edge stone there are a few loose strands of hemp, light brown and clean. The yard's ropes are dark with tar and age. These strands are new.\n\nThe crate next to the gap, in the middle row, has a split board on its top corner. It looks like it was knocked in the lifting. Through the crack you can see packing straw, and under the straw something that reflects the lantern light yellow, like brass. The stencil on the side reads \"B.C.C. 114 — IRON FITTINGS.\"\n\nYou look at the knot again with the lantern close. The rope goes twice round the ring, then back over itself, and the end is tucked under the turns. It is wet all the way through and pulled hard by a strong hand.\n\nBess crouches beside you and runs her thumb over the turns.\n\n\"That's a river hitch,\" she says. \"Tide men tie it, the barge crews from below the sea lock. You don't see it on the canal. Our men use the two half hitches.\" She looks at the scrape lines, then out at the water. \"If they came by water, they came past my lock. And the lock shuts at eight.\"\n\nMr Fenn's lantern is a yellow light up by the office door, about a hundred feet back. He is watching you and has not come down.\n\nWhat do you do?",
+ "words": 318,
+ "paragraphs": 8,
+ "checks": [
+  {
+   "reason": "Investigation: what the gap in the stack and the knot on the ring show",
+   "actor": "Aldous Wren",
+   "total": 11,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "3d409002-2b3a-5183-b711-374ec17040c0": "The lantern light goes into the space where the top row stood."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player rolled the check your last turn asked for; the card shows it: Investigation 11 against normal: success. The roll's record: {\"ok\":true,\"dc\":10,\"dice\":[4],\"kept\":4,\"actor\":\"Aldous Wren\",\"total\":11,\"reason\":\"Investigation: what the gap in the stack and the knot on the ring show\",\"bonuses\":[],\"checkId\":\"3d409002-2b3a-5183-b711-374ec17040c0\",\"formula\":\"1d20\",\"natural\":null,\"success\":true,\"modifier\":7,\"advantage\":\"normal\",\"difficulty\":\"normal\",\"visibility\":\"player\",\"modifierBasis\":\"sheet: Investigation +7\",\"modifierSource\":\"Investigation +7\",\"advantageReason\":null,\"story\":\"The player sees this card now and the story goes on after it: tell what came of it as text, then the bookkeeping.\"}\nTell now what comes of it, within that result; then go on to the next moment and end on the next question. The numbers stay on the card."
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern light goes into the space where the top row stood. The crates below have a film of damp on their lids, but there are three dry squares on them, each about three feet across. The missing crates sat there until not long ago.\n\nOn the stone of the quay there are two pale scrape lines, each about a foot long, where something heavy was dragged. They run from the stack to the edge of the quay and stop there. Below the edge is black water. On the edge stone there are a few loose strands of hemp, light brown and clean. The yard's ropes are dark with tar and age. These strands are new.\n\nThe crate next to the gap, in the middle row, has a split board on its top corner. It looks like it was knocked in the lifting. Through the crack you can see packing straw, and under the straw something that reflects the lantern light yellow, like brass. The stencil on the side reads \"B.C.C. 114 — IRON FITTINGS.\"\n\nYou look at the knot again with the lantern close. The rope goes twice round the ring, then back over itself, and the end is tucked under the turns. It is wet all the way through and pulled hard by a strong hand.\n\nBess crouches beside you and runs her thumb over the turns.\n\n\"That's a river hitch,\" she says. \"Tide men tie it, the barge crews from below the sea lock. You don't see it on the canal. Our men use the two half hitches.\" She looks at the scrape lines, then out at the water. \"If they came by water, they came past my lock. And the lock shuts at eight.\"\n\nMr Fenn's lantern is a yellow light up by the office door, about a hundred feet back. He is watching you and has not come down.\n\nWhat do you do?",
+   "calls": [
+    "quest",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 5, \"reason\": \"Looking over the gap, the quay edge and the knot\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\",\"exploration\"], \"spotlight\": [\"3a078035-0750-59ae-b1d8-8d173e957907\",\"a34b7543-d6ae-59ba-a1e7-aa165da418f9\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"0217efc8-bccd-5a12-a3e0-0af9bc190da8\"], \"inSight\": [{\"name\":\"stack of crates under a tarpaulin\",\"kind\":\"object\",\"bearing\":\"n 5\",\"moving\":false},{\"name\":\"iron mooring ring with the knotted rope\",\"kind\":\"object\",\"bearing\":\"n 5\",\"moving\":false},{\"name\":\"crate B.C.C. 114 with a split board\",\"kind\":\"object\",\"bearing\":\"n 5\",\"moving\":false},{\"name\":\"scrape lines and hemp strands at the quay edge\",\"kind\":\"object\",\"bearing\":\"n 10\",\"moving\":false},{\"name\":\"Mr Fenn's lantern by the office door\",\"kind\":\"light\",\"bearing\":\"s 100\",\"moving\":false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 580
+    },
+    {
+     "type": "text",
+     "chars": 1623,
+     "text": "The lantern light goes into the space where the top row stood. The crates below have a film of damp on their lids, but there are three dry squares on them, each about three feet across. The missing crates sat there until not long ago.\n\nOn the stone of the quay there are two pale scrape lines, each about a foot long, where something heavy was dragged. They run from the stack to the edge of the quay and stop there. Below the edge is black water. On the edge stone there are a few loose strands of hemp, light brown and clean. The yard's ropes are dark with tar and age. These strands are new.\n\nThe crate next to the gap, in the middle row, has a split board on its top corner. It looks like it was knocked in the lifting. Through the crack you can see packing straw, and under the straw something t"
+    },
+    {
+     "type": "tool_use",
+     "chars": 749,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 649,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 772,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 73,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 726,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "ask_answered",
+   "checkId": "3d409002-2b3a-5183-b711-374ec17040c0",
+   "askingTurnId": "f6d60154-d8bd-4ea6-b512-90624a4c3715"
+  },
+  {
+   "ids": [
+    "3d409002-2b3a-5183-b711-374ec17040c0"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 1,
+   "costUsd": 0.000103,
+   "disagreed": 1,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 52683,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}
