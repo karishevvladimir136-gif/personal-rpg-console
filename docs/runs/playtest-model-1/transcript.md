@@ -905,3 +905,31 @@ By the light it is about half past seven. It is nearly full dark.
 What do you do?
 
 *Chips: [Go into the adit now, Dunne behind] [Take the hanging lamp too] [Wait and watch the path to the house]*
+
+## Turn 46 — the player
+
+> I lift the hanging lamp off its hook and hand it back to Dunne as I pass, so we have two lights. Then I go into the adit along the rails, boathook in my right hand and my lantern in my left, toward the old engine shaft and the ladders down.
+
+Wenna lifts the lamp off its hook as she goes past. It is a tin miner's lamp with a wire handle, and the flame is low and steady. She holds it back over her shoulder, and Dunne takes it without a word.
+
+With two lights they go in along the rails.
+
+The adit runs straight into the hill. It is cut by hand, and the old pick marks still show on the walls in short, slanting rows. Black timber props stand every few yards, with a cap timber across the top of each pair. The roof is a hand's width above Dunne's hat. The rails are worn bright on top. On the left the water channel carries its thin grey stream out toward the mouth, and it makes a small, steady sound. The air gets colder as they go. The pump-engine's thump comes through the rock, through the rails and up into their boots. Nobody has left anything in the tunnel. There is only rock, timber, wet and the two lights.
+
+After about two hundred and fifty feet the walls open out on both sides, and the rails end at a wooden stop-block.
+
+This is the old engine shaft. It is a square chamber about forty feet across, cut higher than the tunnel. In the middle of the floor a square hole about ten feet across goes straight down. It is lined with timber that is black and slick with wet. An old iron pump rod, thick as a man's arm and red with rust, hangs in the hole from a broken beam. It does not move. A wooden ladder goes down the near side of the shaft, and its rungs shine wet in the lamplight. About thirty feet down Wenna can see a timber platform where a second ladder starts. Below that there is only black, and from the black comes the sound of water. It does not drip. It moves slowly, the way water sounds in a full ditch. Cold air comes up out of the hole against her face.
+
+At the head of the ladder a post is set in the floor. Chalk is written on it at eye height. *IN*, and four strokes under it. Under the strokes is the word *OUT* with nothing beside it. On a rock ledge by the post stand four tin cups in a row.
+
+The six men who came off the shift went up to the barracks. The night shift does not go down until ten. Four men are below now, and the post says they have not come out.
+
+Behind her, Dunne has turned round with the miner's lamp held low. He is looking back down the straight tunnel the way they came. At the far end, about two hundred and fifty feet off, the adit mouth shows as a small grey square of evening. Three lights have come into that square. They are lanterns, held at hip height, and they stop at the mouth for a moment. Then they start in along the rails. They come at a walk, side by side, and they do not hurry.
+
+Dunne does not take his eyes off them.
+
+"Three," he says. "That'll be the house." He shifts the cudgel in his hand. "I can stand at the ladder head with this and hold them up while you go down. One at a time is all that tunnel lets through. Or we both go down now and pull the lights in, and let them find us in the dark below." He looks at the ladder, then at her. "Which?"
+
+By the light it was about half past seven when they went in. It is a few minutes after that now.
+
+*Chips: [Dunne holds the ladder head] [Both go down now, lights hooded]*
