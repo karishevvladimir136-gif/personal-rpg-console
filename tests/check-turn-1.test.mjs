@@ -260,7 +260,7 @@ test("a council line may end on the hero's check; the Roll line (a game turn) an
       { text: "— Me? — Tam says, and looks at the gate, not at you.", toolCalls: [ask(c.hero, { reason: "Insight: is Tam hiding something", difficulty: "normal" })] }],
     { mode: "companion", companionId: tam.id, deps: { rollCheck: noCheck } });
     assert.equal(council.result.status, "committed", JSON.stringify(c.errors));
-    assert.match(council.model.requests[0].system.at(-1).text, /end on ask_check instead of finish_turn/);
+    assert.match(council.model.requests[0].system.at(-1).text, /end on ask_check for it instead of finish_turn/);
     assert.equal(council.result.askedCheck.reason, "Insight: is Tam hiding something");
     const answer = await c.turn(askAnswerLine(council.result.askedCheck), [{ text: "Tam's jaw tightens when the gate is named. He knows the guard.", toolCalls: [finish()] }],
       { dice: [14], deps: { rollCheck: noCheck } });
