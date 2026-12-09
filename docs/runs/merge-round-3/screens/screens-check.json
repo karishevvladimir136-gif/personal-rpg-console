@@ -1,0 +1,60 @@
+{
+  "results": [
+    {
+      "name": "the portent turn's card: the portent first, the loot owed second",
+      "ok": true,
+      "detail": "1. A portent landed (the_rising_water): «The rails along the | 2. Loot owed: the hidden slot at the flooded sump holds noth"
+    },
+    {
+      "name": "the portent shown in the story and marked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the fight turn's card: the targets now first",
+      "ok": true,
+      "detail": "1. Targets now (the server's default): Scavenger → the nearest — Rowan (40 ft); Scavenger "
+    },
+    {
+      "name": "the search turn's narration is in the ribbon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the mine's level is drawn on the Map tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the turn's changes card opens",
+      "ok": true,
+      "detail": "4 change(s)"
+    },
+    {
+      "name": "the «Level up» card waits (level 4)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the level-up turn's narration is in the ribbon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the bar reads level 4 and the card is gone",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no page error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 10,
+  "total": 10,
+  "unknown": [
+    "GET /api/music?state",
+    "GET /api/music?scene"
+  ]
+}

@@ -297,6 +297,8 @@ for (const step of LIVE) {
     searchFirst: searchFirst ? { ok: searchFirst.result.ok, call: searchFirst.call.arguments, said: searchFirst.result.ok ? searchFirst.result.value.said ?? null : searchFirst.result.reason, found } : null,
     opening: typeof opening === "string" ? opening : opening ? JSON.stringify(opening) : null,
     receipts, diagnostics: (dm.diagnostics ?? []).map((d) => d.kind),
+    // the level bar and the «Level up» card as the turn shows them (LEVELING_1's public turn; the screenshots read it)
+    leveling: shown?.leveling ?? dm.meta?.leveling ?? null,
     context: { estimate: { system: estimateTokens(system), messages: estimateTokens(messages), total: estimateTokens(system) + estimateTokens(messages) },
       providerInput: first ? (first.input_tokens ?? 0) + (first.cache_read_input_tokens ?? 0) + (first.cache_creation_input_tokens ?? 0) : null },
     usage: { requests: spent.length, usd: Number(usd(spent).toFixed(6)), input: spent.reduce((s, r) => s + (r.usage?.input_tokens ?? 0), 0), output: spent.reduce((s, r) => s + (r.usage?.output_tokens ?? 0), 0),
