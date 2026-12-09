@@ -11,7 +11,7 @@ Everything the run wrote is in [`playtest-model-1/`](playtest-model-1/):
 ## The five lines
 
 1. **Part 0 passes.** `check-turn-1` is merged into play-4 with the owner's three settings. CHECK_TURN_1's checks pass and so do
-   the landing's. Gates on the final code: SUITE_LINE
+   the landing's. Gates on the final code: typecheck 0 errors; lint 0 problems; build OK; full suite 3,610 tests: 3,582 passed, 0 failed, 28 skipped (on 3914b52c). An earlier full run had one failure, `anthropic-providers-1`'s rule that only the endpoint helper names a door's host; the run's door now goes through that helper (24164bc9).
 2. **Part 1 is partial: 39 turns of 50, with no fight and no dungeon level.** All 39 turns committed through the app's own loop.
    The owner's $22 bought 39 because the DM's turns grew from about $0.35 to $0.60 as the story lengthened. When the money ran
    out the party was at Thorley's farm on the Pit Road, at noon on day 2, with the mine still ahead.

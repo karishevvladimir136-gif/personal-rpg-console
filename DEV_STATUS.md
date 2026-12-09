@@ -40,7 +40,7 @@ raise from $16).
   - Two migrations share the version 202612090201, which the Supabase CLI refuses.
   - A companion's numbers in the hero text do not reach its record.
 - **Migration for the owner's database** (additive): `202612110101_check_turn_1_ask.sql`, applied only after a fresh full dump.
-- **Gates on the final code:** GATES_LINE
+- **Gates on the final code:** typecheck 0 errors; lint 0 problems; build OK; full suite 3,610 tests: 3,582 passed, 0 failed, 28 skipped (on 3914b52c). An earlier full run had one failure, `anthropic-providers-1`'s rule that only the endpoint helper names a door's host; the run's door now goes through that helper (24164bc9).
 - **Next:** the owner's answers to the report's «Needs the owner», including whether to play turns 40–50 into the mine
   (about $7).
 
