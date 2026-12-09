@@ -10,7 +10,7 @@ import { bandAt, bandLevel } from "./bands.ts";
 import { checkFight, fightLine, refusalOf, type FoeIn } from "./budget.ts";
 import { pushAward } from "./record.ts";
 import { earnedNote, progressIn, recordIn, writeRecord } from "./tool.ts";
-import { levelingOn, xpFor } from "./progress.ts";
+import { gameTurnOf, levelingOn, settleQuestBeats, xpFor } from "./progress.ts";
 
 type HpRow = { actorRef?: unknown; max?: unknown; ac?: unknown; cr?: unknown; homebrew?: unknown; attack?: unknown; dpr?: unknown; kind?: unknown };
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -49,6 +49,7 @@ export function fightXpAtEnd(shadow: ShadowState, ctx: ToolContext, encounterId:
   if (!levelingOn({ snapshot: shadow.snapshot, runtime: shadow.runtime })) return null;
   const record = recordIn(shadow);
   if (!record.fight || record.fight.encounterId !== encounterId) return null;
+  settleQuestBeats(record, shadow.snapshot.quests, gameTurnOf({ runtime: shadow.runtime }, ctx.input.operationId));
   const fight = record.fight;
   record.fight = null;
   const before = progressIn(shadow, ctx.input.operationId, record);

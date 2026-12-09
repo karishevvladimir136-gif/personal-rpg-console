@@ -249,3 +249,17 @@ test("the tool's schema: six actions; take is the card's", () => {
   assert.deepEqual(LEVEL_TOOL.parameters.properties.action.enum, ["award", "beat", "reach", "offer", "band", "take"]);
   assert.match(LEVEL_TOOL.description, /take/);
 });
+
+test("a beat reached through its closed quest is settled: marked, the XP lifted to its floor, so the XP after it counts", async () => {
+  const { settleQuestBeats } = await import("../src/lib/leveling/progress.ts");
+  const record = { ...emptyRecord(), xp: 535 };
+  record.beats = [{ key: "clear", title: "The mine cleared", level: 3, questId: "q", placeId: null, reachedTurn: null }];
+  assert.equal(settleQuestBeats(record, [{ id: "q", status: "active" }], 20), false);
+  assert.equal(settleQuestBeats(record, [{ id: "q", status: "complete" }], 24), true);
+  assert.equal(record.beats[0].reachedTurn, 24);
+  assert.equal(record.xp, 900);
+  assert.deepEqual(record.awards.at(-1), { turn: 24, xp: 365, kind: "beat", why: "The mine cleared" });
+  assert.equal(settleQuestBeats(record, [{ id: "q", status: "complete" }], 25), false, "once");
+  record.xp += 12;
+  assert.equal(at(record, 3).xp, 912, "the fight after it counts");
+});

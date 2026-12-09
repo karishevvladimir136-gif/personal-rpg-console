@@ -1,0 +1,112 @@
+{
+  "turn": 3,
+  "label": "award by tool",
+  "player": "With the scavengers gone, I go into the winch house. The pawl is jammed and the counterweight chain has jumped its sprocket. I knock the pawl free with the pick handle, lever the chain back onto the sprocket, hang the two loose weights back on the hook so they balance the cage, then test it by letting the empty cage down a few feet.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true,
+      "chip": "Time passes: 10 minutes"
+    },
+    {
+      "name": "upsert_place",
+      "ok": true,
+      "chip": "New place: the winch house"
+    },
+    {
+      "name": "item",
+      "action": "create",
+      "ok": true,
+      "chip": "Gained: Pick haft"
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "ask_check",
+      "ok": true
+    }
+  ],
+  "narration": "The winch house is a plank shed at the head of the main shaft. Inside is a wooden drum on an iron axle. A ratchet wheel sits at one end of the drum, and the pawl is rusted fast at an angle across its teeth. The counterweight chain has come off its sprocket. It hangs in a slack loop to the floor. Two iron weights lie against the wall where someone dropped them.\n\nThrough the open side of the shed, the cage rests on its keeps at the shaft mouth. Its rope to the drum is slack, so nothing is pulling on the drum now.\n\nA loose ash pick haft with no head lies on the bench among some oily rags. Rowan picks it up. Corwin comes in behind him and holds the torch high.\n\nRowan hits the pawl twice with the haft. On the second blow it squeals, comes free and drops back into the ratchet teeth the right way. When he turns the drum by hand, the ratchet clicks and holds.\n\nThe chain is harder. It is heavy iron, and the sprocket sits high on the axle. Rowan has to lift the loop up to the sprocket and work the links onto the teeth with the haft. The chain's own weight keeps pulling it back off. His wounded side pulls with every lift.",
+  "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 337,
+    "next": 900
+  },
+  "lootOwedLevel": 2.062,
+  "bar": {
+    "level": 2,
+    "earned": 2,
+    "xp": 337,
+    "next": 900,
+    "card": false
+  },
+  "sheet": {
+    "level": 2,
+    "maxHp": 15
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 49035,
+    "outputTokens": 4306,
+    "cacheReadTokens": 40894,
+    "costUsd": 0.13577
+  },
+  "askedCheck": {
+    "dc": null,
+    "id": "90883e87-2196-517a-b150-6ca77f85704d",
+    "kind": "skill",
+    "roll": {
+      "kind": "skill",
+      "skill": "Athletics",
+      "reason": "Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there",
+      "bonuses": [
+        {
+          "value": 2,
+          "source": "pick haft used as a lever"
+        }
+      ],
+      "formula": "1d20",
+      "actorRef": "53585870-4ed1-5b7e-b3fb-feb314aa815e",
+      "difficulty": "normal",
+      "visibility": "player"
+    },
+    "skill": "Athletics",
+    "reason": "Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there",
+    "actorId": "53585870-4ed1-5b7e-b3fb-feb314aa815e",
+    "addends": [
+      {
+        "kind": "sheet",
+        "basis": "sheet words: named +2 — Athletics",
+        "value": 2,
+        "source": "Athletics"
+      },
+      {
+        "kind": "fiction",
+        "value": 2,
+        "source": "pick haft used as a lever"
+      }
+    ],
+    "modifier": 4,
+    "actorName": "Rowan",
+    "advantage": "normal",
+    "difficulty": "normal",
+    "advantageReason": null
+  }
+}

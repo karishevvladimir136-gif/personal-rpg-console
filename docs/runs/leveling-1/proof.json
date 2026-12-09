@@ -1,0 +1,1127 @@
+{
+ "hero": "Rowan",
+ "counts": {
+  "turns": 26,
+  "levelCalls": 13,
+  "refused": [
+   "combat start: REFUSED: This fight is deadly beyond the band: 1,800 XP against the High of 800 for the band's level 3 and 2 in the party — ×2.25, past the owner's ×1.5."
+  ],
+  "fights": [
+   {
+    "rating": "low",
+    "xp": 50,
+    "band": 1,
+    "deliberate": false,
+    "strays": []
+   },
+   {
+    "rating": "moderate",
+    "xp": 300,
+    "band": 2,
+    "deliberate": false,
+    "strays": []
+   },
+   {
+    "rating": "deadly",
+    "xp": 1800,
+    "band": 3,
+    "deliberate": true,
+    "strays": []
+   },
+   {
+    "rating": "high",
+    "xp": 700,
+    "band": 3,
+    "deliberate": false,
+    "strays": [
+     "Pale Lurker: HP 22 is CR 1/8's (CR 3: 101–115)",
+     "Pale Lurker: 8 damage a round is CR 1/2's (CR 3: 21–26)"
+    ]
+   },
+   {
+    "rating": "low",
+    "xp": 25,
+    "band": 1,
+    "deliberate": false,
+    "strays": []
+   }
+  ],
+  "levelsTaken": [
+   {
+    "level": 2,
+    "turn": 19,
+    "die": "d10=8",
+    "gain": 10,
+    "picks": []
+   },
+   {
+    "level": 3,
+    "turn": 25,
+    "die": "d10=6",
+    "gain": 8,
+    "picks": [
+     "Subclass: Battle Master"
+    ]
+   }
+  ],
+  "bands": {
+   "d72b26fb-d27f-577c-97de-baa0efed50d0": {
+    "min": 1,
+    "max": 3,
+    "word": "a harbour town; trouble here is small",
+    "locked": 1
+   },
+   "2986da16-e4a3-582a-b02e-87a8f206a75f": {
+    "min": 2,
+    "max": 2,
+    "word": "the upper drift: scavengers",
+    "locked": 2
+   },
+   "20a7ca3c-d38f-541d-8c49-3170a7a037a4": {
+    "min": 3,
+    "max": 3,
+    "word": "the deep workings: a mine for a bigger crew",
+    "locked": 3
+   },
+   "d8800a41-6b3c-5833-b2a8-0e9d255bac6d": {
+    "min": 5,
+    "max": 5,
+    "word": "the old gallery: what the miners woke",
+    "locked": 5
+   }
+  },
+  "owedPath": [
+   [
+    "0",
+    1
+   ],
+   [
+    "0b",
+    1.083
+   ],
+   [
+    "1",
+    1.083
+   ],
+   [
+    "2",
+    1.083
+   ],
+   [
+    "3",
+    1.083
+   ],
+   [
+    "4",
+    1.15
+   ],
+   [
+    "5",
+    1.15
+   ],
+   [
+    "6",
+    1.15
+   ],
+   [
+    "7",
+    1.15
+   ],
+   [
+    "8",
+    1.65
+   ],
+   [
+    "9",
+    1.65
+   ],
+   [
+    "10",
+    1.65
+   ],
+   [
+    "11",
+    1.65
+   ],
+   [
+    "12",
+    1.65
+   ],
+   [
+    "13",
+    1.65
+   ],
+   [
+    "14",
+    2.408
+   ],
+   [
+    "15",
+    2.408
+   ],
+   [
+    "16",
+    2.475
+   ],
+   [
+    "16b",
+    2.475
+   ],
+   [
+    "17",
+    2.475
+   ],
+   [
+    "18",
+    2.475
+   ],
+   [
+    "19",
+    2.475
+   ],
+   [
+    "20",
+    2.475
+   ],
+   [
+    "21",
+    3
+   ],
+   [
+    "22",
+    3
+   ],
+   [
+    "23",
+    3.007
+   ]
+  ],
+  "finalSheet": {
+   "level": 3,
+   "maxHp": 30
+  }
+ },
+ "turns": [
+  {
+   "turn": "0",
+   "player": "We sign on at Gullhaven to look into the Greywater Mine.",
+   "place": "the Quay",
+   "receipts": [
+    {
+     "call": "level band",
+     "ok": true,
+     "said": "Band set. Gullhaven: band 1–3 (locks at 1 on the first visit) — «a harbour town; trouble here is small»; about the party's measure.",
+     "player": null
+    },
+    {
+     "call": "level band",
+     "ok": true,
+     "said": "Band set. the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+     "player": null
+    },
+    {
+     "call": "level band",
+     "ok": true,
+     "said": "Band set. the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word).",
+     "player": null
+    },
+    {
+     "call": "level band",
+     "ok": true,
+     "said": "Band set. the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger.",
+     "player": null
+    },
+    {
+     "call": "level beat",
+     "ok": true,
+     "said": "Beat «The black stope (level 2's climax)» planned: it grants level 2 (the pace has level 2 around turn 30; now turn 1). Open beats for levels: 2.",
+     "player": null
+    },
+    {
+     "call": "level beat",
+     "ok": true,
+     "said": "Beat «The mine cleared (the contract closed)» planned: it grants level 3 (the pace has level 3 around turn 70; now turn 1). Open beats for levels: 2, 3.",
+     "player": null
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 0/300; level 2 comes when the bar fills (no beat planned for it). Turn 1, 1 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "No beats planned: plan them with level beat (a level's climax, a closed quest, a realm's turn) — the pace to the cap 12: 2 ~turn 30, 3 ~turn 70, 4 ~turn 140, 5 ~turn 220.",
+    "No band at Wayside square: give a place its own band when you plan it (level band; a realm's peril and a level's depth say how hard) — it never follows the party."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 0,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 2
+   },
+   "lootOwedLevel": 1,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "0b",
+   "player": "A tough on the quay tries for my purse.",
+   "place": "the Quay",
+   "receipts": [
+    {
+     "call": "combat start",
+     "ok": true,
+     "said": "Budget: 50 XP against the band's level 1 for 2 (low 100 / moderate 150 / high 200): low. Combat begins: Rowan, Corwin Hale, Quay Tough, Quay Tough's Mate",
+     "player": "Combat: Rowan, Corwin Hale, Quay Tough, Quay Tough's Mate",
+     "budget": {
+      "xp": 50,
+      "low": 100,
+      "high": 200,
+      "rating": "low",
+      "moderate": 150,
+      "bandLevel": 1,
+      "partySize": 2
+     }
+    },
+    {
+     "call": "combat end",
+     "ok": true,
+     "said": "Combat ends: victory. Card: 1 rounds, dealt 0, taken 0 XP: 50 for the fight, 25 each (2 in the party); the bar 25/300.",
+     "player": "Combat over: victory · Card: 1 rounds, dealt 0, taken 0 · +25 experience"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 0/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 2, 2 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: Gullhaven: band 1–3 (locked 1) — «a harbour town; trouble here is small»; about the party's measure."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 25,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 3
+   },
+   "lootOwedLevel": 1.083,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "1",
+   "player": "We climb down the adit, torch lit.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 25/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 3, 3 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: Gullhaven: band 1–3 (locked 1) — «a harbour town; trouble here is small»; about the party's measure."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 25,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 4
+   },
+   "lootOwedLevel": 1.083,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "2",
+   "player": "East along the drift.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 25/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 4, 4 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 25,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 5
+   },
+   "lootOwedLevel": 1.083,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "3",
+   "player": "I try the door on the left.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 25/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 5, 5 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 25,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 6
+   },
+   "lootOwedLevel": 1.083,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "4",
+   "player": "I pick the lock.",
+   "place": "the Upper Drift",
+   "receipts": [
+    {
+     "call": "level award",
+     "ok": true,
+     "said": "+20 XP (The store's lock, picked); the bar: 45/300.",
+     "player": "+20 experience — The store's lock, picked"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 25/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 6, 6 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 45,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 7
+   },
+   "lootOwedLevel": 1.15,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "5",
+   "player": "Into the store.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 45/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 7, 7 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 45,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 8
+   },
+   "lootOwedLevel": 1.15,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "6",
+   "player": "Back to the drift, and on east.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 45/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 8, 8 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 45,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 9
+   },
+   "lootOwedLevel": 1.15,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "7",
+   "player": "Round the bend, quietly.",
+   "place": "the Upper Drift",
+   "receipts": [
+    {
+     "call": "combat start",
+     "ok": true,
+     "said": "Budget: 300 XP against the band's level 2 for 2 (low 200 / moderate 300 / high 400): moderate. Against the party's own level 1: deadly. Combat begins: Rowan, Corwin Hale, Scavenger, Scavenger Lookout",
+     "player": "Combat: Rowan, Corwin Hale, Scavenger, Scavenger Lookout",
+     "budget": {
+      "xp": 300,
+      "low": 200,
+      "high": 400,
+      "rating": "moderate",
+      "moderate": 300,
+      "bandLevel": 2,
+      "partySize": 2
+     }
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 45/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 9, 9 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 45,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 10
+   },
+   "lootOwedLevel": 1.15,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "8",
+   "player": "We fight them.",
+   "place": "the Upper Drift",
+   "receipts": [
+    {
+     "call": "combat end",
+     "ok": true,
+     "said": "Combat ends: victory. Card: 1 rounds, dealt 0, taken 0 XP: 300 for the fight, 150 each (2 in the party); the bar 195/300.",
+     "player": "Combat over: victory · Card: 1 rounds, dealt 0, taken 0 · +150 experience"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 45/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 10, 10 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 195,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 11
+   },
+   "lootOwedLevel": 1.65,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "9",
+   "player": "Into the gallery.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 195/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 11, 11 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 195,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 12
+   },
+   "lootOwedLevel": 1.65,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "10",
+   "player": "The door to the north.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 195/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 12, 12 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 195,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 13
+   },
+   "lootOwedLevel": 1.65,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "11",
+   "player": "Down the winze ladder.",
+   "place": "the Deep Workings",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 195/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 13, 13 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 195,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 14
+   },
+   "lootOwedLevel": 1.65,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "12",
+   "player": "Along the low passage.",
+   "place": "the Deep Workings",
+   "receipts": [
+    {
+     "call": "combat start",
+     "ok": false,
+     "said": "REFUSED: This fight is deadly beyond the band: 1,800 XP against the High of 800 for the band's level 3 and 2 in the party — ×2.25, past the owner's ×1.5.",
+     "player": null
+    },
+    {
+     "call": "combat start (deliberate)",
+     "ok": true,
+     "said": "Budget: 1,800 XP against the band's level 3 for 2 (low 300 / moderate 450 / high 800): deadly (×2.25 the High), deliberate. Against the party's own level 1: deadly. Combat begins: Rowan, Corwin Hale, The Pale Matron",
+     "player": "Combat: Rowan, Corwin Hale, The Pale Matron",
+     "budget": {
+      "xp": 1800,
+      "low": 300,
+      "high": 800,
+      "rating": "deadly",
+      "moderate": 450,
+      "bandLevel": 3,
+      "partySize": 2,
+      "deliberate": true
+     }
+    },
+    {
+     "call": "combat end",
+     "ok": true,
+     "said": "Combat ends: escape. Card: 1 rounds, dealt 0, taken 0 No XP: the party escaped.",
+     "player": "Combat over: escape · Card: 1 rounds, dealt 0, taken 0"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 195/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 14, 14 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 195,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 15
+   },
+   "lootOwedLevel": 1.65,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "13",
+   "player": "Into the stope, carefully.",
+   "place": "the Deep Workings",
+   "receipts": [
+    {
+     "call": "combat start",
+     "ok": true,
+     "said": "Budget: 700 XP against the band's level 3 for 2 (low 300 / moderate 450 / high 800): high. Against the party's own level 1: deadly. Homebrew strays from its CR (kept — say so if it is meant): Pale Lurker: HP 22 is CR 1/8's (CR 3: 101–115); Pale Lurker: 8 damage a round is CR 1/2's (CR 3: 21–26). Combat begins: Rowan, Corwin Hale, Pale Lurker",
+     "player": "Combat: Rowan, Corwin Hale, Pale Lurker",
+     "budget": {
+      "xp": 700,
+      "low": 300,
+      "high": 800,
+      "rating": "high",
+      "strays": [
+       "Pale Lurker: HP 22 is CR 1/8's (CR 3: 101–115)",
+       "Pale Lurker: 8 damage a round is CR 1/2's (CR 3: 21–26)"
+      ],
+      "moderate": 450,
+      "bandLevel": 3,
+      "partySize": 2
+     }
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 195/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 15, 15 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 195,
+    "next": 300,
+    "mode": "beat",
+    "turnsAtLevel": 16
+   },
+   "lootOwedLevel": 1.65,
+   "card": null,
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "14",
+   "player": "We fight the pale thing.",
+   "place": "the Deep Workings",
+   "receipts": [
+    {
+     "call": "combat end",
+     "ok": true,
+     "said": "Combat ends: victory. Card: 1 rounds, dealt 0, taken 0 XP: 700 for the fight, 350 each (2 in the party); the bar 299/300.",
+     "player": "Combat over: victory · Card: 1 rounds, dealt 0, taken 0 · +350 experience"
+    },
+    {
+     "call": "level reach",
+     "ok": true,
+     "said": "Beat «The black stope (level 2's climax)» reached (turn 16; 16 turns at level 1, the pace ~30: early). Level 2 is earned: the player's «Level up» card waits until they press it (a rest, a quiet beat — their choice). Give it the level's features and choices with level offer; narrate nothing of the level-up until they take it.",
+     "player": "Level 2 is earned"
+    },
+    {
+     "call": "level offer",
+     "ok": true,
+     "said": "The «Level up» card for level 2 now shows 2 feature(s) and 0 choice(s); the player takes it when they choose.",
+     "player": null
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1; XP 195/300; level 2 comes by its beat («The black stope (level 2's climax)»); the bar holds one short of it until then. Turn 16, 16 turns at this level (the pace ~30: early). Small awards (level award): up to 25 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): black-stope «The black stope (level 2's climax)» → level 2; clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 2,
+    "xp": 545,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 17
+   },
+   "lootOwedLevel": 2.408,
+   "card": {
+    "con": 2,
+    "level": 2,
+    "hitDie": 10,
+    "choices": [],
+    "features": [
+     "Action Surge (one use per rest)",
+     "Tactical Mind"
+    ]
+   },
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "15",
+   "player": "Down the rope.",
+   "place": "the Old Gallery",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1, level 2 earned and waiting on the player's card; XP 545/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 17, 17 turns at this level (the pace ~30: early). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 2,
+    "xp": 545,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 18
+   },
+   "lootOwedLevel": 2.408,
+   "card": {
+    "con": 2,
+    "level": 2,
+    "hitDie": 10,
+    "choices": [],
+    "features": [
+     "Action Surge (one use per rest)",
+     "Tactical Mind"
+    ]
+   },
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "16",
+   "player": "We look round the old gallery.",
+   "place": "the Old Gallery",
+   "receipts": [
+    {
+     "call": "level award",
+     "ok": true,
+     "said": "+40 XP (The miners' last message, read); the bar: 585/900.",
+     "player": "+40 experience — The miners' last message, read"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1, level 2 earned and waiting on the player's card; XP 545/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 18, 18 turns at this level (the pace ~30: on time). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 1,
+    "earned": 2,
+    "xp": 585,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 19
+   },
+   "lootOwedLevel": 2.475,
+   "card": {
+    "con": 2,
+    "level": 2,
+    "hitDie": 10,
+    "choices": [],
+    "features": [
+     "Action Surge (one use per rest)",
+     "Tactical Mind"
+    ]
+   },
+   "sheet": {
+    "level": 1,
+    "maxHp": 12
+   }
+  },
+  {
+   "turn": "16b",
+   "player": "⬆ Level up: 2",
+   "place": "the Old Gallery",
+   "receipts": [
+    {
+     "call": "level take",
+     "id": "level-up:2",
+     "ok": true,
+     "said": "Rowan takes level 2: hit points +10 (d10 rolled 8 + 2, now 22); on the sheet: Lv 2 — Action Surge (one use per rest); Lv 2 — Tactical Mind.",
+     "player": "Rowan: level 2 · hit points +10 (d10: 8 + 2 Con) — 22"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 1, level 2 earned and waiting on the player's card; XP 585/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 19, 19 turns at this level (the pace ~30: on time). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 585,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 1
+   },
+   "lootOwedLevel": 2.475,
+   "card": null,
+   "sheet": {
+    "level": 2,
+    "maxHp": 22
+   }
+  },
+  {
+   "turn": "17",
+   "player": "Back up the rope.",
+   "place": "the Deep Workings",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 2; XP 585/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 20, 1 turns at this level (the pace ~40: early). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 585,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 2
+   },
+   "lootOwedLevel": 2.475,
+   "card": null,
+   "sheet": {
+    "level": 2,
+    "maxHp": 22
+   }
+  },
+  {
+   "turn": "18",
+   "player": "Back to the ladder.",
+   "place": "the Deep Workings",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 2; XP 585/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 21, 2 turns at this level (the pace ~40: early). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 585,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 3
+   },
+   "lootOwedLevel": 2.475,
+   "card": null,
+   "sheet": {
+    "level": 2,
+    "maxHp": 22
+   }
+  },
+  {
+   "turn": "19",
+   "player": "Up the ladder.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 2; XP 585/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 22, 3 turns at this level (the pace ~40: early). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word).",
+    "Beyond it: the Old Gallery: band 5 — «the old gallery: what the miners woke»; deadly for this party — foreshadow it before they go in (rumours, the danger lens, a companion's line, bodies at the door); if they go in, it is as dangerous as it is, they may lose and come back stronger."
+   ],
+   "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 585,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 4
+   },
+   "lootOwedLevel": 2.475,
+   "card": null,
+   "sheet": {
+    "level": 2,
+    "maxHp": 22
+   }
+  },
+  {
+   "turn": "20",
+   "player": "Back to the adit — that spoil heap by the wall bothers me.",
+   "place": "the Upper Drift",
+   "receipts": [],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 2; XP 585/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 23, 4 turns at this level (the pace ~40: early). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; about the party's measure.",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 585,
+    "next": 900,
+    "mode": "beat",
+    "turnsAtLevel": 5
+   },
+   "lootOwedLevel": 2.475,
+   "card": null,
+   "sheet": {
+    "level": 2,
+    "maxHp": 22
+   }
+  },
+  {
+   "turn": "21",
+   "player": "Back to Gullhaven to collect.",
+   "place": "Gullhaven",
+   "receipts": [
+    {
+     "call": "level offer",
+     "ok": true,
+     "said": "The «Level up» card for level 3 now shows 1 feature(s) and 1 choice(s); the player takes it when they choose.",
+     "player": null
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 2; XP 585/900; level 3 comes by its beat («The mine cleared (the contract closed)»); the bar holds one short of it until then. Turn 24, 5 turns at this level (the pace ~40: early). Small awards (level award): up to 50 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "Beats ahead (DM-only): clear-mine «The mine cleared (the contract closed)» → level 3. Mark one reached with level reach when the story gets there.",
+    "Band here: the Upper Drift: band 2 — «the upper drift: scavengers»; about the party's measure.",
+    "Beyond it: the Deep Workings: band 3 — «the deep workings: a mine for a bigger crew»; hard for this party — let the fiction warn them (signs, a wary word)."
+   ],
+   "progress": {
+    "level": 2,
+    "earned": 3,
+    "xp": 900,
+    "next": 2700,
+    "mode": "xp",
+    "turnsAtLevel": 6
+   },
+   "lootOwedLevel": 3,
+   "card": {
+    "con": 2,
+    "level": 3,
+    "hitDie": 10,
+    "choices": [
+     {
+      "label": "Subclass",
+      "options": [
+       "Champion",
+       "Battle Master",
+       "Eldritch Knight"
+      ]
+     }
+    ],
+    "features": [
+     "Fighter subclass"
+    ]
+   },
+   "sheet": {
+    "level": 2,
+    "maxHp": 22
+   }
+  },
+  {
+   "turn": "22",
+   "player": "⬆ Level up: 3 · Subclass: Battle Master",
+   "place": "Gullhaven",
+   "receipts": [
+    {
+     "call": "level take",
+     "id": "level-up:3",
+     "ok": true,
+     "said": "Rowan takes level 3: hit points +8 (d10 rolled 6 + 2, now 30); on the sheet: Lv 3 — Fighter subclass; Lv 3 — Subclass: Battle Master.",
+     "player": "Rowan: level 3 · hit points +8 (d10: 6 + 2 Con) — 30"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 2, level 3 earned and waiting on the player's card; XP 900/2700; level 4 comes when the bar fills (no beat planned for it). Turn 25, 6 turns at this level (the pace ~40: early). Small awards (level award): up to 75 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "No beats planned: plan them with level beat (a level's climax, a closed quest, a realm's turn) — the pace to the cap 12: 3 ~turn 70, 4 ~turn 140, 5 ~turn 220, 6 ~turn 320.",
+    "Band here: Gullhaven: band 1–3 (locked 1) — «a harbour town; trouble here is small»; easy for this party now — say so in the fiction (they have outgrown it; that is the reward)."
+   ],
+   "progress": {
+    "level": 3,
+    "earned": 3,
+    "xp": 900,
+    "next": 2700,
+    "mode": "xp",
+    "turnsAtLevel": 1
+   },
+   "lootOwedLevel": 3,
+   "card": null,
+   "sheet": {
+    "level": 3,
+    "maxHp": 30
+   }
+  },
+  {
+   "turn": "23",
+   "player": "We walk the quay again.",
+   "place": "the Quay",
+   "receipts": [
+    {
+     "call": "combat start",
+     "ok": true,
+     "said": "Budget: 25 XP against the band's level 1 for 2 (low 100 / moderate 150 / high 200): low. Against the party's own level 3: low. Combat begins: Rowan, Corwin Hale, Quay Tough's Cousin",
+     "player": "Combat: Rowan, Corwin Hale, Quay Tough's Cousin",
+     "budget": {
+      "xp": 25,
+      "low": 100,
+      "high": 200,
+      "rating": "low",
+      "moderate": 150,
+      "bandLevel": 1,
+      "partySize": 2
+     }
+    },
+    {
+     "call": "combat end",
+     "ok": true,
+     "said": "Combat ends: victory. Card: 1 rounds, dealt 0, taken 0 XP: 25 for the fight, 12 each (2 in the party); the bar 912/2700.",
+     "player": "Combat over: victory · Card: 1 rounds, dealt 0, taken 0 · +12 experience"
+    }
+   ],
+   "context": [
+    "The level (yours; the player sees a bar and, when earned, a «Level up» card): Rowan level 3; XP 900/2700; level 4 comes when the bar fills (no beat planned for it). Turn 26, 1 turns at this level (the pace ~70: early). Small awards (level award): up to 75 XP a turn; fights give their stat blocks' XP at combat end — give cr on the hp rows.",
+    "No beats planned: plan them with level beat (a level's climax, a closed quest, a realm's turn) — the pace to the cap 12: 4 ~turn 140, 5 ~turn 220, 6 ~turn 320, 7 ~turn 420.",
+    "Band here: Gullhaven: band 1–3 (locked 1) — «a harbour town; trouble here is small»; easy for this party now — say so in the fiction (they have outgrown it; that is the reward)."
+   ],
+   "progress": {
+    "level": 3,
+    "earned": 3,
+    "xp": 912,
+    "next": 2700,
+    "mode": "xp",
+    "turnsAtLevel": 2
+   },
+   "lootOwedLevel": 3.007,
+   "card": null,
+   "sheet": {
+    "level": 3,
+    "maxHp": 30
+   }
+  }
+ ]
+}

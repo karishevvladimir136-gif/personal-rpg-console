@@ -12,7 +12,7 @@
 import type { JsonObject } from "../gameplay/contracts.ts";
 import type { Entity, Quest } from "../persistence/contracts.ts";
 import { isFifthEdition } from "../live2d/battle/rules-5e.ts";
-import { recordOf, storedRecord, type BeatRecord, type LevelingRecord } from "./record.ts";
+import { pushAward, recordOf, storedRecord, type BeatRecord, type LevelingRecord } from "./record.ts";
 import { OVERDUE_FACTOR, paceTurns } from "./pace.ts";
 import { MAX_LEVEL, XP_FOR_LEVEL } from "./tables.ts";
 
@@ -72,6 +72,19 @@ export function beatReached(beat: BeatRecord, quests: readonly Pick<Quest, "id" 
   return beat.reachedTurn !== null || (!!beat.questId && quests.some((quest) => quest.id === beat.questId && quest.status === "complete"));
 }
 export const xpFor = (level: number) => XP_FOR_LEVEL[Math.max(1, Math.min(MAX_LEVEL, level))];
+/** A beat reached through its quest (completed) and not yet marked: marked now on `turn`, the XP lifted to its level's
+ * floor and the lift logged — so the XP after it counts from there (true when the record changed). */
+export function settleQuestBeats(record: LevelingRecord, quests: readonly Pick<Quest, "id" | "status">[], turn: number): boolean {
+  let changed = false;
+  for (const beat of record.beats) {
+    if (beat.reachedTurn !== null || !beatReached(beat, quests)) continue;
+    beat.reachedTurn = turn;
+    const lift = Math.max(0, xpFor(Math.min(beat.level, record.cap)) - record.xp);
+    if (lift) { record.xp += lift; pushAward(record, { turn, xp: lift, kind: "beat", why: beat.title }); }
+    changed = true;
+  }
+  return changed;
+}
 /** The level the XP alone reaches on the ladder. */
 export const levelAtXp = (xp: number) => { let level = 1; while (level < MAX_LEVEL && xp >= XP_FOR_LEVEL[level + 1]) level++; return level; };
 

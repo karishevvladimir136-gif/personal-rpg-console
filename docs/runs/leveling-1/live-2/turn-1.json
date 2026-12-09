@@ -1,0 +1,70 @@
+{
+  "turn": 1,
+  "label": "level-up narrated",
+  "player": "⬆ Level up: 2",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "id": "level-up:2",
+      "name": "level",
+      "action": "take",
+      "ok": true,
+      "args": {
+        "level": 2,
+        "picks": [],
+        "action": "take"
+      },
+      "said": "Rowan takes level 2: hit points +3 (d10 rolled 1 + 2, now 15); on the sheet: Lv 2 — Action Surge (one use per rest); Lv 2 — Tactical Mind.",
+      "chip": "Rowan: level 2 · hit points +3 (d10: 1 + 2 Con) — 15"
+    },
+    {
+      "name": "advance_time",
+      "ok": true,
+      "chip": "Time passes: 5 minutes"
+    },
+    {
+      "name": "upsert_character",
+      "ok": true
+    },
+    {
+      "name": "note_character",
+      "ok": true
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "Rowan stands still in the smoke-dark and lets his breathing slow. His arms feel steady now. The weight of the fight sits differently in him. He feels he could push past his tiredness once more if he had to, and he sees the stope more clearly: where the walls narrow, where the floor drops, where a thing could come from.\n\nCorwin sits on the rail with his torch across his knees. The flame leans toward the shaft. Cold air still rises out of it, steady, like breath. The frayed rope at the lip sways a little in that air. Nothing climbs it.\n\nCorwin looks at the dark hole and then at Rowan.\n\n\"It went down. It did not die,\" he says. \"We can go back up and tell them what we saw, and let them decide what the contract is worth now. Or we look over that edge while it is hurt. I don't like either one. Which do you want?\"\n\nThe stope is quiet. The torch has a good while left in it.",
+  "progress": {
+    "level": 2,
+    "earned": 2,
+    "xp": 300,
+    "next": 900
+  },
+  "lootOwedLevel": 2,
+  "bar": {
+    "level": 2,
+    "earned": 2,
+    "xp": 300,
+    "next": 900,
+    "card": false
+  },
+  "sheet": {
+    "level": 2,
+    "maxHp": 15
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 47669,
+    "outputTokens": 1828,
+    "cacheReadTokens": 40373,
+    "costUsd": 0.08139
+  },
+  "askedCheck": null
+}

@@ -1,0 +1,726 @@
+{
+  "stage": "LEVELING_1 Part 4 item 8",
+  "scenario": "second",
+  "maxOutput": 12000,
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "pinned": {
+    "order": [
+      "anthropic"
+    ],
+    "allow_fallbacks": false
+  },
+  "cap": 2.3,
+  "keyBefore": {
+    "limit": null,
+    "limitRemaining": null
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "label": "level-up narrated",
+      "player": "⬆ Level up: 2",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "id": "level-up:2",
+          "name": "level",
+          "action": "take",
+          "ok": true,
+          "args": {
+            "level": 2,
+            "picks": [],
+            "action": "take"
+          },
+          "said": "Rowan takes level 2: hit points +3 (d10 rolled 1 + 2, now 15); on the sheet: Lv 2 — Action Surge (one use per rest); Lv 2 — Tactical Mind.",
+          "chip": "Rowan: level 2 · hit points +3 (d10: 1 + 2 Con) — 15"
+        },
+        {
+          "name": "advance_time",
+          "ok": true,
+          "chip": "Time passes: 5 minutes"
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "note_character",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "Rowan stands still in the smoke-dark and lets his breathing slow. His arms feel steady now. The weight of the fight sits differently in him. He feels he could push past his tiredness once more if he had to, and he sees the stope more clearly: where the walls narrow, where the floor drops, where a thing could come from.\n\nCorwin sits on the rail with his torch across his knees. The flame leans toward the shaft. Cold air still rises out of it, steady, like breath. The frayed rope at the lip sways a little in that air. Nothing climbs it.\n\nCorwin looks at the dark hole and then at Rowan.\n\n\"It went down. It did not die,\" he says. \"We can go back up and tell them what we saw, and let them decide what the contract is worth now. Or we look over that edge while it is hurt. I don't like either one. Which do you want?\"\n\nThe stope is quiet. The torch has a good while left in it.",
+      "progress": {
+        "level": 2,
+        "earned": 2,
+        "xp": 300,
+        "next": 900
+      },
+      "lootOwedLevel": 2,
+      "bar": {
+        "level": 2,
+        "earned": 2,
+        "xp": 300,
+        "next": 900,
+        "card": false
+      },
+      "sheet": {
+        "level": 2,
+        "maxHp": 15
+      },
+      "usage": {
+        "requests": 1,
+        "inputTokens": 47669,
+        "outputTokens": 1828,
+        "cacheReadTokens": 40373,
+        "costUsd": 0.08139
+      },
+      "askedCheck": null
+    },
+    {
+      "turn": 2,
+      "label": "fight within budget",
+      "player": "No talking — we charge them before he can shoot. I go for the tall one with the crossbow; Corwin shoots the heavy man.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "roll",
+          "ok": true,
+          "chip": "Initiative: the charge down the rails: 5"
+        },
+        {
+          "name": "roll",
+          "ok": true,
+          "chip": "Corwin Hale: Initiative: Corwin: 8"
+        },
+        {
+          "name": "roll",
+          "ok": true
+        },
+        {
+          "name": "roll",
+          "ok": true
+        },
+        {
+          "name": "roll",
+          "ok": true
+        },
+        {
+          "name": "combat",
+          "action": "start",
+          "ok": true,
+          "args": {
+            "hp": [
+              {
+                "ac": 12,
+                "cr": "1/8",
+                "max": 11,
+                "kind": "scavenger with a crossbow",
+                "current": 11,
+                "actorRef": "tall",
+                "moveMaxFeet": 30
+              },
+              {
+                "ac": 12,
+                "cr": "1/8",
+                "max": 11,
+                "kind": "heavy scavenger",
+                "current": 11,
+                "actorRef": "heavy",
+                "moveMaxFeet": 30
+              },
+              {
+                "ac": 12,
+                "cr": "1/8",
+                "max": 11,
+                "kind": "scavenger with a knife",
+                "current": 11,
+                "actorRef": "knife",
+                "moveMaxFeet": 30
+              }
+            ],
+            "grid": {
+              "cols": 16,
+              "rows": 8
+            },
+            "action": "start",
+            "ambient": "dark",
+            "summary": "Scavengers looting the dead miners' gear in the Upper Drift; Rowan charges down the rails, Corwin shoots from the ladder foot.",
+            "placements": [
+              {
+                "x": 2,
+                "y": 4,
+                "side": "party",
+                "actorRef": "Rowan",
+                "initiative": 5
+              },
+              {
+                "x": 1,
+                "y": 5,
+                "side": "party",
+                "actorRef": "Corwin Hale",
+                "initiative": 8
+              },
+              {
+                "x": 10,
+                "y": 3,
+                "side": "foe",
+                "actorRef": "tall",
+                "initiative": 8
+              },
+              {
+                "x": 10,
+                "y": 5,
+                "side": "foe",
+                "actorRef": "heavy",
+                "initiative": 9
+              },
+              {
+                "x": 11,
+                "y": 4,
+                "side": "foe",
+                "actorRef": "knife",
+                "initiative": 11
+              }
+            ]
+          },
+          "said": "Budget: 75 XP against the band's level 2 for 2 (low 200 / moderate 300 / high 400): low. Combat begins: Scavenger with a knife (11), Heavy scavenger (9), Corwin Hale (8), Tall scavenger (8), Rowan (5)",
+          "chip": "Combat: Rowan, Corwin Hale, Tall scavenger, Heavy scavenger, Scavenger with a knife"
+        },
+        {
+          "name": "combat",
+          "action": "feature",
+          "ok": true,
+          "args": {
+            "op": "add",
+            "key": "brazier",
+            "kind": "light",
+            "cells": [
+              [
+                12,
+                5
+              ]
+            ],
+            "label": "brazier by the handcart",
+            "action": "feature",
+            "radiusFeet": 15,
+            "dimRadiusFeet": 30
+          },
+          "said": "Feature added: brazier by the handcart (light, 1 cells)"
+        },
+        {
+          "name": "combat",
+          "action": "feature",
+          "ok": true,
+          "args": {
+            "op": "add",
+            "key": "torch",
+            "kind": "light",
+            "cells": [
+              [
+                1,
+                5
+              ]
+            ],
+            "label": "Corwin's torch",
+            "action": "feature",
+            "radiusFeet": 20,
+            "dimRadiusFeet": 40
+          },
+          "said": "Feature added: Corwin's torch (light, 1 cells)"
+        },
+        {
+          "name": "combat",
+          "action": "feature",
+          "ok": true,
+          "args": {
+            "op": "add",
+            "key": "handcart",
+            "kind": "cover",
+            "cells": [
+              [
+                12,
+                3
+              ],
+              [
+                12,
+                4
+              ]
+            ],
+            "cover": "half",
+            "label": "handcart piled with miners' gear",
+            "action": "feature"
+          },
+          "said": "Feature added: handcart piled with miners' gear (cover, 2 cells)"
+        },
+        {
+          "name": "combat",
+          "action": "move",
+          "ok": true,
+          "args": {
+            "x": 5,
+            "y": 4,
+            "action": "move",
+            "actorRef": "knife"
+          },
+          "said": "Scavenger with a knife moves to (5, 4): 30 ft, 0 ft left"
+        },
+        {
+          "name": "combat",
+          "action": "next_turn",
+          "ok": true,
+          "args": {
+            "action": "next_turn"
+          },
+          "said": "Round 1: Heavy scavenger acts",
+          "chip": "Round 1 · Heavy scavenger to act"
+        },
+        {
+          "name": "combat",
+          "action": "move",
+          "ok": true,
+          "args": {
+            "x": 4,
+            "y": 5,
+            "action": "move",
+            "actorRef": "heavy"
+          },
+          "said": "Heavy scavenger moves to (4, 5): 30 ft, 0 ft left"
+        },
+        {
+          "name": "combat",
+          "action": "next_turn",
+          "ok": true,
+          "args": {
+            "action": "next_turn"
+          },
+          "said": "Round 1: Corwin Hale acts",
+          "chip": "Round 1 · Corwin Hale to act"
+        },
+        {
+          "name": "combat",
+          "action": "attack",
+          "ok": true,
+          "args": {
+            "action": "attack",
+            "damage": "1d8+3",
+            "ranged": true,
+            "reason": "Corwin: longbow at the heavy man",
+            "actorRef": "Corwin Hale",
+            "targetRef": "heavy",
+            "damageType": "piercing",
+            "attackBonus": 5
+          },
+          "said": "Corwin Hale attacks Heavy scavenger: 16 vs AC 12 — hit, 8 piercing damage; Heavy scavenger HP 11 → 3/11 (bloodied). Narrate it.",
+          "chip": "Corwin Hale → Heavy scavenger: 16 vs AC 12 · hit, 8 damage"
+        },
+        {
+          "name": "combat",
+          "action": "next_turn",
+          "ok": true,
+          "args": {
+            "action": "next_turn"
+          },
+          "said": "Round 1: Tall scavenger acts",
+          "chip": "Round 1 · Tall scavenger to act"
+        },
+        {
+          "name": "combat",
+          "action": "attack",
+          "ok": true,
+          "args": {
+            "action": "attack",
+            "damage": "1d8+1",
+            "ranged": true,
+            "reason": "Tall scavenger: crossbow at Rowan",
+            "actorRef": "tall",
+            "targetRef": "Rowan",
+            "damageType": "piercing",
+            "attackBonus": 3
+          },
+          "said": "Tall scavenger attacks Rowan: 17 vs AC 11 — hit, 8 piercing damage; Rowan HP 15 → 7/15 (bloodied). Narrate it.",
+          "chip": "Tall scavenger → Rowan: 17 vs AC 11 · hit, 8 damage"
+        },
+        {
+          "name": "combat",
+          "action": "next_turn",
+          "ok": true,
+          "args": {
+            "action": "next_turn"
+          },
+          "said": "Round 1: Rowan acts",
+          "chip": "Round 1 · Rowan to act"
+        },
+        {
+          "name": "resource",
+          "ok": true
+        },
+        {
+          "name": "item",
+          "action": "consume",
+          "ok": true,
+          "chip": "Corwin Hale uses: Arrows, 19 left"
+        },
+        {
+          "name": "item",
+          "action": "consume",
+          "ok": true,
+          "chip": "Tall scavenger uses: Crossbow bolts, 11 left"
+        },
+        {
+          "name": "combat",
+          "action": "intent",
+          "ok": true,
+          "args": {
+            "text": "Reloading the crossbow behind the handcart for another shot.",
+            "action": "intent",
+            "actorRef": "tall",
+            "noticedByRef": "Rowan"
+          },
+          "said": "Tall scavenger intends: Reloading the crossbow behind the handcart for another shot. (noticed by Rowan)",
+          "chip": "Rowan notices: Tall scavenger — Reloading the crossbow behind the handcart for another shot."
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "finish_turn",
+          "ok": false,
+          "said": "REFUSED: The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+        }
+      ],
+      "narration": "Rowan breaks into a run along the rails. His boots ring on the iron. Corwin stops at the foot of the ladder, plants his feet and nocks an arrow.\n\nCorwin's arrow struck home. The heavy man has lost much of his strength, but he is still on his feet with the bar in his hands. He is bloodied, not out of the fight.\n\nRound one has reached Rowan's turn and stops here. The knife man is in front of him on the rails. The wounded heavy man is on his left. The crossbowman is reloading behind the handcart.",
+      "progress": {
+        "level": 2,
+        "earned": 2,
+        "xp": 300,
+        "next": 900
+      },
+      "lootOwedLevel": 2,
+      "bar": {
+        "level": 2,
+        "earned": 2,
+        "xp": 300,
+        "next": 900,
+        "card": false
+      },
+      "sheet": {
+        "level": 2,
+        "maxHp": 15
+      },
+      "usage": {
+        "requests": 10,
+        "inputTokens": 546217,
+        "outputTokens": 10480,
+        "cacheReadTokens": 527708,
+        "costUsd": 0.40895
+      },
+      "askedCheck": null
+    },
+    {
+      "turn": 3,
+      "label": "award by tool",
+      "player": "With the scavengers gone, I go into the winch house. The pawl is jammed and the counterweight chain has jumped its sprocket. I knock the pawl free with the pick handle, lever the chain back onto the sprocket, hang the two loose weights back on the hook so they balance the cage, then test it by letting the empty cage down a few feet.",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "advance_time",
+          "ok": true,
+          "chip": "Time passes: 10 minutes"
+        },
+        {
+          "name": "upsert_place",
+          "ok": true,
+          "chip": "New place: the winch house"
+        },
+        {
+          "name": "item",
+          "action": "create",
+          "ok": true,
+          "chip": "Gained: Pick haft"
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "upsert_character",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "ask_check",
+          "ok": true
+        }
+      ],
+      "narration": "The winch house is a plank shed at the head of the main shaft. Inside is a wooden drum on an iron axle. A ratchet wheel sits at one end of the drum, and the pawl is rusted fast at an angle across its teeth. The counterweight chain has come off its sprocket. It hangs in a slack loop to the floor. Two iron weights lie against the wall where someone dropped them.\n\nThrough the open side of the shed, the cage rests on its keeps at the shaft mouth. Its rope to the drum is slack, so nothing is pulling on the drum now.\n\nA loose ash pick haft with no head lies on the bench among some oily rags. Rowan picks it up. Corwin comes in behind him and holds the torch high.\n\nRowan hits the pawl twice with the haft. On the second blow it squeals, comes free and drops back into the ratchet teeth the right way. When he turns the drum by hand, the ratchet clicks and holds.\n\nThe chain is harder. It is heavy iron, and the sprocket sits high on the axle. Rowan has to lift the loop up to the sprocket and work the links onto the teeth with the haft. The chain's own weight keeps pulling it back off. His wounded side pulls with every lift.",
+      "progress": {
+        "level": 2,
+        "earned": 2,
+        "xp": 337,
+        "next": 900
+      },
+      "lootOwedLevel": 2.062,
+      "bar": {
+        "level": 2,
+        "earned": 2,
+        "xp": 337,
+        "next": 900,
+        "card": false
+      },
+      "sheet": {
+        "level": 2,
+        "maxHp": 15
+      },
+      "usage": {
+        "requests": 1,
+        "inputTokens": 49035,
+        "outputTokens": 4306,
+        "cacheReadTokens": 40894,
+        "costUsd": 0.13577
+      },
+      "askedCheck": {
+        "dc": null,
+        "id": "90883e87-2196-517a-b150-6ca77f85704d",
+        "kind": "skill",
+        "roll": {
+          "kind": "skill",
+          "skill": "Athletics",
+          "reason": "Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there",
+          "bonuses": [
+            {
+              "value": 2,
+              "source": "pick haft used as a lever"
+            }
+          ],
+          "formula": "1d20",
+          "actorRef": "53585870-4ed1-5b7e-b3fb-feb314aa815e",
+          "difficulty": "normal",
+          "visibility": "player"
+        },
+        "skill": "Athletics",
+        "reason": "Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there",
+        "actorId": "53585870-4ed1-5b7e-b3fb-feb314aa815e",
+        "addends": [
+          {
+            "kind": "sheet",
+            "basis": "sheet words: named +2 — Athletics",
+            "value": 2,
+            "source": "Athletics"
+          },
+          {
+            "kind": "fiction",
+            "value": 2,
+            "source": "pick haft used as a lever"
+          }
+        ],
+        "modifier": 4,
+        "actorName": "Rowan",
+        "advantage": "normal",
+        "difficulty": "normal",
+        "advantageReason": null
+      }
+    },
+    {
+      "turn": 4,
+      "label": "award by tool (the roll)",
+      "player": "🎲 Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there",
+      "status": "committed",
+      "failure": null,
+      "calls": [
+        {
+          "name": "roll",
+          "ok": true,
+          "chip": "Athletics: lever the heavy counterweight chain back onto the sprocket and keep it there: 21 vs 10 — success"
+        },
+        {
+          "name": "advance_time",
+          "ok": true,
+          "chip": "Time passes: 10 minutes"
+        },
+        {
+          "name": "upsert_place",
+          "ok": true
+        },
+        {
+          "name": "note_world",
+          "ok": true
+        },
+        {
+          "name": "level",
+          "action": "award",
+          "ok": true,
+          "args": {
+            "xp": 25,
+            "action": "award",
+            "reason": "Got the winch working again"
+          },
+          "said": "+25 XP (Got the winch working again); the bar: 362/900.",
+          "chip": "+25 experience — Got the winch working again"
+        },
+        {
+          "name": "finish_turn",
+          "ok": true
+        }
+      ],
+      "narration": "The chain is heavy, but Rowan keeps his weight on the haft and walks the links over the sprocket one tooth at a time. The last link drops into place and stays there. The loop pulls tight. He picks up the two iron weights one after the other and hangs them on the hook at the end of the chain. The chain takes the weight, and the drum turns a little against the pawl before the ratchet catches it. Rowan lifts the cage off its keeps and lets the drum out a few clicks. The cage sinks a few feet into the shaft and hangs still. The rope is taut, and the weights rise a little as the cage goes down. When he pulls the cage back up, it comes easily and settles onto its keeps with a knock of wood on wood.\n\nCorwin holds the torch over the shaft mouth. The light reaches the cage's floor and a short way down the timbered sides, and then there is only black. He does not lean any closer. \"It works, then,\" he says. \"This is the main shaft, not the one that thing went down. I still don't know where it comes out. Do we ride it down, or do we take the news up top first?\" Rowan's wounded side aches from the lifting.",
+      "progress": {
+        "level": 2,
+        "earned": 2,
+        "xp": 362,
+        "next": 900
+      },
+      "lootOwedLevel": 2.103,
+      "bar": {
+        "level": 2,
+        "earned": 2,
+        "xp": 362,
+        "next": 900,
+        "card": false
+      },
+      "sheet": {
+        "level": 2,
+        "maxHp": 15
+      },
+      "usage": {
+        "requests": 1,
+        "inputTokens": 51703,
+        "outputTokens": 1933,
+        "cacheReadTokens": 41150,
+        "costUsd": 0.1012
+      },
+      "askedCheck": null
+    }
+  ],
+  "spentUsd": 0.72731,
+  "stopped": null,
+  "requests": 13,
+  "keyAfter": {
+    "limit": null,
+    "limitRemaining": null
+  },
+  "billedUsd": 0.49034,
+  "record": {
+    "version": 1,
+    "xp": 362,
+    "cap": 12,
+    "deadlyFactor": 1.5,
+    "beats": [
+      {
+        "key": "black-stope",
+        "title": "The black stope (the deep workings' climax)",
+        "level": 2,
+        "questId": null,
+        "placeId": "a4c8dbc3-fa74-5827-b731-5829fb49c0a1",
+        "reachedTurn": 2
+      },
+      {
+        "key": "clear-mine",
+        "title": "The mine cleared (the contract closed)",
+        "level": 3,
+        "questId": "f70a875c-ed87-53f4-93dd-0d0b6abab386",
+        "placeId": null,
+        "reachedTurn": null
+      }
+    ],
+    "bands": {
+      "2eaba4d6-2484-5992-b346-493cc69d6200": {
+        "min": 2,
+        "max": 2,
+        "word": "the upper drift: scavengers, a mine's ordinary trouble",
+        "locked": 2
+      },
+      "a4c8dbc3-fa74-5827-b731-5829fb49c0a1": {
+        "min": 3,
+        "max": 3,
+        "word": "the deep workings: a mine for a bigger crew",
+        "locked": 3
+      },
+      "315ff737-5b27-51c0-b1c5-f52bd75c1162": {
+        "min": 5,
+        "max": 5,
+        "word": "the old gallery: what the miners woke — not for a crew this size",
+        "locked": 5
+      }
+    },
+    "awards": [
+      {
+        "turn": 2,
+        "xp": 225,
+        "kind": "fight",
+        "why": "Pale Lurker"
+      },
+      {
+        "turn": 2,
+        "xp": 75,
+        "kind": "beat",
+        "why": "The black stope (the deep workings' climax)"
+      },
+      {
+        "turn": 6,
+        "xp": 37,
+        "kind": "fight",
+        "why": "Tall scavenger, Heavy scavenger, Scavenger with a knife"
+      },
+      {
+        "turn": 8,
+        "xp": 25,
+        "kind": "award",
+        "why": "Got the winch working again"
+      }
+    ],
+    "offer": null,
+    "fight": null,
+    "levelTurn": 3,
+    "taken": [
+      {
+        "level": 2,
+        "turn": 3,
+        "die": 1,
+        "sides": 10,
+        "con": 2,
+        "gain": 3,
+        "picks": []
+      }
+    ]
+  },
+  "billedNote": "billedUsd: the OpenRouter key usage delta over the run (parallel stages share the key; it may lag); the ledger prices each request at list"
+}

@@ -10,7 +10,7 @@ import { patchSheet, type AnySheet } from "../inventory/sheet.ts";
 import { abilityMod, classOf } from "../live2d/battle/rules-5e.ts";
 import { bandLine } from "./bands.ts";
 import { awardCap, paceWord, schedule } from "./pace.ts";
-import { gameTurnOf, levelingOn, progressOf, xpFor, type LevelProgress } from "./progress.ts";
+import { gameTurnOf, levelingOn, progressOf, settleQuestBeats, xpFor, type LevelProgress } from "./progress.ts";
 import { LEVELING_KEY, parseRecord, emptyRecord, pushAward, serializeRecord, type LevelingRecord } from "./record.ts";
 import { picksValid } from "./public.ts";
 import { HIT_DIE, MAX_LEVEL } from "./tables.ts";
@@ -66,6 +66,7 @@ export function levelTool(shadow: ShadowState, args: Args, ctx: ToolContext, ser
   const ru = ctx.language === "ru";
   const record = recordIn(shadow);
   const turn = gameTurnOf({ runtime: shadow.runtime }, ctx.input.operationId);
+  if (settleQuestBeats(record, shadow.snapshot.quests, turn)) writeRecord(shadow, record);
   if (action === "take") {
     reject(server, "take is the player's «Level up» card; the server calls it when they press it.", "reach the beat (or let the XP fill) and offer the level's features instead.");
     return takeLevel(shadow, args, ctx, record, turn);

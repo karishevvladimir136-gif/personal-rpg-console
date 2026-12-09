@@ -1,0 +1,44 @@
+{
+  "turn": 3,
+  "label": "award by tool",
+  "player": "With the scavengers gone, I study the broken winch in the winch house. I want to work out how to reset its counterweights so the cage can run down to the Deep Workings again — saving us the ladder.",
+  "status": "committed",
+  "failure": null,
+  "calls": [
+    {
+      "name": "upsert_place",
+      "ok": true,
+      "chip": "New place: the winch house"
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "narration": "The scavengers are not gone. You and Corwin still stand in the dark at the foot of the winze ladder. Down the rails, about eighty feet away, the three of them work by the brazier. The tall man ties off the last coil of rope on the handcart. The heavy man has his iron bar under a crate lid. The young woman ties her sack shut.\n\nThe winch house is a plank shed beside the winze head, about twenty feet behind you. Its door hangs half open and the inside is dark. Fixing a winch takes light and makes noise: iron on iron, and weights that shift.\n\nCorwin's sleeve brushes your arm. \"They said they're leaving,\" he whispers. \"Do we let them go, or stop them?\"",
+  "progress": {
+    "level": 1,
+    "earned": 1,
+    "xp": 0,
+    "next": 300
+  },
+  "lootOwedLevel": 1,
+  "bar": {
+    "level": 1,
+    "earned": 1,
+    "xp": 0,
+    "next": 300,
+    "card": false
+  },
+  "sheet": {
+    "level": 1,
+    "maxHp": 12
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 50082,
+    "outputTokens": 1875,
+    "cacheReadTokens": 41086,
+    "costUsd": 0.09206
+  }
+}
