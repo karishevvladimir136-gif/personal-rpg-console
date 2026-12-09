@@ -450,6 +450,25 @@ and the pretty tail: «very», «quite», «so», «for a long moment», a fact 
 DIET line has a third clause — **no intensifiers, no dressed tails; a fact stands by itself** — and the scorer gets a
 column that counts them (a word list, no judgement), so the line's effect is a number.
 
+### K-add 6, 12-08 18:0x — the owner's F&F tour: three models, one plain text → LANGUAGE_PROBE_2 and the check that ends the turn
+The owner switched F&F's DM through Gemini 3.1 Pro, Grok 4.7 and GLM-5 on the same campaign: «всё равно хорошо… без
+манеризмов и без шизы… у тебя мозг не ломается». Their DM context (his screenshots, filed in the room): six
+instruction blocks of a line each — response length 1–2 paragraphs; plain language; never mention mechanics; the time
+header — 1.6k tokens; a plot summary; world; nearby places; the scene; the party with mannerisms. Ours is 37.5k, 22k
+of it tools. His hypothesis «нарезка с литературы мешает» is half-proven already: (a) with the voice bank 3.5, (e)
+without it 5.5 — but «very still» is in (e), with the bank already off. So the remaining ornateness is the context's
+mass and shape, not the words about style and not the model. **LANGUAGE_PROBE_2** (after the merge's report, no
+product code, ≈ $2.5, the same four turns, Haiku's rubric + an intensifier column): (g) rules and nothing about style;
+(j) the voice bank without the style rules (his third variant); **(k) (e) in F&F's shape — «1–2 paragraphs», the tool
+list cut to the minimum and rewritten in short lines, the campaign block as a plot summary**; (e) adopted on Opus as
+the base. Read by eye afterwards.
+**The check that ends the turn.** F&F's DM narrates up to the moment («the guard runs his thumb across the wax seal…
+his eyes linger») and stops the turn on «Give me a Persuasion check»; the roll card with the bonus; the outcome in the
+next turn. By construction a turn that ends on a check holds no outcome — where we catch «told before the roll» with
+the server's refusal (6 of 6 in MERGE_ROUND_2). The owner: «вовремя проверку, что у нас не всегда хватает». This is
+the structural fix DM_PROMPT_DIET_1 was waiting for: the turn ends on the check, the card rolls, the outcome comes
+next turn; (k) carries it, and the probe counts «asked for a check at the right moment» as a column.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
