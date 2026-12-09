@@ -785,7 +785,7 @@ still a game at turn 15. If the player model softens or declines the persona, it
 Cost said in advance: the playtest ran $0.54 a turn all in → 75 turns ≈ $35–40 on today's context; less after the
 diet. Not launched.
 
-### K-add 15, 12-09 00:4x — the owner: «глянь ВСЁ, что у нас есть, целиком» — the planner's whole view (measured on play-4 268f5d50)
+### K-add 15, 12-09 00:26 — the owner: «глянь ВСЁ, что у нас есть, целиком» — the planner's whole view (measured on play-4 268f5d50)
 Measured: 1,011 commits since 10-03; `src` 948 files / 177k lines, of which the turn routes pull 348 files / 72k;
 tests 139k lines; 117 migrations; 397 scripts (135 one-off evals); 31 routes, 22 of them preview stands; 19 DM tools;
 about 25 craft modules in `dm-loop/`. By imports almost nothing is dead (13 files unreachable; 98 only from previews).
