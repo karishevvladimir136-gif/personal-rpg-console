@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" width="760" height="440" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Speech fragments and dialect per DM turn against the turn's prompt (PLAYTEST_MODEL_1, 48 turns)</title>
+<desc id="d">Each turn's counts from the tally, at the turn's derived prompt size in tokens. Speech fragments: mean 1.54 a turn, r = 0.02 against the prompt. Dialect: mean 1.27, r = 0.26. The round 2 reference: 0 and 0 over four turns at about 42k tokens.</desc>
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="56" y="24" font-size="15" font-weight="600" fill="#191919">Fragments per turn against the prompt — PLAYTEST_MODEL_1, 48 DM turns</text>
+<text x="56" y="42" font-size="12" fill="#666666">Prompt tokens derived (mass.json's way); the story grows with every turn, so left to right is also turn 1 → 48.</text>
+<line x1="56" x2="736" y1="376" y2="376" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="380" font-size="11" fill="#666666" text-anchor="end">0</text>
+<line x1="56" x2="736" y1="349.45454545454544" y2="349.45454545454544" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="353.45454545454544" font-size="11" fill="#666666" text-anchor="end">1</text>
+<line x1="56" x2="736" y1="322.9090909090909" y2="322.9090909090909" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="326.9090909090909" font-size="11" fill="#666666" text-anchor="end">2</text>
+<line x1="56" x2="736" y1="296.3636363636364" y2="296.3636363636364" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="300.3636363636364" font-size="11" fill="#666666" text-anchor="end">3</text>
+<line x1="56" x2="736" y1="269.8181818181818" y2="269.8181818181818" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="273.8181818181818" font-size="11" fill="#666666" text-anchor="end">4</text>
+<line x1="56" x2="736" y1="243.27272727272728" y2="243.27272727272728" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="247.27272727272728" font-size="11" fill="#666666" text-anchor="end">5</text>
+<line x1="56" x2="736" y1="216.72727272727275" y2="216.72727272727275" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="220.72727272727275" font-size="11" fill="#666666" text-anchor="end">6</text>
+<line x1="56" x2="736" y1="190.1818181818182" y2="190.1818181818182" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="194.1818181818182" font-size="11" fill="#666666" text-anchor="end">7</text>
+<line x1="56" x2="736" y1="163.63636363636363" y2="163.63636363636363" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="167.63636363636363" font-size="11" fill="#666666" text-anchor="end">8</text>
+<line x1="56" x2="736" y1="137.09090909090907" y2="137.09090909090907" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="141.09090909090907" font-size="11" fill="#666666" text-anchor="end">9</text>
+<line x1="56" x2="736" y1="110.54545454545456" y2="110.54545454545456" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="114.54545454545456" font-size="11" fill="#666666" text-anchor="end">10</text>
+<line x1="56" x2="736" y1="84" y2="84" stroke="#e6e6e6" stroke-width="1"/>
+<text x="48" y="88" font-size="11" fill="#666666" text-anchor="end">11</text>
+<line x1="56" x2="56" y1="376" y2="380" stroke="#999999"/>
+<text x="56" y="394" font-size="11" fill="#666666" text-anchor="middle">30k</text>
+<line x1="192" x2="192" y1="376" y2="380" stroke="#999999"/>
+<text x="192" y="394" font-size="11" fill="#666666" text-anchor="middle">40k</text>
+<line x1="328" x2="328" y1="376" y2="380" stroke="#999999"/>
+<text x="328" y="394" font-size="11" fill="#666666" text-anchor="middle">50k</text>
+<line x1="464" x2="464" y1="376" y2="380" stroke="#999999"/>
+<text x="464" y="394" font-size="11" fill="#666666" text-anchor="middle">60k</text>
+<line x1="600" x2="600" y1="376" y2="380" stroke="#999999"/>
+<text x="600" y="394" font-size="11" fill="#666666" text-anchor="middle">70k</text>
+<line x1="736" x2="736" y1="376" y2="380" stroke="#999999"/>
+<text x="736" y="394" font-size="11" fill="#666666" text-anchor="middle">80k</text>
+<text x="396" y="422" font-size="12" fill="#666666" text-anchor="middle">The turn's prompt, tokens (the mass before the story + the story so far + the records)</text>
+<text x="16" y="230" font-size="12" fill="#666666" text-anchor="middle" transform="rotate(-90 16 230)">Count in the turn</text>
+<line x1="56" y1="338.5709090909091" x2="736" y2="333.26181818181817" stroke="#257de0" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+<line x1="56" y1="369.6290909090909" x2="736" y2="320.52" stroke="#f47230" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
+<circle cx="223.892" cy="376" r="7" fill="none" stroke="#666666" stroke-width="2"><title>MERGE_ROUND_2 (e adopted), 4 turns: 0 speech fragments, 0 dialect (Haiku's own reading 0; prompt ≈ 42k)</title></circle>
+<text x="211.892" y="364" font-size="11" fill="#666666" text-anchor="end">round 2: 0 and 0 over 4 turns</text>
+<circle cx="205.9" cy="216.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 1 (line): speech fragments 6 · prompt ≈ 41.2k tokens · story so far 182 words</title></circle>
+<circle cx="215.5" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 2 (script): speech fragments 1 · prompt ≈ 41.9k tokens · story so far 429 words</title></circle>
+<circle cx="221.2" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 3 (script): speech fragments 0 · prompt ≈ 42.4k tokens · story so far 606 words</title></circle>
+<circle cx="229.9" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 4 (line): speech fragments 1 · prompt ≈ 43k tokens · story so far 828 words</title></circle>
+<circle cx="238.1" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 5 (line): speech fragments 2 · prompt ≈ 43.6k tokens · story so far 1104 words</title></circle>
+<circle cx="245.1" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 6 (line): speech fragments 2 · prompt ≈ 44.1k tokens · story so far 1302 words</title></circle>
+<circle cx="254.6" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 7 (line): speech fragments 2 · prompt ≈ 44.8k tokens · story so far 1605 words</title></circle>
+<circle cx="263.0" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 8 (line): speech fragments 1 · prompt ≈ 45.4k tokens · story so far 1852 words</title></circle>
+<circle cx="272.6" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 9 (line): speech fragments 0 · prompt ≈ 46.1k tokens · story so far 2147 words</title></circle>
+<circle cx="284.4" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 10 (line): speech fragments 2 · prompt ≈ 47k tokens · story so far 2527 words</title></circle>
+<circle cx="294.8" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 11 (council): speech fragments 0 · prompt ≈ 47.8k tokens · story so far 2863 words</title></circle>
+<circle cx="299.4" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 12 (line): speech fragments 0 · prompt ≈ 48.1k tokens · story so far 2983 words</title></circle>
+<circle cx="306.0" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 13 (roll): speech fragments 0 · prompt ≈ 48.6k tokens · story so far 3201 words</title></circle>
+<circle cx="314.7" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 14 (line): speech fragments 0 · prompt ≈ 49.2k tokens · story so far 3445 words</title></circle>
+<circle cx="320.4" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 15 (roll): speech fragments 0 · prompt ≈ 49.7k tokens · story so far 3644 words</title></circle>
+<circle cx="328.1" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 16 (line): speech fragments 0 · prompt ≈ 50.2k tokens · story so far 3853 words</title></circle>
+<circle cx="332.4" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 17 (roll): speech fragments 0 · prompt ≈ 50.5k tokens · story so far 4016 words</title></circle>
+<circle cx="340.7" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 18 (line): speech fragments 0 · prompt ≈ 51.2k tokens · story so far 4249 words</title></circle>
+<circle cx="348.4" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 19 (scripted): speech fragments 2 · prompt ≈ 51.7k tokens · story so far 4530 words</title></circle>
+<circle cx="366.2" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 20 (line): speech fragments 0 · prompt ≈ 53k tokens · story so far 4988 words</title></circle>
+<circle cx="376.0" cy="269.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 21 (line): speech fragments 4 · prompt ≈ 53.8k tokens · story so far 5285 words</title></circle>
+<circle cx="387.1" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 22 (line): speech fragments 1 · prompt ≈ 54.6k tokens · story so far 5648 words</title></circle>
+<circle cx="400.4" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 23 (line): speech fragments 0 · prompt ≈ 55.5k tokens · story so far 6082 words</title></circle>
+<circle cx="408.6" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 24 (line): speech fragments 1 · prompt ≈ 56.1k tokens · story so far 6320 words</title></circle>
+<circle cx="423.3" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 25 (line): speech fragments 1 · prompt ≈ 57.2k tokens · story so far 6803 words</title></circle>
+<circle cx="435.4" cy="216.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 26 (line): speech fragments 6 · prompt ≈ 58.1k tokens · story so far 7182 words</title></circle>
+<circle cx="447.4" cy="269.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 27 (line): speech fragments 4 · prompt ≈ 59k tokens · story so far 7531 words</title></circle>
+<circle cx="463.5" cy="84.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 28 (line): speech fragments 11 · prompt ≈ 60.2k tokens · story so far 8023 words</title></circle>
+<circle cx="478.9" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 29 (line): speech fragments 1 · prompt ≈ 61.3k tokens · story so far 8491 words</title></circle>
+<circle cx="487.9" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 30 (line): speech fragments 0 · prompt ≈ 62k tokens · story so far 8795 words</title></circle>
+<circle cx="496.6" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 31 (line): speech fragments 1 · prompt ≈ 62.6k tokens · story so far 9047 words</title></circle>
+<circle cx="506.0" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 32 (line): speech fragments 0 · prompt ≈ 63.3k tokens · story so far 9290 words</title></circle>
+<circle cx="520.7" cy="269.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 33 (line): speech fragments 4 · prompt ≈ 64.4k tokens · story so far 9797 words</title></circle>
+<circle cx="529.2" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 34 (scripted): speech fragments 1 · prompt ≈ 65k tokens · story so far 10087 words</title></circle>
+<circle cx="545.6" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 35 (line): speech fragments 1 · prompt ≈ 66.2k tokens · story so far 10548 words</title></circle>
+<circle cx="557.8" cy="296.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 36 (line): speech fragments 3 · prompt ≈ 67.1k tokens · story so far 10957 words</title></circle>
+<circle cx="569.6" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 37 (council): speech fragments 2 · prompt ≈ 68k tokens · story so far 11298 words</title></circle>
+<circle cx="576.9" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 38 (line): speech fragments 2 · prompt ≈ 68.5k tokens · story so far 11531 words</title></circle>
+<circle cx="591.2" cy="296.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 39 (line): speech fragments 3 · prompt ≈ 69.6k tokens · story so far 11981 words</title></circle>
+<circle cx="603.8" cy="269.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 40 (line): speech fragments 4 · prompt ≈ 70.5k tokens · story so far 12326 words</title></circle>
+<circle cx="615.0" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 41 (line): speech fragments 2 · prompt ≈ 71.3k tokens · story so far 12713 words</title></circle>
+<circle cx="641.0" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 42 (line): speech fragments 0 · prompt ≈ 73.2k tokens · story so far 13493 words</title></circle>
+<circle cx="650.4" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 43 (roll): speech fragments 0 · prompt ≈ 73.9k tokens · story so far 13803 words</title></circle>
+<circle cx="659.6" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 44 (line): speech fragments 1 · prompt ≈ 74.6k tokens · story so far 14049 words</title></circle>
+<circle cx="671.0" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 45 (line): speech fragments 1 · prompt ≈ 75.4k tokens · story so far 14403 words</title></circle>
+<circle cx="686.2" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 46 (line): speech fragments 0 · prompt ≈ 76.6k tokens · story so far 14891 words</title></circle>
+<circle cx="709.1" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 47 (line): speech fragments 0 · prompt ≈ 78.2k tokens · story so far 15560 words</title></circle>
+<circle cx="724.8" cy="349.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"><title>Turn 48 (line): speech fragments 1 · prompt ≈ 79.4k tokens · story so far 16055 words</title></circle>
+<circle cx="211.9" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 1 (line): dialect 2 · prompt ≈ 41.2k tokens · story so far 182 words</title></circle>
+<circle cx="221.5" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 2 (script): dialect 0 · prompt ≈ 41.9k tokens · story so far 429 words</title></circle>
+<circle cx="227.2" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 3 (script): dialect 2 · prompt ≈ 42.4k tokens · story so far 606 words</title></circle>
+<circle cx="235.9" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 4 (line): dialect 0 · prompt ≈ 43k tokens · story so far 828 words</title></circle>
+<circle cx="244.1" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 5 (line): dialect 1 · prompt ≈ 43.6k tokens · story so far 1104 words</title></circle>
+<circle cx="251.1" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 6 (line): dialect 1 · prompt ≈ 44.1k tokens · story so far 1302 words</title></circle>
+<circle cx="260.6" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 7 (line): dialect 2 · prompt ≈ 44.8k tokens · story so far 1605 words</title></circle>
+<circle cx="269.0" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 8 (line): dialect 2 · prompt ≈ 45.4k tokens · story so far 1852 words</title></circle>
+<circle cx="278.6" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 9 (line): dialect 1 · prompt ≈ 46.1k tokens · story so far 2147 words</title></circle>
+<circle cx="290.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 10 (line): dialect 0 · prompt ≈ 47k tokens · story so far 2527 words</title></circle>
+<circle cx="300.8" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 11 (council): dialect 2 · prompt ≈ 47.8k tokens · story so far 2863 words</title></circle>
+<circle cx="305.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 12 (line): dialect 0 · prompt ≈ 48.1k tokens · story so far 2983 words</title></circle>
+<circle cx="312.0" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 13 (roll): dialect 1 · prompt ≈ 48.6k tokens · story so far 3201 words</title></circle>
+<circle cx="320.7" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 14 (line): dialect 0 · prompt ≈ 49.2k tokens · story so far 3445 words</title></circle>
+<circle cx="326.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 15 (roll): dialect 0 · prompt ≈ 49.7k tokens · story so far 3644 words</title></circle>
+<circle cx="334.1" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 16 (line): dialect 0 · prompt ≈ 50.2k tokens · story so far 3853 words</title></circle>
+<circle cx="338.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 17 (roll): dialect 0 · prompt ≈ 50.5k tokens · story so far 4016 words</title></circle>
+<circle cx="346.7" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 18 (line): dialect 0 · prompt ≈ 51.2k tokens · story so far 4249 words</title></circle>
+<circle cx="354.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 19 (scripted): dialect 0 · prompt ≈ 51.7k tokens · story so far 4530 words</title></circle>
+<circle cx="372.2" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 20 (line): dialect 1 · prompt ≈ 53k tokens · story so far 4988 words</title></circle>
+<circle cx="382.0" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 21 (line): dialect 2 · prompt ≈ 53.8k tokens · story so far 5285 words</title></circle>
+<circle cx="393.1" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 22 (line): dialect 1 · prompt ≈ 54.6k tokens · story so far 5648 words</title></circle>
+<circle cx="406.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 23 (line): dialect 0 · prompt ≈ 55.5k tokens · story so far 6082 words</title></circle>
+<circle cx="414.6" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 24 (line): dialect 2 · prompt ≈ 56.1k tokens · story so far 6320 words</title></circle>
+<circle cx="429.3" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 25 (line): dialect 0 · prompt ≈ 57.2k tokens · story so far 6803 words</title></circle>
+<circle cx="441.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 26 (line): dialect 0 · prompt ≈ 58.1k tokens · story so far 7182 words</title></circle>
+<circle cx="453.4" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 27 (line): dialect 0 · prompt ≈ 59k tokens · story so far 7531 words</title></circle>
+<circle cx="469.5" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 28 (line): dialect 2 · prompt ≈ 60.2k tokens · story so far 8023 words</title></circle>
+<circle cx="484.9" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 29 (line): dialect 2 · prompt ≈ 61.3k tokens · story so far 8491 words</title></circle>
+<circle cx="493.9" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 30 (line): dialect 1 · prompt ≈ 62k tokens · story so far 8795 words</title></circle>
+<circle cx="502.6" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 31 (line): dialect 0 · prompt ≈ 62.6k tokens · story so far 9047 words</title></circle>
+<circle cx="512.0" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 32 (line): dialect 2 · prompt ≈ 63.3k tokens · story so far 9290 words</title></circle>
+<circle cx="526.7" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 33 (line): dialect 2 · prompt ≈ 64.4k tokens · story so far 9797 words</title></circle>
+<circle cx="535.2" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 34 (scripted): dialect 1 · prompt ≈ 65k tokens · story so far 10087 words</title></circle>
+<circle cx="551.6" cy="216.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 35 (line): dialect 6 · prompt ≈ 66.2k tokens · story so far 10548 words</title></circle>
+<circle cx="563.8" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 36 (line): dialect 2 · prompt ≈ 67.1k tokens · story so far 10957 words</title></circle>
+<circle cx="575.6" cy="296.4" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 37 (council): dialect 3 · prompt ≈ 68k tokens · story so far 11298 words</title></circle>
+<circle cx="582.9" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 38 (line): dialect 0 · prompt ≈ 68.5k tokens · story so far 11531 words</title></circle>
+<circle cx="597.2" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 39 (line): dialect 1 · prompt ≈ 69.6k tokens · story so far 11981 words</title></circle>
+<circle cx="609.8" cy="216.7" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 40 (line): dialect 6 · prompt ≈ 70.5k tokens · story so far 12326 words</title></circle>
+<circle cx="621.0" cy="190.2" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 41 (line): dialect 7 · prompt ≈ 71.3k tokens · story so far 12713 words</title></circle>
+<circle cx="647.0" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 42 (line): dialect 0 · prompt ≈ 73.2k tokens · story so far 13493 words</title></circle>
+<circle cx="656.4" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 43 (roll): dialect 2 · prompt ≈ 73.9k tokens · story so far 13803 words</title></circle>
+<circle cx="665.6" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 44 (line): dialect 0 · prompt ≈ 74.6k tokens · story so far 14049 words</title></circle>
+<circle cx="677.0" cy="322.9" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 45 (line): dialect 2 · prompt ≈ 75.4k tokens · story so far 14403 words</title></circle>
+<circle cx="692.2" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 46 (line): dialect 1 · prompt ≈ 76.6k tokens · story so far 14891 words</title></circle>
+<circle cx="715.1" cy="376.0" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 47 (line): dialect 0 · prompt ≈ 78.2k tokens · story so far 15560 words</title></circle>
+<circle cx="730.8" cy="349.5" r="4.5" fill="#f47230" stroke="#ffffff" stroke-width="2"><title>Turn 48 (line): dialect 1 · prompt ≈ 79.4k tokens · story so far 16055 words</title></circle>
+<circle cx="62" cy="64" r="5" fill="#257de0"/>
+<text x="72" y="68" font-size="12" fill="#191919">Speech fragments: 1.54 a turn · r = 0.02 with the prompt</text>
+<circle cx="442" cy="64" r="5" fill="#f47230"/>
+<text x="452" y="68" font-size="12" fill="#191919">Dialect: 1.27 a turn · r = 0.26 with the prompt</text>
+</svg>

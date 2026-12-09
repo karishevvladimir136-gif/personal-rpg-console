@@ -1,0 +1,257 @@
+[
+ {
+  "variant": "ea",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 23,
+    "meanWords": 11.6,
+    "simpleShare": 0.74,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 6,
+    "against": 0
+   },
+   "specific": {
+    "named": 12,
+    "resolved": 10,
+    "unresolved": [
+     "the brass wire",
+     "the mooring post"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 266,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "The canal is black, and the fog lies low on the water.",
+    "The rope goes twice around the corner crate, and the end is tucked back under itself.",
+    "Three crates are missing from the front, and that leaves an empty space about three crates wide at the edge of the quay.",
+    "Bess crouches, holds the rope's tail between two fingers, and turns the brass wire toward the light.",
+    "The lantern lights the dry squares and the edge of the quay, where the stone drops to the water.",
+    "If the crates left by water, there will be marks on the stones, the edge or the mooring post."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "black stencil",
+    "pine crates",
+    "tarred rope",
+    "thin brass wire",
+    "dry stone",
+    "square patches"
+   ],
+   "figurative": [],
+   "things": [
+    "the lantern",
+    "the quay",
+    "Bess",
+    "the canal",
+    "the stack",
+    "the corner crate",
+    "the rope's tail",
+    "the brass wire",
+    "the gap",
+    "the mooring post",
+    "the locks",
+    "Mr Wren"
+   ],
+   "idiom": [],
+   "dialect": [
+    "this reach",
+    "put a half hitch on"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The canal is black, and the fog lies low on the water.",
+      "why": "Two independent clauses joined by \"and\"."
+     },
+     {
+      "quote": "The rope goes twice around the corner crate, and the end is tucked back under itself.",
+      "why": "Two independent clauses joined by \"and\"."
+     },
+     {
+      "quote": "Three crates are missing from the front, and that leaves an empty space about three crates wide at the edge of the quay.",
+      "why": "Two independent clauses joined by \"and\"."
+     },
+     {
+      "quote": "Bess crouches, holds the rope's tail between two fingers, and turns the brass wire toward the light.",
+      "why": "A chain of three actions."
+     },
+     {
+      "quote": "The lantern lights the dry squares and the edge of the quay, where the stone drops to the water.",
+      "why": "Relative clause introduced by \"where\"."
+     },
+     {
+      "quote": "If the crates left by water, there will be marks on the stones, the edge or the mooring post.",
+      "why": "Subordinate clause introduced by \"If\"."
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 4,
+   "formWhy": "The turn uses long compound sentences and stacked details, unlike the anchor's short single-action sentences, though its concrete material adjectives and absence of fragments and metaphor are closer to the anchor.",
+   "usage": {
+    "input_tokens": 2135,
+    "output_tokens": 2737,
+    "output_tokens_details": {
+     "thinking_tokens": 2139
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.001582,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.001582,
+     "upstream_inference_prompt_cost": 0.0002135,
+     "upstream_inference_completions_cost": 0.0013685
+    }
+   },
+   "usd": 0.001582
+  },
+  "recordsFrom": "ea-t1.request.json"
+ },
+ {
+  "variant": "ea",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 19,
+    "meanWords": 11.9,
+    "simpleShare": 0.84,
+    "fragments": 0,
+    "pass": true
+   },
+   "visual": {
+    "for": 7,
+    "against": 3
+   },
+   "specific": {
+    "named": 15,
+    "resolved": 11,
+    "unresolved": [
+     "the stones",
+     "the loose end",
+     "the dry squares",
+     "the tideway"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 224,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "The lightermen on the tideway tie it so the tide can't work it loose.",
+    "Canal men don't bother with it, because our water doesn't pull.",
+    "If there is more on these stones, like scrapes or marks or signs of what went over the edge, you will need to look closely to find it."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "pale pine",
+    "in black",
+    "three clean squares",
+    "dry",
+    "wet",
+    "iron ring",
+    "black water"
+   ],
+   "figurative": [
+    "black water slaps against the stones",
+    "our water doesn't pull",
+    "work it loose"
+   ],
+   "things": [
+    "the water-side row",
+    "the lantern",
+    "the crates",
+    "the tarpaulin",
+    "the gap",
+    "the stones",
+    "the fog",
+    "the iron ring",
+    "the quay",
+    "the knot",
+    "Bess",
+    "the loose end",
+    "the quay edge",
+    "the dry squares",
+    "the tideway"
+   ],
+   "idiom": [],
+   "dialect": [
+    "Canal men don't bother with it",
+    "the lightermen on the tideway"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "The lightermen on the tideway tie it so the tide can't work it loose.",
+      "why": "the 'so' clause of purpose joins a second clause to the main clause"
+     },
+     {
+      "quote": "Canal men don't bother with it, because our water doesn't pull.",
+      "why": "the 'because' clause is a subordinate clause"
+     },
+     {
+      "quote": "If there is more on these stones, like scrapes or marks or signs of what went over the edge, you will need to look closely to find it.",
+      "why": "the 'if' clause and the relative 'what' clause make it complex"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 4,
+   "formWhy": "The turn uses longer, subordinated sentences and explanatory dialogue where the anchor uses short, single-action sentences with concrete verbs, though it avoids fragments and inversion.",
+   "usage": {
+    "input_tokens": 2056,
+    "output_tokens": 2264,
+    "output_tokens_details": {
+     "thinking_tokens": 1771
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0013376,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0013376,
+     "upstream_inference_prompt_cost": 0.0002056,
+     "upstream_inference_completions_cost": 0.001132
+    }
+   },
+   "usd": 0.0013376
+  },
+  "recordsFrom": "ea-t2.request.json"
+ }
+]

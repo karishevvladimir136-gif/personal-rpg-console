@@ -1,0 +1,309 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "22c209d7",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 96837,
+ "narration": "The lantern lights up the water-side row. The crates are pale pine, stencilled «B.C.C.» in black and stacked two high under the tarpaulin. At the end nearest the water there is a gap three crates wide. The stones inside the gap are dry, in three clean squares. The fog has made the stones around them wet.\n\nSomeone pulled the tarpaulin back across the gap and tied it down to an iron ring in the quay. The knot is on that ring. It is a round turn with two half hitches. After that, the loose end was passed back through the turn and tucked under itself.\n\nBess crouches beside you and looks at the knot without touching it. \"That's a river knot,\" she says. \"The lightermen on the tideway tie it so the tide can't work it loose. Canal men don't bother with it, because our water doesn't pull.\" She looks along the quay edge and then back at you. \"Mind you, anyone can learn a knot.\"\n\nThe crates on either side of the gap are still nailed shut. The quay edge is two steps past the dry squares. Below it, black water slaps against the stones. If there is more on these stones, like scrapes or marks or signs of what went over the edge, you will need to look closely to find it.",
+ "words": 224,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "6a6961b5-2d71-5244-999e-0304f5729240",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the gap and the quay edge by lantern light",
+   "formula": "1d20",
+   "actorRef": "fce7eafd-fccb-57ef-9bf1-7a8bc98569c6",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the gap and the quay edge by lantern light",
+  "actorId": "fce7eafd-fccb-57ef-9bf1-7a8bc98569c6",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "ask_check",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern lights up the water-side row. The crates are pale pine, stencilled «B.C.C.» in black and stacked two high under the tarpaulin. At the end nearest the water there is a gap three crates wide. The stones inside the gap are dry, in three clean squares. The fog has made the stones around them wet.\n\nSomeone pulled the tarpaulin back across the gap and tied it down to an iron ring in the quay. The knot is on that ring. It is a round turn with two half hitches. After that, the loose end was passed back through the turn and tucked under itself.\n\nBess crouches beside you and looks at the knot without touching it. \"That's a river knot,\" she says. \"The lightermen on the tideway tie it so the tide can't work it loose. Canal men don't bother with it, because our water doesn't pull.\" She looks along the quay edge and then back at you. \"Mind you, anyone can learn a knot.\"\n\nThe crates on either side of the gap are still nailed shut. The quay edge is two steps past the dry squares. Below it, black water slaps against the stones. If there is more on these stones, like scrapes or marks or signs of what went over the edge, you will need to look closely to find it.",
+   "calls": [
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "quest",
+    "quest",
+    "item",
+    "item",
+    "item",
+    "item",
+    "advance_time"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 5, \"reason\": \"Looking over the stack and the knot by lantern light\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2810
+    },
+    {
+     "type": "text",
+     "chars": 1173,
+     "text": "The lantern lights up the water-side row. The crates are pale pine, stencilled «B.C.C.» in black and stacked two high under the tarpaulin. At the end nearest the water there is a gap three crates wide. The stones inside the gap are dry, in three clean squares. The fog has made the stones around them wet.\n\nSomeone pulled the tarpaulin back across the gap and tied it down to an iron ring in the quay. The knot is on that ring. It is a round turn with two half hitches. After that, the loose end was passed back through the turn and tucked under itself.\n\nBess crouches beside you and looks at the knot without touching it. \"That's a river knot,\" she says. \"The lightermen on the tideway tie it so the tide can't work it loose. Canal men don't bother with it, because our water doesn't pull.\" She look"
+    },
+    {
+     "type": "tool_use",
+     "chars": 622,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 639,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 896,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 792,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 354,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 307,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 185,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 200,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 111,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 112,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 77,
+     "name": "advance_time"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character"
+   ],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 351
+    },
+    {
+     "type": "tool_use",
+     "chars": 609,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 442,
+     "name": "note_character"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"reason\": \"Investigation: read the gap and the quay edge by lantern light\", \"actorRef\": \"Aldous Wren\", \"skill\": \"Investigation\", \"difficulty\": \"normal\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 146,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 48757,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}
