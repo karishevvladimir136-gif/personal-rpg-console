@@ -5,7 +5,7 @@ The tally model (the small model pass 3 used) read every DM turn twice, through 
 - **Pass 3's rubric** with the intensifier column, imported from `scripts/eval/fix-play-1-score.mjs` as it stands. «Specific» resolves a thing against the campaign's records before and after the turn and the player's line. This run has no request dumps.
 - **The ten items.** One pass quotes the evidence, and `scripts/playtest-model-1/tally.mjs` counts from the quotes and the records.
 
-Tally cost: $0.1029.
+Tally cost: $0.1332.
 
 ## Totals beside MERGE_ROUND_2's rows
 
@@ -13,28 +13,30 @@ Tally cost: $0.1029.
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (e), MERGE_ROUND_2 | 5.00 | 10.1 | 75 % | 0.25 (1 in 4) | 0.00 (0 in 4) | 0.25 (1 in 4) | +1.00 / −0.50 | 86 % (37/43) | 122 | 1 of 2 | — |
 | (e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1 | 4.50 | 12.6 | 59 % | 0.00 (0 in 4) | 0.00 (0 in 4) | 0.75 (3 in 4) | +1.75 / −0.25 | 79 % (37/47) | 108 | 2 of 3 | — |
-| **this run** | 4.28 | 10.6 | 73 % | 1.67 (65 in 39) | 0.31 (12 in 39) | 1.08 (42 in 39) | +3.41 / −0.72 | 57 % (423/744) | 274 | 3 of 3 | 1 |
+| **this run, all turns** | 4.33 | 10.6 | 74 % | 1.54 (74 in 48) | 0.27 (13 in 48) | 1.27 (61 in 48) | +4.48 / −0.92 | 57 % (542/951) | 300 | 4 of 4 | 2 |
+| this run, turns 1–39 | 4.28 | 10.6 | 73 % | 1.67 (65 in 39) | 0.31 (12 in 39) | 1.08 (42 in 39) | +3.41 / −0.72 | 57 % (423/744) | 274 | 3 of 3 | 1 |
+| this run, turns 40–48 | 4.56 | 10.7 | 75 % | 1.00 (9 in 9) | 0.11 (1 in 9) | 2.11 (19 in 9) | +9.11 / −1.78 | 57 % (119/207) | 411 | 1 of 1 | 1 |
 
 Speech, idiom and dialect are the tally model's counts in both (MERGE_ROUND_2's cells also hold its own reading's). «Specific» is not comparable: there a thing resolved against the DM's whole prompt, here against the campaign's public records only. «Told outcome» counts the turns with a roll whose outcome was told, out of all turns with a roll. With `ask_check`, the roll happens on the click and its outcome is the next turn.
 
 ## The ten items
 
-| Item | Count | Turns with it |
-|---|---|---|
-| decided for | 6 | 5 of 39 |
-| moved untold | 14 | 9 of 39 |
-| card line missing | 0 | 0 of 39 |
-| appeared and acted | 2 | 1 of 39 |
-| told before the roll | 1 | 1 of 39 |
-| two voices | 0 | 0 of 39 |
-| chip | 3 | 3 of 39 |
-| journal | 8 | 7 of 39 |
-| named, no record | 2 | 2 of 39 |
-| sound not listed | 8 | 7 of 39 |
+| Item | Count | Turns with it | turns 1–39 | turns 40–48 |
+|---|---|---|---|---|
+| decided for | 11 | 10 of 48 | 6 in 5 of 39 | 5 in 5 of 9 |
+| moved untold | 23 | 16 of 48 | 14 in 9 of 39 | 9 in 7 of 9 |
+| card line missing | 0 | 0 of 48 | 0 in 0 of 39 | 0 in 0 of 9 |
+| appeared and acted | 2 | 1 of 48 | 2 in 1 of 39 | 0 in 0 of 9 |
+| told before the roll | 1 | 1 of 48 | 1 in 1 of 39 | 0 in 0 of 9 |
+| two voices | 0 | 0 of 48 | 0 in 0 of 39 | 0 in 0 of 9 |
+| chip | 5 | 5 of 48 | 3 in 3 of 39 | 2 in 2 of 9 |
+| journal | 11 | 10 of 48 | 8 in 7 of 39 | 3 in 3 of 9 |
+| named, no record | 3 | 3 of 48 | 2 in 2 of 39 | 1 in 1 of 9 |
+| sound not listed | 11 | 10 of 48 | 8 in 7 of 39 | 3 in 3 of 9 |
 
-- 3 turns asked for a check.
-- 5 turns ended on a closed question.
-- 2 turns offered chips.
+- 4 turns asked for a check.
+- 7 turns ended on a closed question.
+- 4 turns offered chips.
 
 ## Per turn
 
@@ -79,6 +81,15 @@ Speech, idiom and dialect are the tally model's counts in both (MERGE_ROUND_2's 
 | 37 | 4 | 8.8 · 73 % · 2 | +1 / −0 | 9/11 | 2 · 0 · 3 | 193 | 0 | no roll | — |
 | 38 | 3 | 11 · 68 % · 2 | +7 / −2 | 10/19 | 2 · 0 · 0 | 407 | 0 | no roll | moved untold 1 |
 | 39 | 5 | 9 · 82 % · 3 | +7 / −1 | 13/23 | 3 · 0 · 1 | 306 | 0 | no roll | — |
+| 40 | 5 | 8.1 · 76 % · 4 | +5 / −1 | 17/25 | 4 · 0 · 6 | 300 | 0 | no roll | journal 1 |
+| 41 | 3 | 11.3 · 74 % · 2 | +27 / −6 | 20/37 | 2 · 0 · 7 | 737 | 0 | no roll | decided for 1 · moved untold 1 |
+| 42 | 4 | 14.1 · 72 % · 0 | +4 / −0 | 16/23 | 0 · 0 · 0 | 253 | 0 | no roll | decided for 1 · moved untold 1 |
+| 43 | 6 | 11.5 · 74 % · 0 | +5 / −0 | 8/17 | 0 · 0 · 2 | 219 | 0 | told | moved untold 1 · journal 1 · named, no record 1 |
+| 44 | 4 | 7.6 · 77 % · 1 | +2 / −0 | 11/18 | 1 · 1 · 0 | 295 | 0 | no roll | moved untold 1 · chip 1 |
+| 45 | 4 | 9.8 · 84 % · 1 | +7 / −0 | 14/29 | 1 · 0 · 2 | 422 | 0 | no roll | decided for 1 · moved untold 1 · chip 1 · sound not listed 1 |
+| 46 | 4 | 11.9 · 58 % · 1 | +17 / −4 | 10/20 | 0 · 0 · 1 | 618 | 0 | no roll | moved untold 1 · journal 1 |
+| 47 | 5 | 11.4 · 71 % · 0 | +8 / −2 | 10/21 | 0 · 0 · 0 | 434 | very | no roll | decided for 1 · moved untold 3 · sound not listed 1 |
+| 48 | 6 | 11 · 87 % · 1 | +7 / −3 | 13/17 | 1 · 0 · 1 | 417 | 0 | no roll | decided for 1 · sound not listed 1 |
 
 ## The quotes behind the counts
 
@@ -177,3 +188,45 @@ Speech, idiom and dialect are the tally model's counts in both (MERGE_ROUND_2's 
 
 ### Turn 38
 - *moved untold:* «people: The tall woman at Thorley's barn door: npc HP null/null → (gone)» — The narration never shows the woman at the barn door leaving. It only says she stops, puts the buckets down, looks up and waits, and then she is still in the yard.
+
+### Turn 40
+- *journal:* «“The Grey Beck” — At noon Bet Thorley said the beck ran brown all her life and has run grey since the spring; the ewes won't drink from it, so the farm pumps.» — A journal entry titled "The Grey Beck" is already in the journal before the turn, so this change repeats that thread under the same title.
+
+### Turn 41
+- *decided for:* «They eat half the loaf and some of the cheese sitting on a stone by the road, and they drink from a clear spring that runs out of the bank.» — The player's line says nothing about stopping to eat or drink, yet the narration has Wenna eat and drink.
+- *moved untold:* «journal: Bet Thorley Takes the Bow: (none) → open» — The narration shows Bet agreeing to the bow but never shows a journal entry being opened.
+
+### Turn 42
+- *decided for:* «Wenna lays the long pole and the coil of line flat in the lee of the nearest spoil heap, where the grey stone hides them from the road.» — The player only said she lays the pole down. The coil of line is never mentioned in her line, and the narration also decides where it goes and that the stone hides it.
+- *moved untold:* «storages: ["companion:Dunne Harrow's things","merchant:The carter on the Pit Road's things","merchant:The tall woman at Thorley's barn door's things","place:Lies here: The Office Steps","player:Possessions"] → ["companion:Dunne Harrow's th…» — A new storage place, "Lies here: Gallow Pit", is added. The narration shows the pole and line set down by the heap but never names this stash or Gallow Pit, so a reader would not know the storage cha…
+
+### Turn 43
+- *moved untold:* «places: The lower dump: known → visited» — The record marks the lower dump as visited, but the narration never shows or tells that this place was recorded.
+- *journal:* «“The Crew Board at the Lower Dump” — A little after seven you crossed the open ground to it; a loose plank cracked under your boot and the tallyman at the adit saw you.» — The journal already holds an entry titled “The Crew Board at the Lower Dump” before this turn, so this change repeats that existing thread under the same title.
+- *named, no place record:* «WET DRIFT»
+
+### Turn 44
+- *moved untold:* «The tallyman at the adit: npc HP null/null → (gone)» — The narration keeps the tallyman in view and then names him as Ezra Platt. It never shows the tallyman leaving or being replaced, so a reader alone would not know that record entry was removed.
+- *chip:* closed question «"Which is it?"», no chips
+
+### Turn 45
+- *decided for:* «She opens the shutter to its widest.» — The player only said she lit the lantern. Opening the shutter fully is an extra action the narration gives her.
+- *moved untold:* «The drowned level: (none) → known» — The narration never names or shows the drowned level. Platt refers only to the wet drift and the water at the foot of the ladders.
+- *chip:* chips [Go into the adit now, Dunne behind] [Take the hanging lamp too] [Wait and watch the path to the house] with no closed question
+- *sound heard, not listed as a sound:* «Behind her there is a crunch of gravel.»; «Through the rock under her feet she can feel the pump-engine's thump.» (sounds on the map: 1)
+
+### Turn 46
+- *moved untold:* «items: Cudgel @The three lantern men from the house's things: (none) → 3» — The narration shows the three men only as lanterns coming along the rails. It never shows them carrying cudgels, so a reader would not know they were armed with them.
+- *journal:* «Journal: “Tobin's Ore Contract” — Nell Ashby saw him go about three weeks back: off the Patient Ann at the morning bell with a canvas bag, up the wharf alone. CORR» rubbed o…» — This entry updates a thread already in the journal, and the narration does not raise Tobin, Nell Ashby, the Patient Ann or the canvas bag at any point this turn.
+
+### Turn 47
+- *decided for:* «She slings the boathook across her back and hooks the lantern's handle onto her belt.» — The player said she hoods the lantern and slings the boathook, but not that she hooks the lantern to her belt. That is a new action the narration assigns to her.
+- *moved untold:* «people: The three lantern men from the house: npc HP null/null → npc HP 96/96» — The narration never mentions the lantern men's health or any change to them.
+- *moved untold:* «places: The drowned level: known → visited» — The narration never says the drowned level has been recorded or visited; it only describes Wenna going down the shaft.
+- *moved untold:* «dungeon: [] → ["The drowned level (depth 1)"]» — The narration never tells the reader that a dungeon with a depth-1 level has been entered in the records.
+- *sound heard, not listed as a sound:* «The engine's thump comes through the ladder into her hands.»; «From somewhere down the drift, a long way off, comes the sound of a pick on rock.» (sounds on the map: 1)
+- *intensifiers:* very
+
+### Turn 48
+- *decided for:* «Wenna looks back past his shoulder.» — The player's line has Wenna go on east toward the pick. Turning to look back over Dunne's shoulder is an action the narration gives her that the player did not choose.
+- *sound heard, not listed as a sound:* «Then the ladder creaks behind them.»; «She hears boots on wet rungs, slow and careful, and a second creak higher up, under a second man.»; «Ahead the pick strikes again, three times, a pause, then twice.» (sounds on the map: 2)

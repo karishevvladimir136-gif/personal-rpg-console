@@ -1,0 +1,356 @@
+{
+ "n": 47,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "\"Both down. I'll not leave you alone at the top against three.\" I hood my lantern to a slit, sling the boathook across my back, and go down the wet ladder first, past the platform and on to the bottom. \"Follow close, Dunne. If they come down after us, they come one at a time, and we're waiting at the foot.\"",
+ "playerAskedAgain": null,
+ "sent": "Both down. I'll not leave you alone at the top against three.\" I hood my lantern to a slit, sling the boathook across my back, and go down the wet ladder first, past the platform and on to the bottom. \"Follow close, Dunne. If they come down after us, they come one at a time, and we're waiting at the foot.",
+ "notes": {
+  "noticed": "The post reads four men IN and none OUT, with four tin cups on the ledge, and the board has four rubbed-out names on the wet drift row. The four below are likely those names, so Tobin may still be down there. Three lanterns from the house are coming in side by side at a walk, as if they don't expect a fight. The tunnel lets only one man at a time to the ladder head, and the ladder is the only way down.",
+  "mismatch": "The \"Tobin's Ore Contract\" Journal entry is garbled, with Nell's report and \"CORR» rubbed o…\" run together. The hour is told \"by the light\" inside a dark tunnel. Dunne is still not on the map, though he now carries the miner's lamp. The Party panel still shows AC 14, not the promised 15, and our purse is still not shown.",
+  "wanted": "With about three turns left, a clear picture of the ladder foot: water depth, footing, and which way the drift runs. That way, if the three come down after us, the fight in the water is quick and readable.",
+  "aboutTurn": 46
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "0705b1cc-223e-4888-8678-9fb033110a4c",
+  "narration": "Dunne does not argue. He looks once down the tunnel at the three lights. Then he holds the tin lamp low against his coat to hide what he can of it. The lamp has no shutter.\n\nWenna turns the lantern shutter down until only a slit of light shows. She slings the boathook across her back and hooks the lantern's handle onto her belt. Then she swings onto the ladder.\n\nThe rungs are wet and cold, and grit sticks to them. The rusted pump rod hangs an arm's length to her right the whole way down. The engine's thump comes through the ladder into her hands. At thirty feet she reaches the platform. It is three planks wide and slippery, and the second ladder goes down from the far corner. She crosses to it and goes on down.\n\nThe sound of water gets louder. About forty feet below the platform the rungs go into black water. She steps down off the last dry rung. The water comes up to her waist, and it is cold enough to stop her breath. Under her boots the floor is rock with loose stones on it.\n\nIn the slit of light she can see very little: black water, the slick timbers of the shaft wall, and the end of the pump rod where it goes under the surface. The water is not still. It pushes slowly against her legs from the west and moves on past her toward the east. On that side a square black opening leads off through the rock. That is the mouth of the wet drift, and the water is running into it.\n\nFrom somewhere down the drift, a long way off, comes the sound of a pick on rock. It strikes three times, stops, then strikes twice more.\n\nThe ladder creaks above her, and Dunne comes down slowly with his lamp held against his coat. He steps off into the water beside her. He grunts at the cold and says nothing.\n\nThen light falls into the shaft from far above. Wenna looks up. At the top, about seventy feet over her head, the square of the shaft head has turned yellow. Three lanterns have reached it. One of them comes to the edge, and a man's head and shoulders lean out over the hole with it. The light does not reach the bottom. But Dunne's lamp is an open flame, and it can be seen from up there.\n\nThe man at the top stays leaning over the edge, looking down.\n\nBy the light it is a little before eight.\n\nWhat do you do?",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Hooded lantern (Shuttered to a slit for the climb down the shaft.)"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Tin miner's lamp (Dunne holds it against his coat to hide what he can; it has no shutter.)"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "unequip",
+    "summary": "Taken off: Boathook"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Tobin's Ore Contract” — CORR» rubbed off the bottom row, «BELOW — WET DRIFT», with «9/10» chalked over an older figure. At the old engine shaft head: «IN» with fou…"
+   },
+   {
+    "ok": true,
+    "tool": "move_party",
+    "summary": "Travel: The drowned level (3 minutes)"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "object",
+    "name": "Mouth of the wet drift, water running into it",
+    "bearing": {
+     "feet": 30,
+     "direction": "e"
+    }
+   },
+   {
+    "kind": "sound",
+    "name": "A pick striking rock far down the drift",
+    "bearing": {
+     "feet": 300,
+     "direction": "e"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "Rusted pump rod going into the water",
+    "bearing": {
+     "feet": 5,
+     "direction": "e"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "exploration"
+  ],
+  "threads": [
+   "4acd8855-7e56-4c8a-b656-f55019129bb3",
+   "8a45e8ff-7a12-508d-8a4a-4c30e5f7d506"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 1.0469848,
+   "requests": 7,
+   "latencyMs": 229501,
+   "checkerUsd": 0.000471,
+   "depthReason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 10151,
+   "firstWordMs": 67853,
+   "depthTension": "tense",
+   "rejectedCalls": 5,
+   "cacheReadShare": 0.836
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The old engine shaft",
+   "minutes": 2615,
+   "people": {
+    "Wat Hebden": "npc HP null/null",
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "The three lantern men from the house": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "The shepherd on the slope": "npc HP null/null",
+    "Osric Pell": "npc HP 8/8",
+    "Ezra Platt": "npc HP null/null",
+    "The Staithe Office": "faction HP null/null",
+    "Bet Thorley": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Bet Thorley's bread and cheese @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Lies here: Gallow Pit": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Cudgel @The three lantern men from the house's things": 3,
+    "Tin miner's lamp @Dunne Harrow's things": 1,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Lantern @The three lantern men from the house's things": 3,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Lies here: Gallow Pit": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The carter on the Pit Road's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "merchant:The three lantern men from the house's things",
+    "place:Lies here: Gallow Pit",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "known",
+    "The adit": "visited",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "visited",
+    "The Company warehouse": "known",
+    "The pump-engine house": "known",
+    "The miners' barracks": "known",
+    "Main Wharf": "known",
+    "The drowned level": "known",
+    "The agent's house": "known",
+    "The winding-house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "The old engine shaft": "visited",
+    "The spoil heaps": "visited",
+    "Gallow Pit": "visited",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "The lower dump": "visited",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "The Grey Beck": "open",
+    "The Wet Man on the Pit Road": "open",
+    "Tobin's Share of the Boat": "open",
+    "Bet Thorley Takes the Bow": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Company's Bread Table": "open",
+    "The Red-Spined Ledger": "open",
+    "The Warehouse with the New Lock": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "The Crew Board at the Lower Dump": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The drowned level",
+   "minutes": 2618,
+   "people": {
+    "Wat Hebden": "npc HP null/null",
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "The three lantern men from the house": "npc HP 96/96",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "The shepherd on the slope": "npc HP null/null",
+    "Osric Pell": "npc HP 8/8",
+    "Ezra Platt": "npc HP null/null",
+    "The Staithe Office": "faction HP null/null",
+    "Bet Thorley": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Bet Thorley's bread and cheese @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Lies here: Gallow Pit": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Cudgel @The three lantern men from the house's things": 3,
+    "Tin miner's lamp @Dunne Harrow's things": 1,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Lantern @The three lantern men from the house's things": 3,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Lies here: Gallow Pit": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The carter on the Pit Road's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "merchant:The three lantern men from the house's things",
+    "place:Lies here: Gallow Pit",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "known",
+    "The adit": "visited",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "visited",
+    "The Company warehouse": "known",
+    "The pump-engine house": "known",
+    "The miners' barracks": "known",
+    "Main Wharf": "known",
+    "The drowned level": "visited",
+    "The agent's house": "known",
+    "The winding-house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "The old engine shaft": "visited",
+    "The spoil heaps": "visited",
+    "Gallow Pit": "visited",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "The lower dump": "visited",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "The Grey Beck": "open",
+    "The Wet Man on the Pit Road": "open",
+    "Tobin's Share of the Boat": "open",
+    "Bet Thorley Takes the Bow": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Company's Bread Table": "open",
+    "The Red-Spined Ledger": "open",
+    "The Warehouse with the New Lock": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "The Crew Board at the Lower Dump": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": [
+    "The drowned level (depth 1)"
+   ]
+  },
+  "diff": {
+   "place": [
+    "The old engine shaft",
+    "The drowned level"
+   ],
+   "minutes": [
+    2615,
+    2618
+   ],
+   "people": {
+    "The three lantern men from the house": [
+     "npc HP null/null",
+     "npc HP 96/96"
+    ]
+   },
+   "places": {
+    "The drowned level": [
+     "known",
+     "visited"
+    ]
+   },
+   "dungeon": [
+    [],
+    [
+     "The drowned level (depth 1)"
+    ]
+   ]
+  }
+ },
+ "fight": false,
+ "level": true,
+ "dungeonLevels": 1,
+ "cost": {
+  "playerUsd": 0.044164,
+  "appUsdInWindow": 1.046985,
+  "dmTurnUsd": 1.0469848
+ },
+ "sentAt": "2026-12-09T08:21:26.559Z",
+ "doneAt": "2026-12-09T08:25:20.503Z"
+}

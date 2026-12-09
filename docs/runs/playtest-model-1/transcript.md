@@ -873,3 +873,117 @@ He shifts the slate under his arm.
 The light is almost gone. The lamp inside the adit throws a yellow patch onto the wet ground at its mouth. Over to the left the pump-engine thumps and hisses. Sixty feet back, the corner of the spoil heap is dark, and nothing moves there.
 
 "You're not on the board, and you're not on my slate," Platt says. "You can go up to the house and put it to Master Kell. He's in. Or you can go back down the road tonight. You can't stand at the Company's board after dark." He waits. "Which is it?"
+
+## Turn 45 — the player
+
+> Neither." I put my finger on the 9/10. "Kell wrote my brother off at seven and four, eleven days back. Somebody's charged him two and six since. A man who's left doesn't eat your bread, Master Platt. He's below." I take the hooded lantern off my belt and light it. "Chalk me on the bottom row if you need to. I'm going down the wet drift.
+
+Platt looks at the figure under her finger. He does not argue about it.
+
+"I chalk what comes down from the house," he says. "I don't add it up."
+
+Wenna opens the tinderbox, strikes a spark into the tinder and lights the hooded lantern. She opens the shutter to its widest. The light falls across the board, the ore sacks and Platt's boots. He watches her do it and does not move.
+
+"I'll not chalk you. You're not a hand. The hands go down with the shift at ten." He stops. "If you go into that hole, I have to tell the house. I'm paid for that as well as the count."
+
+Behind her there is a crunch of gravel. Dunne has come out from the corner of the last spoil heap. He crosses the open ground at his own slow pace, steps over the loose plank and stops at Wenna's shoulder. He has the cudgel in his hand. Platt sees him and takes one step back.
+
+"Two of you," Platt says. He looks up the slope at the lit windows of the stone house. Then he speaks lower, and he does not look at either of them.
+
+"The adit runs level as far as the old engine shaft. The wet drift is below that, down the ladders. At the foot of the ladders the water comes up to a man's waist."
+
+He turns and walks up the path toward the agent's house with the slate under his arm. He does not run, and he does not look back. The path is about eighty feet long and steep. He is a third of the way up.
+
+Dunne watches him go.
+
+"He's gone to fetch them," he says. "I'll go in behind you and watch our backs."
+
+The adit mouth is thirty feet ahead. It is square and lined with black timber props, and it is a little taller than a man. A lamp hangs on a hook just inside. Two wooden rails run in along the floor, and next to them a channel cut in the rock carries a thin stream of grey water out over the lip. Cold air comes out of the tunnel, colder than the evening. It smells of wet stone. Through the rock under her feet she can feel the pump-engine's thump. Past the hanging lamp, the tunnel runs straight into the hill and goes dark after about forty feet.
+
+By the light it is about half past seven. It is nearly full dark.
+
+What do you do?
+
+*Chips: [Go into the adit now, Dunne behind] [Take the hanging lamp too] [Wait and watch the path to the house]*
+
+## Turn 46 — the player
+
+> I lift the hanging lamp off its hook and hand it back to Dunne as I pass, so we have two lights. Then I go into the adit along the rails, boathook in my right hand and my lantern in my left, toward the old engine shaft and the ladders down.
+
+Wenna lifts the lamp off its hook as she goes past. It is a tin miner's lamp with a wire handle, and the flame is low and steady. She holds it back over her shoulder, and Dunne takes it without a word.
+
+With two lights they go in along the rails.
+
+The adit runs straight into the hill. It is cut by hand, and the old pick marks still show on the walls in short, slanting rows. Black timber props stand every few yards, with a cap timber across the top of each pair. The roof is a hand's width above Dunne's hat. The rails are worn bright on top. On the left the water channel carries its thin grey stream out toward the mouth, and it makes a small, steady sound. The air gets colder as they go. The pump-engine's thump comes through the rock, through the rails and up into their boots. Nobody has left anything in the tunnel. There is only rock, timber, wet and the two lights.
+
+After about two hundred and fifty feet the walls open out on both sides, and the rails end at a wooden stop-block.
+
+This is the old engine shaft. It is a square chamber about forty feet across, cut higher than the tunnel. In the middle of the floor a square hole about ten feet across goes straight down. It is lined with timber that is black and slick with wet. An old iron pump rod, thick as a man's arm and red with rust, hangs in the hole from a broken beam. It does not move. A wooden ladder goes down the near side of the shaft, and its rungs shine wet in the lamplight. About thirty feet down Wenna can see a timber platform where a second ladder starts. Below that there is only black, and from the black comes the sound of water. It does not drip. It moves slowly, the way water sounds in a full ditch. Cold air comes up out of the hole against her face.
+
+At the head of the ladder a post is set in the floor. Chalk is written on it at eye height. *IN*, and four strokes under it. Under the strokes is the word *OUT* with nothing beside it. On a rock ledge by the post stand four tin cups in a row.
+
+The six men who came off the shift went up to the barracks. The night shift does not go down until ten. Four men are below now, and the post says they have not come out.
+
+Behind her, Dunne has turned round with the miner's lamp held low. He is looking back down the straight tunnel the way they came. At the far end, about two hundred and fifty feet off, the adit mouth shows as a small grey square of evening. Three lights have come into that square. They are lanterns, held at hip height, and they stop at the mouth for a moment. Then they start in along the rails. They come at a walk, side by side, and they do not hurry.
+
+Dunne does not take his eyes off them.
+
+"Three," he says. "That'll be the house." He shifts the cudgel in his hand. "I can stand at the ladder head with this and hold them up while you go down. One at a time is all that tunnel lets through. Or we both go down now and pull the lights in, and let them find us in the dark below." He looks at the ladder, then at her. "Which?"
+
+By the light it was about half past seven when they went in. It is a few minutes after that now.
+
+*Chips: [Dunne holds the ladder head] [Both go down now, lights hooded]*
+
+## Turn 47 — the player
+
+> Both down. I'll not leave you alone at the top against three." I hood my lantern to a slit, sling the boathook across my back, and go down the wet ladder first, past the platform and on to the bottom. "Follow close, Dunne. If they come down after us, they come one at a time, and we're waiting at the foot.
+
+Dunne does not argue. He looks once down the tunnel at the three lights. Then he holds the tin lamp low against his coat to hide what he can of it. The lamp has no shutter.
+
+Wenna turns the lantern shutter down until only a slit of light shows. She slings the boathook across her back and hooks the lantern's handle onto her belt. Then she swings onto the ladder.
+
+The rungs are wet and cold, and grit sticks to them. The rusted pump rod hangs an arm's length to her right the whole way down. The engine's thump comes through the ladder into her hands. At thirty feet she reaches the platform. It is three planks wide and slippery, and the second ladder goes down from the far corner. She crosses to it and goes on down.
+
+The sound of water gets louder. About forty feet below the platform the rungs go into black water. She steps down off the last dry rung. The water comes up to her waist, and it is cold enough to stop her breath. Under her boots the floor is rock with loose stones on it.
+
+In the slit of light she can see very little: black water, the slick timbers of the shaft wall, and the end of the pump rod where it goes under the surface. The water is not still. It pushes slowly against her legs from the west and moves on past her toward the east. On that side a square black opening leads off through the rock. That is the mouth of the wet drift, and the water is running into it.
+
+From somewhere down the drift, a long way off, comes the sound of a pick on rock. It strikes three times, stops, then strikes twice more.
+
+The ladder creaks above her, and Dunne comes down slowly with his lamp held against his coat. He steps off into the water beside her. He grunts at the cold and says nothing.
+
+Then light falls into the shaft from far above. Wenna looks up. At the top, about seventy feet over her head, the square of the shaft head has turned yellow. Three lanterns have reached it. One of them comes to the edge, and a man's head and shoulders lean out over the hole with it. The light does not reach the bottom. But Dunne's lamp is an open flame, and it can be seen from up there.
+
+The man at the top stays leaning over the edge, looking down.
+
+By the light it is a little before eight.
+
+What do you do?
+
+## Turn 48 — the player
+
+> Out from under the hole, Dunne. Lamp inside your coat." I unsling the boathook and wade east into the drift mouth, out of sight of the shaft head, feeling the floor with the butt of the hook. Then I go on with the current toward the sound of the pick.
+
+Dunne moves at once. He steps out from under the open shaft and pushes the tin lamp in under the front of his coat, holding the coat shut over it with his free hand. The flame shows only as a glow through the cloth.
+
+Wenna takes the boathook off her back and wades east.
+
+The water pushes at the back of her legs and helps her along. She keeps the hook low in front of her and feels the floor with its butt at every step: loose stones, then flat rock, then stones again. Nowhere does it drop away. The square mouth of the drift closes round her. Now there is rock overhead, not the open shaft. The walls are close on both sides, near enough to touch with an elbow, and the roof is a little above her head. The slit of her lantern shows wet rock, old pick marks, and black water moving past her hips. Nothing has been left on the walls or the floor, no tool, no rag, no timber. There is only the wet and the cold.
+
+Dunne comes in behind her with the glow of the lamp held under his coat. His breath is loud in the narrow place. Then he steadies it.
+
+They go about forty feet in. Ahead the pick strikes again, three times, a pause, then twice. It is still a long way off, but it is louder in here, where the rock carries it.
+
+Then the ladder creaks behind them.
+
+It is not Dunne's weight this time. Wenna looks back past his shoulder. The mouth of the drift shows as a square of black, and beyond it the water at the shaft foot has begun to shine. Yellow light is coming down the shaft and getting stronger. She hears boots on wet rungs, slow and careful, and a second creak higher up, under a second man. Far above, a third light stays still at the top, held out over the hole.
+
+Two are coming down. One is staying at the head.
+
+Dunne has stopped with his back to the wall of the drift. He keeps his voice to a breath.
+
+"They'll be at the foot in a minute. They'll see where the water goes, same as we did." He shifts the cudgel. "This is narrower than the tunnel. One at a time here too."
+
+By the light it is a little before eight. The first man is about halfway down the lower ladder.
+
+What do you do?

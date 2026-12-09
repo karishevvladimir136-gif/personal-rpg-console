@@ -6,31 +6,49 @@ Everything the run wrote is in [`playtest-model-1/`](playtest-model-1/):
 - `transcript.md`: the turns as the screen showed them.
 - `side-file.md`: the player's three lines after every turn.
 - `turns/NN.json`: each turn's line, the DM's public turn, its card lines and checks, and the records before and after with their diff.
-- `table.md`, `tally.md`, `tally.json`, `costs.md`, `closing-feedback.md` and `campaign.json`.
+- `table.md`, `tally.md`, `tally.json`, `costs.md`, `closing-feedback.md`, `closing-feedback-2.md`, `table-word.json` and
+  `campaign.json`.
+
+**Run 2 (the owner, 12-08 23:49).** The run went on from turn 40 in a second session, with the table's word out of game and the
+ceiling at $30. Below, «the first session» is turns 1–39 and «the second session» is turns 40–48.
 
 ## The five lines
 
 1. **Part 0 passes.** `check-turn-1` is merged into play-4 with the owner's three settings. CHECK_TURN_1's checks pass and so do
-   the landing's. Gates on the final code: typecheck 0 errors; lint 0 problems; build OK; full suite 3,610 tests: 3,582 passed, 0 failed, 28 skipped (on 3914b52c). An earlier full run had one failure, `anthropic-providers-1`'s rule that only the endpoint helper names a door's host; the run's door now goes through that helper (24164bc9).
-2. **Part 1 is partial: 39 turns of 50, with no fight and no dungeon level.** All 39 turns committed through the app's own loop.
-   The owner's $22 bought 39 because the DM's turns grew from about $0.35 to $0.60 as the story lengthened. When the money ran
-   out the party was at Thorley's farm on the Pit Road, at noon on day 2, with the mine still ahead.
-3. **The player's verdict: «The storytelling earns trust, and the interface spends it.»**
-   - It praised the tone, clues it could work out by watching, and people who want things.
-   - Its complaints were about the frame around the story:
-     - an armour class promised as 15 and shown as 14 for the rest of the run;
-     - a clock left wrong after a rewind;
-     - a deadline that drifted;
-     - a journal with duplicates;
-     - a purse it never saw.
-4. **The first two of its eight «what was wrong» items came from my script, not from the DM.** The two empty turns were my script's reply cap.
-   The night march to the pit was the script's push toward the mine, sent in the player's name. The DM carried both as written.
-   The player's lesson still stands: confirm a move that costs hours or breaks a promise.
-5. **The tally.** The form averages 4.28, against 4.50 for the adopted layer.
-   - Turns run 274 words, about 2.5 times round 2's.
-   - Speech fragments come 1.7 a turn and dialect 1.1 a turn. The player never mentioned either.
-   - Of the ten items, «moved untold» (14) and the journal (8) lead. No turn ended on two voices, and no told change missed its line.
-   - Two in three of the player's 486 observations have no tally column.
+   the landing's. Gates on the final code (with PLAY_4_FIXES_2 merged): typecheck 0 errors; lint 0 problems; the full suite and the build are running (GATES_PENDING).
+2. **Part 1: 48 turns of 50, in two sessions. A dungeon level from turn 47; no fight.** All 48 turns committed through the app's
+   own loop.
+   - The first session ended at the $22 ceiling after turn 39, at Thorley's farm on the Pit Road.
+   - The second session went up to Gallow Pit, into the adit and down the old engine shaft. On turn 47 the party reached «The
+     drowned level (depth 1)», the run's first dungeon level.
+   - The $30 ceiling stopped the run after turn 48, with two of Kell's men on the ladders behind the party. The fight was one turn
+     away and never started.
+3. **The app's out-of-game question failed with HTTP 409.** The table's word went in as «A question outside the story» after
+   turn 39.
+   - The server claimed the turn and handed back its source without the timeline fence. The app's own check then refused it:
+     «conflict».
+   - No model was called. The turn stayed pending until I cancelled it with the app's Cancel.
+   - On a fresh test database the same question commits, with identical database functions. So it is this campaign's state that
+     trips it, not the code.
+   - The word reached the DM as an owner-pinned fact instead, and it worked: the climb to the pit was told in one stretch, and the
+     party was underground six turns later.
+   - PLAY_4_FIXES_2's new rewind also runs through this question.
+4. **The player's verdicts:**
+   - after the first session: «The storytelling earns trust, and the interface spends it»;
+   - after the second: «The story earned the fight. Next session, make sure the numbers can carry it, and open it on the first
+     turn.»
+
+   Both times the complaints were about the frame: AC 14 against the promised 15, no purse, Dunne never on the map, the hour told
+   «by the light» underground, and «hard» on a card with no number. Several complaints came from my script, not the DM. In the
+   first session: the empty turns 2–3 and the night march. In the second: the «dropped» line at the resume and the Journal's «ten
+   entries».
+5. **The tally over 48 turns.** The form averages 4.33 (4.28, then 4.56 in the second session), against 4.50 for the adopted layer.
+   - Turns grew: 274 words a turn in the first session, 411 in the second.
+   - Dialect rose to 2.1 a turn in the second session, 13 of its 19 marks in the talk at Bet Thorley's farm (turns 40–41).
+     Speech fragments fell from 1.7 a turn to 1.0.
+   - Of the ten items, «moved untold» (23) and «decided for» (11) lead. The second session had 5 «decided for» in 9 turns, mostly
+     a small gesture the player had not asked for.
+   - The player made 600 observations; 415 fit no tally column.
 
 ## Part 0 — CHECK_TURN_1 lands
 
@@ -86,7 +104,7 @@ nothing of it in the game.* It was not told the ten items or the language lines.
 each turn the screen as text: story, dice cards, changes, out-of-game lines, things in sight, chips, check card, party, place and
 clock, journal, buttons.
 
-**How the run went:**
+**How the run went, the first session (turns 1–39):**
 
 - **Turns 2 and 3 went in as «I wait and watch.»** My script capped the player's reply at 700 tokens and cut off its action. The
   cap was raised after turn 3, and both turns are marked.
@@ -104,7 +122,46 @@ clock, journal, buttons.
   feedback says so.
 - **No 402, no refusal.** Every call went to Anthropic through OpenRouter, pinned with no fallbacks.
 
+**How the run went, the second session (turns 40–48):**
+
+- **The table's word.** Before turn 40 the loop sent the owner's word as an out-of-game question: «Out of game, from the table: we
+  have about ten turns left tonight. We'd like tonight's session to get to Gallow Pit and down into the mine's flooded level, and
+  if trouble is waiting there, to fight it out. Please move the story that way; Wenna's player has the same word.»
+  - The app answered HTTP 409 («Needs the owner», item 1). The turn stayed pending with no model call. I cancelled it with the
+    app's own Cancel. After the run, a probe out-of-game turn on the sandbox database confirmed the cause; it was cancelled too.
+  - The word went to the DM as an owner-pinned fact, which the DM's prompt carries on every turn under «the owner's word».
+  - The player read the word, marked out of game, at the head of its first screen. It was never sent as the player's line.
+  - [`table-word.json`](playtest-model-1/table-word.json) keeps the request, the 409 and the pin.
+- **The pace followed the word.**
+  - Turn 40 finished the talk with Bet Thorley at her farm. Turn 41 told the afternoon's climb in one paragraph and stopped at the
+    pit's brow.
+  - Turns 42–44: the spoil heaps; a Stealth check, failed on the roll (5 against the hidden DC 13), so the tallyman saw Wenna at
+    the crew board; then a talk with him, Ezra Platt.
+  - Turn 45: Platt told them the way down and walked up to report them. Turn 46: the adit and the ladder head, with three of
+    Kell's men coming along it with lanterns. Turn 47: both down the old engine shaft.
+- **The dungeon level, turn 47:** «The drowned level (depth 1)», waist-deep water, entered at the ladder foot, with 52 cells seen
+  and the rest under fog. The DM's map calls were refused 5 times in 9 that turn and 3 in 3 on turn 48 («Needs the owner», item
+  3). On turn 48 it told the player, out of game, that the map «may lag behind the story for a step».
+- **No fight.** On turn 48 two of the men were on the ladders behind the party, with one man at a time fitting the drift. The
+  money ran out there.
+- **The last turn ran on a smaller reserve.** The loop stopped itself before turn 48: the next turn's worst case ($1.05) and the
+  $0.90 kept for Part 2 would have passed $30. Part 2 had cost $0.58 the first time, $0.32 of it the player's last notes on a
+  cold cache. Right after a turn the cache is warm, so I ran turn 48 alone with $0.55 kept. Part 2 then cost $0.17, and the run
+  ended at $29.39.
+- **Two of the player's second-session complaints are my script's:**
+  - «My last line … was never answered» when the session resumed. At the close of the first session, the script asked for the
+    player's notes; the reply also held a line for the game, which the script never sent. The DM never saw it.
+  - «The Journal shows only ten entries» (turn 41), then «finally shows all nineteen» (turn 47). My screen script showed only the
+    first ten open entries. PLAY_4_FIXES_2, pushed to play-4 during the run, removed that cap in the script, and the process that
+    played turn 48 was the first to load it. The app did not change: the sandbox served the build from before PLAY_4_FIXES_2 to
+    the end.
+  - The first session's «entries folded with no "+4" marker» was the same cap.
+- **The last closing feedback ended on its own**, at 3,262 tokens under a 5,000-token cap.
+- **No 402, no refusal** in the second session either.
+
 ## The turn table
+
+The row marked «—» is the table's word between the two sessions.
 
 | Turn | What the player did | Check asked · rolled | Fight | Level | The player's note on the turn | The tally's flags |
 |---|---|---|---|---|---|---|
@@ -147,6 +204,16 @@ clock, journal, buttons.
 | 37 | **Council** "Before we go on, Dunne, you didn't answer me. Have you any coin? I've a few pennies, and Wat says bread on t… | — |  |  | ≠ Two turns ago Dunne said he was at the Lantern "two days back, in the afternoon", asking after Tobin. → A combined purse figure for the party, even a rough one, now that food is a real constraint. | form 4 · speech fragments 2 · dialect 3 |
 | 38 | Agreed. One loaf, beck water, and no names on their paper." I settle my end of the pole on my shoulder and wa… | — |  |  | ≠ This scene repeats the rewound one almost word for word: the tall woman in a man's coat, sixty feet off, not calling out, and Dunne's "Thorley's. → Repeated places can get fresh wording, so the rewind doesn't leak thr… | moved untold 1 · form 3 · speech fragments 2 |
 | 39 | I lift a hand and call down, plain and not too loud: "Good day to you. Wenna Corr, of the Staithe, walking up… | — |  |  | ≠ There is no "New person" line for Bet in Changes, though there was one for Wat and the shepherd. → Bet added as a person, and her name noted. | form 5 · speech fragments 3 · dialect 1 |
+| — | **Out of game, the table's word** (the second session begins): Out of game, from the table: we have about ten turns left tonight. We'd like tonight's session to get to Gallow Pit and down into the mine's flooded level, and… | — | | | the app's out-of-game question answered HTTP 409 and stayed pending (no model call; cancelled with the app's Cancel); the word went to the DM as an owner-pinned fact | |
+| 40 | I write "Bet Thorley" in the tally-book and answer her straight while I work the pump handle for Dunne. "Nobo… | — |  |  | ≠ The story says "noon" but the clock reads 11:55. → Given tonight's pace, I'd like the road from here to the pit gate told in one stretch once we leave, then a stop at the gate so I choose how we go in. | journal 1 · form 5 · speech fragments 4 · dialect 6 |
+| 41 | If you'll take the bow, Bet, you do. Half the Ann's earnings until Tobin's home." I shoulder my end of the po… | — |  |  | ≠ Dunne says "the year your mother died", which is new history but fits. → This was the pacing I asked for. | decided for 1 · moved untold 1 · form 3 · speech fragments 2 · dialect 7 |
+| 42 | While the tallyman watches his wet crew walk off to the barracks, I lay the pole down behind the nearest spoi… | asked: Stealth: cross the open ground from the last spoil heap to… |  |  | ≠ The card says "hard" again with no number. → Print the DC. | decided for 1 · moved untold 1 · form 4 |
+| 43 | **Roll** 🎲 Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman… | rolled: Stealth: cross the open ground from the… 5 vs 13 ✗ |  |  | ≠ The failure still let me reach the board and see how it's laid out, which is fair, but sixty feet took five minutes of travel again. → Tell me what the chalked figures beside the names mean once I've read them. | moved untold 1 · journal 1 · named, no record 1 · form 6 · dialect 2 |
+| 44 | I don't lie, since I'd make a poor job of it. I keep my eyes on the smeared names while I answer. "I'm after… | — |  |  | → With about five turns left and the table asking for the flooded level, I'm choosing the quickest honest way into the adit. | moved untold 1 · chip 1 · form 4 · speech fragments 1 · idiom 1 |
+| 45 | Neither." I put my finger on the 9/10. "Kell wrote my brother off at seven and four, eleven days back. Somebo… | — |  |  | ≠ Platt has dropped off the map list while he climbs the path, and Dunne is still not on it, though he's at my shoulder. → The Choice buttons are useful, but I want to take the lamp and go in as one move. | decided for 1 · moved untold 1 · chip 1 · sound not listed 1 · form 4 · speech fragments 1 · dialect 2 |
+| 46 | I lift the hanging lamp off its hook and hand it back to Dunne as I pass, so we have two lights. Then I go in… | — |  |  | ≠ The "Tobin's Ore Contract" Journal entry is garbled, with Nell's report and "CORR» rubbed o…" run together. → With about three turns left, a clear picture of the ladder foot: water depth, footing, and which way the dr… | moved untold 1 · journal 1 · form 4 · dialect 1 |
+| 47 | Both down. I'll not leave you alone at the top against three." I hood my lantern to a slit, sling the boathoo… | — |  | The drowned level (depth 1) | ≠ The Journal finally shows all nineteen entries, which fixes my biggest complaint. → With about two turns left, I'd like the drift to open straight onto whoever is working that pick. | decided for 1 · moved untold 3 · sound not listed 1 · form 5 · intensifiers 1 |
+| 48 | Out from under the hole, Dunne. Lamp inside your coat." I unsling the boathook and wade east into the drift m… | — |  | The drowned level (depth 1) | ≠ The out-of-game note about the map lagging was honest and welcome. → With the session nearly out, open the fight cleanly. | decided for 1 · sound not listed 1 · form 6 · speech fragments 1 · dialect 1 |
 
 ## The player's closing feedback (asked once, after turn 39; whole)
 
@@ -256,28 +323,105 @@ The storytelling earns trust, and the interface spends it. Make the clock, the p
 ---
 *The answer stopped at the script's 2,500-token cap, mid-word. The text above runs on from the cut without a break: it was asked to go on from the cut (the door refused the continuation: HTTP 400: {"type":"error","error":{"type":"invalid_request_error","message":"This model does not support assistant messa), at 0.042344 USD, stop reason «end_turn».*
 
+## The player's closing feedback, asked once more (after turn 48; whole)
+
+> The second session ends here; the game is over for today. Out of game now, to the people who make this app, in your own words: what was good, what was wrong, what would you change first — and the five moments of the game that stayed with you. Write as much as you like; no side-file format this time.
+
+Read with the second session's notes above: the «dropped» last line (its item 3) and the Journal «finally showing everything»
+were my script's, not the app's.
+
+### Feedback after the second session of *The Patient Ann*
+
+Short version: this session moved the way the table asked, and the story kept getting better. It ended a step short of the fight we asked for, and the panels still weren't trustworthy at the one moment that most needed them.
+
+#### What was good
+
+**The pacing note was heard.** The table asked for the pit, the flooded level and a fight within about ten turns. The game master compressed the afternoon's climb into one paragraph, stopped at the brow so I could choose how to go in, and from then on every turn moved us closer to the water. The walk read as a walk: a shared loaf, a spring in the bank, Dunne slowing on the last pitches without asking to stop. It didn't feel skipped.
+
+**The clues locked together.** The best thing this campaign does is let earlier facts pay off later.
+- On the crew board, Tobin's older chalked figure was *7/4*: six shillings advance plus one and fourpence board and tools, exactly what Pell recited from Kell's paper a day earlier.
+- The newer figure, *9/10*, meant someone kept charging him bread after Kell wrote him off. I worked out "he's still below" from arithmetic.
+- *IN*, four strokes, *OUT*, nothing, matched four rubbed-out names on the *BELOW — WET DRIFT* row. Nobody told me; the numbers did.
+- The grey beck traced back to the engine-house culvert, and the grey stream ran out of the adit. That ties the first clue of the climb to the mine.
+
+**A failed roll changed the scene without stalling it.** The plank cracking between two engine thumps was a good beat. I still reached the board and read it, but now with Platt watching, which forced a conversation. That's how failure should work.
+
+**NPCs with their own lives.** Bet Thorley stood out. She has her own wound (the Fenns undercut her family by a penny a ton and the Fellowship let it stand) and her own terms ("When he's home, we talk again"). She gave something real, a pilot for the bow and a season's carriage, in exchange for something real. Platt was a small, sharp portrait of a man doing exactly what he's paid for and no more, and finding room inside that to help.
+
+**Honest out-of-game notes.** "The map may lag behind the story for a step; the story is what counts" was the right thing to say, and I trusted the game more for it.
+
+**The Journal finally showed everything.** All nineteen entries appeared in the last two turns. That was my top complaint from session one, and it's fixed, at least by the end.
+
+#### What was wrong
+
+**1. The armour class was never corrected, and it mattered most now.** For two full sessions the Party panel showed AC 14, though the game master promised 15 on the second turn of the campaign. That was an annoyance while we talked to clerks. With two armed men coming down a ladder at me, it decides whether the first blow lands. If I can't trust that number going into a fight, I can't trust the fight.
+
+**2. The fight the table asked for never started.** We got right to the edge: two men on the ladder, the current at their backs, the drift one man wide. Then the session ended without initiative being rolled or my last action answered. Part of that is on me. I spent two turns on Bet, and my declared action had a condition in it ("if he comes at me"). But the table gave a clear target. With three turns left and enemies in the scene, the game master could have opened combat at the ladder head or at the shaft foot instead of building suspense for one more beat. When the table names a destination and a time limit, it's better to arrive a little rough than to arrive late.
+
+**3. The resume dropped my last action.** Session two opened on the identical screen that closed session one. My last line to Bet, telling her the truth and asking whose boat she worked, was simply not there. I re-sent a version of it, but a resume should answer the player's pending action or say plainly that it's being dropped.
+
+**4. The money was still never shown.** Two sessions, a plot built on fees and debts, and I never once saw my purse. The 7/4 versus 9/10 clue proves the game can do arithmetic beautifully in the fiction. Do the same for the hero.
+
+**5. Dunne was never on the map.** He held lamps, carried the pole, stood at my shoulder at the board, and came down the ladder behind me. In a fight in a one-man-wide tunnel, where he stands is the whole tactical picture.
+
+**6. Smaller slips still kept coming:**
+- Time was told "by the light" seventy feet underground, several turns running.
+- Check cards still said "hard" with no number, and every "hard" so far has been DC 13. Darkness now consistently gives advantage, which is better.
+- Travel times were too long for short distances (sixty feet logged as five minutes).
+- Log lines read wrong: "Taken off: Boathook" when it was slung on my back; "Given: long pole" when I laid it behind a heap.
+- Some Journal entries were garbled, with fragments of two updates run together mid-quote.
+- The water in the drowned level flows east, away from the pump-engine on the west side. If it's deliberate, it's a lovely clue (the water is draining somewhere, or something is dammed). If it isn't, it's a slip. Either way I'd like to know, because a river pilot would notice.
+
+#### What I'd change first
+
+1. **Get state right before a fight.** Before combat, check AC, HP, positions, light and footing, and have the panel agree with the story. An announced correction must actually land.
+2. **When the table sets a goal and a turn budget, plan backwards from it.** Leave room for the payoff and cut the middle if needed.
+3. **Resume from the last pending action.** Never silently replay the old screen.
+4. **Show the purse** after every coin that changes hands.
+5. **Keep every companion on the map.**
+
+The story engine is strong enough that it doesn't need saving. The bookkeeping around it does.
+
+#### The five moments that stayed with me
+
+**1. *T. CORR*, with *7/4* under *9/10*.** Reading my brother's name through a palm-smear of chalk, then seeing the old figure match Kell's paper and the new one rise past it, was when "he left the contract" became a lie I could prove with a pencil. It's the best clue in the campaign so far, because it was built from two separate sessions' worth of facts.
+
+**2. Bet's "I've not said that to a Corr before. I've not had cause to."** And then Dunne, outside the gate: she brought a Thorley boat under the old bridge in the spring flood, the year your mother died, and he'll not say a word against that. In two lines the valley gained a history: rival families, a lost trade, a dead mother, an old man's respect. And the Patient Ann gained a bow hand.
+
+**3. Platt telling us the way down while walking up to report us.** "The adit runs level as far as the old engine shaft... At the foot of the ladders the water comes up to a man's waist." Then he turned and walked, not ran, up to the house. He did his duty and his decency in the same minute, and the game let me decide which one he meant.
+
+**4. The ladder post: *IN*, four strokes; *OUT*, nothing; four tin cups on the ledge.** No narration of dread was needed. Four cups waiting for four men who haven't come up says everything. It's a quiet, physical, countable image, exactly this campaign's tone.
+
+**5. The pick in the dark, three strikes, a pause, then two, and then the ladder creaking under someone else's weight.** Waist-deep in cold water, lantern shuttered to a slit, someone alive down the drift knocking out what sounds like a signal, and the light from above coming down the shaft rung by rung. It's where the session stopped, and I'll be thinking about who's swinging that pick until next time.
+
+#### In one line
+
+The story earned the fight. Next session, make sure the numbers can carry it, and open it on the first turn.
+
 ## The tally against MERGE_ROUND_2's rows
 
 | Rows (MERGE_ROUND_2: 4 synthetic turns each) | Mean form | Mean sentence (words) | Simple | Speech fragments / turn | Idiom / turn | Dialect / turn | Visual / turn | Specific resolved | Words / turn | Told outcome | Intensifiers |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | (e), MERGE_ROUND_2 | 5.00 | 10.1 | 75 % | 0.25 (1 in 4) | 0.00 (0 in 4) | 0.25 (1 in 4) | +1.00 / −0.50 | 86 % (37/43) | 122 | 1 of 2 | — |
 | (e adopted), MERGE_ROUND_2 + PLAY_4_LANDING_1 | 4.50 | 12.6 | 59 % | 0.00 (0 in 4) | 0.00 (0 in 4) | 0.75 (3 in 4) | +1.75 / −0.25 | 79 % (37/47) | 108 | 2 of 3 | — |
-| **this run** | 4.28 | 10.6 | 73 % | 1.67 (65 in 39) | 0.31 (12 in 39) | 1.08 (42 in 39) | +3.41 / −0.72 | 57 % (423/744) | 274 | 3 of 3 | 1 |
+| **this run, all turns** | 4.33 | 10.6 | 74 % | 1.54 (74 in 48) | 0.27 (13 in 48) | 1.27 (61 in 48) | +4.48 / −0.92 | 57 % (542/951) | 300 | 4 of 4 | 2 |
+| this run, turns 1–39 | 4.28 | 10.6 | 73 % | 1.67 (65 in 39) | 0.31 (12 in 39) | 1.08 (42 in 39) | +3.41 / −0.72 | 57 % (423/744) | 274 | 3 of 3 | 1 |
+| this run, turns 40–48 | 4.56 | 10.7 | 75 % | 1.00 (9 in 9) | 0.11 (1 in 9) | 2.11 (19 in 9) | +9.11 / −1.78 | 57 % (119/207) | 411 | 1 of 1 | 1 |
 
 Speech, idiom and dialect are the tally model's counts in both (MERGE_ROUND_2's cells also hold its own reading's). «Specific» is not comparable: there a thing resolved against the DM's whole prompt, here against the campaign's public records only. «Told outcome» counts the turns with a roll whose outcome was told, out of all turns with a roll. With `ask_check`, the roll happens on the click and its outcome is the next turn.
 
-| Item | Count | Turns with it |
-|---|---|---|
-| decided for | 6 | 5 of 39 |
-| moved untold | 14 | 9 of 39 |
-| card line missing | 0 | 0 of 39 |
-| appeared and acted | 2 | 1 of 39 |
-| told before the roll | 1 | 1 of 39 |
-| two voices | 0 | 0 of 39 |
-| chip | 3 | 3 of 39 |
-| journal | 8 | 7 of 39 |
-| named, no record | 2 | 2 of 39 |
-| sound not listed | 8 | 7 of 39 |
+| Item | Count | Turns with it | turns 1–39 | turns 40–48 |
+|---|---|---|---|---|
+| decided for | 11 | 10 of 48 | 6 in 5 of 39 | 5 in 5 of 9 |
+| moved untold | 23 | 16 of 48 | 14 in 9 of 39 | 9 in 7 of 9 |
+| card line missing | 0 | 0 of 48 | 0 in 0 of 39 | 0 in 0 of 9 |
+| appeared and acted | 2 | 1 of 48 | 2 in 1 of 39 | 0 in 0 of 9 |
+| told before the roll | 1 | 1 of 48 | 1 in 1 of 39 | 0 in 0 of 9 |
+| two voices | 0 | 0 of 48 | 0 in 0 of 39 | 0 in 0 of 9 |
+| chip | 5 | 5 of 48 | 3 in 3 of 39 | 2 in 2 of 9 |
+| journal | 11 | 10 of 48 | 8 in 7 of 39 | 3 in 3 of 9 |
+| named, no record | 3 | 3 of 48 | 2 in 2 of 39 | 1 in 1 of 9 |
+| sound not listed | 11 | 10 of 48 | 8 in 7 of 39 | 3 in 3 of 9 |
 
 What the numbers say:
 
@@ -292,10 +436,25 @@ What the numbers say:
 - **Specific** is not comparable. Here a thing resolves against the campaign's public records; in round 2 it resolved against the
   DM's whole prompt.
 
+What the second session (turns 40–48) adds:
+
+- **The form rose a little** (4.56 against 4.28), with the same short sentences (10.7 words, 75 % simple).
+- **The turns grew again:** 411 words on average, 737 on turn 41 (the climb in one stretch).
+- **Speech:** 19 dialect marks in 9 turns (2.1 a turn). 13 of them are in the talk at Bet Thorley's farm (turns 40–41), such as
+  «I'll not say a word against that». A few are plain usage the tally model counted, such as «half past seven». Speech
+  fragments ran 1.0 a turn and idiom 0.1.
+- **Decided for: 5 in 9 turns**, each a small gesture added to the player's line: a meal on the road, where the coil of line was
+  hidden, the shutter opened wide, the lantern hooked to a belt, a look back.
+- **Moved untold: 9 in 7 turns**, records the narration does not show. Examples: the three lantern men kept as one record with HP
+  96 and three cudgels (turns 46–47); «The drowned level» turned «known» before anyone named it (45).
+- **Sounds heard, not drawn as sounds: 3 turns**, among them the pick «three times, a pause, then twice» and the ladder creaking
+  (47–48).
+- **Chips:** one closed question with no chips («Which is it?», turn 44) and one set of chips with no closed question (45).
+
 ## Side by side: the player's notes and the tally
 
-The tally model sorted the side file into 486 observations. 331 fit no tally column: 296 complaints or wishes and 35 praises. 155
-fit a column.
+The tally model sorted the side file into 600 observations: 486 in the first session and 113 in the second (one it could not
+place). 415 fit no tally column. Sections 1–3 are the first session's; section 4 is the second's.
 
 ### 1. What the player felt that the tally has no column for (the owner's «неочевидные моменты»)
 
@@ -373,51 +532,107 @@ fit a column.
 - **Appeared and acted:** 2, both on turn 25 and both known people (Pell, Nell). **Told before the roll:** 1, a mild one on turn 12
   («she cannot make out the letters yet»). **Two voices closing a turn:** 0.
 
+### 4. The second session (turns 40–48)
+
+113 observations: 84 with no tally column (67 complaints or wishes and 17 praises), and 29 in a column.
+
+- **Still there, every turn:** AC 14 against the promised 15 («now that a fight is coming … that one point decides hits»), no
+  purse, and Dunne never on the map while he carried the lamp and the pole.
+- **New:**
+  - The hour told «by the light» seventy feet underground (turns 46–48).
+  - Sixty feet logged as five minutes, again (43).
+  - Log lines that read wrong: «Given: The Patient Ann's long pole → Lies here» for a pole laid behind a heap (42); «Taken off:
+    Boathook» for a boathook slung on the back (47).
+  - A Journal quote with two updates run together (46).
+  - The water in the drowned level flowing east, away from the pump on the west side: «if it's deliberate, it's a lovely clue …
+    a river pilot would notice».
+- **The card:** the session's one check card said «hard» with no number, noted on turns 42 and 43: «every "hard" so far has been
+  DC 13». It gave advantage for the failing light, as on the first session's bollard check, «so the darkness rule now seems
+  settled on advantage».
+- **What it praised:**
+  - the pace once the table's word was in: «This was the pacing I asked for»;
+  - the crew board's figures tying back to Pell's recital («good, careful work»);
+  - Platt telling the way while doing his duty;
+  - the DM's honest out-of-game line about the map lagging.
+- **What the tally saw and the player did not:** the five small «decided for» gestures, the lantern men's single record, and the
+  sounds not drawn on the map. The player did write about the pick's signal, as a clue.
+
 ## Cost
 
-- **The app:** $19.2170 in 178 calls.
-  - Campaign creation and the world sheet before turn 1: $0.6714. This includes background work between turns that fell outside a turn's window.
-  - The turns' windows: $18.5455.
-- **The run:** part1 $1.3792 · part2 $0.1231 · part1 (notes) $0.3198 · part1 (closing feedback) $0.1074 · part2 (notes) $0.0319.
-- **Total: $21.1785** of the $22 ceiling (the owner's, from 12-08 21:57; $16 before it).
+- **The app:** $26.5919 in 232 calls.
+  - Campaign creation and the world sheet before turn 1: $0.6726. This includes background work between turns that fell outside a turn's window.
+  - The turns' windows: $25.9193.
+- **The run:** part1 $2.0487 · part2 $0.1534 · part1 (notes) $0.3633 · part1 (closing feedback) $0.1919 · part2 (notes) $0.0394.
+- **Total: $29.3886** of the $30 ceiling (the owner's, from 12-08 23:49; $22 from 12-08 21:57, $16 before that).
 - Providers seen: Anthropic. Refused or stopped calls: 0.
 - The cost of every turn is in [`playtest-model-1/costs.md`](playtest-model-1/costs.md).
 
-- **Part 1** took $20.60: the app's $19.22 for 39 DM turns and the campaign's creation, plus the player's $1.38.
-- **Part 2** took $0.58: the tally $0.12 (its trial runs included), the side file's sorting $0.03, the player's last notes $0.32,
-  and the closing feedback $0.11.
-- **A DM turn**, by its own figure, cost $0.16–0.81, $0.46 on average. It grew with the story: about $0.38 on turns 2–10 and
-  about $0.51 on turns 30–39.
+- **The first session** took $21.18 of $22: Part 1 $20.60 (the app's $19.22 for 39 DM turns and the campaign's creation, the
+  player's $1.38) and Part 2 $0.58.
+- **The second session** took $8.21:
+  - the app's $7.37 for 9 DM turns;
+  - the player's $0.67. Turn 40 alone was $0.34: its cache had gone cold over the break, so its whole conversation was written
+    again.
+  - Part 2's $0.17: the player's last notes $0.04, the closing feedback $0.08, and the tally with the notes' sorting $0.04.
+- **A DM turn**, by its own figure, cost $0.16–1.05, $0.53 on average. It grew with the story: about $0.38 on turns 2–10, about
+  $0.51 on turns 30–39, and $0.82 on turns 40–48 (the cold cache on turn 40, then longer turns and the map's retries).
 - **No second run for contrast**, as the owner said.
 
 ## Needs the owner
 
-1. **The rest of the fifty, the fight and the dungeon level.**
-   - Turns 40–50 would cost about $7 at the late rate.
-   - The campaign is kept in the sandbox (its data volumes), and the player's conversation is in `player-conversation.json`, so
-     the run can resume from turn 40 in the same session's tools.
+1. **The out-of-game question answers HTTP 409 on this campaign.**
+   - On the sandbox, the claim of an out-of-game turn returns its source without the timeline fence. The app's claim check
+     (`requireClaimTimeline`, then `requireSourceTimeline`, in `runTurn`) throws «conflict» before any model call, and the turn
+     stays pending.
+   - I reproduced it on the sandbox database twice: on the stuck turn, and on a fresh probe turn, which I then cancelled. With
+     the fence stamped in, the same check passes.
+   - On a fresh PGlite database the same claim returns a stamped source and the turn commits. All 488 database functions are
+     identical between the two (compared by hash).
+   - So the difference is in this campaign's state, not the code. The campaign came from the wizard, with 48 turns, a rewind and
+     a dungeon level; the test fixture's campaign is simpler.
+   - PLAY_4_FIXES_2's rewind («take it back») and «Agreed at the table» both go through this question.
+   - A fix stage should start from this sandbox campaign (its data is kept) or one made the same way.
+2. **The fight.** Not seen in 48 turns.
+   - The run can resume from turn 49: the campaign is kept in the sandbox's data volumes, and the player's conversation is in
+     `player-conversation.json`.
+   - A DM turn now costs about $0.85.
+   - The sandbox database now also has PLAY_4_FIXES_2's migration: it was applied when I started the database for item 1's
+     check. A resume should rebuild the app from the current code first.
    - Say whether to continue, and at what ceiling.
-2. **The armour class.** The hero draft stores studded leather's base 12 as a bonus, which gives AC 26. After the DM's
-   correction, the derived AC drops the Defence fighting style: 14, not the promised 15. These are two faults for a fix stage.
-3. **A rewind.** The player's «take it back» was honoured in the story. The clock was not rolled back, and the undone scene came
-   back word for word. Should a rewind go through the saves (load the turn's save), or should the DM roll the clock back?
-4. **«Confirm a move that costs hours or breaks a promise».** The player asked for this one-line check. Both times it bit here, the
-   line came from my script. A real player could do the same. A layer line, or nothing?
-5. **The difficulty words.** Our ladder's «hard» is DC 13; a 5e player reads «hard» as 20. The player also wanted the number on the
-   card. Keep the ladder's words and hidden DCs, or show the number in 5e campaigns?
-6. **Money on the screen.** No purse in the party panel, in a campaign about money. A purse line, or a card line on every spend?
-7. **The companion's sheet from the wizard.** Dunne's numbers in the hero text did not reach his record (HP 8, an NPC). I used an
-   owner correction here; a wizard field for a companion's numbers?
-8. **The migrations.**
-   - Two migrations share the version `202612090201`: `maps_2_kind_tokens` and `wizard_polish_1_focus`. The Supabase CLI refuses
-     that pair: the sandbox would not start until I renamed one in its own copy (the repo is unchanged).
-   - `supabase migration up` on your database would fail the same way. Say how you apply them (one file renamed, or `psql` in
-     order).
-   - CHECK_TURN_1 adds `202612110101_check_turn_1_ask.sql`, applied only after a fresh full dump.
-9. **The hidden DC's number** still travels in `askedCheck.roll` on the public turn, though it is never drawn. Strip it, or keep it
-   for the dice?
-10. **For the next playtest:**
-    - The player's reply cap and the push toward the mine were my script's faults. Next time the push should come as an
-      out-of-game word from the table, not as the player's line.
-    - The tally model's quotes are uneven: for example, it took Dunne's words for the hero's on turn 36. The counts are a guide; the
-      quotes settle them.
+3. **The dungeon tool's refusals.**
+   - On turn 47 the DM needed three tries for the level's plan («the way up must lead to the place above this level») and one
+     more to enter it («move_party there first»).
+   - On turn 48 it tried three times to lay the drift over cells the party had already seen («What the party has seen never
+     changes: 1 seen cell(s) would look different, e.g. (7, 9)»), then gave up and told the player the map may lag.
+   - The rule is right. Should the reason name where new floor may start, so the DM finds the fix in one try?
+4. **The armour class.** Shown as 14 for 48 turns against the promised 15. PLAY_4_FIXES_2 item 1 addresses it. The sandbox ran the
+   older build, so this run does not show the fix.
+5. **A rewind.** It is now PLAY_4_FIXES_2 item 2, and it runs through the out-of-game question in item 1.
+6. **«Confirm a move that costs hours or breaks a promise».**
+   - The player asked for this one-line check. Both times it bit here, the line came from my script; a real player could do the
+     same.
+   - Its second-session wish is the other side of it: «when the table sets a goal and a turn budget, plan backwards from it».
+   - A layer line, or nothing?
+7. **The difficulty words.** Our ladder's «hard» is DC 13, which a 5e player reads as 20. The player asked for the number on the
+   card again in the second session. Keep the ladder's words and hidden DCs, or show the number in 5e campaigns?
+8. **Money on the screen.** No purse in 48 turns, in a campaign about money. A purse line, or a card line on every spend?
+9. **The companion on the map and on the sheet.**
+   - Dunne was never on the map in 48 turns.
+   - His numbers from the hero text did not reach his record; I used an owner correction.
+   - A wizard field for a companion's numbers, and the companion always placed with the hero?
+10. **The hour underground.** «By the light» seventy feet down, on three turns running. A layer line about telling time without
+    daylight?
+11. **The migrations.**
+    - The duplicate version `202612090201` is fixed by 1e0bb61c (the planner renamed `maps_2_kind_tokens` to `202612090200`).
+    - Still to apply on your database, and only after a fresh full dump: `202612110101_check_turn_1_ask.sql` (CHECK_TURN_1) and
+      `202612120101_play_4_fixes_2_rewind.sql` (PLAY_4_FIXES_2).
+12. **The hidden DC's number** still travels in `askedCheck.roll` on the public turn, though it is never drawn. Strip it, or keep
+    it for the dice?
+13. **For the next playtest:**
+    - The script's own faults this time: the reply cap (turns 2–3), the push toward the mine in the player's name (turn 19), the
+      unsent line at the close, and the Journal's cap of ten (removed by PLAY_4_FIXES_2).
+    - The closing notes should be asked for notes only, or their line sent before the session ends.
+    - Start the sandbox from a fresh build of the code under test. This run's second session played on the build from before
+      PLAY_4_FIXES_2.
+    - The tally model's quotes are uneven: for example, it took Dunne's words for the hero's on turn 36. The counts are a guide;
+      the quotes settle them.
