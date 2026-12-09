@@ -137,3 +137,33 @@ test("decision 16: a viaduct stands on the rail's crossing over the river — as
     assert.deepEqual(planJoined(plan), { ok: true, cut: [] }, `${kind}: every door still reaches the square`);
   }
 });
+
+// ---- decision 7: names in prose link by any word of the name — the face chip's matcher ------------------------------
+
+test("decision 7: a person's name links by any word that tells them apart («Ilsa» → «Landlady Ilsa», «Doyle» → «Sergeant Doyle», «Кожевника» → «Марта Кожевник»), the face chip's rule", async () => {
+  const { linkNames, personNamePattern } = await import("../src/lib/ui/link-names.ts");
+  const { speakerOf } = await import("../src/components/play-surface/ribbon-model.ts");
+  const people = [{ kind: "entity", id: "ilsa", name: "Landlady Ilsa" }, { kind: "entity", id: "doyle", name: "Sergeant Doyle" },
+    { kind: "entity", id: "marta", name: "Марта Кожевник" }];
+  const things = [...people, { kind: "location", id: "bell", name: "The Drowned Bell" }];
+  const links = (text) => linkNames(text, things).filter((row) => row.link).map((row) => [row.text, row.link.id]);
+  // the three cases of WIZARD_POLISH_1's report (its «Needs the owner» 6 and the face chip's rule, Part 3)
+  assert.deepEqual(links("Ilsa slides a cup across the bar."), [["Ilsa", "ilsa"]], "«Ilsa» alone links «Landlady Ilsa»");
+  assert.deepEqual(links("Doyle taps the crate with his boot."), [["Doyle", "doyle"]], "the word past the title");
+  assert.deepEqual(links("Ты показываешь печать Кожевника."), [["Кожевника", "marta"]], "a surname, declined");
+  // the whole name still links whole; the first mention is the one linked
+  assert.deepEqual(links("Landlady Ilsa nods. Later Ilsa laughs."), [["Landlady Ilsa", "ilsa"]]);
+  // the same matcher as the face chip: the chip finds the same person by the same word
+  for (const [line, id] of [["Ilsa slides a cup across. «Barges are late.»", "ilsa"], ["Doyle taps the crate. «Not a railwayman's knot.»", "doyle"],
+    ["— Не сходится, — говорит Кожевник.", "marta"]]) {
+    assert.equal(speakerOf(line, "", people)?.id, id, line);
+    assert.ok(personNamePattern(people.find((row) => row.id === id).name).test(line), line);
+  }
+  // a place still links by its own first words, not by any word («the bell» is not the inn)
+  assert.deepEqual(links("A bell rings somewhere."), []);
+  assert.deepEqual(links("The Drowned Bell is quiet."), [["Drowned Bell", "bell"]]);
+  // a word two people's names share links neither by that word alone
+  const venns = [{ kind: "entity", id: "a", name: "Ilsa Venn" }, { kind: "entity", id: "b", name: "Joren Venn" }];
+  assert.deepEqual(linkNames("Venn waits by the door.", venns).filter((row) => row.link), []);
+  assert.deepEqual(linkNames("Joren waits by the door.", venns).filter((row) => row.link).map((row) => row.link.id), ["b"]);
+});

@@ -3,6 +3,7 @@
 // a point of the place sits on the picture, the turn toast's condition, and which turns the ribbon's history lists.
 // Pure; tested in tests/merge-play-2-surface.test.mjs.
 import type { PublicTurn } from "../../lib/gameplay/contracts.ts";
+import { NAME_STOP, nameWordsOf, personNamePattern } from "../../lib/ui/link-names.ts";
 
 /** Words in a text (letters and digits; a hyphenated word is one). */
 export const wordCount = (text: string | null | undefined) => (text?.match(/[\p{L}\p{N}][\p{L}\p{N}’'-]*/gu) ?? []).length;
@@ -23,9 +24,10 @@ export function isBigReply(input: { words: number; threshold: number; sceneChang
 
 // ---- names in the narration ----
 
-const STOP = new Set(["the", "and", "for", "with", "from", "into", "onto", "over", "under", "its", "his", "her", "their", "this", "that", "old", "new", "small", "big", "little", "great",
-  "для", "под", "над", "при", "это", "его", "её", "она", "они", "оно", "тот", "эта", "этот", "старый", "старая", "старое", "новый", "новая", "малый", "большой"]);
-const wordsOf = (text: string) => text.toLocaleLowerCase().replace(/[«»"”“’'(),.!?;:—–-]/gu, " ").split(/\s+/u).filter(Boolean);
+// The words of a name and the person-name matcher live once, in link-names.ts (MERGE_ROUND_2 decision 7: the links in the
+// prose and the face chip find a person by the same rule).
+const STOP = NAME_STOP;
+const wordsOf = nameWordsOf;
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 /** The word that names a thing (its last significant word: «the broken barrel» → barrel; «Марта» → Марта) as a pattern:
  * a stem for a word of four letters or more (Russian names decline), the whole word otherwise. */
@@ -109,20 +111,7 @@ export function speechLinesOf(narration: string | null | undefined, people: read
   return out;
 }
 
-/** WIZARD_POLISH_1 item 11: a title is not what tells two people apart («Sergeant Doyle» is named «Doyle» in the prose). */
-const TITLES = new Set(["mister", "mrs", "miss", "madam", "sir", "lady", "lord", "captain", "sergeant", "brother", "sister", "father", "mother", "master",
-  "mistress", "doctor", "uncle", "aunt", "господин", "госпожа", "мистер", "миссис", "мисс", "капитан", "сержант", "брат", "сестра", "отец", "мать", "мастер",
-  "доктор", "дядя", "тётя", "тетя"]);
-/** Any word of a person's name that tells them apart (a first name, a surname — stems, as names decline), titles left out
- * while another word is there. */
-function speakerPattern(name: string): RegExp | null {
-  const words = wordsOf(name).filter((word) => word.length >= 3 && !STOP.has(word));
-  const own = words.filter((word) => !TITLES.has(word));
-  const picked = own.length ? own : words;
-  if (!picked.length) return null;
-  const stems = [...new Set(picked.map((word) => (word.length >= 5 ? `${escape(word.slice(0, -1))}\\p{L}{0,3}` : `${escape(word)}\\p{L}{0,2}`)))];
-  return new RegExp(`(?<![\\p{L}\\p{N}])(?:${stems.join("|")})(?![\\p{L}\\p{N}])`, "iu");
-}
+const speakerPattern = (name: string) => personNamePattern(name);
 
 /** A name right after one of these is the object of the sentence («glances at Corwin's table», «turns to Shadowheart»,
  * «поворачивается к Эдрику»), not the one who speaks. */
