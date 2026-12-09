@@ -661,7 +661,10 @@ honest outcomes; the DM never softens the dice or saves «for the story»; what 
 wish but the circumstances — who is still standing, whether anyone can carry, whether the foe wants the hero alive
 (ransom, questions, the mine's captives — Ammann's «captured: surrender and wait») or simply finishes; the mindless
 and the hungry finish. The «no hopelessness» rule is about the scenario: the party always has tools and a way to
-avoid the end, never a promise that the end is cancelled when the way was not found. Why ours cannot
+avoid the end, never a promise that the end is cancelled when the way was not found. The owner, 23:38: «у Мерсера норм — такое бывает». Mercer's tables stay alive because the dice are never
+hidden and a bad roll is told with the same care as a victory, so a return (revivify, a ritual with a price) means
+something. For FIGHT_FEEL_1: a hero's or a companion's death is a turn that ends on it, told as a scene with its
+weight, and the next turn is the party's — what they do now; never a line in the aside. Why ours cannot
 be Mary Sue: the dice, the foes' HP, the reaction pause, and now the contour and morale all live on the server; the
 model only narrates and cannot talk the server round.
 
