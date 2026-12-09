@@ -32,6 +32,8 @@ export const SINCE_PLAY_2B = [
   // MERGE_ROUND_3 Part 1: LOOT_1's ledger and LEVELING_1's public turn, renamed from 202612120101 before their merges.
   "202612120102_loot_1_ledger.sql",
   "202612120103_leveling_1_public_turn.sql",
+  // MERGE_ROUND_3 Part 2 seam 5: saves carry the loot ledger (and the rewind point the dungeon's and the loot's save).
+  "202612120104_merge_round_3_loot_saves.sql",
 ];
 
 test("no two migration files share a version", () => {
@@ -51,8 +53,8 @@ test("play-2b's 103 migrations are on disk unchanged, and none after them sorts 
   for (const name of SINCE_PLAY_2B) assert.ok(version(name) > version(PLAY_2B.last), `${name} sorts after play-2b's last`);
 });
 
-test("the list pinned here is the list on disk, in file order (sixteen since play-2b)", () => {
+test("the list pinned here is the list on disk, in file order (sixteen since play-2b, plus Part 2's)", () => {
   assert.deepEqual(files.slice(PLAY_2B.count), SINCE_PLAY_2B);
-  assert.equal(SINCE_PLAY_2B.length, 16);
+  assert.equal(SINCE_PLAY_2B.length, 17);
   assert.deepEqual([...SINCE_PLAY_2B].sort(), SINCE_PLAY_2B, "in file order");
 });
