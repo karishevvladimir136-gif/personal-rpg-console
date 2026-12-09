@@ -853,3 +853,23 @@ The tallyman comes over from the adit head with the slate under his arm. He stop
 "That's the Company's board," he says. "You're not on it. Are you here to be taken on, or what are you after?"
 
 *Wenna Corr · Stealth: cross the open ground from the last spoil heap to the crew board and read it without the tallyman at the adit seeing her: 5 vs 13 — failure*
+
+## Turn 44 — the player
+
+> I don't lie, since I'd make a poor job of it. I keep my eyes on the smeared names while I answer. "I'm after my brother, Tobin Corr. The Company says he left, and I say he didn't." I read down the rubbed-out row for his name. "What's yours, tallyman? And what do those figures beside the names stand for?
+
+The chalk on the bottom row has been rubbed with a palm, not washed. Wenna reads down under the heading *BELOW — WET DRIFT*. The first name is too smeared to read. The second is *A. ROWE*. The third is *T. CORR*. The letters are pale under the smear, but they are Tobin's initial and their name. The fourth name begins with a *J*, and the rest is gone.
+
+A figure is chalked beside each name. Beside *T. CORR* the newest figure reads *9/10*. An older figure shows through under it, smeared out: *7/4*.
+
+The tallyman watches her read it. When she says *didn't*, his eyes go once to the adit mouth. Then they come back to her.
+
+"Platt," he says. "Ezra Platt. I count men in and out of that hole, and that's all I do."
+
+He shifts the slate under his arm.
+
+"The figures are what a man owes. Shillings and pence. They come down from the house and I chalk them up." He looks at the *T. CORR* line and not at her. "A name rubbed out is off my board. Where the man went is for the agent to say. It's not for me."
+
+The light is almost gone. The lamp inside the adit throws a yellow patch onto the wet ground at its mouth. Over to the left the pump-engine thumps and hisses. Sixty feet back, the corner of the spoil heap is dark, and nothing moves there.
+
+"You're not on the board, and you're not on my slate," Platt says. "You can go up to the house and put it to Master Kell. He's in. Or you can go back down the road tonight. You can't stand at the Company's board after dark." He waits. "Which is it?"
