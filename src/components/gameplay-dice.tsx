@@ -49,7 +49,10 @@ function sourceLabel(source: string, label: (phrase: string) => string): string 
 
 function Verdict({ check }: { check: VisibleCheck }) {
   const { t } = useLanguage();
-  const word = check.natural === "crit" ? t("Critical!") : check.natural === "fumble" ? t("A natural one") : check.success ? t("Success") : t("Failure");
+  const c = useCopy();
+  // CHECK_TURN_1: an attack's headline agrees with its band (HIT / MISS), not «Success».
+  const word = check.natural === "crit" ? t("Critical!") : check.natural === "fumble" ? t("A natural one")
+    : check.kind === "attack" ? (check.success ? c("Попадание", "Hit") : c("Промах", "Miss")) : check.success ? t("Success") : t("Failure");
   return (
     <div className={`moment-verdict ${check.success ? "success" : "failure"}`}>
       <span className="moment-word">{word}</span>
