@@ -860,6 +860,20 @@ layers without canon or history; the DM's page names records by UUID (`{ id: row
    output is the dear side. Measure thinking tokens per turn before touching the setting; the owner's rule «one
    notch below max» stands unless the number argues.
 
+### K-close 5, 12-09 00:52 — the owner's «поддерживаю: всё это надо будет имплементировать» on the 5.1 reading of K-add 14/16
+The owner ran Fable 5.2 for a second opinion from 00:11 to 00:46 (K-add 14–16 are its); the 5.1 planner read them
+whole and sorted; the owner backed the sort. **To implement — eight,** placed:
+- MERGE_ROUND_3: the «this turn» card with its queue (the four tiers; three lines a turn; waiting raises priority).
+- DM_PROMPT_DIET_1: two pages designed apart (the writer 10–15k; the bookkeeper with the records and the tools);
+  the scene packet as the unit of caching (campaign → session → scene → turn order); module health from the records
+  (Part A); the fold at the scene's end — fired only by an explicit event (`move_party`, `rest`, `advance_time` over
+  an hour), never by a guess; short handles with a **campaign-constant** mapping, never per turn.
+- Beside the diet, in parallel: the personas, the chaos one first (5 × 15 turns).
+- During the freeze: «flag this turn» → replay — judged by «did the flagged fault leave» against the owner's line,
+  never by likeness (the model is not deterministic).
+Held: the blind pair against F&F (once, after the diet), NPC voice (after the mine), fewer calls a turn (after
+Part A's breakdown), a cheaper bookkeeper (the October rule stands: only if the records are no worse).
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
