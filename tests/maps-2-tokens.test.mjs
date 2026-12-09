@@ -84,7 +84,7 @@ test("Part 2: the token picture — its own composition, square, at the cheap ti
   assert.match(service, /const model = TOKEN_CUTTER_MODEL;/);
   assert.match(service, /if \(!autopilot\.enabled \|\| autopilot\.provider !== "fal"\) return \{ status: "off" as const/);
   assert.match(src("src/app/api/visual-frame/route.ts"), /case "pictures\.kinds": return queueKindTokens\(campaignId, schedule\);/);
-  const migration = src("supabase/migrations/202612090201_maps_2_kind_tokens.sql");
+  const migration = src("supabase/migrations/202612090200_maps_2_kind_tokens.sql");
   assert.match(migration, /'spell','token'\)\);/);
   assert.match(migration, /pictures_token_subject check \(composition <> 'token' or \(subject_kind = 'entity' and kind = 'anchor' and caption is not null\)\)/);
 });

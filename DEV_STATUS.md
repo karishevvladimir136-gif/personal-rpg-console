@@ -37,7 +37,7 @@ raise from $16).
   not rolled back after a rewind, a drifting deadline, and no purse on screen.
 - **Found:**
   - The hero draft double-counts armour (AC 26), and the derived AC drops the Defence style.
-  - Two migrations share the version 202612090201, which the Supabase CLI refuses.
+  - Two migrations shared the version 202612090201, which the Supabase CLI refuses — fixed 12-09: `maps_2_kind_tokens` is 202612090200 now (the order is unchanged).
   - A companion's numbers in the hero text do not reach its record.
 - **Migration for the owner's database** (additive): `202612110101_check_turn_1_ask.sql`, applied only after a fresh full dump.
 - **Gates on the final code:** typecheck 0 errors; lint 0 problems; build OK; full suite 3,610 tests: 3,582 passed, 0 failed, 28 skipped (on 3914b52c). An earlier full run had one failure, `anthropic-providers-1`'s rule that only the endpoint helper names a door's host; the run's door now goes through that helper (24164bc9).
@@ -119,7 +119,7 @@ Branch `claude/play-4` from `origin/claude/play-3` (20230632). **Owner acceptanc
 - **Migrations for the owner's database**, in order, each additive. The first two were already on play-3. The ordered-migrations test (`tests/integration-saves.test.mjs`) pins the list.
   1. `202612080911_views_1_opening_batch.sql`
   2. `202612090101_fix_play_1_card_lines.sql`
-  3. `202612090201_maps_2_kind_tokens.sql`
+  3. `202612090200_maps_2_kind_tokens.sql` (renamed from 202612090201 on 12-09 — two files shared the version, which the Supabase CLI refuses)
   4. `202612090201_wizard_polish_1_focus.sql`
   5. `202612090202_wizard_polish_1_journal_seed.sql`
   6. `202612090211_maps_2_things_in_sight.sql`
