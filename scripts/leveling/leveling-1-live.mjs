@@ -57,7 +57,7 @@ const spec = dmModels[`${selection.providerId}/${selection.modelId}`];
 // The spend check before the run (free): OpenRouter's own record of the key's usage and limit.
 const keyState = async () => {
   try {
-    const response = await fetch("https://openrouter.ai/api/v1/key", { headers: { authorization: `Bearer ${apiKey}` } });
+    const response = await fetch(`${door.baseUrl}/v1/key`, { headers: { authorization: `Bearer ${apiKey}` } });
     if (!response.ok) return { status: response.status };
     const data = (await response.json()).data ?? {};
     return { usage: data.usage ?? null, limit: data.limit ?? null, limitRemaining: data.limit_remaining ?? null };

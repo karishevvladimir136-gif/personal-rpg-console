@@ -348,9 +348,9 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       opening: opt({ type: "string", enum: ["party"] }),
       hp: opt({ type: "array", maxItems: 20, items: object({ actorRef: ref("An enemy or animal."), current: { type: "integer", minimum: 0, maximum: 5000 }, max: { type: "integer", minimum: 1, maximum: 5000 },
         ac: opt({ type: "integer", minimum: 1, maximum: 40 }), resist: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }), immune: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }), vulnerable: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }),
-        moveMaxFeet: opt({ type: "integer", minimum: 0, maximum: 300 }), kind: opt(str("The stat block's name as the hero would name what they see (constable, dock hand, wolf); public.", 40)),
         // LEVELING_1: the stat block's challenge rating (the fight's XP and its budget check); a homebrew foe's to-hit and damage a round are checked against its CR.
-        cr: opt(str("Challenge rating: 1/4, 2, 10.", 8)), homebrew: opt({ type: "boolean" }), attack: opt({ type: "integer", minimum: -5, maximum: 30 }), dpr: opt({ type: "integer", minimum: 0, maximum: 500 }) }), description: "start: stat blocks of enemies and animals." }),
+        cr: opt(str("Challenge rating: 1/4, 2, 10.", 8)), homebrew: opt({ type: "boolean" }), attack: opt({ type: "integer", minimum: -5, maximum: 30 }), dpr: opt({ type: "integer", minimum: 0, maximum: 500 }),
+        moveMaxFeet: opt({ type: "integer", minimum: 0, maximum: 300 }), kind: opt(str("The stat block's name as the hero would name what they see (constable, dock hand, wolf); public.", 40)) }), description: "start: stat blocks of enemies and animals." }),
       deliberate: opt({ type: "boolean", description: "start: a fight deadly beyond the place's band, run on purpose (the story wants it)." }),
       rules: opt({ type: "boolean", description: "start: the rules module (default: on for 5e-like systems)." }),
       targetRef: opt(ref("attack, reaction.")),
