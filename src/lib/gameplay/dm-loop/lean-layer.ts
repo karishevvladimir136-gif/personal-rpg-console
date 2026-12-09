@@ -25,11 +25,19 @@ export const CHECK_TURN_LINES_EN = "When the outcome is uncertain and failure wo
 
 export const CHECK_TURN_LINES_RU = "Когда исход неясен и неудача что-то значит, попроси проверку и остановись: бросает игрок, а исход ты скажешь в следующем ходу. Ходы короткие: проверка режет ход на две короткие половины, и половина с исходом — один-два абзаца. Ложь стражнику, подъём под дождём, прочесть лицо незнакомца — проверки. Что ясно — просто скажи: незапертая дверь, пройти через двор. Что на виду, говори вещами: материал, размер, метка; что требует броска — после броска. Без усилителей и без нарядных хвостов: факт стоит сам по себе.";
 
+// PLAY_4_FIXES_2 item 9 (PLAYTEST_MODEL_1): the player's first change — the DM sent the hero up the valley for a day, and
+// the morning after a promise to wait, without a word (a turn with nothing in it was waited on as well); and the voice
+// slid from «you» to «Wenna» on turn 4 and stayed in the third person. Two lines, a few words each.
+export const PLAYER_LINES_EN = "Before a move that takes more than a scene's time or breaks what the hero said or promised, ask in one line. An empty or garbled turn: ask, do not wait. Speak to the hero as «you», in the second person, throughout.";
+
+export const PLAYER_LINES_RU = "Перед ходом дольше одной сцены или против сказанного или обещанного героем — спроси одной строкой. Пустой или невнятный ход — спроси, не жди. К герою — на «ты», во втором лице, всё время.";
+
 /** The lean layer in the instructions' language: the Russian text for Russian instructions; otherwise the English text
- * naming the campaign's language (an English campaign reads the measured words exactly), then the check-turn lines. */
+ * naming the campaign's language (an English campaign reads the measured words exactly), then the check-turn lines and
+ * the player's two lines. */
 export function leanLayer(language: "Russian" | "English", ru: boolean): string {
-  if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU}`;
-  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN}`;
+  if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${PLAYER_LINES_RU}`;
+  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN} ${PLAYER_LINES_EN}`;
 }
 
 /** The measurement's way back to the layer as it was before decision 1 (the register block, the voice layer, the speech
