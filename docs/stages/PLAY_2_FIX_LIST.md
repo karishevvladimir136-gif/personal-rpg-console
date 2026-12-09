@@ -592,6 +592,30 @@ bands that lock on first visit — the world never scales; `combat start` checke
 refused only deadly-beyond-factor unless `deliberate`); a homebrew foe's numbers checked against its CR and reported;
 the fiction foreshadows a deep place. ≤ $3, after LOOT_1 lands.
 
+### K-add 12, 12-08 23:25 — «должно быть жарко»: the fight's feel, read from the table → FIGHT_FEEL_1 (after LEVELING_1)
+The owner: F&F's fights are «абсолютно никакие»; ours in Beregost «меня завалили — и это было прикольно, насыщенно;
+противники тебя хотели завалить»; «сложно, но интересно; хороший DM отыгрывает босса так, что игроки рыгают»; «до
+20 уровня спокойно». Critical Role's campaigns ran 115, 141 and 121 episodes (Wikipedia; at ~4 h each, 450–560
+hours) on milestones (the levels reached not verified by the planner). The planner read (23:3x): **Colville** (GM
+Tips): living encounters (an ecosystem, not placed enemies), NPCs are characters not hit points — they retreat for
+help, surrender, and not every fight is fair, players may lose; change the conditions (terrain, the foe's power, a
+guard fight into a chase); **Colville's action-oriented bosses** (Sly Flourish): villain actions beyond the action
+economy, round 1 position, round 2 escape, round 3 explode, more HP; **Ammann** («The Monsters Know What They're
+Doing»): script the monster 3–5 moves ahead (fights last 3–6 rounds), the trait's name sets the tactic (nimble
+escape), simple monsters are simple, take what is laid in your lap; **Mercer**: trust and agency, the DM does as
+little as possible, «how do you want to do this?» for the killing blow; **dynamic terrain** (Nerdist): the ground
+as a timer, grabbing plants, falling debris. For us — the combat layer already holds the server-side fight, the
+grid, the features, NPC wants: FIGHT_FEEL_1 adds (1) **every foe has a want and a breaking point** — a morale rule
+on the server (retreat, surrender, call for help at a stated HP or on the leader's fall), named in the stat block;
+(2) **the boss is action-oriented** — villain actions and the three-round shape, a boss never a bag of hit points;
+(3) **the fight has a clock or a terrain beat** when the plan asks (the collapsing gallery, the rising water, the
+patrol in two rounds) — DUNGEON_1's features and the level's reason feed it; (4) **the budget's default for a
+set-piece is High** (LEVELING_1's band), Moderate for the road, Low never for a boss — «жарко» by construction, fair
+by the budget; (5) **the killing blow is the player's** — on a foe's death the DM ends the turn on «how do you want
+to do this?» and the player's line is narrated (CHECK_TURN_1's shape); (6) the measure: rounds per fight (3–6),
+party HP spent, foes that retreated or surrendered, player deaths per 50 turns, the player's side-file notes on
+fights — against the Beregost fight the owner names as the exemplar (not read by the planner).
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
