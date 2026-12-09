@@ -11,6 +11,8 @@
 //   7 words per turn, 8 a told outcome where there was a roll (both from the record).
 // The form score: one Haiku pass reads the turn against the exemplar (scripts/eval/fixtures/merge-round-1-exemplar.txt)
 // and what it does. Every item is quoted, so the stage's own reading can check each one. Writes <dir>/scores.json;
+// CHECK_TURN_1 Part 4 adds the intensifier column — counted here from a fixed list (no model; the words are quoted) —
+// and reads a run's own request dumps (<variant>-<turn>.request.json) after d's, e's and b′'s;
 // `--dry` skips the model (lines 1's length, 3's records, 7 and 8 only).
 //   node --import ./scripts/engine/merge-play-2-door.mjs scripts/eval/fix-play-1-score.mjs --dir <dir> [--variants a,bp] [--records <dir>]
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -108,6 +110,16 @@ export function told(record) {
   return "told";
 }
 
+/** CHECK_TURN_1 (DM_PROMPT_DIET_1's line «no intensifiers»): the intensifying adverbs of the prose, quoted — a fixed list,
+ * no model. «so», «too», «just» are left out: in plain prose they are mostly not intensifiers. */
+export const INTENSIFIERS = ["very", "really", "extremely", "utterly", "completely", "absolutely", "totally", "incredibly", "deeply", "truly", "terribly",
+  "perfectly", "entirely", "quite", "rather", "highly", "awfully", "thoroughly", "wholly", "remarkably", "exceedingly", "immensely", "enormously",
+  "intensely", "profoundly", "desperately", "impossibly", "unbelievably", "insanely", "ridiculously", "fiercely", "wildly"];
+export function intensifiersOf(narration) {
+  const list = new Set(INTENSIFIERS);
+  return (String(narration ?? "").toLowerCase().match(/[\p{L}]+/gu) ?? []).filter((word) => list.has(word));
+}
+
 /** The eight lines and the form score of one record, from the record and the Haiku quotes. */
 export function lines(record, model, records) {
   const said = sentences(record.narration);
@@ -126,6 +138,7 @@ export function lines(record, model, records) {
     dialect: q ? q.dialect.length : null,
     words: record.words,
     told: told(record),
+    intensifiers: intensifiersOf(record.narration),
     form: q?.form ?? null,
   };
 }
@@ -139,7 +152,7 @@ if (isMain) {
     const record = JSON.parse(readFileSync(path.join(dir, name), "utf8"));
     if (!record.narration) { scores.push({ variant: record.variant, turn: record.turn, error: record.error ?? "no narration" }); continue; }
     // one source per turn for every variant (the story blocks are the same synthetic scene in each): d's dump, else e's, else b′'s
-    const dump = recordsDir && ["d", "e", "bp"].map((own) => path.join(recordsDir, `${own}-${record.turn}.request.json`)).find(existsSync);
+    const dump = recordsDir && ["d", "e", "bp", record.variant].map((own) => path.join(recordsDir, `${own}-${record.turn}.request.json`)).find(existsSync);
     const records = dump ? recordWords(JSON.parse(readFileSync(dump, "utf8"))) : null;
     const model = dry ? null : await haiku(record.narration);
     scores.push({ variant: record.variant, turn: record.turn, lines: lines(record, model, records), haiku: model, recordsFrom: dump ? path.basename(dump) : null });

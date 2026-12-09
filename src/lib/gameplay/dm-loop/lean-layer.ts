@@ -15,10 +15,11 @@ export const LEAN_LAYER_RU = "Пиши простым, ясным русским
 
 // CHECK_TURN_1 Part 1 item 4: the check that ends the turn, in the layer's own few words; and DM_PROMPT_DIET_1's line
 // (PLAY_2_FIX_LIST K-add 5, the owner's 17:5x) with its third clause — things after the roll, never instead of it, and no
-// intensifiers. After the measured sixty words, which stay byte for byte as MERGE_ROUND_1 measured them.
-export const CHECK_TURN_LINES_EN = "When the outcome is uncertain and failure would matter, ask for the check and stop: the player rolls, and you tell the outcome next turn. What is certain, just say. What is in view, say in things: material, size, mark; what needs a roll, say after the roll. No intensifiers, no dressed tails: a fact stands by itself.";
+// intensifiers. After the measured sixty words, which stay byte for byte as MERGE_ROUND_1 measured them. Part 3 item 8:
+// the table's examples (the Basic Rules' «chance of failure, uncertain outcome»): what is a check, what is just said.
+export const CHECK_TURN_LINES_EN = "When the outcome is uncertain and failure would matter, ask for the check and stop: the player rolls, and you tell the outcome next turn. A lie to a guard, a climb in the rain, reading a stranger's face, finding who tied a knot: checks. What is certain, just say: an unlocked door, a walk across a yard. What is in view, say in things: material, size, mark; what needs a roll, say after the roll. No intensifiers, no dressed tails: a fact stands by itself.";
 
-export const CHECK_TURN_LINES_RU = "Когда исход неясен и неудача что-то значит, попроси проверку и остановись: бросает игрок, а исход ты скажешь в следующем ходу. Что ясно — просто скажи. Что на виду, говори вещами: материал, размер, метка; что требует броска — после броска. Без усилителей и без нарядных хвостов: факт стоит сам по себе.";
+export const CHECK_TURN_LINES_RU = "Когда исход неясен и неудача что-то значит, попроси проверку и остановись: бросает игрок, а исход ты скажешь в следующем ходу. Ложь стражнику, подъём под дождём, прочесть лицо незнакомца, понять, кто вязал узел, — проверки. Что ясно — просто скажи: незапертая дверь, пройти через двор. Что на виду, говори вещами: материал, размер, метка; что требует броска — после броска. Без усилителей и без нарядных хвостов: факт стоит сам по себе.";
 
 /** The lean layer in the instructions' language: the Russian text for Russian instructions; otherwise the English text
  * naming the campaign's language (an English campaign reads the measured words exactly), then the check-turn lines. */
