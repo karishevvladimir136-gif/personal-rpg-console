@@ -48,7 +48,7 @@
 .damageCard { border-style: solid; }
 .damageHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .damage { color: #e08a4f; font-family: var(--f-display); font-size: 22px; font-weight: 700; line-height: 1.1; }
-.damageSum { color: #e8a273; }
+.damageSum { color: #e8a273; white-space: normal; } /* CHECK_TURN_1: four dice and a modifier wrap instead of running off the card */
 
 /* The dice: the body in charcoal, the edges in the accent, the number in parchment; crit gold, a natural 1 violet. */
 .die { flex: none; overflow: visible; }

@@ -15,6 +15,8 @@ import {
   type TurnPause,
 } from "@/lib/ui/turn-timeline";
 import { GameplayCheck } from "../gameplay-dice";
+import { askDifficultyWords } from "@/lib/gameplay/asked-check";
+import { arrivedOnPage } from "../dice/die-roll";
 import { untoldLine } from "@/lib/gameplay/dm-loop/roll-outcome";
 import { useCopy } from "./primitives";
 import t from "./turn.module.css";
@@ -150,7 +152,9 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
     // interface line under it (never a silent pass).
     const lines = turn.cardLines ?? null;
     const untold = state === "resolved" && !!lines?.untold?.includes(check.id);
-    const shownCard = <GameplayCheck key={key} check={check} ready={live && check.interactive} footer={footer}
+    // CHECK_TURN_1: the outcome turn's first card is the check the player rolled with the Roll button — it falls at once.
+    const answered = turn.mode === "game" && turn.input.startsWith("🎲 ") && turn.checks[0]?.id === check.id && arrivedOnPage(turn.created_at);
+    const shownCard = <GameplayCheck key={key} check={check} ready={live && check.interactive} footer={footer} autoRoll={answered}
       outcome={state === "resolved" ? lines?.outcome?.[check.id] ?? null : null} ruling={lines?.ruling?.[check.id] ?? null} />;
     if (!untold) return shownCard;
     return (
@@ -187,6 +191,13 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
       <span className="eyebrow">{label}</span>
       <div className={t.timeline}>
         {items.map(render)}
+        {/* CHECK_TURN_1: the turn ended on the hero's check — the line stays in the Story (the card is in the ribbon). */}
+        {turn.status === "committed" && turn.askedCheck && (
+          <p className={t.asked} role="note" data-testid="asked-line">
+            🎲 {c("Проверка", "Check")}: {turn.askedCheck.reason}
+            {(turn.askedCheck.dc !== null || turn.askedCheck.difficulty) && <> · {turn.askedCheck.dc !== null ? c(`СЛ ${turn.askedCheck.dc}`, `DC ${turn.askedCheck.dc}`) : askDifficultyWords(turn.askedCheck.difficulty, c.ru)}</>}
+          </p>
+        )}
         {/* FIX_PLAY_1 Part 2 item 6: the DM's out-of-game notes are not prose — an interface line under it, grey, labelled. */}
         {!!turn.outOfGame?.length && (
           <div className={t.offTable} role="note" data-testid="out-of-game">

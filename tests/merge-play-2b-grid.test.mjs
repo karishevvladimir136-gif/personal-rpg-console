@@ -123,7 +123,8 @@ test("the initiative card: one per combatant in order, d20 and modifier and «= 
   const surface = read("src/components/play-surface/play-surface.tsx");
   assert.match(surface, /const fightStarted = signals\.fightStarted;/);
   assert.match(surface, /const initiativeKey = fightStarted && encounterId && topId \? `\$\{encounterId\}:\$\{topId\}` : null;/, "initiativeShowKey's rule");
-  assert.match(surface, /lead=\{<>\{initiativeCard\}\{turnChoice\.chips\}<\/>\}/, "the initiative card leads the ribbon (Part 3 puts the choice chips after it)");
+  // (CHECK_TURN_1 puts the asked check's card between them)
+  assert.match(surface, /lead=\{<>\{initiativeCard\}(\{askCard\})?\{turnChoice\.chips\}<\/>\}/, "the initiative card leads the ribbon (Part 3 puts the choice chips after it)");
   assert.match(read("src/components/live2d/engine/gl-battle-screen.tsx"), /data-testid="turn-order"/);
 });
 

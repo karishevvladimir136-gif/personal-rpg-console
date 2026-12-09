@@ -242,3 +242,14 @@
 .offTableNote {
   font-style: normal;
 }
+
+/* CHECK_TURN_1: the check the turn ended on, as a line under its narration. */
+.asked {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border-left: 2px solid var(--card-accent, #c8a25a);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--muted);
+}

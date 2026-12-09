@@ -512,3 +512,98 @@
 .moment-ruling dd {
   margin: 0;
 }
+
+/* CHECK_TURN_1 Part 2: the die as an object on the Story's card — «20 + 3 = 23» under the die, the difficulty in its own
+   block, the verdict across the card (a natural 20 or 1 its own word, and one flash), the damage dice rolled together. */
+.moment-die-col {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.moment-sum {
+  font: 600 18px/1.2 Georgia, serif;
+  color: #eddfc3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.moment-dc {
+  display: inline-grid;
+  justify-self: start;
+  gap: 1px;
+  padding: 6px 12px;
+  border: 1px solid #a3865680;
+  border-radius: 8px;
+  background: #0e1315;
+}
+.moment-dc small {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9b9483;
+}
+.moment-dc b {
+  font: 18px/1.2 Georgia, serif;
+  color: #ebddc5;
+}
+.moment-dc-number {
+  font-size: 13px;
+  color: #c0bbaa;
+}
+.moment-band {
+  margin: 0 -16px;
+  padding: 7px 16px;
+  text-align: center;
+  font: 700 17px/1.2 Georgia, serif;
+  letter-spacing: 0.16em;
+  color: #dec695;
+  background: linear-gradient(90deg, transparent, #b9954c26 20%, #b9954c26 80%, transparent);
+  border-block: 1px solid #a3865640;
+}
+.moment-band[data-success="0"] {
+  color: #b7a7a2;
+  background: linear-gradient(90deg, transparent, #85605526 20%, #85605526 80%, transparent);
+}
+.moment-band[data-natural="crit"] {
+  color: #ffe2a0;
+  background: linear-gradient(90deg, transparent, #e8c06a40 20%, #e8c06a40 80%, transparent);
+  text-shadow: 0 0 14px #e8c06a;
+  animation: moment-flash 900ms ease-out 1;
+}
+.moment-band[data-natural="fumble"] {
+  color: #e4a9a0;
+  background: linear-gradient(90deg, transparent, #9c403840 20%, #9c403840 80%, transparent);
+  animation: moment-flash-dark 900ms ease-out 1;
+}
+@keyframes moment-flash {
+  0% { background-color: #fff3c8cc; box-shadow: 0 0 40px #ffe39a; }
+  100% { background-color: transparent; box-shadow: none; }
+}
+@keyframes moment-flash-dark {
+  0% { background-color: #d2584acc; box-shadow: 0 0 34px #b8443a; }
+  100% { background-color: transparent; box-shadow: none; }
+}
+.moment-card.crit {
+  animation: moment-card-glow 1.6s ease-out 1;
+}
+@keyframes moment-card-glow {
+  0% { box-shadow: 0 0 48px #f1cf7aaa; }
+  100% { box-shadow: 0 0 22px #c4994040; }
+}
+.moment-damage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+.moment-damage small {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c98a7c;
+}
+@media (prefers-reduced-motion: reduce) {
+  .moment-band[data-natural],
+  .moment-card.crit {
+    animation: none;
+  }
+}

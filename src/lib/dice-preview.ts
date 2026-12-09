@@ -211,7 +211,8 @@ export function getDemoResult(fixture: DemoFixture) {
 }
 
 export type PlaybackPhase = "ready" | "rolling" | "revealed";
-export const DEMO_ROLL_DURATION_MS = 1150;
+// CHECK_TURN_1 Part 2: the tumble lasts 600–900 ms (the die component's TUMBLE_MS).
+export const DEMO_ROLL_DURATION_MS = 820;
 
 // Presentation lifecycle only. It never chooses, changes, or resolves a result.
 // A synchronous guard covers multiple activations before React can render.

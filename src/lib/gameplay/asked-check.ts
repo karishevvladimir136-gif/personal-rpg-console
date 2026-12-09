@@ -140,3 +140,16 @@ export function askedCheckOf(value: unknown): AskedCheck | null {
     roll: row.roll && typeof row.roll === "object" && !Array.isArray(row.roll) ? row.roll as Record<string, unknown> : {},
   };
 }
+
+/** The check the screen holds open for the player: the latest asking turn's, while no game turn closed it («open»), or
+ * while the Roll button's own turn is on its way («rolling»: the card keeps its dice turning until the outcome turn is
+ * saved). Null otherwise — answered and told, withdrawn, or none asked. */
+export function openAskOf<T extends TurnLike>(turns: readonly T[]): { ask: AskedCheck; askingTurnId: string; state: "open" | "rolling" } | null {
+  const asking = chronological(turns).reverse().find(asks);
+  if (!asking) return null;
+  const state = askStateOf(turns, asking.id);
+  if (!state) return null;
+  if (state.state === "open") return { ask: asking.askedCheck!, askingTurnId: asking.id, state: "open" };
+  const inFlight = state.by && state.by.status !== "committed" && state.by.status !== "failed" && state.by.status !== "cancelled";
+  return state.state === "answered" && inFlight ? { ask: asking.askedCheck!, askingTurnId: asking.id, state: "rolling" } : null;
+}

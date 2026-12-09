@@ -1,0 +1,103 @@
+/* CHECK_TURN_1 Part 2: the die as an object. The campaign's palette comes in as --card-accent (the cards set it). */
+.dice {
+  --die-ink: var(--card-accent, #c8a25a);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+}
+.die {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px #0009);
+  transform-origin: 50% 55%;
+}
+.body {
+  fill: color-mix(in srgb, var(--die-ink) 24%, #14191c);
+  stroke: var(--die-ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+}
+.edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--die-ink) 62%, transparent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.number {
+  fill: #f6ead0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: #0b0e10;
+  stroke-width: 3px;
+}
+.plate {
+  display: inline-grid;
+  place-items: center;
+  border: 2px solid var(--die-ink);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--die-ink) 22%, #14191c);
+  color: #f6ead0;
+  font: 700 22px/1 Georgia, serif;
+}
+.die[data-tone="crit"] .body { stroke: #f1cf7a; fill: color-mix(in srgb, #e8c06a 30%, #191710); }
+.die[data-tone="fumble"] .body { stroke: #b06a62; fill: color-mix(in srgb, #8c3d35 30%, #171213); }
+.die[data-tone="damage"] .body { stroke: #c9563f; fill: color-mix(in srgb, #c9563f 22%, #171213); }
+.die[data-tone="dropped"] { opacity: 0.42; filter: grayscale(0.6); }
+
+/* The tumble: thrown in from the upper left, spinning, a bounce, a wobble — settled by the end. Several dice go together,
+   a few milliseconds apart. */
+.dice[data-rolling] .die {
+  animation: tumble 820ms cubic-bezier(0.22, 0.75, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+.dice[data-rolling] .number { opacity: 0.85; }
+@keyframes tumble {
+  0% { transform: translate(-34px, -28px) rotate(-230deg) scale(0.62); opacity: 0.2; }
+  38% { transform: translate(8px, 5px) rotate(28deg) scale(1.1); opacity: 1; }
+  58% { transform: translate(-4px, -3px) rotate(-14deg) scale(0.96); }
+  76% { transform: translate(2px, 0) rotate(6deg) scale(1.02); }
+  90% { transform: rotate(-2deg) scale(1); }
+  100% { transform: none; opacity: 1; }
+}
+
+/* A natural 20 glows once it settles. */
+.dice[data-tone="crit"]:not([data-rolling]) .die:not([data-tone="dropped"]) {
+  animation: glow 1.4s ease-in-out 2;
+  filter: drop-shadow(0 0 12px #e8c06a) drop-shadow(0 3px 4px #0009);
+}
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 6px #e8c06a99) drop-shadow(0 3px 4px #0009); }
+  50% { filter: drop-shadow(0 0 22px #ffd98a) drop-shadow(0 3px 4px #0009); }
+}
+.dice[data-tone="fumble"]:not([data-rolling]) .die:not([data-tone="dropped"]) {
+  animation: thud 420ms ease-out 1;
+}
+@keyframes thud {
+  0%, 100% { transform: none; }
+  30% { transform: translateY(3px) rotate(-4deg); }
+  65% { transform: translateY(-1px) rotate(3deg); }
+}
+
+/* Thrown and waiting for the server's number (the Ask card's Roll, while the turn is on its way): the dice keep turning. */
+.dice[data-waiting] .die {
+  animation: turning 640ms linear infinite;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+.dice[data-waiting] .number { opacity: 0.7; }
+@keyframes turning {
+  0% { transform: rotate(0deg) translateY(0); }
+  25% { transform: rotate(14deg) translateY(-6px); }
+  50% { transform: rotate(0deg) translateY(0); }
+  75% { transform: rotate(-14deg) translateY(-4px); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice[data-rolling] .die,
+  .dice[data-waiting] .die,
+  .dice[data-tone] .die { animation: none !important; }
+}
