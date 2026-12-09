@@ -8,6 +8,33 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## PLAY_4_FIXES_2 — the frame made as honest as the story (`claude/play-4`) — 2026-12-09
+
+Branch `claude/play-4`, from 1e0bb61c. **Owner acceptance pending.** Report: `docs/runs/play-4-fixes-2-report.md`.
+Progress: `docs/runs/play-4-fixes-2-progress.md`. Model: Opus 5.5. Spent $1.630183 of $2.
+
+- **Parts 1–2: ten items from the model player's 39 turns.** Each fault is pinned by tests from the player's case: 29 tests in
+  9 files.
+  - AC 15 for the player's sheet.
+  - A take-back loads the turn's save, so the clock, journal, log and places go back too.
+  - The journal: one entry per subject, no cap, whole quotes.
+  - The purse is on the party panel and on every money card; a payment the player writes is paid first.
+  - The map's people, bearings and «moving».
+  - The wizard's companion numbers reach the record.
+  - The DC number is on the 5e cards.
+  - One darkness rule.
+  - The lean layer's two lines: ask before a big move; «you» throughout.
+  - The fragments are measured on a curve.
+- **Part 3: four live DM turns on a PGlite rebuild of the playtest campaign ($0.979).** They showed «a hard task · DC 13», the
+  march asked first, the clock back from day 2 00:31 to day 1 20:12, and «· Purse: 8 pennies». Screens 8/8.
+- **Found:** speech fragments are flat against the prompt size (1.54 a turn, r 0.02); dialect rises a little (r 0.26). The
+  item 9 re-score gave form 4 and 4 against round 2's 5 and 6 (one pass, t1 and t2 only).
+- **Migration:** `202612120101_play_4_fixes_2_rewind.sql` (additive). **LOOT_1's `202612120101_loot_1_ledger.sql` has the same
+  version**, so one must be renamed at the merge. Apply to the owner's database only after a fresh full dump.
+- **Gates on the final code:** GATES_LINE
+- **Next:** the owner's acceptance. Then the LOOT_1 merge with the rename, then the playtest campaign's out-of-game 409 (the
+  take-back rides on it).
+
 ## PLAYTEST_MODEL_1 — a model plays the campaign (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4`, continued from a2b8fe00. **Owner acceptance pending.** Report:
