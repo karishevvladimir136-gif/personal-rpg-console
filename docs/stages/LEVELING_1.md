@@ -26,7 +26,9 @@ and the world has to stay honest when the party grows.
 
 Cloud session (`docs/CLOUD.md`, environment `rpg-console`, Fable 5.2 if offered — else Opus 5.5, and the report says
 which; ultracode off; autocompact threshold to the maximum before the first message), branch **`claude/leveling-1`
-from the play-4 commit the planner names at launch** (after LOOT_1 lands — it reads LOOT_1's «owed by XP»). Report
+from `origin/claude/play-4` at 1e0bb61c** (launched 12-08 23:5x beside LOOT_1, FIGHT_FEEL_1 and PLAY_4_FIXES_2: LOOT_1's
+«owed by XP» is not merged yet — define the XP progress reader in `src/lib/leveling/` and name the seam LOOT_1 will
+read; the merge after joins them). Report
 `docs/runs/leveling-1-report.md`; progress `-progress.md`. English, briefly. Nothing to `main`; no force-push.
 **Ceiling $3** (Part 4's live turns through OpenRouter pinned, `allow_fallbacks: false`); keys by name, never printed;
 every process with `APP_*` and `*_KEY` removed except the one that calls; synthetic fixtures only; migrations
@@ -83,11 +85,10 @@ additive only; new code in new files under `src/lib/leveling/`, hooks named.
    words; «Needs the owner» (the cap, the pace, the deadly factor) — then stop.
 
 ## Launch prompt
-(The planner fills the commit at launch, after LOOT_1 lands.)
 Read `docs/stages/LEVELING_1.md` and `docs/CLOUD.md` on `origin/claude/handoff`; `docs/runs/loot-1-report.md`,
 `docs/runs/dungeon-1-report.md` and `docs/runs/world-1-report.md` on their branches; the rules module, the combat
 tool and the sheet on `origin/claude/play-4` for what exists. Branch `claude/leveling-1` from `origin/claude/play-4`
-at `<commit>`; new code in new files under `src/lib/leveling/`, hooks named. Re-read the pages named in the reading
+at 1e0bb61c; new code in new files under `src/lib/leveling/`, hooks named. Re-read the pages named in the reading
 and take the 2024 DMG XP budget and «monster stats by CR» numbers from the published discussion. Parts 1–5 in order;
 ceiling $3; keys by name, never printed; every other process with `APP_*` and `*_KEY` removed; synthetic fixtures
 only; the budget check reports and refuses only the deadly-beyond-factor case; nothing to main, no force-push. Write

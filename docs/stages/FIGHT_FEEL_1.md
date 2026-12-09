@@ -18,7 +18,9 @@ a bonus action), `ask_check` (CHECK_TURN_1), DUNGEON_1's fight on the level's gr
 
 Cloud session (`docs/CLOUD.md`, environment `rpg-console`, Fable 5.2 if offered — else Opus 5.5, and the report says
 which; ultracode off; autocompact threshold to the maximum before the first message), branch **`claude/fight-feel-1`
-from the play-4 commit the planner names at launch** (after LEVELING_1 lands — it reads the band's budget). Report
+from `origin/claude/play-4` at 1e0bb61c** (launched 12-08 23:5x beside LEVELING_1, LOOT_1 and PLAY_4_FIXES_2: the band's
+budget is not merged yet — take the party's level as the band for now behind one function in `src/lib/fight/` and
+name the seam LEVELING_1 will fill; the merge after joins them). Report
 `docs/runs/fight-feel-1-report.md`; progress `-progress.md`. English, briefly. Nothing to `main`; no force-push.
 **Ceiling $5** (Part 4's live fights through OpenRouter pinned, `allow_fallbacks: false`); keys by name, never
 printed; every process with `APP_*` and `*_KEY` removed except the one that calls; synthetic fixtures only;
@@ -104,12 +106,10 @@ migrations additive only; new code in new files under `src/lib/fight/`, hooks na
     «Needs the owner» (the modes' default, the deadly factor, the killing-blow setting) — then stop.
 
 ## Launch prompt
-(The planner fills the commit at launch, after LEVELING_1 lands.)
 Read `docs/stages/FIGHT_FEEL_1.md` and `docs/CLOUD.md` on `origin/claude/handoff`; `docs/stages/PLAY_2_FIX_LIST.md`
-§K-add 12 there (the reading); `docs/runs/session2-owner-notes.md` items 60–65 (the exemplar); `docs/runs/leveling-1-report.md`,
-`docs/runs/loot-1-report.md` and `docs/runs/dungeon-1-report.md` on their branches; `src/lib/live2d/battle/`, the
+§K-add 12 there (the reading); `docs/runs/session2-owner-notes.md` items 60–65 (the exemplar); `docs/runs/dungeon-1-report.md` and `docs/runs/check-turn-1-report.md` on their branches; `src/lib/live2d/battle/`, the
 `combat` tool and the Character Models on `origin/claude/play-4` for what exists. Branch `claude/fight-feel-1` from
-`origin/claude/play-4` at `<commit>`; new code in new files under `src/lib/fight/`, hooks named. Re-read the primary
+`origin/claude/play-4` at 1e0bb61c; new code in new files under `src/lib/fight/`, hooks named. Re-read the primary
 pages named in §K-add 12 before Part 2. Parts 1–5 in order; ceiling $5; keys by name, never printed; every other
 process with `APP_*` and `*_KEY` removed; synthetic fixtures only; the contour and morale are defaults the DM may
 overrule by saying so, never a judge of its design; nothing to main, no force-push. Write
