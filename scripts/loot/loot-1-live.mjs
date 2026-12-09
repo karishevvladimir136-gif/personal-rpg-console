@@ -70,7 +70,7 @@ if (!dry) {
   door = provenance(scriptAnthropicEndpoint());
   if (scriptAnthropicEndpoint().provider !== "openrouter") { console.log("the door is not openrouter: stop"); process.exit(2); }
   // the spend check: the OpenRouter key's own limit and usage (numbers, never the key)
-  const key = await fetch("https://openrouter.ai/api/v1/key", { headers: { authorization: `Bearer ${apiKey}` } }).then((r) => r.json()).catch(() => null);
+  const key = await fetch(`${scriptAnthropicEndpoint().baseUrl}/v1/key`, { headers: { authorization: `Bearer ${apiKey}` } }).then((r) => r.json()).catch(() => null);
   const info = key?.data ?? {};
   console.log(`spend check: limit ${info.limit ?? "none"}, remaining ${info.limit_remaining ?? "n/a"}, used ${info.usage ?? "n/a"}`);
   if (typeof info.limit_remaining === "number" && info.limit_remaining < 50) { console.log("within $50 of the key's limit: stop"); process.exit(3); }
@@ -105,12 +105,11 @@ const ledgerNow = async () => parseLootRead(await lootRpc("read"));
 const usage = [];
 let requestLog = [];
 const seeding = [];
-let lastSource = null, lastBlock = "";
+let lastBlock = "";
 const extra = {
   dungeon: async () => baseOf(await records()),
   loot: async (source) => {
     const base = await ledgerNow();
-    lastSource = source;
     lastBlock = lootPart({ ...source, loot: base }).text;
     return base;
   },
@@ -160,7 +159,6 @@ async function script(text, narration, toolCalls, dice, more = []) {
   if (done.result.status !== "committed" || refused.length) console.log(`scripted «${text}»: ${done.result.status}${refused.length ? `; refused: ${refused.join(" | ")}` : ""} ${JSON.stringify(c.errors.slice(-2))}`);
   return { done, receipts };
 }
-const heroCell = async () => (await records()).explorations[0]?.exploration.party.find((row) => row.ref === c.hero)?.cell ?? null;
 /** The player's clicks toward a goal (each a known cell, as the map sends them) until it is reached or foes come into sight. */
 async function clicksTo(goal, max = 8) {
   const saved = await records();

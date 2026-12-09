@@ -57,7 +57,7 @@ if (!reuse) {
   const door = scriptAnthropicEndpoint();
   if (door.provider !== "openrouter") { console.log(`the door is ${door.provider}, not openrouter: stop`); process.exit(2); }
   // the spend check: the OpenRouter key's own limit and usage (numbers, never the key)
-  const key = await fetch("https://openrouter.ai/api/v1/key", { headers: { authorization: `Bearer ${apiKey}` } }).then((r) => r.json()).catch(() => null);
+  const key = await fetch(`${scriptAnthropicEndpoint().baseUrl}/v1/key`, { headers: { authorization: `Bearer ${apiKey}` } }).then((r) => r.json()).catch(() => null);
   const info = key?.data ?? {};
   console.log(`spend check: limit ${info.limit ?? "none"}, remaining ${info.limit_remaining ?? "n/a"}, used ${info.usage ?? "n/a"}`);
   if (typeof info.limit_remaining === "number" && info.limit_remaining < 50) { console.log("within $50 of the key's limit: stop"); process.exit(3); }
