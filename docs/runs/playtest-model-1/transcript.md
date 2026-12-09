@@ -789,3 +789,39 @@ She looks at the long ash pole leaning against the trough, then back at Wenna.
 "Half paid, and nobody working her. When the fee's found, who takes the Patient Ann down the river?"
 
 By the light it is noon.
+
+## Turn 41 — the player
+
+> If you'll take the bow, Bet, you do. Half the Ann's earnings until Tobin's home." I shoulder my end of the pole. "Was it the Fenns took your carrying? Tell me that, and we'll be on up the hill before the light goes.
+
+Bet does not answer at once. She looks at the pole on Wenna's shoulder, then down the road toward the valley.
+
+"It was the Fenns," she says. "They went to the Company's agent and offered to carry for a penny a ton less than anyone else on the river. The Fellowship let it stand. My father kept the boats one more year on wool alone, and then he sold them to pay the shearers." She wipes her hands on her coat. "I've not said that to a Corr before. I've not had cause to."
+
+She picks up the second bucket and sets it beside the first.
+
+"I'll take the bow. Half the earnings until your brother's home. When he's home, we talk again." She says it the way a person reads out terms. "My father sends forty bales down at shearing. He'd sooner pay a Corr boat than a Fenn one, so that's a season's carriage for the Ann. Send word when you're back down. I'll be at berth eleven the day the word comes."
+
+She goes into the house. The dogs lift their heads and then put them down again. She comes back with a cloth bundle tied at the corners and holds it out to Wenna. Inside is a round loaf and a heel of hard cheese.
+
+"For the road. Don't buy the Company's bread."
+
+Dunne takes his end of the pole off the trough. As they go out through the gate, he looks back once at Bet. She is already carrying the buckets to the house.
+
+"She brought a Thorley boat under the old bridge in the spring flood, the year your mother died," he says. "I watched her do it from the wharf. I'll not say a word against that."
+
+The road climbs all afternoon. The walls end, and the hill above them is bare grass and rock with no sheep on it. The beck stays grey on their right and gets narrower. They eat half the loaf and some of the cheese sitting on a stone by the road, and they drink from a clear spring that runs out of the bank. Dunne goes more slowly on the last steep pitches. He does not ask to stop.
+
+An hour before they reach the top, they can hear the pump-engine. It is a slow, heavy thump, then a hiss, then the thump again. It does not stop.
+
+By the light it is about seven when the road comes over the brow. Gallow Pit lies below them in a wide, shallow bowl in the hilltop, about a quarter of a mile across.
+
+On the left, the pump-engine house is a tall stone building with a brick chimney. Black smoke comes out of the chimney. A wooden beam rocks up and down out of a gap in its wall, and grey water runs from a culvert at its foot into the beck. Next to it stands the winding-house, with a timber headframe over a shaft and a big wheel at the top. The wheel is still. Grey spoil heaps cover the middle of the bowl. Wooden rails run between them.
+
+On the far side, the adit opens into the hillside. It is a square, timbered mouth about seven feet high, and a lamp hangs inside it. Beside the adit is a heap of sacked ore with a cart standing by it. That is the lower dump. A black board is nailed to a post next to the dump. Above the adit, on a shelf of the hill, there is a stone house with a slate roof, and its two front windows are lit. To the right is a long, low timber building with a stovepipe. Smoke comes out of the stovepipe, and men are sitting on a bench outside its door.
+
+A line of men is coming out of the adit mouth. There are six of them, carrying lamps. Their clothes are dark with wet from the waist down. They walk toward the long building and do not talk. At the head of the adit a man in a short coat stands with a slate in his hand. He makes a mark on it as each man goes past him.
+
+Nobody has looked up at the brow of the road yet. Wenna and Dunne are about six hundred feet from the adit, with the pole between them and the light going.
+
+What do you do?
