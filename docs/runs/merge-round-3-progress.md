@@ -28,9 +28,48 @@ and served `claude-opus-5-5`; Fable 5.2 was not offered). Every app, build, test
   unstamped stored source. After migration 106: **200, committed**, both times; the take-back committed («Taken back:
   the night march up the Pit Road»). Records: `docs/runs/merge-round-3/rebuild-409/`.
 
-## Part 4 — the «this turn» card — next
+## Part 4 — the «this turn» card ($0) — code and tests done
+
+- `src/lib/gameplay/dm-loop/turn-card.ts`: the queue, four tiers, the cap of three within 120 tokens, the ageing (three
+  turns waiting raise a line one tier, once), the queue's ages kept as the server's private fact `turn_card`.
+- The modules hand their lines (`fightHint`, `lootHints`, `levelingHints`, `portentHint`, `quotableHint`; the deadline,
+  the quiet thread, the due plan and the variety counter in the card module); their own blocks no longer carry them.
+- Tests: `tests/merge-round-3-turn-card.test.mjs` (7 pass).
+- Context before → after (`docs/runs/merge-round-3/card/measure.json`): the playtest's turn 39 22,090 → 22,050 tokens;
+  the mine's first fight turn 12,192 → 12,179.
+- Scripted replay of turns 30–39 (`docs/runs/merge-round-3/card/replay-30-39.json`, Part 5 item 1): the variety line on
+  30, 31, 34, 38; no card on 32, 33, 35, 36, 37, 39; the mooring deadline first on the card at day 3 09:30 (23.5 h left).
+
+## Part 3 — live fights and language turns — done, partial
+
+- Scavengers 3 turns $0.950 (its cap); the Foreman 4 turns $1.350 (its cap; the band from the place). The loss fight
+  twice: run 1 lost two rows when its process exited (reconciled $0.167475; the door now writes at `message_stop`); run
+  2 played two turns and stopped on turn 3 when the bookkeeper did not fit under the fight ledger's $4 ceiling.
+- The four language turns (ea): forms 4 / 3 / 5 / 4, no fragments, no dialect; the layer 43,580 tokens.
+- Commit 6522ac4a. The reading against items 60–65 is in the report.
+
+## Part 5 — proof — done
+
+- Scripted replay of turns 30–39 (above). Live: four mine turns, $0.886815 (dd3ae534): the card's targets on the fight
+  turn; the find told in the first paragraph (all four, as things); the portent shown and marked; the level-up taken
+  before the DM wrote. Two fixes found and made: c2942bf1 (what is searched), 515b6279 (the card on the press turn, the
+  portent wording).
+
+## Part 6 — done
+
+- `docs/PLAY_PROMPT.md`, the upgrade-path test, the shared migration list (3d6d17df); `DEV_STATUS.md` on top.
+
+## Part 7 — done: screenshots (7cb0356d, 10/10), the gates, the report
+
+- Gates on 7cb0356d: typecheck, lint, build pass; the suite 3,721 tests, 3,692 pass, 1 fail, 28 skipped. The failure:
+  the providers guard caught `scripts/merge-round-3/credit.mjs` naming OpenRouter's host; fixed in 7584f0ab, the file
+  then 11/11. The twelve stage checks pass (`docs/runs/merge-round-3/stage-checks.json`).
+- The report: `docs/runs/merge-round-3-report.md`, «Needs the owner» last.
 
 ## Credit and spend
 
-- OpenRouter credit read before the first paid call: (not yet read)
-- Spend so far: $0.
+- OpenRouter credit read before the first paid call (free, `scripts/merge-round-3/credit.mjs`, 2026-12-09 20:46 UTC):
+  total $2,700.00, used $2,481.605928, **remaining $218.394072**.
+- After the last paid call (21:21:39 UTC): used $2,487.025352, remaining $212.974648 — **$5.419424 billed**.
+- The ledgers: fights $3.428273 (with the reconciled $0.167475), language $0.937880, Part 5 $0.886815 = $5.252968;
+  $0.166456 billed that no ledger row names.

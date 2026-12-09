@@ -8,6 +8,57 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MERGE_ROUND_3 — play-5: loot, leveling and the fights in one branch, the «this turn» card (`claude/play-5`) — 2026-12-09
+
+Branch `claude/play-5` from `origin/claude/play-4` (b4e47a66). **Owner acceptance pending.** Report:
+`docs/runs/merge-round-3-report.md`. Progress: `docs/runs/merge-round-3-progress.md`. Play prompt: `docs/PLAY_PROMPT.md`.
+
+- **What the branch holds:** play-4 (PLAY_4_FIXES_2) + LOOT_1 + LEVELING_1 + FIGHT_FEEL_1, merged and joined:
+  - loot owed follows leveling's XP ladder; one fight band and one rating (the place's band, one refusal, one
+    `deliberate`); one weapon reader for the stat block and the body's loot; a fight's XP moves the bar and the owed loot;
+  - saves carry the loot ledger; a take-back restores the dungeon and the ledger as the turn before left them;
+  - the owner's decisions 7–11: cap 20, a level-up 1 rerolled once; **the server searches before the DM writes** and
+    hands the find into the turn; a companion's third failed death save writes «dead» everywhere; a take-back leaves one
+    line on the restored timeline; the out-of-game 409 fixed (the claim keeps its timeline fence);
+  - **the «this turn» card:** at most three lines at the end of the DM's context, ranked by four tiers, ageing after
+    three turns (`src/lib/gameplay/dm-loop/turn-card.ts`). The modules' own hint lines moved into it.
+  - The older Astra loop's `progression/`, `adventure-loot/` and `commerce/` are retired for the DM loop: the DM loop's
+    loot is `src/lib/loot/`, its leveling `src/lib/leveling/`. The DM loop imports `commerce/settlement-core.ts` only;
+    the rest reach the old modules through `dm-loop/shadow.ts` (each README names the chain).
+- **The card's context numbers (Part 4 item 3):** the playtest's turn 39: 22,090 → 22,050 tokens; the mine's first
+  fight turn: 12,192 → 12,179.
+- **Migrations for the owner's sandbox** (on play-2b's 103), in the order `supabase migration up --local` lands them;
+  each is additive; `tests/merge-round-3-migration-list.mjs` pins the list and `tests/merge-round-3-upgrade-path.test.mjs`
+  plays the path:
+  1. `202612080911_views_1_opening_batch.sql`
+  2. `202612090101_fix_play_1_card_lines.sql`
+  3. `202612090200_maps_2_kind_tokens.sql`
+  4. `202612090201_wizard_polish_1_focus.sql`
+  5. `202612090202_wizard_polish_1_journal_seed.sql`
+  6. `202612090211_maps_2_things_in_sight.sql`
+  7. `202612090231_dungeon_1_levels.sql`
+  8. `202612100301_town_seed_1_opening_seed.sql`
+  9. `202612100401_merge_round_2_dungeon_saves.sql`
+  10. `202612101401_world_sheet.sql`
+  11. `202612101501_play_4_landing_1_library_formats.sql`
+  12. `202612101502_play_4_landing_1_live2d_saves.sql`
+  13. `202612110101_check_turn_1_ask.sql`
+  14. `202612120101_play_4_fixes_2_rewind.sql`
+  15. `202612120102_loot_1_ledger.sql` (renamed from 101 before its merge)
+  16. `202612120103_leveling_1_public_turn.sql` (renamed from 101 before its merge)
+  17. `202612120104_merge_round_3_loot_saves.sql` (seam 5)
+  18. `202612120105_merge_round_3_take_back_line.sql` (decision 10)
+  19. `202612120106_merge_round_3_claim_fence.sql` (decision 11)
+- **The show line:** unchanged. `Start RPG Console.cmd` opens Microsoft Edge with `--use-angle=vulkan` in its own profile
+  folder (`scripts/local-start.mjs`). The sandbox (`scripts/sandbox-start.mjs`) opens the default browser on :3100.
+- **Spent:** $5.419424 billed by OpenRouter of the $12 ceiling (the credit read before and after): Part 3 $4.37 in the
+  ledgers (cap $5), Part 5 $0.89 (cap $4), and $0.17 that no ledger row names; Parts 1, 2, 4 and 6 $0. All through
+  OpenRouter pinned to Anthropic.
+- **Gates on the final code** (7cb0356d, no keys): typecheck, lint and build pass; the suite 3,721 tests, 3,692 pass,
+  1 fail, 28 skipped. The failure was a guard catching the credit script naming OpenRouter's host; fixed in 7584f0ab,
+  its file then 11/11. The twelve stage checks and the new screens all pass (`docs/runs/merge-round-3/stage-checks.json`).
+- **Next:** the owner plays the mine on the sandbox (`docs/PLAY_PROMPT.md`); then the report's «Needs the owner».
+
 ## FIGHT_FEEL_1 — foes that fight like the exemplar (`claude/fight-feel-1`) — 2026-12-09
 
 Branch `claude/fight-feel-1` from `origin/claude/play-4` at 1e0bb61c. **Owner acceptance pending.** Report:
