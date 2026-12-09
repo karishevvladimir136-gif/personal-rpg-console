@@ -785,6 +785,29 @@ still a game at turn 15. If the player model softens or declines the persona, it
 Cost said in advance: the playtest ran $0.54 a turn all in → 75 turns ≈ $35–40 on today's context; less after the
 diet. Not launched.
 
+### K-add 15, 12-09 00:4x — the owner: «глянь ВСЁ, что у нас есть, целиком» — the planner's whole view (measured on play-4 268f5d50)
+Measured: 1,011 commits since 10-03; `src` 948 files / 177k lines, of which the turn routes pull 348 files / 72k;
+tests 139k lines; 117 migrations; 397 scripts (135 one-off evals); 31 routes, 22 of them preview stands; 19 DM tools;
+about 25 craft modules in `dm-loop/`. By imports almost nothing is dead (13 files unreachable; 98 only from previews).
+- **Three generations of engine live side by side**: the foundation loop, `astra-primary-v1`, `dm-loop-v1` (single
+  loop by default, the writer + bookkeeper split as an option). `src/lib/progression` (rewards, advancement),
+  `src/lib/adventure-loot` and `src/lib/commerce` belong to the first; the DM loop uses only `settlement-core`.
+  **The planner's miss:** LOOT_1.md and LEVELING_1.md do not name them. → Their reports are read for it; MERGE_ROUND_3
+  settles one loot and one leveling (reuse the old exact-once reward authority or say plainly it is retired).
+- **Every stage adds, none removes.** Proposed rule from DM_PROMPT_DIET_1 on: a stage that adds words to the DM's
+  context states the tokens and what it takes out — the context has a ceiling and a module buys its place.
+- **The owner's machine is the widest gap.** His database is thirteen migrations behind, his saves in 2D campaigns
+  do not load, and `scripts/local-start.ps1` applies no migrations — the way is RELEASE_CHECKLIST.md by hand (dump →
+  restore to a copy → apply → verify → live). Proposed: LANDING_1 — one `.cmd` that does exactly that checklist and
+  stops at the first doubt; he runs it (his database is his). What his database's last applied migration is — not
+  checked.
+- **No voice.** `src/lib/audio` is music and ambience; nothing speaks. Proposed probe after the mine: NPC lines only,
+  a voice per person chosen from the speech profile already on record; the narrator stays text.
+- **The freeze.** After tonight's five, MERGE_ROUND_3, the diet and the chaos run: no new stages; the owner plays
+  the mine for three evenings and flags turns; the next round is cut from his flags, not from the planner's ideas.
+- Housekeeping after MERGE_ROUND_3: this list (817 lines, K-add 1–15) folded into one page «the state of the game»
+  and archived; the 135 one-off evals replaced by the standing command.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
