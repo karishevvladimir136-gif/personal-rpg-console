@@ -68,6 +68,8 @@
 .sight[data-kind="boat"] { border-color: #9cc4dc; }
 .sight[data-kind="light"] { border-color: #ffd488; box-shadow: 0 0 10px #ffc87088, 0 2px 5px #000a; }
 .sight[data-kind="person"] { border-color: #c9b48a; }
+/* MERGE_ROUND_2 decision 3: a sound is heard, not seen — no body (no box, no fill), only its arcs, turned the way it comes from */
+.sight[data-kind="sound"] { border: none; background: none; box-shadow: none; color: #d9e6f5; filter: drop-shadow(0 1px 2px #000c); }
 .sightWater { position: absolute; left: -45%; right: -45%; top: 18%; bottom: -22%; z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, #3d7da0e0, #24557299 60%, #1a3e5400); }
 .sightLabel { position: absolute; overflow: hidden; padding: 0 5px; box-sizing: border-box; border-radius: 3px; background: #0d0c0bcc; color: #e8dcc4; font-size: 13px;

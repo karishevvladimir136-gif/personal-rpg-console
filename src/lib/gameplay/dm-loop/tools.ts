@@ -425,7 +425,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       }), description: "Only when the turn ends on a choice that is the player's (targets, a split, a door, a slot level): its options." }),
       // MAPS_2 Part 3 (SCENE_THINGS): what is in the hero's sight at the end of the turn and not a record — drawn on the
       // place's map from above (one optional field: the bearing is one short string, so the strict budget holds)
-      inSight: opt({ type: "array", maxItems: 8, description: "What is in the hero's sight at the end of the turn and not a record (a boat, a cart, an animal, a stranger, an object, a light), those still in sight listed again; what appears at a threshold is this list. A thing that left is not listed.",
+      inSight: opt({ type: "array", maxItems: 8, description: "What is in the hero's sight at the end of the turn and not a record (a boat, a cart, an animal, a stranger, an object, a light; a sound heard from a direction is kind «sound»), those still in sight listed again; what appears at a threshold is this list. A thing that left is not listed.",
         items: object({
           name: str("The thing in the story's words.", 80),
           kind: { type: "string", enum: [...SIGHT_KINDS] },

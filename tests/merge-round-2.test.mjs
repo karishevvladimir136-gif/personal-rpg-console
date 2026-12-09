@@ -167,3 +167,47 @@ test("decision 7: a person's name links by any word that tells them apart («Ils
   assert.deepEqual(linkNames("Venn waits by the door.", venns).filter((row) => row.link), []);
   assert.deepEqual(linkNames("Joren waits by the door.", venns).filter((row) => row.link).map((row) => row.link.id), ["b"]);
 });
+
+// ---- decision 3: a sound with a direction is on the list and the map, drawn as heard --------------------------------
+
+test("decision 3: «kind: sound» in the DM's schema and layer 1; on the place from above a sound is heard — its arc turned the way it comes from, no body, «heard» on hover", async () => {
+  const { parseInSight, sightLine, SIGHT_KINDS } = await import("../src/lib/gameplay/things-in-sight.ts");
+  const { withThingsInSight, compassToward, COMPASS_DEGREES } = await import("../src/lib/live2d-gl/sight-things.ts");
+  assert.ok(SIGHT_KINDS.includes("sound"));
+  const { things, dropped } = parseInSight([{ name: "a bell tolling", kind: "sound", bearing: "ne 300" }, { name: "a cart", kind: "cart", bearing: "e 10" },
+    { name: "a shout from below", kind: "sound", bearing: "cell 3,1" }]);
+  assert.deepEqual(dropped, []);
+  assert.equal(sightLine(things[0]), "a bell tolling (sound, ne 300 ft)");
+  // the DM's schema and layer 1, EN and RU
+  const { dmLoopTools } = await import("../src/lib/gameplay/dm-loop/tools.ts");
+  const finishTool = dmLoopTools.find((row) => row.name === "finish_turn");
+  const field = finishTool.inputSchema?.properties?.inSight ?? finishTool.parameters?.properties?.inSight ?? finishTool.input_schema?.properties?.inSight;
+  assert.ok(field.items.properties.kind.enum.includes("sound"));
+  assert.match(field.description, /kind «sound»/u);
+  const { THINGS_IN_SIGHT } = await import("../src/lib/gameplay/dm-loop/roles.ts");
+  const { THINGS_IN_SIGHT_RU } = await import("../src/lib/gameplay/dm-loop/roles-ru.ts");
+  assert.match(THINGS_IN_SIGHT, /a sound heard from a direction \(kind sound: drawn as heard, not seen\)/u);
+  assert.match(THINGS_IN_SIGHT_RU, /звук, услышанный с какой-то стороны \(kind sound/u);
+  // the place from above: the hero at (5, 8) of a 12 × 10 grid
+  const place = { key: "p", state: { grid: { cols: 12, rows: 10 }, theme: { difficult: "rubble" }, features: [] }, tokens: [{ x: 5, y: 8, hero: true, side: "party" }] };
+  const shown = withThingsInSight(place, things).things;
+  const [bell, cart, shout] = shown;
+  assert.equal(bell.heard, "ne", "a sound keeps the way it comes from");
+  assert.deepEqual(bell.beyond, { direction: "ne", feet: 300 }, "past the grid it stands on the edge, with the distance, as a seen thing does");
+  assert.equal(cart.heard, null, "a seen thing is not heard");
+  assert.equal(shout.heard, compassToward({ x: 5, y: 8 }, { x: 3, y: 1 }), "a sound on a cell: the way from the hero to it");
+  assert.equal(compassToward({ x: 5, y: 8 }, { x: 5, y: 1 }), "n");
+  assert.equal(compassToward({ x: 5, y: 8 }, { x: 9, y: 8 }), "e");
+  assert.equal(compassToward({ x: 5, y: 8 }, { x: 1, y: 9 }), "w");
+  assert.deepEqual([COMPASS_DEGREES.e, COMPASS_DEGREES.s, COMPASS_DEGREES.n, COMPASS_DEGREES.ne], [0, 90, 270, 315]);
+  // the mark: a sound glyph (open arcs, no body), turned; no box or fill; the hover says «heard»
+  const glyph = readFileSync(new URL("../src/components/live2d/engine/sight-glyph.tsx", import.meta.url), "utf8");
+  assert.match(glyph, /case "sound": return <svg \{\.\.\.common\} style=\{\{ transform: `rotate\(\$\{turn\}deg\)` \}\}/u);
+  const sound = glyph.split('case "sound":')[1].split("case ")[0];
+  assert.doesNotMatch(sound, /fillOpacity/u, "no filled body: only a point and three open arcs");
+  const css = readFileSync(new URL("../src/components/live2d/engine/gl-battle-map.module.css", import.meta.url), "utf8");
+  assert.match(css, /\.sight\[data-kind="sound"\] \{ border: none; background: none; box-shadow: none;/u);
+  const map = readFileSync(new URL("../src/components/live2d/engine/gl-battle-map.tsx", import.meta.url), "utf8");
+  assert.match(map, /turn=\{row\.heard \? COMPASS_DEGREES\[row\.heard\] : 0\}/u);
+  assert.match(map, /sight\.heard \? `\$\{sight\.name\} · \$\{state\.language === "ru" \? "слышно" : "heard"\}`/u);
+});

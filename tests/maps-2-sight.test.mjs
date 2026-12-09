@@ -32,7 +32,8 @@ const finish = (extra = {}) => ({ name: "finish_turn", arguments: { sceneKinds: 
 const noCheck = async () => ({ untold: [], undeclared: [], costUsdMicros: 0, error: null });
 
 test("the parser: a compass point and feet or a cell, six kinds, moving; a bad entry is dropped with its reason, never the list", () => {
-  assert.deepEqual([...SIGHT_KINDS], ["boat", "cart", "animal", "person", "object", "light"]);
+  // MERGE_ROUND_2 decision 3 adds «sound» (heard, not seen; pinned in merge-round-2.test.mjs)
+  assert.deepEqual([...SIGHT_KINDS], ["boat", "cart", "animal", "person", "object", "light", "sound"]);
   const { things, dropped } = parseInSight([
     { name: "  a flat  unlit lighter ", kind: "boat", bearing: "n 200", moving: false },
     { name: "the figure at the stern", kind: "person", bearing: "N 200 ft" },

@@ -14,7 +14,7 @@ import { blockBox, cellBlocks } from "@/lib/live2d-gl/battle-shapes";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
 import type { CellXY } from "@/lib/live2d/engine/cell-address";
-import { COMPASS_ARROW, type PlaceThing } from "@/lib/live2d-gl/sight-things";
+import { COMPASS_ARROW, COMPASS_DEGREES, type PlaceThing } from "@/lib/live2d-gl/sight-things";
 import { SightGlyph } from "./sight-glyph";
 import s from "./gl-battle-map.module.css";
 
@@ -186,7 +186,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     const disc = discs?.find((row) => row.x === cell.x && row.y === cell.y);
     if (disc) return { kind: "token", name: disc.name, x: cell.x, y: cell.y, tokenId: disc.ref };
     const sight = things?.find((row) => row.x === cell.x && row.y === cell.y);
-    if (sight) return { kind: "feature", name: sight.name, x: cell.x, y: cell.y, tokenId: null };
+    if (sight) return { kind: "feature", name: sight.heard ? `${sight.name} · ${state.language === "ru" ? "слышно" : "heard"}` : sight.name, x: cell.x, y: cell.y, tokenId: null };
     const spot = hotspotAt(cell);
     if (spot) return { kind: "feature", name: spot.label, x: cell.x, y: cell.y, tokenId: null };
     const feature = featureAt(state.features, cell.x, cell.y);
@@ -316,10 +316,10 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       {layout && (
         <div className={s.overlay} aria-hidden="true">
           {thingBoxes.map((row) => (
-            <span key={row.key} className={s.sight} data-thing={row.key} data-kind={row.kind} data-moving={row.moving ? "1" : "0"} data-water={row.water ?? ""} data-beyond={row.beyond ? `${row.beyond.direction} ${row.beyond.feet}` : ""}
+            <span key={row.key} className={s.sight} data-thing={row.key} data-kind={row.kind} data-moving={row.moving ? "1" : "0"} data-water={row.water ?? ""} data-beyond={row.beyond ? `${row.beyond.direction} ${row.beyond.feet}` : ""} data-heard={row.heard ?? undefined}
               data-cell={`${row.x},${row.y}`} title={row.text} style={{ left: row.left, top: row.top, width: row.size, height: row.size }}>
               {row.water === "own" && <span className={s.sightWater} />}
-              <SightGlyph kind={row.kind} size={Math.round(row.size * 0.72)} />
+              <SightGlyph kind={row.kind} size={Math.round(row.size * (row.heard ? 0.9 : 0.72))} turn={row.heard ? COMPASS_DEGREES[row.heard] : 0} />
             </span>
           ))}
           {thingBoxes.map((row) => <span key={`label-${row.key}`} className={s.sightLabel} data-thing-label={row.key} style={{ left: row.label.left, top: row.label.top, width: row.label.width, height: row.label.height, lineHeight: `${row.label.height}px` }}>{row.text}</span>)}

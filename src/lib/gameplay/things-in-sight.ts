@@ -6,7 +6,9 @@
 // while the turns keep listing it and leaves when the narration says it left or a turn ends without it.
 // Pure: the parser the server uses on finish_turn and the shapes the surface reads.
 
-export const SIGHT_KINDS = ["boat", "cart", "animal", "person", "object", "light"] as const;
+// MERGE_ROUND_2 decision 3: a sound with a direction stays on the list as `sound` — drawn as heard (a sound glyph, no
+// body, the bearing as a short arc), never as a thing seen.
+export const SIGHT_KINDS = ["boat", "cart", "animal", "person", "object", "light", "sound"] as const;
 export type SightKind = (typeof SIGHT_KINDS)[number];
 /** The eight compass points; north is the top of the place's map from above (the far side of the place). */
 export const COMPASS = ["n", "ne", "e", "se", "s", "sw", "w", "nw"] as const;

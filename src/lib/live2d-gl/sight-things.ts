@@ -16,6 +16,8 @@ export type PlaceThing = {
   beyond: { direction: Compass; feet: number } | null;
   /** A boat on water: the place's own water cells (`place`), or a patch the marker draws (`own`); null on the ground. */
   water: "place" | "own" | null;
+  /** MERGE_ROUND_2 decision 3: a sound — heard, not seen: the way it comes from, seen from the hero (its arc points there). */
+  heard: Compass | null;
 };
 export type PlaceWithThings = PlaceTopDown & { things: PlaceThing[] };
 
@@ -71,10 +73,20 @@ export function withThingsInSight(place: PlaceTopDown, list: unknown): PlaceWith
     const spot = free(cell.x, cell.y) && onEdge(cell.x, cell.y) ? cell : nearestFree(cell.x, cell.y, onEdge) ?? nearestFree(cell.x, cell.y);
     if (!spot) return;
     taken.add(`${spot.x},${spot.y}`);
-    out.push({ key: `sight-${index}-${engineHash(thing.name)}`, name: thing.name, kind: thing.kind, x: spot.x, y: spot.y, moving: !!thing.moving, beyond, water: on });
+    const heard = thing.kind !== "sound" ? null : "direction" in thing.bearing ? thing.bearing.direction : compassToward(from, spot);
+    out.push({ key: `sight-${index}-${engineHash(thing.name)}`, name: thing.name, kind: thing.kind, x: spot.x, y: spot.y, moving: !!thing.moving, beyond, water: on, heard });
   });
   return { ...place, things: out, key: engineHash(JSON.stringify([place.key, out])) };
 }
+
+/** The compass point from one cell toward another (north up); the same cell: north. */
+export function compassToward(from: { x: number; y: number }, to: { x: number; y: number }): Compass {
+  if (from.x === to.x && from.y === to.y) return "n";
+  const turn = (Math.round(Math.atan2(to.x - from.x, from.y - to.y) / (Math.PI / 4)) + 8) % 8;
+  return (["n", "ne", "e", "se", "s", "sw", "w", "nw"] as const)[turn];
+}
+/** The turn of a sound's arc (degrees, clockwise from east, as the screen draws) toward a compass point. */
+export const COMPASS_DEGREES: Record<Compass, number> = { e: 0, se: 45, s: 90, sw: 135, w: 180, nw: 225, n: 270, ne: 315 };
 
 /** An arrow for a thing beyond the edge, pointing where it lies. */
 export const COMPASS_ARROW: Record<Compass, string> = { n: "↑", ne: "↗", e: "→", se: "↘", s: "↓", sw: "↙", w: "←", nw: "↖" };
