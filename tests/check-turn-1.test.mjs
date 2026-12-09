@@ -89,7 +89,7 @@ test("the answer's card stands before the text: its offset is 0", () => {
 
 test("the tool: beside roll, last before finish_turn; the layer's lines in both languages after the measured words", () => {
   const names = dmLoopTools.map((tool) => tool.name);
-  assert.equal(names.length, 19);
+  assert.equal(names.length, 20, "with WORLD_1's world_page on play-4");
   assert.equal(names.indexOf("ask_check"), names.indexOf("finish_turn") - 1);
   assert.match(dmLoopTools.find((tool) => tool.name === "roll").description, /The hero's own uncertain attempt is ask_check's/);
   assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN}`);
@@ -97,6 +97,12 @@ test("the tool: beside roll, last before finish_turn; the layer's lines in both 
   assert.match(CHECK_TURN_LINES_EN, /^When the outcome is uncertain and failure would matter, ask for the check and stop/);
   assert.match(CHECK_TURN_LINES_EN, /What is in view, say in things: material, size, mark; what needs a roll, say after the roll\. No intensifiers, no dressed tails: a fact stands by itself\.$/);
   assert.match(CHECK_TURN_LINES_RU, /^Когда исход неясен и неудача что-то значит, попроси проверку и остановись/);
+  // PLAYTEST_MODEL_1 Part 0 (i), (ii): the knot is out of the examples; the outcome half is one or two paragraphs.
+  assert.doesNotMatch(CHECK_TURN_LINES_EN, /knot/);
+  assert.doesNotMatch(CHECK_TURN_LINES_RU, /узел/);
+  assert.match(CHECK_TURN_LINES_EN, /A lie to a guard, a climb in the rain, reading a stranger's face: checks\./);
+  assert.match(CHECK_TURN_LINES_EN, /the outcome half is one or two paragraphs/);
+  assert.match(CHECK_TURN_LINES_RU, /половина с исходом — один-два абзаца/);
 });
 
 test("the projection's migration is the last, after MERGE_ROUND_2's", () => {
@@ -226,6 +232,23 @@ test("one open check a turn; an NPC's roll is roll's; a shown roll untold first;
     const second = (await c.row(rolled.input.operationId)).checkpoint.dmLoop.receipts.filter((r) => r.call.name === "ask_check");
     assert.deepEqual(second.map((r) => r.result.ok), [false, true]);
     assert.match(second[0].result.reason, /A roll the player saw this turn has no outcome told yet/);
+  } finally { await c.f.db.close(); }
+});
+
+// PLAYTEST_MODEL_1 Part 0 (iii): the Ask card follows the campaign's setting on DCs, as the roll lines do.
+test("a DC the DM gave is on the card only where the setting shows DCs; hidden, the card names the nearest rung", async () => {
+  const c = await loopCampaign();
+  try {
+    const shown = await askingTurn(c, { difficulty: undefined, dc: 15 });
+    assert.equal(shown.result.askedCheck.dc, 15, "the setting shows DCs (the default): the number is on the card");
+    assert.equal(shown.result.askedCheck.difficulty, null);
+    await c.f.db.query("update public.rpg_settings set values = jsonb_set(values, '{showDc}', 'false'::jsonb) where campaign_id=$1", [c.cid]);
+    const hidden = await askingTurn(c, { difficulty: undefined, dc: 15, reason: "Deception: a second story for the guard" });
+    assert.equal(hidden.result.askedCheck.dc, null, "hidden DCs: no number on the card");
+    assert.equal(hidden.result.askedCheck.difficulty, "very_hard", "15 is nearest the very_hard rung (16)");
+    assert.equal(hidden.result.askedCheck.roll.dc, 15, "the answer still rolls against the number the DM gave");
+    const receipt = (await c.row(hidden.input.operationId)).checkpoint.dmLoop.receipts.find((r) => r.call.name === "ask_check" && r.result.ok);
+    assert.equal(receipt.result.value.dc, 15, "the DM's own tool result keeps its number");
   } finally { await c.f.db.close(); }
 });
 

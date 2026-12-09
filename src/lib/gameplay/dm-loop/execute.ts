@@ -26,7 +26,7 @@ import { patchSheet, sheetChanges, type AnySheet, type CharacterSheetV2, type Sh
 import { convertSpellProse, withCard } from "../../inventory/spell-records.ts";
 import type { DmLoopMeta, DmLoopReceipt, DmLoopReceiptResult, DmLoopTension, DmLoopToolCall } from "./contracts.ts";
 import { applyContentMark, isContentKey } from "./content-layer.ts";
-import { DIFFICULTY_LADDER, type DifficultyWord } from "./difficulty.ts";
+import { DIFFICULTY_LADDER, difficultyWordOf, type DifficultyWord } from "./difficulty.ts";
 import { FEATURE_STATES, lastingOf, type FeatureState } from "../../live2d/contracts.ts";
 import type { EncounterParticipant } from "../contracts.ts";
 import { combatantJson, DEFAULT_GRID, defaultEconomy, fieldJson, MAX_LOG, parseCombatant, parseFeature, parseField, parsePlacement, placementJson, type Combatant, type Field, type LogLine, type Side } from "../../live2d/battle/contracts.ts";
@@ -691,18 +691,23 @@ function askCheck(shadow: ShadowState, args: Args, ctx: ToolContext): { result: 
   reject(probe.ok && probe.check, `${actor.name}'s check could not be read as a check of the player's.`,
     "Name the skill as the sheet names it, a difficulty, and the hero as actorRef.");
   const check = probe.check;
+  // PLAYTEST_MODEL_1 Part 0 (iii): the card follows the campaign's setting on DCs, as the roll lines do — a number the DM
+  // gave is kept on the card only where the setting shows DCs; hidden, the card names the nearest rung in words. The
+  // answer's roll keeps the number (the server rolls against it).
+  const givenDc = int(args.dc);
   const askedCheck: AskedCheck = { id: stableGameplayId(ctx.input.operationId, "ask"), actorId: actor.id, actorName: actor.name, kind,
-    reason: str(args.reason), skill: args.skill !== undefined ? str(args.skill) || null : null, difficulty: check.difficulty ?? null,
-    dc: int(args.dc), modifier: check.modifier, addends: check.addends ?? [], advantage: check.advantage,
+    reason: str(args.reason), skill: args.skill !== undefined ? str(args.skill) || null : null,
+    difficulty: check.difficulty ?? (givenDc !== null && !ctx.showDc ? difficultyWordOf(givenDc) : null),
+    dc: ctx.showDc ? givenDc : null, modifier: check.modifier, addends: check.addends ?? [], advantage: check.advantage,
     advantageReason: check.advantageReason ?? null, roll: call };
   shadow.finished = true;
   const meta: DmLoopMeta = { sceneKinds: [], spotlight: [actor.id], playerMoment: false, playerMomentReason: null, askedCheck };
   const sign = check.modifier >= 0 ? "+" : "−";
-  const value: JsonObject = { asked: true, actor: actor.name, reason: askedCheck.reason, difficulty: askedCheck.difficulty, dc: askedCheck.dc,
+  const value: JsonObject = { asked: true, actor: actor.name, reason: askedCheck.reason, difficulty: askedCheck.difficulty, dc: givenDc,
     modifier: check.modifier, modifierSource: str((probe.value as { modifierSource?: unknown }).modifierSource) || null,
     note: "The turn ends here: the player rolls on the card, and the next turn starts with the result. Write nothing more now." };
   // No player line: the card is the asked check itself (the public turn's `askedCheck`), never a chip beside it.
-  return { result: ok(value, `${actor.name}: check asked — ${askedCheck.reason} (${sign}${Math.abs(check.modifier)}${askedCheck.difficulty ? `, ${askedCheck.difficulty}` : askedCheck.dc !== null ? `, dc ${askedCheck.dc}` : ""}); the turn ends on it`), meta };
+  return { result: ok(value, `${actor.name}: check asked — ${askedCheck.reason} (${sign}${Math.abs(check.modifier)}${askedCheck.difficulty ? `, ${askedCheck.difficulty}` : givenDc !== null ? `, dc ${givenDc}` : ""}); the turn ends on it`), meta };
 }
 
 /** Fix S4 11v (one Inspiration rule — the DM had granted it by mood: twice in eight sessions, withheld on two natural

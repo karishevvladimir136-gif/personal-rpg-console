@@ -37,7 +37,7 @@ const TEXT = {
   en: {
     narrateNow: "The turn ends on the check you asked for, but the player has not seen any narration yet. Write the narration up to the moment of the check now, as text, in the campaign language, and stop there: its outcome comes after the player's roll. No tool calls.",
     narrated: (chars: number) => `ask_check is the turn's last word, but the reply went on after it (${chars} characters): that tells the outcome before the roll, and that text is not kept. Call ask_check again as the very last thing, with no text after it — or, if no roll is needed after all, say what happens.`,
-    answered: (line: string, record: string) => `The player rolled the check your last turn asked for; the card shows it: ${line}. The roll's record: ${record}\nTell now what comes of it, within that result; then go on to the next moment and end on the next question. The numbers stay on the card.`,
+    answered: (line: string, record: string) => `The player rolled the check your last turn asked for; the card shows it: ${line}. The roll's record: ${record}\nTell now what comes of it, within that result, then the next moment, and end on the next question: one or two paragraphs in all. The numbers stay on the card.`,
     untoldFirst: "A roll the player saw this turn has no outcome told yet. Tell it first in the text, then ask for the check as the very last thing.",
     refused: (reason: string) => `(The check your last turn asked for could not be rolled: ${reason} It is withdrawn; the player pressed Roll. Say what happens without it.)`,
     withdrawn: (reason: string) => `(The check your last turn asked for — «${reason}» — was not rolled: the player wrote this instead. It is withdrawn; take the line as the new turn.)`,
@@ -45,7 +45,7 @@ const TEXT = {
   ru: {
     narrateNow: "Ход кончается на проверке, которую ты попросил, но игрок ещё не видел рассказа. Напиши рассказ до момента проверки сейчас, текстом, на языке кампании, и остановись: исход будет после броска игрока. Без инструментов.",
     narrated: (chars: number) => `ask_check — последнее слово хода, а ответ продолжился после него (${chars} знаков): так исход сказан до броска, и этот текст не сохранён. Вызови ask_check ещё раз самым последним, без текста после него — или, если бросок всё-таки не нужен, скажи, что происходит.`,
-    answered: (line: string, record: string) => `Игрок бросил проверку, которую просил твой прошлый ход; карточка её показывает: ${line}. Запись броска: ${record}\nСкажи сейчас, что из неё вышло, в границах этого результата; потом веди к следующему моменту и закончи следующим вопросом. Числа остаются на карточке.`,
+    answered: (line: string, record: string) => `Игрок бросил проверку, которую просил твой прошлый ход; карточка её показывает: ${line}. Запись броска: ${record}\nСкажи сейчас, что из неё вышло, в границах этого результата, потом следующий момент, и закончи следующим вопросом: всего один-два абзаца. Числа остаются на карточке.`,
     untoldFirst: "У броска, который игрок видел в этом ходу, исход ещё не сказан. Сначала скажи его текстом, потом попроси проверку самым последним.",
     refused: (reason: string) => `(Проверку, которую просил твой прошлый ход, бросить не удалось: ${reason} Она снята; игрок нажал «Бросить». Скажи, что происходит, без неё.)`,
     withdrawn: (reason: string) => `(Проверку, которую просил твой прошлый ход, — «${reason}» — не бросили: игрок написал вот это. Проверка снята; прими эту строку как новый ход.)`,

@@ -8,6 +8,14 @@ export const DIFFICULTY_LADDER = { easy: 8, normal: 10, hard: 13, very_hard: 16,
 export type DifficultyWord = keyof typeof DIFFICULTY_LADDER;
 export const DIFFICULTY_WORDS = Object.keys(DIFFICULTY_LADDER) as DifficultyWord[];
 
+/** PLAYTEST_MODEL_1 Part 0 (iii): the rung a bare number reads as — the nearest (a tie takes the lower), so a card that
+ * may not show the number still names the difficulty in words. */
+export function difficultyWordOf(dc: number): DifficultyWord {
+  let best: DifficultyWord = DIFFICULTY_WORDS[0];
+  for (const word of DIFFICULTY_WORDS) if (Math.abs(DIFFICULTY_LADDER[word] - dc) < Math.abs(DIFFICULTY_LADDER[best] - dc)) best = word;
+  return best;
+}
+
 /** «easy 8, normal 10, hard 13, very_hard 16, nearly_impossible 19» — the rungs as the instructions name them. */
 export const LADDER_TEXT = DIFFICULTY_WORDS.map((word) => `${word} ${DIFFICULTY_LADDER[word]}`).join(", ");
 /** «8 / 10 / 13 / 16 / 19» — the numbers alone, in the rungs' order. */
