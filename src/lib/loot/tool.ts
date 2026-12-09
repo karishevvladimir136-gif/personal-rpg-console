@@ -9,6 +9,8 @@ import { narrationNamesPlace } from "../gameplay/dm-loop/town-seed.ts";
 import { budgetAt, budgetLine, progressOf } from "./budget.ts";
 import { closeScopes, counts, ledgerCounts, nameKey, openPlaces, placesOf, SLOTS, thingsAt, type Ledger, type LootThing, type Scope, type Slot } from "./ledger.ts";
 import { emptyLootBase, type LootBase } from "./records.ts";
+import { foeGear } from "./foe-gear.ts";
+import type { Level } from "../live2d/dungeon/level.ts";
 import { parseSeedAnswer } from "./seed.ts";
 import type { SlotSpec } from "./slots.ts";
 import { checkSeed, PROTECTED } from "./validate.ts";
@@ -253,14 +255,17 @@ export function namedOps(ledger: Ledger, narration: string, here: string | null,
 }
 
 /** What afterCommit saves: the ledger the turn read and the ledger after its accepted loot calls, the narration's naming,
- * and the places the party has left closed (their unfound things stop holding the budget; null: nothing changed, or the
- * ledger was not read). */
+ * the gear of the foes the turn laid (`levels`: the dungeon's levels after the turn; foe-gear.ts), and the places the
+ * party has left closed (their unfound things stop holding the budget; null: nothing changed, or the ledger was not read). */
 export function lootSave(base: LootBase | null | undefined, receipts: readonly Receipt[], narration: string,
-  snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; detail?: unknown }[] }, turn: string | null): { before: LootBase; after: Ledger } | null {
+  snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; detail?: unknown }[]; entities?: readonly { kind?: string; stats?: Record<string, number> | null }[] },
+  turn: string | null, levels: readonly Level[] = []): { before: LootBase; after: Ledger } | null {
   if (!base) return null;
   const here = snapshot.publicState.current_location_id;
   const replayed = replayLoot(base, receipts);
-  const named = applyOps(replayed, namedOps(replayed, narration, here, turn));
+  const level = Math.max(1, Math.min(20, Math.floor(snapshot.entities?.find((row) => row.kind === "player")?.stats?.level ?? 1)));
+  const geared = levels.length ? foeGear(replayed, levels, level) ?? replayed : replayed;
+  const named = applyOps(geared, namedOps(geared, narration, here, turn));
   const after = here ? closeScopes(named, openPlaces(placesOf(snapshot.locations), here), turn ?? "") : named;
   return after === base.ledger ? null : { before: base, after };
 }

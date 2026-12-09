@@ -19,7 +19,9 @@ export type SlotSpec = { key: string; slot: Slot; where: Where;
   changing: boolean;
   /** Comes as a scene of three records (the odd thing, the hidden place). */
   scene: boolean;
-  foe: FoeSpec | null };
+  foe: FoeSpec | null;
+  /** A level's odd thing and hoard: the nodes the answer may name (a thing on a node the level lacks is never found). */
+  nodes?: string[] };
 
 /** The weapon words an attack line or a foe's name may carry (EN, RU): the thing it fights with is that weapon. */
 export const WEAPON_WORDS = ["sword", "blade", "sabre", "saber", "scimitar", "rapier", "dagger", "knife", "axe", "hatchet", "mace", "club", "hammer", "maul", "flail", "spear", "pike",
@@ -89,8 +91,9 @@ export function levelSlots(level: Level, foeAttacks: Record<string, string> = {}
   for (const [node, why] of hidden) out.push({ key: `hidden-${node}`, slot: "hidden", where: at(node), why, changing: true, scene: true, foe: null });
   const climax = level.nodes.find((row) => row.beat === "climax") ?? level.nodes.find((row) => row.beat === "guardian") ?? level.nodes.find((row) => row.beat === "reward");
   if (climax) out.push({ key: `boss-${climax.key}`, slot: "boss", where: at(climax.key), why: `the ${climax.beat} of the level: its thing, bigger than the level's others`, changing: true, scene: false, foe: null });
-  out.push({ key: "odd", slot: "odd", where: at(null), why: "once a level: a thing tied to nothing (a skeleton with a ring, a drowned chest); you choose the node", changing: false, scene: true, foe: null });
-  out.push({ key: "trimmings", slot: "trimmings", where: at(null), why: "coins pooled into one hoard for the level, a consumable or two; you choose the node — never the reward", changing: false, scene: false, foe: null });
+  const nodes = level.nodes.map((row) => row.key);
+  out.push({ key: "odd", slot: "odd", where: at(null), why: `once a level: a thing tied to nothing (a skeleton with a ring, a drowned chest); you choose the node (${nodes.join(", ")})`, changing: false, scene: true, foe: null, nodes });
+  out.push({ key: "trimmings", slot: "trimmings", where: at(null), why: `coins pooled into one hoard for the level, a consumable or two; you choose the node (${nodes.join(", ")}) — never the reward`, changing: false, scene: false, foe: null, nodes });
   return out;
 }
 

@@ -372,3 +372,20 @@ test("a scripted turn: the loop reads the ledger after its claim, the loot tool 
     assert.match(r2[0].result.reason, /comes from the loot ledger/);
   } finally { await c.f.db.close(); }
 });
+
+test("the foe's gear is laid by rule when the fight is laid; a thing on a node the level lacks is refused", async () => {
+  const { foeGear } = await import("../src/lib/loot/foe-gear.ts");
+  const seeded = seed1().ledger;
+  assert.equal(foeGear(seeded, [L1], 3), null, "the seeding call's own foe slot stands");
+  const ledger = { ...seeded, things: seeded.things.filter((row) => row.where.foe !== "scav-2") };
+  const geared = foeGear(ledger, [L1], 3);
+  const crossbow = geared.things.find((row) => row.where.foe === "scav-2");
+  assert.equal(crossbow.name, "Crossbow — a scavenger with a crossbow");
+  assert.equal(crossbow.rarity, "mundane");
+  assert.equal(geared.things.some((row) => row.where.foe === "scav-1"), false, "a foe whose record names no weapon carries none by rule");
+  assert.equal(foeGear(geared, [L1], 3), null, "laid once");
+  const named = { ...L1, contents: [...L1.contents, { key: "gash", kind: "foe", name: "Mother Gash", node: "gallery", note: "fights with a cleaver-axe", cell: [1, 1], placed: true }] };
+  assert.deepEqual(foeGear(geared, [named], 3).scopes[0].owedSlots.map((row) => row.key), ["foe-gash"], "a named foe's thing is owed to the DM");
+  const things = parseSeedAnswer(JSON.stringify({ things: [{ slot: "trimmings", key: "lost-hoard", name: "Lost hoard", rarity: "mundane", category: "misc", node: "nowhere", line: "Coins.", coins: { amount: 5, currency: "gp" } }] }), levelSlots(L1), { partyLevel: 3, source: "seed" }).things;
+  assert.match(checkSeed(things, levelSlots(L1), emptyLedger(), 3).refused[0].reason, /name its node: one of adit/);
+});

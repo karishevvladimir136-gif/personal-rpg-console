@@ -99,6 +99,7 @@ export function checkSeed(batch: readonly LootThing[], slots: readonly SlotSpec[
     }
     if (!problem && slot.slot === "boss" && !mechanical(thing)) problem = "the boss's thing moves a number on the sheet or opens an action (a story alone is the odd thing's).";
     if (!problem && slot.changing) problem = changesSomething(thing);
+    if (!problem && slot.nodes && !(thing.where.node && slot.nodes.includes(thing.where.node))) problem = `name its node: one of ${slot.nodes.join(", ")} (a thing on a node the level lacks is never found).`;
     if (!problem && slot.scene && thing.scene.length < 2) problem = "this slot comes as a scene of three records: two more beside the thing (the skeleton, the note) in scene.";
     if (!problem && slot.slot === "trimmings") {
       if (mechanical(thing)) problem = "a trimming changes nothing (coins, a basic potion, a torch, rope); a +1 or a new action is a thing — it counts in the budget, in another slot.";
