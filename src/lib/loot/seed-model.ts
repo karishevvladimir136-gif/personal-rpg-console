@@ -8,7 +8,8 @@ import { LOOT_SEED_SYSTEM, lootSeedUser, type SeedRequest } from "./seed.ts";
 
 const specOf = (model: string): DmModelSpec | undefined => (dmModels as Readonly<Record<string, DmModelSpec>>)[`anthropic/${model}`];
 type Fetcher = typeof fetch;
-export const LOOT_SEED_MAX_TOKENS = 6000;
+/** The answer and the model's adaptive thinking (Opus 5.5 always thinks; effort is the only control). */
+export const LOOT_SEED_MAX_TOKENS = 12000;
 export const LOOT_SEED_DEFAULT_MODEL = "claude-opus-5-5";
 export type LootSeedReply = { text: string; model: string; costUsd: number; inputTokens: number; outputTokens: number; error: string | null };
 
@@ -26,19 +27,19 @@ export async function requestLootSeed(apiKey: string, model: string, request: Se
     const response = await (options.fetcher ?? fetch)(door.messagesUrl, {
       method: "POST",
       headers: door.headers(apiKey),
-      body: JSON.stringify({ model: door.modelId(model), max_tokens: LOOT_SEED_MAX_TOKENS, thinking: { type: "disabled" }, output_config: { effort: "medium" },
+      body: JSON.stringify({ model: door.modelId(model), max_tokens: LOOT_SEED_MAX_TOKENS, output_config: { effort: "medium" },
         system: LOOT_SEED_SYSTEM, messages: [{ role: "user", content: lootSeedUser(request) }] }),
       signal: AbortSignal.timeout(options.timeoutMs ?? 120_000),
     });
     const value = await response.json().catch(() => null) as { content?: { type: string; text?: string }[];
-      usage?: { input_tokens?: number; output_tokens?: number; cost?: number }; error?: { type?: string } } | null;
-    if (!response.ok || !value) throw new Error(`HTTP ${response.status}${value?.error?.type ? `: ${value.error.type}` : ""}`);
+      usage?: { input_tokens?: number; output_tokens?: number; cost?: number }; error?: { type?: string; message?: string } } | null;
+    if (!response.ok || !value) throw new Error(`HTTP ${response.status}${value?.error?.type ? `: ${value.error.type}` : ""}${value?.error?.message ? ` (${value.error.message.slice(0, 120)})` : ""}`);
     const text = (value.content ?? []).filter((block) => block.type === "text").map((block) => block.text ?? "").join("\n");
     const inputTokens = value.usage?.input_tokens ?? 0, outputTokens = value.usage?.output_tokens ?? 0;
     const price = specOf(model)?.price ?? { input: 4, output: 20 };
     const costUsd = typeof value.usage?.cost === "number" ? value.usage.cost : (inputTokens * price.input + outputTokens * price.output) / 1_000_000;
     return { text, model, costUsd, inputTokens, outputTokens, error: null };
   } catch (error) {
-    return { ...empty, error: String((error as Error)?.message ?? error).slice(0, 160) };
+    return { ...empty, error: String((error as Error)?.message ?? error).slice(0, 260) };
   }
 }
