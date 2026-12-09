@@ -22,3 +22,4 @@ From e43b4f8e. Ceiling $1.5.
 | 12-09 | Part 1: WORLD_1's check on the final build 16/16 (`play-4-landing-1/world/check.json`, the three levels at 2×); `tests/world-1-*.test.mjs` 20/20 | $0 |
 | 12-09 | Part 5: typecheck 0 errors; lint 0 problems; build OK. Stage checks under way on an isolated server (port 3100, no `.env.local`, no keys) | $0 |
 | 12-09 | Part 5: every stage check of MERGE_ROUND_2 Part 4 on the final build, the same results as there (`play-4-landing-1/checks.md`); gl-check vs e43b4f8e: same pixels | $0 |
+| 12-09 | Part 5: full suite on 50356cb0 — 3,558 passed, 3 failed, 28 skipped. The three: two pinned lists that did not know this stage's lines (the startup gate's module stubs; the Library route's request limit). Fixed in ccbd9cd8 | $0 |
