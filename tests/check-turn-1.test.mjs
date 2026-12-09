@@ -107,7 +107,7 @@ test("the tool: beside roll, last before finish_turn; the layer's lines in both 
 
 test("the projection's migration is the last, after MERGE_ROUND_2's", () => {
   const files = readdirSync(new URL("../supabase/migrations/", import.meta.url)).filter((name) => name.endsWith(".sql")).sort();
-  assert.equal(files.at(-1), "202612110101_check_turn_1_ask.sql");
+  assert.ok(files.includes("202612110101_check_turn_1_ask.sql"), "CHECK_TURN_1's migration is in the list (later stages add theirs after it)");
   assert.ok(files.indexOf("202612110101_check_turn_1_ask.sql") > files.indexOf("202612100401_merge_round_2_dungeon_saves.sql"));
   const sql = readFileSync(new URL("../supabase/migrations/202612110101_check_turn_1_ask.sql", import.meta.url), "utf8");
   assert.match(sql, /rename to runtime_public_turn_before_ask/);

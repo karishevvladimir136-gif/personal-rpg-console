@@ -5,6 +5,8 @@
 // private rolls, DM notes and plans, Character Models, lookups). Templates only
 // ever name public records; nothing private is formatted here.
 
+import { sentencesOf, wholeSentences } from "../journal-subject.ts";
+
 export type ChipLanguage = "ru" | "en";
 
 /** Russian plural form for a count: one / few / many. */
@@ -97,11 +99,11 @@ const qty = (n: number) => (n > 1 ? ` ×${n}` : "");
 /** MERGE_PLAY_2 a3 (the player: «Journal entries say "updated" without saying what changed»): what a journal update
  * adds — the sentences of the new text the old one did not hold, clipped to one short line; "" when nothing new reads. */
 export function newFact(before: string, after: string, max = 140): string {
-  const sentences = (text: string) => text.split(/(?<=[.!?…])\s+|\n+/u).map((row) => row.trim()).filter(Boolean);
+  // PLAY_4_FIXES_2 item 3: sentences split outside quotes and never after an initial («Received of W. Corr…» stays one
+  // sentence), and the line holds whole sentences — a quote is never cut in two or joined to another.
   const norm = (text: string) => text.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  const had = new Set(sentences(before).map(norm));
-  const added = sentences(after).filter((row) => !had.has(norm(row)) && norm(row)).join(" ");
-  return added.length > max ? `${added.slice(0, max - 1).trimEnd()}…` : added;
+  const had = new Set(sentencesOf(before).map(norm));
+  return wholeSentences(sentencesOf(after).filter((row) => !had.has(norm(row)) && norm(row)), max);
 }
 
 /** Templates. `hero` tells whether the subject is the player's own character

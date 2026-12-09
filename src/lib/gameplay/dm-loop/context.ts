@@ -19,6 +19,7 @@
 // Nothing volatile sits in layers 1–3: presence, HP, money, time and the last
 // scene kinds live in layer 4. Budgets are in tokens (estimated), never in
 // counts of characters; what a budget drops is reported, never lost silently.
+import { unmetAnnouncements } from "./announced.ts";
 import type { TurnInput, JsonObject, PublicTurn } from "../contracts.ts";
 import { inSightOf, sightLine } from "../things-in-sight.ts";
 import type { RuntimeSource } from "../server-contracts.ts";
@@ -625,6 +626,18 @@ export function conversationHistory(source: RuntimeSource): { blocks: string[]; 
   return { blocks, dropped: start > 0 ? ["older scenes before the window"] : [], used, rows: kept.length, bodies: bodies.slice(start) };
 }
 
+/** PLAY_4_FIXES_2 item 2: the one line a rewind leaves the DM (`rpg_rewind` writes it into the restored timeline's private
+ * facts), shown until a game turn commits after the rewind. */
+export function rewoundLine(source: Pick<RuntimeSource, "privateState" | "runtime">): { undoneByARewind?: string } {
+  const bucket = source.privateState?.fact;
+  const raw = bucket && typeof bucket === "object" && !Array.isArray(bucket) ? (bucket as Record<string, unknown>).rewound : undefined;
+  if (typeof raw !== "string") return {};
+  let parsed: { after?: unknown; note?: unknown };
+  try { parsed = JSON.parse(raw); } catch { return {}; }
+  const last = source.runtime.turns.filter((turn) => turn.status === "committed" && (turn.mode === "game" || turn.mode === "companion")).at(-1);
+  return typeof parsed.note === "string" && last?.id === parsed.after ? { undoneByARewind: parsed.note } : {};
+}
+
 /** MAPS_2 Part 3: the last committed game turn's things in sight, as lines («the lighter (boat, n 200 ft, moving)»). */
 export function lastInSight(turns: readonly PublicTurn[], operationId: string): { inSightAtTheEndOfLastTurn?: string[] } {
   const last = turns.filter((turn) => turn.status === "committed" && turn.mode === "game" && turn.id !== operationId).at(-1);
@@ -699,7 +712,12 @@ function currentState(source: RuntimeSource, input: TurnInput): { text: string; 
     openRests: runtime.restRecords.filter((row) => row.status === "planned").map((row) => ({ id: row.id, kind: row.kind })),
     // MAPS_2 Part 3 (SCENE_THINGS): what was in sight at the end of the last turn (finish_turn inSight) — listed again
     // while still in sight, left out once gone
-    ...lastInSight(runtime.turns, input.operationId) };
+    ...lastInSight(runtime.turns, input.operationId),
+    // PLAY_4_FIXES_2 item 2: the turn a rewind took back (the save is loaded; the DM's own memory of it is not the record).
+    ...rewoundLine(source),
+    // PLAY_4_FIXES_2 item 1: an AC the last turn's out-of-game note announced that the record does not count.
+    ...(() => { const unmet = unmetAnnouncements({ turns: runtime.turns, operationId: input.operationId, entities: snapshot.entities, items: snapshot.items,
+      campaignId: snapshot.campaign.id, fifth, language: snapshot.campaign.language }); return unmet.length ? { yourAnnouncedCorrectionDidNotStand: unmet } : {}; })() };
   // Polish 2 §4: the recent scenes and exchanges left this volatile block for the append-only history
   // (conversationHistory); «now» keeps only what changes — the state, the counters, the reminder.
   return { text: `Current state (before this turn; IDs are the references tools accept):\n${json(state)}${snapshot.scenes.length ? "" : "\n\nThe campaign is just beginning: no scenes yet."}`, dropped: [] };

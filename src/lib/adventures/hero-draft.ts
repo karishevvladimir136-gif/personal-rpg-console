@@ -30,6 +30,7 @@ import {
   type SpellRecord,
 } from "../inventory/model.ts";
 import { ensure, integer, text } from "../foundation-loop/fields.ts";
+import { armourBase } from "../live2d/battle/rules-5e.ts";
 import { isSheetDifference, mixedCoin, reconcileWithSupplied, sheetDifference, unfoldGroupedPapers } from "./sheet-records.ts";
 
 type Lang = "en" | "ru";
@@ -384,6 +385,20 @@ export function normalizeHeroDraft(v: Record<string, unknown>, input: Pick<Creat
     else if (slot && kind !== given && !slotAccepts(slot, kind)) slot = slotsForKind(kind)[0] ?? null;
     const detail = readDetail(r);
     const description = cleanBlock(r.description, heroLimits.itemDescription), mechanics = mechanicsLine(r);
+    // PLAY_4_FIXES_2 item 1: an armour's base written as a bonus («Studded leather: AC +12» — AC 26 on the sheet) is the
+    // base, not magic: dropped, with a note.
+    if ((kind === "armor" || kind === "shield") && detail.bonuses?.length) {
+      // A shield's own +2 restated as its bonus counts twice too, unless its name says it is magic («+1 Shield»).
+      const base = kind === "armor" ? armourBase({ name, mechanics })?.base ?? null : /\+\s*\d/u.test(name) ? null : 2;
+      const restated = (row: { to: string; value: number }) => /(?:^|[^\p{L}])(?:кд|ac|armou?r\s+class|класс\p{L}*\s+доспех\p{L}*)(?![\p{L}])/iu.test(` ${row.to}`)
+        && (row.value === base || row.value >= 10);
+      const dropped = detail.bonuses.filter(restated);
+      if (dropped.length) {
+        detail.bonuses = detail.bonuses.filter((row) => !restated(row));
+        if (!detail.bonuses.length) delete detail.bonuses;
+        notes.push(ru ? `«${name}»: КД ${dropped[0].value} — основа доспеха, не бонус; бонус снят.` : `“${name}”: AC ${dropped[0].value} is the armour's base, not a bonus; the bonus is taken off.`);
+      }
+    }
     // WIZARD_POLISH_1 item 7: charges its words name («1/day», «7 charges», «max 3 charges», «recharges at dawn»).
     if (!detail.charges && !["consumable", "ammunition"].includes(kind)) {
       const charges = chargesFromText(`${name}. ${mechanics}. ${description}`);

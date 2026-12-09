@@ -49,7 +49,8 @@ export function screenOf({ turn, openingText, snap, play, dungeon }) {
   lines.push("", "[Place]", `${place?.name ?? "—"} · ${clock(play.worldMinutes)}`);
   if (dungeon?.here) lines.push("(The map shows a dungeon level: lit cells, remembered cells, and the unknown under fog.)");
   const threads = (snap.quests ?? []).filter((q) => q.status === "open");
-  if (threads.length) lines.push("", "[Journal]", ...threads.slice(0, 10).map((q) => `- ${q.title}`));
+  // PLAY_4_FIXES_2 item 3: every open entry (the ten-entry cap here was the «silent cap of ten» the player saw).
+  if (threads.length) lines.push("", "[Journal]", ...threads.map((q) => `- ${q.title}`));
   lines.push("", `[Buttons] [Council] — speak with ${COMPANION_NAME} aside`);
   return lines.join("\n");
 }

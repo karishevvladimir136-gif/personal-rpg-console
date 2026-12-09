@@ -1,4 +1,5 @@
 import "server-only";
+import { rewindLastGameTurn } from "./saves/rewind";
 import { after } from "next/server";
 import { authorizeCampaign } from "./campaign-authorization";
 import { PersistenceError } from "./errors";
@@ -405,7 +406,9 @@ export async function submitTurn(campaignId: string, value: unknown) {
         const text = `${TABLE_FACT_PREFIX}${fact}`;
         const pins = (await readPublicCampaign(campaignId).catch(() => null))?.campaign.pinned_facts ?? [];
         if (!pins.some((pin) => pin.text.trim() === text)) await dossier.pin(text);
-      } });
+      },
+      // PLAY_4_FIXES_2 item 2: «take it back» loads the save from before the last game turn.
+      rewindTurn: async (_asked, note) => rewindLastGameTurn(user.id, campaignId, (await store.readPlay(campaignId)).turns, note) });
   }
   return runTurn(input, {
     store,

@@ -10,6 +10,7 @@ import { withLiveCounters, type LiveTurnView } from "@/lib/gameplay/live-turn-cl
 import type { LiveTrace } from "@/lib/ui/turn-timeline";
 import type { PublicAdventure } from "@/lib/adventures/contracts";
 import { isUnresolved } from "@/lib/gameplay/client-state";
+import { foldList } from "@/lib/ui/journal-fold";
 import { appendToComposerDraft, draftStorage } from "@/lib/ui/composer-draft";
 import { characterViewModel } from "@/lib/character-view-model";
 import { isFifthEdition } from "@/lib/live2d/battle/rules-5e";
@@ -427,22 +428,35 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
         {(journal.debts.length > 0 || journal.promises.length > 0) && (
           <Panel eyebrow={c("Долги и обещания", "Debts and promises")}>
             <ul className={r.stack} style={{ listStyle: "none", margin: 0, padding: 0, gap: 6 }}>
-              {[...journal.debts, ...journal.promises].slice(0, 6).map((entry) => (
+              {foldList([...journal.debts, ...journal.promises], 6, data.campaign.language).shown.map((entry) => (
                 <li key={entry.quest.id} className={r.row} style={{ gap: 6 }}>
                   <span className={r.chip}>{entry.kind === "debt" ? c("долг", "debt") : c("обещание", "promise")}</span>
                   <span>{entry.quest.title}</span>
                 </li>
               ))}
             </ul>
+            {(() => { const fold = foldList([...journal.debts, ...journal.promises], 6, data.campaign.language); return fold.marker ? (
+              <details><summary className={r.small}>{fold.marker}</summary>
+                <ul className={r.stack} style={{ listStyle: "none", margin: 0, padding: 0, gap: 6 }}>
+                  {fold.folded.map((entry) => <li key={entry.quest.id} className={r.row} style={{ gap: 6 }}>
+                    <span className={r.chip}>{entry.kind === "debt" ? c("долг", "debt") : c("обещание", "promise")}</span><span>{entry.quest.title}</span></li>)}
+                </ul>
+              </details>) : null; })()}
           </Panel>
         )}
         {journal.threads.length > 0 && (
           <Panel eyebrow={c("Зацепки", "Leads")}>
             <ul className={r.stack} style={{ listStyle: "none", margin: 0, padding: 0, gap: 6 }}>
-              {journal.threads.slice(0, 6).map((entry) => (
+              {foldList(journal.threads, 6, data.campaign.language).shown.map((entry) => (
                 <li key={entry.quest.id}>{entry.quest.title}</li>
               ))}
             </ul>
+            {(() => { const fold = foldList(journal.threads, 6, data.campaign.language); return fold.marker ? (
+              <details><summary className={r.small}>{fold.marker}</summary>
+                <ul className={r.stack} style={{ listStyle: "none", margin: 0, padding: 0, gap: 6 }}>
+                  {fold.folded.map((entry) => <li key={entry.quest.id}>{entry.quest.title}</li>)}
+                </ul>
+              </details>) : null; })()}
             <Link className={r.small} href={href("journal")} style={{ color: "var(--brass)" }}>{c("Журнал", "Journal")}</Link>
           </Panel>
         )}

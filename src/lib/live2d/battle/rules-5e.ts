@@ -127,6 +127,18 @@ export function endsAtOwnTurn(condition: string): boolean {
   return effectOf(condition)?.key === "shield";
 }
 
+/** PLAY_4_FIXES_2 item 1: an armour's magic AC bonus (+1…+3 in the SRD). A recorded «bonus» that is the armour's own base
+ * (studded leather's 12 written as «AC +12» by a hero draft: AC 26 on the sheet) or any AC-sized number (10 or more) is
+ * the base restated, never magic. */
+export function armourMagic(armour: Pick<Item, "detail" | "mechanics" | "category" | "name">, base: number): number {
+  const magic = itemMechanics(armour as Item).bonuses.find((row) => AC_WORDS.test(` ${row.to}`))?.value ?? 0;
+  return magic === base || magic >= 10 ? 0 : magic;
+}
+/** The Defence fighting style («Fighting Style (Defence)», «Fighting Style: Defense», «Боевой стиль: Оборона») among the
+ * sheet's abilities. */
+const DEFENCE_STYLE = /(?:fighting\s+style|боев\p{L}*\s+стил\p{L}*)\s*[:(—–-]?\s*\(?\s*[«"“]?(?:defen[cs]e|оборон\p{L}*|защит\p{L}*)|(?:defen[cs]e|оборон\p{L}*)\s+(?:fighting\s+style|стил\p{L}*)/iu;
+export const defenceStyle = (sheet: { abilities?: readonly string[] | null } | null | undefined) => (sheet?.abilities ?? []).some((line) => DEFENCE_STYLE.test(line));
+
 // --- the derivation -------------------------------------------------------------------------------------------
 export type Explained = { value: number; text: string };
 export type DerivedArmourClass = Explained & { source: "rules" | "manual" | "sheet" };
@@ -247,7 +259,10 @@ export function deriveSheet5e(input: DeriveInput): DerivedSheet {
       const magic = itemMechanics(shield).bonuses.find((row) => AC_WORDS.test(` ${row.to}`))?.value ?? 0;
       parts.push(`${shield.name} ${num(own + magic)}`); value += own + magic;
     }
-    if (armour) { const magic = itemMechanics(armour).bonuses.find((row) => AC_WORDS.test(` ${row.to}`))?.value ?? 0; if (magic) { parts.push(`${ru ? "чары доспеха" : "armour's magic"} ${num(magic)}`); value += magic; } }
+    if (armour) { const magic = armourMagic(armour, base.base); if (magic) { parts.push(`${ru ? "чары доспеха" : "armour's magic"} ${num(magic)}`); value += magic; } }
+    // PLAY_4_FIXES_2 item 1: the Defence fighting style, +1 while the person wears armour (PHB: «While you are wearing
+    // armor, you gain a +1 bonus to AC»).
+    if (armour && defenceStyle(sheet)) { parts.push(`${ru ? "стиль «Оборона»" : "Defence style"} 1`); value += 1; }
     for (const item of worn) {
       if (item === armour || item === shield || !applies(item)) continue;
       const bonus = bonusOf.get(item.id)!.ac;
