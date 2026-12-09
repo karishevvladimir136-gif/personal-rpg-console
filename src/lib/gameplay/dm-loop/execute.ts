@@ -914,6 +914,17 @@ function sheetPatchOf(args: Args): SheetPatch | null {
   if (!args.sheet || typeof args.sheet !== "object" || Array.isArray(args.sheet)) return null;
   return args.sheet as SheetPatch;
 }
+/** PLAY_4_FIXES_2 item 1: a party member's armour class as the rules count it after a call that touched their sheet or worn
+ * things (5e campaigns), so the DM sees the number the panel shows — and is told when the number it set or announced does
+ * not stand (the playtest's «your real armour is 15» while the panel showed 14 for 38 turns). */
+function armourClassNow(shadow: ShadowState, entityId: string | null | undefined, wanted: number | null = null): JsonObject {
+  const entity = entityId ? shadow.entity(entityId) : null;
+  if (!entity || (entity.kind !== "player" && entity.kind !== "companion") || !isFifthEdition(shadow.snapshot.settings.values.rulesSystem)) return {};
+  const ac = deriveSheet5e({ entity, items: shadow.snapshot.items.filter((row) => row.campaign_id === shadow.campaignId), language: shadow.snapshot.settings.values.language }).ac;
+  if (!ac) return {};
+  return { armourClassNow: `${entity.name}: AC ${ac.value} by the rules (${ac.text}) — the number the party panel shows`,
+    ...(wanted !== null && wanted !== ac.value ? { armourClassNote: `The sheet's AC ${wanted} does not stand: the rules count ${ac.value} from the worn things and the sheet. Fix the record that differs (the armour, its bonus, a fighting style on the sheet), or tell the player out of game that the AC is ${ac.value}.` } : {}) };
+}
 /** Fix S3-accept Г3: the record's public conditions after a call's add / remove (lasting effects such as «Доспехи
  * мага», which the 5e rules module counts in the AC); null when the call names none or nothing changes. */
 function conditionsAfter(entity: Entity, raw: unknown): string[] | null {
@@ -967,7 +978,8 @@ function upsertCharacter(shadow: ShadowState, args: Args, ctx: ToolContext): DmL
       // The chip names the call's change, not the one-time conversion of the prose it started from.
       const changed = [sheet ? sheetChanges(convertSpellProse(before, ctx.language)?.sheet ?? before, sheet, ctx.language) : null,
         conditions ? `${ru ? "состояния" : "conditions"}: ${conditions.join(", ") || (ru ? "нет" : "none")}` : null].filter(Boolean).join("; ") || (ru ? "без изменений" : "unchanged");
-      return ok({ id: entity.id, name: entity.name, sheet: changed, ...(conditions ? { conditions } : {}) }, `${entity.name}'s sheet: ${changed} (${reason})`, null,
+      return ok({ id: entity.id, name: entity.name, sheet: changed, ...(conditions ? { conditions } : {}),
+        ...(patch?.armorClass !== undefined || patch?.abilities !== undefined || conditions ? armourClassNow(shadow, entity.id, typeof patch?.armorClass === "number" ? patch.armorClass : null) : {}) }, `${entity.name}'s sheet: ${changed} (${reason})`, null,
         `${ru ? "Лист героя" : "Hero's sheet"}: ${changed} (${reason})`);
     }
     reject(entity.kind === "npc" || entity.kind === "companion" || entity.kind === "faction", `${entity.name} is a ${entity.kind}, not a character.`);
@@ -1532,7 +1544,8 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     values.detail = withHistory(revised, shadow.now, "modified", `${previousName}${name !== previousName ? ` → ${name}` : ""}${ruleChanged ? ` · ${ruleLine(rule, l)}` : ""}${note ? ` — ${note}` : ""}`) as unknown as JsonObject;
     shadow.apply({ family: "items", id: item.id, expectedRevision: item.revision, values });
     const holder = owner && owner.kind !== "player" ? owner.name : null;
-    return ok({ itemId: item.id, name, previousName, changed: Object.keys(values).filter((k) => k !== "detail"), ...(rule ? { rule: ruleLine(rule) } : {}) },
+    return ok({ itemId: item.id, name, previousName, changed: Object.keys(values).filter((k) => k !== "detail"), ...(rule ? { rule: ruleLine(rule) } : {}),
+      ...(item.equipped_entity_id ? armourClassNow(shadow, item.equipped_entity_id) : {}) },
       `${previousName} changed${name !== previousName ? ` → ${name}` : ""}${ruleChanged ? ` · ${ruleLine(rule)}` : ""}${note ? ` (${note})` : ""}`,
       // MERGE_PLAY_2 a2 (the player: «"Changed: Bread and cheese" after I'd eaten some»): a line only when something the
       // player can read changed — a new name, the thing's properties, or a reason in words — and only for the party's things.
@@ -1573,13 +1586,13 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     const wearing = shadow.item(item.id)!;
     shadow.apply({ family: "items", id: wearing.id, expectedRevision: wearing.revision,
       values: { equipped_entity_id: owner.id, equipped_slot: plan.slot.id, storage_id: shadow.storageFor(owner).id } });
-    return ok({ itemId: item.id, name: item.name, owner: owner.name, slot: plan.slot.id, unequipped: plan.unequip.map((row) => row.name).join(", ") || null },
+    return ok({ itemId: item.id, name: item.name, owner: owner.name, slot: plan.slot.id, unequipped: plan.unequip.map((row) => row.name).join(", ") || null, ...armourClassNow(shadow, owner.id) },
       `${owner.name} equips ${item.name} (${plan.slot.label})`, null, chip.itemEquipped(l, owner.name, isHero(owner), item.name, plan.slot.label));
   }
   if (action === "unequip") {
     reject(item.equipped_entity_id, `${item.name} is not equipped.`);
     shadow.apply({ family: "items", id: item.id, expectedRevision: item.revision, values: { equipped_entity_id: null, equipped_slot: null } });
-    return ok({ itemId: item.id, name: item.name }, `${ownerName(shadow, item)} takes off ${item.name} (it stays in the inventory)`,
+    return ok({ itemId: item.id, name: item.name, ...armourClassNow(shadow, item.equipped_entity_id) }, `${ownerName(shadow, item)} takes off ${item.name} (it stays in the inventory)`,
       null, chip.itemUnequipped(l, ownerName(shadow, item), isHero(owner), item.name));
   }
   reject(action === "split", `Unknown item action "${action}".`);
