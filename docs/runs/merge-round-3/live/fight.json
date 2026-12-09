@@ -1,0 +1,75 @@
+{
+ "key": "fight",
+ "what": "the first fight turn, the contour on the card",
+ "player": "I go for the one with the crossbow before he can shoot — across the camp, sword out. Corwin, cover me.",
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "failure": null,
+ "narration": "You draw your sword. The camp is a long way across. The thin man with the knife stands near the brazier, 40 feet ahead, right in your path. The man with the crossbow is behind him by the pit props, about 55 feet from you, and he is still pulling the string back.\n\nCorwin moves up to the edge of the rock beside you. \"The rock blocks my shot,\" he says. \"I need one step out. Go.\"\n\nYou can only cover about 30 feet before you have to stop. Here are your options:\n\n- **Dash:** you run the whole way and reach the crossbowman, but you can't strike him this turn.\n- **Action Surge:** you run and strike him this turn. This uses your Action Surge.\n- **Close in:** you move 30 feet, stop near the thin man, and attack whoever is in reach.\n\nIf you run past the thin man, you'll pass right beside him, and he may cut at you as you go.\n\nWhich do you choose?",
+ "words": 169,
+ "firstParagraph": "You draw your sword. The camp is a long way across. The thin man with the knife stands near the brazier, 40 feet ahead, right in your path. The man with the crossbow is behind him by the pit props, about 55 feet from you, and he is still pulling the string back.",
+ "askedCheck": null,
+ "checks": [],
+ "card": "This turn:\n1. Targets now (the server's default): Scavenger → the nearest — Rowan (40 ft); Scavenger with a crossbow → the caster — Corwin Hale.\n2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+ "cardLines": [
+  "1. Targets now (the server's default): Scavenger → the nearest — Rowan (40 ft); Scavenger with a crossbow → the caster — Corwin Hale.",
+  "2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity."
+ ],
+ "searchFirst": null,
+ "opening": null,
+ "receipts": [
+  {
+   "name": "combat",
+   "action": "place",
+   "ok": true,
+   "dm": "Placed: Scavenger with a crossbow → (33, 11)",
+   "player": null
+  },
+  {
+   "name": "combat",
+   "action": "intent",
+   "ok": true,
+   "dm": "Scavenger with a crossbow intends: Still cocking his crossbow by the pit props; he will loose at Corwin once it is spanned. (noticed by Rowan)",
+   "player": "Rowan notices: Scavenger with a crossbow — Still cocking his crossbow by the pit props; he will loose at Corwin once it is spanned."
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  }
+ ],
+ "diagnostics": [
+  "depth"
+ ],
+ "context": {
+  "estimate": {
+   "system": 12273,
+   "messages": 35,
+   "total": 12308
+  },
+  "providerInput": 26262
+ },
+ "usage": {
+  "requests": 1,
+  "usd": 0.0745,
+  "input": 4,
+  "output": 1367,
+  "cacheRead": 17878,
+  "cacheWrite": 8380,
+  "refused": 0
+ },
+ "queueAfter": {
+  "turn": 6,
+  "queue": {
+   "fight": {
+    "since": 6,
+    "waited": 0
+   }
+  }
+ }
+}

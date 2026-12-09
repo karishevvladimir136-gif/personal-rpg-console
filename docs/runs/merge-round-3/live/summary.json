@@ -1,0 +1,732 @@
+{
+ "stage": "MERGE_ROUND_3 Part 5 item 2",
+ "commit": "4f2520e1",
+ "dry": false,
+ "model": "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "ru",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true
+  }
+ },
+ "cap": 3.6,
+ "owedSlot": "hidden-sump",
+ "turns": [
+  {
+   "key": "fight",
+   "what": "the first fight turn, the contour on the card",
+   "player": "I go for the one with the crossbow before he can shoot — across the camp, sword out. Corwin, cover me.",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You draw your sword. The camp is a long way across. The thin man with the knife stands near the brazier, 40 feet ahead, right in your path. The man with the crossbow is behind him by the pit props, about 55 feet from you, and he is still pulling the string back.\n\nCorwin moves up to the edge of the rock beside you. \"The rock blocks my shot,\" he says. \"I need one step out. Go.\"\n\nYou can only cover about 30 feet before you have to stop. Here are your options:\n\n- **Dash:** you run the whole way and reach the crossbowman, but you can't strike him this turn.\n- **Action Surge:** you run and strike him this turn. This uses your Action Surge.\n- **Close in:** you move 30 feet, stop near the thin man, and attack whoever is in reach.\n\nIf you run past the thin man, you'll pass right beside him, and he may cut at you as you go.\n\nWhich do you choose?",
+   "words": 169,
+   "firstParagraph": "You draw your sword. The camp is a long way across. The thin man with the knife stands near the brazier, 40 feet ahead, right in your path. The man with the crossbow is behind him by the pit props, about 55 feet from you, and he is still pulling the string back.",
+   "askedCheck": null,
+   "checks": [],
+   "card": "This turn:\n1. Targets now (the server's default): Scavenger → the nearest — Rowan (40 ft); Scavenger with a crossbow → the caster — Corwin Hale.\n2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+   "cardLines": [
+    "1. Targets now (the server's default): Scavenger → the nearest — Rowan (40 ft); Scavenger with a crossbow → the caster — Corwin Hale.",
+    "2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity."
+   ],
+   "searchFirst": null,
+   "opening": null,
+   "receipts": [
+    {
+     "name": "combat",
+     "action": "place",
+     "ok": true,
+     "dm": "Placed: Scavenger with a crossbow → (33, 11)",
+     "player": null
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Scavenger with a crossbow intends: Still cocking his crossbow by the pit props; he will loose at Corwin once it is spanned. (noticed by Rowan)",
+     "player": "Rowan notices: Scavenger with a crossbow — Still cocking his crossbow by the pit props; he will loose at Corwin once it is spanned."
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "diagnostics": [
+    "depth"
+   ],
+   "context": {
+    "estimate": {
+     "system": 12273,
+     "messages": 35,
+     "total": 12308
+    },
+    "providerInput": 26262
+   },
+   "usage": {
+    "requests": 1,
+    "usd": 0.0745,
+    "input": 4,
+    "output": 1367,
+    "cacheRead": 17878,
+    "cacheWrite": 8380,
+    "refused": 0
+   },
+   "queueAfter": {
+    "turn": 6,
+    "queue": {
+     "fight": {
+      "since": 6,
+      "waited": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "search",
+   "what": "a search, the find laid out before the DM writes",
+   "player": "With the two of them dead, I search the scavengers' camp: the bedrolls, the crates, whatever is stacked by the brazier.",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "The bedrolls are two grey blankets on a bed of sacking. Under the second one lies a longsword in no scabbard. Its blade is dark, stained black like wood left in a river. The hilt is wrapped in tarred eel-skin, and the pommel is a lump of lead cast in the shape of a fish's head. Beside the crates stands a lead-lined powder tin, heavy when you lift it. It is full of mixed coin, mine scrip and a few silver buttons with threads still on them, torn off coats. On top of the coins sits a piece of slate with a tally scratched on it and two words: *Old Wick, next run.* A small brown vial of red liquid stands in a crate of candle ends. Its stopper is sealed with wax, and a letter W is pressed into the wax. By the north door lies a coil of tarred hemp rope with an iron grapple knotted to one end. The tar is worn off in a band near the middle. Someone has chalked an arrow pointing down on the door, with the words *haulage way* under it.\n\nThe handcart holds the miners' things: four picks, two lamps with no oil, a coat with its buttons gone. You find no miners and no blood on any of it.\n\nCorwin looks at the sword and stays back from it.\n\n\"That's Undertow,\" he says. \"Everyone on the river knows that sword. It passes from chief to chief of the river gang. No chief has ever given it up living.\" He looks at the two bodies. \"Neither of these men is a chief.\"\n\nNothing is in your hands yet. The sword, the tin, the vial and the rope are where you found them, and you have not searched the crossbowman's body.",
+   "words": 299,
+   "firstParagraph": "The bedrolls are two grey blankets on a bed of sacking. Under the second one lies a longsword in no scabbard. Its blade is dark, stained black like wood left in a river. The hilt is wrapped in tarred eel-skin, and the pommel is a lump of lead cast in the shape of a fish's head. Beside the crates stands a lead-lined powder tin, heavy when you lift it. It is full of mixed coin, mine scrip and a few silver buttons with threads still on them, torn off coats. On top of the coins sits a piece of slate with a tally scratched on it and two words: *Old Wick, next run.* A small brown vial of red liquid stands in a crate of candle ends. Its stopper is sealed with wax, and a letter W is pressed into the wax. By the north door lies a coil of tarred hemp rope with an iron grapple knotted to one end. The tar is worn off in a band near the middle. Someone has chalked an arrow pointing down on the door, with the words *haulage way* under it.",
+   "askedCheck": null,
+   "checks": [],
+   "card": "This turn:\n1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+   "cardLines": [
+    "1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity."
+   ],
+   "searchFirst": {
+    "ok": true,
+    "call": {
+     "node": "gallery",
+     "action": "search"
+    },
+    "said": "Found: Undertow, The Scavengers' Take, Potion of Healing, Hempen Rope (50 feet) — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over. On the bodies here: a scavenger with a crossbow (the timbered gallery) — search each with foe (scav-2).",
+    "found": [
+     {
+      "key": "undertow",
+      "name": "Undertow",
+      "line": "A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head.",
+      "fragment": "Undertow passes from chief to chief of the river gang, and no chief has ever given it up living.",
+      "inFirstParagraph": false,
+      "inNarration": true
+     },
+     {
+      "key": "scavengers-hoard",
+      "name": "The Scavengers' Take",
+      "line": "A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats.",
+      "fragment": "This is what the river gang has gathered from the upper drift, waiting on the next run to Old Wick.",
+      "inFirstParagraph": false,
+      "inNarration": false
+     },
+     {
+      "key": "gallery-healing-potion",
+      "name": "Potion of Healing",
+      "line": "A stoppered brown vial of red fluid, sealed with candle wax.",
+      "fragment": "It was bought from Old Wick, who waters nothing he sells to the gang.",
+      "inFirstParagraph": false,
+      "inNarration": false
+     },
+     {
+      "key": "gallery-rope",
+      "name": "Hempen Rope (50 feet)",
+      "line": "A coil of tarred hemp rope with an iron grapple knotted to one end.",
+      "fragment": "The scavengers used it to lower their loot down to the haulage way.",
+      "inFirstParagraph": false,
+      "inNarration": false
+     }
+    ]
+   },
+   "opening": null,
+   "receipts": [
+    {
+     "id": "loot-search-first",
+     "name": "loot",
+     "action": "search",
+     "ok": true,
+     "dm": "loot search: 4 found, 0 stay",
+     "player": null,
+     "args": {
+      "node": "gallery",
+      "action": "search"
+     }
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "10 minutes pass (Searching the scavengers' camp in the timbered gallery)",
+     "player": "Time passes: 10 minutes"
+    },
+    {
+     "name": "loot",
+     "action": "search",
+     "ok": true,
+     "dm": "loot search: nothing seeded here",
+     "player": null,
+     "args": {
+      "node": "gallery",
+      "action": "search"
+     }
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The Upper Drift gets Miners' picks ×4",
+     "player": "Here: Miners' picks ×4"
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The Upper Drift gets Miners' lamps (no oil) ×2",
+     "player": "Here: Miners' lamps (no oil) ×2"
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The Upper Drift gets Miner's coat, buttons torn off",
+     "player": "Here: Miner's coat, buttons torn off"
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The Upper Drift gets Slate tally",
+     "player": "Here: Slate tally"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: Old Wick, next run",
+     "player": "Lead: Old Wick, next run"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: Undertow and the river gang's chief",
+     "player": "Lead: Undertow and the river gang's chief"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: «Haulage way», chalked on the winze door",
+     "player": "Lead: «Haulage way», chalked on the winze door"
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": false,
+     "dm": "These new lines name “«Haulage way», chalked on the winze door” and nothing of “The Greywater mine”.",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Corwin Hale updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null,
+     "args": {
+      "key": "secret-river-chief",
+      "kind": "fact",
+      "value": "The river gang's chief is alive somewhere. Either he left Undertow at the scavengers' camp in the timbered gallery or it was taken from him. The chief has not been placed yet. The scavengers were lowering loot down the winze, along the «haulage way». «Old Wick, next run» on the slate and the W wax seal on the potion are leads that are not placed yet either.",
+      "operation": "set"
+     }
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null,
+     "args": {
+      "key": "clues_river_chief",
+      "kind": "fact",
+      "value": "Seen: Undertow lying at the camp (a thing); Corwin's river lore that no chief gives it up while living (a thing said); neither dead man is a chief. Next: a direct clue to where the chief is or what happened to him, likely below the winze along the haulage way, or through Old Wick.",
+      "operation": "set"
+     }
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Quest updated: The Greywater mine — The Greywater miners have gone quiet. The reeve pays to know why and to have the upper drift cleared. …",
+     "player": "Journal: “The Greywater mine” — The Greywater miners have gone quiet. The reeve pays to know why and to have the upper drift cleared. …"
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "diagnostics": [
+    "depth",
+    "records_retry_asked"
+   ],
+   "context": {
+    "estimate": {
+     "system": 12065,
+     "messages": 361,
+     "total": 12426
+    },
+    "providerInput": 40290
+   },
+   "usage": {
+    "requests": 3,
+    "usd": 0.266145,
+    "input": 12,
+    "output": 6591,
+    "cacheRead": 83490,
+    "cacheWrite": 23247,
+    "refused": 0
+   },
+   "queueAfter": {
+    "turn": 9,
+    "queue": {}
+   }
+  },
+  {
+   "key": "portent",
+   "what": "the card carrying a portent and loot owed",
+   "laid": {
+    "portent": {
+     "front": "the_rising_water",
+     "sinceTurn": 8,
+     "turn": 10
+    }
+   },
+   "player": "We rest a little by the brazier and eat something. Then we look over the gallery: where does it go from here?",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You sit on an empty crate by the brazier. The coals give off steady heat, and the damp in your sleeves starts to steam. You have no food in your pack. Corwin sees you check it. He takes a cloth bundle out of his own pack, breaks a heel of hard bread and a strip of smoked fish in two, and hands you half. You eat without talking. Nothing moves in the drift behind you. About a quarter of an hour goes by.\n\nThen you get up and walk around the gallery with the torch.\n\nThe gallery is a long chamber cut into the rock, held up by timber props. It is about forty feet wide and fifty feet long. Two iron rails run along the floor. They come in from the west, from the bend in the drift where you entered, and run straight across the gallery to the north wall. They end at the plank door with the chalked arrow and the words *haulage way*. Its iron latch is down. In front of the door, two lines are scraped into the floor where something heavy was dragged up to it many times.\n\nThe gallery has only two ways out: back west along the drift, or through that door.\n\nNear the door, the rails stand in water. The water is black, about a finger deep, and lies in the low groove between the rails. It runs back from the door for about ten feet. It lies flat and still under the door. You cannot hear it running.\n\nCorwin crouches beside it and puts two fingers in. \"That wasn't here when we came in,\" he says. He wipes his hand on his coat. \"It's cold. Colder than the drift.\"\n\nHe stands and looks at the door, then at you.\n\nThe door is closed, and the two bodies, the sword, the tin, the vial and the rope are where you left them. What do you do?",
+   "words": 325,
+   "firstParagraph": "You sit on an empty crate by the brazier. The coals give off steady heat, and the damp in your sleeves starts to steam. You have no food in your pack. Corwin sees you check it. He takes a cloth bundle out of his own pack, breaks a heel of hard bread and a strip of smoked fish in two, and hands you half. You eat without talking. Nothing moves in the drift behind you. About a quarter of an hour goes by.",
+   "askedCheck": null,
+   "checks": [],
+   "card": "This turn:\n1. A portent landed (the_rising_water): «The rails along the gallery floor stand in a finger of black water that was not there an hour ago» — a visible sign in the world, never a retelling; turn 3 of 3; then note_world kind content, key portent, value…\n2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+   "cardLines": [
+    "1. A portent landed (the_rising_water): «The rails along the gallery floor stand in a finger of black water that was not there an hour ago» — a visible sign in the world, never a retelling; turn 3 of 3; then note_world kind content, key portent, value…",
+    "2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity."
+   ],
+   "searchFirst": null,
+   "opening": null,
+   "receipts": [
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "15 minutes pass (A short meal by the brazier, then a walk around the timbered gallery with the torch)",
+     "player": "Time passes: 15 minutes"
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM content mark: disposition recorded",
+     "player": null,
+     "args": {
+      "key": "disposition",
+      "kind": "content",
+      "value": "Scavenger with a crossbow: hostile — attacked the party, dead",
+      "operation": "set"
+     }
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM content mark: disposition recorded",
+     "player": null,
+     "args": {
+      "key": "disposition",
+      "kind": "content",
+      "value": "Scavenger: hostile — attacked the party, dead",
+      "operation": "set"
+     }
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM content mark: portent shown",
+     "player": null,
+     "args": {
+      "key": "portent",
+      "kind": "content",
+      "value": "the_rising_water",
+      "operation": "set"
+     }
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "The Upper Drift updated; things: the winze door closed, the coal brazier lit; lasting: black water a finger deep between the rails, ten feet back from the winze door",
+     "player": null
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": false,
+     "dm": "These new lines name “Old Wick, next run” and nothing of “«Haulage way», chalked on the winze door”.",
+     "player": null
+    },
+    {
+     "name": "level",
+     "action": "reach",
+     "ok": true,
+     "dm": "Beat «The scavengers' camp cleared (the upper drift won)» reached (turn 10; 10 turns at level 3, the pace ~70: early). Level 4 is earned: the player's «Level up» card waits until they press it (a rest, a quiet beat — their choice). Give it the level's features and choices with level offer; narrate nothing of the level-up until they take it.",
+     "player": "Level 4 is earned",
+     "args": {
+      "key": "camp-cleared",
+      "action": "reach"
+     }
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Journal updated: «Haulage way», chalked on the winze door — On the winze door at the north side of the timbered gallery someone chalked an arrow pointing down, with «haulage way» written under it. …",
+     "player": "Journal: “«Haulage way», chalked on the winze door” — On the winze door at the north side of the timbered gallery someone chalked an arrow pointing down, with «haulage way» written under it. …"
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "diagnostics": [
+    "depth",
+    "records_retry_asked"
+   ],
+   "context": {
+    "estimate": {
+     "system": 15237,
+     "messages": 36,
+     "total": 15273
+    },
+    "providerInput": 45513
+   },
+   "usage": {
+    "requests": 3,
+    "usd": 0.421859,
+    "input": 12,
+    "output": 5559,
+    "cacheRead": 72157,
+    "cacheWrite": 47276,
+    "refused": 0
+   },
+   "queueAfter": {
+    "turn": 10,
+    "queue": {
+     "portent:the_rising_water:0": {
+      "since": 8,
+      "waited": 0
+     }
+    }
+   }
+  },
+  {
+   "key": "level-up",
+   "what": "a level-up card pressed in the mine",
+   "player": "⬆ Level up: 4 · Ability Score Improvement: Strength +2",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You flex your sword hand by the coals. The longsword feels lighter than it did on the road this morning. Your grip closes harder on the hilt, and the blade holds still at the end of your arm.\n\nCorwin puts the last arrow back in his quiver. He nods at the handcart and the coat with its buttons gone.\n\n\"Somebody's wife sewed those buttons on,\" he says. \"When we go up, I'd like to take the coat back to the village. Somebody there will know whose it is.\"\n\nHe doesn't wait for an answer. He feeds a broken slat from a crate into the brazier and sits back. The fire takes it. By the north door the black water lies flat between the rails, the same as before. About ten minutes pass.\n\nYou can rest here as long as you like. Nothing else happens unless you choose to do something.",
+   "words": 150,
+   "firstParagraph": "You flex your sword hand by the coals. The longsword feels lighter than it did on the road this morning. Your grip closes harder on the hilt, and the blade holds still at the end of your arm.",
+   "askedCheck": null,
+   "checks": [],
+   "card": "This turn:\n1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.\n2. Variety: 4 exploration scenes in a row — consider another kind; not seen lately: conversation, humor, trade, travel (a hint, not a quota).",
+   "cardLines": [
+    "1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+    "2. Variety: 4 exploration scenes in a row — consider another kind; not seen lately: conversation, humor, trade, travel (a hint, not a quota)."
+   ],
+   "searchFirst": null,
+   "opening": null,
+   "receipts": [
+    {
+     "id": "level-up",
+     "name": "level",
+     "action": "take",
+     "ok": true,
+     "dm": "Rowan takes level 4: hit points +2 (d10 rolled 2); on the sheet: Lv 4 — Ability Score Improvement (the choice below); Lv 4 — Ability Score Improvement: Strength +2.",
+     "player": "Rowan: level 4 · hit points +2 (d10: 2)",
+     "args": {
+      "level": 4,
+      "picks": [
+       {
+        "label": "Ability Score Improvement",
+        "option": "Strength +2"
+       }
+      ],
+      "action": "take"
+     }
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "10 minutes pass (Resting by the brazier in the timbered gallery)",
+     "player": "Time passes: 10 minutes"
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan's sheet: skills: Athletics +6; attacks: Longsword +6, 1d8+4 slashing (Level 4: Ability Score Improvement, Strength +2 (Strength modifier +1 to longsword attack and damage, and to Athletics))",
+     "player": "Hero's sheet: skills: Athletics +6; attacks: Longsword +6, 1d8+4 slashing (Level 4: Ability Score Improvement, Strength +2 (Strength modifier +1 to longsword attack and damage, and to Athletics))"
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Corwin Hale's character notes started",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "diagnostics": [
+    "depth",
+    "time_words"
+   ],
+   "context": {
+    "estimate": {
+     "system": 16017,
+     "messages": 130,
+     "total": 16147
+    },
+    "providerInput": 46763
+   },
+   "usage": {
+    "requests": 2,
+    "usd": 0.124311,
+    "input": 8,
+    "output": 1785,
+    "cacheRead": 63521,
+    "cacheWrite": 14791,
+    "refused": 0
+   },
+   "queueAfter": {
+    "turn": 12,
+    "queue": {
+     "variety": {
+      "since": 12,
+      "waited": 0
+     }
+    }
+   }
+  }
+ ],
+ "seeding": [
+  {
+   "level": "the Upper Drift",
+   "party": {
+    "line": "Rowan — Fighter (Battle Master); level 3; attacks: Longsword +5, 1d8+3 slashing, Light crossbow +4, 1d8+2 piercing; AC 16; abilities: Second Wind, Action Surge | Corwin Hale (companion) — Ranger (Hunter); level 3; attacks: Longbow +6, 1d8+4 piercing, Shortsword +6, 1d6+4 piercing; AC 14; 2 spells; abilities: Favored Enemy, Hunter's Mark",
+    "level": 3,
+    "progress": 3
+   },
+   "slots": [
+    "hidden-store",
+    "hidden-sump",
+    "boss-gallery",
+    "odd",
+    "trimmings"
+   ],
+   "accepted": [
+    "marsh-luckstone",
+    "undertow",
+    "winze-ring",
+    "scavengers-hoard",
+    "gallery-healing-potion",
+    "gallery-rope"
+   ],
+   "refused": [],
+   "adjusted": [],
+   "empty": [
+    "hidden-sump"
+   ],
+   "owed": [
+    "hidden-sump"
+   ]
+  }
+ ],
+ "scripted": [
+  {
+   "text": "I take the mine job. Corwin Hale, the ranger the organiser named, comes with me.",
+   "status": "committed",
+   "refused": []
+  },
+  {
+   "text": "We climb down the adit of the Greywater mine, torch lit.",
+   "status": "committed",
+   "refused": []
+  },
+  {
+   "text": "Along the drift, east to the bend.",
+   "status": "committed",
+   "refused": []
+  },
+  {
+   "text": "Round the bend, carefully.",
+   "status": "committed",
+   "refused": []
+  },
+  {
+   "text": "Toward the glow.",
+   "status": "committed",
+   "refused": []
+  },
+  {
+   "text": "We finish them.",
+   "status": "committed",
+   "refused": []
+  },
+  {
+   "text": "We step into the camp.",
+   "status": "committed",
+   "refused": []
+  },
+  {
+   "text": "We sit down by the brazier and catch our breath.",
+   "status": "committed",
+   "refused": [
+    "level reach: The beat «camp-cleared» was already reached on turn 10."
+   ]
+  }
+ ],
+ "spentUsd": 0.886815,
+ "ledgerEnd": [
+  {
+   "key": "marsh-luckstone",
+   "slot": "hidden",
+   "status": "seeded",
+   "told": 0
+  },
+  {
+   "key": "undertow",
+   "slot": "boss",
+   "status": "found",
+   "told": 1
+  },
+  {
+   "key": "winze-ring",
+   "slot": "odd",
+   "status": "seeded",
+   "told": 0
+  },
+  {
+   "key": "scavengers-hoard",
+   "slot": "trimmings",
+   "status": "found",
+   "told": 1
+  },
+  {
+   "key": "gallery-healing-potion",
+   "slot": "trimmings",
+   "status": "found",
+   "told": 1
+  },
+  {
+   "key": "gallery-rope",
+   "slot": "trimmings",
+   "status": "found",
+   "told": 1
+  },
+  {
+   "key": "foe-scav-2-crossbow",
+   "slot": "foe",
+   "status": "seeded",
+   "told": 0
+  }
+ ],
+ "hero": {
+  "name": "Rowan",
+  "hp": null,
+  "max_hp": null,
+  "level": 4,
+  "abilities": [
+   "Second Wind",
+   "Action Surge",
+   "Superiority dice (3d8)",
+   "Lv 4 — Ability Score Improvement (the choice below)",
+   "Lv 4 — Ability Score Improvement: Strength +2"
+  ]
+ }
+}

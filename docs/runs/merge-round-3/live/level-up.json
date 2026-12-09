@@ -1,0 +1,101 @@
+{
+ "key": "level-up",
+ "what": "a level-up card pressed in the mine",
+ "player": "⬆ Level up: 4 · Ability Score Improvement: Strength +2",
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "failure": null,
+ "narration": "You flex your sword hand by the coals. The longsword feels lighter than it did on the road this morning. Your grip closes harder on the hilt, and the blade holds still at the end of your arm.\n\nCorwin puts the last arrow back in his quiver. He nods at the handcart and the coat with its buttons gone.\n\n\"Somebody's wife sewed those buttons on,\" he says. \"When we go up, I'd like to take the coat back to the village. Somebody there will know whose it is.\"\n\nHe doesn't wait for an answer. He feeds a broken slat from a crate into the brazier and sits back. The fire takes it. By the north door the black water lies flat between the rails, the same as before. About ten minutes pass.\n\nYou can rest here as long as you like. Nothing else happens unless you choose to do something.",
+ "words": 150,
+ "firstParagraph": "You flex your sword hand by the coals. The longsword feels lighter than it did on the road this morning. Your grip closes harder on the hilt, and the blade holds still at the end of your arm.",
+ "askedCheck": null,
+ "checks": [],
+ "card": "This turn:\n1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.\n2. Variety: 4 exploration scenes in a row — consider another kind; not seen lately: conversation, humor, trade, travel (a hint, not a quota).",
+ "cardLines": [
+  "1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+  "2. Variety: 4 exploration scenes in a row — consider another kind; not seen lately: conversation, humor, trade, travel (a hint, not a quota)."
+ ],
+ "searchFirst": null,
+ "opening": null,
+ "receipts": [
+  {
+   "id": "level-up",
+   "name": "level",
+   "action": "take",
+   "ok": true,
+   "dm": "Rowan takes level 4: hit points +2 (d10 rolled 2); on the sheet: Lv 4 — Ability Score Improvement (the choice below); Lv 4 — Ability Score Improvement: Strength +2.",
+   "player": "Rowan: level 4 · hit points +2 (d10: 2)",
+   "args": {
+    "level": 4,
+    "picks": [
+     {
+      "label": "Ability Score Improvement",
+      "option": "Strength +2"
+     }
+    ],
+    "action": "take"
+   }
+  },
+  {
+   "name": "advance_time",
+   "action": null,
+   "ok": true,
+   "dm": "10 minutes pass (Resting by the brazier in the timbered gallery)",
+   "player": "Time passes: 10 minutes"
+  },
+  {
+   "name": "upsert_character",
+   "action": null,
+   "ok": true,
+   "dm": "Rowan's sheet: skills: Athletics +6; attacks: Longsword +6, 1d8+4 slashing (Level 4: Ability Score Improvement, Strength +2 (Strength modifier +1 to longsword attack and damage, and to Athletics))",
+   "player": "Hero's sheet: skills: Athletics +6; attacks: Longsword +6, 1d8+4 slashing (Level 4: Ability Score Improvement, Strength +2 (Strength modifier +1 to longsword attack and damage, and to Athletics))"
+  },
+  {
+   "name": "note_character",
+   "action": null,
+   "ok": true,
+   "dm": "Corwin Hale's character notes started",
+   "player": null
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  }
+ ],
+ "diagnostics": [
+  "depth",
+  "time_words"
+ ],
+ "context": {
+  "estimate": {
+   "system": 16017,
+   "messages": 130,
+   "total": 16147
+  },
+  "providerInput": 46763
+ },
+ "usage": {
+  "requests": 2,
+  "usd": 0.124311,
+  "input": 8,
+  "output": 1785,
+  "cacheRead": 63521,
+  "cacheWrite": 14791,
+  "refused": 0
+ },
+ "queueAfter": {
+  "turn": 12,
+  "queue": {
+   "variety": {
+    "since": 12,
+    "waited": 0
+   }
+  }
+ }
+}

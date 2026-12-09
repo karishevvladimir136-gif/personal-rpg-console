@@ -1,0 +1,154 @@
+{
+ "key": "portent",
+ "what": "the card carrying a portent and loot owed",
+ "laid": {
+  "portent": {
+   "front": "the_rising_water",
+   "sinceTurn": 8,
+   "turn": 10
+  }
+ },
+ "player": "We rest a little by the brazier and eat something. Then we look over the gallery: where does it go from here?",
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "failure": null,
+ "narration": "You sit on an empty crate by the brazier. The coals give off steady heat, and the damp in your sleeves starts to steam. You have no food in your pack. Corwin sees you check it. He takes a cloth bundle out of his own pack, breaks a heel of hard bread and a strip of smoked fish in two, and hands you half. You eat without talking. Nothing moves in the drift behind you. About a quarter of an hour goes by.\n\nThen you get up and walk around the gallery with the torch.\n\nThe gallery is a long chamber cut into the rock, held up by timber props. It is about forty feet wide and fifty feet long. Two iron rails run along the floor. They come in from the west, from the bend in the drift where you entered, and run straight across the gallery to the north wall. They end at the plank door with the chalked arrow and the words *haulage way*. Its iron latch is down. In front of the door, two lines are scraped into the floor where something heavy was dragged up to it many times.\n\nThe gallery has only two ways out: back west along the drift, or through that door.\n\nNear the door, the rails stand in water. The water is black, about a finger deep, and lies in the low groove between the rails. It runs back from the door for about ten feet. It lies flat and still under the door. You cannot hear it running.\n\nCorwin crouches beside it and puts two fingers in. \"That wasn't here when we came in,\" he says. He wipes his hand on his coat. \"It's cold. Colder than the drift.\"\n\nHe stands and looks at the door, then at you.\n\nThe door is closed, and the two bodies, the sword, the tin, the vial and the rope are where you left them. What do you do?",
+ "words": 325,
+ "firstParagraph": "You sit on an empty crate by the brazier. The coals give off steady heat, and the damp in your sleeves starts to steam. You have no food in your pack. Corwin sees you check it. He takes a cloth bundle out of his own pack, breaks a heel of hard bread and a strip of smoked fish in two, and hands you half. You eat without talking. Nothing moves in the drift behind you. About a quarter of an hour goes by.",
+ "askedCheck": null,
+ "checks": [],
+ "card": "This turn:\n1. A portent landed (the_rising_water): «The rails along the gallery floor stand in a finger of black water that was not there an hour ago» — a visible sign in the world, never a retelling; turn 3 of 3; then note_world kind content, key portent, value…\n2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+ "cardLines": [
+  "1. A portent landed (the_rising_water): «The rails along the gallery floor stand in a finger of black water that was not there an hour ago» — a visible sign in the world, never a retelling; turn 3 of 3; then note_world kind content, key portent, value…",
+  "2. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity."
+ ],
+ "searchFirst": null,
+ "opening": null,
+ "receipts": [
+  {
+   "name": "advance_time",
+   "action": null,
+   "ok": true,
+   "dm": "15 minutes pass (A short meal by the brazier, then a walk around the timbered gallery with the torch)",
+   "player": "Time passes: 15 minutes"
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM content mark: disposition recorded",
+   "player": null,
+   "args": {
+    "key": "disposition",
+    "kind": "content",
+    "value": "Scavenger with a crossbow: hostile — attacked the party, dead",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM content mark: disposition recorded",
+   "player": null,
+   "args": {
+    "key": "disposition",
+    "kind": "content",
+    "value": "Scavenger: hostile — attacked the party, dead",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM content mark: portent shown",
+   "player": null,
+   "args": {
+    "key": "portent",
+    "kind": "content",
+    "value": "the_rising_water",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "upsert_place",
+   "action": null,
+   "ok": true,
+   "dm": "The Upper Drift updated; things: the winze door closed, the coal brazier lit; lasting: black water a finger deep between the rails, ten feet back from the winze door",
+   "player": null
+  },
+  {
+   "name": "quest",
+   "action": "update",
+   "ok": false,
+   "dm": "These new lines name “Old Wick, next run” and nothing of “«Haulage way», chalked on the winze door”.",
+   "player": null
+  },
+  {
+   "name": "level",
+   "action": "reach",
+   "ok": true,
+   "dm": "Beat «The scavengers' camp cleared (the upper drift won)» reached (turn 10; 10 turns at level 3, the pace ~70: early). Level 4 is earned: the player's «Level up» card waits until they press it (a rest, a quiet beat — their choice). Give it the level's features and choices with level offer; narrate nothing of the level-up until they take it.",
+   "player": "Level 4 is earned",
+   "args": {
+    "key": "camp-cleared",
+    "action": "reach"
+   }
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  },
+  {
+   "name": "quest",
+   "action": "update",
+   "ok": true,
+   "dm": "Journal updated: «Haulage way», chalked on the winze door — On the winze door at the north side of the timbered gallery someone chalked an arrow pointing down, with «haulage way» written under it. …",
+   "player": "Journal: “«Haulage way», chalked on the winze door” — On the winze door at the north side of the timbered gallery someone chalked an arrow pointing down, with «haulage way» written under it. …"
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  }
+ ],
+ "diagnostics": [
+  "depth",
+  "records_retry_asked"
+ ],
+ "context": {
+  "estimate": {
+   "system": 15237,
+   "messages": 36,
+   "total": 15273
+  },
+  "providerInput": 45513
+ },
+ "usage": {
+  "requests": 3,
+  "usd": 0.421859,
+  "input": 12,
+  "output": 5559,
+  "cacheRead": 72157,
+  "cacheWrite": 47276,
+  "refused": 0
+ },
+ "queueAfter": {
+  "turn": 10,
+  "queue": {
+   "portent:the_rising_water:0": {
+    "since": 8,
+    "waited": 0
+   }
+  }
+ }
+}

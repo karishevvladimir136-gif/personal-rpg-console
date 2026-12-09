@@ -1,0 +1,78 @@
+{
+ "firstParagraph": "The bedrolls are two grey blankets on a bed of sacking. Under the second one lies a longsword in no scabbard. Its blade is dark, stained black like wood left in a river. The hilt is wrapped in tarred eel-skin, and the pommel is a lump of lead cast in the shape of a fish's head. Beside the crates stands a lead-lined powder tin, heavy when you lift it. It is full of mixed coin, mine scrip and a few silver buttons with threads still on them, torn off coats. On top of the coins sits a piece of slate with a tally scratched on it and two words: *Old Wick, next run.* A small brown vial of red liquid stands in a crate of candle ends. Its stopper is sealed with wax, and a letter W is pressed into the wax. By the north door lies a coil of tarred hemp rope with an iron grapple knotted to one end. The tar is worn off in a band near the middle. Someone has chalked an arrow pointing down on the door, with the words *haulage way* under it.",
+ "things": [
+  {
+   "name": "Undertow",
+   "line": "A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head.",
+   "words": 14,
+   "inFirstParagraph": 11,
+   "share": 0.79,
+   "hits": [
+    "longsword",
+    "blade",
+    "hilt",
+    "tarred",
+    "eel-skin",
+    "pommel",
+    "lead",
+    "cast",
+    "shape",
+    "fish",
+    "head"
+   ],
+   "fragment": "Undertow passes from chief to chief of the river gang, and no chief has ever given it up living.",
+   "fragmentInNarration": false
+  },
+  {
+   "name": "The Scavengers' Take",
+   "line": "A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats.",
+   "words": 11,
+   "inFirstParagraph": 7,
+   "share": 0.64,
+   "hits": [
+    "lead-lined",
+    "powder",
+    "mixed",
+    "coin",
+    "silver",
+    "buttons",
+    "coats"
+   ],
+   "fragment": "This is what the river gang has gathered from the upper drift, waiting on the next run to Old Wick.",
+   "fragmentInNarration": false
+  },
+  {
+   "name": "Potion of Healing",
+   "line": "A stoppered brown vial of red fluid, sealed with candle wax.",
+   "words": 6,
+   "inFirstParagraph": 4,
+   "share": 0.67,
+   "hits": [
+    "brown",
+    "vial",
+    "sealed",
+    "candle"
+   ],
+   "fragment": "It was bought from Old Wick, who waters nothing he sells to the gang.",
+   "fragmentInNarration": false
+  },
+  {
+   "name": "Hempen Rope (50 feet)",
+   "line": "A coil of tarred hemp rope with an iron grapple knotted to one end.",
+   "words": 7,
+   "inFirstParagraph": 7,
+   "share": 1,
+   "hits": [
+    "coil",
+    "tarred",
+    "hemp",
+    "rope",
+    "iron",
+    "grapple",
+    "knotted"
+   ],
+   "fragment": "The scavengers used it to lower their loot down to the haulage way.",
+   "fragmentInNarration": false
+  }
+ ]
+}

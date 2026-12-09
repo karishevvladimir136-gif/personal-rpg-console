@@ -1,0 +1,230 @@
+{
+ "key": "search",
+ "what": "a search, the find laid out before the DM writes",
+ "player": "With the two of them dead, I search the scavengers' camp: the bedrolls, the crates, whatever is stacked by the brazier.",
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "failure": null,
+ "narration": "The bedrolls are two grey blankets on a bed of sacking. Under the second one lies a longsword in no scabbard. Its blade is dark, stained black like wood left in a river. The hilt is wrapped in tarred eel-skin, and the pommel is a lump of lead cast in the shape of a fish's head. Beside the crates stands a lead-lined powder tin, heavy when you lift it. It is full of mixed coin, mine scrip and a few silver buttons with threads still on them, torn off coats. On top of the coins sits a piece of slate with a tally scratched on it and two words: *Old Wick, next run.* A small brown vial of red liquid stands in a crate of candle ends. Its stopper is sealed with wax, and a letter W is pressed into the wax. By the north door lies a coil of tarred hemp rope with an iron grapple knotted to one end. The tar is worn off in a band near the middle. Someone has chalked an arrow pointing down on the door, with the words *haulage way* under it.\n\nThe handcart holds the miners' things: four picks, two lamps with no oil, a coat with its buttons gone. You find no miners and no blood on any of it.\n\nCorwin looks at the sword and stays back from it.\n\n\"That's Undertow,\" he says. \"Everyone on the river knows that sword. It passes from chief to chief of the river gang. No chief has ever given it up living.\" He looks at the two bodies. \"Neither of these men is a chief.\"\n\nNothing is in your hands yet. The sword, the tin, the vial and the rope are where you found them, and you have not searched the crossbowman's body.",
+ "words": 299,
+ "firstParagraph": "The bedrolls are two grey blankets on a bed of sacking. Under the second one lies a longsword in no scabbard. Its blade is dark, stained black like wood left in a river. The hilt is wrapped in tarred eel-skin, and the pommel is a lump of lead cast in the shape of a fish's head. Beside the crates stands a lead-lined powder tin, heavy when you lift it. It is full of mixed coin, mine scrip and a few silver buttons with threads still on them, torn off coats. On top of the coins sits a piece of slate with a tally scratched on it and two words: *Old Wick, next run.* A small brown vial of red liquid stands in a crate of candle ends. Its stopper is sealed with wax, and a letter W is pressed into the wax. By the north door lies a coil of tarred hemp rope with an iron grapple knotted to one end. The tar is worn off in a band near the middle. Someone has chalked an arrow pointing down on the door, with the words *haulage way* under it.",
+ "askedCheck": null,
+ "checks": [],
+ "card": "This turn:\n1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+ "cardLines": [
+  "1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity."
+ ],
+ "searchFirst": {
+  "ok": true,
+  "call": {
+   "node": "gallery",
+   "action": "search"
+  },
+  "said": "Found: Undertow, The Scavengers' Take, Potion of Healing, Hempen Rope (50 feet) — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over. On the bodies here: a scavenger with a crossbow (the timbered gallery) — search each with foe (scav-2).",
+  "found": [
+   {
+    "key": "undertow",
+    "name": "Undertow",
+    "line": "A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head.",
+    "fragment": "Undertow passes from chief to chief of the river gang, and no chief has ever given it up living.",
+    "inFirstParagraph": false,
+    "inNarration": true
+   },
+   {
+    "key": "scavengers-hoard",
+    "name": "The Scavengers' Take",
+    "line": "A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats.",
+    "fragment": "This is what the river gang has gathered from the upper drift, waiting on the next run to Old Wick.",
+    "inFirstParagraph": false,
+    "inNarration": false
+   },
+   {
+    "key": "gallery-healing-potion",
+    "name": "Potion of Healing",
+    "line": "A stoppered brown vial of red fluid, sealed with candle wax.",
+    "fragment": "It was bought from Old Wick, who waters nothing he sells to the gang.",
+    "inFirstParagraph": false,
+    "inNarration": false
+   },
+   {
+    "key": "gallery-rope",
+    "name": "Hempen Rope (50 feet)",
+    "line": "A coil of tarred hemp rope with an iron grapple knotted to one end.",
+    "fragment": "The scavengers used it to lower their loot down to the haulage way.",
+    "inFirstParagraph": false,
+    "inNarration": false
+   }
+  ]
+ },
+ "opening": null,
+ "receipts": [
+  {
+   "id": "loot-search-first",
+   "name": "loot",
+   "action": "search",
+   "ok": true,
+   "dm": "loot search: 4 found, 0 stay",
+   "player": null,
+   "args": {
+    "node": "gallery",
+    "action": "search"
+   }
+  },
+  {
+   "name": "advance_time",
+   "action": null,
+   "ok": true,
+   "dm": "10 minutes pass (Searching the scavengers' camp in the timbered gallery)",
+   "player": "Time passes: 10 minutes"
+  },
+  {
+   "name": "loot",
+   "action": "search",
+   "ok": true,
+   "dm": "loot search: nothing seeded here",
+   "player": null,
+   "args": {
+    "node": "gallery",
+    "action": "search"
+   }
+  },
+  {
+   "name": "item",
+   "action": "create",
+   "ok": true,
+   "dm": "Lies here: The Upper Drift gets Miners' picks ×4",
+   "player": "Here: Miners' picks ×4"
+  },
+  {
+   "name": "item",
+   "action": "create",
+   "ok": true,
+   "dm": "Lies here: The Upper Drift gets Miners' lamps (no oil) ×2",
+   "player": "Here: Miners' lamps (no oil) ×2"
+  },
+  {
+   "name": "item",
+   "action": "create",
+   "ok": true,
+   "dm": "Lies here: The Upper Drift gets Miner's coat, buttons torn off",
+   "player": "Here: Miner's coat, buttons torn off"
+  },
+  {
+   "name": "item",
+   "action": "create",
+   "ok": true,
+   "dm": "Lies here: The Upper Drift gets Slate tally",
+   "player": "Here: Slate tally"
+  },
+  {
+   "name": "quest",
+   "action": "create",
+   "ok": true,
+   "dm": "Thread opened: Old Wick, next run",
+   "player": "Lead: Old Wick, next run"
+  },
+  {
+   "name": "quest",
+   "action": "create",
+   "ok": true,
+   "dm": "Thread opened: Undertow and the river gang's chief",
+   "player": "Lead: Undertow and the river gang's chief"
+  },
+  {
+   "name": "quest",
+   "action": "create",
+   "ok": true,
+   "dm": "Thread opened: «Haulage way», chalked on the winze door",
+   "player": "Lead: «Haulage way», chalked on the winze door"
+  },
+  {
+   "name": "quest",
+   "action": "update",
+   "ok": false,
+   "dm": "These new lines name “«Haulage way», chalked on the winze door” and nothing of “The Greywater mine”.",
+   "player": null
+  },
+  {
+   "name": "upsert_character",
+   "action": null,
+   "ok": true,
+   "dm": "Corwin Hale updated",
+   "player": null
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM note updated",
+   "player": null,
+   "args": {
+    "key": "secret-river-chief",
+    "kind": "fact",
+    "value": "The river gang's chief is alive somewhere. Either he left Undertow at the scavengers' camp in the timbered gallery or it was taken from him. The chief has not been placed yet. The scavengers were lowering loot down the winze, along the «haulage way». «Old Wick, next run» on the slate and the W wax seal on the potion are leads that are not placed yet either.",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM note updated",
+   "player": null,
+   "args": {
+    "key": "clues_river_chief",
+    "kind": "fact",
+    "value": "Seen: Undertow lying at the camp (a thing); Corwin's river lore that no chief gives it up while living (a thing said); neither dead man is a chief. Next: a direct clue to where the chief is or what happened to him, likely below the winze along the haulage way, or through Old Wick.",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  },
+  {
+   "name": "quest",
+   "action": "update",
+   "ok": true,
+   "dm": "Quest updated: The Greywater mine — The Greywater miners have gone quiet. The reeve pays to know why and to have the upper drift cleared. …",
+   "player": "Journal: “The Greywater mine” — The Greywater miners have gone quiet. The reeve pays to know why and to have the upper drift cleared. …"
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  }
+ ],
+ "diagnostics": [
+  "depth",
+  "records_retry_asked"
+ ],
+ "context": {
+  "estimate": {
+   "system": 12065,
+   "messages": 361,
+   "total": 12426
+  },
+  "providerInput": 40290
+ },
+ "usage": {
+  "requests": 3,
+  "usd": 0.266145,
+  "input": 12,
+  "output": 6591,
+  "cacheRead": 83490,
+  "cacheWrite": 23247,
+  "refused": 0
+ },
+ "queueAfter": {
+  "turn": 9,
+  "queue": {}
+ }
+}
