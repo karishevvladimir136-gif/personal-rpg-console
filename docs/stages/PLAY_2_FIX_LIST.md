@@ -615,6 +615,21 @@ by the budget; (5) **the killing blow is the player's** — on a foe's death the
 to do this?» and the player's line is narrated (CHECK_TURN_1's shape); (6) the measure: rounds per fight (3–6),
 party HP spent, foes that retreated or surrendered, player deaths per 50 turns, the player's side-file notes on
 fights — against the Beregost fight the owner names as the exemplar (not read by the planner).
+Read at 23:3x, for the server's «tactics from the stat block» (Ammann's goblins; the GitP thread on contours; the
+Angry GM): **contours** — high STR (+CON) a brute that wants melee and stays; high DEX + CON a front-line skirmisher,
+high DEX low CON ranged and ambush; INT average or better means a backup plan, higher adapts faster; WIS knows when to
+go; a trait's name sets the tactic. **The goblin template**: attack from hiding (advantage) → move → hide as a bonus;
+40 ft, never closer, never past 80; no shots into three-quarters cover — reposition; night preferred; melee only in
+the dark, in numbers or flanking; **1–2 HP flee; 3–4 HP withdraw and stalk the one who wounded them; captured —
+surrender and grovel, escape when watched less**; after a kill with no other target — **loot the body, not
+pursue**; in narrow caves the leader lures the party into the open where the rest wait; under a hobgoblin they
+fight badly and desert. **Morale by event, not by HP** (the thread; Colville): the leader down, heavy damage in one
+turn, the objective lost → a WIS save DC 10/15, a failure breaks the creature for a turn at least; the mindless
+never break. Angry GM: «build fair, play fair, play to win» — monsters played too clever or too stupid both spoil
+it; behaviour from the stat block, not from the INT number. For us: the contour computed from the stat block on
+the server and handed to the DM as one line; morale as a server check on events; «loot, don't pursue» as the
+detail that makes a fight alive. The Beregost fight is not in the planner's memory (the app's chronicle, the
+owner's database); the owner sends the turn, the planner files it in the room as the exemplar.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
