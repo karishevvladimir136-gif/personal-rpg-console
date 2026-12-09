@@ -1,0 +1,302 @@
+{
+ "n": 40,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I write \"Bet Thorley\" in the tally-book and answer her straight while I work the pump handle for Dunne. \"Nobody's working her. She's at berth eleven, half paid, with a wharf boy on her lines. My brother Tobin came up this road three weeks back and the Company says he left. I don't believe it.\" I look at her hands, then her face. \"You've worked boats, and you live on this road. What do you know about the flooded level, and the men who go down it?\"",
+ "playerAskedAgain": null,
+ "sent": "I write \"Bet Thorley\" in the tally-book and answer her straight while I work the pump handle for Dunne. \"Nobody's working her. She's at berth eleven, half paid, with a wharf boy on her lines. My brother Tobin came up this road three weeks back and the Company says he left. I don't believe it.\" I look at her hands, then her face. \"You've worked boats, and you live on this road. What do you know about the flooded level, and the men who go down it?",
+ "notes": {
+  "noticed": "This is the same screen that closed last session. My last line, telling Bet the truth and asking whose boat she worked, was never answered, so we restart from her question. The table wants the pit, the flooded level and a fight within about ten turns, so I'll keep Wenna moving and get what Bet knows in one exchange.",
+  "mismatch": "My answer to Bet from last session wasn't carried over, and her name still isn't in Changes or the tally-book. The Party panel still shows AC 14, not the promised 15. Dunne is still not on the map, and our purse is still not shown.",
+  "wanted": "Pick up from the player's last action when a session resumes, or say plainly that it was dropped. With the pace now set, I'd like the walk from here to the pit gate told in one stretch, then a stop at the gate.",
+  "aboutTurn": 39
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "177d23d6-b38e-4b74-8e5b-6d6cb6d93d75",
+  "narration": "Dunne cups his hands under the spout while Wenna works the handle. The water comes up cold and clear, and he drinks for a long time. Bet watches the pencil move across the page. Then she looks down at her own hands on the bucket handle.\n\n\"I piloted for my father. Two Thorley boats, carrying our wool and the other farms' wool down to the sea. Twelve years of it.\" She keeps her voice flat. \"Two seasons back the carrying went to another family. That family does the Company's carrying now. The boats were sold. So now I carry water.\"\n\nShe sets the bucket down by the trough.\n\n\"I've never been down a pit. I can only tell you what the road shows me. The beck ran brown all my life. Since the spring it runs grey. The ewes won't drink from it, so we pump.\" She nods up the road toward the hill. \"Men walk up this road with a bag on their shoulder. I see one or two most weeks. The carters come back down every day. The men don't.\"\n\nDunne lifts his head from the spout.\n\n\"One did,\" Bet says. \"About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, and his clothes were wet through. It hadn't rained that day. I called to him. He didn't stop and he didn't look round. He was past the gate before my light reached his face.\"\n\nShe looks at the long ash pole leaning against the trough, then back at Wenna.\n\n\"Half paid, and nobody working her. When the fee's found, who takes the Patient Ann down the river?\"\n\nBy the light it is noon.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 10 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Tally-book (Wenna wrote Bet Thorley's name in the tally-book.)"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "create",
+    "summary": "Lead: The Wet Man on the Pit Road"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “The Grey Beck” — At noon Bet Thorley said the beck ran brown all her life and has run grey since the spring; the ewes won't drink from it, so the farm pumps."
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "object",
+    "name": "Iron pump over a stone trough of clear water",
+    "bearing": {
+     "feet": 5,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "animal",
+    "name": "Two black-and-white dogs lying on the farmhouse doorstep",
+    "bearing": {
+     "feet": 40,
+     "direction": "w"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "Bet's second bucket, left standing in the yard",
+    "bearing": {
+     "feet": 30,
+     "direction": "s"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation",
+   "mystery"
+  ],
+  "threads": [
+   "196be274-8c7c-58fb-a9a6-6058c510fd02",
+   "162667e5-6ca2-58ef-a94f-013622d0033f",
+   "4acd8855-7e56-4c8a-b656-f55019129bb3",
+   "3537a780-40f0-45b7-95cd-f864febc3612"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.954094,
+   "requests": 2,
+   "latencyMs": 87408,
+   "checkerUsd": 0.000412,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 38701,
+   "firstWordMs": 39473,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Thorley's farm",
+   "minutes": 2145,
+   "people": {
+    "Wat Hebden": "npc HP null/null",
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "The shepherd on the slope": "npc HP null/null",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "Bet Thorley": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Possessions": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The carter on the Pit Road's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "known",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "visited",
+    "The Company warehouse": "known",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "The lower dump": "known",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "The Grey Beck": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Company's Bread Table": "open",
+    "The Red-Spined Ledger": "open",
+    "The Warehouse with the New Lock": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "The Crew Board at the Lower Dump": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Thorley's farm",
+   "minutes": 2155,
+   "people": {
+    "Wat Hebden": "npc HP null/null",
+    "The poleman of the unlit lighter": "npc HP null/null",
+    "Dunne Harrow": "companion HP 22/22",
+    "Aubrey Kell": "npc HP null/null",
+    "Nell Ashby": "npc HP null/null",
+    "Marten Blythe": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "The shepherd on the slope": "npc HP null/null",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null",
+    "Bet Thorley": "npc HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Lantern @The tall woman at Thorley's barn door's things": 1,
+    "Boathook @Possessions": 1,
+    "Spare hemp line (about 30 ft) @Possessions": 1,
+    "Folded paper of ore grit @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Mooring receipt for the Patient Ann @Possessions": 1,
+    "Two-wheeled ore cart with a brown horse @The carter on the Pit Road's things": 1,
+    "Studded leather @Possessions": 1,
+    "Hay fork @The tall woman at Thorley's barn door's things": 1,
+    "Man's coat @The tall woman at Thorley's barn door's things": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1,
+    "The Patient Ann's long pole @Possessions": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "merchant:The carter on the Pit Road's things",
+    "merchant:The tall woman at Thorley's barn door's things",
+    "place:Lies here: The Office Steps",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "known",
+    "Gallow Pit Company Agency": "known",
+    "Warehouse Row": "known",
+    "Berth Eleven, main wharf": "visited",
+    "Thorley's farm": "visited",
+    "The Company warehouse": "known",
+    "Main Wharf": "known",
+    "The agent's house": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "visited",
+    "Gallow Pit": "known",
+    "The Lantern": "known",
+    "Lightermen's Fellowship Hall": "known",
+    "The Office Steps": "visited",
+    "Beckfoot Landing": "rumored",
+    "The lower dump": "known",
+    "Gallow Beck": "visited"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "The Grey Beck": "open",
+    "The Wet Man on the Pit Road": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Man with the Knotted Cord": "open",
+    "A Sack of Ore for Pell": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Company's Bread Table": "open",
+    "The Red-Spined Ledger": "open",
+    "The Warehouse with the New Lock": "open",
+    "The Night Page and the Silver Column": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "The Crew Board at the Lower Dump": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    2145,
+    2155
+   ],
+   "journal": {
+    "The Wet Man on the Pit Road": [
+     null,
+     "open"
+    ]
+   }
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.338441,
+  "appUsdInWindow": 0.954093,
+  "dmTurnUsd": 0.954094
+ },
+ "sentAt": "2026-12-09T08:05:53.603Z",
+ "doneAt": "2026-12-09T08:07:25.572Z"
+}

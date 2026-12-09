@@ -767,3 +767,25 @@ By the light it is close to noon.
 The out-of-game question answered HTTP 409 and stayed pending: the DM never saw it, and no model was called. It was cancelled with the app's own Cancel. The table's word went to the DM as a pinned fact instead, which the DM sees on every turn:
 
 > Out of game, from the table: about ten turns are left tonight. The table wants tonight's session to reach Gallow Pit and go down into the mine's flooded level, and if trouble waits there, to fight it out. Wenna's player has the same word.
+
+## Turn 40 — the player
+
+> I write "Bet Thorley" in the tally-book and answer her straight while I work the pump handle for Dunne. "Nobody's working her. She's at berth eleven, half paid, with a wharf boy on her lines. My brother Tobin came up this road three weeks back and the Company says he left. I don't believe it." I look at her hands, then her face. "You've worked boats, and you live on this road. What do you know about the flooded level, and the men who go down it?
+
+Dunne cups his hands under the spout while Wenna works the handle. The water comes up cold and clear, and he drinks for a long time. Bet watches the pencil move across the page. Then she looks down at her own hands on the bucket handle.
+
+"I piloted for my father. Two Thorley boats, carrying our wool and the other farms' wool down to the sea. Twelve years of it." She keeps her voice flat. "Two seasons back the carrying went to another family. That family does the Company's carrying now. The boats were sold. So now I carry water."
+
+She sets the bucket down by the trough.
+
+"I've never been down a pit. I can only tell you what the road shows me. The beck ran brown all my life. Since the spring it runs grey. The ewes won't drink from it, so we pump." She nods up the road toward the hill. "Men walk up this road with a bag on their shoulder. I see one or two most weeks. The carters come back down every day. The men don't."
+
+Dunne lifts his head from the spout.
+
+"One did," Bet says. "About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, and his clothes were wet through. It hadn't rained that day. I called to him. He didn't stop and he didn't look round. He was past the gate before my light reached his face."
+
+She looks at the long ash pole leaning against the trough, then back at Wenna.
+
+"Half paid, and nobody working her. When the fee's found, who takes the Patient Ann down the river?"
+
+By the light it is noon.
