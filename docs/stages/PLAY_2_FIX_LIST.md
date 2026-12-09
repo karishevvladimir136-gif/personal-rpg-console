@@ -491,6 +491,18 @@ $0.25. → `PLAY_4_LANDING_1.md` (on play-4 itself: WORLD_1's merge with its bor
 TOWN_SEED_1, the save fault, the water score, the two turns; ≤ $1.5) beside `CHECK_TURN_1.md` (from e43b4f8e;
 ≤ $4). Then PLAYTEST_MODEL_1 on their meeting, then the owner's game in the mines.
 
+### K-close 3, 12-08 20:4x — CHECK_TURN_1 read; PLAYTEST_MODEL_1 written
+CHECK_TURN_1 closed ($2.60 of $4): `ask_check` ends the turn, the Roll button rolls on the server, the outcome is the
+next turn; the die as an object (d4–d100, 820 ms tumble, the 20's flash); **rolls inside the DM's turn 0 of 8 (20 of
+32 before); server pushback 0 (18 of 20 before); told before the roll 0**; t2 ends on Investigation every time; the
+council turn ends on a choice (right); run 2 asked t1's check a turn early (the «who tied the knot» example pulls it);
+the halves not short yet (120 + 318 words); form 5.0 on four turns, noisy; intensifiers 0 in eleven turns. The
+planner's answers to its list: drop the knot example; the outcome half one or two paragraphs; the Ask card follows
+the hidden-DC setting; a choice is a right ending for a council turn; combat's two clicks stay with COMBAT's loop.
+→ `PLAYTEST_MODEL_1.md` (on play-4 after the landing: Part 0 merges check-turn-1 with those settings; fifty turns
+through the app's own loop, the player model told only to play and keep a side file; Haiku tally beside the feel;
+≤ $16).
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
