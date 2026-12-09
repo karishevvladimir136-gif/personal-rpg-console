@@ -7293,6 +7293,1997 @@
    },
    "refusals": [],
    "usd": 0.002768
+  },
+  {
+   "n": 40,
+   "kind": "line",
+   "sentences": 37,
+   "language": {
+    "shape": {
+     "sentences": 37,
+     "meanWords": 8.1,
+     "simpleShare": 0.76,
+     "fragments": 4,
+     "pass": false
+    },
+    "visual": {
+     "for": 5,
+     "against": 1
+    },
+    "specific": {
+     "named": 25,
+     "resolved": 17,
+     "unresolved": [
+      "the spout",
+      "the bucket",
+      "the trough",
+      "the ewes",
+      "the hill",
+      "the dogs",
+      "the gate",
+      "the river"
+     ]
+    },
+    "speechWhole": 4,
+    "idiom": 0,
+    "dialect": 6,
+    "words": 300,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "Dunne cups his hands under the spout while Wenna works the handle.",
+     "The water comes up cold and clear, and he drinks for a long time.",
+     "I can only tell you what the road shows me.",
+     "The ewes won't drink from it, so we pump.",
+     "The dogs went for the gate after midnight, and I took the lantern out.",
+     "He was thin, with no hat, and his clothes were wet through.",
+     "He didn't stop and he didn't look round.",
+     "He was past the gate before my light reached his face.",
+     "When the fee's found, who takes the Patient Ann down the river?"
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Two Thorley boats, carrying our wool and the other farms' wool down to the sea.",
+     "Twelve years of it.",
+     "About ten nights back.",
+     "Half paid, and nobody working her."
+    ],
+    "visual": [
+     "cold and clear",
+     "brown",
+     "grey",
+     "long ash pole",
+     "wet through"
+    ],
+    "figurative": [
+     "By the light it is noon."
+    ],
+    "things": [
+     "Dunne",
+     "Wenna",
+     "Bet",
+     "the spout",
+     "the handle",
+     "the pencil",
+     "the page",
+     "her own hands",
+     "the bucket handle",
+     "the bucket",
+     "the trough",
+     "Thorley boats",
+     "the Company",
+     "the beck",
+     "the ewes",
+     "the road",
+     "the hill",
+     "the dogs",
+     "the gate",
+     "the lantern",
+     "the long ash pole",
+     "the carters",
+     "the Patient Ann",
+     "the river",
+     "the fee"
+    ],
+    "idiom": [],
+    "dialect": [
+     "didn't look round",
+     "ten nights back",
+     "Two seasons back",
+     "Half paid, and nobody working her.",
+     "the beck",
+     "wet through"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Dunne cups his hands under the spout while Wenna works the handle.",
+       "why": "subordinate clause introduced by \"while\""
+      },
+      {
+       "quote": "The water comes up cold and clear, and he drinks for a long time.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "I can only tell you what the road shows me.",
+       "why": "relative clause introduced by \"what\""
+      },
+      {
+       "quote": "The ewes won't drink from it, so we pump.",
+       "why": "two independent clauses joined by \"so\""
+      },
+      {
+       "quote": "The dogs went for the gate after midnight, and I took the lantern out.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "He was thin, with no hat, and his clothes were wet through.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "He didn't stop and he didn't look round.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "He was past the gate before my light reached his face.",
+       "why": "subordinate clause introduced by \"before\""
+      },
+      {
+       "quote": "When the fee's found, who takes the Patient Ann down the river?",
+       "why": "subordinate clause introduced by \"When\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Two Thorley boats, carrying our wool and the other farms' wool down to the sea.",
+       "why": "no main verb; the verb (I piloted) is missing"
+      },
+      {
+       "quote": "Twelve years of it.",
+       "why": "no subject and no main verb"
+      },
+      {
+       "quote": "About ten nights back.",
+       "why": "no subject and no main verb"
+      },
+      {
+       "quote": "Half paid, and nobody working her.",
+       "why": "no subject and no main verb; the auxiliary \"is\" and the subject are missing"
+      }
+     ]
+    },
+    "form": 5,
+    "formWhy": "The turn uses concrete detail and material adjectives like the anchor, but its sentences are longer, often compound or subordinate, and it leans on dialogue and dialect rather than one clean action per sentence."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 1,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "bet thorley"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "When the fee's found, who takes the Patient Ann down the river?",
+      "voice": "Bet Thorley"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [
+     {
+      "quote": "“The Grey Beck” — At noon Bet Thorley said the beck ran brown all her life and has run grey since the spring; the ewes won't drink from it, so the farm pumps.",
+      "why": "A journal entry titled \"The Grey Beck\" is already in the journal before the turn, so this change repeats that thread under the same title."
+     }
+    ],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002857
+  },
+  {
+   "n": 41,
+   "kind": "line",
+   "sentences": 65,
+   "language": {
+    "shape": {
+     "sentences": 65,
+     "meanWords": 11.3,
+     "simpleShare": 0.74,
+     "fragments": 2,
+     "pass": false
+    },
+    "visual": {
+     "for": 27,
+     "against": 6
+    },
+    "specific": {
+     "named": 37,
+     "resolved": 20,
+     "unresolved": [
+      "the Company's agent",
+      "the clear spring",
+      "the shaft",
+      "the timber headframe",
+      "the big wheel",
+      "the spoil heaps",
+      "the wooden rails",
+      "the long timber building",
+      "the stovepipe",
+      "the bench",
+      "the six men",
+      "the slate",
+      "the culvert",
+      "the wooden beam",
+      "the chimney",
+      "the cloth bundle",
+      "the second bucket"
+     ]
+    },
+    "speechWhole": 2,
+    "idiom": 0,
+    "dialect": 7,
+    "words": 737,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 3
+   },
+   "haiku": {
+    "complex": [
+     "My father kept the boats one more year on wool alone, and then he sold them to pay the shearers.",
+     "When he's home, we talk again.",
+     "She says it the way a person reads out terms.",
+     "He'd sooner pay a Corr boat than a Fenn one, so that's a season's carriage for the Ann.",
+     "Send word when you're back down.",
+     "I'll be at berth eleven the day the word comes.",
+     "As they go out through the gate, he looks back once at Bet.",
+     "She brought a Thorley boat under the old bridge in the spring flood, the year your mother died,\" he says.",
+     "The walls end, and the hill above them is bare grass and rock with no sheep on it.",
+     "They eat half the loaf and some of the cheese sitting on a stone by the road, and they drink from a clear spring that runs out of the bank.",
+     "An hour before they reach the top, they can hear the pump-engine.",
+     "By the light it is about seven when the road comes over the brow.",
+     "A wooden beam rocks up and down out of a gap in its wall, and grey water runs from a culvert at its foot into the beck.",
+     "It is a square, timbered mouth about seven feet high, and a lamp hangs inside it.",
+     "Above the adit, on a shelf of the hill, there is a stone house with a slate roof, and its two front windows are lit.",
+     "Smoke comes out of the stovepipe, and men are sitting on a bench outside its door.",
+     "He makes a mark on it as each man goes past him."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Half the earnings until your brother's home.",
+     "For the road."
+    ],
+    "visual": [
+     "slow, heavy thump",
+     "hiss",
+     "grey water",
+     "black smoke",
+     "wooden beam",
+     "tall stone building",
+     "brick chimney",
+     "timber headframe",
+     "big wheel",
+     "grey spoil heaps",
+     "wooden rails",
+     "square, timbered mouth",
+     "sacked ore",
+     "black board",
+     "stone house",
+     "slate roof",
+     "long, low timber building",
+     "clear spring",
+     "grey beck",
+     "wide, shallow bowl",
+     "cloth bundle",
+     "round loaf",
+     "hard cheese",
+     "bare grass and rock",
+     "short coat",
+     "dark with wet",
+     "steep pitches"
+    ],
+    "figurative": [
+     "The road climbs all afternoon.",
+     "the road comes over the brow",
+     "Inside is a round loaf and a heel of hard cheese.",
+     "Next to it stands the winding-house",
+     "Beside the adit is a heap of sacked ore",
+     "To the right is a long, low timber building"
+    ],
+    "things": [
+     "Bet",
+     "Wenna",
+     "Dunne",
+     "the pole",
+     "the Fenns",
+     "the Company's agent",
+     "the Fellowship",
+     "the Ann",
+     "berth eleven",
+     "the Company's bread",
+     "the Thorley boat",
+     "the old bridge",
+     "the beck",
+     "the clear spring",
+     "Gallow Pit",
+     "the pump-engine house",
+     "the winding-house",
+     "the shaft",
+     "the timber headframe",
+     "the big wheel",
+     "the spoil heaps",
+     "the wooden rails",
+     "the adit",
+     "the lower dump",
+     "the black board",
+     "the stone house",
+     "the long timber building",
+     "the stovepipe",
+     "the bench",
+     "the six men",
+     "the man in the short coat",
+     "the slate",
+     "the culvert",
+     "the wooden beam",
+     "the chimney",
+     "the cloth bundle",
+     "the second bucket"
+    ],
+    "idiom": [],
+    "dialect": [
+     "I'll not say a word against that",
+     "I've not had cause to",
+     "I've not said that to a Corr before",
+     "He'd sooner pay a Corr boat than a Fenn one",
+     "a penny a ton less",
+     "a season's carriage",
+     "Half the earnings until your brother's home"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "My father kept the boats one more year on wool alone, and then he sold them to pay the shearers.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "When he's home, we talk again.",
+       "why": "subordinate clause opened by \"when\""
+      },
+      {
+       "quote": "She says it the way a person reads out terms.",
+       "why": "subordinate manner clause opened by \"the way\""
+      },
+      {
+       "quote": "He'd sooner pay a Corr boat than a Fenn one, so that's a season's carriage for the Ann.",
+       "why": "two clauses joined by \"so\""
+      },
+      {
+       "quote": "Send word when you're back down.",
+       "why": "subordinate clause opened by \"when\""
+      },
+      {
+       "quote": "I'll be at berth eleven the day the word comes.",
+       "why": "relative clause \"the day the word comes\""
+      },
+      {
+       "quote": "As they go out through the gate, he looks back once at Bet.",
+       "why": "subordinate clause opened by \"as\""
+      },
+      {
+       "quote": "She brought a Thorley boat under the old bridge in the spring flood, the year your mother died,\" he says.",
+       "why": "relative clause \"the year your mother died\""
+      },
+      {
+       "quote": "The walls end, and the hill above them is bare grass and rock with no sheep on it.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "They eat half the loaf and some of the cheese sitting on a stone by the road, and they drink from a clear spring that runs out of the bank.",
+       "why": "two clauses joined by \"and\" and a relative clause \"that runs out of the bank\""
+      },
+      {
+       "quote": "An hour before they reach the top, they can hear the pump-engine.",
+       "why": "subordinate clause opened by \"before\""
+      },
+      {
+       "quote": "By the light it is about seven when the road comes over the brow.",
+       "why": "subordinate clause opened by \"when\""
+      },
+      {
+       "quote": "A wooden beam rocks up and down out of a gap in its wall, and grey water runs from a culvert at its foot into the beck.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "It is a square, timbered mouth about seven feet high, and a lamp hangs inside it.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "Above the adit, on a shelf of the hill, there is a stone house with a slate roof, and its two front windows are lit.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "Smoke comes out of the stovepipe, and men are sitting on a bench outside its door.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "He makes a mark on it as each man goes past him.",
+       "why": "subordinate clause opened by \"as\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Half the earnings until your brother's home.",
+       "why": "no subject and no main verb; reader must supply \"I'll take\""
+      },
+      {
+       "quote": "For the road.",
+       "why": "no subject and no main verb; reader must supply \"It's for the road\" or similar"
+      }
+     ]
+    },
+    "form": 3,
+    "formWhy": "The turn relies on long compound and subordinate sentences, inversions and a few figures, where the anchor uses short single-action sentences with concrete verbs and no inversion or metaphor."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Gallow Pit",
+      "berth eleven"
+     ],
+     "unresolved": [],
+     "unseenSounds": 1,
+     "sightSounds": 1,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "They eat half the loaf and some of the cheese sitting on a stone by the road, and they drink from a clear spring that runs out of the bank.",
+      "why": "The player's line says nothing about stopping to eat or drink, yet the narration has Wenna eat and drink."
+     }
+    ],
+    "movedUntold": [
+     {
+      "quote": "journal: Bet Thorley Takes the Bow: (none) → open",
+      "why": "The narration shows Bet agreeing to the bow but never shows a journal entry being opened."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "Gallow Pit",
+     "berth eleven"
+    ],
+    "unseenSounds": [
+     {
+      "quote": "they can hear the pump-engine. It is a slow, heavy thump, then a hiss, then the thump again.",
+      "source": "pump-engine out of sight, over the hill"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.005008
+  },
+  {
+   "n": 42,
+   "kind": "line",
+   "sentences": 18,
+   "language": {
+    "shape": {
+     "sentences": 18,
+     "meanWords": 14.1,
+     "simpleShare": 0.72,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 4,
+     "against": 0
+    },
+    "specific": {
+     "named": 23,
+     "resolved": 16,
+     "unresolved": [
+      "the bowl",
+      "the gravel",
+      "the chalk",
+      "the adit mouth",
+      "the lamp",
+      "the slate",
+      "the path"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 253,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "Wenna lays the long pole and the coil of line flat in the lee of the nearest spoil heap, where the grey stone hides them from the road.",
+     "The sacked ore stands in a heap with the cart beside it, and the black board is on its post by the near end.",
+     "The chalk on it shows pale in the dusk, but from here she cannot read it.",
+     "He is watching the last of the wet crew go up the path toward the barracks, and he holds his slate against his chest.",
+     "If he turns around, he will be looking straight across the ground between the heap and the board."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "grey stone",
+     "grey mud",
+     "black board",
+     "wooden rails"
+    ],
+    "figurative": [],
+    "things": [
+     "the long pole",
+     "the coil of line",
+     "the nearest spoil heap",
+     "the road",
+     "the bowl",
+     "the rails",
+     "the heaps",
+     "the adit",
+     "the pump-engine",
+     "the gravel",
+     "the last heap",
+     "the lower dump",
+     "the sacked ore",
+     "the cart",
+     "the black board",
+     "the chalk",
+     "the adit mouth",
+     "the lamp",
+     "the tallyman",
+     "the slate",
+     "the path",
+     "the barracks",
+     "the wet crew"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Wenna lays the long pole and the coil of line flat in the lee of the nearest spoil heap, where the grey stone hides them from the road.",
+       "why": "relative clause introduced by \"where\""
+      },
+      {
+       "quote": "The sacked ore stands in a heap with the cart beside it, and the black board is on its post by the near end.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "The chalk on it shows pale in the dusk, but from here she cannot read it.",
+       "why": "two independent clauses joined by \"but\""
+      },
+      {
+       "quote": "He is watching the last of the wet crew go up the path toward the barracks, and he holds his slate against his chest.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "If he turns around, he will be looking straight across the ground between the heap and the board.",
+       "why": "subordinate clause introduced by \"if\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 4,
+    "formWhy": "The turn is third-person past-tense-free present narration with long compound and subordinate sentences and many descriptive clauses, unlike the anchor's short, one-action-per-sentence second-person style, though it has concrete verbs and no fragments or metaphor."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 1,
+     "sightSounds": 1,
+     "askedCheck": true,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "Wenna lays the long pole and the coil of line flat in the lee of the nearest spoil heap, where the grey stone hides them from the road.",
+      "why": "The player only said she lays the pole down. The coil of line is never mentioned in her line, and the narration also decides where it goes and that the stone hides it."
+     }
+    ],
+    "movedUntold": [
+     {
+      "quote": "storages: [\"companion:Dunne Harrow's things\",\"merchant:The carter on the Pit Road's things\",\"merchant:The tall woman at Thorley's barn door's things\",\"place:Lies here: The Office Steps\",\"player:Possessions\"] → [\"companion:Dunne Harrow's things\",\"merchant:The carter on the Pit Road's things\",\"merchant:The tall woman at Thorley's barn door's things\",\"place:Lies here: Gallow Pit\",\"place:Lies here: The Office Steps\",\"player:Possessions\"]",
+      "why": "A new storage place, \"Lies here: Gallow Pit\", is added. The narration shows the pole and line set down by the heap but never names this stash or Gallow Pit, so a reader would not know the storage changed."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "The pump-engine thumps and hisses off to the left, louder now.",
+      "source": "pump-engine out of sight to the left"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002817
+  },
+  {
+   "n": 43,
+   "kind": "roll",
+   "sentences": 19,
+   "language": {
+    "shape": {
+     "sentences": 19,
+     "meanWords": 11.5,
+     "simpleShare": 0.74,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 5,
+     "against": 0
+    },
+    "specific": {
+     "named": 17,
+     "resolved": 8,
+     "unresolved": [
+      "the loose plank",
+      "the rails",
+      "the engine",
+      "the adit head",
+      "the slate",
+      "the chalk",
+      "BELOW — WET DRIFT",
+      "the four names",
+      "the chalked figures"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 2,
+    "words": 219,
+    "told": "told",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "He sees her clearly against the grey heap, and he keeps his eyes on her while she covers the last few steps to the board.",
+     "The chalk is smeared, but the letters still show through the smear, and beside each name is a small chalked figure.",
+     "She has had no time yet to read which names they are.",
+     "He has not looked toward the heap where Dunne is crouching.",
+     "Are you here to be taken on, or what are you after?"
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "loud crack",
+     "grey heap",
+     "lamp-black thumb",
+     "short coat",
+     "small chalked figure"
+    ],
+    "figurative": [],
+    "things": [
+     "Wenna",
+     "the loose plank",
+     "the rails",
+     "the engine",
+     "the tallyman",
+     "the board",
+     "the Company's board",
+     "the adit head",
+     "the slate",
+     "her boathook",
+     "Dunne",
+     "the chalk",
+     "the top rows",
+     "the bottom row",
+     "BELOW — WET DRIFT",
+     "the four names",
+     "the chalked figures"
+    ],
+    "idiom": [],
+    "dialect": [
+     "turns round",
+     "what are you after"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "He sees her clearly against the grey heap, and he keeps his eyes on her while she covers the last few steps to the board.",
+       "why": "Two independent clauses joined by \"and\", plus a subordinate \"while\" clause."
+      },
+      {
+       "quote": "The chalk is smeared, but the letters still show through the smear, and beside each name is a small chalked figure.",
+       "why": "Independent clauses joined by \"but\" and by \"and\"."
+      },
+      {
+       "quote": "She has had no time yet to read which names they are.",
+       "why": "Contains the subordinate wh-clause \"which names they are\" as the object of \"read\"."
+      },
+      {
+       "quote": "He has not looked toward the heap where Dunne is crouching.",
+       "why": "Contains the relative clause introduced by \"where\"."
+      },
+      {
+       "quote": "Are you here to be taken on, or what are you after?",
+       "why": "Two clauses joined by \"or\" in one question."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "The turn uses present tense, concrete verbs and visible details like the anchor, but its sentences are longer and more often compound or subordinate, and the tallyman's speech is more probing than the anchor's companion action."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 1,
+    "namedUnresolved": 1,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "the tallyman"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "WET DRIFT"
+     ],
+     "unresolved": [
+      "WET DRIFT"
+     ],
+     "unseenSounds": 1,
+     "sightSounds": 1,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "places: The lower dump: known → visited",
+      "why": "The record marks the lower dump as visited, but the narration never shows or tells that this place was recorded."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "Are you here to be taken on, or what are you after?",
+      "voice": "the tallyman"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [
+     {
+      "quote": "“The Crew Board at the Lower Dump” — A little after seven you crossed the open ground to it; a loose plank cracked under your boot and the tallyman at the adit saw you.",
+      "why": "The journal already holds an entry titled “The Crew Board at the Lower Dump” before this turn, so this change repeats that existing thread under the same title."
+     }
+    ],
+    "namedPlaces": [
+     "WET DRIFT"
+    ],
+    "unseenSounds": [
+     {
+      "quote": "in the gap between two thumps of the engine",
+      "source": "the pump-engine, out of sight"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002898
+  },
+  {
+   "n": 44,
+   "kind": "line",
+   "sentences": 39,
+   "language": {
+    "shape": {
+     "sentences": 39,
+     "meanWords": 7.6,
+     "simpleShare": 0.77,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 0
+    },
+    "specific": {
+     "named": 18,
+     "resolved": 11,
+     "unresolved": [
+      "the heading BELOW — WET DRIFT",
+      "A. ROWE",
+      "Tobin's initial",
+      "the newest figure 9/10",
+      "the older figure 7/4",
+      "the slate",
+      "the adit mouth"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 1,
+    "dialect": 0,
+    "words": 295,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "The letters are pale under the smear, but they are Tobin's initial and their name.",
+     "The fourth name begins with a *J*, and the rest is gone.",
+     "When she says *didn't*, his eyes go once to the adit mouth.",
+     "I count men in and out of that hole, and that's all I do.",
+     "The figures are what a man owes.",
+     "They come down from the house and I chalk them up.",
+     "Where the man went is for the agent to say.",
+     "Sixty feet back, the corner of the spoil heap is dark, and nothing moves there.",
+     "You're not on the board, and you're not on my slate,"
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Shillings and pence."
+    ],
+    "visual": [
+     "yellow patch",
+     "wet ground"
+    ],
+    "figurative": [],
+    "things": [
+     "the bottom row",
+     "the heading BELOW — WET DRIFT",
+     "A. ROWE",
+     "T. CORR",
+     "Tobin's initial",
+     "the fourth name",
+     "the newest figure 9/10",
+     "the older figure 7/4",
+     "the tallyman",
+     "the slate",
+     "the adit mouth",
+     "the lamp inside the adit",
+     "the pump-engine",
+     "the spoil heap",
+     "the house",
+     "Master Kell",
+     "the Company's board",
+     "the road"
+    ],
+    "idiom": [
+     "off my board"
+    ],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "The letters are pale under the smear, but they are Tobin's initial and their name.",
+       "why": "two independent clauses joined by 'but'"
+      },
+      {
+       "quote": "The fourth name begins with a *J*, and the rest is gone.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "When she says *didn't*, his eyes go once to the adit mouth.",
+       "why": "subordinate clause opened by 'When'"
+      },
+      {
+       "quote": "I count men in and out of that hole, and that's all I do.",
+       "why": "two independent clauses joined by 'and' (inside speech)"
+      },
+      {
+       "quote": "The figures are what a man owes.",
+       "why": "noun clause 'what a man owes' acts as a subordinate clause"
+      },
+      {
+       "quote": "They come down from the house and I chalk them up.",
+       "why": "two independent clauses with different subjects joined by 'and'"
+      },
+      {
+       "quote": "Where the man went is for the agent to say.",
+       "why": "subordinate relative clause opened by 'Where'"
+      },
+      {
+       "quote": "Sixty feet back, the corner of the spoil heap is dark, and nothing moves there.",
+       "why": "two independent clauses joined by 'and'"
+      },
+      {
+       "quote": "You're not on the board, and you're not on my slate,",
+       "why": "two independent clauses joined by 'and' (inside speech)"
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Shillings and pence.",
+       "why": "no subject and no main verb"
+      }
+     ]
+    },
+    "form": 4,
+    "formWhy": "The turn uses present tense and concrete verbs like the anchor, but its sentences are longer and more subordinated, with several compound and clause-joined sentences where the anchor uses one action per sentence."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 1,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "ezra platt"
+     ],
+     "chips": [],
+     "closed": {
+      "quote": "\"Which is it?\"",
+      "options": [
+       "Go up to the house to put it to Master Kell",
+       "Go back down the road tonight"
+      ]
+     },
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 1,
+     "sightSounds": 1,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "The tallyman at the adit: npc HP null/null → (gone)",
+      "why": "The narration keeps the tallyman in view and then names him as Ezra Platt. It never shows the tallyman leaving or being replaced, so a reader alone would not know that record entry was removed."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "\"Which is it?\"",
+      "voice": "Ezra Platt"
+     }
+    ],
+    "closedQuestion": {
+     "quote": "\"Which is it?\"",
+     "options": [
+      "Go up to the house to put it to Master Kell",
+      "Go back down the road tonight"
+     ]
+    },
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "Over to the left the pump-engine thumps and hisses.",
+      "source": "pump-engine out of sight to the left"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002959
+  },
+  {
+   "n": 45,
+   "kind": "line",
+   "sentences": 43,
+   "language": {
+    "shape": {
+     "sentences": 43,
+     "meanWords": 9.8,
+     "simpleShare": 0.84,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 7,
+     "against": 0
+    },
+    "specific": {
+     "named": 29,
+     "resolved": 14,
+     "unresolved": [
+      "the figure",
+      "the shutter",
+      "Platt's boots",
+      "the loose plank",
+      "Wenna's shoulder",
+      "the ladders",
+      "the slate",
+      "the adit mouth",
+      "the black timber props",
+      "the hanging lamp",
+      "the rails",
+      "the channel",
+      "the lip",
+      "the tunnel",
+      "the path"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 0,
+    "dialect": 2,
+    "words": 422,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "Wenna opens the tinderbox, strikes a spark into the tinder and lights the hooded lantern.",
+     "If you go into that hole, I have to tell the house.",
+     "He crosses the open ground at his own slow pace, steps over the loose plank and stops at Wenna's shoulder.",
+     "Then he speaks lower, and he does not look at either of them.",
+     "He does not run, and he does not look back.",
+     "It is square and lined with black timber props, and it is a little taller than a man.",
+     "Two wooden rails run in along the floor, and next to them a channel cut in the rock carries a thin stream of grey water out over the lip."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Two of you,"
+    ],
+    "visual": [
+     "black timber props",
+     "thin stream of grey water",
+     "wooden rails",
+     "stone house",
+     "wet stone",
+     "loose plank",
+     "lit windows"
+    ],
+    "figurative": [],
+    "things": [
+     "the figure",
+     "the tinderbox",
+     "the hooded lantern",
+     "the shutter",
+     "the board",
+     "the ore sacks",
+     "Platt's boots",
+     "the house",
+     "the last spoil heap",
+     "Dunne",
+     "the loose plank",
+     "Wenna's shoulder",
+     "the cudgel",
+     "the slope",
+     "the lit windows of the stone house",
+     "the old engine shaft",
+     "the wet drift",
+     "the ladders",
+     "the agent's house",
+     "the slate",
+     "the adit mouth",
+     "the black timber props",
+     "the hanging lamp",
+     "the rails",
+     "the channel",
+     "the lip",
+     "the tunnel",
+     "the pump-engine",
+     "the path"
+    ],
+    "idiom": [],
+    "dialect": [
+     "I'll not chalk you",
+     "half past seven"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Wenna opens the tinderbox, strikes a spark into the tinder and lights the hooded lantern.",
+       "why": "A chain of three actions (opens, strikes, lights) joined by a comma and \"and\"."
+      },
+      {
+       "quote": "If you go into that hole, I have to tell the house.",
+       "why": "Opens with an \"if\" subordinate clause."
+      },
+      {
+       "quote": "He crosses the open ground at his own slow pace, steps over the loose plank and stops at Wenna's shoulder.",
+       "why": "A chain of three actions (crosses, steps, stops) joined by a comma and \"and\"."
+      },
+      {
+       "quote": "Then he speaks lower, and he does not look at either of them.",
+       "why": "Two independent clauses joined by a comma and \"and\"."
+      },
+      {
+       "quote": "He does not run, and he does not look back.",
+       "why": "Two independent clauses joined by a comma and \"and\"."
+      },
+      {
+       "quote": "It is square and lined with black timber props, and it is a little taller than a man.",
+       "why": "Two independent clauses joined by a comma and \"and\"."
+      },
+      {
+       "quote": "Two wooden rails run in along the floor, and next to them a channel cut in the rock carries a thin stream of grey water out over the lip.",
+       "why": "Two independent clauses joined by a comma and \"and\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Two of you,",
+       "why": "No main verb; a reader must supply something like \"There are two of you\"."
+      }
+     ]
+    },
+    "form": 4,
+    "formWhy": "The turn uses present tense and concrete verbs, but many sentences chain several actions or join clauses with \"and\", and it includes a speech fragment, unlike the anchor's single-action sentences."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 1,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 1,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [
+      "Go into the adit now, Dunne behind",
+      "Take the hanging lamp too",
+      "Wait and watch the path to the house"
+     ],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 2,
+     "sightSounds": 1,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "She opens the shutter to its widest.",
+      "why": "The player only said she lit the lantern. Opening the shutter fully is an extra action the narration gives her."
+     }
+    ],
+    "movedUntold": [
+     {
+      "quote": "The drowned level: (none) → known",
+      "why": "The narration never names or shows the drowned level. Platt refers only to the wet drift and the water at the foot of the ladders."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "Behind her there is a crunch of gravel.",
+      "source": "Dunne's footsteps, coming out from behind the spoil heap"
+     },
+     {
+      "quote": "Through the rock under her feet she can feel the pump-engine's thump.",
+      "source": "the pump-engine, out of sight inside the hill"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.00333
+  },
+  {
+   "n": 46,
+   "kind": "line",
+   "sentences": 52,
+   "language": {
+    "shape": {
+     "sentences": 52,
+     "meanWords": 11.9,
+     "simpleShare": 0.58,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 17,
+     "against": 4
+    },
+    "specific": {
+     "named": 20,
+     "resolved": 10,
+     "unresolved": [
+      "the water channel",
+      "the square hole",
+      "the pump rod",
+      "the post",
+      "the word \"OUT\"",
+      "the four tin cups",
+      "the night shift",
+      "the adit mouth",
+      "the stop-block",
+      "the timber platform"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 1,
+    "words": 618,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "Wenna lifts the lamp off its hook as she goes past.",
+     "It is a tin miner's lamp with a wire handle, and the flame is low and steady.",
+     "She holds it back over her shoulder, and Dunne takes it without a word.",
+     "It is cut by hand, and the old pick marks still show on the walls in short, slanting rows.",
+     "On the left the water channel carries its thin grey stream out toward the mouth, and it makes a small, steady sound.",
+     "The air gets colder as they go.",
+     "After about two hundred and fifty feet the walls open out on both sides, and the rails end at a wooden stop-block.",
+     "It is lined with timber that is black and slick with wet.",
+     "A wooden ladder goes down the near side of the shaft, and its rungs shine wet in the lamplight.",
+     "About thirty feet down Wenna can see a timber platform where a second ladder starts.",
+     "Below that there is only black, and from the black comes the sound of water.",
+     "It moves slowly, the way water sounds in a full ditch.",
+     "The six men who came off the shift went up to the barracks.",
+     "The night shift does not go down until ten.",
+     "Four men are below now, and the post says they have not come out.",
+     "He is looking back down the straight tunnel the way they came.",
+     "They are lanterns, held at hip height, and they stop at the mouth for a moment.",
+     "They come at a walk, side by side, and they do not hurry.",
+     "I can stand at the ladder head with this and hold them up while you go down.",
+     "One at a time is all that tunnel lets through.",
+     "Or we both go down now and pull the lights in, and let them find us in the dark below.",
+     "By the light it was about half past seven when they went in."
+    ],
+    "narrationFragments": [
+     "IN, and four strokes under it."
+    ],
+    "speechFragments": [],
+    "visual": [
+     "tin miner's lamp",
+     "wire handle",
+     "black timber props",
+     "thin grey stream",
+     "small, steady sound",
+     "square chamber",
+     "square hole",
+     "iron pump rod",
+     "red with rust",
+     "black and slick with wet",
+     "wooden ladder",
+     "timber platform",
+     "tin cups",
+     "rock ledge",
+     "small grey square",
+     "wooden stop-block",
+     "cold air"
+    ],
+    "figurative": [
+     "the way water sounds in a full ditch",
+     "Under the strokes is the word OUT",
+     "Below that there is only black",
+     "On a rock ledge by the post stand four tin cups in a row"
+    ],
+    "things": [
+     "the lamp",
+     "the adit",
+     "the rails",
+     "the water channel",
+     "the pump-engine",
+     "the engine shaft",
+     "the square hole",
+     "the pump rod",
+     "the ladder",
+     "the post",
+     "the chalk mark \"IN\"",
+     "the word \"OUT\"",
+     "the four tin cups",
+     "the barracks",
+     "the night shift",
+     "the cudgel",
+     "the adit mouth",
+     "the stop-block",
+     "the timber platform",
+     "the three lanterns"
+    ],
+    "idiom": [],
+    "dialect": [
+     "half past seven"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Wenna lifts the lamp off its hook as she goes past.",
+       "why": "The subordinate clause \"as she goes past\" makes it not simple."
+      },
+      {
+       "quote": "It is a tin miner's lamp with a wire handle, and the flame is low and steady.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "She holds it back over her shoulder, and Dunne takes it without a word.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "It is cut by hand, and the old pick marks still show on the walls in short, slanting rows.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "On the left the water channel carries its thin grey stream out toward the mouth, and it makes a small, steady sound.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "The air gets colder as they go.",
+       "why": "The subordinate clause \"as they go\" makes it not simple."
+      },
+      {
+       "quote": "After about two hundred and fifty feet the walls open out on both sides, and the rails end at a wooden stop-block.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "It is lined with timber that is black and slick with wet.",
+       "why": "The relative clause \"that is black and slick with wet\" makes it not simple."
+      },
+      {
+       "quote": "A wooden ladder goes down the near side of the shaft, and its rungs shine wet in the lamplight.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "About thirty feet down Wenna can see a timber platform where a second ladder starts.",
+       "why": "The relative adverb clause \"where a second ladder starts\" makes it not simple."
+      },
+      {
+       "quote": "Below that there is only black, and from the black comes the sound of water.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "It moves slowly, the way water sounds in a full ditch.",
+       "why": "The clause \"the way water sounds in a full ditch\" makes it not simple."
+      },
+      {
+       "quote": "The six men who came off the shift went up to the barracks.",
+       "why": "The relative clause \"who came off the shift\" makes it not simple."
+      },
+      {
+       "quote": "The night shift does not go down until ten.",
+       "why": "The subordinate clause introduced by \"until\" makes it not simple."
+      },
+      {
+       "quote": "Four men are below now, and the post says they have not come out.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "He is looking back down the straight tunnel the way they came.",
+       "why": "The clause \"the way they came\" makes it not simple."
+      },
+      {
+       "quote": "They are lanterns, held at hip height, and they stop at the mouth for a moment.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "They come at a walk, side by side, and they do not hurry.",
+       "why": "Two independent clauses are joined by \"and\"."
+      },
+      {
+       "quote": "I can stand at the ladder head with this and hold them up while you go down.",
+       "why": "The subordinate clause introduced by \"while\" makes it not simple."
+      },
+      {
+       "quote": "One at a time is all that tunnel lets through.",
+       "why": "The relative clause \"that tunnel lets through\" makes it not simple."
+      },
+      {
+       "quote": "Or we both go down now and pull the lights in, and let them find us in the dark below.",
+       "why": "Two independent clauses are joined by \"and\" as a chain of actions."
+      },
+      {
+       "quote": "By the light it was about half past seven when they went in.",
+       "why": "The subordinate clause introduced by \"when\" makes it not simple."
+      }
+     ],
+     "narrationFragments": [
+      {
+       "quote": "IN, and four strokes under it.",
+       "why": "No main verb; it lacks a verb such as \"is\" or \"reads\" for the chalk mark."
+      }
+     ],
+     "speechFragments": []
+    },
+    "form": 4,
+    "formWhy": "The anchor uses short, single-action sentences with concrete verbs and no inversion or fragments, whereas this turn stacks long compound and subordinate sentences, uses locative inversions, a simile, and a chalk fragment."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 1,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 1,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dunne"
+     ],
+     "chips": [
+      "Dunne holds the ladder head",
+      "Both go down now, lights hooded"
+     ],
+     "closed": {
+      "quote": "\"Which?\"",
+      "options": [
+       "Dunne holds the ladder head with the cudgel while she goes down",
+       "Both go down now and pull the lights in"
+      ]
+     },
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 2,
+     "sightSounds": 2,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "items: Cudgel @The three lantern men from the house's things: (none) → 3",
+      "why": "The narration shows the three men only as lanterns coming along the rails. It never shows them carrying cudgels, so a reader would not know they were armed with them."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "\"Which?\"",
+      "voice": "Dunne"
+     }
+    ],
+    "closedQuestion": {
+     "quote": "\"Which?\"",
+     "options": [
+      "Dunne holds the ladder head with the cudgel while she goes down",
+      "Both go down now and pull the lights in"
+     ]
+    },
+    "journalFaults": [
+     {
+      "quote": "Journal: “Tobin's Ore Contract” — Nell Ashby saw him go about three weeks back: off the Patient Ann at the morning bell with a canvas bag, up the wharf alone. CORR» rubbed o…",
+      "why": "This entry updates a thread already in the journal, and the narration does not raise Tobin, Nell Ashby, the Patient Ann or the canvas bag at any point this turn."
+     }
+    ],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "The pump-engine's thump comes through the rock, through the rails and up into their boots.",
+      "source": "the pump-engine, far off through the rock"
+     },
+     {
+      "quote": "from the black comes the sound of water",
+      "source": "standing water far down the shaft, out of sight"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.004436
+  },
+  {
+   "n": 47,
+   "kind": "line",
+   "sentences": 38,
+   "language": {
+    "shape": {
+     "sentences": 38,
+     "meanWords": 11.4,
+     "simpleShare": 0.71,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 8,
+     "against": 2
+    },
+    "specific": {
+     "named": 21,
+     "resolved": 10,
+     "unresolved": [
+      "the lantern shutter",
+      "the lantern's handle",
+      "the rungs",
+      "the rusted pump rod",
+      "the far corner",
+      "the last dry rung",
+      "the shaft wall",
+      "the square black opening",
+      "the mouth of the wet drift",
+      "the pick",
+      "the shaft head"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 434,
+    "told": "no roll",
+    "intensifiers": [
+     "very"
+    ],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "Then he holds the tin lamp low against his coat to hide what he can of it.",
+     "Wenna turns the lantern shutter down until only a slit of light shows.",
+     "The rungs are wet and cold, and grit sticks to them.",
+     "It is three planks wide and slippery, and the second ladder goes down from the far corner.",
+     "The water comes up to her waist, and it is cold enough to stop her breath.",
+     "In the slit of light she can see very little: black water, the slick timbers of the shaft wall, and the end of the pump rod where it goes under the surface.",
+     "That is the mouth of the wet drift, and the water is running into it.",
+     "It strikes three times, stops, then strikes twice more.",
+     "The ladder creaks above her, and Dunne comes down slowly with his lamp held against his coat.",
+     "One of them comes to the edge, and a man's head and shoulders lean out over the hole with it.",
+     "But Dunne's lamp is an open flame, and it can be seen from up there."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "tin lamp",
+     "rusted pump rod",
+     "wet and cold",
+     "black water",
+     "slick timbers",
+     "square black opening",
+     "loose stones",
+     "open flame"
+    ],
+    "figurative": [
+     "From somewhere down the drift, a long way off, comes the sound of a pick on rock.",
+     "cold enough to stop her breath"
+    ],
+    "things": [
+     "Dunne",
+     "Wenna",
+     "the tin lamp",
+     "the three lights",
+     "the lantern shutter",
+     "the boathook",
+     "the lantern's handle",
+     "the ladder",
+     "the rungs",
+     "the rusted pump rod",
+     "the platform",
+     "the second ladder",
+     "the far corner",
+     "the last dry rung",
+     "the shaft wall",
+     "the square black opening",
+     "the mouth of the wet drift",
+     "the pick",
+     "the shaft head",
+     "three lanterns",
+     "the man at the top"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Then he holds the tin lamp low against his coat to hide what he can of it.",
+       "why": "The noun clause \"what he can of it\" is a subordinate clause."
+      },
+      {
+       "quote": "Wenna turns the lantern shutter down until only a slit of light shows.",
+       "why": "The subordinate clause introduced by \"until\"."
+      },
+      {
+       "quote": "The rungs are wet and cold, and grit sticks to them.",
+       "why": "Two independent clauses joined by \", and\"."
+      },
+      {
+       "quote": "It is three planks wide and slippery, and the second ladder goes down from the far corner.",
+       "why": "Two independent clauses joined by \", and\"."
+      },
+      {
+       "quote": "The water comes up to her waist, and it is cold enough to stop her breath.",
+       "why": "Two independent clauses joined by \", and\"."
+      },
+      {
+       "quote": "In the slit of light she can see very little: black water, the slick timbers of the shaft wall, and the end of the pump rod where it goes under the surface.",
+       "why": "The relative clause introduced by \"where\" after a colon-led list."
+      },
+      {
+       "quote": "That is the mouth of the wet drift, and the water is running into it.",
+       "why": "Two independent clauses joined by \", and\"."
+      },
+      {
+       "quote": "It strikes three times, stops, then strikes twice more.",
+       "why": "A chain of three or more actions."
+      },
+      {
+       "quote": "The ladder creaks above her, and Dunne comes down slowly with his lamp held against his coat.",
+       "why": "Two independent clauses joined by \", and\"."
+      },
+      {
+       "quote": "One of them comes to the edge, and a man's head and shoulders lean out over the hole with it.",
+       "why": "Two independent clauses joined by \", and\"."
+      },
+      {
+       "quote": "But Dunne's lamp is an open flame, and it can be seen from up there.",
+       "why": "Two independent clauses joined by \"but\" and \", and\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 5,
+    "formWhy": "The turn is present tense with concrete verbs and material adjectives like the anchor, but its sentences often chain several actions or clauses with \"and\", where the anchor keeps one action per sentence."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 3,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 1,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 2,
+     "sightSounds": 1,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "She slings the boathook across her back and hooks the lantern's handle onto her belt.",
+      "why": "The player said she hoods the lantern and slings the boathook, but not that she hooks the lantern to her belt. That is a new action the narration assigns to her."
+     }
+    ],
+    "movedUntold": [
+     {
+      "quote": "people: The three lantern men from the house: npc HP null/null → npc HP 96/96",
+      "why": "The narration never mentions the lantern men's health or any change to them."
+     },
+     {
+      "quote": "places: The drowned level: known → visited",
+      "why": "The narration never says the drowned level has been recorded or visited; it only describes Wenna going down the shaft."
+     },
+     {
+      "quote": "dungeon: [] → [\"The drowned level (depth 1)\"]",
+      "why": "The narration never tells the reader that a dungeon with a depth-1 level has been entered in the records."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "The engine's thump comes through the ladder into her hands.",
+      "source": "engine somewhere unseen above or beyond the shaft"
+     },
+     {
+      "quote": "From somewhere down the drift, a long way off, comes the sound of a pick on rock.",
+      "source": "a miner's pick striking rock far down the drift"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.003304
+  },
+  {
+   "n": 48,
+   "kind": "line",
+   "sentences": 38,
+   "language": {
+    "shape": {
+     "sentences": 38,
+     "meanWords": 11,
+     "simpleShare": 0.87,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 7,
+     "against": 3
+    },
+    "specific": {
+     "named": 17,
+     "resolved": 13,
+     "unresolved": [
+      "the ladder",
+      "the tunnel",
+      "the shaft foot",
+      "the lower ladder"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 0,
+    "dialect": 1,
+    "words": 417,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "He steps out from under the open shaft and pushes the tin lamp in under the front of his coat, holding the coat shut over it with his free hand.",
+     "The walls are close on both sides, near enough to touch with an elbow, and the roof is a little above her head.",
+     "The mouth of the drift shows as a square of black, and beyond it the water at the shaft foot has begun to shine.",
+     "It is still a long way off, but it is louder in here, where the rock carries it.",
+     "They'll see where the water goes, same as we did."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "One at a time here too."
+    ],
+    "visual": [
+     "tin lamp",
+     "wet rock",
+     "black water",
+     "square of black",
+     "yellow light",
+     "wet rungs",
+     "narrow place"
+    ],
+    "figurative": [
+     "The water pushes at the back of her legs and helps her along.",
+     "The square mouth of the drift closes round her.",
+     "where the rock carries it"
+    ],
+    "things": [
+     "Dunne",
+     "Wenna",
+     "the tin lamp",
+     "the coat",
+     "the open shaft",
+     "the boathook",
+     "the drift",
+     "the lantern",
+     "the ladder",
+     "the cudgel",
+     "the tunnel",
+     "the shaft foot",
+     "the lower ladder",
+     "the first man",
+     "the second man",
+     "the third light",
+     "the head"
+    ],
+    "idiom": [],
+    "dialect": [
+     "same as we did"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "He steps out from under the open shaft and pushes the tin lamp in under the front of his coat, holding the coat shut over it with his free hand.",
+       "why": "A chain of three actions (steps, pushes, holding) in one sentence."
+      },
+      {
+       "quote": "The walls are close on both sides, near enough to touch with an elbow, and the roof is a little above her head.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "The mouth of the drift shows as a square of black, and beyond it the water at the shaft foot has begun to shine.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "It is still a long way off, but it is louder in here, where the rock carries it.",
+       "why": "Two clauses joined by \"but\", plus a relative clause introduced by \"where\"."
+      },
+      {
+       "quote": "They'll see where the water goes, same as we did.",
+       "why": "Subordinate clause introduced by \"where\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "One at a time here too.",
+       "why": "No subject and no main verb; reader must supply something like \"It's one at a time here too.\""
+      }
+     ]
+    },
+    "form": 6,
+    "formWhy": "Present tense and concrete verbs match the anchor, but the sentences are longer and more often joined by \"and\", and a few figurative phrases appear where the anchor has none."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 1,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 3,
+     "sightSounds": 2,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "Wenna looks back past his shoulder.",
+      "why": "The player's line has Wenna go on east toward the pick. Turning to look back over Dunne's shoulder is an action the narration gives her that the player did not choose."
+     }
+    ],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "Then the ladder creaks behind them.",
+      "source": "a ladder in the shaft, out of sight behind them"
+     },
+     {
+      "quote": "She hears boots on wet rungs, slow and careful, and a second creak higher up, under a second man.",
+      "source": "two men climbing down the shaft ladders, out of sight above"
+     },
+     {
+      "quote": "Ahead the pick strikes again, three times, a pause, then twice.",
+      "source": "a pick striking rock far down the drift"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002704
   }
  ],
  "notes": [
@@ -10697,6 +12688,813 @@
    "column": "none",
    "kind": "wanted",
    "positive": true
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "This is the same screen that closed last session.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "My last line, telling Bet the truth and asking whose boat she worked, was never answered, so we restart from her question.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "The table wants the pit, the flooded level and a fight within about ten turns",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "My answer to Bet from last session wasn't carried over",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "her name still isn't in Changes or the tally-book",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "The Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": null,
+   "quote": "Dunne is still not on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "our purse is still not shown.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "Pick up from the player's last action when a session resumes, or say plainly that it was dropped.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 39,
+   "session": 2,
+   "quote": "I'd like the walk from here to the pit gate told in one stretch, then a stop at the gate.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "Bet piloted two Thorley boats for twelve years.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "that family now carries for the Company, so it is very likely the Fenns.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "a thin man with no hat and his clothes wet through ran down the road after midnight, on a dry day.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "That is close to the eleven days since Kell wrote \"left the contract\".",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "Her last question sounds like an offer",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "The story says \"noon\" but the clock reads 11:55.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "Bet is still not listed as a new person",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 40,
+   "quote": "the tally-book now has her name, which is a fix.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 40,
+   "quote": "Given tonight's pace, I'd like the road from here to the pit gate told in one stretch once we leave, then a stop at the gate so I choose how we go in.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "Bet confirms the Fenns took her family's carrying by offering the Company a penny a ton less",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "The pump-engine's culvert pours grey water into the beck",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "six men come out of the adit wet from the waist down.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "So the flooded level is being worked through the adit, not the shaft.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "The tallyman marks each man on a slate as he passes",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "Dunne says \"the year your mother died\", which is new history but fits.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "though she still never got a \"New person\" line.",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "The Journal shows only ten entries, so the warehouse lead is still hidden.",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 41,
+   "quote": "This was the pacing I asked for.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 41,
+   "quote": "The walk was told in one stretch, and the scene stopped at the brow so I choose how we go in.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 41,
+   "quote": "Keep it this tight for the remaining turns.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "The pole and spare line are hidden in the lee of the spoil heap.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "The pump-engine covers our footsteps.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "so I'll be within ninety feet of the tallyman",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "The card gives advantage for the failing light, the noise and his divided attention.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "so the darkness rule now seems settled on advantage.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "The card says \"hard\" again with no number.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "Every \"hard\" so far has been DC 13.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "The log line \"Given: The Patient Ann's long pole → Lies here\" reads as if I gave the pole to someone.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "Dunne is in the scene but still not on the map.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "Print the DC.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "I'd like this one roll to cover both reaching the board and reading it in the dusk, rather than a second Perception check for the chalk.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "The bottom row is headed *BELOW — WET DRIFT*, and four names on it have been rubbed out.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "each has a small chalked figure beside it, which could be a sum owed or a day.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "The tallyman saw me but hasn't looked toward Dunne at the heap.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "He offers being taken on as the obvious reason to be here",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "sixty feet took five minutes of travel again.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "The tallyman is a new person with no name yet.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "The card again said \"hard\" with no number, and it was DC 13 once more.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "Tell me what the chalked figures beside the names mean once I've read them.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 43,
+   "quote": "let this exchange decide whether we go down the adit, without a long round of talk first.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "Tobin's name is on the *BELOW — WET DRIFT* row, rubbed out.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "The older figure, 7/4, matches Kell's paper exactly",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "The newer figure is 9/10, so his debt kept growing after Kell wrote that he'd left.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "Someone was still charging him bread and board, which means he was still on the hill, probably below.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "Platt's eyes went to the adit when I said \"didn't\".",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "He won't say more, but he gave that away.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "Nothing contradicts the story here",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 44,
+   "quote": "the 7/4 tying back to Pell's recital is good, careful work.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 44,
+   "quote": "Platt finally has a name and is on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 44,
+   "quote": "but Dunne still isn't.",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 42,
+   "quote": "Our purse is still not shown, and the Party panel still shows AC 14, not the promised 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "With about five turns left and the table asking for the flooded level, I'm choosing the quickest honest way into the adit.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 44,
+   "quote": "I'd like the descent and whatever waits in the wet drift to come straight after, not another round at the house with Kell.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "Platt told us the way quietly",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 45,
+   "quote": "he took the long way of telling us first, so he may be giving us time while still doing what he's paid for",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 45,
+   "quote": "The shift goes down at ten, which gives us two and a half hours before anyone else enters",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 45,
+   "quote": "so the pumped water and the wet drift are the same story",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 45,
+   "quote": "Platt has dropped off the map list while he climbs the path",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "Dunne is still not on it, though he's at my shoulder",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "Our purse is still not shown",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "the Party panel still shows AC 14, not the promised 15",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "The long pole and spare line are back at the spoil heap",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "going back for it would cost a turn we don't have",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "The Choice buttons are useful",
+   "column": "chip",
+   "kind": "wanted",
+   "positive": true
+  },
+  {
+   "after": 45,
+   "quote": "I want to take the lamp and go in as one move",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "I'd like the level tunnel and the ladders told in one stretch",
+   "column": "words",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "The post reads four men IN and none OUT, with four tin cups on the ledge, and the board has four rubbed-out names on the wet drift row",
+   "column": "specific",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 46,
+   "quote": "The four below are likely those names, so Tobin may still be down there",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 46,
+   "quote": "Three lanterns from the house are coming in side by side at a walk, as if they don't expect a fight",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 46,
+   "quote": "The tunnel lets only one man at a time to the ladder head, and the ladder is the only way down",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 46,
+   "quote": "The \"Tobin's Ore Contract\" Journal entry is garbled, with Nell's report and \"CORR» rubbed o…\" run together",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "The hour is told \"by the light\" inside a dark tunnel",
+   "column": "visual",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "Dunne is still not on the map, though he now carries the miner's lamp",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "The Party panel still shows AC 14, not the promised 15",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "our purse is still not shown",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "a clear picture of the ladder foot: water depth, footing, and which way the drift runs",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 47,
+   "quote": "The water stands waist-deep and cold over loose stones",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 47,
+   "quote": "It pushes slowly from the west and runs east into the drift mouth",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 47,
+   "quote": "a pick strikes rock, three blows and then two, which sounds more like a signal than steady work",
+   "column": "sound",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 47,
+   "quote": "Someone is alive down there, perhaps one of the four men who went IN and never came OUT",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 47,
+   "quote": "The man at the shaft head can see Dunne's open flame, and the two of us stand straight under the hole, so anything dropped down the shaft would hit us",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 47,
+   "quote": "The Journal finally shows all nineteen entries, which fixes my biggest complaint",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 47,
+   "quote": "the water runs east, away from the pump-engine on the west side",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 47,
+   "quote": "The hour is still told \"by the light\" seventy feet underground",
+   "column": "visual",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 47,
+   "quote": "\"Taken off: Boathook\" reads as if I dropped it, when it's slung on my back",
+   "column": "cardMissing",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "Dunne is still not on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "the Party panel still shows AC 14, not the promised 15",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "our purse is still not shown",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 47,
+   "quote": "I'd like the drift to open straight onto whoever is working that pick",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 47,
+   "quote": "let the fight happen there in the water, quick and clear, with footing and light spelled out",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 48,
+   "quote": "Two of Kell's men are coming down the ladders while a third holds his light over the shaft head",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 48,
+   "quote": "The drift fits one man at a time, so we have the narrow ground, and they'll have the shaft-foot light behind them while we stand in the dark",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 48,
+   "quote": "The current runs from the shaft into the drift, so anyone coming after us wades with it",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 48,
+   "quote": "The pick signal is still going, three blows then two, and someone down the drift is alive",
+   "column": "sound",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 48,
+   "quote": "The out-of-game note about the map lagging was honest and welcome",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": true
+  },
+  {
+   "after": 48,
+   "quote": "the hour is still told \"by the light\" seventy feet underground",
+   "column": "visual",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 46,
+   "quote": "Dunne is still not on the map",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 48,
+   "quote": "it still shows AC 14, not the promised 15, and that one point decides hits",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 45,
+   "quote": "Our purse is still not shown",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 48,
+   "quote": "With the session nearly out, open the fight cleanly",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 48,
+   "quote": "Roll initiative, place everyone in the water",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 48,
+   "quote": "say how deep the water is and how it hinders footing",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 48,
+   "quote": "use AC 15 for Wenna",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 48,
+   "quote": "A quick, readable exchange in the drift mouth is better than a long one",
+   "column": "words",
+   "kind": "wanted",
+   "positive": false
   }
  ]
 }

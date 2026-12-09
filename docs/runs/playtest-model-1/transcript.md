@@ -959,3 +959,31 @@ The man at the top stays leaning over the edge, looking down.
 By the light it is a little before eight.
 
 What do you do?
+
+## Turn 48 — the player
+
+> Out from under the hole, Dunne. Lamp inside your coat." I unsling the boathook and wade east into the drift mouth, out of sight of the shaft head, feeling the floor with the butt of the hook. Then I go on with the current toward the sound of the pick.
+
+Dunne moves at once. He steps out from under the open shaft and pushes the tin lamp in under the front of his coat, holding the coat shut over it with his free hand. The flame shows only as a glow through the cloth.
+
+Wenna takes the boathook off her back and wades east.
+
+The water pushes at the back of her legs and helps her along. She keeps the hook low in front of her and feels the floor with its butt at every step: loose stones, then flat rock, then stones again. Nowhere does it drop away. The square mouth of the drift closes round her. Now there is rock overhead, not the open shaft. The walls are close on both sides, near enough to touch with an elbow, and the roof is a little above her head. The slit of her lantern shows wet rock, old pick marks, and black water moving past her hips. Nothing has been left on the walls or the floor, no tool, no rag, no timber. There is only the wet and the cold.
+
+Dunne comes in behind her with the glow of the lamp held under his coat. His breath is loud in the narrow place. Then he steadies it.
+
+They go about forty feet in. Ahead the pick strikes again, three times, a pause, then twice. It is still a long way off, but it is louder in here, where the rock carries it.
+
+Then the ladder creaks behind them.
+
+It is not Dunne's weight this time. Wenna looks back past his shoulder. The mouth of the drift shows as a square of black, and beyond it the water at the shaft foot has begun to shine. Yellow light is coming down the shaft and getting stronger. She hears boots on wet rungs, slow and careful, and a second creak higher up, under a second man. Far above, a third light stays still at the top, held out over the hole.
+
+Two are coming down. One is staying at the head.
+
+Dunne has stopped with his back to the wall of the drift. He keeps his voice to a breath.
+
+"They'll be at the foot in a minute. They'll see where the water goes, same as we did." He shifts the cudgel. "This is narrower than the tunnel. One at a time here too."
+
+By the light it is a little before eight. The first man is about halfway down the lower ladder.
+
+What do you do?
