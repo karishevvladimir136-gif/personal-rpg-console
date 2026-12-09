@@ -3,6 +3,11 @@
 // three places (Part 1): the combat start's hp row (the DM's numbers for this fight), the record's sheet and stats, and
 // the DM's private free text (`npc.statblock_<id>`). The hp row wins, then the sheet's attributes, the stats, the text.
 // Pure: no I/O, no server imports.
+//
+// MERGE_ROUND_3 seam 3 (fight → loot): the weapon a foe fights with is read here, once — `blockWeapon()` over the block's
+// own attacks (the sheet's attack lines, the private stat block), then the hp row's kind, then the name and the DM's note.
+// The fight's contour fights with it (a bow or a crossbow makes it ranged) and LOOT_1's foe gear (`foe-gear.ts`,
+// `slots.ts`) lays that same weapon on the body.
 
 export const ABILITY_KEYS = ["str", "dex", "con", "int", "wis", "cha"] as const;
 export type AbilityKey = (typeof ABILITY_KEYS)[number];
@@ -30,7 +35,32 @@ export type FoeBlock = {
   want: Want | null;
   breaks: string | null;
   role: Role | null;
+  /** The weapon it fights with (`blockWeapon`): the thing on its body when it falls (LOOT_1's foe gear). */
+  weapon: string | null;
 };
+
+/** The weapon words an attack line or a foe's name may carry (EN, RU): the thing it fights with is that weapon. */
+export const WEAPON_WORDS = ["sword", "blade", "sabre", "saber", "scimitar", "rapier", "dagger", "knife", "axe", "hatchet", "mace", "club", "hammer", "maul", "flail", "spear", "pike",
+  "halberd", "glaive", "trident", "staff", "quarterstaff", "bow", "longbow", "shortbow", "crossbow", "sling", "whip", "javelin", "pick", "sickle", "cudgel",
+  "меч", "клинок", "сабл", "кинжал", "нож", "топор", "секир", "булав", "дубин", "молот", "кистен", "копь", "копьё", "пик", "алебард", "посох", "лук", "арбалет", "праща", "кнут", "кирк", "серп"];
+const BY_LENGTH = [...WEAPON_WORDS].sort((a, b) => b.length - a.length);
+/** The weapon word a line names (the longest found, so «crossbow» is not read as «bow»), or null. */
+export function weaponWord(line: string | null | undefined): string | null {
+  const low = (line ?? "").toLocaleLowerCase();
+  for (const word of BY_LENGTH) if (new RegExp(`(^|[^\\p{L}])${word}`, "u").test(low)) return word;
+  return null;
+}
+const RANGED_WEAPONS = new Set(["bow", "longbow", "shortbow", "crossbow", "sling", "javelin", "лук", "арбалет", "праща"]);
+/** THE ONE READER (seam 3): the weapon a foe fights with — its block's attacks first, then what its kind, name and note
+ * name. Loot's foe gear and the fight's contour both call this. */
+export function blockWeapon(input: { attacks?: readonly string[] | null; statblockText?: string | null; kind?: string | null; name?: string | null; note?: string | null }): string | null {
+  for (const line of [...(input.attacks ?? []), input.statblockText ?? "", input.kind ?? "", input.name ?? "", input.note ?? ""]) {
+    const word = weaponWord(line);
+    if (word) return word;
+  }
+  return null;
+}
+export const isRangedWeapon = (weapon: string | null | undefined) => !!weapon && RANGED_WEAPONS.has(weapon);
 
 const SCORE_WORDS: Record<AbilityKey, RegExp> = {
   str: /(?:^|[^\p{L}])(?:str|strength|сил[аы]?|сил)(?![\p{L}])/iu,
@@ -169,6 +199,8 @@ export function foeBlock(input: {
   row?: Record<string, unknown> | null;
   entity?: { stats?: Record<string, unknown> | null; character_sheet?: unknown; max_hp?: number | null; details?: string | null } | null;
   statblockText?: string | null;
+  /** The DM's note on the foe where the record has one (a dungeon level's content row). */
+  note?: string | null;
 }): FoeBlock {
   const row = input.row ?? {};
   const sheet = input.entity?.character_sheet && typeof input.entity.character_sheet === "object" ? input.entity.character_sheet as Record<string, unknown> : null;
@@ -180,6 +212,7 @@ export function foeBlock(input: {
   const cr = parseCr(row.cr) ?? fromText.cr;
   const traits = [...new Set([...normaliseTraits(Array.isArray(row.traits) ? row.traits : []), ...traitsFromText(free, abilities.join("\n"))])].slice(0, 12);
   const boss = row.boss === true || (Array.isArray(row.villainActions) && row.villainActions.length > 0);
+  const weapon = blockWeapon({ attacks, statblockText: free, kind: text(row.kind, 40), name: input.name, note: input.note ?? null });
   return {
     name: input.name,
     kind: text(row.kind, 40) || null,
@@ -189,13 +222,14 @@ export function foeBlock(input: {
     xp: typeof row.xp === "number" && row.xp >= 0 ? Math.round(row.xp) : fromText.xp ?? (cr !== null ? xpForCr(cr) : null),
     hpMax: typeof row.max === "number" ? row.max : input.entity?.max_hp ?? null,
     // the block's own attacks decide; the hp row's kind or the name may only add a bow they name («crossbowman»), never take one away
-    ranged: typeof row.ranged === "boolean" ? row.ranged : rangedFromText(free, attacks.join("\n")) ?? (rangedFromText(text(row.kind, 40), input.name) ? true : null),
+    ranged: typeof row.ranged === "boolean" ? row.ranged : rangedFromText(free, attacks.join("\n")) ?? (rangedFromText(text(row.kind, 40), input.name) || isRangedWeapon(weapon) ? true : null),
     boss,
     villainActions: Array.isArray(row.villainActions) ? row.villainActions.map((line) => text(line, 200)).filter(Boolean).slice(0, 3) : [],
     tactic: text(row.tactic, 240) || null,
     want: wantOf(row.want),
     breaks: text(row.breaks, 200) || null,
     role: roleOf(row.role),
+    weapon,
   };
 }
 

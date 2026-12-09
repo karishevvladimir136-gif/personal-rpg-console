@@ -85,6 +85,14 @@ export function settleQuestBeats(record: LevelingRecord, quests: readonly Pick<Q
   }
   return changed;
 }
+/** The record's XP lifted to the earned level's floor before XP is added (true when it moved): a campaign whose hero's
+ * sheet starts above level 1 starts its bar at that level's XP, so the first fight's XP shows (the bar reads
+ * max(record, floor) — without the lift, XP added to 0 would not show until it passed the floor). */
+export function liftToFloor(record: LevelingRecord, progress: Pick<LevelProgress, "floor">): boolean {
+  if (record.xp >= progress.floor) return false;
+  record.xp = progress.floor;
+  return true;
+}
 /** The level the XP alone reaches on the ladder. */
 export const levelAtXp = (xp: number) => { let level = 1; while (level < MAX_LEVEL && xp >= XP_FOR_LEVEL[level + 1]) level++; return level; };
 

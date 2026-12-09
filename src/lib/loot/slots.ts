@@ -23,24 +23,17 @@ export type SlotSpec = { key: string; slot: Slot; where: Where;
   /** A level's odd thing and hoard: the nodes the answer may name (a thing on a node the level lacks is never found). */
   nodes?: string[] };
 
-/** The weapon words an attack line or a foe's name may carry (EN, RU): the thing it fights with is that weapon. */
-export const WEAPON_WORDS = ["sword", "blade", "sabre", "saber", "scimitar", "rapier", "dagger", "knife", "axe", "hatchet", "mace", "club", "hammer", "maul", "flail", "spear", "pike",
-  "halberd", "glaive", "trident", "staff", "quarterstaff", "bow", "longbow", "shortbow", "crossbow", "sling", "whip", "javelin", "pick", "sickle", "cudgel",
-  "меч", "клинок", "сабл", "кинжал", "нож", "топор", "секир", "булав", "дубин", "молот", "кистен", "копь", "копьё", "пик", "алебард", "посох", "лук", "арбалет", "праща", "кнут", "кирк", "серп"];
-/** The weapon word a line names (the first found), or null. */
-export function weaponWord(line: string | null | undefined): string | null {
-  const low = (line ?? "").toLocaleLowerCase();
-  // longest first, so «crossbow» is not read as «bow»
-  for (const word of [...WEAPON_WORDS].sort((a, b) => b.length - a.length)) if (new RegExp(`(^|[^\\p{L}])${word}`, "u").test(low)) return word;
-  return null;
-}
+/** The weapon words and their reader live with the stat block (MERGE_ROUND_3 seam 3): one reader for the fight and the gear. */
+export { WEAPON_WORDS, weaponWord } from "../fight/stat-block.ts";
+import { blockWeapon } from "../fight/stat-block.ts";
 const BEAST_WORDS = /\b(wolf|wolves|rat|rats|bat|bats|spider|bear|boar|dog|hound|snake|serpent|beast|ooze|jelly|slime|lurker|crawler|worm|centipede|beetle|crab|eel|ape|cat|lizard|toad)s?\b|волк|крыс|летуч|паук|медвед|кабан|собак|пёс|пес |змей|змея|слизь|червь|жук|краб|угорь/iu;
 const PROPER = /(^|\s)[A-ZА-ЯЁ][\p{L}'-]+(\s+[A-ZА-ЯЁ][\p{L}'-]+)*$/u;
 
 /** A foe on a level, as its content row describes it. */
 export function foeOf(content: { key: string; name: string; note: string }, statAttack: string | null = null): FoeSpec {
   const name = content.name.trim();
-  const attack = statAttack ?? (weaponWord(name) ?? weaponWord(content.note) ? `${weaponWord(name) ?? weaponWord(content.note)}` : null);
+  // seam 3: the stat block's weapon (`blockWeapon`, the fight's reader) — the block's attack first, then the name and the note
+  const attack = statAttack ? blockWeapon({ attacks: [statAttack] }) ?? statAttack : blockWeapon({ name, note: content.note });
   const beast = BEAST_WORDS.test(`${name} ${content.note}`) && !attack ? true : attack ? false : null;
   const named = !/^(a|an|the|some|two|three)\s/i.test(name) && PROPER.test(name);
   return { key: content.key, name, attack, beast, named };

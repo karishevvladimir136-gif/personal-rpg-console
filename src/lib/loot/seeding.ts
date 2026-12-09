@@ -7,7 +7,9 @@ import type { Level } from "../live2d/dungeon/level.ts";
 import type { RuntimeSource } from "../gameplay/server-contracts.ts";
 import { hiddenLayerOf, ownerSecretsText } from "../gameplay/dm-loop/private-notes.ts";
 import { currentSettlement, isSeededPlace, townOf } from "../gameplay/dm-loop/town-detail.ts";
-import { recordLevel, recordProgress } from "./budget.ts";
+import { recordLevel } from "./budget.ts";
+import { levelingSourceOf, lootProgress } from "./progress.ts";
+import { foeWeapons } from "./foe-gear.ts";
 import { placesOf, type Ledger } from "./ledger.ts";
 import { applySeed, parseSeedAnswer, seeded, type SeedOutcome, type SeedRequest } from "./seed.ts";
 import { levelSlots, settlementSlots } from "./slots.ts";
@@ -17,9 +19,9 @@ type Snapshot = RuntimeSource["snapshot"];
 const SECRETS_MAX = 3000;
 
 /** The party as the seeding call reads it (item 2a, builds: the hero's and the companions' sheets — class, level, attacks,
- * armour, a caster's spells), its level, and its progress by XP when a sheet keeps XP (`stats.xp`; the app keeps none
- * today, LOOT_1 Part 1 — then the level's start). */
-export function partyOf(source: Pick<RuntimeSource, "snapshot" | "runtime">): { line: string; level: number; progress: number } {
+ * armour, a caster's spells), its level, and its progress by XP: LEVELING_1's ladder where leveling runs (MERGE_ROUND_3
+ * seam 1), else a sheet's own XP (`stats.xp`), else the level's start. */
+export function partyOf(source: Pick<RuntimeSource, "snapshot" | "runtime"> & Partial<Pick<RuntimeSource, "privateState">>): { line: string; level: number; progress: number } {
   const controlled = new Set(source.runtime.configuration?.controlledEntityIds ?? []);
   const party = source.snapshot.entities.filter((row) => row.kind === "player" || (row.kind === "companion" && controlled.has(row.id)));
   const hero = party.find((row) => row.kind === "player") ?? party[0];
@@ -33,7 +35,8 @@ export function partyOf(source: Pick<RuntimeSource, "snapshot" | "runtime">): { 
       sheet?.abilities?.length ? `abilities: ${sheet.abilities.slice(0, 2).join(", ")}` : null].filter(Boolean);
     return `${row.name}${row.kind === "companion" ? " (companion)" : ""}${bits.length ? ` — ${bits.join("; ")}` : ""}`.slice(0, 300);
   }).join(" | ");
-  return { line: line || "the hero", level, progress: Math.max(level, recordProgress(hero)) };
+  // MERGE_ROUND_3 seam 1: the progress «owed» accrues by is leveling's XP ladder where it runs (progress.ts).
+  return { line: line || "the hero", level, progress: Math.max(level, lootProgress(levelingSourceOf(source), hero)) };
 }
 const whereOf = (snapshot: Snapshot) => ({ places: placesOf(snapshot.locations), here: snapshot.publicState.current_location_id });
 function secretsOf(source: Pick<RuntimeSource, "privateState" | "dmSecrets">, extra: string): string {
@@ -44,7 +47,7 @@ const ECONOMY_5E = "5e coins (pp 10 gp · gp · sp 1/10 gp · cp 1/100 gp); the 
 const languageOf = (snapshot: Snapshot): "en" | "ru" => (snapshot.settings.values.language === "ru" ? "ru" : "en");
 
 /** The seeding request of a dungeon level whose graph is laid. */
-export function levelSeedRequest(level: Level, source: Pick<RuntimeSource, "snapshot" | "runtime" | "privateState" | "dmSecrets">, ledger: Ledger, foeAttacks: Record<string, string> = {}): SeedRequest {
+export function levelSeedRequest(level: Level, source: Pick<RuntimeSource, "snapshot" | "runtime" | "privateState" | "dmSecrets">, ledger: Ledger, foeAttacks: Record<string, string> = foeWeapons(level, source)): SeedRequest {
   const party = partyOf(source);
   const notes = [`The level «${level.name}» (depth ${level.depth}): ${level.reason}`,
     ...level.nodes.map((node) => `- ${node.key}: ${node.name}, ${node.role}${node.beat ? ` [${node.beat}]` : ""}${node.note ? ` — ${node.note}` : ""}`),

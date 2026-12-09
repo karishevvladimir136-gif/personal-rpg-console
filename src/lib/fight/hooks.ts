@@ -18,13 +18,14 @@ import type { JsonObject } from "../gameplay/contracts.ts";
 import { parseCombatant, parseField, parsePlacement, type Field, type Placement } from "../live2d/battle/contracts.ts";
 import { sight } from "../live2d/battle/geometry.ts";
 import { currentSettlement } from "../gameplay/dm-loop/town-detail.ts";
-import { checkBudget, DEADLY_FACTOR, fightBand, type FightKind } from "./band.ts";
+import { budgetDefault, checkBudget, fightBand, type Difficulty, type FightKind } from "./band.ts";
 import { contourLine, contourOf, rolesReport, wantFromWords, type Contour, type Lang } from "./contour.ts";
 import { EVENT_WORD, RESPONSE_PLAYER, RESPONSE_WORD, rollMorale } from "./morale.ts";
 import { fightKey, newFightState, parseFightState, serializeFightState, type FightState, type FoeState, type MoraleEvent } from "./state.ts";
 import { crText, foeBlock, hpRowFloor, WANTS, type Want } from "./stat-block.ts";
 import { suggestTarget, targetText, type PartyTarget } from "./targets.ts";
 import { fightOptions } from "./options.ts";
+import { levelingBandInputOf } from "../leveling/fight.ts";
 
 export const FIGHT_TOOLS: ReadonlySet<string> = new Set(["combat", "roll", "resource", "rest"]);
 export type FightContext = { language: string; operationId: string; random: (min: number, max: number) => number; receipts: readonly DmLoopReceipt[];
@@ -108,7 +109,25 @@ function partyTargets(shadow: ShadowState, view: View): PartyTarget[] {
 }
 
 // --- start -------------------------------------------------------------------------------------------------------------
-function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View, combat: Runner): { lines: string[]; value: JsonObject } {
+/** LEVELING_1's check, as `combat start`'s receipt carries it (execute.ts): the fight's one rating when leveling ran it. */
+type LevelingCheck = { xp: number; counted: number; rating: "low" | "moderate" | "high" | "deadly"; bandLevel: number; partySize: number; low: number; moderate: number; high: number; deliberate?: boolean };
+function levelingCheckOf(value: unknown): LevelingCheck | null {
+  const budget = isRecord(value) ? value.budget : null;
+  return isRecord(budget) && typeof budget.xp === "number" && typeof budget.rating === "string" && typeof budget.counted === "number" && budget.counted > 0 ? budget as unknown as LevelingCheck : null;
+}
+/** LEVELING_1's check in the fight's own words (the fight block's line and the default it aims at): the same numbers, the
+ * same rating — «deadly» is the fight's «above high». */
+function fromLeveling(check: LevelingCheck, kind: FightKind, l: Lang): { xp: number; budget: { high: number }; difficulty: Difficulty | "above high"; aimed: Difficulty; deadly: boolean; bossTooLow: boolean; line: string } {
+  const ru = l === "ru";
+  const difficulty = check.rating === "deadly" ? "above high" : check.rating;
+  const aimed = budgetDefault(kind);
+  const word = (d: string) => (ru ? { low: "Low", moderate: "Moderate", high: "High", "above high": "выше High" }[d] ?? d : d);
+  const line = ru
+    ? `бюджет (уровни): ${check.xp} XP, полоса места ${check.bandLevel} на ${check.partySize} — Low ${check.low} / Moderate ${check.moderate} / High ${check.high}: ${word(difficulty)}${check.deliberate ? ", намеренно" : ""}; по умолчанию — ${word(aimed)}`
+    : `budget (leveling): ${check.xp} XP, the place's band ${check.bandLevel} for ${check.partySize} — Low ${check.low} / Moderate ${check.moderate} / High ${check.high}: ${difficulty}${check.deliberate ? ", deliberate" : ""}; the default for a ${kind} is ${aimed}`;
+  return { xp: check.xp, budget: { high: check.high }, difficulty, aimed, deadly: check.rating === "deadly", bossTooLow: kind === "boss" && check.rating === "low", line };
+}
+function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View, combat: Runner, startValue: unknown = null): { lines: string[]; value: JsonObject } {
   const l = lang(ctx), ru = l === "ru";
   const kind: FightKind = args.fightKind === "set-piece" || args.fightKind === "boss" ? args.fightKind : "road";
   const state = newFightState({ encounterId: view.encounterId, op: ctx.operationId, round: view.round, kind });
@@ -128,15 +147,20 @@ function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View,
   state.plan = ((args.plan as unknown[] | undefined) ?? []).map((text) => ({ text: str(text, 200), status: "open" as const, reason: null })).filter((step) => step.text).slice(0, 5);
   addClocks(state, args.clocks);
   addReinforcements(shadow, state, args.reinforcements, view.round);
-  // the band and the budget (LEVELING_1's seam)
+  // the band and the budget (LEVELING_1's seam, filled in MERGE_ROUND_3: one check, one rating, one refusal, one deliberate).
+  // Where leveling rated the fight inside combat start (its receipt carries the check), that rating is the fight's and the
+  // refusal has already been made there; only where it did not (another system, or no foe with a CR on its hp row) does
+  // this hook rate the fight itself, against the same fightBand().
   const partyEntities = shadow.partyIds().map((id) => shadow.entity(id)).filter((row): row is NonNullable<typeof row> => !!row);
   const here = shadow.snapshot.publicState.current_location_id;
-  const band = fightBand({ party: partyEntities, placeId: here, onDungeonLevel: !!here && (ctx.dungeonLocations ?? []).includes(here), settlement: !!currentSettlement(shadow.snapshot) });
-  const budget = checkBudget(band, state.foes.map((foe) => ({ name: foe.name, xp: foe.block.xp, cr: foe.block.cr })), state.kind, l);
+  const leveled = levelingCheckOf(startValue);
+  const band = fightBand({ party: partyEntities, placeId: here, onDungeonLevel: !!here && (ctx.dungeonLocations ?? []).includes(here), settlement: !!currentSettlement(shadow.snapshot),
+    leveling: levelingBandInputOf(shadow, ctx.operationId) });
+  const budget = leveled ? fromLeveling(leveled, state.kind, l) : checkBudget(band, state.foes.map((foe) => ({ name: foe.name, xp: foe.block.xp, cr: foe.block.cr })), state.kind, l);
   state.budget = { line: budget.line, difficulty: budget.difficulty, aimed: budget.aimed };
-  if (budget.deadly && !state.deliberate)
-    throw new ToolReject(ru ? `Этот бой смертелен сверх множителя: ${budget.xp} XP против High полосы ${budget.budget.high} × ${DEADLY_FACTOR} (полоса ${band.level}, ${band.source}).`
-      : `This fight is deadly beyond the factor: ${budget.xp} XP against the band's High ${budget.budget.high} × ${DEADLY_FACTOR} (band ${band.level}, ${band.source}).`,
+  if (!leveled && budget.deadly && !state.deliberate)
+    throw new ToolReject(ru ? `Этот бой смертелен сверх множителя: ${budget.xp} XP против High полосы ${budget.budget.high} × ${band.deadlyFactor} (полоса ${band.level}, ${band.source}).`
+      : `This fight is deadly beyond the factor: ${budget.xp} XP against the band's High ${budget.budget.high} × ${band.deadlyFactor} (band ${band.level}, ${band.source}).`,
       ru ? "Сделай его меньше — или оставь, сказав об этом: combat start с deliberate: true (место предупреждает заранее; решает игрок)."
         : "Build it smaller, or keep it by saying so: combat start with deliberate: true (the place foreshadows it; the player decides).");
   // the lines
@@ -148,7 +172,9 @@ function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View,
     if (group) group.names.push(foe.name); else groups.set(key, { names: [foe.name], foe, contour });
   }
   const lines: string[] = [...groups.values()].map((g) => `- ${contourLine(g.names, g.foe.block, g.contour, l)}`);
-  lines.push(`- ${budget.line}${budget.bossTooLow ? (ru ? " — босс никогда не строится на Low" : " — a boss is never built at Low") : ""}`);
+  // where leveling rated it, its line is already the receipt's first words: the fight's lines do not repeat the budget
+  if (!leveled) lines.push(`- ${budget.line}${budget.bossTooLow ? (ru ? " — босс никогда не строится на Low" : " — a boss is never built at Low") : ""}`);
+  else if (budget.bossTooLow) lines.push(ru ? "- Босс никогда не строится на Low" : "- A boss is never built at Low");
   const roles = rolesReport(state.foes.map((foe) => ({ name: foe.name, role: contourFor(foe).role, boss: foe.block.boss })), l);
   if (roles.line && !state.rolesKept) lines.push(`- ${roles.line}`);
   for (const foe of state.foes.filter((row) => row.block.boss)) lines.push(`- ${bossLine(foe, l)}`);
@@ -543,7 +569,7 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
   const lines: string[] = [], player: string[] = [];
   let value: JsonObject = {};
   if (call.name === "combat" && action === "start" && after) {
-    const started = onStart(shadow, args, ctx, after, combat);
+    const started = onStart(shadow, args, ctx, after, combat, result.value);
     lines.push(ru ? "Линии боя (по умолчанию сервера из стат-блоков; ведущий может оспорить, сказав об этом — tactic, want, breaks в строке hp или combat plan):" : "The fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):", ...started.lines);
     value = started.value;
     state = readFight(shadow, after.encounterId);
@@ -583,7 +609,9 @@ function restWithBand(shadow: ShadowState, args: Args, ctx: FightContext, run: (
   const ru = lang(ctx) === "ru";
   const here = shadow.snapshot.publicState.current_location_id;
   const party = shadow.partyIds().map((id) => shadow.entity(id)).filter((row): row is NonNullable<typeof row> => !!row);
-  const band = fightBand({ party, placeId: here, onDungeonLevel: !!here && (ctx.dungeonLocations ?? []).includes(here), settlement: !!currentSettlement(shadow.snapshot) });
+  // MERGE_ROUND_3 seam 2: the rest's danger comes from the place's band where leveling runs (no flat 1-in-6 on the road).
+  const band = fightBand({ party, placeId: here, onDungeonLevel: !!here && (ctx.dungeonLocations ?? []).includes(here), settlement: !!currentSettlement(shadow.snapshot),
+    leveling: levelingBandInputOf(shadow, ctx.operationId) });
   if (band.restDanger <= 0) return run();
   const die = ctx.random(1, 7);
   const interrupted = die <= band.restDanger;

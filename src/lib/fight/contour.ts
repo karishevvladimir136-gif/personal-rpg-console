@@ -58,7 +58,8 @@ export function contourOf(block: FoeBlock, modelWords: readonly string[] = []): 
   let kind: ContourKind;
   if (mindless) kind = "mindless";
   else if (caster) kind = "caster";
-  else if (!s) kind = "plain";
+  // seam 3: a block with no scores whose weapon shoots (a crossbowman) keeps its range — it fights with what it carries
+  else if (!s) kind = block.ranged === true ? "sniper" : "plain";
   else if (s.dex > s.str) kind = s.con >= 12 ? "skirmisher" : "sniper";
   else kind = s.str >= 12 ? "brute" : "plain";
   const plan: Contour["plan"] = !s ? (mindless ? "instinct" : "unknown") : s.int <= 7 ? "instinct" : s.int <= 9 ? "plan" : s.int <= 13 ? "backup" : "adapts";
@@ -202,7 +203,9 @@ export function contourLine(names: readonly string[], block: FoeBlock, contour: 
   const targets = target ?? (contour.smartTargets ? TARGET_RULE[lang].smart : TARGET_RULE[lang].simple);
   const scavenger = contour.scavenger && contour.want !== "kill"
     ? (ru ? "; после убийства, если больше никого не видно, — обирает тело, а не гонится" : "; after a kill with no one else in sight it loots the body instead of pursuing") : "";
-  return `${head} [${tags}]: ${tactics.join("; ")}. ${ru ? "Хочет" : "Want"}: ${WANT_LINE[lang][contour.want]}. ${ru ? "Цели" : "Targets"}: ${targets}. ${ru ? "Слом" : "Breaks"}: ${breaksLine(block, contour, lang)}${scavenger}.`;
+  // seam 3: the weapon it fights with is the one on its body when it falls (LOOT_1's foe gear reads the same block)
+  const weapon = block.weapon ? (ru ? `; оружие: ${block.weapon} (оно же на теле)` : `; fights with: ${block.weapon} (the one on its body)`) : "";
+  return `${head} [${tags}]: ${tactics.join("; ")}${weapon}. ${ru ? "Хочет" : "Want"}: ${WANT_LINE[lang][contour.want]}. ${ru ? "Цели" : "Targets"}: ${targets}. ${ru ? "Слом" : "Breaks"}: ${breaksLine(block, contour, lang)}${scavenger}.`;
 }
 
 /** Part 2 item 7: the roles in one fight — three or more foes should carry at least two roles (brute + artillery,

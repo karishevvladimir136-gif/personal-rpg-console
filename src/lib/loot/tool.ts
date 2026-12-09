@@ -6,9 +6,10 @@
 // «gained» card). A rejected call returns the reason to the model; the turn goes on.
 import { ToolReject } from "../gameplay/dm-loop/shadow.ts";
 import { budgetAt, budgetLine, recordProgress } from "./budget.ts";
+import { levelingSourceOfShadow, lootProgress } from "./progress.ts";
 import { closeScopes, counts, ledgerCounts, nameKey, openPlaces, placesOf, SLOTS, thingsAt, type Ledger, type LootThing, type Scope, type Slot } from "./ledger.ts";
 import { emptyLootBase, type LootBase } from "./records.ts";
-import { foeGear } from "./foe-gear.ts";
+import { foeGear, type BlockSource } from "./foe-gear.ts";
 import type { Level } from "../live2d/dungeon/level.ts";
 import { parseSeedAnswer } from "./seed.ts";
 import type { SlotSpec } from "./slots.ts";
@@ -60,9 +61,10 @@ export function replayLoot(base: LootBase | null | undefined, receipts: readonly
 export function partyLevelOf(shadow: Pick<LootShadow, "snapshot" | "partyIds">): number {
   return Math.floor(partyProgressOf(shadow));
 }
-/** Item 2b (ii): the party's progress — the hero's level plus the XP share of the next when the record keeps XP. */
+/** Item 2b (ii): the party's progress — the hero's level plus the XP share of the next. MERGE_ROUND_3 seam 1: LEVELING_1's
+ * XP ladder where leveling runs (the shadow's record, so a fight's XP earlier in the turn counts); else the record's step. */
 export function partyProgressOf(shadow: Pick<LootShadow, "snapshot" | "partyIds">): number {
-  return recordProgress(shadow.snapshot.entities.find((row) => row.id === shadow.partyIds()[0]));
+  return lootProgress(levelingSourceOfShadow(shadow), shadow.snapshot.entities.find((row) => row.id === shadow.partyIds()[0]));
 }
 /** Where the party stands, and the place above it (a level's mine, a place's settlement). */
 function hereOf(shadow: LootShadow): { here: string | null; parent: string | null } {
@@ -281,12 +283,12 @@ export function namedOps(ledger: Ledger, narration: string, here: string | null,
  * party has left closed (their unfound things stop holding the budget; null: nothing changed, or the ledger was not read). */
 export function lootSave(base: LootBase | null | undefined, receipts: readonly Receipt[], narration: string,
   snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; detail?: unknown }[]; entities?: readonly { kind?: string; stats?: Record<string, unknown> | null; character_sheet?: unknown }[] },
-  turn: string | null, levels: readonly Level[] = []): { before: LootBase; after: Ledger } | null {
+  turn: string | null, levels: readonly Level[] = [], blocks: BlockSource | null = null): { before: LootBase; after: Ledger } | null {
   if (!base) return null;
   const here = snapshot.publicState.current_location_id;
   const replayed = replayLoot(base, receipts);
   const level = Math.max(1, Math.min(20, Math.floor(recordProgress(snapshot.entities?.find((row) => row.kind === "player")))));
-  const geared = levels.length ? foeGear(replayed, levels, level) ?? replayed : replayed;
+  const geared = levels.length ? foeGear(replayed, levels, level, blocks) ?? replayed : replayed;
   const named = applyOps(geared, namedOps(geared, narration, here, turn));
   const after = here ? closeScopes(named, openPlaces(placesOf(snapshot.locations), here), turn ?? "") : named;
   return after === base.ledger ? null : { before: base, after };

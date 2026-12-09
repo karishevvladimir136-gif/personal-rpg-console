@@ -6,14 +6,24 @@
 import type { JsonObject } from "../gameplay/contracts.ts";
 import type { ToolContext } from "../gameplay/dm-loop/execute.ts";
 import { ToolReject, type ShadowState } from "../gameplay/dm-loop/shadow.ts";
-import { bandAt, bandLevel } from "./bands.ts";
+import { bandAt } from "./bands.ts";
 import { checkFight, fightLine, refusalOf, type FoeIn } from "./budget.ts";
+import { fightBand, type LevelingBandInput } from "../fight/band.ts";
+import { currentSettlement } from "../gameplay/dm-loop/town-detail.ts";
 import { pushAward } from "./record.ts";
 import { earnedNote, progressIn, recordIn, writeRecord } from "./tool.ts";
-import { gameTurnOf, levelingOn, settleQuestBeats, xpFor } from "./progress.ts";
+import { gameTurnOf, levelingOn, liftToFloor, settleQuestBeats, xpFor } from "./progress.ts";
 
 type HpRow = { actorRef?: unknown; max?: unknown; ac?: unknown; cr?: unknown; homebrew?: unknown; attack?: unknown; dpr?: unknown; kind?: unknown };
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+/** MERGE_ROUND_3 seam 2: what FIGHT_FEEL_1's `fightBand()` reads from leveling — the record (with this turn's changes),
+ * the places and the party's earned level; null when leveling does not run here. */
+export function levelingBandInputOf(shadow: ShadowState, operationId: string): LevelingBandInput | null {
+  if (!levelingOn({ snapshot: shadow.snapshot, runtime: shadow.runtime })) return null;
+  const record = recordIn(shadow);
+  return { record, places: shadow.snapshot.locations as LevelingBandInput["places"], earned: progressIn(shadow, operationId, record).earned };
+}
 
 /** combat start: the budget check. Returns the line and the receipt's value (null when leveling does not run or no foe has a
  * row); throws the refusal when the fight is deadly beyond the factor and not deliberate. */
@@ -32,15 +42,19 @@ export function checkFightStart(shadow: ShadowState, args: Record<string, unknow
   const record = recordIn(shadow);
   const progress = progressIn(shadow, ctx.input.operationId, record);
   const held = bandAt(record, shadow.snapshot.locations, input.locationId);
-  const level = held ? bandLevel(held.band, progress.earned) : progress.earned;
-  const check = checkFight({ foes, bandLevel: level, partyLevel: progress.earned, partySize: party.size, deadlyFactor: record.deadlyFactor, deliberate: args.deliberate === true });
+  // MERGE_ROUND_3 seam 2: one band for both stages — FIGHT_FEEL_1's fightBand() filled from this record (the place's own
+  // band, the first visit's lock, the deadly factor); this check is the one rating, the one refusal, the one `deliberate`.
+  const band = fightBand({ party: shadow.partyIds().map((id) => shadow.entity(id)).filter((row): row is NonNullable<typeof row> => !!row), placeId: input.locationId,
+    settlement: !!currentSettlement(shadow.snapshot), leveling: { record, places: shadow.snapshot.locations as LevelingBandInput["places"], earned: progress.earned } });
+  const level = band.level;
+  const check = checkFight({ foes, bandLevel: level, partyLevel: progress.earned, partySize: party.size, deadlyFactor: band.deadlyFactor, deliberate: args.deliberate === true });
   if (check.refused) { const refusal = refusalOf(check, record.deadlyFactor); throw new ToolReject(refusal.reason, refusal.hint); }
   const line = `${fightLine(check)}${held ? "" : " (No band at this place: the party's level stands in for it.)"}`;
   if (check.counted.length) {
     record.fight = { encounterId: input.encounterId, foes: check.counted, rating: check.rating, bandLevel: level };
     writeRecord(shadow, record);
   }
-  return { line, value: { xp: check.xp, rating: check.rating, bandLevel: level, partySize: party.size, low: check.band.low, moderate: check.band.moderate, high: check.band.high,
+  return { line, value: { xp: check.xp, counted: check.counted.length, rating: check.rating, bandLevel: level, partySize: party.size, low: check.band.low, moderate: check.band.moderate, high: check.band.high,
     ...(check.deliberate ? { deliberate: true } : {}), ...(check.unrated.length ? { unrated: check.unrated } : {}), ...(check.strays.length ? { strays: check.strays } : {}) } };
 }
 
@@ -53,6 +67,8 @@ export function fightXpAtEnd(shadow: ShadowState, ctx: ToolContext, encounterId:
   const fight = record.fight;
   record.fight = null;
   const before = progressIn(shadow, ctx.input.operationId, record);
+  // MERGE_ROUND_3: XP counts from the earned level's floor (a hero whose sheet starts at level 3 starts at 900, not 0)
+  liftToFloor(record, before);
   const total = fight.foes.reduce((sum, row) => sum + row.xp, 0);
   const size = Math.max(1, shadow.partyIds().length);
   const share = outcome === "escape" ? 0 : Math.floor(total / size);

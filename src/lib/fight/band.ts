@@ -1,25 +1,35 @@
 // FIGHT_FEEL_1 Part 3 item 13 and Part 2 item 12: the band a fight is built against, and its budget.
 //
-// THE SEAM LEVELING_1 FILLS — `fightBand()`. LEVELING_1 (beside this stage, not merged) gives every place a band of its
-// own that locks on first visit, and checks `combat start` against the band's budget. Until it lands the band is the
-// party's level, taken here and nowhere else: every reader in src/lib/fight asks `fightBand()`. When LEVELING_1 merges,
-// `fightBand()` returns the place's band (its level, its budget, its encounter chance) and `source: "place"`; nothing
-// else in this folder changes. The XP budgets per character are the 2024 DMG's («XP Budget per Character», Low /
-// Moderate / High), as published; the deadly factor is the owner's to set (report, «Needs the owner»).
+// THE SEAM LEVELING_1 FILLS — `fightBand()` (filled in MERGE_ROUND_3, seam 2). Where leveling runs (a D&D 5e campaign
+// whose hero's sheet has a level) the band is the place's own from LEVELING_1's record (`bands.ts`): the villain's keep
+// stays level 10 whoever knocks; a planned range is the number its first visit locks (the party's earned level kept within
+// the range); a place with no band of its own takes its parent's, else the party's earned level. The deadly factor is the
+// record's (`lv_state`, the owner's 1.5 by default), and the rest's danger comes from the band: a dungeon level rolls (1–2
+// on a d6), a wild place with a band rolls (1 on a d6; 1–2 when its band is above the party), a settlement never does, and
+// a place with no band leaves the DM's «safe» standing — no flat 1-in-6. Elsewhere (another system) the band is the
+// party's own level, as FIGHT_FEEL_1 built it. The XP budgets per character are the 2024 DMG's («XP Budget per
+// Character», Low / Moderate / High), as published — the same table as LEVELING_1's `tables.ts`, so the two checks rate a
+// fight the same (and in play only one of them runs: hooks.ts takes LEVELING_1's rating from the start's receipt).
+import { bandAt, bandLevel } from "../leveling/bands.ts";
+import type { LevelingRecord } from "../leveling/record.ts";
 import { xpForCr } from "./stat-block.ts";
 
 export type Difficulty = "low" | "moderate" | "high";
 export type FightKind = "set-piece" | "road" | "boss";
 export type Band = {
-  /** The band's level (today: the party's — the mean of its members' levels, rounded). */
+  /** The band's level: the place's own (leveling), else the party's — the mean of its members' levels, rounded. */
   level: number;
-  /** Each character the budget counts (the hero and the companions with a level). */
+  /** Each character the budget counts (the hero and the companions with a level; at the place's level where it has a band). */
   characters: { name: string; level: number }[];
-  /** Where the band came from: «party» until LEVELING_1 fills the seam with the place's own band. */
+  /** Where the band came from: the place's own band (LEVELING_1's record), or the party's level. */
   source: "party" | "place";
   /** The chance a long rest here is interrupted, rolled once per rest (a d6 at or under it): 0 where it is safe. */
   restDanger: number;
+  /** «Deadly beyond the factor»: the leveling record's (the owner's), else DEADLY_FACTOR. */
+  deadlyFactor: number;
 };
+/** What the seam reads from LEVELING_1 when it runs: its record, the places (for a parent's band) and the party's earned level. */
+export type LevelingBandInput = { record: LevelingRecord; places: readonly { id: string; name: string; detail?: { parentId?: string } | null }[]; earned: number };
 
 /** The 2024 DMG's XP budget per character by level: [low, moderate, high]. */
 const BUDGET: readonly [number, number, number][] = [
@@ -39,16 +49,23 @@ const levelOf = (entity: PartyMember): number | null => {
 };
 
 /**
- * THE SEAM (LEVELING_1): the band of the fight at `placeId`. Today — the party's level; the rest danger only on a
- * dungeon level (a d6 at or under 2). Anywhere else the DM's own `safe` stands until the place's band names its
- * encounter chance (a settlement never rolls).
- * LEVELING_1 replaces the body with the place's band: `{ level: band.level, characters, source: "place", restDanger: band.encounterChance }`.
+ * THE SEAM (LEVELING_1, filled): the band of the fight at `placeId`. With `leveling` (a 5e campaign with a level on the
+ * hero's sheet): the place's own band, locked or about to lock, every character counted at its level, the record's deadly
+ * factor, the rest's danger from the band. Without it: the party's level; the rest danger only on a dungeon level.
  */
-export function fightBand(input: { party: readonly PartyMember[]; placeId?: string | null; onDungeonLevel?: boolean; settlement?: boolean }): Band {
-  const characters = input.party.flatMap((member) => { const level = levelOf(member); return level !== null ? [{ name: member.name, level }] : []; });
-  const level = characters.length ? Math.max(1, Math.round(characters.reduce((sum, row) => sum + row.level, 0) / characters.length)) : 1;
-  return { level, characters: characters.length ? characters : input.party.slice(0, 1).map((member) => ({ name: member.name, level })), source: "party",
-    restDanger: input.onDungeonLevel && !input.settlement ? 2 : 0 };
+export function fightBand(input: { party: readonly PartyMember[]; placeId?: string | null; onDungeonLevel?: boolean; settlement?: boolean; leveling?: LevelingBandInput | null }): Band {
+  const own = input.party.flatMap((member) => { const level = levelOf(member); return level !== null ? [{ name: member.name, level }] : []; });
+  if (input.leveling) {
+    const { record, places, earned } = input.leveling;
+    const held = bandAt(record, places as Parameters<typeof bandAt>[1], input.placeId ?? null);
+    const level = Math.max(1, Math.min(20, held ? bandLevel(held.band, earned) : earned));
+    const members = input.party.length ? input.party : [{ name: "the party" }];
+    const restDanger = input.settlement ? 0 : input.onDungeonLevel ? 2 : held ? (level > earned ? 2 : 1) : 0;
+    return { level, characters: members.map((member) => ({ name: member.name, level })), source: held ? "place" : "party", restDanger, deadlyFactor: record.deadlyFactor };
+  }
+  const level = own.length ? Math.max(1, Math.round(own.reduce((sum, row) => sum + row.level, 0) / own.length)) : 1;
+  return { level, characters: own.length ? own : input.party.slice(0, 1).map((member) => ({ name: member.name, level })), source: "party",
+    restDanger: input.onDungeonLevel && !input.settlement ? 2 : 0, deadlyFactor: DEADLY_FACTOR };
 }
 
 /** The band's budget for the whole party at each difficulty. */
@@ -75,7 +92,7 @@ export function checkBudget(band: Band, foes: readonly { name: string; xp: numbe
   }
   const difficulty: BudgetCheck["difficulty"] = xp <= budget.low ? "low" : xp <= budget.moderate ? "moderate" : xp <= budget.high ? "high" : "above high";
   const aimed = budgetDefault(kind);
-  const deadly = counted > 0 && xp > budget.high * DEADLY_FACTOR;
+  const deadly = counted > 0 && xp > budget.high * (band.deadlyFactor ?? DEADLY_FACTOR);
   const bossTooLow = kind === "boss" && counted > 0 && difficulty === "low";
   const levels = band.characters.map((row) => row.level).join(", ");
   const ru = lang === "ru";

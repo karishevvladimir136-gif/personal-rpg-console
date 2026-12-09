@@ -2,14 +2,20 @@
 // settlement's odd thing), what the party holds that wakes now, and the tier's budget in one line. Empty when the ledger
 // holds nothing here. DM-private: built only where the DM's private context is (never in the council or a public DTO).
 // Measured words.
-import { budgetAt, budgetLine, recordProgress } from "./budget.ts";
+import { budgetAt, budgetLine } from "./budget.ts";
+import { levelingSourceOf, lootProgress } from "./progress.ts";
+import type { JsonObject } from "../gameplay/contracts.ts";
 import { ledgerCounts, type LootThing } from "./ledger.ts";
 import type { LootBase } from "./records.ts";
 
 type Source = {
   loot?: LootBase | null;
   snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; name: string; detail?: unknown }[];
-    entities: readonly { id: string; kind?: string; stats?: Record<string, unknown> | null; character_sheet?: unknown }[]; settings: { values: { language?: string } } };
+    entities: readonly { id: string; kind?: string; stats?: Record<string, unknown> | null; character_sheet?: unknown }[]; settings: { values: { language?: string; rulesSystem?: unknown } };
+    quests?: readonly unknown[] };
+  /** MERGE_ROUND_3 seam 1: the private record and the turns — «owed» on leveling's XP ladder where it runs. */
+  privateState?: JsonObject | null;
+  runtime?: { turns?: readonly unknown[]; configuration?: { controlledEntityIds?: string[] } | null } | null;
 };
 const parentOf = (detail: unknown) => { const id = (detail as { parentId?: unknown } | null | undefined)?.parentId; return typeof id === "string" ? id : null; };
 
@@ -31,7 +37,7 @@ export function lootPart(source: Source): { text: string; dropped: string[]; use
   const lying = ledger.things.filter((row) => row.status !== "taken" && row.status !== "lost"
     && (row.where.levelId === here || row.where.placeId === here || (!!parent && row.where.placeId === parent && row.slot === "odd"))).slice(0, 12);
   const hero = source.snapshot.entities.find((row) => row.kind === "player");
-  const progress = recordProgress(hero), level = Math.floor(progress);
+  const progress = lootProgress(levelingSourceOf(source), hero), level = Math.floor(progress);
   const waking = ledger.things.filter((row) => row.status === "taken" && row.opens?.level && !row.woken && row.opens.level <= level);
   // the live run's Arcana ask: a held thing with story left had no line here, so the DM read the item and invented the
   // rest — a held thing whose pieces are not all told gets one short line (lore is how the next piece is told)

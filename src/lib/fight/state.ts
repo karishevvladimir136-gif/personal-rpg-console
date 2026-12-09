@@ -90,7 +90,7 @@ function parseBlock(v: unknown, name: string): FoeBlock {
     ranged: typeof b.ranged === "boolean" ? b.ranged : null, boss: b.boss === true,
     villainActions: Array.isArray(b.villainActions) ? b.villainActions.map((t) => str(t, 200)).filter(Boolean).slice(0, 3) : [],
     tactic: str(b.tactic, 240) || null, want: (WANTS as readonly string[]).includes(String(b.want)) ? b.want as Want : null,
-    breaks: str(b.breaks, 200) || null, role: (ROLES as readonly string[]).includes(String(b.role)) ? b.role as Role : null };
+    breaks: str(b.breaks, 200) || null, role: (ROLES as readonly string[]).includes(String(b.role)) ? b.role as Role : null, weapon: str(b.weapon, 30) || null };
 }
 
 export function parseFightState(raw: unknown): FightState | null {
