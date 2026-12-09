@@ -655,7 +655,13 @@ the caster, the wounded, the lantern-bearer; low → the nearest or the one who 
 interrupted, potions are counted, slots honest (already); **reinforcements and the alarm** — a second fight before
 the first ends. And on losing, from the owner's own rule («никакой безвыходности ради безвыходности»): **losing is
 not a party wipe** — capture, a thing lost, a companion carried off, a broken plan and a retreat — fail forward in
-combat, so the DM may hit for real because defeat is a turn of the story, not the campaign's end. Why ours cannot
+combat, so the DM may hit for real because defeat is a turn of the story, not the campaign's end. **And death stays possible** (the owner, 23:37: «но при этом и такое должно быть возможно») — otherwise
+the death saves are theatre and the reroll would not have been spent: the hero's death and the party's fall are
+honest outcomes; the DM never softens the dice or saves «for the story»; what decides the outcome is not the DM's
+wish but the circumstances — who is still standing, whether anyone can carry, whether the foe wants the hero alive
+(ransom, questions, the mine's captives — Ammann's «captured: surrender and wait») or simply finishes; the mindless
+and the hungry finish. The «no hopelessness» rule is about the scenario: the party always has tools and a way to
+avoid the end, never a promise that the end is cancelled when the way was not found. Why ours cannot
 be Mary Sue: the dice, the foes' HP, the reaction pause, and now the contour and morale all live on the server; the
 model only narrates and cannot talk the server round.
 
