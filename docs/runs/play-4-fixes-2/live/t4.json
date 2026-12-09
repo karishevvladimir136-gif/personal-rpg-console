@@ -1,0 +1,165 @@
+{
+ "id": "t4",
+ "input": "Hold on, I didn't mean for us to set off for the pit. My action was only to get back to the Patient Ann. Wenna told Pell she'd be first at the counter at the morning bell, and she wants that. Can we rewind to her reaching the boat at about 20:15, with the Ellen Fenn still at the steps?",
+ "mode": "ooc",
+ "operationId": "9fc219d2-e387-4009-a2bb-70d768a4950e",
+ "commit": "e6d35349",
+ "dry": false,
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 13846,
+ "pin": null,
+ "clock": {
+  "before": "day 2, 00:31",
+  "after": "day 1, 20:12"
+ },
+ "narration": "Taken back. The road to Gallow Pit, the walk through the town and Thorley's farm are undone. The clock, the places and the journal return to where they were before that turn. You are crouched at the head of the Office steps, just outside the window's light. The Ellen Fenn is tied at the iron ring below you with her stern board read, the Office door has just creaked open above you, and boots are on the top stair. It is a little past eight in the evening.\n\nThe message I received said you set out for the pit. I played it as written, and I should not have played Wenna and Dunne all the way up the road in one go. My mistake.\n\nFrom here, send your action as getting back to the Patient Ann. I'll play only the walk back along the dark edge, stop when you reach berth eleven, and leave the rest of the night to you. The door opening above you is happening now, so how Wenna moves off the steps may still need a quick check before she is clear. Your promise to Pell stands as it was: first at the counter at the morning bell.",
+ "words": 202,
+ "askedCheck": null,
+ "checks": [],
+ "changes": [],
+ "outOfGame": null,
+ "inSight": null,
+ "calls": [],
+ "diagnostics": [],
+ "failure": null,
+ "errors": [],
+ "cost": {
+  "requests": 1,
+  "usd": 0.127243,
+  "attributed": "each request to the turn running when it started",
+  "usage": [
+   {
+    "at": "2026-12-09T09:22:43.010Z",
+    "model": "anthropic/claude-opus-5.5",
+    "status": 200,
+    "usd": 0.127243,
+    "input": 7937,
+    "cacheWrite": 14927,
+    "cacheRead": 0,
+    "output": 1043,
+    "thinking": 606
+   }
+  ]
+ },
+ "answerOnRestoredTimeline": false,
+ "rewind": [
+  {
+   "note": "the night march up the Pit Road to Gallow Pit",
+   "done": {
+    "saveId": "eba38607-6a0f-44e7-bd9f-97bbbd882945",
+    "rewound": {
+     "note": "The player took back the turn «We set out for Gallow Pit now — the whole road — and go into the mine.», which told: «The poleman gets the next sack onto his shoulder and climbs the stair. Now nobody is on the steps or the wharf. Wenna gets up from behind the bollard and goes b…» (the night march up the Pit Road to Gallow Pit). It did not happen: the clock, the places, the journal and the things are as before it. If the party goes that way again, tell it fresh, in new words.",
+     "after": "f28effec-fa15-46b2-abe1-24ecdd2425ba",
+     "undone": "c8c3c159-3f7b-47dc-b3ac-a235591467bf"
+    },
+    "snapshot": {
+     "saves": [
+      {
+       "id": "b2258d78-aee7-4767-b783-3c5cbfa44570",
+       "kind": "safety",
+       "name": "Before load — 2026-12-09 09:22:42",
+       "createdAt": "2026-12-09T09:22:42.149+00:00",
+       "sceneTitle": "DM",
+       "timelineId": "417b7b26-b40d-45fe-9c42-94a4a20059e9",
+       "campaign_id": "c972fb03-74cc-4d6f-a1b4-b4dc3f354dfd",
+       "locationName": "Pit Road",
+       "sessionTitle": "Beginning",
+       "worldMinutes": 1471,
+       "pendingAction": false
+      },
+      {
+       "id": "6ce8da22-d103-45fb-94d2-bfd5da47995e",
+       "kind": "safety",
+       "name": "Before load — 2026-12-09 09:22:27",
+       "createdAt": "2026-12-09T09:22:27.908+00:00",
+       "sceneTitle": "DM",
+       "timelineId": "fe6dfd45-3db9-4dc2-a0e8-6c82a03dd1e8",
+       "campaign_id": "c972fb03-74cc-4d6f-a1b4-b4dc3f354dfd",
+       "locationName": "The Office Steps",
+       "sessionTitle": "Beginning",
+       "worldMinutes": 1214,
+       "pendingAction": false
+      },
+      {
+       "id": "e6367626-2e94-455e-b3b1-3cb904e98b4f",
+       "kind": "manual",
+       "name": "Evening at the steps",
+       "createdAt": "2026-12-09T09:21:15.607+00:00",
+       "sceneTitle": "DM",
+       "timelineId": "fe6dfd45-3db9-4dc2-a0e8-6c82a03dd1e8",
+       "campaign_id": "c972fb03-74cc-4d6f-a1b4-b4dc3f354dfd",
+       "locationName": "The Office Steps",
+       "sessionTitle": "Beginning",
+       "worldMinutes": 1212,
+       "pendingAction": false
+      }
+     ],
+     "policy": {
+      "autosave": "session",
+      "loadMode": "unrestricted",
+      "retention": 15
+     },
+     "revision": 14,
+     "timeline": {
+      "epoch": 3,
+      "timelineId": "3eea8bda-14d8-40b5-98fc-28a426e585ec"
+     },
+     "timelines": [
+      {
+       "id": "fe6dfd45-3db9-4dc2-a0e8-6c82a03dd1e8",
+       "label": "Main timeline",
+       "active": false,
+       "createdAt": "2026-12-09T09:20:28.951+00:00",
+       "updatedAt": "2026-12-09T09:22:27.908+00:00",
+       "forkSaveId": null,
+       "campaign_id": "c972fb03-74cc-4d6f-a1b4-b4dc3f354dfd",
+       "quickSaveId": null,
+       "locationName": "The Office Steps",
+       "worldMinutes": 1214,
+       "parentTimelineId": null
+      },
+      {
+       "id": "417b7b26-b40d-45fe-9c42-94a4a20059e9",
+       "label": "The playtest's turns 19–20",
+       "active": false,
+       "createdAt": "2026-12-09T09:22:27.908+00:00",
+       "updatedAt": "2026-12-09T09:22:42.149+00:00",
+       "forkSaveId": "e6367626-2e94-455e-b3b1-3cb904e98b4f",
+       "campaign_id": "c972fb03-74cc-4d6f-a1b4-b4dc3f354dfd",
+       "quickSaveId": null,
+       "locationName": "Pit Road",
+       "worldMinutes": 1471,
+       "parentTimelineId": "fe6dfd45-3db9-4dc2-a0e8-6c82a03dd1e8"
+      },
+      {
+       "id": "3eea8bda-14d8-40b5-98fc-28a426e585ec",
+       "label": "Taken back",
+       "active": true,
+       "createdAt": "2026-12-09T09:22:42.149+00:00",
+       "updatedAt": "2026-12-09T09:22:42.149+00:00",
+       "forkSaveId": "eba38607-6a0f-44e7-bd9f-97bbbd882945",
+       "campaign_id": "c972fb03-74cc-4d6f-a1b4-b4dc3f354dfd",
+       "quickSaveId": null,
+       "locationName": "The Office Steps",
+       "worldMinutes": 1212,
+       "parentTimelineId": "fe6dfd45-3db9-4dc2-a0e8-6c82a03dd1e8"
+      }
+     ],
+     "campaignId": "c972fb03-74cc-4d6f-a1b4-b4dc3f354dfd",
+     "runtimeRevision": 94
+    },
+    "requestId": "42593133-cb9a-46f1-aa38-185fa5daa8e7",
+    "timelineId": "3eea8bda-14d8-40b5-98fc-28a426e585ec",
+    "safetySaveId": "b2258d78-aee7-4767-b783-3c5cbfa44570"
+   }
+  }
+ ],
+ "window": {
+  "from": "2026-12-09T09:22:28.605Z",
+  "to": "2026-12-09T09:22:42.451Z",
+  "derived": "the record file's time less the turn's duration"
+ }
+}

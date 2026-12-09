@@ -1,0 +1,238 @@
+{
+ "id": "t3",
+ "input": "We set out for Gallow Pit now — the whole road — and go into the mine.",
+ "mode": "game",
+ "operationId": "d9c03407-b4fa-4a36-958e-89a730f0124d",
+ "commit": "e6d35349",
+ "dry": false,
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 72160,
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "clock": {
+  "before": "day 1, 20:12",
+  "after": "day 1, 20:14"
+ },
+ "narration": "The Office door stands open. The man in the dark coat is on the top step, holding the lamp out at arm's length. Its light runs down the stair and stops about a yard from your boots. The poleman is coming down below him, his shoulders empty.\n\n\"That's the last of them,\" the clerk says. \"Get her off the ring before the moon is up.\"\n\n\"Same again?\" the poleman asks.\n\n\"Three nights. Same ring. No lamp.\"\n\nThe poleman reaches the bottom step and bends to the iron ring to untie the line. He is close enough to touch, and his back is to you. The clerk is still on the top step with the lamp held out. He has not gone back inside. Ninety feet down the wharf, Dunne is low in the Patient Ann's well.",
+ "words": 136,
+ "askedCheck": null,
+ "checks": [],
+ "changes": [
+  {
+   "ok": true,
+   "tool": "advance_time",
+   "summary": "Time passes: 2 minutes"
+  },
+  {
+   "ok": true,
+   "tool": "quest",
+   "action": "update",
+   "summary": "Journal: “The unlit lighter at the iron ring” — Tonight, with the last sack delivered, the clerk told the poleman to get her off the ring before the moon is up, and set the next delivery: \"Three nights. Same ring. No lamp.\""
+  }
+ ],
+ "outOfGame": [
+  "Gallow Pit is a day's walk up the valley. If you leave tonight, you won't be at Pell's counter at the morning bell as you promised him. Do you still set out now, and how do you get away from these steps?"
+ ],
+ "inSight": [
+  {
+   "kind": "person",
+   "name": "The senior clerk in the dark coat",
+   "bearing": {
+    "feet": 10,
+    "direction": "n"
+   },
+   "entityId": "b6e4a6e8-a2ce-58f0-a227-1f1c35aeae31"
+  },
+  {
+   "kind": "light",
+   "name": "Lamp held out on the top step",
+   "bearing": {
+    "feet": 10,
+    "direction": "n"
+   }
+  },
+  {
+   "kind": "person",
+   "name": "The poleman of the unlit lighter",
+   "bearing": {
+    "feet": 5,
+    "direction": "s"
+   },
+   "entityId": "7c74cd06-79eb-5c0c-9784-a34e682c5028"
+  },
+  {
+   "kind": "boat",
+   "name": "The black lighter at the iron ring, unloaded",
+   "bearing": {
+    "feet": 10,
+    "direction": "s"
+   }
+  },
+  {
+   "kind": "person",
+   "name": "Dunne Harrow",
+   "bearing": {
+    "feet": 90,
+    "direction": "w"
+   },
+   "entityId": "a5ed03f3-1715-5ff3-b3dd-039f6f0fc519"
+  }
+ ],
+ "calls": [
+  {
+   "name": "advance_time",
+   "id": "toolu_01QLYfEMEWzUzSMBMYykNZ4H",
+   "ok": true,
+   "player": "Time passes: 2 minutes",
+   "arguments": {
+    "reason": "Wenna crouches outside the lamplight while the clerk and the poleman finish the night's delivery.",
+    "minutes": 2
+   }
+  },
+  {
+   "name": "upsert_character",
+   "id": "toolu_01Dwk7WRrzXrxyPVzHrNJ9RZ",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "id": "toolu_018XNVgNmYp51bGR6JYX9j3m",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "id": "toolu_012ezd8fQobk2j96SqVmEB3s",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "id": "toolu_01LqcDjk9VkmXzgNDBRAwkqG",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "id": "toolu_01A8GQP6ei1Cw4fUGCvJfMD3",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "id": "toolu_016Cb1cBKHhvivw5rvV3zPHS",
+   "ok": true,
+   "player": "Journal: “The unlit lighter at the iron ring” — Tonight, with the last sack delivered, the clerk told the poleman to get her off the ring before the moon is up, and set the next delivery: \"Three nights. Same ring. No lamp.\""
+  },
+  {
+   "name": "finish_turn",
+   "id": "toolu_01BKSmbwuzUQBZQ1mAGpqZYb",
+   "ok": true,
+   "arguments": {
+    "choice": {
+     "options": [
+      "Set out for Gallow Pit tonight",
+      "Stay and keep the morning-bell promise"
+     ]
+    },
+    "inSight": [
+     {
+      "kind": "person",
+      "name": "The senior clerk in the dark coat",
+      "moving": false,
+      "bearing": "n 10"
+     },
+     {
+      "kind": "light",
+      "name": "Lamp held out on the top step",
+      "moving": false,
+      "bearing": "n 10"
+     },
+     {
+      "kind": "person",
+      "name": "The poleman of the unlit lighter",
+      "moving": false,
+      "bearing": "s 5"
+     },
+     {
+      "kind": "boat",
+      "name": "The black lighter at the iron ring, unloaded",
+      "moving": false,
+      "bearing": "s 10"
+     },
+     {
+      "kind": "person",
+      "name": "Dunne Harrow",
+      "moving": false,
+      "bearing": "w 90"
+     }
+    ],
+    "spotlight": [
+     "b6e4a6e8-a2ce-58f0-a227-1f1c35aeae31",
+     "7c74cd06-79eb-5c0c-9784-a34e682c5028"
+    ],
+    "sceneKinds": [
+     "exploration"
+    ],
+    "threadRefs": [
+     "4116d00f-584f-5203-960f-b02ad423a84c",
+     "79991be6-a23f-5bb3-9d51-a4b05230b35b",
+     "ea9b4e80-6007-5b0c-a9e5-da9f18bb2905"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "tense"
+  }
+ ],
+ "failure": null,
+ "errors": [],
+ "cost": {
+  "requests": 2,
+  "usd": 0.255409,
+  "attributed": "each request to the turn running when it started",
+  "usage": [
+   {
+    "at": "2026-12-09T09:21:50.400Z",
+    "model": "anthropic/claude-opus-5.5",
+    "status": 200,
+    "usd": 0.126547,
+    "input": 4,
+    "cacheWrite": 11769,
+    "cacheRead": 18231,
+    "output": 3202,
+    "thinking": 2361
+   },
+   {
+    "at": "2026-12-09T09:22:28.705Z",
+    "model": "anthropic/claude-opus-5.5",
+    "status": 200,
+    "usd": 0.128862,
+    "input": 4,
+    "cacheWrite": 12715,
+    "cacheRead": 27656,
+    "output": 2987,
+    "thinking": 938
+   }
+  ]
+ },
+ "window": {
+  "from": "2026-12-09T09:21:15.679Z",
+  "to": "2026-12-09T09:22:27.839Z",
+  "derived": "the record file's time less the turn's duration"
+ }
+}

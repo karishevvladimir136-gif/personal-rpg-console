@@ -1,0 +1,61 @@
+{
+ "id": "a",
+ "input": "🎲 Stealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you",
+ "laid": "narration scripted ($0); the roll is the server's",
+ "checks": [
+  {
+   "dc": 13,
+   "id": "a8663623-b105-5553-99cf-fbfd5784e6f4",
+   "dice": [
+    12
+   ],
+   "kept": 12,
+   "kind": "skill",
+   "total": 16,
+   "reason": "Stealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you",
+   "actorId": "8032f0a5-693d-5b67-afdb-c76f1bb51948",
+   "addends": [
+    {
+     "kind": "sheet",
+     "basis": "sheet: Stealth +2",
+     "value": 2,
+     "source": "Stealth"
+    },
+    {
+     "kind": "fiction",
+     "value": 2,
+     "source": "moving while the poleman climbs under a sack"
+    }
+   ],
+   "bonuses": [
+    {
+     "value": 2,
+     "source": "moving while the poleman climbs under a sack"
+    }
+   ],
+   "success": true,
+   "modifier": 4,
+   "resolved": true,
+   "actorName": "Wenna Corr",
+   "advantage": "normal",
+   "canReroll": false,
+   "difficulty": "hard",
+   "rollNumber": 1,
+   "interactive": true
+  }
+ ],
+ "changes": [
+  {
+   "at": 0,
+   "ok": true,
+   "tool": "roll",
+   "summary": "Stealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you: 16 vs 13 — success"
+  },
+  {
+   "ok": true,
+   "tool": "move_party",
+   "summary": "Travel: The Office Steps (2 minutes)"
+  }
+ ],
+ "narration": "You keep to the shadow of the bollards all the way along the wharf. Nobody looks out. At the head of the steps you crouch just past where the yellow light ends; the black lighter's stern is right below you. The board says *Ellen Fenn*, and under the name a fish-hook inside a ring is cut into the wood: the Fenn family's mark. Then the Office door creaks open above you, and boots scrape on the top stair."
+}

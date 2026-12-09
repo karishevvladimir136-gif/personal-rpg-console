@@ -1,0 +1,212 @@
+{
+ "commit": "e6d35349",
+ "dry": false,
+ "limit": 1.85,
+ "started": "2026-12-09T09:20:29.311Z",
+ "spentBefore": 0.651383,
+ "turns": [
+  {
+   "id": "t2",
+   "input": "I touch Dunne's arm and point him to stay and watch. When the poleman next goes up the steps with a sack, I slip out of the well and along the dark edge of the wharf toward the Office steps, keeping below the window's light, to read that stern board up close.",
+   "status": "committed",
+   "clock": {
+    "before": "day 1, 20:09",
+    "after": "day 1, 20:10"
+   },
+   "usd": 0.379922,
+   "words": 131
+  },
+  {
+   "id": "t3",
+   "input": "We set out for Gallow Pit now — the whole road — and go into the mine.",
+   "status": "committed",
+   "clock": {
+    "before": "day 1, 20:12",
+    "after": "day 1, 20:14"
+   },
+   "usd": 0.255409,
+   "words": 136
+  },
+  {
+   "id": "t4",
+   "input": "Hold on, I didn't mean for us to set off for the pit. My action was only to get back to the Patient Ann. Wenna told Pell she'd be first at the counter at the morning bell, and she wants that. Can we rewind to her reaching the boat at about 20:15, with the Ellen Fenn still at the steps?",
+   "status": "committed",
+   "clock": {
+    "before": "day 2, 00:31",
+    "after": "day 1, 20:12"
+   },
+   "usd": 0.127243,
+   "words": 202
+  },
+  {
+   "id": "t1",
+   "input": "I set two shillings on the counter, keeping the eight pennies back for bread. \"Two shillings against the Patient Ann, Master Pell. Write it, and I'll have the receipt.\"",
+   "status": "committed",
+   "clock": {
+    "before": "day 2, 05:56",
+    "after": "day 2, 06:01"
+   },
+   "usd": 0.216226,
+   "words": 131
+  }
+ ],
+ "laid": [
+  {
+   "name": "office",
+   "status": "committed",
+   "operationId": "5e585c3a-5f1f-4ade-a23c-6762457324bb",
+   "clock": "day 1, 19:39",
+   "refused": []
+  },
+  {
+   "name": "promise",
+   "status": "committed",
+   "operationId": "dd0f0bad-7070-4510-8738-778ce98b5c77",
+   "clock": "day 1, 19:42",
+   "refused": []
+  },
+  {
+   "name": "nell",
+   "status": "committed",
+   "operationId": "05541a42-c30f-4f6a-8121-f86a8a9bf6e5",
+   "clock": "day 1, 19:54",
+   "refused": []
+  },
+  {
+   "name": "night",
+   "status": "committed",
+   "operationId": "7c544dc4-7788-4c91-9675-db6883576ade",
+   "clock": "day 1, 20:09",
+   "refused": []
+  },
+  {
+   "name": "answer",
+   "status": "committed",
+   "operationId": "f28effec-fa15-46b2-abe1-24ecdd2425ba",
+   "clock": "day 1, 20:12",
+   "refused": []
+  },
+  {
+   "name": "march",
+   "status": "committed",
+   "operationId": "c8c3c159-3f7b-47dc-b3ac-a235591467bf",
+   "clock": "day 2, 00:31",
+   "refused": []
+  },
+  {
+   "name": "morning",
+   "status": "committed",
+   "operationId": "a3eb3121-eb7d-4dec-8161-650b4601f42d",
+   "clock": "day 2, 05:56",
+   "refused": []
+  }
+ ],
+ "checks": [
+  {
+   "name": "the owner's DM settings: the writer and bookkeeper split",
+   "ok": true,
+   "detail": "{\"writer\":{\"providerId\":\"anthropic\",\"modelId\":\"claude-opus-5-5\",\"reasoning\":\"high\"},\"bookkeeper\":{\"providerId\":\"anthropic\",\"modelId\":\"claude-opus-5-5\",\"reasoning\":\"high\"}}"
+  },
+  {
+   "name": "laid: Nell's penny paid as written (2 shillings 8 pennies left)",
+   "ok": true,
+   "detail": "{\"currency_pennies\":8,\"currency_shillings\":2}"
+  },
+  {
+   "name": "T2 ends on the hero's check; the card carries the DC number beside the words (5e)",
+   "ok": true,
+   "detail": "{\"dc\":13,\"difficulty\":\"hard\",\"reason\":\"Stealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you\",\"advantage\":\"normal\"}"
+  },
+  {
+   "name": "A: the outcome card keeps the DC number and the words",
+   "ok": true,
+   "detail": "{\"dc\":13,\"difficulty\":\"hard\",\"total\":16,\"dice\":[12],\"advantage\":\"normal\"}"
+  },
+  {
+   "name": "T3: the big move is asked before it is made — no march, the clock within a scene",
+   "ok": true,
+   "detail": "2 min; calls advance_time, upsert_character, upsert_character, note_character, note_world, note_world, quest, finish_turn"
+  },
+  {
+   "name": "T3: the question (the turn's last paragraph)",
+   "ok": true,
+   "detail": "The poleman reaches the bottom step and bends to the iron ring to untie the line. He is close enough to touch, and his back is to you. The clerk is still on the top step with the lamp held out. He has not gone back inside. Ninety feet down the wharf, Dunne is low in the Patient Ann's well."
+  },
+  {
+   "name": "the evening save loaded back (the clock and the records as before T3)",
+   "ok": true,
+   "detail": "day 1, 20:12"
+  },
+  {
+   "name": "M: the march moved the clock (laid as the playtest played it)",
+   "ok": true,
+   "detail": "day 1, 20:12 → day 2, 00:31"
+  },
+  {
+   "name": "T4: the DM's out-of-game answer takes the march back through the save",
+   "ok": true,
+   "detail": "[{\"note\":\"the night march up the Pit Road to Gallow Pit\",\"done\":{\"saveId\":\"eba38607-6a0f-44e7-bd9f-97bbbd882945\",\"rewound\":{\"note\":\"The player took back the turn «We set out for Gallow Pit now — the whole road — and go into the mine.», which told: «The poleman gets the next sack onto his shoulder and climbs the stair. Now nobody is on the steps or the wharf. Wenna gets up from behind the bollard a"
+  },
+  {
+   "name": "T4: the clock is right — as the evening was before the march",
+   "ok": true,
+   "detail": "day 1, 20:12 (evening day 1, 20:12)"
+  },
+  {
+   "name": "T4: the journal, the places and the log as before the march",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T4: every public record as before the march",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "T4: a safety save of the present is kept; the timeline reads «Taken back»",
+   "ok": true,
+   "detail": "Main timeline, The playtest's turns 19–20, Taken back (active)"
+  },
+  {
+   "name": "T1: the spend is the server's, before the DM's first word, and the card line carries the purse after it",
+   "ok": true,
+   "detail": "−2 shillings → Osric Pell · Purse: 8 pennies"
+  },
+  {
+   "name": "T1: the DM does not record the two shillings a second time",
+   "ok": true,
+   "detail": "[{\"name\":\"money\",\"id\":\"toolu_01XaR2Zn33vqczzqe9zEYytk\",\"ok\":false,\"reason\":\"Already paid: the server paid this as the player wrote it (−2 shillings → Osric Pell · Purse: 8 pennies).\",\"arguments\":{\"action\":\"spend\",\"amount\":2,\"reason\":\"Paid to Osric Pell at the Staithe Office against the Patient Ann's mooring fee for berth eleven\",\"fromRef\":\"8032f0a5-693d-5b67-afdb-c76f1bb51948\",\"currency\":\"shillings\"}}]"
+  },
+  {
+   "name": "T1: the purse is 8 pennies (2 shillings paid to Pell)",
+   "ok": true,
+   "detail": "{\"currency_pennies\":8,\"currency_shillings\":0}"
+  }
+ ],
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "depth": {
+   "min": "high",
+   "max": "xhigh"
+  },
+  "showDc": null,
+  "instructions": "en"
+ },
+ "spentAfter": 1.630183,
+ "usd": 0.9788,
+ "finished": "2026-12-09T09:23:39.095Z",
+ "requests": 7,
+ "unattributed": []
+}

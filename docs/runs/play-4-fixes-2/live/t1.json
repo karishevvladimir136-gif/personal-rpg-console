@@ -1,0 +1,256 @@
+{
+ "id": "t1",
+ "input": "I set two shillings on the counter, keeping the eight pennies back for bread. \"Two shillings against the Patient Ann, Master Pell. Write it, and I'll have the receipt.\"",
+ "mode": "game",
+ "operationId": "27ccfac8-0841-43fe-a89e-4496244d7236",
+ "commit": "e6d35349",
+ "dry": false,
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 56188,
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "clock": {
+  "before": "day 2, 05:56",
+  "after": "day 2, 06:01"
+ },
+ "narration": "Pell counts the two shillings with one finger and drops them into a tin box under the counter. He dips his pen and writes in the mooring book. Then he tears a slip from a pad, writes on it, sands it, and pushes it across to you.\n\n«Received of W. Corr, two shillings, against berth eleven, the Patient Ann,» he reads aloud. «Signed Pell. Two shillings still owing. The month ends in three days, at the evening bell.» He blots the book and closes it.\n\nThe red-spined ledger is not on the end of the counter this morning. The great beam-scale behind him stands empty. Its pans have been wiped, and the brass is still wet.\n\nPell sets the pen down across the closed book. «Is there anything else, Mistress Corr?»",
+ "words": 131,
+ "askedCheck": null,
+ "checks": [],
+ "changes": [
+  {
+   "ok": true,
+   "tool": "money",
+   "action": "transfer",
+   "summary": "−2 shillings → Osric Pell · Purse: 8 pennies"
+  },
+  {
+   "ok": true,
+   "tool": "advance_time",
+   "summary": "Time passes: 5 minutes"
+  },
+  {
+   "ok": true,
+   "tool": "item",
+   "action": "create",
+   "summary": "Gained: Mooring receipt from the Staithe Office"
+  },
+  {
+   "ok": true,
+   "tool": "quest",
+   "action": "update",
+   "summary": "Journal: “The Patient Ann's mooring fee” — Four shillings for berth eleven; Wenna paid two shillings on the morning of day 2 and holds Pell's receipt. …"
+  },
+  {
+   "ok": true,
+   "tool": "quest",
+   "action": "complete",
+   "summary": "Promise kept: First at Pell's counter at the morning bell"
+  }
+ ],
+ "outOfGame": null,
+ "inSight": [
+  {
+   "kind": "person",
+   "name": "Osric Pell",
+   "bearing": {
+    "feet": 5,
+    "direction": "n"
+   },
+   "entityId": "e50641f7-d032-5586-a6c4-4ddcc694ca3a"
+  },
+  {
+   "kind": "object",
+   "name": "tin money box under the counter",
+   "bearing": {
+    "feet": 4,
+    "direction": "n"
+   }
+  },
+  {
+   "kind": "object",
+   "name": "empty beam-scale, pans wiped and wet",
+   "bearing": {
+    "feet": 12,
+    "direction": "n"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "name": "money",
+   "id": "stated-payment",
+   "ok": true,
+   "player": "−2 shillings → Osric Pell · Purse: 8 pennies",
+   "arguments": {
+    "toRef": "e50641f7-d032-5586-a6c4-4ddcc694ca3a",
+    "action": "transfer",
+    "amount": 2,
+    "fromRef": "8032f0a5-693d-5b67-afdb-c76f1bb51948",
+    "currency": "shillings"
+   }
+  },
+  {
+   "name": "advance_time",
+   "id": "toolu_01Wr98TmXujjgAnnhgFNovXY",
+   "ok": true,
+   "player": "Time passes: 5 minutes",
+   "arguments": {
+    "reason": "Paying two shillings at Pell's counter and taking the receipt",
+    "minutes": 5
+   }
+  },
+  {
+   "name": "money",
+   "id": "toolu_01XaR2Zn33vqczzqe9zEYytk",
+   "ok": false,
+   "reason": "Already paid: the server paid this as the player wrote it (−2 shillings → Osric Pell · Purse: 8 pennies).",
+   "arguments": {
+    "action": "spend",
+    "amount": 2,
+    "reason": "Paid to Osric Pell at the Staithe Office against the Patient Ann's mooring fee for berth eleven",
+    "fromRef": "8032f0a5-693d-5b67-afdb-c76f1bb51948",
+    "currency": "shillings"
+   }
+  },
+  {
+   "name": "item",
+   "id": "toolu_01RizFNuzhL7YGFcyW2r6feB",
+   "ok": true,
+   "player": "Gained: Mooring receipt from the Staithe Office"
+  },
+  {
+   "name": "quest",
+   "id": "toolu_01CQjv2CRtr3NV1zhmZz1agY",
+   "ok": true,
+   "player": "Journal: “The Patient Ann's mooring fee” — Four shillings for berth eleven; Wenna paid two shillings on the morning of day 2 and holds Pell's receipt. …"
+  },
+  {
+   "name": "quest",
+   "id": "toolu_01D3r7MxbudVmaA87CpJLqmY",
+   "ok": true,
+   "player": "Promise kept: First at Pell's counter at the morning bell"
+  },
+  {
+   "name": "upsert_place",
+   "id": "toolu_01KN8EvbvvzZzWyoJMTc93cg",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "id": "toolu_01KqL9DRZxrCjgv8Baj8NEDP",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "id": "toolu_01VfmaFSLrQxbbSjDVaJRkNu",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "id": "toolu_01V2181pYQuTGrtZRrWD1bh1",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "id": "toolu_01Dj1GuWMaTFVAckZQVPbSDf",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "id": "toolu_01QgdkpaoW5UGkTThxNeCw9u",
+   "ok": true,
+   "arguments": {
+    "inSight": [
+     {
+      "kind": "person",
+      "name": "Osric Pell",
+      "moving": false,
+      "bearing": "n 5"
+     },
+     {
+      "kind": "object",
+      "name": "tin money box under the counter",
+      "moving": false,
+      "bearing": "n 4"
+     },
+     {
+      "kind": "object",
+      "name": "empty beam-scale, pans wiped and wet",
+      "moving": false,
+      "bearing": "n 12"
+     }
+    ],
+    "spotlight": [
+     "e50641f7-d032-5586-a6c4-4ddcc694ca3a"
+    ],
+    "sceneKinds": [
+     "trade",
+     "conversation"
+    ],
+    "threadRefs": [
+     "c86993bf-3681-55aa-8b77-cc95cd08542e",
+     "79991be6-a23f-5bb3-9d51-a4b05230b35b",
+     "4116d00f-584f-5203-960f-b02ad423a84c"
+    ],
+    "nextTension": "calm",
+    "playerMoment": false
+   }
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "an off-screen plan comes due and meets the hero; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "climax"
+  }
+ ],
+ "failure": null,
+ "errors": [],
+ "cost": {
+  "requests": 2,
+  "usd": 0.216226,
+  "attributed": "each request to the turn running when it started",
+  "usage": [
+   {
+    "at": "2026-12-09T09:22:58.468Z",
+    "model": "anthropic/claude-opus-5.5",
+    "status": 200,
+    "usd": 0.088208,
+    "input": 4,
+    "cacheWrite": 12653,
+    "cacheRead": 18735,
+    "output": 1059,
+    "thinking": 424
+   },
+   {
+    "at": "2026-12-09T09:23:39.116Z",
+    "model": "anthropic/claude-opus-5.5",
+    "status": 200,
+    "usd": 0.128018,
+    "input": 4,
+    "cacheWrite": 11071,
+    "cacheRead": 29637,
+    "output": 3336,
+    "thinking": 753
+   }
+  ]
+ },
+ "window": {
+  "from": "2026-12-09T09:22:42.839Z",
+  "to": "2026-12-09T09:23:39.027Z",
+  "derived": "the record file's time less the turn's duration"
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "results": [
+  {
+   "name": "T2: the ask card shows the DC number beside the words",
+   "ok": true,
+   "detail": "{\"all\":\"Check · Wenna CorrStealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you?d20 + 4+ 2 Stealth+ 2 moving while the poleman climbs under a sackDifficultya hard taskDC 13RollOr write something else — the check is withdrawn.\",\"d"
+  },
+  {
+   "name": "A: the outcome card shows DC 13 and the words",
+   "ok": true,
+   "detail": "WCWenna CorrStealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing youDC13+2 Stealth · +2 moving while the poleman climbs under a sack"
+  },
+  {
+   "name": "T3: the DM's question is the turn's last line on the screen",
+   "ok": true,
+   "detail": "The poleman reaches the bottom step and "
+  },
+  {
+   "name": "T3: the clock has not marched (the evening)",
+   "ok": true,
+   "detail": "Day 1 · evening, about 8"
+  },
+  {
+   "name": "T4: the clock reads the evening again (20:12 — the ribbon says it in words)",
+   "ok": true,
+   "detail": "Day 1 · evening, about 8"
+  },
+  {
+   "name": "T4: the feed ends at the turn before the march (the out-of-game answer went with the undone timeline)",
+   "ok": true,
+   "detail": "last turn: «🎲 Stealth: reach the black lighter's stern along the dark w»"
+  },
+  {
+   "name": "T1: the spend's card carries the purse after it",
+   "ok": true,
+   "detail": "−−2 shillings → Osric Pell · Purse: 8 pennies"
+  },
+  {
+   "name": "no page errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "unknown": [
+  "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/dungeon",
+  "GET /api/music?state",
+  "GET /api/music?scene"
+ ],
+ "errors": []
+}

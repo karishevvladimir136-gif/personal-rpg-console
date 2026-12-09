@@ -1,0 +1,276 @@
+{
+ "id": "t2",
+ "input": "I touch Dunne's arm and point him to stay and watch. When the poleman next goes up the steps with a sack, I slip out of the well and along the dark edge of the wharf toward the Office steps, keeping below the window's light, to read that stern board up close.",
+ "mode": "game",
+ "operationId": "f23bc62c-5c68-48a3-b6d2-c8404c928336",
+ "commit": "e6d35349",
+ "dry": false,
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 43896,
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "clock": {
+  "before": "day 1, 20:09",
+  "after": "day 1, 20:10"
+ },
+ "narration": "Dunne looks at your hand on his arm and nods once. He stays low in the well.\n\nThe poleman comes back down the steps with nothing on his shoulder. He hauls the next sack from under the tarpaulin, sets his feet, and starts up again, slowly, bent under the weight. You climb over the gunwale onto the wharf stones and move toward the Office, keeping close to the edge, where the stone drops to the water. It is about ninety feet. The window's yellow light lies across the top of the steps. Below it the wharf edge is black. Inside the window you can see the man in the dark coat at the beam-scale, with his back half turned to the glass. The poleman's boots scrape on the steps above you.",
+ "words": 131,
+ "askedCheck": {
+  "dc": 13,
+  "id": "3fcd1155-36c8-547b-a7cf-a9373cb865ec",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Stealth",
+   "reason": "Stealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you",
+   "bonuses": [
+    {
+     "value": 2,
+     "source": "moving while the poleman climbs under a sack"
+    }
+   ],
+   "formula": "1d20",
+   "actorRef": "8032f0a5-693d-5b67-afdb-c76f1bb51948",
+   "difficulty": "hard",
+   "visibility": "player"
+  },
+  "skill": "Stealth",
+  "reason": "Stealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you",
+  "actorId": "8032f0a5-693d-5b67-afdb-c76f1bb51948",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Stealth +2",
+    "value": 2,
+    "source": "Stealth"
+   },
+   {
+    "kind": "fiction",
+    "value": 2,
+    "source": "moving while the poleman climbs under a sack"
+   }
+  ],
+  "modifier": 4,
+  "actorName": "Wenna Corr",
+  "advantage": "normal",
+  "difficulty": "hard",
+  "advantageReason": null
+ },
+ "checks": [],
+ "changes": [
+  {
+   "ok": true,
+   "tool": "advance_time",
+   "summary": "Time passes: 1 minute"
+  },
+  {
+   "ok": true,
+   "tool": "quest",
+   "action": "create",
+   "summary": "Lead: The unlit lighter at the iron ring"
+  }
+ ],
+ "outOfGame": null,
+ "inSight": [
+  {
+   "kind": "boat",
+   "name": "The black lighter at the iron ring, tarp over her stern board",
+   "bearing": {
+    "feet": 85,
+    "direction": "n"
+   }
+  },
+  {
+   "kind": "person",
+   "name": "The poleman of the unlit lighter",
+   "moving": true,
+   "bearing": {
+    "feet": 88,
+    "direction": "n"
+   },
+   "entityId": "7c74cd06-79eb-5c0c-9784-a34e682c5028"
+  },
+  {
+   "kind": "person",
+   "name": "The senior clerk in the dark coat",
+   "bearing": {
+    "feet": 95,
+    "direction": "n"
+   },
+   "entityId": "b6e4a6e8-a2ce-58f0-a227-1f1c35aeae31"
+  },
+  {
+   "kind": "person",
+   "name": "Dunne Harrow",
+   "bearing": {
+    "feet": 5,
+    "direction": "s"
+   },
+   "entityId": "a5ed03f3-1715-5ff3-b3dd-039f6f0fc519"
+  },
+  {
+   "kind": "light",
+   "name": "The Office window's yellow light",
+   "bearing": {
+    "feet": 92,
+    "direction": "n"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "name": "ask_check",
+   "id": "toolu_01WHxMsPTrJFn9SkrsasDk7Y",
+   "ok": true,
+   "arguments": {
+    "kind": "skill",
+    "skill": "Stealth",
+    "reason": "Stealth: reach the black lighter's stern along the dark wharf edge without the poleman or the clerk at the window seeing you",
+    "bonuses": [
+     {
+      "value": 2,
+      "source": "moving while the poleman climbs under a sack"
+     }
+    ],
+    "actorRef": "Wenna Corr",
+    "difficulty": "hard"
+   }
+  },
+  {
+   "name": "advance_time",
+   "id": "toolu_01DSfHDhVs55xx2UjdZwJkPW",
+   "ok": true,
+   "player": "Time passes: 1 minute",
+   "arguments": {
+    "reason": "Wenna slips from the well and along the dark wharf edge toward the Office steps.",
+    "minutes": 1
+   }
+  },
+  {
+   "name": "note_world",
+   "id": "toolu_01MJf7Tyz41AmnzsaQUFywZE",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "id": "toolu_01HEnaaA6vkicXWxABWcU975",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "id": "toolu_017nrdfzA77KcE9oJ7113ATB",
+   "ok": true,
+   "player": "Lead: The unlit lighter at the iron ring"
+  },
+  {
+   "name": "upsert_character",
+   "id": "toolu_01GZmAQ22sDgBz92WDABQWAp",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "id": "toolu_01Y1Y8gcscbz61rpevgf191A",
+   "ok": true,
+   "arguments": {
+    "inSight": [
+     {
+      "kind": "boat",
+      "name": "The black lighter at the iron ring, tarp over her stern board",
+      "moving": false,
+      "bearing": "n 85"
+     },
+     {
+      "kind": "person",
+      "name": "The poleman of the unlit lighter",
+      "moving": true,
+      "bearing": "n 88"
+     },
+     {
+      "kind": "person",
+      "name": "The senior clerk in the dark coat",
+      "moving": false,
+      "bearing": "n 95"
+     },
+     {
+      "kind": "person",
+      "name": "Dunne Harrow",
+      "moving": false,
+      "bearing": "s 5"
+     },
+     {
+      "kind": "light",
+      "name": "The Office window's yellow light",
+      "moving": false,
+      "bearing": "n 92"
+     }
+    ],
+    "spotlight": [
+     "8032f0a5-693d-5b67-afdb-c76f1bb51948"
+    ],
+    "sceneKinds": [
+     "exploration"
+    ],
+    "threadRefs": [
+     "ea9b4e80-6007-5b0c-a9e5-da9f18bb2905"
+    ],
+    "nextTension": "tense",
+    "playerMoment": false
+   }
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "DM hint: tense; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "tense"
+  }
+ ],
+ "failure": null,
+ "errors": [],
+ "cost": {
+  "requests": 2,
+  "usd": 0.379922,
+  "attributed": "each request to the turn running when it started",
+  "usage": [
+   {
+    "at": "2026-12-09T09:20:49.808Z",
+    "model": "anthropic/claude-opus-5.5",
+    "status": 200,
+    "usd": 0.156071,
+    "input": 4,
+    "cacheWrite": 26423,
+    "cacheRead": 0,
+    "output": 1197,
+    "thinking": 413
+   },
+   {
+    "at": "2026-12-09T09:21:15.898Z",
+    "model": "anthropic/claude-opus-5.5",
+    "status": 200,
+    "usd": 0.223851,
+    "input": 4,
+    "cacheWrite": 36999,
+    "cacheRead": 0,
+    "output": 1942,
+    "thinking": 425
+   }
+  ]
+ },
+ "window": {
+  "from": "2026-12-09T09:20:30.955Z",
+  "to": "2026-12-09T09:21:14.851Z",
+  "derived": "the record file's time less the turn's duration"
+ }
+}
