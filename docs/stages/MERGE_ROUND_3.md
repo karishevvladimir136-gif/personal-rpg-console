@@ -77,9 +77,9 @@ Merge in this order, each followed by typecheck and the merged stage's own check
    and `DEV_STATUS.md` says the same. If the DM loop still imports anything from them beyond `settlement-core`, the
    report names it.
 
-**The owner's decisions** (12-09 11:0x, the planner's recommendations the owner was asked to confirm; where he says
-otherwise before launch, his word replaces the line — the planner gives a catch-up line):
-7. **Leveling:** the cap **12** (BG3's); the pace **as built** (30 / 40 / 70 / 80, then 100, 120 past 10); hit points
+**The owner's decisions** (12-09 11:09, «поддерживаю везде» on the planner's recommendations; items 7–10 are his word):
+7. **Leveling:** the cap **20** (the owner, 12-09 11:09: a cap is a number in the record; the DM's budget and the
+   bands hold the balance, not a ceiling); the pace **as built** (30 / 40 / 70 / 80, then 100, 120 past 10); hit points
    at a level-up **rolled on the card, a 1 rerolled once**; `level` accepted as a tool (see Part 1 item 4).
 8. **Loot — the find is laid out before the DM writes** (LOOT_1's (c)). When the player's line is a search (the
    `ask_check` → Roll → outcome path, or a plain search with no check), the server runs `loot search` for the place,
