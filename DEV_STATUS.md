@@ -8,6 +8,56 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MERGE_ROUND_2 — round 2 in one branch (`claude/play-4`) — 2026-12-09
+
+Branch `claude/play-4` from `origin/claude/play-3` (20230632). **Owner acceptance pending.** Report:
+`docs/runs/merge-round-2-report.md`. WORLD_1 is not in this branch.
+
+- **What the branch holds:** play-3, plus six stages merged in this order:
+  - SHADER_DIET_2 (258c2b91): the scene in 13 passes; battle, room, region and town in 3–4.
+  - MAPS_2 (44050075): pins by the painting, faces on the discs, things in sight.
+  - WIZARD_POLISH_1 (df1119af): the wizard, the sheet, the journal's first page, the speaker's face chip.
+  - TOWN_SEED_1 (1a5e8fb1): a settlement seeded with its landmarks, laid on a plan.
+  - PICTURE_COMPOSER_1 (fc273916): «Compose a picture».
+  - DUNGEON_1 (1925f96a): a dungeon level on a 5-ft grid, explored by light.
+- **The owner's sixteen decisions:**
+  - 1: The lean layer (e) is layer 1's text, in English and Russian. Speech is out of the Character Model.
+  - 3: A sound is drawn on the map as *heard*.
+  - 6: MERGE_PLAY_2B's hover lines expect the square.
+  - 7: A name in the story links by any word of the name.
+  - 8: «Combine» is now «Brassward».
+  - 9: The launcher opens Edge on Vulkan.
+  - 11–12: Seedream 5.5 paints scenes, maps, the seeded town and the dungeon in play (on by default). Nano Banana 3 cuts the tokens.
+  - 13: Saves and timelines carry the dungeon.
+  - 14: A place counts as «named» when the story uses a short form of its name.
+  - 16: The viaduct stands on the rail crossing.
+  - 2, 4, 5, 15: no change.
+  - 10: the migrations below.
+- **Migrations for the owner's database**, in order, each additive. The first two were already on play-3. The ordered-migrations test (`tests/integration-saves.test.mjs`) pins the list.
+  1. `202612080911_views_1_opening_batch.sql`
+  2. `202612090101_fix_play_1_card_lines.sql`
+  3. `202612090201_maps_2_kind_tokens.sql`
+  4. `202612090201_wizard_polish_1_focus.sql`
+  5. `202612090202_wizard_polish_1_journal_seed.sql`
+  6. `202612090211_maps_2_things_in_sight.sql`
+  7. `202612090231_dungeon_1_levels.sql`
+  8. `202612100301_town_seed_1_opening_seed.sql`
+  9. `202612100401_merge_round_2_dungeon_saves.sql` (decision 13). It also fixes loading a save in a campaign that has a dungeon level: without it, every such load fails.
+- **The show line:** `Start RPG Console.cmd` opens Microsoft Edge with `--use-angle=vulkan`, in its own profile folder
+  (`%LOCALAPPDATA%\PersonalRpgConsole\show-edge`), so the flag holds even if Edge is already open. Where Edge is missing, it opens the default browser as before.
+  - The reason: on Vulkan every GL program linked in under 2 s on the owner's GPU, which Direct3D 11 did not.
+- **Cost:** $1.657479 of the $5 ceiling: the painter proofs on fal $0.159275 (of $0.50), Part 3 through OpenRouter pinned to Anthropic $1.498204 (of $1.50); everything else $0.
+- **Gates on the final code:**
+  - typecheck 0 errors; lint 0 problems; build OK; full suite 3,526 passed, 0 failed, 28 skipped (3,554) on d1b31f86.
+  - `gl-check --compare origin/claude/play-3`: all 9 programs give the same pixels (0 pixels over 8/255).
+  - Every stage check passes on the merged build (955a2334, the same app code but one comment): MAPS_2 24/24, wizard 27/27, sheet 15/15, face chip 17/17, TOWN_SEED_1 29/29 (painted 37/37), composer 24/24, views-1 46/46, fix-play-1 10/10, MERGE_PLAY_2 town 11/11.
+  - The exception is MERGE_PLAY_2B under SwiftShader. Part 3 is 20/21: the split's sentence arrives after the check's 5 s wait, and passes with a longer wait. Parts 1–2 time out on a click, as on play-3.
+- **Known limits** (details in the report's «Needs the owner»):
+  - Loading a save fails once a campaign has a scene sheet. This is an old foreign key, not fixed here.
+  - The town painter's water check refuses Seedream's town.
+  - (e adopted) is measured on 2 of its 4 turns; the cap cut t5 and tc.
+  - Painting the dungeon is on by default when the fal key is set.
+
 ## DUNGEON_1 — a dungeon level on a 5-ft grid, explored by light (`claude/dungeon-1`) — 2026-12-08
 
 Branch `claude/dungeon-1` from `origin/claude/play-3`. **Owner acceptance pending.** Report: `docs/runs/dungeon-1-report.md`.
