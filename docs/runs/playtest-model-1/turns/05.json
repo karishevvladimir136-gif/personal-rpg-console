@@ -1,0 +1,207 @@
+{
+ "n": 5,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I walk the two berths down to the boy and crouch so we're level, tally-book in hand. \"You were watching the Office door. What's your name, lad?\"",
+ "playerAskedAgain": null,
+ "sent": "I walk the two berths down to the boy and crouch so we're level, tally-book in hand. \"You were watching the Office door. What's your name, lad?",
+ "notes": {
+  "noticed": "The game master honoured my line-checking habit well: round turns and half hitches, no chafe, fenders in place, nothing touched. Pell's lamp went up into the town without stopping, so he's going somewhere on purpose. A wharf boy two berths down looked up when the Office door shut and is still watching me. Dunne has his cudgel across his knees, so he's been on guard.",
+  "mismatch": "Thirty paces (90 ft on the last map) took 10 minutes of travel, which is far too long. The narration has switched from \"you\" to \"Wenna\" in the third person. The boy is in the story but not on the map list; only his lamp is. The Party panel still shows AC 14 against the promised 15.",
+  "wanted": "Keep the voice steady, either \"you\" or \"Wenna\" but not both. Travel time should fit the distance. Anyone the story names as present should show on the map.",
+  "aboutTurn": 4
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "613d360e-1e21-450a-b7ee-748afc9b0d97",
+  "narration": "The boy stops coiling. He keeps one hand flat on the rope so it does not spring loose. Close up, his face is thin and freckled, and his jacket is a man's jacket cut short at the cuffs.\n\n\"Nell,\" he says. \"Nell Ashby.\" He looks at the tally-book, then back at her face. \"I wasn't watching the door. I was watching who came out of it. Pell always shuts at dark. You were in there a long time, and you came out with nothing in your hand.\"\n\nHe jerks his chin at the lit boat behind him. It is a broad lighter with a green-painted stern.\n\n\"I mind ropes. That one's the Hesketts'. I check her lines at dark and at the morning bell, and I shout if anyone goes aboard who shouldn't. A penny a day.\" He goes back to coiling, slower now. \"I can do yours too, if you want. It's the same penny.\"\n\nHe does not look at Dunne. Behind her, Dunne has not moved from the gunwale.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 2 minutes"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "boat",
+    "name": "The Hesketts' lighter, green-painted stern, lamp lit",
+    "bearing": {
+     "feet": 10,
+     "direction": "w"
+    }
+   },
+   {
+    "kind": "boat",
+    "name": "The Patient Ann, low and still at her mooring",
+    "bearing": {
+     "feet": 60,
+     "direction": "e"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation"
+  ],
+  "threads": [
+   "f96c527e-572b-4c99-933d-dcc9a7c76087"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.3283798,
+   "requests": 2,
+   "latencyMs": 42585,
+   "checkerUsd": 0.000264,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 7628,
+   "firstWordMs": 7873,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.486
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1162,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Wharf boy": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1164,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1162,
+    1164
+   ],
+   "people": {
+    "Wharf boy": [
+     "npc HP null/null",
+     null
+    ],
+    "Nell Ashby": [
+     null,
+     "npc HP null/null"
+    ]
+   }
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.02063,
+  "appUsdInWindow": 0.32838,
+  "dmTurnUsd": 0.3283798
+ },
+ "sentAt": "2026-12-09T05:46:43.226Z",
+ "doneAt": "2026-12-09T05:47:28.059Z"
+}

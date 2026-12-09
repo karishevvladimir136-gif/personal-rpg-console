@@ -1,0 +1,277 @@
+{
+ "n": 6,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I press a copper penny into his hand. \"Done, Nell. Mind the Patient Ann for me.\" Then, quieter: \"You watch who comes and goes. Three weeks back, my brother Tobin Corr went up to the Company. Did you see who he went with, or where the ore lighters load?\"",
+ "playerAskedAgain": null,
+ "sent": "I press a copper penny into his hand. \"Done, Nell. Mind the Patient Ann for me.\" Then, quieter: \"You watch who comes and goes. Three weeks back, my brother Tobin Corr went up to the Company. Did you see who he went with, or where the ore lighters load?",
+ "notes": {
+  "noticed": "Wenna writes down \"Nell Ashby\". The boy minds the Hesketts' green-sterned lighter for a penny a day and watches who comes out of the Office, not the door, so he notices people. He knows Pell's habits, which makes him a likely source on the wharf. He won't look at Dunne.",
+  "mismatch": "Nell is usually a girl's name, but the game master calls the child a boy throughout. It may be meant, but it's worth watching. The Place still reads \"Berth Eleven\" though I'm two berths down by the Hesketts'. The boy still isn't on the map list. The Party panel still shows AC 14 against the promised 15.",
+  "wanted": "The Place line should follow me when I move, and people in the scene should appear on the map. If Nell's name is deliberate, that's fine. If it's a slip, a quiet fix would be better than leaving it to confuse later.",
+  "aboutTurn": 5
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "635daacf-ad66-4163-927c-7dc3261f69fc",
+  "narration": "Nell closes his hand on the penny and puts it in his jacket. He does not look at it first.\n\n\"Done. Dark and morning bell, same as the Hesketts'.\" He picks the rope up again. When she says Tobin's name, his hands slow down.\n\n\"I know him. He tied her up wrong once and you shouted at him from the Office steps.\" He keeps his eyes on the coil. \"I saw him go. It was a morning, about three weeks back. He came off her at the bell with a canvas bag on his shoulder and walked up the wharf toward the town. He was on his own. I didn't see anybody with him, and I didn't see where he went after the corner.\"\n\nHe turns the coil over and starts the other side.\n\n\"The ore lighters don't load here. They take it on up at Beckfoot, where the beck comes into the river. Everyone knows that.\" He stops, then says the rest the same flat way. \"But they come back down here. Loaded, low in the water, after dark. They tie up by the Office steps. Pell's gone home by then. By the morning bell they've gone again, downriver.\"\n\nHe looks past her at the Patient Ann for a moment, at her stern, and opens his mouth. Then he closes it and looks back at the rope.\n\n\"That's what I saw,\" he says.\n\nBehind her, on the Patient Ann, Dunne has turned his head. He is watching the Office steps now, not her.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 5 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "money",
+    "action": "transfer",
+    "summary": "−1 penny → Nell Ashby"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "create",
+    "summary": "Promise: Nell Minds the Patient Ann"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_place",
+    "summary": "A rumour of a place: Beckfoot Landing"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_place",
+    "summary": "New place: The Office Steps"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "create",
+    "summary": "Lead: Ore Lighters at the Office Steps After Dark"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Tobin's Ore Contract” — Nell Ashby saw him go, one morning about three weeks back: he came off the Patient Ann at the morning bell with a canvas bag on his shoulde…"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Pay the Patient Ann's Mooring” — You also mean to ask who signed Tobin's ore contract. Where the ore lighters load: Nell Ashby says at Beckfoot Landing, upriver."
+   },
+   {
+    "ok": true,
+    "tool": "upsert_character",
+    "summary": "Nell Ashby: neutral → friendly"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "boat",
+    "name": "The Hesketts' lighter, green-painted stern, lamp lit",
+    "bearing": {
+     "feet": 10,
+     "direction": "w"
+    }
+   },
+   {
+    "kind": "boat",
+    "name": "The Patient Ann, low and still at her mooring",
+    "bearing": {
+     "feet": 60,
+     "direction": "e"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "The Office steps, dark, nobody there",
+    "bearing": {
+     "feet": 90,
+     "direction": "nw"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation"
+  ],
+  "threads": [
+   "4acd8855-7e56-4c8a-b656-f55019129bb3",
+   "f96c527e-572b-4c99-933d-dcc9a7c76087",
+   "9001d514-9b60-5c53-836b-f1af838c7d1e",
+   "cdfe63c2-984a-56c4-b833-b95a27b86f49"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.41254179999999996,
+   "requests": 2,
+   "latencyMs": 82264,
+   "checkerUsd": 0.000391,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 19375,
+   "firstWordMs": 19647,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.478
+  }
+ },
+ "records": {
+  "before": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1164,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1169,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Nell Ashby": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored",
+    "The Office Steps": "known",
+    "Beckfoot Landing": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "Nell Minds the Patient Ann": "open",
+    "The Red-Spined Ledger": "open",
+    "Ore Lighters at the Office Steps After Dark": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1164,
+    1169
+   ],
+   "places": {
+    "The Office Steps": [
+     null,
+     "known"
+    ],
+    "Beckfoot Landing": [
+     null,
+     "rumored"
+    ]
+   },
+   "journal": {
+    "Nell Minds the Patient Ann": [
+     null,
+     "open"
+    ],
+    "Ore Lighters at the Office Steps After Dark": [
+     null,
+     "open"
+    ]
+   }
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.021073,
+  "appUsdInWindow": 0.412542,
+  "dmTurnUsd": 0.41254179999999996
+ },
+ "sentAt": "2026-12-09T05:47:39.220Z",
+ "doneAt": "2026-12-09T05:49:04.466Z"
+}

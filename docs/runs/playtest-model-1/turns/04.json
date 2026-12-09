@@ -1,0 +1,219 @@
+{
+ "n": 4,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I close my tally-book, Pell's name in it, and meet his eyes. \"Morning bell, then. I'll be first at the counter.\" I go out past his lamp and walk straight down to berth eleven to check the Patient Ann's lines before I say a word to Dunne.",
+ "playerAskedAgain": null,
+ "sent": "I close my tally-book, Pell's name in it, and meet his eyes. \"Morning bell, then. I'll be first at the counter.\" I go out past his lamp and walk straight down to berth eleven to check the Patient Ann's lines before I say a word to Dunne.",
+ "notes": {
+  "noticed": "Pell is telling me something without saying it. He'll be alone at the counter from the morning bell until the ninth hour, and after that the senior clerks and the Tollmaster come in. So the red ledger is something he can't show me in front of them. He locked it in the cupboard, and the key is in his waistcoat pocket. The map entries now give real distances: the Patient Ann is 90 ft SW and still dark.",
+  "mismatch": "The Party panel still shows AC 14, but the note promised 15, and the Defence style is still missing. The Journal says \"You asked him nothing\", which is true only because my last two turns were broken. \"The Clerk's Unclosed Ledger\" and \"The Red-Spined Ledger\" now track the same book, and the two mooring entries are still duplicates.",
+  "wanted": "Those two empty turns were my fault. Still, I'd rather the game master had stopped out of game and asked whether I meant to wait, than spent them in story time and closed the Office on them. Losing the chance to pay tonight is a real cost to take from a typing slip.",
+  "aboutTurn": 3
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "ff25ec0a-3757-4f07-9771-70fa379b2d35",
+  "narration": "Pell holds the lamp a little higher as she passes. \"The morning bell, Mistress Corr,\" he says. Behind her she hears the door shut and a key turn in the lock. His lamp goes off the other way, up toward the town, and does not stop.\n\nThe wharf is dark now apart from the one lamp on the boat further down. Wenna walks the stone edge to berth eleven, about thirty paces. The Patient Ann sits low and still at her mooring.\n\nShe checks the bow line first. It is made fast on the iron bollard with two round turns and two half hitches, the way she tied it. The rope has not chafed where it crosses the wharf edge. The stern line is the same. There is a little slack in it for the river, and no more than that. The fenders hang where they should. Nothing has been touched.\n\nDunne has not moved from the gunwale. He watches her go from bow to stern and says nothing. He has the cudgel across his knees.\n\nTwo berths down, under the lit lamp, a boy of about twelve sits on a bollard with his legs hanging over the water. He is coiling a length of old rope into a flat circle on the stone. He looked up when the Office door shut, and he is still looking at her.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "move_party",
+    "summary": "Travel: Berth Eleven, main wharf (10 minutes)"
+   },
+   {
+    "ok": true,
+    "tool": "meet",
+    "summary": "New person: Wharf boy"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "light",
+    "name": "Lamp lit on a boat two berths down",
+    "bearing": {
+     "feet": 60,
+     "direction": "w"
+    }
+   },
+   {
+    "kind": "boat",
+    "name": "The Patient Ann, low and still at her mooring",
+    "bearing": {
+     "feet": 5,
+     "direction": "s"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "quiet",
+   "exploration"
+  ],
+  "threads": [
+   "03e865e1-c464-5bc6-9d23-c43aa70403ef",
+   "f96c527e-572b-4c99-933d-dcc9a7c76087"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.342631,
+   "requests": 2,
+   "latencyMs": 57931,
+   "checkerUsd": 0.000321,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 10039,
+   "firstWordMs": 10280,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.509
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1152,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "known",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "Berth Eleven, main wharf",
+   "minutes": 1162,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Wharf boy": "npc HP null/null",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "visited",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Pell Alone at the Morning Counter": "open",
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "place": [
+    "The Staithe Office, main wharf of Hollin Staithe",
+    "Berth Eleven, main wharf"
+   ],
+   "minutes": [
+    1152,
+    1162
+   ],
+   "people": {
+    "Wharf boy": [
+     null,
+     "npc HP null/null"
+    ]
+   },
+   "places": {
+    "Berth Eleven, main wharf": [
+     "known",
+     "visited"
+    ]
+   }
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.024641,
+  "appUsdInWindow": 0.342631,
+  "dmTurnUsd": 0.342631
+ },
+ "sentAt": "2026-12-09T05:45:32.764Z",
+ "doneAt": "2026-12-09T05:46:33.837Z"
+}

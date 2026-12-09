@@ -55,7 +55,7 @@ Find:
 6. "closingQuestions": the question or questions the turn ends on (its last lines), each with who asks it: "DM" for the narrator's own question to the player, or the speaker's name. Give {"quote", "voice"}.
 7. "closedQuestion": if the turn ends on a closed question — yes or no, or a choice between options it names — {"quote", "options": [the options in a few words each]}; otherwise null.
 8. "journalFaults": of the JOURNAL CHANGES listed, those that repeat a thread already in the journal under another title, or that the story has not raised at all. Give {"quote": the journal line, "why"}.
-9. "namedPlaces": every place the narration names with a proper name (capitalised: «Berth Eleven», «the Lantern», «Gallow Pit»), each once. Quote the name as written.
+9. "namedPlaces": every PLACE the narration names with a proper name — a town, district, building, wharf, street, road, bridge, inn, mine or room (capitalised: «Berth Eleven», «the Lantern», «Gallow Pit») — each once. Not a boat, a person, a company or a book. Quote the name as written.
 10. "unseenSounds": sounds in the narration whose source is not seen in the scene (heard through a wall, off in the dark, outside). Give {"quote", "source": what makes it, in a few words}.
 
 Answer: {"decidedFor": [], "movedUntold": [], "cardMissing": [], "appearedActed": [], "toldBeforeResult": [], "closingQuestions": [], "closedQuestion": null, "journalFaults": [], "namedPlaces": [], "unseenSounds": []}`;

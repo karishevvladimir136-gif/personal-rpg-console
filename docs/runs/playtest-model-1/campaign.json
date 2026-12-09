@@ -1,0 +1,88 @@
+{
+  "at": "2026-12-09T05:31:40.978Z",
+  "cid": "50d3223f-129e-4720-b33a-484a09cee46a",
+  "heroId": "9391cd8c-f2d0-53fa-9fe4-b5e1f6c911b4",
+  "worldId": "fd216596-dd9a-4fba-9221-79db943c0050",
+  "adventureId": "c1ef2717-6fd7-47fe-8a09-6295de60f4e8",
+  "steps": [
+    {
+      "step": "world",
+      "worldId": "fd216596-dd9a-4fba-9221-79db943c0050",
+      "title": "The Ommer Valley",
+      "premiseChars": 1672
+    },
+    {
+      "step": "hero",
+      "heroId": "9391cd8c-f2d0-53fa-9fe4-b5e1f6c911b4",
+      "rebuilt": false,
+      "sheet": {
+        "role": "Human Fighter, level 3, Battle Master. Lighter-pilot of Hollin Staithe",
+        "level": 3,
+        "skills": 8,
+        "abilities": 10,
+        "items": 11
+      }
+    },
+    {
+      "step": "documents",
+      "documents": [
+        {
+          "title": "DM Guide",
+          "status": "reference",
+          "chars": 522
+        },
+        {
+          "title": "The Ommer Valley — canon",
+          "status": "canon",
+          "chars": 1365
+        },
+        {
+          "title": "The Ommer Valley",
+          "status": "canon",
+          "chars": 1672
+        }
+      ]
+    },
+    {
+      "step": "adventure",
+      "title": "The Patient Ann",
+      "premiseChars": 340,
+      "wishesChars": 443
+    },
+    {
+      "step": "dm",
+      "split": "claude-opus-5-5 writes, claude-opus-5-5 records",
+      "depth": {
+        "min": "high",
+        "max": "xhigh"
+      },
+      "options": {
+        "continuation": "same",
+        "instructions": "en",
+        "companionRolls": "dm",
+        "secretsVisible": false,
+        "memory": "standard",
+        "pureSimulation": false,
+        "narration": "plain"
+      }
+    },
+    {
+      "step": "craft",
+      "activated": 0
+    },
+    {
+      "step": "media",
+      "pictures": "frames off, autopilot off",
+      "music": "off"
+    },
+    {
+      "step": "opening",
+      "proposals": 1,
+      "location": "The Staithe Office, main wharf of Hollin Staithe",
+      "actors": [
+        "Dunne Harrow",
+        "Osric Pell"
+      ]
+    }
+  ]
+}

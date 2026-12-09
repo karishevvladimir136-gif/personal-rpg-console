@@ -1,0 +1,1038 @@
+{
+ "turns": [
+  {
+   "n": 1,
+   "kind": "line",
+   "sentences": 26,
+   "language": {
+    "shape": {
+     "sentences": 26,
+     "meanWords": 8.3,
+     "simpleShare": 0.85,
+     "fragments": 6,
+     "pass": false
+    },
+    "visual": {
+     "for": 5,
+     "against": 0
+    },
+    "specific": {
+     "named": 14,
+     "resolved": 8,
+     "unresolved": [
+      "the shelf",
+      "a narrow book",
+      "a column",
+      "his page",
+      "the pen",
+      "the window"
+     ]
+    },
+    "speechWhole": 6,
+    "idiom": 1,
+    "dialect": 0,
+    "words": 217,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "A pilot who writes things down suits him.",
+     "Due at month's end, which is four days from tonight.",
+     "When he says *Corr*, his finger stays on the page a moment too long.",
+     "If the full sum is not paid, the chain goes on the morning after."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Osric Pell, second clerk of the Office.",
+     "Berth eleven, main wharf.",
+     "Owners Corr and Corr, equal shares.",
+     "Four shillings for the month.",
+     "Nothing paid.",
+     "Due at month's end, which is four days from tonight."
+    ],
+    "visual": [
+     "faded ink",
+     "red cloth spine",
+     "narrow book",
+     "thicker ledger",
+     "brown to grey"
+    ],
+    "figurative": [],
+    "things": [
+     "the ledger",
+     "her tally-book",
+     "the shelf",
+     "a narrow book",
+     "Main Wharf — Moorings",
+     "a column",
+     "Berth eleven",
+     "Owners Corr and Corr",
+     "a thicker ledger",
+     "the end of the counter",
+     "his page",
+     "the Office",
+     "the pen",
+     "the window"
+    ],
+    "idiom": [
+     "the chain goes on the morning after"
+    ],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "A pilot who writes things down suits him.",
+       "why": "Relative clause introduced by \"who\" makes the sentence subordinate."
+      },
+      {
+       "quote": "Due at month's end, which is four days from tonight.",
+       "why": "Relative clause introduced by \"which\" makes the sentence subordinate."
+      },
+      {
+       "quote": "When he says *Corr*, his finger stays on the page a moment too long.",
+       "why": "Subordinate clause introduced by \"When\" opens the sentence."
+      },
+      {
+       "quote": "If the full sum is not paid, the chain goes on the morning after.",
+       "why": "Conditional clause introduced by \"If\" makes the sentence subordinate."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Osric Pell, second clerk of the Office.",
+       "why": "No main verb; the subject and verb \"I am\" are missing from the self-introduction."
+      },
+      {
+       "quote": "Berth eleven, main wharf.",
+       "why": "No subject or verb; the reader must supply \"Your berth is\" or similar."
+      },
+      {
+       "quote": "Owners Corr and Corr, equal shares.",
+       "why": "No verb; the reader must supply \"The owners are\" or similar."
+      },
+      {
+       "quote": "Four shillings for the month.",
+       "why": "No subject or verb; the reader must supply \"It is four shillings\" or similar."
+      },
+      {
+       "quote": "Nothing paid.",
+       "why": "No subject or verb; the reader must supply \"Nothing is paid\" or similar."
+      },
+      {
+       "quote": "Due at month's end, which is four days from tonight.",
+       "why": "No subject or verb before \"Due\"; the reader must supply \"It is due\" or similar."
+      }
+     ]
+    },
+    "form": 6,
+    "formWhy": "Like the anchor it is present tense with concrete verbs and material detail, but it uses more subordinate clauses and several speech fragments where the anchor keeps every sentence whole and simple."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 3,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 1,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "osric pell"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Main Wharf"
+     ],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "items: Cudgel @Dunne Harrow's things: (none) → 1",
+      "why": "The narration never mentions a cudgel or Dunne Harrow's belongings, so a reader would not know the cudgel was added."
+     },
+     {
+      "quote": "items: Gutting knife @Dunne Harrow's things: (none) → 1",
+      "why": "The narration never mentions a gutting knife, so a reader would not know it was added."
+     },
+     {
+      "quote": "storages: [\"player:Possessions\"] → [\"companion:Dunne Harrow's things\",\"player:Possessions\"]",
+      "why": "The narration shows no companion's possessions being set apart, so the storage change is not told."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "How much are you paying tonight?",
+      "voice": "Osric Pell"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [
+     {
+      "quote": "Journal: “The Unpaid Mooring Fee” — Four shillings for the month on berth eleven, nothing paid yet. Due at month's end, four days from tonight. Part payment is written against…",
+      "why": "It repeats the mooring-fee thread already opened as “Pay the Patient Ann's Mooring” in the same turn, under a second title."
+     }
+    ],
+    "namedPlaces": [
+     "Main Wharf"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002918
+  },
+  {
+   "n": 2,
+   "kind": "script fallback (the player's reply was cut at 700 tokens before its <play>; fixed after turn 3)",
+   "sentences": 16,
+   "language": {
+    "shape": {
+     "sentences": 16,
+     "meanWords": 10.8,
+     "simpleShare": 0.88,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 3,
+     "against": 0
+    },
+    "specific": {
+     "named": 15,
+     "resolved": 4,
+     "unresolved": [
+      "the pen",
+      "the page",
+      "the nib",
+      "the rim of the inkpot",
+      "the window",
+      "the Patient Ann's gunwale",
+      "the clock-candle",
+      "the shelf",
+      "the ink stain on his cuff",
+      "the mooring book",
+      "the line"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 173,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "It is marked in rings, and it has burned almost to the next ring.",
+     "If you pay nothing tonight, the line stays as it is."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "*Nothing paid.*"
+    ],
+    "visual": [
+     "its wheels loud on the stone",
+     "a dark shape against the water",
+     "red-spined"
+    ],
+    "figurative": [],
+    "things": [
+     "the pen",
+     "the page",
+     "the nib",
+     "the rim of the inkpot",
+     "the window",
+     "the wharf",
+     "Dunne",
+     "the Patient Ann's gunwale",
+     "the red-spined ledger",
+     "the clock-candle",
+     "the shelf",
+     "the ink stain on his cuff",
+     "the mooring book",
+     "Mistress Corr",
+     "the line"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "It is marked in rings, and it has burned almost to the next ring.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "If you pay nothing tonight, the line stays as it is.",
+       "why": "subordinate clause opened by \"If\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "*Nothing paid.*",
+       "why": "no subject and no main verb; it reads as a bare ledger entry, not a full sentence"
+      }
+     ]
+    },
+    "form": 6,
+    "formWhy": "Most sentences are short, concrete and action-led with visible detail like the anchor, but it uses longer compound and subordinate sentences, third-person interiority, and a fragment in speech that the anchor avoids."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 1,
+    "journalThread": 0,
+    "namedUnresolved": 1,
+    "soundNotListed": 1,
+    "detail": {
+     "closingVoices": [
+      "pell"
+     ],
+     "chips": [],
+     "closed": {
+      "quote": "Is it nothing, then, Mistress Corr? Or do you have something else to ask?",
+      "options": [
+       "it is nothing",
+       "something else to ask"
+      ]
+     },
+     "namedPlaces": [
+      "Patient Ann"
+     ],
+     "unresolved": [
+      "Patient Ann"
+     ],
+     "unseenSounds": 1,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "Is it nothing, then, Mistress Corr? Or do you have something else to ask?",
+      "voice": "Pell"
+     }
+    ],
+    "closedQuestion": {
+     "quote": "Is it nothing, then, Mistress Corr? Or do you have something else to ask?",
+     "options": [
+      "it is nothing",
+      "something else to ask"
+     ]
+    },
+    "journalFaults": [],
+    "namedPlaces": [
+     "Patient Ann"
+    ],
+    "unseenSounds": [
+     {
+      "quote": "A cart goes by outside, empty, its wheels loud on the stone.",
+      "source": "cart wheels on the wharf stones outside"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002137
+  },
+  {
+   "n": 3,
+   "kind": "script fallback (the player's reply was cut at 700 tokens before its <play>; fixed after turn 3)",
+   "sentences": 19,
+   "language": {
+    "shape": {
+     "sentences": 19,
+     "meanWords": 11.5,
+     "simpleShare": 0.63,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 2
+    },
+    "specific": {
+     "named": 21,
+     "resolved": 6,
+     "unresolved": [
+      "the candle",
+      "the ring",
+      "the mooring book",
+      "its shelf",
+      "the open shelf",
+      "a small iron key",
+      "his waistcoat pocket",
+      "the Office lamp",
+      "its hook",
+      "her gunwale",
+      "the door",
+      "the senior clerks",
+      "the Tollmaster",
+      "the ninth hour",
+      "the morning bell"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 218,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "Next he picks up the red-spined ledger with both hands, the way a man lifts something heavy.",
+     "He puts it in a cupboard under the counter, turns a small iron key, and drops the key into his waistcoat pocket.",
+     "He keeps his back to you while he does this.",
+     "The Patient Ann has no lamp lit, and Dunne is a shape on her gunwale and nothing more.",
+     "He turns and looks at you, not at the counter, for the first time since you came in.",
+     "The line stays as it is written.",
+     "He walks to the door, opens it, and waits beside it with the lamp."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "red-spined ledger",
+     "small iron key"
+    ],
+    "figurative": [
+     "the way a man lifts something heavy",
+     "Dunne is a shape on her gunwale and nothing more"
+    ],
+    "things": [
+     "the candle",
+     "the ring",
+     "the mooring book",
+     "its shelf",
+     "the red-spined ledger",
+     "the open shelf",
+     "a cupboard under the counter",
+     "a small iron key",
+     "his waistcoat pocket",
+     "the Office lamp",
+     "its hook",
+     "the Patient Ann",
+     "Dunne",
+     "her gunwale",
+     "a boat further down the wharf",
+     "the door",
+     "Mistress Corr",
+     "the senior clerks",
+     "the Tollmaster",
+     "the ninth hour",
+     "the morning bell"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Next he picks up the red-spined ledger with both hands, the way a man lifts something heavy.",
+       "why": "The relative clause \"the way a man lifts something heavy\" makes it not simple."
+      },
+      {
+       "quote": "He puts it in a cupboard under the counter, turns a small iron key, and drops the key into his waistcoat pocket.",
+       "why": "A chain of three actions (puts, turns, drops) joined by commas and \"and\"."
+      },
+      {
+       "quote": "He keeps his back to you while he does this.",
+       "why": "The subordinate clause introduced by \"while\"."
+      },
+      {
+       "quote": "The Patient Ann has no lamp lit, and Dunne is a shape on her gunwale and nothing more.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "He turns and looks at you, not at the counter, for the first time since you came in.",
+       "why": "The subordinate clause introduced by \"since\"."
+      },
+      {
+       "quote": "The line stays as it is written.",
+       "why": "The manner clause \"as it is written\" is a subordinate clause."
+      },
+      {
+       "quote": "He walks to the door, opens it, and waits beside it with the lamp.",
+       "why": "A chain of three actions (walks, opens, waits)."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "Most sentences are concrete single actions with visible detail and no fragments, but many are compound or subordinate, there is a simile and a metaphor, and the narration is more layered than the anchor's one-action-per-sentence rhythm."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 1,
+    "namedUnresolved": 1,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "the Office",
+      "The Patient Ann"
+     ],
+     "unresolved": [
+      "The Patient Ann"
+     ],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [
+     {
+      "quote": "Journal: “The Unpaid Mooring Fee” — Four shillings for the month on berth eleven, nothing paid yet — the Office shut on day 1 with the line still reading «Nothing paid.» Due a…",
+      "why": "Repeats the existing journal thread “Pay the Patient Ann's Mooring” under a different title; the same unpaid berth-eleven fee is already tracked."
+     }
+    ],
+    "namedPlaces": [
+     "the Office",
+     "The Patient Ann"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002427
+  },
+  {
+   "n": 4,
+   "kind": "line",
+   "sentences": 20,
+   "language": {
+    "shape": {
+     "sentences": 20,
+     "meanWords": 11.4,
+     "simpleShare": 0.75,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 3,
+     "against": 0
+    },
+    "specific": {
+     "named": 16,
+     "resolved": 12,
+     "unresolved": [
+      "the iron bollard",
+      "the fenders",
+      "the gunwale",
+      "the Office door"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 1,
+    "dialect": 0,
+    "words": 229,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "Pell holds the lamp a little higher as she passes.",
+     "It is made fast on the iron bollard with two round turns and two half hitches, the way she tied it.",
+     "The rope has not chafed where it crosses the wharf edge.",
+     "The fenders hang where they should.",
+     "He looked up when the Office door shut, and he is still looking at her."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "The morning bell, Mistress Corr,"
+    ],
+    "visual": [
+     "iron bollard",
+     "stone edge",
+     "old rope"
+    ],
+    "figurative": [],
+    "things": [
+     "Pell",
+     "Mistress Corr",
+     "Wenna",
+     "berth eleven",
+     "the Patient Ann",
+     "the bow line",
+     "the iron bollard",
+     "the stern line",
+     "the fenders",
+     "Dunne",
+     "the gunwale",
+     "the cudgel",
+     "the boy",
+     "the Office door",
+     "the lamp on the boat further down",
+     "the wharf"
+    ],
+    "idiom": [
+     "The morning bell"
+    ],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Pell holds the lamp a little higher as she passes.",
+       "why": "The subordinate clause \"as she passes\" makes it complex."
+      },
+      {
+       "quote": "It is made fast on the iron bollard with two round turns and two half hitches, the way she tied it.",
+       "why": "The relative clause \"the way she tied it\" makes it complex."
+      },
+      {
+       "quote": "The rope has not chafed where it crosses the wharf edge.",
+       "why": "The relative clause \"where it crosses the wharf edge\" makes it complex."
+      },
+      {
+       "quote": "The fenders hang where they should.",
+       "why": "The relative clause \"where they should\" makes it complex."
+      },
+      {
+       "quote": "He looked up when the Office door shut, and he is still looking at her.",
+       "why": "The subordinate clause \"when the Office door shut\" and the joined clause after \"and\" make it complex."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "The morning bell, Mistress Corr,",
+       "why": "No verb; the reader must supply a verb such as \"rings\" to complete the line."
+      }
+     ]
+    },
+    "form": 6,
+    "formWhy": "The turn is in present tense with concrete verbs and plain action like the anchor, but many sentences carry subordinate clauses and it lacks the anchor's clean one-action, one-detail rhythm."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 1,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Office"
+     ],
+     "unresolved": [],
+     "unseenSounds": 1,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     {
+      "quote": "Office",
+      "why": "named in \"He looked up when the Office door shut\""
+     }
+    ],
+    "unseenSounds": [
+     {
+      "quote": "Behind her she hears the door shut and a key turn in the lock.",
+      "source": "the Office door being shut and locked behind her"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002288
+  },
+  {
+   "n": 5,
+   "kind": "line",
+   "sentences": 21,
+   "language": {
+    "shape": {
+     "sentences": 21,
+     "meanWords": 8.1,
+     "simpleShare": 0.71,
+     "fragments": 2,
+     "pass": false
+    },
+    "visual": {
+     "for": 3,
+     "against": 0
+    },
+    "specific": {
+     "named": 10,
+     "resolved": 8,
+     "unresolved": [
+      "the gunwale",
+      "the morning bell"
+     ]
+    },
+    "speechWhole": 2,
+    "idiom": 0,
+    "dialect": 2,
+    "words": 171,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "He keeps one hand flat on the rope so it does not spring loose.",
+     "Close up, his face is thin and freckled, and his jacket is a man's jacket cut short at the cuffs.",
+     "I was watching who came out of it.",
+     "You were in there a long time, and you came out with nothing in your hand.",
+     "I check her lines at dark and at the morning bell, and I shout if anyone goes aboard who shouldn't.",
+     "I can do yours too, if you want."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Nell Ashby.",
+     "A penny a day."
+    ],
+    "visual": [
+     "thin and freckled",
+     "a broad lighter",
+     "green-painted stern"
+    ],
+    "figurative": [],
+    "things": [
+     "the rope",
+     "the tally-book",
+     "the lit boat",
+     "the Hesketts' boat",
+     "the gunwale",
+     "the door",
+     "the morning bell",
+     "Dunne",
+     "Pell",
+     "Nell Ashby"
+    ],
+    "idiom": [],
+    "dialect": [
+     "I mind ropes",
+     "That one's the Hesketts'"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "He keeps one hand flat on the rope so it does not spring loose.",
+       "why": "the 'so' clause of purpose makes it subordinate"
+      },
+      {
+       "quote": "Close up, his face is thin and freckled, and his jacket is a man's jacket cut short at the cuffs.",
+       "why": "two independent clauses joined by a comma and 'and'"
+      },
+      {
+       "quote": "I was watching who came out of it.",
+       "why": "the relative clause introduced by 'who'"
+      },
+      {
+       "quote": "You were in there a long time, and you came out with nothing in your hand.",
+       "why": "two independent clauses joined by a comma and 'and'"
+      },
+      {
+       "quote": "I check her lines at dark and at the morning bell, and I shout if anyone goes aboard who shouldn't.",
+       "why": "two clauses joined by 'and', plus the subordinate 'if' and relative 'who' clauses"
+      },
+      {
+       "quote": "I can do yours too, if you want.",
+       "why": "the subordinate 'if' clause"
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Nell Ashby.",
+       "why": "no verb; a subject and verb such as 'I am' is missing"
+      },
+      {
+       "quote": "A penny a day.",
+       "why": "no subject or main verb, such as 'It is a penny a day'"
+      }
+     ]
+    },
+    "form": 5,
+    "formWhy": "The turn uses present-tense, concrete action and a sparing visual detail like the anchor, but its sentences run longer, carry many subordinate clauses and dialogue, and the companion talks more than he acts."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 1,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Pell"
+     ],
+     "unresolved": [
+      "Pell"
+     ],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [
+     "Pell"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002335
+  },
+  {
+   "n": 6,
+   "kind": "line",
+   "sentences": 29,
+   "language": {
+    "shape": {
+     "sentences": 29,
+     "meanWords": 8.8,
+     "simpleShare": 0.86,
+     "fragments": 3,
+     "pass": false
+    },
+    "visual": {
+     "for": 1,
+     "against": 0
+    },
+    "specific": {
+     "named": 19,
+     "resolved": 11,
+     "unresolved": [
+      "the coil",
+      "the Hesketts'",
+      "the beck",
+      "the river",
+      "the town",
+      "the corner",
+      "his jacket",
+      "canvas bag"
+     ]
+    },
+    "speechWhole": 3,
+    "idiom": 1,
+    "dialect": 2,
+    "words": 254,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "When she says Tobin's name, his hands slow down.",
+     "He tied her up wrong once and you shouted at him from the Office steps.",
+     "I didn't see anybody with him, and I didn't see where he went after the corner.",
+     "They take it on up at Beckfoot, where the beck comes into the river."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Done.",
+     "Dark and morning bell, same as the Hesketts'.",
+     "Loaded, low in the water, after dark."
+    ],
+    "visual": [
+     "canvas bag"
+    ],
+    "figurative": [],
+    "things": [
+     "Nell",
+     "Tobin",
+     "the penny",
+     "the rope",
+     "the coil",
+     "the Office steps",
+     "the Patient Ann",
+     "Dunne",
+     "the Hesketts'",
+     "Beckfoot",
+     "the beck",
+     "the river",
+     "the wharf",
+     "the town",
+     "the corner",
+     "the ore lighters",
+     "Pell",
+     "his jacket",
+     "canvas bag"
+    ],
+    "idiom": [
+     "Dark and morning bell"
+    ],
+    "dialect": [
+     "came off her",
+     "Dark and morning bell"
+    ],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "When she says Tobin's name, his hands slow down.",
+       "why": "The subordinate clause opened by \"When\" makes the sentence complex."
+      },
+      {
+       "quote": "He tied her up wrong once and you shouted at him from the Office steps.",
+       "why": "Two independent clauses (\"He tied her up wrong once\" and \"you shouted at him\") are joined by \"and\"."
+      },
+      {
+       "quote": "I didn't see anybody with him, and I didn't see where he went after the corner.",
+       "why": "Two independent clauses are joined by \"and\", and the second contains the subordinate clause \"where he went\"."
+      },
+      {
+       "quote": "They take it on up at Beckfoot, where the beck comes into the river.",
+       "why": "The relative clause opened by \"where\" makes the sentence complex."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Done.",
+       "why": "No subject or verb; the reader must complete it as \"I'm done\" or similar."
+      },
+      {
+       "quote": "Dark and morning bell, same as the Hesketts'.",
+       "why": "No subject or main verb; it must be completed as something like \"It's dark and morning bell\" or \"We do it at dark and morning bell\"."
+      },
+      {
+       "quote": "Loaded, low in the water, after dark.",
+       "why": "No subject or main verb; it must be completed as \"They come back loaded\" or similar."
+      }
+     ]
+    },
+    "form": 5,
+    "formWhy": "Present-tense narration with concrete actions and one action per sentence resembles the anchor, but the speech is long, past-tense and full of fragments and compound clauses, unlike the anchor's clean lines."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 1,
+    "namedUnresolved": 1,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [
+      "Beckfoot",
+      "the Patient Ann",
+      "the Office steps"
+     ],
+     "unresolved": [
+      "the Patient Ann"
+     ],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [
+     {
+      "quote": "Pay the Patient Ann's Mooring",
+      "why": "This journal entry repeats the mooring thread already held as \"The Unpaid Mooring Fee\" under another title, and its new text is about Tobin's ore contract rather than the mooring."
+     }
+    ],
+    "namedPlaces": [
+     "Beckfoot",
+     "the Patient Ann",
+     "the Office steps"
+    ],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002847
+  }
+ ],
+ "notes": []
+}

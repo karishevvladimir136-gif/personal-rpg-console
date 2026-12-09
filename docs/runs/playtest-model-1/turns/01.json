@@ -1,0 +1,296 @@
+{
+ "n": 1,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "\"Mooring. The Patient Ann, Corr's boat.\" I set my tally-book on the counter and open it to a clean line. \"And your name, master clerk, before we go on?\"",
+ "sent": "Mooring. The Patient Ann, Corr's boat.\" I set my tally-book on the counter and open it to a clean line. \"And your name, master clerk, before we go on?",
+ "notes": {
+  "noticed": "The opening is tight and in tone. Dunne watching the door \"the way he watches weather\" fits him. The notice board lists the boats whose fees are due, and the Patient Ann is probably on it. The clerk has left his ledger open, which may matter.",
+  "mismatch": "The Party panel gives Wenna AC 26. My sheet says AC 15, or 16 with the Defence style, so 26 looks like a typo or a bug. The Journal also has two entries for the same thing (\"Pay the Patient Ann's Mooring\" and \"The Unpaid Mooring Fee\"). \"Tobin's Share of the Boat\" is listed as a quest, but nothing in the story has raised it yet.",
+  "wanted": "The Party panel's numbers should match the character sheet, and the Journal should have one entry per thread, so it doesn't read like an auto-generated list. I'd also have liked a beat for passing the boat's lines on the walk up the wharf, but I can do that myself later.",
+  "aboutTurn": 0
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "b2286b65-f004-4be4-99d8-e77eb3658e24",
+  "narration": "\"Pell. Osric Pell, second clerk of the Office.\" He says it to the ledger, not to her. Then he looks at her tally-book, open to its clean line, and gives a small nod. A pilot who writes things down suits him.\n\nHe pulls a narrow book from the shelf behind him. The cover is marked *Main Wharf — Moorings* in faded ink. He runs one finger down a column and stops.\n\n\"Patient Ann. Berth eleven, main wharf. Owners Corr and Corr, equal shares.\" He reads the line out exactly as it is written. \"Four shillings for the month. Nothing paid. Due at month's end, which is four days from tonight.\"\n\nWhen he says *Corr*, his finger stays on the page a moment too long. His eyes go once to a thicker ledger on the end of the counter. It has a red cloth spine and lies closed. Then he looks back at his page.\n\n\"The Office takes part payment. I write it against the berth and give you a receipt. The rest is still due on the day. If the full sum is not paid, the chain goes on the morning after.\" He picks up the pen and dips it. \"How much are you paying tonight?\"\n\nOutside, the light through the window has gone from brown to grey.",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 5 minutes"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_character",
+    "summary": "Faction: The Staithe Office"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_character",
+    "summary": "Osric Pell: none → neutral"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_character",
+    "summary": "Dunne Harrow joins you"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_place",
+    "summary": "New place: Berth Eleven, main wharf"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Pay the Patient Ann's Mooring” — Pay what you can of the Patient Ann's mooring fee before the month ends in four days. Osric Pell, second clerk, read the entry: «Patient An…"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “The Unpaid Mooring Fee” — Four shillings for the month on berth eleven, nothing paid yet. Due at month's end, four days from tonight. Part payment is written against…"
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "create",
+    "summary": "Lead: The Red-Spined Ledger"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Studded leather (Correction: the armour's base 12 was counted a second time as a bonus; Wenna's real armour class is 15.)"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": [
+   "your sheet counts the studded leather twice and shows armour 26. Your real armour is 15, and I will use 15."
+  ],
+  "inSight": [
+   {
+    "kind": "object",
+    "name": "Thick ledger with a red cloth spine, closed",
+    "bearing": {
+     "feet": 5,
+     "direction": "ne"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "Mooring book «Main Wharf — Moorings», open",
+    "bearing": {
+     "feet": 3,
+     "direction": "n"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation"
+  ],
+  "threads": [
+   "f96c527e-572b-4c99-933d-dcc9a7c76087",
+   "fcb7eda5-b11c-4fa5-aba1-fc6b6ec24a04",
+   "a2ef6e64-5e10-51de-8967-db68ae60916e",
+   "7127b8d5-f94f-46cf-bbab-df65f145c21e"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.5491694,
+   "requests": 3,
+   "latencyMs": 85177,
+   "checkerUsd": 0.00036,
+   "depthReason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 14144,
+   "firstWordMs": 14370,
+   "depthTension": "calm",
+   "rejectedCalls": 1,
+   "cacheReadShare": 0.342
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1140,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1
+   },
+   "storages": [
+    "player:Possessions"
+   ],
+   "places": {
+    "The Staithe Office, main wharf of Hollin Staithe": "visited"
+   },
+   "journal": {
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1145,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "known",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1140,
+    1145
+   ],
+   "people": {
+    "The Staithe Office": [
+     null,
+     "faction HP null/null"
+    ]
+   },
+   "items": {
+    "Cudgel @Dunne Harrow's things": [
+     null,
+     1
+    ],
+    "Gutting knife @Dunne Harrow's things": [
+     null,
+     1
+    ]
+   },
+   "storages": [
+    [
+     "player:Possessions"
+    ],
+    [
+     "companion:Dunne Harrow's things",
+     "player:Possessions"
+    ]
+   ],
+   "places": {
+    "Chain Ferry": [
+     null,
+     "rumored"
+    ],
+    "Old Bridge": [
+     null,
+     "rumored"
+    ],
+    "Gallow Pit Company Agency": [
+     null,
+     "rumored"
+    ],
+    "Warehouse Row": [
+     null,
+     "rumored"
+    ],
+    "Berth Eleven, main wharf": [
+     null,
+     "known"
+    ],
+    "Main Wharf": [
+     null,
+     "known"
+    ],
+    "Pit Road": [
+     null,
+     "rumored"
+    ],
+    "The Lantern": [
+     null,
+     "rumored"
+    ],
+    "Lightermen's Fellowship Hall": [
+     null,
+     "rumored"
+    ]
+   },
+   "journal": {
+    "The Red-Spined Ledger": [
+     null,
+     "open"
+    ]
+   }
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.029836,
+  "appUsdInWindow": 0.979701,
+  "dmTurnUsd": 0.5491694
+ },
+ "sentAt": "2026-12-09T05:37:02.746Z",
+ "doneAt": "2026-12-09T05:41:00.946Z"
+}

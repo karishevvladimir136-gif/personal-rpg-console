@@ -1,0 +1,212 @@
+{
+ "n": 2,
+ "kind": "script fallback (the player's reply was cut at 700 tokens before its <play>; fixed after turn 3)",
+ "mode": "game",
+ "playerWrote": "",
+ "sent": "I wait and watch.",
+ "notes": {
+  "noticed": "",
+  "mismatch": "",
+  "wanted": "",
+  "aboutTurn": 1
+ },
+ "steps": [],
+ "status": "committed",
+ "failure": null,
+ "dm": {
+  "id": "a081e89c-0e32-4d1e-b68c-a42f51b600d4",
+  "narration": "Pell waits with the pen over the page. A bead of ink gathers on the nib. He wipes it on the rim of the inkpot and dips again.\n\nNobody speaks. A cart goes by outside, empty, its wheels loud on the stone. Through the window the wharf has turned grey. Dunne is still on the Patient Ann's gunwale, a dark shape against the water.\n\nPell does not look at the red-spined ledger this time. He looks at the window, then at the clock-candle on the shelf behind him. It is marked in rings, and it has burned almost to the next ring. He sets the pen down flat beside the book instead of across it. His thumb rubs at the ink stain on his cuff, twice.\n\n\"The Office does not write a blank,\" he says to the mooring book. \"If you pay nothing tonight, the line stays as it is. *Nothing paid.*\" He keeps his eyes on the page. \"Is it nothing, then, Mistress Corr? Or do you have something else to ask?\"",
+  "told": null,
+  "checks": [],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 2 minutes"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": null,
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "light",
+    "name": "Clock-candle marked in rings, nearly burned to the next ring",
+    "bearing": {
+     "feet": 6,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "Thick ledger with a red cloth spine, closed",
+    "bearing": {
+     "feet": 5,
+     "direction": "ne"
+    }
+   },
+   {
+    "kind": "object",
+    "name": "Mooring book «Main Wharf — Moorings», open",
+    "bearing": {
+     "feet": 3,
+     "direction": "n"
+    }
+   },
+   {
+    "kind": "cart",
+    "name": "Empty cart rattling away along the wharf",
+    "moving": true,
+    "bearing": {
+     "feet": 40,
+     "direction": "s"
+    }
+   }
+  ],
+  "sceneKinds": [
+   "conversation",
+   "quiet"
+  ],
+  "threads": [
+   "f96c527e-572b-4c99-933d-dcc9a7c76087",
+   "a2ef6e64-5e10-51de-8967-db68ae60916e",
+   "7127b8d5-f94f-46cf-bbab-df65f145c21e"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.4006728,
+   "requests": 2,
+   "latencyMs": 31839,
+   "checkerUsd": 0.00022,
+   "depthReason": "DM hint: calm; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 11329,
+   "firstWordMs": 11529,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.29
+  }
+ },
+ "records": {
+  "before": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1145,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "known",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "minutes": 1147,
+   "people": {
+    "Dunne Harrow": "companion HP 22/22",
+    "Wenna Corr": "player HP 28/28",
+    "Osric Pell": "npc HP 8/8",
+    "The Staithe Office": "faction HP null/null"
+   },
+   "items": {
+    "Light crossbow @Possessions": 1,
+    "Cudgel @Dunne Harrow's things": 1,
+    "Boathook @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Hand axe @Possessions": 2,
+    "Crossbow bolts @Possessions": 20,
+    "Tally-book @Possessions": 1,
+    "Share-paper of the Patient Ann @Possessions": 1,
+    "Studded leather @Possessions": 1,
+    "Stub of pencil @Possessions": 1,
+    "Hemp rope (50 ft) @Possessions": 1,
+    "Hooded lantern @Possessions": 1,
+    "Gutting knife @Dunne Harrow's things": 1
+   },
+   "storages": [
+    "companion:Dunne Harrow's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Chain Ferry": "rumored",
+    "Old Bridge": "rumored",
+    "Gallow Pit Company Agency": "rumored",
+    "Warehouse Row": "rumored",
+    "Berth Eleven, main wharf": "known",
+    "Main Wharf": "known",
+    "The Staithe Office, main wharf of Hollin Staithe": "visited",
+    "Pit Road": "rumored",
+    "The Lantern": "rumored",
+    "Lightermen's Fellowship Hall": "rumored"
+   },
+   "journal": {
+    "Tobin's Share of the Boat": "open",
+    "Tobin's Missing Week's Advance": "open",
+    "Tobin's Ore Contract": "open",
+    "The Clerk's Unclosed Ledger": "open",
+    "The Red-Spined Ledger": "open",
+    "Pay the Patient Ann's Mooring": "open",
+    "The Unpaid Mooring Fee": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1145,
+    1147
+   ]
+  }
+ },
+ "fight": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.021849,
+  "appUsdInWindow": 0.400673,
+  "dmTurnUsd": 0.4006728
+ },
+ "sentAt": "2026-12-09T05:41:36.066Z",
+ "doneAt": "2026-12-09T05:42:09.399Z"
+}
