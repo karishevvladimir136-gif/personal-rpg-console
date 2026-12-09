@@ -660,8 +660,15 @@ the death saves are theatre and the reroll would not have been spent: the hero's
 honest outcomes; the DM never softens the dice or saves «for the story»; what decides the outcome is not the DM's
 wish but the circumstances — who is still standing, whether anyone can carry, whether the foe wants the hero alive
 (ransom, questions, the mine's captives — Ammann's «captured: surrender and wait») or simply finishes; the mindless
-and the hungry finish. The «no hopelessness» rule is about the scenario: the party always has tools and a way to
-avoid the end, never a promise that the end is cancelled when the way was not found. The owner, 23:38: «у Мерсера норм — такое бывает». Mercer's tables stay alive because the dice are never
+and the hungry finish. **Corrected by the owner at 23:42 — no «always a tool or a way»**: «иначе DM будет пихать очевидный путь в лоб… если
+с голой жопы попёрся в лагерь орков 15 уровня, инструментов и пути не должно быть; если все выкинули 1 — бывает; в
+BG3 партию выпиливали, потому что тупанул». The October rule («никакой безвыходности ради безвыходности») was
+about the research scenarios, never a promise the DM makes in play. So: **the DM never plans an exit**; the band
+foreshadows (rumours, bodies, the danger lens), and a party that ignores it dies; the dice are what they are. **The
+safety net is the saves, not the story** — the records were built for it: on a party wipe the DM offers, *after*
+the end and at the owner's wish, a rollback to the encounter's start or N turns back; never an intervention before.
+A per-campaign mode: **Saves** (the default — the offer after a wipe) or **Heroic** (dead is dead). One hero's death
+with the party alive is story (a return with a price, a new character), not a rollback. The owner, 23:38: «у Мерсера норм — такое бывает». Mercer's tables stay alive because the dice are never
 hidden and a bad roll is told with the same care as a victory, so a return (revivify, a ritual with a price) means
 something. For FIGHT_FEEL_1: a hero's or a companion's death is a turn that ends on it, told as a scene with its
 weight, and the next turn is the party's — what they do now; never a line in the aside. Why ours cannot
