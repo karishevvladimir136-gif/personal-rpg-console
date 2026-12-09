@@ -828,6 +828,10 @@ stopped that `migration up` — renamed on 12-08 (1e0bb61c). → MERGE_ROUND_3 c
 play-2b's 103 migrations with a campaign and a save, then every later migration in file order, then the campaign
 opens and the save loads; (c) no migration version on play-5 below the last one of play-2b, none twice.
 
+**The owner, 12-09 00:35 — the freeze: «да».** After tonight's five, MERGE_ROUND_3, DM_PROMPT_DIET_1 and the chaos
+run: no new stages are written; he plays the mine for three evenings and flags turns; the next round is cut from his
+flags. The planner holds to it — a new idea in those days goes into this list as a line, not into a stage file.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
