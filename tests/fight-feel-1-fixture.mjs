@@ -46,7 +46,10 @@ async function play(c, name, turns) {
     const at = text.indexOf("The fight (DM-only");
     const block = at < 0 ? null : text.slice(at, text.indexOf("\n\n", at) < 0 ? undefined : text.indexOf("\n\n", at));
     const followUp = /(The last turn ended on «How do you want to do this\?»[^\n"]*|[A-Z][^\n".]* died last turn[^\n"]*|The party fell last turn[^\n"]*)/u.exec(text)?.[0] ?? null;
-    log.push({ turn: index + 1, say: t.say, operationId: played.input.operationId, context: { block, followUp }, receipts: receipts.map((row) => ({ name: row.call.name, action: row.call.arguments.action ?? null,
+    // MERGE_ROUND_3 Part 4: the «this turn» card (the fight's targets now, the killing-blow ask, the follow-up)
+    const cardAt = text.lastIndexOf("This turn:\n");
+    const card = cardAt < 0 ? null : text.slice(cardAt, text.indexOf('"', cardAt) < 0 ? undefined : text.indexOf('"', cardAt));
+    log.push({ turn: index + 1, say: t.say, operationId: played.input.operationId, context: { block, followUp, card }, receipts: receipts.map((row) => ({ name: row.call.name, action: row.call.arguments.action ?? null,
       ok: row.result.ok, dm: row.result.ok ? row.result.summary : row.result.reason, player: row.result.ok ? row.result.player ?? null : null, value: row.result.ok ? row.result.value : null })) });
   }
   return log;

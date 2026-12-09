@@ -16,7 +16,7 @@ async function foldFightNotes(ownerId: string, campaignId: string, operationId: 
     const dossier = await dossierService(ownerId, campaignId);
     const source = await dossier.source();
     const notes = fightNotes(privateNotes(source.privateState, (_kind, key) => key === HIDDEN_LAYER_KEY || key.startsWith("plan_") ||
-      key.startsWith("quest_reward_") || key.startsWith("holding_") || ["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state"].includes(key)),
+      key.startsWith("quest_reward_") || key.startsWith("holding_") || ["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", "turn_card"].includes(key)),
       source.runtime.worldMinutes);
     const result = await proposeFolds(anthropicApiKey(), notes, source.snapshot.settings.values.language === "ru" ? "ru" : "en");
     if (result.folds.length) {

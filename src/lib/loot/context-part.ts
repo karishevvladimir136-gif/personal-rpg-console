@@ -1,5 +1,5 @@
 // LOOT_1 Part 3: the ledger's few lines in the DM's context — only what lies where the party stands (a level, a place, the
-// settlement's odd thing), what the party holds that wakes now, and the tier's budget in one line. Empty when the ledger
+// settlement's odd thing) and the tier's budget in one line; what is owed and what wakes are on the «this turn» card. Empty when the ledger
 // holds nothing here. DM-private: built only where the DM's private context is (never in the council or a public DTO).
 // Measured words.
 import { budgetAt, budgetLine } from "./budget.ts";
@@ -28,10 +28,11 @@ function lineOf(thing: LootThing): string {
   return `- [${thing.key}] ${thing.slot}, ${where}${cue}: ${thing.name} (${thing.rarity}), ${thing.line}${change}${sleeps}.${scene}${thing.status !== "seeded" ? ` (${thing.status})` : ""}`;
 }
 
-export function lootPart(source: Source): { text: string; dropped: string[]; used: number } {
+/** What the ledger says where the party stands: the things lying here, the owed slots, what wakes, what has story left. */
+function lootHere(source: Source) {
   const ledger = source.loot?.ledger;
   const here = source.snapshot.publicState.current_location_id;
-  if (!ledger || !ledger.things.length || !here) return { text: "", dropped: [], used: 0 };
+  if (!ledger || !ledger.things.length || !here) return null;
   const place = source.snapshot.locations.find((row) => row.id === here);
   const parent = parentOf(place?.detail);
   const lying = ledger.things.filter((row) => row.status !== "taken" && row.status !== "lost"
@@ -44,18 +45,40 @@ export function lootPart(source: Source): { text: string; dropped: string[]; use
   const storied = ledger.things.filter((row) => row.status === "taken" && row.told < row.fragments.length).slice(0, 6);
   // item 2b (i): a boss's or a hidden place's slot here that the seeding left empty is owed
   const owed = ledger.scopes.filter((row) => !row.closed && row.placeId === here).flatMap((row) => row.owedSlots);
-  if (!lying.length && !waking.length && !owed.length && !storied.length) return { text: "", dropped: [], used: 0 };
-  const ru = source.snapshot.settings.values.language === "ru";
-  const budget = budgetAt(progress, ledger.pace, ledgerCounts(ledger));
+  return { ledger, progress, lying, waking, storied, owed, ru: source.snapshot.settings.values.language === "ru" };
+}
+
+/** The ledger's block: what lies here and the tier's budget. MERGE_ROUND_3 Part 4: what is owed (an empty slot here, a
+ * thing that wakes) and a held thing with story left are the loot's lines on the «this turn» card (`lootHints`). */
+export function lootPart(source: Source): { text: string; dropped: string[]; used: number } {
+  const view = lootHere(source);
+  if (!view || (!view.lying.length && !view.owed.length)) return { text: "", dropped: [], used: 0 };
+  const budget = budgetAt(view.progress, view.ledger.pace, ledgerCounts(view.ledger));
   const lines = [
-    "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.",
-    ...lying.map(lineOf),
-    ...owed.map((row) => `- OWED: the ${row.slot} slot at ${row.label} holds nothing yet — when the party gets there, loot seed one thing that changes something (slot ${row.slot}${row.node ? `, node ${row.node}` : ""}); the server sets its rarity.`),
-    ...waking.map((row) => `- WAKES NOW: [${row.key}] ${row.name} — ${row.opens!.text}: tell it, and loot wake.`),
-    ...storied.map((row) => `- HELD: [${row.key}] ${row.name} — ${row.fragments.length - row.told} more piece(s) of its story: loot lore when the hero asks or a check (Arcana, History) reads it.`),
+    ...(view.lying.length ? ["Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.",
+      ...view.lying.map(lineOf)] : []),
     `Budget: ${budgetLine(budget)}`,
-    ru ? "Write the things in Russian." : "",
+    view.ru ? "Write the things in Russian." : "",
   ].filter(Boolean);
   const text = lines.join("\n");
   return { text, dropped: [], used: Math.ceil(text.length / 4) };
+}
+
+/** MERGE_ROUND_3 Part 4: the loot's lines on the «this turn» card — what the player is owed (tier 3: an empty boss or
+ * hidden slot here, then a held thing that wakes at this level) and a held thing with story left (tier 4). */
+export function lootHints(source: Source): { key: string; tier: 3 | 4; line: string }[] {
+  const view = lootHere(source);
+  if (!view) return [];
+  const out: { key: string; tier: 3 | 4; line: string }[] = [];
+  const owedCount = view.owed.length + view.waking.length;
+  const more = owedCount > 1 ? ` (+${owedCount - 1} more)` : "";
+  const slot = view.owed[0];
+  if (slot) out.push({ key: `loot-owed:${slot.key}`, tier: 3, line: `Loot owed: the ${slot.slot} slot at ${slot.label} holds nothing yet — when the party gets there, loot seed one thing that changes something (slot ${slot.slot}${slot.node ? `, node ${slot.node}` : ""}); the server sets its rarity.${more}` });
+  else if (view.waking[0]) {
+    const row = view.waking[0];
+    out.push({ key: `loot-owed:wake:${row.key}`, tier: 3, line: `Loot owed — wakes now: [${row.key}] ${row.name} — ${row.opens!.text}: tell it, and loot wake.${more}` });
+  }
+  const held = view.storied[0];
+  if (held) out.push({ key: `loot-held:${held.key}`, tier: 4, line: `Held: [${held.key}] ${held.name} — ${held.fragments.length - held.told} more piece(s) of its story: loot lore when the hero asks or a check (Arcana, History) reads it.${view.storied.length > 1 ? ` (+${view.storied.length - 1} more)` : ""}` });
+  return out;
 }

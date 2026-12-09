@@ -36,6 +36,7 @@ import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KE
 import { advanceLedger, parseLedger, serializeLedger } from "./ledger.ts";
 import { advanceMetrics, parseMetrics, serializeMetrics } from "./metrics.ts";
 import { contentAfterTurn } from "./content-layer.ts";
+import { TURN_CARD_KEY, turnCardFact } from "./turn-card.ts";
 import { startTownSeed, townSeedAfterTurn, type TownSeedProvider } from "./town-seed.ts";
 import { chooseDepth, EFFORT_ORDER, lowerEffort, parseDepthRange, parseDepthState, tensionSignals, type DepthRange } from "./depth.ts";
 import { executeDmLoopTool, recordOrder, storyMinuteOf } from "./execute.ts";
@@ -1012,6 +1013,9 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     if (contentReport && (contentReport.doors.length || contentReport.drawn.length || contentReport.violation))
       diagnostic({ kind: "content_layer", doors: contentReport.doors, drawn: contentReport.drawn, violation: contentReport.violation });
     if (pin.depth) shadow.setPrivate("fact", "depth_state", JSON.stringify({ tension: pin.depth.tension, effort: pin.effort, streak: pin.depth.streak ?? 0 }));
+    // MERGE_ROUND_3 Part 4: the «this turn» card's queue — what was on the card and what waited, with its age — for the next
+    // turn (from the source this turn's context was built from; a failure here never fails the turn).
+    try { shadow.setPrivate("fact", TURN_CARD_KEY, turnCardFact(source, operationId, input.mode === "game" ? input.input : "")); } catch { /* the card's ages restart */ }
     // Polish 3 §7: the time words against the clock the turn started at; a mismatch is one line in the next turn's tail.
     const timeNote = timeCheckNote(operationId, timeWordsAgainstClock(narration, source.runtime.worldMinutes));
     if (timeNote) { shadow.setPrivate("fact", TIME_CHECK_KEY, timeNote); diagnostic({ kind: "time_words", detail: timeNote }); }

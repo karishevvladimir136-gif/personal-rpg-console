@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-09T20:43:29.025Z",
+  "rows": [
+    {
+      "label": "the playtest's turn 39 (rebuilt)",
+      "before": {
+        "total": 22090,
+        "tail": 778,
+        "now": 1016
+      },
+      "after": {
+        "total": 22050,
+        "tail": 778,
+        "now": 976,
+        "card": 45
+      },
+      "delta": -40,
+      "card": {
+        "text": "This turn:\n1. Variety: 12 exploration scenes in a row — consider another kind; not seen lately: combat, conversation, mystery, quiet, humor, trade, travel (a hint, not a quota).",
+        "shown": [
+          {
+            "key": "variety",
+            "tier": 4
+          }
+        ],
+        "waiting": []
+      }
+    },
+    {
+      "label": "the mine's first fight turn (goblin band, round 1 → 2)",
+      "before": {
+        "total": 12192,
+        "tail": 764,
+        "now": 925
+      },
+      "after": {
+        "total": 12179,
+        "tail": 742,
+        "now": 934,
+        "card": 45
+      },
+      "delta": -13,
+      "card": {
+        "text": "This turn:\n1. Targets now (the server's default): Scavenger 1 → the nearest — Tam (5 ft); Scavenger 2 → the nearest — Tam (15 ft); Scavenger 3 → the nearest — Rowan (15 ft).",
+        "shown": [
+          {
+            "key": "fight",
+            "tier": 2
+          }
+        ],
+        "waiting": []
+      }
+    }
+  ]
+}

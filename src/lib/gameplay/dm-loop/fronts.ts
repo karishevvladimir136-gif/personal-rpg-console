@@ -158,15 +158,22 @@ export function frontsBlock(fronts: readonly Front[], ru: boolean): string {
   return `${head}\n${lines.join("\n")}`;
 }
 
-/** «Now»: every portent that landed and waits — a line the DM must show within three turns, in the world, not in a speech. */
-export function portentLines(fronts: readonly Front[], turn: number, ru: boolean): string[] {
-  return fronts.flatMap((front) => front.pending.map((row) => {
-    const text = row.index < 0 ? front.doom : front.portents[row.index] ?? "";
-    const nth = Math.max(1, turn - row.sinceTurn + 1);
-    const over = row.late || nth > PORTENT_TURNS;
-    if (ru) return `${row.index < 0 ? "Фронт исполнился" : "Знамение выпало между сессиями"} (${front.key}): «${text}». Покажи это в мире — видимым знаком, не пересказом — ${over ? "сейчас: три хода уже прошли" : `за три хода (идёт ${nth}-й из ${PORTENT_TURNS})`}; показал — отметь (note_world kind content, key portent, value ${front.key}).`;
-    return `${row.index < 0 ? "A front's doom has landed" : "A portent landed between sessions"} (${front.key}): «${text}». Show it in the world — a visible sign, never a retelling — ${over ? "now: its three turns have passed" : `within three turns (this is turn ${nth} of ${PORTENT_TURNS})`}; once shown, mark it (note_world kind content, key portent, value ${front.key}).`;
-  }));
+/** MERGE_ROUND_3 Part 4: the fronts' one line on the «this turn» card — the oldest landed portent (or doom) still waiting
+ * to be shown: tier 1 on its last turn of three or late (unsaid, the promise breaks), else tier 4 with its age from the
+ * turn it landed. The fronts block keeps the record ([landed, show it]); this is the hint. */
+export function portentHint(fronts: readonly Front[], turn: number, ru: boolean): { key: string; tier: 1 | 4; line: string; born: number } | null {
+  const waiting = fronts.flatMap((front) => front.pending.map((row) => ({ front, row }))).sort((a, b) => a.row.sinceTurn - b.row.sinceTurn || a.front.key.localeCompare(b.front.key));
+  const first = waiting[0];
+  if (!first) return null;
+  const { front, row } = first;
+  const text = row.index < 0 ? front.doom : front.portents[row.index] ?? "";
+  const nth = Math.max(1, turn - row.sinceTurn + 1);
+  const over = row.late || nth > PORTENT_TURNS;
+  const more = waiting.length > 1 ? (ru ? ` (+ещё ${waiting.length - 1})` : ` (+${waiting.length - 1} more)`) : "";
+  const line = ru
+    ? `${row.index < 0 ? "Фронт исполнился" : "Знамение выпало"} (${front.key}): «${text}» — видимый знак в мире, не пересказ; ${over ? "сейчас (три хода прошли)" : `ход ${nth} из ${PORTENT_TURNS}`}; затем note_world kind content, key portent, value ${front.key}.${more}`
+    : `${row.index < 0 ? "A front's doom landed" : "A portent landed"} (${front.key}): «${text}» — a visible sign in the world, never a retelling; ${over ? "now (its three turns have passed)" : `turn ${nth} of ${PORTENT_TURNS}`}; then note_world kind content, key portent, value ${front.key}.${more}`;
+  return { key: `portent:${front.key}:${row.index}`, tier: over || nth >= PORTENT_TURNS ? 1 : 4, line, born: row.sinceTurn };
 }
 
 /** For the digest's request: what moved between the sessions, so the «Meanwhile» and the notebook can carry it. */

@@ -387,9 +387,11 @@ test("§5 in play: an English turn's flags with their tells are stored per turn 
     const saved = await call("voice_flags_save", { requestId: randomUUID(), operationId: one.input.operationId, flags, lines: 2, model: QUOTABLE_MODEL, usage: { inputTokens: 400, outputTokens: 30 }, costUsdMicros: 55 });
     assert.deepEqual(saved.flags, flags, "the tell is stored with the flag (no migration: the row keeps the flag object)");
     const two = await c.turn("I wait.", [{ text: "Osric waits. ", toolCalls: [time(), finish("conversation")] }]);
-    assert.match(two.model.requests[0].system.at(-2).text, /The quotable-line check of the last turn: «You stole our sky» — a slogan instead of the grievance\. That sounds like a quote for the reader/);
+    // MERGE_ROUND_3 Part 4: the line is on the «this turn» card at the end of «now», no longer in the tail
+    assert.match(two.model.requests[0].system.at(-1).text, /This turn:\n1\. Quotable check of the last turn: «You stole our sky» — a slogan instead of the grievance\. That sounds like a quote for the reader/);
+    assert.doesNotMatch(two.model.requests[0].system.at(-2).text, /[Qq]uotable/, "once: not in the tail too");
     const three = await c.turn("I go.", [{ text: "You go. ", toolCalls: [time(), finish("quiet")] }]);
-    assert.doesNotMatch(three.model.requests[0].system.at(-2).text, /quotable-line check/, "only for the last committed turn");
+    assert.doesNotMatch(three.model.requests[0].system.map((block) => block.text).join("\n"), /Quotable check/, "only for the last committed turn");
   } finally { await c.f.db.close(); }
 });
 

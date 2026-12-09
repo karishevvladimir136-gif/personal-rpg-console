@@ -14,7 +14,7 @@ import { estimateTokens } from "../src/lib/gameplay/dm-loop/tokens.ts";
 import { readFileSync } from "node:fs";
 import { asksAtClose, contentMetrics, hooksOf, metricsMarkdown, sceneSignature, sessionMetrics } from "../scripts/eval/lib/content-metrics.mjs";
 import { VOICE_LAYER_EN } from "../src/lib/gameplay/dm-loop/voice.ts";
-import { ACT_PLAN_KEY, ERRAND_OFFERED_KEY, actPlanOf, advanceFronts, agePortents, frontFact, frontStep, frontsOf, markFrontStance, markPortentShown, parseActPlan, parsePrepFronts, portentAt, portentLines, serializeActPlan } from "../src/lib/gameplay/dm-loop/clock.ts";
+import { ACT_PLAN_KEY, ERRAND_OFFERED_KEY, actPlanOf, advanceFronts, agePortents, frontFact, frontStep, frontsOf, markFrontStance, markPortentShown, parseActPlan, parsePrepFronts, portentAt, portentHint, serializeActPlan } from "../src/lib/gameplay/dm-loop/clock.ts";
 import { ARC_KEY, TRUTH_KEY, VILLAIN_KEY, arcEndOf, arcPrepDue, arcStateOf, dispositionOf, dispositionsOf, firstArc, leastServedHook, nextArc, parseDispositionLine, parseVillain, pepperClue, serializeArc, villainBlock, villainOf } from "../src/lib/gameplay/dm-loop/arcs.ts";
 import { buildDigestRequest, parseDigest, runDigest } from "../src/lib/gameplay/dm-loop/digest.ts";
 import { createScriptedDmModel } from "../src/lib/gameplay/dm-loop/scripted-model.ts";
@@ -258,9 +258,9 @@ test("Part 2: a front's clock — one segment a session, two when the hero knew 
   assert.deepEqual([two.fronts[0].filled, two.fronts[0].landed], [2, 1]);
   assert.deepEqual(two.moves[0].landed, ["Reeve's riders measure the ford with a chain"]);
   assert.deepEqual(two.fronts[0].pending, [{ index: 0, sinceTurn: 25, late: false }]);
-  // The line the DM must show, within three turns.
-  assert.match(portentLines(two.fronts, 25, false)[0], /A portent landed between sessions \(tithe_war\): «Reeve's riders measure the ford with a chain»\. Show it in the world — a visible sign, never a retelling — within three turns \(this is turn 1 of 3\)/);
-  assert.match(portentLines(two.fronts, 28, false)[0], /now: its three turns have passed/);
+  // The line the DM must show, within three turns (MERGE_ROUND_3 Part 4: the fronts' line on the «this turn» card).
+  assert.match(portentHint(two.fronts, 25, false).line, /A portent landed \(tithe_war\): «Reeve's riders measure the ford with a chain» — a visible sign in the world, never a retelling; turn 1 of 3/);
+  assert.match(portentHint(two.fronts, 28, false).line, /now \(its three turns have passed\)/);
   // Shown on its second turn: on time. Not shown by the end of the third: counted late, once.
   const shown = markPortentShown(two.fronts[0], 26);
   assert.deepEqual([shown.front.pending.length, shown.front.shown, shown.front.late], [0, 1, 0]);
@@ -325,7 +325,7 @@ test("Part 2: a front advances only between sessions — never in a turn, once p
     const next = await c.turn("I go down to the boathouse.", [{ text: "A man with a tally stick is asking for you by name. ", toolCalls: [
       { name: "note_world", arguments: { kind: "content", key: "portent", operation: "set", value: "ferry_debt" } }, finish()] }]);
     assert.equal(next.result.status, "committed", JSON.stringify(c.errors));
-    assert.match(systemText(next.model.requests[0]), /A portent landed between sessions \(ferry_debt\): «A guild tallyman asks after the hero by name»/);
+    assert.match(systemText(next.model.requests[0]), /This turn:\n1\. A portent landed \(ferry_debt\): «A guild tallyman asks after the hero by name»/);
     const last = await c.state();
     const debt = frontsOf({ privateState: last.dmState }).find((front) => front.key === "ferry_debt");
     assert.deepEqual([debt.pending.length, debt.shown, debt.late, debt.filled], [0, 1, 0, 1]);

@@ -13,7 +13,7 @@ import { levelSlots, settlementSlots, foeOf } from "../src/lib/loot/slots.ts";
 import { checkSeed, changesSomething } from "../src/lib/loot/validate.ts";
 import { applySeed, lootSeedUser, LOOT_SEED_SYSTEM, parseSeedAnswer } from "../src/lib/loot/seed.ts";
 import { lootGate, lootSave, lootTool, itemArgs, namedOps, replayLoot } from "../src/lib/loot/tool.ts";
-import { lootPart } from "../src/lib/loot/context-part.ts";
+import { lootHints, lootPart } from "../src/lib/loot/context-part.ts";
 import { lootSavePayload, parseLootRead } from "../src/lib/loot/records.ts";
 
 const mine = buildMine();
@@ -250,7 +250,8 @@ test("asleep things wake at their level; a shop's thing is bought; the DM's spot
   assert.match(woke.value.said, /wakes/);
   assert.deepEqual(calls[0][1].rule, { bonus: 1 });
   assert.deepEqual(calls[0][1].bonuses, [{ to: "attack", value: 1 }]);
-  assert.match(lootPart({ loot: { ledger: base.ledger, revision: 1 }, snapshot: { ...shadowAt(L1.locationId, { level: 4 }).snapshot, settings: { values: {} } } }).text, /WAKES NOW/);
+  // MERGE_ROUND_3 Part 4: what wakes is owed to the player — the loot's line on the «this turn» card
+  assert.match(lootHints({ loot: { ledger: base.ledger, revision: 1 }, snapshot: { ...shadowAt(L1.locationId, { level: 4 }).snapshot, settings: { values: {} } } })[0].line, /^Loot owed — wakes now: \[sleeping-blade\]/);
   // item args of an asleep thing carry no bonus until it wakes
   assert.equal(itemArgs({ ...sleeping, status: "seeded" }, "hero", false).bonuses, undefined);
   assert.match(itemArgs({ ...sleeping, status: "seeded" }, "hero", false).properties, /Sleeps until level 4/);
@@ -453,10 +454,11 @@ test("the live run's camp search: things laid out and never told refuse finish_t
     // the refusal is followed by its own note (run 3: the refusal alone was answered with a bare finish_turn)
     const asked = JSON.stringify(one.model.requests[1].messages);
     assert.match(asked, /The player has not read what was laid out: Bone Flute\. Narrate those things now/);
-    // a held thing with story left gets its line in the notes
+    // a held thing with story left gets its line (MERGE_ROUND_3 Part 4: on the «this turn» card, not in the ledger's block)
     const held = parseLootRead(await rpg("read")).ledger;
     const ledger = { ...held, things: held.things.map((row) => ({ ...row, status: "taken", told: 1, itemId: "i1", holderId: c.hero })) };
-    const notes = lootPart({ loot: { ledger, revision: 1 }, snapshot: { publicState: { current_location_id: "elsewhere" }, locations: [], entities: [], settings: { values: { language: "en" } } } });
-    assert.match(notes.text, /HELD: \[bone-flute\] Bone Flute — 1 more piece\(s\) of its story: loot lore/);
+    const away = { loot: { ledger, revision: 1 }, snapshot: { publicState: { current_location_id: "elsewhere" }, locations: [], entities: [], settings: { values: { language: "en" } } } };
+    assert.match(lootHints(away).find((row) => row.key === "loot-held:bone-flute").line, /^Held: \[bone-flute\] Bone Flute — 1 more piece\(s\) of its story: loot lore/);
+    assert.equal(lootPart(away).text, "", "nothing lies here: no block");
   } finally { await c.f.db.close(); }
 });

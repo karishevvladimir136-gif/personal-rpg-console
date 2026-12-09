@@ -324,18 +324,19 @@ test("§5 the flags are logged per turn (migration 70) and the next turn's tail 
     assert.equal(read.rows[0].costUsdMicros, 55);
     const source = (await c.f.one("select rpg_private.runtime_source($1,$2,'game') s", [c.cid, c.owner])).s;
     assert.deepEqual(source.voiceFlags, { operationId: one.input.operationId, flags });
-    // The next turn's tail carries the line (the flagged turn is the last committed one).
+    // The next turn carries the line (the flagged turn is the last committed one). MERGE_ROUND_3 Part 4: on the «this
+    // turn» card at the end of «now», no longer in the tail.
     const two = await c.turn("Молчу.", [{ text: "Фрол ждёт. ", toolCalls: [time(), finish("conversation")] }]);
-    const tail = two.model.requests[0].system.at(-2).text;
-    assert.match(tail, /Проверка реплик прошлого хода: «Вы украли у нас небо» — лозунг вместо обиды\./);
-    assert.doesNotMatch(two.model.requests[0].system.at(-1).text, /Проверка реплик прошлого хода/, "in the tail, not in «now»");
-    // Turn two committed without a check row: turn three's tail is clean (the flags are an older turn's).
+    const whole = (request) => request.system.map((block) => block.text).join("\n");
+    assert.match(two.model.requests[0].system.at(-1).text, /\d\. Проверка реплик прошлого хода: «Вы украли у нас небо» — лозунг вместо обиды\./);
+    assert.equal(whole(two.model.requests[0]).split("Проверка реплик прошлого хода").length - 1, 1, "on the card, not in the tail too");
+    // Turn two committed without a check row: turn three is clean (the flags are an older turn's).
     const three = await c.turn("Жду.", [{ text: "Ждёшь. ", toolCalls: [time(), finish("quiet")] }]);
-    assert.doesNotMatch(three.model.requests[0].system.at(-2).text, /Проверка реплик прошлого хода/);
+    assert.doesNotMatch(whole(three.model.requests[0]), /Проверка реплик прошлого хода/);
     // An empty check row (lines read, nothing flagged) puts no line either.
     await call("voice_flags_save", { requestId: randomUUID(), operationId: three.input.operationId, flags: [], lines: 2 });
     const four = await c.turn("Иду.", [{ text: "Идёшь. ", toolCalls: [time(), finish("travel")] }]);
-    assert.doesNotMatch(four.model.requests[0].system.at(-2).text, /Проверка реплик прошлого хода/);
+    assert.doesNotMatch(whole(four.model.requests[0]), /Проверка реплик прошлого хода/);
     // The public state never sees the flags.
     assert.doesNotMatch(JSON.stringify(await c.f.saves(c.cid, "campaign")), /лозунг вместо обиды/);
   } finally { await c.f.db.close(); }

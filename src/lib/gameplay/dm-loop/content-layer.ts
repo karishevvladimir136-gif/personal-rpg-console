@@ -6,7 +6,7 @@
 import type { RuntimeSource } from "../server-contracts.ts";
 import type { CampaignSnapshot } from "../../persistence/contracts.ts";
 import { ARC_KEY, VILLAIN_KEY, arcBlock, arcStateOf, dispositionFact, dispositionOf, dispositionsLine, gameTurns, parseDispositionLine, serializeArc, serializeVillain, villainBlock, villainOf } from "./arcs.ts";
-import { advanceFronts, agePortents, changedFrontFacts, findFront, frontsBlock, frontsOf, markFrontStance, markPortentShown, portentLines, type FrontMove } from "./fronts.ts";
+import { advanceFronts, agePortents, changedFrontFacts, findFront, frontsBlock, frontsOf, markFrontStance, markPortentShown, type FrontMove } from "./fronts.ts";
 import {
   FLOATING_SECRETS_PER_SESSION, changedSeedFacts, currentRegion, drawSeedKind, findSeed, markVisited, seedDoorLine, seedTableBlock, seedTableOf, seedsNamedIn,
   type Dice, type SeedRow,
@@ -114,7 +114,8 @@ export function doorRows(source: RuntimeSource, playerInput: string): SeedRow[] 
   return [...new Set([...(at ? [at] : []), ...named])].slice(0, 3);
 }
 
-/** «Now»: the door line of each such place and the floating-secret count of this session. */
+/** «Now»: the door line of each such place and the floating-secret count of this session. (A landed portent's line moved
+ * to the «this turn» card in MERGE_ROUND_3 Part 4: turn-card.ts, fronts.ts portentHint.) */
 export function contentNow(source: RuntimeSource, playerInput: string, ru: boolean): string {
   if (!hasContentLayer(source)) return "";
   const doors = doorRows(source, playerInput).map((row) => seedDoorLine(row, ru));
@@ -123,10 +124,9 @@ export function contentNow(source: RuntimeSource, playerInput: string, ru: boole
   const secrets = ru
     ? `Плавающие тайны (не привязаны к месту): в этой сессии открыто ${revealed} из ${cap}.${revealed >= cap ? " Предел сессии достигнут: больше ни одной до следующей." : ""} Открыл — отметь (note_world kind content, key secret, value — какая).`
     : `Floating secrets (not tied to a place): ${revealed} of ${cap} revealed this session.${revealed >= cap ? " The session's cap is reached: no more until the next one." : ""} When one is revealed, mark it (note_world kind content, key secret, value: which).`;
-  const portents = portentLines(frontsOf(source), gameTurnNumber(source, null), ru);
   const presentIds = new Set(source.runtime.configuration?.presentEntityIds ?? []);
   const present = source.snapshot.entities.filter((row) => presentIds.has(row.id) && row.kind === "npc").map((row) => ({ id: row.id, name: row.name }));
-  return [...doors, ...portents, secrets, dispositionsLine(source, present, ru)].filter(Boolean).join("\n");
+  return [...doors, secrets, dispositionsLine(source, present, ru)].filter(Boolean).join("\n");
 }
 
 // --- in the turn: the DM's marks (note_world kind «content») ------------------------------------------------------------

@@ -28,7 +28,8 @@ test("goblin band: the contour line, three identical foes reported, the flee at 
   assert.deepEqual([counts.rounds, counts.fled, counts.surrendered, counts.looted, counts.moraleRolls], [3, ["Scavenger 3"], ["Scavenger 1"], ["Scavenger 2 → Tam"], 3]);
   assert.equal(counts.endedBy, "last-foe");
   assert.ok(log[1].context.block.includes("Scavenger 1 [sniper / ambusher"), "the DM's tail carries the foes' lines each turn");
-  assert.match(log[1].context.block, /Targets: the nearest — Tam \(5 ft\)/, "with the live target");
+  assert.match(log[1].context.card, /Targets now \(the server's default\): Scavenger 1 → the nearest — Tam \(5 ft\)/, "with the live target, on the «this turn» card (MERGE_ROUND_3 Part 4)");
+  assert.doesNotMatch(log[1].context.block, /the nearest — Tam/, "the block keeps the contour's own rule, not the live target");
 });
 
 test("brute + sniper: two roles, no identical report; the brute holds a heavy blow, the sniper breaks when half the band falls", async () => {
@@ -59,7 +60,8 @@ test("boss: the HP row, the villain actions at the end of the hero's turns, the 
   assert.match(lines(log, 5), /Villain action 3 \(explode\)/);
   assert.match(lines(log, 6), /The Foreman falls by the hero's hand\. The killing blow is the player's: end the turn on «How do you want to do this\?»/);
   assert.match(lines(log, 6), /Morale, Pit Hand \(the leader is down\)/);
-  assert.match(log[5].context.block, /The killing blow is the player's: if the hero's blow drops The Foreman, end the turn on «How do you want to do this\?»/, "the split's writer sees the ask before it narrates");
+  assert.match(log[5].context.card, /The killing blow is the player's: if the hero's blow drops The Foreman, end the turn on «How do you want to do this\?»/, "the split's writer sees the ask before it narrates (on the «this turn» card)");
+  assert.doesNotMatch(log[5].context.block, /The killing blow is the player's/, "once: not in the fight block too");
   assert.match(log[6].context.followUp, /The last turn ended on «How do you want to do this\?» for The Foreman: the player's line is the killing blow — tell it as they said it, first/);
   assert.deepEqual(counts.telegraphs.map((t) => [t.landed, t.asked, t.answered]), [[true, true, true]]);
   assert.deepEqual(counts.villainActions, [{ boss: "The Foreman", announced: [1, 2, 3], used: [1, 2, 3] }]);

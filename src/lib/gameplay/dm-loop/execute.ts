@@ -847,7 +847,7 @@ function recall(shadow: ShadowState, args: Args): DmLoopReceiptResult {
   const at = args.atWorldMinutes !== undefined ? int(args.atWorldMinutes) : null;
   const state = shadow.source.privateState as Record<string, unknown>;
   const notes = privateNotes(state, (_kind, key) => key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") ||
-    ["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state"].includes(key) || key.startsWith("plan_"));
+    ["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", "turn_card"].includes(key) || key.startsWith("plan_"));
   const plans = allPlans(shadow.source.privateState).map((plan) => ({ kind: "fact" as const, key: plan.key, archived: false,
     text: `plan (${plan.status}): ${plan.goal}${plan.consequence ? ` → ${plan.consequence}` : ""}`, since: plan.setAtWorldMinutes, until: plan.status === "open" ? null : plan.setAtWorldMinutes }));
   const found = recallNotes([...notes, ...plans], query, at);
@@ -3010,7 +3010,7 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
   if (kind === "clock")
     reject(/^\d{1,6}$/.test(value), `A clock's value is a whole number (its current position, for example "2"), not text: "${value.slice(0, 60)}".`,
       "Set the clock to a number, or advance it with operation \"advance\" and amount; keep its description in a fact note with the same key.");
-  reject(!["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", HIDDEN_LAYER_KEY].includes(key) && !key.startsWith("plan_") && !key.startsWith("act_") &&
+  reject(!["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", "turn_card", HIDDEN_LAYER_KEY].includes(key) && !key.startsWith("plan_") && !key.startsWith("act_") &&
     !key.includes(ARCHIVE_INFIX) && !isLevelingKey(key), "That key is kept by the server.");
   if (kind === "clock") { shadow.setPrivate(kind, key, value); return ok({ kind, key }, "DM note updated"); }
   // Fix run B2 (5): «true since» now; a different text over an open note keeps the old one, closed, under an archive key.

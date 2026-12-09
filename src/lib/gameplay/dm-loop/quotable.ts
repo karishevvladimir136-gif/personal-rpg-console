@@ -151,15 +151,8 @@ export async function checkQuotableLines(apiKey: string, narration: string, lang
   }
 }
 
-/** The one line of the next turn's tail (empty when the last turn had no flag). `flags` are the
- * newest stored flags; they count only when they belong to the last committed turn. */
-export function quotableLine(stored: { operationId: string; flags: QuotableFlag[] } | null | undefined, lastCommittedTurnId: string | null, language: "ru" | "en"): string {
-  if (!stored || !stored.flags.length || !lastCommittedTurnId || stored.operationId !== lastCommittedTurnId) return "";
-  const flags = stored.flags.slice(0, 3);
-  const items = flags.map((flag) => `«${flag.line}» — ${flag.why}`).join("; ");
-  if (language === "ru")
-    return `Проверка реплик прошлого хода: ${items}. Это звучит как цитата для читателя, а не слова живого человека в лицо в ту секунду; в этом ходе пусть люди говорят, чтобы чего-то добиться, своими словами. Больше ничего не так.`;
-  // VOICE_EN_1 part 5: one line still, its advice by the tells it names (a flag without a tell is a quotable line).
+/** The advice for the flags' tells (English); a flag without a tell is a quotable line. */
+function adviceFor(flags: readonly QuotableFlag[]): string {
   const tells = new Set(flags.map((flag) => flag.tell ?? "slogan"));
   const advice = [
     [...tells].some((tell) => tell === "slogan" || tell === "epigram" || tell === "metaphor") ? "that sounds like a quote for the reader, not what a living person says to someone's face in that second; this turn let people speak to get something, in their own words" : "",
@@ -167,5 +160,30 @@ export function quotableLine(stored: { operationId: string; flags: QuotableFlag[
     tells.has("neat_ending") ? "leave the end open" : "",
     tells.has("body_for_feeling") ? "where a person would name a feeling, name it" : "",
   ].filter(Boolean).join("; ");
-  return `The quotable-line check of the last turn: ${items}. ${advice.charAt(0).toUpperCase()}${advice.slice(1)}. Nothing else is wrong.`;
+  return `${advice.charAt(0).toUpperCase()}${advice.slice(1)}`;
+}
+const flagsOf = (stored: { operationId: string; flags: QuotableFlag[] } | null | undefined, lastCommittedTurnId: string | null) =>
+  !stored || !stored.flags.length || !lastCommittedTurnId || stored.operationId !== lastCommittedTurnId ? [] : stored.flags.slice(0, 3);
+
+/** The whole line of the check (empty when the last turn had no flag). `flags` are the newest stored flags; they count
+ * only when they belong to the last committed turn. Since MERGE_ROUND_3 Part 4 the context carries `quotableHint` on the
+ * «this turn» card instead. */
+export function quotableLine(stored: { operationId: string; flags: QuotableFlag[] } | null | undefined, lastCommittedTurnId: string | null, language: "ru" | "en"): string {
+  const flags = flagsOf(stored, lastCommittedTurnId);
+  if (!flags.length) return "";
+  const items = flags.map((flag) => `«${flag.line}» — ${flag.why}`).join("; ");
+  if (language === "ru")
+    return `Проверка реплик прошлого хода: ${items}. Это звучит как цитата для читателя, а не слова живого человека в лицо в ту секунду; в этом ходе пусть люди говорят, чтобы чего-то добиться, своими словами. Больше ничего не так.`;
+  // VOICE_EN_1 part 5: one line still, its advice by the tells it names (a flag without a tell is a quotable line).
+  return `The quotable-line check of the last turn: ${items}. ${adviceFor(flags)}. Nothing else is wrong.`;
+}
+
+/** MERGE_ROUND_3 Part 4: the check's line on the «this turn» card — the first flag and the advice, short (tier 4). */
+export function quotableHint(stored: { operationId: string; flags: QuotableFlag[] } | null | undefined, lastCommittedTurnId: string | null, language: "ru" | "en"): { key: string; tier: 4; line: string } | null {
+  const flags = flagsOf(stored, lastCommittedTurnId);
+  if (!flags.length) return null;
+  const items = flags.map((flag) => `«${flag.line}» — ${flag.why}`).join("; ");
+  return { key: "quotable", tier: 4, line: language === "ru"
+    ? `Проверка реплик прошлого хода: ${items}. В этом ходе пусть люди говорят, чтобы чего-то добиться, своими словами.`
+    : `Quotable check of the last turn: ${items}. ${adviceFor(flags)}.` };
 }

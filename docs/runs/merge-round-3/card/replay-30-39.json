@@ -1,0 +1,363 @@
+{
+  "at": "2026-12-09T20:45:27.056Z",
+  "laid": [
+    {
+      "n": 14,
+      "status": "committed",
+      "clock": "day 1 20:02",
+      "kinds": [
+        "exploration",
+        "mystery"
+      ]
+    },
+    {
+      "n": 15,
+      "status": "committed",
+      "clock": "day 1 20:05",
+      "kinds": [
+        "exploration",
+        "mystery"
+      ]
+    },
+    {
+      "n": 16,
+      "status": "committed",
+      "clock": "day 1 20:06",
+      "kinds": [
+        "exploration",
+        "mystery"
+      ]
+    },
+    {
+      "n": 17,
+      "status": "committed",
+      "clock": "day 1 20:09",
+      "kinds": [
+        "mystery",
+        "exploration"
+      ]
+    },
+    {
+      "n": 18,
+      "status": "committed",
+      "clock": "day 1 20:11",
+      "kinds": [
+        "exploration",
+        "mystery"
+      ]
+    },
+    {
+      "n": 21,
+      "status": "committed",
+      "clock": "day 1 00:31",
+      "kinds": [
+        "conversation",
+        "quiet"
+      ]
+    },
+    {
+      "n": 22,
+      "status": "committed",
+      "clock": "day 1 00:31",
+      "kinds": [
+        "quiet",
+        "mystery"
+      ]
+    },
+    {
+      "n": 23,
+      "status": "committed",
+      "clock": "day 1 00:31",
+      "kinds": [
+        "quiet",
+        "mystery"
+      ]
+    },
+    {
+      "n": 24,
+      "status": "committed",
+      "clock": "day 1 00:31",
+      "kinds": [
+        "quiet",
+        "conversation"
+      ]
+    },
+    {
+      "n": 25,
+      "status": "committed",
+      "clock": "day 2 06:00",
+      "kinds": [
+        "quiet",
+        "conversation"
+      ]
+    },
+    {
+      "n": 26,
+      "status": "committed",
+      "clock": "day 2 06:10",
+      "kinds": [
+        "conversation",
+        "trade"
+      ]
+    },
+    {
+      "n": 27,
+      "status": "committed",
+      "clock": "day 2 06:20",
+      "kinds": [
+        "conversation",
+        "mystery"
+      ]
+    },
+    {
+      "n": 28,
+      "status": "committed",
+      "clock": "day 2 06:30",
+      "kinds": [
+        "conversation",
+        "mystery"
+      ]
+    },
+    {
+      "n": 29,
+      "status": "committed",
+      "clock": "day 2 06:40",
+      "kinds": [
+        "conversation"
+      ]
+    }
+  ],
+  "turns": [
+    {
+      "turn": 30,
+      "mode": "game",
+      "clock": "day 2 06:40",
+      "kinds": [
+        "conversation"
+      ],
+      "card": "This turn:\n1. Variety: 6 conversation scenes in a row — consider another kind; not seen lately: combat, humor, travel (a hint, not a quota).",
+      "sameAsBuilder": true,
+      "won": {
+        "tier": 4,
+        "key": "variety"
+      },
+      "shown": [
+        {
+          "key": "variety",
+          "tier": 4,
+          "age": 6
+        }
+      ],
+      "waited": [],
+      "sent": "One thing more, Master Pell. Has anyone put their name down at this counter to buy the Pat"
+    },
+    {
+      "turn": 31,
+      "mode": "game",
+      "clock": "day 2 06:45",
+      "kinds": [
+        "quiet"
+      ],
+      "card": "This turn:\n1. Variety: 7 conversation scenes in a row — consider another kind; not seen lately: combat, humor, travel (a hint, not a quota).",
+      "sameAsBuilder": true,
+      "won": {
+        "tier": 4,
+        "key": "variety"
+      },
+      "shown": [
+        {
+          "key": "variety",
+          "tier": 4,
+          "age": 7
+        }
+      ],
+      "waited": [],
+      "sent": "I fold the receipt into my tally-book with the grit and nod to him. \"Day after tomorrow, b"
+    },
+    {
+      "turn": 32,
+      "mode": "game",
+      "clock": "day 2 06:50",
+      "kinds": [
+        "conversation",
+        "quiet"
+      ],
+      "card": null,
+      "sameAsBuilder": true,
+      "won": null,
+      "shown": [],
+      "waited": [],
+      "sent": "I unbutton my coat and put the folded paper in his hand, low-voiced. \"Look at it in the li"
+    },
+    {
+      "turn": 33,
+      "mode": "game",
+      "clock": "day 2 07:00",
+      "kinds": [
+        "quiet",
+        "conversation"
+      ],
+      "card": null,
+      "sameAsBuilder": true,
+      "won": null,
+      "shown": [],
+      "waited": [],
+      "sent": "On foot. The Ann stays here, where Nell and the Office can see her.\" I take a spare length"
+    },
+    {
+      "turn": 34,
+      "mode": "game",
+      "clock": "day 2 07:05",
+      "kinds": [
+        "travel",
+        "exploration"
+      ],
+      "card": "This turn:\n1. Variety: 3 quiet scenes in a row — consider another kind; not seen lately: combat, exploration, humor, travel (a hint, not a quota).",
+      "sameAsBuilder": true,
+      "won": {
+        "tier": 4,
+        "key": "variety"
+      },
+      "shown": [
+        {
+          "key": "variety",
+          "tier": 4,
+          "age": 0
+        }
+      ],
+      "waited": [],
+      "sent": "We go up the hill to Gallow Pit now, and into the mine."
+    },
+    {
+      "turn": 35,
+      "mode": "game",
+      "clock": "day 2 09:00",
+      "kinds": [
+        "conversation"
+      ],
+      "card": null,
+      "sameAsBuilder": true,
+      "won": null,
+      "shown": [],
+      "waited": [],
+      "sent": "I step us in against the wall with the pole upright to let him pass. As he comes level, I "
+    },
+    {
+      "turn": 36,
+      "mode": "game",
+      "clock": "day 2 09:05",
+      "kinds": [
+        "conversation"
+      ],
+      "card": null,
+      "sameAsBuilder": true,
+      "won": null,
+      "shown": [],
+      "waited": [],
+      "sent": "One thing more, Wat, and you can go. Where's the Company short of men just now? And where "
+    },
+    {
+      "turn": 37,
+      "mode": "game",
+      "clock": "day 2 09:10",
+      "kinds": [
+        "conversation"
+      ],
+      "card": null,
+      "sameAsBuilder": true,
+      "won": null,
+      "shown": [],
+      "waited": [],
+      "sent": "\"Before we go on, Dunne, you didn't answer me. Have you any coin? I've a few pennies, and "
+    },
+    {
+      "turn": 38,
+      "mode": "game",
+      "clock": "day 2 09:10",
+      "kinds": [
+        "travel",
+        "quiet"
+      ],
+      "card": "This turn:\n1. Variety: 3 conversation scenes in a row — consider another kind; not seen lately: combat, humor (a hint, not a quota).",
+      "sameAsBuilder": true,
+      "won": {
+        "tier": 4,
+        "key": "variety"
+      },
+      "shown": [
+        {
+          "key": "variety",
+          "tier": 4,
+          "age": 0
+        }
+      ],
+      "waited": [],
+      "sent": "Agreed. One loaf, beck water, and no names on their paper.\" I settle my end of the pole on"
+    },
+    {
+      "turn": 39,
+      "mode": "game",
+      "clock": "day 2 11:40",
+      "kinds": [
+        "conversation"
+      ],
+      "card": null,
+      "sameAsBuilder": true,
+      "won": null,
+      "shown": [],
+      "waited": [],
+      "sent": "I lift a hand and call down, plain and not too loud: \"Good day to you. Wenna Corr, of the "
+    }
+  ],
+  "probes": [
+    {
+      "turn": "probe: day 3 08:30",
+      "mode": "game",
+      "clock": "day 3 08:30",
+      "kinds": null,
+      "card": null,
+      "sameAsBuilder": true,
+      "won": null,
+      "shown": [],
+      "waited": []
+    },
+    {
+      "turn": "probe: day 3 09:30",
+      "mode": "game",
+      "clock": "day 3 09:30",
+      "kinds": null,
+      "card": "This turn:\n1. Deadline: «The Patient Ann's mooring fee» — due day 4 09:00, 23 h 30 min from now (day 3 09:30); do not let it pass unsaid.\n2. Variety: 3 quiet scenes in a row — consider another kind; not seen lately: combat, mystery, humor, trade (a hint, not a quota).",
+      "sameAsBuilder": true,
+      "won": {
+        "tier": 1,
+        "key": "deadline:dad30f2a-fdb4-5791-9b94-a333bba31297"
+      },
+      "shown": [
+        {
+          "key": "deadline:dad30f2a-fdb4-5791-9b94-a333bba31297",
+          "tier": 1,
+          "age": 0
+        },
+        {
+          "key": "variety",
+          "tier": 4,
+          "age": 0
+        }
+      ],
+      "waited": []
+    }
+  ],
+  "queue": {
+    "turn": 29,
+    "queue": {
+      "deadline:dad30f2a-fdb4-5791-9b94-a333bba31297": {
+        "since": 29,
+        "waited": 0
+      },
+      "variety": {
+        "since": 29,
+        "waited": 0
+      }
+    }
+  }
+}

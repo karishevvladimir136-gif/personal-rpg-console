@@ -111,6 +111,9 @@ test("plan, fight, award, reach, offer; the card pressed takes the level on the 
     // Turn 5: an ordinary turn — the card keeps waiting.
     const five = await c.turn("I rest a moment.", [{ text: "You sit by the fountain. ", toolCalls: [finish] }]);
     assert.ok((await publicTurn(c, five)).leveling.card, "the card waits like the Roll button");
+    // MERGE_ROUND_3 Part 4: the «this turn» card carries the waiting level-up (tier 3) while the player has not pressed it
+    const cardOf = (played) => { const text = JSON.stringify(played.model.requests[0].system).replace(/\\n/g, "\n"); const at = text.lastIndexOf("This turn:\n"); return at < 0 ? "" : text.slice(at); };
+    assert.match(cardOf(five), /Level up: \S+ has earned level 2 — the player's «Level up» card waits; its features are given/);
 
     // Turn 6: the player presses «Level up»: the server takes it first (receipt 0, the d10 rolled), the DM narrates.
     c.forceDice([7]);
@@ -123,6 +126,8 @@ test("plan, fight, award, reach, offer; the card pressed takes the level on the 
     assert.equal(r6[0].result.player, "Rowan: level 2 · hit points +9 (d10: 7 + 2 Con) — 21".replace("Rowan", r6[0].result.player.split(":")[0]));
     const opening = six.model.requests[0].messages.find((message) => message.role === "user");
     assert.match(JSON.stringify(opening), /The player pressed «Level up» on their card/);
+    // … and on the turn the player pressed it, the level is taken before the DM's first word: no «waits» line on the card
+    assert.doesNotMatch(cardOf(six), /Level up: .* card waits/);
     const hero = await heroRow(c);
     assert.equal(hero.character_sheet.level, 2);
     assert.equal(hero.max_hp, 21);

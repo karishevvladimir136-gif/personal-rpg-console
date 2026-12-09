@@ -35,7 +35,7 @@ import { tableNotesOf, tableNotesText } from "./table-notes.ts";
 import { clockLine, currentActNumber } from "./clock.ts";
 import { contentLayer, contentNow, contentTail, isContentKey } from "./content-layer.ts";
 import { timeCheckLine, TIME_CHECK_KEY } from "./time-words.ts";
-import { quotableLine } from "./quotable.ts";
+import { ledgerCardThread, turnCard, TURN_CARD_KEY } from "./turn-card.ts";
 
 /** Polish 3 §7: the cards chosen for a turn, as one block of the volatile tail (empty when none). */
 export function craftCardsBlock(cards: ContextCard[]): string {
@@ -437,7 +437,7 @@ function pinnedFacts(source: RuntimeSource): Budgeted {
   return withinBudget(entries, DOSSIER_BUDGETS.layer3.pinned, "Owner-pinned facts (always true; the owner's word outranks everything but a later owner correction):");
 }
 
-const RESERVED_FACTS = new Set(["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", TIME_CHECK_KEY, HIDDEN_LAYER_KEY]);
+const RESERVED_FACTS = new Set(["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", TIME_CHECK_KEY, HIDDEN_LAYER_KEY, TURN_CARD_KEY]);
 // Findings S3 §6: a person's voice block travels in their card (peopleModels), never in the general notes.
 const serverKept = (_kind: string, key: string) => isLevelingKey(key) || key.startsWith("world_") || key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key);
 /** Fix run B1/B2: the owner's secrets and the hidden layer head the private notes and are never budget-dropped; the
@@ -526,7 +526,9 @@ function attentionLedger(source: RuntimeSource, ledger: AttentionLedger): Budget
     .map(([id, since]) => ({ name: snapshot.entities.find((e) => e.id === id)?.name ?? null, since }))
     .filter((row): row is { name: string; since: number } => row.name !== null).sort((a, b) => b.since - a.since);
   if (companions.length) lines.push(`companions, sessions since last in focus: ${companions.map((row) => `${row.name} ${row.since}`).join("; ")}`);
-  const threads = Object.entries(ledger.threads).map(([id, since]) => ({ title: snapshot.quests.find((q) => q.id === id && q.status === "open")?.title ?? null, since }))
+  // MERGE_ROUND_3 Part 4: the oldest thread gone quiet is the ledger's line on the «this turn» card, not repeated here
+  const carded = ledgerCardThread(source)?.id ?? null;
+  const threads = Object.entries(ledger.threads).filter(([id]) => id !== carded).map(([id, since]) => ({ title: snapshot.quests.find((q) => q.id === id && q.status === "open")?.title ?? null, since }))
     .filter((row): row is { title: string; since: number } => row.title !== null).sort((a, b) => b.since - a.since);
   if (threads.length) lines.push(`open threads, debts, promises and quests, sessions since last touched: ${threads.map((row) => `«${row.title}» ${row.since}`).join("; ")}`);
   if (!lines.length) return { text: "", dropped: [], used: 0 };
@@ -583,17 +585,6 @@ function memoryRecent(source: RuntimeSource, inWindow: Set<string> = new Set()):
   const text = parts.join("\n\n");
   const clipped = clipTokens(text, DOSSIER_BUDGETS.layer4.memory);
   return { text: clipped, dropped: clipped === text ? [] : ["retrieved memory tail"], used: estimateTokens(clipped) };
-}
-
-function varietyCounter(source: RuntimeSource, input: TurnInput): string {
-  const recent = source.runtime.turns.filter((turn) => turn.status === "committed" && turn.id !== input.operationId && Array.isArray(turn.sceneKinds) && turn.sceneKinds.length)
-    .slice(-12).map((turn) => turn.sceneKinds as string[]);
-  if (!recent.length) return "";
-  const all = ["combat", "conversation", "mystery", "exploration", "quiet", "humor", "trade", "travel"];
-  const seen = new Set(recent.flat());
-  const missing = all.filter((kind) => !seen.has(kind));
-  const streak = (() => { let n = 0; const last = recent.at(-1)?.[0]; for (let i = recent.length - 1; i >= 0 && last && recent[i].includes(last); i--) n++; return { kind: last, n }; })();
-  return `Variety counter (a hint, not a quota): last scenes ${recent.map((kinds) => kinds.join("+")).join(", ")}${streak.n >= 3 ? `; ${streak.n} ${streak.kind} scenes in a row — consider another kind` : ""}${missing.length ? `; not seen lately: ${missing.join(", ")}` : ""}.`;
 }
 
 /** Polish 2 §4: the conversation so far — the public scene rows (the player's lines, the narration,
@@ -742,7 +733,9 @@ export type DmLoopContext = {
   system: DmSystemBlock[];
   /** The blocks by name (the bookkeeper's layers are built from the living part, the tail and «now»);
    * `tailBase` is the tail without this role's cards and the time line, for another role's own cards. */
-  parts: { howToDm: string; world: string; history: string[]; living: string; tail: string; tailBase: string; now: string; timeLine: string };
+  parts: { howToDm: string; world: string; history: string[]; living: string; tail: string; tailBase: string; now: string; timeLine: string;
+    /** MERGE_ROUND_3 Part 4: the «this turn» card (the end of `now`; empty when nothing waits). */
+    card: string };
   /** Polish 3 §7: the cards chosen for this turn (filtered by the role) and the whole library with triggers and roles. */
   craft: { selected: ContextCard[]; library: ContextCard[] };
   /** The player's literal input with its addressee, as the first user message. */
@@ -862,11 +855,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const tailBase = tailParts.map((part) => part.text).filter(Boolean).join("\n\n")
     || "This session's tail is empty so far: no Character Models, open journal entries, private notes or plans yet.";
   // Polish 3 §7: the cards chosen for this turn and the one line of the time-word check (nothing when it passed).
-  // Voice stage part 5: the one line of the quotable-line check, when the last committed turn was flagged.
+  // (The quotable-line check's line moved to the «this turn» card, MERGE_ROUND_3 Part 4.)
   const timeLine = timeCheckLine(source.privateState, snapshot.settings.values.language === "ru" ? "ru" : "en");
-  const lastCommitted = source.runtime.turns.filter((turn) => turn.status === "committed" && turn.id !== input.operationId).at(-1)?.id ?? null;
-  const quotable = voiceOptions.layerOff ? "" : quotableLine(source.voiceFlags, lastCommitted, snapshot.settings.values.language === "ru" ? "ru" : "en");
-  const tail = [tailBase, cardsText, timeLine, quotable].filter(Boolean).join("\n\n");
+  const tail = [tailBase, cardsText, timeLine].filter(Boolean).join("\n\n");
   const memory = memoryBudgets(source);
   const stableBudget = DOSSIER_BUDGETS.layer3.party + memory.codex + DOSSIER_BUDGETS.layer3.factions + Math.floor(DOSSIER_BUDGETS.layer3.journal / 2) +
     DOSSIER_BUDGETS.layer3.pinned + DOSSIER_BUDGETS.layer3.notebook + DOSSIER_BUDGETS.layer3.adventure + DOSSIER_BUDGETS.layer3.memory;
@@ -891,7 +882,11 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const clock = parseDmOptions(source.dmOptions).pureSimulation ? "" : clockLine(source, input.operationId, ru);
   // DM_LAYER_2: the seed row at the door and the floating-secret count (DM-only, like the clock line).
   const content = pureSimulation ? "" : contentNow(source, input.input, snapshot.settings.values.language === "ru");
-  const now = [varietyCounter(source, input), retrieved.text, state.text, clock, content, speechProfilesBlock(source, input, models, role), voiceReminder(language, { layerOff: voiceOptions.layerOff })].filter(Boolean).join("\n\n");
+  // MERGE_ROUND_3 Part 4: the «this turn» card closes «now», last before the player's input (the variety counter, the
+  // landed portent, the fight's targets and ask, loot owed, the level-up, the quiet thread, a due plan, the quotable flag
+  // and a deadline running out are its lines, at most three — no longer in their modules' blocks).
+  const card = turnCard(source, input.operationId, input.mode === "game" ? input.input : "").text;
+  const now = [retrieved.text, state.text, clock, content, speechProfilesBlock(source, input, models, role), voiceReminder(language, { layerOff: voiceOptions.layerOff }), card].filter(Boolean).join("\n\n");
   layers.push({ layer: 5, budgetTokens: DOSSIER_BUDGETS.layer4.memory, usedTokens: estimateTokens(now), dropped: [...retrieved.dropped, ...state.dropped] });
 
   const addressee = input.mode === "companion" && input.companionId
@@ -911,7 +906,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     { text: now, cache: false },
   ];
   const cachedPrefixBytes = bytes(howToDm) + bytes(world) + history.blocks.reduce((sum, text) => sum + bytes(text), 0) + bytes(living);
-  const built: DmLoopContext = { role, system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine },
+  const built: DmLoopContext = { role, system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
     craft: { selected: selectedCards, library: craft?.library ?? [] }, user, cachedPrefixBytes,
     totalBytes: cachedPrefixBytes + bytes(tail) + bytes(now) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
   return ru ? localizedContext(built) : built;
@@ -931,7 +926,7 @@ export function localizeHeaders(text: string): string {
 function localizedContext(context: DmLoopContext): DmLoopContext {
   const L = localizeHeaders;
   const parts = { ...context.parts, howToDm: L(context.parts.howToDm), world: L(context.parts.world), history: context.parts.history.map(L),
-    living: L(context.parts.living), tail: L(context.parts.tail), tailBase: L(context.parts.tailBase), now: L(context.parts.now) };
+    living: L(context.parts.living), tail: L(context.parts.tail), tailBase: L(context.parts.tailBase), now: L(context.parts.now), card: L(context.parts.card) };
   return { ...context, system: context.system.map((block) => ({ ...block, text: L(block.text) })), parts, user: L(context.user) };
 }
 
@@ -986,7 +981,7 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
   const layers: DossierLayerReport[] = [full.layers[0], { layer: 7, budgetTokens: COUNCIL_HISTORY_TOKENS + DOSSIER_BUDGETS.layer3.party + 8000, usedTokens: estimateTokens(council), dropped: [] }];
   const cachedPrefixBytes = bytes(full.parts.howToDm);
   return { ...full, system, layers, cachedPrefixBytes, totalBytes: cachedPrefixBytes + bytes(council) + bytes(full.user),
-    parts: { ...full.parts, world: "", history: [], living: "", tail: council, tailBase: council, now: "" } };
+    parts: { ...full.parts, world: "", history: [], living: "", tail: council, tailBase: council, now: "", card: "" } };
 }
 
 /** The tools of the party council: notes and time, then the close (fix run A3). */
