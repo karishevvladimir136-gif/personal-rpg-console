@@ -1,0 +1,1791 @@
+{
+ "campaignId": "6102c109-c796-462d-8fe2-04696a507fec",
+ "status": "ready",
+ "version": 2,
+ "sheetVersion": 2,
+ "waitedSeconds": 272,
+ "job": {
+  "ms": 267549,
+  "costUsdMicros": 637908,
+  "model": "claude-opus-5-5",
+  "error": null,
+  "issues": [],
+  "standIn": false
+ },
+ "world": {
+  "version": 1,
+  "name": "Orrowen",
+  "summary": "Orrowen is a single broad continent split down its middle by the Tallow Mountains. West of the range lie the river-plains of Kestrelmark and the salt coast of Brinehold. East of it the great forest of Varrowdeep gives way southward to the dry wells of Sundrift. All four realms honour Ysmene the Lamp-Bearer under their own rites. At their crossroads they quietly bargain with Old Marrow.",
+  "language": "en",
+  "seed": "6102c109-c796-462d-8fe2-04696a507fec:1th3hn0",
+  "grid": {
+   "cols": 96,
+   "rows": 54,
+   "realms": [
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    ".......................AAAAAAAA........AAAA........CCCCCCCC.....................................",
+    ".....................AAAAAAAAAAA.....AAAAAAA......CCCCCCCCCCC...................................",
+    ".................AAAAAAAAAAAAAAA...AAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCC...................",
+    "...............AAAAAAAAAAAAAAAAA..AAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCC.................",
+    ".............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.............",
+    "...........AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...........",
+    "...........AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...........",
+    "..........AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..........",
+    "..........AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..........",
+    "...........AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.........",
+    "...........AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    "............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC........",
+    ".............AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA.......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.........",
+    "..................................................CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.........",
+    "..................................................CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...........",
+    "...........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...........",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.............",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC.............",
+    ".........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC...............",
+    ".........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......CCCCCCCCCCCCCCCCCCCCCCCCCCCCC.................",
+    "........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......CCCCCCCCCCCCCCCCCCCCCCCCCCCC..................",
+    "........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.............",
+    ".........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...........",
+    ".........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...........",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..........",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB......DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..........",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB........DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..........",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.........DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..........",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB..........DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD..........",
+    "..........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB.........DDDDDDDDDDDDDDDD..DDDDDDDDDDDDDDDD..........",
+    "...........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB........DDDDDDDDDDDDDDDD..DDDDDDDDDDDDDDD...........",
+    "...........BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB........DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD...........",
+    "............BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB........DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD.............",
+    "............BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB........DDDDDDDDDDDDDDDDDDDDDDDDDDDDD...............",
+    ".............BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB........DDDDDDDDDDDDDDDDDDDDDDDDDDD.................",
+    "...............BBBBBBBBBBBBBBBBBBBBBBBBBBBBB........DDDDDDDDDDDDDDDDDDDDDD......................",
+    ".................BBBBBBBBBBBBBBBBBBBBBBBBBB..........DDDDDDDDDDDDDDDDDDDD.......................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................",
+    "................................................................................................"
+   ],
+   "terrain": [
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~........~~~~~~~~...nn^^^^nnfffffffff~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~...........~~~~~....nnn^^^^^nnffffffffff~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~...............~~~......nnn^^^^^nnnnffffffffffffffffffffffff~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~.................~~......nnnn^^^^^^nnnnfffffffffffffffffffffffff~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~...........................nnnn^^^^^^nnnnfffffffffffffffffffffffffffff~~~~~~~~~~~~~",
+    "~~~~~~~~~~~.............................nnnn^^^^^^nnnnfffffffffffffffffffffffffffffff~~~~~~~~~~~",
+    "~~~~~~~~~~~.............................nnnn^^^^^^nnnnfffffffffffffffffffffffffffffff~~~~~~~~~~~",
+    "~~~~~~~~~~..............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffff~~~~~~~~~~",
+    "~~~~~~~~~~..............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffff~~~~~~~~~~",
+    "~~~~~~~~~~~.............................nnnnn^^^^^nnnnfffffffffffffffffffffffffffffffff~~~~~~~~~",
+    "~~~~~~~~~~~..............................nnn^^^^^^nnnnfffffffffffffffffffffffffffffffff~~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~............................nnnn^^^^^^nnnnffffffffffffffffffffffffffffffffff~~~~~~~~",
+    "~~~~~~~~~~~~~..........................nnnnn^^^^^^nnnnfffffffffffffffffffffffffffffffff~~~~~~~~~",
+    "~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn^^^^^^nnnnfffffffffffffffffffffffffffffffff~~~~~~~~~",
+    "~~~~~~~~~~~~~~nnnnnnnnnnnnnnnnnnnnnnnnnnnnnn^^^^^^nnnnfffffffffffffffffffffffffffffff~~~~~~~~~~~",
+    "~~~~~~~~~~~............................nnnnn^^^^^^nnnnfffffffffffffffffffffffffffffff~~~~~~~~~~~",
+    "~~~~~~~~~~..............................nnnn^^^^^^nnnnfffffffffffffffffffffffffffff~~~~~~~~~~~~~",
+    "~~~~~~~~~~..............................nnnn^^^^^^nnnnfffffffffffffffffffffffffffff~~~~~~~~~~~~~",
+    "~~~~~~~~~...............................nnnn^^^^^^nnnnfffffffffffffffffffffffffff~~~~~~~~~~~~~~~",
+    "~~~~~~~~~........ffffff.................nnnn^^^^^^nnnnfffffffffffffffffffffffff~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~........ffffffff................nnnn^^^^^^nnnnffffffffffffffffffffffff~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~........ffffffff................nnnn^^^^^^nnnn....ddddddddddddddddddddddddd~~~~~~~~~~~~~",
+    "~~~~~~~~~.......ffffffff................nnnn^^^^^^nnnn...dddddddddddddddddddddddddddd~~~~~~~~~~~",
+    "~~~~~~~~~.......ffffffff................nnnn^^^^^^nnnnddddddddddddddddddddddddddddddd~~~~~~~~~~~",
+    "~~~~~~~~~~.......ffffff.................nnnn^^^^^^nnnndddddddddddddddddddddddddddddddd~~~~~~~~~~",
+    "~~~~~~~~~~..............................nnnn^^^^^^nnnndddddddddddddddddddddddddddddddd~~~~~~~~~~",
+    "~~~~~~~~~~...............................nnnn^^^^nnnnddddddddddddddddddddddddddddddddd~~~~~~~~~~",
+    "~~~~~~~~~~...............................nnnnnnnnnnnnddddddddddddddddddddddddddddddddd~~~~~~~~~~",
+    "~~~~~~~~~~.................................nnnnnnnnnddddddddddddddddddddddddddddddddddd~~~~~~~~~",
+    "~~~~~~~~~~..........................................ddddddddddddddddoodddddddddddddddddd~~~~~~~~",
+    "~~~~~~~~~~~.........................................ddddddddddddddddoodddddddddddddddddd~~~~~~~~",
+    "~~~~~~~~~~~.........................................ddddddddddddddddddddddddddddddddd~~~~~~~~~~~",
+    "~~~~~~~~~~~~........................................ddddddddddddddddddddddddddddddd~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~.................................mmmm...ddddddddddddddddddddddddddddd~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~...............................mmmmmm..ddddddddddddddddddddddddddd~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~.............................mmmmmm..ddddddddddddddddddd...~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~...........................mmmmmm..dddddddddddddddddd...~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...nn.~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...nnn..~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...nnn..~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.nnnn.~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+   ]
+  },
+  "realms": [
+   {
+    "id": "A",
+    "name": "Kestrelmark",
+    "capital": "Hallowmere",
+    "people": "The Markfolk are river-traders who count kin by the boat, and every child is entered in the boat-book before it is named.",
+    "faith": "The Lantern Keepers keep a flame in every hall and hold that an oath sworn by lamplight binds.",
+    "living": "They live by grain from the Senn plains, river tolls and bridge dues.",
+    "knownFor": "The Hallowmere river fair, which runs a full week.",
+    "peril": "calm",
+    "origin": "pack"
+   },
+   {
+    "id": "B",
+    "name": "Brinehold",
+    "capital": "Saltgate",
+    "people": "The Brinefolk are shipwrights and salt-fishers who launch no ship on a falling tide.",
+    "faith": "The Tide Mothers teach that the sea lends and the sea collects, and their shrines stand below the high-water mark.",
+    "living": "They live by salt fish, pitch and the building and selling of ships.",
+    "knownFor": "Bell-towers that ring the turning of the tide.",
+    "peril": "uneasy",
+    "origin": "pack"
+   },
+   {
+    "id": "C",
+    "name": "Varrowdeep",
+    "capital": "Thornwick",
+    "people": "The Varrow clans are foresters who live under a hunting law older than any crown.",
+    "faith": "The Green Oath holds every clearing to be a loan from the wood, repaid in kept seasons.",
+    "living": "They live by timber, furs and charcoal sold west over the Tallow pass.",
+    "knownFor": "Forest roads that are never in the same place twice.",
+    "peril": "dangerous",
+    "origin": "pack"
+   },
+   {
+    "id": "D",
+    "name": "Sundrift",
+    "capital": "Amberwell",
+    "people": "The Drift caravans roam the dry lands and winter in walled wells.",
+    "faith": "The Quiet Road sends its judges walking, and a judgment given on the road is law at the next well.",
+    "living": "They live by glass, dyes and the dues charged to caravans.",
+    "knownFor": "Amber glass that no other realm can copy.",
+    "peril": "uneasy",
+    "origin": "pack"
+   }
+  ],
+  "places": [
+   {
+    "id": "wp_hallowmere",
+    "name": "Hallowmere",
+    "kind": "capital",
+    "realmId": "A",
+    "cell": {
+     "c": 12,
+     "r": 20
+    },
+    "line": "The river city where the Senn meets the Greywater Sea, home of the Lantern Hall and its boat-book.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "pack"
+   },
+   {
+    "id": "wp_greyhaven",
+    "name": "Greyhaven",
+    "kind": "town",
+    "realmId": "A",
+    "cell": {
+     "c": 12,
+     "r": 16
+    },
+    "line": "A Greywater harbour a day north of the Senn's mouth, where some say the court once moved after the flood.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "pack"
+   },
+   {
+    "id": "wp_dunmere_ford",
+    "name": "Dunmere Ford",
+    "kind": "town",
+    "realmId": "A",
+    "cell": {
+     "c": 16,
+     "r": 20
+    },
+    "line": "A village three days up the Senn from Hallowmere, where the drovers cross.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "pack"
+   },
+   {
+    "id": "wp_the_high_water_stones",
+    "name": "the High-Water Stones",
+    "kind": "site",
+    "realmId": "A",
+    "cell": {
+     "c": 28,
+     "r": 18
+    },
+    "line": "Old marker stones standing far inland, set where the sea reached in the year the Senn ran backward.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "invented"
+   },
+   {
+    "id": "wp_saltgate",
+    "name": "Saltgate",
+    "kind": "capital",
+    "realmId": "B",
+    "cell": {
+     "c": 16,
+     "r": 46
+    },
+    "line": "The south-west port of eight ringing tide-bells and the shipyards that line its harbour.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "pack"
+   },
+   {
+    "id": "wp_gullscar",
+    "name": "Gullscar",
+    "kind": "town",
+    "realmId": "B",
+    "cell": {
+     "c": 8,
+     "r": 32
+    },
+    "line": "A salt-fishers' town at the mouth of the Pell, smelling of pitch and brine.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "invented"
+   },
+   {
+    "id": "wp_the_drowned_shrine",
+    "name": "the Drowned Shrine",
+    "kind": "site",
+    "realmId": "B",
+    "cell": {
+     "c": 12,
+     "r": 44
+    },
+    "line": "",
+    "knowledge": "rumoured",
+    "locationId": null,
+    "origin": "invented"
+   },
+   {
+    "id": "wp_thornwick",
+    "name": "Thornwick",
+    "kind": "capital",
+    "realmId": "C",
+    "cell": {
+     "c": 54,
+     "r": 18
+    },
+    "line": "The Varrow town at the forest's western edge, below the pass, on the Thornwater.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "pack"
+   },
+   {
+    "id": "wp_coldbarrow",
+    "name": "Coldbarrow",
+    "kind": "town",
+    "realmId": "C",
+    "cell": {
+     "c": 76,
+     "r": 12
+    },
+    "line": "",
+    "knowledge": "rumoured",
+    "locationId": null,
+    "origin": "invented"
+   },
+   {
+    "id": "wp_amberwell",
+    "name": "Amberwell",
+    "kind": "capital",
+    "realmId": "D",
+    "cell": {
+     "c": 70,
+     "r": 40
+    },
+    "line": "The city built about the largest of the walled wells, where the amber glass is blown.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "pack"
+   },
+   {
+    "id": "wp_redwell",
+    "name": "Redwell",
+    "kind": "town",
+    "realmId": "D",
+    "cell": {
+     "c": 60,
+     "r": 36
+    },
+    "line": "A walled well of the dyers, its water stained rust-red.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "invented"
+   },
+   {
+    "id": "wp_the_tallow_pass",
+    "name": "the Tallow Pass",
+    "kind": "site",
+    "realmId": null,
+    "cell": {
+     "c": 46,
+     "r": 18
+    },
+    "line": "The one high road over the Tallow Mountains between Kestrelmark and Thornwick.",
+    "knowledge": "known",
+    "locationId": null,
+    "origin": "invented"
+   },
+   {
+    "id": "wp_the_ashen_stair",
+    "name": "the Ashen Stair",
+    "kind": "site",
+    "realmId": null,
+    "cell": {
+     "c": 46,
+     "r": 14
+    },
+    "line": "",
+    "knowledge": "rumoured",
+    "locationId": null,
+    "origin": "pack"
+   },
+   {
+    "id": "wp_the_sleeper_s_door",
+    "name": "the Sleeper's Door",
+    "kind": "site",
+    "realmId": null,
+    "cell": {
+     "c": 46,
+     "r": 26
+    },
+    "line": "",
+    "knowledge": "rumoured",
+    "locationId": null,
+    "origin": "invented"
+   }
+  ],
+  "rivers": [
+   {
+    "name": "the Senn",
+    "path": [
+     {
+      "c": 45,
+      "r": 13
+     },
+     {
+      "c": 44,
+      "r": 13
+     },
+     {
+      "c": 43,
+      "r": 13
+     },
+     {
+      "c": 42,
+      "r": 13
+     },
+     {
+      "c": 41,
+      "r": 13
+     },
+     {
+      "c": 40,
+      "r": 14
+     },
+     {
+      "c": 39,
+      "r": 15
+     },
+     {
+      "c": 38,
+      "r": 16
+     },
+     {
+      "c": 37,
+      "r": 17
+     },
+     {
+      "c": 36,
+      "r": 17
+     },
+     {
+      "c": 35,
+      "r": 17
+     },
+     {
+      "c": 34,
+      "r": 17
+     },
+     {
+      "c": 33,
+      "r": 17
+     },
+     {
+      "c": 32,
+      "r": 17
+     },
+     {
+      "c": 31,
+      "r": 17
+     },
+     {
+      "c": 30,
+      "r": 17
+     },
+     {
+      "c": 29,
+      "r": 17
+     },
+     {
+      "c": 28,
+      "r": 17
+     },
+     {
+      "c": 27,
+      "r": 17
+     },
+     {
+      "c": 26,
+      "r": 18
+     },
+     {
+      "c": 25,
+      "r": 19
+     },
+     {
+      "c": 24,
+      "r": 20
+     },
+     {
+      "c": 23,
+      "r": 21
+     },
+     {
+      "c": 22,
+      "r": 21
+     },
+     {
+      "c": 21,
+      "r": 21
+     },
+     {
+      "c": 20,
+      "r": 21
+     },
+     {
+      "c": 19,
+      "r": 21
+     },
+     {
+      "c": 18,
+      "r": 21
+     },
+     {
+      "c": 17,
+      "r": 21
+     },
+     {
+      "c": 16,
+      "r": 21
+     },
+     {
+      "c": 15,
+      "r": 21
+     },
+     {
+      "c": 14,
+      "r": 21
+     },
+     {
+      "c": 13,
+      "r": 21
+     },
+     {
+      "c": 12,
+      "r": 21
+     },
+     {
+      "c": 11,
+      "r": 21
+     }
+    ]
+   },
+   {
+    "name": "the Vey",
+    "path": [
+     {
+      "c": 47,
+      "r": 37
+     },
+     {
+      "c": 47,
+      "r": 38
+     },
+     {
+      "c": 47,
+      "r": 39
+     },
+     {
+      "c": 47,
+      "r": 40
+     },
+     {
+      "c": 47,
+      "r": 41
+     },
+     {
+      "c": 47,
+      "r": 42
+     },
+     {
+      "c": 47,
+      "r": 43
+     },
+     {
+      "c": 47,
+      "r": 44
+     },
+     {
+      "c": 47,
+      "r": 45
+     },
+     {
+      "c": 47,
+      "r": 46
+     },
+     {
+      "c": 47,
+      "r": 47
+     },
+     {
+      "c": 48,
+      "r": 48
+     }
+    ]
+   },
+   {
+    "name": "the Thornwater",
+    "path": [
+     {
+      "c": 51,
+      "r": 19
+     },
+     {
+      "c": 52,
+      "r": 19
+     },
+     {
+      "c": 53,
+      "r": 19
+     },
+     {
+      "c": 54,
+      "r": 19
+     },
+     {
+      "c": 55,
+      "r": 19
+     },
+     {
+      "c": 56,
+      "r": 19
+     },
+     {
+      "c": 57,
+      "r": 19
+     },
+     {
+      "c": 58,
+      "r": 19
+     },
+     {
+      "c": 59,
+      "r": 19
+     },
+     {
+      "c": 60,
+      "r": 19
+     },
+     {
+      "c": 61,
+      "r": 19
+     },
+     {
+      "c": 62,
+      "r": 19
+     },
+     {
+      "c": 63,
+      "r": 19
+     },
+     {
+      "c": 64,
+      "r": 19
+     },
+     {
+      "c": 65,
+      "r": 19
+     },
+     {
+      "c": 66,
+      "r": 19
+     },
+     {
+      "c": 67,
+      "r": 19
+     },
+     {
+      "c": 68,
+      "r": 19
+     },
+     {
+      "c": 69,
+      "r": 19
+     },
+     {
+      "c": 70,
+      "r": 19
+     },
+     {
+      "c": 71,
+      "r": 19
+     },
+     {
+      "c": 72,
+      "r": 20
+     },
+     {
+      "c": 73,
+      "r": 21
+     },
+     {
+      "c": 74,
+      "r": 21
+     },
+     {
+      "c": 75,
+      "r": 21
+     },
+     {
+      "c": 76,
+      "r": 21
+     },
+     {
+      "c": 77,
+      "r": 21
+     },
+     {
+      "c": 78,
+      "r": 21
+     },
+     {
+      "c": 79,
+      "r": 21
+     },
+     {
+      "c": 80,
+      "r": 21
+     },
+     {
+      "c": 81,
+      "r": 21
+     },
+     {
+      "c": 82,
+      "r": 21
+     },
+     {
+      "c": 83,
+      "r": 21
+     },
+     {
+      "c": 84,
+      "r": 21
+     },
+     {
+      "c": 85,
+      "r": 21
+     },
+     {
+      "c": 86,
+      "r": 21
+     },
+     {
+      "c": 87,
+      "r": 21
+     },
+     {
+      "c": 88,
+      "r": 21
+     }
+    ]
+   },
+   {
+    "name": "the Pell",
+    "path": [
+     {
+      "c": 31,
+      "r": 25
+     },
+     {
+      "c": 30,
+      "r": 25
+     },
+     {
+      "c": 29,
+      "r": 25
+     },
+     {
+      "c": 28,
+      "r": 25
+     },
+     {
+      "c": 27,
+      "r": 25
+     },
+     {
+      "c": 26,
+      "r": 26
+     },
+     {
+      "c": 25,
+      "r": 27
+     },
+     {
+      "c": 24,
+      "r": 28
+     },
+     {
+      "c": 23,
+      "r": 29
+     },
+     {
+      "c": 22,
+      "r": 29
+     },
+     {
+      "c": 21,
+      "r": 29
+     },
+     {
+      "c": 20,
+      "r": 29
+     },
+     {
+      "c": 19,
+      "r": 29
+     },
+     {
+      "c": 18,
+      "r": 29
+     },
+     {
+      "c": 17,
+      "r": 29
+     },
+     {
+      "c": 16,
+      "r": 29
+     },
+     {
+      "c": 15,
+      "r": 29
+     },
+     {
+      "c": 14,
+      "r": 29
+     },
+     {
+      "c": 13,
+      "r": 29
+     },
+     {
+      "c": 12,
+      "r": 29
+     },
+     {
+      "c": 11,
+      "r": 29
+     },
+     {
+      "c": 10,
+      "r": 30
+     },
+     {
+      "c": 9,
+      "r": 31
+     },
+     {
+      "c": 8,
+      "r": 31
+     },
+     {
+      "c": 7,
+      "r": 31
+     }
+    ]
+   }
+  ],
+  "roads": [
+   {
+    "from": "wp_hallowmere",
+    "to": "wp_saltgate",
+    "name": "the Lamp Road",
+    "sea": false,
+    "path": [
+     {
+      "c": 12,
+      "r": 20
+     },
+     {
+      "c": 12,
+      "r": 21
+     },
+     {
+      "c": 13,
+      "r": 22
+     },
+     {
+      "c": 14,
+      "r": 23
+     },
+     {
+      "c": 14,
+      "r": 24
+     },
+     {
+      "c": 14,
+      "r": 25
+     },
+     {
+      "c": 14,
+      "r": 26
+     },
+     {
+      "c": 14,
+      "r": 27
+     },
+     {
+      "c": 14,
+      "r": 28
+     },
+     {
+      "c": 14,
+      "r": 29
+     },
+     {
+      "c": 14,
+      "r": 30
+     },
+     {
+      "c": 14,
+      "r": 31
+     },
+     {
+      "c": 14,
+      "r": 32
+     },
+     {
+      "c": 14,
+      "r": 33
+     },
+     {
+      "c": 14,
+      "r": 34
+     },
+     {
+      "c": 14,
+      "r": 35
+     },
+     {
+      "c": 14,
+      "r": 36
+     },
+     {
+      "c": 14,
+      "r": 37
+     },
+     {
+      "c": 14,
+      "r": 38
+     },
+     {
+      "c": 14,
+      "r": 39
+     },
+     {
+      "c": 14,
+      "r": 40
+     },
+     {
+      "c": 14,
+      "r": 41
+     },
+     {
+      "c": 14,
+      "r": 42
+     },
+     {
+      "c": 14,
+      "r": 43
+     },
+     {
+      "c": 14,
+      "r": 44
+     },
+     {
+      "c": 15,
+      "r": 45
+     },
+     {
+      "c": 16,
+      "r": 46
+     }
+    ]
+   },
+   {
+    "from": "wp_hallowmere",
+    "to": "wp_greyhaven",
+    "name": "the Coast Road",
+    "sea": false,
+    "path": [
+     {
+      "c": 12,
+      "r": 20
+     },
+     {
+      "c": 12,
+      "r": 19
+     },
+     {
+      "c": 12,
+      "r": 18
+     },
+     {
+      "c": 12,
+      "r": 17
+     },
+     {
+      "c": 12,
+      "r": 16
+     }
+    ]
+   },
+   {
+    "from": "wp_hallowmere",
+    "to": "wp_dunmere_ford",
+    "name": "the Drovers' Way",
+    "sea": false,
+    "path": [
+     {
+      "c": 12,
+      "r": 20
+     },
+     {
+      "c": 13,
+      "r": 20
+     },
+     {
+      "c": 14,
+      "r": 20
+     },
+     {
+      "c": 15,
+      "r": 20
+     },
+     {
+      "c": 16,
+      "r": 20
+     }
+    ]
+   },
+   {
+    "from": "wp_hallowmere",
+    "to": "wp_thornwick",
+    "name": "the Tallow Road",
+    "sea": false,
+    "path": [
+     {
+      "c": 12,
+      "r": 20
+     },
+     {
+      "c": 13,
+      "r": 20
+     },
+     {
+      "c": 14,
+      "r": 20
+     },
+     {
+      "c": 15,
+      "r": 21
+     },
+     {
+      "c": 16,
+      "r": 22
+     },
+     {
+      "c": 17,
+      "r": 22
+     },
+     {
+      "c": 18,
+      "r": 22
+     },
+     {
+      "c": 19,
+      "r": 22
+     },
+     {
+      "c": 20,
+      "r": 23
+     },
+     {
+      "c": 21,
+      "r": 23
+     },
+     {
+      "c": 22,
+      "r": 23
+     },
+     {
+      "c": 23,
+      "r": 23
+     },
+     {
+      "c": 24,
+      "r": 24
+     },
+     {
+      "c": 25,
+      "r": 25
+     },
+     {
+      "c": 26,
+      "r": 26
+     },
+     {
+      "c": 27,
+      "r": 27
+     },
+     {
+      "c": 28,
+      "r": 28
+     },
+     {
+      "c": 29,
+      "r": 29
+     },
+     {
+      "c": 30,
+      "r": 30
+     },
+     {
+      "c": 31,
+      "r": 31
+     },
+     {
+      "c": 32,
+      "r": 32
+     },
+     {
+      "c": 33,
+      "r": 33
+     },
+     {
+      "c": 34,
+      "r": 34
+     },
+     {
+      "c": 35,
+      "r": 34
+     },
+     {
+      "c": 36,
+      "r": 34
+     },
+     {
+      "c": 37,
+      "r": 35
+     },
+     {
+      "c": 38,
+      "r": 36
+     },
+     {
+      "c": 39,
+      "r": 37
+     },
+     {
+      "c": 40,
+      "r": 38
+     },
+     {
+      "c": 41,
+      "r": 39
+     },
+     {
+      "c": 42,
+      "r": 39
+     },
+     {
+      "c": 43,
+      "r": 40
+     },
+     {
+      "c": 44,
+      "r": 40
+     },
+     {
+      "c": 45,
+      "r": 40
+     },
+     {
+      "c": 46,
+      "r": 40
+     },
+     {
+      "c": 47,
+      "r": 40
+     },
+     {
+      "c": 48,
+      "r": 40
+     },
+     {
+      "c": 49,
+      "r": 40
+     },
+     {
+      "c": 50,
+      "r": 40
+     },
+     {
+      "c": 51,
+      "r": 40
+     },
+     {
+      "c": 52,
+      "r": 39
+     },
+     {
+      "c": 53,
+      "r": 38
+     },
+     {
+      "c": 53,
+      "r": 37
+     },
+     {
+      "c": 54,
+      "r": 36
+     },
+     {
+      "c": 54,
+      "r": 35
+     },
+     {
+      "c": 54,
+      "r": 34
+     },
+     {
+      "c": 54,
+      "r": 33
+     },
+     {
+      "c": 54,
+      "r": 32
+     },
+     {
+      "c": 54,
+      "r": 31
+     },
+     {
+      "c": 54,
+      "r": 30
+     },
+     {
+      "c": 54,
+      "r": 29
+     },
+     {
+      "c": 54,
+      "r": 28
+     },
+     {
+      "c": 54,
+      "r": 27
+     },
+     {
+      "c": 54,
+      "r": 26
+     },
+     {
+      "c": 54,
+      "r": 25
+     },
+     {
+      "c": 54,
+      "r": 24
+     },
+     {
+      "c": 54,
+      "r": 23
+     },
+     {
+      "c": 54,
+      "r": 22
+     },
+     {
+      "c": 54,
+      "r": 21
+     },
+     {
+      "c": 54,
+      "r": 20
+     },
+     {
+      "c": 54,
+      "r": 19
+     },
+     {
+      "c": 54,
+      "r": 18
+     }
+    ]
+   },
+   {
+    "from": "wp_saltgate",
+    "to": "wp_gullscar",
+    "name": "",
+    "sea": false,
+    "path": [
+     {
+      "c": 16,
+      "r": 46
+     },
+     {
+      "c": 16,
+      "r": 45
+     },
+     {
+      "c": 16,
+      "r": 44
+     },
+     {
+      "c": 15,
+      "r": 43
+     },
+     {
+      "c": 14,
+      "r": 42
+     },
+     {
+      "c": 14,
+      "r": 41
+     },
+     {
+      "c": 14,
+      "r": 40
+     },
+     {
+      "c": 14,
+      "r": 39
+     },
+     {
+      "c": 13,
+      "r": 38
+     },
+     {
+      "c": 13,
+      "r": 37
+     },
+     {
+      "c": 12,
+      "r": 36
+     },
+     {
+      "c": 11,
+      "r": 35
+     },
+     {
+      "c": 10,
+      "r": 34
+     },
+     {
+      "c": 9,
+      "r": 33
+     },
+     {
+      "c": 8,
+      "r": 32
+     }
+    ]
+   },
+   {
+    "from": "wp_saltgate",
+    "to": "wp_amberwell",
+    "name": "the Salt Track",
+    "sea": false,
+    "path": [
+     {
+      "c": 16,
+      "r": 46
+     },
+     {
+      "c": 17,
+      "r": 46
+     },
+     {
+      "c": 18,
+      "r": 46
+     },
+     {
+      "c": 19,
+      "r": 46
+     },
+     {
+      "c": 20,
+      "r": 46
+     },
+     {
+      "c": 21,
+      "r": 46
+     },
+     {
+      "c": 22,
+      "r": 46
+     },
+     {
+      "c": 23,
+      "r": 46
+     },
+     {
+      "c": 24,
+      "r": 46
+     },
+     {
+      "c": 25,
+      "r": 46
+     },
+     {
+      "c": 26,
+      "r": 46
+     },
+     {
+      "c": 27,
+      "r": 46
+     },
+     {
+      "c": 28,
+      "r": 46
+     },
+     {
+      "c": 29,
+      "r": 46
+     },
+     {
+      "c": 30,
+      "r": 46
+     },
+     {
+      "c": 31,
+      "r": 46
+     },
+     {
+      "c": 32,
+      "r": 46
+     },
+     {
+      "c": 33,
+      "r": 46
+     },
+     {
+      "c": 34,
+      "r": 46
+     },
+     {
+      "c": 35,
+      "r": 46
+     },
+     {
+      "c": 36,
+      "r": 46
+     },
+     {
+      "c": 37,
+      "r": 46
+     },
+     {
+      "c": 38,
+      "r": 46
+     },
+     {
+      "c": 39,
+      "r": 46
+     },
+     {
+      "c": 40,
+      "r": 46
+     },
+     {
+      "c": 41,
+      "r": 46
+     },
+     {
+      "c": 42,
+      "r": 46
+     },
+     {
+      "c": 43,
+      "r": 45
+     },
+     {
+      "c": 44,
+      "r": 44
+     },
+     {
+      "c": 45,
+      "r": 43
+     },
+     {
+      "c": 46,
+      "r": 43
+     },
+     {
+      "c": 47,
+      "r": 43
+     },
+     {
+      "c": 48,
+      "r": 43
+     },
+     {
+      "c": 49,
+      "r": 42
+     },
+     {
+      "c": 50,
+      "r": 41
+     },
+     {
+      "c": 51,
+      "r": 40
+     },
+     {
+      "c": 52,
+      "r": 40
+     },
+     {
+      "c": 53,
+      "r": 40
+     },
+     {
+      "c": 54,
+      "r": 40
+     },
+     {
+      "c": 55,
+      "r": 40
+     },
+     {
+      "c": 56,
+      "r": 40
+     },
+     {
+      "c": 57,
+      "r": 40
+     },
+     {
+      "c": 58,
+      "r": 40
+     },
+     {
+      "c": 59,
+      "r": 40
+     },
+     {
+      "c": 60,
+      "r": 40
+     },
+     {
+      "c": 61,
+      "r": 40
+     },
+     {
+      "c": 62,
+      "r": 40
+     },
+     {
+      "c": 63,
+      "r": 40
+     },
+     {
+      "c": 64,
+      "r": 40
+     },
+     {
+      "c": 65,
+      "r": 40
+     },
+     {
+      "c": 66,
+      "r": 40
+     },
+     {
+      "c": 67,
+      "r": 40
+     },
+     {
+      "c": 68,
+      "r": 39
+     },
+     {
+      "c": 69,
+      "r": 39
+     },
+     {
+      "c": 70,
+      "r": 40
+     }
+    ]
+   },
+   {
+    "from": "wp_thornwick",
+    "to": "wp_amberwell",
+    "name": "the Well Road",
+    "sea": false,
+    "path": [
+     {
+      "c": 54,
+      "r": 18
+     },
+     {
+      "c": 54,
+      "r": 19
+     },
+     {
+      "c": 54,
+      "r": 20
+     },
+     {
+      "c": 55,
+      "r": 21
+     },
+     {
+      "c": 56,
+      "r": 22
+     },
+     {
+      "c": 56,
+      "r": 23
+     },
+     {
+      "c": 56,
+      "r": 24
+     },
+     {
+      "c": 56,
+      "r": 25
+     },
+     {
+      "c": 57,
+      "r": 26
+     },
+     {
+      "c": 57,
+      "r": 27
+     },
+     {
+      "c": 58,
+      "r": 28
+     },
+     {
+      "c": 59,
+      "r": 29
+     },
+     {
+      "c": 60,
+      "r": 30
+     },
+     {
+      "c": 61,
+      "r": 31
+     },
+     {
+      "c": 62,
+      "r": 32
+     },
+     {
+      "c": 63,
+      "r": 33
+     },
+     {
+      "c": 64,
+      "r": 34
+     },
+     {
+      "c": 65,
+      "r": 35
+     },
+     {
+      "c": 66,
+      "r": 36
+     },
+     {
+      "c": 67,
+      "r": 37
+     },
+     {
+      "c": 68,
+      "r": 38
+     },
+     {
+      "c": 69,
+      "r": 39
+     },
+     {
+      "c": 70,
+      "r": 40
+     }
+    ]
+   },
+   {
+    "from": "wp_amberwell",
+    "to": "wp_redwell",
+    "name": "",
+    "sea": false,
+    "path": [
+     {
+      "c": 70,
+      "r": 40
+     },
+     {
+      "c": 69,
+      "r": 39
+     },
+     {
+      "c": 68,
+      "r": 39
+     },
+     {
+      "c": 67,
+      "r": 39
+     },
+     {
+      "c": 66,
+      "r": 38
+     },
+     {
+      "c": 65,
+      "r": 38
+     },
+     {
+      "c": 64,
+      "r": 38
+     },
+     {
+      "c": 63,
+      "r": 38
+     },
+     {
+      "c": 62,
+      "r": 37
+     },
+     {
+      "c": 61,
+      "r": 37
+     },
+     {
+      "c": 60,
+      "r": 36
+     }
+    ]
+   }
+  ],
+  "powers": [
+   {
+    "name": "Ysmene the Lamp-Bearer",
+    "domain": "the hearth, oaths and the dead"
+   },
+   {
+    "name": "Old Marrow",
+    "domain": "the deep wood, hunger and bargains"
+   },
+   {
+    "name": "the Grey Lender",
+    "domain": "the sea, debts and drowning"
+   }
+  ],
+  "legends": [
+   {
+    "title": "The Crown under Tallow"
+   },
+   {
+    "title": "The Year the Senn Ran Backward"
+   },
+   {
+    "title": "The Ninth Bell"
+   }
+  ],
+  "party": {
+   "box": {
+    "c": 22,
+    "h": 3,
+    "r": 11,
+    "w": 5
+   },
+   "cell": {
+    "c": 24,
+    "r": 12
+   },
+   "place": "Orrowen 2026-12-08T22:35:43",
+   "around": {
+    "east": "The plains climb into the hill country at the feet of the Tallow Mountains.",
+    "west": "Farmland falls toward the Greywater coast and the harbour lights of Greyhaven.",
+    "north": "Open grain plains run up to the cold northern bays of the Greywater Sea.",
+    "south": "The broad valley of the Senn opens out, crowded with barges and toll-bridges."
+   },
+   "region": "Orrowen 2026-12-08T22:35:43",
+   "realmId": "A"
+  },
+  "disputes": [
+   {
+    "used": "Hallowmere",
+    "field": "capital",
+    "others": [
+     "Greyhaven"
+    ],
+    "subject": "Kestrelmark",
+    "contradictionId": "6cb41f23-a11f-50c4-a2be-10bdb5110e9a"
+   }
+  ],
+  "coverage": {
+   "places": 14,
+   "realms": 4,
+   "rivers": 4,
+   "landCells": 3144,
+   "wildCells": 390,
+   "realmCells": 2754,
+   "placesInRealm": 11,
+   "capitalsWithRoad": 4,
+   "realmsWithCapital": 4
+  },
+  "source": "pack"
+ }
+}

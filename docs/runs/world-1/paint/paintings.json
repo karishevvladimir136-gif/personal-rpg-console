@@ -1,0 +1,22 @@
+{
+ "1": {
+  "file": "docs/runs/world-1/paint/world-seed1.jpg",
+  "model": "fal-ai/nano-banana-pro",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "width": 1376,
+  "height": 768,
+  "priceUsd": 0.15,
+  "seconds": 19.5,
+  "requestId": "01a257ea-f931-7b90-90e8-10dbc3a8306c"
+ },
+ "2": {
+  "file": "docs/runs/world-1/paint/world-seed2.jpg",
+  "model": "fal-ai/nano-banana-pro",
+  "endpoint": "fal-ai/nano-banana-pro/edit",
+  "width": 1376,
+  "height": 768,
+  "priceUsd": 0.15,
+  "seconds": 36.3,
+  "requestId": "01a257eb-6345-7681-8653-30d6e8ccbc82"
+ }
+}

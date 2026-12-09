@@ -23,6 +23,7 @@ import { applyWorldRulesSystem } from "./campaign-rules-system";
 import { applySheetCompanions } from "./sheet-companions";
 import { scheduleOpeningJournal } from "./journal-seed";
 import { readCampaign } from "./repository";
+import { ensureWorldSheet } from "../world/server/job";
 export async function performBootstrap(command: BootstrapCommand) {
   const campaignId =
     command.action === "creation.propose" ||
@@ -124,8 +125,10 @@ export async function performBootstrap(command: BootstrapCommand) {
     ({ campaignId: cid, world }) => applyWorldRulesSystem(cid, world),
     // Fix S4 11l: a companion the opening brought in takes its HP and AC from the hero's sheet.
     // WIZARD_POLISH_1 item 12: then the journal's first page — the records read now, the one Haiku call after the response.
+    // WORLD_1: «Play» also starts the world's build in the background (the game never waits for it).
     async ({ campaignId: cid, catalog }) => {
       await applySheetCompanions(cid).catch(() => undefined);
+      await ensureWorldSheet(cid, { trigger: "play" }).catch(() => undefined);
       const snapshot = await readCampaign(cid);
       scheduleOpeningJournal(cid, snapshot, catalog, (payload) => rpc("opening.journal", cid, payload));
     },

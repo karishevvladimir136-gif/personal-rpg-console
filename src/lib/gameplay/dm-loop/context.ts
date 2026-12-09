@@ -434,7 +434,7 @@ function pinnedFacts(source: RuntimeSource): Budgeted {
 
 const RESERVED_FACTS = new Set(["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", TIME_CHECK_KEY, HIDDEN_LAYER_KEY]);
 // Findings S3 §6: a person's voice block travels in their card (peopleModels), never in the general notes.
-const serverKept = (_kind: string, key: string) => key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key);
+const serverKept = (_kind: string, key: string) => key.startsWith("world_") || key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key);
 /** Fix run B1/B2: the owner's secrets and the hidden layer head the private notes and are never budget-dropped; the
  * notes follow in priority order (open clocks and consequences, open facts newest first, closed ones last) with their
  * validity, so a budget drops the closed notes first. */

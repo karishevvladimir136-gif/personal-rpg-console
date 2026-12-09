@@ -1,0 +1,96 @@
+{
+ "steps": [
+  {
+   "name": "sources saved",
+   "count": 5
+  },
+  {
+   "name": "compile job",
+   "states": [
+    "queued",
+    "extracting",
+    "indexing",
+    "auditing",
+    "awaiting_review"
+   ]
+  },
+  {
+   "name": "draft pack",
+   "status": "draft",
+   "entities": 28,
+   "claims": 123,
+   "coverage": [
+    "complete",
+    "complete",
+    "complete",
+    "complete",
+    "complete"
+   ],
+   "contradictions": 1,
+   "capitalConflict": "unresolved"
+  },
+  {
+   "name": "pack approved",
+   "status": "approved",
+   "jobAfter": "awaiting_review"
+  },
+  {
+   "name": "campaign",
+   "campaignId": "6102c109-c796-462d-8fe2-04696a507fec",
+   "boundPacks": 0
+  },
+  {
+   "name": "build",
+   "begun": "queued",
+   "status": "ready",
+   "seconds": 1.3,
+   "model": "stand-in",
+   "standIn": true,
+   "error": null,
+   "issues": []
+  },
+  {
+   "name": "Haledor",
+   "source": "synthetic",
+   "realms": [
+    "Kestrelmark — Hallowmere (pack)",
+    "Brinehold — Saltgate (pack)",
+    "Varrowdeep — Thornwick (pack)",
+    "Sundrift — Amberwell (pack)"
+   ],
+   "places": 10,
+   "packPlaces": [
+    "Hallowmere",
+    "Saltgate",
+    "Thornwick",
+    "Amberwell",
+    "Greyhaven",
+    "Dunmere Ford",
+    "the Ashen Stair"
+   ],
+   "rivers": [
+    "the Senn",
+    "the Vey",
+    "the Corewash",
+    "the Coraeflow"
+   ],
+   "disputes": [
+    {
+     "used": "Hallowmere",
+     "field": "capital",
+     "others": [
+      "Greyhaven"
+     ],
+     "subject": "Kestrelmark",
+     "contradictionId": "6cb41f23-a11f-50c4-a2be-10bdb5110e9a"
+    }
+   ]
+  },
+  {
+   "name": "dm",
+   "digestDocument": "The world: Haledor | 1475",
+   "pages": "world_overview,world_realm_a,world_realm_b,world_realm_c,world_realm_d"
+  }
+ ],
+ "campaignId": "6102c109-c796-462d-8fe2-04696a507fec"
+}

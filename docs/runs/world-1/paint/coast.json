@@ -1,0 +1,16 @@
+[
+ {
+  "painting": "docs/runs/world-1/paint/world-seed1.jpg",
+  "agree": 97.7,
+  "landIoU": 95.3,
+  "sketchLand": 45.4,
+  "paintedLand": 47.6
+ },
+ {
+  "painting": "docs/runs/world-1/paint/world-seed2.jpg",
+  "agree": 98.2,
+  "landIoU": 96.2,
+  "sketchLand": 45.4,
+  "paintedLand": 47.0
+ }
+]

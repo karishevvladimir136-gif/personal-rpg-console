@@ -1,0 +1,196 @@
+[
+ {
+  "seed": "1",
+  "capitals": {
+   "of": 4,
+   "found": 4,
+   "median": 0.4,
+   "max": 43.2,
+   "medianOfFound": 0.4,
+   "answered": 4,
+   "medianAnswered": 0.4,
+   "within3": 3
+  },
+  "all": {
+   "of": 8,
+   "found": 4,
+   "median": 100,
+   "max": 100,
+   "medianOfFound": 0.4,
+   "answered": 8,
+   "medianAnswered": 1.1,
+   "within3": 5
+  },
+  "items": [
+   {
+    "key": "capital-1",
+    "name": "Astuwell",
+    "capital": true,
+    "found": true,
+    "confidence": 0.75,
+    "displacement": 43.2,
+    "answered": 43.2
+   },
+   {
+    "key": "capital-2",
+    "name": "Quenoustead",
+    "capital": true,
+    "found": true,
+    "confidence": 0.8,
+    "displacement": 0.2,
+    "answered": 0.2
+   },
+   {
+    "key": "capital-3",
+    "name": "Coroumere",
+    "capital": true,
+    "found": true,
+    "confidence": 0.7,
+    "displacement": 0.3,
+    "answered": 0.3
+   },
+   {
+    "key": "capital-4",
+    "name": "Fenabridge",
+    "capital": true,
+    "found": true,
+    "confidence": 0.8,
+    "displacement": 0.4,
+    "answered": 0.4
+   },
+   {
+    "key": "town-1",
+    "name": "Fenustead",
+    "capital": false,
+    "found": false,
+    "confidence": 0.5,
+    "displacement": 100,
+    "answered": 1.1
+   },
+   {
+    "key": "town-2",
+    "name": "Draowell",
+    "capital": false,
+    "found": false,
+    "confidence": 0.45,
+    "displacement": 100,
+    "answered": 10.7
+   },
+   {
+    "key": "town-3",
+    "name": "Draymere",
+    "capital": false,
+    "found": false,
+    "confidence": 0.45,
+    "displacement": 100,
+    "answered": 26.5
+   },
+   {
+    "key": "town-4",
+    "name": "Zarouhaven",
+    "capital": false,
+    "found": false,
+    "confidence": 0.4,
+    "displacement": 100,
+    "answered": 0.4
+   }
+  ]
+ },
+ {
+  "seed": "2",
+  "capitals": {
+   "of": 4,
+   "found": 2,
+   "median": 100,
+   "max": 100,
+   "medianOfFound": 0.6,
+   "answered": 4,
+   "medianAnswered": 0.6,
+   "within3": 4
+  },
+  "all": {
+   "of": 8,
+   "found": 2,
+   "median": 100,
+   "max": 100,
+   "medianOfFound": 0.6,
+   "answered": 8,
+   "medianAnswered": 0.6,
+   "within3": 6
+  },
+  "items": [
+   {
+    "key": "capital-1",
+    "name": "Astuwell",
+    "capital": true,
+    "found": false,
+    "confidence": 0.5,
+    "displacement": 100,
+    "answered": 0.3
+   },
+   {
+    "key": "capital-2",
+    "name": "Quenoustead",
+    "capital": true,
+    "found": true,
+    "confidence": 0.7,
+    "displacement": 0.6,
+    "answered": 0.6
+   },
+   {
+    "key": "capital-3",
+    "name": "Coroumere",
+    "capital": true,
+    "found": false,
+    "confidence": 0.5,
+    "displacement": 100,
+    "answered": 0.4
+   },
+   {
+    "key": "capital-4",
+    "name": "Fenabridge",
+    "capital": true,
+    "found": true,
+    "confidence": 0.7,
+    "displacement": 0.6,
+    "answered": 0.6
+   },
+   {
+    "key": "town-1",
+    "name": "Fenustead",
+    "capital": false,
+    "found": false,
+    "confidence": 0.4,
+    "displacement": 100,
+    "answered": 1
+   },
+   {
+    "key": "town-2",
+    "name": "Draowell",
+    "capital": false,
+    "found": false,
+    "confidence": 0.4,
+    "displacement": 100,
+    "answered": 10.7
+   },
+   {
+    "key": "town-3",
+    "name": "Draymere",
+    "capital": false,
+    "found": false,
+    "confidence": 0.35,
+    "displacement": 100,
+    "answered": 26.5
+   },
+   {
+    "key": "town-4",
+    "name": "Zarouhaven",
+    "capital": false,
+    "found": false,
+    "confidence": 0.45,
+    "displacement": 100,
+    "answered": 0.4
+   }
+  ]
+ }
+]
