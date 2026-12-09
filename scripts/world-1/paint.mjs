@@ -11,16 +11,14 @@
 //
 // The paid commands run in a process started with only their keys and scripts/world-1/door.mjs preloaded (the pin, the
 // ledger, the guard). The preview world is synthetic (an invented sheet); nothing here reads a campaign.
-import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { requirePreviewBase } from "../../tests/preview-target.mjs";
 import { anthropicEndpoint } from "../../src/lib/server/anthropic-endpoint.ts";
 import { generateFalImage } from "../../src/lib/visual-frame/fal-image.ts";
 import { worldPaintPrompt } from "../../src/lib/world/paint.ts";
+// MAPS_2's own pins pass (its request, its parser, its model and its trust line), now on this branch (PLAY_4_LANDING_1).
+import { pinsRequest, parsePinsReply, PINS_MODEL, PIN_TRUSTED_AT } from "../../src/lib/live2d/pins.ts";
 
 const DIR = "docs/runs/world-1/paint";
 const SEED = "world-1-preview";
@@ -63,20 +61,12 @@ async function paint(seed) {
   console.log("painted", file, `${made.width}x${made.height}`, `$${(made.priceUsdMicros / 1e6).toFixed(3)}`, `${Math.round(made.elapsedMs / 1000)} s`);
 }
 
-/** MAPS_2's own pass (its request, its parser, its model and its trust line), read from its branch: it is not on this one. */
-async function maps2Pins() {
-  const dir = mkdtempSync(path.join(tmpdir(), "maps2-"));
-  writeFileSync(path.join(dir, "pins.ts"), execFileSync("git", ["show", "origin/claude/maps-2:src/lib/live2d/pins.ts"], { encoding: "utf8" }));
-  return import(pathToFileURL(path.join(dir, "pins.ts")).href);
-}
-
 async function pins(seed) {
   const out = `${DIR}/pins-seed${seed}.json`;
   if (existsSync(out)) { console.log("asked already", out); return; }
   const file = `${DIR}/world-seed${seed}.jpg`;
   const targets = readJson(`${DIR}/targets.json`, null);
   if (!targets || !existsSync(file)) throw new Error("run `sketch` and `paint` first");
-  const { pinsRequest, parsePinsReply, PINS_MODEL, PIN_TRUSTED_AT } = await maps2Pins();
   const request = pinsRequest(targets, "the map of a whole world: one continent and its seas, north at the top; no names are written on it");
   // the app's own door (anthropic-endpoint.ts) names the host, the key and the model's id on it; this script names none
   const door = anthropicEndpoint({ ...process.env, ANTHROPIC_PROVIDER: "openrouter" });
