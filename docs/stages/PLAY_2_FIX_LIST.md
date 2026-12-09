@@ -668,7 +668,11 @@ foreshadows (rumours, bodies, the danger lens), and a party that ignores it dies
 safety net is the saves, not the story** — the records were built for it: on a party wipe the DM offers, *after*
 the end and at the owner's wish, a rollback to the encounter's start or N turns back; never an intervention before.
 A per-campaign mode: **Saves** (the default — the offer after a wipe) or **Heroic** (dead is dead). One hero's death
-with the party alive is story (a return with a price, a new character), not a rollback. The owner, 23:38: «у Мерсера норм — такое бывает». Mercer's tables stay alive because the dice are never
+with the party alive is story (a return with a price, a new character), not a rollback. **Play to kill** (the owner, 23:46): «пусть играем на убийство — DM может спокойно завалить партию, если что —
+сейвы; противники реально хотят убить партию, без вариантов; орки не бывают пацифистами; тот маг ебал моего героя
+сразу — три луча, класс: нехуй было светить ебалом; надо было думать — маг-охранник, штурмовать лагерь было хреновой
+идеей; у F&F такого и близко не было». A foe whose want is the hero's death pursues it without reservation; the
+layer never asks the DM to hold back; the lesson is possible only where the death was. FIGHT_FEEL_1's first line. The owner, 23:38: «у Мерсера норм — такое бывает». Mercer's tables stay alive because the dice are never
 hidden and a bad roll is told with the same care as a victory, so a return (revivify, a ritual with a price) means
 something. For FIGHT_FEEL_1: a hero's or a companion's death is a turn that ends on it, told as a scene with its
 weight, and the next turn is the party's — what they do now; never a line in the aside. Why ours cannot
