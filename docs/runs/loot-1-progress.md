@@ -1,7 +1,9 @@
 # LOOT_1 — progress
 
 Branch `claude/loot-1` from `origin/claude/play-4` at 0de15822. Spec: `docs/stages/LOOT_1.md` on `claude/handoff`
-(f278d187, then 179982f7: Fallout's arranged scene, the two failure modes, level-gated things).
+(f278d187; 179982f7: Fallout's arranged scene, the two failure modes, level-gated things; 75135a78: the budget per
+character level with «owed», generous by default, builds and merchants, «did the player find it»; 4cf7192c: the budget a
+floor and a rate, owed by XP, a trimming defined, Part 1 writes down XP).
 
 ## Part 1 — what the app has ($0) — done
 
@@ -46,6 +48,16 @@ knowledge and the canon files; the older `src/lib/commerce/trade.ts` is not wire
 §F does not resolve: `PLAY_2_FIX_LIST.md` §F (the DM layer) has no price text; «50 gp» appears only as REPLICATE_1's
 measure of real money spent (C-deepseek-2's 50 gp horse, `FACTS_TABLE.md`). The ledger therefore prices things in the
 system's own coin (5e gp) as the seeding call states them.
+
+**XP today (4cf7192c's Part 1 item).** The DM loop (`dm-loop-v1`) keeps **no XP at all**: no tool writes it, no context
+line reads it. The hero's level is a number on the sheet (`stats.level`, `character_sheet.level`) that the DM raises
+through `upsert_character sheet` with a reason («level up»; `tools.ts` line 96) — milestone in practice, at the DM's
+judgement, unannounced. The older foundation loop has progression tracks (`src/lib/foundation-loop/contracts.ts`:
+`classic_xp` · `milestone` · `generic` with thresholds; `src/lib/progression/*`: rewards by quest, thread or event,
+«milestones count approved achievements, without inventing an XP table»; on or off per campaign), but dm-loop-v1 never
+reads or writes them. The «1,250 / 2,000 XP» meters in `src/components/character.tsx` and `src/components/game.tsx` are
+mock screens. So LOOT_1's «owed by XP» reads an XP number when a sheet carries one (`stats.xp`, against the 2024 PHB
+thresholds) and otherwise accrues from the level's start: owed steps once per level until LEVELING_1 decides.
 
 **The tool list:** 20 tools (`tools.ts`), dispatch in `executeDmLoopTool`; pinned by `tests/stage4-dossier.test.mjs`
 (count, token ceilings 18,100 / 16,680), `tests/check-turn-1.test.mjs` (20 names, the last migration),
