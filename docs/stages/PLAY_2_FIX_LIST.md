@@ -468,6 +468,12 @@ next turn. By construction a turn that ends on a check holds no outcome — wher
 the server's refusal (6 of 6 in MERGE_ROUND_2). The owner: «вовремя проверку, что у нас не всегда хватает». This is
 the structural fix DM_PROMPT_DIET_1 was waiting for: the turn ends on the check, the card rolls, the outcome comes
 next turn; (k) carries it, and the probe counts «asked for a check at the right moment» as a column.
+**ROLL_CARD (18:09, with the check).** F&F's roll: a d20 drawn as an object in a gold frame, the number large,
+«20 + 3 = 23» under it, the DC in its own block, «CRITICAL SUCCESS» across the card, a glow. The owner: «давай чтобы
+были прикольные анимации — оно дёшево, но выглядит топ». Ours on play-4: a roll card with a one-second `crit-glow` and
+a toast — not the object. One CSS/SVG component, $0, in the polish after the playtest, as one chain with the check
+that ends the turn: the DM asks → the card with the bonus and the Roll button → the die spins, stops, the number, a
+flash on 20 and 1 → the outcome next turn. Reduced-motion honoured; numbers on the card, never in the prose.
 
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
