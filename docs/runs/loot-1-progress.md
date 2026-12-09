@@ -88,3 +88,13 @@ thresholds) and otherwise accrues from the level's start: owed steps once per le
 - Game Developer, «Psychology and Destiny's loot system», citing Kurtz, Wilson & Gilbert (2007): the unknown prize
   makes people happier for longer — the cue before the reveal.
 - Fallout 4's arranged scene and the two failure modes: from the stage text (179982f7); not fetched separately.
+
+## Parts 2–5 — done
+
+- Parts 2–3: the ledger, the budget, the slots, the seeding call, the validator, the `loot` tool (commits 14c6acbf,
+  fc14ff30, 266c13fa).
+- Part 4:
+  - item 10: the mine was seeded in 3 calls ($0.238), and the scripted walk found 17 of 17.
+  - item 11: live runs 1–4 ($2.247); what they showed was fixed, apart from the untold finds.
+  - item 12: three fal pictures ($0.09) and the screens.
+- Part 5: `docs/runs/loot-1-report.md`. Every paid call is in `docs/runs/loot-1/ledger.jsonl` ($2.574764).
