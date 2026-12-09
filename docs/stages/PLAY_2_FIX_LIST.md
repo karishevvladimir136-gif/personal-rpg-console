@@ -449,6 +449,13 @@ The owner's ear, 17:57, on (e)'s best line: «*He stands very still with his han
 and the pretty tail: «very», «quite», «so», «for a long moment», a fact dressed up at the end of the sentence. So the
 DIET line has a third clause — **no intensifiers, no dressed tails; a fact stands by itself** — and the scorer gets a
 column that counts them (a word list, no judgement), so the line's effect is a number.
+Refined by the owner at 22:05 on F&F's tunnel turn («тексты хорошие, без зауми, много описательных прилагательных —
+помогает представить сцену»): **adjectives of matter and sense are wanted** — thick iron bars, rusted metal, a dull
+crack, damp earth, a sharp scent of sulfur, a low space — as many as there are things; what is cut is the figurative
+and the dressed tail. An intensifier is a symptom of a thin sentence, not a sin by itself: «very dark» sinks in a
+dense paragraph and «very still» sticks out of a bare one. The scorer counts intensifiers *and* matter-adjectives;
+the line to hold is the ratio, not the absence. (And on the same screen the grate broke without a roll — the third
+«DM decided» in three screenshots: good text, weak table.)
 
 ### K-add 6, 12-08 18:0x — the owner's F&F tour: three models, one plain text → LANGUAGE_PROBE_2 and the check that ends the turn
 The owner switched F&F's DM through Gemini 3.1 Pro, Grok 4.7 and GLM-5 on the same campaign: «всё равно хорошо… без
