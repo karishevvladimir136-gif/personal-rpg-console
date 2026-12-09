@@ -2756,8 +2756,11 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       if (pips) { if (save === "success") pips.success = Math.min(3, pips.success + 1); else pips.fail = Math.min(3, pips.fail + 1); }
       fighter.combatant.deathSaves = pips;
       if (pips && !fighter.combatant.conditions.includes("dying") && pips.success < 3 && pips.fail < 3) fighter.combatant.conditions.push("dying");
+      // MERGE_ROUND_3 decision 9: the third failed death save writes «dead» here, wherever the combat tool is called (the
+      // fight hook wrote it only inside its own wrapper); the line the hook adds stays the fight layer's.
+      if (pips && pips.fail >= 3) fighter.combatant.conditions = [...new Set([...fighter.combatant.conditions.filter((c) => c !== "dying" && c !== "unconscious"), "dead"])];
     }
-    if (add.includes("dead") || add.includes("unconscious")) { fighter.combatant.active = false; }
+    if (add.includes("dead") || add.includes("unconscious") || fighter.combatant.conditions.includes("dead")) { fighter.combatant.active = false; }
     saveFighter(fighter);
     const words = fighter.combatant.conditions.join(", ") || "no conditions";
     // Fix S3-pre 2.4: the player's chip in the campaign's words («при смерти»); the stored words stay English.

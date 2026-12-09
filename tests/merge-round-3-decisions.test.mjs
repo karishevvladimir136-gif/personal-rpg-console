@@ -151,3 +151,45 @@ test("decision 8 on the writer + bookkeeper split (the owner's setting): the wri
     assert.deepEqual(await status(), { "bone-flute": "found", undertow: "seeded", "reed-purse": "found" });
   } finally { await c.f.db.close(); }
 });
+
+// --- decision 9: the fight — the defaults as built, and «dead» written by the combat tool itself ------------------------
+test("decision 9: Saves by default (Heroic by choice), the killing blow on, the deadly factor 1.5; goblins, kobolds, bandits and thieves want the purse; a DEX-led melee creature strikes from hiding", async () => {
+  const { fightOptions } = await import("../src/lib/fight/options.ts");
+  const { DEADLY_FACTOR } = await import("../src/lib/fight/band.ts");
+  const { DEFAULT_DEADLY_FACTOR } = await import("../src/lib/leveling/record.ts");
+  const { foeBlock } = await import("../src/lib/fight/stat-block.ts");
+  const { contourOf, contourLine } = await import("../src/lib/fight/contour.ts");
+  assert.deepEqual(fightOptions(null), { mode: "saves", killingBlow: true });
+  assert.deepEqual(fightOptions({ fightMode: "heroic" }), { mode: "heroic", killingBlow: true });
+  assert.deepEqual([DEADLY_FACTOR, DEFAULT_DEADLY_FACTOR], [1.5, 1.5]);
+  for (const kind of ["goblin", "kobold", "bandit", "thief"]) assert.equal(contourOf(foeBlock({ name: `A ${kind}`, row: { kind, scores: [10, 14, 10, 10, 8, 8] } })).want, "purse", kind);
+  const ghoul = foeBlock({ name: "Ghoul", row: { kind: "ghoul", scores: [13, 15, 10, 7, 10, 6] } });
+  assert.match(contourLine(["Ghoul"], ghoul, contourOf(ghoul), "en"), /strikes from hiding/);
+});
+
+test("decision 9: a companion's third failed death save writes «dead» through the combat tool itself — its own receipt says dead, the record says dead", async () => {
+  const { fightParty } = await import("./fight-feel-1-fixture.mjs");
+  const c = await fightParty();
+  try {
+    const combat = (args) => ({ name: "combat", arguments: args });
+    const fin = { name: "finish_turn", arguments: { sceneKinds: ["combat"], spotlight: [], playerMoment: false } };
+    const start = await c.turn("A wolf!", [{ text: "It lunges.", toolCalls: [
+      { name: "upsert_character", arguments: { localKey: "wolf", name: "Grey Wolf", kind: "npc", present: true, hp: 11, maxHp: 11, description: "A wolf (synthetic)." } },
+      combat({ action: "start", summary: "The wolf", participantRefs: [c.hero, c.tam, "wolf"], hp: [{ actorRef: "wolf", current: 11, max: 11, ac: 13 }] }), fin] }]);
+    assert.equal(start.result.status, "committed", JSON.stringify(c.errors));
+    const down = await c.turn("Tam!", [{ text: "Tam falls; the wolf worries him.", toolCalls: [
+      { name: "resource", arguments: { actorRef: c.tam, resource: "hp", set: 0, max: 20, reason: "the wolf's bite" } },
+      combat({ action: "condition", actorRef: c.tam, deathSave: "fail" }), combat({ action: "condition", actorRef: c.tam, deathSave: "fail" }),
+      combat({ action: "condition", actorRef: c.tam, deathSave: "fail" }), fin] }]);
+    assert.equal(down.result.status, "committed", JSON.stringify(c.errors));
+    const receipts = (await c.row(down.input.operationId)).checkpoint.dmLoop.receipts.filter((row) => row.call.name === "combat");
+    assert.deepEqual(receipts.map((row) => row.result.value.conditions.includes("dead")), [false, false, true], "the third failure: dead, in the tool's own result");
+    assert.ok(!receipts[2].result.value.conditions.includes("dying"));
+    assert.match(receipts[2].result.player, /0✓\/3✗/);
+    const row = await c.f.one(`select p.public_resources r from public.rpg_encounter_participants p join public.rpg_encounters e on e.id = p.encounter_id
+      where e.campaign_id = $1 and p.entity_id = $2 and e.status = 'active'`, [c.cid, c.tam]);
+    const stored = JSON.stringify(row.r);
+    assert.match(stored, /"dead"/, "the record says dead");
+    assert.doesNotMatch(stored, /"dying"/);
+  } finally { await c.f.db.close(); }
+});
