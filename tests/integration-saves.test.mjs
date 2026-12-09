@@ -77,6 +77,8 @@ const NEW_MIGRATIONS = [
   "202612101401_world_sheet.sql",
   // PLAY_4_LANDING_1 item 4a: the compiler's first-draft check reads PDF, DOCX and EPUB sources' extracted text.
   "202612101501_play_4_landing_1_library_formats.sql",
+  // PLAY_4_LANDING_1 Part 2: saves carry the 2D rows; a load writes them back (the place records' foreign keys).
+  "202612101502_play_4_landing_1_live2d_saves.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);
