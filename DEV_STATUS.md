@@ -14,7 +14,7 @@ Branch `claude/loot-1` from `origin/claude/play-4` at 0de15822. **Owner acceptan
 `docs/runs/loot-1-report.md`. Progress: `docs/runs/loot-1-progress.md`. Spent $2.574764 of $4 (seeding $0.238, live DM
 turns $2.247, pictures $0.09).
 
-- **What it adds:** a private loot ledger per campaign (`src/lib/loot/`, migration `202612120101_loot_1_ledger.sql`).
+- **What it adds:** a private loot ledger per campaign (`src/lib/loot/`, migration `202612120102_loot_1_ledger.sql`).
   - The budget is the DMG 2024 table, owed by level and XP, pace «generous» by default.
   - Things are seeded by slot (the foe's gear, the hidden place, the boss, the odd thing, trimmings, the shop) when a
     dungeon level or a town is laid.

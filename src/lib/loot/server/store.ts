@@ -5,7 +5,7 @@ import { isUuid } from "../../persistence/validation";
 import { lootSavePayload, parseLootRead, type LootBase } from "../records.ts";
 import type { Ledger } from "../ledger.ts";
 
-// LOOT_1: the ledger's store — one RPC (rpg_loot, migration 202612120101) with the owner's service credentials,
+// LOOT_1: the ledger's store — one RPC (rpg_loot, migration 202612120102) with the owner's service credentials,
 // server-side only. A turn reads the ledger after its claim and saves what its accepted loot calls changed after the
 // commit; a seeding call saves the things it placed. The client never sees the ledger.
 
