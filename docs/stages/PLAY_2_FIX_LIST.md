@@ -578,6 +578,20 @@ something, the boss's thing, the quest's reward, the odd thing, the trimmings po
 budget only; the `loot` tool lays out what is seeded; loot is social; the proof on the synthetic mine with counts;
 ≤ $4). Merges into play-4 after the playtest, before the mine.
 
+### K-add 11, 12-08 23:14 — «у всех AI RPG полная жопа с левелингом» → LEVELING_1 (after LOOT_1)
+The owner: loot tied to level needs an honest level; «можно быстро добежать до 20 — и тогда энкаунтеры должны
+левелиться; Skyrim-автолевелинг? крысы в обсидиановой броне выглядят странненько; у Мерсера 200 часов — и нормально;
+изучи». The planner read (23:2x): a level every 2–4 sessions after the first two (D&D Beyond forum); Critical Role on
+milestones, and on campaign 4 Mulligan lets each player choose the moment of the level-up (PC Gamer); the 2024 DMG
+builds fights on an XP budget per character by difficulty (750 XP a character at level 5 Moderate), spent on stat
+blocks' XP, the adventuring day gone; Oblivion's world-scaling called «a mistake» by its own designer, Skyrim gave
+places their own challenge; BG3's acts are level bands with fights placed by hand. → `LEVELING_1.md`: milestones
+decide and XP shows (the bar fills by fights and small awards, so LOOT_1's owed accrues smoothly; the pace ≈ a level
+per 60–100 DM turns at tier 1; an optional cap); the player chooses the moment on a «Level up» card; places have
+bands that lock on first visit — the world never scales; `combat start` checked against the band's budget (reported;
+refused only deadly-beyond-factor unless `deliberate`); a homebrew foe's numbers checked against its CR and reported;
+the fiction foreshadows a deep place. ≤ $3, after LOOT_1 lands.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
