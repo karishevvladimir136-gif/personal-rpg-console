@@ -1,0 +1,166 @@
+{
+  "url": "http://127.0.0.1:3100/preview/live2d/world?lang=en",
+  "viewport": "1440x900",
+  "passes": [
+    {
+      "id": "world-land",
+      "kind": "state",
+      "sourceChars": 3382,
+      "proxyTokens": 1234,
+      "reads": []
+    },
+    {
+      "id": "world-realms",
+      "kind": "state",
+      "sourceChars": 2928,
+      "proxyTokens": 921,
+      "reads": [
+        "the pass before",
+        "the kept base"
+      ]
+    },
+    {
+      "id": "world-marks",
+      "kind": "out",
+      "sourceChars": 3510,
+      "proxyTokens": 742,
+      "reads": [
+        "the pass before",
+        "the kept base"
+      ]
+    }
+  ],
+  "barTokens": 5917,
+  "levels": {
+    "world": {
+      "drawn": "world-1-preview",
+      "firstPictureMs": 1265,
+      "labels": 16,
+      "inset": "world:region"
+    },
+    "region": {
+      "drawn": "1a9t9hh",
+      "labels": 4,
+      "inset": "region:world"
+    },
+    "town": {
+      "drawn": "17tuvms",
+      "labels": 4,
+      "inset": "town:region"
+    }
+  },
+  "checks": [
+    {
+      "name": "pass world-land under the bar",
+      "ok": true,
+      "detail": "1234 of 5917 proxy tokens"
+    },
+    {
+      "name": "pass world-realms under the bar",
+      "ok": true,
+      "detail": "921 of 5917 proxy tokens"
+    },
+    {
+      "name": "pass world-marks under the bar",
+      "ok": true,
+      "detail": "742 of 5917 proxy tokens"
+    },
+    {
+      "name": "the world is drawn",
+      "ok": true,
+      "detail": "first picture 1265 ms after the page opened; 16 names"
+    },
+    {
+      "name": "the world's inset is the party's region",
+      "ok": true
+    },
+    {
+      "name": "fog over the unknown",
+      "ok": true,
+      "detail": "unknown plain rgb(207,200,180) against the paper; known plain rgb(142,171,102)"
+    },
+    {
+      "name": "no fog over the known",
+      "ok": true,
+      "detail": "known plain rgb(142,171,102) is green"
+    },
+    {
+      "name": "a rumoured capital clicked writes the travel intent",
+      "ok": true,
+      "detail": "«We go to Quenoustead.»"
+    },
+    {
+      "name": "the zoom is continuous",
+      "ok": true,
+      "detail": "9 zoom values seen between the world and the region: 0.29, 0.5, 0.58, 0.65, 0.7, 0.75, 0.79, 0.83"
+    },
+    {
+      "name": "the region is drawn",
+      "ok": true,
+      "detail": "4 names"
+    },
+    {
+      "name": "the region's inset is the world",
+      "ok": true
+    },
+    {
+      "name": "the town is drawn",
+      "ok": true,
+      "detail": "4 names"
+    },
+    {
+      "name": "the town's inset is the region",
+      "ok": true
+    },
+    {
+      "name": "the inset leads up a level",
+      "ok": true
+    },
+    {
+      "name": "the wheel zooms out to the world",
+      "ok": true
+    },
+    {
+      "name": "no page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "fog": {
+    "fogAt": [
+      362,
+      436
+    ],
+    "fogColour": [
+      207,
+      200,
+      180
+    ],
+    "clearAt": [
+      816,
+      506
+    ],
+    "clearColour": [
+      142,
+      171,
+      102
+    ]
+  },
+  "intent": {
+    "capital": "wp_quenoustead",
+    "action": "We go to Quenoustead.",
+    "tip": "Quenoustead · capital of Zareheim · rumoured"
+  },
+  "between": [
+    0.29,
+    0.5,
+    0.58,
+    0.65,
+    0.7,
+    0.75,
+    0.79,
+    0.83,
+    0.85
+  ],
+  "ok": true
+}
