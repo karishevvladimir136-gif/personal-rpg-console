@@ -102,7 +102,8 @@ test("owner DTOs omit owner and campaign state; API authentication and write pol
     new URL("../src/lib/server/world-library/authoring.ts", import.meta.url),
     "utf8",
   );
-  assert.match(route, /readWriteRequest\(request\)/);
+  // PLAY_4_LANDING_1 item 4a: the same write policy, with room for a PDF, DOCX or EPUB file (25 MB as base64)
+  assert.match(route, /readWriteRequest\(request, 36_000_000\)/);
   assert.match(service, /await requireOwner\(\)/);
   assert.doesNotMatch(
     service + route,

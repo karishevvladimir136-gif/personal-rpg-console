@@ -137,6 +137,9 @@ function serviceFixture({ sheet = structured, pinned = null, takeover = false,
     "./world-bridge": { syncWorldFromDossier: async () => {} },
     // TOWN_SEED_1 Part 1: the settlement seed's model call is loop-only (the opening and a settlement's first entry).
     "../gameplay/dm-loop/town-seed-model": { requestTownSeed: async () => null },
+    // PLAY_4_LANDING_1: a capital or town of the world sheet is seeded as that settlement (the seed's provider, wrapped).
+    "../world/town-join": { withWorldPlaces: (provider) => provider },
+    "../world/server/service": { readPublicWorld: async () => null },
     "../gameplay/dm-loop/feedback": { loopFeedbackProvider: () => ({}) },
     // Fix S4 run 1: the DM's withdrawal of a waiting card from a «?» answer is loop-only.
     "../gameplay/dm-loop/check-corrections": { withdrawByDm: async () => [] },
