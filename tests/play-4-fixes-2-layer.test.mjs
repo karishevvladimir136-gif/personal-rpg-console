@@ -9,6 +9,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { CHECK_TURN_LINES_EN, LEAN_LAYER_EN, LEAN_LAYER_RU, PLAYER_LINES_EN, PLAYER_LINES_RU, leanLayer } from "../src/lib/gameplay/dm-loop/lean-layer.ts";
+import { FIGHT_LINES_EN } from "../src/lib/fight/layer.ts";
 import { runTwoPassTurn } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { createScriptedDmModel } from "../src/lib/gameplay/dm-loop/scripted-model.ts";
 
@@ -25,7 +26,8 @@ test("item 9: the two lines close the lean layer, in English and in Russian, a f
   assert.match(PLAYER_LINES_RU, /^Перед ходом дольше одной сцены или против сказанного или обещанного героем — спроси одной строкой\./u);
   assert.match(PLAYER_LINES_RU, /К герою — на «ты», во втором лице, всё время\./u);
   assert.ok(words(PLAYER_LINES_EN) <= 45 && words(PLAYER_LINES_RU) <= 40, "a few words each, not a block");
-  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${PLAYER_LINES_EN}`);
+  // MERGE_ROUND_3: FIGHT_FEEL_1's fight lines sit between the check-turn lines and these two, which keep the end.
+  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${PLAYER_LINES_EN}`);
   assert.ok(leanLayer("Russian", true).startsWith(LEAN_LAYER_RU) && leanLayer("Russian", true).endsWith(PLAYER_LINES_RU));
 });
 

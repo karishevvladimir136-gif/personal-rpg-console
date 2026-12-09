@@ -493,6 +493,11 @@ test("tool descriptions stay compact: twenty-two tools (nineteen strict), their 
   // and deliberate (+143 / +121) — 18 405 / 16 886 on claude/leveling-1; the ceilings keep the margin of about 500.
   // MERGE_ROUND_3 Part 1.2: LOOT_1 and LEVELING_1 together on claude/play-5 — 19 341 / 17 717
   // (scripts/merge-round-3/tool-mass.mjs); the ceilings keep the margin of about 500.
-  assert.ok(estimateTokens(openai) < 19850, `openai tool schema ${estimateTokens(openai)} tokens`);
-  assert.ok(estimateTokens(anthropic) < 18220, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
+  // FIGHT_FEEL_1: the combat tool's fight words (telegraph, plan; the start's objective, plan, clocks, reinforcements, the
+  // budget's kind; the hp row's scores, traits, CR, villain actions and the DM's overrules) — 18 555 / 16 989 at
+  // 1e0bb61c + the stage (+951 / +813); the ceilings keep the margin of about 500.
+  // MERGE_ROUND_3 Part 1 item 4: all three on claude/play-5 — 20 226 / 18 473
+  // (scripts/merge-round-3/tool-mass.mjs); the ceilings keep the margin of about 500.
+  assert.ok(estimateTokens(openai) < 20730, `openai tool schema ${estimateTokens(openai)} tokens`);
+  assert.ok(estimateTokens(anthropic) < 18970, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
 });

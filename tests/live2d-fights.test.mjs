@@ -63,7 +63,7 @@ test("the ford ambush: a planned opening, surprise, positions, an attack with th
         { name: "combat", arguments: { action: "next_turn" } },
       ] },
       { text: "Ян шатается. " },
-    ], { dice: [17, 6] });
+    ], { dice: [17, 6, 20] }); // the third die: Yan's morale after a heavy blow (FIGHT_FEEL_1) — he holds and swings back
     assert.equal(attack.result.status, "committed", JSON.stringify(c.errors));
     const context = attack.model.requests[0].system.map((block) => block.text).join("\n") + attack.model.requests[0].messages.map((m) => m.text ?? "").join("\n");
     assert.match(context, /Поле боя/, "the battlefield block is in the DM's context");

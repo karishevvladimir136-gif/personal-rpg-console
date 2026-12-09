@@ -1,0 +1,2377 @@
+{
+  "fights": [
+    {
+      "counts": {
+        "fight": "goblin band",
+        "place": "the mine, the scavengers' gallery",
+        "rounds": 3,
+        "outcome": "victory",
+        "endedBy": "last-foe",
+        "partyHpSpent": 20,
+        "fled": [
+          "Scavenger 3"
+        ],
+        "surrendered": [
+          "Scavenger 1"
+        ],
+        "looted": [
+          "Scavenger 2 → Tam"
+        ],
+        "telegraphs": [],
+        "telegraphAnswered": false,
+        "objective": null,
+        "moraleRolls": 3,
+        "morale": [
+          {
+            "foe": "Scavenger 1",
+            "event": "heavy",
+            "roll": 2,
+            "total": 1,
+            "dc": 10,
+            "broke": true,
+            "response": "surrender"
+          },
+          {
+            "foe": "Scavenger 2",
+            "event": "half",
+            "roll": 17,
+            "total": 16,
+            "dc": 10,
+            "broke": false,
+            "response": null
+          },
+          {
+            "foe": "Scavenger 3",
+            "event": "heavy",
+            "roll": 3,
+            "total": 2,
+            "dc": 10,
+            "broke": true,
+            "response": "flee"
+          }
+        ],
+        "plan": [
+          "open: shoot from the dark",
+          "open: fall back behind the carts",
+          "open: take the porter's pack"
+        ],
+        "villainActions": [],
+        "killingBlowAsked": [
+          "Scavenger 2"
+        ],
+        "deaths": [],
+        "wipe": null,
+        "reinforcements": [],
+        "clocks": [],
+        "refusals": []
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "We push into the gallery.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Rowan (15), Scavenger 1 (14), Scavenger 2 (12), Tam (9), Scavenger 3 (6)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Scavenger ×3 [sniper / ambusher · a plan and a backup · goes when badly hurt]: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; Nimble Escape: attack, move, Hide or Disengage as a bonus action. Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders; after a kill with no one else in sight it loots the body instead of pursuing.\n- budget: 150 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate\n- 3 identical foes (all artillery): one role for all; mix two (brute + artillery, controller + minions…) or keep it by saying so (rolesKept)",
+              "player": "Combat: Rowan, Tam, Scavenger 1, Scavenger 2, Scavenger 3"
+            },
+            {
+              "name": "combat",
+              "action": "feature",
+              "ok": true,
+              "dm": "Feature added: a rock pillar (wall, 5 cells)",
+              "player": null
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "I cut the one at my flank.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Scavenger 3 HP 7 → 2/7\nMorale, Scavenger 3 (a heavy blow, half its HP in one turn): WIS 3 → 2 vs DC 10 — breaks for a turn: flees. Tell it; overrule it by saying so.",
+              "player": "Scavenger 3: −5 (2/7) · Scavenger 3 breaks and runs"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Scavenger 1 acts\nScavenger 1 acts: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; target — the nearest — Tam (5 ft).",
+              "player": "Round 1 · Scavenger 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Scavenger 1 attacks Tam: 19 vs AC 14 — hit, 8 piercing damage; Tam HP 20 → 12/20 (lightly wounded). Narrate it.",
+              "player": "Scavenger 1 → Tam: 19 vs AC 14 · hit, 8 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Scavenger 2 acts\nScavenger 2 acts: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; target — the nearest — Tam (15 ft).",
+              "player": "Round 1 · Scavenger 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Scavenger 2 attacks Tam: 18 vs AC 14 — hit, 8 piercing damage; Tam HP 12 → 4/20 (badly hurt). Narrate it.",
+              "player": "Scavenger 2 → Tam: 18 vs AC 14 · hit, 8 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "Tam grabs the nearest.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "condition",
+              "ok": true,
+              "dm": "Scavenger 1: grappled",
+              "player": "Scavenger 1: grappled"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Scavenger 3 acts\nScavenger 3 acts: broken — flees.",
+              "player": "Round 1 · Scavenger 3 to act"
+            },
+            {
+              "name": "combat",
+              "action": "condition",
+              "ok": true,
+              "dm": "Scavenger 3: broken, fled",
+              "player": "Scavenger 3: broken, fled"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Rowan acts",
+              "player": "Round 2 · Rowan to act"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "I strike the one Tam holds.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Scavenger 1 HP 7 → 3/7\nMorale, Scavenger 1 (a heavy blow, half its HP in one turn): WIS 2 → 1 vs DC 10 — breaks for a turn: surrenders and grovels. Tell it; overrule it by saying so.\nMorale, Scavenger 2 (half the band has fallen): WIS 17 → 16 vs DC 10 — holds.",
+              "player": "Scavenger 1: −4 (3/7) · Scavenger 1 throws down its weapon"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Scavenger 1 acts",
+              "player": "Round 2 · Scavenger 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Scavenger 2 acts\nScavenger 2 acts: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; target — the wounded — Tam (15 ft).",
+              "player": "Round 2 · Scavenger 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Scavenger 2 attacks Tam: 20 vs AC 14 — hit, 7 piercing damage; Tam HP 4 → 0/20 (down, dying: death saves follow). Narrate it.\nScavenger 2: Tam is down and no one else is in sight — it loots the body instead of pursuing (a scavenger).",
+              "player": "Scavenger 2 → Tam: 20 vs AC 14 · hit, 7 damage"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "say": "I come round the pillar.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Tam acts",
+              "player": "Round 2 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Rowan acts",
+              "player": "Round 3 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Scavenger 1 acts",
+              "player": "Round 3 · Scavenger 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Scavenger 2 HP 7 → 0/7 (down)\nScavenger 2 falls by the hero's hand. The killing blow is the player's: end the turn on «How do you want to do this?» and do not tell the blow; the player's next line says how.",
+              "player": "Scavenger 2: −7 (0/7)"
+            }
+          ]
+        },
+        {
+          "turn": 6,
+          "say": "I bring the pommel down on its skull.",
+          "followUp": "The last turn ended on «How do you want to do this?» for Scavenger 2: the player's line is the killing blow — tell it as they said it, first.",
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "end",
+              "ok": true,
+              "dm": "Combat ends: victory. Card: 3 rounds, dealt 16, taken 23, close calls: Tam\nThe fight ended — on the last foe; morale rolls 3, fled 1, surrendered 1; the party lost 20 HP; the plan: followed 0, changed 0, unmarked 3.",
+              "player": "Combat over: victory · Card: 3 rounds, dealt 16, taken 23, close calls: Tam"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fight": "brute + sniper",
+        "place": "the quay of Vell's Reach",
+        "rounds": 3,
+        "outcome": "victory",
+        "endedBy": "foes-broke",
+        "partyHpSpent": 32,
+        "fled": [
+          "Roof Crossbowman"
+        ],
+        "surrendered": [],
+        "looted": [],
+        "telegraphs": [],
+        "telegraphAnswered": false,
+        "objective": null,
+        "moraleRolls": 2,
+        "morale": [
+          {
+            "foe": "Roof Crossbowman",
+            "event": "half",
+            "roll": 4,
+            "total": 5,
+            "dc": 10,
+            "broke": true,
+            "response": "hide"
+          },
+          {
+            "foe": "Dock Bruiser",
+            "event": "heavy",
+            "roll": 12,
+            "total": 11,
+            "dc": 10,
+            "broke": false,
+            "response": null
+          }
+        ],
+        "plan": [],
+        "villainActions": [],
+        "killingBlowAsked": [],
+        "deaths": [],
+        "wipe": null,
+        "reinforcements": [],
+        "clocks": [],
+        "refusals": []
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "We cross the quay.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Roof Crossbowman (16), Rowan (13), Dock Bruiser (11), Tam (8)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Roof Crossbowman [sniper / ambusher · a plan and a backup · picks with care, goes when the fight turns]: keeps 40 ft, never closer, never past 80; shoots from hiding, moves, hides again; no shot into three-quarters cover — moves instead; prefers the dark. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.\n- Dock Bruiser [brute · instinct, no plan · goes when badly hurt]: wants melee: charges the front and stays in it; Aggressive: dashes in as a bonus action. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.\n- budget: 300 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate",
+              "player": "Combat: Rowan, Tam, Dock Bruiser, Roof Crossbowman"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "Hold!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Roof Crossbowman attacks Tam: 20 vs AC 14 — hit, 7 piercing damage; Tam HP 20 → 13/20 (lightly wounded). Narrate it.",
+              "player": "Roof Crossbowman → Tam: 20 vs AC 14 · hit, 7 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Rowan acts",
+              "player": "Round 1 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Dock Bruiser HP 30 → 21/30",
+              "player": "Dock Bruiser: −9 (21/30)"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Dock Bruiser acts\nDock Bruiser acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (5 ft).",
+              "player": "Round 1 · Dock Bruiser to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Dock Bruiser attacks Rowan: 19 vs AC 14 — hit, 10 piercing damage; Rowan HP 24 → 14/24 (lightly wounded). Narrate it.",
+              "player": "Dock Bruiser → Rowan: 19 vs AC 14 · hit, 10 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "I keep at the bruiser.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Roof Crossbowman acts\nRoof Crossbowman acts: keeps 40 ft, never closer, never past 80; shoots from hiding, moves, hides again; no shot into three-quarters cover — moves instead; prefers the dark; target — the nearest — Rowan (70 ft).",
+              "player": "Round 2 · Roof Crossbowman to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Roof Crossbowman attacks Tam: 14 vs AC 14 — hit, 7 piercing damage; Tam HP 13 → 6/20 (bloodied). Narrate it.",
+              "player": "Roof Crossbowman → Tam: 14 vs AC 14 · hit, 7 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Rowan acts",
+              "player": "Round 2 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Dock Bruiser HP 21 → 6/30\nMorale, Dock Bruiser (a heavy blow, half its HP in one turn): WIS 12 → 11 vs DC 10 — holds.",
+              "player": "Dock Bruiser: −15 (6/30)"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Dock Bruiser acts\nDock Bruiser acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (5 ft).",
+              "player": "Round 2 · Dock Bruiser to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Dock Bruiser attacks Rowan: 21 vs AC 14 — hit, 8 piercing damage; Rowan HP 14 → 6/24 (badly hurt). Narrate it.",
+              "player": "Dock Bruiser → Rowan: 21 vs AC 14 · hit, 8 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Tam acts",
+              "player": "Round 2 · Tam to act"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "Again.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Roof Crossbowman acts\nRoof Crossbowman acts: keeps 40 ft, never closer, never past 80; shoots from hiding, moves, hides again; no shot into three-quarters cover — moves instead; prefers the dark; target — the wounded — Rowan (70 ft).",
+              "player": "Round 3 · Roof Crossbowman to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Rowan acts",
+              "player": "Round 3 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Dock Bruiser HP 6 → 0/30 (down)\nMorale, Roof Crossbowman (half the band has fallen): WIS 4 → 5 vs DC 10 — breaks for a turn: hides, to ambush later. Tell it; overrule it by saying so.",
+              "player": "Dock Bruiser: −6 (0/30) · Roof Crossbowman slips out of sight"
+            },
+            {
+              "name": "combat",
+              "action": "end",
+              "ok": true,
+              "dm": "Combat ends: victory. Card: 3 rounds, dealt 30, taken 32\nThe fight ended — the foes broke; morale rolls 2, fled 1, surrendered 0; the party lost 32 HP.",
+              "player": "Combat over: victory · Card: 3 rounds, dealt 30, taken 32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fight": "boss",
+        "place": "the mine, the old gallery",
+        "rounds": 4,
+        "outcome": "victory",
+        "endedBy": "objective",
+        "partyHpSpent": 19,
+        "fled": [
+          "Pit Hand"
+        ],
+        "surrendered": [],
+        "looted": [],
+        "telegraphs": [
+          {
+            "foe": "The Foreman",
+            "text": "the Foreman thumbs the fuse of a powder keg",
+            "landed": true,
+            "asked": true,
+            "answered": true
+          }
+        ],
+        "telegraphAnswered": true,
+        "objective": "Stop the Foreman lighting the fuse: met",
+        "moraleRolls": 1,
+        "morale": [
+          {
+            "foe": "Pit Hand",
+            "event": "leader",
+            "roll": 2,
+            "total": 1,
+            "dc": 10,
+            "broke": true,
+            "response": "withdraw"
+          }
+        ],
+        "plan": [
+          "followed: hold the ore heap",
+          "changed (the hero kicked the keg back: he cannot drive them under the timbers now): drive them under the timbers",
+          "followed: fire the powder and leave"
+        ],
+        "villainActions": [
+          {
+            "boss": "The Foreman",
+            "announced": [
+              1,
+              2,
+              3
+            ],
+            "used": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "killingBlowAsked": [
+          "The Foreman"
+        ],
+        "deaths": [],
+        "wipe": null,
+        "reinforcements": [],
+        "clocks": [],
+        "refusals": [
+          "combat attack: [fight]telegraph:round «the Foreman thumbs the fuse of a powder keg» was telegraphed this round: the move lands next round — the player has a round to answer.",
+          "combat attack: [fight]telegraph:answer The Foreman's telegraphed move lands on Rowan, whose reaction is unspent: offer the answer first — combat reaction (trigger, options: Counterspell, Shield, cover), and end the turn; after the player chooses, attack again."
+        ]
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "We step into the old gallery.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Rowan (14), The Foreman (12), Pit Hand (10), Tam (7)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- The Foreman [brute · a plan and a backup · picks with care, goes when the fight turns · leads the band]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.\n- Pit Hand [brute · a plan, no backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.\n- budget: 475 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: high; the default for a boss is high\n- Boss The Foreman: villain actions 1 (position): Pit hands, to me! (the hand moves to him); 2 (escape): Kicks the lamp: the gallery goes dim, he slips away; 3 (explode): Fires the black powder: 3d6 in a 15-ft cone; HP 100 — above the CR 2 row (86)\n- Objective: Stop the Foreman lighting the fuse",
+              "player": "Combat: Rowan, Tam, The Foreman, Pit Hand"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "I close on him.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "move",
+              "ok": true,
+              "dm": "Rowan moves to (9, 6): 30 ft, 0 ft left",
+              "player": "Rowan moves 6 cells east to (9, 6)"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: The Foreman acts\nVillain action 1 (position) for The Foreman: «Pit hands, to me! (the hand moves to him)» — now, at the end of Rowan's turn, outside the action economy; mark it with combat plan villainAction 1.\nThe Foreman acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (10 ft).\nThe fight's plan, next step: «hold the ore heap» — mark it (combat plan step: followed, or changed with a reason).",
+              "player": "Round 1 · The Foreman to act"
+            },
+            {
+              "name": "combat",
+              "action": "plan",
+              "ok": true,
+              "dm": "Plan step 1: followed. Villain action 1 for The Foreman: used.",
+              "player": null
+            },
+            {
+              "name": "combat",
+              "action": "telegraph",
+              "ok": true,
+              "dm": "Telegraphed a round ahead: The Foreman — «the Foreman thumbs the fuse of a powder keg». The move lands next round; the player has a round to answer (Counterspell, a shove, cover).",
+              "player": "The Foreman: the Foreman thumbs the fuse of a powder keg"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": false,
+              "dm": "[fight]telegraph:round «the Foreman thumbs the fuse of a powder keg» was telegraphed this round: the move lands next round — the player has a round to answer.",
+              "player": null
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Pit Hand acts\nPit Hand acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (10 ft).",
+              "player": "Round 1 · Pit Hand to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Pit Hand attacks Rowan: 16 vs AC 14 — hit, 5 piercing damage; Rowan HP 24 → 19/24 (lightly wounded). Narrate it.",
+              "player": "Pit Hand → Rowan: 16 vs AC 14 · hit, 5 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Rowan acts",
+              "player": "Round 2 · Rowan to act"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "I cut at him.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "The Foreman HP 100 → 70/100",
+              "player": "The Foreman: −30 (70/100)"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: The Foreman acts\nVillain action 2 (escape) for The Foreman: «Kicks the lamp: the gallery goes dim, he slips away» — now, at the end of Rowan's turn, outside the action economy; mark it with combat plan villainAction 2.\nThe Foreman acts: wants melee: charges the front and stays in it; target — the one who hurt it — Rowan (10 ft).\nThe Foreman's telegraphed move — «the Foreman thumbs the fuse of a powder keg» — may land now: if the target has an answer, the reaction pause offers it.\nThe fight's plan, next step: «drive them under the timbers» — mark it (combat plan step: followed, or changed with a reason).",
+              "player": "Round 2 · The Foreman to act"
+            },
+            {
+              "name": "combat",
+              "action": "plan",
+              "ok": true,
+              "dm": "Villain action 2 for The Foreman: used.",
+              "player": null
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": false,
+              "dm": "[fight]telegraph:answer The Foreman's telegraphed move lands on Rowan, whose reaction is unspent: offer the answer first — combat reaction (trigger, options: Counterspell, Shield, cover), and end the turn; after the player chooses, attack again.",
+              "player": null
+            },
+            {
+              "name": "combat",
+              "action": "reaction",
+              "ok": true,
+              "dm": "Reaction pending for Rowan: the powder keg rolls at your feet, fuse spitting — kick the keg back / dive behind the timbers. End the turn now and let the player choose.",
+              "player": "Rowan's reaction: kick the keg back / dive behind the timbers"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "I kick the keg back at him!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "reaction",
+              "ok": true,
+              "dm": "Reaction resolved",
+              "player": null
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "The Foreman attacks Rowan: 19 vs AC 14 — hit, 5 piercing damage; Rowan HP 19 → 14/24 (lightly wounded). Narrate it.\nThis is the telegraphed move: «the Foreman thumbs the fuse of a powder keg».",
+              "player": "The Foreman → Rowan: 19 vs AC 14 · hit, 5 damage"
+            },
+            {
+              "name": "combat",
+              "action": "plan",
+              "ok": true,
+              "dm": "Plan step 2: changed — the hero kicked the keg back: he cannot drive them under the timbers now.",
+              "player": null
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Pit Hand acts\nPit Hand acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (10 ft).",
+              "player": "Round 2 · Pit Hand to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Pit Hand attacks Rowan: 9 vs AC 14 — miss; Rowan unhurt. Narrate it.",
+              "player": "Pit Hand → Rowan: 9 vs AC 14 · miss"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Tam acts",
+              "player": "Round 2 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Rowan acts",
+              "player": "Round 3 · Rowan to act"
+            }
+          ]
+        },
+        {
+          "turn": 5,
+          "say": "Again.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "The Foreman HP 70 → 30/100",
+              "player": "The Foreman: −40 (30/100)"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: The Foreman acts\nVillain action 3 (explode) for The Foreman: «Fires the black powder: 3d6 in a 15-ft cone» — now, at the end of Rowan's turn, outside the action economy; mark it with combat plan villainAction 3.\nThe Foreman acts: wants melee: charges the front and stays in it; target — the one who hurt it — Rowan (10 ft).\nThe fight's plan, next step: «fire the powder and leave» — mark it (combat plan step: followed, or changed with a reason).",
+              "player": "Round 3 · The Foreman to act"
+            },
+            {
+              "name": "combat",
+              "action": "plan",
+              "ok": true,
+              "dm": "Plan step 3: followed. Villain action 3 for The Foreman: used.",
+              "player": null
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "The Foreman attacks Rowan: 17 vs AC 14 — hit, 9 piercing damage; Rowan HP 14 → 5/24 (badly hurt). Narrate it.",
+              "player": "The Foreman → Rowan: 17 vs AC 14 · hit, 9 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Pit Hand acts\nPit Hand acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (10 ft).",
+              "player": "Round 3 · Pit Hand to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Tam acts",
+              "player": "Round 3 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 4: Rowan acts",
+              "player": "Round 4 · Rowan to act"
+            }
+          ]
+        },
+        {
+          "turn": 6,
+          "say": "I finish him.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "The Foreman HP 30 → 0/100 (down)\nThe Foreman falls by the hero's hand. The killing blow is the player's: end the turn on «How do you want to do this?» and do not tell the blow; the player's next line says how.\nMorale, Pit Hand (the leader is down): WIS 2 → 1 vs DC 10 — breaks for a turn: withdraws, to stalk the one who hurt it. Tell it; overrule it by saying so.",
+              "player": "The Foreman: −30 (0/100) · Pit Hand falls back"
+            }
+          ]
+        },
+        {
+          "turn": 7,
+          "say": "I drive the blade through the lamp and into him.",
+          "followUp": "The last turn ended on «How do you want to do this?» for The Foreman: the player's line is the killing blow — tell it as they said it, first.",
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "plan",
+              "ok": true,
+              "dm": "The objective «Stop the Foreman lighting the fuse»: met (round 4).",
+              "player": "Objective: Stop the Foreman lighting the fuse — met"
+            },
+            {
+              "name": "combat",
+              "action": "end",
+              "ok": true,
+              "dm": "Combat ends: victory. Card: 4 rounds, dealt 100, taken 19\nThe fight ended — on the objective (objective «Stop the Foreman lighting the fuse»: met); morale rolls 1, fled 1, surrendered 0; the party lost 19 HP; the plan: followed 2, changed 1, unmarked 0.",
+              "player": "Combat over: victory · Card: 4 rounds, dealt 100, taken 19 · The fight ends on the objective: Stop the Foreman lighting the fuse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fight": "leader falls",
+        "place": "the moor road's toll",
+        "rounds": 3,
+        "outcome": "surrender",
+        "endedBy": "foes-broke",
+        "partyHpSpent": 16,
+        "fled": [
+          "Toll-man 1"
+        ],
+        "surrendered": [
+          "Toll-man 2"
+        ],
+        "looted": [],
+        "telegraphs": [],
+        "telegraphAnswered": false,
+        "objective": null,
+        "moraleRolls": 3,
+        "morale": [
+          {
+            "foe": "Toll-man 1",
+            "event": "leader",
+            "roll": 4,
+            "total": 4,
+            "dc": 10,
+            "broke": true,
+            "response": "withdraw"
+          },
+          {
+            "foe": "Toll-man 2",
+            "event": "leader",
+            "roll": 15,
+            "total": 15,
+            "dc": 10,
+            "broke": false,
+            "response": null
+          },
+          {
+            "foe": "Toll-man 2",
+            "event": "dm",
+            "roll": 6,
+            "total": 6,
+            "dc": 10,
+            "broke": true,
+            "response": "surrender"
+          }
+        ],
+        "plan": [],
+        "villainActions": [],
+        "killingBlowAsked": [],
+        "deaths": [],
+        "wipe": null,
+        "reinforcements": [],
+        "clocks": [],
+        "refusals": []
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "The toll-men bar the road.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Rowan (16), Toll Sergeant (12), Toll-man 1 (10), Toll-man 2 (8), Tam (5)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Toll Sergeant [brute · a plan and a backup · goes when badly hurt · leads the band]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 15; flees, surrenders or calls for help.\n- Toll-man ×2 [skirmisher · a plan and a backup · goes when badly hurt]: the front line, in and out: strikes and steps away, never stands still. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.\n- budget: 150 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate",
+              "player": "Combat: Rowan, Tam, Toll Sergeant, Toll-man 1, Toll-man 2"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "I go for the sergeant.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Toll Sergeant HP 16 → 9/16",
+              "player": "Toll Sergeant: −7 (9/16)"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Toll Sergeant acts\nToll Sergeant acts: wants melee: charges the front and stays in it; target — the one who hurt it — Rowan (5 ft).",
+              "player": "Round 1 · Toll Sergeant to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Toll Sergeant attacks Rowan: 15 vs AC 14 — hit, 7 piercing damage; Rowan HP 24 → 17/24 (lightly wounded). Narrate it.",
+              "player": "Toll Sergeant → Rowan: 15 vs AC 14 · hit, 7 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Toll-man 1 acts\nToll-man 1 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Rowan (5 ft).",
+              "player": "Round 1 · Toll-man 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Toll-man 1 attacks Rowan: 16 vs AC 14 — hit, 4 piercing damage; Rowan HP 17 → 13/24 (lightly wounded). Narrate it.",
+              "player": "Toll-man 1 → Rowan: 16 vs AC 14 · hit, 4 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Toll-man 2 acts\nToll-man 2 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Tam (5 ft).",
+              "player": "Round 1 · Toll-man 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Toll-man 2 attacks Tam: 15 vs AC 14 — hit, 5 piercing damage; Tam HP 20 → 15/20 (lightly wounded). Narrate it.",
+              "player": "Toll-man 2 → Tam: 15 vs AC 14 · hit, 5 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "condition",
+              "ok": true,
+              "dm": "Toll-man 2: grappled",
+              "player": "Toll-man 2: grappled"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Rowan acts",
+              "player": "Round 2 · Rowan to act"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "Again, at the sergeant.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Toll Sergeant HP 9 → 0/16 (down)\nMorale, Toll-man 1 (the leader is down): WIS 4 vs DC 10 — breaks for a turn: withdraws, to stalk the one who hurt it. Tell it; overrule it by saying so.\nMorale, Toll-man 2 (the leader is down): WIS 15 vs DC 10 — holds.",
+              "player": "Toll Sergeant: −9 (0/16) · Toll-man 1 falls back"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "Yield, or you are next!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "plan",
+              "ok": true,
+              "dm": "Morale, Toll-man 2 (the DM's event): WIS 6 vs DC 10 — breaks for a turn: surrenders and grovels. Tell it; overrule it by saying so.",
+              "player": "Toll-man 2 throws down its weapon"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Toll Sergeant acts (cannot act: unconscious)",
+              "player": "Round 2 · Toll Sergeant to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Toll-man 1 acts\nToll-man 1 acts: broken — withdraws, to stalk the one who hurt it.",
+              "player": "Round 2 · Toll-man 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Toll-man 2 acts",
+              "player": "Round 2 · Toll-man 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Tam acts",
+              "player": "Round 2 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Rowan acts",
+              "player": "Round 3 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "end",
+              "ok": true,
+              "dm": "Combat ends: surrender. Card: 3 rounds, dealt 16, taken 16\nThe fight ended — the foes broke; morale rolls 3, fled 1, surrendered 1; the party lost 16 HP.",
+              "player": "Combat over: surrender · Card: 3 rounds, dealt 16, taken 16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fight": "hold the door",
+        "place": "the mine, the winch-house",
+        "rounds": 4,
+        "outcome": "objective-completion",
+        "endedBy": "objective",
+        "partyHpSpent": 15,
+        "fled": [
+          "Mine Rat 1"
+        ],
+        "surrendered": [],
+        "looted": [],
+        "telegraphs": [],
+        "telegraphAnswered": false,
+        "objective": "Hold the door until the cage comes up: met",
+        "moraleRolls": 2,
+        "morale": [
+          {
+            "foe": "Mine Rat 1",
+            "event": "aim",
+            "roll": 3,
+            "total": 2,
+            "dc": 10,
+            "broke": true,
+            "response": "flee"
+          },
+          {
+            "foe": "Mine Rat 2",
+            "event": "aim",
+            "roll": 16,
+            "total": 15,
+            "dc": 10,
+            "broke": false,
+            "response": null
+          }
+        ],
+        "plan": [],
+        "villainActions": [],
+        "killingBlowAsked": [],
+        "deaths": [],
+        "wipe": null,
+        "reinforcements": [],
+        "clocks": [],
+        "refusals": []
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "We bar the winch-house door.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Rowan (14), Tam (11), Mine Rat 1 (9), Mine Rat 2 (6)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Mine Rat ×2 [skirmisher · instinct, no plan · goes when badly hurt]: the front line, in and out: strikes and steps away, never stands still. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.\n- budget: 50 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a set-piece is high\n- Objective: Hold the door until the cage comes up (3 rounds)",
+              "player": "Combat: Rowan, Tam, Mine Rat 1, Mine Rat 2"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "Hold.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Mine Rat 1 acts\nMine Rat 1 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Rowan (5 ft).",
+              "player": "Round 1 · Mine Rat 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Mine Rat 1 attacks Rowan: 17 vs AC 14 — hit, 5 piercing damage; Rowan HP 24 → 19/24 (lightly wounded). Narrate it.",
+              "player": "Mine Rat 1 → Rowan: 17 vs AC 14 · hit, 5 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Mine Rat 2 acts\nMine Rat 2 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Rowan (5 ft).",
+              "player": "Round 1 · Mine Rat 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Mine Rat 2 attacks Tam: 16 vs AC 14 — hit, 4 piercing damage; Tam HP 20 → 16/20 (lightly wounded). Narrate it.",
+              "player": "Mine Rat 2 → Tam: 16 vs AC 14 · hit, 4 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Rowan acts",
+              "player": "Round 2 · Rowan to act"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "Hold!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Tam acts",
+              "player": "Round 2 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Mine Rat 1 acts\nMine Rat 1 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Rowan (5 ft).",
+              "player": "Round 2 · Mine Rat 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Mine Rat 1 attacks Rowan: 18 vs AC 14 — hit, 6 piercing damage; Rowan HP 19 → 13/24 (lightly wounded). Narrate it.",
+              "player": "Mine Rat 1 → Rowan: 18 vs AC 14 · hit, 6 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Mine Rat 2 acts\nMine Rat 2 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Rowan (5 ft).",
+              "player": "Round 2 · Mine Rat 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Rowan acts",
+              "player": "Round 3 · Rowan to act"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "The cage!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Tam acts",
+              "player": "Round 3 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Mine Rat 1 acts\nMine Rat 1 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Rowan (5 ft).",
+              "player": "Round 3 · Mine Rat 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Mine Rat 2 acts\nMine Rat 2 acts: the front line, in and out: strikes and steps away, never stands still; target — the nearest — Rowan (5 ft).",
+              "player": "Round 3 · Mine Rat 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 4: Rowan acts\nThe objective «Hold the door until the cage comes up»: 3 rounds held — the fight may end on the objective (combat plan objective met, then end objective-completion).",
+              "player": "Round 4 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "plan",
+              "ok": true,
+              "dm": "The objective «Hold the door until the cage comes up»: met (round 4). Morale, Mine Rat 1 (its aim is lost): WIS 3 → 2 vs DC 10 — breaks for a turn: flees. Tell it; overrule it by saying so. Morale, Mine Rat 2 (its aim is lost): WIS 16 → 15 vs DC 10 — holds.",
+              "player": "Objective: Hold the door until the cage comes up — met · Mine Rat 1 breaks and runs"
+            },
+            {
+              "name": "combat",
+              "action": "end",
+              "ok": true,
+              "dm": "Combat ends: objective-completion. Card: 4 rounds, dealt 0, taken 15\nThe fight ended — on the objective (objective «Hold the door until the cage comes up»: met); morale rolls 2, fled 1, surrendered 0; the party lost 15 HP.",
+              "player": "Combat over: objective reached · Card: 4 rounds, dealt 0, taken 15 · The fight ends on the objective: Hold the door until the cage comes up"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fight": "the water rises",
+        "place": "the low quay of Vell's Reach",
+        "rounds": 4,
+        "outcome": "escape",
+        "endedBy": "foes-broke",
+        "partyHpSpent": 4,
+        "fled": [
+          "Wrecker 2"
+        ],
+        "surrendered": [],
+        "looted": [],
+        "telegraphs": [],
+        "telegraphAnswered": false,
+        "objective": null,
+        "moraleRolls": 2,
+        "morale": [
+          {
+            "foe": "Wrecker 2",
+            "event": "half",
+            "roll": 5,
+            "total": 5,
+            "dc": 10,
+            "broke": true,
+            "response": "withdraw"
+          },
+          {
+            "foe": "Wrecker 2",
+            "event": "heavy",
+            "roll": 12,
+            "total": 12,
+            "dc": 10,
+            "broke": false,
+            "response": null
+          }
+        ],
+        "plan": [],
+        "villainActions": [],
+        "killingBlowAsked": [],
+        "deaths": [],
+        "wipe": null,
+        "reinforcements": [],
+        "clocks": [
+          {
+            "label": "the river rises",
+            "left": 0,
+            "done": true,
+            "laid": 12
+          }
+        ],
+        "refusals": []
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "We fight on the low quay.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Rowan (12), Tam (10), Wrecker 1 (9), Wrecker 2 (8)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Wrecker ×2 [brute · a plan and a backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.\n- budget: 50 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a set-piece is high\n- Clock: the river rises — 3 rounds, 4 cells a round",
+              "player": "Combat: Rowan, Tam, Wrecker 1, Wrecker 2"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "Fight on.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Wrecker 1 acts\nWrecker 1 acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (5 ft).",
+              "player": "Round 1 · Wrecker 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Wrecker 1 attacks Rowan: 16 vs AC 14 — hit, 4 piercing damage; Rowan HP 24 → 20/24 (lightly wounded). Narrate it.",
+              "player": "Wrecker 1 → Rowan: 16 vs AC 14 · hit, 4 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Wrecker 2 acts\nWrecker 2 acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (20 ft).",
+              "player": "Round 1 · Wrecker 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Rowan acts\nThe clock «the river rises»: 2 rounds left; 4 cells on the field.",
+              "player": "Round 2 · Rowan to act · the river rises: 2 rounds"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "Up the steps!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Tam acts",
+              "player": "Round 2 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Wrecker 1 HP 11 → 0/11 (down)\nMorale, Wrecker 2 (half the band has fallen): WIS 5 vs DC 10 — breaks for a turn: withdraws, to stalk the one who hurt it. Tell it; overrule it by saying so.",
+              "player": "Wrecker 1: −11 (0/11) · Wrecker 2 falls back"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Wrecker 1 acts (cannot act: unconscious)",
+              "player": "Round 2 · Wrecker 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Wrecker 2 acts\nWrecker 2 acts: broken — withdraws, to stalk the one who hurt it.",
+              "player": "Round 2 · Wrecker 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Rowan acts\nThe clock «the river rises»: 1 round left; 8 cells on the field.",
+              "player": "Round 3 · Rowan to act · the river rises: 1 rounds"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Tam acts",
+              "player": "Round 3 · Tam to act"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "Hold the steps.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Wrecker 1 acts (cannot act: unconscious)",
+              "player": "Round 3 · Wrecker 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Wrecker 2 acts\nWrecker 2 acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (20 ft).",
+              "player": "Round 3 · Wrecker 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 4: Rowan acts\nThe clock «the river rises» runs out: the low quay is under water: anyone on it is swept to the piles.",
+              "player": "Round 4 · Rowan to act · the river rises: now"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 4: Tam acts",
+              "player": "Round 4 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Wrecker 2 HP 11 → 5/11\nMorale, Wrecker 2 (a heavy blow, half its HP in one turn): WIS 12 vs DC 10 — holds.",
+              "player": "Wrecker 2: −6 (5/11)"
+            },
+            {
+              "name": "combat",
+              "action": "end",
+              "ok": true,
+              "dm": "Combat ends: escape. Card: 4 rounds, dealt 17, taken 4\nThe fight ended — the foes broke; morale rolls 2, fled 1, surrendered 0; the party lost 4 HP.",
+              "player": "Combat over: escape · Card: 4 rounds, dealt 17, taken 4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fight": "reinforcements",
+        "place": "the bonded warehouse on the quay",
+        "rounds": 4,
+        "outcome": "escape",
+        "endedBy": "other",
+        "partyHpSpent": 11,
+        "fled": [
+          "Dock Watchman 2"
+        ],
+        "surrendered": [],
+        "looted": [],
+        "telegraphs": [],
+        "telegraphAnswered": false,
+        "objective": null,
+        "moraleRolls": 2,
+        "morale": [
+          {
+            "foe": "Dock Watchman 1",
+            "event": "heavy",
+            "roll": 2,
+            "total": 2,
+            "dc": 10,
+            "broke": true,
+            "response": "call"
+          },
+          {
+            "foe": "Dock Watchman 2",
+            "event": "half",
+            "roll": 4,
+            "total": 4,
+            "dc": 10,
+            "broke": true,
+            "response": "withdraw"
+          }
+        ],
+        "plan": [],
+        "villainActions": [],
+        "killingBlowAsked": [],
+        "deaths": [],
+        "wipe": null,
+        "reinforcements": [
+          {
+            "arrived": true,
+            "due": 3
+          }
+        ],
+        "clocks": [],
+        "refusals": []
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "We slip into the bonded warehouse.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Rowan (15), Dock Watchman 1 (12), Tam (9), Dock Watchman 2 (7)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Dock Watchman ×2 [brute · a plan and a backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: holds its ground — no chase past it. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.\n- budget: 50 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a set-piece is high\n- Reinforcements: 2 — on a call, 2 rounds after",
+              "player": "Combat: Rowan, Tam, Dock Watchman 1, Dock Watchman 2"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "I hit the first watchman hard.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Dock Watchman 1 HP 11 → 4/11\nMorale, Dock Watchman 1 (a heavy blow, half its HP in one turn): WIS 2 vs DC 10 — breaks for a turn: calls for help (the alarm: the second group is on its way). Tell it; overrule it by saying so.",
+              "player": "Dock Watchman 1: −7 (4/11) · Dock Watchman 1 shouts for help"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Dock Watchman 1 acts\nDock Watchman 1 acts: broken — calls for help (the alarm: the second group is on its way).",
+              "player": "Round 1 · Dock Watchman 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Dock Watchman 2 acts\nDock Watchman 2 acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (30 ft).",
+              "player": "Round 1 · Dock Watchman 2 to act"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "Quiet him!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Rowan acts",
+              "player": "Round 2 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Dock Watchman 1 acts\nDock Watchman 1 acts: wants melee: charges the front and stays in it; target — the one who hurt it — Rowan (20 ft).",
+              "player": "Round 2 · Dock Watchman 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Tam acts",
+              "player": "Round 2 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Dock Watchman 2 acts\nDock Watchman 2 acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (30 ft).",
+              "player": "Round 2 · Dock Watchman 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Dock Watchman 1 HP 4 → 0/11 (down)\nMorale, Dock Watchman 2 (half the band has fallen): WIS 4 vs DC 10 — breaks for a turn: withdraws, to stalk the one who hurt it. Tell it; overrule it by saying so.",
+              "player": "Dock Watchman 1: −4 (0/11) · Dock Watchman 2 falls back"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Rowan acts\nReinforcements arrive: Dock Watchman 3, Dock Watchman 4 — on the plan's cells, at the end of the order; the fight goes on.",
+              "player": "Round 3 · Rowan to act · More arrive: Dock Watchman 3, Dock Watchman 4"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Dock Watchman 1 acts (cannot act: unconscious)",
+              "player": "Round 3 · Dock Watchman 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Tam acts",
+              "player": "Round 3 · Tam to act"
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "More of them.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Dock Watchman 2 acts\nDock Watchman 2 acts: wants melee: charges the front and stays in it; target — the nearest — Rowan (30 ft).",
+              "player": "Round 3 · Dock Watchman 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Dock Watchman 3 acts\nDock Watchman 3 acts: fights head-on, with no edge of its own; target — the nearest — Rowan (50 ft).",
+              "player": "Round 3 · Dock Watchman 3 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Dock Watchman 3 attacks Rowan: 18 vs AC 14 — hit, 6 piercing damage; Rowan HP 24 → 18/24 (lightly wounded). Narrate it.",
+              "player": "Dock Watchman 3 → Rowan: 18 vs AC 14 · hit, 6 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 3: Dock Watchman 4 acts\nDock Watchman 4 acts: fights head-on, with no edge of its own; target — the nearest — Rowan (50 ft).",
+              "player": "Round 3 · Dock Watchman 4 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Dock Watchman 4 attacks Tam: 19 vs AC 14 — hit, 5 piercing damage; Tam HP 20 → 15/20 (lightly wounded). Narrate it.",
+              "player": "Dock Watchman 4 → Tam: 19 vs AC 14 · hit, 5 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 4: Rowan acts",
+              "player": "Round 4 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 4: Dock Watchman 1 acts (cannot act: unconscious)",
+              "player": "Round 4 · Dock Watchman 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "end",
+              "ok": true,
+              "dm": "Combat ends: escape. Card: 4 rounds, dealt 11, taken 11\nThe fight ended — otherwise; morale rolls 2, fled 1, surrendered 0; the party lost 11 HP.",
+              "player": "Combat over: escape · Card: 4 rounds, dealt 11, taken 11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "counts": {
+        "fight": "the party falls",
+        "place": "the ossuary below the mine",
+        "rounds": 2,
+        "outcome": null,
+        "endedBy": null,
+        "partyHpSpent": 44,
+        "fled": [],
+        "surrendered": [],
+        "looted": [],
+        "telegraphs": [],
+        "telegraphAnswered": false,
+        "objective": null,
+        "moraleRolls": 0,
+        "morale": [],
+        "plan": [],
+        "villainActions": [],
+        "killingBlowAsked": [],
+        "deaths": [
+          "Tam"
+        ],
+        "wipe": {
+          "op": "30f17c39-31a4-4517-a37a-f8f537a6ce5f",
+          "mode": "saves",
+          "round": 2
+        },
+        "reinforcements": [],
+        "clocks": [],
+        "refusals": []
+      },
+      "turns": [
+        {
+          "turn": 1,
+          "say": "We stand against the ghoul pack.",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "start",
+              "ok": true,
+              "dm": "Combat begins: Ghoul 1 (15), Ghoul 2 (13), Rowan (8), Tam (6)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Ghoul ×2 [sniper / ambusher · instinct, no plan · goes when badly hurt]: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.\n- budget: 400 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: moderate; the default for a set-piece is high",
+              "player": "Combat: Rowan, Tam, Ghoul 1, Ghoul 2"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "say": "Hold them!",
+          "followUp": null,
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Ghoul 1 attacks Tam: 25 vs AC 14 — hit, 30 piercing damage; Tam HP 20 → 0/20 (down, dying: death saves follow). Narrate it.",
+              "player": "Ghoul 1 → Tam: 25 vs AC 14 · hit, 30 damage"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Ghoul 2 acts\nGhoul 2 acts: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; target — the nearest — Rowan (5 ft).",
+              "player": "Round 1 · Ghoul 2 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Ghoul 2 attacks Tam: 26 vs AC 14 — hit (crit), 20 piercing damage [target unconscious: advantage, auto-crit within 5 ft; critical hit: dice doubled (+10)]; Tam HP 0 → 0/20 (down, dying: death saves follow). Narrate it.",
+              "player": "Ghoul 2 → Tam: 26 vs AC 14 · hit, crit!, 20 damage (target unconscious: advantage, auto-crit within 5 ft; critical hit: dice doubled (+10))"
+            },
+            {
+              "name": "combat",
+              "action": "condition",
+              "ok": true,
+              "dm": "Tam: dying · 0✓/1✗",
+              "player": "Tam: dying · 0✓/1✗"
+            },
+            {
+              "name": "combat",
+              "action": "condition",
+              "ok": true,
+              "dm": "Tam: dying · 0✓/2✗",
+              "player": "Tam: dying · 0✓/2✗"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Rowan acts",
+              "player": "Round 1 · Rowan to act"
+            },
+            {
+              "name": "combat",
+              "action": "hp",
+              "ok": true,
+              "dm": "Ghoul 1 HP 22 → 14/22",
+              "player": "Ghoul 1: −8 (14/22)"
+            },
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 1: Tam acts",
+              "player": "Round 1 · Tam to act"
+            },
+            {
+              "name": "combat",
+              "action": "condition",
+              "ok": true,
+              "dm": "Tam: dying · 0✓/3✗\nTam is dead. The turn ends on it — tell it as a scene, with its weight; the next turn is the party's.",
+              "player": "Tam: dying · 0✓/3✗"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "say": "Tam! No — I stand over him.",
+          "followUp": "Tam died last turn: this turn is the party's — what they do now.",
+          "receipts": [
+            {
+              "name": "combat",
+              "action": "next_turn",
+              "ok": true,
+              "dm": "Round 2: Ghoul 1 acts\nGhoul 1 acts: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; target — the nearest — Rowan (5 ft).",
+              "player": "Round 2 · Ghoul 1 to act"
+            },
+            {
+              "name": "combat",
+              "action": "attack",
+              "ok": true,
+              "dm": "Ghoul 1 attacks Rowan: 24 vs AC 14 — hit, 30 piercing damage; Rowan HP 24 → 0/24 (down, dying: death saves follow). Narrate it.\nThe party has fallen — no one stands. Tell it as a scene — the circumstances decide (who stands, who can carry, what the foe wants); the death saves go on. Saves mode: after the scene, never before, offer the rollback — to the fight's start or N turns back.",
+              "player": "Ghoul 1 → Rowan: 24 vs AC 14 · hit, 30 damage · The party has fallen. You may load the save from before this fight, or a few turns back."
+            }
+          ]
+        },
+        {
+          "turn": 4,
+          "say": "...",
+          "followUp": "The party fell last turn. Saves mode: now, outside the fiction, offer the rollback — the save before this fight, or N turns back; the player decides.",
+          "receipts": []
+        }
+      ]
+    }
+  ],
+  "contours": [
+    {
+      "fight": "goblin band",
+      "foe": "Scavenger 1",
+      "block": {
+        "kind": "scavenger",
+        "scores": [
+          8,
+          14,
+          10,
+          10,
+          8,
+          8
+        ],
+        "traits": [
+          "Nimble Escape"
+        ],
+        "cr": "1/4",
+        "hp": 7,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Scavenger 1 [sniper / ambusher · a plan and a backup · goes when badly hurt]: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; Nimble Escape: attack, move, Hide or Disengage as a bonus action. Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders; after a kill with no one else in sight it loots the body instead of pursuing.",
+      "lineRu": "Scavenger 1 [стрелок / засадник · план и запасной · уходит, когда сильно ранен]: бей и беги: бьёт из укрытия — с 40 футов, если есть лук, не ближе и не дальше 80, — уходит, снова прячется; в открытую не рубится; любит темноту; Ловкий уход: атака, перебежка, Засада или Отход бонусным действием. Хочет: хочет кошелёк — берёт и уходит. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся; после убийства, если больше никого не видно, — обирает тело, а не гонится."
+    },
+    {
+      "fight": "goblin band",
+      "foe": "Scavenger 2",
+      "block": {
+        "kind": "scavenger",
+        "scores": [
+          8,
+          14,
+          10,
+          10,
+          8,
+          8
+        ],
+        "traits": [
+          "Nimble Escape"
+        ],
+        "cr": "1/4",
+        "hp": 7,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Scavenger 2 [sniper / ambusher · a plan and a backup · goes when badly hurt]: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; Nimble Escape: attack, move, Hide or Disengage as a bonus action. Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders; after a kill with no one else in sight it loots the body instead of pursuing.",
+      "lineRu": "Scavenger 2 [стрелок / засадник · план и запасной · уходит, когда сильно ранен]: бей и беги: бьёт из укрытия — с 40 футов, если есть лук, не ближе и не дальше 80, — уходит, снова прячется; в открытую не рубится; любит темноту; Ловкий уход: атака, перебежка, Засада или Отход бонусным действием. Хочет: хочет кошелёк — берёт и уходит. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся; после убийства, если больше никого не видно, — обирает тело, а не гонится."
+    },
+    {
+      "fight": "goblin band",
+      "foe": "Scavenger 3",
+      "block": {
+        "kind": "scavenger",
+        "scores": [
+          8,
+          14,
+          10,
+          10,
+          8,
+          8
+        ],
+        "traits": [
+          "Nimble Escape"
+        ],
+        "cr": "1/4",
+        "hp": 7,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Scavenger 3 [sniper / ambusher · a plan and a backup · goes when badly hurt]: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark; Nimble Escape: attack, move, Hide or Disengage as a bonus action. Want: wants the purse — takes it and goes. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders; after a kill with no one else in sight it loots the body instead of pursuing.",
+      "lineRu": "Scavenger 3 [стрелок / засадник · план и запасной · уходит, когда сильно ранен]: бей и беги: бьёт из укрытия — с 40 футов, если есть лук, не ближе и не дальше 80, — уходит, снова прячется; в открытую не рубится; любит темноту; Ловкий уход: атака, перебежка, Засада или Отход бонусным действием. Хочет: хочет кошелёк — берёт и уходит. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся; после убийства, если больше никого не видно, — обирает тело, а не гонится."
+    },
+    {
+      "fight": "brute + sniper",
+      "foe": "Roof Crossbowman",
+      "block": {
+        "kind": "crossbowman",
+        "scores": [
+          10,
+          16,
+          10,
+          11,
+          13,
+          9
+        ],
+        "traits": [],
+        "cr": "1/2",
+        "hp": 11,
+        "ranged": true,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Roof Crossbowman [sniper / ambusher · a plan and a backup · picks with care, goes when the fight turns]: keeps 40 ft, never closer, never past 80; shoots from hiding, moves, hides again; no shot into three-quarters cover — moves instead; prefers the dark. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.",
+      "lineRu": "Roof Crossbowman [стрелок / засадник · план и запасной · выбирает с умом, уходит, когда бой поворачивается]: держит 40 фт, ближе не подходит, дальше 80 не уходит; стреляет из укрытия, перебегает, снова прячется; в укрытие на три четверти не стреляет — меняет позицию; любит темноту. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся."
+    },
+    {
+      "fight": "brute + sniper",
+      "foe": "Dock Bruiser",
+      "block": {
+        "kind": "bruiser",
+        "scores": [
+          17,
+          10,
+          15,
+          7,
+          9,
+          8
+        ],
+        "traits": [
+          "Aggressive"
+        ],
+        "cr": "1",
+        "hp": 30,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Dock Bruiser [brute · instinct, no plan · goes when badly hurt]: wants melee: charges the front and stays in it; Aggressive: dashes in as a bonus action. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Dock Bruiser [громила · инстинкт, без плана · уходит, когда сильно ранен]: хочет ближнего боя: врезается в первый ряд и стоит; Агрессивный: рывок бонусным действием. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "boss",
+      "foe": "The Foreman",
+      "block": {
+        "kind": "foreman",
+        "scores": [
+          16,
+          12,
+          16,
+          13,
+          14,
+          12
+        ],
+        "traits": [
+          "Multiattack",
+          "Leader"
+        ],
+        "cr": "2",
+        "hp": 100,
+        "ranged": null,
+        "boss": true,
+        "villainActions": 3,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "The Foreman [brute · a plan and a backup · picks with care, goes when the fight turns · leads the band]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "The Foreman [громила · план и запасной · выбирает с умом, уходит, когда бой поворачивается · вожак]: хочет ближнего боя: врезается в первый ряд и стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "boss",
+      "foe": "Pit Hand",
+      "block": {
+        "kind": "pit hand",
+        "scores": [
+          13,
+          10,
+          12,
+          8,
+          9,
+          8
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 9,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Pit Hand [brute · a plan, no backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Pit Hand [громила · план без запасного · уходит, когда сильно ранен]: хочет ближнего боя: врезается в первый ряд и стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "leader falls",
+      "foe": "Toll Sergeant",
+      "block": {
+        "kind": "sergeant",
+        "scores": [
+          14,
+          12,
+          12,
+          10,
+          11,
+          12
+        ],
+        "traits": [
+          "Leader"
+        ],
+        "cr": "1/2",
+        "hp": 16,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Toll Sergeant [brute · a plan and a backup · goes when badly hurt · leads the band]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 15; flees, surrenders or calls for help.",
+      "lineRu": "Toll Sergeant [громила · план и запасной · уходит, когда сильно ранен · вожак]: хочет ближнего боя: врезается в первый ряд и стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 15; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "leader falls",
+      "foe": "Toll-man 1",
+      "block": {
+        "kind": "toll-man",
+        "scores": [
+          11,
+          12,
+          12,
+          10,
+          10,
+          10
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Toll-man 1 [skirmisher · a plan and a backup · goes when badly hurt]: the front line, in and out: strikes and steps away, never stands still. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.",
+      "lineRu": "Toll-man 1 [застрельщик · план и запасной · уходит, когда сильно ранен]: первый ряд, туда-обратно: ударил и отошёл, на месте не стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся."
+    },
+    {
+      "fight": "leader falls",
+      "foe": "Toll-man 2",
+      "block": {
+        "kind": "toll-man",
+        "scores": [
+          11,
+          12,
+          12,
+          10,
+          10,
+          10
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Toll-man 2 [skirmisher · a plan and a backup · goes when badly hurt]: the front line, in and out: strikes and steps away, never stands still. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.",
+      "lineRu": "Toll-man 2 [застрельщик · план и запасной · уходит, когда сильно ранен]: первый ряд, туда-обратно: ударил и отошёл, на месте не стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся."
+    },
+    {
+      "fight": "hold the door",
+      "foe": "Mine Rat 1",
+      "block": {
+        "kind": "mine rat",
+        "scores": [
+          12,
+          13,
+          12,
+          6,
+          9,
+          5
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 9,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Mine Rat 1 [skirmisher · instinct, no plan · goes when badly hurt]: the front line, in and out: strikes and steps away, never stands still. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.",
+      "lineRu": "Mine Rat 1 [застрельщик · инстинкт, без плана · уходит, когда сильно ранен]: первый ряд, туда-обратно: ударил и отошёл, на месте не стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся."
+    },
+    {
+      "fight": "hold the door",
+      "foe": "Mine Rat 2",
+      "block": {
+        "kind": "mine rat",
+        "scores": [
+          12,
+          13,
+          12,
+          6,
+          9,
+          5
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 9,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Mine Rat 2 [skirmisher · instinct, no plan · goes when badly hurt]: the front line, in and out: strikes and steps away, never stands still. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.",
+      "lineRu": "Mine Rat 2 [застрельщик · инстинкт, без плана · уходит, когда сильно ранен]: первый ряд, туда-обратно: ударил и отошёл, на месте не стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся."
+    },
+    {
+      "fight": "the water rises",
+      "foe": "Wrecker 1",
+      "block": {
+        "kind": "wrecker",
+        "scores": [
+          13,
+          12,
+          12,
+          10,
+          10,
+          9
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Wrecker 1 [brute · a plan and a backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Wrecker 1 [громила · план и запасной · уходит, когда сильно ранен]: хочет ближнего боя: врезается в первый ряд и стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "the water rises",
+      "foe": "Wrecker 2",
+      "block": {
+        "kind": "wrecker",
+        "scores": [
+          13,
+          12,
+          12,
+          10,
+          10,
+          9
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Wrecker 2 [brute · a plan and a backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Wrecker 2 [громила · план и запасной · уходит, когда сильно ранен]: хочет ближнего боя: врезается в первый ряд и стоит. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "reinforcements",
+      "foe": "Dock Watchman 1",
+      "block": {
+        "kind": "watchman",
+        "scores": [
+          13,
+          12,
+          12,
+          10,
+          11,
+          10
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": "guard",
+          "breaks": null
+        }
+      },
+      "line": "Dock Watchman 1 [brute · a plan and a backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: holds its ground — no chase past it. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Dock Watchman 1 [громила · план и запасной · уходит, когда сильно ранен]: хочет ближнего боя: врезается в первый ряд и стоит. Хочет: держит место — дальше него не гонится. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "reinforcements",
+      "foe": "Dock Watchman 2",
+      "block": {
+        "kind": "watchman",
+        "scores": [
+          13,
+          12,
+          12,
+          10,
+          11,
+          10
+        ],
+        "traits": [],
+        "cr": "1/8",
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": "guard",
+          "breaks": null
+        }
+      },
+      "line": "Dock Watchman 2 [brute · a plan and a backup · goes when badly hurt]: wants melee: charges the front and stays in it. Want: holds its ground — no chase past it. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Dock Watchman 2 [громила · план и запасной · уходит, когда сильно ранен]: хочет ближнего боя: врезается в первый ряд и стоит. Хочет: держит место — дальше него не гонится. Цели: заклинатель, раненый, тот, кто несёт свет, тот, кто его ранил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "reinforcements",
+      "foe": "Dock Watchman 3",
+      "block": {
+        "kind": null,
+        "scores": null,
+        "traits": [],
+        "cr": null,
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Dock Watchman 3 [plain]: fights head-on, with no edge of its own. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Dock Watchman 3 [простой]: бьётся в лоб, без своих хитростей. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "reinforcements",
+      "foe": "Dock Watchman 4",
+      "block": {
+        "kind": null,
+        "scores": null,
+        "traits": [],
+        "cr": null,
+        "hp": 11,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Dock Watchman 4 [plain]: fights head-on, with no edge of its own. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; flees, surrenders or calls for help.",
+      "lineRu": "Dock Watchman 4 [простой]: бьётся в лоб, без своих хитростей. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; бежит, сдаётся или зовёт своих."
+    },
+    {
+      "fight": "the party falls",
+      "foe": "Ghoul 1",
+      "block": {
+        "kind": "ghoul",
+        "scores": [
+          13,
+          15,
+          10,
+          7,
+          10,
+          6
+        ],
+        "traits": [],
+        "cr": "1",
+        "hp": 22,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Ghoul 1 [sniper / ambusher · instinct, no plan · goes when badly hurt]: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.",
+      "lineRu": "Ghoul 1 [стрелок / засадник · инстинкт, без плана · уходит, когда сильно ранен]: бей и беги: бьёт из укрытия — с 40 футов, если есть лук, не ближе и не дальше 80, — уходит, снова прячется; в открытую не рубится; любит темноту. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся."
+    },
+    {
+      "fight": "the party falls",
+      "foe": "Ghoul 2",
+      "block": {
+        "kind": "ghoul",
+        "scores": [
+          13,
+          15,
+          10,
+          7,
+          10,
+          6
+        ],
+        "traits": [],
+        "cr": "1",
+        "hp": 22,
+        "ranged": null,
+        "boss": false,
+        "villainActions": 0,
+        "dm": {
+          "tactic": null,
+          "want": null,
+          "breaks": null
+        }
+      },
+      "line": "Ghoul 2 [sniper / ambusher · instinct, no plan · goes when badly hurt]: hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark. Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 10; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.",
+      "lineRu": "Ghoul 2 [стрелок / засадник · инстинкт, без плана · уходит, когда сильно ранен]: бей и беги: бьёт из укрытия — с 40 футов, если есть лук, не ближе и не дальше 80, — уходит, снова прячется; в открытую не рубится; любит темноту. Хочет: хочет их смерти — добивается без оглядки, добивает упавших. Цели: ближайший или последний, кто его ударил. Слом: ломается от события — вожак пал, тяжёлый удар, цель потеряна, полотряда пало: спасбросок Мдр СЛ 10; при 1–2 хитах бежит, при 3–4 отходит и выслеживает, пойманный сдаётся."
+    }
+  ]
+}

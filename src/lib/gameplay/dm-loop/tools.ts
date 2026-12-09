@@ -18,6 +18,7 @@ import { SIGHT_KINDS } from "../things-in-sight.ts";
 import { DUNGEON_TOOL } from "../../live2d/dungeon/tool-schema.ts";
 import { LOOT_TOOL } from "../../loot/tool-schema.ts";
 import { LEVEL_TOOL } from "../../leveling/tool-schema.ts";
+import { FIGHT_ACTIONS, FIGHT_DESCRIPTION, FIGHT_FIELDS, FIGHT_HP_ROW } from "../../fight/tool-schema.ts";
 
 const ref = (description: string): DmSchema => ({ type: "string", minLength: 1, maxLength: 200,
   description: `${description} Reference: an ID from the context, the local key of a record created earlier in this turn, or an exact unique name.` });
@@ -334,9 +335,10 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
     // economy, conditions, enemy HP, positions on a 5-ft grid with features — and measures distances, cover and
     // light for the DM; the rules themselves come from the campaign's system as knowledge, never from code.
     strict: { anthropic: false },
-    description: "The fight, held on the server: the order, rounds, the action economy, conditions, enemy HP, a 5-ft grid with features; distances, cover and light are measured for you, the rules come from the campaign's system. start: participants (the party joins by itself), summary, placements (x, y from the top-left, z elevation in feet, each one's rolled initiative total), grid, ambient light, surprisedRefs (no action in round 1), hp rows from stat blocks (with ac, resistances, speed, cr — the fight is checked against the place's level budget and its XP comes at the end; homebrew with attack and dpr), opening \"party\" when the party declared an ambush (its opening resolves before initiative), rules on/off. place: positions (a late arrival). move: to a cell — the path is measured (difficult ground doubles it), movement spent, opportunity attacks named; past the edge is leaving the field; free for forced movement. next_turn: the next in order (a new round when it wraps). condition: add/remove words (prone, paralysed, concentrating, surprised, fled, unconscious, dying, dead; 5e «щит»: +5 AC to the caster's next turn); deathSave for a dying party member. attack: resolved on the server from attackBonus, ac, damage, damageType, ranged, count (each rolled apart) — distance and cover measured, the rules module (conditions, cover's AC, crits, resistances) applied and named, HP taken (an enemy's here; the party's as resource would), the player sees the numbers; narrate the result; never roll an attack with roll when the fight has a grid. hp: an enemy's hit points (delta or set, byRef who dealt it). profile: an enemy's ac, resistances, speed. feature: add/update/remove cover (half/three-quarters/full), difficult, light (radiusFeet, dimRadiusFeet), burning, wall, elevation (heightFeet) by cells. known: a «what is known» line about an enemy. intent: what an enemy is about to do and who in the party noticed (omit: hidden). reaction: the trigger and the options for a party member who may react (Shield, an opportunity attack), then end your turn so the player chooses; resolve with resolved: true. log: one line (a miss, a crit, a save; hits are logged by attack and hp). end: outcome and summary; the server adds the fight's card. position: a fight without a grid only (the zones derive from the coordinates).",
+    description: "The fight, held on the server: the order, rounds, the action economy, conditions, enemy HP, a 5-ft grid with features; distances, cover and light are measured for you, the rules come from the campaign's system. start: participants (the party joins by itself), summary, placements (x, y from the top-left, z elevation in feet, each one's rolled initiative total), grid, ambient light, surprisedRefs (no action in round 1), hp rows from stat blocks (with ac, resistances, speed, cr — the fight is checked against the place's level budget and its XP comes at the end; homebrew with attack and dpr), opening \"party\" when the party declared an ambush (its opening resolves before initiative), rules on/off. place: positions (a late arrival). move: to a cell — the path is measured (difficult ground doubles it), movement spent, opportunity attacks named; past the edge is leaving the field; free for forced movement. next_turn: the next in order (a new round when it wraps). condition: add/remove words (prone, paralysed, concentrating, surprised, fled, unconscious, dying, dead; 5e «щит»: +5 AC to the caster's next turn); deathSave for a dying party member. attack: resolved on the server from attackBonus, ac, damage, damageType, ranged, count (each rolled apart) — distance and cover measured, the rules module (conditions, cover's AC, crits, resistances) applied and named, HP taken (an enemy's here; the party's as resource would), the player sees the numbers; narrate the result; never roll an attack with roll when the fight has a grid. hp: an enemy's hit points (delta or set, byRef who dealt it). profile: an enemy's ac, resistances, speed. feature: add/update/remove cover (half/three-quarters/full), difficult, light (radiusFeet, dimRadiusFeet), burning, wall, elevation (heightFeet) by cells. known: a «what is known» line about an enemy. intent: what an enemy is about to do and who in the party noticed (omit: hidden). reaction: the trigger and the options for a party member who may react (Shield, an opportunity attack), then end your turn so the player chooses; resolve with resolved: true. log: one line (a miss, a crit, a save; hits are logged by attack and hp). end: outcome and summary; the server adds the fight's card. position: a fight without a grid only (the zones derive from the coordinates)." + FIGHT_DESCRIPTION,
     parameters: object({
-      action: { type: "string", enum: ["start", "place", "move", "next_turn", "attack", "condition", "hp", "profile", "feature", "known", "intent", "reaction", "log", "position", "end"] },
+      // FIGHT_FEEL_1: telegraph and plan (src/lib/fight/hooks.ts)
+      action: { type: "string", enum: ["start", "place", "move", "next_turn", "attack", "condition", "hp", "profile", "feature", "known", "intent", "reaction", "log", "position", "end", ...FIGHT_ACTIONS] },
       participantRefs: opt({ type: "array", maxItems: 20, items: ref("start.") }),
       summary: opt(str("start, end.", L.maxShortText)),
       placements: opt({ type: "array", maxItems: 20, items: object({ actorRef: ref("Who."), x: { type: "integer", minimum: 0, maximum: 59 }, y: { type: "integer", minimum: 0, maximum: 59 },
@@ -349,10 +351,12 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       opening: opt({ type: "string", enum: ["party"] }),
       hp: opt({ type: "array", maxItems: 20, items: object({ actorRef: ref("An enemy or animal."), current: { type: "integer", minimum: 0, maximum: 5000 }, max: { type: "integer", minimum: 1, maximum: 5000 },
         ac: opt({ type: "integer", minimum: 1, maximum: 40 }), resist: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }), immune: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }), vulnerable: opt({ type: "array", maxItems: 12, items: str("damage type.", 40) }),
-        // LEVELING_1: the stat block's challenge rating (the fight's XP and its budget check); a homebrew foe's to-hit and damage a round are checked against its CR.
-        cr: opt(str("Challenge rating: 1/4, 2, 10.", 8)), homebrew: opt({ type: "boolean" }), attack: opt({ type: "integer", minimum: -5, maximum: 30 }), dpr: opt({ type: "integer", minimum: 0, maximum: 500 }),
-        moveMaxFeet: opt({ type: "integer", minimum: 0, maximum: 300 }), kind: opt(str("The stat block's name as the hero would name what they see (constable, dock hand, wolf); public.", 40)) }), description: "start: stat blocks of enemies and animals." }),
-      deliberate: opt({ type: "boolean", description: "start: a fight deadly beyond the place's band, run on purpose (the story wants it)." }),
+        // FIGHT_FEEL_1: the stat block as the fight reads it (scores, traits, cr, villain actions, the DM's overrules), before
+        // `kind`; LEVELING_1's after it (MERGE_ROUND_3): homebrew with attack and dpr — the one `cr` serves both (the fight's
+        // XP and its budget check; the contour's CR), the one `deliberate` is FIGHT_FIELDS' (one check, one refusal).
+        moveMaxFeet: opt({ type: "integer", minimum: 0, maximum: 300 }), ...FIGHT_HP_ROW,
+        homebrew: opt({ type: "boolean" }), attack: opt({ type: "integer", minimum: -5, maximum: 30 }), dpr: opt({ type: "integer", minimum: 0, maximum: 500 }),
+        kind: opt(str("The stat block's name as the hero would name what they see (constable, dock hand, wolf); public.", 40)) }), description: "start: stat blocks of enemies and animals." }),
       rules: opt({ type: "boolean", description: "start: the rules module (default: on for 5e-like systems)." }),
       targetRef: opt(ref("attack, reaction.")),
       attackBonus: opt({ type: "integer", minimum: -10, maximum: 30 }),
@@ -376,7 +380,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       set: opt({ type: "integer", minimum: 0, maximum: 5000 }),
       max: opt({ type: "integer", minimum: 1, maximum: 5000 }),
       byRef: opt(ref("hp: who dealt it.")),
-      reason: opt(str("hp, attack: what happened.", L.maxShortText)),
+      reason: opt(str("hp, attack: what happened; plan: why a step changed.", L.maxShortText)),
       op: opt({ type: "string", enum: ["add", "update", "remove"], description: "feature." }),
       key: opt({ type: "string", minLength: 1, maxLength: 60, pattern: "^[a-z0-9][a-z0-9_-]*$", description: "feature." }),
       kind: opt({ type: "string", enum: ["cover", "difficult", "light", "burning", "wall", "elevation"] }),
@@ -386,7 +390,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       radiusFeet: opt({ type: "integer", minimum: 5, maximum: 300 }),
       dimRadiusFeet: opt({ type: "integer", minimum: 5, maximum: 600 }),
       heightFeet: opt({ type: "integer", minimum: -50, maximum: 200 }),
-      text: opt(str("known, intent.", 200)),
+      text: opt(str("known, intent, telegraph.", 200)),
       revealed: opt({ type: "boolean", description: "known: false keeps it «???»." }),
       noticedByRef: opt(ref("intent.")),
       trigger: opt(str("reaction: the attack that would hit.", 240)),
@@ -396,6 +400,8 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       result: opt(str("log.", 160)),
       positions: opt({ type: "array", maxItems: 20, items: object({ actorRef: ref("Who."), position: { type: "string", enum: [...POSITIONS] } }), description: "position." }),
       outcome: opt({ type: "string", enum: [...ENCOUNTER_OUTCOMES] }),
+      // FIGHT_FEEL_1 (src/lib/fight/tool-schema.ts)
+      ...FIGHT_FIELDS,
     }),
   },
   {

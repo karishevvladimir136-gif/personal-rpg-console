@@ -11,11 +11,13 @@ import { battlePreview, type Fight } from "@/lib/ui/preview/live2d-battle-fixtur
 import { BattleScreen } from "./battle-screen";
 
 /** The synthetic battle preview: one fight at one round, nothing is sent. */
-export function BattlePreview({ fight, round, view, lang }: { fight: Fight; round: number; view: "map" | "zones"; lang: "en" | "ru" | null }) {
+// FIGHT_FEEL_1 hook: `sample` — a recorded fight's state (src/lib/fight/preview.ts), shown in place of the fixture's.
+export function BattlePreview({ fight, round, view, lang, sample: given }: { fight: Fight | `ff1-${string}`; round: number; view: "map" | "zones"; lang: "en" | "ru" | null;
+  sample?: ReturnType<typeof battlePreview> }) {
   const language = lang ?? "ru";
   const { setLanguage } = useLanguage();
   useEffect(() => setLanguage(language), [language, setLanguage]);
-  const sample = useMemo(() => battlePreview(fight, round), [fight, round]);
+  const sample = useMemo(() => given ?? battlePreview(fight as Fight, round), [given, fight, round]);
   const query = new URLSearchParams({ fight, round: String(round), view, ...(lang ? { lang } : {}) }).toString();
   const chrome = useMemo(() => ({
     href: (target: CampaignScreenId) => (target === "live" ? `/preview/live2d/battle?${query}` : `/preview/stage-5/${(stage5Screens as readonly string[]).includes(target) ? target : "game"}${lang ? `?lang=${lang}` : ""}`),

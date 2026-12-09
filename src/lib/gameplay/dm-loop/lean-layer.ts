@@ -8,6 +8,7 @@
 import type { RuntimeSource } from "../server-contracts.ts";
 import { narrationRegister } from "./narration-register.ts";
 import { parseDmOptions } from "./options.ts";
+import { fightLines } from "../../fight/layer.ts";
 
 export const LEAN_LAYER_EN = "Write in plain, clear English that anyone can follow on the first read. Use no metaphors, no idioms and no flourishes. Say directly what the hero sees, hears and does. Keep the sentences short. When people speak, they speak in whole sentences, with a subject and a verb. Numbers go on the card, never in the prose.";
 
@@ -34,10 +35,11 @@ export const PLAYER_LINES_RU = "Перед ходом дольше одной с
 
 /** The lean layer in the instructions' language: the Russian text for Russian instructions; otherwise the English text
  * naming the campaign's language (an English campaign reads the measured words exactly), then the check-turn lines and
- * the player's two lines. */
+ * FIGHT_FEEL_1's fight lines (`src/lib/fight/layer.ts`), then the player's two lines (PLAY_4_FIXES_2 item 9) last
+ * (MERGE_ROUND_3: the fight lines sit beside the player's, which keep the end). */
 export function leanLayer(language: "Russian" | "English", ru: boolean): string {
-  if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${PLAYER_LINES_RU}`;
-  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN} ${PLAYER_LINES_EN}`;
+  if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${fightLines(true)} ${PLAYER_LINES_RU}`;
+  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN} ${fightLines(false)} ${PLAYER_LINES_EN}`;
 }
 
 /** The measurement's way back to the layer as it was before decision 1 (the register block, the voice layer, the speech
