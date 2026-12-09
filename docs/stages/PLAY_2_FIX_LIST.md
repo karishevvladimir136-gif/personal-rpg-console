@@ -898,6 +898,31 @@ new level («seen cells never change» — right, but the reason should say wher
 words 274 → 411 a turn; dialect 2.1 a turn at the farm. Both verdicts about the frame: AC, purse, Dunne off the map,
 the hour «by the light» underground, «hard» with no number.
 
+### K-close 7, 12-09 11:0x — all five closed; FIGHT_FEEL_1 and PLAY_4_FIXES_2 read whole; two corrections to this list
+Corrections (from the morning wake-up's reading, not rewritten above): K-add 15 says «19 DM tools» — **20** on play-4
+(`tools.ts` lists 19 and imports `DUNGEON_TOOL`); K-close 6 is headed «01:0x» — its commit is **00:56:44**.
+**FIGHT_FEEL_1** (02fff266; **$0 of $5**; suite 3,605/0/28): `src/lib/fight/` built whole — contour from the stat
+block (brute / skirmisher / sniper-ambusher / caster / mindless / plain), target by INT, want, morale by event (WIS
+DC 10/15), boss with villain actions, private plan, telegraph → reaction pause, objective, clocks, reinforcements,
+`fightBand()` as LEVELING_1's seam, deadly refusal with `deliberate`, Saves/Heroic, killing blow, death as a scene;
+eight scripted fights at $0 with counts (3–4 rounds; morale broke 10 of 15 rolls; the boss's plan changed with a
+reason; the wipe in 2 rounds). **The three live fights and the four language turns were not played:** the free
+credit read said OpenRouter had **$20.06** left, and the session's own safety check refused the paid start; nothing
+spent; the commands are in its «Needs the owner» 1 (≈ $3.5 + $1). The Beregost reading needs them. Combat tool +813
+tokens; the layer's fight lines 94 tokens on every turn, the fight block 286 avg only in a fight.
+**PLAY_4_FIXES_2** (b4e47a66; $1.63 of $2; suite 3,611/0/28): nine faults fixed with replay tests — AC derives 15;
+rewind through a hidden save point after every turn (migration 14) rolls back clock, journal, log, places; journal
+one entry per subject, no cap, «+N more»; purse on the panel and on every money line, a stated payment paid by the
+server before the DM speaks; map lists the people named; companion numbers from the wizard; «a hard task · DC 13»
+on the card (the campaign already showed DCs — the DM gave only the word); one darkness rule; two layer lines (ask
+before a big move; «you» throughout). Four live turns showed each. **The measurement that matters for the diet:
+speech fragments do not grow with the prompt (1.54 a turn, r = 0.02; 6 on turn 1 at 41k); dialect grows a little
+(r = 0.26; 2.1 in the last third).** So K-add 13's «fragments sit on the context's growth» is **not** what the
+curve shows: the fragments are there from turn 1 under this layer. The two new layer lines scored 4 and 4 on one
+pass (266 and 224 words against round 2's 97 and 46) — a signal, not a verdict. Open: **two migrations share
+202612120101** (loot ledger, fixes rewind) — rename LOOT_1's at the merge (the rewind's is applied in the sandbox);
+the 409 on the playtest campaign; the DM's out-of-game answer after a take-back is not in the feed.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
