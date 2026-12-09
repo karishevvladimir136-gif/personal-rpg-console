@@ -34,6 +34,20 @@ key, a letter, a crested dagger (evidence), a jug of the plot's fluid, 30 gold a
   the excitement is, so the drop must be *visible* as a cue before it is opened; random timing makes the loop
   habit-forming, which is why the owner's «люди любят всё обыскать» is true and why a searched room must never be
   empty of *something definite*.
+- **Fallout's way** (PCGamesN on Fallout 4; Bethesda's «clutter team», Todd Howard: «interior decorators for
+  treasure and stuff and trash»): the scene is the story and the player assembles it — a headless skeleton with a
+  gun in its bleached hand, a locked terminal with a neighbour's murder planned on it, a house full of memorabilia
+  for a sport that never existed; the objects are *arranged*, each one placed by someone whose job that is, so the
+  room says what happened and the loot is the last line of that sentence. For us: the «odd thing» slot and the
+  hidden place come with a scene — the skeleton, the note, the thing — laid on the node as three records, not one.
+- **Two failure modes of AI RPGs** (the owner, 22:49): «я хочу мега-меч — вот тебе мега-меч» (the player writes
+  the reward) and «пять часов квестов и боёв — в инвентаре та же хуйня» (no progression). The ledger's budget
+  answers both: a thing comes from the seed or a budgeted call, never from the player's wish line, and the tier's
+  count must be *spent* — a level or a settlement that ends under its budget is flagged in the ledger for the next.
+- **Level-gated things** (the owner's idea): a thing may be found early and *open* later — 5e's attunement and
+  «requires attunement by a …», or a thing that wakes at a tier (BG3's act-one item meeting an act-three ability):
+  the ledger carries `opensAt`, the sheet shows the thing as held and its power as sleeping, the DM gets a line
+  when it wakes. A family dagger in the lockbox — +1 and poison on a hit from level 5 — is the example.
 - **F&F's failure, named:** nothing is seeded; the DM invents on the turn; a model inventing on the turn returns the
   average (coins, a key, a note, a basic potion); the hidden slot — the strongest cue — is spent on evidence.
 
