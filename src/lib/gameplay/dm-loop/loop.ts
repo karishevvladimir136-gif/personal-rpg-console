@@ -46,6 +46,9 @@ import { dmLoopLimits as L, DM_LOOP_DEFAULT_LIMITS, turnCallCap } from "./limits
 import { ShadowState } from "./shadow.ts";
 import { dmLoopTools } from "./tools.ts";
 import { dungeonSave, type DungeonBase } from "../../live2d/dungeon/tool.ts";
+import { lootSave } from "../../loot/tool.ts";
+import type { LootBase } from "../../loot/records.ts";
+import type { Ledger } from "../../loot/ledger.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry, type DmRuling } from "./contracts.ts";
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
@@ -96,6 +99,8 @@ export type DmLoopDependencies = {
     thingChanges?: PlaceThingChange[];
     /** DUNGEON_1: the levels and explorations this turn's dungeon calls changed, and what the turn read (the save names its revisions). */
     dungeon?: { before: DungeonBase | null; after: DungeonBase } | null;
+    /** LOOT_1: the ledger the turn read and the ledger after its loot calls and the narration's naming (the save names the revision). */
+    loot?: { before: LootBase; after: Ledger } | null;
     /** Polish item 21: real minutes of play this turn stands for (1–30), for the campaign's play time. */
     playMinutes: number;
     /** Polish 3 §4: the turn's literal input and the runtime source it started from (the state before the turn), for the snapshot. */
@@ -106,6 +111,8 @@ export type DmLoopDependencies = {
   townSeed?: TownSeedProvider;
   /** DUNGEON_1: read the campaign's dungeon levels and explorations after the claim (absent: the dungeon tool refuses). */
   dungeon?: (source: RuntimeSource) => Promise<DungeonBase | null>;
+  /** LOOT_1: read the campaign's loot ledger after the claim (absent: the loot tool refuses). */
+  loot?: (source: RuntimeSource) => Promise<LootBase | null>;
   random?: (min: number, max: number) => number;
   observe?: (observation: DmLoopObservation) => void;
   /** Fix S4 run 1 (item 3): the owner's void of a roll, pinned as an owner fact the DM sees in every turn after. */
@@ -531,6 +538,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     }
     // DUNGEON_1: the dungeon records as the turn begins (an unavailable store leaves the dungeon tool refusing, never the turn).
     if (deps.dungeon && input.mode !== "companion") { const read = await deps.dungeon(source).catch(() => undefined); if (read !== undefined) informed = { ...informed, dungeon: read }; }
+    // LOOT_1: the ledger as the turn begins (DM-private; never in the council).
+    if (deps.loot && input.mode !== "companion") { const read = await deps.loot(source).catch(() => undefined); if (read !== undefined) informed = { ...informed, loot: read }; }
     const narrationSceneId = stableGameplayId(operationId, "scene:narration");
     // Polish item 14: the first word is measured from the player's send (the durable begin), whatever request it comes in.
     const sentAt = Date.parse(claim.turn.public.created_at) || Date.now();
@@ -571,7 +580,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     // any other line withdraws it, and the DM hears so before the line.
     const ru = instructionsRu(source);
     const answer: AnswerStep = await answerAskedCheck({ source, turn: input, loop, checks: checkpoint.checks, shadow, lease, recordDmTool, diagnostic: (entry) => diagnostic(entry),
-      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon },
+      ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot },
       pauses: (check) => pausesForPlayer(source, check),
       live: (check, summary) => live({ type: "tool", name: "roll", ok: true, summary, ...(check ? { check } : {}) }) });
     if (answer.pause) {
@@ -620,7 +629,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         const executed = refusal ? { result: { ok: false as const, ...refusal, summary: OUTCOME_REFUSED } }
           : askRefusal ? { result: askRefusal }
           : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
-            narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon });
+            narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot });
         shadow.recordAt = null;
         const receipt = await recordDmTool(lease, loop.receipts.length, toolCall, executed.result);
         loop.receipts.push(receipt);
@@ -1021,7 +1030,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         .map((turn) => Date.parse(turn.updated_at)).filter((ms) => Number.isFinite(ms));
       const since = previous.length ? Math.max(...previous) : Date.parse(claim.turn.public.created_at) || Date.now();
       const playMinutes = Math.max(1, Math.min(30, Math.round((Date.now() - since) / 60000)));
-      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), dungeon: dungeonSave(informed.dungeon, loop.receipts), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
+      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), dungeon: dungeonSave(informed.dungeon, loop.receipts), loot: lootSave(informed.loot, loop.receipts, narration, source.snapshot.publicState.current_location_id, operationId), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
       catch { /* a note or a flag never fails a committed turn */ }
     }
     return result;

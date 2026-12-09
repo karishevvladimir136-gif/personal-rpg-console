@@ -16,6 +16,7 @@ import { DIFFICULTY_WORDS, LADDER_NUMBERS, LADDER_TEXT } from "./difficulty.ts";
 import { FEATURE_STATES } from "../../live2d/contracts.ts";
 import { SIGHT_KINDS } from "../things-in-sight.ts";
 import { DUNGEON_TOOL } from "../../live2d/dungeon/tool-schema.ts";
+import { LOOT_TOOL } from "../../loot/tool-schema.ts";
 
 const ref = (description: string): DmSchema => ({ type: "string", minLength: 1, maxLength: 200,
   description: `${description} Reference: an ID from the context, the local key of a record created earlier in this turn, or an exact unique name.` });
@@ -411,6 +412,8 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   },
   // DUNGEON_1: the dungeon level seen as far as the torch reaches (src/lib/live2d/dungeon).
   DUNGEON_TOOL,
+  // LOOT_1: the loot seeded ahead (src/lib/loot): search, take, lore, seed on the spot, wake.
+  LOOT_TOOL,
   // CHECK_TURN_1 Part 1: the check the player's character makes ends the turn; the player rolls on the card; the outcome is
   // the next turn (src/lib/gameplay/asked-check.ts). A tool of its own beside roll, not a mode of it: roll keeps its meaning
   // (rolled now, told now) for the world's and the NPCs' rolls, damage and the fight, and this one says by its name that

@@ -158,6 +158,8 @@ export type RuntimeSource = {
   craft?: PinnedCraft;
   /** DUNGEON_1: the campaign's dungeon levels and the party's explorations, read after the claim (private; never a public DTO). */
   dungeon?: import("../live2d/dungeon/tool.ts").DungeonBase | null;
+  /** LOOT_1: the campaign's loot ledger, read after the claim (private; never a public DTO). */
+  loot?: import("../loot/records.ts").LootBase | null;
   // Internal bounded DM cognition for narrate(); never part of a public DTO.
   narrationBridge?: {
     planIntent: string | null;
