@@ -40,7 +40,7 @@ import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battl
 import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
-import { lootGate, lootTool, partyLevelOf } from "../../loot/tool.ts";
+import { lootGate, lootTool, partyProgressOf } from "../../loot/tool.ts";
 import type { LootBase } from "../../loot/records.ts";
 import type { AskedCheck } from "../asked-check.ts";
 
@@ -1361,7 +1361,7 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     const name = str(args.name);
     reject(name.length > 0, "item create needs a name.");
     // LOOT_1 Part 3 item 6: a thing that changes something comes from the ledger (refused with the reason and the budget).
-    const gate = lootGate(args, ctx, partyLevelOf(shadow));
+    const gate = lootGate(args, ctx, partyProgressOf(shadow));
     reject(gate === null, gate ?? "", "Trimmings (no change) need no ledger.");
     const given = str(args.category);
     reject((ITEM_CATEGORIES as readonly string[]).includes(given), `item create needs a category: ${ITEM_CATEGORIES.join(", ")}.`);

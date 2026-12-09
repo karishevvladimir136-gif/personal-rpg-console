@@ -7,7 +7,8 @@ import type { Level } from "../live2d/dungeon/level.ts";
 import type { RuntimeSource } from "../gameplay/server-contracts.ts";
 import { hiddenLayerOf, ownerSecretsText } from "../gameplay/dm-loop/private-notes.ts";
 import { currentSettlement, isSeededPlace, townOf } from "../gameplay/dm-loop/town-detail.ts";
-import type { Ledger } from "./ledger.ts";
+import { progressOf } from "./budget.ts";
+import { placesOf, type Ledger } from "./ledger.ts";
 import { applySeed, parseSeedAnswer, seeded, type SeedOutcome, type SeedRequest } from "./seed.ts";
 import { levelSlots, settlementSlots } from "./slots.ts";
 import type { LootSeedReply } from "./seed-model.ts";
@@ -15,18 +16,27 @@ import type { LootSeedReply } from "./seed-model.ts";
 type Snapshot = RuntimeSource["snapshot"];
 const SECRETS_MAX = 3000;
 
-export function partyOf(source: Pick<RuntimeSource, "snapshot" | "runtime">): { line: string; level: number } {
+/** The party as the seeding call reads it (item 2a, builds: the hero's and the companions' sheets — class, level, attacks,
+ * armour, a caster's spells), its level, and its progress by XP when a sheet keeps XP (`stats.xp`; the app keeps none
+ * today, LOOT_1 Part 1 — then the level's start). */
+export function partyOf(source: Pick<RuntimeSource, "snapshot" | "runtime">): { line: string; level: number; progress: number } {
   const controlled = new Set(source.runtime.configuration?.controlledEntityIds ?? []);
-  const party = source.snapshot.entities.filter((row) => row.kind === "player" || controlled.has(row.id));
+  const party = source.snapshot.entities.filter((row) => row.kind === "player" || (row.kind === "companion" && controlled.has(row.id)));
   const hero = party.find((row) => row.kind === "player") ?? party[0];
-  const level = Math.max(1, Math.min(20, Math.round(hero?.stats?.level ?? 1)));
+  const sheetOf = (row: (typeof party)[number]) => (row.character_sheet ?? null) as { role?: string | null; level?: number | null; attacks?: string[]; armorClass?: number | null; abilities?: string[]; spells?: unknown[] } | null;
+  const levelOf = (row: (typeof party)[number] | undefined) => (row ? row.stats?.level ?? sheetOf(row)?.level ?? null : null);
+  const level = Math.max(1, Math.min(20, Math.round(levelOf(hero) ?? 1)));
+  const xp = hero?.stats?.xp ?? hero?.stats?.experience ?? null;
   const line = party.map((row) => {
-    const sheet = (row as { sheet?: { role?: string | null; level?: number | null } | null }).sheet;
-    const lvl = row.stats?.level ?? sheet?.level ?? null;
-    return `${row.name}${sheet?.role ? ` (${sheet.role}${lvl ? `, level ${lvl}` : ""})` : lvl ? ` (level ${lvl})` : ""}`;
-  }).join("; ");
-  return { line: line || "the hero", level };
+    const sheet = sheetOf(row), lvl = levelOf(row);
+    const bits = [sheet?.role, lvl ? `level ${lvl}` : null, sheet?.attacks?.length ? `attacks: ${sheet.attacks.slice(0, 2).join(", ")}` : null,
+      sheet?.armorClass ? `AC ${sheet.armorClass}` : null, sheet?.spells?.length ? `${sheet.spells.length} spells` : null,
+      sheet?.abilities?.length ? `abilities: ${sheet.abilities.slice(0, 2).join(", ")}` : null].filter(Boolean);
+    return `${row.name}${row.kind === "companion" ? " (companion)" : ""}${bits.length ? ` — ${bits.join("; ")}` : ""}`.slice(0, 300);
+  }).join(" | ");
+  return { line: line || "the hero", level, progress: progressOf(level, typeof xp === "number" ? xp : null) };
 }
+const whereOf = (snapshot: Snapshot) => ({ places: placesOf(snapshot.locations), here: snapshot.publicState.current_location_id });
 function secretsOf(source: Pick<RuntimeSource, "privateState" | "dmSecrets">, extra: string): string {
   const parts = [extra, ownerSecretsText(source), hiddenLayerOf(source)].filter(Boolean).join("\n\n");
   return parts.length > SECRETS_MAX ? `${parts.slice(0, SECRETS_MAX)}…` : parts;
@@ -41,7 +51,8 @@ export function levelSeedRequest(level: Level, source: Pick<RuntimeSource, "snap
     ...level.nodes.map((node) => `- ${node.key}: ${node.name}, ${node.role}${node.beat ? ` [${node.beat}]` : ""}${node.note ? ` — ${node.note}` : ""}`),
     ...level.contents.filter((row) => row.note).map((row) => `- ${row.name} (${row.kind}, ${row.node}): ${row.note}`)].join("\n");
   return { scope: { key: `level:${level.locationId}`, kind: "level", label: level.name || "the level" }, language: languageOf(source.snapshot), system: "D&D 5e (2024)",
-    partyLevel: party.level, party: party.line, secrets: secretsOf(source, notes), economy: ECONOMY_5E, slots: levelSlots(level, foeAttacks), ledger };
+    partyLevel: party.level, progress: party.progress, party: party.line, secrets: secretsOf(source, notes), economy: ECONOMY_5E, slots: levelSlots(level, foeAttacks), ledger,
+    ...whereOf(source.snapshot), placeId: level.locationId };
 }
 
 /** The seeding request of the settlement the party stands in (TOWN_SEED_1 has seeded it), or null. */
@@ -55,8 +66,8 @@ export function settlementSeedRequest(source: Pick<RuntimeSource, "snapshot" | "
     .map((row) => ({ id: row.id, title: row.title, reward: String((row as { reward?: unknown }).reward ?? "").slice(0, 200) })).filter((row) => /\b(item|sword|ring|amulet|blade|armou?r|staff|wand|cloak|boots)\b|меч|кольц|амулет|посох|плащ|сапог/iu.test(row.reward));
   const party = partyOf(source);
   return { scope: { key: `settlement:${settlement.id}`, kind: "settlement", label: settlement.name }, language: languageOf(source.snapshot), system: "D&D 5e (2024)",
-    partyLevel: party.level, party: party.line, secrets: secretsOf(source, `The settlement «${settlement.name}»; its places:\n${places.map((row) => `- ${row.id}: ${row.name} — ${row.line}`).join("\n")}`),
-    economy: ECONOMY_5E, slots: settlementSlots({ settlementId: settlement.id, name: settlement.name, places, quests }), ledger };
+    partyLevel: party.level, progress: party.progress, party: party.line, secrets: secretsOf(source, `The settlement «${settlement.name}»; its places:\n${places.map((row) => `- ${row.id}: ${row.name} — ${row.line}`).join("\n")}`),
+    economy: ECONOMY_5E, slots: settlementSlots({ settlementId: settlement.id, name: settlement.name, places, quests }), ledger, ...whereOf(source.snapshot), placeId: settlement.id };
 }
 
 /** The levels a save laid whose scope is not seeded yet. */

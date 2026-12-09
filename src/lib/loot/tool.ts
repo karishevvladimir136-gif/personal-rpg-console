@@ -6,12 +6,12 @@
 // «gained» card). A rejected call returns the reason to the model; the turn goes on.
 import { ToolReject } from "../gameplay/dm-loop/shadow.ts";
 import { narrationNamesPlace } from "../gameplay/dm-loop/town-seed.ts";
-import { budgetAt, budgetLine, tierOf, type Rarity } from "./budget.ts";
-import { counts, nameKey, tierCounts, thingsAt, type Ledger, type LootThing, type Scope, type Slot } from "./ledger.ts";
+import { budgetAt, budgetLine, progressOf } from "./budget.ts";
+import { closeScopes, counts, ledgerCounts, nameKey, openPlaces, placesOf, SLOTS, thingsAt, type Ledger, type LootThing, type Scope, type Slot } from "./ledger.ts";
 import { emptyLootBase, type LootBase } from "./records.ts";
 import { parseSeedAnswer } from "./seed.ts";
 import type { SlotSpec } from "./slots.ts";
-import { checkSeed } from "./validate.ts";
+import { checkSeed, PROTECTED } from "./validate.ts";
 
 export { LOOT_ACTIONS, LOOT_TOOL } from "./tool-schema.ts";
 
@@ -57,9 +57,15 @@ export function replayLoot(base: LootBase | null | undefined, receipts: readonly
 
 /** The party's level: the hero's (the first of the party) record, else 1. */
 export function partyLevelOf(shadow: Pick<LootShadow, "snapshot" | "partyIds">): number {
-  const ids = shadow.partyIds();
-  const levels = ids.map((id) => shadow.snapshot.entities.find((row) => row.id === id)?.stats?.level).filter((v): v is number => typeof v === "number" && v > 0);
-  return levels.length ? Math.max(1, Math.min(20, Math.round(levels[0]))) : 1;
+  return Math.floor(partyProgressOf(shadow));
+}
+/** Item 2b (ii): the party's progress — the hero's level plus the XP share of the next when the record keeps XP. */
+export function partyProgressOf(shadow: Pick<LootShadow, "snapshot" | "partyIds">): number {
+  const hero = shadow.snapshot.entities.find((row) => row.id === shadow.partyIds()[0]);
+  const level = hero?.stats?.level;
+  if (typeof level !== "number" || level <= 0) return 1;
+  const xp = hero?.stats?.xp ?? hero?.stats?.experience;
+  return progressOf(level, typeof xp === "number" ? xp : null);
 }
 /** Where the party stands, and the place above it (a level's mine, a place's settlement). */
 function hereOf(shadow: LootShadow): { here: string | null; parent: string | null } {
@@ -111,7 +117,7 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
   };
   const show = (thing: LootThing, fragment: string | null) => ({ key: thing.key, name: thing.name, line: thing.line, slot: thing.slot, rarity: thing.rarity,
     ...(thing.change ? { change: thing.change.text } : {}), ...(thing.opens ? { sleeps: thing.opens.text, opensAt: thing.opens.level ?? thing.opens.attunement } : {}),
-    ...(thing.coins ? { coins: `${thing.coins.amount} ${thing.coins.currency}` } : {}), ...(fragment ? { fragment } : {}),
+    ...(thing.coins ? { coins: `${thing.coins.amount} ${thing.coins.currency}` } : {}), ...(thing.slot === "shop" && thing.value ? { price: `${thing.value} gp` } : {}), ...(fragment ? { fragment } : {}),
     ...(thing.scene.length ? { scene: thing.scene.map((row) => `${row.what}: ${row.line}`) } : {}) });
   const turn = ctx.operationId ?? null;
   switch (args.action) {
@@ -125,9 +131,12 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
         pool = ledger.things.filter((row) => row.where.foe && (ids.includes(row.where.foe) || nameKey(row.where.label).startsWith(nameKey(foe))));
       } else if (node) pool = pool.filter((row) => row.where.node === node);
       const open = pool.filter((row) => row.status === "seeded");
+      // 2b (i): a boss's or a hidden place's slot here left empty by the seeding is owed — the DM seeds it now
+      const owed = foe ? [] : ledger.scopes.filter((row) => !row.closed && (row.placeId === here)).flatMap((row) => row.owedSlots).filter((row) => !node || row.node === node);
+      const owing = owed.length ? ` Owed here: ${owed.map((row) => `the ${row.slot} slot at ${row.label}`).join(", ")} — loot seed it (slot ${owed[0].slot}${owed[0].node ? `, node ${owed[0].node}` : ""}) with a thing that changes something; the server sets its rarity.` : "";
       if (!open.length) {
         const done = pool.filter((row) => row.status !== "seeded").map((row) => row.name);
-        return { value: { action: "search", found: [], said: done.length ? `Found here before: ${done.join(", ")}.` : "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing.", ops: [] },
+        return { value: { action: "search", found: [], said: `${done.length ? `Found here before: ${done.join(", ")}.` : "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."}${owing}`, ops: [] },
           summary: "loot search: nothing seeded here", player: null };
       }
       const ops: LootOp[] = [], found: ReturnType<typeof show>[] = [], stays: string[] = [];
@@ -139,7 +148,7 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
         ops.push({ key: thing.key, set: { status: "found", foundTurn: turn, told: Math.max(thing.told, fragment ? 1 : 0) } });
         found.push(show(thing, fragment));
       }
-      const said = [found.length ? `Found: ${found.map((row) => row.name).join(", ")} — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over.` : "",
+      const said = [found.length ? `Found: ${found.map((row) => row.name).join(", ")} — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over.` : "", owing.trim(),
         stays.length ? (failed ? `It stays hidden: ${stays.join(", ")} (a second try costs something — time, noise, a tool — or a rival comes for it).`
           : `Something is hidden here (${stays.length}): show the cue, then end the turn on ask_check (Investigation or Perception); search again in the outcome turn.`) : ""].filter(Boolean).join(" ");
       return { value: { action: "search", found, ...(stays.length ? { stays: stays.length } : {}), said, ops }, summary: `loot search: ${found.length} found, ${stays.length} stay`, player: null };
@@ -157,6 +166,13 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       const fragment = thing.told === 0 ? thing.fragments[0] ?? null : null;
       const told = Math.max(thing.told, fragment ? 1 : 0);
       let result: ItemResult;
+      // item 2a, merchants: a shop's thing is bought — its price is paid in the same call (refused: not enough coin)
+      let paid: ItemResult | null = null;
+      if (thing.slot === "shop") {
+        if (!thing.value) fail(`${thing.name} has no price on the ledger.`);
+        paid = doors.money({ action: "spend", currency: "gp", amount: thing.value, fromRef: holder, reason: ru ? `куплено: ${thing.name}` : `bought: ${thing.name}` });
+        if (!paid.ok) fail(paid.reason ?? `${thing.name} costs ${thing.value} gp.`, "Haggle, trade or leave it on the shelf.");
+      }
       if (thing.coins) result = doors.money({ action: "grant", currency: thing.coins.currency, amount: thing.coins.amount, toRef: holder, reason: ru ? `найдено: ${thing.name}` : `found: ${thing.name}`, sourceRef: `loot:${thing.key}` });
       else result = doors.item(itemArgs({ ...thing, told }, holder, ru));
       if (!result.ok) fail(result.reason ?? `${thing.name} could not be given.`);
@@ -164,7 +180,7 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       const ops: LootOp[] = [{ key: thing.key, set: { status: "taken", holderId: holder, told, foundTurn: thing.foundTurn ?? turn, ...(typeof itemId === "string" ? { itemId } : {}) } }];
       return { value: { action: "take", taken: show(thing, fragment), holder: shadow.snapshot.entities.find((row) => row.id === holder)?.name ?? holder, ops,
         said: `${thing.name} goes to ${shadow.snapshot.entities.find((row) => row.id === holder)?.name ?? "the holder"}${asleep(thing) ? `; its power sleeps (${thing.opens!.text})` : ""}.` },
-        summary: `loot take: ${thing.name}`, player: result.player ?? null };
+        summary: `loot take: ${thing.name}${paid ? ` (bought, ${thing.value} gp)` : ""}`, player: [paid?.player, result.player].filter(Boolean).join("\n") || null };
     }
     case "lore": {
       const thing = thingOf(args.thing);
@@ -188,7 +204,8 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       const level = partyLevelOf(shadow);
       if (thing.opens!.level !== null && level < thing.opens!.level) fail(`${thing.name} opens at level ${thing.opens!.level}; the party is level ${level}.`);
       const result = doors.item({ action: "modify", itemRef: thing.itemId, properties: `${ladderWord(thing.rarity, ru)}.${thing.change?.text ? ` ${thing.change.text}` : ""} ${ru ? "Пробудилось" : "Awake"}: ${thing.opens!.text}`.slice(0, 2000),
-        ...(thing.opens!.rule ? { rule: { ...(thing.change?.rule ?? {}), ...thing.opens!.rule } } : {}), reason: (ru ? `пробуждается: ${thing.opens!.text}` : `wakes: ${thing.opens!.text}`).slice(0, 200) });
+        ...(thing.opens!.rule ? { rule: { ...(thing.change?.rule ?? {}), ...thing.opens!.rule } } : {}),
+        ...(thing.opens!.bonus ? { bonuses: [...(thing.change?.bonus ? [thing.change.bonus] : []), thing.opens!.bonus] } : {}), reason: (ru ? `пробуждается: ${thing.opens!.text}` : `wakes: ${thing.opens!.text}`).slice(0, 200) });
       if (!result.ok) fail(result.reason ?? `${thing.name} could not change.`);
       return { value: { action: "wake", thing: thing.name, said: `${thing.name} wakes: ${thing.opens!.text}`, ops: [{ key: thing.key, set: { woken: true } }] }, summary: `loot wake: ${thing.name}`, player: result.player ?? null };
     }
@@ -203,17 +220,23 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       const onLevel = !!node || ledger.scopes.some((row) => row.key === `level:${here}`);
       const where = { levelId: onLevel ? here : null, node, foe: null, placeId: onLevel ? null : here, questRef: null, label: shadow.snapshot.locations.find((row) => row.id === here)?.name ?? "here" };
       const slots: SlotSpec[] = rows.map((row, i) => {
-        const slot = (["foe", "hidden", "boss", "quest", "odd", "trimmings"] as Slot[]).includes((row as Args).slot as Slot) ? (row as Args).slot as Slot : "odd";
+        const slot = (SLOTS as readonly string[]).includes(String((row as Args).slot)) ? (row as Args).slot as Slot : "odd";
         return { key: `spot-${i + 1}`, slot, where, why: "on the spot", changing: slot === "hidden" || slot === "boss" || slot === "quest", scene: slot === "hidden" || slot === "odd", foe: null };
       });
-      const level = partyLevelOf(shadow);
+      const progress = partyProgressOf(shadow), level = Math.floor(progress);
       const scopeKey = `spot:${here}:${turn ?? ledger.revision}`;
       const answer = parseSeedAnswer(JSON.stringify({ things: rows.map((row, i) => ({ ...(row as Args), slot: `spot-${i + 1}` })) }), slots, { partyLevel: level, source: "spot", scope: scopeKey });
-      const checked = checkSeed(answer.things, slots, ledger, level, { playerLine: ctx.playerLine });
+      // on the spot: refused above the owed budget (Part 3 item 6) — unless it fills a boss's or a hidden place's slot
+      const checked = checkSeed(answer.things, slots, ledger, progress, { playerLine: ctx.playerLine, source: "spot" });
       if (checked.refused.length) fail(checked.refused.map((row) => row.reason).join(" "), "Only budget and consistency are checked: fix these and call again; the design is yours.");
       const keys = checked.accepted;
-      const scope: Scope = { key: scopeKey, kind: "spot", label: where.label, level, seededAt: turn ?? "", model: null, costUsd: 0, placed: keys.length, closed: null, flag: null };
-      return { value: { action: "seed", placed: keys.map((row) => ({ key: row.key, name: row.name, rarity: row.rarity })), said: "Placed here; search or take them as the story finds them.", ops: [...keys.map((row) => ({ add: row })), { scope }] },
+      const scope: Scope = { key: scopeKey, kind: "spot", label: where.label, level, seededAt: turn ?? "", model: null, costUsd: 0, placeId: here, placed: keys.length, closed: null, flag: null, owedSlots: [] };
+      // an owed slot filled here is no longer owed
+      const filled = new Set(keys.filter((row) => PROTECTED.has(row.slot)).map((row) => `${row.slot}|${row.where.node ?? ""}`));
+      const settled = ledger.scopes.filter((row) => !row.closed && row.placeId === here && row.owedSlots.some((slot) => filled.has(`${slot.slot}|${slot.node ?? ""}`) || (!slot.node && [...filled].some((key) => key.startsWith(`${slot.slot}|`)))))
+        .map((row) => ({ ...row, owedSlots: row.owedSlots.filter((slot) => !(filled.has(`${slot.slot}|${slot.node ?? ""}`) || (!slot.node && [...filled].some((key) => key.startsWith(`${slot.slot}|`))))) }));
+      return { value: { action: "seed", placed: keys.map((row) => ({ key: row.key, name: row.name, rarity: row.rarity, ...(row.adjusted ? { adjusted: row.adjusted } : {}) })), said: "Placed here; search or take them as the story finds them.",
+        ops: [...keys.map((row) => ({ add: row })), { scope }, ...settled.map((row) => ({ scope: row }))] },
         summary: `loot seed: ${keys.length} placed`, player: null };
     }
     default: return fail(`Unknown loot action "${String(args.action)}".`);
@@ -229,31 +252,30 @@ export function namedOps(ledger: Ledger, narration: string, here: string | null,
     .map((row) => ({ key: row.key, set: { status: "found" as const, foundTurn: turn } }));
 }
 
-/** What afterCommit saves: the ledger the turn read and the ledger after its accepted loot calls and the narration's
- * naming (null: nothing changed, or the ledger was not read). */
-export function lootSave(base: LootBase | null | undefined, receipts: readonly Receipt[], narration: string, here: string | null, turn: string | null): { before: LootBase; after: Ledger } | null {
+/** What afterCommit saves: the ledger the turn read and the ledger after its accepted loot calls, the narration's naming,
+ * and the places the party has left closed (their unfound things stop holding the budget; null: nothing changed, or the
+ * ledger was not read). */
+export function lootSave(base: LootBase | null | undefined, receipts: readonly Receipt[], narration: string,
+  snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; detail?: unknown }[] }, turn: string | null): { before: LootBase; after: Ledger } | null {
   if (!base) return null;
+  const here = snapshot.publicState.current_location_id;
   const replayed = replayLoot(base, receipts);
-  const after = applyOps(replayed, namedOps(replayed, narration, here, turn));
+  const named = applyOps(replayed, namedOps(replayed, narration, here, turn));
+  const after = here ? closeScopes(named, openPlaces(placesOf(snapshot.locations), here), turn ?? "") : named;
   return after === base.ledger ? null : { before: base, after };
 }
 
 /** LOOT_1 Part 3 item 6: the net under the item tool — a thing that changes something comes from the ledger. Once a
  * campaign keeps a ledger (anything seeded), an item created outside the loot tool with a rule, a bonus or the magic
  * rarity is refused with the reason and the tier's budget; trimmings (no change) pass. Null: allowed. */
-export function lootGate(args: Args, ctx: { loot?: LootBase | null; lootCall?: boolean; receipts: readonly Receipt[] }, partyLevel: number): string | null {
+export function lootGate(args: Args, ctx: { loot?: LootBase | null; lootCall?: boolean; receipts: readonly Receipt[] }, progress: number): string | null {
   if (ctx.lootCall || !ctx.loot || args.action !== "create") return null;
   const ledger = replayLoot(ctx.loot, ctx.receipts);
   if (!ledger.things.length) return null;
   const changing = args.rarity === "magic" || args.rule !== undefined || (Array.isArray(args.bonuses) && args.bonuses.length > 0);
   if (!changing) return null;
-  const budget = budgetAt(partyLevel, ledger.pace, tierCounts(ledger, tierOf(partyLevel)));
+  const budget = budgetAt(progress, ledger.pace, ledgerCounts(ledger));
   return `A thing that changes something comes from the loot ledger: loot take a seeded thing, or loot seed it here within the budget (${budgetLine(budget)}).`;
 }
 
-/** The ledger's counts for the report and the DM's line: things found this tier against the table. */
-export function foundAgainstTable(ledger: Ledger, partyLevel: number): { rarity: Rarity; found: number; table: number }[] {
-  const tier = tierOf(partyLevel), budget = budgetAt(partyLevel, ledger.pace, tierCounts(ledger, tier));
-  return budget.rows.filter((row) => row.table > 0).map((row) => ({ rarity: row.rarity, found: row.found, table: row.table }));
-}
 export { counts };

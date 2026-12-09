@@ -487,8 +487,8 @@ test("tool descriptions stay compact: twenty-one tools, their descriptions under
   // e43b4f8e, 17 493 / 16 065 with them (+577 / +522).
   // PLAYTEST_MODEL_1 Part 0: WORLD_1 and CHECK_TURN_1 together on claude/play-4 — 17 604 / 16 176; the ceilings keep the
   // margin of about 500.
-  // LOOT_1: the loot tool, lean like the dungeon's (non-strict on both providers; the parsers keep the bounds) — +904 / +798,
-  // 18 508 / 16 974 on claude/loot-1; the ceilings keep the margin of about 500.
+  // LOOT_1: the loot tool, lean like the dungeon's (non-strict on both providers; the parsers keep the bounds) — +936 / +830,
+  // 18 540 / 17 006 on claude/loot-1; the ceilings keep the margin of about 460.
   assert.ok(estimateTokens(openai) < 19000, `openai tool schema ${estimateTokens(openai)} tokens`);
   assert.ok(estimateTokens(anthropic) < 17480, `anthropic tool schema ${estimateTokens(anthropic)} tokens`);
 });

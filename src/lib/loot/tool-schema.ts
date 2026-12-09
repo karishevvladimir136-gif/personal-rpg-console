@@ -14,8 +14,8 @@ export const LOOT_TOOL: DmToolDefinition = {
   name: "loot",
   strict: { anthropic: false, openai: false },
   description: "The loot seeded ahead for this place (the ledger; what lies here is in your notes). search: lay out what is here — a level's node, a foe's body (foe), or this place; a hidden thing only after a passed check this turn, a failed check finds the trimmings and the thing stays. "
-    + "take: a found thing into a holder's inventory (default the hero; a companion who claims it) — the player's card shows it. lore: the next piece of a thing's story (the hero asks, or an Arcana / History check). "
-    + "seed: the story went somewhere unplanned — place new things here within the tier's budget, never what the player wished for. wake: a held thing whose sleeping power opens now. "
+    + "take: a found thing into a holder's inventory (default the hero; a companion who claims it; a shop's thing is bought, its price paid) — the player's card shows it. lore: the next piece of a thing's story (the hero asks, or an Arcana / History check). "
+    + "seed: the story went somewhere unplanned — place new things here within the owed budget, never what the player wished for; an owed boss's or hidden slot always takes its thing (the server sets the rarity). wake: a held thing whose sleeping power opens now. "
     + "Improvise trimmings freely; a thing that changes something comes only from here.",
   parameters: {
     type: "object",
@@ -26,7 +26,7 @@ export const LOOT_TOOL: DmToolDefinition = {
       thing: opt(str("The ledger key (take, lore, wake).")),
       holderRef: opt(str("take: who gets it.")),
       things: opt({ type: "array", items: obj({
-        key: str(), slot: pick(["foe", "hidden", "boss", "quest", "odd", "trimmings"]), name: str(), rarity: pick(["mundane", "common", "uncommon", "rare", "very rare", "legendary"]),
+        key: str(), slot: pick(["foe", "hidden", "boss", "quest", "odd", "trimmings", "shop"]), name: str(), rarity: pick(["mundane", "common", "uncommon", "rare", "very rare", "legendary"]),
         category: pick(ITEM_KINDS), line: str("In things: material, mark, make."),
         change: opt(obj({ kind: pick(["bonus", "ability", "secret", "unique"]), text: str(), bonus: opt(obj({ to: str(), value: int })), rule: opt(obj({ bonus: opt(int), damage: opt(str()), damageType: opt(str()) })) })),
         opens: opt(obj({ level: int, text: str(), rule: opt(obj({ bonus: opt(int), damage: opt(str()), damageType: opt(str()) })) })), fragments: opt({ type: "array", items: str() }), scene: opt({ type: "array", items: obj({ what: str(), line: str() }) }),

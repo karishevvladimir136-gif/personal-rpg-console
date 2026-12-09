@@ -61,13 +61,27 @@ export function levelSlots(level: Level, foeAttacks: Record<string, string> = {}
   }
   const hidden = new Map<string, string>();
   const nodeOfArea = (areaKey: string) => level.areas.find((row) => row.key === areaKey)?.node ?? (level.nodes.some((row) => row.key === areaKey) ? areaKey : null);
+  // the room beyond a secret or locked way is the one farther from the entrance (by the open ways; a tie: the second)
+  const distance = new Map<string, number>();
+  if (level.entrance) {
+    distance.set(level.entrance, 0);
+    const queue = [level.entrance];
+    while (queue.length) {
+      const at = queue.shift()!;
+      for (const link of level.links) {
+        if (link.kind === "secret" || link.door === "secret" || link.door === "locked") continue;
+        const next = link.from === at ? link.to : link.to === at ? link.from : null;
+        if (next && !distance.has(next)) { distance.set(next, distance.get(at)! + 1); queue.push(next); }
+      }
+    }
+  }
+  const far = (a: string | null, b: string | null) => (!a ? b : !b ? a : (distance.get(a) ?? 99) > (distance.get(b) ?? 99) ? a : b);
   for (const link of level.links) if (link.kind === "secret" || link.door === "secret" || link.door === "locked") {
-    // the room beyond: the node a secret or locked way leads to (the far end from the entrance when both are rooms)
-    const beyond = link.to === level.entrance ? link.from : link.to;
-    if (!hidden.has(beyond)) hidden.set(beyond, link.door === "locked" ? `behind a locked way (${link.key})` : `behind a secret way (${link.key})`);
+    const beyond = far(link.from, link.to);
+    if (beyond && !hidden.has(beyond)) hidden.set(beyond, link.door === "locked" ? `behind a locked way (${link.key})` : `behind a secret way (${link.key})`);
   }
   for (const door of level.doors) if (door.state === "secret" || door.state === "locked") {
-    const beyond = door.between.map(nodeOfArea).filter((row): row is string => !!row).find((node) => node !== level.entrance) ?? nodeOfArea(door.between[1]);
+    const beyond = far(nodeOfArea(door.between[0]), nodeOfArea(door.between[1]));
     if (beyond && !hidden.has(beyond)) hidden.set(beyond, door.state === "locked" ? `behind ${door.label || "a locked door"}` : `behind ${door.label || "a secret door"}`);
   }
   for (const content of level.contents) if (content.kind === "thing" && HIDING.test(`${content.name} ${content.note}`) && !hidden.has(content.node)) hidden.set(content.node, `in ${content.name}`);
@@ -81,7 +95,8 @@ export function levelSlots(level: Level, foeAttacks: Record<string, string> = {}
 }
 
 /** The slots of a settlement on first entry (TOWN_SEED_1's seed): the odd thing once a settlement; a hidden place in a
- * place whose line hides something; a quest's reward for each open quest whose reward is a thing, promised here. */
+ * place whose line hides something; a quest's reward for each open quest whose reward is a thing, promised here; a
+ * shop's things for sale (item 2a). */
 export function settlementSlots(input: { settlementId: string; name: string; places: readonly { id: string; name: string; line: string }[];
   quests?: readonly { id: string; title: string; reward: string }[] }): SlotSpec[] {
   const at = (placeId: string, label: string, extra: Partial<Where> = {}): Where => ({ levelId: null, node: null, foe: null, placeId, questRef: null, label, ...extra });
@@ -90,6 +105,10 @@ export function settlementSlots(input: { settlementId: string; name: string; pla
     out.push({ key: `hidden-${place.id.slice(0, 40)}`, slot: "hidden", where: at(place.id, place.name), why: `a hidden place (${place.line || place.name})`, changing: true, scene: true, foe: null });
   for (const quest of input.quests ?? []) if (quest.reward.trim())
     out.push({ key: `quest-${quest.id.slice(0, 40)}`, slot: "quest", where: at(input.settlementId, input.name, { questRef: quest.id, label: `the reward of «${quest.title}»` }), why: `what the story promised: ${quest.reward}`, changing: true, scene: false, foe: null });
+  // item 2a, merchants: a shop's one or two things for sale, from the owed share, at the records' prices (two shops at most)
+  for (const place of input.places.filter((row) => SHOP.test(`${row.name} ${row.line}`)).slice(0, 2))
+    out.push({ key: `shop-${place.id.slice(0, 40)}`, slot: "shop", where: at(place.id, place.name), why: `a merchant's one or two things for sale (${place.line || place.name}), at the economy's prices — buying is a way to get`, changing: false, scene: false, foe: null });
   out.push({ key: "odd", slot: "odd", where: at(input.settlementId, input.name), why: "once a settlement: a thing tied to nothing; you choose the place (placeId)", changing: false, scene: true, foe: null });
   return out;
 }
+const SHOP = /\b(shop|smithy?|forge|merchant|market|trader|store|emporium|armou?rer|weaponsmith|apothecary|alchemist|fletcher|bowyer|outfitter|pawn)\b|лавк|кузн|рын|торгов|магазин|аптек|алхим|оружейн/iu;

@@ -2,8 +2,8 @@
 // settlement's odd thing), what the party holds that wakes now, and the tier's budget in one line. Empty when the ledger
 // holds nothing here. DM-private: built only where the DM's private context is (never in the council or a public DTO).
 // Measured words.
-import { budgetAt, budgetLine, tierOf } from "./budget.ts";
-import { tierCounts, type LootThing } from "./ledger.ts";
+import { budgetAt, budgetLine, progressOf } from "./budget.ts";
+import { ledgerCounts, type LootThing } from "./ledger.ts";
 import type { LootBase } from "./records.ts";
 
 type Source = {
@@ -15,7 +15,7 @@ const parentOf = (detail: unknown) => { const id = (detail as { parentId?: unkno
 
 function lineOf(thing: LootThing): string {
   const where = thing.where.foe ? `on ${thing.where.label}` : thing.where.node ? `node ${thing.where.node}` : thing.where.label;
-  const cue = thing.slot === "hidden" ? "; hidden: show the cue, found on a passed check" : thing.slot === "foe" ? "; on the body" : "";
+  const cue = thing.slot === "hidden" ? "; hidden: show the cue, found on a passed check" : thing.slot === "foe" ? "; on the body" : thing.slot === "shop" ? `; for sale, ${thing.value ?? "?"} gp (take is the purchase)` : "";
   const change = thing.change ? ` — ${thing.change.text}` : thing.coins ? ` — ${thing.coins.amount} ${thing.coins.currency}` : "";
   const sleeps = thing.opens ? ` (sleeps: ${thing.opens.text}, opens ${thing.opens.level ? `at level ${thing.opens.level}` : `on attunement`})` : "";
   const scene = thing.scene.length ? ` Scene: ${thing.scene.map((row) => row.what).join("; ")}.` : "";
@@ -31,14 +31,18 @@ export function lootPart(source: Source): { text: string; dropped: string[]; use
   const lying = ledger.things.filter((row) => row.status !== "taken" && row.status !== "lost"
     && (row.where.levelId === here || row.where.placeId === here || (!!parent && row.where.placeId === parent && row.slot === "odd"))).slice(0, 12);
   const hero = source.snapshot.entities.find((row) => row.kind === "player");
-  const level = Math.max(1, Math.min(20, Math.round(hero?.stats?.level ?? 1)));
+  const xp = hero?.stats?.xp ?? hero?.stats?.experience;
+  const progress = progressOf(hero?.stats?.level ?? 1, typeof xp === "number" ? xp : null), level = Math.floor(progress);
   const waking = ledger.things.filter((row) => row.status === "taken" && row.opens?.level && !row.woken && row.opens.level <= level);
-  if (!lying.length && !waking.length) return { text: "", dropped: [], used: 0 };
+  // item 2b (i): a boss's or a hidden place's slot here that the seeding left empty is owed
+  const owed = ledger.scopes.filter((row) => !row.closed && row.placeId === here).flatMap((row) => row.owedSlots);
+  if (!lying.length && !waking.length && !owed.length) return { text: "", dropped: [], used: 0 };
   const ru = source.snapshot.settings.values.language === "ru";
-  const budget = budgetAt(level, ledger.pace, tierCounts(ledger, tierOf(level)));
+  const budget = budgetAt(progress, ledger.pace, ledgerCounts(ledger));
   const lines = [
     "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.",
     ...lying.map(lineOf),
+    ...owed.map((row) => `- OWED: the ${row.slot} slot at ${row.label} holds nothing yet — when the party gets there, loot seed one thing that changes something (slot ${row.slot}${row.node ? `, node ${row.node}` : ""}); the server sets its rarity.`),
     ...waking.map((row) => `- WAKES NOW: [${row.key}] ${row.name} — ${row.opens!.text}: tell it, and loot wake.`),
     `Budget: ${budgetLine(budget)}`,
     ru ? "Write the things in Russian." : "",
