@@ -79,3 +79,24 @@ DEX + CON, sniper = DEX with low CON; INT ≤ 7 instinct); morale stays by event
 used only for *how* a broken foe goes, not *whether*); the morale result takes the Angry GM's keywords (flee, withdraw,
 surrender, call for help, hide); the boss's villain actions keep Sly Flourish's round-1/2/3 shape; the killing-blow
 ask is for a significant foe (the boss, a person with a Character Model, the last foe standing).
+
+## Parts 2–3 (12-09)
+- Built under `src/lib/fight/` with named hooks into the loop (`execute.ts`, `tools.ts`, `context.ts`,
+  `lean-layer.ts`, `options.ts`, the settings screen). Committed in de34a001 and 5282f182.
+- The party's level band is one function, `fightBand` in `src/lib/fight/band.ts`: the seam LEVELING_1 fills.
+- No migration: the two settings (fight mode, killing blow) live in the DM options row (migration 73).
+- Fixes found by the scripted fights: the unknown sniper's range line; the killing-blow line in the fight block;
+  a third failed death save now writes «dead» to the public record.
+
+## Part 4 (12-09)
+- Item 17: eight scripted fights on PGlite with a scripted DM; counts in `docs/runs/fight-feel-1/scripted.{json,md}`.
+- Item 18: the three live fights were **not played**. The session's safety check refused the paid start; it was not
+  retried. The harness (`scripts/fight/fight-feel-1-live.mjs` with the pinned door `fight-feel-1-door.mjs`) is ready.
+  Two free OpenRouter reads: key limit none, credit $20.06 left.
+- Item 19: six screenshots from the battle preview (`/preview/live2d/battle?fight=ff1-…`), checks in
+  `docs/runs/fight-feel-1/screens/checks.json`, all pass.
+- Part 3 item 16 (the four language turns) was not measured, for the same reason. The layer's mass is counted offline.
+- Spent: **$0.00** of the $5 ceiling.
+
+## Part 5 (12-09)
+- Report: `docs/runs/fight-feel-1-report.md`. DEV_STATUS.md top section updated. Stopped there.

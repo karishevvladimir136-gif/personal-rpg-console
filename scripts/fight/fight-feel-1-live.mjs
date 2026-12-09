@@ -7,7 +7,7 @@
 //                rollback after; a death told as a scene).
 // The scene is laid by one free scripted turn (the place, the foes and their stat blocks as a DM would have written
 // them in its prep, the hero's sheet); then the player's lines are played one by one. The player answers what the DM
-// asked: the Roll button on a check the turn ended on, the first option of a reaction it paused for, the killing blow
+// asked: the Roll button on a check the turn ended on, the first option of a reaction it paused for («Reaction: …», as the button sends it), the killing blow
 // after «How do you want to do this?». Nothing else adapts.
 //
 // Money: the paying process is started with the stage's door (scripts/fight/fight-feel-1-door.mjs: OpenRouter pinned
@@ -233,7 +233,7 @@ for (let index = 0; index < maxTurns; index++) {
   const tail = narration.slice(-400);
   const mine = field?.pendingReaction && [c.hero, c.tam].includes(field.pendingReaction.targetId) ? field.pendingReaction : null;
   if (turn.askedCheck) next = { kind: "roll button", line: askAnswerLine(turn.askedCheck) };
-  else if (mine && mine.options.length) next = { kind: "reaction", line: mine.options[0] };
+  else if (mine && mine.options.length) next = { kind: "reaction", line: `Reaction: ${mine.options[0]}` }; // as the battle screen's button sends it
   else if (/how do you want to do (this|it)\??/iu.test(tail)) next = { kind: "killing blow", line: fight.killingBlow };
   else {
     const ended = encounter && encounter.status !== "active";

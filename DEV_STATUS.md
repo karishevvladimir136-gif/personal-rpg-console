@@ -8,6 +8,25 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## FIGHT_FEEL_1 — foes that fight like the exemplar (`claude/fight-feel-1`) — 2026-12-09
+
+Branch `claude/fight-feel-1` from `origin/claude/play-4` at 1e0bb61c. **Owner acceptance pending.** Report:
+`docs/runs/fight-feel-1-report.md`. Progress: `docs/runs/fight-feel-1-progress.md`. Spent **$0.00** of $5.
+
+- **Part 1: done.** What play-4 did in a fight: no single stat block, no morale, contour, target choice, telegraph,
+  objective, clock, reinforcements or villain actions; no wipe detected.
+- **Parts 2–3: done.** New code under `src/lib/fight/`, with named hooks in the loop. Each foe gets a default line
+  (tactic, target, want, break point) that the DM may overrule by saying so. Morale is rolled by the server on events.
+  A boss has villain actions, a plan, a telegraph and a reaction pause. Stakes: a budget from `fightBand` (the seam
+  LEVELING_1 fills), a deadly-factor refusal unless `deliberate`, Saves / Heroic modes, the killing-blow ask. No migration.
+- **Part 4: partial.**
+  - Eight scripted fights on PGlite, counted in `docs/runs/fight-feel-1/scripted.md`.
+  - Six screenshots, 11/11 checks.
+  - **The three live fights and the four language turns were not run.** The session's safety check refused the paid
+    start. The OpenRouter credit was $20.06. The harness is ready.
+- **Gates on the final code:** typecheck 0 errors; lint 0 problems; full suite and build pending.
+- **Next:** the owner's answers to the report's «Needs the owner» — first, the go-ahead (and credit) for the live fights.
+
 ## PLAYTEST_MODEL_1 — a model plays the campaign (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4`, continued from a2b8fe00. **Owner acceptance pending.** Report:
