@@ -1,0 +1,250 @@
+{
+ "variant": "f",
+ "variantWhat": "the owner's instruction in place of the register and voice blocks",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "20230632",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 64966,
+ "narration": "Fog lies low on the stones. The lantern light reaches about ten feet before it turns grey. You crouch at the gap and start to look.\n\nYou read the gap and the stack well enough. You do not get every detail, but you get the main ones.\n\n**The gap.** Three square patches of dry stone sit in the water-side row, each the size of a crate. Fog has wet the stones all around them. That means the crates were there not long ago, and they went after dark. There are no drag marks between the patches and the yard gate. The crates were lifted, not dragged. At the quay edge, right by the middle patch, the stone lip has a fresh pale scrape about two feet long. It runs straight down toward the water. Something heavy went over the edge here, not out through the gate.\n\n**The knot.** The tarpaulin rope has been cut. The cut is clean, done with a sharp blade. Then it was tied again, neatly, so the tarpaulin hangs straight and hides the gap from the office. Whoever did this took the time to make it look untouched. The knot is a tight, flat hitch with a doubled turn. You do not know it. It is not a knot from any book you have read.\n\n**The stack.** Fourteen crates remain. Each one is stencilled *B.C.C.* for the Basin Carrying Company and has a number, and each has a plain brass tag nailed to the corner. You hold the lantern to one tag and stop. The brass has a small stamped mark under the number. It is a circle with a short line through it and three marks beneath, like steps or waves. It was struck deep, not scratched. You have seen the style of mark before, in old guild seals, but not this one. And you have never seen any seal on a common freight tag. You check the next tag. It has the same mark. So does the one after.\n\nThe crates are nailed shut. Something inside the nearest one shifts a little when you lean on it. It sounds like metal packed in straw.\n\nBess has come up beside you. She looks at the knot and does not touch it.\n\n\"That's not a canal knot,\" she says. \"Canal men tie a round turn. That's river. Tide boats.\" She looks at the scrape on the edge, then down at the black water. \"They came in by water. Lifted them straight down into a hull.\"\n\nBehind you, up by the office, Mr Fenn is still standing under the lamp with his arms folded, watching.",
+ "words": 438,
+ "paragraphs": 9,
+ "checks": [
+  {
+   "reason": "Investigation: read the gap, the knot and the stack",
+   "actor": "Aldous Wren",
+   "total": 11,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "925c37ad-7f9a-5270-942e-2c446c28470a": "You read the gap and the stack well enough."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "Fog lies low on the stones. The lantern light reaches about ten feet before it turns grey. You crouch at the gap and start to look.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: read the gap, the knot and the stack\", \"actorRef\": \"10cd4757-7252-5b79-8469-5753d216c670\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1388
+    },
+    {
+     "type": "text",
+     "chars": 131,
+     "text": "Fog lies low on the stones. The lantern light reaches about ten feet before it turns grey. You crouch at the gap and start to look."
+    },
+    {
+     "type": "tool_use",
+     "chars": 199,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "You read the gap and the stack well enough. You do not get every detail, but you get the main ones.\n\n**The gap.** Three square patches of dry stone sit in the water-side row, each the size of a crate. Fog has wet the stones all around them. That means the crates were there not long ago, and they went after dark. There are no drag marks between the patches and the yard gate. The crates were lifted, not dragged. At the quay edge, right by the middle patch, the stone lip has a fresh pale scrape about two feet long. It runs straight down toward the water. Something heavy went over the edge here, not out through the gate.\n\n**The knot.** The tarpaulin rope has been cut. The cut is clean, done with a sharp blade. Then it was tied again, neatly, so the tarpaulin hangs straight and hides the gap from the office. Whoever did this took the time to make it look untouched. The knot is a tight, flat hitch with a doubled turn. You do not know it. It is not a knot from any book you have read.\n\n**The stack.** Fourteen crates remain. Each one is stencilled *B.C.C.* for the Basin Carrying Company and has a number, and each has a plain brass tag nailed to the corner. You hold the lantern to one tag and stop. The brass has a small stamped mark under the number. It is a circle with a short line through it and three marks beneath, like steps or waves. It was struck deep, not scratched. You have seen the style of mark before, in old guild seals, but not this one. And you have never seen any seal on a common freight tag. You check the next tag. It has the same mark. So does the one after.\n\nThe crates are nailed shut. Something inside the nearest one shifts a little when you lean on it. It sounds like metal packed in straw.\n\nBess has come up beside you. She looks at the knot and does not touch it.\n\n\"That's not a canal knot,\" she says. \"Canal men tie a round turn. That's river. Tide boats.\" She looks at the scrape on the edge, then down at the black water. \"They came in by water. Lifted them straight down into a hull.\"\n\nBehind you, up by the office, Mr Fenn is still standing under the lamp with his arms folded, watching.",
+   "calls": [
+    "upsert_place",
+    "item",
+    "item",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Examining the gap, the knot and the stack by lantern\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"10cd4757-7252-5b79-8469-5753d216c670\", \"b683e4c9-d497-544e-b5df-87fd527e3a73\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"missing_crates\"]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 168
+    },
+    {
+     "type": "text",
+     "chars": 2131,
+     "text": "You read the gap and the stack well enough. You do not get every detail, but you get the main ones.\n\n**The gap.** Three square patches of dry stone sit in the water-side row, each the size of a crate. Fog has wet the stones all around them. That means the crates were there not long ago, and they went after dark. There are no drag marks between the patches and the yard gate. The crates were lifted, not dragged. At the quay edge, right by the middle patch, the stone lip has a fresh pale scrape about two feet long. It runs straight down toward the water. Something heavy went over the edge here, not out through the gate.\n\n**The knot.** The tarpaulin rope has been cut. The cut is clean, done with a sharp blade. Then it was tied again, neatly, so the tarpaulin hangs straight and hides the gap fr"
+    },
+    {
+     "type": "tool_use",
+     "chars": 163,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 273,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 173,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 789,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 760,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 446,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 391,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 78,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 206,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "925c37ad-7f9a-5270-942e-2c446c28470a"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.00014,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 49019,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": true,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

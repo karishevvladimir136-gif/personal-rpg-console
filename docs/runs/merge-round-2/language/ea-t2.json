@@ -1,0 +1,434 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "235ec5fc",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 102156,
+ "narration": "The lantern throws a small yellow circle on the wet stones. Fog hangs low over the water and blurs the edge of the light. The gap in the water-side row is wide enough for three crates side by side. The tarpaulin sags into the empty space.",
+ "words": 46,
+ "paragraphs": 1,
+ "checks": [
+  {
+   "reason": "Investigation: read the gap, the knot and the stack by lantern light",
+   "actor": "Aldous Wren",
+   "total": 12,
+   "dc": 10,
+   "success": true
+  }
+ ],
+ "cardLines": {
+  "untold": [
+   "ba3131fb-17a9-5904-9485-4a02c5ed228b"
+  ]
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern throws a small yellow circle on the wet stones. Fog hangs low over the water and blurs the edge of the light. The gap in the water-side row is wide enough for three crates side by side. The tarpaulin sags into the empty space.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: read the gap, the knot and the stack by lantern light\", \"actorRef\": \"82100919-2b0c-5319-816e-e5f250b3e992\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"bonuses\": [{\"source\": \"lantern held low\", \"value\": 1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1784
+    },
+    {
+     "type": "text",
+     "chars": 238,
+     "text": "The lantern throws a small yellow circle on the wet stones. Fog hangs low over the water and blurs the edge of the light. The gap in the water-side row is wide enough for three crates side by side. The tarpaulin sags into the empty space."
+    },
+    {
+     "type": "tool_use",
+     "chars": 268,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "upsert_place",
+    "item",
+    "item",
+    "item",
+    "item",
+    "quest",
+    "quest",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"looking over the gap, the knot and the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"82100919-2b0c-5319-816e-e5f250b3e992\", \"f8078370-7d1b-5cfd-b421-de77e75ebaca\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"missing_crates\"], \"inSight\": [{\"name\": \"crate stack under the tarpaulin\", \"kind\": \"object\", \"bearing\": \"e 5\", \"moving\": false}, {\"name\": \"iron ladder down to the water\", \"kind\": \"object\", \"bearing\": \"n 15\", \"moving\": false}, {\"name\": \"crate with the burned Harrowgate mark\", \"kind\": \"object\", \"bearing\": \"e 5\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1344
+    },
+    {
+     "type": "thinking",
+     "chars": 287
+    },
+    {
+     "type": "tool_use",
+     "chars": 477,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 294,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 283,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 136,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 219,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 143,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 604,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 430,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 263,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 651,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 505,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1035,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 845,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 70,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 493,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, tell the outcome of the roll as text, as asked above, then finish_turn again:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"82100919-2b0c-5319-816e-e5f250b3e992\", \"f8078370-7d1b-5cfd-b421-de77e75ebaca\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"69ef2800-8b7e-52bb-b9e3-9bc6426bb0d3\", \"a4cfcde1-9469-570b-ab13-1112bb59de01\"], \"inSight\": [{\"name\": \"crate stack under the tarpaulin\", \"kind\": \"object\", \"bearing\": \"e 5\", \"moving\": false}, {\"name\": \"iron ladder down to the water\", \"kind\": \"object\", \"bearing\": \"n 15\", \"moving\": false}, {\"name\": \"crate with the burned Harrowgate mark\", \"kind\": \"object\", \"bearing\": \"e 5\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 340
+    },
+    {
+     "type": "thinking",
+     "chars": 186
+    },
+    {
+     "type": "tool_use",
+     "chars": 743,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 479,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 554,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"82100919-2b0c-5319-816e-e5f250b3e992\", \"f8078370-7d1b-5cfd-b421-de77e75ebaca\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"69ef2800-8b7e-52bb-b9e3-9bc6426bb0d3\", \"a4cfcde1-9469-570b-ab13-1112bb59de01\"], \"inSight\": [{\"name\": \"crate stack under the tarpaulin\", \"kind\": \"object\", \"bearing\": \"e 5\", \"moving\": false}, {\"name\": \"iron ladder down to the water\", \"kind\": \"object\", \"bearing\": \"n 15\", \"moving\": false}, {\"name\": \"crate with the burned Harrowgate mark\", \"kind\": \"object\", \"bearing\": \"e 5\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 172
+    },
+    {
+     "type": "thinking",
+     "chars": 256
+    },
+    {
+     "type": "tool_use",
+     "chars": 554,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "ba3131fb-17a9-5904-9485-4a02c5ed228b"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "ba3131fb-17a9-5904-9485-4a02c5ed228b"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  },
+  {
+   "kind": "outcome_asked"
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 1,
+   "costUsd": 0.000062,
+   "undeclared": 0
+  },
+  {
+   "kind": "outcome_untold",
+   "cards": [
+    "ba3131fb-17a9-5904-9485-4a02c5ed228b"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 47342,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

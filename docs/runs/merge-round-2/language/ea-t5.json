@@ -1,0 +1,178 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "235ec5fc",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "failed"
+ ],
+ "status": "failed",
+ "ms": 42117,
+ "narration": "",
+ "words": 0,
+ "paragraphs": 0,
+ "checks": [
+  {
+   "reason": "Acrobatics: dancing wildly on the fog-slick quay without falling",
+   "actor": "Aldous Wren",
+   "total": 4,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous sets the lantern and the ledger swinging and starts to dance on the wet quay stones, boots slapping and greatcoat flying out around him.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Acrobatics: dancing wildly on the fog-slick quay without falling\", \"actorRef\": \"f68d42c0-92b5-5fc2-949c-b394bd358a72\", \"visibility\": \"player\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2455
+    },
+    {
+     "type": "text",
+     "chars": 143,
+     "text": "Aldous sets the lantern and the ledger swinging and starts to dance on the wet quay stones, boots slapping and greatcoat flying out around him."
+    },
+    {
+     "type": "tool_use",
+     "chars": 203,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_character",
+    "upsert_character",
+    "item",
+    "item"
+   ],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 510
+    },
+    {
+     "type": "thinking",
+     "chars": 195
+    },
+    {
+     "type": "tool_use",
+     "chars": 235,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 232,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 264,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 194,
+     "name": "item"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "555e63f8-b538-5799-8f74-6a1764fac410"
+   ],
+   "kind": "checks_resolved"
+  }
+ ],
+ "prompt": {
+  "chars": 48053,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": "configuration",
+ "errors": []
+}

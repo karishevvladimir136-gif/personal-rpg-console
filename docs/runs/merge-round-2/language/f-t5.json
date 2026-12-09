@@ -1,0 +1,271 @@
+{
+ "variant": "f",
+ "variantWhat": "the owner's instruction in place of the register and voice blocks",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "20230632",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 62605,
+ "narration": "The fog swallows most of the lamplight. Aldous lifts the lantern high, tucks the ledger under his arm, and starts to dance on the wet quay stones. He kicks, spins, and stamps his boots. The lantern swings in wide circles and throws yellow light across the bollards and the black water.\n\nThe stones are slick, and the edge of the quay is only a few feet away.\n\nYou lost your footing on the wet stones and fell. The lantern is cracked and out, and the ledger only stayed out of the water because it stopped at the edge.",
+ "words": 98,
+ "paragraphs": 3,
+ "checks": [
+  {
+   "reason": "Keeping your footing: dancing wildly on the wet quay with the lantern and the ledger",
+   "actor": "Aldous Wren",
+   "total": 4,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "ruling": {
+   "947dc311-ea66-5b0c-a5a8-e74ad2dbaa88": {
+    "cost": "a minute of dancing in front of everyone on the quay",
+    "check": "Dexterity, normal: wet stones, nobody standing against you",
+    "ceiling": "you keep your feet, the lantern and the ledger"
+   }
+  },
+  "outcome": {
+   "947dc311-ea66-5b0c-a5a8-e74ad2dbaa88": "You lost your footing on the wet stones and fell."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "The fog swallows most of the lamplight. Aldous lifts the lantern high, tucks the ledger under his arm, and starts to dance on the wet quay stones. He kicks, spins, and stamps his boots. The lantern swings in wide circles and throws yellow light across the bollards and the black water.\n\nThe stones are slick, and the edge of the quay is only a few feet away.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Keeping your footing: dancing wildly on the wet quay with the lantern and the ledger\", \"actorRef\": \"b904f76c-460f-5df5-baca-c85d5a4700c6\", \"visibility\": \"player\", \"difficulty\": \"normal\", \"kind\": \"skill\", \"ruling\": {\"check\":\"Dexterity, normal: wet stones, nobody standing against you\",\"cost\":\"a minute of dancing in front of everyone on the quay\",\"ceiling\":\"you keep your feet, the lantern and the ledger\"}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1232
+    },
+    {
+     "type": "text",
+     "chars": 358,
+     "text": "The fog swallows most of the lamplight. Aldous lifts the lantern high, tucks the ledger under his arm, and starts to dance on the wet quay stones. He kicks, spins, and stamps his boots. The lantern swings in wide circles and throws yellow light across the bollards and the black water.\n\nThe stones are slick, and the edge of the quay is only a few feet away."
+    },
+    {
+     "type": "tool_use",
+     "chars": 424,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "item",
+    "item",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"A wild dance on the quay and a fall\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\"], \"spotlight\": [\"b904f76c-460f-5df5-baca-c85d5a4700c6\", \"39cb1835-f656-5be5-ab79-26b39889c7b6\", \"9e9ffa60-8946-5268-8b11-52926123f603\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"playerLikes\": \"Likes playing silly, impulsive moments in the middle of a serious investigation, just to see how the world reacts.\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 930
+    },
+    {
+     "type": "thinking",
+     "chars": 154
+    },
+    {
+     "type": "tool_use",
+     "chars": 367,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 343,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 384,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 254,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 60,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 328,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "You lost your footing on the wet stones and fell. The lantern is cracked and out, and the ledger only stayed out of the water because it stopped at the edge.",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\"], \"spotlight\": [\"b904f76c-460f-5df5-baca-c85d5a4700c6\", \"39cb1835-f656-5be5-ab79-26b39889c7b6\", \"9e9ffa60-8946-5268-8b11-52926123f603\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"playerLikes\": \"Likes playing silly, impulsive moments in the middle of a serious investigation, just to see how the world reacts.\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 160
+    },
+    {
+     "type": "text",
+     "chars": 157,
+     "text": "You lost your footing on the wet stones and fell. The lantern is cracked and out, and the ledger only stayed out of the water because it stopped at the edge."
+    },
+    {
+     "type": "tool_use",
+     "chars": 328,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "947dc311-ea66-5b0c-a5a8-e74ad2dbaa88"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "947dc311-ea66-5b0c-a5a8-e74ad2dbaa88"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000075,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 49730,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": true,
+  "bessSpeech": true
+ },
+ "failure": null,
+ "errors": []
+}

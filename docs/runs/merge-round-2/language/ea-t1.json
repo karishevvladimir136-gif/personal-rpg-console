@@ -1,0 +1,387 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "235ec5fc",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 90708,
+ "narration": "The lantern throws a small yellow circle on the wet stones. Bess walks a step behind you, her boots loud on the planks. The stack stands at the very edge of the quay. Below it, black water slaps against the piles. You lift the corner of the tarpaulin and look at the knot, then at the gap in the row where three crates should be.\n\nYou look the ground over twice and find nothing that tells you how the crates left. The light is too poor, and too many boots have crossed these stones since six o'clock.",
+ "words": 97,
+ "paragraphs": 2,
+ "checks": [
+  {
+   "reason": "Investigation: reading the gap in the stack and the ground around it by lantern light",
+   "actor": "Aldous Wren",
+   "total": 9,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "885663a4-3c2c-565f-904f-b44334d9689b": "You look the ground over twice and find nothing that tells you how the crates left."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern throws a small yellow circle on the wet stones. Bess walks a step behind you, her boots loud on the planks. The stack stands at the very edge of the quay. Below it, black water slaps against the piles. You lift the corner of the tarpaulin and look at the knot, then at the gap in the row where three crates should be.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Investigation: reading the gap in the stack and the ground around it by lantern light\", \"actorRef\": \"674d33ae-b1fe-59a8-a624-5b3202da1053\", \"visibility\": \"player\", \"skill\": \"Investigation\", \"difficulty\": \"normal\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1314
+    },
+    {
+     "type": "text",
+     "chars": 329,
+     "text": "The lantern throws a small yellow circle on the wet stones. Bess walks a step behind you, her boots loud on the planks. The stack stands at the very edge of the quay. Below it, black water slaps against the piles. You lift the corner of the tarpaulin and look at the knot, then at the gap in the row where three crates should be."
+    },
+    {
+     "type": "tool_use",
+     "chars": 233,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_character",
+    "item",
+    "item",
+    "item",
+    "item",
+    "upsert_place",
+    "upsert_place",
+    "quest",
+    "quest",
+    "note_world",
+    "note_world",
+    "note_character",
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 10, \"reason\": \"Looking over the stack and the gap by lantern light\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\",\"exploration\"], \"spotlight\": [\"391bae0a-a629-529a-ab36-c07d46fb6502\",\"674d33ae-b1fe-59a8-a624-5b3202da1053\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\",\"knot\"], \"inSight\": [{\"name\":\"Mr Fenn at the office door\",\"kind\":\"person\",\"bearing\":\"s 60\",\"moving\":false},{\"name\":\"Black canal water under the quay edge\",\"kind\":\"object\",\"bearing\":\"n 5\",\"moving\":true}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 678
+    },
+    {
+     "type": "thinking",
+     "chars": 192
+    },
+    {
+     "type": "tool_use",
+     "chars": 431,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 226,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 318,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 160,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 153,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 401,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 341,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 479,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 379,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 744,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 480,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 981,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 809,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 77,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 398,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, tell the outcome of the roll as text, as asked above, then finish_turn again:\n- note_character: Bess Coldwater's identity is established and does not change in play.\n- note_character: Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "You look the ground over twice and find nothing that tells you how the crates left. The light is too poor, and too many boots have crossed these stones since six o'clock.",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"mystery\", \"exploration\"], \"spotlight\": [\"391bae0a-a629-529a-ab36-c07d46fb6502\", \"674d33ae-b1fe-59a8-a624-5b3202da1053\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"1172d1ee-49f8-5a86-961e-e39cd0ede83b\", \"c973ad61-f8eb-598c-9488-e1b457e0385f\"], \"inSight\": [{\"name\": \"Mr Fenn at the office door\", \"kind\": \"person\", \"bearing\": \"s 60\", \"moving\": false}, {\"name\": \"Black canal water under the quay edge\", \"kind\": \"object\", \"bearing\": \"n 5\", \"moving\": true}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 244
+    },
+    {
+     "type": "text",
+     "chars": 170,
+     "text": "You look the ground over twice and find nothing that tells you how the crates left. The light is too poor, and too many boots have crossed these stones since six o'clock."
+    },
+    {
+     "type": "tool_use",
+     "chars": 813,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 735,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 460,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "885663a4-3c2c-565f-904f-b44334d9689b"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "885663a4-3c2c-565f-904f-b44334d9689b"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000078,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 47951,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

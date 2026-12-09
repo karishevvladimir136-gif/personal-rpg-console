@@ -1,0 +1,1275 @@
+[
+ {
+  "at": "2026-12-09T00:28:23.715Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 28892,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 1662,
+   "output_tokens_details": {
+    "thinking_tokens": 1066
+   },
+   "cache_creation_input_tokens": 39890,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 39890,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.232706,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.232706,
+    "upstream_inference_prompt_cost": 0.199466,
+    "upstream_inference_completions_cost": 0.03324
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.232706,
+  "priced": "openrouter",
+  "total": 0.232706
+ },
+ {
+  "at": "2026-12-09T00:28:50.755Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 27045,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 1922,
+   "output_tokens_details": {
+    "thinking_tokens": 241
+   },
+   "cache_creation_input_tokens": 1907,
+   "cache_read_input_tokens": 39890,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 1907,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.055961,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.055961,
+    "upstream_inference_prompt_cost": 0.017521,
+    "upstream_inference_completions_cost": 0.03844
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.055961,
+  "priced": "openrouter",
+  "total": 0.288667
+ },
+ {
+  "at": "2026-12-09T00:29:00.198Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 9446,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 598,
+   "output_tokens_details": {
+    "thinking_tokens": 69
+   },
+   "cache_creation_input_tokens": 2543,
+   "cache_read_input_tokens": 41797,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 2543,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0330504,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0330504,
+    "upstream_inference_prompt_cost": 0.0210904,
+    "upstream_inference_completions_cost": 0.01196
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.03305,
+  "priced": "openrouter",
+  "total": 0.321717
+ },
+ {
+  "at": "2026-12-09T00:29:07.489Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 7294,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 448,
+   "output_tokens_details": {
+    "thinking_tokens": 46
+   },
+   "cache_creation_input_tokens": 768,
+   "cache_read_input_tokens": 44340,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 768,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.021684,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.021684,
+    "upstream_inference_prompt_cost": 0.012724,
+    "upstream_inference_completions_cost": 0.00896
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.021684,
+  "priced": "openrouter",
+  "total": 0.343401
+ },
+ {
+  "at": "2026-12-09T00:29:08.045Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "low",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 561,
+  "usage": {
+   "input_tokens": 723,
+   "output_tokens": 30,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 8.73e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 8.73e-05,
+    "upstream_inference_prompt_cost": 7.23e-05,
+    "upstream_inference_completions_cost": 1.5e-05
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 8.7e-05,
+  "priced": "openrouter",
+  "total": 0.343488
+ },
+ {
+  "at": "2026-12-09T00:29:34.013Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 22144,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 1327,
+   "output_tokens_details": {
+    "thinking_tokens": 1077
+   },
+   "cache_creation_input_tokens": 5558,
+   "cache_read_input_tokens": 33905,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 5558,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.061127,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.061127,
+    "upstream_inference_prompt_cost": 0.034587,
+    "upstream_inference_completions_cost": 0.02654
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.061127,
+  "priced": "openrouter",
+  "total": 0.404615
+ },
+ {
+  "at": "2026-12-09T00:30:12.168Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 38160,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 2895,
+   "output_tokens_details": {
+    "thinking_tokens": 58
+   },
+   "cache_creation_input_tokens": 1568,
+   "cache_read_input_tokens": 39463,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 1568,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0736406,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0736406,
+    "upstream_inference_prompt_cost": 0.0157406,
+    "upstream_inference_completions_cost": 0.0579
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.073641,
+  "priced": "openrouter",
+  "total": 0.478256
+ },
+ {
+  "at": "2026-12-09T00:30:13.010Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "low",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 847,
+  "usage": {
+   "input_tokens": 1107,
+   "output_tokens": 58,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0001397,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0001397,
+    "upstream_inference_prompt_cost": 0.0001107,
+    "upstream_inference_completions_cost": 2.9e-05
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.00014,
+  "priced": "openrouter",
+  "total": 0.478396
+ },
+ {
+  "at": "2026-12-09T00:30:37.958Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 20802,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 1406,
+   "output_tokens_details": {
+    "thinking_tokens": 969
+   },
+   "cache_creation_input_tokens": 5700,
+   "cache_read_input_tokens": 34002,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 5700,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0634364,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0634364,
+    "upstream_inference_prompt_cost": 0.0353164,
+    "upstream_inference_completions_cost": 0.02812
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.063436,
+  "priced": "openrouter",
+  "total": 0.541832
+ },
+ {
+  "at": "2026-12-09T00:31:08.997Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 31045,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 2322,
+   "output_tokens_details": {
+    "thinking_tokens": 592
+   },
+   "cache_creation_input_tokens": 1643,
+   "cache_read_input_tokens": 39702,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 1643,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0626034,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0626034,
+    "upstream_inference_prompt_cost": 0.0161634,
+    "upstream_inference_completions_cost": 0.04644
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.062603,
+  "priced": "openrouter",
+  "total": 0.604435
+ },
+ {
+  "at": "2026-12-09T00:31:15.081Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 6089,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 368,
+   "output_tokens_details": {
+    "thinking_tokens": 46
+   },
+   "cache_creation_input_tokens": 2912,
+   "cache_read_input_tokens": 41345,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 2912,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.030197,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.030197,
+    "upstream_inference_prompt_cost": 0.022837,
+    "upstream_inference_completions_cost": 0.00736
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.030197,
+  "priced": "openrouter",
+  "total": 0.634632
+ },
+ {
+  "at": "2026-12-09T00:31:15.646Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "low",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 567,
+  "usage": {
+   "input_tokens": 529,
+   "output_tokens": 45,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 7.54e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 7.54e-05,
+    "upstream_inference_prompt_cost": 5.29e-05,
+    "upstream_inference_completions_cost": 2.25e-05
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 7.5e-05,
+  "priced": "openrouter",
+  "total": 0.634707
+ },
+ {
+  "at": "2026-12-09T00:31:47.709Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 25410,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 1288,
+   "output_tokens_details": {
+    "thinking_tokens": 965
+   },
+   "cache_creation_input_tokens": 42341,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 42341,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.237481,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.237481,
+    "upstream_inference_prompt_cost": 0.211721,
+    "upstream_inference_completions_cost": 0.02576
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.237481,
+  "priced": "openrouter",
+  "total": 0.872188
+ },
+ {
+  "at": "2026-12-09T00:32:34.385Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 46680,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 5127,
+   "output_tokens_details": {
+    "thinking_tokens": 560
+   },
+   "cache_creation_input_tokens": 1536,
+   "cache_read_input_tokens": 42341,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 1536,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.1186962,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.1186962,
+    "upstream_inference_prompt_cost": 0.0161562,
+    "upstream_inference_completions_cost": 0.10254
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.118696,
+  "priced": "openrouter",
+  "total": 0.990884
+ },
+ {
+  "at": "2026-12-09T00:32:46.672Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 12290,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 1354,
+   "output_tokens_details": {
+    "thinking_tokens": 60
+   },
+   "cache_creation_input_tokens": 6836,
+   "cache_read_input_tokens": 43877,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 6836,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0700514,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0700514,
+    "upstream_inference_prompt_cost": 0.0429714,
+    "upstream_inference_completions_cost": 0.02708
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.070051,
+  "priced": "openrouter",
+  "total": 1.060935
+ },
+ {
+  "at": "2026-12-09T00:32:47.391Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "low",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 721,
+  "usage": {
+   "input_tokens": 520,
+   "output_tokens": 52,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 7.8e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 7.8e-05,
+    "upstream_inference_prompt_cost": 5.2e-05,
+    "upstream_inference_completions_cost": 2.6e-05
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 7.8e-05,
+  "priced": "openrouter",
+  "total": 1.061013
+ },
+ {
+  "at": "2026-12-09T00:33:15.262Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 23898,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 1980,
+   "output_tokens_details": {
+    "thinking_tokens": 1648
+   },
+   "cache_creation_input_tokens": 3877,
+   "cache_read_input_tokens": 38069,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 3877,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0666148,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0666148,
+    "upstream_inference_prompt_cost": 0.0270148,
+    "upstream_inference_completions_cost": 0.0396
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.066615,
+  "priced": "openrouter",
+  "total": 1.127628
+ },
+ {
+  "at": "2026-12-09T00:34:09.401Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 54145,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 5888,
+   "output_tokens_details": {
+    "thinking_tokens": 1108
+   },
+   "cache_creation_input_tokens": 2254,
+   "cache_read_input_tokens": 41946,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 2254,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.1374272,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.1374272,
+    "upstream_inference_prompt_cost": 0.0196672,
+    "upstream_inference_completions_cost": 0.11776
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.137427,
+  "priced": "openrouter",
+  "total": 1.265055
+ },
+ {
+  "at": "2026-12-09T00:34:21.303Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 11905,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 1344,
+   "output_tokens_details": {
+    "thinking_tokens": 104
+   },
+   "cache_creation_input_tokens": 7679,
+   "cache_read_input_tokens": 44200,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 7679,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.074131,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.074131,
+    "upstream_inference_prompt_cost": 0.047251,
+    "upstream_inference_completions_cost": 0.02688
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.074131,
+  "priced": "openrouter",
+  "total": 1.339186
+ },
+ {
+  "at": "2026-12-09T00:34:28.947Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 7647,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 865,
+   "output_tokens_details": {
+    "thinking_tokens": 52
+   },
+   "cache_creation_input_tokens": 1657,
+   "cache_read_input_tokens": 51879,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 1657,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0359768,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0359768,
+    "upstream_inference_prompt_cost": 0.0186768,
+    "upstream_inference_completions_cost": 0.0173
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.035977,
+  "priced": "openrouter",
+  "total": 1.375163
+ },
+ {
+  "at": "2026-12-09T00:34:29.541Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "low",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 596,
+  "usage": {
+   "input_tokens": 449,
+   "output_tokens": 35,
+   "output_tokens_details": {
+    "thinking_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 6.24e-05,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 6.24e-05,
+    "upstream_inference_prompt_cost": 4.49e-05,
+    "upstream_inference_completions_cost": 1.75e-05
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 6.2e-05,
+  "priced": "openrouter",
+  "total": 1.375225
+ },
+ {
+  "at": "2026-12-09T00:34:56.772Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 23346,
+  "usage": {
+   "input_tokens": 4,
+   "output_tokens": 2015,
+   "output_tokens_details": {
+    "thinking_tokens": 1749
+   },
+   "cache_creation_input_tokens": 4022,
+   "cache_read_input_tokens": 38166,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 4022,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0680592,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0680592,
+    "upstream_inference_prompt_cost": 0.0277592,
+    "upstream_inference_completions_cost": 0.0403
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.068059,
+  "priced": "openrouter",
+  "total": 1.443284
+ },
+ {
+  "at": "2026-12-09T00:35:11.741Z",
+  "door": "openrouter.ai",
+  "endpoint": "/api/v1/messages",
+  "refused": true,
+  "usd": 0,
+  "note": "guard: 1.4433 \u2265 1.4",
+  "total": 1.443284
+ },
+ {
+  "at": "2026-12-09T00:35:11.785Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-opus-5.5",
+  "stream": true,
+  "effort": "high",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "cache5m": true,
+  "ms": 15020,
+  "usage": {
+   "input_tokens": 2,
+   "output_tokens": 1434,
+   "output_tokens_details": {
+    "thinking_tokens": 216
+   },
+   "cache_creation_input_tokens": 2239,
+   "cache_read_input_tokens": 42188,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 2239,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0483206,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0483206,
+    "upstream_inference_prompt_cost": 0.0196406,
+    "upstream_inference_completions_cost": 0.02868
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.048321,
+  "priced": "openrouter",
+  "total": 1.491605
+ },
+ {
+  "at": "2026-12-09T00:35:15.395Z",
+  "door": "openrouter.ai",
+  "endpoint": "/api/v1/messages",
+  "refused": true,
+  "usd": 0,
+  "note": "guard: 1.4916 \u2265 1.4",
+  "total": 1.491605
+ },
+ {
+  "at": "2026-12-09T00:35:57.392Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "medium",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "ms": 7502,
+  "usage": {
+   "input_tokens": 1832,
+   "output_tokens": 1690,
+   "output_tokens_details": {
+    "thinking_tokens": 1222
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0010282,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0010282,
+    "upstream_inference_prompt_cost": 0.0001832,
+    "upstream_inference_completions_cost": 0.000845
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.001028,
+  "priced": "openrouter",
+  "total": 1.492633
+ },
+ {
+  "at": "2026-12-09T00:36:04.198Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "medium",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "ms": 6802,
+  "usage": {
+   "input_tokens": 1754,
+   "output_tokens": 1114,
+   "output_tokens_details": {
+    "thinking_tokens": 925
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0007324,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0007324,
+    "upstream_inference_prompt_cost": 0.0001754,
+    "upstream_inference_completions_cost": 0.000557
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.000732,
+  "priced": "openrouter",
+  "total": 1.493365
+ },
+ {
+  "at": "2026-12-09T00:36:16.234Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "medium",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "ms": 12032,
+  "usage": {
+   "input_tokens": 2035,
+   "output_tokens": 2445,
+   "output_tokens_details": {
+    "thinking_tokens": 2035
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.001426,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.001426,
+    "upstream_inference_prompt_cost": 0.0002035,
+    "upstream_inference_completions_cost": 0.0012225
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.001426,
+  "priced": "openrouter",
+  "total": 1.494791
+ },
+ {
+  "at": "2026-12-09T00:36:34.044Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "medium",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "ms": 17807,
+  "usage": {
+   "input_tokens": 2420,
+   "output_tokens": 4546,
+   "output_tokens_details": {
+    "thinking_tokens": 3475
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.002515,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.002515,
+    "upstream_inference_prompt_cost": 0.000242,
+    "upstream_inference_completions_cost": 0.002273
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.002515,
+  "priced": "openrouter",
+  "total": 1.497306
+ },
+ {
+  "at": "2026-12-09T00:36:40.378Z",
+  "door": "openrouter",
+  "endpoint": "/api/v1/messages",
+  "model": "anthropic/claude-haiku-5.5",
+  "stream": false,
+  "effort": "medium",
+  "pinned": {
+   "order": [
+    "anthropic"
+   ],
+   "allow_fallbacks": false
+  },
+  "status": 200,
+  "ms": 6331,
+  "usage": {
+   "input_tokens": 1849,
+   "output_tokens": 1426,
+   "output_tokens_details": {
+    "thinking_tokens": 905
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.0008979,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.0008979,
+    "upstream_inference_prompt_cost": 0.0001849,
+    "upstream_inference_completions_cost": 0.000713
+   }
+  },
+  "provider": "Anthropic",
+  "usd": 0.000898,
+  "priced": "openrouter",
+  "total": 1.498204
+ }
+]

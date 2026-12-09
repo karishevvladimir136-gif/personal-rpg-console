@@ -1,0 +1,10 @@
+{
+ "about": "MERGE_ROUND_2 Part 3: the stage's own reading of lines 4-6 (fragments in speech, invented or period idiom, dialect) for the rows run here, counted as MERGE_ROUND_1 counted them (an elliptical line such as «The ledger, sir.» or «Which one?» counts; a whole short sentence such as «That's river.» does not). null = nobody speaks. ea t5 and ea tc were stopped by the Part 3 guard and have no narration.",
+ "rows": {
+  "f-t1": { "speech": [], "idiom": 0, "dialect": 0 },
+  "f-t2": { "speech": ["Tide boats.", "Lifted them straight down into a hull."], "idiom": 0, "dialect": 0 },
+  "f-t5": { "speech": null, "idiom": 0, "dialect": 0 },
+  "ea-t1": { "speech": null, "idiom": 0, "dialect": 0 },
+  "ea-t2": { "speech": null, "idiom": 0, "dialect": 0 }
+ }
+}

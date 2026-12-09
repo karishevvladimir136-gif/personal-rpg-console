@@ -1,0 +1,49 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "235ec5fc",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": null,
+ "statuses": [
+  "failed"
+ ],
+ "status": "failed",
+ "ms": 3621,
+ "narration": "",
+ "words": 0,
+ "paragraphs": 0,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "calls": [],
+ "transcript": [],
+ "diagnostics": [],
+ "prompt": {
+  "chars": 41211,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": "configuration",
+ "errors": []
+}

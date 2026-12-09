@@ -1,0 +1,25 @@
+{
+ "measured": "2026-12-09",
+ "by": "derived at $0 (the Part 3 cap left no room for the Haiku count): each part of the ea t1 request (scripts/eval/fix-play-1-language.mjs --requests) at the tokens per character MERGE_ROUND_1 measured for (e) on the same parts — layer-1 0.32194, tools + campaign 0.40978, the story 0.45900 (e t1 whole 39,937 by the Opus call minus its mass 33,579). Check: the derived whole is 42363 against 42345 the ea t1 Opus call counted itself (cache write 42,341 + input 4).",
+ "rows": [
+  {
+   "variant": "ea",
+   "dump": "ea-t1.request.json (not kept in the repo: the request body of a paid run)",
+   "massTokens": 37488,
+   "layerOneTokens": 11884,
+   "toolsAndCampaignTokens": 25604,
+   "derived": true,
+   "chars": {
+    "layerOne": 36914,
+    "campaign": 587,
+    "tools": 61895
+   }
+  }
+ ],
+ "whole": {
+  "variant": "ea",
+  "derivedTokens": 42363,
+  "opusTokens": 42345
+ },
+ "f": "(f) on play-3 sends the same request parts, character for character, as MERGE_ROUND_1 measured (layer-1 35,312, campaign 587, tools 53,647): its mass row stands."
+}
