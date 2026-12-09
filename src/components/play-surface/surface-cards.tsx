@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
-import { useCopy, useSubjectImage } from "../registry/primitives";
+import { useCopy, useSubjectImage, type SubjectRef } from "../registry/primitives";
 import { DieRoll, useTumble } from "../dice/die-roll";
 import { DifficultyBlock } from "../gameplay-dice";
 import type { ChangeCardData, DamageCardData, Fresh, RollCardData, TurnCard, Verdict } from "./turn-cards";
@@ -141,7 +141,16 @@ export function DamageCard({ card, accent }: { card: DamageCardData; accent?: st
 /** What a change card's undo does, when the record allows one (a thing's last revision). */
 export type ChangeUndo = { label: string; run: () => void; busy?: boolean };
 
-export function ChangeCard({ card, undo }: { card: ChangeCardData; undo?: ChangeUndo | null }) {
+/** LOOT_1 item 12: the thing's own picture beside a «gained» line, when the item has one (nothing otherwise). */
+function ChangeThumb({ subject }: { subject: SubjectRef }) {
+  const image = useSubjectImage(subject);
+  if (!image.url) return null;
+  // Accepted, short-lived authenticated URLs; next/image cannot proxy them (as the inventory's own cells).
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img className={k.changeThumb} src={image.url} alt="" data-testid="change-thumb" />;
+}
+
+export function ChangeCard({ card, undo, thumb }: { card: ChangeCardData; undo?: ChangeUndo | null; thumb?: SubjectRef | null }) {
   const c = useCopy();
   const mark = { gained: "+", lost: "−", hurt: "♥", healed: "♥", changed: "•", pending: "…" }[card.tone];
   const word = { gained: c("получено", "gained"), lost: c("потеряно", "lost"), hurt: c("ранен", "hurt"), healed: c("лечение", "healed"),
@@ -149,6 +158,7 @@ export function ChangeCard({ card, undo }: { card: ChangeCardData; undo?: Change
   return (
     <div className={k.change} data-testid="change-card" data-tone={card.tone}>
       <span className={k.changeMark} aria-label={word}>{mark}</span>
+      {thumb && <ChangeThumb subject={thumb} />}
       <span className={k.changeText}>
         {card.tone === "pending" && <small className={k.pendingWord}>{c("ещё не записано", "not recorded yet")}</small>}
         {card.text}
@@ -159,7 +169,8 @@ export function ChangeCard({ card, undo }: { card: ChangeCardData; undo?: Change
 }
 
 /** MERGE_PLAY_2B amendment 12: the turn's record changes as one collapsed line «3 changes» that opens into their cards. */
-export function ChangesCard({ cards, undoOf }: { cards: readonly ChangeCardData[]; undoOf?: (card: ChangeCardData) => ChangeUndo | null }) {
+export function ChangesCard({ cards, undoOf, thumbOf }: { cards: readonly ChangeCardData[]; undoOf?: (card: ChangeCardData) => ChangeUndo | null;
+  thumbOf?: (card: ChangeCardData) => SubjectRef | null }) {
   const c = useCopy();
   const [open, setOpen] = useState(false);
   if (!cards.length) return null;
@@ -173,7 +184,7 @@ export function ChangesCard({ cards, undoOf }: { cards: readonly ChangeCardData[
         {pending > 0 && <small className={k.pendingWord}>{c(`${pending} ещё не записано`, `${pending} not recorded yet`)}</small>}
         <span aria-hidden="true">{open ? "▴" : "▾"}</span>
       </button>
-      {open && <div className={k.changesList}>{cards.map((card) => <ChangeCard key={card.key} card={card} undo={undoOf?.(card) ?? null} />)}</div>}
+      {open && <div className={k.changesList}>{cards.map((card) => <ChangeCard key={card.key} card={card} undo={undoOf?.(card) ?? null} thumb={thumbOf?.(card) ?? null} />)}</div>}
     </div>
   );
 }
@@ -190,8 +201,8 @@ const plural = (n: number, one: string, few: string, many: string) => {
 
 /** The cards of the latest turn at the picture's edge, in the record's order (the record changes gathered into one
  * changes card at the end); folded by the reader for this turn. */
-export function SurfaceCards({ cards, accent, sides, onClose, undoOf }: { cards: readonly TurnCard[]; accent?: string | null; sides?: CardSides; onClose?: () => void;
-  undoOf?: (card: ChangeCardData) => ChangeUndo | null }) {
+export function SurfaceCards({ cards, accent, sides, onClose, undoOf, thumbOf }: { cards: readonly TurnCard[]; accent?: string | null; sides?: CardSides; onClose?: () => void;
+  undoOf?: (card: ChangeCardData) => ChangeUndo | null; thumbOf?: (card: ChangeCardData) => SubjectRef | null }) {
   const c = useCopy();
   if (!cards.length) return null;
   const changes = cards.filter((card): card is ChangeCardData => card.kind === "change");
@@ -206,7 +217,7 @@ export function SurfaceCards({ cards, accent, sides, onClose, undoOf }: { cards:
           case "change": return null;
         }
       })}
-      <ChangesCard cards={changes} undoOf={undoOf} />
+      <ChangesCard cards={changes} undoOf={undoOf} thumbOf={thumbOf} />
     </div>
   );
 }

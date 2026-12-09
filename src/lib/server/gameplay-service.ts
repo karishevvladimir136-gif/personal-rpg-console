@@ -38,6 +38,8 @@ import { scheduleFightFold } from "./note-fold";
 import { scheduleBattleBackground } from "../live2d/server/battle-schedule";
 import { scheduleThingStates } from "../live2d/server/thing-schedule";
 import { readDungeon, saveDungeonTurn } from "../live2d/dungeon/server/store";
+import { readLoot, saveLoot } from "../loot/server/store";
+import { scheduleLevelSeeding, scheduleSettlementSeeding } from "../loot/server/schedule";
 import { markBoostUsed, readDmSettings, type DmSettings } from "./dm-settings";
 import { dossierService } from "./dossier";
 import { digestOnEntry, entryCheckDue } from "./session-digest";
@@ -173,9 +175,20 @@ function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: Su
     pinCorrection: async (text) => (await dossierService(ownerId, campaignId)).pin(text),
     // DUNGEON_1: the dungeon levels and explorations, read after the claim; saved first after the commit.
     dungeon: () => readDungeon(ownerId, campaignId),
-    afterCommit: async ({ operationId, playerLikes, ownerRule, combatEnded, combatStarted, thingChanges, dungeon, boostUsed, playMinutes, input, source, narration }) => {
+    // LOOT_1: the ledger, read after the claim; a settlement the town seed has seeded is seeded with loot off the turn's path.
+    loot: async (source) => {
+      const base = await readLoot(ownerId, campaignId);
+      if (!fakeDmModelEnabled() && anthropicApiKey()) scheduleSettlementSeeding(ownerId, campaignId, anthropicApiKey(), (await settings().catch(() => null))?.dmTurn?.modelId ?? null, source, base.ledger);
+      return base;
+    },
+    afterCommit: async ({ operationId, playerLikes, ownerRule, combatEnded, combatStarted, thingChanges, dungeon, loot, boostUsed, playMinutes, input, source, narration }) => {
       if (dungeon) await saveDungeonTurn(ownerId, campaignId, operationId, dungeon.before, dungeon.after)
         .catch((error) => console.info(JSON.stringify({ event: "dungeon_save_failed", campaignId, operationId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })));
+      // LOOT_1: the ledger the turn changed (found, taken, told, woken, seeded on the spot); a level the turn laid is seeded.
+      if (loot) await saveLoot(ownerId, campaignId, operationId, loot.before, loot.after)
+        .catch((error) => console.info(JSON.stringify({ event: "loot_save_failed", campaignId, operationId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })));
+      if (dungeon && source && !fakeDmModelEnabled() && anthropicApiKey())
+        scheduleLevelSeeding(ownerId, campaignId, anthropicApiKey(), (await settings().catch(() => null))?.dmTurn?.modelId ?? null, source, dungeon.after.levels);
       // Polish 3 §4: the state before this turn, with the campaign's rules of the moment, for the replay tool (never fails the turn).
       if (source && input) {
         const current = await settings().catch(() => null);

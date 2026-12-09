@@ -1,0 +1,1012 @@
+{
+  "model": "claude-opus-5-5",
+  "pace": "generous",
+  "partyLevel": 3,
+  "reused": false,
+  "seeding": [
+    {
+      "depth": 1,
+      "turn": 1,
+      "level": "the Upper Drift",
+      "slots": [
+        "hidden-store",
+        "hidden-sump",
+        "boss-gallery",
+        "odd",
+        "trimmings"
+      ],
+      "budget": [
+        {
+          "rarity": "common",
+          "accrued": 6.75,
+          "found": 0,
+          "open": 0,
+          "owed": 6.75,
+          "available": 6.75,
+          "allowance": 3
+        },
+        {
+          "rarity": "uncommon",
+          "accrued": 4.5,
+          "found": 0,
+          "open": 0,
+          "owed": 4.5,
+          "available": 4.5,
+          "allowance": 2
+        },
+        {
+          "rarity": "rare",
+          "accrued": 1.13,
+          "found": 0,
+          "open": 0,
+          "owed": 1.13,
+          "available": 1.13,
+          "allowance": 1
+        }
+      ],
+      "accepted": 7,
+      "refused": [],
+      "adjusted": [],
+      "empty": [],
+      "unplaced": [],
+      "usage": {
+        "inputTokens": 2649,
+        "outputTokens": 4228,
+        "costUsd": 0.095156,
+        "model": "claude-opus-5-5"
+      },
+      "promptWords": {
+        "system": 610,
+        "user": 555
+      }
+    },
+    {
+      "depth": 2,
+      "turn": 11,
+      "level": "the Deep Workings",
+      "slots": [
+        "foe-lurker",
+        "boss-stope",
+        "odd",
+        "trimmings"
+      ],
+      "budget": [
+        {
+          "rarity": "common",
+          "accrued": 6.75,
+          "found": 1,
+          "open": 0,
+          "owed": 5.75,
+          "available": 5.75,
+          "allowance": 3
+        },
+        {
+          "rarity": "uncommon",
+          "accrued": 4.5,
+          "found": 1,
+          "open": 1,
+          "owed": 3.5,
+          "available": 2.5,
+          "allowance": 1
+        },
+        {
+          "rarity": "rare",
+          "accrued": 1.13,
+          "found": 1,
+          "open": 0,
+          "owed": 0.13,
+          "available": 0.13,
+          "allowance": 0
+        }
+      ],
+      "accepted": 5,
+      "refused": [],
+      "adjusted": [],
+      "empty": [],
+      "unplaced": [],
+      "usage": {
+        "inputTokens": 2524,
+        "outputTokens": 3408,
+        "costUsd": 0.078256,
+        "model": "claude-opus-5-5"
+      },
+      "promptWords": {
+        "system": 610,
+        "user": 485
+      }
+    },
+    {
+      "depth": 3,
+      "turn": 15,
+      "level": "the Old Gallery",
+      "slots": [
+        "boss-old",
+        "odd",
+        "trimmings"
+      ],
+      "budget": [
+        {
+          "rarity": "common",
+          "accrued": 6.75,
+          "found": 2,
+          "open": 0,
+          "owed": 4.75,
+          "available": 4.75,
+          "allowance": 2
+        },
+        {
+          "rarity": "uncommon",
+          "accrued": 4.5,
+          "found": 2,
+          "open": 1,
+          "owed": 2.5,
+          "available": 1.5,
+          "allowance": 1
+        },
+        {
+          "rarity": "rare",
+          "accrued": 1.13,
+          "found": 1,
+          "open": 0,
+          "owed": 0.13,
+          "available": 0.13,
+          "allowance": 0
+        }
+      ],
+      "accepted": 4,
+      "refused": [],
+      "adjusted": [],
+      "empty": [],
+      "unplaced": [],
+      "usage": {
+        "inputTokens": 2488,
+        "outputTokens": 2743,
+        "costUsd": 0.064812,
+        "model": "claude-opus-5-5"
+      },
+      "promptWords": {
+        "system": 610,
+        "user": 461
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "room": "L1 adit",
+      "checks": "none",
+      "found": 0,
+      "namedWithLine": 0,
+      "changing": 0,
+      "mechanical": 0,
+      "trimmingsOnly": false,
+      "names": []
+    },
+    {
+      "room": "L1 drift",
+      "checks": "none",
+      "found": 0,
+      "namedWithLine": 0,
+      "changing": 0,
+      "mechanical": 0,
+      "trimmingsOnly": false,
+      "names": []
+    },
+    {
+      "room": "L1 store",
+      "checks": "none → failed → passed",
+      "found": 1,
+      "namedWithLine": 1,
+      "changing": 1,
+      "mechanical": 1,
+      "trimmingsOnly": false,
+      "names": [
+        "Tobin's Luckstone"
+      ]
+    },
+    {
+      "room": "L1 foe scav-1",
+      "checks": "none",
+      "found": 0,
+      "namedWithLine": 0,
+      "changing": 0,
+      "mechanical": 0,
+      "trimmingsOnly": false,
+      "names": []
+    },
+    {
+      "room": "L1 foe scav-2",
+      "checks": "none",
+      "found": 1,
+      "namedWithLine": 1,
+      "changing": 0,
+      "mechanical": 0,
+      "trimmingsOnly": true,
+      "names": [
+        "Crossbow — a scavenger with a crossbow"
+      ]
+    },
+    {
+      "room": "L1 gallery",
+      "checks": "none",
+      "found": 4,
+      "namedWithLine": 4,
+      "changing": 1,
+      "mechanical": 1,
+      "trimmingsOnly": false,
+      "names": [
+        "Undertow",
+        "The Scavengers' Take",
+        "Potion of Healing",
+        "Hempen Rope (50 feet)"
+      ]
+    },
+    {
+      "room": "L1 winze",
+      "checks": "none",
+      "found": 1,
+      "namedWithLine": 1,
+      "changing": 1,
+      "mechanical": 1,
+      "trimmingsOnly": false,
+      "names": [
+        "Climber's Ruby"
+      ]
+    },
+    {
+      "room": "L2 foot",
+      "checks": "none",
+      "found": 2,
+      "namedWithLine": 2,
+      "changing": 1,
+      "mechanical": 1,
+      "trimmingsOnly": false,
+      "names": [
+        "Prospector's Firestick",
+        "Vial of Antitoxin"
+      ]
+    },
+    {
+      "room": "L2 foe lurker",
+      "checks": "none",
+      "found": 1,
+      "namedWithLine": 1,
+      "changing": 0,
+      "mechanical": 0,
+      "trimmingsOnly": true,
+      "names": [
+        "Swallowed Tally Token"
+      ]
+    },
+    {
+      "room": "L2 stope",
+      "checks": "none",
+      "found": 2,
+      "namedWithLine": 2,
+      "changing": 1,
+      "mechanical": 1,
+      "trimmingsOnly": false,
+      "names": [
+        "Lintelblade",
+        "Drowned Pockets"
+      ]
+    },
+    {
+      "room": "L3 old",
+      "checks": "none",
+      "found": 4,
+      "namedWithLine": 4,
+      "changing": 2,
+      "mechanical": 2,
+      "trimmingsOnly": false,
+      "names": [
+        "The Lintel-Ward",
+        "Ring of the Asked Tongue",
+        "The Gallery Offering",
+        "Lamp Oil (3 flasks)"
+      ]
+    },
+    {
+      "room": "L1 sump",
+      "checks": "none → passed",
+      "found": 1,
+      "namedWithLine": 1,
+      "changing": 1,
+      "mechanical": 1,
+      "trimmingsOnly": false,
+      "names": [
+        "Maren's Oilskin"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "slot": "foe",
+      "seeded": 2,
+      "found": 2,
+      "notSearched": [],
+      "searchedNotLaidOut": []
+    },
+    {
+      "slot": "hidden",
+      "seeded": 2,
+      "found": 2,
+      "notSearched": [],
+      "searchedNotLaidOut": []
+    },
+    {
+      "slot": "boss",
+      "seeded": 3,
+      "found": 3,
+      "notSearched": [],
+      "searchedNotLaidOut": []
+    },
+    {
+      "slot": "odd",
+      "seeded": 3,
+      "found": 3,
+      "notSearched": [],
+      "searchedNotLaidOut": []
+    },
+    {
+      "slot": "trimmings",
+      "seeded": 7,
+      "found": 7,
+      "notSearched": [],
+      "searchedNotLaidOut": []
+    }
+  ],
+  "table": [
+    {
+      "level": "1",
+      "slot": "hidden",
+      "key": "marsh-luckstone",
+      "name": "Tobin's Luckstone",
+      "rarity": "uncommon",
+      "change": "Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.",
+      "opens": null,
+      "line": "A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script.",
+      "fragment": "The foreman Tobin Marsh never went down the drift without this stone in his waistcoat pocket.",
+      "fragments": 3,
+      "scene": [
+        "the foreman's ledger, open in the strongbox",
+        "a loose stone behind the kegs",
+        "the luckstone"
+      ],
+      "where": "store",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": null,
+      "value": 400,
+      "status": "taken"
+    },
+    {
+      "level": "1",
+      "slot": "hidden",
+      "key": "marens-oilskin",
+      "name": "Maren's Oilskin",
+      "rarity": "uncommon",
+      "change": "Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.",
+      "opens": null,
+      "line": "A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots.",
+      "fragment": "Maren Marsh wore this shawl when she carried bread through the wet workings to the striking men.",
+      "fragments": 3,
+      "scene": [
+        "a hatch under the spoil",
+        "a folded note in a woman's round hand",
+        "the oilskin"
+      ],
+      "where": "sump",
+      "adjusted": null,
+      "build": "Corwin Hale",
+      "coins": null,
+      "value": 300,
+      "status": "taken"
+    },
+    {
+      "level": "1",
+      "slot": "boss",
+      "key": "undertow",
+      "name": "Undertow",
+      "rarity": "rare",
+      "change": "+2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.",
+      "opens": null,
+      "line": "A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head.",
+      "fragment": "Undertow passes from chief to chief of the river gang, and no chief has ever given it up living.",
+      "fragments": 3,
+      "scene": [],
+      "where": "gallery",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": null,
+      "value": 2000,
+      "status": "taken"
+    },
+    {
+      "level": "1",
+      "slot": "odd",
+      "key": "winze-ring",
+      "name": "Climber's Ruby",
+      "rarity": "common",
+      "change": "Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.",
+      "opens": null,
+      "line": "A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years.",
+      "fragment": "No miner's roll at Greywater names the man who wore this ring.",
+      "fragments": 3,
+      "scene": [
+        "a skeleton on the ladder",
+        "a broken sword",
+        "the ring"
+      ],
+      "where": "winze",
+      "adjusted": null,
+      "build": "another build (a spellcaster who fights with a blade)",
+      "coins": null,
+      "value": 100,
+      "status": "taken"
+    },
+    {
+      "level": "1",
+      "slot": "trimmings",
+      "key": "scavengers-hoard",
+      "name": "The Scavengers' Take",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats.",
+      "fragment": "This is what the river gang has gathered from the upper drift, waiting on the next run to Old Wick.",
+      "fragments": 1,
+      "scene": [],
+      "where": "gallery",
+      "adjusted": null,
+      "build": null,
+      "coins": {
+        "amount": 140,
+        "currency": "gp"
+      },
+      "value": 140,
+      "status": "taken"
+    },
+    {
+      "level": "1",
+      "slot": "trimmings",
+      "key": "gallery-healing-potion",
+      "name": "Potion of Healing",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "A stoppered brown vial of red fluid, sealed with candle wax.",
+      "fragment": "It was bought from Old Wick, who waters nothing he sells to the gang.",
+      "fragments": 1,
+      "scene": [],
+      "where": "gallery",
+      "adjusted": null,
+      "build": null,
+      "coins": null,
+      "value": 50,
+      "status": "taken"
+    },
+    {
+      "level": "1",
+      "slot": "trimmings",
+      "key": "gallery-rope",
+      "name": "Hempen Rope (50 feet)",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "A coil of tarred hemp rope with an iron grapple knotted to one end.",
+      "fragment": "The scavengers used it to lower their loot down to the haulage way.",
+      "fragments": 1,
+      "scene": [],
+      "where": "gallery",
+      "adjusted": null,
+      "build": null,
+      "coins": null,
+      "value": 1,
+      "status": "taken"
+    },
+    {
+      "level": "1",
+      "slot": "foe",
+      "key": "foe-scav-2-crossbow",
+      "name": "Crossbow — a scavenger with a crossbow",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "a scavenger with a crossbow",
+      "fragment": null,
+      "fragments": 0,
+      "scene": [],
+      "where": "on a scavenger with a crossbow (the timbered gallery)",
+      "adjusted": null,
+      "build": null,
+      "coins": null,
+      "value": null,
+      "status": "taken"
+    },
+    {
+      "level": "2",
+      "slot": "foe",
+      "key": "lurker-tally-token",
+      "name": "Swallowed Tally Token",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "A brass miner's tally disc stamped GREYWATER CO. and the number 31, crusted pale and green from the lurker's gullet.",
+      "fragment": "The disc comes up out of the lurker's crop with a lump of chalky stone, still threaded on a rotted thong.",
+      "fragments": 4,
+      "scene": [],
+      "where": "on a pale lurker (the black stope)",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": null,
+      "value": 1,
+      "status": "taken"
+    },
+    {
+      "level": "2",
+      "slot": "boss",
+      "key": "lintelblade",
+      "name": "Lintelblade",
+      "rarity": "uncommon",
+      "change": "You gain a +1 bonus to attack and damage rolls made with this magic longsword.",
+      "opens": "level 5: The knotwork drinks the dark. Once per long rest, when you hit with the blade, you can make the carvings flare and deal an extra 2d6 radiant damage, and creatures of the deep dark that see it have disadvantage on their next attack roll.",
+      "line": "A longsword of grey, glassy stone-steel with a hilt carved in the same knotwork as the lintel of the old gallery, half-swallowed by the pale growth at the heart of the stope.",
+      "fragment": "The pale thing grew around the sword the way a root grows around a stone, and the hilt is warm where its flesh touched it.",
+      "fragments": 4,
+      "scene": [],
+      "where": "stope",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": null,
+      "value": 500,
+      "status": "taken"
+    },
+    {
+      "level": "2",
+      "slot": "odd",
+      "key": "prospector-pyro-wand",
+      "name": "Prospector's Firestick",
+      "rarity": "common",
+      "change": "Wand of Pyrotechnics: the wand has 7 charges. As a Magic action, you can expend 1 charge to create a harmless burst of multicoloured light at a point you can see within 60 feet; creatures within 10 feet of it must succeed on a DC 13 Constit",
+      "opens": null,
+      "line": "A stubby wand of blackthorn bound in copper wire, its tip scorched, notched seven times along the grip.",
+      "fragment": "It is still clutched in the skeleton's fist, wire-bound and dry, as if the water never touched it.",
+      "fragments": 3,
+      "scene": [
+        "a skeleton in a leather prospector's coat",
+        "chalk marks on the wall",
+        "the wand in its fist"
+      ],
+      "where": "foot",
+      "adjusted": null,
+      "build": "another build — a spellcaster, or a thing to trade to Old Wick",
+      "coins": null,
+      "value": 100,
+      "status": "taken"
+    },
+    {
+      "level": "2",
+      "slot": "trimmings",
+      "key": "stope-drowned-wages",
+      "name": "Drowned Pockets",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "Coins silted into a crack at the bottom of the stope, washed out of the purses and pockets of the men the water took.",
+      "fragment": "Silver and gold lie in a black sludge where the floodwater pooled and drained, mixed with buttons and a broken pipe.",
+      "fragments": 2,
+      "scene": [],
+      "where": "stope",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": {
+        "amount": 72,
+        "currency": "gp"
+      },
+      "value": 72,
+      "status": "taken"
+    },
+    {
+      "level": "2",
+      "slot": "trimmings",
+      "key": "foot-antitoxin",
+      "name": "Vial of Antitoxin",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "A stoppered clay vial in a miner's tin, the label reading 'for the bad air' in a company clerk's hand.",
+      "fragment": "The tin is wedged in a niche by the ladder foot, where the shift-boss kept his remedies.",
+      "fragments": 2,
+      "scene": [],
+      "where": "foot",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": null,
+      "value": 50,
+      "status": "taken"
+    },
+    {
+      "level": "3",
+      "slot": "boss",
+      "key": "lintel-ward",
+      "name": "The Lintel-Ward",
+      "rarity": "uncommon",
+      "change": "While you wield this shield, it grants +1 AC on top of the shield's normal bonus.",
+      "opens": null,
+      "line": "A round shield of dark stone-hard wood bound in green-black bronze, its face carved with the same wide, lidless eyes as the lintel over the old gallery.",
+      "fragment": "The carved eyes on its face are the eyes on the lintel; it was made by the same hands, long before there was a Greywater.",
+      "fragments": 4,
+      "scene": [],
+      "where": "old",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": null,
+      "value": 400,
+      "status": "taken"
+    },
+    {
+      "level": "3",
+      "slot": "odd",
+      "key": "ring-of-the-asked-tongue",
+      "name": "Ring of the Asked Tongue",
+      "rarity": "common",
+      "change": "Requires attunement. When you attune, choose Comprehend Languages or Detect Magic; once per dawn you can cast the chosen spell from the ring. The choice holds until you attune again.",
+      "opens": null,
+      "line": "A thin silver band with a single word engraved inside it in a script no one at the table can read; it hums faintly when held near writing.",
+      "fragment": "It belonged to a traveler who never came through Greywater. No one remembers how they reached this gallery.",
+      "fragments": 3,
+      "scene": [
+        "a cross-legged skeleton in a dry niche",
+        "a stack of slate tablets"
+      ],
+      "where": "old",
+      "adjusted": null,
+      "build": "another build — a scholar or caster; worth trading to Old Wick's buyers or keeping for a future companion",
+      "coins": null,
+      "value": 100,
+      "status": "taken"
+    },
+    {
+      "level": "3",
+      "slot": "trimmings",
+      "key": "gallery-offering-hoard",
+      "name": "The Gallery Offering",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "A heap of thick, square-holed bronze coins and small cut-silver bars piled in a hollow at the warden's feet, stamped with an eye no mint in the valley uses.",
+      "fragment": "These are offerings left by a people who paid their warden in metal, not in wages.",
+      "fragments": 2,
+      "scene": [],
+      "where": "old",
+      "adjusted": null,
+      "build": "the hero",
+      "coins": {
+        "amount": 180,
+        "currency": "gp"
+      },
+      "value": 180,
+      "status": "taken"
+    },
+    {
+      "level": "3",
+      "slot": "trimmings",
+      "key": "warden-lamp-oil",
+      "name": "Lamp Oil (3 flasks)",
+      "rarity": "mundane",
+      "change": null,
+      "opens": null,
+      "line": "Three stoppered clay flasks of thick, sweet-smelling oil, sealed with old wax beside a cold bronze brazier.",
+      "fragment": "Someone kept this brazier lit for a very long time.",
+      "fragments": 2,
+      "scene": [],
+      "where": "old",
+      "adjusted": null,
+      "build": "Corwin Hale",
+      "coins": null,
+      "value": 3,
+      "status": "taken"
+    }
+  ],
+  "takes": [
+    {
+      "turn": 5,
+      "key": "marsh-luckstone",
+      "holder": "Ardal",
+      "player": "Gained: Tobin's Luckstone"
+    },
+    {
+      "turn": 8,
+      "key": "foe-scav-2-crossbow",
+      "holder": "Ardal",
+      "player": "Gained: Crossbow — a scavenger with a crossbow"
+    },
+    {
+      "turn": 9,
+      "key": "undertow",
+      "holder": "Ardal",
+      "player": "Gained: Undertow"
+    },
+    {
+      "turn": 9,
+      "key": "scavengers-hoard",
+      "holder": "Ardal",
+      "player": "+140 gp"
+    },
+    {
+      "turn": 9,
+      "key": "gallery-healing-potion",
+      "holder": "Ardal",
+      "player": "Gained: Potion of Healing"
+    },
+    {
+      "turn": 9,
+      "key": "gallery-rope",
+      "holder": "Ardal",
+      "player": "Gained: Hempen Rope (50 feet)"
+    },
+    {
+      "turn": 10,
+      "key": "winze-ring",
+      "holder": "Ardal",
+      "player": "Gained: Climber's Ruby"
+    },
+    {
+      "turn": 11,
+      "key": "prospector-pyro-wand",
+      "holder": "Ardal",
+      "player": "Gained: Prospector's Firestick"
+    },
+    {
+      "turn": 11,
+      "key": "foot-antitoxin",
+      "holder": "Ardal",
+      "player": "Gained: Vial of Antitoxin"
+    },
+    {
+      "turn": 14,
+      "key": "lurker-tally-token",
+      "holder": "Ardal",
+      "player": "Gained: Swallowed Tally Token"
+    },
+    {
+      "turn": 14,
+      "key": "lintelblade",
+      "holder": "Ardal",
+      "player": "Gained: Lintelblade"
+    },
+    {
+      "turn": 14,
+      "key": "stope-drowned-wages",
+      "holder": "Ardal",
+      "player": "+72 gp"
+    },
+    {
+      "turn": 16,
+      "key": "lintel-ward",
+      "holder": "Ardal",
+      "player": "Gained: The Lintel-Ward"
+    },
+    {
+      "turn": 16,
+      "key": "ring-of-the-asked-tongue",
+      "holder": "Corwin Hale",
+      "player": "Gained: Ring of the Asked Tongue"
+    },
+    {
+      "turn": 16,
+      "key": "gallery-offering-hoard",
+      "holder": "Ardal",
+      "player": "+180 gp"
+    },
+    {
+      "turn": 16,
+      "key": "warden-lamp-oil",
+      "holder": "Corwin Hale",
+      "player": "Gained: Lamp Oil (3 flasks)"
+    },
+    {
+      "turn": 20,
+      "key": "marens-oilskin",
+      "holder": "Corwin Hale",
+      "player": "Gained: Maren's Oilskin"
+    }
+  ],
+  "searches": [
+    {
+      "turn": 1,
+      "depth": 1,
+      "room": "adit",
+      "check": "none",
+      "note": "",
+      "found": [],
+      "stays": 0,
+      "said": "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."
+    },
+    {
+      "turn": 2,
+      "depth": 1,
+      "room": "drift",
+      "check": "none",
+      "note": "",
+      "found": [],
+      "stays": 0,
+      "said": "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."
+    },
+    {
+      "turn": 5,
+      "depth": 1,
+      "room": "store",
+      "check": "none",
+      "note": "",
+      "found": [],
+      "stays": 1,
+      "said": "Something is hidden here (1): show the cue, then end the turn on ask_check (Investigation or Perception); search again in the outcome turn."
+    },
+    {
+      "turn": 5,
+      "depth": 1,
+      "room": "store",
+      "check": "failed",
+      "note": "the check failed; the second try costs ten minutes and noise",
+      "found": [],
+      "stays": 1,
+      "said": "It stays hidden: Tobin's Luckstone (a second try costs something — time, noise, a tool — or a rival comes for it)."
+    },
+    {
+      "turn": 5,
+      "depth": 1,
+      "room": "store",
+      "check": "passed",
+      "note": "the check passed",
+      "found": [
+        "marsh-luckstone"
+      ],
+      "stays": 0,
+      "said": "Found: Tobin's Luckstone — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 8,
+      "depth": 1,
+      "room": "foe scav-1",
+      "check": "none",
+      "note": "",
+      "found": [],
+      "stays": 0,
+      "said": "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."
+    },
+    {
+      "turn": 8,
+      "depth": 1,
+      "room": "foe scav-2",
+      "check": "none",
+      "note": "",
+      "found": [
+        "foe-scav-2-crossbow"
+      ],
+      "stays": 0,
+      "said": "Found: Crossbow — a scavenger with a crossbow — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 9,
+      "depth": 1,
+      "room": "gallery",
+      "check": "none",
+      "note": "",
+      "found": [
+        "undertow",
+        "scavengers-hoard",
+        "gallery-healing-potion",
+        "gallery-rope"
+      ],
+      "stays": 0,
+      "said": "Found: Undertow, The Scavengers' Take, Potion of Healing, Hempen Rope (50 feet) — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 10,
+      "depth": 1,
+      "room": "winze",
+      "check": "none",
+      "note": "",
+      "found": [
+        "winze-ring"
+      ],
+      "stays": 0,
+      "said": "Found: Climber's Ruby — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 11,
+      "depth": 2,
+      "room": "foot",
+      "check": "none",
+      "note": "",
+      "found": [
+        "prospector-pyro-wand",
+        "foot-antitoxin"
+      ],
+      "stays": 0,
+      "said": "Found: Prospector's Firestick, Vial of Antitoxin — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 14,
+      "depth": 2,
+      "room": "foe lurker",
+      "check": "none",
+      "note": "",
+      "found": [
+        "lurker-tally-token"
+      ],
+      "stays": 0,
+      "said": "Found: Swallowed Tally Token — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 14,
+      "depth": 2,
+      "room": "stope",
+      "check": "none",
+      "note": "",
+      "found": [
+        "lintelblade",
+        "stope-drowned-wages"
+      ],
+      "stays": 0,
+      "said": "Found: Lintelblade, Drowned Pockets — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 16,
+      "depth": 3,
+      "room": "old",
+      "check": "none",
+      "note": "",
+      "found": [
+        "lintel-ward",
+        "ring-of-the-asked-tongue",
+        "gallery-offering-hoard",
+        "warden-lamp-oil"
+      ],
+      "stays": 0,
+      "said": "Found: The Lintel-Ward, Ring of the Asked Tongue, The Gallery Offering, Lamp Oil (3 flasks) — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "turn": 20,
+      "depth": 1,
+      "room": "sump",
+      "check": "none",
+      "note": "",
+      "found": [],
+      "stays": 1,
+      "said": "Something is hidden here (1): show the cue, then end the turn on ask_check (Investigation or Perception); search again in the outcome turn."
+    },
+    {
+      "turn": 20,
+      "depth": 1,
+      "room": "sump",
+      "check": "passed",
+      "note": "the check passed",
+      "found": [
+        "marens-oilskin"
+      ],
+      "stays": 0,
+      "said": "Found: Maren's Oilskin — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    }
+  ],
+  "foundAgainstTable": [
+    {
+      "rarity": "common",
+      "accruedAtLevel3": 6.75,
+      "found": 3
+    },
+    {
+      "rarity": "uncommon",
+      "accruedAtLevel3": 4.5,
+      "found": 4
+    },
+    {
+      "rarity": "rare",
+      "accruedAtLevel3": 1.13,
+      "found": 1
+    }
+  ],
+  "spentUsd": 0.23822,
+  "stop": null
+}

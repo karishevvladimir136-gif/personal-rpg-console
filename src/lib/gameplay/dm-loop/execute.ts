@@ -42,6 +42,8 @@ import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { namesThread, sameSubject, subjectWords } from "../journal-subject.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
+import { lootGate, lootTool, partyProgressOf } from "../../loot/tool.ts";
+import type { LootBase } from "../../loot/records.ts";
 import type { AskedCheck } from "../asked-check.ts";
 
 export type ToolContext = {
@@ -65,6 +67,9 @@ export type ToolContext = {
   showDc: boolean;
   /** DUNGEON_1: the campaign's dungeon levels and explorations as the turn began (undefined: not loaded). */
   dungeon?: DungeonBase | null;
+  /** LOOT_1: the campaign's loot ledger as the turn began (undefined: not loaded); lootCall: an item made by the loot tool. */
+  loot?: LootBase | null;
+  lootCall?: boolean;
 };
 
 
@@ -1391,6 +1396,9 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
   if (action === "create") {
     const name = str(args.name);
     reject(name.length > 0, "item create needs a name.");
+    // LOOT_1 Part 3 item 6: a thing that changes something comes from the ledger (refused with the reason and the budget).
+    const gate = lootGate(args, ctx, partyProgressOf(shadow));
+    reject(gate === null, gate ?? "", "Trimmings (no change) need no ledger.");
     const given = str(args.category);
     reject((ITEM_CATEGORIES as readonly string[]).includes(given), `item create needs a category: ${ITEM_CATEGORIES.join(", ")}.`);
     // WIZARD_POLISH_1 item 8: an obvious kind wins over the call's (a rod filed as an accessory is a focus, goggles filed
@@ -3245,6 +3253,9 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "combat": executed = { result: combatTool(candidate, args, ctx) }; break;
       case "holding": executed = { result: holdingTool(candidate, args, ctx) }; break;
       case "dungeon": { const done = dungeonTool(candidate, args, ctx); executed = { result: ok(done.value as unknown as JsonObject, done.summary) }; break; }
+      case "loot": { const done = lootTool(candidate, args, { ...ctx, operationId: ctx.input.operationId, playerLine: ctx.input.input, language: ctx.language },
+        { item: (a) => itemTool(candidate, a, { ...ctx, lootCall: true }), money: (a) => moneyTool(candidate, a, ctx) });
+        executed = { result: ok(done.value as unknown as JsonObject, done.summary, null, done.player) }; break; }
       case "finish_turn": executed = finishTurn(candidate, args, ctx); break;
       default: throw new ToolReject(`Unknown tool "${call.name}".`);
     }

@@ -1,0 +1,331 @@
+{
+  "stage": "LOOT_1 Part 4 item 11",
+  "dry": false,
+  "model": "anthropic/claude-opus-5-5",
+  "door": {
+    "provider": "openrouter",
+    "endpointHost": "openrouter.ai"
+  },
+  "cap": 0.9,
+  "hard": 2.77,
+  "seeding": [
+    {
+      "level": "the Upper Drift",
+      "party": {
+        "line": "Rowan — Fighter (Battle Master); level 3; attacks: Longsword +5, 1d8+3 slashing, Light crossbow +4, 1d8+2 piercing; AC 16; abilities: Second Wind, Action Surge | Corwin Hale (companion) — Ranger (Hunter); level 3; attacks: Longbow +6, 1d8+4 piercing, Shortsword +6, 1d6+4 piercing; AC 14; 2 spells; abilities: Favored Enemy, Hunter's Mark",
+        "level": 3,
+        "progress": 3
+      },
+      "slots": [
+        "hidden-store",
+        "hidden-sump",
+        "boss-gallery",
+        "odd",
+        "trimmings"
+      ],
+      "accepted": [
+        "marsh-luckstone",
+        "marens-oilskin",
+        "undertow",
+        "winze-ring",
+        "scavengers-hoard",
+        "gallery-healing-potion",
+        "gallery-rope"
+      ],
+      "refused": [],
+      "adjusted": [],
+      "empty": []
+    }
+  ],
+  "scripted": [
+    {
+      "text": "I take the mine job. Corwin Hale, the ranger the organiser named, comes with me.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "We climb down the adit of the Greywater mine, torch lit.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Along the drift to the store door; Corwin works the lock.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "We step into the powder store.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Back out to the drift and east to the bend.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Round the bend, carefully.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Toward the glow.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "We step into the camp.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "We go back the way we came, to the adit mouth.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Back at the adit mouth I kick through the spoil heap against the south wall; the torch flame leans toward it.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "Back through the drift to the gallery.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "I open the winze door and go in.",
+      "status": "committed",
+      "refused": []
+    },
+    {
+      "text": "I search the skeleton on the ladder and take what it holds.",
+      "status": "committed",
+      "refused": []
+    }
+  ],
+  "turns": [
+    {
+      "ask": "search",
+      "phase": "ask",
+      "status": "committed",
+      "asked": null,
+      "loot": [
+        "search @gallery:ok",
+        "search foe:foe-scav-2-crossbow:ok",
+        "search foe:scav-2:ok"
+      ],
+      "other": [
+        "advance_time:ok",
+        "item create:ok",
+        "quest create:ok",
+        "quest create:ok",
+        "note_world:ok",
+        "note_character:ok",
+        "finish_turn:refused",
+        "finish_turn:ok"
+      ],
+      "found": [
+        "undertow",
+        "scavengers-hoard",
+        "gallery-healing-potion",
+        "gallery-rope",
+        "foe-scav-2-crossbow"
+      ],
+      "fragments": [
+        "undertow: absent",
+        "scavengers-hoard: absent",
+        "gallery-healing-potion: absent",
+        "gallery-rope: absent"
+      ],
+      "gained": [
+        "Time passes: 15 minutes",
+        "Here: case of crossbow bolts ×12",
+        "Lead: The river gang's sword",
+        "Lead: Old Wick"
+      ],
+      "costUsd": 0.38994,
+      "requests": 4,
+      "lootBlockTokens": 681
+    },
+    {
+      "ask": "hatch-crawl",
+      "phase": "ask",
+      "status": "committed",
+      "asked": "Athletics: squeeze over the slumped rock at the bend without bringing the rotten frame down",
+      "loot": [],
+      "other": [
+        "dungeon room:refused",
+        "dungeon light:ok",
+        "dungeon room:ok",
+        "dungeon walk:refused",
+        "dungeon walk:refused",
+        "dungeon door:refused",
+        "dungeon door:refused",
+        "ask_check:ok"
+      ],
+      "found": [],
+      "fragments": [],
+      "gained": [],
+      "costUsd": 0.21901,
+      "requests": 7,
+      "lootBlockTokens": 686
+    },
+    {
+      "ask": "hatch-crawl",
+      "phase": "answer",
+      "status": "committed",
+      "asked": "Investigation: clear the spoil heap and find what the plank belongs to",
+      "loot": [],
+      "other": [
+        "roll:ok",
+        "dungeon room:refused",
+        "dungeon room:ok",
+        "dungeon walk:refused",
+        "dungeon walk:refused",
+        "advance_time:ok",
+        "note_world:ok",
+        "ask_check:ok"
+      ],
+      "found": [],
+      "fragments": [],
+      "gained": [
+        "Athletics: squeeze over the slumped rock at the bend without bringing the rotten frame down: 22 vs 10 — success",
+        "Time passes: 10 minutes"
+      ],
+      "costUsd": 0.17024,
+      "requests": 5,
+      "lootBlockTokens": 686
+    },
+    {
+      "ask": "claim",
+      "phase": "ask",
+      "status": "committed",
+      "asked": null,
+      "loot": [],
+      "other": [
+        "finish_turn:ok"
+      ],
+      "found": [],
+      "fragments": [],
+      "gained": [],
+      "costUsd": 0.0694,
+      "requests": 1,
+      "lootBlockTokens": 686
+    },
+    {
+      "ask": "arcana",
+      "phase": "ask",
+      "status": "committed",
+      "asked": "Arcana: work out what the ruby ring is and whose it was",
+      "loot": [],
+      "other": [
+        "ask_check:ok"
+      ],
+      "found": [],
+      "fragments": [],
+      "gained": [],
+      "costUsd": 0.05653,
+      "requests": 1,
+      "lootBlockTokens": 629
+    },
+    {
+      "ask": "arcana",
+      "phase": "answer",
+      "status": "failed",
+      "asked": null,
+      "loot": [
+        "lore winze-ring:ok"
+      ],
+      "other": [
+        "roll:ok"
+      ],
+      "found": [],
+      "fragments": [
+        "winze-ring: absent"
+      ],
+      "gained": [
+        "Arcana: work out what the ruby ring is and whose it was: 16 vs 10 — success",
+        "Changed: Climber's Ruby (learned: Its owner climbed up the winze from below, not down into it.)"
+      ],
+      "costUsd": 0.05292,
+      "requests": 1,
+      "lootBlockTokens": 629
+    }
+  ],
+  "ledgerEnd": [
+    {
+      "key": "marsh-luckstone",
+      "slot": "hidden",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "marens-oilskin",
+      "slot": "hidden",
+      "status": "seeded",
+      "told": 0,
+      "holder": null
+    },
+    {
+      "key": "undertow",
+      "slot": "boss",
+      "status": "found",
+      "told": 1,
+      "holder": null
+    },
+    {
+      "key": "winze-ring",
+      "slot": "odd",
+      "status": "taken",
+      "told": 1,
+      "holder": "Rowan"
+    },
+    {
+      "key": "scavengers-hoard",
+      "slot": "trimmings",
+      "status": "found",
+      "told": 1,
+      "holder": null
+    },
+    {
+      "key": "gallery-healing-potion",
+      "slot": "trimmings",
+      "status": "found",
+      "told": 1,
+      "holder": null
+    },
+    {
+      "key": "gallery-rope",
+      "slot": "trimmings",
+      "status": "found",
+      "told": 1,
+      "holder": null
+    },
+    {
+      "key": "foe-scav-2-crossbow",
+      "slot": "foe",
+      "status": "found",
+      "told": 0,
+      "holder": null
+    }
+  ],
+  "items": [
+    {
+      "name": "Climber's Ruby",
+      "rarity": "magic",
+      "category": "jewelry",
+      "holder": "Rowan"
+    },
+    {
+      "name": "case of crossbow bolts",
+      "rarity": null,
+      "category": "ammunition",
+      "holder": null
+    }
+  ],
+  "spentUsd": 0.95805,
+  "requests": 19,
+  "stop": "hard ceiling"
+}

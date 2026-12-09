@@ -1,0 +1,166 @@
+{
+  "ask": "search",
+  "what": "a search",
+  "phase": "ask",
+  "player": "With the two of them dead, we go through the scavengers' camp: the bedrolls, the crates, whatever is stacked by the brazier.",
+  "status": "committed",
+  "failure": null,
+  "error": null,
+  "askedCheck": null,
+  "checks": [],
+  "calls": [
+    {
+      "name": "loot",
+      "action": "search",
+      "node": "gallery",
+      "ok": true,
+      "said": "Found: Undertow, The Scavengers' Take, Potion of Healing, Hempen Rope (50 feet) — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over. On the bodies here: a scavenger with a crossbow (the timbered gallery) — search each with foe (scav-2)."
+    },
+    {
+      "name": "loot",
+      "action": "search",
+      "foe": "foe-scav-2-crossbow",
+      "ok": true,
+      "said": "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."
+    },
+    {
+      "name": "loot",
+      "action": "search",
+      "foe": "scav-2",
+      "ok": true,
+      "said": "Found: Crossbow — a scavenger with a crossbow — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over."
+    },
+    {
+      "name": "advance_time",
+      "ok": true,
+      "player": "Time passes: 15 minutes"
+    },
+    {
+      "name": "quest",
+      "action": "create",
+      "ok": true,
+      "player": "Lead: The river gang and Old Wick"
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "found": [
+    {
+      "key": "undertow",
+      "name": "Undertow",
+      "slot": "boss",
+      "rarity": "rare",
+      "line": "A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head.",
+      "change": "+2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.",
+      "coins": null,
+      "named": false
+    },
+    {
+      "key": "scavengers-hoard",
+      "name": "The Scavengers' Take",
+      "slot": "trimmings",
+      "rarity": "mundane",
+      "line": "A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats.",
+      "change": null,
+      "coins": "140 gp",
+      "named": false
+    },
+    {
+      "key": "gallery-healing-potion",
+      "name": "Potion of Healing",
+      "slot": "trimmings",
+      "rarity": "mundane",
+      "line": "A stoppered brown vial of red fluid, sealed with candle wax.",
+      "change": null,
+      "coins": null,
+      "named": false
+    },
+    {
+      "key": "gallery-rope",
+      "name": "Hempen Rope (50 feet)",
+      "slot": "trimmings",
+      "rarity": "mundane",
+      "line": "A coil of tarred hemp rope with an iron grapple knotted to one end.",
+      "change": null,
+      "coins": null,
+      "named": false
+    },
+    {
+      "key": "foe-scav-2-crossbow",
+      "name": "Crossbow — a scavenger with a crossbow",
+      "slot": "foe",
+      "rarity": "mundane",
+      "line": "a scavenger with a crossbow",
+      "change": null,
+      "coins": null,
+      "named": false
+    }
+  ],
+  "fragments": [
+    {
+      "key": "undertow",
+      "fragment": "Undertow passes from chief to chief of the river gang, and no chief has ever given it up living.",
+      "via": "found",
+      "inNarration": {
+        "verdict": "absent",
+        "run": 1,
+        "of": 19
+      }
+    },
+    {
+      "key": "scavengers-hoard",
+      "fragment": "This is what the river gang has gathered from the upper drift, waiting on the next run to Old Wick.",
+      "via": "found",
+      "inNarration": {
+        "verdict": "absent",
+        "run": 1,
+        "of": 20
+      }
+    },
+    {
+      "key": "gallery-healing-potion",
+      "fragment": "It was bought from Old Wick, who waters nothing he sells to the gang.",
+      "via": "found",
+      "inNarration": {
+        "verdict": "absent",
+        "run": 1,
+        "of": 14
+      }
+    },
+    {
+      "key": "gallery-rope",
+      "fragment": "The scavengers used it to lower their loot down to the haulage way.",
+      "via": "found",
+      "inNarration": {
+        "verdict": "absent",
+        "run": 1,
+        "of": 13
+      }
+    }
+  ],
+  "gained": [
+    "Time passes: 15 minutes",
+    "Lead: The river gang and Old Wick"
+  ],
+  "narration": "Corwin keeps his bow in his hand and stands where he can see both the bend and the north door. You start with the camp.",
+  "narrationWords": 25,
+  "lootBlock": {
+    "words": 470,
+    "tokens": 681,
+    "text": "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.\n- [marsh-luckstone] hidden, node store; hidden: show the cue, found on a passed check: Tobin's Luckstone (uncommon), A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script. — Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.. Scene: the foreman's ledger, open in the strongbox; a loose stone behind the kegs; the luckstone.\n- [marens-oilskin] hidden, node sump; hidden: show the cue, found on a passed check: Maren's Oilskin (uncommon), A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots. — Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.. Scene: a hatch under the spoil; a folded note in a woman's round hand; the oilskin.\n- [undertow] boss, node gallery: Undertow (rare), A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head. — +2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon..\n- [winze-ring] odd, node winze: Climber's Ruby (common), A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years. — Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.. Scene: a skeleton on the ladder; a broken sword; the ring.\n- [scavengers-hoard] trimmings, node gallery: The Scavengers' Take (mundane), A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats. — 140 gp.\n- [gallery-healing-potion] trimmings, node gallery: Potion of Healing (mundane), A stoppered brown vial of red fluid, sealed with candle wax..\n- [gallery-rope] trimmings, node gallery: Hempen Rope (50 feet) (mundane), A coil of tarred hemp rope with an iron grapple knotted to one end..\n- [foe-scav-2-crossbow] foe, on a scavenger with a crossbow (the timbered gallery); on the body: Crossbow — a scavenger with a crossbow (mundane), a scavenger with a crossbow.\nBudget: Party level 3 (pace generous); owed by the DMG 2024 table up to this level, less what was found: common 6.75 (1 lying unfound), uncommon 4.5 (2 lying unfound), rare 1.13 (1 lying unfound). May be placed now: common 6, uncommon 3; not yet in the budget: very-rare, legendary."
+  },
+  "usage": {
+    "requests": 3,
+    "inputTokens": 139472,
+    "outputTokens": 3336,
+    "cacheReadTokens": 132999,
+    "cacheWriteTokens": 6465,
+    "costUsd": 0.12568
+  }
+}

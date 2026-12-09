@@ -1,0 +1,50 @@
+{
+  "ask": "hidden-hatch",
+  "what": "the hidden hatch",
+  "phase": "ask",
+  "player": "Back at the adit mouth I kick through the spoil heap against the south wall; the torch flame leans toward it.",
+  "status": "committed",
+  "failure": null,
+  "error": null,
+  "askedCheck": null,
+  "checks": [],
+  "calls": [
+    {
+      "name": "advance_time",
+      "ok": true,
+      "player": "Time passes: 5 minutes"
+    },
+    {
+      "name": "note_world",
+      "ok": true
+    },
+    {
+      "name": "upsert_place",
+      "ok": true
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "found": [],
+  "fragments": [],
+  "gained": [
+    "Time passes: 5 minutes"
+  ],
+  "narration": "Rowan kicks at the spoil heap. The top of it is loose: broken grey rock, old timber offcuts and wet grit. It slides down onto the floor of the adit in a small heap.\n\nBehind it there is a hole low in the south wall. It is about three feet high and two feet wide. A frame of rotten timber holds the roof of it up. Cold air comes out of the hole, steady enough that the torch flame pulls toward it. The air smells of standing water and rust.\n\nRowan holds the torch to the gap. The light shows a narrow crawl with a wet rock floor. It slopes down and runs east for about fifteen feet, then turns out of sight. Water drips somewhere inside. Nothing else moves.\n\nCorwin crouches beside Rowan and looks in. \"That's standing water you can smell. And the air is moving, so the crawl comes out somewhere further in. A man would have to go through it on his elbows.\"\n\nHe looks back at the daylight up the adit, then at the crawl again, and waits.",
+  "narrationWords": 183,
+  "lootBlock": {
+    "words": 472,
+    "tokens": 686,
+    "text": "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.\n- [marsh-luckstone] hidden, node store; hidden: show the cue, found on a passed check: Tobin's Luckstone (uncommon), A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script. — Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.. Scene: the foreman's ledger, open in the strongbox; a loose stone behind the kegs; the luckstone.\n- [marens-oilskin] hidden, node sump; hidden: show the cue, found on a passed check: Maren's Oilskin (uncommon), A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots. — Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.. Scene: a hatch under the spoil; a folded note in a woman's round hand; the oilskin.\n- [undertow] boss, node gallery: Undertow (rare), A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head. — +2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.. (found)\n- [winze-ring] odd, node winze: Climber's Ruby (common), A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years. — Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.. Scene: a skeleton on the ladder; a broken sword; the ring.\n- [scavengers-hoard] trimmings, node gallery: The Scavengers' Take (mundane), A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats. — 140 gp. (found)\n- [gallery-healing-potion] trimmings, node gallery: Potion of Healing (mundane), A stoppered brown vial of red fluid, sealed with candle wax.. (found)\n- [gallery-rope] trimmings, node gallery: Hempen Rope (50 feet) (mundane), A coil of tarred hemp rope with an iron grapple knotted to one end.. (found)\n- [foe-scav-2-crossbow] foe, on a scavenger with a crossbow (the timbered gallery); on the body: Crossbow — a scavenger with a crossbow (mundane), a scavenger with a crossbow. (found)\nBudget: Party level 3 (pace generous); owed by the DMG 2024 table up to this level, less what was found: common 6.75 (1 lying unfound), uncommon 4.5 (2 lying unfound), rare 0.13. May be placed now: common 6, uncommon 3; not yet in the budget: very-rare, legendary."
+  },
+  "usage": {
+    "requests": 1,
+    "inputTokens": 49055,
+    "outputTokens": 1898,
+    "cacheReadTokens": 40978,
+    "cacheWriteTokens": 8073,
+    "costUsd": 0.08654
+  }
+}

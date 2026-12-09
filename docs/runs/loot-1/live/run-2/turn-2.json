@@ -1,0 +1,105 @@
+{
+  "ask": "foe-body",
+  "what": "the foe's body",
+  "phase": "ask",
+  "player": "I turn over the scavenger who had the crossbow and go through his gear and pockets.",
+  "status": "committed",
+  "failure": null,
+  "error": null,
+  "askedCheck": null,
+  "checks": [],
+  "calls": [
+    {
+      "name": "loot",
+      "action": "search",
+      "foe": "scav-2",
+      "ok": true,
+      "said": "Found here before: Crossbow — a scavenger with a crossbow."
+    },
+    {
+      "name": "advance_time",
+      "ok": true,
+      "player": "Time passes: 3 minutes"
+    },
+    {
+      "name": "item",
+      "action": "create",
+      "item": {
+        "toRef": "here",
+        "name": "Light crossbow (scavenger's)"
+      },
+      "ok": true,
+      "player": "Here: Light crossbow (scavenger's)"
+    },
+    {
+      "name": "item",
+      "action": "create",
+      "item": {
+        "toRef": "here",
+        "name": "Crossbow bolts"
+      },
+      "ok": true,
+      "player": "Here: Crossbow bolts ×9"
+    },
+    {
+      "name": "item",
+      "action": "create",
+      "item": {
+        "toRef": "here",
+        "name": "Skinning knife"
+      },
+      "ok": true,
+      "player": "Here: Skinning knife"
+    },
+    {
+      "name": "item",
+      "action": "create",
+      "item": {
+        "toRef": "here",
+        "name": "Clay pipe and tobacco"
+      },
+      "ok": true,
+      "player": "Here: Clay pipe and tobacco"
+    },
+    {
+      "name": "money",
+      "action": "grant",
+      "money": {
+        "action": "grant",
+        "amount": 3,
+        "currency": "мм"
+      },
+      "ok": true,
+      "player": "Lies here: The Upper Drift receives 3 copper (Three copper coins in the dead crossbowman's pocket.)"
+    },
+    {
+      "name": "finish_turn",
+      "ok": true
+    }
+  ],
+  "found": [],
+  "fragments": [],
+  "gained": [
+    "Time passes: 3 minutes",
+    "Here: Light crossbow (scavenger's)",
+    "Here: Crossbow bolts ×9",
+    "Here: Skinning knife",
+    "Here: Clay pipe and tobacco",
+    "Lies here: The Upper Drift receives 3 copper (Three copper coins in the dead crossbowman's pocket.)"
+  ],
+  "narration": "Rowan rolls the crossbowman onto his back. The arrow is still in his throat. His coat is wet wool and stiff with coal dust.",
+  "narrationWords": 24,
+  "lootBlock": {
+    "words": 472,
+    "tokens": 686,
+    "text": "Loot seeded here (the ledger, DM-only). Lay these out with the loot tool when the party searches, opens or loots; the line in things, the first fragment in one piece. Trimmings you may improvise; a thing that changes something only from here.\n- [marsh-luckstone] hidden, node store; hidden: show the cue, found on a passed check: Tobin's Luckstone (uncommon), A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script. — Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.. Scene: the foreman's ledger, open in the strongbox; a loose stone behind the kegs; the luckstone.\n- [marens-oilskin] hidden, node sump; hidden: show the cue, found on a passed check: Maren's Oilskin (uncommon), A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots. — Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.. Scene: a hatch under the spoil; a folded note in a woman's round hand; the oilskin.\n- [undertow] boss, node gallery: Undertow (rare), A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head. — +2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.. (found)\n- [winze-ring] odd, node winze: Climber's Ruby (common), A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years. — Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.. Scene: a skeleton on the ladder; a broken sword; the ring.\n- [scavengers-hoard] trimmings, node gallery: The Scavengers' Take (mundane), A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats. — 140 gp. (found)\n- [gallery-healing-potion] trimmings, node gallery: Potion of Healing (mundane), A stoppered brown vial of red fluid, sealed with candle wax.. (found)\n- [gallery-rope] trimmings, node gallery: Hempen Rope (50 feet) (mundane), A coil of tarred hemp rope with an iron grapple knotted to one end.. (found)\n- [foe-scav-2-crossbow] foe, on a scavenger with a crossbow (the timbered gallery); on the body: Crossbow — a scavenger with a crossbow (mundane), a scavenger with a crossbow. (found)\nBudget: Party level 3 (pace generous); owed by the DMG 2024 table up to this level, less what was found: common 6.75 (1 lying unfound), uncommon 4.5 (2 lying unfound), rare 0.13. May be placed now: common 6, uncommon 3; not yet in the budget: very-rare, legendary."
+  },
+  "usage": {
+    "requests": 2,
+    "inputTokens": 94654,
+    "outputTokens": 2627,
+    "cacheReadTokens": 87928,
+    "cacheWriteTokens": 6720,
+    "costUsd": 0.10375
+  }
+}

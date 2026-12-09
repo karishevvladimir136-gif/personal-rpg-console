@@ -8,6 +8,34 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## LOOT_1 — loot seeded ahead, by the DMG 2024 budget (`claude/loot-1`) — 2026-12-09
+
+Branch `claude/loot-1` from `origin/claude/play-4` at 0de15822. **Owner acceptance pending.** Report:
+`docs/runs/loot-1-report.md`. Progress: `docs/runs/loot-1-progress.md`. Spent $2.574764 of $4 (seeding $0.238, live DM
+turns $2.247, pictures $0.09).
+
+- **What it adds:** a private loot ledger per campaign (`src/lib/loot/`, migration `202612120102_loot_1_ledger.sql`).
+  - The budget is the DMG 2024 table, owed by level and XP, pace «generous» by default.
+  - Things are seeded by slot (the foe's gear, the hidden place, the boss, the odd thing, trimmings, the shop) when a
+    dungeon level or a town is laid.
+  - The validator checks budget and consistency only.
+  - The DM's `loot` tool: search, take, lore, claim, seed, wake. A «gained» line shows the thing's picture.
+- **The proof:** the synthetic mine was seeded with 17 things in 3 calls, all within the budget. The scripted walk found
+  17 of 17.
+  - Live, the DM laid out the ledger's things and invented none.
+  - **It never told them in the story** (0 of 3 searches), even after a refusal and a note. The thing still reaches
+    the inventory with its line and fragment.
+  - The companion's claim and the Arcana `lore` work.
+- **Needs the owner:**
+  - how the search is told (a server-first search is recommended);
+  - applying the migration;
+  - saves don't carry the ledger yet;
+  - the pace control;
+  - XP.
+- **Gates on the final code (5d718fbb):** typecheck 0 errors; lint 0 problems; build OK. Full suite 3,594 passed,
+  1 failed, 28 skipped. The failure was the endpoint rule on the loot scripts, fixed in 5d718fbb; that file passes 11/11.
+- **Next:** the owner's look; then LEVELING_1, or the told search.
+
 ## PLAY_4_FIXES_2 — the frame made as honest as the story (`claude/play-4`) — 2026-12-09
 
 Branch `claude/play-4`, from 1e0bb61c. **Owner acceptance pending.** Report: `docs/runs/play-4-fixes-2-report.md`.

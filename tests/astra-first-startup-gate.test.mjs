@@ -136,6 +136,9 @@ function serviceFixture({ sheet = structured, pinned = null, takeover = false,
     // MERGE_PLAY_2 amendment 10 (d): a feature's new state → a new sheet revision after the commit (loop-only).
     "../live2d/server/thing-schedule": { scheduleThingStates: () => {} },
     "../live2d/dungeon/server/store": { readDungeon: async () => ({ levels: [], explorations: [] }), saveDungeonTurn: async () => {} },
+    // LOOT_1: the campaign's loot ledger and its seeding calls are loop-only.
+    "../loot/server/store": { readLoot: async () => ({ ledger: { version: 1, pace: "table", things: [], scopes: [], revision: 0 }, revision: null }), saveLoot: async () => {} },
+    "../loot/server/schedule": { scheduleLevelSeeding: () => {}, scheduleSettlementSeeding: () => {} },
     "./world-bridge": { syncWorldFromDossier: async () => {} },
     // TOWN_SEED_1 Part 1: the settlement seed's model call is loop-only (the opening and a settlement's first entry).
     "../gameplay/dm-loop/town-seed-model": { requestTownSeed: async () => null },

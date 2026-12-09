@@ -89,7 +89,7 @@ test("the answer's card stands before the text: its offset is 0", () => {
 
 test("the tool: beside roll, last before finish_turn; the layer's lines in both languages after the measured words", () => {
   const names = dmLoopTools.map((tool) => tool.name);
-  assert.equal(names.length, 20, "with WORLD_1's world_page on play-4");
+  assert.equal(names.length, 21, "with WORLD_1's world_page on play-4 and LOOT_1's loot");
   assert.equal(names.indexOf("ask_check"), names.indexOf("finish_turn") - 1);
   assert.match(dmLoopTools.find((tool) => tool.name === "roll").description, /The hero's own uncertain attempt is ask_check's/);
   assert.ok(leanLayer("English", false).startsWith(`${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} `), "PLAY_4_FIXES_2 item 9's two lines follow");

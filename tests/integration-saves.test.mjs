@@ -83,6 +83,8 @@ const NEW_MIGRATIONS = [
   "202612110101_check_turn_1_ask.sql",
   // PLAY_4_FIXES_2 item 2: a rewind point after every committed dm-loop game turn; rpg_rewind loads the one before a turn.
   "202612120101_play_4_fixes_2_rewind.sql",
+  // LOOT_1: the campaign's private loot ledger, its versions and the operations that saved it.
+  "202612120102_loot_1_ledger.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);

@@ -1,0 +1,876 @@
+{
+  "version": 1,
+  "pace": "generous",
+  "things": [
+    {
+      "key": "marsh-luckstone",
+      "slot": "hidden",
+      "slotKey": "hidden-store",
+      "name": "Tobin's Luckstone",
+      "line": "A thumb-sized agate of grey-green stone, worn smooth on one face, with the other still faintly cut in an unfamiliar curling script.",
+      "rarity": "uncommon",
+      "category": "jewelry",
+      "change": {
+        "kind": "bonus",
+        "text": "Stone of Good Luck: while attuned, you gain a +1 bonus to ability checks and saving throws.",
+        "bonus": {
+          "to": "saves",
+          "value": 1
+        },
+        "rule": {
+          "bonus": 1
+        }
+      },
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 400,
+      "fragments": [
+        "The foreman Tobin Marsh never went down the drift without this stone in his waistcoat pocket.",
+        "It was chipped from a carved lintel the first crews struck below, stone older than Greywater town.",
+        "He pried out the loose stone behind the powder kegs and left the luckstone there the night he broke the sump dam, as if he did not want luck for what he meant to do."
+      ],
+      "told": 1,
+      "named": true,
+      "scene": [
+        {
+          "what": "the foreman's ledger, open in the strongbox",
+          "line": "A column headed 'Wages Owing, Lost Men' runs to forty names, each marked 'held' in the same tight hand, and no line was ever struck through as paid."
+        },
+        {
+          "what": "a loose stone behind the kegs",
+          "line": "The mortar has been scraped clean, and the initials T.M. are scratched into the face of the stone."
+        },
+        {
+          "what": "the luckstone",
+          "line": "In the hollow behind it, wrapped in an oilcloth, lies a smooth grey-green stone, still faintly warm."
+        }
+      ],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "store",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the powder store"
+      },
+      "status": "taken",
+      "itemId": "item-1",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-5",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "marens-oilskin",
+      "slot": "hidden",
+      "slotKey": "hidden-sump",
+      "name": "Maren's Oilskin",
+      "line": "A hooded shawl of black oiled sealskin, patched at the shoulder with miner's canvas, its hem stitched with a line of tiny blue knots.",
+      "rarity": "uncommon",
+      "category": "clothing",
+      "change": {
+        "kind": "ability",
+        "text": "Cloak of the Manta Ray: while you wear it with the hood up, you can breathe underwater and you have a swim speed of 60 feet.",
+        "bonus": null,
+        "rule": null
+      },
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 300,
+      "fragments": [
+        "Maren Marsh wore this shawl when she carried bread through the wet workings to the striking men.",
+        "The strikers hid their food under the spoil heap, below a hatch the company men never found.",
+        "She left it in the hatch on her last trip down, the night the water came, and went on without it."
+      ],
+      "told": 1,
+      "named": true,
+      "scene": [
+        {
+          "what": "a hatch under the spoil",
+          "line": "It is lined with tarred planks, and inside are a dozen rusted tins of hardtack, all of them empty."
+        },
+        {
+          "what": "a folded note in a woman's round hand",
+          "line": "'Lads — bread for three days. Tobin says the company will break soon. Hold. — M.'"
+        },
+        {
+          "what": "the oilskin",
+          "line": "Folded beneath the note lies a black sealskin shawl, dry as the day she left it, though the sump water laps at the hatch."
+        }
+      ],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "sump",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the flooded sump"
+      },
+      "status": "taken",
+      "itemId": "item-17",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000011",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-20",
+      "woken": false,
+      "adjusted": null,
+      "build": "Corwin Hale"
+    },
+    {
+      "key": "undertow",
+      "slot": "boss",
+      "slotKey": "boss-gallery",
+      "name": "Undertow",
+      "line": "A longsword with a river-blackened blade and a hilt bound in tarred eel-skin, its pommel a lead weight cast in the shape of a fish's head.",
+      "rarity": "rare",
+      "category": "weapon",
+      "change": {
+        "kind": "bonus",
+        "text": "+2 Longsword: you gain a +2 bonus to attack and damage rolls made with this magic weapon.",
+        "bonus": {
+          "to": "attack",
+          "value": 2
+        },
+        "rule": {
+          "bonus": 2
+        }
+      },
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 2000,
+      "fragments": [
+        "Undertow passes from chief to chief of the river gang, and no chief has ever given it up living.",
+        "The current boss of the scavengers took it from the last one at the Greywater ford and hanged him with his own belt.",
+        "Old Wick the fence has offered three hundred gold for it twice, and been told no twice."
+      ],
+      "told": 1,
+      "named": true,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "gallery",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the timbered gallery"
+      },
+      "status": "taken",
+      "itemId": "item-3",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-9",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "winze-ring",
+      "slot": "odd",
+      "slotKey": "odd",
+      "name": "Climber's Ruby",
+      "line": "A heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years.",
+      "rarity": "common",
+      "category": "jewelry",
+      "change": {
+        "kind": "ability",
+        "text": "Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.",
+        "bonus": null,
+        "rule": null
+      },
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 100,
+      "fragments": [
+        "No miner's roll at Greywater names the man who wore this ring.",
+        "Its owner climbed up the winze from below, not down into it.",
+        "He died with one hand still on the top rung, three feet short of the drift."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [
+        {
+          "what": "a skeleton on the ladder",
+          "line": "It is wedged at the top of the winze ladder, one arm hooked through the last rung and its face turned up toward the drift."
+        },
+        {
+          "what": "a broken sword",
+          "line": "A short blade snapped a hand's width above the hilt hangs at its belt, and the steel is crusted with something pale that is not rust."
+        },
+        {
+          "what": "the ring",
+          "line": "On the hand gripping the rung sits a bronze ring with a ruby, which glints once in your torchlight."
+        }
+      ],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "winze",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Upper Drift"
+      },
+      "status": "taken",
+      "itemId": "item-7",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-10",
+      "woken": false,
+      "adjusted": null,
+      "build": "another build (a spellcaster who fights with a blade)"
+    },
+    {
+      "key": "scavengers-hoard",
+      "slot": "trimmings",
+      "slotKey": "trimmings",
+      "name": "The Scavengers' Take",
+      "line": "A lead-lined powder tin stuffed with mixed coin, ore-scrip and a few silver buttons pried off dead men's coats.",
+      "rarity": "mundane",
+      "category": "misc",
+      "change": null,
+      "opens": null,
+      "consumable": false,
+      "coins": {
+        "amount": 140,
+        "currency": "gp"
+      },
+      "value": 140,
+      "fragments": [
+        "This is what the river gang has gathered from the upper drift, waiting on the next run to Old Wick."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "gallery",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Upper Drift"
+      },
+      "status": "taken",
+      "itemId": null,
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-9",
+      "woken": false,
+      "adjusted": null,
+      "build": null
+    },
+    {
+      "key": "gallery-healing-potion",
+      "slot": "trimmings",
+      "slotKey": "trimmings",
+      "name": "Potion of Healing",
+      "line": "A stoppered brown vial of red fluid, sealed with candle wax.",
+      "rarity": "mundane",
+      "category": "consumable",
+      "change": null,
+      "opens": null,
+      "consumable": true,
+      "coins": null,
+      "value": 50,
+      "fragments": [
+        "It was bought from Old Wick, who waters nothing he sells to the gang."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "gallery",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Upper Drift"
+      },
+      "status": "taken",
+      "itemId": "item-5",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-9",
+      "woken": false,
+      "adjusted": null,
+      "build": null
+    },
+    {
+      "key": "gallery-rope",
+      "slot": "trimmings",
+      "slotKey": "trimmings",
+      "name": "Hempen Rope (50 feet)",
+      "line": "A coil of tarred hemp rope with an iron grapple knotted to one end.",
+      "rarity": "mundane",
+      "category": "gear",
+      "change": null,
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 1,
+      "fragments": [
+        "The scavengers used it to lower their loot down to the haulage way."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "gallery",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Upper Drift"
+      },
+      "status": "taken",
+      "itemId": "item-6",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-9",
+      "woken": false,
+      "adjusted": null,
+      "build": null
+    },
+    {
+      "key": "foe-scav-2-crossbow",
+      "slot": "foe",
+      "slotKey": "foe-scav-2",
+      "name": "Crossbow — a scavenger with a crossbow",
+      "line": "a scavenger with a crossbow",
+      "rarity": "mundane",
+      "category": "weapon",
+      "change": null,
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": null,
+      "fragments": [],
+      "told": 0,
+      "named": false,
+      "scene": [],
+      "status": "taken",
+      "itemId": "item-2",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000701",
+        "node": "gallery",
+        "foe": "scav-2",
+        "placeId": null,
+        "questRef": null,
+        "label": "a scavenger with a crossbow (the timbered gallery)"
+      },
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "foundTurn": "walk-8",
+      "woken": false,
+      "adjusted": null,
+      "build": null
+    },
+    {
+      "key": "lurker-tally-token",
+      "slot": "foe",
+      "slotKey": "foe-lurker",
+      "name": "Swallowed Tally Token",
+      "line": "A brass miner's tally disc stamped GREYWATER CO. and the number 31, crusted pale and green from the lurker's gullet.",
+      "rarity": "mundane",
+      "category": "misc",
+      "change": null,
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 1,
+      "fragments": [
+        "The disc comes up out of the lurker's crop with a lump of chalky stone, still threaded on a rotted thong.",
+        "Number 31 was a hewer's tally, the token a miner hung on the board at shift's start so the company knew who was below.",
+        "The strike-men pulled their tokens from the board the week before the flood, but 31 went back down anyway, and the board never showed him coming up.",
+        "Old Wick keeps the company's tally ledger in a drawer and will pay a few coppers to learn which name was 31."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000702",
+        "node": "stope",
+        "foe": "lurker",
+        "placeId": null,
+        "questRef": null,
+        "label": "a pale lurker (the black stope)"
+      },
+      "status": "taken",
+      "itemId": "item-10",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000702",
+      "foundTurn": "walk-14",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "lintelblade",
+      "slot": "boss",
+      "slotKey": "boss-stope",
+      "name": "Lintelblade",
+      "line": "A longsword of grey, glassy stone-steel with a hilt carved in the same knotwork as the lintel of the old gallery, half-swallowed by the pale growth at the heart of the stope.",
+      "rarity": "uncommon",
+      "category": "weapon",
+      "change": {
+        "kind": "bonus",
+        "text": "You gain a +1 bonus to attack and damage rolls made with this magic longsword.",
+        "bonus": {
+          "to": "attack",
+          "value": 1
+        },
+        "rule": {
+          "bonus": 1
+        }
+      },
+      "opens": {
+        "level": 5,
+        "attunement": null,
+        "text": "The knotwork drinks the dark. Once per long rest, when you hit with the blade, you can make the carvings flare and deal an extra 2d6 radiant damage, and creatures of the deep dark that see it have disadvantage on their next attack roll.",
+        "rule": {
+          "damage": "2d6",
+          "damageType": "radiant"
+        },
+        "bonus": null
+      },
+      "consumable": false,
+      "coins": null,
+      "value": 500,
+      "fragments": [
+        "The pale thing grew around the sword the way a root grows around a stone, and the hilt is warm where its flesh touched it.",
+        "The knotwork on the hilt matches the lintel of the gallery under the stope, the mark of a people who cut these halls before Greywater had a name.",
+        "The miners broke into the old gallery the season before the strike, found the blade on a stone shelf, and the company ordered the hole walled up.",
+        "When the sump burst, the water carried the blade down into the black stope, and whatever was pale and sleeping there woke around it."
+      ],
+      "told": 1,
+      "named": true,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000702",
+        "node": "stope",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the black stope"
+      },
+      "status": "taken",
+      "itemId": "item-11",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000702",
+      "foundTurn": "walk-14",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "prospector-pyro-wand",
+      "slot": "odd",
+      "slotKey": "odd",
+      "name": "Prospector's Firestick",
+      "line": "A stubby wand of blackthorn bound in copper wire, its tip scorched, notched seven times along the grip.",
+      "rarity": "common",
+      "category": "focus",
+      "change": {
+        "kind": "ability",
+        "text": "Wand of Pyrotechnics: the wand has 7 charges. As a Magic action, you can expend 1 charge to create a harmless burst of multicoloured light at a point you can see within 60 feet; creatures within 10 feet of it must succeed on a DC 13 Constit",
+        "bonus": null,
+        "rule": null
+      },
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 100,
+      "fragments": [
+        "It is still clutched in the skeleton's fist, wire-bound and dry, as if the water never touched it.",
+        "The man was a lone prospector with no company tally, come down the winze on his own rope to find the vein before anyone else did.",
+        "He used the wand to read the rock: each burst showed the glint of ore for an eyeblink, and each notch on the grip is a seam he found and never lived to claim."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [
+        {
+          "what": "a skeleton in a leather prospector's coat",
+          "line": "It sits upright against the winze ladder's lowest rung, legs crushed under a fallen beam, one hand still raised as though pointing at the wall."
+        },
+        {
+          "what": "chalk marks on the wall",
+          "line": "Seven circles in chalk ring the rock face it points at, each with a word beside it: copper, copper, lead, nothing, copper, silver, and a last one scrawled and unfinished."
+        },
+        {
+          "what": "the wand in its fist",
+          "line": "In the other hand, wrapped tight in bone fingers, is a scorched copper-wired wand."
+        }
+      ],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000702",
+        "node": "foot",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Deep Workings"
+      },
+      "status": "taken",
+      "itemId": "item-8",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000702",
+      "foundTurn": "walk-11",
+      "woken": false,
+      "adjusted": null,
+      "build": "another build — a spellcaster, or a thing to trade to Old Wick"
+    },
+    {
+      "key": "stope-drowned-wages",
+      "slot": "trimmings",
+      "slotKey": "trimmings",
+      "name": "Drowned Pockets",
+      "line": "Coins silted into a crack at the bottom of the stope, washed out of the purses and pockets of the men the water took.",
+      "rarity": "mundane",
+      "category": "misc",
+      "change": null,
+      "opens": null,
+      "consumable": false,
+      "coins": {
+        "amount": 72,
+        "currency": "gp"
+      },
+      "value": 72,
+      "fragments": [
+        "Silver and gold lie in a black sludge where the floodwater pooled and drained, mixed with buttons and a broken pipe.",
+        "These were the coins in the miners' pockets on the night of the flood, not the wages the company kept back in the powder-store."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000702",
+        "node": "stope",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Deep Workings"
+      },
+      "status": "taken",
+      "itemId": null,
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000702",
+      "foundTurn": "walk-14",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "foot-antitoxin",
+      "slot": "trimmings",
+      "slotKey": "trimmings",
+      "name": "Vial of Antitoxin",
+      "line": "A stoppered clay vial in a miner's tin, the label reading 'for the bad air' in a company clerk's hand.",
+      "rarity": "mundane",
+      "category": "consumable",
+      "change": null,
+      "opens": null,
+      "consumable": true,
+      "coins": null,
+      "value": 50,
+      "fragments": [
+        "The tin is wedged in a niche by the ladder foot, where the shift-boss kept his remedies.",
+        "The miners drank it when the damp came up from the lower workings and their heads began to swim."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000702",
+        "node": "foot",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Deep Workings"
+      },
+      "status": "taken",
+      "itemId": "item-9",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000702",
+      "foundTurn": "walk-11",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "lintel-ward",
+      "slot": "boss",
+      "slotKey": "boss-old",
+      "name": "The Lintel-Ward",
+      "line": "A round shield of dark stone-hard wood bound in green-black bronze, its face carved with the same wide, lidless eyes as the lintel over the old gallery.",
+      "rarity": "uncommon",
+      "category": "shield",
+      "change": {
+        "kind": "bonus",
+        "text": "While you wield this shield, it grants +1 AC on top of the shield's normal bonus.",
+        "bonus": {
+          "to": "AC",
+          "value": 1
+        },
+        "rule": {
+          "bonus": 1
+        }
+      },
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 400,
+      "fragments": [
+        "The carved eyes on its face are the eyes on the lintel; it was made by the same hands, long before there was a Greywater.",
+        "It was not hung on a wall but set into one, like a door, and the miners' picks rang off it when they broke through.",
+        "The people who carved it guarded something down here, and the shield was the last of them still standing watch.",
+        "When the river ran another way, a warden held this gallery's mouth with it and never let anything pale come up."
+      ],
+      "told": 1,
+      "named": true,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000703",
+        "node": "old",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the old gallery"
+      },
+      "status": "taken",
+      "itemId": "item-13",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000703",
+      "foundTurn": "walk-16",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "ring-of-the-asked-tongue",
+      "slot": "odd",
+      "slotKey": "odd",
+      "name": "Ring of the Asked Tongue",
+      "line": "A thin silver band with a single word engraved inside it in a script no one at the table can read; it hums faintly when held near writing.",
+      "rarity": "common",
+      "category": "jewelry",
+      "change": {
+        "kind": "ability",
+        "text": "Requires attunement. When you attune, choose Comprehend Languages or Detect Magic; once per dawn you can cast the chosen spell from the ring. The choice holds until you attune again.",
+        "bonus": null,
+        "rule": null
+      },
+      "opens": null,
+      "consumable": false,
+      "coins": null,
+      "value": 100,
+      "fragments": [
+        "It belonged to a traveler who never came through Greywater. No one remembers how they reached this gallery.",
+        "The traveler asked one question of every language they learned, and the ring answered in all of them except the last.",
+        "The word inside the band is the answer, and no one has read it yet."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [
+        {
+          "what": "a cross-legged skeleton in a dry niche",
+          "line": "Someone small sat down here to wait. The clothes are gone to dust, and its finger bones are still curled around an empty space where a book once lay."
+        },
+        {
+          "what": "a stack of slate tablets",
+          "line": "Each slate holds the same short sentence in a different script, as though someone were trying every tongue they knew on a single question."
+        }
+      ],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000703",
+        "node": "old",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Old Gallery"
+      },
+      "status": "taken",
+      "itemId": "item-14",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000011",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000703",
+      "foundTurn": "walk-16",
+      "woken": false,
+      "adjusted": null,
+      "build": "another build — a scholar or caster; worth trading to Old Wick's buyers or keeping for a future companion"
+    },
+    {
+      "key": "gallery-offering-hoard",
+      "slot": "trimmings",
+      "slotKey": "trimmings",
+      "name": "The Gallery Offering",
+      "line": "A heap of thick, square-holed bronze coins and small cut-silver bars piled in a hollow at the warden's feet, stamped with an eye no mint in the valley uses.",
+      "rarity": "mundane",
+      "category": "misc",
+      "change": null,
+      "opens": null,
+      "consumable": false,
+      "coins": {
+        "amount": 180,
+        "currency": "gp"
+      },
+      "value": 180,
+      "fragments": [
+        "These are offerings left by a people who paid their warden in metal, not in wages.",
+        "Old Wick would pay well for them as curios, and ask no questions about where they came from."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000703",
+        "node": "old",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Old Gallery"
+      },
+      "status": "taken",
+      "itemId": null,
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000010",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000703",
+      "foundTurn": "walk-16",
+      "woken": false,
+      "adjusted": null,
+      "build": "the hero"
+    },
+    {
+      "key": "warden-lamp-oil",
+      "slot": "trimmings",
+      "slotKey": "trimmings",
+      "name": "Lamp Oil (3 flasks)",
+      "line": "Three stoppered clay flasks of thick, sweet-smelling oil, sealed with old wax beside a cold bronze brazier.",
+      "rarity": "mundane",
+      "category": "consumable",
+      "change": null,
+      "opens": null,
+      "consumable": true,
+      "coins": null,
+      "value": 3,
+      "fragments": [
+        "Someone kept this brazier lit for a very long time.",
+        "The oil still burns clean, as if it were poured yesterday."
+      ],
+      "told": 1,
+      "named": false,
+      "scene": [],
+      "where": {
+        "levelId": "6e6e6e6e-0000-4000-8000-000000000703",
+        "node": "old",
+        "foe": null,
+        "placeId": null,
+        "questRef": null,
+        "label": "the Old Gallery"
+      },
+      "status": "taken",
+      "itemId": "item-16",
+      "holderId": "6e6e6e6e-0000-4000-8000-000000000011",
+      "seededLevel": 3,
+      "tier": 1,
+      "source": "seed",
+      "scope": "level:6e6e6e6e-0000-4000-8000-000000000703",
+      "foundTurn": "walk-16",
+      "woken": false,
+      "adjusted": null,
+      "build": "Corwin Hale"
+    }
+  ],
+  "scopes": [
+    {
+      "key": "level:6e6e6e6e-0000-4000-8000-000000000701",
+      "kind": "level",
+      "label": "the Upper Drift",
+      "level": 3,
+      "seededAt": "walk-turn-1",
+      "model": "claude-opus-5-5",
+      "costUsd": 0.095156,
+      "placeId": "6e6e6e6e-0000-4000-8000-000000000701",
+      "placed": 7,
+      "closed": null,
+      "owedSlots": [],
+      "flag": null
+    },
+    {
+      "key": "level:6e6e6e6e-0000-4000-8000-000000000702",
+      "kind": "level",
+      "label": "the Deep Workings",
+      "level": 3,
+      "seededAt": "walk-turn-11",
+      "model": "claude-opus-5-5",
+      "costUsd": 0.078256,
+      "placeId": "6e6e6e6e-0000-4000-8000-000000000702",
+      "placed": 5,
+      "closed": null,
+      "owedSlots": [],
+      "flag": null
+    },
+    {
+      "key": "level:6e6e6e6e-0000-4000-8000-000000000703",
+      "kind": "level",
+      "label": "the Old Gallery",
+      "level": 3,
+      "seededAt": "walk-turn-15",
+      "model": "claude-opus-5-5",
+      "costUsd": 0.064812,
+      "placeId": "6e6e6e6e-0000-4000-8000-000000000703",
+      "placed": 4,
+      "closed": null,
+      "owedSlots": [],
+      "flag": null
+    }
+  ],
+  "revision": 30
+}

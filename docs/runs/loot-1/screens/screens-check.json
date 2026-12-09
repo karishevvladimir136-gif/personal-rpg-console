@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "name": "the search turn's narration is in the ribbon",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the turn's changes card stands at the picture's edge",
+      "ok": true,
+      "detail": "3 change(s)"
+    },
+    {
+      "name": "three «gained» lines, each with its thing's own picture",
+      "ok": true,
+      "detail": "{\"gained\":[{\"text\":\"+Gained: Undertow\",\"thumb\":true},{\"text\":\"+Gained: Maren's Oilskin\",\"thumb\":true},{\"text\":\"+Gained: Climber's Ruby\",\"thumb\":true}],\"ready\":3}"
+    },
+    {
+      "name": "the bag holds the three found things",
+      "ok": true,
+      "detail": "[null,null,null,null,null,null,null,null,null,null,null,\"Climber's Ruby\",\"Maren's Oilskin\",\"Undertow\"]"
+    },
+    {
+      "name": "the ring's card: its picture, its line and the two pieces of its story it has told",
+      "ok": true,
+      "detail": "RedrawjewelryClimber's RubyA heavy bronze ring set with a small dull ruby, the band worn flat on the inside as if it had gripped a rung for years. No miner's roll at Greywater names the man who wore this ring. Its owner climbed up the winze from below, not down into it.common (5e). Ruby of the War Mage: once attuned, you can use a weapon you hold as a spellcasting focus for your spells.WearKind…Gi"
+    },
+    {
+      "name": "no page error",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "turn": "docs/runs/loot-1/live/run-4/turn-1.json",
+  "unknown": [
+    "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/dungeon",
+    "GET /api/music?state",
+    "GET /api/music?scene",
+    "GET /api/campaigns/6e6e6e6e-0000-4000-8000-000000000001/foundation"
+  ]
+}

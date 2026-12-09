@@ -2,6 +2,7 @@
 
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import { revisedItemOf, revisionUndoPlan } from "@/lib/inventory/owner-moves";
+import { gainedItemOf } from "@/lib/loot/gained";
 import { useOwnerMoves } from "../registry/character-screen";
 import { useCopy } from "../registry/primitives";
 import { SurfaceCards, type CardSides, type ChangeUndo } from "./surface-cards";
@@ -21,5 +22,11 @@ export function EdgeCards({ cards, accent, sides, onClose, data, worldMinutes }:
     return { label: c(`Вернуть «${item.name}» как было`, `Put ${item.name} back as it was`), busy: moves.busy,
       run: () => { void moves.run(revisionUndoPlan(item, { language: data.campaign.language, at: worldMinutes, newId: () => crypto.randomUUID() })); } };
   };
-  return <SurfaceCards cards={cards} accent={accent} sides={sides} onClose={onClose} undoOf={undoOf} />;
+  // LOOT_1 item 12: a «gained» line shows its thing's own picture (the item the line names; src/lib/loot/gained.ts)
+  const thumbOf = (card: ChangeCardData) => {
+    if (card.tone !== "gained") return null;
+    const item = gainedItemOf(data.items, card.text);
+    return item ? { kind: "item" as const, id: item.id } : null;
+  };
+  return <SurfaceCards cards={cards} accent={accent} sides={sides} onClose={onClose} undoOf={undoOf} thumbOf={thumbOf} />;
 }
