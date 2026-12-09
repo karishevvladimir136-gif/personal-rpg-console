@@ -24,7 +24,10 @@ Branch `claude/fight-feel-1` from `origin/claude/play-4` at 1e0bb61c. **Owner ac
   - Six screenshots, 11/11 checks.
   - **The three live fights and the four language turns were not run.** The session's safety check refused the paid
     start. The OpenRouter credit was $20.06. The harness is ready.
-- **Gates on the final code:** typecheck 0 errors; lint 0 problems; full suite and build pending.
+- **Fixes from the full suite** (925a34c7): a safe long rest rolls for danger only on a dungeon level; a party wipe
+  no longer refuses the DM's next combat call (a death still ends the turn); two older tests pin the new morale die.
+- **Gates on the final code (925a34c7):** typecheck 0 errors; lint 0 problems; build OK; full suite 3,633 tests:
+  3,605 passed, 0 failed, 28 skipped. The first full run had 4 failures, the four fixed.
 - **Next:** the owner's answers to the report's «Needs the owner» — first, the go-ahead (and credit) for the live fights.
 
 ## PLAYTEST_MODEL_1 — a model plays the campaign (`claude/play-4`) — 2026-12-09

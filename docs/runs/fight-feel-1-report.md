@@ -279,10 +279,14 @@ played.
 
 ## Gates (final code, every process with keys removed)
 
-- `pnpm typecheck`: pass.
+On 925a34c7:
+
+- `pnpm typecheck`: pass (0 errors).
 - `pnpm lint`: pass (0 problems).
-- `node --test --test-concurrency=2 tests/*.test.mjs` (= `pnpm test`): pending (running).
-- `pnpm build`: pending.
+- `node --test --test-concurrency=2 tests/*.test.mjs` (= `pnpm test`): **3,633 tests: 3,605 passed, 0 failed,
+  28 skipped** (31 minutes). The first full run, before the four fixes above, had 4 failures, and they are the four
+  fixed.
+- `pnpm build`: OK (24 pages).
 
 ## Needs the owner
 

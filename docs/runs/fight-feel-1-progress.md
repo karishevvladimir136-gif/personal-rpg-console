@@ -99,4 +99,10 @@ ask is for a significant foe (the boss, a person with a Character Model, the las
 - Spent: **$0.00** of the $5 ceiling.
 
 ## Part 5 (12-09)
-- Report: `docs/runs/fight-feel-1-report.md`. DEV_STATUS.md top section updated. Stopped there.
+- Report: `docs/runs/fight-feel-1-report.md`. DEV_STATUS.md top section updated.
+- The first full suite: 3,633 tests, 3,601 passed, 4 failed, 28 skipped. The four were this stage's: the rest's danger
+  roll on every road (now a dungeon level only), the wipe's refusal (removed: a death still ends the turn), and two
+  older tests whose heavy blows now roll morale (their dice pinned). Also the hp row's field order in `tools.ts`.
+  Fixed in 925a34c7.
+- Gates on 925a34c7: typecheck 0 errors; lint 0 problems; build OK; full suite 3,633 tests, 3,605 passed, 0 failed,
+  28 skipped. Stopped there.
