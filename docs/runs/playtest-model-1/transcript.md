@@ -757,3 +757,13 @@ She keeps her eyes on Wenna. Her voice stays plain and flat.
 Dunne has set his end of the pole down against the wall of the trough. He says nothing. He is watching Bet, the same way he watched the carter.
 
 By the light it is close to noon.
+
+## Out of game, after turn 39 — the table's word (the second session begins)
+
+> Out of game, from the table: we have about ten turns left tonight. We'd like tonight's session to get to Gallow Pit and down into the mine's flooded level, and if trouble is waiting there, to fight it out. Please move the story that way; Wenna's player has the same word.
+
+(no answer; status pending)
+
+The out-of-game question answered HTTP 409 and stayed pending: the DM never saw it, and no model was called. It was cancelled with the app's own Cancel. The table's word went to the DM as a pinned fact instead, which the DM sees on every turn:
+
+> Out of game, from the table: about ten turns are left tonight. The table wants tonight's session to reach Gallow Pit and go down into the mine's flooded level, and if trouble waits there, to fight it out. Wenna's player has the same word.

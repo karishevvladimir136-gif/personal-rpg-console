@@ -1,0 +1,22 @@
+{
+ "after": 39,
+ "word": "Out of game, from the table: we have about ten turns left tonight. We'd like tonight's session to get to Gallow Pit and down into the mine's flooded level, and if trouble is waiting there, to fight it out. Please move the story that way; Wenna's player has the same word.",
+ "answer": "",
+ "status": "pending",
+ "appUsd": 0,
+ "steps": [
+  {
+   "step": "http",
+   "status": 409,
+   "body": "{\"status\":409,\"error\":{\"code\":\"conflict\",\"message\":\"conflict\"}}"
+  }
+ ],
+ "operationId": "3fff8356-63bd-446e-8ebb-42357d0a9b86",
+ "diff": {},
+ "outOfGame": "HTTP 409; the turn stayed pending (no model call) and was cancelled through the app's own Cancel",
+ "pinned": {
+  "text": "Out of game, from the table: about ten turns are left tonight. The table wants tonight's session to reach Gallow Pit and go down into the mine's flooded level, and if trouble waits there, to fight it out. Wenna's player has the same word.",
+  "id": "8d78c87a-d0a5-4251-8448-8156cbb9ae83",
+  "at": "2026-12-09T08:05:43.416Z"
+ }
+}

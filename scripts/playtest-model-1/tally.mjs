@@ -187,8 +187,13 @@ if (!notesOnly) for (const record of records) {
 let notes = previous.notes ?? [];
 if (notesOnly || args.includes("--notes")) {
   const side = readFileSync(path.join(dir, "side-file.md"), "utf8");
-  const blocks = side.split(/\n## After turn /u).slice(1).map((block) => ({ after: Number(block.split("\n")[0]), text: block.split("\n").slice(1).join("\n").trim() }));
-  notes = [];
+  // --notes-from N: only the blocks from turn N on (and the second session's re-read of the turn before it) are sorted;
+  // the rows already sorted for earlier blocks are kept as they were, so the first session's counts do not move.
+  const from = Number(opt("--notes-from", "0"));
+  const blocks = side.split(/\n## After turn /u).slice(1).map((block) => { const head = block.split("\n")[0];
+    return { after: Number.parseInt(head, 10), session: /read again/u.test(head) ? 2 : null, text: block.split("\n").slice(1).join("\n").trim() }; })
+    .filter((block) => !from || block.after >= from || block.session === 2);
+  notes = from ? (previous.notes ?? []).filter((row) => row.after !== null && row.after < from && row.session !== 2) : [];
   for (let i = 0; i < blocks.length; i += 6) {
     const chunk = blocks.slice(i, i + 6);
     const sorted = await haiku(NOTES_PROMPT, chunk.map((b) => `AFTER TURN ${b.after}:\n${b.text}`).join("\n\n"), `tally notes ${chunk[0].after}-${chunk.at(-1).after}`, 16000);
@@ -196,7 +201,7 @@ if (notesOnly || args.includes("--notes")) {
     // each row is placed at its turn by finding its quote in that turn's block
     for (const row of sorted.value?.rows ?? []) {
       const block = chunk.find((b) => b.text.includes(String(row.quote ?? "").slice(0, 40))) ?? null;
-      notes.push({ after: block?.after ?? null, quote: row.quote, column: NOTE_COLUMNS.includes(row.column) ? row.column : "none", kind: row.kind ?? null, positive: !!row.positive });
+      notes.push({ after: block?.after ?? null, ...(block?.session ? { session: block.session } : {}), quote: row.quote, column: NOTE_COLUMNS.includes(row.column) ? row.column : "none", kind: row.kind ?? null, positive: !!row.positive });
     }
   }
 }
