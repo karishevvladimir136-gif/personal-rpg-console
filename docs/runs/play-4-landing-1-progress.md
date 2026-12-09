@@ -14,3 +14,8 @@ From e43b4f8e. Ceiling $1.5.
 | 12-09 | Part 3: Seedream's port looked at beside its plan — the water is where the plan has it, grey-blue beside slate roofs and grey cobbles | $0 |
 | 12-09 | Part 3: the water read by hue (blue lean against the plan's water mask); Seedream's port 0.435 → 0.984 (pass); every plan against itself 1.000; no painting needed | $0 |
 | 12-09 | Part 3, item 7: «The Combine Office» → «Brassward Office» in the four towns, their tests and the proof script (the plans are unchanged, byte for byte) | $0 |
+| 12-09 | Part 4: spend check (OpenRouter key: no limit set; today's spend before the run $1.498, MERGE_ROUND_2's) | $0 |
+| 12-09 | Part 4: (e adopted) t5 and tc on f711b456 through OpenRouter pinned to Anthropic (no fallbacks), Opus 5.5; both committed | $0.563227 |
+| 12-09 | Part 4: Haiku scoring (pass 3's rubric) | $0.002465 |
+| 12-09 | Part 4: the mass measured by Haiku counts (37,927 before the story; 42,348 whole against Opus's own 42,349) | $0.010282 |
+| 12-09 | Part 4: the rows added to `docs/runs/merge-round-2/table.md` (e adopted now on four turns: mean form 4.50; speech fragments 0 · 0) | $0 |

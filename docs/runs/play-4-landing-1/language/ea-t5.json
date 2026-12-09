@@ -1,0 +1,347 @@
+{
+ "variant": "ea",
+ "variantWhat": "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "f711b456",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": null,
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "awaiting_confirmation",
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 101660,
+ "narration": "Aldous puts the ledger under one arm, lifts the lantern high, and starts to dance on the wet stones at the edge of the quay.\n\nThe dance ends with Aldous sitting on the wet stones. He slipped, and he is not hurt. The ledger nearly went into the canal, and now Mr Fenn holds it.",
+ "words": 55,
+ "paragraphs": 2,
+ "checks": [
+  {
+   "reason": "Dancing wildly on the wet quay stones without slipping",
+   "actor": "Aldous Wren",
+   "total": 4,
+   "dc": 10,
+   "success": false
+  }
+ ],
+ "cardLines": {
+  "outcome": {
+   "b79ebaea-598a-5a5d-80cc-ed2ef5ffe070": "The dance ends with Aldous sitting on the wet stones."
+  }
+ },
+ "outOfGame": null,
+ "choice": null,
+ "calls": [
+  {
+   "name": "roll",
+   "ok": true
+  },
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "upsert_place",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "item",
+   "ok": true
+  },
+  {
+   "name": "upsert_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Silas Fenn's identity is established and does not change in play."
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "quest",
+   "ok": true
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": false,
+   "reason": "The roll's outcome is not told — continue after the card: what the success or failure came to, in the same register."
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "Aldous puts the ledger under one arm, lifts the lantern high, and starts to dance on the wet stones at the edge of the quay.",
+   "calls": [
+    "roll"
+   ],
+   "args": [
+    {
+     "name": "roll",
+     "arguments": "{\"formula\": \"1d20\", \"reason\": \"Dancing wildly on the wet quay stones without slipping\", \"actorRef\": \"f39f5124-ad71-52cf-a7e6-d4bd6b84a990\", \"visibility\": \"player\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1329
+    },
+    {
+     "type": "text",
+     "chars": 124,
+     "text": "Aldous puts the ledger under one arm, lifts the lantern high, and starts to dance on the wet stones at the edge of the quay."
+    },
+    {
+     "type": "tool_use",
+     "chars": 193,
+     "name": "roll"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "upsert_place",
+    "item",
+    "item",
+    "upsert_character",
+    "note_character",
+    "note_character",
+    "quest",
+    "quest",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"A short dance and a fall on the quay\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\",\"exploration\"], \"spotlight\": [\"f39f5124-ad71-52cf-a7e6-d4bd6b84a990\",\"14255034-b00e-563e-9e79-0c85b71c766c\",\"efcb4dee-41f0-52f1-b9c7-6d1805faeb7e\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"crates\"], \"inSight\": [{\"name\":\"laughing lighterman\",\"kind\":\"person\",\"bearing\":\"e 60\",\"moving\":false},{\"name\":\"quiet lighterman coiling rope\",\"kind\":\"person\",\"bearing\":\"e 60\",\"moving\":true},{\"name\":\"crate stack under tarpaulin\",\"kind\":\"object\",\"bearing\":\"n 15\",\"moving\":false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 269
+    },
+    {
+     "type": "thinking",
+     "chars": 249
+    },
+    {
+     "type": "tool_use",
+     "chars": 396,
+     "name": "upsert_place"
+    },
+    {
+     "type": "tool_use",
+     "chars": 267,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 313,
+     "name": "item"
+    },
+    {
+     "type": "tool_use",
+     "chars": 426,
+     "name": "upsert_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1140,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1154,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 439,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 199,
+     "name": "quest"
+    },
+    {
+     "type": "tool_use",
+     "chars": 319,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 61,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 501,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected 2 calls of your last message. Fix each as the reason says and resend them in your next message, tell the outcome of the roll as text, as asked above, then finish_turn again:\n- note_character: Silas Fenn's identity is established and does not change in play.\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "The dance ends with Aldous sitting on the wet stones. He slipped, and he is not hurt. The ledger nearly went into the canal, and now Mr Fenn holds it.",
+   "calls": [
+    "note_character",
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"humor\", \"exploration\"], \"spotlight\": [\"f39f5124-ad71-52cf-a7e6-d4bd6b84a990\", \"14255034-b00e-563e-9e79-0c85b71c766c\", \"efcb4dee-41f0-52f1-b9c7-6d1805faeb7e\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"threadRefs\": [\"e97d35ff-e36c-55e5-8a66-8ce55ed89079\"], \"inSight\": [{\"name\": \"laughing lighterman\", \"kind\": \"person\", \"bearing\": \"e 60\", \"moving\": false}, {\"name\": \"quiet lighterman coiling rope\", \"kind\": \"person\", \"bearing\": \"e 60\", \"moving\": true}, {\"name\": \"crate stack under tarpaulin\", \"kind\": \"object\", \"bearing\": \"n 15\", \"moving\": false}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 118
+    },
+    {
+     "type": "text",
+     "chars": 150,
+     "text": "The dance ends with Aldous sitting on the wet stones. He slipped, and he is not hurt. The ledger nearly went into the canal, and now Mr Fenn holds it."
+    },
+    {
+     "type": "tool_use",
+     "chars": 760,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 910,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 531,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "ids": [
+    "b79ebaea-598a-5a5d-80cc-ed2ef5ffe070"
+   ],
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "outcome_retry",
+   "last": 1,
+   "cards": [
+    "b79ebaea-598a-5a5d-80cc-ed2ef5ffe070"
+   ],
+   "refused": true
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character",
+    "note_character"
+   ]
+  },
+  {
+   "kind": "rolls_checked",
+   "error": null,
+   "rolls": 1,
+   "untold": 0,
+   "costUsd": 0.000077,
+   "undeclared": 0
+  }
+ ],
+ "prompt": {
+  "chars": 48084,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

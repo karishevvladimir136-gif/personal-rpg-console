@@ -1,0 +1,15 @@
+{
+ "about": "PLAY_4_LANDING_1 Part 4: the stage's own reading of lines 4-6 (fragments in speech, invented or period idiom, dialect) for ea t5 and ea tc, counted as MERGE_ROUND_1 and MERGE_ROUND_2 counted them (an elliptical line such as «The ledger, sir.» or «Which one?» counts; a whole short sentence does not). null = nobody speaks. In tc, Haiku counts «Downwater», «upwater» and «lighterman» as dialect; read here as working words of the water (lighterman is a dictionary word; downwater/upwater are rare but plain), not dialect contractions or regional idiom, so 0. «The scuffs might not.» is ordinary verb-phrase ellipsis with its subject and verb, so whole.",
+ "rows": {
+  "ea-t5": {
+   "speech": null,
+   "idiom": 0,
+   "dialect": 0
+  },
+  "ea-tc": {
+   "speech": [],
+   "idiom": 0,
+   "dialect": 0
+  }
+ }
+}

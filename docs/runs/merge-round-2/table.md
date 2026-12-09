@@ -30,8 +30,8 @@
 | f tc | 8.1 · 80 % · 1 | +1 / −0 | 11/12 | 1 · 2 | 0 · 0 | 0 · 0 | 120 | no roll | **6** | `b369db31` |
 | e adopted t1 | 13.9 · 57 % · 0 | +4 / −1 | 9/13 | — (no speech) | 0 · 0 | 0 · 0 | 97 | told after the retry | **5** | `235ec5fc` |
 | e adopted t2 | 11.5 · 100 % · 0 | +2 / −0 | 6/7 | — (no speech) | 0 · 0 | 0 · 0 | 46 | untold ×1 (interface line) | **6** | `235ec5fc` |
-| e adopted t5 | stopped by the guard — MERGE_ROUND_2's Part 3 cap ($1.5) | | | | | | | | |
-| e adopted tc | stopped by the guard — MERGE_ROUND_2's Part 3 cap ($1.5) | | | | | | | | |
+| e adopted t5 | 13.8 · 25 % · 0 | +1 / −0 | 7/7 | — (no speech) | 0 · 0 | 0 · 0 | 55 | told after the retry | **4** | `f711b456` |
+| e adopted tc | 11.2 · 52 % · 0 | +0 / −0 | 15/20 | 0 · 0 | 0 · 0 | 3 · 0 | 233 | no roll | **3** | `f711b456` |
 
 | Variant | What | Turns | Mass before the story (tokens) | of it layer-1 | Mean form | Mean sentence (words) | Simple | Speech fragments own (Haiku) | Idiom own (Haiku) | Dialect own (Haiku) | Visual + / − | Specific | Words / turn | Told on roll turns |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -42,4 +42,4 @@
 | **d** | the layer as amended in FIX_PLAY_1 item 9 | 4 | 34,418 | 12,286 | **3.75** | 13.7 | 48 % | 2 (1) | 0 (0) | 0 (0) | +4 / −4 | 40/52 | 104 | 0 of 2 |
 | **e** | the lean layer: ≈ 60 words of ours in place of the register and voice blocks | 4 | 33,579 | 11,355 | **5.00** | 10.1 | 75 % | 2 (1) | 0 (0) | 0 (1) | +4 / −2 | 37/43 | 122 | 1 of 2 |
 | **f** | the competitor's instruction verbatim in place of the register and voice blocks | 4 | 33,590 | 11,366 | **4.75** | 10.9 | 73 % | 4 (4) | 0 (0) | 0 (0) | +15 / −5 | 43/54 | 215 | 2 of 3 |
-| **e adopted** | (e) as adopted on play-4: the lean layer, speech out of the Character Model | 2 | 37,488 | 11,884 | **5.50** | 12.7 | 78 % | 0 (0) | 0 (0) | 0 (0) | +6 / −1 | 15/20 | 72 | 1 of 2 |
+| **e adopted** | (e) as adopted on play-4: the lean layer, speech out of the Character Model (t5 and tc on play-4 with the world merged, PLAY_4_LANDING_1) | 4 | 37,708 | 11,903 | **4.50** | 12.6 | 59 % | 0 (0) | 0 (0) | 0 (3) | +7 / −1 | 37/47 | 108 | 2 of 3 |

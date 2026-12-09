@@ -1,0 +1,254 @@
+[
+ {
+  "variant": "ea",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 4,
+    "meanWords": 13.8,
+    "simpleShare": 0.25,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 0
+   },
+   "specific": {
+    "named": 7,
+    "resolved": 7,
+    "unresolved": []
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 55,
+   "told": "told after the retry",
+   "form": 4
+  },
+  "haiku": {
+   "complex": [
+    "Aldous puts the ledger under one arm, lifts the lantern high, and starts to dance on the wet stones at the edge of the quay.",
+    "He slipped, and he is not hurt.",
+    "The ledger nearly went into the canal, and now Mr Fenn holds it."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [
+    "wet stones"
+   ],
+   "figurative": [],
+   "things": [
+    "Aldous",
+    "the ledger",
+    "the lantern",
+    "the wet stones",
+    "the quay",
+    "the canal",
+    "Mr Fenn"
+   ],
+   "idiom": [],
+   "dialect": [],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Aldous puts the ledger under one arm, lifts the lantern high, and starts to dance on the wet stones at the edge of the quay.",
+      "why": "a chain of three actions (puts, lifts, starts) joined by commas and \"and\""
+     },
+     {
+      "quote": "He slipped, and he is not hurt.",
+      "why": "two independent clauses joined by \"and\""
+     },
+     {
+      "quote": "The ledger nearly went into the canal, and now Mr Fenn holds it.",
+      "why": "two independent clauses joined by \"and\""
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 4,
+   "formWhy": "The turn is plain and concrete with no fragments, metaphor or dialect, but it packs three actions into one sentence and joins clauses with \"and\", unlike the anchor's single-action sentences, and it has no speech or companion action.",
+   "usage": {
+    "input_tokens": 1781,
+    "output_tokens": 1096,
+    "output_tokens_details": {
+     "thinking_tokens": 718
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0007261,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0007261,
+     "upstream_inference_prompt_cost": 0.0001781,
+     "upstream_inference_completions_cost": 0.000548
+    }
+   },
+   "usd": 0.0007261
+  },
+  "recordsFrom": "d-t5.request.json"
+ },
+ {
+  "variant": "ea",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 21,
+    "meanWords": 11.2,
+    "simpleShare": 0.52,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 20,
+    "resolved": 15,
+    "unresolved": [
+     "the hull",
+     "the tarp",
+     "the bridge",
+     "the lock-keeper's boy",
+     "the scuffs"
+    ]
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 233,
+   "told": "no roll",
+   "form": 3
+  },
+  "haiku": {
+   "complex": [
+    "Bess keeps her eyes on the water while she talks.",
+    "The drag marks stop at the edge, and that scrape is where a hull rubbed the stones.",
+    "The hitch on the tarp says a lighterman tied it, or somebody who learned from one.",
+    "Nobody goes through without the gates being worked, and the lock-keeper's boy writes every passage in the book.",
+    "If it went upwater, it's still somewhere on the reach.",
+    "\"I don't know that 'O.H.P.' I've never seen it on a crate or on a boat.\"",
+    "\"So here's how I see it.",
+    "That tells us if anything went down since six.",
+    "Or we go along the quay now, while the fog's still down, and look at every lighter tied up there.",
+    "A boat that carried three crates an hour ago might still have wet rope and fresh scuffs on her."
+   ],
+   "narrationFragments": [],
+   "speechFragments": [],
+   "visual": [],
+   "figurative": [],
+   "things": [
+    "the crates",
+    "the water",
+    "the drag marks",
+    "the edge",
+    "that scrape",
+    "the hull",
+    "the tarp",
+    "the hitch",
+    "the lock key",
+    "the lock",
+    "the lock book",
+    "the chalk mark",
+    "'O.H.P.'",
+    "the quay",
+    "the fog",
+    "the bridge",
+    "the lock-keeper's boy",
+    "the reach",
+    "the scuffs",
+    "Mr Wren"
+   ],
+   "idiom": [],
+   "dialect": [
+    "Downwater",
+    "upwater",
+    "lighterman"
+   ],
+   "reasons": {
+    "complex": [
+     {
+      "quote": "Bess keeps her eyes on the water while she talks.",
+      "why": "'while' subordinate clause"
+     },
+     {
+      "quote": "The drag marks stop at the edge, and that scrape is where a hull rubbed the stones.",
+      "why": "two independent clauses joined by 'and'"
+     },
+     {
+      "quote": "The hitch on the tarp says a lighterman tied it, or somebody who learned from one.",
+      "why": "relative clause 'who learned from one' and an embedded object clause 'a lighterman tied it'"
+     },
+     {
+      "quote": "Nobody goes through without the gates being worked, and the lock-keeper's boy writes every passage in the book.",
+      "why": "two independent clauses joined by 'and'"
+     },
+     {
+      "quote": "If it went upwater, it's still somewhere on the reach.",
+      "why": "'If' subordinate clause"
+     },
+     {
+      "quote": "\"I don't know that 'O.H.P.' I've never seen it on a crate or on a boat.\"",
+      "why": "two independent clauses run together with no conjunction or punctuation between them"
+     },
+     {
+      "quote": "\"So here's how I see it.",
+      "why": "'how I see it' subordinate clause"
+     },
+     {
+      "quote": "That tells us if anything went down since six.",
+      "why": "'if' subordinate clause"
+     },
+     {
+      "quote": "Or we go along the quay now, while the fog's still down, and look at every lighter tied up there.",
+      "why": "'while' subordinate clause and a chain of actions joined by 'and'"
+     },
+     {
+      "quote": "A boat that carried three crates an hour ago might still have wet rope and fresh scuffs on her.",
+      "why": "relative clause 'that carried three crates an hour ago'"
+     }
+    ],
+    "narrationFragments": [],
+    "speechFragments": []
+   },
+   "form": 3,
+   "formWhy": "The turn uses mostly dialogue and long clause-heavy sentences, unlike the anchor's short single-action sentences with concrete verbs and visible detail, though it has no fragments or metaphor.",
+   "usage": {
+    "input_tokens": 2072,
+    "output_tokens": 3064,
+    "output_tokens_details": {
+     "thinking_tokens": 2235
+    },
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "speed": "standard",
+    "cost": 0.0017392,
+    "is_byok": false,
+    "cost_details": {
+     "upstream_inference_cost": 0.0017392,
+     "upstream_inference_prompt_cost": 0.0002072,
+     "upstream_inference_completions_cost": 0.001532
+    }
+   },
+   "usd": 0.0017392
+  },
+  "recordsFrom": "d-tc.request.json"
+ }
+]

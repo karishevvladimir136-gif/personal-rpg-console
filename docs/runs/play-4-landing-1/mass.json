@@ -1,0 +1,25 @@
+{
+ "measured": "2026-12-09T03:16:13.389Z",
+ "by": "claude-haiku-5-5 usage.input_tokens, max_tokens 1, minus the baseline of \u00ab.\u00bb alone (7 tokens)",
+ "baseline": 7,
+ "rows": [
+  {
+   "variant": "ea4",
+   "dump": "ea-t5.request.json (not kept in the repo)",
+   "massTokens": 37927,
+   "layerOneTokens": 11921,
+   "toolsAndCampaignTokens": 26006,
+   "chars": {
+    "layerOne": 36945,
+    "campaign": 587,
+    "tools": 62339
+   }
+  }
+ ],
+ "whole": {
+  "dump": "ea-t5.request.json (not kept in the repo)",
+  "haikuTokens": 42348,
+  "opusTokens": 42349
+ },
+ "about": "PLAY_4_LANDING_1 Part 4: the instruction mass of (e) as adopted on play-4 with WORLD_1 merged (f711b456: the world_page tool, the world's lines in layer 1), measured by Haiku counts on the ea t5 request (scripts/eval/fix-play-1-language.mjs --requests; the dump is not kept in the repo: the request body of a paid run). MERGE_ROUND_2's ea row (37,488) was derived at $0 on 235ec5fc."
+}

@@ -5,18 +5,24 @@
 // MERGE_ROUND_2 Part 3: `--extra docs/runs/merge-round-2` adds that run's rows (its language/*.json records and
 // scores.json, own-reading.json and mass.json, read first) and the variant (ea), and writes the table and the plot there.
 //   node scripts/eval/merge-round-1-table.mjs --extra docs/runs/merge-round-2
+// PLAY_4_LANDING_1 Part 4: `--extra` may be given again — a later run's rows (here ea t5 and tc, docs/runs/play-4-landing-1)
+// are read before the earlier runs', and the table and the plot are still written in the first `--extra`.
+//   node scripts/eval/merge-round-1-table.mjs --extra docs/runs/merge-round-2 --extra docs/runs/play-4-landing-1
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const args = process.argv.slice(2);
 const dir = args.includes("--dir") ? args[args.indexOf("--dir") + 1] : "docs/runs/merge-round-1";
-const extra = args.includes("--extra") ? args[args.indexOf("--extra") + 1] : null;
+const extras = args.flatMap((arg, i) => (arg === "--extra" && args[i + 1] ? [args[i + 1]] : []));
+const extra = extras[0] ?? null;
+// the latest run first: its rows stand before the earlier runs' rows for the same variant and turn
+const latest = [...extras].reverse();
 const read = (file) => JSON.parse(readFileSync(path.join(dir, file), "utf8"));
-const readExtra = (file) => JSON.parse(readFileSync(path.join(extra, file), "utf8"));
-const scores = [...(extra ? readExtra("language/scores.json") : []), ...read("language/scores.json")];
-const own = { ...read("own-reading.json").rows, ...(extra ? readExtra("own-reading.json").rows : {}) };
+const readIn = (folder, file) => JSON.parse(readFileSync(path.join(folder, file), "utf8"));
+const scores = [...latest.flatMap((folder) => readIn(folder, "language/scores.json")), ...read("language/scores.json")];
+const own = Object.assign({}, read("own-reading.json").rows, ...extras.map((folder) => readIn(folder, "own-reading.json").rows));
 const mass = read("mass.json");
-const massOf = Object.fromEntries([...mass.rows, ...(extra ? readExtra("mass.json").rows : [])].map((row) => [row.variant, row]));
+const massOf = Object.fromEntries([...mass.rows, ...extras.flatMap((folder) => readIn(folder, "mass.json").rows)].map((row) => [row.variant, row]));
 const outDir = extra ?? dir;
 
 const VARIANTS = [
@@ -27,11 +33,12 @@ const VARIANTS = [
   { id: "d", name: "d", what: "the layer as amended in FIX_PLAY_1 item 9", mass: ["d0", "d0", "d", "d"] },
   { id: "e", name: "e", what: "the lean layer: ≈ 60 words of ours in place of the register and voice blocks", mass: ["e"] },
   { id: "f", name: "f", what: "the competitor's instruction verbatim in place of the register and voice blocks", mass: ["f"] },
-  ...(extra ? [{ id: "ea", name: "e adopted", what: "(e) as adopted on play-4: the lean layer, speech out of the Character Model", mass: ["ea"] }] : []),
+  ...(extra ? [{ id: "ea", name: "e adopted", mass: massOf.ea4 ? ["ea", "ea", "ea4", "ea4"] : ["ea"],
+    what: `(e) as adopted on play-4: the lean layer, speech out of the Character Model${massOf.ea4 ? " (t5 and tc on play-4 with the world merged, PLAY_4_LANDING_1)" : ""}` }] : []),
 ];
 const TURNS = ["t1", "t2", "t5", "tc"];
 const recordOf = (variant, turn) => {
-  try { if (extra) return readExtra(`language/${variant}-${turn}.json`); } catch { /* not in this run */ }
+  for (const folder of latest) { try { return readIn(folder, `language/${variant}-${turn}.json`); } catch { /* not in this run */ } }
   try { return read(`language/${variant}-${turn}.json`); } catch { return null; }
 };
 const scoreOf = (variant, turn) => scores.find((row) => row.variant === variant && row.turn === turn) ?? null;
@@ -92,7 +99,7 @@ const ticksY = [0, 2, 4, 6, 8, 10];
 const points = summary.map((row) => ({ name: row.turns < TURNS.length ? `${row.variant.name} (${row.turns === 1 ? "tc only" : `${row.turns} turns`})` : row.variant.name, mass: row.massMean, form: row.form, hollow: row.turns < TURNS.length,
   title: `${row.variant.name}: ${Math.round(row.massMean).toLocaleString("en-US")} tokens before the story, mean form ${fixed(row.form, 2)} over ${row.turns} turn${row.turns === 1 ? "" : "s"}` }));
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
-<title id="t">Readability against instruction mass, ${extra ? "MERGE_ROUND_1 and MERGE_ROUND_2 Part 3" : "MERGE_ROUND_1 Part 3"}</title>
+<title id="t">Readability against instruction mass, ${extra ? `MERGE_ROUND_1 and MERGE_ROUND_2 Part 3${extras.length > 1 ? ", PLAY_4_LANDING_1 Part 4" : ""}` : "MERGE_ROUND_1 Part 3"}</title>
 <desc id="d">${points.map((p) => p.title).join("; ")}.</desc>
 <style>
   .surface { fill: #ffffff } .grid { stroke: #e7e7e7; stroke-width: 1 } .axis { stroke: #c2c2c2; stroke-width: 1 }
@@ -109,7 +116,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
 ${ticksY.map((v) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="ink2" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join("\n")}
 <line class="axis" x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}"/>
 ${ticksX.map((v) => `<text class="ink2" x="${x(v)}" y="${y(0) + 18}" text-anchor="middle">${k(v)}</text>`).join("\n")}
-<text class="ink2" x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle">tokens before the story (tools, layer-1, campaign block), measured${extra ? "; e adopted derived (mass.json)" : ""}</text>
+<text class="ink2" x="${(L + W - R) / 2}" y="${H - 10}" text-anchor="middle">tokens before the story (tools, layer-1, campaign block), measured${extra ? (massOf.ea4 ? "; e adopted: t1–t2 derived, t5–tc measured (mass.json)" : "; e adopted derived (mass.json)") : ""}</text>
 <text class="ink2" x="18" y="${(T + H - B) / 2}" text-anchor="middle" transform="rotate(-90 18 ${(T + H - B) / 2})">mean form score</text>
 ${points.map((p) => `<g><title>${p.title}</title><circle class="${p.hollow ? "hollow" : "dot"}" cx="${x(p.mass).toFixed(1)}" cy="${y(p.form).toFixed(1)}" r="6"/><text class="ink2" x="${(x(p.mass) + (x(p.mass) > W - R - 120 ? -10 : 10)).toFixed(1)}" y="${(y(p.form) + (p.name === "d" || (extra && p.name === "f") ? 16 : -8)).toFixed(1)}"${x(p.mass) > W - R - 120 ? ' text-anchor="end"' : ""}>${p.name}</text></g>`).join("\n")}
 </svg>
