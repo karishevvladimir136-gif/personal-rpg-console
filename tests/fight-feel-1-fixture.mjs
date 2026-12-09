@@ -16,7 +16,7 @@ const sheetLevel = (level) => `coalesce(character_sheet, '{}'::jsonb) || '{"leve
 
 /** A level-3 hero (24 HP) and Tam, a level-3 companion (20 HP), on a fresh campaign. */
 export async function fightParty(options = {}) {
-  const c = await loopCampaign(options.language ? { language: options.language } : {});
+  const c = await loopCampaign({ ...(options.language ? { language: options.language } : {}), ...(options.example ? { example: options.example } : {}) });
   await c.f.query(`update public.rpg_entities set hp = 24, max_hp = 24, character_sheet = ${sheetLevel(3)}, revision = revision + 1 where id = $1`, [c.hero]);
   const joined = await c.turn("Tam comes along.", [{ text: "Tam shoulders the pack.", toolCalls: [
     { name: "upsert_character", arguments: { localKey: "tam", name: "Tam", kind: "companion", party: true, present: true, description: "A dry, careful porter with a lantern.", hp: 20, maxHp: 20 } },
@@ -39,6 +39,8 @@ async function play(c, name, turns) {
     const played = await c.turn(t.say, [{ text: t.text ?? "The fight goes on.", toolCalls: [...t.calls, ...(t.noFinish ? [] : [finish])] }], { dice: t.dice ?? [] });
     if (played.result.status !== "committed") throw new Error(`${name} turn ${index + 1}: ${played.result.status} ${JSON.stringify(c.errors)}`);
     const receipts = (await c.row(played.input.operationId)).checkpoint.dmLoop.receipts;
+    // the screenshots' records (scripts/fight/fight-feel-1-records.mjs): the public rows after each turn
+    if (c.onTurn) await c.onTurn({ fight: name, turn: index + 1, say: t.say, text: t.text ?? "The fight goes on.", operationId: played.input.operationId });
     const decoded = (played.model.requests[0]?.messages ?? []).map((m) => typeof m.content === "string" ? m.content : JSON.stringify(m.content)).join("\n") + "\n" + JSON.stringify(played.model.requests[0]?.system ?? "");
     const text = decoded.replace(/\\n/g, "\n");
     const at = text.indexOf("The fight (DM-only");
@@ -50,14 +52,14 @@ async function play(c, name, turns) {
   return log;
 }
 
-async function fightOf(c) {
+export async function fightOf(c) {
   const encounters = await c.f.query("select id, status, outcome, round from public.rpg_encounters where campaign_id = $1 order by (status = 'active') desc, id", [c.cid]);
   const encounter = encounters[0]; // one fight per scenario
   const dm = (await c.f.one("select contents from rpg_private.dm_state where campaign_id = $1", [c.cid]))?.contents ?? {};
   return { encounter, state: parseFightState(dm.npc?.[`fight_${encounter.id}`]) };
 }
 
-function countsOf(name, place, encounter, state, log) {
+export function countsOf(name, place, encounter, state, log) {
   const lines = log.flatMap((t) => t.receipts);
   const morale = state.foes.flatMap((foe) => foe.morale.map((m) => ({ foe: foe.name, event: m.event, roll: m.roll, total: m.total, dc: m.dc, broke: m.broke, response: m.response })));
   const telegraphs = state.foes.filter((foe) => foe.telegraph).map((foe) => ({ foe: foe.name, text: foe.telegraph.text, landed: foe.telegraph.landed, asked: foe.telegraph.asked, answered: foe.telegraph.answered }));

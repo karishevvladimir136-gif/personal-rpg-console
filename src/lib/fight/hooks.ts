@@ -231,6 +231,8 @@ function afterCall(shadow: ShadowState, call: { name: string }, args: Args, ctx:
     if (!isDead(prior) && isDead(row) && !state.deaths.includes(row.name)) {
       state.deaths.push(row.name);
       state.pause = { op: ctx.operationId, kind: "death", who: row.name, refused: false };
+      // three failed death saves leave the combat tool's «dying»: the public record says dead (through the combat tool)
+      if (row.entityId && !row.conditions.includes("dead")) try { combat({ action: "condition", actorRef: row.entityId, add: ["dead"], remove: ["dying", "unconscious"] }); } catch { /* the line still stands */ }
       out.lines.push(ru ? `${row.name} мёртв. Ход кончается на этом — расскажи как сцену, с весом; следующий ход — партии.` : `${row.name} is dead. The turn ends on it — tell it as a scene, with its weight; the next turn is the party's.`);
     }
   }

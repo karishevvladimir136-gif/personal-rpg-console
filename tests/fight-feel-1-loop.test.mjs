@@ -57,6 +57,7 @@ test("boss: the HP row, the villain actions at the end of the hero's turns, the 
   assert.match(lines(log, 5), /Villain action 3 \(explode\)/);
   assert.match(lines(log, 6), /The Foreman falls by the hero's hand\. The killing blow is the player's: end the turn on «How do you want to do this\?»/);
   assert.match(lines(log, 6), /Morale, Pit Hand \(the leader is down\)/);
+  assert.match(log[5].context.block, /The killing blow is the player's: if the hero's blow drops The Foreman, end the turn on «How do you want to do this\?»/, "the split's writer sees the ask before it narrates");
   assert.match(log[6].context.followUp, /The last turn ended on «How do you want to do this\?» for The Foreman: the player's line is the killing blow — tell it as they said it, first/);
   assert.deepEqual(counts.telegraphs.map((t) => [t.landed, t.asked, t.answered]), [[true, true, true]]);
   assert.deepEqual(counts.villainActions, [{ boss: "The Foreman", announced: [1, 2, 3], used: [1, 2, 3] }]);
@@ -108,6 +109,16 @@ test("the party falls: a death ends the turn as a scene, a wipe in Saves mode of
   assert.match(log[3].context.followUp, /The party fell last turn\. Saves mode: now, outside the fiction, offer the rollback/);
   assert.deepEqual(counts.deaths, ["Tam"]);
   assert.equal(counts.wipe.mode, "saves");
+});
+
+test("three failed death saves: the public record says dead, not dying", async () => {
+  const c = await fightParty();
+  try {
+    await fight("the party falls").run(c);
+    const tam = await c.f.one("select p.public_resources from public.rpg_encounter_participants p where p.campaign_id = $1 and p.entity_id = $2", [c.cid, c.tam]);
+    assert.ok(tam.public_resources.conditions.includes("dead"), JSON.stringify(tam.public_resources.conditions));
+    assert.ok(!tam.public_resources.conditions.includes("dying"));
+  } finally { await c.f.db.close(); }
 });
 
 test("Heroic mode: no rollback offer; the killing-blow switch off: no ask", async () => {

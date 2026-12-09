@@ -43,7 +43,7 @@ test("the contour follows Ammann's pattern from the scores; INT sets the plan, W
 
 test("a DEX foe with low CON: a bow named — 40 ft; no attack known — hit and run; melee only — the ambusher", () => {
   assert.match(contourOf(block([10, 16, 10, 11, 13, 9], { kind: "crossbowman" })).tactics[0], /^keeps 40 ft, never closer, never past 80/);
-  assert.match(contourOf(block([13, 15, 10, 7, 10, 6], { kind: "ghoul" })).tactics[0], /^hit and run: strikes from hiding — with a bow, from 40 ft/);
+  assert.match(contourOf(block([13, 15, 10, 7, 10, 6], { kind: "ghoul" })).tactics[0], /^hit and run: strikes from hiding — from 40 ft if it has a bow/);
   assert.match(contourOf(foeBlock({ name: "a ghast", row: { scores: [16, 17, 10, 11, 10, 8] }, statblockText: "Claws. Melee Weapon Attack: +5 to hit, reach 5 ft." })).tactics[0], /^ambusher: strikes from hiding/);
   assert.equal(rangedFromText("Bite. Melee Weapon Attack"), false);
   assert.equal(rangedFromText(""), null);

@@ -40,6 +40,12 @@ export function fightPart(source: Pick<RuntimeSource, "runtime" | "snapshot" | "
       const telegraph = foe.telegraph && !foe.telegraph.landed ? (ru ? ` Объявлено: «${foe.telegraph.text}» (раунд ${foe.telegraph.round}).` : ` Telegraphed: «${foe.telegraph.text}» (round ${foe.telegraph.round}).`) : "";
       lines.push(`- ${contourLine([foe.name], foe.block, contour, l, target)}${broken}${telegraph}`);
     }
+    // the writer of the split narrates before the bookkeeper's combat call sets the pause: it sees the ask here first
+    const standing = state.foes.filter((foe) => !foe.down && fighters.some((f) => f.entityId === foe.id));
+    const significant = standing.filter((foe) => foe.block.boss || bucket?.[`character_${foe.id}`] !== undefined || standing.length === 1).map((foe) => foe.name);
+    if (significant.length && fightOptions(source.dmOptions).killingBlow)
+      lines.push(ru ? `- Добивающий удар — за игроком: если удар героя валит ${significant.join(", ")}, закончи ход на «Как ты хочешь это сделать?» — сам удар не рассказывай.`
+        : `- The killing blow is the player's: if the hero's blow drops ${significant.join(", ")}, end the turn on «How do you want to do this?» — do not tell the blow.`);
     if (state.objective) lines.push(`- ${ru ? "Цель" : "Objective"}: ${state.objective.text}${state.objective.rounds ? ` (${active.round - state.startedRound + 1}/${state.objective.rounds})` : ""} — ${state.objective.status}`);
     for (const clock of state.clocks.filter((c) => !c.done)) lines.push(`- ${ru ? "Часы" : "Clock"}: ${clock.label} — ${clock.left} ${ru ? "р." : "rounds left"}${clock.lands ? `; ${clock.lands}` : ""}`);
     for (const group of state.reinforcements.filter((g) => !g.arrived)) lines.push(`- ${ru ? "Подкрепление" : "Reinforcements"}: ${group.refs.length} — ${group.due !== null ? (ru ? `в раунде ${group.due}` : `in round ${group.due}`) : (ru ? "по зову" : "on a call")}`);

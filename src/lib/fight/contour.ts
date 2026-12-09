@@ -94,7 +94,7 @@ const KIND_TACTIC: Record<ContourKind, (con: number | null, ranged: boolean | nu
   skirmisher: () => "the front line, in and out: strikes and steps away, never stands still",
   sniper: (_con, ranged) => ranged === false ? "ambusher: strikes from hiding, falls back, hides again; melee only in the dark, in numbers or flanking"
     : ranged === true ? "keeps 40 ft, never closer, never past 80; shoots from hiding, moves, hides again; no shot into three-quarters cover — moves instead; prefers the dark"
-    : "hit and run: strikes from hiding — with a bow, from 40 ft, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark",
+    : "hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark",
   caster: () => "keeps behind its line at range; the best spell first; keeps a way out",
   plain: () => "fights head-on, with no edge of its own",
 };
@@ -125,8 +125,8 @@ const TACTIC_RU: Record<string, string> = {
   "wants melee: hits first and hard, but cannot take a beating": "хочет ближнего боя: бьёт первым и сильно, но держать удар не может",
   "wants melee: charges the front and stays in it": "хочет ближнего боя: врезается в первый ряд и стоит",
   "the front line, in and out: strikes and steps away, never stands still": "первый ряд, туда-обратно: ударил и отошёл, на месте не стоит",
-  "hit and run: strikes from hiding — with a bow, from 40 ft, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark":
-    "бей и беги: бьёт из укрытия — с луком с 40 футов, не ближе и не дальше 80, — уходит, снова прячется; в открытую не рубится; любит темноту",
+  "hit and run: strikes from hiding — from 40 ft if it has a bow, never closer, never past 80 — moves, hides again; never trades blows in the open; prefers the dark":
+    "бей и беги: бьёт из укрытия — с 40 футов, если есть лук, не ближе и не дальше 80, — уходит, снова прячется; в открытую не рубится; любит темноту",
   "ambusher: strikes from hiding, falls back, hides again; melee only in the dark, in numbers or flanking": "засадник: бьёт из укрытия, отходит, снова прячется; в ближний бой — только в темноте, толпой или с фланга",
   "keeps 40 ft, never closer, never past 80; shoots from hiding, moves, hides again; no shot into three-quarters cover — moves instead; prefers the dark":
     "держит 40 фт, ближе не подходит, дальше 80 не уходит; стреляет из укрытия, перебегает, снова прячется; в укрытие на три четверти не стреляет — меняет позицию; любит темноту",
