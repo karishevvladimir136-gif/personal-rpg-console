@@ -1,0 +1,57 @@
+// PLAY_4_FIXES_2 item 9, from the player's case (PLAYTEST_MODEL_1): turn 19 — «We set out for Gallow Pit now — the whole
+// road — and go into the mine.» — was played as a four-hour night march that broke Wenna's promise to Pell («first at the
+// counter at the morning bell»), with nothing asked; from turn 4 the narration slid from «you» to «Wenna» and stayed.
+// The lean layer now carries two lines, in English and Russian: a move that costs more than a scene's time or breaks what
+// the hero said or promised is asked in one line before it is made (an empty or garbled turn is asked, not waited on),
+// and the hero is «you» throughout. They reach the DM on the single loop and on the writer of the split. Disposable
+// PGlite, scripted models; no model is called (the live proof is docs/runs/play-4-fixes-2/live/t3.json).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { loopCampaign } from "./dm-loop-fixture.mjs";
+import { CHECK_TURN_LINES_EN, LEAN_LAYER_EN, LEAN_LAYER_RU, PLAYER_LINES_EN, PLAYER_LINES_RU, leanLayer } from "../src/lib/gameplay/dm-loop/lean-layer.ts";
+import { runTwoPassTurn } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
+import { createScriptedDmModel } from "../src/lib/gameplay/dm-loop/scripted-model.ts";
+
+const TURN_19 = "We set out for Gallow Pit now — the whole road — and go into the mine.";
+const finish = { name: "finish_turn", arguments: { sceneKinds: ["conversation"], spotlight: [], playerMoment: false } };
+const noCheck = async () => ({ untold: [], undeclared: [], costUsdMicros: 0, error: null });
+const systemText = (request) => request.system.map((block) => block.text).join("\n");
+const words = (text) => text.split(/\s+/).filter(Boolean).length;
+
+test("item 9: the two lines close the lean layer, in English and in Russian, a few words each", () => {
+  assert.match(PLAYER_LINES_EN, /^Before a move that takes more than a scene's time or breaks what the hero said or promised, ask in one line\./u);
+  assert.match(PLAYER_LINES_EN, /An empty or garbled turn: ask, do not wait\./u);
+  assert.match(PLAYER_LINES_EN, /Speak to the hero as «you», in the second person, throughout\./u);
+  assert.match(PLAYER_LINES_RU, /^Перед ходом дольше одной сцены или против сказанного или обещанного героем — спроси одной строкой\./u);
+  assert.match(PLAYER_LINES_RU, /К герою — на «ты», во втором лице, всё время\./u);
+  assert.ok(words(PLAYER_LINES_EN) <= 45 && words(PLAYER_LINES_RU) <= 40, "a few words each, not a block");
+  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${PLAYER_LINES_EN}`);
+  assert.ok(leanLayer("Russian", true).startsWith(LEAN_LAYER_RU) && leanLayer("Russian", true).endsWith(PLAYER_LINES_RU));
+});
+
+test("item 9: turn 19's line reaches a DM that has the two lines — the single loop, English and Russian", async () => {
+  for (const language of ["en", "ru"]) {
+    const c = await loopCampaign({ language, instructions: null });
+    try {
+      const played = await c.turn(TURN_19, [{ text: language === "ru" ? "Всю дорогу, этой ночью — а как же утренний колокол у Пелла? " : "The whole road, tonight — and Pell's counter at the morning bell? ", toolCalls: [finish] }],
+        { deps: { rollCheck: noCheck } });
+      assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
+      const system = systemText(played.model.requests[0]);
+      assert.ok(system.includes(language === "ru" ? PLAYER_LINES_RU : PLAYER_LINES_EN), `${language}: the two lines are in the DM's instructions`);
+    } finally { await c.f.db.close(); }
+  }
+});
+
+test("item 9: on the owner's split the writer has the two lines (the playtest ran on it)", async () => {
+  const c = await loopCampaign({ language: "en" });
+  try {
+    const writer = createScriptedDmModel([{ text: "The whole road, tonight — and Pell's counter at the morning bell?\n\n<ledger>\ntime: 1 minute\n</ledger>" }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
+    const bookkeeper = createScriptedDmModel([{ text: "", toolCalls: [finish] }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
+    const base = await c.deps(writer, { rollCheck: noCheck });
+    const deps = { ...base, pin: async (claim) => ({ ...(await base.pin(claim)), providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high" }),
+      bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: bookkeeper } };
+    const result = await runTwoPassTurn(await c.input(TURN_19), deps);
+    assert.equal(result.status, "committed", JSON.stringify(c.errors));
+    assert.ok(systemText(writer.requests[0]).includes(PLAYER_LINES_EN), "the writer's instructions carry the two lines");
+  } finally { await c.f.db.close(); }
+});
