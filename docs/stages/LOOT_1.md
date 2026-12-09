@@ -86,6 +86,18 @@ under `src/lib/loot/` with named hooks into the dungeon plan, the town seed, the
    companions' sheets; of three seeded things one is for a build not at the table (a choice between rings, a trade,
    a companion's claim). **Merchants:** a settlement's shop is seeded from the owed share too — one or two things at
    the records' prices; buying is a way to get.
+2b. **The budget is a floor and a rate, never a ceiling** (the owner, 22:59: «лимит достигнут — и ты понимаешь, что
+   дальше ничего интересного не будет; это жестко»). Three rules: (i) **the slot beats the budget** — the boss's
+   room and the hidden place always give a changing thing; the budget decides only its rarity, and when the owed
+   share is spent the thing comes a step lower on the ladder or comes **asleep** (`opensAt` a level or two ahead —
+   found at 10, wakes at 12; a gift, not a refusal; a boss without a thing is impossible by construction); (ii)
+   **owed accrues by XP, not by the level's step** — at 10.5 half of the eleventh level's things are owed, so a long
+   level still drips; (iii) **a trimming is only what changes nothing** — coins, a basic potion, a torch, rope; a
+   +1 ring is a changing thing of the lowest step and counts in the budget; the line: a number on the sheet moved
+   or an action appeared → a thing; else a trimming. **Leveling:** loot tied to level needs a level that is honest
+   and foreseeable; 5e's milestone advancement (a level for the beats — the boss, the cleared level, the closed
+   quest — which the DM-only plan knows ahead) fits; Part 1 writes down what the app does with XP today, and
+   LEVELING_1 after the mine decides (the owner: F&F's leveling «вообще жопа»).
 3. **The slots** — where a thing is seeded, by rule, when the place or level is planned (DUNGEON_1's graph at the
    first step down; TOWN_SEED_1's seed on first entry; a foe's stat block when the fight is laid):
    - **the foe's gear**: a foe who fights with a thing *has* that thing and it can be taken — the weapon in the
