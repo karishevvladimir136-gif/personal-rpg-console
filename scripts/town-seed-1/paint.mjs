@@ -7,6 +7,8 @@
 //   FAL_KEY in this one process only (mapped by name from the cloud environment; never printed):
 //   node scripts/town-seed-1/paint.mjs --towns=port --strength=0.5 [--tag=probe] [--analyse] (re-check the saved paintings, $0)
 // Part 4: --records=<file> --label=proof paints the settlement the party stands in, from the proof's records (proof.mjs).
+// MERGE_ROUND_2 decision 11: the app now paints the plan on Seedream 5.5 (town-plan-paint.ts PLAN_PAINTER); this stage
+// script stays on the painter it measured, Z-Image Turbo (ZIMAGE_PLAN_PAINTER), to re-run or re-check its own record.
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -17,7 +19,7 @@ import { townSeedSnapshot } from "../../src/lib/ui/preview/town-seed-1-snapshot.
 import { townPlanOf } from "../../src/lib/live2d/engine/town-plan-records.ts";
 import { currentSettlement } from "../../src/lib/gameplay/dm-loop/town-detail.ts";
 import { rasterTownPlan } from "../../src/lib/live2d/engine/town-plan-raster.ts";
-import { PLAN_PAINTER, planPaintBody, planPaintPrompt, planPaintSeed } from "../../src/lib/live2d/engine/town-plan-paint.ts";
+import { ZIMAGE_PLAN_PAINTER as PLAN_PAINTER, zImagePlanBody as planPaintBody, planPaintPrompt, planPaintSeed } from "../../src/lib/live2d/engine/town-plan-paint.ts";
 import { encodeRgbaPng } from "../../src/lib/server/media/png-encode.ts";
 import { decodePng } from "./png.mjs";
 import { joinPictures, markedHalf, planDrift } from "./drift.mjs";

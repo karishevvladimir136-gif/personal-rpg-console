@@ -33,27 +33,31 @@ const surface = await import("../src/components/play-surface/surface-states.ts")
 
 // ---- a1: the painter by task ----
 
-test("the painter by task: Nano from above, Sunburst at eye level; each the other's fallback; a missing key drops a painter", () => {
+test("the painter by task: Seedream first everywhere (MERGE_ROUND_2 decision 11, in place of Nano from above and Sunburst at eye level); Sunburst the fallback; a missing key drops a painter", () => {
   const both = { fal: true, openai: true };
-  assert.deepEqual(paintersFor(PAINT_VIEW.region, both), ["nano", "sunburst"]);
-  assert.deepEqual(paintersFor(PAINT_VIEW.town, both), ["nano", "sunburst"]);
-  assert.deepEqual(paintersFor(PAINT_VIEW.battle, both), ["nano", "sunburst"]);
-  assert.deepEqual(paintersFor(PAINT_VIEW.scene, both), ["sunburst", "nano"]);
-  assert.deepEqual(paintersFor("eye", { fal: true, openai: false }), ["nano"], "no OpenAI key: Nano paints the scenes");
+  assert.deepEqual(paintersFor(PAINT_VIEW.region, both), ["seedream", "sunburst"]);
+  assert.deepEqual(paintersFor(PAINT_VIEW.town, both), ["seedream", "sunburst"]);
+  assert.deepEqual(paintersFor(PAINT_VIEW.battle, both), ["seedream", "sunburst"]);
+  assert.deepEqual(paintersFor(PAINT_VIEW.scene, both), ["seedream", "sunburst"]);
+  assert.deepEqual(paintersFor("eye", { fal: true, openai: false }), ["seedream"], "no OpenAI key: Seedream alone");
   assert.deepEqual(paintersFor("above", { fal: false, openai: true }), ["sunburst"], "no fal key: Sunburst paints the maps");
+  assert.deepEqual(paintersFor("eye", { fal: false, openai: true }), ["sunburst"], "no fal key: Sunburst paints the scenes");
   assert.deepEqual(paintersFor("above", { fal: false, openai: false }), [], "no key: no painting (the (b) render stays)");
   assert.equal(PLACE_PAINTERS.sunburst.model, "gpt-image-2.5-sunburst");
-  assert.equal(PLACE_PAINTERS.nano.model, "fal-ai/nano-banana-pro");
+  assert.equal(PLACE_PAINTERS.seedream.model, "bytedance/seedream/v5.5/text-to-image");
+  assert.equal(PLACE_PAINTERS.seedream.endpoint, "bytedance/seedream/v5.5/edit");
   assert.deepEqual([PLACE_PAINTERS.sunburst.width, PLACE_PAINTERS.sunburst.height, PLACE_PAINTERS.sunburst.quality], [1536, 864, "high"], "3C's size and quality");
-  // the row's model names the painter that made it
+  // the row's model names the painter that made it; a Nano Banana Pro painting (before decision 11) reads as fal's
   assert.equal(painterOfModel("gpt-image-2.5-sunburst"), "sunburst");
-  assert.equal(painterOfModel("fal-ai/nano-banana-pro"), "nano");
+  assert.equal(painterOfModel("bytedance/seedream/v5.5/text-to-image"), "seedream");
+  assert.equal(painterOfModel("fal-ai/nano-banana-pro"), "seedream");
   assert.equal(painterOfModel("fal-ai/flux-2-pro"), null);
   // a patch goes to the painting's own painter first
-  assert.deepEqual(paintersForPatch("fal-ai/nano-banana-pro", "eye", both), ["nano", "sunburst"]);
-  assert.deepEqual(paintersForPatch("gpt-image-2.5-sunburst", "eye", both), ["sunburst", "nano"]);
-  assert.deepEqual(paintersForPatch(null, "eye", both), ["sunburst", "nano"], "unknown make: by the view");
-  assert.deepEqual(paintersForPatch("fal-ai/nano-banana-pro", "eye", { fal: false, openai: true }), ["sunburst"]);
+  assert.deepEqual(paintersForPatch("bytedance/seedream/v5.5/text-to-image", "eye", both), ["seedream", "sunburst"]);
+  assert.deepEqual(paintersForPatch("fal-ai/nano-banana-pro", "eye", both), ["seedream", "sunburst"]);
+  assert.deepEqual(paintersForPatch("gpt-image-2.5-sunburst", "eye", both), ["sunburst", "seedream"]);
+  assert.deepEqual(paintersForPatch(null, "eye", both), ["seedream", "sunburst"], "unknown make: by the view");
+  assert.deepEqual(paintersForPatch("bytedance/seedream/v5.5/text-to-image", "eye", { fal: false, openai: true }), ["sunburst"]);
 });
 
 // ---- a1 + a4.3: the prompts ----

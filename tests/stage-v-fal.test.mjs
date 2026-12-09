@@ -23,9 +23,13 @@ test("fal models: every model has an edit endpoint under the same queue owner an
     assert.ok(model.maxReferences >= 3 && model.maxReferences <= 8, model.id);
     assert.ok(model.firstMegapixelUsdMicros > 0);
   }
-  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/4b", 1024, 576), 16_000);
-  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/9b", 1024, 1024), 17_000);
-  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/9b", 2048, 1024), 19_000);
+  // MERGE_ROUND_2 decision 11: as fal bills them (its pages, 2026-12-08) — klein 4B $0.005 and 9B $0.006 a megapixel of
+  // output; an edit $0.01 / $0.011 a megapixel of input (each reference resized to one) and output, rounded up
+  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/4b", 1024, 576), 5_000);
+  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/9b", 1024, 1024), 6_000);
+  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/9b", 2048, 1024), 12_000);
+  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/9b", 1024, 1024, 1), 22_000, "fal's own example: a 1024² picture with one input, $0.022");
+  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/4b", 1024, 576, 2), 30_000);
   assert.equal(falQueueRoot("fal-ai/flux-2/klein/9b/edit"), "https://queue.fal.run/fal-ai/flux-2");
   assert.equal(falQueueRoot("fal-ai/flux-2-pro/edit"), "https://queue.fal.run/fal-ai/flux-2-pro");
 });
@@ -64,7 +68,7 @@ test("fal adapter: an edit submit carries the references; a completed request wi
     references: [{ bytes: jpeg, contentType: "image/jpeg" }] }, { fetcher, sleep: async () => {} });
   assert.equal(result.endpoint, "fal-ai/flux-2/klein/9b/edit");
   assert.equal(result.contentType, "image/jpeg");
-  assert.equal(result.priceUsdMicros, 17_000);
+  assert.equal(result.priceUsdMicros, 22_000, "decision 11: 0.5625 MP out + 1 MP in, rounded up to 2 MP at $0.011");
   assert.ok(result.elapsedMs >= 0);
   assert.equal(calls[0].body.image_urls.length, 1);
   const rejected = async (url) => {

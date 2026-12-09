@@ -12,6 +12,8 @@
 // (the stage's paying wrapper; the door preload records each fal submission in the ledger):
 //   <paid wrapper> scripts/maps-2/tokens-check.mjs            the paid run
 //   node --experimental-transform-types --no-warnings scripts/maps-2/tokens-check.mjs --dry     the plans and prompts ($0, no key)
+// MERGE_ROUND_2 decision 11: the app now cuts the kinds' tokens with Nano Banana 3 (TOKEN_CUTTER_MODEL); the klein figures
+// above are MAPS_2's record. The decision's own paid proof is scripts/merge-round-2/painter-proof.mjs.
 import { createHash, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync, copyFileSync } from "node:fs";
 import { registerHooks } from "node:module";

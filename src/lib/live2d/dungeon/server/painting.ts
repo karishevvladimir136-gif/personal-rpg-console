@@ -1,13 +1,17 @@
 import "server-only";
 import { boardOf, picturesContext } from "../../../server/media/pictures-store";
-import { capRemaining, styleTextFor } from "../../../visual-frame/pictures";
+import { readCampaign } from "../../../server/repository";
+import { styleTextFor } from "../../../visual-frame/pictures";
 import { readDungeon } from "./store";
-import { cutPainting, paintLevel, sketchFor } from "./paint";
+import { cutPainting, dungeonPaintOn, paintDungeonWith, sketchFor, type DungeonPaintAnswer } from "./paint";
 
 // DUNGEON_1 Part 3: the level's painting in the app. The painting is kept with the campaign's media under the sketch's
 // hash; GET hands out only the fog-cut copy (cells never seen are gone, colour and all); POST asks the painter once for
-// the current sketch. Painting in play is opt-in (RPG_DUNGEON_PAINT=1 on the server, with its FAL_KEY and the pictures'
-// daily cap left): unset, the map stays drawn on the canvas and nothing is spent.
+// the current sketch.
+// MERGE_ROUND_2 decision 12: painting in play is on by default (Seedream over the level's own sketch, paint.ts) — off when
+// the server sets RPG_DUNGEON_PAINT=0 (or off/false/no) or holds no FAL_KEY; then the map stays drawn on the canvas and
+// nothing is spent. Each painting is a picture row of the campaign: its cost counts toward the pictures' daily cap, and
+// a spent cap refuses it (paintDungeonWith). The fog-cut is as it was.
 const pathOf = (ownerId: string, campaignId: string, locationId: string, key: string) => `${ownerId}/${campaignId}/dungeon/${locationId}/${key}.png`;
 
 async function levelOf(campaignId: string, locationId: string) {
@@ -27,24 +31,12 @@ export async function readDungeonPainting(campaignId: string, locationId: string
   return stored ? cutPainting(stored.bytes, level, exploration) : null;
 }
 
-export type PaintAnswer = { status: "painted" | "kept" | "off" | "cap" | "none" | "failed"; priceUsdMicros?: number };
+export type PaintAnswer = DungeonPaintAnswer;
 /** Paint the level's current sketch once (no retry); «kept» when this sketch already has its painting. */
 export async function paintDungeonLevel(campaignId: string, locationId: string): Promise<PaintAnswer> {
-  if (process.env.RPG_DUNGEON_PAINT !== "1" || !process.env.FAL_KEY) return { status: "off" };
+  if (!dungeonPaintOn({ RPG_DUNGEON_PAINT: process.env.RPG_DUNGEON_PAINT, FAL_KEY: process.env.FAL_KEY })) return { status: "off" };
   const { ctx, level } = await levelOf(campaignId, locationId);
-  if (!level || !level.areas.length) return { status: "none" };
-  const board = await boardOf(ctx);
-  const sketch = sketchFor(level, styleTextFor(board, ""));
-  const path = pathOf(ctx.ownerId, campaignId, locationId, sketch.key);
-  if (await ctx.storage.get(path)) return { status: "kept" };
-  if (!capRemaining(board)) return { status: "cap" };
-  try {
-    const painting = await paintLevel(process.env.FAL_KEY, sketch);
-    await ctx.storage.put(path, painting.png, "image/png");
-    ctx.log?.("dungeon_painted", { campaignId, locationId, key: sketch.key, model: painting.model, priceUsdMicros: painting.priceUsdMicros, elapsedMs: painting.elapsedMs });
-    return { status: "painted", priceUsdMicros: painting.priceUsdMicros };
-  } catch (error) {
-    ctx.log?.("dungeon_paint_failed", { campaignId, locationId, reason: String((error as Error)?.message ?? error).slice(0, 160) });
-    return { status: "failed" };
-  }
+  if (!level) return { status: "none" };
+  return paintDungeonWith({ ctx, falKey: process.env.FAL_KEY ?? "", timeline: () => readCampaign(campaignId).then((snapshot) => snapshot.timeline ?? null) },
+    { locationId, level, pathOf: (key) => pathOf(ctx.ownerId, campaignId, locationId, key) });
 }

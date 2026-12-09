@@ -61,7 +61,7 @@ test("a queued picture becomes ready: references load in order, the edit endpoin
   };
   const ready = await runPictureJob(ctx, frame.id, { apiKey: "k", extraCostUsdMicros: 120, fetcher, sleep: async () => {} });
   assert.equal(ready.status, "ready");
-  assert.equal(ready.costUsdMicros, 17_120, "image price plus the shot's cost");
+  assert.equal(ready.costUsdMicros, 22_120, "image price plus the shot's cost (MERGE_ROUND_2 decision 11: klein's edit bills its one input, 2 MP at $0.011)");
   assert.deepEqual(updates.map((row) => row.status), ["generating", "ready"]);
   assert.equal(calls[0].body.image_urls.length, 1, "the missing style reference object is skipped, the anchor is sent");
   assert.ok(stored[pictureStoragePath(cid, frame.id, "image/jpeg")]);
@@ -109,7 +109,7 @@ test("a content refusal is re-submitted once with a softened prompt; a second re
   assert.equal(drawn.status, "ready");
   assert.deepEqual(submits, ["pro", "pro", "klein"], "two pro attempts, then the fast model, nothing more");
   assert.equal(second.updates.at(-1).model, "fal-ai/flux-2/klein/9b", "the row records the model that drew it");
-  assert.equal(drawn.costUsdMicros, 17_000);
+  assert.equal(drawn.costUsdMicros, 6_000, "MERGE_ROUND_2 decision 11: klein 9B as fal bills it");
   const thrice = picture({ model: "fal-ai/flux-2-pro", composition: "portrait", kind: "anchor", subjectKind: "entity" });
   const third = fakeContext({ [thrice.id]: thrice });
   const failed = await runPictureJob(third.ctx, thrice.id, { apiKey: "k", fetcher: async () => refusal(), sleep: async () => {} });

@@ -80,7 +80,7 @@ test("sizes and price labels: GPT Image draws frames and figures at the bake-off
   assert.equal(frame, openAIImageTypicalUsdMicros({ model: "gpt-image-2.5-flare", width: 1344, height: 768, quality: "high" }));
   assert.ok(frame > 35_000 && frame < 50_000, `about $0.04–0.05 a frame, got ${frame}`);
   assert.ok(pictureCostUsdMicros("quality", "frame", "gpt-image-2") > 3 * frame, "GPT Image 2 costs about three times 2.5");
-  assert.equal(pictureCostUsdMicros("fast", "frame", "fal-ai/flux-2/klein/9b"), 17_000, "fal prices unchanged");
+  assert.equal(pictureCostUsdMicros("fast", "frame", "fal-ai/flux-2/klein/9b"), 6_000, "MERGE_ROUND_2 decision 11: klein 9B as fal bills it, $0.006 a megapixel");
   assert.equal(pictureCostUsdMicros("quality", "item", "fal-ai/flux-2-pro"), 30_000);
 });
 
@@ -144,7 +144,7 @@ test("the OpenAI path of the picture job: the server's OpenAI key, the price fro
   const drawn = await runPictureJob(third.ctx, klein.id, { apiKey: KEY_FAL, openAIApiKey: KEY_OPENAI, fetcher: falFetcher, sleep: async () => {} });
   assert.equal(drawn.status, "ready");
   assert.equal(falCalls[0].init.headers.Authorization, `Key ${KEY_FAL}`);
-  assert.equal(drawn.costUsdMicros, 17_000);
+  assert.equal(drawn.costUsdMicros, 6_000, "MERGE_ROUND_2 decision 11: klein 9B as fal bills it");
   assert.equal(JSON.parse(falCalls[0].init.body).image_size, "landscape_16_9", "fal keeps its Stage V size");
 });
 

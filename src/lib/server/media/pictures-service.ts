@@ -9,7 +9,7 @@ import { liveTurnFinished, liveTurnLedger, subscribeLiveTurn } from "../dm/live-
 import { PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import type { CampaignSnapshot } from "../../persistence/contracts";
-import { falSubjectPrompt } from "../../visual-frame/fal-image";
+import { falSubjectPrompt, TOKEN_CUTTER_MODEL } from "../../visual-frame/fal-image";
 import { paletteWords } from "../../visual-frame/palette";
 import { styleLookOf } from "./style-look";
 import {
@@ -741,9 +741,10 @@ export function fightFoesOf(presence: Awaited<ReturnType<typeof readPresence>>, 
 }
 
 /** MAPS_2 Part 2 item 5: the token pictures of the open fight's foe kinds that have none — one per kind per campaign,
- * at the cheap model (the fast tier), from the kind's record line in the campaign's style, cached by kind (the
- * picture's caption); under the autopilot (on, fal) and the daily cap, drawn one after another after the response.
- * One batch per campaign at a time, as the fates' portraits. */
+ * from the kind's record line in the campaign's style, cached by kind (the picture's caption); under the autopilot (on,
+ * fal) and the daily cap, drawn one after another after the response. One batch per campaign at a time, as the fates'
+ * portraits. MERGE_ROUND_2 decision 11: cut out by Nano Banana 3 (TOKEN_CUTTER_MODEL: a PNG on a transparent ground,
+ * picture-job.ts) in place of the fast tier's model. */
 const kindBatches = new Set<string>();
 export async function queueKindTokens(campaignId: string, schedule: Schedule = detached) {
   if (kindBatches.has(campaignId)) return { status: "busy" as const, queued: [] as PublicPicture[], kinds: [] as string[] };
@@ -766,7 +767,7 @@ export async function kindTokensWith(deps: { ctx: PicturesContext; read: () => P
     const plan = kindTokenPlan({ foes: await deps.foes(snapshot), board, styleId: style?.id ?? null });
     const queued: PublicPicture[] = [];
     let remaining = capRemaining(board);
-    const model = modelForTier("fast", board.settings);
+    const model = TOKEN_CUTTER_MODEL;
     const styleText = styleTextFor(board, snapshot.settings.values.visualStyle);
     for (const row of plan) {
       if (remaining <= 0) break;

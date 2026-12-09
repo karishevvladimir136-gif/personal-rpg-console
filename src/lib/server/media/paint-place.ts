@@ -23,7 +23,8 @@ import { mapTwinOf, styleLookOf } from "./style-look";
 import { runPinPass } from "./place-pins";
 import { townPlanOf } from "../../live2d/engine/town-plan-records";
 import type { TownPlan } from "../../live2d/engine/town-plan";
-import { PLAN_PAINTER, planPaintPrompt } from "../../live2d/engine/town-plan-paint";
+import { PLAN_PAINTER, isZImagePlanModel, planPaintPrompt } from "../../live2d/engine/town-plan-paint";
+import { driftReason } from "../../live2d/engine/town-plan-drift";
 import { paintTownPlan } from "./plan-painter";
 
 // TWO_HANDS_1 Part 2: the server half of the place lifecycle (src/lib/live2d/engine/lifecycle.ts).
@@ -48,24 +49,33 @@ import { paintTownPlan } from "./plan-painter";
 // TOWN_SEED_1 Part 3: a seeded settlement's map is painted over its plan instead (plan-painter.ts: the plan rendered here
 // from the records, the theme and the town's places in the prompt, fal's Z-Image Turbo image-to-image at the strength the
 // stage's check set) — one painting, the base row, no detail pass. Without FAL_KEY the town keeps the painters above.
+// MERGE_ROUND_2 decision 11: Seedream 5.5 over the sketch (fal `bytedance/seedream/v5.5/edit`, the sketch as image 1, the
+// style picture as image 2) paints first everywhere — the scenes (with the depth line), the region and town maps and the
+// patches of a Seedream painting — in place of Nano Banana Pro and of Sunburst first; Sunburst is the fallback when the
+// server has no fal key or the fal call fails. The seeded town's painting is Seedream too, over the plan's render with
+// the map style picture as image 2, in place of Z-Image Turbo, and it is shown only when it passes the drift check (a
+// stop moved more than two cells, or the water lost, fails the row; its cost is recorded all the same).
 
-export const PAINT_MODEL: FalImageModelId = "fal-ai/nano-banana-pro";
+export const PAINT_MODEL: FalImageModelId = PLACE_PAINTERS.seedream.model;
+/** Seedream's 2K picture (a town's detail pass): 16:9 at 2560 × 1440. */
+const SEEDREAM_2K = { width: 2560, height: 1440 } as const;
 /** The keys this server holds, by name and presence only (never sent anywhere but to their own provider). */
 const painterKeys = () => ({ fal: !!process.env.FAL_KEY, openai: !!process.env.OPENAI_API_KEY });
 type Painted = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "image/webp"; width: number; height: number; model: string; endpoint: string; requestId: string | null;
   priceUsdMicros: number; elapsedMs: number; painter: PainterId; fallback: boolean; tried: string[] };
 const reasonOf = (error: unknown) => (error instanceof FalImageError ? `${error.code}${error.detail ? `: ${error.detail}` : ""}` : String((error as Error)?.message ?? error)).slice(0, 200);
 /** One painting by the first painter that answers: each in order, the next only when the one before failed (one call
- * each, no retry). `resolution` 2K: Nano's 2K class, Sunburst at 2048 × 1152. */
+ * each, no retry). `resolution` 2K: Seedream at 2560 × 1440, Sunburst at 2048 × 1152. */
 async function paintWith(painters: readonly PainterId[], request: { prompt: (painter: PainterId) => string; references: FalReference[]; resolution?: "1K" | "2K" }): Promise<Painted> {
   if (!painters.length) throw new FalImageError("not_configured");
   const tried: string[] = [];
   let last: unknown = null;
   for (const [index, painter] of painters.entries()) {
     try {
-      if (painter === "nano") {
-        const made = await generateFalImage(process.env.FAL_KEY ?? "", { model: PLACE_PAINTERS.nano.model, prompt: request.prompt("nano"), size: "landscape_16_9", format: "jpeg", references: request.references,
-          ...(request.resolution === "2K" ? { resolution: "2K" as const } : {}) });
+      if (painter === "seedream") {
+        // MERGE_ROUND_2 decision 11: 1280 × 720 (Seedream's smallest 16:9), the sketch first and the style picture second
+        const made = await generateFalImage(process.env.FAL_KEY ?? "", { model: PLACE_PAINTERS.seedream.model, prompt: request.prompt("seedream"), size: "landscape_16_9", format: "jpeg", references: request.references,
+          ...(request.resolution === "2K" ? { imageSize: SEEDREAM_2K } : {}) });
         return { ...made, painter, fallback: index > 0, tried };
       }
       const spec = PLACE_PAINTERS.sunburst, big = request.resolution === "2K";
@@ -182,7 +192,8 @@ export async function sketchPlace(campaignId: string, value: unknown, schedule: 
   return { status: "painting", locationId, revision };
 }
 
-/** The painting over a sketch (after the response): Nano Banana Pro edit, the sketch first and the style reference second. */
+/** The painting over a sketch (after the response): Seedream 5.5 edit (decision 11; Sunburst the fallback), the sketch
+ * first and the style reference second. */
 export async function paintPlace(campaignId: string, input: { locationId: string; revision: number; sheet: SceneSheet; positions: Record<string, { x: number; y: number }>; sketchPath: string; sketch: FalReference }) {
   const started = Date.now();
   const ctx = await live2dContext(campaignId);
@@ -204,17 +215,19 @@ export async function paintPlace(campaignId: string, input: { locationId: string
     const look = style ? await styleLookOf(pictures, style).catch(() => null) : null;
     const painters = paintersFor(PAINT_VIEW.scene, painterKeys());
     if (!painters.length) throw new FalImageError("not_configured");
-    const promptFor = (painter: PainterId) => placePaintPrompt({ placeName: place.name, sheet: input.sheet, positions: input.positions,
+    // decision 11: one prompt for both painters, with 3C Way B's depth line (Seedream paints the eye-level scene too)
+    const promptFor = () => placePaintPrompt({ placeName: place.name, sheet: input.sheet, positions: input.positions,
       styleWords: styleTextFor(board, snapshot.settings.values.visualStyle) || "hand-painted fantasy scene art, visible brushwork", hasStyleImage: styleRefs.length > 0,
-      depth: painter === "sunburst", palette: paletteWords(look?.palette) });
+      depth: true, palette: paletteWords(look?.palette) });
     pictureId = crypto.randomUUID();
     await createPictureRow(pictures, {
       id: pictureId, kind: "anchor", subjectKind: "location", subjectId: locationId, composition: "scene", timeline: snapshot.timeline, tier: "quality", trigger: "manual",
-      model: PLACE_PAINTERS[painters[0]].model, styleVersionId: style?.id ?? null, shot: { twoHands: { sheetRevision: revision, sketchPath: input.sketchPath, sheet: input.sheet, painters } }, prompt: promptFor(painters[0]),
+      model: PLACE_PAINTERS[painters[0]].model, styleVersionId: style?.id ?? null, shot: { twoHands: { sheetRevision: revision, sketchPath: input.sketchPath, sheet: input.sheet, painters } }, prompt: promptFor(),
       referenceIds: styleRefs.length && style ? [style.id] : [],
     });
     await updatePictureRow(pictures, { id: pictureId, status: "generating" });
-    // MERGE_PLAY_2 a1: Sunburst first at eye level, Nano the fallback; the row's model is the painter that made it.
+    // MERGE_ROUND_2 decision 11: Seedream first at eye level too (3C Way B's depth line for both painters), Sunburst the
+    // fallback; the row's model is the painter that made it.
     const result = await paintWith(painters, { prompt: promptFor, references: [input.sketch, ...styleRefs] });
     costUsdMicros = result.priceUsdMicros;
     const storagePath = pictureStoragePath(campaignId, pictureId, result.contentType);
@@ -278,7 +291,7 @@ export function patchPrompt(placeName: string, sheet: SceneSheet, keys: readonly
   ].join("\n");
 }
 
-/** Part 4: the patch (after `settle` said so): the old painting and the new revision's sketch on Nano Banana Pro edit; the
+/** Part 4: the patch (after `settle` said so): the old painting and the new revision's sketch on its painter's edit; the
  * result is kept as it came (a raw patch) and handed back with the box round the changed things — the client pastes only
  * that box into the old painting (ENGINE_2D_2's method: nothing outside the patch changes) and adopts the result. */
 export async function patchPlace(campaignId: string, value: unknown) {
@@ -378,6 +391,10 @@ async function pictureOrNull(ctx: PicturesContext, id: string) {
 const unfinished = (row: { status: string }) => row.status === "queued" || row.status === "generating";
 const staleRow = (row: { createdAt: string }) => Date.now() - Date.parse(row.createdAt) > STALE_MS;
 const mapFlight = (campaignId: string, ref: MapRef, key: string) => `${campaignId}:${mapRefKey(ref)}:${key}`;
+/** A base row painted over a seeded town's plan: MERGE_ROUND_2 decision 11 — Seedream paints the plan and the sketch
+ * alike, so the row's shot says it (`twoHands.plan`); a row of TOWN_SEED_1's Z-Image painter says it by its model. */
+const overPlan = (row: { model: string; shot: unknown }) =>
+  isZImagePlanModel(row.model) || (isRecord(row.shot) && isRecord(row.shot.twoHands) && isRecord(row.shot.twoHands.plan));
 
 /** A map's record for one sketch key, read from its two picture rows (ids from lifecycle.ts mapPictureId). */
 async function mapRecordOf(ctx: PicturesContext, campaignId: string, ref: MapRef, key: string): Promise<MapRecord> {
@@ -388,9 +405,9 @@ async function mapRecordOf(ctx: PicturesContext, campaignId: string, ref: MapRef
   if (unfinished(base)) return { ...none, status: staleRow(base) && !painting.has(flight) ? "failed" : "painting" };
   if (base.status !== "ready" || !base.storagePath) return { ...none, status: "failed" };
   const done: MapRecord = { key, status: "ready", detail: "none", pictureId: base.id, width: base.width, height: base.height,
-    painter: painterOfModel(base.model) ?? (base.model === PLAN_PAINTER.endpoint ? "plan" : null) };
+    painter: overPlan(base) ? "plan" : painterOfModel(base.model) };
   // a town painted over its plan has no detail pass
-  if (ref.scale !== "town" || base.model === PLAN_PAINTER.endpoint) return done;
+  if (ref.scale !== "town" || overPlan(base)) return done;
   const inFlight = painting.has(`${flight}:detail`);
   const detail = await pictureOrNull(ctx, mapPictureId(campaignId, ref, key, "detail"));
   if (!detail) return { ...done, detail: inFlight ? "painting" : "none" };
@@ -463,12 +480,14 @@ function planOfKey(snapshot: Awaited<ReturnType<typeof readCampaign>>, anchorId:
 }
 
 /** TOWN_SEED_1 Part 3: a seeded settlement's painting (after the response) — the plan painted (plan-painter.ts), the
- * campaign's style and palette in words, stored as the map's base row; no detail pass. A failure leaves the plan's render. */
+ * campaign's style and palette in words, stored as the map's base row; no detail pass. A failure leaves the plan's render.
+ * MERGE_ROUND_2 decision 11: Seedream over the plan, the map twin (else the landscape) as the style picture; a painting
+ * that fails the drift check fails its row (the reason in counts, its cost recorded) and the plan's render stays. */
 async function paintPlanMap(campaignId: string, input: { ref: MapRef; key: string; plan: TownPlan; subjectId: string; sketchPath: string }) {
   const started = Date.now();
   const { ref, key } = input;
   const baseId = mapPictureId(campaignId, ref, key, "base");
-  let created = false, pictures: PicturesContext | null = null;
+  let created = false, costUsdMicros = 0, pictures: PicturesContext | null = null;
   await paintSlot();
   const waitedMs = Date.now() - started;
   try {
@@ -479,22 +498,29 @@ async function paintPlanMap(campaignId: string, input: { ref: MapRef; key: strin
     if (!snapshot.timeline) throw new PersistenceError("conflict");
     const style = activeStyle(board);
     const look = style ? await styleLookOf(pictures, style).catch(() => null) : null;
-    const prompt = planPaintPrompt({ plan: input.plan, styleWords: styleTextFor(board, snapshot.settings.values.visualStyle) || undefined, palette: paletteWords(look?.palette) });
+    // decision 11: the style picture as image 2 — the map twin (a4.2), else the landscape
+    const twin = style && look?.mapTwin ? await mapTwinOf(pictures, style.id) : null;
+    const styleRef = twin ?? (style?.hasReference ? (await loadReferences(pictures, [style.id]))[0] ?? null : null);
+    const prompt = planPaintPrompt({ plan: input.plan, styleWords: styleTextFor(board, snapshot.settings.values.visualStyle) || undefined, palette: paletteWords(look?.palette), styleImage: !!styleRef });
     await createPictureRow(pictures, { id: baseId, kind: "anchor", subjectKind: "location", subjectId: input.subjectId, composition: "region", timeline: snapshot.timeline, tier: "quality", trigger: "manual",
-      model: PLAN_PAINTER.endpoint, styleVersionId: style?.id ?? null, prompt, referenceIds: [],
-      shot: { twoHands: { map: { scale: ref.scale, anchorId: ref.anchorId, key }, sketchPath: input.sketchPath, plan: { theme: input.plan.theme, size: input.plan.size, strength: PLAN_PAINTER.strength } } } });
+      model: PLAN_PAINTER.model, styleVersionId: style?.id ?? null, prompt, referenceIds: styleRef && style ? [style.id] : [],
+      shot: { twoHands: { map: { scale: ref.scale, anchorId: ref.anchorId, key }, sketchPath: input.sketchPath, plan: { theme: input.plan.theme, size: input.plan.size }, styleImage: twin ? "map" : styleRef ? "landscape" : null } } });
     created = true;
     await updatePictureRow(pictures, { id: baseId, status: "generating" });
-    const result = await paintTownPlan(process.env.FAL_KEY ?? "", { plan: input.plan, seedText: key, prompt });
+    const result = await paintTownPlan(process.env.FAL_KEY ?? "", { plan: input.plan, style: styleRef, prompt });
+    costUsdMicros = result.priceUsdMicros;
+    // the drift check gates the painting: a stop moved more than two cells (or the water lost, or a painting this
+    // reader cannot measure) fails the row — the plan's render stays the map
+    if (!result.drift?.pass) throw new Error(result.drift ? driftReason(result.drift) : "drift: the painting could not be read");
     const storagePath = pictureStoragePath(campaignId, baseId, result.contentType);
     await pictures.storage.put(storagePath, result.bytes, result.contentType);
     await updatePictureRow(pictures, { id: baseId, status: "ready", output: { storagePath, contentType: result.contentType, width: result.width, height: result.height, bytes: result.bytes.byteLength,
       sha256: pictures.sha256(result.bytes) }, costUsdMicros: result.priceUsdMicros, requestId: result.requestId, elapsedMs: Date.now() - started, model: result.model });
     log("town_plan_paint", { campaignId, map: mapRefKey(ref), key, pictureId: baseId, ok: true, ms: Date.now() - started, waitedMs, providerMs: result.elapsedMs,
-      costUsdMicros: result.priceUsdMicros, theme: input.plan.theme, lots: input.plan.lots.length, strength: PLAN_PAINTER.strength });
+      costUsdMicros: result.priceUsdMicros, theme: input.plan.theme, lots: input.plan.lots.length, endpoint: result.endpoint, styleImage: !!styleRef, drift: { moved: result.drift.moved, unclear: result.drift.unclear, waterIou: result.drift.water?.iou ?? null } });
   } catch (error) {
     const reason = reasonOf(error);
-    if (created && pictures) await updatePictureRow(pictures, { id: baseId, status: "failed", error: reason, elapsedMs: Date.now() - started }).catch(() => {});
+    if (created && pictures) await updatePictureRow(pictures, { id: baseId, status: "failed", error: reason, costUsdMicros, elapsedMs: Date.now() - started }).catch(() => {});
     log("town_plan_paint", { campaignId, map: mapRefKey(ref), key, ok: false, ms: Date.now() - started, waitedMs, error: reason });
   } finally {
     paintDone();
@@ -502,7 +528,7 @@ async function paintPlanMap(campaignId: string, input: { ref: MapRef; key: strin
 }
 
 /** The painting of a map (after the response): the sketch first, the map twin (else the landscape) second, the map
- * prompt with the palette words; Nano first, Sunburst the fallback. A town then gets its 2K detail pass. */
+ * prompt with the palette words; Seedream first (decision 11), Sunburst the fallback. A town then gets its 2K detail pass. */
 async function paintMap(campaignId: string, input: { ref: MapRef; key: string; marks: MapMark[]; water: "river" | "coast" | null; subjectId: string; sketchPath: string; sketch: FalReference }) {
   const started = Date.now();
   const { ref, key } = input;

@@ -24,8 +24,10 @@ test("Part 1: the aspects every model takes, the size each is drawn at, the pric
   assert.deepEqual(COMPOSER_ASPECTS.map((aspect) => composerSize(KLEIN, aspect)), ["square_hd", "landscape_4_3", "portrait_4_3", "landscape_16_9", "portrait_16_9"]);
   assert.equal(composerSize("gpt-image-2.5-sunburst", "16:9"), "landscape_16_9_hd", "GPT Image draws wide at its near-megapixel size");
   assert.equal(composerSize("gpt-image-2.5-sunburst", "3:4"), "portrait_4_3");
-  // klein 9B: every aspect is under a megapixel, so one megapixel's list price — the ledger's own rule
-  for (const aspect of COMPOSER_ASPECTS) assert.equal(composerPriceUsdMicros(KLEIN, aspect, 4), 17_000);
+  // klein 9B (MERGE_ROUND_2 decision 11: as fal bills it — the ledger's own rule): every aspect is under a megapixel, and
+  // an edit bills each of its four references as a megapixel of input too: 5 MP at $0.011; without references, 1 MP at $0.006
+  for (const aspect of COMPOSER_ASPECTS) assert.equal(composerPriceUsdMicros(KLEIN, aspect, 4), 55_000);
+  for (const aspect of COMPOSER_ASPECTS) assert.equal(composerPriceUsdMicros(KLEIN, aspect, 0), 6_000);
   assert.equal(priceLabel(17_000, true), "$0.017");
   assert.equal(priceLabel(40_000, false), "≈ $0.04");
   // the frames' model (the default live tier: GPT Image 2.5 Sunburst, about $0.04) and the cheaper one beside it
@@ -33,7 +35,7 @@ test("Part 1: the aspects every model takes, the size each is drawn at, the pric
   assert.equal(offered.frames.id, "gpt-image-2.5-sunburst");
   assert.equal(offered.frames.priceUsdMicros, 40_000);
   assert.equal(offered.frames.exact, false, "GPT Image is settled to its usage afterwards: «about»");
-  assert.deepEqual([offered.cheaper?.id, offered.cheaper?.priceUsdMicros, offered.cheaper?.exact], [KLEIN, 17_000, true]);
+  assert.deepEqual([offered.cheaper?.id, offered.cheaper?.priceUsdMicros, offered.cheaper?.exact], [KLEIN, 6_000, true]);
   assert.equal(composerModels({ ...defaultPictureSettings, models: { fast: KLEIN } }, "4:3", 0).cheaper, null, "nothing cheaper beside klein itself");
   assert.equal(composerModels({ ...defaultPictureSettings, quality: "quality", models: { quality: "fal-ai/flux-2-pro" } }, "4:3", 0).frames.id, "fal-ai/flux-2-pro", "the frames' model follows the live tier");
   assert.deepEqual(composerPeopleIds("h", ["c", "h"], ["n", "c"]), ["h", "c", "n"], "the hero, the companions present, the others present — once each");

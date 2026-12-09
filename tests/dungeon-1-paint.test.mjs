@@ -51,5 +51,5 @@ test("Part 3: PNG round trip, the painting fitted to the grid, and the fog-cut t
   const png = cutPainting(encodePng(fitted), level1, exploration);
   assert.ok(png && decodePng(png).width === fitted.width, "the server's cut is a PNG of the grid");
   assert.equal(cutPainting(encodePng(painting), level1, exploration), null, "a painting of the wrong size is not handed out");
-  assert.equal(paintingPriceUsdMicros(sketch.frame), 150_000, "Nano Banana Pro: $0.15 a painting");
+  assert.equal(paintingPriceUsdMicros(sketch.frame), 42_000, "MERGE_ROUND_2 decision 11: Seedream 5.5, $0.03 + $0.012 the sketch (was Nano Banana Pro's $0.15)");
 });

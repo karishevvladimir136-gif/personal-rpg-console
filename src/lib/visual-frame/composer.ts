@@ -6,7 +6,7 @@
 // button, the validation of the hand's choice, and the brief compiled from it in the model's dialect. No model call is
 // made for a composed picture, so the price on the button is the whole charge the ledger records for it.
 import type { CampaignSnapshot } from "../persistence/contracts.ts";
-import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, falImagePriceUsdMicros, falModel, type FalImageModelId, type FalSizePreset } from "./fal-image.ts";
+import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, falImagePriceUsdMicros, falModel, falOutputSize, type FalImageModelId, type FalSizePreset } from "./fal-image.ts";
 import { openAIImageTypicalUsdMicros } from "./openai-image.ts";
 import { relabel } from "./brief.ts";
 import {
@@ -49,9 +49,13 @@ export function composerPriceUsdMicros(model: string, aspect: ComposerAspect, re
   const [width, height] = FAL_SIZES[composerSize(model, aspect)];
   if (isOpenAIPictureModel(model)) return openAIImageTypicalUsdMicros({ model, width, height, quality: "high", references });
   if (!falModel(model)) return 0;
-  return falImagePriceUsdMicros(model as FalImageModelId, width, height, references);
+  // MERGE_ROUND_2 decision 11: the size the job draws at (falOutputSize) and the references counted as fal bills them —
+  // the same rule generateFalImage prices the picture by, so the label is the charge
+  const [w, h] = falOutputSize(model, composerSize(model, aspect));
+  return falImagePriceUsdMicros(model as FalImageModelId, w, h, references);
 }
-export const composerPriceExact = (model: string) => !isOpenAIPictureModel(model);
+/** An exact label: a fal model billed at a list price. A model fal bills by tokens (Nano Banana 3) is an estimate. */
+export const composerPriceExact = (model: string) => !isOpenAIPictureModel(model) && falModel(model)?.pricing !== "tokens";
 /** «$0.017» for a list price, «≈ $0.04» for an estimate; cents with two digits from a cent up, three under. */
 export function priceLabel(micros: number, exact: boolean) {
   const usd = micros / 1_000_000;

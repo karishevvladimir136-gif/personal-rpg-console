@@ -5,7 +5,7 @@
 // model, storage, the row's result. Errors end in the row, never in a retry loop.
 // No environment access: the server passes the keys, tests pass fakes.
 import { isUuid } from "../persistence/validation.ts";
-import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, generateFalImage, isContentRefusal, softenPrompt, type FalImageModelId, type FalReference } from "./fal-image.ts";
+import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, falModel, generateFalImage, isContentRefusal, softenPrompt, type FalImageModelId, type FalReference } from "./fal-image.ts";
 import { generateOpenAIImage, type OpenAIImageModelId } from "./openai-image.ts";
 import { isOpenAIPictureModel, maxReferencesFor, parsePicture, pictureSizeFor, type PictureComposition, type PictureSubjectKind, type PictureTier, type PictureTrigger, type PublicPicture } from "./pictures.ts";
 import { composedSizeOf } from "./composer.ts";
@@ -71,7 +71,9 @@ export async function loadReferences(ctx: PictureJobContext, ids: string[]): Pro
     let path: string | null = null;
     try {
       const picture = await privatePicture(ctx, id);
-      path = picture.status === "ready" ? picture.storagePath : null;
+      // MERGE_ROUND_2 decision 12: a dungeon level's painting (the whole level) is no reference for another picture
+      const dungeon = !!picture.shot && typeof picture.shot === "object" && "dungeon" in picture.shot;
+      path = picture.status === "ready" && !dungeon ? picture.storagePath : null;
     } catch (error) {
       if ((error as { code?: string })?.code !== "not_found") throw error;
       try {
@@ -114,8 +116,11 @@ async function draw(model: string, prompt: string, composition: PictureCompositi
     }, { fetcher: options.fetcher });
     return { ...result, requestId: null };
   }
+  // MERGE_ROUND_2 decision 11: a token on a model that cuts out (Nano Banana 3) comes as a PNG on a transparent ground
+  const spec = falModel(model);
+  const cutOut = composition === "token" && !!spec && "transparent" in spec;
   const result = await generateFalImage(options.apiKey, {
-    model: model as FalImageModelId, prompt, size, format: "jpeg", references: references.slice(0, maxReferencesFor(model)),
+    model: model as FalImageModelId, prompt, size, format: cutOut ? "png" : "jpeg", references: references.slice(0, maxReferencesFor(model)), ...(cutOut ? { transparent: true } : {}),
     ...(model === "fal-ai/flux-2-pro" && (composition === "portrait" || composition === "figure") ? { safetyTolerance: "4" as const } : {}),
   }, { fetcher: options.fetcher, sleep: options.sleep });
   return result;

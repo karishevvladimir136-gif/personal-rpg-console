@@ -146,12 +146,15 @@ export async function hidePicture(campaignId: string, value: unknown) {
   return parsePicture(await ctx.rpc("picture.hide", { id: value.id, hidden: value.hidden }));
 }
 
+/** MERGE_ROUND_2 decision 12: a dungeon level's painting (its row is the ledger's line; the whole level, cells never seen
+ * included) never leaves by this door — only its fog-cut copy does, by the dungeon's own route. */
+export const isDungeonPicture = (picture: { shot: unknown }) => isRecord(picture.shot) && isRecord(picture.shot.dungeon);
 /** Signed, short-lived URL of a ready picture of this campaign (the only way pixels reach a client). */
 export async function signedPictureUrl(campaignId: string, pictureId: string) {
   if (!isUuid(campaignId) || !isUuid(pictureId)) throw new PersistenceError("not_found");
   const ctx = await picturesContext(campaignId);
   const picture = await privatePicture(ctx, pictureId);
-  if (picture.status !== "ready" || !picture.storagePath) throw new PersistenceError("not_found");
+  if (picture.status !== "ready" || !picture.storagePath || isDungeonPicture(picture)) throw new PersistenceError("not_found");
   return signedUrl(ctx.client, picture.storagePath, 300);
 }
 export async function signedStyleReferenceUrl(campaignId: string, styleId: string) {

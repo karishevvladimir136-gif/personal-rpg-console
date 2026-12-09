@@ -80,7 +80,8 @@ test("Part 2: the token picture — its own composition, square, at the cheap ti
   assert.match(prompt, /No text, letters/);
   const service = src("src/lib/server/media/pictures-service.ts");
   assert.match(service, /tier: "fast", trigger: "autopilot", model, styleVersionId: style\?\.id \?\? null, shot: null, prompt, referenceIds, caption: row\.kind,/);
-  assert.match(service, /const model = modelForTier\("fast", board\.settings\);/);
+  // MERGE_ROUND_2 decision 11: the kinds' tokens are cut out by Nano Banana 3 (in place of the fast tier's model)
+  assert.match(service, /const model = TOKEN_CUTTER_MODEL;/);
   assert.match(service, /if \(!autopilot\.enabled \|\| autopilot\.provider !== "fal"\) return \{ status: "off" as const/);
   assert.match(src("src/app/api/visual-frame/route.ts"), /case "pictures\.kinds": return queueKindTokens\(campaignId, schedule\);/);
   const migration = src("supabase/migrations/202612090201_maps_2_kind_tokens.sql");
@@ -157,8 +158,8 @@ test("Part 2: the kinds' batch and the autopilot over the real picture SQL (the 
   assert.equal(result.again, "idle");
   assert.equal(result.ran, 6, "drawn one after another after the answer: two portraits, four tokens");
   assert.deepEqual(result.tokens.map((row) => [row.caption, row.subject, row.tier, row.model, row.status, row.style, row.references]), [
-    ["constable", "Constable Harl", "fast", "fal-ai/flux-2/klein/9b", "queued", true, 1], ["dock hand", "Dock hand 2", "fast", "fal-ai/flux-2/klein/9b", "queued", true, 1],
-    ["cutthroat", "Silt", "fast", "fal-ai/flux-2/klein/9b", "queued", true, 1], ["wolf", "Grey wolf", "fast", "fal-ai/flux-2/klein/9b", "queued", true, 1]]);
+    ["constable", "Constable Harl", "fast", "google/nano-banana-3", "queued", true, 1], ["dock hand", "Dock hand 2", "fast", "google/nano-banana-3", "queued", true, 1],
+    ["cutthroat", "Silt", "fast", "google/nano-banana-3", "queued", true, 1], ["wolf", "Grey wolf", "fast", "google/nano-banana-3", "queued", true, 1]], "MERGE_ROUND_2 decision 11: the token cutter, Nano Banana 3");
   assert.match(result.tokens[0].prompt, /Subject: constable\.\nDescription: A town constable in a dented kettle helm and a long blue-grey coat, a cudgel at his belt\.\nArt style: /);
   assert.match(result.tokens[0].prompt, /References: the first reference image sets the art style\.$/);
   assert.match(result.refusedWithoutCaption ?? "", /check|constraint|violat/i, "the table refuses a token without its kind");

@@ -50,13 +50,17 @@ test("catalogue: the new fal models keep one queue owner per model and their own
   assert.deepEqual(falRequestBody({ ...base, model: "fal-ai/flux-2/klein/9b" }).image_size, { width: 1344, height: 768 });
 });
 
-test("catalogue prices: per image, Seedream's per-reference charge, per megapixel unchanged", () => {
+test("catalogue prices (MERGE_ROUND_2 decision 11: as fal bills them): per image, the references where fal bills them, per megapixel of input and output", () => {
   assert.equal(falImagePriceUsdMicros("fal-ai/nano-banana-pro", 1376, 768, 2), 150_000);
   assert.equal(falImagePriceUsdMicros("bytedance/seedream/v5/pro/text-to-image", 1344, 768, 0), 67_500);
-  assert.equal(falImagePriceUsdMicros("bytedance/seedream/v5/pro/text-to-image", 1344, 768, 3), 76_500);
-  assert.equal(falImagePriceUsdMicros("blackforestlabs/flux-3/text-to-image", 1344, 768), 24_000);
-  assert.equal(falImagePriceUsdMicros("blackforestlabs/flux-3/text-to-image", 1376, 768), 48_000, "just over a megapixel rounds up");
-  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/9b", 1024, 576, 2), 17_000, "FLUX.2 references are not billed here");
+  assert.equal(falImagePriceUsdMicros("bytedance/seedream/v5/pro/text-to-image", 1344, 768, 3), 76_500, "the first input free, $0.0045 each after");
+  assert.equal(falImagePriceUsdMicros("blackforestlabs/flux-3/text-to-image", 1344, 768), 48_000, "FLUX 3: $0.048 a picture at 1k");
+  assert.equal(falImagePriceUsdMicros("blackforestlabs/flux-3/text-to-image", 1376, 768, 4), 48_000, "its references do not change the price");
+  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2/klein/9b", 1024, 576, 2), 33_000, "FLUX.2 [klein] edit: 0.5625 MP out + 2 MP in, rounded up to 3 at $0.011");
+  assert.equal(falImagePriceUsdMicros("fal-ai/flux-2-pro", 1024, 576, 2), 60_000, "FLUX.2 [pro] edit: $0.03 the first MP, $0.015 each of the two inputs");
+  assert.equal(falImagePriceUsdMicros("xai/grok-imagine-image", 1344, 768, 1), 22_000, "Grok: $0.02 + $0.002 an input");
+  assert.equal(falImagePriceUsdMicros("bytedance/seedream/v5.5/text-to-image", 1280, 720, 2), 54_000, "Seedream 5.5: $0.03 + $0.012 an input");
+  assert.equal(falImagePriceUsdMicros("bytedance/seedream/v5.5/text-to-image", 2560, 1440, 1), 64_500, "Seedream 5.5 at 2K: $0.0525 + $0.012");
 });
 
 test("fal: a content refusal of a new model is a refusal; the key never reaches the error", async () => {

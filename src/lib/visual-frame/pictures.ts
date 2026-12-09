@@ -15,6 +15,7 @@ import {
   FAL_SIZES,
   falImagePriceUsdMicros,
   falModel,
+  falOutputSize,
   type FalImageModelId,
   type FalSizePreset,
 } from "./fal-image.ts";
@@ -164,7 +165,10 @@ const FAL_MEDIAN_SECONDS: Partial<Record<FalImageModelId, number>> = {
 };
 export const PICTURE_MODELS: PictureModel[] = [
   ...OPENAI_IMAGE_MODELS.map((row) => ({ id: row.id, provider: "openai" as const, label: row.label, tier: row.tier, maxReferences: row.maxReferences, medianSeconds: row.medianSeconds, note: row.note })),
-  ...FAL_IMAGE_MODELS.map((row) => ({ id: row.id, provider: "fal" as const, label: row.label, tier: row.tier, maxReferences: row.maxReferences, medianSeconds: FAL_MEDIAN_SECONDS[row.id] ?? null, note: row.note })),
+  // MERGE_ROUND_2 decision 11: the painter and the cutter (Seedream 5.5, Nano Banana 3) serve their own paths, not the owner's
+  // choice of a tier's model
+  ...FAL_IMAGE_MODELS.filter((row) => !("offered" in row) || row.offered !== false)
+    .map((row) => ({ id: row.id, provider: "fal" as const, label: row.label, tier: row.tier, maxReferences: row.maxReferences, medianSeconds: FAL_MEDIAN_SECONDS[row.id] ?? null, note: row.note })),
 ];
 export const pictureModel = (id: string) => PICTURE_MODELS.find((row) => row.id === id) ?? null;
 export const isPictureModelId = (id: unknown): id is PictureModelId => typeof id === "string" && pictureModel(id) !== null;
@@ -325,9 +329,12 @@ export function pictureCostUsdMicros(tier: PictureTier, composition: PictureComp
   const [width, height] = FAL_SIZES[pictureSizeFor(model, composition)];
   if (isOpenAIPictureModel(model)) return openAIImageTypicalUsdMicros({ model, width, height, quality: "high", references });
   if (!falModel(model)) return 0;
-  return falImagePriceUsdMicros(model as FalImageModelId, width, height, references);
+  // MERGE_ROUND_2 decision 11: at the size the model draws the preset (Seedream's smallest picture is larger than some)
+  const [w, h] = falOutputSize(model, pictureSizeFor(model, composition));
+  return falImagePriceUsdMicros(model as FalImageModelId, w, h, references);
 }
-export const maxReferencesFor = (model: string) => pictureModel(model)?.maxReferences ?? 4;
+/** The references a model takes: the catalogue's, else (MERGE_ROUND_2 decision 11: the painter and the cutter) the fal model's own. */
+export const maxReferencesFor = (model: string) => pictureModel(model)?.maxReferences ?? falModel(model)?.maxReferences ?? 4;
 export const capRemaining = (board: Pick<PictureBoard, "settings" | "today">) => Math.max(0, board.settings.dailyCap - board.today.count);
 
 const byVersion = (a: PublicPicture, b: PublicPicture) => a.version - b.version || a.createdAt.localeCompare(b.createdAt);

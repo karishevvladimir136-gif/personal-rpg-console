@@ -30,9 +30,30 @@
 // 2K; Seedream 5.0 Pro $0.0675 per image up to 1536² plus $0.0045 per reference
 // after the first; FLUX 3 $0.024 per megapixel. Nano Banana 2 and Qwen-Image 3 had
 // no confirmed fal price; they are counted high ($0.08, $0.04) so a guard never
-// under-counts. Whether fal bills the input megapixels of a FLUX edit is not
-// confirmed; the app's price leaves them out as before, the bake-off guard counts
-// each reference as one extra megapixel.
+// under-counts. Whether fal bills the input megapixels of a FLUX edit was not
+// confirmed then; the app's price left them out, the bake-off guard counted each
+// reference as one extra megapixel (settled by MERGE_ROUND_2 decision 11, below).
+// MERGE_ROUND_2 decision 11 (PICTURE_COMPOSER_1's ask): the ledger prices a picture as fal bills it, references
+// included — the rules below are fal's model pages as read on 2026-12-08 (docs/runs/merge-round-2/painter/NOTICE.md):
+//   FLUX.2 [klein] 9B  — «$0.006 per megapixel»; edit «$0.011 per megapixel of input and output. Input images will be
+//                        resized to 1MP.» (a 1024×1024 output with one input: $0.022)
+//   FLUX.2 [klein] 4B  — «$0.005 per megapixel»; edit «$0.01 per megapixel» (inputs counted as on 9B: counted high)
+//   FLUX.2 [flash]     — «$0.005 per megapixel»; edit «$0.005 per megapixel of input and output … resized to 1MP»
+//   FLUX.2 [pro] edit  — «$0.03 for the first megapixel of output, plus $0.015 per extra megapixel of input and output,
+//                        rounded up to the nearest megapixel» (inputs at their own size: each counted as one megapixel,
+//                        the app's references being pictures of about a megapixel)
+//   FLUX 3             — «$0.048 at 1K … per image … the number of reference images (up to 10) do not change it»
+//   Grok Imagine       — «$0.02 per image»; edit «$0.022 per image ($0.02 for image output + $0.002 for image input)»
+//   Seedream 5.5       — «Each output costs $0.03 at 1K or 1.5K, $0.0525 at 2K, or $0.1185 at 4K, plus $0.012 per input
+//                        image per output. For custom dimensions, the output rate is $0.03 up to and including 2,601,123
+//                        pixels, $0.0525 up to and including 4,624,220 pixels, and $0.1185 up to and including 8,294,400»
+//   Nano Banana 3      — «Billing is based on token usage at $1 per unit … output image tokens cost $35.294 per million
+//                        tokens»: no list price per picture; the app records fal's billed units (x-fal-billable-units)
+//                        when the reply carries them, else a high estimate.
+// fal's megapixel is 1024 × 1024 («a 1024x1024 image will cost $0.03 … a 1920x1080 image will cost $0.045»); output
+// megapixels are rounded up as the FLUX.2 [pro] page says (klein's and flash's pages say nothing of rounding: counted
+// high). Nano Banana Pro / 2 and Seedream 5.0 Pro are per picture as before (their references are not billed, or as the
+// page says). The same function prices the composer's button and the job's ledger row, so the two stay equal.
 
 export type FalModelFamily = "flux2" | "flux3" | "nano-banana" | "seedream" | "qwen" | "grok";
 export const FAL_IMAGE_MODELS = [
@@ -43,6 +64,8 @@ export const FAL_IMAGE_MODELS = [
     pricing: "megapixel",
     firstMegapixelUsdMicros: 30_000,
     extraMegapixelUsdMicros: 15_000,
+    editFirstMegapixelUsdMicros: 30_000,
+    editExtraMegapixelUsdMicros: 15_000,
     formats: ["jpeg", "png"],
     editEndpoint: "fal-ai/flux-2-pro/edit",
     maxReferences: 6,
@@ -56,6 +79,8 @@ export const FAL_IMAGE_MODELS = [
     pricing: "megapixel",
     firstMegapixelUsdMicros: 5_000,
     extraMegapixelUsdMicros: 5_000,
+    editFirstMegapixelUsdMicros: 5_000,
+    editExtraMegapixelUsdMicros: 5_000,
     formats: ["jpeg", "png", "webp"],
     editEndpoint: "fal-ai/flux-2/flash/edit",
     maxReferences: 4,
@@ -67,8 +92,10 @@ export const FAL_IMAGE_MODELS = [
     label: "FLUX.2 [klein] 4B",
     family: "flux2",
     pricing: "megapixel",
-    firstMegapixelUsdMicros: 16_000,
-    extraMegapixelUsdMicros: 2_000,
+    firstMegapixelUsdMicros: 5_000,
+    extraMegapixelUsdMicros: 5_000,
+    editFirstMegapixelUsdMicros: 10_000,
+    editExtraMegapixelUsdMicros: 10_000,
     formats: ["jpeg", "png", "webp"],
     editEndpoint: "fal-ai/flux-2/klein/4b/edit",
     maxReferences: 4,
@@ -80,8 +107,10 @@ export const FAL_IMAGE_MODELS = [
     label: "FLUX.2 [klein] 9B",
     family: "flux2",
     pricing: "megapixel",
-    firstMegapixelUsdMicros: 17_000,
-    extraMegapixelUsdMicros: 2_000,
+    firstMegapixelUsdMicros: 6_000,
+    extraMegapixelUsdMicros: 6_000,
+    editFirstMegapixelUsdMicros: 11_000,
+    editExtraMegapixelUsdMicros: 11_000,
     formats: ["jpeg", "png", "webp"],
     editEndpoint: "fal-ai/flux-2/klein/9b/edit",
     maxReferences: 4,
@@ -122,6 +151,8 @@ export const FAL_IMAGE_MODELS = [
     firstMegapixelUsdMicros: 67_500,
     extraMegapixelUsdMicros: 0,
     referenceUsdMicros: 4_500,
+    // «The first input image is not charged, and every additional input image will cost $0.0045»
+    freeReferences: 1,
     formats: ["jpeg", "png"],
     editEndpoint: "bytedance/seedream/v5/pro/edit",
     maxReferences: 6,
@@ -132,9 +163,10 @@ export const FAL_IMAGE_MODELS = [
     id: "blackforestlabs/flux-3/text-to-image",
     label: "FLUX 3",
     family: "flux3",
-    pricing: "megapixel",
-    firstMegapixelUsdMicros: 24_000,
-    extraMegapixelUsdMicros: 24_000,
+    // MERGE_ROUND_2 decision 11: per picture at the «1k» resolution the app sends (was counted per megapixel)
+    pricing: "image",
+    firstMegapixelUsdMicros: 48_000,
+    extraMegapixelUsdMicros: 0,
     formats: ["jpeg", "png"],
     editEndpoint: "blackforestlabs/flux-3/edit-image",
     maxReferences: 6,
@@ -159,19 +191,63 @@ export const FAL_IMAGE_MODELS = [
     label: "Grok Imagine",
     family: "grok",
     pricing: "image",
-    firstMegapixelUsdMicros: 40_000,
+    firstMegapixelUsdMicros: 20_000,
     extraMegapixelUsdMicros: 0,
+    referenceUsdMicros: 2_000,
     formats: ["jpeg", "png", "webp"],
     editEndpoint: "xai/grok-imagine-image/edit",
     maxReferences: 3,
     tier: "fast",
     note: { ru: "xAI; через fal", en: "xAI; served by fal" },
   },
+  // MERGE_ROUND_2 decision 11: the place painter (scenes, maps, the seeded town over its plan, the dungeon's levels) —
+  // IMAGE_MODELS_PROBE_1 Part A's recipe: the sketch as image 1 and the style picture as image 2 on the edit endpoint,
+  // 1K (Seedream's smallest size is 921,600 pixels: 1280 × 720). Not offered among the owner's picture models.
+  {
+    id: "bytedance/seedream/v5.5/text-to-image",
+    label: "Seedream 5.5",
+    family: "seedream",
+    pricing: "image",
+    firstMegapixelUsdMicros: 30_000,
+    extraMegapixelUsdMicros: 0,
+    referenceUsdMicros: 12_000,
+    tiers: [{ maxPixels: 2_601_123, usdMicros: 30_000 }, { maxPixels: 4_624_220, usdMicros: 52_500 }, { maxPixels: 8_294_400, usdMicros: 118_500 }],
+    minPixels: 921_600,
+    transparent: true,
+    offered: false,
+    formats: ["jpeg", "png"],
+    editEndpoint: "bytedance/seedream/v5.5/edit",
+    maxReferences: 6,
+    tier: "quality",
+    note: { ru: "ByteDance; художник мест и карт", en: "ByteDance; the painter of places and maps" },
+  },
+  // MERGE_ROUND_2 decision 11: the token cutter (MAPS_2's kind tokens) — IMAGE_MODELS_PROBE_1 Part D's cut-out: the
+  // style picture as the reference, 1K square, PNG on a transparent background. Billed by tokens (above).
+  {
+    id: "google/nano-banana-3",
+    label: "Nano Banana 3",
+    family: "nano-banana",
+    pricing: "tokens",
+    // the estimate when fal's billed units are not in the reply: the probe's dearest 1K picture was $0.078
+    firstMegapixelUsdMicros: 80_000,
+    extraMegapixelUsdMicros: 0,
+    referenceUsdMicros: 4_000,
+    transparent: true,
+    offered: false,
+    formats: ["jpeg", "png"],
+    editEndpoint: "google/nano-banana-3/edit",
+    maxReferences: 6,
+    tier: "fast",
+    note: { ru: "Google; вырезки на прозрачном фоне", en: "Google; cut-outs on a transparent ground" },
+  },
 ] as const;
 export type FalImageModelId = (typeof FAL_IMAGE_MODELS)[number]["id"];
 export const DEFAULT_FAL_IMAGE_MODEL: FalImageModelId = "fal-ai/flux-2-pro";
 /** Picked in Stage V by measured speed, cost and consistency (docs/runs/stage-v). */
 export const FAST_FAL_IMAGE_MODEL: FalImageModelId = "fal-ai/flux-2/klein/9b";
+/** MERGE_ROUND_2 decision 11: the token cutter (MAPS_2's kind tokens) — Nano Banana 3, a PNG on a transparent ground,
+ * in place of the fast tier's model (FLUX.2 [klein]). */
+export const TOKEN_CUTTER_MODEL: FalImageModelId = "google/nano-banana-3";
 
 export type FalComposition = "portrait" | "item" | "location" | "holding" | "figure" | "atlas" | "frame" | "scene" | "region" | "battle" | "spell" | "token";
 export const FAL_SIZES = {
@@ -228,16 +304,52 @@ const MEGAPIXEL = 1024 * 1024;
 export function falModel(id: string) {
   return FAL_IMAGE_MODELS.find((model) => model.id === id) ?? null;
 }
-/** Expected price in USD micros for one image of the given size: per megapixel (rounded up) or per
- * image, plus a per-reference charge after the first where the model lists one (Seedream). */
+/** MERGE_ROUND_2 decision 11: the price of one picture as fal bills it (the rules at the top of this file), references
+ * included — per megapixel of output, and on an edit of every input picture too (one megapixel each), rounded up; or
+ * per picture (by its size tier where the page gives tiers) plus the page's charge per input picture; or, for a model
+ * billed by tokens, the high estimate (the job records fal's billed units instead when the reply carries them). */
 export function falImagePriceUsdMicros(modelId: FalImageModelId, width: number, height: number, references = 0) {
   const model = falModel(modelId);
   if (!model || !Number.isSafeInteger(width) || !Number.isSafeInteger(height) || width < 64 || height < 64 || !Number.isSafeInteger(references) || references < 0)
     throw new FalImageError("validation");
-  if (model.pricing === "image")
-    return model.firstMegapixelUsdMicros + ("referenceUsdMicros" in model ? Math.max(0, references - 1) * model.referenceUsdMicros : 0);
-  const megapixels = Math.max(1, Math.ceil((width * height) / MEGAPIXEL));
-  return model.firstMegapixelUsdMicros + (megapixels - 1) * model.extraMegapixelUsdMicros;
+  const pixels = width * height;
+  if (model.pricing === "megapixel") {
+    const edit = references > 0 && "editFirstMegapixelUsdMicros" in model;
+    const megapixels = Math.max(1, Math.ceil(pixels / MEGAPIXEL + (edit ? references : 0)));
+    return edit ? model.editFirstMegapixelUsdMicros + (megapixels - 1) * model.editExtraMegapixelUsdMicros
+      : model.firstMegapixelUsdMicros + (megapixels - 1) * model.extraMegapixelUsdMicros;
+  }
+  const billed = Math.max(0, references - ("freeReferences" in model ? model.freeReferences : 0));
+  const perReference = "referenceUsdMicros" in model ? model.referenceUsdMicros : 0;
+  let picture: number = model.firstMegapixelUsdMicros;
+  if ("tiers" in model) {
+    const tier = model.tiers.find((row) => pixels <= row.maxPixels);
+    if (!tier) throw new FalImageError("validation");
+    picture = tier.usdMicros;
+  }
+  return picture + billed * perReference;
+}
+/** fal's unit price of a model billed by tokens («$1 per unit»), in USD micros. */
+const TOKEN_UNIT_USD_MICROS = 1_000_000;
+/** The charge of one picture once fal has answered: a model billed by tokens takes fal's billed units when the reply
+ * carries a sane figure (0 < units ≤ $1), else its estimate; every other model its list price (the composer's button). */
+export function falChargedUsdMicros(modelId: FalImageModelId, width: number, height: number, references: number, billableUnits: number | null) {
+  const model = falModel(modelId);
+  if (model?.pricing === "tokens" && billableUnits !== null && Number.isFinite(billableUnits) && billableUnits > 0 && billableUnits <= 1)
+    return Math.round(billableUnits * TOKEN_UNIT_USD_MICROS);
+  return falImagePriceUsdMicros(modelId, width, height, references);
+}
+/** MERGE_ROUND_2 decision 11: Seedream 5.5's sizes for the presets — its smallest picture is 921,600 pixels, so the
+ * sub-megapixel presets go up to the probe's 1K sizes (16:9 → 1280 × 720, 4:3 → 1152 × 864); others stay as they are. */
+const MIN_PIXEL_SIZES: Partial<Record<FalSizePreset, readonly [number, number]>> = {
+  portrait_4_3: [864, 1152], portrait_16_9: [720, 1280], landscape_4_3: [1152, 864], landscape_16_9: [1280, 720],
+};
+/** The width and height a model draws a preset at (or the explicit size given). */
+export function falOutputSize(modelId: string, size: FalSizePreset, explicit?: { width: number; height: number } | null): [number, number] {
+  if (explicit) return [explicit.width, explicit.height];
+  const model = falModel(modelId);
+  const [width, height] = FAL_SIZES[size];
+  return model && "minPixels" in model && width * height < model.minPixels ? [...(MIN_PIXEL_SIZES[size] ?? [width, height])] as [number, number] : [width, height];
 }
 export const usd = (micros: number) => `$${(micros / 1_000_000).toFixed(3)}`;
 
@@ -258,6 +370,11 @@ export type FalImageInput = {
   safetyTolerance?: "1" | "2" | "3" | "4" | "5";
   /** MERGE_PLAY_2 (owner decision 6): Nano Banana only — the 2K class of the town's detail pass (the same price as 1K). */
   resolution?: "1K" | "2K";
+  /** MERGE_ROUND_2 decision 11: Seedream only — an explicit output size (the town plan's 1280 × 768, a 2K detail pass),
+   * at least the model's smallest picture and at most 4K. */
+  imageSize?: { width: number; height: number };
+  /** MERGE_ROUND_2 decision 11: a cut-out — PNG on a transparent background (the models that take `background`). */
+  transparent?: boolean;
 };
 const MAX_REFERENCE_BYTES = 6_000_000;
 
@@ -290,17 +407,21 @@ export function falRequestBody(input: FalImageInput) {
     (input.acceleration !== undefined && (model.family !== "flux2" || input.model === "fal-ai/flux-2-pro" || !["none", "regular", "high"].includes(input.acceleration))) ||
     (input.safetyTolerance !== undefined && ((model.family === "flux2" && input.model !== "fal-ai/flux-2-pro") || model.family === "seedream" || model.family === "qwen" || model.family === "grok" ||
       !["1", "2", "3", "4", "5"].includes(input.safetyTolerance))) ||
-    (input.resolution !== undefined && (model.family !== "nano-banana" || !["1K", "2K"].includes(input.resolution))))
+    (input.resolution !== undefined && (model.family !== "nano-banana" || !["1K", "2K"].includes(input.resolution))) ||
+    (input.transparent !== undefined && (!("transparent" in model) || input.format !== "png")) ||
+    (input.imageSize !== undefined && (!("minPixels" in model) || !Number.isSafeInteger(input.imageSize.width) || !Number.isSafeInteger(input.imageSize.height) ||
+      input.imageSize.width * input.imageSize.height < model.minPixels || input.imageSize.width * input.imageSize.height > 8_294_400)))
     throw new FalImageError("validation");
-  const [width, height] = FAL_SIZES[input.size];
+  const [width, height] = falOutputSize(input.model, input.size, input.imageSize);
   const imageSize = FAL_NAMED_SIZES.has(input.size) ? input.size : { width, height };
   const seed = Number.isSafeInteger(input.seed) ? { seed: input.seed } : {};
   const imageUrls = references.length ? { image_urls: references.map(referenceDataUrl) } : {};
+  const background = input.transparent ? { background: "transparent" } : {};
   switch (model.family) {
     case "nano-banana":
       return {
         prompt: input.prompt, aspect_ratio: falAspectRatio(input.size), resolution: input.resolution ?? "1K", output_format: input.format, num_images: 1, limit_generations: true,
-        ...(input.safetyTolerance ? { safety_tolerance: input.safetyTolerance } : {}), ...seed, ...imageUrls,
+        ...(input.safetyTolerance ? { safety_tolerance: input.safetyTolerance } : {}), ...seed, ...imageUrls, ...background,
       };
     case "grok":
       return { prompt: input.prompt, aspect_ratio: falAspectRatio(input.size), resolution: "1k", output_format: input.format, num_images: 1, enable_safety_checker: true, ...imageUrls };
@@ -310,7 +431,7 @@ export function falRequestBody(input: FalImageInput) {
         ...(input.safetyTolerance ? { safety_tolerance: Number(input.safetyTolerance) } : {}), ...imageUrls,
       };
     case "seedream":
-      return { prompt: input.prompt, image_size: { width, height }, num_images: 1, output_format: input.format, enable_safety_checker: true, ...imageUrls };
+      return { prompt: input.prompt, image_size: { width, height }, num_images: 1, output_format: input.format, enable_safety_checker: true, ...imageUrls, ...background };
     case "qwen":
       return { prompt: input.prompt, image_size: imageSize, num_images: 1, output_format: input.format, enable_safety_checker: true, ...seed, ...imageUrls };
     default:
@@ -360,6 +481,8 @@ export type FalImageResult = {
   priceUsdMicros: number;
   /** Wall-clock milliseconds from submit to the downloaded picture. */
   elapsedMs: number;
+  /** fal's billed units for the request, when its reply says (MERGE_ROUND_2 decision 11). */
+  billableUnits?: number | null;
 };
 const MAX_IMAGE_BYTES = 12_000_000;
 
@@ -391,8 +514,11 @@ async function readLimited(response: Response, limit: number) {
   return bytes;
 }
 
-/** What one fal queue request gave back: the first image, fetched, and its size when fal says it. */
-export type FalQueueImage = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "image/webp"; width: number | null; height: number | null; requestId: string; elapsedMs: number };
+/** What one fal queue request gave back: the first image, fetched, and its size when fal says it. `billableUnits`:
+ * MERGE_ROUND_2 decision 11 — fal's billed units for the request (its `x-fal-billable-units` header on the status or the
+ * result), null when the reply carries none. */
+export type FalQueueImage = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "image/webp"; width: number | null; height: number | null; requestId: string; elapsedMs: number;
+  billableUnits: number | null };
 export type FalQueueOptions = { fetcher?: typeof fetch; pollMs?: number; timeoutMs?: number; sleep?: (ms: number) => Promise<void> };
 
 /** One fal queue request: submit the body to the endpoint → poll its status at the queue root → fetch the first image
@@ -403,6 +529,7 @@ export async function runFalQueue(apiKey: string, request: { endpoint: string; r
   const fetcher = options.fetcher ?? fetch;
   const sleep = options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
   const started = Date.now();
+  let billableUnits: number | null = null;
   const json = async (url: string, init: RequestInit = {}) => {
     let response: Response;
     try {
@@ -426,6 +553,8 @@ export async function runFalQueue(apiKey: string, request: { endpoint: string; r
       }
       throw new FalImageError([400, 401, 403, 404, 422].includes(response.status) ? "validation" : "unavailable", detail);
     }
+    const units = Number(response.headers?.get?.("x-fal-billable-units") ?? NaN);
+    if (Number.isFinite(units) && units >= 0) billableUnits = units;
     try {
       return JSON.parse(new TextDecoder().decode(await readLimited(response, 400_000)));
     } catch {
@@ -467,20 +596,21 @@ export async function runFalQueue(apiKey: string, request: { endpoint: string; r
   const contentType = sniffImage(bytes);
   if (!contentType) throw new FalImageError("unavailable");
   return { bytes, contentType, width: Number.isSafeInteger(image.width) ? image.width : null, height: Number.isSafeInteger(image.height) ? image.height : null,
-    requestId, elapsedMs: Date.now() - started };
+    requestId, elapsedMs: Date.now() - started, billableUnits };
 }
 
-/** Submit → poll → fetch one image. Never retries a submit (no double charge). */
+/** Submit → poll → fetch one image. Never retries a submit (no double charge). The price: as fal bills it
+ * (falChargedUsdMicros); a reply without a size (Seedream's) is priced at the size asked for. */
 export async function generateFalImage(apiKey: string, input: FalImageInput, options: FalQueueOptions = {}): Promise<FalImageResult> {
   if (!apiKey) throw new FalImageError("not_configured");
   const body = falRequestBody(input);
   const endpoint = falEndpoint(input);
   const made = await runFalQueue(apiKey, { endpoint, root: falQueueRoot(input.model), body }, options);
-  const [fallbackWidth, fallbackHeight] = FAL_SIZES[input.size];
+  const [fallbackWidth, fallbackHeight] = falOutputSize(input.model, input.size, input.imageSize);
   const width = made.width ?? fallbackWidth;
   const height = made.height ?? fallbackHeight;
   return { bytes: made.bytes, contentType: made.contentType, width, height, requestId: made.requestId, model: input.model, endpoint,
-    priceUsdMicros: falImagePriceUsdMicros(input.model, width, height, input.references?.length ?? 0), elapsedMs: made.elapsedMs };
+    priceUsdMicros: falChargedUsdMicros(input.model, width, height, input.references?.length ?? 0, made.billableUnits), elapsedMs: made.elapsedMs, billableUnits: made.billableUnits };
 }
 
 /** Prompt for one subject image in the campaign's style (its Visual Bible / visual style text). */
@@ -512,7 +642,9 @@ export function falSubjectPrompt(input: {
     // person; shown cut to a disc on every map, so the head sits in the middle and the ground stays plain. The paid
     // check's first tokens drew a constable, a cutthroat and a dock hand with animal heads (the framing named «an
     // animal» as a case): the framing now says what the description says, a person as a human, an animal as that animal.
-    token: "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; a plain flat dark ground right to the edges, no frame, no rim, no border, no white edge.",
+    // MERGE_ROUND_2 decision 11: the token is a cut-out (Nano Banana 3, transparent background) — no ground at all; the
+    // disc's ring and the map show round it.
+    token: "Head-and-shoulders portrait for a round game token: one typical member of the kind named below, exactly what its description says it is — a person is an ordinary human person with a human face, an animal is that animal; facing the viewer, centred, the head in the middle of the square and filling about two thirds of it; one figure only; cut out on a transparent background: no ground, no floor, no cast shadow, no frame, no rim, no border, no white edge.",
     spell: "A round emblem of the spell: one motif only — the single visible effect the spell's description names, drawn once, nothing else added beside it — inside a single circular medallion with a plain smooth rim, the medallion centred and filling four fifths of the square frame, the same framing as every other spell emblem of the set; a plain dark ground outside the circle; no caster, no people, smooth unmarked surfaces.",
   };
   return [
