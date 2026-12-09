@@ -27,15 +27,19 @@ export async function loopCampaign(options = {}) {
   // English instructions' wording, so a Russian campaign here reads «английские» unless the test asks for the
   // default (`instructions: null`) or for "ru"; a choice saved in the campaign's DM settings still wins, as in the app.
   const instructions = options.instructions === undefined ? (options.language === "ru" ? "en" : null) : options.instructions;
-  return attachLoop(f, { instructions });
+  // MERGE_ROUND_2 decision 1: the lean layer is the default; a test of the older voice layer asks for it (`legacyVoiceLayer`).
+  return attachLoop(f, { instructions, ...(options.legacyVoiceLayer ? { legacyVoiceLayer: true } : {}) });
 }
 
 /** The turn's source with the harness's pinned DM options under the stored ones (fix run B4). */
 function withPinnedOptions(store, pins) {
-  if (!pins.instructions) return store;
+  if (!pins.instructions && !pins.legacyVoiceLayer) return store;
   return { ...store, claim: async (...args) => {
     const claimed = await store.claim(...args);
-    return claimed ? { ...claimed, source: { ...claimed.source, dmOptions: { instructions: pins.instructions, ...(claimed.source.dmOptions ?? {}) } } } : claimed;
+    if (!claimed) return claimed;
+    const source = pins.instructions ? { ...claimed.source, dmOptions: { instructions: pins.instructions, ...(claimed.source.dmOptions ?? {}) } } : claimed.source;
+    // MERGE_ROUND_2 decision 1: the older voice layer, for the tests of that layer (never stored)
+    return { ...claimed, source: pins.legacyVoiceLayer ? { ...source, promptVariant: { ...(source.promptVariant ?? {}), legacyVoiceLayer: true } } : source };
   } };
 }
 
@@ -162,8 +166,13 @@ export async function attachLoop(f, pins = {}) {
       timeline: previous.input.timeline, action, checkId: null }, d);
     return { ...previous, result, deps: d };
   };
-  const row = (operationId) => f.one(`select status,failure,retryable,runtime_identity,checkpoint,source,narration,committed_revision
+  const stored = (operationId) => f.one(`select status,failure,retryable,runtime_identity,checkpoint,source,narration,committed_revision
     from rpg_private.turns where id=$1`, [operationId]);
+  // MERGE_ROUND_2 decision 1: a campaign pinned to the older voice layer reads its stored sources on that layer too
+  const row = async (operationId) => {
+    const found = await stored(operationId);
+    return pins.legacyVoiceLayer && found?.source ? { ...found, source: { ...found.source, promptVariant: { ...(found.source.promptVariant ?? {}), legacyVoiceLayer: true } } } : found;
+  };
   const state = async () => ({
     entities: await f.query("select id,kind,name,hp,max_hp,resources,conditions from public.rpg_entities where campaign_id=$1 order by name", [f.cid]),
     items: await f.query("select id,name,category,quantity,owner_entity_id,storage_id,equipped_slot,mechanics from public.rpg_items where campaign_id=$1 order by name", [f.cid]),

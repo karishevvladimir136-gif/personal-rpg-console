@@ -44,7 +44,7 @@ test("the tic counter: recent narrations are counted per phrase, declined forms 
 });
 
 test("note_character records the speech profile (names resolve to IDs), keeps it when omitted, and the tail shows it with the recent uses", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const first = await c.turn("Подхожу к Дуне.", [{ text: "Дуня сплёвывает за борт. — Чего тебе? ", toolCalls: [
       { name: "upsert_character", arguments: { localKey: "dunya", name: "Дуня", kind: "npc", present: true, important: true } },
@@ -94,7 +94,7 @@ test("the voice slot and the reminder (filled by the voice stage); the samples a
 });
 
 test("«Образцы голоса»: stored privately per campaign with an account default, reaching the turn's source only through the switch", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;
     assert.deepEqual(await call("voice_read", {}), { campaignId: c.cid, campaign: "", account: "" });

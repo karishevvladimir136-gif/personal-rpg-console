@@ -1,0 +1,77 @@
+// MERGE_ROUND_2 Part 2: the owner's decisions of 12-08 13:00 and 14:4x, each pinned ($0; synthetic records on PGlite).
+// The painter (decisions 11–12) is pinned in merge-round-2-painter.test.mjs, the dungeon in saves (13) in
+// merge-round-2-dungeon-saves.test.mjs.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+import { loopCampaign } from "./dm-loop-fixture.mjs";
+
+const finish = (extra = {}) => ({ name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false, ...extra } });
+
+// ---- decision 1: the language — the lean layer (e) is layer 1's text; speech is out of the Character Model ----------
+
+test("decision 1: the lean layer (e) stands in layer 1 in place of the register and voice blocks, EN byte for byte as measured, and RU", async () => {
+  const { LEAN_LAYER_EN, LEAN_LAYER_RU, leanLayer } = await import("../src/lib/gameplay/dm-loop/lean-layer.ts");
+  assert.equal(LEAN_LAYER_EN, readFileSync(new URL("../scripts/eval/fixtures/merge-round-1-variant-e.txt", import.meta.url), "utf8").trim(),
+    "the English text is MERGE_ROUND_1's variant (e), word for word");
+  assert.ok(LEAN_LAYER_EN.split(/\s+/u).length >= 50 && LEAN_LAYER_EN.split(/\s+/u).length <= 65, "about sixty words");
+  assert.match(LEAN_LAYER_RU, /^Пиши простым, ясным русским языком/u);
+  assert.match(LEAN_LAYER_RU, /целыми предложениями, с подлежащим и сказуемым\. Числа — на карточке, никогда в прозе\.$/u);
+  assert.equal(leanLayer("English", false), LEAN_LAYER_EN);
+  assert.equal(leanLayer("Russian", true), LEAN_LAYER_RU);
+  assert.match(leanLayer("Russian", false), /^Write in plain, clear Russian that anyone can follow/, "a Russian campaign on English instructions");
+});
+
+test("decision 1: the built prompt — layer 1 carries the lean layer and no register, voice, reminder, profiles or dialect line; the Character Model carries no speech", async () => {
+  const { LEAN_LAYER_EN } = await import("../src/lib/gameplay/dm-loop/lean-layer.ts");
+  const { narrationRegister, dialectLine } = await import("../src/lib/gameplay/dm-loop/narration-register.ts");
+  const c = await loopCampaign({});
+  try {
+    const met = await c.turn("Bess comes with me.", [{ text: "Bess falls in beside you.", toolCalls: [
+      { name: "upsert_character", arguments: { localKey: "bess", name: "Bess Coldwater", kind: "companion", party: true, present: true, description: "The canal warden." } },
+      { name: "note_character", arguments: { actorRef: "bess", identity: { values: ["the lock keeps time"], wants: ["the coal found"], boundaries: [], loyalties: [], signatures: ["taps the lock beam"], observableVoice: "Few words." },
+        current: { goal: "find the coal", stress: "settled" }, episodes: [{ meaning: "The hero asked her along.", cue: "the lock" }],
+        speech: { register: "canal warden; clipped", sentenceLength: "short", tics: [], neverSays: [], address: [] } } }, finish()] }]);
+    assert.equal(met.result.status, "committed", JSON.stringify(c.errors));
+    const next = await c.turn("I look at the water.", [{ text: "Black water lies under the fog. Bess watches it with you.", toolCalls: [finish()] }]);
+    const { buildDmLoopContext } = await import("../src/lib/gameplay/dm-loop/context.ts");
+    const source = (await c.row(next.input.operationId)).source;
+    const layer1 = (src) => buildDmLoopContext(src, next.input).system[0].text;
+    const all = (src) => buildDmLoopContext(src, next.input).system.map((block) => block.text).join("\n\n");
+    // the default: the lean layer, nothing of the older blocks
+    assert.ok(layer1(source).includes(LEAN_LAYER_EN), "the lean layer is in layer 1");
+    assert.doesNotMatch(all(source), /Narration register: plain|Voice\. People speak|Speech profiles of the people|Before a line: what does|Short lines, whole sentences: terse/);
+    assert.ok(!all(source).includes(dialectLine(false)), "no dialect line");
+    // the Character Model: Bess is modelled (her speech written by note_character) and her model carries no speech
+    const models = all(source).slice(all(source).indexOf("Character Models"));
+    assert.match(models, /Bess Coldwater \([^)]*in the scene\) — model:/, "Bess has a model in the scene");
+    assert.doesNotMatch(models, /"speech"|canal warden; clipped|sentenceLength/u, "speech is out of the Character Model");
+    // the rules around it stay (the threshold, the ruling, the roll, the records)
+    assert.match(layer1(source), /Roll first, then tell what the roll found/);
+    assert.match(layer1(source), /Feet through the known, a stop at the threshold/);
+    // the owner's «literary» switch still turns the register
+    const literary = layer1({ ...source, dmOptions: { ...(source.dmOptions ?? {}), narration: "literary" } });
+    assert.ok(literary.includes(narrationRegister("literary", false)) && !literary.includes(LEAN_LAYER_EN), "literary: the literary register in its place");
+    // the measurement's way back: the older layer with speech in the models
+    const legacy = { ...source, promptVariant: { legacyVoiceLayer: true } };
+    assert.match(layer1(legacy), /Narration register: plain/);
+    assert.ok(!layer1(legacy).includes(LEAN_LAYER_EN));
+    assert.match(all(legacy).slice(all(legacy).indexOf("Character Models")), /canal warden; clipped/u, "the older layer: speech in the model");
+    // (e) as measured in MERGE_ROUND_1 (speech still in the models) stays reproducible for the table
+    const e = all({ ...source, promptVariant: { registerAndVoice: LEAN_LAYER_EN, characterSpeechOff: false } });
+    assert.ok(e.includes(LEAN_LAYER_EN) && /canal warden; clipped/u.test(e.slice(e.indexOf("Character Models"))));
+  } finally { await c.f.db.close(); }
+});
+
+test("decision 1: a Russian campaign on Russian instructions reads the Russian lean layer", async () => {
+  const { LEAN_LAYER_RU } = await import("../src/lib/gameplay/dm-loop/lean-layer.ts");
+  const ru = await loopCampaign({ language: "ru", instructions: "ru" });
+  try {
+    const played = await ru.turn("Смотрю на воду.", [{ text: "Чёрная вода лежит под туманом.", toolCalls: [finish()] }]);
+    const { buildDmLoopContext } = await import("../src/lib/gameplay/dm-loop/context.ts");
+    const layer1 = buildDmLoopContext((await ru.row(played.input.operationId)).source, played.input).system[0].text;
+    assert.ok(layer1.includes(LEAN_LAYER_RU), "the Russian lean layer");
+    assert.doesNotMatch(layer1, /Регистр рассказа|Speech: neutral English/u);
+  } finally { await ru.f.db.close(); }
+});

@@ -152,7 +152,7 @@ test("the record: a check's success tempers a companion's axe — the revision c
 });
 
 test("the record: a disposition is a record line; the turn's choice reaches the public turn (amendment 11)", async () => {
-  const c = await loopCampaign();
+  const c = await loopCampaign({ legacyVoiceLayer: true });
   try {
     const played = await c.turn("I cast magic missile at level 3.", [{ text: "Five darts of light gather at your fingers. Where do they go — the cultist by the door, the one at the altar, or both?", toolCalls: [
       { name: "upsert_character", arguments: { ref: c.npc, relation: { group: "murky", note: "watches the hero's hands" } } },

@@ -38,6 +38,8 @@ export function voiceVariant(payload, voice, examples = null, tokenCap = null) {
   delete source.voiceSamples;
   delete source.voiceLayerOff;
   source.voiceFlags = null;
+  // MERGE_ROUND_2 decision 1: the app's layer is the lean one now; the voice variants measure the older voice layer
+  if (voice !== "off") source.promptVariant = { ...(source.promptVariant ?? {}), legacyVoiceLayer: true };
   if (voice === "off") { source.voiceMode = "off"; source.voiceExamplesOn = false; source.voiceLayerOff = true; return copy; }
   if (voice === "layer") { source.voiceMode = "off"; source.voiceExamplesOn = false; return copy; }
   if (!examples) throw new Error(`--voice ${voice} needs --examples-file <path outside the repo>`);

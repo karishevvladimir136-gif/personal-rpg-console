@@ -52,7 +52,7 @@ test("§1 the voice layer is native Russian prose of about 400–600 tokens, the
 });
 
 test("§1 the layer sits in the cached layer 1 after the turn shape and the reminder in the last block next to the input, for both roles of a Russian campaign", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const first = await c.turn("Смотрю на воду.", [{ text: "Вода. ", toolCalls: [finish()] }]);
     const system = first.model.requests[0].system;
@@ -74,7 +74,7 @@ test("§1 the layer sits in the cached layer 1 after the turn shape and the remi
 });
 
 test("§1 an English campaign gets neither the Russian layer nor the Russian reminder (VOICE_EN_1 gives it its own)", async () => {
-  const c = await loopCampaign({ language: "en" });
+  const c = await loopCampaign({ language: "en", legacyVoiceLayer: true });
   try {
     const first = await c.turn("I look at the water.", [{ text: "Water. ", toolCalls: [finish()] }]);
     const system = first.model.requests[0].system;
@@ -145,7 +145,7 @@ test("§3 «five» is diverse by kind (round-robin), stable for a seed and diffe
 });
 
 test("§3 the mode is a campaign setting (migration 70): saved and read, the old boolean maps to five/off, the cap is bounded, the store takes 200 000 characters", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const s0 = await c.settings.read();
     assert.equal(s0.voiceMode, "off");
@@ -179,7 +179,7 @@ test("§3 the mode is a campaign setting (migration 70): saved and read, the old
 });
 
 test("§3 in play: «five» quotes five passages in the cached layer 1, the same five all session; «all» quotes the bank up to the cap; the samples never reach a log or the public state — and the layer sizes are measured", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;
     await call("voice_save", { requestId: randomUUID(), scope: "campaign", samples: BANK });
@@ -221,7 +221,7 @@ test("§3 in play: «five» quotes five passages in the cached layer 1, the same
 
 // --- Part 4: speech profiles in play --------------------------------------------------------
 test("§4 a named person who spoke without a profile is asked for in the next turn's last block (both roles); once drafted, the profiles of the people present sit there next to the reminder", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const first = await c.turn("Подхожу к Дуне.", [{ text: "Дуня вытирает руки.\n— Чего тебе? ", toolCalls: [
       { name: "upsert_character", arguments: { localKey: "dunya", name: "Дуня", kind: "npc", present: true, important: true } }, time(), finish("conversation")] }]);
@@ -301,7 +301,7 @@ test("§5 the cheap model's call: no lines → no request; a canned answer → f
 });
 
 test("§5 the flags are logged per turn (migration 70) and the next turn's tail carries one line only while they belong to the last committed turn; both runtimes hand the narration to afterCommit", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     let handed = null;
     const one = await c.turn("Подхожу.", [{ text: "— Вы украли у нас небо, — говорит Фрол. ", toolCalls: [
@@ -373,7 +373,7 @@ test("§6 the voice metrics over synthetic narrations: particles, incomplete spe
 
 // --- Part 7: the replay tool's voice variants; the owner's replay fix 2 ------------------------
 test("§7 the replay's voice variants rewrite the isolated copy only: off drops the layer, the reminder and the examples; layer keeps the prose; five and all take the examples file; the label is in the sample, the passages are not", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;
     await call("voice_save", { requestId: randomUUID(), scope: "campaign", samples: "Отрывок из базы кампании (синтетический)." });
@@ -443,7 +443,7 @@ test("owner's replay fix 2: the tool reads the route's answer (the decoded paylo
 });
 
 test("owner's replay fix 1: the snapshot list names every committed loop turn, from its claim-time source when no snapshot row exists", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  const c = await loopCampaign({ language: "ru", legacyVoiceLayer: true });
   try {
     const rpc = async (args) => {
       try { return { data: (await c.f.one("select public.rpg_turn_snapshots($1,$2,$3,$4::jsonb) result", [args.p_owner_id, args.p_campaign_id, args.p_action, JSON.stringify(args.p_payload)])).result }; }

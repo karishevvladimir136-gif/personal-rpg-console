@@ -63,7 +63,7 @@ test("§1 the English layer is native English prose of 400–600 tokens, the rem
 });
 
 test("§1 an English campaign carries the English layer in the cached layer 1 after the turn shape and the reminder at the end of the last block, for both roles", async () => {
-  const c = await loopCampaign({ language: "en" });
+  const c = await loopCampaign({ language: "en", legacyVoiceLayer: true });
   try {
     const first = await c.turn("I look at the water.", [{ text: "Water. ", toolCalls: [finish()] }]);
     const system = first.model.requests[0].system;
@@ -92,7 +92,7 @@ test("§1 an English campaign carries the English layer in the cached layer 1 af
 test("§2 «want before the line» heads the English turn shape of both roles and reaches an English campaign's layer 1 before the voice layer", async () => {
   assert.equal(WANT_BEFORE_THE_LINE_EN, "Before a person speaks, decide in your thinking what they want from the hero right now — the line serves that want (a step of thought, not a tool).");
   for (const shape of [dmTurnShape("English"), writerTurnShape("English")]) assert.equal(shape.split("\n")[1], WANT_BEFORE_THE_LINE_EN, "the first line after the heading");
-  const c = await loopCampaign({ language: "en" });
+  const c = await loopCampaign({ language: "en", legacyVoiceLayer: true });
   try {
     const first = await c.turn("I wait.", [{ text: "You wait. ", toolCalls: [finish()] }]);
     const layer1 = first.model.requests[0].system[0].text;
@@ -172,7 +172,7 @@ test("§3 an English campaign's examples: the English head, tags by kind and reg
 });
 
 test("§3 in play: an English campaign's «five» quotes English passages only, at most one high, never the grate, the same five all session; the left-out passages are reported", async () => {
-  const c = await loopCampaign({ language: "en" });
+  const c = await loopCampaign({ language: "en", legacyVoiceLayer: true });
   try {
     const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;
     // The account default is a Russian bank (as it may be for the owner); the campaign has none of its own yet.
@@ -280,7 +280,7 @@ test("§3 the conversion script reads and writes outside the repository only and
 const time = (minutes = 5) => ({ name: "advance_time", arguments: { minutes, reason: "talk" } });
 
 test("§4 an English campaign: a named person who spoke in quotes without a profile is asked for (habit set, comic stance, address); once drafted, the profiles travel next to the English reminder", async () => {
-  const c = await loopCampaign({ language: "en" });
+  const c = await loopCampaign({ language: "en", legacyVoiceLayer: true });
   try {
     const first = await c.turn("I walk up to Wenna.", [{ text: "Wenna wipes her hands on her apron.\n“What do you want?” ", toolCalls: [
       { name: "upsert_character", arguments: { localKey: "wenna", name: "Wenna", kind: "npc", present: true, important: true } }, time(), finish("conversation")] }]);
@@ -310,7 +310,7 @@ test("§4 an English campaign: a named person who spoke in quotes without a prof
 });
 
 test("§4 straight quotes count as dialogue in an English campaign; a Russian campaign's detection is unchanged", async () => {
-  const c = await loopCampaign({ language: "en" });
+  const c = await loopCampaign({ language: "en", legacyVoiceLayer: true });
   try {
     await c.turn("I greet Osric.", [{ text: "Osric looks up. \"Shut the door.\" ", toolCalls: [
       { name: "upsert_character", arguments: { localKey: "osric", name: "Osric", kind: "npc", present: true, important: true } }, time(), finish("conversation")] }]);
@@ -377,7 +377,7 @@ test("§5 the English call: a turn with no dialogue still has its closing read; 
 });
 
 test("§5 in play: an English turn's flags with their tells are stored per turn and the next turn's tail carries the one line", async () => {
-  const c = await loopCampaign({ language: "en" });
+  const c = await loopCampaign({ language: "en", legacyVoiceLayer: true });
   try {
     const one = await c.turn("I come closer.", [{ text: "“You stole our sky,” says Osric. ", toolCalls: [
       { name: "upsert_character", arguments: { localKey: "osric", name: "Osric", kind: "npc", present: true } }, time(), finish("conversation")] }]);

@@ -454,7 +454,7 @@ test("Part 3: the content block — prose under 500 tokens in both languages, be
   }
   assert.equal(contentLayer({ privateState: {} }, "English"), "");
   assert.equal(contentLayer(stateOf([{ place: "The ford", region: "r", kind: "empty", job: "", what: "", tiedTo: null, state: "unvisited" }]), "Russian"), CONTENT_LAYER_RU);
-  const c = await loopCampaign();
+  const c = await loopCampaign({ legacyVoiceLayer: true });
   try {
     const bare = await c.turn("I look around.", [{ text: "The square is quiet. ", toolCalls: [finish()] }]);
     assert.ok(!bare.model.requests[0].system[0].text.includes("Content. What a place holds"), "no layer, no block");

@@ -43,6 +43,7 @@ import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurn
 import { campaignLanguageRu, DOCTRINE_HEADER_RU, HEADERS_RU } from "./roles-ru.ts";
 import { allPlans } from "./plans.ts";
 import { voiceExamplesBlock, voiceLayer, voiceReminder, VOICE_TOKEN_CAP_DEFAULT, VOICE_TOKEN_CAP_MAX, VOICE_TOKEN_CAP_MIN } from "./voice.ts";
+import { characterSpeechOff, legacyVoiceLayer, registerAndVoiceText } from "./lean-layer.ts";
 import { parseLedger, type AttentionLedger } from "./ledger.ts";
 import { MEMORY_PRESETS, parseDmOptions } from "./options.ts";
 import { companionInitiative, dialectLine, narrationRegister } from "./narration-register.ts";
@@ -208,7 +209,7 @@ function modelCore(source: RuntimeSource, model: CharacterModel): string {
   const debts = snapshot.quests.filter((q) => q.status === "open" && (q.kind === "debt" || q.kind === "promise") && q.detail?.counterpartId === model.actorId).map((q) => q.title);
   return json({ wants: model.identity.wants, boundaries: model.identity.boundaries, current: model.current,
     toParty: model.relationships.filter((r) => partyIds.has(r.actorId)).map((r) => ({ who: name(r.actorId), affection: r.affection, trust: r.trust, respect: r.respect, ...(r.unresolvedHurt ? { hurt: r.unresolvedHurt } : {}) })),
-    voice: model.identity.observableVoice, signatures: model.identity.signatures, ...(model.speech && !source.promptVariant?.characterSpeechOff ? { speech: speechText(snapshot, model.speech) } : {}),
+    voice: model.identity.observableVoice, signatures: model.identity.signatures, ...(model.speech && !characterSpeechOff(source) ? { speech: speechText(snapshot, model.speech) } : {}),
     ...(debts.length ? { openDebtsAndPromises: debts } : {}) });
 }
 
@@ -224,7 +225,8 @@ function speechText(snapshot: RuntimeSource["snapshot"], speech: NonNullable<Cha
  * first time a person speaks (note_character speech; the writer describes how they speak in the
  * ledger's people line and the bookkeeper records it). */
 export function speechProfilesBlock(source: RuntimeSource, input: TurnInput, models: Models, role: DmContextRole = "dm"): string {
-  if (source.promptVariant?.speechProfilesOff || source.promptVariant?.registerAndVoice) return "";
+  // MERGE_ROUND_2 decision 1: no speech profiles on the lean layer (only the measurement's older layer sends them).
+  if (source.promptVariant?.speechProfilesOff || source.promptVariant?.registerAndVoice || !legacyVoiceLayer(source)) return "";
   const { snapshot, runtime } = source;
   const present = new Set(runtime.configuration?.presentEntityIds ?? []);
   const controlled = new Set(runtime.configuration?.controlledEntityIds ?? []);
@@ -327,7 +329,7 @@ function peopleModels(source: RuntimeSource, input: TurnInput, models: Models): 
     (present.has(row.id) || controlled.has(row.id) || row.id === input.companionId) && innerVoiceFor(row, voices))
     .map((row) => ({ label: row.name, text: `- ${row.name} (${row.id}, in the scene)${voiceOf(row)}` }));
   const entries = [...rows.map(({ row, model, tier }) => tier === "present"
-    ? { label: row.name, text: `- ${row.name} (${row.id}, in the scene) — model: ${modelText(snapshot, model, !!source.promptVariant?.characterSpeechOff)}${signatureLine(model)}${voiceOf(row)}` }
+    ? { label: row.name, text: `- ${row.name} (${row.id}, in the scene) — model: ${modelText(snapshot, model, characterSpeechOff(source))}${signatureLine(model)}${voiceOf(row)}` }
     : tier === "relevant" ? { label: row.name, text: `- ${row.name} (${row.id}) — core: ${modelCore(source, model)}` }
       : { label: row.name, text: `- ${row.name} (${row.id}): ${clipChars(model.current.goal ?? model.identity.wants[0] ?? model.identity.observableVoice, 160)}` }), ...unmodelled];
   const budgeted = withinBudget(entries, memoryBudgets(source).models, "Character Models (private; full for people in the scene, the core for people mentioned or relevant, one line for the rest; identity is fixed, current state and episodes evolve with note_character):");
@@ -568,9 +570,9 @@ function memoryRecent(source: RuntimeSource, inWindow: Set<string> = new Set()):
   const fold = (text: string) => text.replace(/\s+/g, " ").trim();
   const historical = memory.historical.filter((row) => !inWindow.has(fold(row.text)));
   if (historical.length) parts.push(`Retrieved memory (public, quoted; the recent scenes are above):\n${historical.map(memoryLine).join("\n")}`);
-  // MERGE_ROUND_1 (b′, the language measurement only): a retrieved row quoting a Character Model note carries its speech
-  // profile verbatim, so the variant that drops speech from the models leaves those rows out too
-  const privateRows = source.promptVariant?.characterSpeechOff ? memory.privateHistorical.filter((row) => !/"key": ?"character_/u.test(row.text)) : memory.privateHistorical;
+  // MERGE_ROUND_1 (b′): a retrieved row quoting a Character Model note carries its speech profile verbatim, so with speech
+  // dropped from the models those rows stay out too (MERGE_ROUND_2 decision 1: the default; the models themselves are layer 3)
+  const privateRows = characterSpeechOff(source) ? memory.privateHistorical.filter((row) => !/"key": ?"character_/u.test(row.text)) : memory.privateHistorical;
   if (privateRows.length) parts.push(`Recent and retrieved private memory (DM-only):\n${privateRows.map(memoryLine).join("\n")}`);
   if (memory.checkpoint) parts.push(`Resume point: ${json(memory.checkpoint.resume)}`);
   const text = parts.join("\n\n");
@@ -766,15 +768,16 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // campaign's examples mode (five diverse passages, stable per session; or the whole bank up to the
   // cap) — cached with the role. The replay's «off» variant leaves the whole slot out (`voiceLayerOff`).
   // FIX_PLAY_1 Part 3 (the measurement only): an instruction in place of the register and voice blocks.
-  const replaced = source.promptVariant?.registerAndVoice?.trim() || "";
+  // MERGE_ROUND_2 decision 1: the lean layer stands there by default (lean-layer.ts); "" only on the measurement's older layer.
+  // Fix run B4: «Инструкции ведущего: русские» — the native Russian role, language line and headers for a Russian campaign.
+  const ru = instructionsRu(source);
+  const replaced = registerAndVoiceText(source, language, ru);
   const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff || !!replaced,
     // FIX_PLAY_1 item 9: a voice sample in period dialect travels only with the owner's «period British» switch on.
     periodBritish: !!parseDmOptions(source.dmOptions).periodBritish };
   const voiceMode = source.voiceMode ?? (source.voiceExamplesOn ? "five" : "off");
   const voice = voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
   const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, { ...voiceOptions, language });
-  // Fix run B4: «Инструкции ведущего: русские» — the native Russian role, language line and headers for a Russian campaign.
-  const ru = instructionsRu(source);
   // Game player 2: «pure simulation» — one line closes the frame (no plan, no secrets); everything else is the same.
   const roleText = role === "writer" ? writerRoleText(ru) : dmRoleText(ru);
   const howToDm = [parseDmOptions(source.dmOptions).pureSimulation ? withPureSimulation(roleText, ru) : roleText, role === "writer" ? writerTurnShape(language) : dmTurnShape(language), voice,
@@ -927,7 +930,7 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
   const people = [speaker, ...listeners].filter((row): row is Entity => !!row).map((row) => {
     const model = models.get(row.id);
     const voice = innerVoiceFor(row, innerVoices(source.privateState));
-    return `- ${row.name} (${row.id}${row.id === speaker?.id ? ", speaks" : ", listens"}): ${clipChars(row.details, 400)}${model ? `\n  model: ${modelText(snapshot, model, !!source.promptVariant?.characterSpeechOff)}` : ""}${voice ? `\n  ${innerVoiceLine(voice)}` : ""}`;
+    return `- ${row.name} (${row.id}${row.id === speaker?.id ? ", speaks" : ", listens"}): ${clipChars(row.details, 400)}${model ? `\n  model: ${modelText(snapshot, model, characterSpeechOff(source))}` : ""}${voice ? `\n  ${innerVoiceLine(voice)}` : ""}`;
   });
   const rows = snapshot.scenes.map((row) => `[${row.role}] ${row.body}`);
   const recent: string[] = [];

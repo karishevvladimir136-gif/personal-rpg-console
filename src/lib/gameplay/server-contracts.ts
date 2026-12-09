@@ -194,8 +194,10 @@ export type RuntimeSource = {
   /** FIX_PLAY_1 Part 3: the language measurement's layer variants only (never set by the database): the speech
    * profiles left out; the plain register's «one physical detail per beat» line left out (amendment 14-cont);
    * an instruction put in place of the register and voice blocks. MERGE_ROUND_1 (b′): the speech profile left out of
-   * the Character Models too (`characterSpeechOff`). */
-  promptVariant?: { speechProfilesOff?: boolean; detailRuleOff?: boolean; registerAndVoice?: string | null; characterSpeechOff?: boolean } | null;
+   * the Character Models too (`characterSpeechOff`).
+   * MERGE_ROUND_2 decision 1: the lean layer is the default now (lean-layer.ts); `legacyVoiceLayer` brings back the layer
+   * as it was before it (the register and voice blocks, speech in the Character Models), for the measurement only. */
+  promptVariant?: { speechProfilesOff?: boolean; detailRuleOff?: boolean; registerAndVoice?: string | null; characterSpeechOff?: boolean; legacyVoiceLayer?: boolean } | null;
   ownerId: string;
   snapshot: CampaignSnapshot;
   runtime: PlaySnapshot;

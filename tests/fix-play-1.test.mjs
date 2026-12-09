@@ -320,7 +320,7 @@ test("Part 3 item 9: terse is not elliptical, plain is neutral English — in th
   assert.match(dialectLine(undefined), /neutral English/, "absent is off");
   assert.match(dialectLine(true), /^Speech: period British \(the owner's switch\)\. A speaker may carry a few period marks/);
   // the frame: an English campaign reads the dialect line after the register; the switch turns it; the profiles' head
-  const c = await loopCampaign({});
+  const c = await loopCampaign({ legacyVoiceLayer: true });
   try {
     const met = await c.turn("Bess comes with me.", [{ text: "Bess falls in beside you.", toolCalls: [
       { name: "upsert_character", arguments: { localKey: "bess", name: "Bess Coldwater", kind: "companion", party: true, present: true, description: "The canal warden." } },

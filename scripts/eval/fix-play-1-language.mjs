@@ -11,6 +11,8 @@
 //   (bp) b′ — the voice layer off AND the speech profile dropped from the Character Models (`characterSpeechOff`);
 //   (e)  the lean layer — the register and voice blocks replaced by one ≈ 60-word instruction written here
 //        (scripts/eval/fixtures/merge-round-1-variant-e.txt), everything else of the layer kept.
+// MERGE_ROUND_2 Part 3 adds:
+//   (ea) (e) as adopted — the app's default layer on play-4: the lean layer, speech out of the Character Models.
 // `--requests <dir>` writes each turn's first DM request (the provider body: system blocks, tools, messages) to <dir>, so
 // the instruction mass can be counted (scripts/eval/merge-round-1-mass.mjs); keep that dir outside the repo.
 // Each (variant, turn) is a fresh campaign on disposable PGlite (tests/dm-loop-fixture.mjs), its scene laid by free
@@ -63,14 +65,19 @@ function variantF() {
 }
 const E_FIXTURE = "scripts/eval/fixtures/merge-round-1-variant-e.txt";
 const variantE = () => readFileSync(E_FIXTURE, "utf8").trim();
+// MERGE_ROUND_2 decision 1: the lean layer with speech out of the Character Models is the app's default now, so the
+// measured variants name the layer they ran on: a–d and b′ the older layer (`legacyVoiceLayer`), (e) and (f) the
+// instruction with speech still in the models — each as MERGE_ROUND_1 ran it; «ea» is (e) as adopted (the default).
+const LEGACY = { legacyVoiceLayer: true };
 const VARIANTS = {
-  a: { what: "the layer as on play-2b" },
-  b: { what: "the voice layer off (voice prose, reminder, speech profiles)", source: { voiceLayerOff: true, promptVariant: { speechProfilesOff: true } } },
-  c: { what: "amendment 14-cont removed (one physical detail per beat), voice on", source: { promptVariant: { detailRuleOff: true } } },
-  d: { what: "the layer as amended (item 9)" },
-  f: { what: "the owner's instruction in place of the register and voice blocks", source: () => ({ promptVariant: { registerAndVoice: variantF() } }) },
-  bp: { what: "b′: the voice layer off and speech dropped from the Character Models", source: { voiceLayerOff: true, promptVariant: { speechProfilesOff: true, characterSpeechOff: true } } },
-  e: { what: "the lean layer: one ≈ 60-word instruction in place of the register and voice blocks", source: () => ({ promptVariant: { registerAndVoice: variantE() } }) },
+  a: { what: "the layer as on play-2b", source: { promptVariant: { ...LEGACY } } },
+  b: { what: "the voice layer off (voice prose, reminder, speech profiles)", source: { voiceLayerOff: true, promptVariant: { ...LEGACY, speechProfilesOff: true } } },
+  c: { what: "amendment 14-cont removed (one physical detail per beat), voice on", source: { promptVariant: { ...LEGACY, detailRuleOff: true } } },
+  d: { what: "the layer as amended (item 9)", source: { promptVariant: { ...LEGACY } } },
+  f: { what: "the owner's instruction in place of the register and voice blocks", source: () => ({ promptVariant: { registerAndVoice: variantF(), characterSpeechOff: false } }) },
+  bp: { what: "b′: the voice layer off and speech dropped from the Character Models", source: { voiceLayerOff: true, promptVariant: { ...LEGACY, speechProfilesOff: true, characterSpeechOff: true } } },
+  e: { what: "the lean layer: one ≈ 60-word instruction in place of the register and voice blocks", source: () => ({ promptVariant: { registerAndVoice: variantE(), characterSpeechOff: false } }) },
+  ea: { what: "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default" },
 };
 
 // ---- the synthetic campaign: a river port of the 1840s (nothing from any published adventure or the owner's game) ----
