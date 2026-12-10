@@ -39,7 +39,7 @@ import { contentAfterTurn } from "./content-layer.ts";
 import { TURN_CARD_KEY, turnCardFact } from "./turn-card.ts";
 import { startTownSeed, townSeedAfterTurn, type TownSeedProvider } from "./town-seed.ts";
 import { chooseDepth, EFFORT_ORDER, lowerEffort, parseDepthRange, parseDepthState, tensionSignals, type DepthRange } from "./depth.ts";
-import { executeDmLoopTool, recordOrder, storyMinuteOf } from "./execute.ts";
+import { executeDmLoopTool, giveGear, recordOrder, storyMinuteOf } from "./execute.ts";
 import { chip } from "./receipt-text.ts";
 import { recordRerolled, rollToolOutput, type OwnRollIds } from "./standing-roll.ts";
 import type { PublicProfile } from "../../persistence/contracts.ts";
@@ -49,6 +49,7 @@ import { dmLoopTools } from "./tools.ts";
 import { dungeonSave, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { lootSave } from "../../loot/tool.ts";
 import { isUntoldFindsAsk, untoldFinds, untoldFindsAsk, untoldFindsRefusal } from "../../loot/told.ts";
+import { isUntoldBlowsAsk, untoldBlowsAsk, untoldBlowsOf, untoldBlowsRefusal } from "../../fight/told.ts";
 import type { LootBase } from "../../loot/records.ts";
 import type { Ledger } from "../../loot/ledger.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
@@ -63,6 +64,7 @@ import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefu
 import { answerLevelUp, levelUpOpening } from "../../leveling/level-up.ts";
 import { searchFirst, searchFirstLine } from "./search-first.ts";
 import { levelingAtTurnEnd } from "../../leveling/turn.ts";
+import { storyWeaponsAtTurnEnd } from "../../fight/hooks.ts";
 
 export { DM_LOOP_RUNTIME } from "./contracts.ts";
 
@@ -428,6 +430,8 @@ export function narrationNames(narration: string, name: string): boolean {
 const OUTCOME_REFUSED = "finish_turn: the roll's outcome is not told";
 /** LOOT_1 (told.ts): the summary of a finish_turn refused because the things a loot call laid out are not told. */
 const FINDS_REFUSED = "finish_turn: the things laid out are not told";
+/** DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): the summary of a finish_turn refused because a party member's blow is not told. */
+const BLOWS_REFUSED = "finish_turn: the party's own blow is not told";
 const PENDING_OUTCOME = "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn.";
 /** Item 5: a model that stops after the narration without finish_turn loses the scene kinds, the
  * tension and the refusal hint; it is asked once for the closing bookkeeping. */
@@ -445,9 +449,10 @@ export function retriableRejection(call: { name: string; arguments: Record<strin
  * MERGE_PLAY_2B (found on the fixture turns): when the same round has just asked for a roll's untold outcome, the retry
  * note must not forbid the text — «no more narration text» after «narrate the outcome» left the natural 1 and the
  * tempering untold (the model obeys the last note). */
-export function rejectedCallsMessage(rejected: { name: string; reason: string }[], options: { outcomePending?: boolean; findsPending?: boolean } = {}): string {
+export function rejectedCallsMessage(rejected: { name: string; reason: string }[], options: { outcomePending?: boolean; findsPending?: boolean; blowsPending?: boolean } = {}): string {
   const close = options.outcomePending ? "tell the outcome of the roll as text, as asked above, then finish_turn again"
-    : options.findsPending ? "tell the things laid out as text, as asked above, then finish_turn again" : "then finish_turn again; no more narration text";
+    : options.findsPending ? "tell the things laid out as text, as asked above, then finish_turn again"
+    : options.blowsPending ? "tell the blow as text, as asked above, then finish_turn again" : "then finish_turn again; no more narration text";
   return `The server rejected ${rejected.length === 1 ? "one call" : `${rejected.length} calls`} of your last message. Fix each as the reason says and resend them in your next message, ${close}:\n` +
     rejected.map((row) => `- ${row.name}: ${row.reason}`).join("\n");
 }
@@ -664,12 +669,18 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           ? untoldFinds(loop.receipts, stripToolMarkup(loop.text)) : null;
         if (finds?.refuse) diagnostic({ kind: "loot_untold", things: finds.untold });
         const findsRefusal = finds?.refuse ? untoldFindsRefusal(instructionsRu(source) ? "ru" : "en", finds.untold) : null;
+        // DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): a party member's blow the narration never told (no hit, no miss) — refused once a turn.
+        const blows = !refusal && !findsRefusal && call.name === "finish_turn" && loop.text.trim() && !loop.diagnostics.some((row) => row.kind === "blow_untold" || row.kind === "model_refusal")
+          ? untoldBlowsOf(shadow, standingReceipts(loop.receipts, loop.diagnostics), stripToolMarkup(loop.text)) : [];
+        if (blows.length) diagnostic({ kind: "blow_untold", blows: blows.map((row) => row.line), refused: true });
+        const blowsRefusal = blows.length ? untoldBlowsRefusal(instructionsRu(source) ? "ru" : "en", blows.map((row) => row.line)) : null;
         // CHECK_TURN_1: an ask whose reply went on narrating after it is refused once (the text after it is not kept); an ask
         // while a roll the player saw stands untold waits for that outcome.
         const askRefusal = call.name !== "ask_check" ? null : askNarrated.has(call.id) ? askNarratedRefusal(askNarrated.get(call.id)!, ru)
           : outcomePending ? askUntoldRefusal(ru) : null;
         const executed = refusal ? { result: { ok: false as const, ...refusal, summary: OUTCOME_REFUSED } }
           : findsRefusal ? { result: { ok: false as const, ...findsRefusal, summary: FINDS_REFUSED } }
+          : blowsRefusal ? { result: { ok: false as const, ...blowsRefusal, summary: BLOWS_REFUSED } }
           : askRefusal ? { result: askRefusal }
           : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
             narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot });
@@ -737,6 +748,13 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             shadow.finished = false;
             loop.transcript.push({ role: "user", text: untoldFindsAsk(instructionsRu(source) ? "ru" : "en", findsUntold.things) });
           }
+          // DM_PROMPT_DIET_1 D′ fix 4: so is a finish_turn refused for a party member's untold blow
+          const blowsRefused = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === BLOWS_REFUSED));
+          const blowsUntold = blowsRefused ? loop.diagnostics.find((row) => row.kind === "blow_untold") : undefined;
+          if (!pause && blowsUntold?.kind === "blow_untold") {
+            shadow.finished = false;
+            loop.transcript.push({ role: "user", text: untoldBlowsAsk(instructionsRu(source) ? "ru" : "en", blowsUntold.blows, "dm") });
+          }
           // The OpenAI habit of a finish_turn round of its own is folded into the
           // final bookkeeping message (stage 3 §4); Opus batches finish_turn itself.
           if (!shadow.finished && !pause && pin.providerId === "openai" && loop.text.trim() && foldsFinish(last.toolCalls, loop.receipts)) {
@@ -757,7 +775,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
               // FIX_PLAY_1: a finish_turn refused in this round for an untold roll is the same ask as «narrate the outcome»,
               // so the note must not forbid the text either.
               const outcomeRefusedNow = last.toolCalls.some((call) => loop.receipts.some((row) => row.call.id === call.id && !row.result.ok && row.result.summary === OUTCOME_REFUSED));
-              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow || outcomeRefusedNow, findsPending: findsRefused }) });
+              loop.transcript.push({ role: "user", text: rejectedCallsMessage(rejected, { outcomePending: outcomeAskedNow || outcomeRefusedNow, findsPending: findsRefused, blowsPending: blowsRefused }) });
               shadow.finished = false;
             }
           }
@@ -783,9 +801,9 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // lighter continuation the stage A probe's fight twice answered it with a bare finish_turn, the rolls never told.
         const lastAsk = loop.transcript.at(-1);
         // FIX_PLAY_1: a finish_turn refused for an untold roll asks the same as «narrate the outcome» — at the same depth.
-        const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW || lastAsk.text === askNarrateNow(ru) || isUntoldFindsAsk(lastAsk.text)
+        const narrationAsked = lastAsk?.role === "user" ? lastAsk.text === N.PENDING_OUTCOME || lastAsk.text === N.NARRATE_NOW || lastAsk.text === askNarrateNow(ru) || isUntoldFindsAsk(lastAsk.text) || isUntoldBlowsAsk(lastAsk.text)
           : lastAsk?.role === "tool_results" && lastAsk.results.some((result) => result.isError
-            && loop.receipts.some((row) => row.call.id === result.callId && !row.result.ok && (row.result.summary === OUTCOME_REFUSED || row.result.summary === FINDS_REFUSED)));
+            && loop.receipts.some((row) => row.call.id === result.callId && !row.result.ok && (row.result.summary === OUTCOME_REFUSED || row.result.summary === FINDS_REFUSED || row.result.summary === BLOWS_REFUSED)));
         const planned = loop.requests > 0 && pin.continuationEffort && !narrationAsked ? pin.continuationEffort : pin.effort;
         // Fix run A1: the request after a cut thinks one level lower (the plan is made; long thinking cut it).
         const effort = cutRecovery ? lowerEffort(planned) : planned;
@@ -1065,6 +1083,12 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
     if (offTable.notes.length && narration === offTable.text) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
+    // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
+    try {
+      const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),
+        source.runtime.encounters.filter((row) => row.status === "active").map((row) => row.id));
+      if (added.length) diagnostic({ kind: "foe_weapon_added", added });
+    } catch { /* the story's weapon never fails a turn */ }
     // LEVELING_1: the first visit locks a place's band; the turn carries the player's bar and card.
     const leveling = levelingAtTurnEnd(shadow, operationId);
     if (leveling) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), leveling };
@@ -1073,7 +1097,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const expensive = expensiveTurn(loop);
     if (expensive) diagnostic(expensive);
     // The commit keeps the checkpoint as last persisted: the leak diagnostics and the people met must be in it.
-    if (met.length || sightChanged || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.meta?.leveling || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold")) await persist("generating");
+    if (met.length || sightChanged || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.meta?.leveling || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold" || row.kind === "foe_weapon_added")) await persist("generating");
     // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
     try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
     const result = await store.commit(lease, {

@@ -42,7 +42,7 @@ import { startTownSeed, townSeedAfterTurn } from "../town-seed.ts";
 import { parseDmOptions } from "../options.ts";
 import { chooseDepth, lowerEffort, parseDepthRange, parseDepthState, tensionSignals } from "../depth.ts";
 import { ledgerCheckState, ledgerChip, ledgerCorrectionMessage, type LedgerCheckResult, type LedgerCheckState } from "../ledger-check.ts";
-import { executeDmLoopTool, recordOrder, storyMinuteOf } from "../execute.ts";
+import { executeDmLoopTool, giveGear, recordOrder, storyMinuteOf } from "../execute.ts";
 import { chip } from "../receipt-text.ts";
 import { recordRerolled, rollToolOutput } from "../standing-roll.ts";
 import type { PublicProfile } from "../../../persistence/contracts.ts";
@@ -66,6 +66,8 @@ import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefu
 import { answerLevelUp, levelUpOpening } from "../../../leveling/level-up.ts";
 import { searchFirst, searchFirstLine } from "../search-first.ts";
 import { levelingAtTurnEnd } from "../../../leveling/turn.ts";
+import { storyWeaponsAtTurnEnd } from "../../../fight/hooks.ts";
+import { isUntoldBlowsAsk, untoldBlowsAsk, untoldBlowsOf } from "../../../fight/told.ts";
 import type { OwnRollIds } from "../standing-roll.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
 import { CardPressRefused, checkMarks, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "../check-corrections.ts";
@@ -366,7 +368,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       const spec = phase === "writer" ? writerSpec : bookkeeperSpec;
       // Fix run A6: the writer's continuations (after a roll) take the pinned continuation depth (A3).
       // Fix run A3: «narrate the outcome» is answered at the turn's own depth (the lighter one skipped the narration).
-      const asksOutcome = (() => { const lastAsk = messages.at(-1); return lastAsk?.role === "user" && lastAsk.text === WN.OUTCOME; })();
+      // DM_PROMPT_DIET_1 D′ fix 4: the note on a party member's untold blow asks the same — at the same depth.
+      const asksOutcome = (() => { const lastAsk = messages.at(-1); return lastAsk?.role === "user" && (lastAsk.text === WN.OUTCOME || isUntoldBlowsAsk(lastAsk.text)); })();
       const writerEffort = !firstRound && pin.continuationEffort && !asksOutcome ? pin.continuationEffort : pin.effort;
       const effort = phase === "writer" ? (writerCut ? lowerEffort(writerEffort) : writerEffort) : pin.bookkeeper!.effort;
       writerCut = false;
@@ -591,6 +594,17 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
               continue;
             }
           }
+          // DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): a party member's blow the story never told (no hit, no miss) gets one
+          // continuation (no new ledger); the turn is never refused for it.
+          if (!asked("blow_untold") && !asked("model_refusal") && writerRequests + 1 < limits.modelRequestsPerTurn) {
+            const blows = untoldBlowsOf(shadow, standingReceipts(loop.receipts, loop.diagnostics), splitLedger(soFar).narration);
+            if (blows.length) {
+              diagnostic({ kind: "blow_untold", blows: blows.map((row) => row.line) });
+              loop.transcript.push({ role: "user", text: untoldBlowsAsk(instructionsRu(source) ? "ru" : "en", blows.map((row) => row.line), "writer") });
+              await persist("generating");
+              continue;
+            }
+          }
           // Fix run B3 (item 60): every roll the player saw is told — checked in code before the bookkeeper; one
           // continuation (no new ledger) when the story skipped one. FIX_PLAY_1: a second opinion now — only the declared
           // actions it finds go back; its untold rolls are recorded.
@@ -803,6 +817,12 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
     if (moved) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
+    // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
+    try {
+      const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),
+        source.runtime.encounters.filter((row) => row.status === "active").map((row) => row.id));
+      if (added.length) diagnostic({ kind: "foe_weapon_added", added });
+    } catch { /* the story's weapon never fails a turn */ }
     // LEVELING_1: the first visit locks a place's band; the turn carries the player's bar and card.
     const leveling = levelingAtTurnEnd(shadow, operationId);
     if (leveling) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), leveling };

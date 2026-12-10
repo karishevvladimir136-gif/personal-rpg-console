@@ -59,7 +59,9 @@ export function createScriptedDmModel(initial: ScriptedRound[] = [],
       ? { text: "", toolCalls: [{ name: "finish_turn", arguments: { sceneKinds: ["other"], spotlight: [], playerMoment: false } }] }
       : last?.role === "user" && (/^The server rejected /.test(last.text) || /the ledger is missing/.test(last.text) ||
         // FIX_PLAY_1 Part 1: the structural retry («the roll's outcome is not told») — a script has nothing more to tell.
-        /^The roll's outcome is not told/.test(last.text) || /^Исход броска не рассказан/.test(last.text)) ? { text: "" } : undefined);
+        /^The roll's outcome is not told/.test(last.text) || /^Исход броска не рассказан/.test(last.text) ||
+        // DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): the note on a party member's untold blow — nothing more to tell
+        /^The player has not read what came of their side's own blow/.test(last.text) || /^Игрок не прочёл, чем кончился удар/.test(last.text)) ? { text: "" } : undefined);
     if (!round) throw new DmModelError("provider_rejected", "the script has no answer left for this request");
     if (round.failBefore === "transport") throw new DmModelError("retryable_transport", "scripted connection loss");
     if (round.failBefore === "rejected") throw new DmModelError("provider_rejected", "scripted rejection");

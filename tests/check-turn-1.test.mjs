@@ -10,7 +10,7 @@ import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { askAnswerLine, askBefore, askResultLine, askStateOf, isAskAnswer, askedCheckOf } from "../src/lib/gameplay/asked-check.ts";
 import { askTail, mergeMeta, tailNarrates } from "../src/lib/gameplay/dm-loop/check-turn.ts";
 import { rollTextOffsets } from "../src/lib/gameplay/dm-loop/loop.ts";
-import { CHECK_TURN_LINES_EN, CHECK_TURN_LINES_RU, LEAN_LAYER_EN, LEAN_LAYER_RU, PLAYER_LINES_EN, PLAYER_LINES_RU, leanLayer } from "../src/lib/gameplay/dm-loop/lean-layer.ts";
+import { CHECK_TURN_LINES_EN, CHECK_TURN_LINES_RU, LEAN_LAYER_EN, LEAN_LAYER_RU, ORDER_LINE_EN, ORDER_LINE_RU, PLAYER_LINES_EN, PLAYER_LINES_RU, leanLayer } from "../src/lib/gameplay/dm-loop/lean-layer.ts";
 import { dmLoopTools } from "../src/lib/gameplay/dm-loop/tools.ts";
 import { runTwoPassTurn, resumeTwoPassTurn } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { randomUUID } from "node:crypto";
@@ -94,9 +94,10 @@ test("the tool: beside roll, last before finish_turn; the layer's lines in both 
   assert.equal(names.indexOf("ask_check"), names.indexOf("finish_turn") - 1);
   assert.match(dmLoopTools.find((tool) => tool.name === "roll").description, /The hero's own uncertain attempt is ask_check's/);
   // FIGHT_FEEL_1 Part 3 item 16: the fight's lines follow the check-turn lines (src/lib/fight/layer.ts); PLAY_4_FIXES_2
-  // item 9's two lines close the layer (MERGE_ROUND_3).
-  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${PLAYER_LINES_EN}`);
-  assert.equal(leanLayer("Russian", true), `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${FIGHT_LINES_RU} ${PLAYER_LINES_RU}`);
+  // item 9's two lines close the layer (MERGE_ROUND_3); DM_PROMPT_DIET_1 D′ fix 2's order line stands just before them
+  // (pinned again on purpose).
+  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`);
+  assert.equal(leanLayer("Russian", true), `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${FIGHT_LINES_RU} ${ORDER_LINE_RU} ${PLAYER_LINES_RU}`);
   assert.match(CHECK_TURN_LINES_EN, /^When the outcome is uncertain and failure would matter, ask for the check and stop/);
   assert.match(CHECK_TURN_LINES_EN, /What is in view, say in things: material, size, mark; what needs a roll, say after the roll\. No intensifiers, no dressed tails: a fact stands by itself\.$/);
   assert.match(CHECK_TURN_LINES_RU, /^Когда исход неясен и неудача что-то значит, попроси проверку и остановись/);

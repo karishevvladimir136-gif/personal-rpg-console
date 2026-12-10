@@ -911,8 +911,9 @@ function statsFrom(args: Args, base: Record<string, number>): Record<string, num
   return next;
 }
 /** Fix run D (§4, item 36): a person made from a stat block gets what it carries as items at creation — weapons,
- * armour, ammunition, things that matter — worn or held where `equipped`, so a search of the body lists them. */
-function giveGear(shadow: ShadowState, entity: Entity, gear: unknown): { created: string[]; notEquipped: string[] } {
+ * armour, ammunition, things that matter — worn or held where `equipped`, so a search of the body lists them.
+ * DM_PROMPT_DIET_1 D′ fix 1: also a foe's weapon the story put in its hands (fight/story-weapons.ts). */
+export function giveGear(shadow: ShadowState, entity: Entity, gear: unknown): { created: string[]; notEquipped: string[] } {
   const created: string[] = [], notEquipped: string[] = [];
   if (!Array.isArray(gear) || !gear.length) return { created, notEquipped };
   let owner = ensureUniversalSlots(shadow, entity);

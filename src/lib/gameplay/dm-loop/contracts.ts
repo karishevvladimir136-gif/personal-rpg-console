@@ -137,6 +137,11 @@ export type DmLoopDiagnostic =
   | { kind: "outcome_retry"; cards: string[]; last: number; /** the retry went back as finish_turn refused (single loop) */ refused?: true }
   /** LOOT_1 (loot/told.ts): finish_turn refused once because the things a loot call laid out were not told. */
   | { kind: "loot_untold"; things: string[] }
+  /** DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): a party member's attack the narration never told — asked once (`refused`:
+   * as a refused finish_turn on the single loop; else the writer's note). */
+  | { kind: "blow_untold"; blows: string[]; refused?: true }
+  /** DM_PROMPT_DIET_1 D′ fix 1 (fight/story-weapons.ts): weapons the narration put in a foe's hands, added to its gear. */
+  | { kind: "foe_weapon_added"; added: string[] }
   /** FIX_PLAY_1 Part 1: the retry also left these cards untold — the turn is accepted with the interface line under each. */
   | { kind: "outcome_untold"; cards: string[] }
   | { kind: "ledger_checked"; misses: string[]; costUsd: number; error: string | null }
