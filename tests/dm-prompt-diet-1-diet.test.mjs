@@ -133,6 +133,7 @@ test("two pages (P6): the writer reads no canon beyond the digest, nobody outsid
       const writerPage = systemOf(fresh.writer.requests[0]);
       assert.ok(!writerPage.includes("Quillon"), "no codex entry, no model, no line for a person outside the scene and this session");
       assert.ok(systemOf(fresh.bookkeeper.requests[0]).includes("Quillon"), "the bookkeeper's page keeps him in the records");
+      assert.ok(systemOf(fresh.bookkeeper.requests[0]).includes("draws every sheep track by hand"), "whole: presence trims the writer's page only");
       assert.deepEqual(toolNames(fresh.writer.requests[0]), ["ask_check", "recall", "roll"], "the writer's own tools (world_page joins them with a world sheet)");
     } finally { await solo.f.db.close(); }
     // recall reads the canon's pages

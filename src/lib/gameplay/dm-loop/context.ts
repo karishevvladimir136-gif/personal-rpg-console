@@ -894,25 +894,34 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // ledger change most turns, so they sit after the last breakpoint).
   const models = storedModels(source);
   const ledger = parseLedger(source.privateState);
-  const named = { party: partyInShort(source, input), codex: codexOfPeople(source, input, models, presence), factions: factions(source), journalStable: journal(source, "stable"),
+  // DM_PROMPT_DIET_1: the bookkeeper reads the whole records (its parts are built without presence); presence trims the writer's page only.
+  const named = { party: partyInShort(source, input), codex: codexOfPeople(source, input, models), factions: factions(source), journalStable: journal(source, "stable"),
     pins: pinnedFacts(source), notebook: notebook(source), adventure: adventureGuidance(source), recaps: sessionRecaps(source) };
   const stableParts = [named.party, named.codex, named.factions, named.journalStable, named.pins, named.notebook, named.adventure, named.recaps];
   // DM_LAYER_2: the content layer's private part (the seed table) follows the hidden layer; none in a pure simulation.
   const pureSimulation = parseDmOptions(source.dmOptions).pureSimulation;
   const contentPart: Budgeted = { text: pureSimulation ? "" : contentTail(source, snapshot.settings.values.language === "ru"), dropped: [], used: 0 };
-  const volatile = { models: peopleModels(source, input, models, presence), journalOpen: journal(source, "open"), tableNotes: tableNotes(source), secrets: privateSecrets(source, input),
+  const volatile = { models: peopleModels(source, input, models), journalOpen: journal(source, "open"), tableNotes: tableNotes(source), secrets: privateSecrets(source, input),
     content: contentPart, plans: offScreenPlans(source), playerLikes: playerLikes(source), ledger: attentionLedger(source, ledger), battlefield: battlefield(source),
     fight: fightPart(source), dungeon: dungeonPart(source), loot: lootPart(source), leveling: levelingPart(source, input.operationId) };
   const tailParts = [volatile.models, volatile.journalOpen, volatile.tableNotes, volatile.secrets, volatile.content, volatile.plans,
     volatile.playerLikes, volatile.ledger, volatile.battlefield, volatile.fight, volatile.dungeon, volatile.loot, volatile.leveling];
-  const living = stableParts.map((part) => part.text).filter(Boolean).join("\n\n")
+  const livingOf = (parts: Budgeted[]) => parts.map((part) => part.text).filter(Boolean).join("\n\n")
     || "No dossier yet. Start it as the story needs: note_character for people who matter, note_world for secrets and plans, quest for the journal.";
-  const tailBase = tailParts.map((part) => part.text).filter(Boolean).join("\n\n")
+  const tailOf = (parts: Budgeted[]) => parts.map((part) => part.text).filter(Boolean).join("\n\n")
     || "This session's tail is empty so far: no Character Models, open journal entries, private notes or plans yet.";
+  const living = livingOf(stableParts);
+  const tailBase = tailOf(tailParts);
+  // the writer's own codex and Character Models by presence (P3): the same blocks with the people tiered
+  const writerCodex = presence ? codexOfPeople(source, input, models, presence) : named.codex;
+  const writerModels = presence ? peopleModels(source, input, models, presence) : volatile.models;
+  const writerLiving = presence ? livingOf(stableParts.map((part) => (part === named.codex ? writerCodex : part))) : living;
+  const writerTailBase = presence ? tailOf(tailParts.map((part) => (part === volatile.models ? writerModels : part))) : tailBase;
   // Polish 3 §7: the cards chosen for this turn and the one line of the time-word check (nothing when it passed).
   // (The quotable-line check's line moved to the «this turn» card, MERGE_ROUND_3 Part 4.)
   const timeLine = timeCheckLine(source.privateState, snapshot.settings.values.language === "ru" ? "ru" : "en");
   const tail = [tailBase, cardsText, timeLine].filter(Boolean).join("\n\n");
+  const writerTail = presence ? [writerTailBase, cardsText, timeLine].filter(Boolean).join("\n\n") : tail;
   const memory = memoryBudgets(source);
   const stableBudget = DOSSIER_BUDGETS.layer3.party + memory.codex + DOSSIER_BUDGETS.layer3.factions + Math.floor(DOSSIER_BUDGETS.layer3.journal / 2) +
     DOSSIER_BUDGETS.layer3.pinned + DOSSIER_BUDGETS.layer3.notebook + DOSSIER_BUDGETS.layer3.adventure + DOSSIER_BUDGETS.layer3.memory;
@@ -935,7 +944,8 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // DM_PROMPT_DIET_1 P4: this session's rows before the verbatim window are the folds' (never retrieved back verbatim).
   const sessionRows = diet.history ? source.snapshot.scenes.filter((row) => row.session_id === snapshot.publicState.current_session_id).map((row) => row.body.replace(/\s+/g, " ").trim()) : [];
   const retrieved = memoryRecent(source, new Set([...history.bodies, ...sessionRows]), diet.canonPages);
-  const state = currentState(source, input, presence);
+  const state = currentState(source, input);
+  const writerState = presence ? currentState(source, input, presence) : state;
   // Voice stage part 4: the speech profiles of the people present next to the reminder, after the state.
   // FIX_S4 11c: the clock line (the act plan's budget, the errand, the real time at the table); none without a plan.
   const clock = parseDmOptions(source.dmOptions).pureSimulation ? "" : clockLine(source, input.operationId, ru);
@@ -950,6 +960,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const speech = speechProfilesBlock(source, input, models, role);
   const reminder = voiceReminder(language, { layerOff: voiceOptions.layerOff });
   const now = [retrieved.text, state.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
+  const writerNow = presence ? [retrieved.text, writerState.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n") : now;
   layers.push({ layer: 5, budgetTokens: DOSSIER_BUDGETS.layer4.memory, usedTokens: estimateTokens(now), dropped: [...retrieved.dropped, ...state.dropped] });
 
   const addressee = input.mode === "companion" && input.companionId
@@ -964,14 +975,14 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     // on Anthropic it carries no breakpoint of its own any more — the turn's request caches its whole
     // conversation (`cacheTurn`: the end of the messages and the end of the previous request), which
     // covers the living part, the tail and «now» for every continuation; OpenAI keeps it in its prefix.
-    { text: living, cache: true, ttl: "5m", breakpoint: false },
-    { text: tail, cache: false },
-    { text: now, cache: false },
+    { text: writerLiving, cache: true, ttl: "5m", breakpoint: false },
+    { text: writerTail, cache: false },
+    { text: writerNow, cache: false },
   ];
-  const cachedPrefixBytes = bytes(howToDm) + bytes(world) + history.blocks.reduce((sum, text) => sum + bytes(text), 0) + bytes(living);
+  const cachedPrefixBytes = bytes(howToDm) + bytes(world) + history.blocks.reduce((sum, text) => sum + bytes(text), 0) + bytes(writerLiving);
   let built: DmLoopContext = { role, system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
     craft: { selected: selectedCards, library: craft?.library ?? [] }, user, cachedPrefixBytes,
-    totalBytes: cachedPrefixBytes + bytes(tail) + bytes(now) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
+    totalBytes: cachedPrefixBytes + bytes(writerTail) + bytes(writerNow) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
   // DM_PROMPT_DIET_1 item 3 (and P1): the writer's page from its own list, in the cache order campaign → session → scene → turn.
   if (diet.sceneCache || diet.twoPages) {
     const guideLine = guideText ? `DM guide (owner's standing guidance for this campaign):\n${guideText}` : "";
@@ -984,11 +995,11 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
       scene: diet.twoPages
         ? [named.party.text, partyStatus(source), codexOfPeople(source, input, models, presence, false).text, peopleModels(source, input, models, presence, false).text, named.factions.text, named.journalStable.text, volatile.journalOpen.text, named.pins.text,
           volatile.secrets.text, volatile.content.text, volatile.plans.text, named.adventure.text, volatile.ledger.text]
-        : [named.party.text, named.codex.text, named.factions.text, named.journalStable.text, named.pins.text, named.adventure.text, volatile.models.text,
+        : [named.party.text, writerCodex.text, named.factions.text, named.journalStable.text, named.pins.text, named.adventure.text, writerModels.text,
           volatile.journalOpen.text, volatile.secrets.text, volatile.content.text, volatile.plans.text, volatile.ledger.text],
       history: history.blocks,
       turn: [volatile.tableNotes.text, volatile.battlefield.text, volatile.fight.text, volatile.dungeon.text, volatile.loot.text, volatile.leveling.text, cardsText, timeLine,
-        retrieved.text, diet.twoPages ? "" : state.text, clock, content, speech, reminder, card, facts] });
+        retrieved.text, diet.twoPages ? "" : writerState.text, clock, content, speech, reminder, card, facts] });
     built = { ...built, system: paged.system, layers: paged.layers.length === paged.system.length ? paged.layers : built.layers,
       cachedPrefixBytes: paged.system.filter((block) => block.cache).reduce((sum, block) => sum + bytes(block.text), 0) };
     built.totalBytes = paged.system.reduce((sum, block) => sum + bytes(block.text), 0) + bytes(user);
