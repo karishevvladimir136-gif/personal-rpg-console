@@ -161,7 +161,7 @@ export async function paid(call, run) {
     outcome: result.outcome, usd, usdSource: counted !== null ? "app" : delta !== null && delta > 0 ? "balance" : reachedModel ? "estimate" : "none",
     ...(balanceBefore !== null ? { falBalanceBefore: balanceBefore, falBalanceAfter: balanceAfter, falDelta: delta } : {}),
     ...(seen.usage ? { usage: seen.usage } : {}),
-    replies: seen.replies.filter((reply) => reply.status !== 200 || reply.headers).slice(0, 12),
+    replies: seen.replies.filter((reply) => reply.status >= 300 || reply.headers).slice(0, 12),
     ...(seen.refusals.length ? { refusals: seen.refusals } : {}),
     ...(result.outcome !== "ok" ? { failure: failureKind(`${result.error ?? ""} ${seen.refusals.map((r) => r.text).join(" ")}`), error: result.error ?? null } : {}),
     ...(first ? { terms: TERMS[call.key].line, termsPage: TERMS[call.key].page } : {}),

@@ -42,6 +42,23 @@ Fable 5.2 was not offered to this session. Autocompact: the session reports the 
   will not use Customer Content to develop or improve the Services, unless Customer explicitly agrees to such use.»
   Prices as the app counts them (`openai-image.ts`): text input $5, image input $8, image output $30 per million tokens.
 
-## Part 3 (paid) — the log
+## Part 3 — the log (ledger: `docs/runs/mask-composite-1-ledger.json`; numbers: `docs/runs/mask-composite-1/results.json`)
 
-(filled in as the calls run; the ledger is `docs/runs/mask-composite-1-ledger.json`)
+- $0 first: the probe's five Nano Banana 3 cut-outs through the token edge. The 40/64-px tokens by the block's centre pixel
+  (the spec's «nearest») read as speckle on painted art (k = 14…25). `fitInteger` gained `sample: "box"` (each block's mean
+  over its solid pixels, alpha on or off; pixel art still exact; one more test), and the token edge uses it. Commit 8fc8e9bc.
+- 23:55 #1 Seedream 5.5 edit (guide) — ready, $0.054, 18 s. Outside the mask: 45.9 % of pixels moved > 8 in the model's
+  answer, 0 bytes in the composite. Agreement 0.945.
+- 23:55 #2 Nano Banana 3 edit (mask) — ready, $0.069811 (fal's billed units), 13 s. Outside 0.9 % → 0. Agreement 0.999.
+- 23:56 #3 GPT Image 2.6 Sunburst edit (markup) — ready, $0.043703 (usage: 1,296 image + 199 text in, 1,078 out), 28 s.
+  Outside 41.6 % → 0. Agreement 0.981. All three answers came at 1536 × 864, the source's size: no fitting needed.
+- The seam: no model went under the 0.6 floor, so no row carries the warning. At 4× the GPT 2.6 floor shows a straight
+  seam on the mask's lower and left edges (its seam measure: 138 of 1,066 edge pairs; Nano 40, Seedream 41).
+- 23:57 #4–5 Nano Banana 3 tokens through `runPictureJob` (constable, wolf) — ready, $0.052647 + $0.050023; the model's PNGs
+  had 8,469 and 22,436 soft-alpha pixels, the stored 64-px tokens 0 (the stored bytes are the token edge's own output).
+- 23:57–23:58 #6–8 Seedream 5.5 on flat magenta (constable, crate stack, a dock hand with a magenta scarf) — $0.042 each.
+  Key hue measured 306.6°, 306.1°, 323.0° (all 4,092 border pixels keyed); fringe 2,565 / 1,207 / 2,780 px; kept keyed
+  1,556 / 0 / 24,238 px — the scarf kept, but also magenta pockets the figure encloses (between arm and coat).
+- fal's balance: 20.217375 before #1, 19.864894 after #8: $0.352480 — the ledger's seven fal lines sum to $0.352481.
+  OpenAI has no balance to read; its line is the reply's usage × the listed prices.
+- Total: **$0.396184** of Part 3's $2.5 (the stage's $3). No 402, no refusal, no failure.

@@ -144,6 +144,49 @@ def edit(raw):
     save_results(data)
 
 
+def seams(raw):
+    """The two worst seam cells of each model at 4x, the cell +/- 32 px: source above, composite below, the mask edge marked."""
+    data = results()
+    src = Image.open(f"{raw}/fixtures/source.png").convert("RGB")
+    mask = Image.open(f"{raw}/fixtures/mask.png").convert("L")
+    edge = mask.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v else 0)
+    tiles = []
+    for model in MODELS:
+        row = data.get("edit", {}).get(model)
+        comp_path = f"{raw}/edit-{model}-composite.png"
+        if not row or not os.path.exists(comp_path):
+            continue
+        comp = Image.open(comp_path).convert("RGB")
+        for b in (row.get("report") or {}).get("seam", {}).get("boxes", [])[:2]:
+            pad = 32
+            box = (max(0, b["x"] - pad), max(0, b["y"] - pad), min(src.width, b["x"] + b["w"] + pad), min(src.height, b["y"] + b["h"] + pad))
+            size = ((box[2] - box[0]) * 4, (box[3] - box[1]) * 4)
+            e = edge.crop(box).resize(size, Image.NEAREST)
+            pair = []
+            for img in (src, comp):
+                crop = img.crop(box).resize(size, Image.NEAREST)
+                marked = crop.copy()
+                marked.paste((0, 220, 255), mask=e)
+                pair.append(Image.blend(crop, marked, 0.25))
+            tile = Image.new("RGB", (size[0], size[1] * 2 + 44), (16, 16, 16))
+            d = ImageDraw.Draw(tile)
+            d.text((4, 4), f"{model}: source (cell {b['x']},{b['y']}, {b['pairs']} seam pairs)", fill=(235, 235, 235))
+            tile.paste(pair[0], (0, 22))
+            d.text((4, size[1] + 26), f"{model}: composite", fill=(235, 235, 235))
+            tile.paste(pair[1], (0, size[1] + 44))
+            tiles.append(tile)
+    if not tiles:
+        return
+    width = sum(t.width for t in tiles) + 6 * (len(tiles) - 1)
+    sheet = Image.new("RGB", (width, max(t.height for t in tiles)), (10, 10, 10))
+    x = 0
+    for t in tiles:
+        sheet.paste(t, (x, 0))
+        x += t.width + 6
+    sheet.save(f"{OUT}/edit/seam-crops.jpg", quality=90)
+    print(json.dumps({"seamCrops": len(tiles), "size": sheet.size}))
+
+
 def checker(size, cell=16):
     img = Image.new("RGB", size, (200, 200, 200))
     d = ImageDraw.Draw(img)
@@ -238,6 +281,8 @@ if __name__ == "__main__":
         prep(sys.argv[2], sys.argv[3])
     elif cmd == "edit":
         edit(sys.argv[2])
+    elif cmd == "seams":
+        seams(sys.argv[2])
     elif cmd == "cuts":
         cuts(sys.argv[2])
     else:
