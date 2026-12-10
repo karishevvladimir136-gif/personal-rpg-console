@@ -250,6 +250,9 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       steps: opt({ type: "array", maxItems: 12, items: object({ text: str("A step of the main arc.", L.maxShortText), done: { type: "boolean" } }), description: "The arc's steps (replace the list)." }),
       locationRefs: opt({ type: "array", maxItems: 8, items: ref("A place tied to this goal.") }),
       recipientRef: opt(ref("Who receives the reward (claim_reward; default the hero).")),
+      // DM_PROMPT_DIET_1 item 1: a deadline as a record with a date.
+      dueInMinutes: opt({ type: "integer", minimum: 0, maximum: 5_256_000, description: "A deadline: due this many world minutes from now (the record keeps the date)." }),
+      owed: opt(str("A deadline's terms: what is owed, to whom («60 gp to the reeve»).", 160)),
       reward: opt(object({
         currency: opt(str("Currency name (the world's own word).", 32)),
         amount: opt({ type: "integer", minimum: 1, maximum: L.maxMoneyPerCall }),

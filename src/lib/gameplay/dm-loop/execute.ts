@@ -20,6 +20,8 @@ import { dmLoopTools, ITEM_CATEGORIES, ITEM_RARITIES, QUEST_KINDS, RELATION_GROU
 import { allPlans, duePlans, parsePlan, planKey, serializePlan, type OffScreenPlan } from "./plans.ts";
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
+import { dietOf } from "./diet/flags.ts";
+import { recallCanon } from "./diet/canon.ts";
 import { chip, currencyAmount, newFact, type ChipLanguage } from "./receipt-text.ts";
 import { naturalHint } from "./standing-roll.ts";
 import { patchSheet, sheetChanges, type AnySheet, type CharacterSheetV2, type SheetPatch } from "../../inventory/sheet.ts";
@@ -847,13 +849,16 @@ function recall(shadow: ShadowState, args: Args): DmLoopReceiptResult {
   const at = args.atWorldMinutes !== undefined ? int(args.atWorldMinutes) : null;
   const state = shadow.source.privateState as Record<string, unknown>;
   const notes = privateNotes(state, (_kind, key) => key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") ||
-    ["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", "turn_card"].includes(key) || key.startsWith("plan_"));
+    ["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", "turn_card"].includes(key) || key.startsWith("plan_") || key.startsWith("handles_"));
   const plans = allPlans(shadow.source.privateState).map((plan) => ({ kind: "fact" as const, key: plan.key, archived: false,
     text: `plan (${plan.status}): ${plan.goal}${plan.consequence ? ` → ${plan.consequence}` : ""}`, since: plan.setAtWorldMinutes, until: plan.status === "open" ? null : plan.setAtWorldMinutes }));
   const found = recallNotes([...notes, ...plans], query, at);
+  // DM_PROMPT_DIET_1 P2: with the canon by pages, recall reads the canon's pages too (the page carries only its digest).
+  const canon = dietOf(shadow.source.dmOptions).canonPages ? recallCanon(shadow.snapshot.documents.filter((doc) => doc.status === "canon" && doc.id !== shadow.snapshot.dmGuideDocumentId), query) : [];
   return ok({ query, at, notes: found.map((note) => ({ kind: note.kind, key: note.key, text: note.text.slice(0, 1200),
-    since: note.since === null ? null : worldDay(note.since), until: note.until === null ? null : worldDay(note.until), open: note.until === null })) },
-    found.length ? `Recalled ${found.length} private note${found.length === 1 ? "" : "s"}` : "Nothing recalled");
+    since: note.since === null ? null : worldDay(note.since), until: note.until === null ? null : worldDay(note.until), open: note.until === null })),
+    ...(canon.length ? { canon } : {}) },
+    found.length || canon.length ? `Recalled ${found.length} private note${found.length === 1 ? "" : "s"}${canon.length ? ` and ${canon.length} canon page${canon.length === 1 ? "" : "s"}` : ""}` : "Nothing recalled");
 }
 
 /** WORLD_1: a page of the world sheet (the overview or one realm) out of the DM's private facts; read-only. */
@@ -1961,6 +1966,17 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     }
     if (args.counterpartRef !== undefined) {
       detail.counterpartId = entityOf(shadow, args.counterpartRef, "counterpartRef").id;
+      touched = true;
+    }
+    // DM_PROMPT_DIET_1 item 1: the deadline's date, counted from the turn's clock, and its terms.
+    if (args.dueInMinutes !== undefined) {
+      const due = int(args.dueInMinutes);
+      reject(due !== null && due >= 0, "dueInMinutes: a whole number of world minutes, 0 or more.");
+      detail.dueWorldMinutes = shadow.now + due!;
+      touched = true;
+    }
+    if (args.owed !== undefined) {
+      detail.owed = str(args.owed).slice(0, 160);
       touched = true;
     }
     return touched ? detail : null;

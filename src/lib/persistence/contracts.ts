@@ -175,6 +175,10 @@ export type QuestDetail = {
   counterpartId?: string | null;
   /** WIZARD_POLISH_1 item 12: written at the opening's approval (the journal's first page), not by a turn. */
   seed?: "opening";
+  /** DM_PROMPT_DIET_1 item 1: a deadline is a record with a date (a world minute), so it cannot drift. */
+  dueWorldMinutes?: number;
+  /** DM_PROMPT_DIET_1 item 1: what is owed, to whom, in a few words («60 gp to the reeve»). */
+  owed?: string;
 };
 export type Quest = ScopedRow & {
   title: string;
