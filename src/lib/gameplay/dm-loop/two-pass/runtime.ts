@@ -67,6 +67,7 @@ import { answerLevelUp, levelUpOpening } from "../../../leveling/level-up.ts";
 import { searchFirst, searchFirstLine } from "../search-first.ts";
 import { levelingAtTurnEnd } from "../../../leveling/turn.ts";
 import { storyWeaponsAtTurnEnd } from "../../../fight/hooks.ts";
+import { isUntoldBlowsAsk, untoldBlowsAsk, untoldBlowsOf } from "../../../fight/told.ts";
 import type { OwnRollIds } from "../standing-roll.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
 import { CardPressRefused, checkMarks, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "../check-corrections.ts";
@@ -367,7 +368,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       const spec = phase === "writer" ? writerSpec : bookkeeperSpec;
       // Fix run A6: the writer's continuations (after a roll) take the pinned continuation depth (A3).
       // Fix run A3: «narrate the outcome» is answered at the turn's own depth (the lighter one skipped the narration).
-      const asksOutcome = (() => { const lastAsk = messages.at(-1); return lastAsk?.role === "user" && lastAsk.text === WN.OUTCOME; })();
+      // DM_PROMPT_DIET_1 D′ fix 4: the note on a party member's untold blow asks the same — at the same depth.
+      const asksOutcome = (() => { const lastAsk = messages.at(-1); return lastAsk?.role === "user" && (lastAsk.text === WN.OUTCOME || isUntoldBlowsAsk(lastAsk.text)); })();
       const writerEffort = !firstRound && pin.continuationEffort && !asksOutcome ? pin.continuationEffort : pin.effort;
       const effort = phase === "writer" ? (writerCut ? lowerEffort(writerEffort) : writerEffort) : pin.bookkeeper!.effort;
       writerCut = false;
@@ -588,6 +590,17 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             if (untold.length) {
               diagnostic({ kind: "outcome_retry", cards: untold.map((row) => row.checkId), last: untold.filter((row) => row.last).length });
               loop.transcript.push({ role: "user", text: outcomeRetryMessage(instructionsRu(source) ? "ru" : "en", untold.map((row) => lines.get(row.checkId) ?? ""), "writer") });
+              await persist("generating");
+              continue;
+            }
+          }
+          // DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): a party member's blow the story never told (no hit, no miss) gets one
+          // continuation (no new ledger); the turn is never refused for it.
+          if (!asked("blow_untold") && !asked("model_refusal") && writerRequests + 1 < limits.modelRequestsPerTurn) {
+            const blows = untoldBlowsOf(shadow, standingReceipts(loop.receipts, loop.diagnostics), splitLedger(soFar).narration);
+            if (blows.length) {
+              diagnostic({ kind: "blow_untold", blows: blows.map((row) => row.line) });
+              loop.transcript.push({ role: "user", text: untoldBlowsAsk(instructionsRu(source) ? "ru" : "en", blows.map((row) => row.line), "writer") });
               await persist("generating");
               continue;
             }
