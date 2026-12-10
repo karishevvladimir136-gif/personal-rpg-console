@@ -121,6 +121,7 @@ function pageCheck(truth, text) {
   return { on: rows.filter((r) => r.on).length, of: rows.length, missing: rows.filter((r) => !r.on).map((r) => r.fact) };
 }
 
+const save = () => writeFileSync(path.join(out, "masses.json"), JSON.stringify(result, null, 1) + "\n");
 const result = { stage: "DM_PROMPT_DIET_1 Part C: page masses", made: new Date().toISOString(), method: "the same state for every variant: one dry turn through the app's split runtime with capturing stand-ins, then taken back with rpg_rewind", rows: [] };
 // the plateau
 {
@@ -142,6 +143,7 @@ const result = { stage: "DM_PROMPT_DIET_1 Part C: page masses", made: new Date()
     result.rows.push({ at: "plateau-t1", variant: variant.id, status: turn.status, writer: summaryOf("plateau-t1", variant.id, "writer", requests.writer), bookkeeper: summaryOf("plateau-t1", variant.id, "bookkeeper", requests.bookkeeper),
       pageCheck: pageCheck(truth, writerText), uuidsOnWriterPage: (writerText.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/g) ?? []).length });
     await takeBack(c, input.operationId);
+    save();
     const row = result.rows.at(-1);
     console.log(`${variant.id}: ${turn.status}; writer est ${row.writer?.estimate.system}+${row.writer?.estimate.messages} (${row.writer?.tools.length} tools); bookkeeper est ${row.bookkeeper?.estimate.system}+${row.bookkeeper?.estimate.messages} (${row.bookkeeper?.tools.length} tools); page ${row.pageCheck.on}/${row.pageCheck.of}`);
   }
@@ -151,7 +153,9 @@ const result = { stage: "DM_PROMPT_DIET_1 Part C: page masses", made: new Date()
 if (playtestTurns.length) {
   const { playtestCampaign, layTurn, measureTurn } = await import("./rebuild-playtest.mjs");
   const started = Date.now();
-  const { c, known } = await playtestCampaign();
+  let { c, known } = await playtestCampaign();
+  // a refused take-back (the rewind's own rules) rebuilds the playtest to turn n-1: the next variant sees the same state
+  const rebuild = async (upTo) => { await c.f.db.close().catch(() => {}); ({ c, known } = await playtestCampaign()); for (let k = 1; k <= upTo; k++) await layTurn(c, known, k); };
   const last = Math.max(...playtestTurns);
   for (let n = 1; n <= last; n++) {
     if (playtestTurns.includes(n)) {
@@ -161,7 +165,9 @@ if (playtestTurns.length) {
         const measured = await measureTurn(c, copy, n);
         result.rows.push({ at: `playtest-t${n}`, variant: variant.id, status: measured.status, writer: summaryOf(`playtest-t${n}`, variant.id, "writer", measured.requests.writer),
           bookkeeper: summaryOf(`playtest-t${n}`, variant.id, "bookkeeper", measured.requests.bookkeeper) });
-        await takeBack(c, measured.operationId);
+        save();
+        try { await takeBack(c, measured.operationId); }
+        catch (error) { console.log(`take-back refused at t${n} ${variant.id} (${String(error.message)}): rebuilding to turn ${n - 1}`); await rebuild(n - 1); }
         const row = result.rows.at(-1);
         console.log(`playtest t${n} ${variant.id}: ${measured.status}; writer est ${row.writer?.estimate.system}+${row.writer?.estimate.messages}; bookkeeper est ${row.bookkeeper?.estimate.system}+${row.bookkeeper?.estimate.messages}`);
       }

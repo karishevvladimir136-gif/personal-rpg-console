@@ -1,5 +1,26 @@
 # Evaluation bench
 
+## `pnpm eval:dm` — the DM's regression check (DM_PROMPT_DIET_1)
+
+One command, $1 cap, at the app's own defaults (the page and the layer the app plays with, the writer + bookkeeper
+split, Opus 5.5 at high, OpenRouter pinned to Anthropic). It reads the credit free, plays MERGE_ROUND_1's four turns
+(the writer real, the bookkeeper a stand-in) and the plateau stand's first three turns (both real), scores every
+narration with Haiku (form, sentence shape, fragments, dialect, intensifiers, words, second person, told before the
+roll, asked at the right moment, and the last column — what the DM did not know — against the plateau's truth file),
+and writes `docs/runs/eval-dm/<date>.md` with the mass per call, the calls and cost per turn and the cache write/read,
+compared with the previous file. Needs `OPENROUTER_API_KEY` (or `APP_OPENROUTER_API_KEY`) in the environment; every
+child process runs with every other `APP_*` and `*_KEY` removed.
+
+```sh
+pnpm eval:dm            # paid, ≤ $1
+pnpm eval:dm --dry      # the same steps with scripted stand-ins, $0
+```
+
+It replaces, as the routine check, the hand-run chain of the language measurement — `fix-play-1-language.mjs` (the
+four turns), `fix-play-1-score.mjs` (the rubric), `merge-round-1-mass.mjs` (the mass) and `merge-round-1-table.mjs`
+(the table) — and `check-turn-1-counts.mjs` (told before the roll). None of them is deleted: `eval:dm` calls the first
+and imports the second's rubric, and the others stay for their stages' records.
+
 Runs scripted play scenarios through the real turn path on a disposable PGlite
 database and records per-turn metrics. Never touches the owner's database.
 
