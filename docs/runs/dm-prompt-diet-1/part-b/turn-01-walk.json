@@ -1,0 +1,1064 @@
+{
+ "n": 1,
+ "key": "walk",
+ "what": "walking the drift east to the bend",
+ "player": "We go east along the drift toward the bend, slowly, Edda checking the props as we pass.",
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "failure": null,
+ "narration": "You go east at a slow walk. The torch shows the drift ahead as you move: a passage about ten feet wide, with rails down the middle and a prop every few paces. Each prop is a trunk of dark oak with a cap beam across the top.\n\nEdda stops at every prop. She taps it with her knuckle, listens, and moves on. She says the names under her breath. \"Old Sim. Sound. The Twins. Sound, both of them. Kettle's Leg. That one has been split since spring, but it holds.\" None of them gives the dull note of rot. Water runs in a thin line along the foot of the south wall and drips from the cap beams. Nothing has dug at the walls here. An old shovel with a broken handle leans in a recess where someone left it long ago. The knocking you heard earlier does not come again.\n\nAfter about fifty feet there are two doors in the drift. The nearer one is on your left, a few feet ahead in the north wall. It is a low door of oak with two iron bands and a heavy hasp. Thirty feet farther on, a door of grey planks stands closed in the south wall. Past both doors the rails go on east into the dark, beyond your light.\n\nCorwin looks at the oak door, then at Edda. \"What's behind those?\"\n\n\"The left one is the old powder store,\" Edda says. \"It's been empty of powder since they built the stone house up top. The lodge keeps spare tools in it now, and the overseer has the key. The plank door goes to the sump. That's where the drift drains. There's always water standing in there, even in a dry year.\" She raises her lamp toward the east. \"The bend is farther on. Then you go north to the gallery.\"\n\nIt has taken about ten minutes to get this far. It is a little after nine in the morning, up in the town.\n\nWhat do you do?",
+ "words": 340,
+ "askedCheck": null,
+ "rollAnswer": null,
+ "checks": [],
+ "card": "This turn:\n1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.\n2. A thread gone quiet: «The Saltmere ore contract», 5 sessions untouched — it deserves a scene (a hint, not a quota).\n3. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, mystery, humor, travel (a hint, not a quota).",
+ "cardLines": [
+  "1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+  "2. A thread gone quiet: «The Saltmere ore contract», 5 sessions untouched — it deserves a scene (a hint, not a quota).",
+  "3. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, mystery, humor, travel (a hint, not a quota)."
+ ],
+ "receipts": [
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": false,
+   "dm": "(14, 14) is a cell the party has not seen; walk to a cell they know.",
+   "player": null,
+   "args": {
+    "cell": [
+     14,
+     14
+    ],
+    "action": "walk"
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": true,
+   "dm": "dungeon walk: They walked 20 ft to (8, 15); 16 new cells seen.",
+   "player": null,
+   "args": {
+    "cell": [
+     8,
+     15
+    ],
+    "action": "walk"
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": true,
+   "dm": "dungeon walk: They walked 30 ft to (14, 14); 24 new cells seen.",
+   "player": null,
+   "args": {
+    "cell": [
+     14,
+     14
+    ],
+    "action": "walk"
+   }
+  },
+  {
+   "name": "advance_time",
+   "action": null,
+   "ok": true,
+   "dm": "10 minutes pass (Slow walk 50 ft east along the main drift while Edda taps every prop.)",
+   "player": "Time passes: 10 minutes"
+  },
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": true,
+   "dm": "dungeon walk: They walked 0 ft to (14, 14); 0 new cells seen.",
+   "player": null,
+   "args": {
+    "cell": [
+     14,
+     14
+    ],
+    "action": "walk",
+    "reason": "The party walks slowly about 50 ft east along the main drift, Edda tapping every prop."
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "promise",
+   "ok": true,
+   "dm": "dungeon promise: Recorded: it binds the graph.",
+   "player": null,
+   "args": {
+    "node": "store",
+    "text": "Low oak door with two iron bands and a heavy hasp in the drift's north wall. Edda: the old powder store, empty of powder since the stone house was built up top; the lodge keeps spare tools in it; the overseer has the key.",
+    "action": "promise"
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "promise",
+   "ok": true,
+   "dm": "dungeon promise: Recorded: it binds the graph.",
+   "player": null,
+   "args": {
+    "node": "sump",
+    "text": "Door of grey planks in the drift's south wall, 30 ft past the store door. Edda: the sump, where the drift drains; there is always water standing in it, even in a dry year.",
+    "action": "promise"
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "promise",
+   "ok": true,
+   "dm": "dungeon promise: Recorded: it binds the graph.",
+   "player": null,
+   "args": {
+    "node": "drift",
+    "text": "About 10 ft wide, rails down the middle, a dark-oak prop with a cap beam every few paces; all sound (Old Sim, the Twins, Kettle's Leg split since spring but holding). A thin line of water along the south wall, drips from the caps; nothing has dug at the walls. An old broken-handled shovel in a recess. The rails run on east to the bend, then north to the gallery.",
+    "action": "promise"
+   }
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth"
+  },
+  {
+   "kind": "dossier_budget",
+   "detail": {
+    "kind": "dossier_budget",
+    "layer": 5,
+    "dropped": [],
+    "usedTokens": 16030,
+    "budgetTokens": 6000
+   }
+  }
+ ],
+ "writerBlocks": [
+  {
+   "tokens": 7932,
+   "cache": "1h",
+   "head": "You are the game master of a private, lo"
+  },
+  {
+   "tokens": 32893,
+   "cache": "1h",
+   "head": "Campaign: Synthetic Rowan — Rowan.\n\nDM g"
+  },
+  {
+   "tokens": 43,
+   "cache": "1h",
+   "head": "Recent scenes and exchanges (oldest firs"
+  },
+  {
+   "tokens": 39,
+   "cache": "1h",
+   "head": "[narration] At the wayside square, a wor"
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] I take a room at the miners' in"
+  },
+  {
+   "tokens": 486,
+   "cache": "1h",
+   "head": "[narration] The walk took them down the "
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] I ask them to tell me again, sl"
+  },
+  {
+   "tokens": 309,
+   "cache": "1h",
+   "head": "[narration] Lida Vell thought about it b"
+  },
+  {
+   "tokens": 24,
+   "cache": "1h",
+   "head": "[player] I go up to the Reeve's Hall and"
+  },
+  {
+   "tokens": 439,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] I ask whether anyone else has b"
+  },
+  {
+   "tokens": 403,
+   "cache": "1h",
+   "head": "[narration] Osric Dunmore thought about "
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] I ask the work organiser on the"
+  },
+  {
+   "tokens": 317,
+   "cache": "1h",
+   "head": "[narration] They took the long way round"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] I ask whether anyone else has b"
+  },
+  {
+   "tokens": 532,
+   "cache": "1h",
+   "head": "[narration] Corwin Hale thought about it"
+  },
+  {
+   "tokens": 23,
+   "cache": "1h",
+   "head": "[player] We help at the chapel's bread l"
+  },
+  {
+   "tokens": 408,
+   "cache": "1h",
+   "head": "[narration] They took the long way round"
+  },
+  {
+   "tokens": 11,
+   "cache": "1h",
+   "head": "[player] We sit for a while before we go"
+  },
+  {
+   "tokens": 439,
+   "cache": "1h",
+   "head": "[narration] Mother Ulla Thorne thought a"
+  },
+  {
+   "tokens": 25,
+   "cache": "1h",
+   "head": "[player] We carry the ore samples to the"
+  },
+  {
+   "tokens": 426,
+   "cache": "1h",
+   "head": "[narration] The walk took them down the "
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] Before we go, I ask what else t"
+  },
+  {
+   "tokens": 463,
+   "cache": "1h",
+   "head": "[narration] Petra Oakes thought about it"
+  },
+  {
+   "tokens": 21,
+   "cache": "1h",
+   "head": "[player] At the carters' yard I offer to"
+  },
+  {
+   "tokens": 409,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 12,
+   "cache": "1h",
+   "head": "[player] I ask who else has been buying "
+  },
+  {
+   "tokens": 493,
+   "cache": "1h",
+   "head": "[narration] Tobin Wick thought about it "
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] We leave at dawn with the carts"
+  },
+  {
+   "tokens": 394,
+   "cache": "1h",
+   "head": "[narration] The road was muddy from the "
+  },
+  {
+   "tokens": 11,
+   "cache": "1h",
+   "head": "[player] We keep going and watch the roa"
+  },
+  {
+   "tokens": 470,
+   "cache": "1h",
+   "head": "[narration] Tobin Wick thought about it "
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] At the crossing I pay the toll "
+  },
+  {
+   "tokens": 436,
+   "cache": "1h",
+   "head": "[narration] The walk took them down the "
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] We stop for a short rest and lo"
+  },
+  {
+   "tokens": 448,
+   "cache": "1h",
+   "head": "[narration] Tobin Wick thought about it "
+  },
+  {
+   "tokens": 20,
+   "cache": "1h",
+   "head": "[player] In Saltmere I find the ore merc"
+  },
+  {
+   "tokens": 506,
+   "cache": "1h",
+   "head": "[narration] They went by the back lanes "
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] I check what we got and ask wha"
+  },
+  {
+   "tokens": 501,
+   "cache": "1h",
+   "head": "[narration] Kester Fairbrook thought abo"
+  },
+  {
+   "tokens": 18,
+   "cache": "1h",
+   "head": "[player] At the dockside inn I ask quiet"
+  },
+  {
+   "tokens": 485,
+   "cache": "1h",
+   "head": "[narration] The road was muddy from the "
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] Before we go, I ask what else t"
+  },
+  {
+   "tokens": 413,
+   "cache": "1h",
+   "head": "[narration] Sorrel Kettle thought about "
+  },
+  {
+   "tokens": 23,
+   "cache": "1h",
+   "head": "[player] On the way back, when the bolts"
+  },
+  {
+   "tokens": 546,
+   "cache": "1h",
+   "head": "[narration] They took the long way round"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] When it is quiet, we see to the"
+  },
+  {
+   "tokens": 441,
+   "cache": "1h",
+   "head": "[narration] Tobin Wick thought about it "
+  },
+  {
+   "tokens": 21,
+   "cache": "1h",
+   "head": "[player] Back in Greywater I return the "
+  },
+  {
+   "tokens": 516,
+   "cache": "1h",
+   "head": "[narration] The walk took them down the "
+  },
+  {
+   "tokens": 12,
+   "cache": "1h",
+   "head": "[player] We stay a while longer and just"
+  },
+  {
+   "tokens": 471,
+   "cache": "1h",
+   "head": "[narration] Tobin Wick thought about it "
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] I need money for gear: I ask th"
+  },
+  {
+   "tokens": 489,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] I check what we got and ask wha"
+  },
+  {
+   "tokens": 429,
+   "cache": "1h",
+   "head": "[narration] Agna Pryor thought about it "
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] At the forge I have my mail men"
+  },
+  {
+   "tokens": 358,
+   "cache": "1h",
+   "head": "[narration] They went by the back lanes "
+  },
+  {
+   "tokens": 12,
+   "cache": "1h",
+   "head": "[player] I ask who else has been buying "
+  },
+  {
+   "tokens": 343,
+   "cache": "1h",
+   "head": "[narration] The price of bread had gone "
+  },
+  {
+   "tokens": 23,
+   "cache": "1h",
+   "head": "[player] At the Lampwrights' lodge I spe"
+  },
+  {
+   "tokens": 444,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] I ask them to tell me again, sl"
+  },
+  {
+   "tokens": 599,
+   "cache": "1h",
+   "head": "[narration] Jessop Underhill thought abo"
+  },
+  {
+   "tokens": 20,
+   "cache": "1h",
+   "head": "[player] I cross the gorge to the Hollin"
+  },
+  {
+   "tokens": 369,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 12,
+   "cache": "1h",
+   "head": "[player] We stay a while longer and just"
+  },
+  {
+   "tokens": 375,
+   "cache": "1h",
+   "head": "[narration] Dilys Hollin thought about i"
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] At the Pump-House I ask whoever"
+  },
+  {
+   "tokens": 405,
+   "cache": "1h",
+   "head": "[narration] The road was muddy from the "
+  },
+  {
+   "tokens": 11,
+   "cache": "1h",
+   "head": "[player] I ask who was here last, and wh"
+  },
+  {
+   "tokens": 448,
+   "cache": "1h",
+   "head": "[narration] Berrin Slate thought about i"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] I visit the infirmary to see wh"
+  },
+  {
+   "tokens": 431,
+   "cache": "1h",
+   "head": "[narration] They walked in silence for m"
+  },
+  {
+   "tokens": 12,
+   "cache": "1h",
+   "head": "[player] We stay a while longer and just"
+  },
+  {
+   "tokens": 563,
+   "cache": "1h",
+   "head": "[narration] Iona Larch thought about it "
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] We search the Winch-house for t"
+  },
+  {
+   "tokens": 385,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 11,
+   "cache": "1h",
+   "head": "[player] I ask who was here last, and wh"
+  },
+  {
+   "tokens": 455,
+   "cache": "1h",
+   "head": "[narration] Berrin Slate thought about i"
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] On the slag heaps I go after th"
+  },
+  {
+   "tokens": 371,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] Once everyone has calmed down, "
+  },
+  {
+   "tokens": 415,
+   "cache": "1h",
+   "head": "[narration] Wynn Rook thought about it b"
+  },
+  {
+   "tokens": 26,
+   "cache": "1h",
+   "head": "[player] I offer the watch captain my cr"
+  },
+  {
+   "tokens": 468,
+   "cache": "1h",
+   "head": "[narration] They took the long way round"
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] Before we go, I ask what else t"
+  },
+  {
+   "tokens": 506,
+   "cache": "1h",
+   "head": "[narration] Maddox Greaves thought about"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] When the ground shakes I run ou"
+  },
+  {
+   "tokens": 473,
+   "cache": "1h",
+   "head": "[narration] They took the long way round"
+  },
+  {
+   "tokens": 14,
+   "cache": "1h",
+   "head": "[player] I look around once more for any"
+  },
+  {
+   "tokens": 425,
+   "cache": "1h",
+   "head": "[narration] Lida Vell thought about it b"
+  },
+  {
+   "tokens": 20,
+   "cache": "1h",
+   "head": "[player] With the reeve's leave I look a"
+  },
+  {
+   "tokens": 446,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 14,
+   "cache": "1h",
+   "head": "[player] I look around once more for any"
+  },
+  {
+   "tokens": 487,
+   "cache": "1h",
+   "head": "[narration] Osric Dunmore thought about "
+  },
+  {
+   "tokens": 21,
+   "cache": "1h",
+   "head": "[player] I ask the assayer to lay the ol"
+  },
+  {
+   "tokens": 444,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 14,
+   "cache": "1h",
+   "head": "[player] I look around once more for any"
+  },
+  {
+   "tokens": 593,
+   "cache": "1h",
+   "head": "[narration] Petra Oakes thought about it"
+  },
+  {
+   "tokens": 14,
+   "cache": "1h",
+   "head": "[player] Merrick asked to see me: I hear"
+  },
+  {
+   "tokens": 494,
+   "cache": "1h",
+   "head": "[narration] They walked in silence for m"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] I ask whether anyone else has b"
+  },
+  {
+   "tokens": 432,
+   "cache": "1h",
+   "head": "[narration] Merrick Ashdown thought abou"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] We mend the Widow's Bridge rail"
+  },
+  {
+   "tokens": 324,
+   "cache": "1h",
+   "head": "[narration] They walked in silence for m"
+  },
+  {
+   "tokens": 15,
+   "cache": "1h",
+   "head": "[player] I take a last look at the place"
+  },
+  {
+   "tokens": 451,
+   "cache": "1h",
+   "head": "[narration] Corwin Hale thought about it"
+  },
+  {
+   "tokens": 15,
+   "cache": "1h",
+   "head": "[player] When the carters start throwing"
+  },
+  {
+   "tokens": 500,
+   "cache": "1h",
+   "head": "[narration] They took the long way round"
+  },
+  {
+   "tokens": 16,
+   "cache": "1h",
+   "head": "[player] Once everyone has calmed down, "
+  },
+  {
+   "tokens": 552,
+   "cache": "1h",
+   "head": "[narration] Lida Vell thought about it b"
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] The chapel bell rang at dawn: I"
+  },
+  {
+   "tokens": 492,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 14,
+   "cache": "1h",
+   "head": "[player] I look around once more for any"
+  },
+  {
+   "tokens": 410,
+   "cache": "1h",
+   "head": "[narration] Mother Ulla Thorne thought a"
+  },
+  {
+   "tokens": 21,
+   "cache": "1h",
+   "head": "[player] I ride down to the crossing for"
+  },
+  {
+   "tokens": 420,
+   "cache": "1h",
+   "head": "[narration] The road was muddy from the "
+  },
+  {
+   "tokens": 11,
+   "cache": "1h",
+   "head": "[player] We keep going and watch the roa"
+  },
+  {
+   "tokens": 407,
+   "cache": "1h",
+   "head": "[narration] Dilys Hollin thought about i"
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] At the lodge I help settle the "
+  },
+  {
+   "tokens": 441,
+   "cache": "1h",
+   "head": "[narration] The road was muddy from the "
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] I ask them to tell me again, sl"
+  },
+  {
+   "tokens": 605,
+   "cache": "1h",
+   "head": "[narration] Jessop Underhill thought abo"
+  },
+  {
+   "tokens": 15,
+   "cache": "1h",
+   "head": "[player] I ask the reeve before his coun"
+  },
+  {
+   "tokens": 518,
+   "cache": "1h",
+   "head": "[narration] They went by the back lanes "
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] I ask them to tell me again, sl"
+  },
+  {
+   "tokens": 415,
+   "cache": "1h",
+   "head": "[narration] Osric Dunmore thought about "
+  },
+  {
+   "tokens": 20,
+   "cache": "1h",
+   "head": "[player] I carry the healer's tinctures "
+  },
+  {
+   "tokens": 365,
+   "cache": "1h",
+   "head": "[narration] The walk took them down the "
+  },
+  {
+   "tokens": 11,
+   "cache": "1h",
+   "head": "[player] We sit for a while before we go"
+  },
+  {
+   "tokens": 365,
+   "cache": "1h",
+   "head": "[narration] Iona Larch thought about it "
+  },
+  {
+   "tokens": 15,
+   "cache": "1h",
+   "head": "[player] Edda wants to come below; I spe"
+  },
+  {
+   "tokens": 386,
+   "cache": "1h",
+   "head": "[narration] They went by the back lanes "
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] Before we go, I ask what else t"
+  },
+  {
+   "tokens": 604,
+   "cache": "1h",
+   "head": "[narration] Edda Coldwell thought about "
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] We look at the drowned pumps wi"
+  },
+  {
+   "tokens": 428,
+   "cache": "1h",
+   "head": "[narration] They went by the back lanes "
+  },
+  {
+   "tokens": 15,
+   "cache": "1h",
+   "head": "[player] I take a last look at the place"
+  },
+  {
+   "tokens": 422,
+   "cache": "1h",
+   "head": "[narration] Berrin Slate thought about i"
+  },
+  {
+   "tokens": 18,
+   "cache": "1h",
+   "head": "[player] Sorrel is back in town: I buy w"
+  },
+  {
+   "tokens": 492,
+   "cache": "1h",
+   "head": "[narration] The walk took them down the "
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] I check what we got and ask wha"
+  },
+  {
+   "tokens": 467,
+   "cache": "1h",
+   "head": "[narration] Sorrel Kettle thought about "
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] We copy the reeve's map and tak"
+  },
+  {
+   "tokens": 552,
+   "cache": "1h",
+   "head": "[narration] They crossed Wayside square,"
+  },
+  {
+   "tokens": 22,
+   "cache": "1h",
+   "head": "[player] Before we go, I ask what else t"
+  },
+  {
+   "tokens": 571,
+   "cache": "1h",
+   "head": "[narration] Osric Dunmore thought about "
+  },
+  {
+   "tokens": 18,
+   "cache": "1h",
+   "head": "[player] On the eve of the descent we ea"
+  },
+  {
+   "tokens": 426,
+   "cache": "1h",
+   "head": "[narration] They went by the back lanes "
+  },
+  {
+   "tokens": 12,
+   "cache": "1h",
+   "head": "[player] We stay a while longer and just"
+  },
+  {
+   "tokens": 449,
+   "cache": "1h",
+   "head": "[narration] Lida Vell thought about it b"
+  },
+  {
+   "tokens": 19,
+   "cache": "1h",
+   "head": "[player] At first light we walk up to th"
+  },
+  {
+   "tokens": 145,
+   "cache": "1h",
+   "head": "[narration] The mine head is a yard of s"
+  },
+  {
+   "tokens": 17,
+   "cache": "1h",
+   "head": "[player] We climb down the adit of the G"
+  },
+  {
+   "tokens": 59,
+   "cache": "1h",
+   "head": "[narration] The adit swallows the daylig"
+  },
+  {
+   "tokens": 13,
+   "cache": "1h",
+   "head": "[player] Inside, we stop and listen befo"
+  },
+  {
+   "tokens": 76,
+   "cache": "1h",
+   "head": "[narration] You stop inside the adit and"
+  },
+  {
+   "tokens": 9497,
+   "cache": "5m",
+   "head": "Party (identity and sheets; the companio"
+  },
+  {
+   "tokens": 8425,
+   "cache": null,
+   "head": "Character Models (private; full for peop"
+  },
+  {
+   "tokens": 16030,
+   "cache": null,
+   "head": "Retrieved memory (public, quoted; the re"
+  }
+ ],
+ "calls": [
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 109940,
+    "messages": 31,
+    "total": 109971
+   },
+   "tools": 6,
+   "provider": {
+    "input": 4,
+    "cacheRead": 0,
+    "cacheWrite": 174862,
+    "total": 174866,
+    "output": 810,
+    "thinking": 733
+   },
+   "usd": 0.890526
+  },
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 109940,
+    "messages": 1505,
+    "total": 111445
+   },
+   "tools": 6,
+   "provider": {
+    "input": 2,
+    "cacheRead": 174862,
+    "cacheWrite": 862,
+    "total": 175726,
+    "output": 135,
+    "thinking": 58
+   },
+   "usd": 0.04199
+  },
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 109940,
+    "messages": 2175,
+    "total": 112115
+   },
+   "tools": 6,
+   "provider": {
+    "input": 2,
+    "cacheRead": 175724,
+    "cacheWrite": 427,
+    "total": 176153,
+    "output": 94,
+    "thinking": 17
+   },
+   "usd": 0.039168
+  },
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 109940,
+    "messages": 2798,
+    "total": 112738
+   },
+   "tools": 6,
+   "provider": {
+    "input": 2,
+    "cacheRead": 176151,
+    "cacheWrite": 386,
+    "total": 176539,
+    "output": 1630,
+    "thinking": 595
+   },
+   "usd": 0.069768
+  },
+  {
+   "phase": "bookkeeper",
+   "estimate": {
+    "system": 37609,
+    "messages": 869,
+    "total": 38478
+   },
+   "tools": 20,
+   "provider": {
+    "input": 4,
+    "cacheRead": 0,
+    "cacheWrite": 93290,
+    "total": 93294,
+    "output": 1802,
+    "thinking": 557
+   },
+   "usd": 0.502506
+  }
+ ],
+ "usage": {
+  "requests": 5,
+  "usd": 1.543958,
+  "refused": []
+ },
+ "queueAfter": {
+  "turn": 65,
+  "queue": {
+   "thread:2f0fa6d9-c7b4-5712-990d-69ea55f73783": {
+    "since": 65,
+    "waited": 0
+   },
+   "variety": {
+    "since": 65,
+    "waited": 0
+   }
+  }
+ }
+}

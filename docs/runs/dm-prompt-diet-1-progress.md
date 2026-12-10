@@ -18,3 +18,11 @@
 - The door (FIGHT_FEEL_1's) gets two opt-in eval settings: the five-minute cache (MERGE_ROUND_1's rule) and a stated
   bytes-per-token bound (2.4) for its worst-case reservation.
 - 22:55Z credit read again before Part B (free): total $2,700, used $2,487.025352, remaining $212.974648.
+
+## Part B — live on P0 (23:03Z)
+- Ran `scripts/diet/plateau-live.mjs --cap 4` on P0 (Opus 5.5 writer + bookkeeper, high, OpenRouter pinned, 5-minute cache).
+- 3 of 10 turns played (walk, search-1, check), all committed, 0 refused turns. Spent **$3.218525** (17 requests).
+  Stopped by the cap: the next turn was projected at $1.02 and would have crossed $4.
+- No session end ran (they come after turns 4 and 8). The ten turns and both session ends move to Part C's P6 run.
+- The P0 writer page is **≈176k real tokens** (app estimate ≈110k); the bookkeeper ≈94k real (app ≈38k).
+- Turn 2 took 9 writer calls: 8 `dungeon` calls were refused and retried.

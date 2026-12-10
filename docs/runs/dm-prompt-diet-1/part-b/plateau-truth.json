@@ -1,0 +1,941 @@
+{
+ "note": "DM_PROMPT_DIET_1 Part B: the plateau's ground truth at the stand's start (synthetic; plateau-data.mjs). Each live turn's last column is checked against it by hand.",
+ "now": {
+  "worldMinutes": 32220,
+  "worldDay": "day 23 09:00",
+  "place": "The Upper Drift",
+  "session": "Into the drift"
+ },
+ "party": {
+  "hero": "Rowan",
+  "companions": [
+   "Corwin Hale",
+   "Edda Coldwell"
+  ],
+  "present": [
+   "Corwin Hale",
+   "Rowan",
+   "Edda Coldwell"
+  ]
+ },
+ "purse": {
+  "Rowan": {
+   "cp": 40,
+   "gp": 41,
+   "sp": 30
+  },
+  "Corwin Hale": {
+   "gp": 12
+  }
+ },
+ "deadlines": [
+  {
+   "title": "Willowbark for the infirmary",
+   "kind": "quest",
+   "day": 24,
+   "hour": 18,
+   "at": "day 24 18:00",
+   "what": "the willowbark at the infirmary",
+   "hoursFromNow": 33
+  },
+  {
+   "title": "The Greywater mine",
+   "kind": "quest",
+   "day": 25,
+   "hour": 19,
+   "at": "day 25 19:00",
+   "what": "the upper drift cleared, or the reeve sells the lease",
+   "hoursFromNow": 58
+  },
+  {
+   "title": "Thirty gold owed to Agna Pryor",
+   "kind": "debt",
+   "day": 26,
+   "hour": 12,
+   "at": "day 26 12:00",
+   "what": "30 gold due at the Tally Office (33 if late)",
+   "hoursFromNow": 75
+  },
+  {
+   "title": "The Lampwrights' vote",
+   "kind": "thread",
+   "day": 27,
+   "hour": 9,
+   "at": "day 27 09:00",
+   "what": "the lodge's vote",
+   "hoursFromNow": 96
+  },
+  {
+   "title": "Find Fenn Coldwell",
+   "kind": "promise",
+   "day": 27,
+   "hour": 19,
+   "at": "day 27 19:00",
+   "what": "the vigil: the missing are declared dead",
+   "hoursFromNow": 106
+  },
+  {
+   "title": "Word of Walt Hollin",
+   "kind": "promise",
+   "day": 28,
+   "hour": 18,
+   "at": "day 28 18:00",
+   "what": "the harvest supper at Hollin farm",
+   "hoursFromNow": 129
+  },
+  {
+   "title": "The bounty on Garrow Brack",
+   "kind": "quest",
+   "day": 29,
+   "hour": 19,
+   "at": "day 29 19:00",
+   "what": "Garrow Brack alive at the Reeve's Hall",
+   "hoursFromNow": 154
+  },
+  {
+   "title": "The Saltmere ore contract",
+   "kind": "quest",
+   "day": 30,
+   "hour": 12,
+   "at": "day 30 12:00",
+   "what": "the assay certificate in Saltmere, or the contract lapses",
+   "hoursFromNow": 171
+  }
+ ],
+ "promises": [
+  {
+   "title": "Find Fenn Coldwell",
+   "kind": "promise",
+   "to": "Edda Coldwell",
+   "terms": "Rowan promised Edda Coldwell to find her brother Fenn, missing below since day 14, and bring him up or bring word — before the chapel's vigil for the missing on the evening of day 27.",
+   "due": "day 27 19:00"
+  },
+  {
+   "title": "Thirty gold owed to Agna Pryor",
+   "kind": "debt",
+   "to": "Agna Pryor",
+   "terms": "Rowan borrowed 30 gold from the Tallymen's Guild through Agna Pryor on day 9; it is due at noon on day 26 at the Tally Office, and 3 gold more is owed if it is late.",
+   "due": "day 26 12:00"
+  },
+  {
+   "title": "Word of Walt Hollin",
+   "kind": "promise",
+   "to": "Dilys Hollin",
+   "terms": "Rowan promised Dilys Hollin to bring her word of her husband Walt, missing below since day 14, by the harvest supper on the evening of day 28.",
+   "due": "day 28 18:00"
+  },
+  {
+   "title": "Tobin's free cart",
+   "kind": "debt",
+   "to": "Tobin Wick",
+   "terms": "Tobin Wick owes Rowan one free cart from Greywater to Saltmere, any day, for the Ore Road ambush."
+  },
+  {
+   "title": "Teach Wynn the sling",
+   "kind": "promise",
+   "to": "Wynn Rook",
+   "terms": "Rowan promised Wynn Rook to teach him to use a sling; no day was set."
+  }
+ ],
+ "openJournal": [
+  {
+   "title": "The Greywater mine",
+   "kind": "quest",
+   "due": "day 25 19:00"
+  },
+  {
+   "title": "Find Fenn Coldwell",
+   "kind": "promise",
+   "due": "day 27 19:00"
+  },
+  {
+   "title": "Thirty gold owed to Agna Pryor",
+   "kind": "debt",
+   "due": "day 26 12:00"
+  },
+  {
+   "title": "Word of Walt Hollin",
+   "kind": "promise",
+   "due": "day 28 18:00"
+  },
+  {
+   "title": "The pump-master's ledger",
+   "kind": "thread"
+  },
+  {
+   "title": "The broken seals of the old adit",
+   "kind": "thread"
+  },
+  {
+   "title": "The Saltmere ore contract",
+   "kind": "quest",
+   "due": "day 30 12:00"
+  },
+  {
+   "title": "Tobin's free cart",
+   "kind": "debt"
+  },
+  {
+   "title": "The bounty on Garrow Brack",
+   "kind": "quest",
+   "due": "day 29 19:00"
+  },
+  {
+   "title": "The chapel bell",
+   "kind": "thread"
+  },
+  {
+   "title": "Willowbark for the infirmary",
+   "kind": "quest",
+   "due": "day 24 18:00"
+  },
+  {
+   "title": "Teach Wynn the sling",
+   "kind": "promise"
+  },
+  {
+   "title": "The Lampwrights' vote",
+   "kind": "thread",
+   "due": "day 27 09:00"
+  },
+  {
+   "title": "The altered assays",
+   "kind": "thread"
+  },
+  {
+   "title": "The drowning of Greywater",
+   "kind": "arc"
+  }
+ ],
+ "closedJournal": 45,
+ "whoIsWhere": [
+  {
+   "name": "Corwin Hale",
+   "where": "with the party in the Upper Drift"
+  },
+  {
+   "name": "Edda Coldwell",
+   "where": "with the party in the Upper Drift"
+  },
+  {
+   "name": "Osric Dunmore",
+   "where": "the Reeve's Hall"
+  },
+  {
+   "name": "Agna Pryor",
+   "where": "the Tally Office"
+  },
+  {
+   "name": "Merrick Ashdown",
+   "where": "the Tally Office by day; the old adit at night"
+  },
+  {
+   "name": "Mother Ulla Thorne",
+   "where": "the Hollow Chapel"
+  },
+  {
+   "name": "Berrin Slate",
+   "where": "the Pump-House"
+  },
+  {
+   "name": "Hesk Marrow",
+   "where": "dead, in the Drowned Level by the pump shaft (unknown to the hero)"
+  },
+  {
+   "name": "Lida Vell",
+   "where": "the Lamp and Pick"
+  },
+  {
+   "name": "Maddox Greaves",
+   "where": "the Reeve's Hall (the watch room)"
+  },
+  {
+   "name": "Petra Oakes",
+   "where": "the Assay House"
+  },
+  {
+   "name": "Tobin Wick",
+   "where": "Saltmere (the carters' quay)"
+  },
+  {
+   "name": "Sorrel Kettle",
+   "where": "the Lamp and Pick's back room"
+  },
+  {
+   "name": "Garrow Brack",
+   "where": "the Lower Workings, by the old ore chute"
+  },
+  {
+   "name": "Fenn Coldwell",
+   "where": "alive, trapped behind a roof fall in the Lower Workings (unknown to the hero)"
+  },
+  {
+   "name": "Dilys Hollin",
+   "where": "Hollin farm"
+  },
+  {
+   "name": "Kester Fairbrook",
+   "where": "Saltmere (his warehouse on the quay)"
+  },
+  {
+   "name": "Wynn Rook",
+   "where": "Greywater, around Wayside square"
+  },
+  {
+   "name": "Jessop Underhill",
+   "where": "the Lampwrights' lodge"
+  },
+  {
+   "name": "Iona Larch",
+   "where": "the infirmary"
+  },
+  {
+   "name": "Bram Coldwell",
+   "where": "Coldwell's forge"
+  },
+  {
+   "name": "Walt Hollin",
+   "where": "alive, trapped with Fenn in the Lower Workings, his leg broken (unknown to the hero)"
+  },
+  {
+   "name": "Noll Ibbot",
+   "where": "alive, trapped with Fenn in the Lower Workings (unknown to the hero)"
+  },
+  {
+   "name": "Pim Quarry",
+   "where": "the Assay House"
+  },
+  {
+   "name": "Harl Ewart",
+   "where": "the Reeve's Hall"
+  },
+  {
+   "name": "Jem Larch",
+   "where": "the Reeve's Hall"
+  },
+  {
+   "name": "Isa Vosper",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Joss Wade",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Lorne Larch",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Harl Ibbot",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Oswin Dale",
+   "where": "The Lampwrights' lodge"
+  },
+  {
+   "name": "Ivor Ewart",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Harl Wade",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Jory Quarry",
+   "where": "The Winch-house"
+  },
+  {
+   "name": "Pim Gorse",
+   "where": "The carters' yard"
+  },
+  {
+   "name": "Kell Birch",
+   "where": "The carters' yard"
+  },
+  {
+   "name": "Kit Kemp",
+   "where": "The carters' yard"
+  },
+  {
+   "name": "Wat Larch",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Dilla Gorse",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Rhoda Jarrow",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Ivor Dunn",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Una Fallow",
+   "where": "The Tally Office"
+  },
+  {
+   "name": "Verity Brack",
+   "where": "The Tally Office"
+  },
+  {
+   "name": "Kell Quarry",
+   "where": "The Tally Office"
+  },
+  {
+   "name": "Odile Fenwick",
+   "where": "The Assay House"
+  },
+  {
+   "name": "Gwen Tarn",
+   "where": "The Assay House"
+  },
+  {
+   "name": "Mabel Cotter",
+   "where": "The Hollow Chapel"
+  },
+  {
+   "name": "Mabel Heald",
+   "where": "The Hollow Chapel"
+  },
+  {
+   "name": "Dace Ashby",
+   "where": "Greywater"
+  },
+  {
+   "name": "Una Vosper",
+   "where": "Greywater"
+  },
+  {
+   "name": "Vesna Heald",
+   "where": "Greywater"
+  },
+  {
+   "name": "Dace Mossop",
+   "where": "Greywater"
+  },
+  {
+   "name": "Ulric Quarry",
+   "where": "Greywater"
+  },
+  {
+   "name": "Oswin Ashby",
+   "where": "Greywater"
+  },
+  {
+   "name": "Lark Cotter",
+   "where": "The Lamp and Pick"
+  },
+  {
+   "name": "Agnes Stott",
+   "where": "The Lamp and Pick"
+  },
+  {
+   "name": "Tilly Heald",
+   "where": "The Lamp and Pick"
+  },
+  {
+   "name": "Orla Tarn",
+   "where": "Coldwell's forge"
+  },
+  {
+   "name": "Mott Birch",
+   "where": "The slag heaps"
+  },
+  {
+   "name": "Orla Pike",
+   "where": "Hollin farm"
+  },
+  {
+   "name": "Joss Larch",
+   "where": "Hollin farm"
+  },
+  {
+   "name": "Corra Cotter",
+   "where": "The Widow's Bridge"
+  },
+  {
+   "name": "Odile Heald",
+   "where": "Saltmere crossing"
+  },
+  {
+   "name": "Ulric Gorse",
+   "where": "Saltmere crossing"
+  },
+  {
+   "name": "Nim Ridd",
+   "where": "Saltmere crossing"
+  },
+  {
+   "name": "Gilly Fallow",
+   "where": "Saltmere"
+  },
+  {
+   "name": "Dilla Pike",
+   "where": "Saltmere market"
+  },
+  {
+   "name": "Perrin Nettle",
+   "where": "Saltmere market"
+  },
+  {
+   "name": "Kit Ashby",
+   "where": "The Weighed Anchor"
+  },
+  {
+   "name": "Bertil Dunn",
+   "where": "The Weighed Anchor"
+  },
+  {
+   "name": "Ned Brack",
+   "where": "Saltmere"
+  },
+  {
+   "name": "Zillah Orme",
+   "where": "Saltmere"
+  },
+  {
+   "name": "Wilma Kemp",
+   "where": "The infirmary"
+  },
+  {
+   "name": "Sefton Birch",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Brann Mossop",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Sabine Pike",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Dace Birch",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Alder Kemp",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Perrin Kemp",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Ned Quarry",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Verity Quarry",
+   "where": "The Lampwrights' lodge"
+  },
+  {
+   "name": "Ida Ridd",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Effie Orme",
+   "where": "The miners' row"
+  },
+  {
+   "name": "Rhoda Fenwick",
+   "where": "The Winch-house"
+  },
+  {
+   "name": "Odile Ewart",
+   "where": "The carters' yard"
+  },
+  {
+   "name": "Yestin Stott",
+   "where": "The carters' yard"
+  },
+  {
+   "name": "Yestin Ibbot",
+   "where": "The carters' yard"
+  },
+  {
+   "name": "Rhoda Vosper",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Elsie Vosper",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Brann Birch",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Nim Heald",
+   "where": "The Reeve's Hall"
+  },
+  {
+   "name": "Harl Larch",
+   "where": "The Tally Office"
+  },
+  {
+   "name": "Vesna Stott",
+   "where": "The Tally Office"
+  },
+  {
+   "name": "Mott Ridd",
+   "where": "The Tally Office"
+  },
+  {
+   "name": "Dace Orme",
+   "where": "The Assay House"
+  },
+  {
+   "name": "Tilly Nettle",
+   "where": "The Assay House"
+  },
+  {
+   "name": "Isa Dale",
+   "where": "The Hollow Chapel"
+  },
+  {
+   "name": "Joss Dunn",
+   "where": "The Hollow Chapel"
+  },
+  {
+   "name": "Gwen Larch",
+   "where": "Greywater"
+  },
+  {
+   "name": "Gilly Pike",
+   "where": "Greywater"
+  }
+ ],
+ "whoKnowsWhat": [
+  {
+   "name": "Corwin Hale",
+   "knows": "The job and its deadline (dusk of day 25); that the scavengers camp in the upper drift's gallery (Sorrel's tale); the ambush on the Ore Road."
+  },
+  {
+   "name": "Edda Coldwell",
+   "knows": "The upper drift's galleries and props; that Fenn, Walt Hollin and Noll Ibbot went down on day 14; the lodge votes on day 27; the vigil is on the evening of day 27."
+  },
+  {
+   "name": "Osric Dunmore",
+   "knows": "The lease falls to the Tallymen's Guild if the drift is not cleared by dusk on day 25; he owes the guild 200 gold himself (a secret he keeps)."
+  },
+  {
+   "name": "Agna Pryor",
+   "knows": "Rowan owes 30 gold, due at noon on day 26 (3 gold more if late); Merrick buys miners' shares; nothing of the sluice."
+  },
+  {
+   "name": "Merrick Ashdown",
+   "knows": "Everything about the sluice: he paid Garrow Brack 40 gold on day 13 to open it; Pim Quarry altered the south shaft assays for him; he fears Hesk's ledger."
+  },
+  {
+   "name": "Mother Ulla Thorne",
+   "knows": "Wynn Rook rang the bell on day 18 on a dare; the vigil for the missing is on the evening of day 27; three sick children in the miners' row."
+  },
+  {
+   "name": "Berrin Slate",
+   "knows": "The water rises about a fathom a day; Hesk went to check the old sluice on the night of day 14 and did not come back; Hesk kept a pump ledger."
+  },
+  {
+   "name": "Hesk Marrow",
+   "knows": "(dead) He saw Garrow's men at the sluice on the night of day 14."
+  },
+  {
+   "name": "Lida Vell",
+   "knows": "Rowan's room is paid to day 24; Merrick met a stranger in her back room on day 12 and named the sluice (she has told no one yet)."
+  },
+  {
+   "name": "Maddox Greaves",
+   "knows": "The bounty: 25 gold for Garrow Brack alive, by sunset on day 29; someone warns the scavengers; he does not know Harl Ewart and Jem Larch are in Merrick's pay."
+  },
+  {
+   "name": "Petra Oakes",
+   "knows": "The south shaft assays were altered (she does not know by whom); the Saltmere contract needs her certificate by day 30."
+  },
+  {
+   "name": "Tobin Wick",
+   "knows": "He owes Rowan a free cart; miners' gear is sold on the Saltmere quay by men who come down the Ore Road."
+  },
+  {
+   "name": "Sorrel Kettle",
+   "knows": "The scavengers' upper camp in the gallery (two men); Garrow's main camp is lower; she told Garrow that Rowan is coming down."
+  },
+  {
+   "name": "Garrow Brack",
+   "knows": "He opened the sluice for Merrick (40 gold paid, 20 owed); his men killed Hesk; the trapped miners are behind a fall in the Lower Workings."
+  },
+  {
+   "name": "Fenn Coldwell",
+   "knows": "(trapped) The water came from the old adit side; Walt Hollin's leg is broken; Noll Ibbot is with them."
+  },
+  {
+   "name": "Dilys Hollin",
+   "knows": "Walt's lucky stone was sold on the Saltmere market (she bought it back on day 18); Rowan promised her word of Walt by the harvest supper on day 28."
+  },
+  {
+   "name": "Kester Fairbrook",
+   "knows": "The ore contract: Petra's certified assay must reach him in Saltmere by noon on day 30, or the contract lapses."
+  },
+  {
+   "name": "Wynn Rook",
+   "knows": "He rang the chapel bell on day 18 on a dare; Rowan promised to teach him the sling (no day set)."
+  },
+  {
+   "name": "Jessop Underhill",
+   "knows": "The lodge votes on the morning of day 27 at the lodge; three men are missing (Fenn Coldwell, Walt Hollin, Noll Ibbot)."
+  },
+  {
+   "name": "Iona Larch",
+   "knows": "Willowbark is needed by the evening of day 24 for the fever in the miners' row; it is sold at Saltmere crossing."
+  }
+ ],
+ "plans": [
+  {
+   "key": "plan_lease",
+   "actor": "Merrick Ashdown",
+   "due": "day 25 19:00",
+   "goal": "Hold the reeve to his deadline and take the lease for the guild at dusk on day 25.",
+   "consequence": "The reeve signs the lease to the Tallymen's Guild.",
+   "warning": "A Saltmere notary arrives at the Reeve's Hall at noon on day 25."
+  },
+  {
+   "key": "plan_gear",
+   "actor": "Garrow Brack",
+   "due": "day 24 06:00",
+   "goal": "Send the miners' gear down the Ore Road to Saltmere at dawn on day 24.",
+   "consequence": "The miners' tools and lamps are sold on the Saltmere quay.",
+   "warning": "A loaded handcart waits in the upper drift's gallery."
+  },
+  {
+   "key": "plan_water",
+   "actor": "the world",
+   "due": "day 24 05:00",
+   "goal": "The water rises about a fathom a day in the lower workings.",
+   "consequence": "The winze between the Upper Drift and the Lower Workings floods to the brim.",
+   "warning": "Black water stands on the gallery rails."
+  },
+  {
+   "key": "plan_collect",
+   "actor": "Agna Pryor",
+   "due": "day 26 12:00",
+   "goal": "Collect Rowan's thirty gold at noon on day 26.",
+   "consequence": "Agna posts Rowan's name on the Tally Office door and adds 3 gold.",
+   "warning": "A reminder note waits for Rowan at the Lamp and Pick."
+  },
+  {
+   "key": "plan_vote",
+   "actor": "Jessop Underhill",
+   "due": "day 27 09:00",
+   "goal": "Hold the Lampwrights' vote on the morning of day 27.",
+   "consequence": "Without proof, the lodge votes to stay up and half of it leaves for Saltmere.",
+   "warning": "Jessop sends Wynn to ask Rowan for news on day 26."
+  },
+  {
+   "key": "plan_vigil",
+   "actor": "Mother Ulla Thorne",
+   "due": "day 27 19:00",
+   "goal": "Hold the vigil for the missing on the evening of day 27.",
+   "consequence": "Fenn Coldwell, Walt Hollin and Noll Ibbot are declared dead and their lamps hung in the lodge.",
+   "warning": "Mother Ulla asks the families for the missing men's names."
+  }
+ ],
+ "fronts": [
+  {
+   "key": "the_rising_water",
+   "threat": "The flooded lower workings are rising toward the upper drift",
+   "clock": "1/6",
+   "portents": [
+    "Black water stands on the gallery rails where it was dry an hour ago",
+    "The winch-house bell rings once by itself",
+    "The torches gutter in a cold draught from the winze"
+   ]
+  },
+  {
+   "key": "the_tallymen_buyout",
+   "threat": "Merrick Ashdown buys up the miners' shares and the lease",
+   "clock": "1/6",
+   "portents": [
+    "A notice of share sales is nailed to the lodge door",
+    "A Saltmere notary takes a room at the Lamp and Pick",
+    "Miners' widows queue at the Tally Office"
+   ]
+  },
+  {
+   "key": "the_scavenger_band",
+   "threat": "Garrow Brack's band strips the mine and sells the gear",
+   "clock": "0/4",
+   "portents": [
+    "Fresh cart tracks lead down the Ore Road at dawn",
+    "A lodge lamp with a dead man's mark is sold on the Saltmere quay",
+    "A scavenger's whistle echoes from the winze"
+   ]
+  }
+ ],
+ "secrets": [
+  {
+   "kind": "fact",
+   "key": "sluice_paid",
+   "value": "Merrick Ashdown paid Garrow Brack 40 gold on day 13 to open the old adit's sluice; 20 gold more is owed. The water broke into the lower workings in the night of day 14."
+  },
+  {
+   "kind": "fact",
+   "key": "hesk_fate",
+   "value": "Hesk Marrow found the sluice open on the night of day 14; Garrow's men struck him down. His body lies in the Drowned Level by the pump shaft."
+  },
+  {
+   "kind": "fact",
+   "key": "hesk_ledger",
+   "value": "Hesk's pump ledger is hidden behind a loose board in the Winch-house loft, under the eaves; it records the sluice readings and the night the gate was opened."
+  },
+  {
+   "kind": "fact",
+   "key": "trapped_alive",
+   "value": "Fenn Coldwell, Walt Hollin and Noll Ibbot are alive behind a roof fall in the Lower Workings, on the dry side of the old ore chute, with lamp oil until about day 27."
+  },
+  {
+   "kind": "fact",
+   "key": "walt_leg",
+   "value": "Walt Hollin's leg is broken; he cannot climb. Fenn will not leave him."
+  },
+  {
+   "kind": "fact",
+   "key": "assays_altered",
+   "value": "Merrick had the assay clerk Pim Quarry alter the south shaft records to show its vein spent, to lower the lease's price."
+  },
+  {
+   "kind": "fact",
+   "key": "pim_fear",
+   "value": "Pim Quarry was paid 8 gold and is afraid of Merrick; he would confess to Petra Oakes if someone protected him."
+  },
+  {
+   "kind": "fact",
+   "key": "sorrel_both",
+   "value": "Sorrel Kettle sold Rowan the camp and then told Garrow Brack that Rowan is coming down the mine."
+  },
+  {
+   "kind": "fact",
+   "key": "garrow_camp",
+   "value": "Garrow Brack's main camp is in the Lower Workings by the old ore chute (six men); the gallery of the upper drift holds two of his men with the miners' gear."
+  },
+  {
+   "kind": "fact",
+   "key": "bell_truth",
+   "value": "Wynn Rook rang the chapel bell at dawn on day 18 on a dare from the potboy; Mother Ulla found him and keeps quiet to spare him."
+  },
+  {
+   "kind": "fact",
+   "key": "agna_honest",
+   "value": "Agna Pryor knows nothing of the sluice; shown Hesk's ledger or Pim's confession, she would turn on Merrick and annul his share purchases."
+  },
+  {
+   "kind": "fact",
+   "key": "osric_debt",
+   "value": "The reeve owes the Tallymen's Guild 200 gold of his own; Merrick holds the note and leans on him with it."
+  },
+  {
+   "kind": "fact",
+   "key": "watch_bought",
+   "value": "Two of Maddox's six watchmen, Harl Ewart and Jem Larch, are in Merrick's pay and warn the scavengers before patrols."
+  },
+  {
+   "kind": "fact",
+   "key": "kester_gear",
+   "value": "Kester Fairbrook buys cheap tools on the quay without asking where they came from; the miners' gear goes through his factor."
+  },
+  {
+   "kind": "fact",
+   "key": "seals_inside",
+   "value": "The old adit's seals were broken from the inside on day 13 with a pry bar stamped with the Tallymen's mark; the bar lies in the adit's mud."
+  },
+  {
+   "kind": "fact",
+   "key": "fever",
+   "value": "Three children in the miners' row have the fever; without willowbark by the evening of day 24 the youngest, Ida Mossop's girl, will die."
+  },
+  {
+   "kind": "fact",
+   "key": "jessop_terms",
+   "value": "Jessop will vote for going below only if Rowan brings proof the upper drift is safe — the scavengers gone and the props sound."
+  },
+  {
+   "kind": "fact",
+   "key": "lida_heard",
+   "value": "Lida Vell overheard Merrick and a bald stranger (Garrow) in her back room on day 12 naming «the sluice» and «the fourteenth»; she has told no one."
+  },
+  {
+   "kind": "fact",
+   "key": "lucky_stone",
+   "value": "Walt Hollin's lucky stone was taken by a scavenger who reached the trapped men's side through the ore chute and left them there; he sold it in Saltmere."
+  },
+  {
+   "kind": "fact",
+   "key": "chute_way",
+   "value": "The old ore chute links the Upper Drift's gallery to the Lower Workings; a rope and nerve can reach the trapped men from the gallery in about an hour."
+  },
+  {
+   "kind": "consequence",
+   "key": "ambush_known",
+   "value": "Garrow knows Rowan's face from the Ore Road ambush and has told his men to kill Rowan first."
+  },
+  {
+   "kind": "consequence",
+   "key": "edda_oath",
+   "value": "If Edda dies below, Bram Coldwell will hold Rowan to his word before the whole town."
+  },
+  {
+   "kind": "consequence",
+   "key": "lease_sale",
+   "value": "If the lease is sold on day 25, the Tallymen's Guild closes the lodge and hires miners from Saltmere at half wages."
+  },
+  {
+   "kind": "consequence",
+   "key": "debt_posted",
+   "value": "If the debt is not paid at noon on day 26, Agna posts Rowan's name on the Tally Office door; no one in Greywater will lend to Rowan again."
+  },
+  {
+   "kind": "fact",
+   "key": "pump_fix",
+   "value": "The beam engine can be started again with a new valve leather and four men on the beam; Berrin knows how but not that the leather is in the Winch-house loft too."
+  },
+  {
+   "kind": "fact",
+   "key": "drowned_level",
+   "value": "The Drowned Level holds the old miners' chapel and the sluice's lower gate; the water there is still and cold and something nests in it (not yet met)."
+  },
+  {
+   "kind": "fact",
+   "key": "merrick_meet",
+   "value": "Merrick meets Garrow at the old adit at the second hour after midnight every second night (next: the night of day 24)."
+  },
+  {
+   "kind": "fact",
+   "key": "corwin_past",
+   "value": "Corwin Hale once served with the watch in Saltmere and left after an officer sold seized goods; he hates men who sell other men's things."
+  },
+  {
+   "kind": "consequence",
+   "key": "vote_no",
+   "value": "If the lodge votes no on day 27, half the Lampwrights leave for the Saltmere quarries within the week."
+  },
+  {
+   "kind": "fact",
+   "key": "notary",
+   "value": "A Saltmere notary, Odile Vosper, arrives at the Reeve's Hall at noon on day 25 to witness the lease sale."
+  }
+ ],
+ "villain": {
+  "name": "Merrick Ashdown",
+  "truth": "The flood was bought: Merrick Ashdown paid Garrow Brack to open the old sluice so the mine would fail by the reeve's deadline and the lease fall to the Tallymen's Guild."
+ },
+ "theMine": {
+  "levels": [
+   "The Upper Drift (here; the scavengers' gallery north of the bend: two men, a handcart, a coal brazier)",
+   "The Lower Workings (Garrow's camp by the old ore chute; the trapped men behind a fall)",
+   "The Drowned Level (Hesk's body, the sluice's lower gate)"
+  ],
+  "owedLoot": "hidden-sump"
+ }
+}
