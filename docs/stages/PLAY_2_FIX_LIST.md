@@ -949,6 +949,11 @@ the model's output only inside the mask makes it 0 by construction, whichever mo
 chroma key by measured hue + a binarised alpha + integer scaling to the 5-ft grid — our water check already reads by
 hue; (c) a seam check for map tiles (FLUX 3 copies tiles); (d) the keyless simulated provider is what `fake.ts` is.
 
+**The owner, 12-10 14:04, on MERGE_ROUND_3's nine:** «добавь [the weapon fix]. везде остальные да» → DM_PROMPT_DIET_1
+gains Part D′ (four small fixes with tests: the story's weapon on the body; a clear order played, not a menu; the
+leader of a high/deadly fight a boss by default; the hero's hit never untold); the loss fight once more at ≈ $1.5
+goes to the chaos-run stage; the rest as recommended. He launches the diet now.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;

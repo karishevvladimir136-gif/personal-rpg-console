@@ -162,6 +162,31 @@ the eval. New code under `src/lib/gameplay/dm-loop/diet/` with named hooks in `c
    loop (not the eval harness): the facts table on the page, the fold after a `move_party`, the card, a handle in a
    tool call resolved by the server. Records and the context's token count per call.
 
+## Part D′ — four small fixes from MERGE_ROUND_3's «Needs the owner» (the owner's word, 12-10 14:04; $0 beyond
+Part D's live check, which shows them)
+
+Each with a test that replays the merge report's own case (`docs/runs/merge-round-3/`):
+1. **The weapon in the story is the weapon on the body.** The pit hand Brann swung a pick in the narration while his
+   row and body held a crossbow (report, «Other observations»). Rule: what the player saw is true. At the end of a fight
+   turn the bookkeeper's reconciliation reads the foes' weapons the narration named; a weapon the row does not hold is
+   **added** to the foe's gear and body (never refused; the row's weapon not removed unless the DM says so). In
+   `src/lib/fight/hooks.ts` beside `withFight`; the stat-block reader stays the one reader. Test: Brann's pick.
+2. **A clear order is played, not answered with a menu.** The DM ended fight turns on «Dash / Action Surge / Close
+   in», «Which do you want: the sword cut, the shield shove, or both?» after the player had given the order. A layer
+   line (EN and RU, ≤ 12 words, counted in Part C's layer mass): a stated action is played out this turn; a menu only
+   when the line truly leaves the choice open. Test: the merge's first mine fight turn and the Foreman's turn 4 through
+   a DM that has the line — the turn ends on an outcome, not on options (scripted; the live check shows one).
+3. **The leader of a high or deadly fight is a boss by default.** The Foreman was never marked a boss, so no villain
+   actions and no telegraph. In `src/lib/fight/contour.ts` / `hooks.ts`: when `combat start` rates high or deadly and a
+   foe has the Leader trait, the highest CR or a Character Model, it gets the boss shape (villain actions on the three
+   rounds, a private plan, the telegraph → pause) unless the DM's row says `boss: false`. The DM's call still wins
+   when stated. Test: the Foreman's fixture now telegraphs by round 2.
+4. **The hero's own hit is never untold** (the owner's item 60; the fix list says «in code, before the turn ends»). The
+   Foreman's turn 3: 16 vs AC 15, 8 damage, told only as «cut at him». A told guard like LOOT_1's for finds: when a
+   hero's attack receipt lands in the turn, the narration must carry the hit or the miss (the target named and the blow
+   landing or not); if it does not, the DM is told once and writes the line; the turn is never refused whole. Test:
+   that turn's receipt against a narration without the hit → the note; with it → silent.
+
 ## Part E — proof and gates ($0)
 
 Typecheck, lint, the full suite, build on the final code; MERGE_ROUND_3's stage checks unchanged; `pnpm eval:dm` run
@@ -184,7 +209,8 @@ on `origin/claude/play-5`, `docs/runs/merge-round-1-report.md` on `origin/claude
 `docs/stages/PLAY_2_FIX_LIST.md` §K-add 13–16, §K-close 5–7 on `origin/claude/handoff`, whole. Branch
 `claude/dm-prompt-diet-1` from `origin/claude/play-5`. Part A from the records at $0; Part B's plateau stand with its
 truth file and two session ends, ≤ $4; Part C's page and layer variants with the last column, ≤ $7; Part D behind
-flags, the winning set as default, the eval command, the live check ≤ $2; Part E's gates; all paid calls through
+flags, the winning set as default, the eval command, the live check ≤ $2; Part D′'s four fixes with their tests;
+Part E's gates; all paid calls through
 OpenRouter pinned, the credit read free first; keys by name, never printed; every other process with `APP_*` and
 `*_KEY` removed; synthetic fixtures only, no book's text anywhere; nothing to main, no force-push. Write
 `docs/runs/dm-prompt-diet-1-report.md`; «Needs the owner» at the end — then stop.
