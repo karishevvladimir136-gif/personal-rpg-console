@@ -21,6 +21,21 @@ const CEILING = Number(process.env.FIGHT_FEEL_1_CEILING_USD ?? 5);
 const PART_CAP = Number(process.env.FIGHT_FEEL_1_PART_CAP_USD ?? CEILING);
 const PART = process.env.FIGHT_FEEL_1_PART ?? "";
 const MIN_OUTPUT = 8000;
+// DM_PROMPT_DIET_1 (eval runs only, opt-in): FIGHT_FEEL_1_CACHE_5M=1 drops `ttl` from every cache_control (MERGE_ROUND_1's
+// MERGE_PLAY_2_CACHE_5M: the same prompt, the same hits within a run, the five-minute write price; the ledger row says
+// `cache5m`), and the input's worst case is priced at the five-minute write. FIGHT_FEEL_1_BYTES_PER_TOKEN (default 2) is
+// the bound of bytes per token the worst case assumes (2.4 is MERGE_ROUND_3's measured floor for this content: the tools
+// and the campaign's JSON; prose runs at 3.08).
+const CACHE_5M = process.env.FIGHT_FEEL_1_CACHE_5M === "1";
+const BYTES_PER_TOKEN = Math.max(1, Number(process.env.FIGHT_FEEL_1_BYTES_PER_TOKEN ?? 2));
+const fiveMinutes = (value) => {
+  if (Array.isArray(value)) { value.forEach(fiveMinutes); return value; }
+  if (value && typeof value === "object") {
+    if (value.cache_control && typeof value.cache_control === "object") delete value.cache_control.ttl;
+    for (const key of Object.keys(value)) if (key !== "cache_control") fiveMinutes(value[key]);
+  }
+  return value;
+};
 if (!LEDGER) throw new Error("FIGHT_FEEL_1_LEDGER is not set");
 const original = globalThis.fetch;
 const lines = () => (existsSync(LEDGER) ? readFileSync(LEDGER, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : []);
@@ -67,8 +82,9 @@ globalThis.fetch = async function guarded(input, init = {}) {
   const raw = typeof init.body === "string" ? init.body : new TextDecoder().decode(init.body);
   const body = JSON.parse(raw);
   body.provider = { order: ["anthropic"], allow_fallbacks: false };
+  if (CACHE_5M) { fiveMinutes(body.system); fiveMinutes(body.messages); fiveMinutes(body.tools); }
   const p = priceOf(body.model);
-  const inputWorst = ((Buffer.byteLength(raw, "utf8") / 2 + 2048) * Math.max(p.input, p.write1h)) / 1e6;
+  const inputWorst = ((Buffer.byteLength(raw, "utf8") / BYTES_PER_TOKEN + 2048) * Math.max(p.input, CACHE_5M ? p.write5m : p.write1h)) / 1e6;
   const left = CEILING - spent - reserved - inputWorst;
   const asked = Number(body.max_tokens ?? 0);
   const fits = Math.floor((left * 1e6) / p.output);
@@ -85,7 +101,7 @@ globalThis.fetch = async function guarded(input, init = {}) {
   let response;
   try { response = await original(input, { ...init, body: JSON.stringify(body) }); } catch (error) { release(); throw error; }
   const base = { door: "openrouter", endpoint: url.pathname, model: body.model, stream: !!body.stream, effort: body.output_config?.effort ?? null, pinned: body.provider, status: response.status,
-    maxTokens: asked, ...(lowered !== null ? { loweredTo: lowered } : {}) };
+    maxTokens: asked, ...(lowered !== null ? { loweredTo: lowered } : {}), ...(CACHE_5M ? { cache5m: true } : {}) };
   if (response.status === 402) { release(); write({ ...base, usd: 0, stop: true, note: "402 from OpenRouter" }); return response; }
   if (response.status === 429) {
     const text = await response.text();

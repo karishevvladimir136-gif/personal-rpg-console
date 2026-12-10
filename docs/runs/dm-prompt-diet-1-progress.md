@@ -10,3 +10,11 @@
 
 ## Log
 - 22:11Z setup: install, typecheck 0, lint 0; credit read.
+- Baseline suite (before any change, keys removed): 3,721 tests, 3,693 pass, 0 fail, 28 skipped (38 min).
+- Part A committed: blocks per turn, calls by kind, module health, layer 1 by class, fragments by speaker ($0).
+- Part B stand built ($0): `scripts/diet/plateau-state.mjs` (+ `plateau-data.mjs`), 101 people (20 with models), 60 journal
+  entries (15 open), canon ≈40k tokens, 40 scenes × 2 exchanges, 6 closed sessions, 30 secrets, 6 plans, 3 fronts. Dry run of
+  the ten turns and two session ends passes ($0). P0 page: writer ≈110k tokens by the app's estimate, bookkeeper ≈37k.
+- The door (FIGHT_FEEL_1's) gets two opt-in eval settings: the five-minute cache (MERGE_ROUND_1's rule) and a stated
+  bytes-per-token bound (2.4) for its worst-case reservation.
+- 22:55Z credit read again before Part B (free): total $2,700, used $2,487.025352, remaining $212.974648.
