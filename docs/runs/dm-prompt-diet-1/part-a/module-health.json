@@ -1,0 +1,842 @@
+{
+ "at": "2026-12-10T22:23:01.379Z",
+ "turns": 48,
+ "modules": [
+  {
+   "module": "the card: variety",
+   "spoke": 25,
+   "turns": [
+    5,
+    8,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    34,
+    38,
+    42,
+    44,
+    46,
+    48
+   ],
+   "followed": 16,
+   "followedTurns": [
+    5,
+    8,
+    17,
+    18,
+    19,
+    24,
+    25,
+    26,
+    29,
+    30,
+    31,
+    34,
+    38,
+    42,
+    44,
+    46
+   ],
+   "notesMention": 1,
+   "notesTurns": [
+    39
+   ],
+   "rule": "a turn n..n+2 whose scene kinds leave the streak's kind out"
+  },
+  {
+   "module": "the card: a thread gone quiet",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "a word of the thread's title in the narration n..n+2"
+  },
+  {
+   "module": "the card: deadline",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "the deadline's subject told in n..n+2"
+  },
+  {
+   "module": "the card: a plan came due",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "the plan's next step on record (no plans in the playtest's records)"
+  },
+  {
+   "module": "the card: portent",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "the portent's image in the narration (no front advanced: no session ended)"
+  },
+  {
+   "module": "the card: quotable",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "the flagged line not repeated (the check is off under the lean layer)"
+  },
+  {
+   "module": "attention ledger (its block)",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "a thread with a non-zero count sounded in n..n+2 (in one session every count is 0: the block is on the page, its hint never)"
+  },
+  {
+   "module": "time-word check",
+   "spoke": 5,
+   "turns": [
+    2,
+    3,
+    12,
+    25,
+    45
+   ],
+   "followed": 4,
+   "followedTurns": [
+    3,
+    12,
+    25,
+    45
+   ],
+   "notesMention": 8,
+   "notesTurns": [
+    4,
+    13,
+    14,
+    25,
+    26,
+    27,
+    46,
+    47
+   ],
+   "rule": "the next turn's page has no time-word line (the narration passed the check)"
+  },
+  {
+   "module": "craft cards (the turn's)",
+   "spoke": 46,
+   "turns": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+   ],
+   "followed": null,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "no deterministic test of a card's advice"
+  },
+  {
+   "module": "DM's likes note",
+   "spoke": 0,
+   "turns": [],
+   "followed": null,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "no deterministic test"
+  },
+  {
+   "module": "notebook",
+   "spoke": 0,
+   "turns": [],
+   "followed": null,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "the notebook is written between sessions; none ended"
+  },
+  {
+   "module": "loot notes",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "LOOT_1 was not merged at the playtest; no ledger here"
+  },
+  {
+   "module": "leveling block",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "no bands or beats in the playtest's records"
+  },
+  {
+   "module": "fight block / battlefield",
+   "spoke": 0,
+   "turns": [],
+   "followed": 0,
+   "followedTurns": [],
+   "notesMention": 0,
+   "notesTurns": [],
+   "rule": "no fight in 48 turns"
+  }
+ ],
+ "craftTitles": {
+  "Recovery and emotional rhythm": 12,
+  "The long campaign": 15,
+  "Independent character trajectories": 5,
+  "Open questions stay open; a tic once a scene": 11,
+  "Time words against the clock": 5,
+  "The hero's own knowledge, and three clues per mystery": 23,
+  "Life off screen": 11,
+  "A systemic world": 1,
+  "The hero's moment, and never deciding for the hero": 3,
+  "Consequences and recovery": 1,
+  "Living characters": 2
+ },
+ "pages": [
+  {
+   "n": 1,
+   "status": "committed",
+   "card": [],
+   "ledger": false,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 2,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": true,
+   "craft": [
+    "Independent character trajectories"
+   ]
+  },
+  {
+   "n": 3,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": true,
+   "craft": [
+    "The long campaign",
+    "Open questions stay open; a tic once a scene"
+   ]
+  },
+  {
+   "n": 4,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Independent character trajectories",
+    "Time words against the clock"
+   ]
+  },
+  {
+   "n": 5,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 quiet scenes in a row — consider another kind; not seen lately: combat, mystery, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Independent character trajectories"
+   ]
+  },
+  {
+   "n": 6,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 7,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 8,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 conversation scenes in a row — consider another kind; not seen lately: combat, mystery, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 9,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Independent character trajectories",
+    "A systemic world"
+   ]
+  },
+  {
+   "n": 10,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The long campaign",
+    "Open questions stay open; a tic once a scene"
+   ]
+  },
+  {
+   "n": 11,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 mystery scenes in a row — consider another kind; not seen lately: combat, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": []
+  },
+  {
+   "n": 12,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": true,
+   "craft": [
+    "Open questions stay open; a tic once a scene",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 13,
+   "status": "committed",
+   "card": [
+    "1. Variety: 5 mystery scenes in a row — consider another kind; not seen lately: combat, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Time words against the clock"
+   ]
+  },
+  {
+   "n": 14,
+   "status": "committed",
+   "card": [
+    "1. Variety: 6 mystery scenes in a row — consider another kind; not seen lately: combat, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 15,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": []
+  },
+  {
+   "n": 16,
+   "status": "committed",
+   "card": [
+    "1. Variety: 4 exploration scenes in a row — consider another kind; not seen lately: combat, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 17,
+   "status": "committed",
+   "card": [
+    "1. Variety: 5 exploration scenes in a row — consider another kind; not seen lately: combat, quiet, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "The hero's own knowledge, and three clues per mystery"
+   ]
+  },
+  {
+   "n": 18,
+   "status": "committed",
+   "card": [
+    "1. Variety: 10 mystery scenes in a row — consider another kind; not seen lately: combat, quiet, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 19,
+   "status": "committed",
+   "card": [
+    "1. Variety: 7 exploration scenes in a row — consider another kind; not seen lately: combat, quiet, humor, trade, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "The hero's own knowledge, and three clues per mystery"
+   ]
+  },
+  {
+   "n": 20,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Time words against the clock"
+   ]
+  },
+  {
+   "n": 21,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 22,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Open questions stay open; a tic once a scene",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 23,
+   "status": "committed",
+   "card": [
+    "1. Variety: 4 quiet scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "The hero's moment, and never deciding for the hero"
+   ]
+  },
+  {
+   "n": 24,
+   "status": "committed",
+   "card": [
+    "1. Variety: 5 quiet scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Independent character trajectories"
+   ]
+  },
+  {
+   "n": 25,
+   "status": "committed",
+   "card": [
+    "1. Variety: 6 quiet scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": true,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 26,
+   "status": "committed",
+   "card": [
+    "1. Variety: 7 quiet scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 27,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 conversation scenes in a row — consider another kind; not seen lately: combat, humor (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 28,
+   "status": "committed",
+   "card": [
+    "1. Variety: 4 conversation scenes in a row — consider another kind; not seen lately: combat, humor (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 29,
+   "status": "committed",
+   "card": [
+    "1. Variety: 5 conversation scenes in a row — consider another kind; not seen lately: combat, humor (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Time words against the clock",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 30,
+   "status": "committed",
+   "card": [
+    "1. Variety: 6 conversation scenes in a row — consider another kind; not seen lately: combat, humor (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Open questions stay open; a tic once a scene",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 31,
+   "status": "committed",
+   "card": [
+    "1. Variety: 7 conversation scenes in a row — consider another kind; not seen lately: combat, exploration, humor (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Open questions stay open; a tic once a scene",
+    "The hero's own knowledge, and three clues per mystery"
+   ]
+  },
+  {
+   "n": 32,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Life off screen"
+   ]
+  },
+  {
+   "n": 33,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Life off screen",
+    "Open questions stay open; a tic once a scene"
+   ]
+  },
+  {
+   "n": 34,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 quiet scenes in a row — consider another kind; not seen lately: combat, exploration, humor, travel (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery"
+   ]
+  },
+  {
+   "n": 35,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Open questions stay open; a tic once a scene",
+    "The hero's own knowledge, and three clues per mystery"
+   ]
+  },
+  {
+   "n": 36,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The long campaign",
+    "Open questions stay open; a tic once a scene"
+   ]
+  },
+  {
+   "n": 37,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Open questions stay open; a tic once a scene",
+    "The hero's own knowledge, and three clues per mystery"
+   ]
+  },
+  {
+   "n": 38,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 conversation scenes in a row — consider another kind; not seen lately: combat, humor (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Life off screen",
+    "Recovery and emotional rhythm"
+   ]
+  },
+  {
+   "n": 39,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Time words against the clock"
+   ]
+  },
+  {
+   "n": 40,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The hero's moment, and never deciding for the hero"
+   ]
+  },
+  {
+   "n": 41,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 42,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 conversation scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "Consequences and recovery"
+   ]
+  },
+  {
+   "n": 43,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Recovery and emotional rhythm",
+    "The hero's moment, and never deciding for the hero"
+   ]
+  },
+  {
+   "n": 44,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "Open questions stay open; a tic once a scene",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 45,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": true,
+   "craft": [
+    "Life off screen",
+    "Recovery and emotional rhythm"
+   ]
+  },
+  {
+   "n": 46,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 conversation scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Living characters"
+   ]
+  },
+  {
+   "n": 47,
+   "status": "committed",
+   "card": [],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "The long campaign"
+   ]
+  },
+  {
+   "n": 48,
+   "status": "committed",
+   "card": [
+    "1. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, humor, trade (a hint, not a quota)."
+   ],
+   "ledger": true,
+   "timeCheck": false,
+   "craft": [
+    "The hero's own knowledge, and three clues per mystery",
+    "Living characters"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3827 @@
+{
+ "at": "2026-12-10T22:23:46.470Z",
+ "note": "tokens calibrated to Haiku's count (MERGE_ROUND_3 mass.json): prose chars/3.08, tool JSON chars/2.40",
+ "laid": [
+  {
+   "n": 2,
+   "status": "committed",
+   "calls": 1,
+   "refused": []
+  },
+  {
+   "n": 3,
+   "status": "committed",
+   "calls": 5,
+   "refused": [
+    "quest: questRef: nothing named \"The Red-Spined Ledger\" exists yet and it is not a local key of this turn.",
+    "quest: questRef: nothing named \"The Unpaid Mooring Fee\" exists yet and it is not a local key of this turn."
+   ]
+  },
+  {
+   "n": 4,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 5,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 6,
+   "status": "committed",
+   "calls": 7,
+   "refused": [
+    "quest: These new lines name “Pay the Patient Ann's Mooring” and nothing of “Tobin's Ore Contract”.",
+    "quest: These new lines name “Tobin's Ore Contract” and nothing of “Pay the Patient Ann's Mooring”."
+   ]
+  },
+  {
+   "n": 7,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 8,
+   "status": "committed",
+   "calls": 2,
+   "refused": []
+  },
+  {
+   "n": 9,
+   "status": "committed",
+   "calls": 3,
+   "refused": [
+    "quest: These new lines name “Nell Minds the Patient Ann” and nothing of “Ore Lighters at the Office Steps After Dark”."
+   ]
+  },
+  {
+   "n": 11,
+   "status": "committed",
+   "calls": 1,
+   "refused": []
+  },
+  {
+   "n": 12,
+   "status": "committed",
+   "calls": 2,
+   "refused": []
+  },
+  {
+   "n": 13,
+   "status": "committed",
+   "calls": 2,
+   "refused": []
+  },
+  {
+   "n": 14,
+   "status": "committed",
+   "calls": 1,
+   "refused": []
+  },
+  {
+   "n": 15,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 16,
+   "status": "committed",
+   "calls": 1,
+   "refused": []
+  },
+  {
+   "n": 17,
+   "status": "committed",
+   "calls": 1,
+   "refused": []
+  },
+  {
+   "n": 18,
+   "status": "committed",
+   "calls": 2,
+   "refused": []
+  },
+  {
+   "n": 19,
+   "status": "committed",
+   "calls": 11,
+   "refused": [
+    "quest: questRef: nothing named \"The Unpaid Mooring Fee\" exists yet and it is not a local key of this turn."
+   ]
+  },
+  {
+   "n": 21,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 22,
+   "status": "committed",
+   "calls": 1,
+   "refused": []
+  },
+  {
+   "n": 23,
+   "status": "committed",
+   "calls": 1,
+   "refused": [
+    "quest: These new lines name “Pell Alone at the Morning Counter” and nothing of “Ore Lighters at the Office Steps After Dark”."
+   ]
+  },
+  {
+   "n": 24,
+   "status": "committed",
+   "calls": 2,
+   "refused": [
+    "quest: These new lines name “Pell Alone at the Morning Counter” and nothing of “Ore Lighters at the Office Steps After Dark”."
+   ]
+  },
+  {
+   "n": 25,
+   "status": "committed",
+   "calls": 4,
+   "refused": [
+    "quest: These new lines name “Pell Alone at the Morning Counter” and nothing of “Ore Lighters at the Office Steps After Dark”."
+   ]
+  },
+  {
+   "n": 26,
+   "status": "committed",
+   "calls": 6,
+   "refused": [
+    "quest: questRef: nothing named \"The Unpaid Mooring Fee\" exists yet and it is not a local key of this turn."
+   ]
+  },
+  {
+   "n": 27,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 28,
+   "status": "committed",
+   "calls": 10,
+   "refused": [
+    "quest: These new lines name “Pell Alone at the Morning Counter” and nothing of “Tobin's Ore Contract”.",
+    "quest: These new lines name “Tobin's Ore Contract” and nothing of “Pay the Patient Ann's Mooring”.",
+    "quest: questRef: nothing named \"The Red-Spined Ledger\" exists yet and it is not a local key of this turn."
+   ]
+  },
+  {
+   "n": 29,
+   "status": "committed",
+   "calls": 3,
+   "refused": [
+    "quest: These new lines name “Pell Alone at the Morning Counter” and nothing of “Tobin's Ore Contract”."
+   ]
+  },
+  {
+   "n": 30,
+   "status": "committed",
+   "calls": 2,
+   "refused": [
+    "quest: questRef: nothing named \"The Unpaid Mooring Fee\" exists yet and it is not a local key of this turn."
+   ]
+  },
+  {
+   "n": 31,
+   "status": "committed",
+   "calls": 1,
+   "refused": []
+  },
+  {
+   "n": 32,
+   "status": "committed",
+   "calls": 2,
+   "refused": []
+  },
+  {
+   "n": 33,
+   "status": "committed",
+   "calls": 4,
+   "refused": []
+  },
+  {
+   "n": 34,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 35,
+   "status": "committed",
+   "calls": 4,
+   "refused": []
+  },
+  {
+   "n": 36,
+   "status": "committed",
+   "calls": 6,
+   "refused": []
+  },
+  {
+   "n": 37,
+   "status": "committed",
+   "calls": 0,
+   "refused": []
+  },
+  {
+   "n": 38,
+   "status": "committed",
+   "calls": 6,
+   "refused": []
+  },
+  {
+   "n": 40,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 41,
+   "status": "committed",
+   "calls": 11,
+   "refused": [
+    "quest: These new lines name “Bet Thorley Takes the Bow” and nothing of “Tobin's Share of the Boat”."
+   ]
+  },
+  {
+   "n": 42,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 43,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  },
+  {
+   "n": 44,
+   "status": "committed",
+   "calls": 5,
+   "refused": [
+    "quest: These new lines name “The Crew Board at the Lower Dump” and nothing of “Tobin's Missing Week's Advance”."
+   ]
+  },
+  {
+   "n": 45,
+   "status": "committed",
+   "calls": 6,
+   "refused": []
+  },
+  {
+   "n": 46,
+   "status": "committed",
+   "calls": 5,
+   "refused": [
+    "quest: These new lines name “Pell Alone at the Morning Counter” and nothing of “Tobin's Ore Contract”."
+   ]
+  },
+  {
+   "n": 47,
+   "status": "committed",
+   "calls": 3,
+   "refused": []
+  }
+ ],
+ "measured": [
+  {
+   "n": 1,
+   "status": "committed",
+   "refused": [
+    "quest: questRef: nothing named \"The Unpaid Mooring Fee\" exists yet and it is not a local key of this turn."
+   ],
+   "dropped": [],
+   "writer": [
+    {
+     "block": "1 how to DM",
+     "part": "(head)",
+     "chars": 30010,
+     "tokens": 9732,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "campaign title",
+     "chars": 44,
+     "tokens": 14,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "DM guide",
+     "chars": 578,
+     "tokens": 187,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "canon",
+     "chars": 3137,
+     "tokens": 1017,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "roll mode",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "history",
+     "chars": 171,
+     "tokens": 55,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 466,
+     "tokens": 151,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 851,
+     "tokens": 276,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 411,
+     "tokens": 133,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1513,
+     "tokens": 491,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "(head)",
+     "chars": 107,
+     "tokens": 35,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1359,
+     "tokens": 441,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 4249,
+     "tokens": 1378,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 1864,
+     "tokens": 604,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "roll",
+     "chars": 6290,
+     "tokens": 2620,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "ask_check",
+     "chars": 1990,
+     "tokens": 829,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 158,
+     "tokens": 51,
+     "cache": "turn"
+    }
+   ],
+   "bookkeeper": [
+    {
+     "block": "role (bookkeeper)",
+     "part": "(head)",
+     "chars": 13908,
+     "tokens": 4510,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 851,
+     "tokens": 276,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 411,
+     "tokens": 133,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1513,
+     "tokens": 491,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "(head)",
+     "chars": 107,
+     "tokens": 35,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1698,
+     "tokens": 551,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 4249,
+     "tokens": 1378,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 1864,
+     "tokens": 604,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "query_state",
+     "chars": 732,
+     "tokens": 305,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_character",
+     "chars": 6694,
+     "tokens": 2788,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_place",
+     "chars": 2625,
+     "tokens": 1093,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "move_party",
+     "chars": 628,
+     "tokens": 262,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "item",
+     "chars": 4766,
+     "tokens": 1985,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "money",
+     "chars": 2214,
+     "tokens": 922,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "resource",
+     "chars": 1495,
+     "tokens": 623,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "quest",
+     "chars": 3548,
+     "tokens": 1478,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "advance_time",
+     "chars": 453,
+     "tokens": 189,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "rest",
+     "chars": 1686,
+     "tokens": 702,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_character",
+     "chars": 5103,
+     "tokens": 2126,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_world",
+     "chars": 2568,
+     "tokens": 1070,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "combat",
+     "chars": 13203,
+     "tokens": 5499,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "holding",
+     "chars": 1889,
+     "tokens": 787,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "level",
+     "chars": 2355,
+     "tokens": 981,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "finish_turn",
+     "chars": 4216,
+     "tokens": 1756,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 1566,
+     "tokens": 508,
+     "cache": "turn"
+    }
+   ],
+   "writerTotal": 22734,
+   "bookkeeperTotal": 35687
+  },
+  {
+   "n": 10,
+   "status": "committed",
+   "refused": [],
+   "dropped": [],
+   "writer": [
+    {
+     "block": "1 how to DM",
+     "part": "(head)",
+     "chars": 30010,
+     "tokens": 9732,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "campaign title",
+     "chars": 44,
+     "tokens": 14,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "DM guide",
+     "chars": 578,
+     "tokens": 187,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "canon",
+     "chars": 3137,
+     "tokens": 1017,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "roll mode",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "history",
+     "chars": 171,
+     "tokens": 55,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 466,
+     "tokens": 151,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 159,
+     "tokens": 52,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1128,
+     "tokens": 366,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 894,
+     "tokens": 290,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 246,
+     "tokens": 80,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1161,
+     "tokens": 376,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 152,
+     "tokens": 49,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 872,
+     "tokens": 283,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1288,
+     "tokens": 418,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 96,
+     "tokens": 31,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 215,
+     "tokens": 70,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1311,
+     "tokens": 425,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 235,
+     "tokens": 76,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1694,
+     "tokens": 549,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 879,
+     "tokens": 285,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 2080,
+     "tokens": 674,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 557,
+     "tokens": 181,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1759,
+     "tokens": 570,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 5555,
+     "tokens": 1801,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4155,
+     "tokens": 1347,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 7298,
+     "tokens": 2367,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "roll",
+     "chars": 6290,
+     "tokens": 2620,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "ask_check",
+     "chars": 1990,
+     "tokens": 829,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 157,
+     "tokens": 51,
+     "cache": "turn"
+    }
+   ],
+   "bookkeeper": [
+    {
+     "block": "role (bookkeeper)",
+     "part": "(head)",
+     "chars": 13908,
+     "tokens": 4510,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 879,
+     "tokens": 285,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 2080,
+     "tokens": 674,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 557,
+     "tokens": 181,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1827,
+     "tokens": 592,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 5555,
+     "tokens": 1801,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4155,
+     "tokens": 1347,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 7298,
+     "tokens": 2367,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "query_state",
+     "chars": 732,
+     "tokens": 305,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_character",
+     "chars": 6694,
+     "tokens": 2788,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_place",
+     "chars": 2625,
+     "tokens": 1093,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "move_party",
+     "chars": 628,
+     "tokens": 262,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "item",
+     "chars": 4766,
+     "tokens": 1985,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "money",
+     "chars": 2214,
+     "tokens": 922,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "resource",
+     "chars": 1495,
+     "tokens": 623,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "quest",
+     "chars": 3548,
+     "tokens": 1478,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "advance_time",
+     "chars": 453,
+     "tokens": 189,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "rest",
+     "chars": 1686,
+     "tokens": 702,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_character",
+     "chars": 5103,
+     "tokens": 2126,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_world",
+     "chars": 2568,
+     "tokens": 1070,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "combat",
+     "chars": 13203,
+     "tokens": 5499,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "holding",
+     "chars": 1889,
+     "tokens": 787,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "level",
+     "chars": 2355,
+     "tokens": 981,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "finish_turn",
+     "chars": 4216,
+     "tokens": 1756,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 1994,
+     "tokens": 647,
+     "cache": "turn"
+    }
+   ],
+   "writerTotal": 31585,
+   "bookkeeperTotal": 40705
+  },
+  {
+   "n": 20,
+   "status": "committed",
+   "refused": [
+    "quest: questRef: nothing named \"The Unpaid Mooring Fee\" exists yet and it is not a local key of this turn."
+   ],
+   "dropped": [],
+   "writer": [
+    {
+     "block": "1 how to DM",
+     "part": "(head)",
+     "chars": 30010,
+     "tokens": 9732,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "campaign title",
+     "chars": 44,
+     "tokens": 14,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "DM guide",
+     "chars": 578,
+     "tokens": 187,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "canon",
+     "chars": 3137,
+     "tokens": 1017,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "roll mode",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "history",
+     "chars": 171,
+     "tokens": 55,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 466,
+     "tokens": 151,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 159,
+     "tokens": 52,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1128,
+     "tokens": 366,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 894,
+     "tokens": 290,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 246,
+     "tokens": 80,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1161,
+     "tokens": 376,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 152,
+     "tokens": 49,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 872,
+     "tokens": 283,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1288,
+     "tokens": 418,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 96,
+     "tokens": 31,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 215,
+     "tokens": 70,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1311,
+     "tokens": 425,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 235,
+     "tokens": 76,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1694,
+     "tokens": 549,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 158,
+     "tokens": 51,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1557,
+     "tokens": 505,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 69,
+     "tokens": 22,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 566,
+     "tokens": 184,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 175,
+     "tokens": 57,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 917,
+     "tokens": 297,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 139,
+     "tokens": 45,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1122,
+     "tokens": 364,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 268,
+     "tokens": 87,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 778,
+     "tokens": 252,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 142,
+     "tokens": 46,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 924,
+     "tokens": 300,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 233,
+     "tokens": 76,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 611,
+     "tokens": 198,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 90,
+     "tokens": 29,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1102,
+     "tokens": 357,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 227,
+     "tokens": 74,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1161,
+     "tokens": 376,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 79,
+     "tokens": 26,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2232,
+     "tokens": 724,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 1620,
+     "tokens": 525,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 2219,
+     "tokens": 720,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 557,
+     "tokens": 181,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1849,
+     "tokens": 600,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 7157,
+     "tokens": 2321,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4446,
+     "tokens": 1442,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 9325,
+     "tokens": 3024,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "roll",
+     "chars": 6290,
+     "tokens": 2620,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "ask_check",
+     "chars": 1990,
+     "tokens": 829,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 308,
+     "tokens": 100,
+     "cache": "turn"
+    }
+   ],
+   "bookkeeper": [
+    {
+     "block": "role (bookkeeper)",
+     "part": "(head)",
+     "chars": 13908,
+     "tokens": 4510,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 1620,
+     "tokens": 525,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 2219,
+     "tokens": 720,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 557,
+     "tokens": 181,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1849,
+     "tokens": 600,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 7157,
+     "tokens": 2321,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4446,
+     "tokens": 1442,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 9325,
+     "tokens": 3024,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "query_state",
+     "chars": 732,
+     "tokens": 305,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_character",
+     "chars": 6694,
+     "tokens": 2788,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_place",
+     "chars": 2625,
+     "tokens": 1093,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "move_party",
+     "chars": 628,
+     "tokens": 262,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "item",
+     "chars": 4766,
+     "tokens": 1985,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "money",
+     "chars": 2214,
+     "tokens": 922,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "resource",
+     "chars": 1495,
+     "tokens": 623,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "quest",
+     "chars": 3548,
+     "tokens": 1478,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "advance_time",
+     "chars": 453,
+     "tokens": 189,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "rest",
+     "chars": 1686,
+     "tokens": 702,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_character",
+     "chars": 5103,
+     "tokens": 2126,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_world",
+     "chars": 2568,
+     "tokens": 1070,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "combat",
+     "chars": 13203,
+     "tokens": 5499,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "holding",
+     "chars": 1889,
+     "tokens": 787,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "level",
+     "chars": 2355,
+     "tokens": 981,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "finish_turn",
+     "chars": 4216,
+     "tokens": 1756,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 1795,
+     "tokens": 582,
+     "cache": "turn"
+    }
+   ],
+   "writerTotal": 37292,
+   "bookkeeperTotal": 42206
+  },
+  {
+   "n": 39,
+   "status": "committed",
+   "refused": [],
+   "dropped": [],
+   "writer": [
+    {
+     "block": "1 how to DM",
+     "part": "(head)",
+     "chars": 30010,
+     "tokens": 9732,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "campaign title",
+     "chars": 44,
+     "tokens": 14,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "DM guide",
+     "chars": 578,
+     "tokens": 187,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "canon",
+     "chars": 3137,
+     "tokens": 1017,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "roll mode",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "history",
+     "chars": 171,
+     "tokens": 55,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 466,
+     "tokens": 151,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 159,
+     "tokens": 52,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1128,
+     "tokens": 366,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 894,
+     "tokens": 290,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 246,
+     "tokens": 80,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1161,
+     "tokens": 376,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 152,
+     "tokens": 49,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 872,
+     "tokens": 283,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1288,
+     "tokens": 418,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 96,
+     "tokens": 31,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 215,
+     "tokens": 70,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1311,
+     "tokens": 425,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 235,
+     "tokens": 76,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1694,
+     "tokens": 549,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 158,
+     "tokens": 51,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1557,
+     "tokens": 505,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 69,
+     "tokens": 22,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 566,
+     "tokens": 184,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 175,
+     "tokens": 57,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 917,
+     "tokens": 297,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 139,
+     "tokens": 45,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1122,
+     "tokens": 364,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 268,
+     "tokens": 87,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 778,
+     "tokens": 252,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 142,
+     "tokens": 46,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 924,
+     "tokens": 300,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 233,
+     "tokens": 76,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 611,
+     "tokens": 198,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 90,
+     "tokens": 29,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1102,
+     "tokens": 357,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 227,
+     "tokens": 74,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1161,
+     "tokens": 376,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 79,
+     "tokens": 26,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2232,
+     "tokens": 724,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 309,
+     "tokens": 100,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1207,
+     "tokens": 391,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 310,
+     "tokens": 101,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1564,
+     "tokens": 507,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 221,
+     "tokens": 72,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2038,
+     "tokens": 661,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 164,
+     "tokens": 53,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1058,
+     "tokens": 343,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 252,
+     "tokens": 82,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2158,
+     "tokens": 700,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 208,
+     "tokens": 67,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1739,
+     "tokens": 564,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 176,
+     "tokens": 57,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1620,
+     "tokens": 525,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 226,
+     "tokens": 73,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2232,
+     "tokens": 724,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 317,
+     "tokens": 103,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2126,
+     "tokens": 689,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 307,
+     "tokens": 100,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1331,
+     "tokens": 432,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 125,
+     "tokens": 41,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1185,
+     "tokens": 384,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 217,
+     "tokens": 70,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1046,
+     "tokens": 339,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 475,
+     "tokens": 154,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2082,
+     "tokens": 675,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 280,
+     "tokens": 91,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1216,
+     "tokens": 394,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 64,
+     "tokens": 21,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2224,
+     "tokens": 721,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 268,
+     "tokens": 87,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1797,
+     "tokens": 583,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 140,
+     "tokens": 45,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1565,
+     "tokens": 507,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 211,
+     "tokens": 68,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 956,
+     "tokens": 310,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 213,
+     "tokens": 69,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2053,
+     "tokens": 666,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 2850,
+     "tokens": 924,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 3799,
+     "tokens": 1232,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 752,
+     "tokens": 244,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 924,
+     "tokens": 300,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 4249,
+     "tokens": 1378,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4906,
+     "tokens": 1591,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 14129,
+     "tokens": 4582,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "roll",
+     "chars": 6290,
+     "tokens": 2620,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "ask_check",
+     "chars": 1990,
+     "tokens": 829,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 195,
+     "tokens": 63,
+     "cache": "turn"
+    }
+   ],
+   "bookkeeper": [
+    {
+     "block": "role (bookkeeper)",
+     "part": "(head)",
+     "chars": 13908,
+     "tokens": 4510,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 2850,
+     "tokens": 924,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 3799,
+     "tokens": 1232,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 752,
+     "tokens": 244,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1853,
+     "tokens": 601,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 4249,
+     "tokens": 1378,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4906,
+     "tokens": 1591,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 14129,
+     "tokens": 4582,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "query_state",
+     "chars": 732,
+     "tokens": 305,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_character",
+     "chars": 6694,
+     "tokens": 2788,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_place",
+     "chars": 2625,
+     "tokens": 1093,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "move_party",
+     "chars": 628,
+     "tokens": 262,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "item",
+     "chars": 4766,
+     "tokens": 1985,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "money",
+     "chars": 2214,
+     "tokens": 922,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "resource",
+     "chars": 1495,
+     "tokens": 623,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "quest",
+     "chars": 3548,
+     "tokens": 1478,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "advance_time",
+     "chars": 453,
+     "tokens": 189,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "rest",
+     "chars": 1686,
+     "tokens": 702,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_character",
+     "chars": 5103,
+     "tokens": 2126,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_world",
+     "chars": 2568,
+     "tokens": 1070,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "combat",
+     "chars": 13203,
+     "tokens": 5499,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "holding",
+     "chars": 1889,
+     "tokens": 787,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "level",
+     "chars": 2355,
+     "tokens": 981,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "finish_turn",
+     "chars": 4216,
+     "tokens": 1756,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 2047,
+     "tokens": 664,
+     "cache": "turn"
+    }
+   ],
+   "writerTotal": 50262,
+   "bookkeeperTotal": 44027
+  },
+  {
+   "n": 48,
+   "status": "committed",
+   "refused": [],
+   "dropped": [
+    {
+     "layer": 5,
+     "budget": 6000,
+     "used": 6532,
+     "dropped": []
+    }
+   ],
+   "writer": [
+    {
+     "block": "1 how to DM",
+     "part": "(head)",
+     "chars": 30010,
+     "tokens": 9732,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "campaign title",
+     "chars": 44,
+     "tokens": 14,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "DM guide",
+     "chars": 578,
+     "tokens": 187,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "canon",
+     "chars": 3137,
+     "tokens": 1017,
+     "cache": "1h"
+    },
+    {
+     "block": "2 the world",
+     "part": "roll mode",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "history",
+     "chars": 171,
+     "tokens": 55,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 466,
+     "tokens": 151,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 159,
+     "tokens": 52,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1128,
+     "tokens": 366,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 894,
+     "tokens": 290,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 26,
+     "tokens": 8,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 246,
+     "tokens": 80,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1161,
+     "tokens": 376,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 152,
+     "tokens": 49,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 872,
+     "tokens": 283,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 261,
+     "tokens": 85,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1288,
+     "tokens": 418,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 96,
+     "tokens": 31,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1106,
+     "tokens": 359,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 215,
+     "tokens": 70,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1311,
+     "tokens": 425,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 235,
+     "tokens": 76,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1694,
+     "tokens": 549,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 158,
+     "tokens": 51,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1557,
+     "tokens": 505,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 69,
+     "tokens": 22,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 566,
+     "tokens": 184,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 175,
+     "tokens": 57,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 917,
+     "tokens": 297,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 139,
+     "tokens": 45,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1122,
+     "tokens": 364,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 268,
+     "tokens": 87,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 778,
+     "tokens": 252,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 142,
+     "tokens": 46,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 924,
+     "tokens": 300,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 233,
+     "tokens": 76,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 611,
+     "tokens": 198,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 90,
+     "tokens": 29,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1102,
+     "tokens": 357,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 227,
+     "tokens": 74,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1161,
+     "tokens": 376,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 79,
+     "tokens": 26,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2232,
+     "tokens": 724,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 309,
+     "tokens": 100,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1207,
+     "tokens": 391,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 310,
+     "tokens": 101,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1564,
+     "tokens": 507,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 221,
+     "tokens": 72,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2038,
+     "tokens": 661,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 164,
+     "tokens": 53,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1058,
+     "tokens": 343,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 252,
+     "tokens": 82,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2158,
+     "tokens": 700,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 208,
+     "tokens": 67,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1739,
+     "tokens": 564,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 176,
+     "tokens": 57,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1620,
+     "tokens": 525,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 226,
+     "tokens": 73,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2232,
+     "tokens": 724,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 317,
+     "tokens": 103,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2126,
+     "tokens": 689,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 307,
+     "tokens": 100,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1331,
+     "tokens": 432,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 125,
+     "tokens": 41,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1185,
+     "tokens": 384,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 217,
+     "tokens": 70,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1046,
+     "tokens": 339,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 475,
+     "tokens": 154,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2082,
+     "tokens": 675,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 280,
+     "tokens": 91,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1216,
+     "tokens": 394,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 64,
+     "tokens": 21,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2224,
+     "tokens": 721,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 268,
+     "tokens": 87,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1797,
+     "tokens": 583,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 140,
+     "tokens": 45,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1565,
+     "tokens": 507,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 211,
+     "tokens": 68,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 956,
+     "tokens": 310,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 213,
+     "tokens": 69,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2053,
+     "tokens": 666,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 196,
+     "tokens": 64,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1572,
+     "tokens": 510,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 458,
+     "tokens": 149,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1545,
+     "tokens": 501,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 224,
+     "tokens": 73,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 3681,
+     "tokens": 1194,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 292,
+     "tokens": 95,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1302,
+     "tokens": 422,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 141,
+     "tokens": 46,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1157,
+     "tokens": 375,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 313,
+     "tokens": 101,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 1506,
+     "tokens": 488,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 347,
+     "tokens": 113,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2118,
+     "tokens": 687,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 249,
+     "tokens": 81,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 3099,
+     "tokens": 1005,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 315,
+     "tokens": 102,
+     "cache": "1h"
+    },
+    {
+     "block": "6 history",
+     "part": "(head)",
+     "chars": 2235,
+     "tokens": 725,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 3822,
+     "tokens": 1239,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 4354,
+     "tokens": 1412,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 816,
+     "tokens": 265,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1505,
+     "tokens": 488,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 2789,
+     "tokens": 904,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4910,
+     "tokens": 1592,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 18277,
+     "tokens": 5927,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "the card",
+     "chars": 138,
+     "tokens": 45,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "roll",
+     "chars": 6290,
+     "tokens": 2620,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "ask_check",
+     "chars": 1990,
+     "tokens": 829,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 259,
+     "tokens": 84,
+     "cache": "turn"
+    }
+   ],
+   "bookkeeper": [
+    {
+     "block": "role (bookkeeper)",
+     "part": "(head)",
+     "chars": 13908,
+     "tokens": 4510,
+     "cache": "1h"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "party",
+     "chars": 2138,
+     "tokens": 693,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "codex",
+     "chars": 3822,
+     "tokens": 1239,
+     "cache": "5m"
+    },
+    {
+     "block": "3 living dossier",
+     "part": "adventure",
+     "chars": 1256,
+     "tokens": 407,
+     "cache": "5m"
+    },
+    {
+     "block": "4 session tail",
+     "part": "journal (open)",
+     "chars": 4354,
+     "tokens": 1412,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "attention ledger",
+     "chars": 816,
+     "tokens": 265,
+     "cache": "none"
+    },
+    {
+     "block": "4 session tail",
+     "part": "craft cards (turn)",
+     "chars": 1853,
+     "tokens": 601,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "retrieved memory",
+     "chars": 2789,
+     "tokens": 904,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "private memory",
+     "chars": 4910,
+     "tokens": 1592,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "current state",
+     "chars": 18277,
+     "tokens": 5927,
+     "cache": "none"
+    },
+    {
+     "block": "5 now",
+     "part": "the card",
+     "chars": 138,
+     "tokens": 45,
+     "cache": "none"
+    },
+    {
+     "block": "tools",
+     "part": "query_state",
+     "chars": 732,
+     "tokens": 305,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "recall",
+     "chars": 580,
+     "tokens": 242,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "world_page",
+     "chars": 443,
+     "tokens": 185,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_character",
+     "chars": 6694,
+     "tokens": 2788,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "upsert_place",
+     "chars": 2625,
+     "tokens": 1093,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "move_party",
+     "chars": 628,
+     "tokens": 262,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "item",
+     "chars": 4766,
+     "tokens": 1985,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "money",
+     "chars": 2214,
+     "tokens": 922,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "resource",
+     "chars": 1495,
+     "tokens": 623,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "quest",
+     "chars": 3548,
+     "tokens": 1478,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "advance_time",
+     "chars": 453,
+     "tokens": 189,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "rest",
+     "chars": 1686,
+     "tokens": 702,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_character",
+     "chars": 5103,
+     "tokens": 2126,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "note_world",
+     "chars": 2568,
+     "tokens": 1070,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "combat",
+     "chars": 13203,
+     "tokens": 5499,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "holding",
+     "chars": 1889,
+     "tokens": 787,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "dungeon",
+     "chars": 6785,
+     "tokens": 2826,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "loot",
+     "chars": 3319,
+     "tokens": 1382,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "level",
+     "chars": 2355,
+     "tokens": 981,
+     "cache": "with the first block"
+    },
+    {
+     "block": "tools",
+     "part": "finish_turn",
+     "chars": 4216,
+     "tokens": 1756,
+     "cache": "with the first block"
+    },
+    {
+     "block": "messages",
+     "part": "user",
+     "chars": 2653,
+     "tokens": 860,
+     "cache": "turn"
+    }
+   ],
+   "writerTotal": 58635,
+   "bookkeeperTotal": 45656
+  }
+ ]
+}
