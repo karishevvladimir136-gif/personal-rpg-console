@@ -192,7 +192,10 @@ export function mapPictureId(campaignId: string, ref: MapRef, key: string, part:
 
 /** A map's painting record as the server reads it for one key. */
 export type MapRecord = { key: string; status: "none" | "painting" | "ready" | "failed" | "cap"; detail: "none" | "painting" | "ready" | "failed";
-  pictureId: string | null; width: number | null; height: number | null; painter: string | null };
+  pictureId: string | null; width: number | null; height: number | null; painter: string | null;
+  /** MASK_COMPOSITE_1 Part 2: the painting is a mask edit whose model repainted the protected area (agreement under 0.6):
+   * its edge may show a seam — one small line under the map says so. */
+  seam?: boolean };
 export type MapStage = "unknown" | "unpainted" | "painting" | "painted" | "detailed" | "failed";
 /** The map's stage for the key it has now: unknown (not asked yet) → unpainted → painting → painted (a town's detail
  * pass may still run) → detailed; failed leaves the (b) render and says nothing. A record of another key is unknown. */

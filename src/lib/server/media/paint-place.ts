@@ -24,8 +24,12 @@ import { runPinPass } from "./place-pins";
 import { townPlanOf } from "../../live2d/engine/town-plan-records";
 import type { TownPlan } from "../../live2d/engine/town-plan";
 import { PLAN_PAINTER, isZImagePlanModel, planPaintPrompt } from "../../live2d/engine/town-plan-paint";
-import { driftReason } from "../../live2d/engine/town-plan-drift";
-import { paintTownPlan } from "./plan-painter";
+import { driftReason, planDrift } from "../../live2d/engine/town-plan-drift";
+import { paintTownPlan, planStructure } from "./plan-painter";
+import { editable, parsePlanRecord, planEditMask, planRecordOf, type PlanRecord } from "../../live2d/engine/town-plan-edit";
+import { editPictureByMask, rowSeam } from "../../visual-frame/picture-edit";
+import { encodePng } from "../../live2d/dungeon/server/png";
+import type { PublicPicture } from "../../visual-frame/pictures";
 
 // TWO_HANDS_1 Part 2: the server half of the place lifecycle (src/lib/live2d/engine/lifecycle.ts).
 //   prepare — the sheet of a known place ahead of the party, by the existing sheet writer (scene.ts sheetRequest through
@@ -55,6 +59,10 @@ import { paintTownPlan } from "./plan-painter";
 // server has no fal key or the fal call fails. The seeded town's painting is Seedream too, over the plan's render with
 // the map style picture as image 2, in place of Z-Image Turbo, and it is shown only when it passes the drift check (a
 // stop moved more than two cells, or the water lost, fails the row; its cost is recorded all the same).
+// MASK_COMPOSITE_1 Part 2: a seeded town whose plan changed in a part (a place built, a place gone) is not painted whole
+// again: its last painting is edited where the tiles changed (editPictureByMask — Seedream 5.5 through the composite, every
+// other byte kept), the composite gated by the same drift check; the row says when the edge may show a seam (`seam` on
+// the map's record, one small line under the map).
 
 export const PAINT_MODEL: FalImageModelId = PLACE_PAINTERS.seedream.model;
 /** Seedream's 2K picture (a town's detail pass): 16:9 at 2560 × 1440. */
@@ -405,7 +413,7 @@ async function mapRecordOf(ctx: PicturesContext, campaignId: string, ref: MapRef
   if (unfinished(base)) return { ...none, status: staleRow(base) && !painting.has(flight) ? "failed" : "painting" };
   if (base.status !== "ready" || !base.storagePath) return { ...none, status: "failed" };
   const done: MapRecord = { key, status: "ready", detail: "none", pictureId: base.id, width: base.width, height: base.height,
-    painter: overPlan(base) ? "plan" : painterOfModel(base.model) };
+    painter: overPlan(base) ? "plan" : painterOfModel(base.model), ...(rowSeam(base.shot) ? { seam: true } : {}) };
   // a town painted over its plan has no detail pass
   if (ref.scale !== "town" || overPlan(base)) return done;
   const inFlight = painting.has(`${flight}:detail`);
@@ -502,9 +510,13 @@ async function paintPlanMap(campaignId: string, input: { ref: MapRef; key: strin
     const twin = style && look?.mapTwin ? await mapTwinOf(pictures, style.id) : null;
     const styleRef = twin ?? (style?.hasReference ? (await loadReferences(pictures, [style.id]))[0] ?? null : null);
     const prompt = planPaintPrompt({ plan: input.plan, styleWords: styleTextFor(board, snapshot.settings.values.visualStyle) || undefined, palette: paletteWords(look?.palette), styleImage: !!styleRef });
+    const planRecord = planRecordOf(input.plan);
+    const twoHands = { map: { scale: ref.scale, anchorId: ref.anchorId, key }, sketchPath: input.sketchPath, plan: { theme: input.plan.theme, size: input.plan.size }, styleImage: twin ? "map" : styleRef ? "landscape" : null, planRecord };
+    // MASK_COMPOSITE_1 Part 2: a plan that changed in a part edits the town's last painting there; else painted whole
+    if (await editPlanMap(pictures, board.pictures, { campaignId, ref, key, baseId, plan: input.plan, planRecord, timeline: snapshot.timeline, shot: { twoHands }, started, waitedMs })) return;
     await createPictureRow(pictures, { id: baseId, kind: "anchor", subjectKind: "location", subjectId: input.subjectId, composition: "region", timeline: snapshot.timeline, tier: "quality", trigger: "manual",
       model: PLAN_PAINTER.model, styleVersionId: style?.id ?? null, prompt, referenceIds: styleRef && style ? [style.id] : [],
-      shot: { twoHands: { map: { scale: ref.scale, anchorId: ref.anchorId, key }, sketchPath: input.sketchPath, plan: { theme: input.plan.theme, size: input.plan.size }, styleImage: twin ? "map" : styleRef ? "landscape" : null } } });
+      shot: { twoHands } });
     created = true;
     await updatePictureRow(pictures, { id: baseId, status: "generating" });
     const result = await paintTownPlan(process.env.FAL_KEY ?? "", { plan: input.plan, style: styleRef, prompt });
@@ -524,6 +536,48 @@ async function paintPlanMap(campaignId: string, input: { ref: MapRef; key: strin
     log("town_plan_paint", { campaignId, map: mapRefKey(ref), key, ok: false, ms: Date.now() - started, waitedMs, error: reason });
   } finally {
     paintDone();
+  }
+}
+
+/** MASK_COMPOSITE_1 Part 2: the words of a plan edit (the mask and the new plan's render carry the where and the what). */
+export const PLAN_EDIT_WORDS = "the town's plan changed here: paint the new plot, street or ground as the new plan shows it, in the painting's own style, roofs and ground matching what is round it.";
+export const PLAN_EDIT_EXTRA = "Image 3 is the town's new street plan, seen from straight above like the painting: inside the magenta area paint exactly what image 3 has there — its streets, plots and water.";
+/** The town's last painting over a plan whose record is on its row (the newest ready one, a PNG), when the new plan
+ * changed in a part (town-plan-edit.ts `editable`): edited by the changed tiles through the composite (Seedream 5.5, the
+ * plan painter's brushwork, with the new plan's render as image 3) into this key's base row — a revision of the old row,
+ * which stays as it was —, the composite gated by the drift check as a whole painting is. True when the edit was asked
+ * (the row is ready, or failed with its reason and cost: the plan's render stays, as after any failed painting); false
+ * when there is nothing to edit from, or the edit could not be asked — then the plan is painted whole. */
+async function editPlanMap(pictures: PicturesContext, rows: readonly PublicPicture[], input: { campaignId: string; ref: MapRef; key: string; baseId: string; plan: TownPlan; planRecord: PlanRecord;
+  timeline: Timeline; shot: Record<string, unknown>; started: number; waitedMs: number }): Promise<boolean> {
+  const { ref, key } = input;
+  const earlier = rows.filter((row) => row.status === "ready" && !row.hidden && row.id !== input.baseId && row.subjectKind === "location" && row.composition === "region" && row.model === PLAN_PAINTER.model)
+    .sort((a, b) => (b.readyAt ?? b.createdAt).localeCompare(a.readyAt ?? a.createdAt)).slice(0, 6);
+  let previous: { id: string; record: PlanRecord } | null = null;
+  for (const row of earlier) {
+    const full = await pictureOrNull(pictures, row.id).catch(() => null);
+    const hands = full && isRecord(full.shot) && isRecord(full.shot.twoHands) ? full.shot.twoHands : null;
+    if (!full || !hands || !isRecord(hands.map) || hands.map.scale !== "town" || hands.map.anchorId !== ref.anchorId || full.contentType !== "image/png") continue;
+    const record = parsePlanRecord(hands.planRecord);
+    if (record) { previous = { id: row.id, record }; break; }
+  }
+  if (!previous) return false;
+  const edit = planEditMask(previous.record, input.planRecord, PLAN_PAINTER.px);
+  if (!editable(edit)) return false;
+  const structure = planStructure(input.plan);
+  try {
+    const result = await editPictureByMask(pictures, previous.id, encodePng(edit.mask), PLAN_EDIT_WORDS, { model: "seedream55", apiKey: process.env.FAL_KEY ?? "",
+      row: { id: input.baseId, timeline: input.timeline, shot: input.shot }, extraReferences: [{ bytes: structure.png, contentType: "image/png" }], extra: PLAN_EDIT_EXTRA,
+      accept: (image) => { const drift = planDrift(input.plan, image); if (!drift.pass) throw new Error(driftReason(drift)); } });
+    if (result.status === "unchanged") return false;
+    log("town_plan_paint", { campaignId: input.campaignId, map: mapRefKey(ref), key, pictureId: input.baseId, ok: result.status === "ready", edit: true, revisionOf: previous.id,
+      ms: Date.now() - input.started, waitedMs: input.waitedMs, costUsdMicros: result.priceUsdMicros, tiles: { changed: edit.changedTiles, masked: edit.maskTiles }, lots: edit.lots,
+      ...(result.status === "ready" ? { agreement: result.report.candidateAgreement, seam: result.seam } : { error: result.error }) });
+    return true;
+  } catch (error) {
+    // the edit could not be asked (the old painting is not a PNG of the plan's size): painted whole
+    log("town_plan_edit_skipped", { campaignId: input.campaignId, map: mapRefKey(ref), key, revisionOf: previous.id, error: reasonOf(error) });
+    return false;
   }
 }
 

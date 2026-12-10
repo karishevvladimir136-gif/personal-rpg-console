@@ -36,7 +36,8 @@ export type SurfaceView = { kind: "battle" } | { kind: "place"; locationId: stri
 export type SurfaceGrade = { saturation: number; value: number; strength: number };
 /** The campaign style's numbers the builders read (use-style-look.ts reads them from `/api/place/look`). */
 export type SurfaceLook = Pick<StyleLook, "palette" | "saturation" | "value"> | null;
-export type SurfacePainting = { url: string; width: number; height: number };
+/** `seam`: MASK_COMPOSITE_1 — a mask edit whose edge may show a seam (one small line under the map). */
+export type SurfacePainting = { url: string; width: number; height: number; seam?: boolean };
 export const DEFAULT_GRADE_STRENGTH = 0.6;
 /** The grade from the stored reference stats: null without them (no grade); the strength from Settings (default 0.6). */
 export function gradeOf(look: SurfaceLook | undefined, gradeStrength?: number): SurfaceGrade | null {

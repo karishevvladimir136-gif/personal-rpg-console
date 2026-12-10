@@ -9,6 +9,7 @@ import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, falModel, generateFalImage, isContentR
 import { generateOpenAIImage, type OpenAIImageModelId } from "./openai-image.ts";
 import { isOpenAIPictureModel, maxReferencesFor, parsePicture, pictureSizeFor, type PictureComposition, type PictureSubjectKind, type PictureTier, type PictureTrigger, type PublicPicture } from "./pictures.ts";
 import { composedSizeOf } from "./composer.ts";
+import { tokenEdge, type TokenEdgeReport } from "../pictures/token-edge.ts";
 
 export type PictureRpcAction = "read" | "settings.save" | "style.save" | "style.activate" | "style.clear" | "picture.create" | "picture.update" | "picture.hide" | "picture.private" | "style.private" | "picture.brief" | "profile.save" | "picture.review";
 export type PictureJobContext = {
@@ -98,8 +99,13 @@ export type PictureJobOptions = {
   extraCostUsdMicros?: number;
   fetcher?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
+  /** MASK_COMPOSITE_1 Part 2: a token cut-out's edge — «pixel» (the default): alpha binarised (a keyed ground cut by its
+   * measured key first) and the figure scaled to the token's size by a whole factor (token-edge.ts); «model»: the old
+   * path, the model's PNG as it came (kept for the comparison; the server's RPG_TOKEN_EDGE=model). */
+  tokenEdge?: "pixel" | "model";
 };
-type Drawn = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "image/webp"; width: number; height: number; model: string; endpoint: string; requestId: string | null; priceUsdMicros: number; elapsedMs: number };
+type Drawn = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "image/webp"; width: number; height: number; model: string; endpoint: string; requestId: string | null; priceUsdMicros: number; elapsedMs: number;
+  edge?: TokenEdgeReport };
 
 /** One request to whichever provider serves the model: fal's queue or OpenAI's images API. The
  * price comes back with the picture (fal at its list price, OpenAI from the reply's usage), so the
@@ -123,7 +129,9 @@ async function draw(model: string, prompt: string, composition: PictureCompositi
     model: model as FalImageModelId, prompt, size, format: cutOut ? "png" : "jpeg", references: references.slice(0, maxReferencesFor(model)), ...(cutOut ? { transparent: true } : {}),
     ...(model === "fal-ai/flux-2-pro" && (composition === "portrait" || composition === "figure") ? { safetyTolerance: "4" as const } : {}),
   }, { fetcher: options.fetcher, sleep: options.sleep });
-  return result;
+  // MASK_COMPOSITE_1 Part 2: the cut-out's edge (binarised alpha, whole-factor scaling); unreadable or empty: as it came
+  const edged = cutOut && options.tokenEdge !== "model" && result.contentType === "image/png" ? tokenEdge(result.bytes) : null;
+  return edged ? { ...result, bytes: edged.png, width: edged.width, height: edged.height, edge: edged.report } : result;
 }
 
 /** The ladder after a content refusal: one softened re-submit on the same model, then — bounded, a third
@@ -168,7 +176,8 @@ export async function runPictureJob(ctx: PictureJobContext, pictureId: string, o
       output: { storagePath, contentType: result.contentType, width: result.width, height: result.height, bytes: result.bytes.byteLength, sha256: ctx.sha256(result.bytes) },
       costUsdMicros, ...(result.requestId ? { requestId: result.requestId } : {}), elapsedMs: Date.now() - started, model: result.model,
     });
-    log("picture_ready", { campaignId: ctx.campaignId, pictureId, kind: picture.kind, model: result.model, endpoint: result.endpoint, references: references.length, ms: Date.now() - started, providerMs: result.elapsedMs, costUsdMicros });
+    log("picture_ready", { campaignId: ctx.campaignId, pictureId, kind: picture.kind, model: result.model, endpoint: result.endpoint, references: references.length, ms: Date.now() - started, providerMs: result.elapsedMs, costUsdMicros,
+      ...(result.edge ? { tokenEdge: { way: result.edge.way, partialBefore: result.edge.before.partial, factor: result.edge.factor, size: result.edge.size } } : {}) });
     return ready;
   } catch (error) {
     const code = (error as { code?: string })?.code ?? "failed";

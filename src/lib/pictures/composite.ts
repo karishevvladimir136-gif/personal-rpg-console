@@ -22,6 +22,9 @@ export const AGREEMENT_FLOOR = 0.6;
 export const SEAM_WARNING = "the model repainted the protected area; a seam at the mask's edge is likely";
 export const EMPTY_MASK_WARNING = "the mask is empty: the output is the source";
 export const FULL_MASK_WARNING = "the mask covers the whole picture: nothing is protected";
+/** The one small line under an edited picture whose model repainted the protected area (agreement under the floor). Here,
+ * not in picture-edit.ts, so a client component can show it without the server's codec. */
+export const SEAM_LINE = { en: "the edge may show a seam — redo?", ru: "на краю может быть шов — перерисовать?" } as const;
 
 export type CompositeErrorCode = "geometry_mismatch" | "mask_mismatch" | "protected_changed" | "invalid_image";
 export class CompositeError extends Error {
