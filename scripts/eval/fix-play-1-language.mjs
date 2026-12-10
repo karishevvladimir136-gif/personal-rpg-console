@@ -33,7 +33,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import path from "node:path";
 import { loopCampaign } from "../../tests/dm-loop-fixture.mjs";
-import { runCampaignTurn, resumeCampaignTurn } from "../../src/lib/gameplay/dm-loop/two-pass/index.ts";
+import { runCampaignTurn, resumeCampaignTurn, LEDGER_OPEN, LEDGER_CLOSE } from "../../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { createScriptedDmModel } from "../../src/lib/gameplay/dm-loop/scripted-model.ts";
 import { checkRollsTold } from "../../src/lib/gameplay/dm-loop/roll-check.ts";
 import { anthropicApiKey } from "../../src/lib/server/anthropic-endpoint.ts";
@@ -83,7 +83,17 @@ const VARIANTS = {
   bp: { what: "b′: the voice layer off and speech dropped from the Character Models", source: { voiceLayerOff: true, promptVariant: { ...LEGACY, speechProfilesOff: true, characterSpeechOff: true } } },
   e: { what: "the lean layer: one ≈ 60-word instruction in place of the register and voice blocks", source: () => ({ promptVariant: { registerAndVoice: variantE(), characterSpeechOff: false } }) },
   ea: { what: "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default" },
+  // DM_PROMPT_DIET_1 Part C: the P6 page (the diet runs on the split's writer) with the layer variants L0–L3, stored in the
+  // campaign's DM settings as the app stores them; the writer and the bookkeeper are Opus 5.5 at high (the owner's pin).
+  p6l0: { what: "P6 page, L0: the merged lean layer", split: true, dmOptions: { dietPage: "P6", dietLayer: "L0" } },
+  p6l1: { what: "P6 page, L1: the DIET lines (each 12 words or fewer)", split: true, dmOptions: { dietPage: "P6", dietLayer: "L1" } },
+  p6l2: { what: "P6 page, L2: LANGUAGE_PROBE_2 (g), the rules only", split: true, dmOptions: { dietPage: "P6", dietLayer: "L2" } },
+  p6l3: { what: "P6 page, L3: (k), (e) in F&F's shape", split: true, dmOptions: { dietPage: "P6", dietLayer: "L3" } },
 };
+// DM_PROMPT_DIET_1 Part C: `--writer-only` — the bookkeeper is a scripted stand-in that only closes the turn (the layer is the
+// writer's; the measurement pays for the writer alone).
+const writerOnly = args.includes("--writer-only");
+const SPLIT_OPUS = { writer: { providerId: "anthropic", modelId: "claude-opus-5-5", reasoning: "high" }, bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", reasoning: "high" } };
 
 // ---- the synthetic campaign: a river port of the 1840s (nothing from any published adventure or the owner's game) ----
 const EXAMPLE = {
@@ -178,14 +188,23 @@ for (const variantId of variants) {
           !(step.untold && row.call.name === "finish_turn" && /^The roll's outcome is not told/u.test(row.result.reason ?? "")));
         if (refused.length) throw new Error(`setup ${name}: call refused: ${JSON.stringify(refused.map((row) => [row.call.name, row.result.reason]))}`);
       }
+      if (variant.split || variant.dmOptions) {
+        const current = await c.settings.read();
+        await c.settings.save({ expectedRevision: current.revision, runtime: current.runtime, dmTurn: current.dmTurn, depth: current.depth, limits: current.limits,
+          split: variant.split ? SPLIT_OPUS : current.split, options: { ...(current.options ?? {}), ...(variant.dmOptions ?? {}) } });
+      }
       const settings = await c.settings.read();
       record.settings = { runtime: settings.runtime, dmTurn: settings.dmTurn, split: settings.split ? { writer: settings.split.writer, bookkeeper: settings.split.bookkeeper } : null,
-        narration: settings.options?.narration ?? "plain", rollCheck: rollCheckOn ? "app" : "off" };
+        narration: settings.options?.narration ?? "plain", rollCheck: rollCheckOn ? "app" : "off",
+        ...(settings.options?.dietPage ? { dietPage: settings.options.dietPage, dietLayer: settings.options.dietLayer ?? "L0", writerOnly } : {}) };
       // `--dry --answer`: the stand-in ends the measured turn on the hero's check and tells the outcome after the click
       const stand = createScriptedDmModel(dry && answerAsks ? [
         { text: "You crouch at the gap with the lantern.", toolCalls: [{ name: "ask_check", arguments: { actorRef: c.hero, kind: "skill", skill: "Investigation",
           reason: "Investigation: read the gap and the knot", difficulty: "normal" } }] },
-        { text: "The stand-in DM tells what the roll found.", toolCalls: [finish()] }] : [{ text: "The stand-in DM nods.", toolCalls: [finish()] }]);
+        { text: "The stand-in DM tells what the roll found.", toolCalls: [finish()] }] : variant.split
+        // the split's stand-ins (one scripted model serves both passes in turn): the writer's narration and ledger, then the bookkeeper's close
+        ? [{ text: `The stand-in DM nods.\n\n${LEDGER_OPEN}\nnothing\n${LEDGER_CLOSE}`, toolCalls: [] }, { text: "", toolCalls: [finish()] }]
+        : [{ text: "The stand-in DM nods.", toolCalls: [finish()] }]);
       // the first request's system text, kept only as a fingerprint of which blocks the variant sent (never the text)
       let firstSystem = null;
       let dumpAs = variantId;
@@ -203,7 +222,7 @@ for (const variantId of variants) {
         const claimed = await deps.store.claim(...rest);
         return claimed ? { ...claimed, source: { ...claimed.source, ...extra } } : claimed;
       } } });
-      const depsOf = async () => varied(await c.deps(stand, { model, bookkeeperModel: (selection) => (dry ? stand : createDmModel(selection)), split: settings.split ?? null,
+      const depsOf = async () => varied(await c.deps(stand, { model, bookkeeperModel: (selection) => (dry ? stand : writerOnly ? createScriptedDmModel([finish(), finish(), finish(), finish()].map((call) => ({ text: "", toolCalls: [call] }))) : createDmModel(selection)), split: settings.split ?? null,
         rollCheck: rollCheckOn ? appRollCheck : noCheck }));
       const companionId = turn.companion ? (await c.state()).entities.find((row) => row.name === turn.companion)?.id ?? null : null;
       if (turn.companion && !companionId) throw new Error(`no ${turn.companion}`);

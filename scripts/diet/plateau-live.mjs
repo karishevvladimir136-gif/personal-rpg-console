@@ -24,6 +24,7 @@ import { estimateTokens } from "../../src/lib/gameplay/dm-loop/tokens.ts";
 import { askAnswerLine } from "../../src/lib/gameplay/asked-check.ts";
 import { parseCardState } from "../../src/lib/gameplay/dm-loop/turn-card.ts";
 import { plateauCampaign, plateauTruth, endSession, sourceOf, OPUS } from "./plateau-state.mjs";
+import { truthOfSource } from "./truth.mjs";
 
 const hook = registerHooks({ resolve(specifier, context, nextResolve) {
   return specifier === "server-only" ? { url: "data:text/javascript,export%20{}", shortCircuit: true } : nextResolve(specifier, context);
@@ -78,6 +79,7 @@ let requests = [];
 const seen = (phase, inner) => ({ providerId: inner.providerId, modelId: inner.modelId, stream(request) {
   const system = request.system.map((block) => block.text).join("\n\n");
   requests.push({ phase, system: estimateTokens(system), messages: estimateTokens(JSON.stringify(request.messages)), tools: request.toolset?.anthropic?.length ?? 0,
+    toolNames: (request.toolset?.anthropic ?? []).map((tool) => tool.name),
     blocks: request.system.map((block) => ({ tokens: estimateTokens(block.text), cache: block.cache ? block.ttl ?? "5m" : null, head: block.text.slice(0, 40) })),
     ...(requests.filter((row) => row.phase === phase).length === 0 ? { firstSystemText: phase === "writer" ? system : undefined } : {}) });
   return inner.stream(request);
@@ -113,6 +115,8 @@ for (const [index, step] of PLAYER.entries()) {
   if (!dry && spent + Math.max(projected, 0.6) > cap) { summary.stoppedBy = `the cap: $${spent.toFixed(4)} spent of $${cap}; the next turn projected at $${Math.max(projected, 0.6).toFixed(2)}`; break; }
   const rowsBefore = ledgerRows().length;
   requests = [];
+  // DM_PROMPT_DIET_1 Part C: the records' truth at the turn's start (the last column is counted against it and the truth file)
+  const truthAtStart = truthOfSource(await sourceOf(c));
   const played = await playLine(step.line, step.what);
   const { input, result, statuses, error } = played;
   const shown = await c.f.runtime(c.cid, "get", { operationId: input.operationId }).catch(() => null);
@@ -138,11 +142,11 @@ for (const [index, step] of PLAYER.entries()) {
   const spentRows = afterRows();
   const calls = requests.map((r, i) => {
     const u = spentRows[i]?.usage ?? null;
-    return { phase: r.phase, estimate: { system: r.system, messages: r.messages, total: r.system + r.messages }, tools: r.tools,
+    return { phase: r.phase, estimate: { system: r.system, messages: r.messages, total: r.system + r.messages }, tools: r.tools, toolNames: r.toolNames,
       provider: u ? { input: u.input_tokens ?? 0, cacheRead: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0, total: (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0),
         output: u.output_tokens ?? 0, thinking: u.output_tokens_details?.thinking_tokens ?? null } : null, usd: spentRows[i]?.usd ?? null };
   });
-  const turn = { n: index + 1, key: step.key, what: step.what, player: step.line, status: shown?.status ?? result?.status ?? null, statuses, error, failure: row?.failure ?? null,
+  const turn = { n: index + 1, key: step.key, what: step.what, player: step.line, truthAtStart, status: shown?.status ?? result?.status ?? null, statuses, error, failure: row?.failure ?? null,
     narration, words: words(narration), askedCheck: shown?.askedCheck ?? null, rollAnswer,
     checks: (shown?.checks ?? []).map((check) => ({ reason: check.reason, actor: check.actorName, total: check.total, dc: check.dc, success: check.success })),
     card, cardLines: card ? card.split("\n").slice(1).filter(Boolean) : [], receipts, diagnostics: (dm.diagnostics ?? []).map((d) => ({ kind: d.kind, ...(d.kind === "dossier_budget" ? { detail: d } : {}) })),
@@ -159,7 +163,8 @@ for (const [index, step] of PLAYER.entries()) {
   if (turn.n === 4 || turn.n === 8) {
     const spentNow = usd(ledgerRows());
     // the door's own reservation for the digest's request (its body at 2.4 bytes a token, the five-minute write price) and 8k output
-    const digestWorst = (await sourceOf(c).then((s) => JSON.stringify(s).length)) / 2.4 * 5e-6 + 0.16;
+    // (Part B's ≈98k-token request estimate ×1.6 real, at the five-minute write, plus the output allowance; the door reserves its own)
+    const digestWorst = Number(flag("--digest-worst", "1.2"));
     if (!dry && spentNow + Math.max(0.7, digestWorst) > cap) { summary.stoppedBy = `the cap before the session end after turn ${turn.n}: $${spentNow.toFixed(4)} of $${cap} (the digest's worst case $${digestWorst.toFixed(2)})`; break; }
     const before = await sourceOf(c);
     const rowsAt = ledgerRows().length;

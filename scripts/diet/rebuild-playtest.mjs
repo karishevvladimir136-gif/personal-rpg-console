@@ -179,7 +179,7 @@ export async function measureTurn(c, known, n, extraDeps = {}) {
   const row = await c.row(input.operationId);
   const diagnostics = (row?.checkpoint?.dmLoop?.diagnostics ?? []).filter((d) => d.kind === "dossier_budget");
   const refused = (row?.checkpoint?.dmLoop?.receipts ?? []).filter((r) => !r.result.ok).map((r) => `${r.call.name}: ${r.result.reason}`);
-  return { n, status: result.status, requests, diagnostics, refused };
+  return { n, status: result.status, requests, diagnostics, refused, operationId: input.operationId };
 }
 
 // ---- the block table (run as a script) ----
