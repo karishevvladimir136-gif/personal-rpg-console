@@ -59,6 +59,16 @@ export const PLAYER = [
   { key: "plan", what: "planning against the deadlines", line: "I sit with the map and think about the next days. What is due, and when, and what should we do first?" },
 ];
 
+/** DM_PROMPT_DIET_1 item 9, the live check (≤ $2): four lines that show the facts table (a date question), a scene fold
+ * (a walk out of the drift: move_party, the scene closes, the bookkeeper writes its fold), the card, and a handle resolved
+ * (the bookkeeper's call on a person or a place by its short handle). `--script check`. */
+export const PLAYER_CHECK = [
+  { key: "dates", what: "a date question (the facts table)", line: "Before we go on, Edda: what day is it, and when is the willowbark due at the infirmary?" },
+  { key: "climb", what: "leaving the drift (move_party: the scene closes, its fold)", line: "We turn back and climb out of the drift to the mine head, into the daylight." },
+  { key: "talk", what: "a talk with a known person (a handle in the bookkeeper's calls)", line: "At the mine head I tell Corwin what we saw below and ask what he thinks we should do first." },
+  { key: "plan", what: "the card and the deadlines", line: "I look at the sky and count the hours left. What is due first, and can we make it?" },
+];
+
 const started = Date.now();
 const built = await plateauCampaign();
 const { c, hooks } = built;
@@ -110,7 +120,10 @@ const summary = { stage: dietPage || dietLayer ? "DM_PROMPT_DIET_1 Part C" : "DM
   door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)", settings: { runtime: settings.runtime, split: settings.split, depth: settings.depth, options: settings.options },
   cap, build: { refused: built.refused, seeding: built.seeding }, turns: [], sessionEnds: [] };
 let projected = Number(flag("--first", "1.3")); // the next turn's projected price: the first (cold) turn, then the dearest so far
-for (const [index, step] of PLAYER.entries()) {
+// `--turns N` plays the first N lines only (pnpm eval:dm plays three; no session end comes before the fourth)
+const lines = flag("--script", "plateau") === "check" ? PLAYER_CHECK : PLAYER;
+const maxTurns = Number(flag("--turns", String(lines.length)));
+for (const [index, step] of lines.slice(0, maxTurns).entries()) {
   const spent = usd(ledgerRows());
   if (!dry && spent + Math.max(projected, 0.6) > cap) { summary.stoppedBy = `the cap: $${spent.toFixed(4)} spent of $${cap}; the next turn projected at $${Math.max(projected, 0.6).toFixed(2)}`; break; }
   const rowsBefore = ledgerRows().length;
@@ -124,7 +137,16 @@ for (const [index, step] of PLAYER.entries()) {
   const dm = row?.checkpoint?.dmLoop ?? {};
   const receipts = (dm.receipts ?? []).map((receipt) => ({ name: receipt.call.name, action: receipt.call.arguments?.action ?? null, ok: receipt.result.ok,
     dm: receipt.result.ok ? receipt.result.summary : receipt.result.reason, player: receipt.result.ok ? receipt.result.player ?? null : null,
-    args: ["loot", "level", "note_world", "quest", "money", "combat", "dungeon"].includes(receipt.call.name) ? receipt.call.arguments : undefined }));
+    args: ["loot", "level", "note_world", "quest", "money", "combat", "dungeon", "move_party", "advance_time", "rest", "note_character"].includes(receipt.call.name) ? receipt.call.arguments : undefined }));
+  // DM_PROMPT_DIET_1 item 6: the calls the model wrote with a short handle in a reference field, and what the server made of them
+  const HANDLE = /^[pntise]\d+$/u, REF_KEY = /(Ref|Refs)$|^ref$|^refs$|^spotlight$/u;
+  const handleCalls = (dm.transcript ?? []).flatMap((entry) => (Array.isArray(entry.toolCalls) ? entry.toolCalls : [])).flatMap((call) => {
+    let raw; try { raw = typeof call.arguments === "string" ? JSON.parse(call.arguments) : call.arguments ?? {}; } catch { raw = {}; }
+    const refs = Object.entries(raw ?? {}).filter(([key, value]) => REF_KEY.test(key) && [value].flat().some((v) => typeof v === "string" && HANDLE.test(v)));
+    if (!refs.length) return [];
+    const receipt = (dm.receipts ?? []).find((r) => r.call.id === call.id);
+    return [{ name: call.name, handles: Object.fromEntries(refs), resolved: receipt ? Object.fromEntries(refs.map(([key]) => [key, receipt.call.arguments?.[key] ?? null])) : null, ok: receipt?.result.ok ?? null }];
+  });
   const firstWriter = requests.find((r) => r.phase === "writer");
   const card = firstWriter?.firstSystemText ? cardOf(firstWriter.firstSystemText) : null;
   const narration = shown?.narration ?? row?.narration ?? "";
@@ -149,7 +171,7 @@ for (const [index, step] of PLAYER.entries()) {
   const turn = { n: index + 1, key: step.key, what: step.what, player: step.line, truthAtStart, status: shown?.status ?? result?.status ?? null, statuses, error, failure: row?.failure ?? null,
     narration, words: words(narration), askedCheck: shown?.askedCheck ?? null, rollAnswer,
     checks: (shown?.checks ?? []).map((check) => ({ reason: check.reason, actor: check.actorName, total: check.total, dc: check.dc, success: check.success })),
-    card, cardLines: card ? card.split("\n").slice(1).filter(Boolean) : [], receipts, diagnostics: (dm.diagnostics ?? []).map((d) => ({ kind: d.kind, ...(d.kind === "dossier_budget" ? { detail: d } : {}) })),
+    card, cardLines: card ? card.split("\n").slice(1).filter(Boolean) : [], receipts, handleCalls, diagnostics: (dm.diagnostics ?? []).map((d) => ({ kind: d.kind, ...(d.kind === "dossier_budget" ? { detail: d } : {}) })),
     writerBlocks: firstWriter?.blocks ?? [], calls,
     usage: { requests: spentRows.length, usd: Number(usd(spentRows).toFixed(6)), refused: spentRows.filter((r) => r.refused).map((r) => r.refused) } };
   turn.queueAfter = parseCardState({ fact: (await c.f.one("select contents->'fact' fact from rpg_private.dm_state where campaign_id=$1", [c.cid]))?.fact ?? {} });
@@ -160,7 +182,7 @@ for (const [index, step] of PLAYER.entries()) {
     `calls ${calls.map((k) => `${k.phase[0]}:${k.estimate.total}${k.provider ? `/${k.provider.total}` : ""}`).join(" ")}; $${turn.usage.usd}${rollAnswer ? `; roll answered: ${rollAnswer.status}` : ""}${error ? ` ERROR ${error.slice(0, 300)}` : ""}`);
   if (error || !["committed"].includes(turn.status)) { summary.stoppedBy = `turn ${turn.n}: ${turn.status ?? "error"}`; break; }
   // «Закончить сессию» after turns 4 and 8
-  if (turn.n === 4 || turn.n === 8) {
+  if (lines === PLAYER && (turn.n === 4 || turn.n === 8)) {
     const spentNow = usd(ledgerRows());
     // the door's own reservation for the digest's request (its body at 2.4 bytes a token, the five-minute write price) and 8k output
     // (Part B's ≈98k-token request estimate ×1.6 real, at the five-minute write, plus the output allowance; the door reserves its own)

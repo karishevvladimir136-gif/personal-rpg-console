@@ -85,6 +85,7 @@ const VARIANTS = {
   ea: { what: "(e) as adopted (MERGE_ROUND_2 decision 1): the lean layer, speech out of the Character Models — the app's default" },
   // DM_PROMPT_DIET_1 Part C: the P6 page (the diet runs on the split's writer) with the layer variants L0–L3, stored in the
   // campaign's DM settings as the app stores them; the writer and the bookkeeper are Opus 5.5 at high (the owner's pin).
+  app: { what: "the app's default page and layer on the split (pnpm eval:dm)", split: true, dmOptions: {} },
   p6l0: { what: "P6 page, L0: the merged lean layer", split: true, dmOptions: { dietPage: "P6", dietLayer: "L0" } },
   p6l1: { what: "P6 page, L1: the DIET lines (each 12 words or fewer)", split: true, dmOptions: { dietPage: "P6", dietLayer: "L1" } },
   p6l2: { what: "P6 page, L2: LANGUAGE_PROBE_2 (g), the rules only", split: true, dmOptions: { dietPage: "P6", dietLayer: "L2" } },
