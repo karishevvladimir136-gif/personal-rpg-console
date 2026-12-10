@@ -1,0 +1,1957 @@
+{
+ "source": "docs/runs/playtest-model-1/tally.json (haiku.speechFragments, haiku.dialect, haiku.narrationFragments) and docs/runs/playtest-model-1/turns/NN.json (dm.narration)",
+ "totals": {
+  "fragments": 74,
+  "dialect": 61,
+  "narrationFragments": 10
+ },
+ "genders": {
+  "Dunne Harrow": "m",
+  "Wenna Corr": "f",
+  "Osric Pell": "m",
+  "Wharf boy": "m",
+  "Nell Ashby": "m",
+  "The poleman of the unlit lighter": "m",
+  "The senior clerk in the dark coat": "m",
+  "The tall woman at Thorley's barn door": "f",
+  "Aubrey Kell": null,
+  "Marten Blythe": null,
+  "The carter on the Pit Road": "m",
+  "Wat Hebden": "m",
+  "The shepherd on the slope": "m",
+  "The tall woman in Thorley's yard": "f",
+  "Bet Thorley": "f",
+  "The tallyman at the adit": "m",
+  "Ezra Platt": "m",
+  "The three lantern men from the house": null
+ },
+ "bySpeaker": [
+  {
+   "speaker": "Osric Pell",
+   "fragments": 31,
+   "ownWords": 11,
+   "dialect": 8,
+   "turnsSpoke": 11,
+   "lines": 51,
+   "fragmentsPerSpeakingTurn": 2.82,
+   "dialectPerSpeakingTurn": 0.73
+  },
+  {
+   "speaker": "Dunne Harrow",
+   "fragments": 20,
+   "ownWords": 20,
+   "dialect": 13,
+   "turnsSpoke": 19,
+   "lines": 63,
+   "fragmentsPerSpeakingTurn": 1.05,
+   "dialectPerSpeakingTurn": 0.68
+  },
+  {
+   "speaker": "Bet Thorley",
+   "fragments": 9,
+   "ownWords": 9,
+   "dialect": 13,
+   "turnsSpoke": 3,
+   "lines": 18,
+   "fragmentsPerSpeakingTurn": 3,
+   "dialectPerSpeakingTurn": 4.33
+  },
+  {
+   "speaker": "Nell Ashby",
+   "fragments": 9,
+   "ownWords": 9,
+   "dialect": 6,
+   "turnsSpoke": 6,
+   "lines": 24,
+   "fragmentsPerSpeakingTurn": 1.5,
+   "dialectPerSpeakingTurn": 1
+  },
+  {
+   "speaker": "Wat Hebden",
+   "fragments": 3,
+   "ownWords": 3,
+   "dialect": 8,
+   "turnsSpoke": 2,
+   "lines": 10,
+   "fragmentsPerSpeakingTurn": 1.5,
+   "dialectPerSpeakingTurn": 4
+  },
+  {
+   "speaker": "narrator",
+   "fragments": 0,
+   "ownWords": 0,
+   "dialect": 11,
+   "turnsSpoke": 0,
+   "lines": 0,
+   "fragmentsPerSpeakingTurn": null,
+   "dialectPerSpeakingTurn": null
+  },
+  {
+   "speaker": "Ezra Platt",
+   "fragments": 2,
+   "ownWords": 2,
+   "dialect": 2,
+   "turnsSpoke": 3,
+   "lines": 15,
+   "fragmentsPerSpeakingTurn": 0.67,
+   "dialectPerSpeakingTurn": 0.67
+  }
+ ],
+ "byPlace": [
+  {
+   "place": "Berth Eleven, main wharf",
+   "turns": 19,
+   "fragments": 21,
+   "dialect": 20
+  },
+  {
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "turns": 10,
+   "fragments": 31,
+   "dialect": 9
+  },
+  {
+   "place": "Pit Road",
+   "turns": 6,
+   "fragments": 11,
+   "dialect": 13
+  },
+  {
+   "place": "Thorley's farm",
+   "turns": 2,
+   "fragments": 6,
+   "dialect": 13
+  },
+  {
+   "place": "The lower dump",
+   "turns": 3,
+   "fragments": 2,
+   "dialect": 3
+  },
+  {
+   "place": "The Office Steps",
+   "turns": 4,
+   "fragments": 2,
+   "dialect": 0
+  },
+  {
+   "place": "Gallow Pit",
+   "turns": 2,
+   "fragments": 0,
+   "dialect": 2
+  },
+  {
+   "place": "The drowned level",
+   "turns": 1,
+   "fragments": 1,
+   "dialect": 1
+  },
+  {
+   "place": "The old engine shaft",
+   "turns": 1,
+   "fragments": 0,
+   "dialect": 0
+  }
+ ],
+ "marks": [
+  {
+   "turn": 1,
+   "kind": "fragment",
+   "quote": "Osric Pell, second clerk of the Office.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; tag after: «He» → a name inside the line",
+   "readAloud": false,
+   "line": "Pell. Osric Pell, second clerk of the Office."
+  },
+  {
+   "turn": 1,
+   "kind": "fragment",
+   "quote": "Berth eleven, main wharf.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; tag after: «He» → last turn's male speaker",
+   "readAloud": true,
+   "line": "Patient Ann. Berth eleven, main wharf. Owners Corr and Corr, equal shares."
+  },
+  {
+   "turn": 1,
+   "kind": "fragment",
+   "quote": "Owners Corr and Corr, equal shares.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; tag after: «He» → last turn's male speaker",
+   "readAloud": true,
+   "line": "Patient Ann. Berth eleven, main wharf. Owners Corr and Corr, equal shares."
+  },
+  {
+   "turn": 1,
+   "kind": "fragment",
+   "quote": "Four shillings for the month.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last turn's male speaker",
+   "readAloud": true,
+   "line": "Four shillings for the month. Nothing paid. Due at month's end, which is four days from tonight."
+  },
+  {
+   "turn": 1,
+   "kind": "fragment",
+   "quote": "Nothing paid.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last turn's male speaker",
+   "readAloud": true,
+   "line": "Four shillings for the month. Nothing paid. Due at month's end, which is four days from tonight."
+  },
+  {
+   "turn": 1,
+   "kind": "fragment",
+   "quote": "Due at month's end, which is four days from tonight.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last turn's male speaker",
+   "readAloud": true,
+   "line": "Four shillings for the month. Nothing paid. Due at month's end, which is four days from tonight."
+  },
+  {
+   "turn": 1,
+   "kind": "dialect",
+   "quote": "the chain goes on the morning after",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last turn's male speaker",
+   "readAloud": false,
+   "line": "The Office takes part payment. I write it against the berth and give you a receipt. The rest is still due on the day. If the full sum is not paid, the chain goe"
+  },
+  {
+   "turn": 1,
+   "kind": "dialect",
+   "quote": "Four shillings for the month",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last turn's male speaker",
+   "readAloud": true,
+   "line": "Four shillings for the month. Nothing paid. Due at month's end, which is four days from tonight."
+  },
+  {
+   "turn": 2,
+   "kind": "fragment",
+   "quote": "Nothing paid.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": true,
+   "line": "If you pay nothing tonight, the line stays as it is. *Nothing paid.*"
+  },
+  {
+   "turn": 3,
+   "kind": "dialect",
+   "quote": "the ninth hour",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I am at the counter alone until the ninth hour. After that the senior clerks are in, and the Tollmaster."
+  },
+  {
+   "turn": 3,
+   "kind": "dialect",
+   "quote": "the morning bell",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "The Office is shut, Mistress Corr. The line stays as it is written. The counter opens again at the morning bell."
+  },
+  {
+   "turn": 4,
+   "kind": "fragment",
+   "quote": "The morning bell, Mistress Corr,",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "The morning bell, Mistress Corr,"
+  },
+  {
+   "turn": 5,
+   "kind": "fragment",
+   "quote": "Nell Ashby.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Nell Ashby."
+  },
+  {
+   "turn": 5,
+   "kind": "fragment",
+   "quote": "A penny a day.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I mind ropes. That one's the Hesketts'. I check her lines at dark and at the morning bell, and I shout if anyone goes aboard who shouldn't. A penny a day."
+  },
+  {
+   "turn": 5,
+   "kind": "dialect",
+   "quote": "I mind ropes",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I mind ropes. That one's the Hesketts'. I check her lines at dark and at the morning bell, and I shout if anyone goes aboard who shouldn't. A penny a day."
+  },
+  {
+   "turn": 6,
+   "kind": "fragment",
+   "quote": "Dark and morning bell, same as the Hesketts'.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Done. Dark and morning bell, same as the Hesketts'."
+  },
+  {
+   "turn": 6,
+   "kind": "fragment",
+   "quote": "Loaded, low in the water, after dark.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "But they come back down here. Loaded, low in the water, after dark. They tie up by the Office steps. Pell's gone home by then. By the morning bell they've gone "
+  },
+  {
+   "turn": 6,
+   "kind": "dialect",
+   "quote": "came off her at the bell",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I saw him go. It was a morning, about three weeks back. He came off her at the bell with a canvas bag on his shoulder and walked up the wharf toward the town. H"
+  },
+  {
+   "turn": 7,
+   "kind": "fragment",
+   "quote": "Two days back.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Two days back. Middle of the afternoon. Nobody was on her. The old man wasn't there either."
+  },
+  {
+   "turn": 7,
+   "kind": "fragment",
+   "quote": "Middle of the afternoon.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Two days back. Middle of the afternoon. Nobody was on her. The old man wasn't there either."
+  },
+  {
+   "turn": 7,
+   "kind": "dialect",
+   "quote": "Two days back",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Two days back. Middle of the afternoon. Nobody was on her. The old man wasn't there either."
+  },
+  {
+   "turn": 7,
+   "kind": "dialect",
+   "quote": "Middle of the afternoon",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Two days back. Middle of the afternoon. Nobody was on her. The old man wasn't there either."
+  },
+  {
+   "turn": 8,
+   "kind": "fragment",
+   "quote": "And no light on her.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "And no light on her."
+  },
+  {
+   "turn": 8,
+   "kind": "dialect",
+   "quote": "The lad talked a long while.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "The lad talked a long while. What did he tell you?"
+  },
+  {
+   "turn": 8,
+   "kind": "dialect",
+   "quote": "a long while",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "The lad talked a long while. What did he tell you?"
+  },
+  {
+   "turn": 9,
+   "kind": "dialect",
+   "quote": "near eight",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 10,
+   "kind": "fragment",
+   "quote": "\"Office man,\"",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "Office man,"
+  },
+  {
+   "turn": 10,
+   "kind": "fragment",
+   "quote": "One of the seniors.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "One of the seniors. I've seen him at the scale by day."
+  },
+  {
+   "turn": 11,
+   "kind": "dialect",
+   "quote": "I'll not",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I'll not give you a guess for your book."
+  },
+  {
+   "turn": 11,
+   "kind": "dialect",
+   "quote": "The lad's",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "The lad's on this wharf every day. He'll know what the seniors are called. Or Pell will, in the morning."
+  },
+  {
+   "turn": 13,
+   "kind": "dialect",
+   "quote": "By the light it is about eight",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 17,
+   "kind": "narration-fragment",
+   "quote": "Ellen Fenn.",
+   "speaker": "narrator",
+   "place": "The Office Steps",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 17,
+   "kind": "narration-fragment",
+   "quote": "Fenn mark, fish-hook in a ring.",
+   "speaker": "narrator",
+   "place": "The Office Steps",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 19,
+   "kind": "fragment",
+   "quote": "Thorley's,",
+   "speaker": "Dunne Harrow",
+   "place": "The Office Steps",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "Thorley's,"
+  },
+  {
+   "turn": 19,
+   "kind": "fragment",
+   "quote": "Wool farm.",
+   "speaker": "Dunne Harrow",
+   "place": "The Office Steps",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "Wool farm."
+  },
+  {
+   "turn": 20,
+   "kind": "dialect",
+   "quote": "the lad",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; last person acting before the line",
+   "readAloud": false,
+   "line": "Well? What's on her stern? And what did the lad tell you?"
+  },
+  {
+   "turn": 21,
+   "kind": "fragment",
+   "quote": "The Ellen Fenn",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "The Ellen Fenn,"
+  },
+  {
+   "turn": 21,
+   "kind": "fragment",
+   "quote": "And weighed after dark, with Pell gone home.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "And weighed after dark, with Pell gone home. A man weighs a cargo at night when he doesn't want the day clerks to see the weights."
+  },
+  {
+   "turn": 21,
+   "kind": "fragment",
+   "quote": "A big man in a Fellowship coat.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "A big man in a Fellowship coat. There's plenty in the Fellowship who are big, and I'll not give you a name I can't swear to."
+  },
+  {
+   "turn": 21,
+   "kind": "fragment",
+   "quote": "Sit and watch her out, or sleep and be at Pell's counter at the bell?",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "What do you mean to do, Wenna? Sit and watch her out, or sleep and be at Pell's counter at the bell?"
+  },
+  {
+   "turn": 21,
+   "kind": "dialect",
+   "quote": "I'll not",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "A big man in a Fellowship coat. There's plenty in the Fellowship who are big, and I'll not give you a name I can't swear to."
+  },
+  {
+   "turn": 21,
+   "kind": "dialect",
+   "quote": "Two days back",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Two days back, in the afternoon, I was up at the Lantern. I went asking after Tobin, whether any man there had seen him come down off the hill."
+  },
+  {
+   "turn": 22,
+   "kind": "fragment",
+   "quote": "Not later.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; last person acting before the line",
+   "readAloud": false,
+   "line": "Wake me when she's gone. Not later."
+  },
+  {
+   "turn": 22,
+   "kind": "dialect",
+   "quote": "By the stars",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 24,
+   "kind": "fragment",
+   "quote": "Grey dust on your hands and your shirt, and never any shine on it.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "But I'll tell you this now. I carried Gallow ore with your father, the last years they worked the top of the hill. It came down dull. Grey dust on your hands an"
+  },
+  {
+   "turn": 24,
+   "kind": "dialect",
+   "quote": "I'll not",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I don't know rock. I'll not tell you what's shining in it. But that boat had no lamp, and her name was covered. Her cargo was weighed after the day clerk went h"
+  },
+  {
+   "turn": 24,
+   "kind": "dialect",
+   "quote": "By the stars",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 24,
+   "kind": "narration-fragment",
+   "quote": "Downriver, under the middle arch, no lamp.",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 24,
+   "kind": "narration-fragment",
+   "quote": "Ellen Fenn sack — grey, white flecks that shine.",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 24,
+   "kind": "narration-fragment",
+   "quote": "Not like Gallow dust.",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 25,
+   "kind": "fragment",
+   "quote": "Bell's close,",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "Bell's close,"
+  },
+  {
+   "turn": 25,
+   "kind": "narration-fragment",
+   "quote": "Two round turns and two half hitches, the same as she left it, and the rope has not chafed at the edge.",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 26,
+   "kind": "fragment",
+   "quote": "Patient Ann.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": true,
+   "line": "Patient Ann. Berth eleven. Received of W. Corr, two shillings. Two shillings outstanding. Due at month's end."
+  },
+  {
+   "turn": 26,
+   "kind": "fragment",
+   "quote": "Berth eleven.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact, 2 of 2; action beat: «He» → last man named",
+   "readAloud": true,
+   "line": "Patient Ann. Berth eleven. Received of W. Corr, two shillings. Two shillings outstanding. Due at month's end."
+  },
+  {
+   "turn": 26,
+   "kind": "fragment",
+   "quote": "Received of W. Corr, two shillings.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": true,
+   "line": "Patient Ann. Berth eleven. Received of W. Corr, two shillings. Two shillings outstanding. Due at month's end."
+  },
+  {
+   "turn": 26,
+   "kind": "fragment",
+   "quote": "Two shillings outstanding.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": true,
+   "line": "Patient Ann. Berth eleven. Received of W. Corr, two shillings. Two shillings outstanding. Due at month's end."
+  },
+  {
+   "turn": 26,
+   "kind": "fragment",
+   "quote": "Due at month's end.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": true,
+   "line": "Patient Ann. Berth eleven. Received of W. Corr, two shillings. Two shillings outstanding. Due at month's end."
+  },
+  {
+   "turn": 26,
+   "kind": "fragment",
+   "quote": "Not from a boat, and not from those steps.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Bring me one sack of the Company's ore, Mistress Corr. Take it from the hill, as it comes out of the ground. Not from a boat, and not from those steps. I will w"
+  },
+  {
+   "turn": 27,
+   "kind": "fragment",
+   "quote": "Not on this counter.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; last person acting before the line",
+   "readAloud": false,
+   "line": "Put that in your coat, Mistress Corr. Not on this counter."
+  },
+  {
+   "turn": 27,
+   "kind": "fragment",
+   "quote": "Common lead.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Here is what I can tell you, because it is the rule. Company cargo comes to this Office declared as lead ore. Common lead. If a cargo carries silver, the Crown "
+  },
+  {
+   "turn": 27,
+   "kind": "fragment",
+   "quote": "Not one sack.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Not one sack."
+  },
+  {
+   "turn": 27,
+   "kind": "fragment",
+   "quote": "Last night, at the steps.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "Mistress Corr. Last night, at the steps. Did anyone see you?"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Your brother.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact, 1 of 3; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "Your brother."
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Broad, grey side-whiskers, a hard-brimmed hat, his own key.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Broad, grey side-whiskers, a hard-brimmed hat, his own key. That is Master Marten Blythe, senior tally clerk. He has had a key to this door for nineteen years. "
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Gallow Pit Company.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Men taken on.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Carter.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Advance paid, six shillings.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "And beneath it, in a later hand:",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Left the contract.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Advance owed, six shillings.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Board and tools owed, one shilling and four pence.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "fragment",
+   "quote": "Signed for the Company, A. Kell, agent.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "dialect",
+   "quote": "the Staithe",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 28,
+   "kind": "dialect",
+   "quote": "Advance owed, six shillings",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": true,
+   "line": "Gallow Pit Company. Men taken on. *T. Corr, of the Staithe. Carter. Advance paid, six shillings.* And beneath it, in a later hand: *Left the contract. Advance o"
+  },
+  {
+   "turn": 29,
+   "kind": "fragment",
+   "quote": "The morning of month's end, Mistress Corr.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "The morning of month's end, Mistress Corr. That is the day after tomorrow, not the morning after it. On the morning after it, the chain goes on."
+  },
+  {
+   "turn": 29,
+   "kind": "dialect",
+   "quote": "the ninth hour",
+   "speaker": "narrator",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 29,
+   "kind": "dialect",
+   "quote": "month's end",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact, 2 of 2; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "The morning of month's end, Mistress Corr. That is the day after tomorrow, not the morning after it. On the morning after it, the chain goes on."
+  },
+  {
+   "turn": 29,
+   "kind": "narration-fragment",
+   "quote": "Month's end.",
+   "speaker": "narrator",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact, 1 of 2; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 29,
+   "kind": "narration-fragment",
+   "quote": "Day after tomorrow.",
+   "speaker": "narrator",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact, 1 of 2; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 29,
+   "kind": "narration-fragment",
+   "quote": "Before the ninth hour.",
+   "speaker": "narrator",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 30,
+   "kind": "dialect",
+   "quote": "She is half paid.",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "The Office does not take names for a boat that is not under notice. The Patient Ann is not under notice. She is half paid."
+  },
+  {
+   "turn": 31,
+   "kind": "fragment",
+   "quote": "Before nine, Mistress Corr",
+   "speaker": "Osric Pell",
+   "place": "The Staithe Office, main wharf of Hollin Staithe",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "Before nine, Mistress Corr,"
+  },
+  {
+   "turn": 32,
+   "kind": "dialect",
+   "quote": "eleven days back",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 32,
+   "kind": "dialect",
+   "quote": "I'll not pretend I won't be",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "The road is a day up and a day down. If we go this morning, we're on the hill by dark. That gives us tomorrow up there, and then we walk down through the night "
+  },
+  {
+   "turn": 33,
+   "kind": "fragment",
+   "quote": "Long for a sling",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "Long for a sling,"
+  },
+  {
+   "turn": 33,
+   "kind": "fragment",
+   "quote": "Two men and a sack in the middle.",
+   "speaker": "Dunne Harrow",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "It'll ride steady, though. Two men and a sack in the middle."
+  },
+  {
+   "turn": 33,
+   "kind": "fragment",
+   "quote": "Tonight and tomorrow.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Tonight and tomorrow. That's dark and the bell, twice. Two pennies."
+  },
+  {
+   "turn": 33,
+   "kind": "fragment",
+   "quote": "Two pennies.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Tonight and tomorrow. That's dark and the bell, twice. Two pennies."
+  },
+  {
+   "turn": 33,
+   "kind": "dialect",
+   "quote": "I'll not look",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I'll not look, so it'll be true."
+  },
+  {
+   "turn": 33,
+   "kind": "dialect",
+   "quote": "That's dark and the bell, twice.",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Tonight and tomorrow. That's dark and the bell, twice. Two pennies."
+  },
+  {
+   "turn": 34,
+   "kind": "fragment",
+   "quote": "When you're back, then,",
+   "speaker": "Nell Ashby",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "When you're back, then,"
+  },
+  {
+   "turn": 34,
+   "kind": "dialect",
+   "quote": "yesterday night",
+   "speaker": "narrator",
+   "place": "Berth Eleven, main wharf",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 35,
+   "kind": "fragment",
+   "quote": "Out of Gallow Beck, down the bottom end.",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named; The carter on the Pit Road names themself here",
+   "readAloud": false,
+   "line": "Wat Hebden. Out of Gallow Beck, down the bottom end."
+  },
+  {
+   "turn": 35,
+   "kind": "dialect",
+   "quote": "I haul from the dump",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named; The carter on the Pit Road = Wat Hebden (names themself)",
+   "readAloud": false,
+   "line": "I don't live up there, mind. I haul from the dump to the Staithe by the load and I sleep at home. The men on the hill, I see them across the yard and that's all"
+  },
+  {
+   "turn": 35,
+   "kind": "dialect",
+   "quote": "eating dear",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named; The carter on the Pit Road = Wat Hebden (names themself)",
+   "readAloud": false,
+   "line": "I'll tell you one thing for nothing. If he's up there, he's eating dear. The Company keeps the only bread on the hill. A loaf costs three times what it costs in"
+  },
+  {
+   "turn": 35,
+   "kind": "dialect",
+   "quote": "There's forty or fifty of them",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named; The carter on the Pit Road = Wat Hebden (names themself)",
+   "readAloud": false,
+   "line": "I don't live up there, mind. I haul from the dump to the Staithe by the load and I sleep at home. The men on the hill, I see them across the yard and that's all"
+  },
+  {
+   "turn": 35,
+   "kind": "dialect",
+   "quote": "down the bottom end",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named; The carter on the Pit Road names themself here",
+   "readAloud": false,
+   "line": "Wat Hebden. Out of Gallow Beck, down the bottom end."
+  },
+  {
+   "turn": 35,
+   "kind": "dialect",
+   "quote": "I've a load to get down",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "I've a load to get down. Was there anything else?"
+  },
+  {
+   "turn": 35,
+   "kind": "dialect",
+   "quote": "mind",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named; The carter on the Pit Road = Wat Hebden (names themself)",
+   "readAloud": false,
+   "line": "I don't live up there, mind. I haul from the dump to the Staithe by the load and I sleep at home. The men on the hill, I see them across the yard and that's all"
+  },
+  {
+   "turn": 36,
+   "kind": "fragment",
+   "quote": "Short of men?",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Short of men? Underground. They're always short underground."
+  },
+  {
+   "turn": 36,
+   "kind": "fragment",
+   "quote": "Underground.",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact, 1 of 2; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Short of men? Underground. They're always short underground."
+  },
+  {
+   "turn": 36,
+   "kind": "fragment",
+   "quote": "And a stone warehouse with a new lock.",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "And a stone warehouse with a new lock. That's two places now that ore goes where a clerk can't see it."
+  },
+  {
+   "turn": 36,
+   "kind": "dialect",
+   "quote": "a name or two",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I load at the lower dump. It's down by the mouth of the adit. There's a board by the dump with the crews chalked on it. Every week there's a name or two rubbed "
+  },
+  {
+   "turn": 36,
+   "kind": "dialect",
+   "quote": "back her in",
+   "speaker": "Wat Hebden",
+   "place": "Pit Road",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "At the Staithe I set it down at the Company warehouse. It's the last one on Warehouse Row, the stone one with the new lock on the back door. The night watchman "
+  },
+  {
+   "turn": 37,
+   "kind": "fragment",
+   "quote": "Not much.",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Not much. About what you have."
+  },
+  {
+   "turn": 37,
+   "kind": "fragment",
+   "quote": "About what you have.",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Not much. About what you have."
+  },
+  {
+   "turn": 37,
+   "kind": "dialect",
+   "quote": "We'll not buy",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "We'll not buy at three times the price for two days. We can't."
+  },
+  {
+   "turn": 37,
+   "kind": "dialect",
+   "quote": "I'd not put our names",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "If they take you on up there, they feed you against your wages. That's how Wat's Company keeps its men. I'd not put our names on that paper to get fed."
+  },
+  {
+   "turn": 37,
+   "kind": "dialect",
+   "quote": "beck",
+   "speaker": "narrator",
+   "place": "Pit Road",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 38,
+   "kind": "fragment",
+   "quote": "Wool farm.",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "Wool farm. They sell to the pit, or they used to."
+  },
+  {
+   "turn": 38,
+   "kind": "fragment",
+   "quote": "Thorley's",
+   "speaker": "Dunne Harrow",
+   "place": "Pit Road",
+   "how": "exact; tag after: «he» → last man named",
+   "readAloud": false,
+   "line": "Thorley's,"
+  },
+  {
+   "turn": 39,
+   "kind": "fragment",
+   "quote": "\"Bet Thorley.\"",
+   "speaker": "Bet Thorley",
+   "place": "Pit Road",
+   "how": "exact; action beat: «She» → last woman named; the woman names themself here",
+   "readAloud": false,
+   "line": "Bet Thorley. It's my father's farm."
+  },
+  {
+   "turn": 39,
+   "kind": "fragment",
+   "quote": "\"Corr.\"",
+   "speaker": "Bet Thorley",
+   "place": "Pit Road",
+   "how": "exact, 1 of 3; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "Corr. There's a Corr boat on the main wharf. The Patient Ann. Old Corr built her himself, with a high sheer at the bow."
+  },
+  {
+   "turn": 39,
+   "kind": "fragment",
+   "quote": "\"The Patient Ann.\"",
+   "speaker": "Bet Thorley",
+   "place": "Pit Road",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "Corr. There's a Corr boat on the main wharf. The Patient Ann. Old Corr built her himself, with a high sheer at the bow."
+  },
+  {
+   "turn": 39,
+   "kind": "dialect",
+   "quote": "for walking",
+   "speaker": "Bet Thorley",
+   "place": "Pit Road",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "That's a lighter's pole. You don't carry that to a lead mine for walking."
+  },
+  {
+   "turn": 40,
+   "kind": "fragment",
+   "quote": "Two Thorley boats, carrying our wool and the other farms' wool down to the sea.",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "I piloted for my father. Two Thorley boats, carrying our wool and the other farms' wool down to the sea. Twelve years of it."
+  },
+  {
+   "turn": 40,
+   "kind": "fragment",
+   "quote": "Twelve years of it.",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "I piloted for my father. Two Thorley boats, carrying our wool and the other farms' wool down to the sea. Twelve years of it."
+  },
+  {
+   "turn": 40,
+   "kind": "fragment",
+   "quote": "About ten nights back.",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat («Bet says.»)",
+   "readAloud": false,
+   "line": "About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, "
+  },
+  {
+   "turn": 40,
+   "kind": "fragment",
+   "quote": "Half paid, and nobody working her.",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "Half paid, and nobody working her. When the fee's found, who takes the Patient Ann down the river?"
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "didn't look round",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat («Bet says.»)",
+   "readAloud": false,
+   "line": "About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, "
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "ten nights back",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat («Bet says.»)",
+   "readAloud": false,
+   "line": "About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, "
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "Two seasons back",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "Two seasons back the carrying went to another family. That family does the Company's carrying now. The boats were sold. So now I carry water."
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "Half paid, and nobody working her.",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "Half paid, and nobody working her. When the fee's found, who takes the Patient Ann down the river?"
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "the beck",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "I've never been down a pit. I can only tell you what the road shows me. The beck ran brown all my life. Since the spring it runs grey. The ewes won't drink from"
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "wet through",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat («Bet says.»)",
+   "readAloud": false,
+   "line": "About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, "
+  },
+  {
+   "turn": 41,
+   "kind": "fragment",
+   "quote": "Half the earnings until your brother's home.",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; tag after: «She» → last woman named",
+   "readAloud": false,
+   "line": "I'll take the bow. Half the earnings until your brother's home. When he's home, we talk again."
+  },
+  {
+   "turn": 41,
+   "kind": "fragment",
+   "quote": "For the road.",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "For the road. Don't buy the Company's bread."
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "I'll not say a word against that",
+   "speaker": "Dunne Harrow",
+   "place": "Thorley's farm",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "I watched her do it from the wharf. I'll not say a word against that."
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "I've not had cause to",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "I've not said that to a Corr before. I've not had cause to."
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "I've not said that to a Corr before",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "I've not said that to a Corr before. I've not had cause to."
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "He'd sooner pay a Corr boat than a Fenn one",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "My father sends forty bales down at shearing. He'd sooner pay a Corr boat than a Fenn one, so that's a season's carriage for the Ann. Send word when you're back"
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "a penny a ton less",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "They went to the Company's agent and offered to carry for a penny a ton less than anyone else on the river. The Fellowship let it stand. My father kept the boat"
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "a season's carriage",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; action beat: «She» → last woman named",
+   "readAloud": false,
+   "line": "My father sends forty bales down at shearing. He'd sooner pay a Corr boat than a Fenn one, so that's a season's carriage for the Ann. Send word when you're back"
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "Half the earnings until your brother's home",
+   "speaker": "Bet Thorley",
+   "place": "Thorley's farm",
+   "how": "exact; tag after: «She» → last woman named",
+   "readAloud": false,
+   "line": "I'll take the bow. Half the earnings until your brother's home. When he's home, we talk again."
+  },
+  {
+   "turn": 43,
+   "kind": "dialect",
+   "quote": "turns round",
+   "speaker": "narrator",
+   "place": "Gallow Pit",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 43,
+   "kind": "dialect",
+   "quote": "what are you after",
+   "speaker": "Ezra Platt",
+   "place": "Gallow Pit",
+   "how": "exact; inherited (no tag, no beat)",
+   "readAloud": false,
+   "line": "You're not on it. Are you here to be taken on, or what are you after?"
+  },
+  {
+   "turn": 44,
+   "kind": "fragment",
+   "quote": "Shillings and pence.",
+   "speaker": "Ezra Platt",
+   "place": "The lower dump",
+   "how": "exact; action beat: «He» → last man named; The tallyman at the adit = Ezra Platt (names themself)",
+   "readAloud": false,
+   "line": "The figures are what a man owes. Shillings and pence. They come down from the house and I chalk them up."
+  },
+  {
+   "turn": 45,
+   "kind": "fragment",
+   "quote": "Two of you,",
+   "speaker": "Ezra Platt",
+   "place": "The lower dump",
+   "how": "exact; tag after («Platt says»)",
+   "readAloud": false,
+   "line": "Two of you,"
+  },
+  {
+   "turn": 45,
+   "kind": "dialect",
+   "quote": "I'll not chalk you",
+   "speaker": "Ezra Platt",
+   "place": "The lower dump",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "I'll not chalk you. You're not a hand. The hands go down with the shift at ten."
+  },
+  {
+   "turn": 45,
+   "kind": "dialect",
+   "quote": "half past seven",
+   "speaker": "narrator",
+   "place": "The lower dump",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 46,
+   "kind": "dialect",
+   "quote": "half past seven",
+   "speaker": "narrator",
+   "place": "The lower dump",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 46,
+   "kind": "narration-fragment",
+   "quote": "IN, and four strokes under it.",
+   "speaker": "narrator",
+   "place": "The lower dump",
+   "how": "exact; outside speech",
+   "readAloud": false,
+   "line": null
+  },
+  {
+   "turn": 48,
+   "kind": "fragment",
+   "quote": "One at a time here too.",
+   "speaker": "Dunne Harrow",
+   "place": "The drowned level",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "This is narrower than the tunnel. One at a time here too."
+  },
+  {
+   "turn": 48,
+   "kind": "dialect",
+   "quote": "same as we did",
+   "speaker": "Dunne Harrow",
+   "place": "The drowned level",
+   "how": "exact; action beat: «He» → last man named",
+   "readAloud": false,
+   "line": "They'll be at the foot in a minute. They'll see where the water goes, same as we did."
+  }
+ ],
+ "sample": [
+  {
+   "turn": 6,
+   "kind": "fragment",
+   "quote": "Loaded, low in the water, after dark.",
+   "speaker": "Nell Ashby",
+   "handRead": "Nell Ashby",
+   "how": "exact; action beat: «He» → last man named",
+   "paragraph": "\"The ore lighters don't load here. They take it on up at Beckfoot, where the beck comes into the river. Everyone knows that.\" He stops, then says the rest the same flat way. \"But they come back down here. Loaded, low in the water, after dark. They tie up by the Office steps. Pell's gone home by then. By the morning bell they've gone again, downriver.\""
+  },
+  {
+   "turn": 44,
+   "kind": "fragment",
+   "quote": "Shillings and pence.",
+   "speaker": "Ezra Platt",
+   "handRead": "Ezra Platt",
+   "how": "exact; action beat: «He» → last man named; The tallyman at the adit = Ezra Platt (names themself)",
+   "paragraph": "\"The figures are what a man owes. Shillings and pence. They come down from the house and I chalk them up.\" He looks at the *T. CORR* line and not at her. \"A name rubbed out is off my board. Where the man went is for the agent to say. It's not for me.\""
+  },
+  {
+   "turn": 1,
+   "kind": "fragment",
+   "quote": "Due at month's end, which is four days from tonight.",
+   "speaker": "Osric Pell",
+   "handRead": "Osric Pell",
+   "how": "exact; action beat: «He» → last turn's male speaker",
+   "paragraph": "\"Patient Ann. Berth eleven, main wharf. Owners Corr and Corr, equal shares.\" He reads the line out exactly as it is written. \"Four shillings for the month. Nothing paid. Due at month's end, which is four days from tonight.\""
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "ten nights back",
+   "speaker": "Bet Thorley",
+   "handRead": "Bet Thorley",
+   "how": "exact; action beat («Bet says.»)",
+   "paragraph": "\"One did,\" Bet says. \"About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, and his clothes were wet through. It hadn't rained that day. I called to him. He didn't stop and he didn't look round. He was past the gate before my light reached his face.\""
+  },
+  {
+   "turn": 21,
+   "kind": "dialect",
+   "quote": "I'll not",
+   "speaker": "Dunne Harrow",
+   "handRead": "Dunne Harrow",
+   "how": "exact; inherited (no tag, no beat)",
+   "paragraph": "\"A big man in a Fellowship coat. There's plenty in the Fellowship who are big, and I'll not give you a name I can't swear to.\" His voice goes lower. \"But nobody measures a boat for nothing. He measured her because he means to have her, or somebody he works for does. That chain goes on in five days if the fee's not paid.\""
+  },
+  {
+   "turn": 29,
+   "kind": "dialect",
+   "quote": "month's end",
+   "speaker": "Osric Pell",
+   "handRead": "Osric Pell",
+   "how": "exact, 2 of 2; action beat: «He» → last man named",
+   "paragraph": "\"The morning of month's end, Mistress Corr. That is the day after tomorrow, not the morning after it. On the morning after it, the chain goes on.\" He looks at the slip and not at her. \"I open the door at the morning bell. From the bell until nine, the scale is mine. After nine, it is not.\""
+  },
+  {
+   "turn": 41,
+   "kind": "dialect",
+   "quote": "I'll not say a word against that",
+   "speaker": "Dunne Harrow",
+   "handRead": "Dunne Harrow",
+   "how": "exact; inherited (no tag, no beat)",
+   "paragraph": "\"She brought a Thorley boat under the old bridge in the spring flood, the year your mother died,\" he says. \"I watched her do it from the wharf. I'll not say a word against that.\""
+  },
+  {
+   "turn": 40,
+   "kind": "fragment",
+   "quote": "Twelve years of it.",
+   "speaker": "Bet Thorley",
+   "handRead": "Bet Thorley",
+   "how": "exact; action beat: «She» → last woman named",
+   "paragraph": "\"I piloted for my father. Two Thorley boats, carrying our wool and the other farms' wool down to the sea. Twelve years of it.\" She keeps her voice flat. \"Two seasons back the carrying went to another family. That family does the Company's carrying now. The boats were sold. So now I carry water.\""
+  },
+  {
+   "turn": 26,
+   "kind": "fragment",
+   "quote": "Patient Ann.",
+   "speaker": "Osric Pell",
+   "handRead": "Osric Pell",
+   "how": "exact; action beat: «He» → last man named",
+   "paragraph": "\"Patient Ann. Berth eleven. Received of W. Corr, two shillings. Two shillings outstanding. Due at month's end.\" He blots the line and takes the coins off the counter into a drawer."
+  },
+  {
+   "turn": 24,
+   "kind": "dialect",
+   "quote": "I'll not",
+   "speaker": "Dunne Harrow",
+   "handRead": "Dunne Harrow",
+   "how": "exact; action beat: «He» → last man named",
+   "paragraph": "\"I don't know rock. I'll not tell you what's shining in it. But that boat had no lamp, and her name was covered. Her cargo was weighed after the day clerk went home. Honest cargo doesn't need any of that.\" He shifts on the boards. \"Pell weighs ore at that scale every day. If anyone in the Staithe can tell you what that is, it's him. Show it to him at the bell, while he's on his own.\""
+  },
+  {
+   "turn": 32,
+   "kind": "dialect",
+   "quote": "eleven days back",
+   "speaker": "narrator",
+   "handRead": "narrator",
+   "how": "exact; outside speech",
+   "paragraph": "He listens to the rest without moving. When she gets to Kell writing Tobin off eleven days back, his jaw sets. He says nothing about it."
+  },
+  {
+   "turn": 21,
+   "kind": "fragment",
+   "quote": "Sit and watch her out, or sleep and be at Pell's counter at the bell?",
+   "speaker": "Dunne Harrow",
+   "handRead": "Dunne Harrow",
+   "how": "exact; inherited (no tag, no beat)",
+   "paragraph": "\"What do you mean to do, Wenna? Sit and watch her out, or sleep and be at Pell's counter at the bell?\""
+  },
+  {
+   "turn": 36,
+   "kind": "fragment",
+   "quote": "Short of men?",
+   "speaker": "Wat Hebden",
+   "handRead": "Wat Hebden",
+   "how": "exact; action beat: «He» → last man named",
+   "paragraph": "\"Short of men? Underground. They're always short underground.\" He keeps his hand on the bridle. \"I load at the lower dump. It's down by the mouth of the adit. There's a board by the dump with the crews chalked on it. Every week there's a name or two rubbed off the bottom row and nobody chalked in. The bottom row is the men below. A man can walk up there and get taken on that day, if he'll go down.\""
+  },
+  {
+   "turn": 41,
+   "kind": "fragment",
+   "quote": "Half the earnings until your brother's home.",
+   "speaker": "Bet Thorley",
+   "handRead": "Bet Thorley",
+   "how": "exact; tag after: «She» → last woman named",
+   "paragraph": "\"I'll take the bow. Half the earnings until your brother's home. When he's home, we talk again.\" She says it the way a person reads out terms. \"My father sends forty bales down at shearing. He'd sooner pay a Corr boat than a Fenn one, so that's a season's carriage for the Ann. Send word when you're back down. I'll be at berth eleven the day the word comes.\""
+  },
+  {
+   "turn": 40,
+   "kind": "dialect",
+   "quote": "didn't look round",
+   "speaker": "Bet Thorley",
+   "handRead": "Bet Thorley",
+   "how": "exact; action beat («Bet says.»)",
+   "paragraph": "\"One did,\" Bet says. \"About ten nights back. The dogs went for the gate after midnight, and I took the lantern out. A man was going down the road at a run. He was thin, with no hat, and his clothes were wet through. It hadn't rained that day. I called to him. He didn't stop and he didn't look round. He was past the gate before my light reached his face.\""
+  }
+ ],
+ "handCheck": [
+  {
+   "key": "33|dialect|That's dark and the bell, twice.",
+   "speaker": "Nell Ashby",
+   "truth": "Nell Ashby"
+  },
+  {
+   "key": "39|fragment|\"Corr.\"",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  },
+  {
+   "key": "11|dialect|The lad's",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "6|fragment|Dark and morning bell, same as the Hesketts'.",
+   "speaker": "Nell Ashby",
+   "truth": "Nell Ashby"
+  },
+  {
+   "key": "21|fragment|A big man in a Fellowship coat.",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "36|fragment|And a stone warehouse with a new lock.",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "5|fragment|A penny a day.",
+   "speaker": "Nell Ashby",
+   "truth": "Nell Ashby"
+  },
+  {
+   "key": "7|dialect|Middle of the afternoon",
+   "speaker": "Nell Ashby",
+   "truth": "Nell Ashby"
+  },
+  {
+   "key": "10|fragment|\"Office man,\"",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "6|fragment|Loaded, low in the water, after dark.",
+   "speaker": "Nell Ashby",
+   "truth": "Nell Ashby"
+  },
+  {
+   "key": "2|fragment|Nothing paid.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "28|fragment|Board and tools owed, one shilling and four pence.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "28|fragment|Men taken on.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "39|dialect|for walking",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  },
+  {
+   "key": "28|dialect|Advance owed, six shillings",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "33|fragment|Long for a sling",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "33|fragment|Two men and a sack in the middle.",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "39|fragment|\"Bet Thorley.\"",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  },
+  {
+   "key": "40|dialect|didn't look round",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  },
+  {
+   "key": "37|dialect|I'd not put our names",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "1|fragment|Four shillings for the month.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "37|fragment|Not much.",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "35|dialect|I haul from the dump",
+   "speaker": "Wat Hebden",
+   "truth": "Wat Hebden"
+  },
+  {
+   "key": "33|fragment|Tonight and tomorrow.",
+   "speaker": "Nell Ashby",
+   "truth": "Nell Ashby"
+  },
+  {
+   "key": "33|fragment|Two pennies.",
+   "speaker": "Nell Ashby",
+   "truth": "Nell Ashby"
+  },
+  {
+   "key": "1|fragment|Osric Pell, second clerk of the Office.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "3|dialect|the morning bell",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "26|fragment|Berth eleven.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "41|dialect|I've not said that to a Corr before",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  },
+  {
+   "key": "44|fragment|Shillings and pence.",
+   "speaker": "Ezra Platt",
+   "truth": "Ezra Platt"
+  },
+  {
+   "key": "1|fragment|Due at month's end, which is four days from tonight.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "40|dialect|ten nights back",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  },
+  {
+   "key": "21|dialect|I'll not",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "29|dialect|month's end",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "41|dialect|I'll not say a word against that",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "40|fragment|Twelve years of it.",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  },
+  {
+   "key": "26|fragment|Patient Ann.",
+   "speaker": "Osric Pell",
+   "truth": "Osric Pell"
+  },
+  {
+   "key": "24|dialect|I'll not",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "32|dialect|eleven days back",
+   "speaker": "narrator",
+   "truth": "narrator"
+  },
+  {
+   "key": "21|fragment|Sit and watch her out, or sleep and be at Pell's counter at the bell?",
+   "speaker": "Dunne Harrow",
+   "truth": "Dunne Harrow"
+  },
+  {
+   "key": "36|fragment|Short of men?",
+   "speaker": "Wat Hebden",
+   "truth": "Wat Hebden"
+  },
+  {
+   "key": "41|fragment|Half the earnings until your brother's home.",
+   "speaker": "Bet Thorley",
+   "truth": "Bet Thorley"
+  }
+ ]
+}
