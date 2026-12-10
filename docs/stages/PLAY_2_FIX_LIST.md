@@ -923,6 +923,32 @@ pass (266 and 224 words against round 2's 97 and 46) — a signal, not a verdict
 202612120101** (loot ledger, fixes rewind) — rename LOOT_1's at the merge (the rewind's is applied in the sandbox);
 the 409 on the playtest campaign; the DM's out-of-game answer after a take-back is not in the feed.
 
+### K-close 8, 12-10 13:0x — MERGE_ROUND_3 read whole (081e770e, 12-09 14:01 LA; $5.42 of $12; suite 3,692/1→fixed/28)
+All six parts; Part 3 partial. Merged with two renames (102, 103); 22 tools (19 strict); six seams with tests, two bugs
+found and fixed on the way (a level-3 sheet's first fight did not move the bar; a take-back in the mine restored the
+dungeon one turn stale → migration 104); **the server searches before the DM writes** (decision 8) and on the live mine
+turn **all four finds were told in the first paragraph as things** (LOOT_1 had 0 of 3); the **409 reproduced and fixed**
+(migration 106: two old Astra claim wrappers swapped the fenced source; the stamp now goes last); the take-back line
+(105); the card: −40 tokens on turn 39, −13 on a fight turn, no card on quiet turns, the deadline rises to tier 1 at
+23.5 h. Live fights: scavengers and the Foreman played; **the loss fight twice stopped at the $4 fight cap** (the
+writer at extra high wrote 10,187 output tokens in one turn). Against the Beregost bar: a plan with a backup — yes in
+all three; finish the fallen — yes (the ghoul over Tam); **withdraw when the odds turn — not reached in any** (0 morale
+rolls: no foe was hurt enough); **0 telegraphs — the DM never marked the Foreman a boss**; the hero's own hit untold
+once (item 60, still not in code). Language `ea`: form 4.0, 0 fragments, 0 dialect; **the layer's mass 43,580 vs
+37,488 in round 2** — loot, level and fight brought ≈ 6k; the diet is more needed, not less. 19 migrations land on the
+sandbox by themselves; the upgrade-path test from play-2b's 103 passes. Nine «Needs the owner» — answered in the room.
+
+### K-add 17, 12-10 12:57 — the owner's find: «Pixel Studio» (MIT, a local pixel-art studio with a deterministic pipeline) — NOTED, not a stage (the freeze)
+The owner's description: generation → a deterministic pipeline (the pixel grid restored, chroma key cut by the
+measured hue, the alpha channel binarised, integer-only scaling), **edits that keep every RGBA byte outside the mask
+unchanged**, seam checks for tiles, a simulated provider for keyless runs; GPT Image, Gemini, Seedream, FLUX via
+OpenRouter. The planner did not find the repository by search (не проверил); MIT means its code may be read, and the
+rule stands: never vendored, never a copy in the repository. What of it fits us, for after the mine: (a) **mask
+compositing on our side** — IMAGE_MODELS_PROBE_1 measured Nano 3's mask edit at 1 % outside and GPT's at 44 %; copying
+the model's output only inside the mask makes it 0 by construction, whichever model paints; (b) the token cutter:
+chroma key by measured hue + a binarised alpha + integer scaling to the 5-ft grid — our water check already reads by
+hue; (c) a seam check for map tiles (FLUX 3 copies tiles); (d) the keyless simulated provider is what `fake.ts` is.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
