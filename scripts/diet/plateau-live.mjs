@@ -61,6 +61,13 @@ export const PLAYER = [
 const started = Date.now();
 const built = await plateauCampaign();
 const { c, hooks } = built;
+// DM_PROMPT_DIET_1 Part C: a page and a layer variant, set in the campaign's DM options like the app stores them
+const dietPage = flag("--diet", null), dietLayer = flag("--layer", null);
+if (dietPage || dietLayer) {
+  const current = await c.settings.read();
+  await c.settings.save({ expectedRevision: current.revision, runtime: current.runtime, dmTurn: current.dmTurn, depth: current.depth, split: current.split, limits: current.limits,
+    options: { ...(current.options ?? {}), ...(dietPage ? { dietPage } : {}), ...(dietLayer ? { dietLayer } : {}) } });
+}
 const truth = await plateauTruth(c, built.others);
 writeFileSync(path.join(out, "plateau-truth.json"), JSON.stringify(truth, null, 1) + "\n");
 const settings = await c.settings.read();
@@ -97,7 +104,7 @@ async function playLine(line, what) {
   return { input, result, statuses, error };
 }
 
-const summary = { stage: "DM_PROMPT_DIET_1 Part B", page: "P0 (the merged page, as is)", commit, dry, model: "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split), high; the digest claude-opus-5-5, high",
+const summary = { stage: dietPage || dietLayer ? "DM_PROMPT_DIET_1 Part C" : "DM_PROMPT_DIET_1 Part B", page: dietPage ? `${dietPage}${dietLayer ? ` + ${dietLayer}` : ""}` : "P0 (the merged page, as is)", commit, dry, model: "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split), high; the digest claude-opus-5-5, high",
   door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)", settings: { runtime: settings.runtime, split: settings.split, depth: settings.depth, options: settings.options },
   cap, build: { refused: built.refused, seeding: built.seeding }, turns: [], sessionEnds: [] };
 let projected = Number(flag("--first", "1.3")); // the next turn's projected price: the first (cold) turn, then the dearest so far

@@ -120,7 +120,15 @@ function mineHooks(c) {
 }
 
 /** Builds the plateau. Returns the campaign handle, the app's hooks for live turns, the build's refusals and the truth. */
-export async function plateauCampaign({ log = () => {} } = {}) {
+/** What a dated entry owes, to whom (the record's `owed`). */
+function owedLine(q) {
+  const who = (key) => IMPORTANT.find((p) => p.key === key)?.name ?? key;
+  if (q.reward?.amount) return `${q.reward.amount} ${q.reward.currency} from ${who(q.issuer)} — ${q.due.what}`;
+  if (q.counterpart) return `to ${who(q.counterpart)} — ${q.due.what}`;
+  return q.due.what;
+}
+
+export async function plateauCampaign({ log = () => {}, dueRecords = true } = {}) {
   const c = await loopCampaign({ startMinutes: 1080 });
   await c.f.query(`update public.rpg_settings set values = jsonb_set(values, '{rulesSystem,label}', '"D&D 5e"') where campaign_id=$1`, [c.cid]);
   {
@@ -275,6 +283,9 @@ export async function plateauCampaign({ log = () => {} } = {}) {
   minutes = at(23, 8, 50);
   await scripted(DESCENT[2].player, "You stop inside the adit and listen. Water drips somewhere ahead, steady as a clock. Far off, too faint to place, something metal knocks twice on stone and stops. Corwin lifts a hand; Edda holds her lamp low so its light stays on the floor. The drift runs east, its timbers dark with damp.", [
     { name: "advance_time", arguments: { minutes: NOW - minutes, reason: "listening at the adit" } },
+    // DM_PROMPT_DIET_1 item 1: the dated entries carry their deadline as a record (after the time call: counted from NOW)
+    ...(dueRecords ? OPEN_QUESTS.filter((q) => q.due).map((q) => ({ name: "quest", arguments: { action: "update", questRef: q.title,
+      dueInMinutes: at(q.due.day, q.due.hour) - NOW, owed: owedLine(q).slice(0, 160) } })) : []),
   ]);
   void head;
   await layLedger(c);
