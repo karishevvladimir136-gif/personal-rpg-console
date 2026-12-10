@@ -239,7 +239,8 @@ test("A3: an attack with its damage is one call — damage only on a hit, a natu
         { name: "roll", arguments: { formula: "1d20+5", reason: "staff at the brute", actorRef: c.hero, visibility: "player", kind: "attack", dc: 12, damage: "1d6+2", targetRef: "brute" } },
         { name: "roll", arguments: { formula: "1d20+5", reason: "staff again", actorRef: c.hero, visibility: "player", kind: "attack", dc: 12, damage: "1d6+2", targetRef: "brute" } },
         { name: "roll", arguments: { formula: "1d20+5", reason: "a third swing", actorRef: c.hero, visibility: "player", kind: "attack", dc: 12, damage: "1d6+2", targetRef: "brute" } }] },
-      { text: "The first lands hard, the second cracks his jaw, the third misses.", toolCalls: [finish()] },
+      // DM_PROMPT_DIET_1 D′ fix 4: the hero's own blow is told with its target named (else the turn asks once more)
+      { text: "The first hits Brute hard, the second cracks his jaw, the third misses.", toolCalls: [finish()] },
     ], { dice: [20, 4, 3, 10, 5, 1] });
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     const receipts = (await c.row(played.input.operationId)).checkpoint.dmLoop.receipts.filter((r) => r.call.name === "roll");
