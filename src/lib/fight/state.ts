@@ -61,11 +61,13 @@ export type FightState = {
   /** Hit points the party lost in this fight (the report's «party HP spent»). */
   partyHp: number;
   end: { outcome: string; by: "objective" | "last-foe" | "party-down" | "foes-broke" | "other"; round: number } | null;
+  /** DM_PROMPT_DIET_1 D′ fix 3: the foe the server made the boss by default (a High or deadly fight's leader), or null. */
+  defaultBoss: string | null;
 };
 
 export function newFightState(input: { encounterId: string; op: string; round: number; kind: FightKind }): FightState {
   return { v: 1, encounterId: input.encounterId, startedOp: input.op, startedRound: input.round, kind: input.kind, deliberate: false, rolesKept: false,
-    objective: null, plan: [], clocks: [], reinforcements: [], foes: [], budget: null, halfRolled: false, activeId: null, pause: null, asks: [], deaths: [], wipe: null, partyHp: 0, end: null };
+    objective: null, plan: [], clocks: [], reinforcements: [], foes: [], budget: null, halfRolled: false, activeId: null, pause: null, asks: [], deaths: [], wipe: null, partyHp: 0, end: null, defaultBoss: null };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -129,6 +131,7 @@ export function parseFightState(raw: unknown): FightState | null {
     wipe: isRecord(v.wipe) ? { op: String(v.wipe.op), mode: v.wipe.mode === "heroic" ? "heroic" : "saves", round: int(v.wipe.round, 0) } : null,
     partyHp: Math.max(0, int(v.partyHp, 0)),
     end: isRecord(v.end) ? { outcome: str(v.end.outcome, 40), by: String(v.end.by) as NonNullable<FightState["end"]>["by"], round: int(v.end.round, 0) } : null,
+    defaultBoss: typeof v.defaultBoss === "string" ? v.defaultBoss : null,
   };
 }
 

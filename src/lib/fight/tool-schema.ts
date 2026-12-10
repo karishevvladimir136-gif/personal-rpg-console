@@ -22,6 +22,7 @@ export const FIGHT_HP_ROW: Record<string, DmSchema> = {
   traits: opt(list(s(), 12, "Trait names; also Mindless, Fanatic, Disciplined, Leader, Scavenger.")),
   cr: opt({ type: "string", minLength: 1, maxLength: 5 }),
   villainActions: opt(list(s(), 3, "A boss: rounds 1–3.")),
+  boss: flag("false: not the boss (a High fight's leader is one by default)."),
   tactic: opt(s()),
   want: opt(pick(WANTS)),
   breaks: opt(s()),

@@ -211,7 +211,8 @@ export function foeBlock(input: {
   const fromText = crFromText(free);
   const cr = parseCr(row.cr) ?? fromText.cr;
   const traits = [...new Set([...normaliseTraits(Array.isArray(row.traits) ? row.traits : []), ...traitsFromText(free, abilities.join("\n"))])].slice(0, 12);
-  const boss = row.boss === true || (Array.isArray(row.villainActions) && row.villainActions.length > 0);
+  // DM_PROMPT_DIET_1 D′ fix 3: the DM's «boss: false» is the explicit call and wins (no boss, no default boss)
+  const boss = row.boss === true || (row.boss !== false && Array.isArray(row.villainActions) && row.villainActions.length > 0);
   const weapon = blockWeapon({ attacks, statblockText: free, kind: text(row.kind, 40), name: input.name, note: input.note ?? null });
   return {
     name: input.name,

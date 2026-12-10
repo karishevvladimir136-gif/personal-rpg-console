@@ -22,7 +22,7 @@ import { budgetDefault, checkBudget, fightBand, type Difficulty, type FightKind 
 import { contourLine, contourOf, rolesReport, wantFromWords, type Contour, type Lang } from "./contour.ts";
 import { EVENT_WORD, RESPONSE_PLAYER, RESPONSE_WORD, rollMorale } from "./morale.ts";
 import { fightKey, newFightState, parseFightState, serializeFightState, type FightState, type FoeState, type MoraleEvent } from "./state.ts";
-import { crText, foeBlock, hpRowFloor, WANTS, type Want } from "./stat-block.ts";
+import { crText, foeBlock, hasTrait, hpRowFloor, WANTS, type Want } from "./stat-block.ts";
 import { suggestTarget, targetText, type PartyTarget } from "./targets.ts";
 import { fightOptions } from "./options.ts";
 import { levelingBandInputOf } from "../leveling/fight.ts";
@@ -163,6 +163,15 @@ function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View,
       : `This fight is deadly beyond the factor: ${budget.xp} XP against the band's High ${budget.budget.high} × ${band.deadlyFactor} (band ${band.level}, ${band.source}).`,
       ru ? "Сделай его меньше — или оставь, сказав об этом: combat start с deliberate: true (место предупреждает заранее; решает игрок)."
         : "Build it smaller, or keep it by saying so: combat start with deliberate: true (the place foreshadows it; the player decides).");
+  const chosen = defaultBoss(shadow, state, rows, budget.difficulty);
+  const planDefaulted = !!chosen && !state.plan.length;
+  if (chosen) {
+    chosen.block.boss = true;
+    chosen.block.villainActions = [...DEFAULT_VA[l]];
+    state.defaultBoss = chosen.id;
+    if (planDefaulted) state.plan = DEFAULT_PLAN[l].map((text) => ({ text, status: "open" as const, reason: null }));
+    if (args.fightKind === undefined) state.kind = "boss";
+  }
   // the lines
   const groups = new Map<string, { names: string[]; foe: FoeState; contour: Contour }>();
   for (const foe of state.foes) {
@@ -178,6 +187,9 @@ function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View,
   const roles = rolesReport(state.foes.map((foe) => ({ name: foe.name, role: contourFor(foe).role, boss: foe.block.boss })), l);
   if (roles.line && !state.rolesKept) lines.push(`- ${roles.line}`);
   for (const foe of state.foes.filter((row) => row.block.boss)) lines.push(`- ${bossLine(foe, l)}`);
+  if (chosen) lines.push(ru
+    ? `- Босс по умолчанию: ${chosen.name} ведёт бой уровня ${budget.difficulty === "high" ? "High" : "выше High"} — действия злодея в раундах 1–3 (заготовки сервера выше)${planDefaulted ? ", план боя (заготовка сервера)" : ""}, большой ход объявляется за раунд (пауза реакции). Отмена — boss: false в его строке hp.`
+    : `- Boss by default: ${chosen.name} leads a ${budget.difficulty} fight — villain actions on rounds 1–3 (the server's defaults above)${planDefaulted ? ", a plan (the server's default)" : ""}, its big move telegraphed a round ahead (the reaction pause). Overrule: boss: false on its hp row.`);
   if (state.kind === "boss" && state.plan.length < 3) lines.push(ru ? "- План боя: 3–5 ходов вперёд не записан (combat start plan) — босс без плана — мешок хитов" : "- The fight's plan: 3–5 moves ahead not written (combat start plan) — a boss with no plan is a bag of hit points");
   if (state.objective) lines.push(`- ${ru ? "Цель" : "Objective"}: ${state.objective.text}${state.objective.rounds ? (ru ? ` (${state.objective.rounds} р.)` : ` (${state.objective.rounds} rounds)`) : ""}`);
   for (const clock of state.clocks) lines.push(`- ${ru ? "Часы" : "Clock"}: ${clock.label} — ${clock.left} ${ru ? "р." : "rounds"}${clock.grow ? (ru ? `, по ${clock.grow.perRound} клет. за раунд` : `, ${clock.grow.perRound} cells a round`) : ""}`);
@@ -185,7 +197,37 @@ function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View,
   saveFight(shadow, state);
   void combat;
   return { lines, value: { fight: { foes: state.foes.map((foe) => { const c = contourFor(foe); return { name: foe.name, contour: c.kind, role: c.role, want: c.want, wantFrom: c.wantFrom, never: c.never }; }),
-    budget: budget.difficulty, aimed: budget.aimed, rolesIdentical: roles.identical, kind: state.kind } as unknown as JsonObject } };
+    budget: budget.difficulty, aimed: budget.aimed, rolesIdentical: roles.identical, kind: state.kind, ...(chosen ? { defaultBoss: chosen.name } : {}) } as unknown as JsonObject } };
+}
+
+// DM_PROMPT_DIET_1 D′ fix 3 (MERGE_ROUND_3's Foreman: a Leader at High, no villain actions given — the server never
+// treated him as a boss, and nothing was telegraphed). The leader of a High or deadly fight is a boss by default: the
+// three villain actions' shape, a plan where the DM gave none, its big move telegraphed a round ahead (onNextTurn). The
+// DM's call wins: any foe given villainActions or boss: true is the boss; boss: false on a row is never one.
+const DEFAULT_VA: Record<Lang, readonly string[]> = {
+  en: ["moves up to half its speed without provoking and calls its band to close in", "shakes off what holds it and moves toward cover or its way out", "its big move: the worst blow or trick it has, on everyone in reach"],
+  ru: ["сдвигается на полскорости без провоцированных атак и зовёт своих сомкнуться", "сбрасывает то, что его держит, и уходит к укрытию или к своему выходу", "его большой ход: худший удар или трюк, что у него есть, — по всем в досягаемости"],
+};
+const DEFAULT_PLAN: Record<Lang, readonly string[]> = {
+  en: ["hold its ground and let its band close in", "press the one who hurt it most", "spend its big move, or break off toward its way out"],
+  ru: ["держать место, пока свои смыкаются", "давить того, кто ранил его сильнее всех", "пустить в ход большой ход — или уйти к своему выходу"],
+};
+const DEFAULT_TELEGRAPH: Record<Lang, string> = {
+  en: "gathers itself for its big move — the worst it has, on everyone in reach",
+  ru: "собирается для большого хода — худшего, что у него есть, по всем рядом",
+};
+/** The foe the server makes the boss: in a High or deadly fight with no boss named, the Leader (the highest CR among
+ * leaders), else the one foe of the highest CR, else the one foe with a Character Model; never a row with boss: false. */
+function defaultBoss(shadow: ShadowState, state: FightState, rows: ReadonlyMap<string, Record<string, unknown>>, difficulty: Difficulty | "above high"): FoeState | null {
+  if ((difficulty !== "high" && difficulty !== "above high") || state.foes.some((foe) => foe.block.boss)) return null;
+  const open = state.foes.filter((foe) => !foe.down && rows.get(foe.id)?.boss !== false);
+  const byCr = (list: FoeState[]) => [...list].sort((a, b) => (b.block.cr ?? -1) - (a.block.cr ?? -1));
+  const leaders = byCr(open.filter((foe) => hasTrait(foe.block, "Leader") || hasTrait(foe.block, "Leadership")));
+  if (leaders.length) return leaders[0]!;
+  const top = byCr(open.filter((foe) => foe.block.cr !== null));
+  if (top.length && (top.length === 1 || top[0]!.block.cr! > top[1]!.block.cr!) && (open.length === 1 || top.length > 1)) return top[0]!;
+  const modelled = open.filter((foe) => typeof shadow.privateValue("npc", `character_${foe.id}`) === "string");
+  return modelled.length === 1 ? modelled[0]! : null;
 }
 
 function bossLine(foe: FoeState, l: Lang): string {
@@ -406,6 +448,16 @@ function onNextTurn(shadow: ShadowState, ctx: FightContext, before: View, after:
     const shape = (ru ? ["позиция", "уход", "взрыв"] : ["position", "escape", "explode"])[round - 1];
     out.lines.push(ru ? `Действие злодея ${round} (${shape}) у ${boss.name}: «${boss.block.villainActions[round - 1]}» — сейчас, в конце хода ${prev.name}, вне экономии действий; отметь combat plan villainAction ${round}.`
       : `Villain action ${round} (${shape}) for ${boss.name}: «${boss.block.villainActions[round - 1]}» — now, at the end of ${prev.name}'s turn, outside the action economy; mark it with combat plan villainAction ${round}.`);
+    // DM_PROMPT_DIET_1 D′ fix 3: the default boss telegraphs its big move with villain action 2 (unless the DM did): it
+    // lands next round, where the reaction pause offers the answer (withFight)
+    if (round === 2 && state.defaultBoss === boss.id && !boss.telegraph) {
+      const text = DEFAULT_TELEGRAPH[l];
+      boss.telegraph = { text, round, op: ctx.operationId, asked: false, landed: false, answered: false };
+      try { combat({ action: "intent", actorRef: boss.id, text, noticedByRef: shadow.hero().id }); } catch { /* the private line still stands */ }
+      out.lines.push(ru ? `Объявлено на раунд вперёд (заготовка сервера для босса): ${boss.name} — «${text}». Ход ляжет в следующем раунде; у игрока есть раунд на ответ.`
+        : `Telegraphed a round ahead (the server's default for a boss): ${boss.name} — «${text}». The move lands next round; the player has a round to answer.`);
+      out.player.push(`${boss.name}: ${text}`);
+    }
   }
   // the acting foe: its line in short, its target, its plan step
   const nowFoe = now ? state.foes.find((f) => f.id === now.entityId) : undefined;
