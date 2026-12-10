@@ -954,6 +954,27 @@ gains Part D′ (four small fixes with tests: the story's weapon on the body; a 
 leader of a high/deadly fight a boss by default; the hero's hit never untold); the loss fight once more at ≈ $1.5
 goes to the chaos-run stage; the rest as recommended. He launches the diet now.
 
+**K-add 17, looked at (12-10 14:2x; the owner: «глянь детальнее, можно использовать, у нас некоммерческий продукт»).**
+Found: `github.com/alanfrigo/pixel-studio` (cd5a9ca, 11-19; shallow read clone in the planner's scratch, nothing
+copied). **LICENSE: the standard MIT, © 2026 Alan Frigo** — MIT permits use, copying and modification for any purpose,
+commercial or not, with the copyright and licence notice kept; our non-commercial status is not what makes it allowed.
+The pipeline is **Python 3.14 + Pillow (≈ 5k lines)** behind a Next.js app with SQLite — not a library we would run;
+what transfers is three small pieces of logic, to be re-done in our TypeScript with an attribution line, never the
+framework. (1) **`composite_protected`** (operations.py 513–560): `out = candidate where mask else source`, all four
+RGBA bytes; then a self-check that no protected pixel differs (raises otherwise) and a **candidate agreement** score —
+how much of the protected area the model repainted anyway (≤ 32/255 per channel counts as same); below 60 % it warns of
+a seam at the mask edge. Their table: GPT Image 2.6 Flare 0 px outside / 99 % agreement; Gemini 3.1 Flash 0 / 96 %.
+This is exactly our IMAGE_MODELS_PROBE_1 gap (Nano 3 mask edit 1 % outside, GPT edit repainted 44 %): composite makes
+outside **0 by construction** for any model; the agreement score tells whether the result will show a seam. Their
+inpainting route is the one OpenRouter has: the source upscaled by an integer, a **guide image with the editable region
+flat magenta** as a reference, the full canvas back, composite locally. (2) **`_key_mask`** (883–900): the key hue is
+the **median hue of the border pixels** (saturated ones), tolerance in degrees, plus saturation and value floors —
+a cleaner chroma key than a fixed colour; for the token cutter beside Nano 3's RGBA. (3) **Alpha binarised and integer
+scaling** (`fit_logical`, `_block_mode`) — for tokens on the 5-ft grid; grid detection (`unzoom`) is pixel-art-only and
+not ours. Their model readings are for 32-px icons (Seedream 5.5 «specks», Flare best balance) — a different task from
+our painted scenes; not transferable. Proposed, after the mine: **MASK_COMPOSITE_1** (≤ $2): every mask edit in the
+app goes candidate → composite → agreement, with the three probes re-run; the chroma key by border median for tokens.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
