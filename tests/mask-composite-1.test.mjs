@@ -196,6 +196,26 @@ test("MASK_COMPOSITE_1: a cut-out to the 5-ft grid's token — content by alpha,
   assert.equal(alphaCounts(fitInteger(picture(8, 8, () => [9, 9, 9, 0]), 4, 4).image).clear, 16);
 });
 
+test("MASK_COMPOSITE_1 Part 3: the token's box sampling — a block's mean over its solid pixels, alpha on or off, pixel art exact", () => {
+  // pixel art drawn at 4×: box gives back the logical pixels exactly, as nearest does
+  const logical = picture(10, 10, (x, y) => ((x + y) % 3 ? [x * 20, y * 20, 100, 255] : [0, 0, 0, 0]));
+  const drawn = picture(40, 40, (x, y) => px(logical, x >> 2, y >> 2));
+  assert.deepEqual(fitInteger(drawn, 10, 10, { content: "whole", sample: "box" }).image.data, logical.data);
+  assert.deepEqual(fitInteger(drawn, 10, 10, { content: "whole" }).image.data, logical.data);
+  // a painted block (a fine checker of two colours): nearest picks one, box the mean
+  const fine = picture(8, 8, (x, y) => ((x + y) % 2 ? [200, 100, 0, 255] : [0, 100, 200, 255]));
+  assert.deepEqual(px(fitInteger(fine, 2, 2, { content: "whole", sample: "box" }).image, 0, 0), [100, 100, 100, 255]);
+  assert.deepEqual(px(fitInteger(fine, 2, 2, { content: "whole" }).image, 0, 0), [0, 100, 200, 255]);
+  // the edge: a block under half solid is clear, at half or more solid; the clear pixels lend no colour
+  const edge = picture(4, 2, (x, y) => (x < 2 ? (y === 0 && x === 0 ? [255, 0, 0, 255] : [0, 0, 0, 0]) : x === 2 ? [0, 255, 0, 255] : [9, 9, 9, 0]));
+  const fit = fitInteger(edge, 2, 1, { content: "whole", sample: "box" });
+  assert.deepEqual(px(fit.image, 0, 0), [0, 0, 0, 0], "1 of 4 solid: clear");
+  assert.deepEqual(px(fit.image, 1, 0), [0, 255, 0, 255], "2 of 4 solid: on, the solid pixels' colour");
+  assert.equal(alphaCounts(fit.image).partial, 0);
+  // up is replication whichever sample is asked
+  assert.deepEqual(fitInteger(logical, 40, 40, { content: "whole", sample: "box" }).image.data, drawn.data);
+});
+
 test("MASK_COMPOSITE_1: the guide (the mask's region flat magenta), the markup (a red outline round the mask's box), the measures", () => {
   const src = source();
   const guide = guideImage(src, mask20());

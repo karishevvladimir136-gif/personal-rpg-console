@@ -388,10 +388,13 @@ export function contentBox(image: Rgba): Box | null {
 
 export type FitResult = { image: Rgba; direction: "up" | "down" | "none"; factor: number; content: Box | null };
 /** The picture in a logical size by whole factors only: the content (`alpha`: the pixels with any alpha; `whole`: the
- * whole picture) scaled up by the largest whole factor that fits, or down by the smallest that fits (nearest neighbour:
- * each output pixel is the input pixel at its block's centre — no colour is made that was not there), then centred in a
- * clear canvas of the logical size. Never a fractional resample. */
-export function fitInteger(image: Rgba, logicalW: number, logicalH: number, options: { content?: "alpha" | "whole" } = {}): FitResult {
+ * whole picture) scaled up by the largest whole factor that fits (each pixel repeated), or down by the smallest that fits,
+ * then centred in a clear canvas of the logical size. Never a fractional resample. Down, `sample` says how a k × k block
+ * becomes one pixel: `nearest` (the default) — the input pixel at the block's centre, no colour made that was not there;
+ * `box` — the mean colour of the block's solid pixels (alpha ≥ 128), alpha on when at least half the block is solid, so
+ * the edge stays hard (MASK_COMPOSITE_1 Part 3: a painted 1024-px figure picked by centre pixels at k = 16…25 reads as
+ * speckle; a block of one colour — pixel art — comes back exactly as `nearest` gives it). */
+export function fitInteger(image: Rgba, logicalW: number, logicalH: number, options: { content?: "alpha" | "whole"; sample?: "nearest" | "box" } = {}): FitResult {
   checkImage(image, "the picture");
   if (!Number.isSafeInteger(logicalW) || !Number.isSafeInteger(logicalH) || logicalW < 1 || logicalH < 1)
     throw new CompositeError("invalid_image", `the logical size ${logicalW}×${logicalH} is not whole pixels`);
@@ -413,6 +416,22 @@ export function fitInteger(image: Rgba, logicalW: number, logicalH: number, opti
     sample = (ox, oy) => Math.min(image.height - 1, content.y + oy * k + half) * image.width + Math.min(image.width - 1, content.x + ox * k + half);
   }
   const left = Math.floor((logicalW - sw) / 2), top = Math.floor((logicalH - sh) / 2);
+  if (direction === "down" && options.sample === "box") {
+    const k = factor;
+    for (let oy = 0; oy < sh; oy++) for (let ox = 0; ox < sw; ox++) {
+      let r = 0, g = 0, b = 0, solid = 0, cells = 0;
+      const yEnd = Math.min(content.y + content.h, content.y + (oy + 1) * k), xEnd = Math.min(content.x + content.w, content.x + (ox + 1) * k);
+      for (let y = content.y + oy * k; y < yEnd; y++) for (let x = content.x + ox * k; x < xEnd; x++) {
+        const at = (y * image.width + x) * 4;
+        cells++;
+        if (image.data[at + 3] >= 128) { r += image.data[at]; g += image.data[at + 1]; b += image.data[at + 2]; solid++; }
+      }
+      if (!solid || solid * 2 < cells) continue;
+      const to = ((top + oy) * logicalW + left + ox) * 4;
+      out.data[to] = Math.round(r / solid); out.data[to + 1] = Math.round(g / solid); out.data[to + 2] = Math.round(b / solid); out.data[to + 3] = 255;
+    }
+    return { image: out, direction, factor, content };
+  }
   for (let oy = 0; oy < sh; oy++) for (let ox = 0; ox < sw; ox++) {
     const from = sample(ox, oy) * 4, to = ((top + oy) * logicalW + left + ox) * 4;
     out.data[to] = image.data[from]; out.data[to + 1] = image.data[from + 1]; out.data[to + 2] = image.data[from + 2]; out.data[to + 3] = image.data[from + 3];

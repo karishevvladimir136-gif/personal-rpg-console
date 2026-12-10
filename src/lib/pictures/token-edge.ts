@@ -1,7 +1,8 @@
 // MASK_COMPOSITE_1 Part 2: the token cutter's edge. A cut-out that came with its own alpha (Nano Banana 3's transparent
 // PNG) has that alpha binarised; a cut-out without one (a model on a keyed ground, Seedream 5.5 on magenta) is cut by the
 // key measured on its border first (composite.ts cutByKey). Then the figure is scaled to the token's size by a whole factor
-// only (fitInteger: nearest neighbour, centred) — no soft edge, no fractional resample. A picture this cannot read, a
+// only (fitInteger, centred), each k × k block averaged over its solid pixels with alpha on or off (`box`: Part 3 showed
+// a painted figure picked by centre pixels reads as speckle) — no soft edge, no fractional resample. A picture this cannot read, a
 // keyed picture with no dominant key, or one with nothing on it is left as the model gave it (null). Server-side (the PNG
 // codec uses node:zlib); pure otherwise.
 import { decodePng, encodePng } from "../live2d/dungeon/server/png.ts";
@@ -21,7 +22,7 @@ export function tokenEdge(png: Uint8Array, options: { px?: number; threshold?: n
   const keyed = native ? null : cutByKey(image);
   if (!native && !keyed) return null;
   const hard = binarizeAlpha(keyed ? keyed.image : image, threshold);
-  const fit = fitInteger(hard, px, px);
+  const fit = fitInteger(hard, px, px, { sample: "box" });
   if (!fit.content) return null;
   return { png: encodePng(fit.image), width: px, height: px,
     report: { way: native ? "alpha" : "key", before, after: alphaCounts(fit.image), key: keyed?.report ?? null, direction: fit.direction, factor: fit.factor, size: px } };
