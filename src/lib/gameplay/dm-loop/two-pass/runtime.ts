@@ -69,6 +69,7 @@ import { levelingAtTurnEnd } from "../../../leveling/turn.ts";
 import { storyWeaponsAtTurnEnd } from "../../../fight/hooks.ts";
 import { isUntoldBlowsAsk, untoldBlowsAsk, untoldBlowsOf } from "../../../fight/told.ts";
 import type { OwnRollIds } from "../standing-roll.ts";
+import { dietArguments, dietAfterTurn, dietBookkeeperToolset, dietIntercept, dietMessages, dietWriterToolset } from "../diet/runtime-hooks.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
 import { CardPressRefused, checkMarks, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "../check-corrections.ts";
 import { recordTurnEffects } from "../fight-effects.ts";
@@ -258,6 +259,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     // Polish 3 §2: the writer's layers are the loop's own with the writer role (the voice slot,
     // the doctrine, the style, the approved cards and the append-only history included).
     const context = buildDmLoopContext(informed, input, { role: "writer" });
+    // DM_PROMPT_DIET_1 P5/P1: the writer's toolset of the turn (null: as it was); the bookkeeper's is chosen at its first request.
+    const writerTools = dietWriterToolset(context);
+    let bookkeeperTools: ReturnType<typeof dietBookkeeperToolset> | undefined;
     const language: "ru" | "en" = source.snapshot.settings.values.language === "ru" ? "ru" : "en";
     const languageName = language === "ru" ? "Russian" : "English";
     const lastHint = [...source.runtime.turns].reverse().find((turn) => turn.status === "committed" && turn.nextTension !== undefined && turn.id !== operationId)?.nextTension ?? null;
@@ -318,14 +322,20 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       if (work.length) live({ type: "working", tools: work });
       for (const call of askLast(recordOrder(calls))) {
         if (loop.receipts.some((row) => row.call.id === call.id)) continue;
-        const toolCall = { id: call.id, name: call.name, arguments: parseArguments(call) as DmLoopReceipt["call"]["arguments"] };
+        // DM_PROMPT_DIET_1 item 6: a handle in a reference field is resolved to its record's ID before the call runs.
+        const toolCall = { id: call.id, name: call.name, arguments: dietArguments(context, parseArguments(call), shadow) as DmLoopReceipt["call"]["arguments"] };
         // The writer may only roll; the bookkeeper never rolls (their toolsets say so; this guards a stray call).
-        const allowed = phase === "writer" ? isWriterTool(call.name) : call.name !== "roll" && call.name !== "ask_check";
+        // DM_PROMPT_DIET_1 P5/P1: the turn's own toolsets when the diet chose them.
+        const allowed = phase === "writer" ? (writerTools ? writerTools.names.includes(call.name) : isWriterTool(call.name))
+          : (bookkeeperTools ? bookkeeperTools.names.includes(call.name) : call.name !== "roll" && call.name !== "ask_check");
         const askRefusal = phase !== "writer" || call.name !== "ask_check" ? null : askNarrated.has(call.id) ? askNarratedRefusal(askNarrated.get(call.id)!, ru)
           : outcomePending ? askUntoldRefusal(ru) : null;
         // Time passing is written first; the other calls keep the minute they had in the model's order.
         shadow.recordAt = storyMinuteOf(call, calls, loop.receipts, shadow.worldMinutes);
-        const executed = askRefusal ? { result: askRefusal } : allowed ? executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
+        // DM_PROMPT_DIET_1 item 4: the scene fold (note_world key fold) and the scene's close without one.
+        const dieted = allowed && !askRefusal ? dietIntercept({ context, phase, name: call.name, args: toolCall.arguments as Record<string, unknown>, shadow, receipts: loop.receipts,
+          startPlace: source.snapshot.publicState.current_location_id ?? null, operationId, ru }) : null;
+        const executed = askRefusal ? { result: askRefusal } : dieted ? { result: dieted } : allowed ? executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
           narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot })
           : { result: { ok: false as const, reason: `The ${phase} has no tool "${call.name}".`, hint: null, summary: `${call.name}: not available in this pass` } };
         shadow.recordAt = null;
@@ -374,7 +384,10 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       const effort = phase === "writer" ? (writerCut ? lowerEffort(writerEffort) : writerEffort) : pin.bookkeeper!.effort;
       writerCut = false;
       const system = phase === "writer" ? writerSystem(context) : bookkeeperSystem(context, languageName, bookkeeperText());
-      const built: DmModelRequest = { system, messages, toolset: phase === "writer" ? writerToolset : bookkeeperToolset, effort,
+      // DM_PROMPT_DIET_1 P5: the bookkeeper's tools are chosen once a turn, on the writer's narration and ledger.
+      if (phase === "bookkeeper" && bookkeeperTools === undefined) { const text = bookkeeperText(); bookkeeperTools = dietBookkeeperToolset(context, informed, `${text.narration}\n${text.ledger}`); }
+      const built: DmModelRequest = { system, messages: dietMessages(context, messages),
+        toolset: phase === "writer" ? writerTools?.toolset ?? writerToolset : bookkeeperTools?.toolset ?? bookkeeperToolset, effort,
         maxOutputTokens: dmOutputCap(), operationId, cacheKey: input.campaignId, cacheTurn: true };
       // Multi-hero 1: a company table's request speaks of the company (company.ts); any other goes as it is built.
       const body = companyOn(source.dmOptions) ? companyRequest(built) : built;
@@ -752,6 +765,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const ledger = advanceLedger(parseLedger(source.privateState), { sessionId: shadow.snapshot.publicState.current_session_id ?? null,
       companionIds, openThreadIds, spotlight: loop.meta?.spotlight ?? [], threads: loop.meta?.threads ?? [] });
     shadow.setPrivate("fact", "ledger", serializeLedger(ledger));
+    // DM_PROMPT_DIET_1 item 6: the handles the page used, kept with this turn's new records numbered.
+    dietAfterTurn(context, shadow, source);
     const partyNames = new Set(shadow.snapshot.entities.filter((row) => row.kind === "player" || controlledIds.has(row.id)).map((row) => row.name));
     const metrics = advanceMetrics(parseMetrics(source.privateState), loop.receipts, loop.meta, partyNames,
       shadow.snapshot.entities.filter((row) => row.kind === "player" || controlledIds.has(row.id)).map((row) => ({ hp: row.hp, maxHp: row.max_hp })));

@@ -35,7 +35,8 @@ export function bookkeeperSystem(context: DmLoopContext, language: "Russian" | "
   return [
     { text: role, cache: true, ttl: "1h" },
     { text: context.parts.living, cache: true, ttl: "5m" },
-    { text: [context.parts.tailBase, craftCardsBlock(cards)].filter(Boolean).join("\n\n"), cache: false },
+    // DM_PROMPT_DIET_1 item 4: the fold's line when the diet keeps the history by scenes.
+    { text: [context.parts.tailBase, craftCardsBlock(cards), context.diet?.bookkeeperLines ?? ""].filter(Boolean).join("\n\n"), cache: false },
     { text: context.parts.now, cache: false },
   ];
 }
