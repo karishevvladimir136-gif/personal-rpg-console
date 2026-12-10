@@ -23,6 +23,7 @@ import { contourLine, contourOf, rolesReport, wantFromWords, type Contour, type 
 import { EVENT_WORD, RESPONSE_PLAYER, RESPONSE_WORD, rollMorale } from "./morale.ts";
 import { fightKey, newFightState, parseFightState, serializeFightState, type FightState, type FoeState, type MoraleEvent } from "./state.ts";
 import { crText, foeBlock, hasTrait, hpRowFloor, WANTS, type Want } from "./stat-block.ts";
+import { storyWeapons, weaponFamilies, weaponLine, weaponName } from "./story-weapons.ts";
 import { suggestTarget, targetText, type PartyTarget } from "./targets.ts";
 import { fightOptions } from "./options.ts";
 import { levelingBandInputOf } from "../leveling/fight.ts";
@@ -651,6 +652,46 @@ function viewAfterEnd(shadow: ShadowState, before: View): Seen[] {
     const c = parseCombatant(raw.public_resources, { side: row.entityId && party.has(row.entityId) ? "party" : "foe" });
     return { ...row, conditions: [...c.conditions], hp: row.side === "party" ? shadow.entity(row.entityId ?? "")?.hp ?? row.hp : c.hp?.current ?? row.hp };
   });
+}
+
+// --- the weapon in the story (DM_PROMPT_DIET_1 D′ fix 1) ---------------------------------------------------------------------
+/** Lays a weapon on a foe's body as its gear (execute.ts's giveGear, passed in: execute.ts imports this module). */
+export type GiveGear = (entityId: string, gear: { name: string; kind: "weapon"; equipped: boolean; properties?: string }[]) => unknown;
+/** At a fight turn's end (both runtimes, before the commit): a weapon the narration put in a foe's hands that the foe does
+ * not hold (its fight line's weapon, its items) is added — an item on its body, and the fight line's weapon («crossbow,
+ * pick»). Never refused, nothing taken away. The fights read: the active one, and any active when the turn began.
+ * Returns «Foe: weapon» for each addition (the turn's diagnostic). */
+export function storyWeaponsAtTurnEnd(shadow: ShadowState, narration: string, give: GiveGear, activeAtStart: readonly string[] = []): string[] {
+  const ids = [...new Set([...shadow.runtime.encounters.filter((row) => row.status === "active").map((row) => row.id), ...activeAtStart])];
+  const ru = shadow.snapshot.settings.values.language === "ru";
+  const added: string[] = [];
+  for (const id of ids) {
+    const state = readFight(shadow, id);
+    if (!state?.foes.length || !narration.trim()) continue;
+    const items = shadow.snapshot.items.filter((row) => row.campaign_id === shadow.campaignId && row.quantity > 0);
+    const partyIds = new Set(shadow.partyIds());
+    const party = [...partyIds].flatMap((pid) => { const row = shadow.entity(pid); return row ? [{ id: row.id, name: row.name }] : []; });
+    const owns = (item: (typeof items)[number], who: (id: string) => boolean) => (!!item.owner_entity_id && who(item.owner_entity_id)) || (!!item.equipped_entity_id && who(item.equipped_entity_id));
+    const held = new Map(state.foes.map((foe) => [foe.id, new Set([...weaponFamilies(foe.block.weapon), ...items.filter((item) => owns(item, (x) => x === foe.id)).flatMap((item) => [...weaponFamilies(item.name)])])]));
+    const partyHeld = new Set(items.filter((item) => owns(item, (x) => partyIds.has(x))).flatMap((item) => [...weaponFamilies(item.name)]));
+    const found = storyWeapons({ narration, foes: state.foes.map((foe) => ({ id: foe.id, name: foe.name })), party, held, partyHeld });
+    for (const row of found) {
+      const foe = state.foes.find((f) => f.id === row.foeId);
+      if (!foe || !shadow.entity(foe.id)) continue;
+      const name = weaponName(row.family, ru);
+      const statblock = shadow.privateValue("npc", `statblock_${foe.id}`);
+      const properties = weaponLine(typeof statblock === "string" ? statblock : null, row.family);
+      // held in hand where its hands are free; else carried (a weapon it already holds is never put away for it)
+      const armed = shadow.snapshot.items.some((item) => item.campaign_id === shadow.campaignId && item.quantity > 0 && item.equipped_entity_id === foe.id && weaponFamilies(item.name).size > 0);
+      give(foe.id, [{ name, kind: "weapon", equipped: !armed, ...(properties ? { properties } : {}) }]);
+      const word = name.toLocaleLowerCase();
+      const joined = foe.block.weapon ? `${foe.block.weapon}, ${word}` : word;
+      if (joined.length <= 30) foe.block.weapon = joined;
+      added.push(`${foe.name}: ${word}`);
+    }
+    if (found.length) saveFight(shadow, state);
+  }
+  return added;
 }
 
 // --- rests -------------------------------------------------------------------------------------------------------------------

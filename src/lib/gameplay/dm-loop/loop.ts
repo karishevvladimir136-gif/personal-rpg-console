@@ -39,7 +39,7 @@ import { contentAfterTurn } from "./content-layer.ts";
 import { TURN_CARD_KEY, turnCardFact } from "./turn-card.ts";
 import { startTownSeed, townSeedAfterTurn, type TownSeedProvider } from "./town-seed.ts";
 import { chooseDepth, EFFORT_ORDER, lowerEffort, parseDepthRange, parseDepthState, tensionSignals, type DepthRange } from "./depth.ts";
-import { executeDmLoopTool, recordOrder, storyMinuteOf } from "./execute.ts";
+import { executeDmLoopTool, giveGear, recordOrder, storyMinuteOf } from "./execute.ts";
 import { chip } from "./receipt-text.ts";
 import { recordRerolled, rollToolOutput, type OwnRollIds } from "./standing-roll.ts";
 import type { PublicProfile } from "../../persistence/contracts.ts";
@@ -63,6 +63,7 @@ import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefu
 import { answerLevelUp, levelUpOpening } from "../../leveling/level-up.ts";
 import { searchFirst, searchFirstLine } from "./search-first.ts";
 import { levelingAtTurnEnd } from "../../leveling/turn.ts";
+import { storyWeaponsAtTurnEnd } from "../../fight/hooks.ts";
 
 export { DM_LOOP_RUNTIME } from "./contracts.ts";
 
@@ -1065,6 +1066,12 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
     if (offTable.notes.length && narration === offTable.text) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
+    // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
+    try {
+      const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),
+        source.runtime.encounters.filter((row) => row.status === "active").map((row) => row.id));
+      if (added.length) diagnostic({ kind: "foe_weapon_added", added });
+    } catch { /* the story's weapon never fails a turn */ }
     // LEVELING_1: the first visit locks a place's band; the turn carries the player's bar and card.
     const leveling = levelingAtTurnEnd(shadow, operationId);
     if (leveling) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), leveling };
@@ -1073,7 +1080,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const expensive = expensiveTurn(loop);
     if (expensive) diagnostic(expensive);
     // The commit keeps the checkpoint as last persisted: the leak diagnostics and the people met must be in it.
-    if (met.length || sightChanged || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.meta?.leveling || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold")) await persist("generating");
+    if (met.length || sightChanged || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.meta?.leveling || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold" || row.kind === "foe_weapon_added")) await persist("generating");
     // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
     try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
     const result = await store.commit(lease, {
