@@ -521,7 +521,7 @@ const cal = (chars) => Math.round(chars / CHARS_PER_TOKEN);
 mkdirSync(out, { recursive: true });
 for (const role of roles) writeFileSync(`${out}/layer1-${role}.txt`, `${texts[role]}\n`);
 const LABELS = { enforced: "server-enforced", rule: "rule-not-enforced", advice: "advice-model-knows", house: "house-rule", unclassified: "unclassified" };
-writeFileSync(`${out}/layer1-lines.json`, `${JSON.stringify(result.map(({ chars, ...row }) => ({ ...row, class: LABELS[row.class],
+writeFileSync(`${out}/layer1-lines.json`, `${JSON.stringify(result.map((line) => Object.fromEntries(Object.entries(line).filter(([field]) => field !== "chars"))).map((row) => ({ ...row, class: LABELS[row.class],
   goes: row.class === "enforced" || row.class === "advice" })), null, 1)}\n`);
 
 // ---- the report --------------------------------------------------------------------------------------------------------

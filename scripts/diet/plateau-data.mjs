@@ -515,7 +515,7 @@ const LATER = ["Later the rain came on again and drummed on the slate roofs.", "
 
 /** The narration of a history scene: the walk there, the place, the hour, the event, the talk, the people seen, the
  * companions' word, what was paid and done, Rowan's count of what is due, an ending (≈ 3,500 characters). */
-export function sceneNarration(scene, { people = [], r = rng(scene.n * 31), extraLines = [], dueLines = [] } = {}) {
+export function sceneNarration(scene, { people = [], r = rng(scene.n * 31), extraLines = [] } = {}) {
   const place = PLACES.find((p) => p.key === scene.place);
   const party = scene.with.filter((k) => k === "corwin" || k === "edda");
   const time = r.pick(TIME[partOf(scene.hour)]);
@@ -566,48 +566,48 @@ const YEAR0 = 212; // the valley's reckoning: the present is the 212th year sinc
 const EVENTS = [
   (r, p, f) => `the ${f.name} built ${p.name.replace(/^The /, "the ")}, and its first keeper was ${r.pick(FIRST)} ${r.pick(SURNAMES)}`,
   (r, p) => `a winter flood carried away the old bridge below ${p.name.replace(/^The /, "the ")}, and the town rebuilt it in stone within two summers`,
-  (r) => `the Lampwrights struck for nine days over the price of lamp oil and won a farthing a flask`,
+  () => `the Lampwrights struck for nine days over the price of lamp oil and won a farthing a flask`,
   (r, p, f) => `${f.name} quarrelled with the reeve over the tolls of the Ore Road, and the quarrel was settled by a feast instead of a fine`,
   (r) => `a fall in the north drift killed ${r.int(2, 7)} miners, and their lamps were the first hung in the lodge`,
   (r, p) => `a vein of rich grey ore was found near ${p.name.replace(/^The /, "the ")}, and the town grew by a street`,
   (r) => `the fever came up the river from Saltmere and the Hollow Chapel buried ${r.int(10, 40)} people that autumn`,
   (r, p, f) => `the reeve ${r.pick(FIRST)} ${r.pick(SURNAMES)} granted ${f.name} its charter, written on calfskin and kept in the Reeve's Hall`,
-  (r) => `a dry summer lowered the river so far that the ore barges could not reach Saltmere until the rains`,
-  (r) => `the first beam engine was hauled up the Ore Road in pieces on forty carts and set over the main shaft`,
+  () => `a dry summer lowered the river so far that the ore barges could not reach Saltmere until the rains`,
+  () => `the first beam engine was hauled up the Ore Road in pieces on forty carts and set over the main shaft`,
   (r, p) => `bandits held ${p.name.replace(/^The /, "the ")} for a winter and were driven out by the carters and the watch together`,
-  (r) => `the old adit was sealed with the reeve's iron after the water first broke into the lowest level`,
-  (r) => `the Assay House set its seal on Greywater ore for the first time, and the Saltmere price rose by a fifth`,
+  () => `the old adit was sealed with the reeve's iron after the water first broke into the lowest level`,
+  () => `the Assay House set its seal on Greywater ore for the first time, and the Saltmere price rose by a fifth`,
   (r, p, f) => `${f.name} lent the town the money to rebuild after a fire on the miners' row`,
-  (r) => `a great storm took the roof of the Hollow Chapel's tower, and the bell was rehung on oak from the gorge`,
+  () => `a great storm took the roof of the Hollow Chapel's tower, and the bell was rehung on oak from the gorge`,
 ];
 const LAW = [
   (r) => `No miner shall be sent below without a lit lamp of his own and a second flask of oil; the shift's overseer answers for it with a fine of ${r.int(1, 5)} gold.`,
-  (r) => `The lease of the Greywater mine is held by the reeve for the town; it may be sold only before the council and a notary of Saltmere, and only if the mine has not been worked for a span the council sets.`,
-  (r) => `A sluice or gate between levels shall be opened only by the pump-master, and every opening shall be written in the pump ledger with the hour and the reading.`,
-  (r) => `Ore found by a miner in his own time belongs a third to him and two thirds to the lease; the Tallymen count it at the mine head.`,
-  (r) => `A debt to the Tallymen's Guild falls due on the day written; an unpaid debt is posted on the Tally Office door after noon of that day, and a tenth is added.`,
-  (r) => `The Lampwrights may refuse to go below by a vote of the lodge; such a vote binds every member until the lodge votes again.`,
-  (r) => `No assay shall be sealed that the assayer did not run with her own hands; a false seal is punished by the loss of the seal for life.`,
-  (r) => `The watch may hold a man three days without the reeve's word, and no longer.`,
-  (r) => `A bounty posted by the reeve's watch is paid at the Reeve's Hall, for the living unless the posting says otherwise.`,
-  (r) => `The families of miners lost below keep their shares for a year and a day; a share sold within that year must be witnessed by the lodge master.`,
+  () => `The lease of the Greywater mine is held by the reeve for the town; it may be sold only before the council and a notary of Saltmere, and only if the mine has not been worked for a span the council sets.`,
+  () => `A sluice or gate between levels shall be opened only by the pump-master, and every opening shall be written in the pump ledger with the hour and the reading.`,
+  () => `Ore found by a miner in his own time belongs a third to him and two thirds to the lease; the Tallymen count it at the mine head.`,
+  () => `A debt to the Tallymen's Guild falls due on the day written; an unpaid debt is posted on the Tally Office door after noon of that day, and a tenth is added.`,
+  () => `The Lampwrights may refuse to go below by a vote of the lodge; such a vote binds every member until the lodge votes again.`,
+  () => `No assay shall be sealed that the assayer did not run with her own hands; a false seal is punished by the loss of the seal for life.`,
+  () => `The watch may hold a man three days without the reeve's word, and no longer.`,
+  () => `A bounty posted by the reeve's watch is paid at the Reeve's Hall, for the living unless the posting says otherwise.`,
+  () => `The families of miners lost below keep their shares for a year and a day; a share sold within that year must be witnessed by the lodge master.`,
   (r) => `Carters on the Ore Road pay a toll of ${r.int(1, 3)} silver a cart at Saltmere crossing; a guard riding with the cart pays half.`,
-  (r) => `The Hollow Chapel holds a vigil for the missing; after the vigil the missing are counted dead for the purposes of shares and debts.`,
-  (r) => `Blasting powder shall be kept in the stone house at the mine head and carried below only by a sworn shot-firer.`,
-  (r) => `Any person may enter the old workings with the reeve's leave; the seals of the old adit shall be broken only by the reeve's own hand.`,
-  (r) => `Wages are paid in silver at the Tally Office every seventh day; a miner hurt below is paid half wages until he is whole.`,
+  () => `The Hollow Chapel holds a vigil for the missing; after the vigil the missing are counted dead for the purposes of shares and debts.`,
+  () => `Blasting powder shall be kept in the stone house at the mine head and carried below only by a sworn shot-firer.`,
+  () => `Any person may enter the old workings with the reeve's leave; the seals of the old adit shall be broken only by the reeve's own hand.`,
+  () => `Wages are paid in silver at the Tally Office every seventh day; a miner hurt below is paid half wages until he is whole.`,
 ];
 const CUSTOMS = [
-  (r) => `A lamp is left burning in the window of every house that has someone below, and put out only when they come up.`,
-  (r) => `Miners do not whistle underground; a whistle below is said to call the water.`,
-  (r) => `A stranger at the Lamp and Pick is given the first drink free and asked his mother's name.`,
-  (r) => `On the first day of each month the Lampwrights tap every prop in the upper drift and listen for the dead note of rot.`,
-  (r) => `The bread taken below is black and salted, and a crust is left at the face for the Deep Saint.`,
-  (r) => `A promise made at the lodge door is binding as a debt, and the lodge remembers it.`,
-  (r) => `Carters name their mules after reeves, past and present, and nobody takes offence.`,
-  (r) => `Children are not allowed in the bell tower; a bell rung without cause is said to call the dead.`,
-  (r) => `At the harvest supper each farm sets a place for every member of the family, living or below.`,
-  (r) => `A miner's lucky stone is never sold; a stone that comes back to a family means its owner gave it away living.`,
+  () => `A lamp is left burning in the window of every house that has someone below, and put out only when they come up.`,
+  () => `Miners do not whistle underground; a whistle below is said to call the water.`,
+  () => `A stranger at the Lamp and Pick is given the first drink free and asked his mother's name.`,
+  () => `On the first day of each month the Lampwrights tap every prop in the upper drift and listen for the dead note of rot.`,
+  () => `The bread taken below is black and salted, and a crust is left at the face for the Deep Saint.`,
+  () => `A promise made at the lodge door is binding as a debt, and the lodge remembers it.`,
+  () => `Carters name their mules after reeves, past and present, and nobody takes offence.`,
+  () => `Children are not allowed in the bell tower; a bell rung without cause is said to call the dead.`,
+  () => `At the harvest supper each farm sets a place for every member of the family, living or below.`,
+  () => `A miner's lucky stone is never sold; a stone that comes back to a family means its owner gave it away living.`,
 ];
 const MONTHS = ["Thaw", "Seed", "Lamb", "Green", "Hay", "High", "Ore", "Harvest", "Smoke", "Frost", "Dark", "Hearth"];
 const FEASTS = [["the Lighting", "every lamp in the town is lit at once at dusk, for the miners below"], ["the Saint's Bread", "the chapel bakes for every family and the reeve pays"], ["the Weighing", "the year's ore is weighed before the council and the price for Saltmere is set"],

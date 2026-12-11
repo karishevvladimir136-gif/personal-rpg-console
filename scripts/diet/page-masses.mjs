@@ -10,7 +10,7 @@
 // `max_tokens: 1` and reads usage.input_tokens — MERGE_ROUND_1 showed Haiku's count of a request equals Opus's own.
 //   node --experimental-transform-types --no-warnings scripts/diet/page-masses.mjs --out <dir> [--playtest 30,39]
 //   node --import ./scripts/fight/fight-feel-1-door.mjs --experimental-transform-types scripts/diet/page-masses.mjs --out <dir> --count-only
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { registerHooks } from "node:module";
 import path from "node:path";

@@ -222,7 +222,7 @@ export async function plateauCampaign({ log = () => {}, dueRecords = true } = {}
     for (const q of OPEN_QUESTS.filter((row) => row.n === scene.n)) calls.push({ name: "quest", arguments: { action: "create", localKey: `q_${q.key}`, kind: q.kind, title: q.title, description: q.description,
       ...(q.issuer ? { issuerRef: ref(q.issuer) } : {}), ...(q.counterpart ? { counterpartRef: ref(q.counterpart) } : {}), ...(q.places ? { locationRefs: q.places.map(placeName) } : {}),
       ...(q.steps ? { steps: q.steps } : {}), ...(q.reward ? { reward: q.reward } : {}) } });
-    CLOSED_QUESTS.forEach(([title, issuer, n, outcome, line], i) => {
+    CLOSED_QUESTS.forEach(([title, issuer, n, outcome], i) => {
       if (n !== scene.n) return;
       const create = { name: "quest", arguments: { action: "create", localKey: `c${i}`, kind: "quest", title, description: `${title}.`, ...(issuer && (created.has(issuer) || issuer === "hero") ? { issuerRef: ref(issuer) } : {}) } };
       // PLAY_4_FIXES_2's twin rule merges a create into an open entry of the same subject («Copy the reeve's mine map» into
@@ -259,7 +259,7 @@ export async function plateauCampaign({ log = () => {}, dueRecords = true } = {}
       const recap = sessionScenes.map((row) => row.event.split(/(?<=\.)\s/u)[0]).join(" ");
       const last = scene.s === 6;
       const notebook = last ? NOTEBOOK : `Session ${scene.s}: ${sessionScenes.map((row) => SCENE_NOTE(row)).join(" ")}`;
-      await endSession(c, { model: scriptedDigest({ title: SESSION_TITLES[scene.s - 1], recap, notebook, plans: last ? planRows(c, others) : [], stinger: "", lines: [], threads: [] }) });
+      await endSession(c, { model: scriptedDigest({ title: SESSION_TITLES[scene.s - 1], recap, notebook, plans: last ? planRows() : [], stinger: "", lines: [], threads: [] }) });
       log(`session ${scene.s} ended («${SESSION_TITLES[scene.s - 1]}»)`);
       // the content layer after the sixth session: the fronts with their clocks, the villain, the arc and its truth
       if (last) await layContent(c);
@@ -311,7 +311,7 @@ const NOTEBOOK = [
 ].join("\n\n");
 
 /** The six off-screen plans, as the digest's JSON carries them (absolute world minutes, actors by ID). */
-function planRows(c, others) {
+function planRows() {
   return PLANS.map((plan) => ({ key: plan.key, goal: plan.goal, dueWorldMinutes: plan.due, consequence: plan.consequence, warning: plan.warning, status: "open", actorKey: plan.actor }));
 }
 

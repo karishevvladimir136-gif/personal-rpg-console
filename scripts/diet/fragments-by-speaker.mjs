@@ -390,7 +390,7 @@ const places = [...placeTurns.keys()].map((place) => {
 writeFileSync(path.join(out, "fragments-by-speaker.json"), `${JSON.stringify({ source: `${dir}/tally.json (haiku.speechFragments, haiku.dialect, haiku.narrationFragments) and ${dir}/turns/NN.json (dm.narration)`,
   totals: { fragments: fragmentsTotal, dialect: dialectTotal, narrationFragments: marks.length - main.length },
   genders: Object.fromEntries([...recorded].map((person) => [person, genderOf(person)])), bySpeaker, byPlace: places,
-  marks: marks.map(({ at, ...row }) => row), sample, handCheck }, null, 1)}\n`);
+  marks: marks.map((mark) => Object.fromEntries(Object.entries(mark).filter(([field]) => field !== "at"))), sample, handCheck }, null, 1)}\n`);
 
 const pct = (n, d) => (d ? `${Math.round((100 * n) / d)}%` : "—");
 const md = ["# DM_PROMPT_DIET_1 Part A item 7 — where the fragments come from", "",

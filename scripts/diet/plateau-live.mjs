@@ -204,7 +204,7 @@ for (const [index, step] of lines.slice(0, maxTurns).entries()) {
       : createDmModel({ providerId: OPUS.providerId, modelId: OPUS.modelId }), effort: "high" });
     const after = await sourceOf(c);
     const fact = (source, key) => source.privateState?.fact?.[key] ?? null;
-    const fronts = (source) => Object.entries(source.privateState?.fact ?? {}).filter(([key]) => key.startsWith("cl_front_")).map(([key, value]) => { const f = JSON.parse(value); return { key: f.key, filled: f.filled, segments: f.segments, landed: f.landed, pending: f.pending }; });
+    const fronts = (source) => Object.entries(source.privateState?.fact ?? {}).filter(([key]) => key.startsWith("cl_front_")).map(([, value]) => { const f = JSON.parse(value); return { key: f.key, filled: f.filled, segments: f.segments, landed: f.landed, pending: f.pending }; });
     const digestRows = ledgerRows().slice(rowsAt);
     const record = { afterTurn: turn.n, sessionTitle: ended.digest?.title ?? null, recap: ended.digest?.recap ?? null, notebookBefore: fact(before, "notebook"), notebookAfter: fact(after, "notebook"),
       plans: ended.digest?.plans ?? [], frontMoves: ended.frontMoves, frontsBefore: fronts(before), frontsAfter: fronts(after), ending: ended.digest?.ending ?? null, stinger: ended.digest?.stinger ?? null,
