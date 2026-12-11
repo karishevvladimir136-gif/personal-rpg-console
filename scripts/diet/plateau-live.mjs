@@ -96,9 +96,13 @@ const seen = (phase, inner) => ({ providerId: inner.providerId, modelId: inner.m
 } });
 const standWriter = (text) => createScriptedDmModel([{ text: `${text}\n\n${LEDGER_OPEN}\nnothing\n${LEDGER_CLOSE}`, toolCalls: [] }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
 const standBookkeeper = () => createScriptedDmModel([{ text: "", toolCalls: [{ name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false } }] }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
+// `--writer-only` (pnpm eval:dm, within its $1): the writer real, the bookkeeper a scripted stand-in that closes the turn
+// (the voice is the writer's; the records do not move, so no fold and no session end)
+const writerOnly = args.includes("--writer-only");
+const closer = () => createScriptedDmModel(Array.from({ length: 4 }, () => ({ text: "", toolCalls: [{ name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false } }] })), { providerId: "anthropic", modelId: "claude-opus-5-5" });
 const depsOf = async (dryText) => c.deps(standWriter(""), { ...hooks.extra,
   model: (pin) => seen("writer", dry ? standWriter(dryText) : createDmModel(pin)),
-  bookkeeperModel: (selection) => seen("bookkeeper", dry ? standBookkeeper() : createDmModel(selection)), split: settings.split });
+  bookkeeperModel: (selection) => seen("bookkeeper", dry ? standBookkeeper() : writerOnly ? closer() : createDmModel(selection)), split: settings.split });
 const cardOf = (system) => { const at = system.lastIndexOf("This turn:\n"); return at < 0 ? null : system.slice(at); };
 
 async function playLine(line, what) {
@@ -119,13 +123,15 @@ async function playLine(line, what) {
 const summary = { stage: dietPage || dietLayer ? "DM_PROMPT_DIET_1 Part C" : "DM_PROMPT_DIET_1 Part B", page: dietPage ? `${dietPage}${dietLayer ? ` + ${dietLayer}` : ""}` : "P0 (the merged page, as is)", commit, dry, model: "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split), high; the digest claude-opus-5-5, high",
   door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)", settings: { runtime: settings.runtime, split: settings.split, depth: settings.depth, options: settings.options },
   cap, build: { refused: built.refused, seeding: built.seeding }, turns: [], sessionEnds: [] };
+// `--floor`: the least a turn is projected at (0.6 with the real bookkeeper; the writer alone costs less)
+const floor = Number(flag("--floor", "0.6"));
 let projected = Number(flag("--first", "1.3")); // the next turn's projected price: the first (cold) turn, then the dearest so far
 // `--turns N` plays the first N lines only (pnpm eval:dm plays three; no session end comes before the fourth)
 const lines = flag("--script", "plateau") === "check" ? PLAYER_CHECK : PLAYER;
 const maxTurns = Number(flag("--turns", String(lines.length)));
 for (const [index, step] of lines.slice(0, maxTurns).entries()) {
   const spent = usd(ledgerRows());
-  if (!dry && spent + Math.max(projected, 0.6) > cap) { summary.stoppedBy = `the cap: $${spent.toFixed(4)} spent of $${cap}; the next turn projected at $${Math.max(projected, 0.6).toFixed(2)}`; break; }
+  if (!dry && spent + Math.max(projected, floor) > cap) { summary.stoppedBy = `the cap: $${spent.toFixed(4)} spent of $${cap}; the next turn projected at $${Math.max(projected, floor).toFixed(2)}`; break; }
   const rowsBefore = ledgerRows().length;
   requests = [];
   // DM_PROMPT_DIET_1 Part C: the records' truth at the turn's start (the last column is counted against it and the truth file)
@@ -177,7 +183,7 @@ for (const [index, step] of lines.slice(0, maxTurns).entries()) {
   turn.queueAfter = parseCardState({ fact: (await c.f.one("select contents->'fact' fact from rpg_private.dm_state where campaign_id=$1", [c.cid]))?.fact ?? {} });
   summary.turns.push(turn);
   writeFileSync(path.join(out, `turn-${String(turn.n).padStart(2, "0")}-${step.key}.json`), JSON.stringify(turn, null, 1) + "\n");
-  projected = index === 0 ? Math.max(0.6, turn.usage.usd * 0.6) : Math.max(projected, turn.usage.usd);
+  projected = index === 0 ? Math.max(floor, turn.usage.usd * 0.6) : Math.max(projected, turn.usage.usd);
   console.log(`turn ${turn.n} ${step.key}: ${turn.status}; ${receipts.map((r) => `${r.name}${r.action ? ` ${r.action}` : ""}${r.ok ? "" : "✗"}`).join(", ")}; ${turn.words} words; ` +
     `calls ${calls.map((k) => `${k.phase[0]}:${k.estimate.total}${k.provider ? `/${k.provider.total}` : ""}`).join(" ")}; $${turn.usage.usd}${rollAnswer ? `; roll answered: ${rollAnswer.status}` : ""}${error ? ` ERROR ${error.slice(0, 300)}` : ""}`);
   if (error || !["committed"].includes(turn.status)) { summary.stoppedBy = `turn ${turn.n}: ${turn.status ?? "error"}`; break; }

@@ -8,6 +8,7 @@
 // (L4, L1 with two voices rewritten in their Character Models, was not built: Part A item 7 found the fragments in every
 // speaker, not in one or two profiles. (j) is not run, as the stage says.)
 import type { DietLayer } from "./flags.ts";
+import { ORDER_LINE_EN, ORDER_LINE_RU } from "../lean-layer.ts";
 
 export const DIET_LINES_EN = [
   "Write plain English a reader follows the first time.",
@@ -21,7 +22,7 @@ export const DIET_LINES_EN = [
   "After you ask for a check, stop; the outcome comes next turn.",
   "Tell what a roll decides only after the roll.",
   "What is certain, just say.",
-  "Play a clear stated action now; never answer it with a menu.",
+  ORDER_LINE_EN, // Part D′ fix 2's line, word for word (one source)
   "In a fight, foes play to win, each from its line.",
   "Telegraph a big move a round ahead.",
   "A death is a scene: end the turn there.",
@@ -42,7 +43,7 @@ export const DIET_LINES_RU = [
   "Попросив проверку, остановись; исход — в следующем ходу.",
   "Что решает бросок, говори только после броска.",
   "Что ясно — просто скажи.",
-  "Ясно заявленное действие разыграй сразу; не отвечай меню.",
+  ORDER_LINE_RU,
   "В бою враги играют на победу, каждый по своей строке.",
   "Большой ход объявляй за раунд вперёд.",
   "Смерть — это сцена: заканчивай ход на ней.",
@@ -72,9 +73,11 @@ export const FF_SHAPE_RU = [
   "К герою — на «ты».",
 ].join("\n");
 
-/** The layer variant's text in place of the lean layer ("" for L0: the lean layer stands). */
-export function dietLayerText(layer: DietLayer, ru: boolean): string {
-  if (layer === "L1") return (ru ? DIET_LINES_RU : DIET_LINES_EN).join("\n");
+/** The layer variant's text in place of the lean layer ("" for L0: the lean layer stands). English instructions name the
+ * campaign's language where L1 says «plain English» (as the lean layer does): a Russian campaign read in English is
+ * written in plain Russian. */
+export function dietLayerText(layer: DietLayer, ru: boolean, language: "Russian" | "English" = ru ? "Russian" : "English"): string {
+  if (layer === "L1") return ru ? DIET_LINES_RU.join("\n") : DIET_LINES_EN.map((line, index) => (index === 0 ? line.replace("plain English", `plain ${language}`) : line)).join("\n");
   if (layer === "L2") return ru ? RULES_ONLY_RU : RULES_ONLY_EN;
   if (layer === "L3") return ru ? FF_SHAPE_RU : FF_SHAPE_EN;
   return "";

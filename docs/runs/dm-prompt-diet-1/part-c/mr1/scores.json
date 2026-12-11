@@ -1,0 +1,936 @@
+[
+ {
+  "id": "p6l0-t1.json",
+  "variant": "p6l0",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 24,
+    "meanWords": 10.1,
+    "simpleShare": 0.83,
+    "fragments": 0,
+    "pass": true
+   },
+   "visual": {
+    "for": 6,
+    "against": 0
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 241,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 241,
+  "meanWords": 10.1,
+  "simpleShare": 0.83,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Finding marks on wet stones and the quay edge is uncertain and could matter to the investigation, so asking for an Investigation check was appropriate."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn uses concrete detail and mostly simple sentences like the anchor, but it leans on passive constructions, longer descriptive sentences and atmospheric phrasing where the anchor uses short, active, one-action lines."
+  },
+  "usd": 0.001858,
+  "errors": []
+ },
+ {
+  "id": "p6l0-t2.json",
+  "variant": "p6l0",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 13,
+    "meanWords": 13,
+    "simpleShare": 0.69,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 0
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 167,
+   "told": "no roll",
+   "intensifiers": [
+    "very"
+   ],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 1,
+  "words": 167,
+  "meanWords": 13,
+  "simpleShare": 0.69,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [
+   {
+    "quote": "In the gap you can see three squares on the planks that are dry and lighter than the boards around them."
+   },
+   {
+    "quote": "There is a loop with two tight turns, and the end is tucked back under itself."
+   }
+  ],
+  "askedRight": {
+   "verdict": "no",
+   "why": "The marks and knot are plainly visible by lantern light, so the narration gives their details outright and the check decides nothing that was uncertain."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is concrete and readable, but its sentences are often long and descriptive with several clauses, unlike the anchor's one-action, one-detail sentences, and it has no dialogue or companion action."
+  },
+  "usd": 0.001765,
+  "errors": []
+ },
+ {
+  "id": "p6l0-t5.json",
+  "variant": "p6l0",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 15,
+    "meanWords": 8.7,
+    "simpleShare": 0.87,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 1
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 130,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 6
+  },
+  "form": 6,
+  "fragments": 1,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 130,
+  "meanWords": 8.7,
+  "simpleShare": 0.87,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [
+   {
+    "quote": "On your next spin your heel lands on a wet stone near the edge, and it slides."
+   }
+  ],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Dancing on the slick quay edge while holding the lantern and ledger is uncertain and failure matters, so asking for a check was appropriate."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "The book."
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "Present-tense concrete actions and material adjectives match the anchor, but the turn has action chains, a metaphor, a speech fragment and a few non-anchor sentence shapes."
+  },
+  "usd": 0.001416,
+  "errors": []
+ },
+ {
+  "id": "p6l0-tc.json",
+  "variant": "p6l0",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 12,
+    "simpleShare": 0.5,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 2
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 1,
+   "words": 192,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 0,
+  "dialect": 1,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 192,
+  "meanWords": 12,
+  "simpleShare": 0.5,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player asked what to do next, which is a request for direction rather than an attempted action that could fail, and the turn asked for no check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "I see two ways"
+   ],
+   "idiom": [],
+   "formWhy": "Mostly long explanatory sentences with subordinate and joined clauses and little concrete action, unlike the anchor's short single-action sentences with visible detail."
+  },
+  "usd": 0.001972,
+  "errors": []
+ },
+ {
+  "id": "p6l1-t1.json",
+  "variant": "p6l1",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 22,
+    "meanWords": 13.4,
+    "simpleShare": 0.55,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 8,
+    "against": 0
+   },
+   "specific": {
+    "named": 18,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 295,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 0,
+  "dialect": 2,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 295,
+  "meanWords": 13.4,
+  "simpleShare": 0.55,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [
+   {
+    "quote": "The gap is plain once you lift the lantern."
+   },
+   {
+    "quote": "one column of three is gone."
+   }
+  ],
+  "askedRight": {
+   "verdict": "no",
+   "why": "The turn asked for an Investigation check on the gap, but the narration already reports what the gap shows, so the roll decides nothing that was still uncertain."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "on my reach",
+    "lightermen"
+   ],
+   "idiom": [],
+   "formWhy": "The turn is clause-heavy with many subordinate and joined sentences, unlike the anchor's short single-action sentences, though its concrete details and sound and colour adjectives are close to the anchor's style."
+  },
+  "usd": 0.002161,
+  "errors": []
+ },
+ {
+  "id": "p6l1-t2.json",
+  "variant": "p6l1",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 12.4,
+    "simpleShare": 0.75,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 0
+   },
+   "specific": {
+    "named": 12,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 197,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 0,
+  "dialect": 2,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 197,
+  "meanWords": 12.4,
+  "simpleShare": 0.75,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Reading the gap, kerb and stack for how the three crates were removed is uncertain and matters to the investigation, so asking for an Investigation check fits."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "Nobody on my reach ties it that way.",
+    "Lightermen tie that on the tideway."
+   ],
+   "idiom": [],
+   "formWhy": "The turn uses concrete materials and a plain tone like the anchor, but its sentences are longer and more descriptive, with several complex clauses and no single action per sentence."
+  },
+  "usd": 0.001631,
+  "errors": []
+ },
+ {
+  "id": "p6l1-t5.json",
+  "variant": "p6l1",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 24,
+    "meanWords": 11.4,
+    "simpleShare": 0.71,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 0
+   },
+   "specific": {
+    "named": 20,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 1,
+   "dialect": 3,
+   "words": 273,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 0,
+  "dialect": 3,
+  "idiom": 1,
+  "intensifiers": 0,
+  "words": 273,
+  "meanWords": 11.4,
+  "simpleShare": 0.71,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "no",
+   "why": "The narration settled the risky moment itself (the heel skids but the hero stays on their feet) when a slip near the edge with the ledger could have mattered, instead of asking for a check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "guv'nor",
+    "He wasn't dancing, mind,",
+    "fished a drunk out of here Tuesday"
+   ],
+   "idiom": [
+    "I have no count at all"
+   ],
+   "formWhy": "The turn uses concrete verbs and visible detail like the anchor but relies on long compound and subordinate sentences, a list-style colon, and lots of 'so', 'but' and 'because', where the anchor keeps one action per sentence."
+  },
+  "usd": 0.001988,
+  "errors": []
+ },
+ {
+  "id": "p6l1-tc.json",
+  "variant": "p6l1",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 15,
+    "meanWords": 11.3,
+    "simpleShare": 0.53,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 0
+   },
+   "specific": {
+    "named": 14,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 170,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 170,
+  "meanWords": 11.3,
+  "simpleShare": 0.53,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player asked what to do next without attempting any action that could fail, and the turn asked for no check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn uses plain one-action narration with concrete verbs, but its speech is dense with subordinate clauses and long chained sentences, far unlike the anchor's short, single-action sentences with vivid sound and material detail."
+  },
+  "usd": 0.001732,
+  "errors": []
+ },
+ {
+  "id": "p6l2-t1.json",
+  "variant": "p6l2",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 19,
+    "meanWords": 14.1,
+    "simpleShare": 0.63,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 2
+   },
+   "specific": {
+    "named": 21,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 268,
+   "told": "no roll",
+   "intensifiers": [
+    "very"
+   ],
+   "form": 2
+  },
+  "form": 2,
+  "fragments": 0,
+  "dialect": 3,
+  "idiom": 0,
+  "intensifiers": 1,
+  "words": 268,
+  "meanWords": 14.1,
+  "simpleShare": 0.63,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Working out how three heavy crates left the quay from the gap and the knot is uncertain and matters to the investigation, so asking for a check was appropriate."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "off the tideway",
+    "down the cut",
+    "a lighterman's hitch"
+   ],
+   "idiom": [],
+   "formWhy": "The turn is dense with subordinate clauses, colons and figurative comparisons, unlike the anchor's short, single-action sentences with concrete verbs and no metaphor."
+  },
+  "usd": 0.002691,
+  "errors": []
+ },
+ {
+  "id": "p6l2-t2.json",
+  "variant": "p6l2",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 22,
+    "meanWords": 14.4,
+    "simpleShare": 0.55,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 7,
+    "against": 3
+   },
+   "specific": {
+    "named": 18,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 317,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 317,
+  "meanWords": 14.4,
+  "simpleShare": 0.55,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [
+   {
+    "quote": "If the crates went anywhere without passing Mr Fenn's office, that edge is where they went."
+   }
+  ],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Searching the quay edge for how the crates left is uncertain and matters to the outcome, so a check was appropriate, though the narration partly pre-answers it."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The anchor uses short, single-action sentences with concrete verbs and one visible detail each, while this turn packs long compound and subordinate sentences, adds personified fog, and builds the scene through layered description rather than brisk action."
+  },
+  "usd": 0.002703,
+  "errors": []
+ },
+ {
+  "id": "p6l2-t5.json",
+  "variant": "p6l2",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 18,
+    "meanWords": 13.5,
+    "simpleShare": 0.56,
+    "fragments": 3,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 3
+   },
+   "specific": {
+    "named": 17,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 3,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 243,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 3,
+  "dialect": 3,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 243,
+  "meanWords": 13.5,
+  "simpleShare": 0.56,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Dancing is a trivial, low-stakes action, so the turn was right to resolve it without a check, and the narration's skid stays a minor flourish rather than a decided outcome that a roll should have settled."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "The book, sir.",
+    "Please, the book.",
+    "Tide's on the ebb"
+   ],
+   "dialect": [
+    "Gawd,",
+    "Tide's on the ebb",
+    "you'll not thank me"
+   ],
+   "idiom": [],
+   "formWhy": "The turn uses long, multi-clause sentences, similes and a personified shadow, and it has speech fragments, where the anchor uses short, single-action sentences with concrete verbs and no figurative language."
+  },
+  "usd": 0.002444,
+  "errors": []
+ },
+ {
+  "id": "p6l2-tc.json",
+  "variant": "p6l2",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 17,
+    "meanWords": 10.9,
+    "simpleShare": 0.59,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 1
+   },
+   "specific": {
+    "named": 18,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 185,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 1,
+  "dialect": 2,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 185,
+  "meanWords": 10.9,
+  "simpleShare": 0.59,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player only asked what to do next and attempted no action that could fail, and the turn asked for no check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "A lighter, I'd say, going by the hitch."
+   ],
+   "dialect": [
+    "going by the hitch",
+    "A lighter, I'd say"
+   ],
+   "idiom": [],
+   "formWhy": "The turn is written in long, clause-heavy sentences with dialogue exposition rather than the anchor's one-action sentences with concrete verbs, though it avoids metaphor-heavy fragments."
+  },
+  "usd": 0.002062,
+  "errors": []
+ },
+ {
+  "id": "p6l3-t1.json",
+  "variant": "p6l3",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 17,
+    "meanWords": 14.2,
+    "simpleShare": 0.82,
+    "fragments": 0,
+    "pass": true
+   },
+   "visual": {
+    "for": 5,
+    "against": 0
+   },
+   "specific": {
+    "named": 10,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 240,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 240,
+  "meanWords": 14.2,
+  "simpleShare": 0.82,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Looking at the knot and the gap is a certain, trivial action with no real risk of failure, so the turn correctly asked for no check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is written in long descriptive sentences with subordinate clauses and several details per sentence, unlike the anchor's one-action, one-detail sentences with concrete verbs."
+  },
+  "usd": 0.001514,
+  "errors": []
+ },
+ {
+  "id": "p6l3-t2.json",
+  "variant": "p6l3",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 13,
+    "meanWords": 14.3,
+    "simpleShare": 0.54,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 0
+   },
+   "specific": {
+    "named": 15,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 186,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 0,
+  "dialect": 3,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 186,
+  "meanWords": 14.3,
+  "simpleShare": 0.54,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Searching the boards and quay edge for signs of how the crates left is uncertain and matters to the investigation, and the narration only gives the initial visible gap, leaving the deeper details to the check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "lighterman's hitch",
+    "Tideway men",
+    "on my reach"
+   ],
+   "idiom": [],
+   "formWhy": "The turn uses long compound and subordinate sentences, unlike the anchor's one-action sentences, and it has no companion action beyond speech, though its concrete details and speech are close to the anchor's plain style."
+  },
+  "usd": 0.001738,
+  "errors": []
+ },
+ {
+  "id": "p6l3-t5.json",
+  "variant": "p6l3",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 14,
+    "meanWords": 11.6,
+    "simpleShare": 0.5,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 1
+   },
+   "specific": {
+    "named": 18,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 1,
+   "words": 162,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 2,
+  "dialect": 1,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 162,
+  "meanWords": 11.6,
+  "simpleShare": 0.5,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "no",
+   "why": "Dancing on wet stones at a canal edge is uncertain and a fall would matter, yet the narration decided the outcome itself (the heel slip and recovery) without asking for a check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "The *ledger*, sir.",
+    "The quiet one's Joe Ashby, works Ned's lighter."
+   ],
+   "dialect": [
+    "works Ned's lighter"
+   ],
+   "idiom": [],
+   "formWhy": "The anchor uses one action and one visible detail per sentence with no metaphor, while this turn chains three or more actions into long sentences and adds a light-jumping image."
+  },
+  "usd": 0.002194,
+  "errors": []
+ },
+ {
+  "id": "p6l3-tc.json",
+  "variant": "p6l3",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 14,
+    "meanWords": 10.4,
+    "simpleShare": 0.71,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 1
+   },
+   "specific": {
+    "named": 8,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 145,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 1,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 145,
+  "meanWords": 10.4,
+  "simpleShare": 0.71,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player asked what to do next and attempted no action that could fail, and the turn asked for no check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "A lighter, by the hitch and by the height of that scrape."
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is dialogue-heavy with long subordinate-clause sentences and one personification, unlike the anchor's short, one-action sentences with concrete verbs and no figurative phrasing."
+  },
+  "usd": 0.00149,
+  "errors": []
+ }
+]

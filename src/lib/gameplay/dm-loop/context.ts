@@ -19,6 +19,16 @@
 // Nothing volatile sits in layers 1–3: presence, HP, money, time and the last
 // scene kinds live in layer 4. Budgets are in tokens (estimated), never in
 // counts of characters; what a budget drops is reported, never lost silently.
+//
+// THE PAGE RULE (DM_PROMPT_DIET_1; whole text in docs/CLOUD.md «The DM's page»). The split's writer gets the diet's
+// page by default (diet/flags.ts: page P6, layer L1; `dietPage`, `dietLayer` and the `diet*` flags in the DM options
+// override it), in four tiers by life: campaign (1h: how to DM, the layer, the world, the canon as a page digest),
+// session (1h: recaps, notebook, likes), scene (5m: party, people by presence ≤ 8,000 tokens, journal, plans, ledger),
+// turn (no mark: this session's scene folds, the current and previous scene verbatim ≤ 12,000 tokens, the live blocks,
+// the cards, the clock, and LAST the facts table ≤ 150 tokens). The writer's tools are the situational few; the
+// bookkeeper reads the whole records. No UUID on a page: short handles (p/n/t/i/s/e + number). A new block goes in the
+// tier of its life; nothing the writer does not act on goes on its page; a test pins the campaign tier's mass ± 500
+// tokens (tests/dm-prompt-diet-1-diet.test.mjs) — a change that moves it updates the pin and says why.
 import { unmetAnnouncements } from "./announced.ts";
 import type { TurnInput, JsonObject, PublicTurn } from "../contracts.ts";
 import { inSightOf, sightLine } from "../things-in-sight.ts";
@@ -835,7 +845,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const presence = diet.presence || diet.twoPages ? presenceOf(source, input) : null;
   // The layer variant (L1–L3) stands where the lean layer would (never over a measurement's instruction or «literary»).
   const layerVariant = diet.layer !== "L0" && !source.promptVariant?.registerAndVoice?.trim() && !legacyVoiceLayer(source)
-    && parseDmOptions(source.dmOptions).narration !== "literary" ? dietLayerText(diet.layer, ru) : "";
+    && parseDmOptions(source.dmOptions).narration !== "literary" ? dietLayerText(diet.layer, ru, language) : "";
   const replaced = layerVariant || registerAndVoiceText(source, language, ru);
   const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff || !!replaced,
     // FIX_PLAY_1 item 9: a voice sample in period dialect travels only with the owner's «period British» switch on.

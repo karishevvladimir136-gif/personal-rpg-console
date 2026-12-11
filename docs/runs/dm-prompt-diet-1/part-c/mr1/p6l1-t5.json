@@ -1,0 +1,134 @@
+{
+ "variant": "p6l1",
+ "variantWhat": "P6 page, L1: the DIET lines (each 12 words or fewer)",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L1",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 35499,
+ "narration": "You dance. There is no music on the quay, only the drip from the crane chains and the slap of water on the piles, so you dance without it: arms out, greatcoat swinging, boots stamping on the wet stones. The lantern swings in one hand and throws your shadow across the bollards. The ledger flaps in the other.\n\nYou keep to the middle of the quay, well back from the edge. The stones are slick, and twice your heel skids, but you stay on your feet.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one, a broad man in a knitted cap, calls down the quay, \"Mind the stones, guv'nor. We fished a drunk out of here Tuesday. He wasn't dancing, mind, he was just walking.\" He goes back to his rope. The younger one keeps watching you and grins.\n\nMr Fenn has stopped dead with his own lantern raised. \"Mr Wren. Mr Wren, the *book*.\" He takes two quick steps toward you with one hand out, then stops, because he can't get close to the swinging lantern. \"That is the only fair copy. If it goes in the canal, I have no count at all.\"\n\nBess hasn't moved from the head of the quay steps. She watches you for a while with her arms folded over the oilskin. Then she glances at the two lightermen and back at you, and lowers her voice so it carries no farther than you.\n\n\"Is this for them? If you're drawing their eye so I can look at their boat, you might have told me first.\"",
+ "words": 273,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "You dance. There is no music on the quay, only the drip from the crane chains and the slap of water on the piles, so you dance without it: arms out, greatcoat swinging, boots stamping on the wet stones. The lantern swings in one hand and throws your shadow across the bollards. The ledger flaps in the other.\n\nYou keep to the middle of the quay, well back from the edge. The stones are slick, and twice your heel skids, but you stay on your feet.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one, a broad man in a knitted cap, calls down the quay, \"Mind the stones, guv'nor. We fished a drunk out of here Tuesday. He wasn't dancing, mind, he was just walking.\" He goes back to his rope. The younger one keeps watching you and grins.\n\nMr Fenn has stopped dead with his own lantern raised. \"Mr Wren. Mr Wren, the *book*.\" He takes two quick steps toward you with one hand out, then stops, because he can't get close to the swinging lantern. \"That is the only fair copy. If it goes in the canal, I have no count at all.\"\n\nBess hasn't moved from the head of the quay steps. She watches you for a while with her arms folded over the oilskin. Then she glances at the two lightermen and back at you, and lowers her voice so it carries no farther than you.\n\n\"Is this for them? If you're drawing their eye so I can look at their boat, you might have told me first.\"\n\n<ledger>\nitems — Aldous still holds Mr Fenn's ledger (held for Fenn; to be returned to the nail by the office door) and Fenn's lantern\npeople — the older lighterman: broad, knitted cap, plain dockside speech, says \"guv'nor\", easy-going, mentions fishing a drunk out of the canal on Tuesday; nothing hidden shown this turn; mildly amused by the hero\npeople — the younger lighterman: laughs, keeps watching Aldous with a grin; no words yet\npeople — Silas Fenn: anxious for his ledger, calls it \"the only fair copy\"; wants it kept dry and returned\npeople — Bess Coldwater: dry and practical; she wonders if the dance is a distraction and would have liked to be told\nwho is on the spot — Aldous, Bess, Fenn, two lightermen at the far bollard\nin sight — the two lightermen coiling rope at the far bollard, about 60 ft along the quay, staying where they are; the crane chains dripping overhead\ntime — a few minutes; still on the quay at Number Four Yard, in the fog\nsecrets — none revealed; the drunk pulled out on Tuesday is ordinary dock talk, not a clue\nscene — humor; Aldous and Bess in f",
+   "calls": [],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1196
+    },
+    {
+     "type": "text",
+     "chars": 2587,
+     "text": "You dance. There is no music on the quay, only the drip from the crane chains and the slap of water on the piles, so you dance without it: arms out, greatcoat swinging, boots stamping on the wet stones. The lantern swings in one hand and throws your shadow across the bollards. The ledger flaps in the other.\n\nYou keep to the middle of the quay, well back from the edge. The stones are slick, and twice your heel skids, but you stay on your feet.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one, a broad man in a knitted cap, calls down the quay, \"Mind the stones, guv'nor. We fished a drunk out of here Tuesday. He wasn't dancing, mind, he was just walking.\" He goes back to his rope. The younger one keeps watching you and grins.\n\nMr Fenn ha"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: i dance like crazy\n\nNarration (canon, as the player saw it):\nYou dance. There is no music on the quay, only the drip from the crane chains and the slap of water on the piles, so you dance without it: arms out, greatcoat swinging, boots stamping on the wet stones. The lantern swings in one hand and throws your shadow across the bollards. The ledger flaps in the other.\n\nYou keep to the middle of the quay, well back from the edge. The stones are slick, and twice your heel skids, but you stay on your feet.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one, a broad man in a knitted cap, calls down the quay, \"Mind the stones, guv'nor. We fished a drunk out of here Tuesday. He wasn't dancing, mind, he was just walking.\" He goes back to his rope. The younger one keeps watching you and grins.\n\nMr Fenn has stopped dead with his own lantern raised. \"Mr Wren. Mr Wren, the *book*.\" He takes two quick steps toward you with one hand out, then stops, because he can't get close to the swinging lantern. \"That is the only fair copy. If it goes in the canal, I have no count at all.\"\n\nBess hasn't moved from the head of the quay steps. She watches you for a while with her arms folded over the oilskin. Then she glances at the two lightermen and back at you, and lowers her voice so it carries no farther than you.\n\n\"Is this for them? If you're drawing their eye so I can look at their boat, you might have told me first.\"\n\nWriter's ledger (private):\nitems — Aldous still holds Mr Fenn's ledger (held for Fenn; to be returned to the nail by the office door) and Fenn's lantern\npeople — the older lighterman: broad, knitted cap, plain dockside speech, says \"guv'nor\", easy-going, mentions fishing a drunk out of the canal on Tuesday; nothing hidden shown this turn; mildly amused by the hero\npeople — the younger lighterman: laughs, keeps watching Aldous with a grin; no words yet\npeople — Silas Fenn: anxious for his ledger, calls it \"the only fair copy\"; wants it kept dry and returned\npeople — Bess Coldwater: dry and practical; she wonders if the dance is a distraction and would have liked to be told\nwho is on the spot — Aldous, Bess, Fenn, two lightermen at the far bollard\nin sight — the two lightermen coiling rope at the far bollard, about 60 ft along the quay, staying where they are; the crane chains dripping overhead\ntime — a few minutes; still on the quay at Number Four Yard, in the fog\nsecre"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36969,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

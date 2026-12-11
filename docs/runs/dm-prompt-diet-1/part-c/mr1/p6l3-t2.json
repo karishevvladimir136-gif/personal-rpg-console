@@ -1,0 +1,213 @@
+{
+ "variant": "p6l3",
+ "variantWhat": "P6 page, L3: (k), (e) in F&F's shape",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "3354424a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L3",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 50055,
+ "narration": "The tarpaulin hangs slack over the water-side row, and when you lift its edge the gap is plain: three crate-shaped spaces at the front of the stack, the one nearest the quay edge. The boards there are clean where the crates stood and grey with coal dust everywhere else. Someone pulled the tarpaulin back over the gap afterwards and tied it down so that from the office door the stack looks whole. The knot holding the rope to a ring bolt is a double hitch with the tail tucked back through itself. It is neat and tight, the work of someone who ties knots every day.\n\nBess leans past your shoulder and looks at it for a moment. \"That's a lighterman's hitch. Tideway men tie that, below the river lock. Canal men don't, not on my reach.\" She straightens and looks along the quay edge toward the black water, then back at you. \"Doesn't mean a tideway man tied it.\"\n\nThe boards, the quay coping and the crates on either side of the gap may hold more if you look closely. Give me an Investigation check.",
+ "words": 186,
+ "paragraphs": 3,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "61a53890-a9fa-5d28-8a5a-56cc989d31e9",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: search the gap, the boards and the quay edge for how the crates left",
+   "bonuses": [
+    {
+     "value": 1,
+     "source": "Fenn's lantern held low"
+    }
+   ],
+   "formula": "1d20",
+   "actorRef": "b7ba1094-41cd-53c7-bf16-f2ece92a3fb5",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: search the gap, the boards and the quay edge for how the crates left",
+  "actorId": "b7ba1094-41cd-53c7-bf16-f2ece92a3fb5",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   },
+   {
+    "kind": "fiction",
+    "value": 1,
+    "source": "Fenn's lantern held low"
+   }
+  ],
+  "modifier": 8,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The tarpaulin hangs slack over the water-side row, and when you lift its edge the gap is plain: three crate-shaped spaces at the front of the stack, the one nearest the quay edge. The boards there are clean where the crates stood and grey with coal dust everywhere else. Someone pulled the tarpaulin back over the gap afterwards and tied it down so that from the office door the stack looks whole. The knot holding the rope to a ring bolt is a double hitch with the tail tucked back through itself. It is neat and tight, the work of someone who ties knots every day.\n\nBess leans past your shoulder and looks at it for a moment. \"That's a lighterman's hitch. Tideway men tie that, below the river lock. Canal men don't, not on my reach.\" She straightens and looks along the quay edge toward the black water, then back at you. \"Doesn't mean a tideway man tied it.\"\n\nThe boards, the quay coping and the crates on either side of the gap may hold more if you look closely. Give me an Investigation check.",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"reason\": \"Investigation: search the gap, the boards and the quay edge for how the crates left\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\", \"bonuses\": [{\"source\": \"Fenn's lantern held low\", \"value\": 1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1822
+    },
+    {
+     "type": "text",
+     "chars": 999,
+     "text": "The tarpaulin hangs slack over the water-side row, and when you lift its edge the gap is plain: three crate-shaped spaces at the front of the stack, the one nearest the quay edge. The boards there are clean where the crates stood and grey with coal dust everywhere else. Someone pulled the tarpaulin back over the gap afterwards and tied it down so that from the office door the stack looks whole. The knot holding the rope to a ring bolt is a double hitch with the tail tucked back through itself. It is neat and tight, the work of someone who ties knots every day.\n\nBess leans past your shoulder and looks at it for a moment. \"That's a lighterman's hitch. Tideway men tie that, below the river lock. Canal men don't, not on my reach.\" She straightens and looks along the quay edge toward the black "
+    },
+    {
+     "type": "tool_use",
+     "chars": 241,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The narration is complete but the ledger is missing. Send the ledger now — the private <ledger> … </ledger> block with the headings that apply (items, money, debts and promises, people, places, time, plans, combat, secrets, the player, scene) — and nothing else: no more narration, no rolls."
+  },
+  {
+   "role": "assistant",
+   "text": "\n\n<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for Fenn; the ledger goes back on its nail by the office door when he is done (held for Fenn, not his)\ndebts and promises — Aldous took the book on Fenn's condition that it is returned to the nail by the office door\npeople — Bess Coldwater: canal warden, speaks short and practical, knows knots and boatmen; read the knot as a tideway lighterman's hitch and warned that this doesn't prove a tideway man tied it; on the spot\npeople — Silas Fenn: yard clerk, formal (\"Mr Wren\"), wants his count put right and his book back; on the spot near the office\nplaces — the water-side row of the crate stack, at the quay edge of Number Four Yard\nplaces — below the river lock: the tideway, where the lightermen work (learned of)\nplaces — the yard office, its door with the ledger nail\nin sight — three empty crate spaces at the front of the water-side row, clean boards in the coal dust, the hero kneeling at them\nin sight — the tarpaulin, retied over the gap so the stack looks whole from the office; its rope tied to a ring bolt with a lighterman's hitch\nin sight — the canal water at the quay edge, black, fog over it, a few feet east of the stack\ntime — about 10 minutes; the party is at the stack in Number Four Yard, dusk turning to dark, gas lamps lit\nplans — pending: Aldous's Investigation check on the boards, coping and neighbouring crates; on a success: drag scuffs to the coping, fresh rope burn on the coping stone, a wet patch where a boat's fender rubbed; a stencilled old seal fragment on a neighbouring crate (an Assay Guild mark, long defunct); on a failure: only the scuffs\nsecrets — hidden truth: the crates are lowered at night into a canal narrowboat by someone inside the yard; the lighterman's hitch is a deliberate false lead pointing at tideway men\nsecrets — the deeper layer: the crates in that row carry kiln-stones under an old Assay Guild seal, the same kind of fuel the Kiln Rod uses; someone is gathering them; who, and why, is open\nsecrets — clues_crates: seen — the clean gap, the retied tarp, the knot (misleading); next — the scuffs and the coping, the seal stencil, the ledger's own entries (the count may have been padded)\nthe player — wants the concrete physical detail of the scene; asks what each thing tells him\nscene — exploration, mystery; in focus Aldous and Bess; no one refused; next tension: calm toward tense\n</ledger>",
+   "calls": [],
+   "args": [],
+   "blocks": [
+    {
+     "type": "text",
+     "chars": 2425,
+     "text": "<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for Fenn; the ledger goes back on its nail by the office door when he is done (held for Fenn, not his)\ndebts and promises — Aldous took the book on Fenn's condition that it is returned to the nail by the office door\npeople — Bess Coldwater: canal warden, speaks short and practical, knows knots and boatmen; read the knot as a tideway lighterman's hitch and warned that this doesn't prove a tideway man tied it; on the spot\npeople — Silas Fenn: yard clerk, formal (\"Mr Wren\"), wants his count put right and his book back; on the spot near the office\nplaces — the water-side row of the crate stack, at the quay edge of Number Four Yard\nplaces — below the river lock: the tideway, where the lightermen work (learned of)\nplaces — the y"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: What do I find in the gap? What do the knot and the stack tell me?\n\nNarration (canon, as the player saw it):\nThe tarpaulin hangs slack over the water-side row, and when you lift its edge the gap is plain: three crate-shaped spaces at the front of the stack, the one nearest the quay edge. The boards there are clean where the crates stood and grey with coal dust everywhere else. Someone pulled the tarpaulin back over the gap afterwards and tied it down so that from the office door the stack looks whole. The knot holding the rope to a ring bolt is a double hitch with the tail tucked back through itself. It is neat and tight, the work of someone who ties knots every day.\n\nBess leans past your shoulder and looks at it for a moment. \"That's a lighterman's hitch. Tideway men tie that, below the river lock. Canal men don't, not on my reach.\" She straightens and looks along the quay edge toward the black water, then back at you. \"Doesn't mean a tideway man tied it.\"\n\nThe boards, the quay coping and the crates on either side of the gap may hold more if you look closely. Give me an Investigation check.\n\nWriter's ledger (private):\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for Fenn; the ledger goes back on its nail by the office door when he is done (held for Fenn, not his)\ndebts and promises — Aldous took the book on Fenn's condition that it is returned to the nail by the office door\npeople — Bess Coldwater: canal warden, speaks short and practical, knows knots and boatmen; read the knot as a tideway lighterman's hitch and warned that this doesn't prove a tideway man tied it; on the spot\npeople — Silas Fenn: yard clerk, formal (\"Mr Wren\"), wants his count put right and his book back; on the spot near the office\nplaces — the water-side row of the crate stack, at the quay edge of Number Four Yard\nplaces — below the river lock: the tideway, where the lightermen work (learned of)\nplaces — the yard office, its door with the ledger nail\nin sight — three empty crate spaces at the front of the water-side row, clean boards in the coal dust, the hero kneeling at them\nin sight — the tarpaulin, retied over the gap so the stack looks whole from the office; its rope tied to a ring bolt with a lighterman's hitch\nin sight — the canal water at the quay edge, black, fog over it, a few feet east of the stack\ntime — about 10 minutes; the party is at the stack in Number Four Yard, dusk turning to dark, gas lamps lit\nplans — pendin"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "ledger_asked"
+  }
+ ],
+ "prompt": {
+  "chars": 35796,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

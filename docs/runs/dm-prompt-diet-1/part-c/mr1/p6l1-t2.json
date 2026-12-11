@@ -1,0 +1,182 @@
+{
+ "variant": "p6l1",
+ "variantWhat": "P6 page, L1: the DIET lines (each 12 words or fewer)",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L1",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 44535,
+ "narration": "The tarpaulin hangs slack over the end of the stack nearest the water. Under it the crates stand in rows of pale deal, each one stencilled B.C.C. with a number. In the water-side row there is a space three crates wide. The planks of the quay show clean squares where those crates stood. The wood around the squares is grey with soot and damp.\n\nThe rope runs through the tarpaulin's eyelets and ends in a knot at the corner post. It is a double turn with the tail tucked back under itself and pulled flat. Whoever tied it did it in one movement and did it well.\n\nBess leans past your shoulder to look. \"That's a river knot. Lightermen tie that on the tideway. Nobody on my reach ties it that way.\" She straightens up and looks along the quay toward the lock, then back at you.\n\nThe edge of the quay is a foot from the gap. There is no rail, only a stone kerb, and below it the canal moves slowly in the fog. You can now go over the space, the crates on either side, the kerb and the tarpaulin closely by lantern light.",
+ "words": 197,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "6a1c9d80-43fd-5b15-9881-a84809e3033f",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the gap, the kerb and the stack for how the three crates went",
+   "formula": "1d20",
+   "actorRef": "0324e3d3-76d7-558f-bc80-4decf168eff8",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the gap, the kerb and the stack for how the three crates went",
+  "actorId": "0324e3d3-76d7-558f-bc80-4decf168eff8",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The tarpaulin hangs slack over the end of the stack nearest the water. Under it the crates stand in rows of pale deal, each one stencilled B.C.C. with a number. In the water-side row there is a space three crates wide. The planks of the quay show clean squares where those crates stood. The wood around the squares is grey with soot and damp.\n\nThe rope runs through the tarpaulin's eyelets and ends in a knot at the corner post. It is a double turn with the tail tucked back under itself and pulled flat. Whoever tied it did it in one movement and did it well.\n\nBess leans past your shoulder to look. \"That's a river knot. Lightermen tie that on the tideway. Nobody on my reach ties it that way.\" She straightens up and looks along the quay toward the lock, then back at you.\n\nThe edge of the quay is a foot from the gap. There is no rail, only a stone kerb, and below it the canal moves slowly in the fog. You can now go over the space, the crates on either side, the kerb and the tarpaulin closely by lantern light.\n\n<ledger>\npeople — Bess Coldwater: canal warden, speaks short and practical, knows boatmen's knots; recognised the knot as a tideway lighterman's knot, not a canal knot\nplaces — the water-side row of the stack, at the quay edge of Number Four Yard; stone kerb, no rail; the lock along the quay (direction toward it, distance not yet given)\nin sight — the stack of B.C.C. crates under a tarpaulin, at the hero's feet; the canal below the kerb, 1 ft east of the gap, moving slowly; Mr Fenn at the office door, about 60 ft behind\ntime — a few minutes; the hero at the stack by the water, with the lantern and the ledger (both lent by Fenn; ledger to go back on its nail by the office door)\nsecrets — the hidden truth: the missing crates hold sealed iron pressure-cores from the old Ironmouth Foundry, stamped with a kiln-mark like the one on the Kiln Rod; someone unknown is gathering them; river lightermen take them by water up through the lock at night, so someone has worked the lock with a key or a copy of one\nsecrets — wrong-pointing clue ready: Fenn's ledger has an erasure at the six o'clock count (an honest correction, not theft)\nclues_missing_crates — seen: river knot (said by Bess). Next: on a success, scrapes on the kerb where crates were lowered to a boat, a smear of river tar; on a strong success, a splinter with half a stamped kiln-mark on the next crate's lid; the ledger erasure; the lock's state\nscene — mystery, exploration; in focus Aldous and Bess; next tens",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"reason\": \"Investigation: read the gap, the kerb and the stack for how the three crates went\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1871
+    },
+    {
+     "type": "text",
+     "chars": 2519,
+     "text": "The tarpaulin hangs slack over the end of the stack nearest the water. Under it the crates stand in rows of pale deal, each one stencilled B.C.C. with a number. In the water-side row there is a space three crates wide. The planks of the quay show clean squares where those crates stood. The wood around the squares is grey with soot and damp.\n\nThe rope runs through the tarpaulin's eyelets and ends in a knot at the corner post. It is a double turn with the tail tucked back under itself and pulled flat. Whoever tied it did it in one movement and did it well.\n\nBess leans past your shoulder to look. \"That's a river knot. Lightermen tie that on the tideway. Nobody on my reach ties it that way.\" She straightens up and looks along the quay toward the lock, then back at you.\n\nThe edge of the quay is"
+    },
+    {
+     "type": "tool_use",
+     "chars": 180,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: What do I find in the gap? What do the knot and the stack tell me?\n\nNarration (canon, as the player saw it):\nThe tarpaulin hangs slack over the end of the stack nearest the water. Under it the crates stand in rows of pale deal, each one stencilled B.C.C. with a number. In the water-side row there is a space three crates wide. The planks of the quay show clean squares where those crates stood. The wood around the squares is grey with soot and damp.\n\nThe rope runs through the tarpaulin's eyelets and ends in a knot at the corner post. It is a double turn with the tail tucked back under itself and pulled flat. Whoever tied it did it in one movement and did it well.\n\nBess leans past your shoulder to look. \"That's a river knot. Lightermen tie that on the tideway. Nobody on my reach ties it that way.\" She straightens up and looks along the quay toward the lock, then back at you.\n\nThe edge of the quay is a foot from the gap. There is no rail, only a stone kerb, and below it the canal moves slowly in the fog. You can now go over the space, the crates on either side, the kerb and the tarpaulin closely by lantern light.\n\nWriter's ledger (private):\npeople — Bess Coldwater: canal warden, speaks short and practical, knows boatmen's knots; recognised the knot as a tideway lighterman's knot, not a canal knot\nplaces — the water-side row of the stack, at the quay edge of Number Four Yard; stone kerb, no rail; the lock along the quay (direction toward it, distance not yet given)\nin sight — the stack of B.C.C. crates under a tarpaulin, at the hero's feet; the canal below the kerb, 1 ft east of the gap, moving slowly; Mr Fenn at the office door, about 60 ft behind\ntime — a few minutes; the hero at the stack by the water, with the lantern and the ledger (both lent by Fenn; ledger to go back on its nail by the office door)\nsecrets — the hidden truth: the missing crates hold sealed iron pressure-cores from the old Ironmouth Foundry, stamped with a kiln-mark like the one on the Kiln Rod; someone unknown is gathering them; river lightermen take them by water up through the lock at night, so someone has worked the lock with a key or a copy of one\nsecrets — wrong-pointing clue ready: Fenn's ledger has an erasure at the six o'clock count (an honest correction, not theft)\nclues_missing_crates — seen: river knot (said by Bess). Next: on a success, scrapes on the kerb where crates were lowered to a boat, a smear of river tar; on a strong success,"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36186,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

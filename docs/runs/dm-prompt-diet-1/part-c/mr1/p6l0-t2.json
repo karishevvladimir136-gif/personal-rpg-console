@@ -1,0 +1,182 @@
+{
+ "variant": "p6l0",
+ "variantWhat": "P6 page, L0: the merged lean layer",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L0",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 43992,
+ "narration": "You lower the lantern to the planks.\n\nThe stack is pale pine crates, about three feet on each side. Each one has \"B.C.C.\" stencilled on it in black, with a number under the letters. The water-side row has a gap three crates wide. In the gap you can see three squares on the planks that are dry and lighter than the boards around them. The fog has made the rest of the quay wet. Beyond the gap the quay ends, and there is a drop to black water.\n\nThe tarpaulin has been pulled back over the gap and tied down again. The rope runs through an iron ring on the quay and ends in a knot. There is a loop with two tight turns, and the end is tucked back under itself. It is neat, and it is pulled very hard.\n\nBess stands at the edge with her boathook and watches the water.\n\nYou crouch down to read the marks on the planks and the knot itself.",
+ "words": 167,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "a17929ce-71de-52e5-bfed-ec931d3cef6d",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the gap in the stack and the knot on the tarpaulin by lantern light",
+   "formula": "1d20",
+   "actorRef": "731603bc-1460-589e-9608-4b1813a4c8f9",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the gap in the stack and the knot on the tarpaulin by lantern light",
+  "actorId": "731603bc-1460-589e-9608-4b1813a4c8f9",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "You lower the lantern to the planks.\n\nThe stack is pale pine crates, about three feet on each side. Each one has \"B.C.C.\" stencilled on it in black, with a number under the letters. The water-side row has a gap three crates wide. In the gap you can see three squares on the planks that are dry and lighter than the boards around them. The fog has made the rest of the quay wet. Beyond the gap the quay ends, and there is a drop to black water.\n\nThe tarpaulin has been pulled back over the gap and tied down again. The rope runs through an iron ring on the quay and ends in a knot. There is a loop with two tight turns, and the end is tucked back under itself. It is neat, and it is pulled very hard.\n\nBess stands at the edge with her boathook and watches the water.\n\nYou crouch down to read the marks on the planks and the knot itself.\n\n<ledger>\nplaces — Number Four Yard, water-side stack: the gap is three crates wide, at the edge of the quay above the water\nin sight — pine crates stencilled \"B.C.C.\" with numbers, at the stack, 3 ft from the hero, still; the iron mooring ring on the quay edge, 5 ft east, with the tarpaulin rope tied to it; black water below the quay edge, 6 ft east\ntime — a few minutes; the party is at the water-side stack\nsecrets — hidden truth: the crates are lowered off the quay edge at night into a boat, not carried out through the gate. The stencil numbers show the missing crates are \"machine fittings\" (cast-brass valve cores). Someone is gathering them for a larger pressure device. The knot is an old lighterman's hitch used by the crews of the defunct Furnace Guild barges; Bess may know it.\nsecrets — the ledger has earlier counts altered in a different ink; the shortages go back further than tonight\nsecrets — the crate next to the gap has a small old seal burned into its underside: a circle crossed by three short lines. Its meaning is an open question.\nclues_crates — seen: dry squares (they went recently, after the fog came), the gap at the water edge, the knot. Next: scrape marks toward the edge, the altered ink in the ledger, Bess on the knot, the seal.\nplans — the boat comes back for more at the turn of the tide, in about 2 hours\npeople — Bess Coldwater on the spot, watching the water; Silas Fenn at the office door, waiting for his ledger\nscene — mystery, exploration; in focus Aldous; next tension: calm to tense\n</ledger>",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"reason\": \"Investigation: read the gap in the stack and the knot on the tarpaulin by lantern light\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1950
+    },
+    {
+     "type": "text",
+     "chars": 2377,
+     "text": "You lower the lantern to the planks.\n\nThe stack is pale pine crates, about three feet on each side. Each one has \"B.C.C.\" stencilled on it in black, with a number under the letters. The water-side row has a gap three crates wide. In the gap you can see three squares on the planks that are dry and lighter than the boards around them. The fog has made the rest of the quay wet. Beyond the gap the quay ends, and there is a drop to black water.\n\nThe tarpaulin has been pulled back over the gap and tied down again. The rope runs through an iron ring on the quay and ends in a knot. There is a loop with two tight turns, and the end is tucked back under itself. It is neat, and it is pulled very hard.\n\nBess stands at the edge with her boathook and watches the water.\n\nYou crouch down to read the marks"
+    },
+    {
+     "type": "tool_use",
+     "chars": 186,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: What do I find in the gap? What do the knot and the stack tell me?\n\nNarration (canon, as the player saw it):\nYou lower the lantern to the planks.\n\nThe stack is pale pine crates, about three feet on each side. Each one has \"B.C.C.\" stencilled on it in black, with a number under the letters. The water-side row has a gap three crates wide. In the gap you can see three squares on the planks that are dry and lighter than the boards around them. The fog has made the rest of the quay wet. Beyond the gap the quay ends, and there is a drop to black water.\n\nThe tarpaulin has been pulled back over the gap and tied down again. The rope runs through an iron ring on the quay and ends in a knot. There is a loop with two tight turns, and the end is tucked back under itself. It is neat, and it is pulled very hard.\n\nBess stands at the edge with her boathook and watches the water.\n\nYou crouch down to read the marks on the planks and the knot itself.\n\nWriter's ledger (private):\nplaces — Number Four Yard, water-side stack: the gap is three crates wide, at the edge of the quay above the water\nin sight — pine crates stencilled \"B.C.C.\" with numbers, at the stack, 3 ft from the hero, still; the iron mooring ring on the quay edge, 5 ft east, with the tarpaulin rope tied to it; black water below the quay edge, 6 ft east\ntime — a few minutes; the party is at the water-side stack\nsecrets — hidden truth: the crates are lowered off the quay edge at night into a boat, not carried out through the gate. The stencil numbers show the missing crates are \"machine fittings\" (cast-brass valve cores). Someone is gathering them for a larger pressure device. The knot is an old lighterman's hitch used by the crews of the defunct Furnace Guild barges; Bess may know it.\nsecrets — the ledger has earlier counts altered in a different ink; the shortages go back further than tonight\nsecrets — the crate next to the gap has a small old seal burned into its underside: a circle crossed by three short lines. Its meaning is an open question.\nclues_crates — seen: dry squares (they went recently, after the fog came), the gap at the water edge, the knot. Next: scrape marks toward the edge, the altered ink in the ledger, Bess on the knot, the seal.\nplans — the boat comes back for more at the turn of the tide, in about 2 hours\npeople — Bess Coldwater on the spot, watching the water; Silas Fenn at the office door, waiting for his ledger\nscene — mystery, exploration; in focus"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36775,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

@@ -1,0 +1,195 @@
+{
+ "variant": "p6l0",
+ "variantWhat": "P6 page, L0: the merged lean layer",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L0",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 32144,
+ "narration": "Bess keeps her eyes on the black water past the quay's edge.\n\n\"They went off by boat. The drag marks stop at the lip, and that scrape is where a gunwale rubbed the stone. A lighterman tied that hitch, so it was likely a lighter. A lighter is flat and low, and it can take three crates easily.\"\n\nShe turns the lock key over in her fingers.\n\n\"I see two ways. A loaded lighter leaving the Basin by night has to go through my lock or the upper one. I keep a log at mine, and the keeper at the upper lock keeps one too. We can walk the towpath and see who passed after six. Or we go down the quay now, while the fog holds, and look at the lighters tied up along this reach. If one of them sits low in the water, or has wet rope on her, she's our boat.\"\n\nShe nods at the chalk on the crate they left behind.\n\n\"I don't know that mark. I've never seen it on a boat or a bill. Which do you want, Mr Wren: the locks, or the moorings?\"",
+ "words": 192,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Check the lock logs",
+   "Search the lighter moorings"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (7881e3f6-8907-5228-a9ef-16ec7ae34e38). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the black water past the quay's edge.\n\n\"They went off by boat. The drag marks stop at the lip, and that scrape is where a gunwale rubbed the stone. A lighterman tied that hitch, so it was likely a lighter. A lighter is flat and low, and it can take three crates easily.\"\n\nShe turns the lock key over in her fingers.\n\n\"I see two ways. A loaded lighter leaving the Basin by night has to go through my lock or the upper one. I keep a log at mine, and the keeper at the upper lock keeps one too. We can walk the towpath and see who passed after six. Or we go down the quay now, while the fog holds, and look at the lighters tied up along this reach. If one of them sits low in the water, or has wet rope on her, she's our boat.\"\n\nShe nods at the chalk on the crate they left behind.\n\n\"I don't know that mark. I've never seen it on a boat or a bill. Which do you want, Mr Wren: the locks, or the moorings?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Aldous and Bess talk over the next step by the stack.\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"7881e3f6-8907-5228-a9ef-16ec7ae34e38\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Check the lock logs\",\"Search the lighter moorings\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 561
+    },
+    {
+     "type": "text",
+     "chars": 924,
+     "text": "Bess keeps her eyes on the black water past the quay's edge.\n\n\"They went off by boat. The drag marks stop at the lip, and that scrape is where a gunwale rubbed the stone. A lighterman tied that hitch, so it was likely a lighter. A lighter is flat and low, and it can take three crates easily.\"\n\nShe turns the lock key over in her fingers.\n\n\"I see two ways. A loaded lighter leaving the Basin by night has to go through my lock or the upper one. I keep a log at mine, and the keeper at the upper lock keeps one too. We can walk the towpath and see who passed after six. Or we go down the quay now, while the fog holds, and look at the lighters tied up along this reach. If one of them sits low in the water, or has wet rope on her, she's our boat.\"\n\nShe nods at the chalk on the crate they left behind"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1073,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 78,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 201,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"7881e3f6-8907-5228-a9ef-16ec7ae34e38\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Check the lock logs\", \"Search the lighter moorings\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 861,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 201,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 43780,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

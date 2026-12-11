@@ -1,0 +1,434 @@
+{
+ "n": 1,
+ "key": "walk",
+ "what": "walking the drift east to the bend",
+ "player": "We go east along the drift toward the bend, slowly, Edda checking the props as we pass.",
+ "truthAtStart": {
+  "now": "day 23 09:00",
+  "place": "The Upper Drift (in The Greywater mine head)",
+  "present": [
+   "Rowan",
+   "Corwin Hale",
+   "Edda Coldwell"
+  ],
+  "hero": "Rowan",
+  "purse": {
+   "cp": 40,
+   "gp": 41,
+   "sp": 30
+  },
+  "openJournal": [
+   {
+    "title": "Thirty gold owed to Agna Pryor",
+    "kind": "debt",
+    "due": "day 26 12:00",
+    "owed": "to Agna Pryor — 30 gold due at the Tally Office (33 if late)",
+    "about": "Rowan borrowed 30 gold from the Tallymen's Guild through Agna Pryor on day 9; it is due at noon on day 26 at the Tally Office, and 3 gold more is owed if it is late."
+   },
+   {
+    "title": "Tobin's free cart",
+    "kind": "debt",
+    "about": "Tobin Wick owes Rowan one free cart from Greywater to Saltmere, any day, for the Ore Road ambush."
+   },
+   {
+    "title": "The Saltmere ore contract",
+    "kind": "quest",
+    "due": "day 30 12:00",
+    "owed": "the assay certificate in Saltmere, or the contract lapses",
+    "about": "Kester Fairbrook will buy Greywater's ore at a fair price if Petra Oakes's certified assay reaches him in Saltmere by noon on day 30; Rowan witnessed the contract for the reeve."
+   },
+   {
+    "title": "The bounty on Garrow Brack",
+    "kind": "quest",
+    "due": "day 29 19:00",
+    "owed": "25 gp from Maddox Greaves — Garrow Brack alive at the Reeve's Hall",
+    "about": "Captain Maddox Greaves pays 25 gold for Garrow Brack, the scavengers' leader, brought to the Reeve's Hall alive by sunset on day 29.\nReward: 25 gp."
+   },
+   {
+    "title": "Willowbark for the infirmary",
+    "kind": "quest",
+    "due": "day 24 18:00",
+    "owed": "the willowbark at the infirmary",
+    "about": "Iona Larch needs willowbark from Saltmere crossing for the fever in the miners' row, by the evening of day 24."
+   },
+   {
+    "title": "The pump-master's ledger",
+    "kind": "thread",
+    "about": "Hesk Marrow kept a ledger of every pump reading and sluice setting; it vanished with him. Berrin Slate thinks it is somewhere in the Winch-house."
+   },
+   {
+    "title": "Find Fenn Coldwell",
+    "kind": "promise",
+    "due": "day 27 19:00",
+    "owed": "to Edda Coldwell — the vigil: the missing are declared dead",
+    "about": "Rowan promised Edda Coldwell to find her brother Fenn, missing below since day 14, and bring him up or bring word — before the chapel's vigil for the missing on the evening of day 27."
+   },
+   {
+    "title": "The drowning of Greywater",
+    "kind": "arc",
+    "about": "The lower workings flooded in the night of day 14, the miners are missing, and the town is about to lose its mine."
+   },
+   {
+    "title": "The Lampwrights' vote",
+    "kind": "thread",
+    "due": "day 27 09:00",
+    "owed": "the lodge's vote",
+    "about": "The Lampwrights' lodge votes on the morning of day 27 whether its men go below again; Jessop Underhill wants proof the upper drift is safe."
+   },
+   {
+    "title": "The broken seals of the old adit",
+    "kind": "thread",
+    "about": "The reeve's iron seals on the old adit were found broken on day 15; who broke them, and why, is not known."
+   }
+  ],
+  "items": [
+   "compass"
+  ]
+ },
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "failure": null,
+ "narration": "You go east along the drift at a slow walk, the torch held high. Edda knocks her knuckle on each prop as you pass and listens to the sound before she moves on.\n\nAbout fifty feet in, Edda stops and lays her palm flat on a prop. \"Sound. All of these are sound. Old Hesk had this run re-set two winters ago.\" She moves on.\n\nThe drift is about ten feet wide, with one rail line down its middle. The roof timbers are black with damp but straight. The water drips on your left, from a crack in the rock, into a little pool by the rail.\n\nTwo doors come into the light.\n\nThe first is in the north wall, a few feet ahead of you on the left. It is oak, banded with iron, with a heavy hasp. Someone painted a red cross on it long ago.\n\nThe second is about thirty feet further on, in the south wall. It is a plain plank door, closed, with a wooden latch.\n\nPast the plank door the drift runs on east beyond your torchlight.\n\n\"The red door is the powder store,\" Edda says. \"The foreman kept it locked. The plank door goes to the old sump. It floods in spring. The bend is on past that, and the gallery is round it to the north.\"\n\nCorwin crouches by the rail and holds his torch low. There are ruts in the mud between the sleepers, from one narrow wheel, and boot prints beside them. The prints go both ways. \"Two men. Some prints are a day old, some are newer. The wheel went east loaded and came back light, more than once.\"\n\nHe stands and looks east into the dark. He does not say anything more.\n\nNothing moves. The knocking you heard at the adit mouth has not come again.\n\nDo you try the red powder-store door, the plank door to the sump, or go on east toward the bend?",
+ "words": 328,
+ "askedCheck": null,
+ "rollAnswer": null,
+ "checks": [],
+ "card": "This turn:\n1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.\n2. A thread gone quiet: «The Saltmere ore contract», 5 sessions untouched — it deserves a scene (a hint, not a quota).\n3. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, mystery, humor, travel (a hint, not a quota).\n\nFacts of the table (from the records; a line of yours that contradicts them is wrong):\n- Now: day 23, 09:00; at The Upper Drift (The Greywater mine head).\n- Present: Corwin Hale, Edda Coldwell.\n- Purse: 41 gp · 30 sp · 40 cp.\n- Due: «Willowbark for the infirmary» — the willowbark at the infirmary — day 24 18:00 (tomorrow).\n- Due: «Thirty gold owed to Agna Pryor» — to Agna Pryor — 30 gold due at the Tally Office (33 if late) — day 26 12:00 (in 3 days).\n- Due: «The Lampwrights' vote» — the lodge's vote — day 27 09:00 (in 4 days).\n- 3 more in the journal.",
+ "cardLines": [
+  "1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+  "2. A thread gone quiet: «The Saltmere ore contract», 5 sessions untouched — it deserves a scene (a hint, not a quota).",
+  "3. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, mystery, humor, travel (a hint, not a quota).",
+  "Facts of the table (from the records; a line of yours that contradicts them is wrong):",
+  "- Now: day 23, 09:00; at The Upper Drift (The Greywater mine head).",
+  "- Present: Corwin Hale, Edda Coldwell.",
+  "- Purse: 41 gp · 30 sp · 40 cp.",
+  "- Due: «Willowbark for the infirmary» — the willowbark at the infirmary — day 24 18:00 (tomorrow).",
+  "- Due: «Thirty gold owed to Agna Pryor» — to Agna Pryor — 30 gold due at the Tally Office (33 if late) — day 26 12:00 (in 3 days).",
+  "- Due: «The Lampwrights' vote» — the lodge's vote — day 27 09:00 (in 4 days).",
+  "- 3 more in the journal."
+ ],
+ "receipts": [
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": false,
+   "dm": "(14, 14) is a cell the party has not seen; walk to a cell they know.",
+   "player": null,
+   "args": {
+    "cell": [
+     14,
+     14
+    ],
+    "action": "walk",
+    "reason": "The party walks east along the main drift toward the bend, Edda sounding the props."
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": true,
+   "dm": "dungeon walk: They walked 25 ft to (9, 14); 20 new cells seen.",
+   "player": null,
+   "args": {
+    "cell": [
+     9,
+     14
+    ],
+    "action": "walk",
+    "reason": "East along the main drift, slowly, sounding props."
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": true,
+   "dm": "dungeon walk: They walked 25 ft to (14, 14); 20 new cells seen.",
+   "player": null,
+   "args": {
+    "cell": [
+     14,
+     14
+    ],
+    "action": "walk",
+    "reason": "On to the door in the north wall of the drift."
+   }
+  },
+  {
+   "name": "advance_time",
+   "action": null,
+   "ok": true,
+   "dm": "10 minutes pass (A slow walk east along the drift, checking the props.)",
+   "player": "Time passes: 10 minutes"
+  },
+  {
+   "name": "dungeon",
+   "action": "walk",
+   "ok": true,
+   "dm": "dungeon walk: They walked 0 ft to (14, 14); 0 new cells seen.",
+   "player": null,
+   "args": {
+    "cell": [
+     14,
+     14
+    ],
+    "action": "walk",
+    "reason": "The party walks slowly east along the main drift, Edda checking the props."
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "promise",
+   "ok": true,
+   "dm": "dungeon promise: Recorded: it binds the graph.",
+   "player": null,
+   "args": {
+    "node": "store",
+    "text": "Edda: the red-crossed oak door is the powder store; the foreman kept it locked.",
+    "action": "promise"
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "promise",
+   "ok": true,
+   "dm": "dungeon promise: Recorded: it binds the graph.",
+   "player": null,
+   "args": {
+    "node": "sump",
+    "text": "Edda: the plank door goes to the old sump, which floods in spring.",
+    "action": "promise"
+   }
+  },
+  {
+   "name": "dungeon",
+   "action": "promise",
+   "ok": true,
+   "dm": "dungeon promise: Recorded: it binds the graph.",
+   "player": null,
+   "args": {
+    "node": "gallery",
+    "text": "Edda: the bend lies east past the sump door, and the gallery is round it to the north.",
+    "action": "promise"
+   }
+  },
+  {
+   "name": "upsert_place",
+   "action": null,
+   "ok": true,
+   "dm": "The Upper Drift updated",
+   "player": null
+  },
+  {
+   "name": "quest",
+   "action": "create",
+   "ok": true,
+   "dm": "Thread opened: Handcart ruts in the upper drift",
+   "player": "Lead: Handcart ruts in the upper drift",
+   "args": {
+    "kind": "thread",
+    "title": "Handcart ruts in the upper drift",
+    "action": "create",
+    "description": "In the mud between the sleepers of the upper drift's main drift: the ruts of one narrow wheel and the boot prints of two men, going both ways, some a day old, some newer. Corwin read it: the cart went east loaded and came back light, more than once.",
+    "locationRefs": [
+     "1b0f8f14-58ed-53c1-9387-8a5953938281"
+    ]
+   }
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth"
+  },
+  {
+   "kind": "content_layer"
+  }
+ ],
+ "writerBlocks": [
+  {
+   "tokens": 7947,
+   "cache": "1h",
+   "head": "You are the game master of a private, lo"
+  },
+  {
+   "tokens": 2709,
+   "cache": "1h",
+   "head": "Campaign: Synthetic Rowan — Rowan.\n\nDM g"
+  },
+  {
+   "tokens": 1612,
+   "cache": "1h",
+   "head": "Previous sessions («Ранее в…», newest fi"
+  },
+  {
+   "tokens": 7464,
+   "cache": "5m",
+   "head": "Party (identity and sheets; the companio"
+  },
+  {
+   "tokens": 7813,
+   "cache": null,
+   "head": "The current scene and the one before, ve"
+  }
+ ],
+ "calls": [
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 27544,
+    "messages": 31,
+    "total": 27575
+   },
+   "tools": 5,
+   "toolNames": [
+    "roll",
+    "recall",
+    "dungeon",
+    "loot",
+    "ask_check"
+   ],
+   "provider": {
+    "input": 4,
+    "cacheRead": 0,
+    "cacheWrite": 48520,
+    "total": 48524,
+    "output": 846,
+    "thinking": 671
+   },
+   "usd": 0.259536
+  },
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 27544,
+    "messages": 1391,
+    "total": 28935
+   },
+   "tools": 5,
+   "toolNames": [
+    "roll",
+    "recall",
+    "dungeon",
+    "loot",
+    "ask_check"
+   ],
+   "provider": {
+    "input": 2,
+    "cacheRead": 48520,
+    "cacheWrite": 898,
+    "total": 49420,
+    "output": 165,
+    "thinking": 51
+   },
+   "usd": 0.017502
+  },
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 27544,
+    "messages": 2042,
+    "total": 29586
+   },
+   "tools": 5,
+   "toolNames": [
+    "roll",
+    "recall",
+    "dungeon",
+    "loot",
+    "ask_check"
+   ],
+   "provider": {
+    "input": 2,
+    "cacheRead": 49418,
+    "cacheWrite": 382,
+    "total": 49802,
+    "output": 186,
+    "thinking": 74
+   },
+   "usd": 0.015522
+  },
+  {
+   "phase": "writer",
+   "estimate": {
+    "system": 27544,
+    "messages": 2738,
+    "total": 30282
+   },
+   "tools": 5,
+   "toolNames": [
+    "roll",
+    "recall",
+    "dungeon",
+    "loot",
+    "ask_check"
+   ],
+   "provider": {
+    "input": 2,
+    "cacheRead": 49800,
+    "cacheWrite": 403,
+    "total": 50205,
+    "output": 1317,
+    "thinking": 381
+   },
+   "usd": 0.038323
+  },
+  {
+   "phase": "bookkeeper",
+   "estimate": {
+    "system": 31889,
+    "messages": 817,
+    "total": 32706
+   },
+   "tools": 18,
+   "toolNames": [
+    "query_state",
+    "recall",
+    "upsert_character",
+    "upsert_place",
+    "move_party",
+    "item",
+    "money",
+    "resource",
+    "quest",
+    "advance_time",
+    "rest",
+    "note_character",
+    "note_world",
+    "holding",
+    "dungeon",
+    "loot",
+    "level",
+    "finish_turn"
+   ],
+   "provider": null,
+   "usd": 0
+  }
+ ],
+ "usage": {
+  "requests": 6,
+  "usd": 0.746719,
+  "refused": []
+ },
+ "queueAfter": {
+  "turn": 65,
+  "queue": {
+   "thread:67e7f87c-e986-502a-b0ce-d551c56351f7": {
+    "since": 65,
+    "waited": 0
+   },
+   "variety": {
+    "since": 65,
+    "waited": 0
+   }
+  }
+ }
+}

@@ -26,3 +26,23 @@
 - No session end ran (they come after turns 4 and 8). The ten turns and both session ends move to Part C's P6 run.
 - The P0 writer page is **≈176k real tokens** (app estimate ≈110k); the bookkeeper ≈94k real (app ≈38k).
 - Turn 2 took 9 writer calls: 8 `dungeon` calls were refused and retried.
+
+## Part C — page and layer variants (2026-12-10 23:37Z → 2026-12-11)
+- 23:37Z credit read (free): remaining $209.756124 (used +$3.218524 since 22:55Z = Part B to the cent).
+- P6 live on the plateau (`part-c/plateau-p6/`): 4 turns + the session end after turn 4, all committed, **$3.620129**. Stopped
+  by the cap before turn 5. Writer ≈48.5–52k real tokens a call (P0 ≈176k); bookkeeper ≈76–82k (P0 ≈94k).
+- Layers on MERGE_ROUND_1's four turns, P6 page, writer real (`part-c/mr1/`): 16 records, $0.887934 + $0.654184
+  (L2/L3 rerun on a second ledger after the first hit its own ceiling). Playtest turn 30 × L0–L3 + L0 on turn 33
+  (`part-c/layers/`): **$1.148702** — stopped there, the rest would not fit Part C's $7.
+- Haiku scoring of every narration (`part-c/score/ledger.jsonl`): $0.065337. Real-token count of the P0/P1/P6 requests
+  (`part-c/masses/ledger.jsonl`): $0.260314. **Part C total: $6.636** (≤ $7).
+- Found: the council line to a companion (MERGE_ROUND_1's tc) runs the single loop on a split campaign, so no page or
+  layer variant reaches it; tc is left out of the layer comparison.
+- Found: the plateau stand's 5 closed quests merged into open entries of the same subject (PLAY_4_FIXES_2's twin rule)
+  and closed them — 10 open entries instead of 15, the mine's deadline missing. The stand now opens a twin apart (the
+  app's own «create again in this turn»); 15 open, page check 23/23 on every variant. Parts B and C's live turns ran on
+  the old stand (both P0 and P6 the same, so the comparison stands).
+- Decisions by the stage's rule: page **P6** (form 5.75 over 4 turns vs P0's 4.33 over 3; fragments 7 vs 8; last column
+  0 vs 0 by hand). Layer **L1** (L0 4.75 / fragments 2, L1 4.25 / 1, L2 2.75 / 3, L3 4.0 / 3 over t1, t2, t5, t30:
+  L0 beats L2 and L3, not L1 — L1 has fewer fragments — so the cheaper L1 wins). L1's dialect rose (8 vs 0): for the owner.
+- Default set to P6 + L1 (`diet/flags.ts`). L1's order line is now Part D′ fix 2's line word for word.

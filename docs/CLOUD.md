@@ -10,6 +10,7 @@ stage**, and every table stage branches from the previous one. Current line:
 
 | as of | branch | from |
 |---|---|---|
+| 2026-12-11 | `claude/dm-prompt-diet-1` (DM_PROMPT_DIET_1: the writer's page on a diet — page P6 and layer L1 the default, every change behind a flag in the DM options; the facts table, the scene folds, short handles, `pnpm eval:dm`; see «The DM's page» below) | `claude/play-5` 081e770e |
 | 2026-12-02 | **`claude/play-2`** c0554395 + docs (MERGE_PLAY_2: `engine-2d-3a` + `engine-2d-3b` + `engine-2d-3c` + `two-hands-1` + `engine-town-0` + `dm-layer-2` merged by hand, the owner's decisions and the player's-notes fixes on top; **the owner plays here next** — `docs/PLAY_PROMPT.md`; `effects-1` not yet in) | `claude/engine-2d-3a` c2ca5c57 |
 | 2026-12-02 | `claude/two-hands-1` 5c1bdf8e (TWO_HANDS_1: the play surface, the place lifecycle, the walk, the repaint rule) · `claude/engine-town-0` 15cb5990 (ENGINE_TOWN_0: the agent towns replayed, distance; research preview) · `claude/engine-2d-3c` 5698d165 (three ways to paint a scene, GPT as a painter, towns by the water) — all three merged into `claude/play-2` | `claude/engine-2d-3a` c2ca5c57 |
 | 2026-12-02 | `claude/engine-2d-3a` c2ca5c57 (obedience: the ruler, 21 kinds, the look step) · `claude/engine-2d-3b` f286839e (the battle painting, figures, portrait tokens) — both merged into `claude/play-2` | `claude/engine-2d-2` ce66cce7 / 3b7e89e3 |
@@ -31,6 +32,44 @@ got this wrong on 2026-11-28 by reading `main` and not the date on it; this sect
 From Stage 4 on, development runs in Claude Code cloud sessions (claude.ai/code, the Claude app, or the Desktop app with
 **Cloud** selected). Each session gets its own VM (about 4 vCPU, 16 GB RAM, 30 GB disk, Ubuntu 24.04), clones the repo
 from GitHub, and pushes `claude/*` branches back. The owner's computer and database are never reachable from it.
+
+## The DM's page (DM_PROMPT_DIET_1's page rule)
+
+The writer of the split (the voice the player reads) gets a page in four tiers, from the longest-lived to the turn's own;
+each tier's cache mark matches its life. The default is set in `src/lib/gameplay/dm-loop/diet/flags.ts`
+(`DIET_DEFAULT_PAGE` P6, `DIET_DEFAULT_LAYER` L1 since DM_PROMPT_DIET_1); a campaign's DM options (`dietPage`, `dietLayer`, `diet*` flags in
+`rpg_private.dm_settings.dm_options`) override it for an evaluation. The single loop's page is as it was — and a council line to a companion («what
+should we do?») runs the single loop on a split campaign too, so it still gets the old page.
+
+1. **Campaign** (1h mark): how to DM (the role, the turn shape, the layer, the approved craft) and the world — the
+   campaign line, the DM guide, the canon as a digest of pages (≤ 1,500 tokens; the DM reads a page with `recall`),
+   the roll mode.
+2. **Session** (1h): the session recaps, the prep notebook, the owner's likes and the DM's observations.
+3. **Scene** (5m): the party in short and its status (HP, conditions, what each carries); people by presence —
+   in the scene whole, named this session their core, everyone else one line (the codex and the Character Models
+   ≤ 8,000 tokens together); factions, the journal, the owner's pins, secrets, the content layer, plans, the
+   adventure, the attention ledger.
+4. **Turn** (no mark): this session's scene folds (100–150 words each, written by the bookkeeper when a scene
+   closes: move to another place, a rest, more than an hour passing, or the session's end), the current scene and
+   the one before verbatim (≤ 12,000 tokens), the table notes, the fight / dungeon / loot / level blocks while they
+   are live, the craft cards, retrieved memory, the clock, the «this turn» card, and **last** the facts table
+   (≤ 150 tokens: day and hour, place, who is present, the purse, what is due with its date and to whom, promises;
+   a line of the DM's that contradicts it is wrong).
+
+Tools: the writer has `roll`, `recall` and `ask_check`, plus `world_page` with a world sheet, `dungeon` on a level
+and `loot` when the ledger owes something. The bookkeeper reads the whole records — every person, every place —
+with its tools by situation (`combat` only while a fight is on or the narration fights). A changed tool list
+restarts the provider's cache from the top: the measured cost is in DM_PROMPT_DIET_1's report.
+
+No UUID reaches a page: records are named by short handles (`p12` a person, `n3` a place, `t7` a journal entry,
+`i` items, `s` storages, `e` encounters), constant for the campaign and stored in its private records
+(`handles_1…`). A handle in a reference field is resolved to its record before the call runs; a local key of the
+turn wins over a handle spelled the same.
+
+Adding to the page: a new block goes in the tier of its life (never a per-turn block above the scene mark); the
+writer gets nothing only the bookkeeper acts on; anything per person goes through presence. A test pins the
+campaign tier's mass (`tests/dm-prompt-diet-1-diet.test.mjs`, ± 500 tokens): a change that moves it updates the
+pin in the same commit and says why.
 
 ## Environment `rpg-console` (configured once by the owner)
 

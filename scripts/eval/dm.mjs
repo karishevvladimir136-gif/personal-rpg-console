@@ -4,8 +4,9 @@
 //   2. MERGE_ROUND_1's four turns (scripts/eval/fix-play-1-language.mjs, variant «app»: the app's default page and
 //      layer on the split; the writer real, the bookkeeper a scripted stand-in that closes the turn — the voice is the
 //      writer's).
-//   3. The plateau's first three turns (scripts/diet/plateau-live.mjs --turns 3: the plateau stand, the scripted player,
-//      the real writer and bookkeeper).
+//   3. The plateau's first three turns (scripts/diet/plateau-live.mjs --turns 3 --writer-only: the plateau stand, the
+//      scripted player, the real writer; the bookkeeper a scripted stand-in, as in step 2 — with the real bookkeeper the
+//      three turns alone cost ≈ $2). A turn the cap cannot fit is not played, and the file says so.
 //   4. The Haiku table (scripts/diet/score.mjs): form, sentence shape, fragments, dialect, intensifiers, words, second
 //      person, told before the roll, asked at the right moment, and the last column against the plateau's truth file.
 //   5. docs/runs/eval-dm/<date>.md: the table, the mass per call, the calls and the cost per turn, the cache write/read —
@@ -61,8 +62,8 @@ if (!args.includes("--skip-mr1")) run("MERGE_ROUND_1's four turns (the app's def
   ["--out", mr1Dir, "--variants", "app", "--writer-only", ...(dry ? ["--dry"] : [])]);
 // 3. the plateau's first three turns
 const plateauDir = path.join(runDir, "plateau");
-if (!args.includes("--skip-plateau")) run("the plateau's first three turns (writer and bookkeeper real)", "scripts/diet/plateau-live.mjs",
-  ["--out", plateauDir, "--turns", "3", "--cap", String(cap - 0.03), "--first", "0.3", ...(dry ? ["--dry"] : [])]);
+if (!args.includes("--skip-plateau")) run("the plateau's first three turns (the writer real)", "scripts/diet/plateau-live.mjs",
+  ["--out", plateauDir, "--turns", "3", "--writer-only", "--cap", String(cap - 0.03), "--first", "0.3", "--floor", "0.2", ...(dry ? ["--dry"] : [])]);
 // 4. the Haiku table (the plateau's last column against its truth file)
 if (existsSync(mr1Dir)) run("Haiku: MERGE_ROUND_1's turns", "scripts/diet/score.mjs", ["--dir", mr1Dir, "--kind", "mr1", ...(dry ? ["--dry"] : [])]);
 if (existsSync(plateauDir)) run("Haiku: the plateau's turns", "scripts/diet/score.mjs", ["--dir", plateauDir, "--kind", "plateau", "--variant", "app", "--truth", path.join(plateauDir, "plateau-truth.json"), ...(dry ? ["--dry"] : [])]);
@@ -88,13 +89,15 @@ const data = {
   uncached: opus.reduce((s, r) => s + (r.usage?.input_tokens ?? 0), 0),
 };
 const previousFile = readdirSync(outRoot).filter((name) => /^\d{4}-.*\.md$/.test(name) && name !== `${stamp}.md`).sort().at(-1) ?? null;
-const previous = previousFile ? (() => { const m = /<!-- eval-dm-data (.*) -->/u.exec(readFileSync(path.join(outRoot, previousFile), "utf8")); try { return m ? JSON.parse(m[1]) : null; } catch { return null; } })() : null;
+const plateauStop = readJson(path.join(plateauDir, "summary.json"))?.stoppedBy ?? null;
+const previous = previousFile ?(() => { const m = /<!-- eval-dm-data (.*) -->/u.exec(readFileSync(path.join(outRoot, previousFile), "utf8")); try { return m ? JSON.parse(m[1]) : null; } catch { return null; } })() : null;
 const delta = (key) => (previous && typeof previous[key] === "number" && typeof data[key] === "number" ? `${data[key] - previous[key] >= 0 ? "+" : ""}${Number((data[key] - previous[key]).toFixed(2))}` : "—");
 const fmt = (v) => (v === null || v === undefined ? "—" : typeof v === "number" ? v.toLocaleString("en-US") : String(v));
 const lines = [
   `# pnpm eval:dm — ${data.at.slice(0, 16).replace("T", " ")} UTC`, "",
-  `Branch commit ${spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root, encoding: "utf8" }).stdout.trim()}; the app's defaults; Opus 5.5 writer (and bookkeeper on the plateau), high; OpenRouter pinned to Anthropic. ` +
+  `Branch commit ${spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root, encoding: "utf8" }).stdout.trim()}; the app's defaults; the Opus 5.5 writer real (high), the bookkeeper a scripted stand-in; OpenRouter pinned to Anthropic. ` +
   `Spent $${data.spentUsd} of $${cap}${dry ? " (dry: stand-ins, $0)" : ""}.${credit?.tail ? ` Credit before: ${(/"remaining":([\d.]+)/.exec(credit.tail) ?? [])[1] ?? "?"} USD.` : ""}`, "",
+  `Played: MERGE_ROUND_1 ${scores.filter((s) => s.set === "MERGE_ROUND_1").length} of 4, the plateau ${plateauTurns.length} of 3.${plateauStop ? ` Not played: ${plateauStop}.` : ""}`, "",
   `Previous file: ${previousFile ?? "none (this is the first)"}.`, "",
   "| measure | now | change |", "|---|---|---|",
   ...[["form (mean, 0–10)", "form"], ["fragments (all turns)", "fragments"], ["dialect", "dialect"], ["intensifiers", "intensifiers"], ["words a turn (mean)", "words"],

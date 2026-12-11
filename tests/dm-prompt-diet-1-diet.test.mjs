@@ -14,6 +14,8 @@ import { dueWords, FACTS_HEADER_EN, FACTS_TOKEN_CAP } from "../src/lib/gameplay/
 import { dietOf, DIET_DEFAULT_PAGE, PAGE_VARIANTS } from "../src/lib/gameplay/dm-loop/diet/flags.ts";
 import { canonDigest, recallCanon, CANON_DIGEST_HEADER } from "../src/lib/gameplay/dm-loop/diet/canon.ts";
 import { parseDmOptionsPatch } from "../src/lib/gameplay/dm-loop/options.ts";
+import { dietLayerText, DIET_LINES_EN, DIET_LINES_RU } from "../src/lib/gameplay/dm-loop/diet/layer.ts";
+import { ORDER_LINE_EN, ORDER_LINE_RU } from "../src/lib/gameplay/dm-loop/lean-layer.ts";
 
 const finish = { name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false } };
 const noCheck = async () => ({ untold: [], undeclared: [], costUsdMicros: 0, error: null });
@@ -48,6 +50,17 @@ test("diet flags: absent keys read as the default; each page variant; the option
   assert.equal(dietOf({ dietPage: "P9" }).page, DIET_DEFAULT_PAGE, "an unknown page reads as the default");
   assert.deepEqual(parseDmOptionsPatch({ dietPage: "P6", dietLayer: "L1", dietFacts: true }), { dietPage: "P6", dietLayer: "L1", dietFacts: true });
   assert.throws(() => parseDmOptionsPatch({ dietPage: "P7" }), /dietPage/);
+});
+
+test("the default layer (L1): twelve words a line or fewer, the campaign's language named, D′ fix 2's order line word for word", () => {
+  assert.equal(dietOf({}).layer, "L1");
+  assert.equal(DIET_DEFAULT_PAGE, "P6");
+  const words = (line) => line.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+  for (const line of [...DIET_LINES_EN, ...DIET_LINES_RU]) assert.ok(words(line) <= 12, `${words(line)} words: ${line}`);
+  assert.ok(dietLayerText("L1", false, "English").startsWith("Write plain English"));
+  assert.ok(dietLayerText("L1", false, "Russian").startsWith("Write plain Russian"), "a Russian campaign read in English is written in Russian");
+  assert.ok(dietLayerText("L1", false, "English").includes(ORDER_LINE_EN));
+  assert.ok(dietLayerText("L1", true, "Russian").includes(ORDER_LINE_RU));
 });
 
 test("facts table: the fee «in four days» counts down with the clock — the day after tomorrow only two days later", { timeout: 240_000 }, async () => {
@@ -134,6 +147,9 @@ test("two pages (P6): the writer reads no canon beyond the digest, nobody outsid
       assert.ok(!writerPage.includes("Quillon"), "no codex entry, no model, no line for a person outside the scene and this session");
       assert.ok(systemOf(fresh.bookkeeper.requests[0]).includes("Quillon"), "the bookkeeper's page keeps him in the records");
       assert.ok(systemOf(fresh.bookkeeper.requests[0]).includes("draws every sheep track by hand"), "whole: presence trims the writer's page only");
+      // as on the page as it was: the bookkeeper gets no craft doctrine (only its own cards), no canon and no history
+      const kept = systemOf(fresh.bookkeeper.requests[0]).match(/.{0,60}(?:Canon documents|DM Craft — how to run|Recent scenes and exchanges|Scene folds of this session).{0,60}/su);
+      assert.equal(kept?.[0] ?? null, null, "the bookkeeper's page has no craft, canon or history");
       assert.deepEqual(toolNames(fresh.writer.requests[0]), ["ask_check", "recall", "roll"], "the writer's own tools (world_page joins them with a world sheet)");
     } finally { await solo.f.db.close(); }
     // recall reads the canon's pages

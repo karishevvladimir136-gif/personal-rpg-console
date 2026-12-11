@@ -1,0 +1,182 @@
+{
+ "variant": "p6l2",
+ "variantWhat": "P6 page, L2: LANGUAGE_PROBE_2 (g), the rules only",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "3354424a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L2",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 62819,
+ "narration": "You hold the lantern low and the gap shows itself at once. Three crates are gone from the front of the water-side row, the three nearest the quay edge. Where they stood there are three squares of paler, drier stone, and the fog's wet is only starting to creep in at their edges. Everywhere else the quay is black and shining.\n\nThe crates still in the stack are plain pine with rope handles, stencilled in black: **B.C.C. — No. 4 YARD — MARROW & DAUGHTERS, KILNWORKS**, with a number painted under each. In the ledger, Mr Fenn's water-side row runs from eleven to twenty-two. Fourteen, fifteen and sixteen are ticked at six o'clock in the same ink as the rest, and the stack has no fourteen, fifteen or sixteen in it now. You set your hand on the nearest crate and it doesn't shift. Whatever is inside is dense and heavy, far more than pottery or cloth would weigh.\n\nSomeone has pulled the tarpaulin back over the gap so the row looks whole from the office door. The rope is wet hemp, and the knot binding it to the corner handle is a fat round turn with two half-hitches, the tail tucked back through itself and laid flat.\n\nBess crouches beside you, looks at it for a breath, and doesn't touch it.\n\n\"That's a lighterman's tie. River men use it, the tide crews below Ironmouth lock. You can slip it with one pull when the barge is moving.\" She stands and looks out at the black water past the fender. \"Canal folk don't tie it. Nobody in this yard does.\"\n\nPast the end of the stack, the quay edge drops into the fog. A thick timber fender runs along it, iron-strapped and slimy with weed, with the water slapping somewhere below. If the crates went anywhere without passing Mr Fenn's office, that edge is where they went.",
+ "words": 317,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "80f4e781-809f-5325-8deb-05651049fbcd",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: search the quay edge and the fender by the gap for how the crates left the yard",
+   "formula": "1d20",
+   "actorRef": "87703d97-62e9-57bb-adcf-9d984f06c5c0",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: search the quay edge and the fender by the gap for how the crates left the yard",
+  "actorId": "87703d97-62e9-57bb-adcf-9d984f06c5c0",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "You hold the lantern low and the gap shows itself at once. Three crates are gone from the front of the water-side row, the three nearest the quay edge. Where they stood there are three squares of paler, drier stone, and the fog's wet is only starting to creep in at their edges. Everywhere else the quay is black and shining.\n\nThe crates still in the stack are plain pine with rope handles, stencilled in black: **B.C.C. — No. 4 YARD — MARROW & DAUGHTERS, KILNWORKS**, with a number painted under each. In the ledger, Mr Fenn's water-side row runs from eleven to twenty-two. Fourteen, fifteen and sixteen are ticked at six o'clock in the same ink as the rest, and the stack has no fourteen, fifteen or sixteen in it now. You set your hand on the nearest crate and it doesn't shift. Whatever is inside is dense and heavy, far more than pottery or cloth would weigh.\n\nSomeone has pulled the tarpaulin back over the gap so the row looks whole from the office door. The rope is wet hemp, and the knot binding it to the corner handle is a fat round turn with two half-hitches, the tail tucked back through itself and laid flat.\n\nBess crouches beside you, looks at it for a breath, and doesn't touch it.\n\n\"That's a lighterman's tie. River men use it, the tide crews below Ironmouth lock. You can slip it with one pull when the barge is moving.\" She stands and looks out at the black water past the fender. \"Canal folk don't tie it. Nobody in this yard does.\"\n\nPast the end of the stack, the quay edge drops into the fog. A thick timber fender runs along it, iron-strapped and slimy with weed, with the water slapping somewhere below. If the crates went anywhere without passing Mr Fenn's office, that edge is where they went.\n\n<ledger>\nitems — the hero holds Mr Fenn's lantern and the yard ledger (lent; Fenn wants the ledger back on its nail by the office door)\npeople — Bess Coldwater: speaks plain and short, practical, reads boats and knots as her trade; on the hero's side, the yard is her water\npeople — Silas Fenn: stays by the office; ledger in his hand, ticks at six o'clock in his own ink\non the spot — Bess Coldwater beside the hero at the stack; Silas Fenn up by the office door, about 60 ft north\nplaces — the quay edge and timber fender at Number Four Yard, just past the stack; Ironmouth lock (the tide crews work below it); Marrow & Daughters, Kilnworks (consignee on the crates, location unknown)\nin sight — the remaining stack of nine B.C.C. crates under tarpaulin, at the hero's feet; th",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"p1\", \"kind\": \"skill\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"reason\": \"Investigation: search the quay edge and the fender by the gap for how the crates left the yard\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2545
+    },
+    {
+     "type": "text",
+     "chars": 3258,
+     "text": "You hold the lantern low and the gap shows itself at once. Three crates are gone from the front of the water-side row, the three nearest the quay edge. Where they stood there are three squares of paler, drier stone, and the fog's wet is only starting to creep in at their edges. Everywhere else the quay is black and shining.\n\nThe crates still in the stack are plain pine with rope handles, stencilled in black: **B.C.C. — No. 4 YARD — MARROW & DAUGHTERS, KILNWORKS**, with a number painted under each. In the ledger, Mr Fenn's water-side row runs from eleven to twenty-two. Fourteen, fifteen and sixteen are ticked at six o'clock in the same ink as the rest, and the stack has no fourteen, fifteen or sixteen in it now. You set your hand on the nearest crate and it doesn't shift. Whatever is inside"
+    },
+    {
+     "type": "tool_use",
+     "chars": 184,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: What do I find in the gap? What do the knot and the stack tell me?\n\nNarration (canon, as the player saw it):\nYou hold the lantern low and the gap shows itself at once. Three crates are gone from the front of the water-side row, the three nearest the quay edge. Where they stood there are three squares of paler, drier stone, and the fog's wet is only starting to creep in at their edges. Everywhere else the quay is black and shining.\n\nThe crates still in the stack are plain pine with rope handles, stencilled in black: **B.C.C. — No. 4 YARD — MARROW & DAUGHTERS, KILNWORKS**, with a number painted under each. In the ledger, Mr Fenn's water-side row runs from eleven to twenty-two. Fourteen, fifteen and sixteen are ticked at six o'clock in the same ink as the rest, and the stack has no fourteen, fifteen or sixteen in it now. You set your hand on the nearest crate and it doesn't shift. Whatever is inside is dense and heavy, far more than pottery or cloth would weigh.\n\nSomeone has pulled the tarpaulin back over the gap so the row looks whole from the office door. The rope is wet hemp, and the knot binding it to the corner handle is a fat round turn with two half-hitches, the tail tucked back through itself and laid flat.\n\nBess crouches beside you, looks at it for a breath, and doesn't touch it.\n\n\"That's a lighterman's tie. River men use it, the tide crews below Ironmouth lock. You can slip it with one pull when the barge is moving.\" She stands and looks out at the black water past the fender. \"Canal folk don't tie it. Nobody in this yard does.\"\n\nPast the end of the stack, the quay edge drops into the fog. A thick timber fender runs along it, iron-strapped and slimy with weed, with the water slapping somewhere below. If the crates went anywhere without passing Mr Fenn's office, that edge is where they went.\n\nWriter's ledger (private):\nitems — the hero holds Mr Fenn's lantern and the yard ledger (lent; Fenn wants the ledger back on its nail by the office door)\npeople — Bess Coldwater: speaks plain and short, practical, reads boats and knots as her trade; on the hero's side, the yard is her water\npeople — Silas Fenn: stays by the office; ledger in his hand, ticks at six o'clock in his own ink\non the spot — Bess Coldwater beside the hero at the stack; Silas Fenn up by the office door, about 60 ft north\nplaces — the quay edge and timber fender at Number Four Yard, just past the stack; Ironmouth lock (the tide crews work below it"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 35815,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

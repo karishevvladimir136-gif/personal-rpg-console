@@ -1,0 +1,134 @@
+{
+ "variant": "p6l2",
+ "variantWhat": "P6 page, L2: LANGUAGE_PROBE_2 (g), the rules only",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "3354424a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L2",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 41851,
+ "narration": "The lantern swings wide on its handle as you start, and the yard's shadows lurch around with it: the stack, the bollards, the crane jib over the water all reel back and forth in the fog. You've still got Mr Fenn's ledger under your other arm, and it flaps like a broken wing every time you turn. Your boots smack the wet stones. On the second spin one heel skids on the slick quay, catches, and you keep going.\n\nThe younger of the two lightermen at the far bollard drops his coil. Then he grins and whistles a reel to match you, half a beat behind, slapping his thigh to keep time. The older one watches for a long moment with his rope still in his fists. He says \"Gawd,\" to nobody in particular and goes back to coiling.\n\nMr Fenn takes one step forward with his hand out, palm up, the way a man reaches for a dropped teacup. \"Mr Wren. *Mr* Wren. The book, sir. Please, the book.\"\n\nBess hasn't moved from her place by the water. She's watching your feet, not your face. \"That's the lip there, Mr Wren, about a yard behind you. Tide's on the ebb and the current runs hard under this quay. If you go in, I'm fishing you out with the boathook, and you'll not thank me for where it catches.\"\n\nThe whistling trails off while the young lighterman waits to see what you'll do.",
+ "words": 243,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern swings wide on its handle as you start, and the yard's shadows lurch around with it: the stack, the bollards, the crane jib over the water all reel back and forth in the fog. You've still got Mr Fenn's ledger under your other arm, and it flaps like a broken wing every time you turn. Your boots smack the wet stones. On the second spin one heel skids on the slick quay, catches, and you keep going.\n\nThe younger of the two lightermen at the far bollard drops his coil. Then he grins and whistles a reel to match you, half a beat behind, slapping his thigh to keep time. The older one watches for a long moment with his rope still in his fists. He says \"Gawd,\" to nobody in particular and goes back to coiling.\n\nMr Fenn takes one step forward with his hand out, palm up, the way a man reaches for a dropped teacup. \"Mr Wren. *Mr* Wren. The book, sir. Please, the book.\"\n\nBess hasn't moved from her place by the water. She's watching your feet, not your face. \"That's the lip there, Mr Wren, about a yard behind you. Tide's on the ebb and the current runs hard under this quay. If you go in, I'm fishing you out with the boathook, and you'll not thank me for where it catches.\"\n\nThe whistling trails off while the young lighterman waits to see what you'll do.\n\n<ledger>\nitems — Aldous still holds Mr Fenn's lantern and the yard ledger (held for Fenn, to go back on the nail by the office door)\npeople — young lighterman, unnamed: cheerful, whistled a reel and kept time for the hero's dance; nothing to hide in this beat; amused, friendly to the hero\npeople — older lighterman, unnamed: dry, few words (\"Gawd\"), unimpressed, back to coiling rope; indifferent to the hero\npeople — Silas Fenn: fussy and formal (\"Mr Wren\", \"sir\"), mainly worried about his ledger; wants it back safe; now flustered by the hero\npeople — Bess Coldwater: plain-spoken, practical, dry humour; watches the water and the hero's footing; calls him \"Mr Wren\"; warned him off the quay edge (ebb tide, strong current under the quay)\non the spot — Bess Coldwater, Silas Fenn, two lightermen at the far bollard\nin sight — young lighterman, far bollard, about 40 ft east, standing still, rope coil dropped at his feet; older lighterman, same bollard, coiling rope; quay edge about 3 ft behind the hero; crane jib over the water to the north, still\ntime — about 2 minutes; on the quay at Number Four Yard. The scene is set at dusk, about half past six by the notice bell; the recorded clock (00:00) disagrees with the estab",
+   "calls": [],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1392
+    },
+    {
+     "type": "text",
+     "chars": 2845,
+     "text": "The lantern swings wide on its handle as you start, and the yard's shadows lurch around with it: the stack, the bollards, the crane jib over the water all reel back and forth in the fog. You've still got Mr Fenn's ledger under your other arm, and it flaps like a broken wing every time you turn. Your boots smack the wet stones. On the second spin one heel skids on the slick quay, catches, and you keep going.\n\nThe younger of the two lightermen at the far bollard drops his coil. Then he grins and whistles a reel to match you, half a beat behind, slapping his thigh to keep time. The older one watches for a long moment with his rope still in his fists. He says \"Gawd,\" to nobody in particular and goes back to coiling.\n\nMr Fenn takes one step forward with his hand out, palm up, the way a man reac"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: i dance like crazy\n\nNarration (canon, as the player saw it):\nThe lantern swings wide on its handle as you start, and the yard's shadows lurch around with it: the stack, the bollards, the crane jib over the water all reel back and forth in the fog. You've still got Mr Fenn's ledger under your other arm, and it flaps like a broken wing every time you turn. Your boots smack the wet stones. On the second spin one heel skids on the slick quay, catches, and you keep going.\n\nThe younger of the two lightermen at the far bollard drops his coil. Then he grins and whistles a reel to match you, half a beat behind, slapping his thigh to keep time. The older one watches for a long moment with his rope still in his fists. He says \"Gawd,\" to nobody in particular and goes back to coiling.\n\nMr Fenn takes one step forward with his hand out, palm up, the way a man reaches for a dropped teacup. \"Mr Wren. *Mr* Wren. The book, sir. Please, the book.\"\n\nBess hasn't moved from her place by the water. She's watching your feet, not your face. \"That's the lip there, Mr Wren, about a yard behind you. Tide's on the ebb and the current runs hard under this quay. If you go in, I'm fishing you out with the boathook, and you'll not thank me for where it catches.\"\n\nThe whistling trails off while the young lighterman waits to see what you'll do.\n\nWriter's ledger (private):\nitems — Aldous still holds Mr Fenn's lantern and the yard ledger (held for Fenn, to go back on the nail by the office door)\npeople — young lighterman, unnamed: cheerful, whistled a reel and kept time for the hero's dance; nothing to hide in this beat; amused, friendly to the hero\npeople — older lighterman, unnamed: dry, few words (\"Gawd\"), unimpressed, back to coiling rope; indifferent to the hero\npeople — Silas Fenn: fussy and formal (\"Mr Wren\", \"sir\"), mainly worried about his ledger; wants it back safe; now flustered by the hero\npeople — Bess Coldwater: plain-spoken, practical, dry humour; watches the water and the hero's footing; calls him \"Mr Wren\"; warned him off the quay edge (ebb tide, strong current under the quay)\non the spot — Bess Coldwater, Silas Fenn, two lightermen at the far bollard\nin sight — young lighterman, far bollard, about 40 ft east, standing still, rope coil dropped at his feet; older lighterman, same bollard, coiling rope; quay edge about 3 ft behind the hero; crane jib over the water to the north, still\ntime — about 2 minutes; on the quay at Number Four Ya"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36598,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

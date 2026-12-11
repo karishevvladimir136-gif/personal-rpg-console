@@ -1,0 +1,132 @@
+{
+ "variant": "L2",
+ "turn": "t30",
+ "page": "P6",
+ "game": "PLAYTEST_MODEL_1 turn 30",
+ "input": "One thing more, Master Pell. Has anyone put their name down at this counter to buy the Patient Ann if she's chained?",
+ "mode": "game",
+ "dry": false,
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "narration": "Pell does not answer straight away. He closes the mooring book over his finger to keep the place, and looks at the cover instead of at her.\n\n\"No one has put a name down. No one can,\" he says. \"That is the rule. Until the chain is on, a boat belongs to her owners, and the Office takes no word on her from anyone else. After the chain, a notice goes on that door.\" He tips his head at it. \"On the seventh day she is sold at this scale to whoever offers most. Any name comes then, and not before.\"\n\nHe opens the book again at berth eleven and smooths the page flat with the side of his hand.\n\n\"But you asked whether anyone has put their name down. You did not ask whether anyone has asked.\" He keeps his voice as low as before. \"Four days ago a man came to this counter in the afternoon. He wanted to know what the Patient Ann owed, and on what day her month ran out. I told him the mooring book is open to the owners and no one else. He was not an owner, so he got nothing from me. He did not give his name, and I did not ask for it.\"\n\nHe picks up the pen, looks at the nib and puts it down again.\n\n\"He was not a lighterman. He had a good coat, a clean one, and city boots, and no tar on his hands. He was not tall.\" He stops there. \"That is what I saw, Mistress Corr. I will not tell you whose man he was, because I do not know.\"\n\nOutside, a second cart comes along the wharf. Somewhere up in the town a door bangs. The clock-candle has burned past the halfway mark to its ring. By the light it is a quarter to seven.\n\nPell turns the page of the mooring book to the next berth, though nobody has come in to pay.",
+ "words": 333,
+ "paragraphs": 8,
+ "askedCheck": null,
+ "checks": [],
+ "receipts": [
+  {
+   "name": "recall",
+   "ok": true,
+   "dm": "Recalled 1 private note"
+  },
+  {
+   "name": "recall",
+   "ok": true,
+   "dm": "Recalled 0 private notes and 3 canon pages"
+  },
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "dm": "Turn recorded"
+  }
+ ],
+ "truth": {
+  "now": "day 2 06:40",
+  "place": "The Staithe Office, main wharf of Hollin Staithe",
+  "present": [
+   "Wenna Corr",
+   "Dunne Harrow",
+   "Aubrey Kell",
+   "Marten Blythe"
+  ],
+  "hero": "Wenna Corr",
+  "purse": {},
+  "openJournal": [
+   {
+    "title": "Pell Alone at the Morning Counter",
+    "kind": "thread",
+    "about": "As he shut the Office on day 1, Osric Pell said: «I am at the counter alone until the ninth hour. After that the senior clerks are in, and…"
+   },
+   {
+    "title": "Ore Lighters at the Office Steps After Dark",
+    "kind": "thread",
+    "about": "On day 1 at full dark the Fenns' «Ellen Fenn» (Fenn mark under the name) came down unlit and made fast at the Office steps. Her poleman car…"
+   },
+   {
+    "title": "The Man with the Knotted Cord",
+    "kind": "thread",
+    "about": "Nell Ashby: two days back, in the middle of the afternoon, with nobody aboard the Patient Ann, a man in a Fellowship coat came along the wh…"
+   },
+   {
+    "title": "The Night Page and the Silver Column",
+    "kind": "thread",
+    "about": "«No Company cargo has been written in that column this season, not one sack.» One clerk keeps and signs the night page, and it is not Pell.…"
+   },
+   {
+    "title": "Pay the Patient Ann's Mooring",
+    "kind": "debt",
+    "about": "Pay what you can of the Patient Ann's mooring fee before the month ends (day 4). At the morning bell on day 2 you paid two shillings at the…"
+   },
+   {
+    "title": "Tobin's Ore Contract",
+    "kind": "thread",
+    "about": "On the night of day 1 you and Dunne set out on foot up the Pit Road to Gallow Pit to find him; by a little after midnight you were halfway,…"
+   },
+   {
+    "title": "Nell Minds the Patient Ann",
+    "kind": "thread",
+    "about": "At the morning bell on day 2 he walked the Hesketts' lines and the Ann's, bow to stern, and said «Nobody went aboard.»"
+   },
+   {
+    "title": "Tobin's Missing Week's Advance",
+    "kind": "thread",
+    "about": "The Company book, as Pell recited it on day 2, reads: «Advance paid, six shillings.» Then, in a later hand: «Left the contract. Advance owe…"
+   },
+   {
+    "title": "Tobin's Share of the Boat",
+    "kind": "thread",
+    "about": "An open line of the story: Tobin's Share of the Boat."
+   },
+   {
+    "title": "A Sack of Ore for Pell",
+    "kind": "thread",
+    "about": "It must not come from a boat or from the Office steps: a sack from the steps has already been weighed by someone else and his figure is alr…"
+   },
+   {
+    "title": "The Clerk's Unclosed Ledger",
+    "kind": "thread",
+    "about": "The thin clerk laid his pen across an open ledger and said the Office shuts at full dark. You asked him nothing. At full dark he closed the…"
+   }
+  ],
+  "items": [
+   "Mooring receipt for the Patient Ann",
+   "Grit from the ore sack",
+   "Folded paper of ore grit"
+  ]
+ },
+ "usage": {
+  "requests": 2,
+  "usd": 0.246578,
+  "calls": [
+   {
+    "model": "anthropic/claude-opus-5.5",
+    "usd": 0.189376,
+    "input": 4,
+    "cacheRead": 0,
+    "cacheWrite": 35944,
+    "output": 482
+   },
+   {
+    "model": "anthropic/claude-opus-5.5",
+    "usd": 0.057202,
+    "input": 2,
+    "cacheRead": 35944,
+    "cacheWrite": 1701,
+    "output": 2075
+   }
+  ]
+ }
+}

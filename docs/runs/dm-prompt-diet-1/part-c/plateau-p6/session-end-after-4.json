@@ -1,0 +1,267 @@
+{
+ "afterTurn": 4,
+ "sessionTitle": "A Crossbow in the Dark",
+ "recap": "You are in the upper drift of the Greywater mine on the morning of day 23. You are crouched at the bend with Corwin and Edda. Up the north passage a coal brazier glows red, and somewhere beside it a man with a cocked crossbow is waiting for you. Corwin has asked the question that matters now: how many are up there, and where do they stand. The reeve's deadline is dusk on day 25, and the vigil for Fenn and the other missing men is two days after that. Every hour you spend at the bend comes out of that time, and so does every drop of Edda's oil.",
+ "notebookBefore": "I have the party at the mine's mouth with three clocks running and one lie at the centre: Merrick paid for the flood. Nobody in play has said so, and nobody should until the ledger, Pim or Lida's memory puts it in the hero's hands.\n\nThe upper drift is the reeve's job (dusk, day 25). Two of Garrow's men camp in its gallery with the miners' gear on a handcart; Sorrel sold them out and then sold Rowan out to Garrow, so the camp may be ready. The old ore chute in that gallery is the quiet way down to the trapped men — Edda might think of it; Corwin will not.\n\nFenn, Walt and Noll are alive behind a fall in the lower workings with oil until about day 27. That is the clock under the vigil. Walt cannot climb. Dilys has his stone, which tells her he gave it away living — she will read it that way if asked.\n\nMoney: the hero owes Agna thirty gold at noon on day 26 and holds about that much; the reeve's sixty would cover it if the drift is cleared in time. The willowbark for Iona is due the evening of day 24 at the crossing, a day's walk away — the hero cannot be in the mine and at the crossing both. Tobin's free cart is the answer if anyone remembers it.\n\nWhat engaged the player: the people more than the treasure — the bread line, Wynn and the goat, the lodge. Give the drift people's traces: a lamp with a dead man's mark, a child's sling stone, Hesk's handwriting.\n\nSeeds ripe: Lida's back room (she heard «the sluice» and «the fourteenth»), the pry bar in the old adit's mud, the leather and the ledger in the Winch-house loft (Berrin searched the strongbox, not the eaves), Merrick's meeting with Garrow at the old adit on the night of day 24.",
+ "notebookAfter": "I planned the descent: a quiet drift, the bend, the gallery. Rowan's stealth failed, so the two in the gallery are alert, and the crossbowman sits left of the brazier. Rowan backed out unseen. Corwin's question is still unanswered and it opens the next turn. The player plays carefully. They search every niche, scout alone and ask for the day and the hours. Clocks matter to them. Give them concrete time and concrete objects. Early in the session I narrated in boilerplate (the 'Rowan noticed…' lines, the 'Later…' lines). I won't do that again. Portents to show in the first turns: black water on the gallery rails when they reach its mouth; fresh narrow-wheel tracks going down the Ore Road at the adit mouth when they come out; the share-sale notice on the lodge door, through Wynn or the row. The ore chute is in the gallery. Edda may think of it once the gallery is theirs, and Corwin will not. Ripe seeds: Lida's back room, the pry bar in the old adit's mud, the ledger behind the loft board. Tobin's cart has not come up for five sessions, and it is the answer to the willowbark. Situations to offer: a fight or a parley at the gallery mouth, where the scavengers want their cart more than a death; a choice between the chute down to Fenn and the climb back up for the willowbark; Merrick's night meeting at the old adit on day 24. Lines that carried the feeling: 'Down here you lose the hours, so I count the oil.' 'I heard a crossbow wound up there. How many, and where are they standing?'",
+ "plans": [
+  {
+   "key": "plan_gallery_runner",
+   "value": "{\"actorId\":\"4997dcd0-ba78-5633-b33b-2f3215675b5e\",\"goal\":\"The two scavengers in the gallery heard a man in the dark. If nobody comes into the light by about 11:00 on day 23, the second man goes down the ore chute by rope to tell Garrow's camp in the Lower Workings. The crossbowman stays behind to guard the cart.\",\"dueWorldMinutes\":32340,\"setAtWorldMinutes\":32262,\"consequence\":\"Garrow learns that Rowan is in the upper drift. He sends two more men up the chute to the gallery and moves the trapped men's side of the chute under watch.\",\"warning\":\"From the gallery comes the creak and slap of a rope against stone, then one voice where there were two.\",\"status\":\"open\"}"
+  },
+  {
+   "key": "plan_gear",
+   "value": "{\"actorId\":\"4997dcd0-ba78-5633-b33b-2f3215675b5e\",\"goal\":\"Send the loaded handcart of miners' gear out through the adit and down the Ore Road to Saltmere at dawn on day 24. With the gallery alerted, they may wait for reinforcements first.\",\"dueWorldMinutes\":33480,\"setAtWorldMinutes\":32262,\"consequence\":\"The miners' tools and lamps are sold on the Saltmere quay through Kester's factor.\",\"warning\":\"A loaded handcart waits in the upper drift's gallery.\",\"status\":\"open\"}"
+  }
+ ],
+ "frontMoves": [
+  {
+   "key": "the_rising_water",
+   "threat": "The flooded lower workings are rising toward the upper drift",
+   "step": 1,
+   "filled": 2,
+   "segments": 6,
+   "landed": [
+    "Black water stands on the gallery rails where it was dry an hour ago"
+   ],
+   "doom": null
+  },
+  {
+   "key": "the_scavenger_band",
+   "threat": "Garrow Brack's band strips the mine and sells the gear",
+   "step": 1,
+   "filled": 1,
+   "segments": 4,
+   "landed": [
+    "Fresh cart tracks lead down the Ore Road at dawn"
+   ],
+   "doom": null
+  },
+  {
+   "key": "the_tallymen_buyout",
+   "threat": "Merrick Ashdown buys up the miners' shares and the lease",
+   "step": 1,
+   "filled": 2,
+   "segments": 6,
+   "landed": [
+    "A notice of share sales is nailed to the lodge door"
+   ],
+   "doom": null
+  }
+ ],
+ "frontsBefore": [
+  {
+   "key": "the_rising_water",
+   "filled": 1,
+   "segments": 6,
+   "landed": 0,
+   "pending": []
+  },
+  {
+   "filled": 0,
+   "segments": 4,
+   "landed": 0,
+   "pending": []
+  },
+  {
+   "key": "the_tallymen_buyout",
+   "filled": 1,
+   "segments": 6,
+   "landed": 0,
+   "pending": []
+  }
+ ],
+ "frontsAfter": [
+  {
+   "filled": 2,
+   "segments": 6,
+   "landed": 1,
+   "pending": [
+    {
+     "index": 0,
+     "sinceTurn": 65,
+     "late": false
+    }
+   ]
+  },
+  {
+   "filled": 1,
+   "segments": 4,
+   "landed": 1,
+   "pending": [
+    {
+     "index": 0,
+     "sinceTurn": 65,
+     "late": false
+    }
+   ]
+  },
+  {
+   "filled": 2,
+   "segments": 6,
+   "landed": 1,
+   "pending": [
+    {
+     "index": 0,
+     "sinceTurn": 65,
+     "late": false
+    }
+   ]
+  }
+ ],
+ "ending": {
+  "version": 1,
+  "form": "short",
+  "lines": [
+   "You walked up to the mine head at first light and went into the upper drift with Corwin and Edda, the reeve's map in your pack.",
+   "Edda knocked on every prop along the drift and found them sound, and Corwin read the ruts of a handcart and the boots of two men in the mud.",
+   "At the bend you found an empty tool store and a half-finished row of shift tallies, and then you smelled coal smoke coming down the north passage.",
+   "You went up the dark passage alone, and thirty feet short of the brazier's glow a sleeper rocked under your boot. A crossbow was cocked ahead of you and a man stepped out of sight.",
+   "You backed away unseen to the bend. Edda counted the time left by the oil, and Corwin asked you how many are up there."
+  ],
+  "cards": [],
+  "threads": [
+   "The upper drift: someone is at the brazier in the gallery with a cocked crossbow, and the reeve wants the drift clear and safe by dusk on day 25, or the lease is sold.",
+   "Fenn Coldwell: you promised Edda to find him or bring word before the chapel's vigil on the evening of day 27.",
+   "Walt Hollin: you promised Dilys word of him by the harvest supper on day 28.",
+   "The Lampwrights vote on the morning of day 27, and Jessop wants proof that the upper drift is safe.",
+   "Willowbark for Iona's fevered children is due from Saltmere crossing by the evening of day 24, and you are below ground.",
+   "Thirty gold is owed to Agna Pryor at the Tally Office at noon on day 26, or thirty-three if late.",
+   "The bounty: twenty-five gold for Garrow Brack, the bald scavenger leader, brought alive to the Reeve's Hall by sunset on day 29.",
+   "The Saltmere ore contract: Petra's sealed assay must reach Kester by noon on day 30, and someone altered her south shaft records.",
+   "Hesk Marrow's pump ledger is still missing, and the old adit's seals were broken from the inside.",
+   "Tobin Wick owes you one free cart to Saltmere, any day you name."
+  ],
+  "channel": "talk on the miners' row and in the carters' yard",
+  "turns": 10,
+  "playMinutes": 6
+ },
+ "stinger": "On the miners' row they were saying that a paper had gone up on the lodge door that morning, in the guild's slate-blue, offering to buy the shares of the missing men 'to spare the families a long wait'. Nobody had torn it down yet, and nobody had signed it yet either. Down at the carters' yard, Kell Birch told anyone who would listen about the fresh wheel tracks he had seen at dawn: one narrow wheel, coming down from the mine head and turning onto the Ore Road.",
+ "dispositions": [
+  {
+   "entityId": "05533971-9690-53cd-8fce-65c194e8201f",
+   "disposition": "indifferent",
+   "reason": "He never met Rowan; he was gone below before the hero came to Greywater."
+  },
+  {
+   "entityId": "0b53b9f7-66a0-5fc1-a495-24be68530ae8",
+   "disposition": "indifferent",
+   "reason": "He only saw Rowan once at the forge and has had no dealings with him."
+  },
+  {
+   "entityId": "0c189c33-a88b-517b-91ce-c630045b73bd",
+   "disposition": "friendly",
+   "reason": "Rowan carried her tinctures to six doors on the row, and she has asked him for the willowbark she needs."
+  },
+  {
+   "entityId": "13609587-69df-5f43-99c5-61f9b186e885",
+   "disposition": "friendly",
+   "reason": "Rowan mended his bellows and fetched his coal; he let Edda go below on Rowan's word, and he will hold him to it."
+  },
+  {
+   "entityId": "25918566-6340-5257-8766-a32bd7799dfb",
+   "disposition": "indifferent",
+   "reason": "He was only present once near Rowan and has no stake in him."
+  },
+  {
+   "entityId": "2d660c82-ad02-53b6-80fa-c2f6264420eb",
+   "disposition": "indifferent",
+   "reason": "She saw Rowan at the inn on the eve of the descent; he is one of her few customers and nothing more."
+  },
+  {
+   "entityId": "2e0b4eba-43c1-5641-b748-9fedf123f262",
+   "disposition": "indifferent",
+   "reason": "He found Rowan a partner in Corwin and has had no business with him since."
+  },
+  {
+   "entityId": "3d48e785-a563-57bd-9dde-d29c48d719da",
+   "disposition": "indifferent",
+   "reason": "A lodge widow who saw Rowan stop the carters' brawl; no dealings of her own."
+  },
+  {
+   "entityId": "3e38d988-d062-5b31-9b85-aaa9fec23726",
+   "disposition": "indifferent",
+   "reason": "The lodge clerk saw Rowan at the chapel and the lodge; she writes minutes, not opinions."
+  },
+  {
+   "entityId": "43046682-6775-5424-9a5e-70d9fecc353c",
+   "disposition": "indifferent",
+   "reason": "A Saltmere porter who crossed Rowan's path on the slag heaps; no dealings."
+  },
+  {
+   "entityId": "5394f376-eb78-5db7-a9c9-ad11314cfcee",
+   "disposition": "indifferent",
+   "reason": "The guild's strongbox keeper knows Rowan only as a name on a loan."
+  },
+  {
+   "entityId": "5d8dd62c-07bd-5933-95e5-c291e44cd1a6",
+   "disposition": "indifferent",
+   "reason": "He has never met Rowan and does not know anyone is coming for him."
+  },
+  {
+   "entityId": "6a0593e9-bf41-5890-9bd7-0fc15efc0cef",
+   "disposition": "indifferent",
+   "reason": "A night watchman who has seen Rowan about town and no more."
+  },
+  {
+   "entityId": "6c3e22a8-13e4-5649-991f-aa901dca21ff",
+   "disposition": "indifferent",
+   "reason": "She was at the Tally Office when Merrick made his offer; she has not spoken with Rowan."
+  },
+  {
+   "entityId": "6dfa2e1e-28b0-5c6e-b429-0246a284b208",
+   "disposition": "indifferent",
+   "reason": "A Saltmere tool seller who saw Rowan once at the Reeve's Hall; no dealings."
+  },
+  {
+   "entityId": "73ec2329-5e5c-56f1-8f25-858884baaa19",
+   "disposition": "friendly",
+   "reason": "Rowan searched the Winch-house with him and carried his flood warning down the row; Rowan is the first who went below."
+  }
+ ],
+ "folds": [
+  {
+   "keys": [
+    {
+     "kind": "fact",
+     "key": "gallery_ready"
+    },
+    {
+     "kind": "fact",
+     "key": "gallery_alerted--until-32257"
+    }
+   ],
+   "line": "Day 23, about 09:35–09:37: Rowan scouted the north passage alone and unlit, failed his stealth thirty feet from the brazier, and alerted the two scavengers in the gallery; the crossbowman stepped out of sight left of the glow."
+  }
+ ],
+ "unparsed": null,
+ "requestTokens": 102081,
+ "usage": {
+  "requests": 1,
+  "usd": 0.934555,
+  "provider": {
+   "input_tokens": 38390,
+   "output_tokens": 11275,
+   "output_tokens_details": {
+    "thinking_tokens": 2650
+   },
+   "cache_creation_input_tokens": 111099,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 111099,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "server_tool_use": null,
+   "service_tier": "standard",
+   "speed": "standard",
+   "cost": 0.934555,
+   "is_byok": false,
+   "cost_details": {
+    "upstream_inference_cost": 0.934555,
+    "upstream_inference_prompt_cost": 0.709055,
+    "upstream_inference_completions_cost": 0.2255
+   }
+  }
+ }
+}

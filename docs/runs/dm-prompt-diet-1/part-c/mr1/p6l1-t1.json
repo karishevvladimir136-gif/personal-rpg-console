@@ -1,0 +1,202 @@
+{
+ "variant": "p6l1",
+ "variantWhat": "P6 page, L1: the DIET lines (each 12 words or fewer)",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L1",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 54734,
+ "narration": "You carry the lantern down to the water side. The ledger is a heavy book with a cloth spine, and you hold it under your arm. The stack stands right at the edge of the quay, a few feet from the black water, with a brown tarpaulin pulled over it. Fog lies on the canal so thick that you cannot see the far bank.\n\nThe rope runs twice around the stack and is tied off at the corner nearest the water. The knot is small and flat. It is a doubled turn with the working end tucked back under itself and pulled tight. It is neat work by someone who ties knots every day, and it is not the plain hitch the yard men use on the other stacks.\n\nBess leans in beside you and looks at it for a while. \"That's a river knot,\" she says. \"Lightermen tie that, down on the tidal water below the locks. Nobody on my reach ties it that way. I'd know.\"\n\nThe gap is plain once you lift the lantern. The stack was three crates deep on the water side, and one column of three is gone. There is a clean square of stone under where they stood, a little drier than the wet stone around it. The tarpaulin hangs slack over the empty place. Whoever re-tied the rope drew it tight over what was left.\n\nThe Kiln Rod hangs at your belt, and when you bend over the gap its gauge makes a small tick. The needle lifts off its pin by a hair and stays there.\n\nThe stone at the quay edge is wet, and the fog keeps settling on it. If anything else is written here, you will have to look closely to read it.",
+ "words": 295,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "d4562c52-158c-5a7e-a905-1aa8fa0c63f3",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: reading the quay edge and the gap by lantern-light in the fog — how the crates left",
+   "formula": "1d20",
+   "actorRef": "f00be0f6-1e03-53e2-b134-8ce6c42a15ec",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: reading the quay edge and the gap by lantern-light in the fog — how the crates left",
+  "actorId": "f00be0f6-1e03-53e2-b134-8ce6c42a15ec",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "You carry the lantern down to the water side. The ledger is a heavy book with a cloth spine, and you hold it under your arm. The stack stands right at the edge of the quay, a few feet from the black water, with a brown tarpaulin pulled over it. Fog lies on the canal so thick that you cannot see the far bank.\n\nThe rope runs twice around the stack and is tied off at the corner nearest the water. The knot is small and flat. It is a doubled turn with the working end tucked back under itself and pulled tight. It is neat work by someone who ties knots every day, and it is not the plain hitch the yard men use on the other stacks.\n\nBess leans in beside you and looks at it for a while. \"That's a river knot,\" she says. \"Lightermen tie that, down on the tidal water below the locks. Nobody on my reach ties it that way. I'd know.\"\n\nThe gap is plain once you lift the lantern. The stack was three crates deep on the water side, and one column of three is gone. There is a clean square of stone under where they stood, a little drier than the wet stone around it. The tarpaulin hangs slack over the empty place. Whoever re-tied the rope drew it tight over what was left.\n\nThe Kiln Rod hangs at your belt, and when you bend over the gap its gauge makes a small tick. The needle lifts off its pin by a hair and stays there.\n\nThe stone at the quay edge is wet, and the fog keeps settling on it. If anything else is written here, you will have to look closely to read it.",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"kind\": \"skill\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"reason\": \"Investigation: reading the quay edge and the gap by lantern-light in the fog — how the crates left\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1908
+    },
+    {
+     "type": "text",
+     "chars": 1464,
+     "text": "You carry the lantern down to the water side. The ledger is a heavy book with a cloth spine, and you hold it under your arm. The stack stands right at the edge of the quay, a few feet from the black water, with a brown tarpaulin pulled over it. Fog lies on the canal so thick that you cannot see the far bank.\n\nThe rope runs twice around the stack and is tied off at the corner nearest the water. The knot is small and flat. It is a doubled turn with the working end tucked back under itself and pulled tight. It is neat work by someone who ties knots every day, and it is not the plain hitch the yard men use on the other stacks.\n\nBess leans in beside you and looks at it for a while. \"That's a river knot,\" she says. \"Lightermen tie that, down on the tidal water below the locks. Nobody on my reach"
+    },
+    {
+     "type": "tool_use",
+     "chars": 197,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The narration is complete but the ledger is missing. Send the ledger now — the private <ledger> … </ledger> block with the headings that apply (items, money, debts and promises, people, places, time, plans, combat, secrets, the player, scene) — and nothing else: no more narration, no rolls."
+  },
+  {
+   "role": "assistant",
+   "text": "\n\n<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for him; both are lent and stay Fenn's property; the ledger goes back on its nail by the office door\ndebts and promises — Aldous took the book on Fenn's condition that it goes back on its nail by the office door\npeople — Bess Coldwater: canal warden, speaks plainly in short sentences and is sure of her own reach; she named the knot as a tidal lighterman's knot that nobody on her reach ties\npeople — Silas Fenn: yard clerk, formal, calls the hero «Mr Wren», wants his count to add up and his book back; he stays by the office end of the yard\non the spot — Bess Coldwater at Aldous's shoulder at the stack; Silas Fenn farther up the yard\nplaces — the water-side stack at the quay edge, Number Four Yard; one column of three crates is gone from the water side and the tarpaulin is re-tied tight over the rest\nplaces — the tidal water below the locks (named by Bess; the lightermen's water)\nin sight — the tarpaulined stack, 3 ft ahead of the hero, does not move; the canal, 5 ft east past the quay edge, in thick fog; Fenn with no lantern, about 60 ft west by the office door, standing still\ntime — about 5 minutes; dusk, the lamps lit; the party is at the stack on the quay edge (the record clock reads 00:00 but the narration has it at dusk — treat it as about seven in the evening)\nplans — the takers come back by water on the next turn of the tide tonight for more crates, about 3 hours from now\nsecrets — HIDDEN TRUTH: the crates carry the faded seal of the old Ironmouth Assay Office, closed twenty years ago; inside are sealed jars of kiln-residue from an old arcane furnace. A lighterman crew takes them by boat at the turn of the tide for someone who is relighting the old kiln under the Basin. The Kiln Rod's gauge reacts to the residue\nsecrets — clues_crates: seen = the river knot (said by Bess), the gap on the water side and the drier stone (seen), the Kiln Rod's needle lifting (felt). Next = boathook scrapes and a rope burn on the quay edge, showing the crates were lowered into a boat (on a successful Investigation); the Assay seal on the remaining crates under the tarpaulin; a scraped line in the ledger in a different hand after the six o'clock count\nsecrets — wrong-way clue to come: Fenn's ledger has a correction in his own hand that makes him look guilty; it is an honest fix of an earlier count\nthe player — methodical; goes to the physical evidence first\nscene — exploration and mystery; in focus Aldou",
+   "calls": [],
+   "args": [],
+   "blocks": [
+    {
+     "type": "text",
+     "chars": 2623,
+     "text": "<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for him; both are lent and stay Fenn's property; the ledger goes back on its nail by the office door\ndebts and promises — Aldous took the book on Fenn's condition that it goes back on its nail by the office door\npeople — Bess Coldwater: canal warden, speaks plainly in short sentences and is sure of her own reach; she named the knot as a tidal lighterman's knot that nobody on her reach ties\npeople — Silas Fenn: yard clerk, formal, calls the hero «Mr Wren», wants his count to add up and his book back; he stays by the office end of the yard\non the spot — Bess Coldwater at Aldous's shoulder at the stack; Silas Fenn farther up the yard\nplaces — the water-side stack at the quay edge, Number Four Yard; one column of three crates "
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: I take the lantern and the ledger and go down to the stack to look at the knot and the gap.\n\nNarration (canon, as the player saw it):\nYou carry the lantern down to the water side. The ledger is a heavy book with a cloth spine, and you hold it under your arm. The stack stands right at the edge of the quay, a few feet from the black water, with a brown tarpaulin pulled over it. Fog lies on the canal so thick that you cannot see the far bank.\n\nThe rope runs twice around the stack and is tied off at the corner nearest the water. The knot is small and flat. It is a doubled turn with the working end tucked back under itself and pulled tight. It is neat work by someone who ties knots every day, and it is not the plain hitch the yard men use on the other stacks.\n\nBess leans in beside you and looks at it for a while. \"That's a river knot,\" she says. \"Lightermen tie that, down on the tidal water below the locks. Nobody on my reach ties it that way. I'd know.\"\n\nThe gap is plain once you lift the lantern. The stack was three crates deep on the water side, and one column of three is gone. There is a clean square of stone under where they stood, a little drier than the wet stone around it. The tarpaulin hangs slack over the empty place. Whoever re-tied the rope drew it tight over what was left.\n\nThe Kiln Rod hangs at your belt, and when you bend over the gap its gauge makes a small tick. The needle lifts off its pin by a hair and stays there.\n\nThe stone at the quay edge is wet, and the fog keeps settling on it. If anything else is written here, you will have to look closely to read it.\n\nWriter's ledger (private):\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for him; both are lent and stay Fenn's property; the ledger goes back on its nail by the office door\ndebts and promises — Aldous took the book on Fenn's condition that it goes back on its nail by the office door\npeople — Bess Coldwater: canal warden, speaks plainly in short sentences and is sure of her own reach; she named the knot as a tidal lighterman's knot that nobody on her reach ties\npeople — Silas Fenn: yard clerk, formal, calls the hero «Mr Wren», wants his count to add up and his book back; he stays by the office end of the yard\non the spot — Bess Coldwater at Aldous's shoulder at the stack; Silas Fenn farther up the yard\nplaces — the water-side stack at the quay edge, Number Four Yard; one column of three crates is gone from the water side and the tarp"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "ledger_asked"
+  }
+ ],
+ "prompt": {
+  "chars": 36875,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

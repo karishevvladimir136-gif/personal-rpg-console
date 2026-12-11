@@ -1,0 +1,195 @@
+{
+ "variant": "p6l1",
+ "variantWhat": "P6 page, L1: the DIET lines (each 12 words or fewer)",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L1",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 35754,
+ "narration": "Bess keeps her eyes on the water while she answers.\n\n\"That boat took them out over the edge. So it's a lighter, or something the size of one. Nobody gets a lighter out of the Basin at night without going through my lock, and my lock was shut at dusk. If the gates have been worked since, the paddles will be wet and the chain will sit wrong. I'd see that.\"\n\nShe turns the lock key over in her fingers.\n\n\"So there are two things we can do, Mr Wren. We can walk up to the lock and see if anyone worked it tonight. If they didn't, the boat is still in the Basin. Or we can walk the quay to the lighter moorings now and look for a fresh scrape on a gunwale, before somebody paints over it.\" She looks at the chalk on the crate. \"I don't know that mark. Mr Fenn might, but he'd have written it in his book if he did.\"\n\n\"Which do you want?\"",
+ "words": 170,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Go up to the lock",
+   "Walk the quay to the lighter moorings"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (a930c76f-9e47-5588-811c-bbcdb28bc5b7). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the water while she answers.\n\n\"That boat took them out over the edge. So it's a lighter, or something the size of one. Nobody gets a lighter out of the Basin at night without going through my lock, and my lock was shut at dusk. If the gates have been worked since, the paddles will be wet and the chain will sit wrong. I'd see that.\"\n\nShe turns the lock key over in her fingers.\n\n\"So there are two things we can do, Mr Wren. We can walk up to the lock and see if anyone worked it tonight. If they didn't, the boat is still in the Basin. Or we can walk the quay to the lighter moorings now and look for a fresh scrape on a gunwale, before somebody paints over it.\" She looks at the chalk on the crate. \"I don't know that mark. Mr Fenn might, but he'd have written it in his book if he did.\"\n\n\"Which do you want?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"A short word with Bess by the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"a930c76f-9e47-5588-811c-bbcdb28bc5b7\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Go up to the lock\",\"Walk the quay to the lighter moorings\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 820
+    },
+    {
+     "type": "text",
+     "chars": 834,
+     "text": "Bess keeps her eyes on the water while she answers.\n\n\"That boat took them out over the edge. So it's a lighter, or something the size of one. Nobody gets a lighter out of the Basin at night without going through my lock, and my lock was shut at dusk. If the gates have been worked since, the paddles will be wet and the chain will sit wrong. I'd see that.\"\n\nShe turns the lock key over in her fingers.\n\n\"So there are two things we can do, Mr Wren. We can walk up to the lock and see if anyone worked it tonight. If they didn't, the boat is still in the Basin. Or we can walk the quay to the lighter moorings now and look for a fresh scrape on a gunwale, before somebody paints over it.\" She looks at the chalk on the crate. \"I don't know that mark. Mr Fenn might, but he'd have written it in his book"
+    },
+    {
+     "type": "tool_use",
+     "chars": 1177,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 60,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 209,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"a930c76f-9e47-5588-811c-bbcdb28bc5b7\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Go up to the lock\", \"Walk the quay to the lighter moorings\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 806,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 209,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 43780,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

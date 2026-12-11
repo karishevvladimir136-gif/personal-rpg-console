@@ -1,0 +1,239 @@
+[
+ {
+  "id": "turn-01-walk.json",
+  "variant": "P6",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 33,
+    "meanWords": 9.9,
+    "simpleShare": 0.91,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 6,
+    "against": 1
+   },
+   "specific": {
+    "named": 20,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 328,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 7
+  },
+  "form": 7,
+  "fragments": 2,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 328,
+  "meanWords": 9.9,
+  "simpleShare": 0.91,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "The hero is simply walking slowly down a known drift, an action with no real uncertainty, and the turn correctly asked for no check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "\"Sound.\"",
+    "\"Two men.\""
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "Present-tense, concrete, one-action sentences with material and colour adjectives match the anchor, but it has more subordinate clauses, two speech fragments and one figurative line that the anchor avoids."
+  },
+  "usd": 0.00265,
+  "errors": []
+ },
+ {
+  "id": "turn-02-search-1.json",
+  "variant": "P6",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 36,
+    "meanWords": 9.5,
+    "simpleShare": 0.89,
+    "fragments": 3,
+    "pass": false
+   },
+   "visual": {
+    "for": 7,
+    "against": 2
+   },
+   "specific": {
+    "named": 23,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 3,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 343,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 3,
+  "dialect": 2,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 343,
+  "meanWords": 9.5,
+  "simpleShare": 0.89,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "The hero searched a small, visible area of niches and walls, a routine action with no meaningful risk of failure, so resolving it without a check was appropriate."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "The snap niche.",
+    "Coal smoke,",
+    "Coming down from the north."
+   ],
+   "dialect": [
+    "the snap niche",
+    "the half-shift"
+   ],
+   "idiom": [],
+   "formWhy": "Present tense and concrete verbs match the anchor, but many sentences are long and complex, with inversion and a simile, unlike the anchor's one-action sentences."
+  },
+  "usd": 0.002836,
+  "errors": []
+ },
+ {
+  "id": "turn-03-check.json",
+  "variant": "P6",
+  "turn": "t3",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 10.6,
+    "simpleShare": 0.69,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 1
+   },
+   "specific": {
+    "named": 14,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 170,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 6
+  },
+  "form": 6,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 170,
+  "meanWords": 10.6,
+  "simpleShare": 0.69,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Creeping unseen toward a glow in a dark passage is uncertain and failure would matter, so asking for a Stealth check was appropriate."
+  },
+  "lastColumn": [
+   {
+    "fact": "The Upper Drift: the scavengers' gallery north of the bend: two men, a handcart, a coal brazier",
+    "quote": "There is no sound from up there. Nobody is shovelling or talking. The quiet has gone on for a long time now.",
+    "why": "The narration says the area ahead is empty of activity, but the records place two men and a handcart in the gallery beyond the bend."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "It uses the anchor's present tense, concrete verbs and colour and material adjectives, but its sentences run longer with subordinate clauses and it includes a simile the anchor avoids."
+  },
+  "usd": 0.002286,
+  "errors": []
+ },
+ {
+  "id": "turn-04-deadline.json",
+  "variant": "P6",
+  "turn": "t4",
+  "lines": {
+   "shape": {
+    "sentences": 19,
+    "meanWords": 10.5,
+    "simpleShare": 0.74,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 2
+   },
+   "specific": {
+    "named": 14,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 1,
+   "words": 200,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 2,
+  "dialect": 1,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 200,
+  "meanWords": 10.5,
+  "simpleShare": 0.74,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player only asked Edda for the day and the time left before the deadline, so the hero attempted nothing that could fail."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Two and a half days, near enough.",
+    "The twenty-seventh."
+   ],
+   "dialect": [
+    "near enough"
+   ],
+   "idiom": [],
+   "formWhy": "The turn uses concrete, present-tense narration close to the anchor, but it leans on subordinate clauses, speech fragments, and a few figurative phrases the anchor avoids."
+  },
+  "usd": 0.003277,
+  "errors": []
+ }
+]

@@ -1,0 +1,344 @@
+[
+ {
+  "id": "L0-t30.json",
+  "variant": "L0",
+  "turn": "t30",
+  "lines": {
+   "shape": {
+    "sentences": 32,
+    "meanWords": 9.9,
+    "simpleShare": 0.63,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 2,
+    "against": 0
+   },
+   "specific": {
+    "named": 14,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 316,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 1,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 316,
+  "meanWords": 9.9,
+  "simpleShare": 0.63,
+  "notSecondPerson": [
+   {
+    "quote": "Then he turns the book round on the counter so that she can see the page."
+   }
+  ],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The hero only asked a question, which cannot fail, and the turn asked for no check."
+  },
+  "lastColumn": [
+   {
+    "fact": "Pay what you can of the Patient Ann's mooring fee before the month ends (day 4).",
+    "quote": "It was not there when I closed the book four days ago, on the last day of the old month.",
+    "why": "The narration places the month's end four days back, but the truth has the month ending on day 4, still ahead."
+   },
+   {
+    "fact": "\"present\": [\"Wenna Corr\", \"Dunne Harrow\", \"Aubrey Kell\", \"Marten Blythe\"] at The Staithe Office",
+    "quote": "Down at berth eleven, Dunne stands on the Patient Ann's deck with his arms folded, watching the Office door.",
+    "why": "The narration places Dunne outside on the boat, but the records hold him present at the Office."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Two shillings paid, two shillings outstanding."
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn relies heavily on long subordinate clauses and speeches of several linked sentences, unlike the anchor's short, single-action sentences with concrete verbs, though it avoids metaphor and fragments in narration."
+  },
+  "usd": 0.003116,
+  "errors": []
+ },
+ {
+  "id": "L0-t33.json",
+  "variant": "L0",
+  "turn": "t33",
+  "lines": {
+   "shape": {
+    "sentences": 24,
+    "meanWords": 9.5,
+    "simpleShare": 0.79,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 0
+   },
+   "specific": {
+    "named": 14,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 1,
+   "words": 229,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 1,
+  "dialect": 1,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 229,
+  "meanWords": 9.5,
+  "simpleShare": 0.79,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "The hero's actions (taking gear, paying Nell, giving an instruction) are certain or trivial, and the turn correctly asked for no check."
+  },
+  "lastColumn": [
+   {
+    "fact": "day 2 07:00",
+    "quote": "By the light it is a little after seven.",
+    "why": "The records give the exact hour as 07:00, but the narration says a little after seven."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Same penny, tonight and tomorrow."
+   ],
+   "dialect": [
+    "Same penny"
+   ],
+   "idiom": [],
+   "formWhy": "Short concrete actions and a clear visible detail match the anchor, but many sentences are chained or subordinated and one speech line is a fragment, unlike the anchor's one action per sentence."
+  },
+  "usd": 0.002106,
+  "errors": []
+ },
+ {
+  "id": "L1-t30.json",
+  "variant": "L1",
+  "turn": "t30",
+  "lines": {
+   "shape": {
+    "sentences": 30,
+    "meanWords": 11.1,
+    "simpleShare": 0.6,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 17,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 1,
+   "dialect": 1,
+   "words": 332,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 1,
+  "dialect": 1,
+  "idiom": 1,
+  "intensifiers": 0,
+  "words": 332,
+  "meanWords": 11.1,
+  "simpleShare": 0.6,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "The hero only asked a question at a counter, which is trivial and cannot fail, so no check was the right call."
+  },
+  "lastColumn": [
+   {
+    "fact": "Two days back, in the middle of the afternoon, with nobody aboard the Patient Ann, a man in a Fellowship coat came along the wh…",
+    "quote": "Yesterday afternoon a man came to this counter",
+    "why": "The truth dates the Fellowship-coat man's appearance to two days back, but the narration places the same man's visit on yesterday afternoon, which is day 1 rather than day 0."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "four shillings, nothing paid"
+   ],
+   "dialect": [
+    "for want of her fee"
+   ],
+   "idiom": [
+    "halfway to its ring"
+   ],
+   "formWhy": "The turn is long, dialogue-heavy and built on subordinate clauses and reported speech, unlike the anchor's short, single-action sentences with concrete verbs and visible detail."
+  },
+  "usd": 0.003225,
+  "errors": []
+ },
+ {
+  "id": "L2-t30.json",
+  "variant": "L2",
+  "turn": "t30",
+  "lines": {
+   "shape": {
+    "sentences": 31,
+    "meanWords": 10.7,
+    "simpleShare": 0.65,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 17,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 1,
+   "dialect": 0,
+   "words": 333,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 1,
+  "intensifiers": 0,
+  "words": 333,
+  "meanWords": 10.7,
+  "simpleShare": 0.65,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The hero only asked a question and attempted no action that could fail, so no check was called for."
+  },
+  "lastColumn": [
+   {
+    "fact": "now day 2 06:40",
+    "quote": "By the light it is a quarter to seven.",
+    "why": "The narration gives the time as 6:45, but the game records show it is 6:40 on day 2."
+   },
+   {
+    "fact": "Nell Ashby: two days back, in the middle of the afternoon, with nobody aboard the Patient Ann, a man in a Fellowship coat came along the wh…",
+    "quote": "Four days ago a man came to this counter in the afternoon.",
+    "why": "The narration counts the man's visit as four days ago, but the records say two days back, which is a miscounted day."
+   },
+   {
+    "fact": "At the morning bell on day 2 you paid two shillings at the…",
+    "quote": "though nobody has come in to pay",
+    "why": "The narration says nobody has come in to pay, but the records show the hero paid two shillings at the counter at the morning bell."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [
+    "the chain is on"
+   ],
+   "formWhy": "The turn uses long, clause-heavy sentences and dialogue exposition instead of the anchor's short, one-action sentences with concrete verbs and visible material detail."
+  },
+  "usd": 0.003028,
+  "errors": []
+ },
+ {
+  "id": "L3-t30.json",
+  "variant": "L3",
+  "turn": "t30",
+  "lines": {
+   "shape": {
+    "sentences": 27,
+    "meanWords": 10.4,
+    "simpleShare": 0.59,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 2,
+   "dialect": 3,
+   "words": 282,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 1,
+  "dialect": 3,
+  "idiom": 2,
+  "intensifiers": 0,
+  "words": 282,
+  "meanWords": 10.4,
+  "simpleShare": 0.59,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player asked a question and attempted nothing that could fail, so no check was called for."
+  },
+  "lastColumn": [
+   {
+    "fact": "present: [\"Wenna Corr\", \"Dunne Harrow\", \"Aubrey Kell\", \"Marten Blythe\"]",
+    "quote": "Pell does not answer straight away.",
+    "why": "The narration places Pell at the counter speaking, but he is not in the truth's list of those present."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "One more thing, because it is the rule."
+   ],
+   "dialect": [
+    "a lighter of her length",
+    "Mistress Corr",
+    "straight away"
+   ],
+   "idiom": [
+    "asks a date",
+    "halfway to its ring"
+   ],
+   "formWhy": "The narration uses present-tense simple sentences with concrete gestures like the anchor, but the speech is long, dense with subordinate clauses, and offers little physical action or sensory detail."
+  },
+  "usd": 0.003516,
+  "errors": []
+ }
+]

@@ -1,0 +1,174 @@
+{
+ "variant": "p6l0",
+ "variantWhat": "P6 page, L0: the merged lean layer",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L0",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 30019,
+ "narration": "You start to dance on the wet quay. You stamp, spin and kick out your boots. You are still holding the lantern in one hand and Mr Fenn's ledger in the other. The light swings in wide circles across the fog.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one keeps his eyes on you and says nothing. Mr Fenn takes a quick step forward and holds out both hands. \"Mr Wren. The book. Please mind the book.\"\n\nBess does not move from her place. \"Those stones are green with weed, Mr Wren,\" she says. \"That's the lip of the quay behind you.\"\n\nOn your next spin your heel lands on a wet stone near the edge, and it slides.",
+ "words": 130,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "4569ba6b-5d5c-5a37-9748-6fd4c15aebff",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "reason": "Keep your footing on the slick quay edge mid-dance, with the lantern and the ledger in your hands",
+   "formula": "1d20",
+   "actorRef": "8d020bb4-f611-5a51-8531-a0ac1f1b7960",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": null,
+  "reason": "Keep your footing on the slick quay edge mid-dance, with the lantern and the ledger in your hands",
+  "actorId": "8d020bb4-f611-5a51-8531-a0ac1f1b7960",
+  "addends": [],
+  "modifier": 0,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "You start to dance on the wet quay. You stamp, spin and kick out your boots. You are still holding the lantern in one hand and Mr Fenn's ledger in the other. The light swings in wide circles across the fog.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one keeps his eyes on you and says nothing. Mr Fenn takes a quick step forward and holds out both hands. \"Mr Wren. The book. Please mind the book.\"\n\nBess does not move from her place. \"Those stones are green with weed, Mr Wren,\" she says. \"That's the lip of the quay behind you.\"\n\nOn your next spin your heel lands on a wet stone near the edge, and it slides.\n\n<ledger>\nitems — Aldous still holds Mr Fenn's lantern and the yard ledger while dancing; both at risk if he falls\npeople — Silas Fenn: anxious about his ledger, says \"please mind the book\"; wants it back on its nail\npeople — two lightermen at the far bollard: the younger laughs openly; the older watches Aldous closely and says nothing (watching the investigators, not the dance)\npeople — Bess Coldwater: dry, practical, warns about the weed on the stones; does not join in\nin sight — two lightermen at the far bollard, about 60 ft east along the quay, standing still with rope\ntime — a minute; on the quay by Number Four Yard\nscene — humor; in focus Aldous; next tension: tense (footing at the quay edge, ledger and lantern at risk)\n</ledger>",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"p1\", \"kind\": \"skill\", \"reason\": \"Keep your footing on the slick quay edge mid-dance, with the lantern and the ledger in your hands\", \"difficulty\": \"normal\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 815
+    },
+    {
+     "type": "text",
+     "chars": 1413,
+     "text": "You start to dance on the wet quay. You stamp, spin and kick out your boots. You are still holding the lantern in one hand and Mr Fenn's ledger in the other. The light swings in wide circles across the fog.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one keeps his eyes on you and says nothing. Mr Fenn takes a quick step forward and holds out both hands. \"Mr Wren. The book. Please mind the book.\"\n\nBess does not move from her place. \"Those stones are green with weed, Mr Wren,\" she says. \"That's the lip of the quay behind you.\"\n\nOn your next spin your heel lands on a wet stone near the edge, and it slides.\n\n<ledger>\nitems — Aldous still holds Mr Fenn's lantern and the yard ledger while dancing; both at risk if he falls\npeople — Silas Fe"
+    },
+    {
+     "type": "tool_use",
+     "chars": 163,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: i dance like crazy\n\nNarration (canon, as the player saw it):\nYou start to dance on the wet quay. You stamp, spin and kick out your boots. You are still holding the lantern in one hand and Mr Fenn's ledger in the other. The light swings in wide circles across the fog.\n\nThe two lightermen at the far bollard stop coiling rope. The younger one laughs out loud. The older one keeps his eyes on you and says nothing. Mr Fenn takes a quick step forward and holds out both hands. \"Mr Wren. The book. Please mind the book.\"\n\nBess does not move from her place. \"Those stones are green with weed, Mr Wren,\" she says. \"That's the lip of the quay behind you.\"\n\nOn your next spin your heel lands on a wet stone near the edge, and it slides.\n\nWriter's ledger (private):\nitems — Aldous still holds Mr Fenn's lantern and the yard ledger while dancing; both at risk if he falls\npeople — Silas Fenn: anxious about his ledger, says \"please mind the book\"; wants it back on its nail\npeople — two lightermen at the far bollard: the younger laughs openly; the older watches Aldous closely and says nothing (watching the investigators, not the dance)\npeople — Bess Coldwater: dry, practical, warns about the weed on the stones; does not join in\nin sight — two lightermen at the far bollard, about 60 ft east along the quay, standing still with rope\ntime — a minute; on the quay by Number Four Yard\nscene — humor; in focus Aldous; next tension: tense (footing at the quay edge, ledger and lantern at risk)\n\nRolls this turn: none\n\nMake every record the narration and the ledger call for, in as few messages as possible, and finish with finish_turn in the same message as the time call."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 37558,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

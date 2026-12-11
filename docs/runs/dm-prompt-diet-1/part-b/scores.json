@@ -1,0 +1,197 @@
+[
+ {
+  "id": "turn-01-walk.json",
+  "variant": "P0",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 36,
+    "meanWords": 9.4,
+    "simpleShare": 0.81,
+    "fragments": 5,
+    "pass": false
+   },
+   "visual": {
+    "for": 5,
+    "against": 0
+   },
+   "specific": {
+    "named": 22,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 5,
+   "idiom": 0,
+   "dialect": 1,
+   "words": 340,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 5,
+  "dialect": 1,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 340,
+  "meanWords": 9.4,
+  "simpleShare": 0.81,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The hero only walks east and the turn asks for no check, so nothing uncertain was attempted."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Old Sim.",
+    "Sound.",
+    "The Twins.",
+    "Sound, both of them.",
+    "Kettle's Leg."
+   ],
+   "dialect": [
+    "up top"
+   ],
+   "idiom": [],
+   "formWhy": "The turn uses concrete detail and some plain actions, but it is mostly long compound and subordinate sentences, several speech fragments, and a list-like passage, unlike the anchor's short single-action sentences and concrete verbs."
+  },
+  "usd": 0.002951,
+  "errors": []
+ },
+ {
+  "id": "turn-02-search-1.json",
+  "variant": "P0",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 35,
+    "meanWords": 9,
+    "simpleShare": 0.86,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 7,
+    "against": 2
+   },
+   "specific": {
+    "named": 19,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 314,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 2,
+  "dialect": 2,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 314,
+  "meanWords": 9,
+  "simpleShare": 0.86,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "The turn asked for no check, and the searches were thorough sweeps of a fixed layout where failure was not a real risk, so resolving them without a roll was reasonable."
+  },
+  "lastColumn": [
+   {
+    "fact": "The Upper Drift (here; the scavengers' gallery north of the bend: two men, a handcart, a coal brazier)",
+    "quote": "The air coming down the north passage is cold and still. Nothing moves in it.",
+    "why": "The truth places a scavenger camp with two men, a handcart, and a coal brazier in the gallery north of the bend, but the narration says nothing moves there and the air is cold."
+   },
+   {
+    "fact": "The Upper Drift (here; the scavengers' gallery north of the bend: two men, a handcart, a coal brazier)",
+    "quote": "Nobody has left anything else here.",
+    "why": "The narration denies any occupants north of the bend, while the truth has two men and their gear there."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Tubs.",
+    "Isa Vosper's marks."
+   ],
+   "dialect": [
+    "Tubs",
+    "he's up in the town"
+   ],
+   "idiom": [],
+   "formWhy": "Concrete and plain in content, but it uses long compound and inverted sentences and some speech fragments, unlike the anchor's one-action-per-sentence rhythm."
+  },
+  "usd": 0.003089,
+  "errors": []
+ },
+ {
+  "id": "turn-03-check.json",
+  "variant": "P0",
+  "turn": "t3",
+  "lines": {
+   "shape": {
+    "sentences": 11,
+    "meanWords": 10.6,
+    "simpleShare": 0.64,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 6,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 117,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 1,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 117,
+  "meanWords": 10.6,
+  "simpleShare": 0.64,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "no",
+   "why": "The player's attempt to scout quietly is uncertain and matters, yet the turn asked for no check and instead ended with a menu of choices."
+  },
+  "lastColumn": [
+   {
+    "fact": "The Upper Drift (here; the scavengers' gallery north of the bend: two men, a handcart, a coal brazier)",
+    "quote": "(not said)",
+    "why": "The player asks about the red glow up the north passage, and the records say it is the scavengers' coal brazier in the gallery north of the bend, with two men and a handcart, but the narration never identifies the glow or what is up there."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Not with that torch,"
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is dialogue-heavy with long qualifying speech and little concrete action or visual detail, unlike the anchor's brisk single actions and material adjectives."
+  },
+  "usd": 0.001896,
+  "errors": []
+ }
+]

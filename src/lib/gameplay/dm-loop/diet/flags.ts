@@ -25,8 +25,8 @@ export const PAGE_VARIANTS: Readonly<Record<DietPage, Readonly<Record<DietFlag, 
   P6: { facts: true, twoPages: true, canonPages: true, presence: true, history: true, tools: true, sceneCache: true, handles: true },
 });
 /** Part C's winner (docs/runs/dm-prompt-diet-1-report.md): the page and the layer a campaign gets unless its options say otherwise. */
-export const DIET_DEFAULT_PAGE: DietPage = "P0";
-export const DIET_DEFAULT_LAYER: DietLayer = "L0";
+export const DIET_DEFAULT_PAGE: DietPage = "P6";
+export const DIET_DEFAULT_LAYER: DietLayer = "L1";
 
 /** The option keys of the diet (`dietPage`, `dietLayer`, `dietFacts` …) with their allowed values, for options.ts. */
 export const DIET_OPTION_VALUES = {

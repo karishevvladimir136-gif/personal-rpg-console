@@ -1,0 +1,182 @@
+{
+ "variant": "p6l2",
+ "variantWhat": "P6 page, L2: LANGUAGE_PROBE_2 (g), the rules only",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "3354424a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L2",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 53497,
+ "narration": "The lantern makes a small yellow room in the fog. The stack stands right at the quay edge, six crates long and two high under a tarred tarpaulin. On the water side the cloth has been pulled back down and tied off so neatly that you could walk past it in the dark. Lift the corner and the gap is there: three crates' worth of bare stone at the very edge. The rest of the stack hasn't moved an inch.\n\nThe knot is a heavy, flattened turn with the tail tucked back under itself. Bess stoops over your lantern and takes it between finger and thumb.\n\n\"That's a lighterman's hitch. River men tie that, off the tideway.\" She lets it go. \"Canal crews don't. They'd just make it fast with a round turn. Whoever tied this came up from the river, not down the cut.\"\n\nOn the crates still standing, each lid band carries a small lead seal the size of a shilling, stamped with letters. You know this hand from the old charters in the Basin archive: it's the cramped script of the Ironmouth furnace guilds, a hundred years out of use. Each seal holds a single word, *banked*, the way a fire is banked for the night, and a number after it. When your knuckle brushes one in the cold fog it is faintly, unmistakably warm. The crates around it are not.\n\nThat leaves the gap itself: the stone at the edge, the coping, the water below it, and whatever they say about how three heavy crates left this quay without anyone in the yard hearing.",
+ "words": 268,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "9df4b7f1-fd80-5745-aabb-dd1ca8e50ac0",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the quay edge and the gap for how the crates left",
+   "formula": "1d20",
+   "actorRef": "0e4a684a-e637-593d-9083-98246ad0046e",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the quay edge and the gap for how the crates left",
+  "actorId": "0e4a684a-e637-593d-9083-98246ad0046e",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern makes a small yellow room in the fog. The stack stands right at the quay edge, six crates long and two high under a tarred tarpaulin. On the water side the cloth has been pulled back down and tied off so neatly that you could walk past it in the dark. Lift the corner and the gap is there: three crates' worth of bare stone at the very edge. The rest of the stack hasn't moved an inch.\n\nThe knot is a heavy, flattened turn with the tail tucked back under itself. Bess stoops over your lantern and takes it between finger and thumb.\n\n\"That's a lighterman's hitch. River men tie that, off the tideway.\" She lets it go. \"Canal crews don't. They'd just make it fast with a round turn. Whoever tied this came up from the river, not down the cut.\"\n\nOn the crates still standing, each lid band carries a small lead seal the size of a shilling, stamped with letters. You know this hand from the old charters in the Basin archive: it's the cramped script of the Ironmouth furnace guilds, a hundred years out of use. Each seal holds a single word, *banked*, the way a fire is banked for the night, and a number after it. When your knuckle brushes one in the cold fog it is faintly, unmistakably warm. The crates around it are not.\n\nThat leaves the gap itself: the stone at the edge, the coping, the water below it, and whatever they say about how three heavy crates left this quay without anyone in the yard hearing.\n\n<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger, both lent; Fenn wants the book back on its nail by the office door\npeople — Bess Coldwater: terse, practical, speaks from her trade; recognised the lighterman's hitch unprompted\nplaces — the stack at the quay edge, Number Four Yard: six crates long, two high, under a tarred tarpaulin; a three-crate gap on the water side\nin sight — the remaining crates with lead guild seals, at the hero's feet; the canal water below the quay edge, about 3 ft down; the yard office with Fenn, about 60 ft behind in the fog\ntime — about 5 minutes; the party at the stack by the water\nsecrets — hidden truth: the crates are pieces of a dismantled guild \"banked fire\" engine (kin to the principle of the Kiln Rod); someone is collecting them by river lighter at night, landing alongside the quay at slack water. The seals' numbers are a sequence: the missing crates hold the lower numbers. Fenn's six o'clock count was taken from the bill of lading, not by eye (a second clue for the ledger)\nsecrets — clues_crates: seen — the li",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"p1\", \"kind\": \"skill\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"reason\": \"Investigation: read the quay edge and the gap for how the crates left\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2793
+    },
+    {
+     "type": "text",
+     "chars": 2891,
+     "text": "The lantern makes a small yellow room in the fog. The stack stands right at the quay edge, six crates long and two high under a tarred tarpaulin. On the water side the cloth has been pulled back down and tied off so neatly that you could walk past it in the dark. Lift the corner and the gap is there: three crates' worth of bare stone at the very edge. The rest of the stack hasn't moved an inch.\n\nThe knot is a heavy, flattened turn with the tail tucked back under itself. Bess stoops over your lantern and takes it between finger and thumb.\n\n\"That's a lighterman's hitch. River men tie that, off the tideway.\" She lets it go. \"Canal crews don't. They'd just make it fast with a round turn. Whoever tied this came up from the river, not down the cut.\"\n\nOn the crates still standing, each lid band c"
+    },
+    {
+     "type": "tool_use",
+     "chars": 159,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: I take the lantern and the ledger and go down to the stack to look at the knot and the gap.\n\nNarration (canon, as the player saw it):\nThe lantern makes a small yellow room in the fog. The stack stands right at the quay edge, six crates long and two high under a tarred tarpaulin. On the water side the cloth has been pulled back down and tied off so neatly that you could walk past it in the dark. Lift the corner and the gap is there: three crates' worth of bare stone at the very edge. The rest of the stack hasn't moved an inch.\n\nThe knot is a heavy, flattened turn with the tail tucked back under itself. Bess stoops over your lantern and takes it between finger and thumb.\n\n\"That's a lighterman's hitch. River men tie that, off the tideway.\" She lets it go. \"Canal crews don't. They'd just make it fast with a round turn. Whoever tied this came up from the river, not down the cut.\"\n\nOn the crates still standing, each lid band carries a small lead seal the size of a shilling, stamped with letters. You know this hand from the old charters in the Basin archive: it's the cramped script of the Ironmouth furnace guilds, a hundred years out of use. Each seal holds a single word, *banked*, the way a fire is banked for the night, and a number after it. When your knuckle brushes one in the cold fog it is faintly, unmistakably warm. The crates around it are not.\n\nThat leaves the gap itself: the stone at the edge, the coping, the water below it, and whatever they say about how three heavy crates left this quay without anyone in the yard hearing.\n\nWriter's ledger (private):\nitems — Aldous holds Mr Fenn's lantern and the yard ledger, both lent; Fenn wants the book back on its nail by the office door\npeople — Bess Coldwater: terse, practical, speaks from her trade; recognised the lighterman's hitch unprompted\nplaces — the stack at the quay edge, Number Four Yard: six crates long, two high, under a tarred tarpaulin; a three-crate gap on the water side\nin sight — the remaining crates with lead guild seals, at the hero's feet; the canal water below the quay edge, about 3 ft down; the yard office with Fenn, about 60 ft behind in the fog\ntime — about 5 minutes; the party at the stack by the water\nsecrets — hidden truth: the crates are pieces of a dismantled guild \"banked fire\" engine (kin to the principle of the Kiln Rod); someone is collecting them by river lighter at night, landing alongside the quay at slack water. The seals' numbers are "
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36504,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

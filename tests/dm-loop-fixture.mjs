@@ -28,16 +28,19 @@ export async function loopCampaign(options = {}) {
   // default (`instructions: null`) or for "ru"; a choice saved in the campaign's DM settings still wins, as in the app.
   const instructions = options.instructions === undefined ? (options.language === "ru" ? "en" : null) : options.instructions;
   // MERGE_ROUND_2 decision 1: the lean layer is the default; a test of the older voice layer asks for it (`legacyVoiceLayer`).
-  return attachLoop(f, { instructions, ...(options.legacyVoiceLayer ? { legacyVoiceLayer: true } : {}) });
+  // DM_PROMPT_DIET_1: the split's writer gets the diet's page by default (P6, L1); a test of the page as it was asks for
+  // it (`diet: "P0"` pins dietPage P0 and dietLayer L0 under the stored options, like `instructions`).
+  return attachLoop(f, { instructions, ...(options.legacyVoiceLayer ? { legacyVoiceLayer: true } : {}), ...(options.diet ? { diet: options.diet } : {}) });
 }
 
 /** The turn's source with the harness's pinned DM options under the stored ones (fix run B4). */
 function withPinnedOptions(store, pins) {
-  if (!pins.instructions && !pins.legacyVoiceLayer) return store;
+  if (!pins.instructions && !pins.legacyVoiceLayer && !pins.diet) return store;
+  const pinned = { ...(pins.instructions ? { instructions: pins.instructions } : {}), ...(pins.diet ? { dietPage: pins.diet, dietLayer: "L0" } : {}) };
   return { ...store, claim: async (...args) => {
     const claimed = await store.claim(...args);
     if (!claimed) return claimed;
-    const source = pins.instructions ? { ...claimed.source, dmOptions: { instructions: pins.instructions, ...(claimed.source.dmOptions ?? {}) } } : claimed.source;
+    const source = Object.keys(pinned).length ? { ...claimed.source, dmOptions: { ...pinned, ...(claimed.source.dmOptions ?? {}) } } : claimed.source;
     // MERGE_ROUND_2 decision 1: the older voice layer, for the tests of that layer (never stored)
     return { ...claimed, source: pins.legacyVoiceLayer ? { ...source, promptVariant: { ...(source.promptVariant ?? {}), legacyVoiceLayer: true } } : source };
   } };

@@ -54,7 +54,9 @@ test("splitLedger and the stream gate keep the ledger away from the player", () 
 });
 
 test("the writer's layer 1 keeps the campaign line, doctrine and cards; the bookkeeper gets no craft or canon", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  // DM_PROMPT_DIET_1: the layer-by-layer equality is the page as it was (P0, an option still); the default page (P6) is
+  // checked in tests/dm-prompt-diet-1-diet.test.mjs
+  const c = await loopCampaign({ language: "ru", diet: "P0" });
   try {
     await c.activateStage4Craft();
     const { f } = c;
@@ -98,7 +100,9 @@ test("the writer's layer 1 keeps the campaign line, doctrine and cards; the book
 });
 
 test("a plain turn: the narration streams without the ledger, the bookkeeper's records commit", async () => {
-  const c = await loopCampaign({ language: "ru" });
+  // DM_PROMPT_DIET_1: the writer's whole tool list is the page as it was (P0); the default's situational tools are
+  // checked in tests/dm-prompt-diet-1-diet.test.mjs
+  const c = await loopCampaign({ language: "ru", diet: "P0" });
   try {
     const played = await twoPass(c, "Иду к пекарне.", [
       { text: `— Две монеты за буханку, — говорит пекарша Мира, не поднимая глаз.\n\nТы отсчитываешь монеты.\n\n${LEDGER}` },

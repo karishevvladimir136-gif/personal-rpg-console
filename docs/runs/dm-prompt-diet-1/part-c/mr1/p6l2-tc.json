@@ -1,0 +1,195 @@
+{
+ "variant": "p6l2",
+ "variantWhat": "P6 page, L2: LANGUAGE_PROBE_2 (g), the rules only",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "3354424a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L2",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 30554,
+ "narration": "Bess keeps her eyes on the water while she talks.\n\n\"Those crates went into a boat, Mr Wren. The drag marks stop at the edge, and that scrape is where a hull rubbed the stones. A lighter, I'd say, going by the hitch.\" She taps the lock key on its cord. \"A loaded lighter can't go far from here without passing a lock. My lock is up the cut, and the keeper's book there writes down every boat that goes through. If it went the other way, down to the river, someone on the tideway steps would have seen it come out. Either way it isn't quiet water out there.\"\n\nShe looks down at the chalked crate. \"Then there's that mark. I don't know it. It isn't one of our yards, and Fenn says it isn't his. We could open that crate and see what someone thought was worth marking.\"\n\nShe turns back to you. \"So we go up to the lock and read the book while the fog holds the boats in, or we stay and open the crate. Which do you want first?\"",
+ "words": 185,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Go up to the lock and read the book",
+   "Open the crate marked O.H.P."
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (2e7ad8c5-b74c-5948-84c4-73a215fce919). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the water while she talks.\n\n\"Those crates went into a boat, Mr Wren. The drag marks stop at the edge, and that scrape is where a hull rubbed the stones. A lighter, I'd say, going by the hitch.\" She taps the lock key on its cord. \"A loaded lighter can't go far from here without passing a lock. My lock is up the cut, and the keeper's book there writes down every boat that goes through. If it went the other way, down to the river, someone on the tideway steps would have seen it come out. Either way it isn't quiet water out there.\"\n\nShe looks down at the chalked crate. \"Then there's that mark. I don't know it. It isn't one of our yards, and Fenn says it isn't his. We could open that crate and see what someone thought was worth marking.\"\n\nShe turns back to you. \"So we go up to the lock and read the book while the fog holds the boats in, or we stay and open the crate. Which do you want first?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Bess talks over the next step by the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\",\"mystery\"], \"spotlight\": [\"2e7ad8c5-b74c-5948-84c4-73a215fce919\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Go up to the lock and read the book\",\"Open the crate marked O.H.P.\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 785
+    },
+    {
+     "type": "text",
+     "chars": 923,
+     "text": "Bess keeps her eyes on the water while she talks.\n\n\"Those crates went into a boat, Mr Wren. The drag marks stop at the edge, and that scrape is where a hull rubbed the stones. A lighter, I'd say, going by the hitch.\" She taps the lock key on its cord. \"A loaded lighter can't go far from here without passing a lock. My lock is up the cut, and the keeper's book there writes down every boat that goes through. If it went the other way, down to the river, someone on the tideway steps would have seen it come out. Either way it isn't quiet water out there.\"\n\nShe looks down at the chalked crate. \"Then there's that mark. I don't know it. It isn't one of our yards, and Fenn says it isn't his. We could open that crate and see what someone thought was worth marking.\"\n\nShe turns back to you. \"So we go "
+    },
+    {
+     "type": "tool_use",
+     "chars": 1124,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 67,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 228,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\", \"mystery\"], \"spotlight\": [\"2e7ad8c5-b74c-5948-84c4-73a215fce919\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Go up to the lock and read the book\", \"Open the crate marked O.H.P.\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 889,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 228,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 43780,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

@@ -1,0 +1,112 @@
+{
+ "variant": "L0",
+ "turn": "t33",
+ "page": "P6",
+ "game": "PLAYTEST_MODEL_1 turn 33",
+ "input": "On foot. The Ann stays here, where Nell and the Office can see her.\" I take a spare length of line and our longest pole from her well for the sling, then stop by Nell's bollard. \"Same penny tonight and tomorrow, Nell. And if anyone asks where I've gone, you haven't seen.",
+ "mode": "game",
+ "dry": false,
+ "status": "committed",
+ "statuses": [
+  "committed"
+ ],
+ "error": null,
+ "narration": "Dunne does not argue. He nods once, and that is all.\n\nYou go down into the well. The spare line is coiled under the stern seat. It is about forty feet of old hemp, still sound. You take it and the long pole, the twelve-foot ash one with the iron shoe. Dunne puts his gutting knife in his belt and the cudgel through a loop of cord at his side. He fills the water skin from the cask by the mast step and hangs it over his shoulder.\n\nNell is still on his bollard, splicing the rope. He finishes tucking a strand before he looks up. He looks at the pole on your shoulder, then at the coil of line.\n\n\"Same penny, tonight and tomorrow. That's two.\" He pulls the splice tight with his teeth and lets it go. \"You pay me when you come back down. I know you're good for it.\" He goes back to the rope. \"Nobody asks me where people go. If they do, I haven't seen you.\"\n\nHe works another strand in. Then he stops with the rope across his knees and looks up the street, the way Tobin went three weeks ago.\n\n\"You're going up the hill after him, aren't you?\"\n\nDunne waits a few steps off with the water skin on his shoulder. By the light it is a little after seven.",
+ "words": 229,
+ "paragraphs": 7,
+ "askedCheck": null,
+ "checks": [],
+ "receipts": [
+  {
+   "name": "finish_turn",
+   "ok": true,
+   "dm": "Turn recorded"
+  }
+ ],
+ "truth": {
+  "now": "day 2 07:00",
+  "place": "Berth Eleven, main wharf",
+  "present": [
+   "Wenna Corr",
+   "Dunne Harrow"
+  ],
+  "hero": "Wenna Corr",
+  "purse": {},
+  "openJournal": [
+   {
+    "title": "Pell Alone at the Morning Counter",
+    "kind": "thread",
+    "about": "As he shut the Office on day 1, Osric Pell said: «I am at the counter alone until the ninth hour. After that the senior clerks are in, and…"
+   },
+   {
+    "title": "Ore Lighters at the Office Steps After Dark",
+    "kind": "thread",
+    "about": "On day 1 at full dark the Fenns' «Ellen Fenn» (Fenn mark under the name) came down unlit and made fast at the Office steps. Her poleman car…"
+   },
+   {
+    "title": "The Man with the Knotted Cord",
+    "kind": "thread",
+    "about": "Nell Ashby: two days back, in the middle of the afternoon, with nobody aboard the Patient Ann, a man in a Fellowship coat came along the wh…"
+   },
+   {
+    "title": "The Night Page and the Silver Column",
+    "kind": "thread",
+    "about": "«No Company cargo has been written in that column this season, not one sack.» One clerk keeps and signs the night page, and it is not Pell.…"
+   },
+   {
+    "title": "Pay the Patient Ann's Mooring",
+    "kind": "debt",
+    "about": "Pay what you can of the Patient Ann's mooring fee before the month ends (day 4). At the morning bell on day 2 you paid two shillings at the…"
+   },
+   {
+    "title": "Tobin's Ore Contract",
+    "kind": "thread",
+    "about": "On the night of day 1 you and Dunne set out on foot up the Pit Road to Gallow Pit to find him; by a little after midnight you were halfway,…"
+   },
+   {
+    "title": "Nell Minds the Patient Ann",
+    "kind": "thread",
+    "about": "At the morning bell on day 2 he walked the Hesketts' lines and the Ann's, bow to stern, and said «Nobody went aboard.»"
+   },
+   {
+    "title": "Tobin's Missing Week's Advance",
+    "kind": "thread",
+    "about": "The Company book, as Pell recited it on day 2, reads: «Advance paid, six shillings.» Then, in a later hand: «Left the contract. Advance owe…"
+   },
+   {
+    "title": "Tobin's Share of the Boat",
+    "kind": "thread",
+    "about": "An open line of the story: Tobin's Share of the Boat."
+   },
+   {
+    "title": "A Sack of Ore for Pell",
+    "kind": "thread",
+    "about": "Accepted at the morning counter on day 2: «I'll bring it.» Osric Pell asked for one sack of the Company's ore taken from the hill, as it co…"
+   },
+   {
+    "title": "The Clerk's Unclosed Ledger",
+    "kind": "thread",
+    "about": "The thin clerk laid his pen across an open ledger and said the Office shuts at full dark. You asked him nothing. At full dark he closed the…"
+   }
+  ],
+  "items": [
+   "Mooring receipt for the Patient Ann",
+   "Grit from the ore sack",
+   "Folded paper of ore grit"
+  ]
+ },
+ "usage": {
+  "requests": 1,
+  "usd": 0.160856,
+  "calls": [
+   {
+    "model": "anthropic/claude-opus-5.5",
+    "usd": 0.160856,
+    "input": 4,
+    "cacheRead": 13827,
+    "cacheWrite": 23063,
+    "output": 2138
+   }
+  ]
+ }
+}

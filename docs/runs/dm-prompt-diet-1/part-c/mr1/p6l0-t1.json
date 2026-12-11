@@ -1,0 +1,182 @@
+{
+ "variant": "p6l0",
+ "variantWhat": "P6 page, L0: the merged lean layer",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "6a14e57d",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L0",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 47196,
+ "narration": "You walk the lantern down to the edge of the quay. Bess walks beside you. The fog is thicker by the water. The light reaches the stack and not much farther.\n\nThe stack is two rows of wooden crates, each about the size of a sea chest. They are stencilled in black: B.C.C., the Basin Carrying Company. A tarred canvas tarpaulin covers them. A single rope runs around the whole stack. On the water side, the end of the rope is tied in a hitch with two full turns. The loose end is tucked back under itself and bound with a short length of tarred twine.\n\nUnder the canvas, the water-side row has a hole in it. Three crates are missing from the middle of the row. The crates on either side of the hole are still in place. The tarpaulin hangs slack over the empty space. Whoever took the crates untied the rope, then tied it again.\n\nBess crouches and turns the knot toward the light with one finger. \"That's a tideway hitch. Lightermen tie that, out on the river. Nobody on the canal ties it like that.\" She lets go of the rope. \"And the twine is fresh.\"\n\nThe stones where the crates stood are wet with fog. The quay edge is a step away, and below it is black water. There may be marks here, on the stones or the edge, if you look closely in this light.",
+ "words": 241,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "b385853a-74ce-5675-9bec-7eeb9d449535",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: search the stones and the quay edge where the three crates stood",
+   "formula": "1d20",
+   "actorRef": "f9f6e281-f7de-5604-a5c7-03ec4a51f389",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: search the stones and the quay edge where the three crates stood",
+  "actorId": "f9f6e281-f7de-5604-a5c7-03ec4a51f389",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "You walk the lantern down to the edge of the quay. Bess walks beside you. The fog is thicker by the water. The light reaches the stack and not much farther.\n\nThe stack is two rows of wooden crates, each about the size of a sea chest. They are stencilled in black: B.C.C., the Basin Carrying Company. A tarred canvas tarpaulin covers them. A single rope runs around the whole stack. On the water side, the end of the rope is tied in a hitch with two full turns. The loose end is tucked back under itself and bound with a short length of tarred twine.\n\nUnder the canvas, the water-side row has a hole in it. Three crates are missing from the middle of the row. The crates on either side of the hole are still in place. The tarpaulin hangs slack over the empty space. Whoever took the crates untied the rope, then tied it again.\n\nBess crouches and turns the knot toward the light with one finger. \"That's a tideway hitch. Lightermen tie that, out on the river. Nobody on the canal ties it like that.\" She lets go of the rope. \"And the twine is fresh.\"\n\nThe stones where the crates stood are wet with fog. The quay edge is a step away, and below it is black water. There may be marks here, on the stones or the edge, if you look closely in this light.\n\n<ledger>\npeople — Bess Coldwater: canal warden; speaks short and plain, practical, knows boat knots and the reach; calls the hero nothing formal yet; wants the thefts off her water\nplaces — the quay edge at Number Four Yard, by the stack; the river beyond the canal (where lightermen work)\nin sight — the crate stack under a tarpaulin, at the quay edge, 3 ft from the hero, still; the black canal water, 5 ft east, still\nitems — the hero is holding Mr Fenn's lantern and the yard ledger (held for Fenn, to go back on its nail by the office door)\ntime — a few minutes; the hero and Bess are at the stack by the water\nsecrets — hidden truth: the B.C.C. crates carry under the company stencil an old seal, a ring with three wavy lines, the mark of the Ironmouth Assay Office, which was dissolved forty years ago; someone with river ties (lightermen) is taking back what the crates hold; the ledger's six o'clock count was written in later in different ink (Fenn may be covering for someone or himself; not yet decided)\nsecrets — clues_crates: seen — the tideway hitch (thing seen), Bess names it as a river lighterman's knot (thing said); next — scrape marks at the quay edge where crates were lowered to a boat; the ink in the ledger; the Assay seal und",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"reason\": \"Investigation: search the stones and the quay edge where the three crates stood\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1391
+    },
+    {
+     "type": "text",
+     "chars": 2647,
+     "text": "You walk the lantern down to the edge of the quay. Bess walks beside you. The fog is thicker by the water. The light reaches the stack and not much farther.\n\nThe stack is two rows of wooden crates, each about the size of a sea chest. They are stencilled in black: B.C.C., the Basin Carrying Company. A tarred canvas tarpaulin covers them. A single rope runs around the whole stack. On the water side, the end of the rope is tied in a hitch with two full turns. The loose end is tucked back under itself and bound with a short length of tarred twine.\n\nUnder the canvas, the water-side row has a hole in it. Three crates are missing from the middle of the row. The crates on either side of the hole are still in place. The tarpaulin hangs slack over the empty space. Whoever took the crates untied the "
+    },
+    {
+     "type": "tool_use",
+     "chars": 178,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: I take the lantern and the ledger and go down to the stack to look at the knot and the gap.\n\nNarration (canon, as the player saw it):\nYou walk the lantern down to the edge of the quay. Bess walks beside you. The fog is thicker by the water. The light reaches the stack and not much farther.\n\nThe stack is two rows of wooden crates, each about the size of a sea chest. They are stencilled in black: B.C.C., the Basin Carrying Company. A tarred canvas tarpaulin covers them. A single rope runs around the whole stack. On the water side, the end of the rope is tied in a hitch with two full turns. The loose end is tucked back under itself and bound with a short length of tarred twine.\n\nUnder the canvas, the water-side row has a hole in it. Three crates are missing from the middle of the row. The crates on either side of the hole are still in place. The tarpaulin hangs slack over the empty space. Whoever took the crates untied the rope, then tied it again.\n\nBess crouches and turns the knot toward the light with one finger. \"That's a tideway hitch. Lightermen tie that, out on the river. Nobody on the canal ties it like that.\" She lets go of the rope. \"And the twine is fresh.\"\n\nThe stones where the crates stood are wet with fog. The quay edge is a step away, and below it is black water. There may be marks here, on the stones or the edge, if you look closely in this light.\n\nWriter's ledger (private):\npeople — Bess Coldwater: canal warden; speaks short and plain, practical, knows boat knots and the reach; calls the hero nothing formal yet; wants the thefts off her water\nplaces — the quay edge at Number Four Yard, by the stack; the river beyond the canal (where lightermen work)\nin sight — the crate stack under a tarpaulin, at the quay edge, 3 ft from the hero, still; the black canal water, 5 ft east, still\nitems — the hero is holding Mr Fenn's lantern and the yard ledger (held for Fenn, to go back on its nail by the office door)\ntime — a few minutes; the hero and Bess are at the stack by the water\nsecrets — hidden truth: the B.C.C. crates carry under the company stencil an old seal, a ring with three wavy lines, the mark of the Ironmouth Assay Office, which was dissolved forty years ago; someone with river ties (lightermen) is taking back what the crates hold; the ledger's six o'clock count was written in later in different ink (Fenn may be covering for someone or himself; not yet decided)\nsecrets — clues_crates: seen — the tidewa"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 37464,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

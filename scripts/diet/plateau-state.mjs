@@ -27,10 +27,12 @@ import { appendObservations } from "../../src/lib/gameplay/dm-loop/observations.
 import { ARC_KEY, TRUTH_KEY, VILLAIN_KEY, dispositionFact, dispositionOf, gameTurns, serializeArc, serializeVillain } from "../../src/lib/gameplay/dm-loop/arcs.ts";
 import { parseLedger } from "../../src/lib/gameplay/dm-loop/ledger.ts";
 import { worldDay } from "../../src/lib/gameplay/dm-loop/context.ts";
+import { sameSubject } from "../../src/lib/gameplay/journal-subject.ts";
 import { OWNER_SETTINGS } from "../playtest-model-1/campaign.mjs";
 import { PLACES, FACTIONS, IMPORTANT, OPEN_QUESTS, CLOSED_QUESTS, SECRETS, PLANS, FRONTS, VILLAIN, TRUTH_LINE, MONEY, SCENES, DESCENT,
   at, NOW, otherPeople, describeOther, sceneNarration, sceneFollowUp, canonDocuments, worldSheet, rng } from "./plateau-data.mjs";
 
+const journalSubjectKey = (title) => title.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 export const OPUS = { providerId: "anthropic", modelId: "claude-opus-5-5", reasoning: "high" };
 const ROWAN_SHEET = { role: "Fighter (Battle Master)", level: 3, armorClass: 16, attacks: ["Longsword +5, 1d8+3 slashing", "Light crossbow +4, 1d8+2 piercing"],
   skills: ["Athletics +5", "Acrobatics +1", "Perception +3", "Investigation +0", "Insight +1", "Survival +3", "Arcana +0", "History +2", "Stealth +1"], abilities: ["Second Wind", "Action Surge", "Superiority dice (3d8)"] };
@@ -222,8 +224,14 @@ export async function plateauCampaign({ log = () => {}, dueRecords = true } = {}
       ...(q.steps ? { steps: q.steps } : {}), ...(q.reward ? { reward: q.reward } : {}) } });
     CLOSED_QUESTS.forEach(([title, issuer, n, outcome, line], i) => {
       if (n !== scene.n) return;
-      calls.push({ name: "quest", arguments: { action: "create", localKey: `c${i}`, kind: "quest", title, description: `${title}.`, ...(issuer && (created.has(issuer) || issuer === "hero") ? { issuerRef: ref(issuer) } : {}) } });
-      calls.push({ name: "quest", arguments: { action: outcome, questRef: `c${i}` } });
+      const create = { name: "quest", arguments: { action: "create", localKey: `c${i}`, kind: "quest", title, description: `${title}.`, ...(issuer && (created.has(issuer) || issuer === "hero") ? { issuerRef: ref(issuer) } : {}) } };
+      // PLAY_4_FIXES_2's twin rule merges a create into an open entry of the same subject («Copy the reeve's mine map» into
+      // «The Greywater mine»); the closing call would then close the open entry. A twin is created again in the same
+      // turn, which opens it apart under the key «c<i>-apart» (the app's own way to say it is a different thing).
+      const twin = OPEN_QUESTS.some((q) => q.n <= scene.n && q.kind !== "arc" && (journalSubjectKey(q.title) === journalSubjectKey(title) || sameSubject(q.title, title)));
+      calls.push(create);
+      if (twin) calls.push(create);
+      calls.push({ name: "quest", arguments: { action: outcome, questRef: twin ? `c${i}-apart` : `c${i}` } });
     });
     for (const [n, action, currency, amount, holder, reason] of MONEY.filter((row) => row[0] === scene.n))
       calls.push({ name: "money", arguments: { action, currency, amount, ...(action === "grant" ? { toRef: ref(holder), sourceRef: `${reason} (scene ${n}, ${currency})` } : { fromRef: ref(holder) }), reason } });

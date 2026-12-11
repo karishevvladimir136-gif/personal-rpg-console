@@ -64,7 +64,10 @@ const plainMessages = (messages) => messages.map((m) => ({ ...m, content: Array.
 if (countOnly) {
   const result = JSON.parse(readFileSync(path.join(out, "masses.json"), "utf8"));
   const baseline = await count({});
+  // `--count-variants P0,P6`: only those rows (the Haiku count of every row is not needed for the report)
+  const countVariants = flag("--count-variants", null)?.split(",") ?? null;
   for (const row of result.rows) for (const role of ["writer", "bookkeeper"]) {
+    if (countVariants && !countVariants.includes(row.variant)) continue;
     const dump = row[role]?.dump;
     if (!dump) continue;
     const body = JSON.parse(readFileSync(path.join(out, dump), "utf8"));

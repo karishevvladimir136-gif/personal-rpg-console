@@ -1,0 +1,199 @@
+{
+ "variant": "p6l3",
+ "variantWhat": "P6 page, L3: (k), (e) in F&F's shape",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "3354424a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L3",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 31241,
+ "narration": "Bess keeps her eyes on the water while she answers.\n\n\"They came by boat and left by boat. A lighter, by the hitch and by the height of that scrape. Lightermen tie that knot without thinking about it.\" She turns the lock key over in her fingers. \"I don't know that chalk mark. It isn't one of ours.\"\n\n\"I see two ways. We can walk the quay now, while the fog is down, and look for a lighter tied up with a fresh mark on her gunwale or a crew that's awake when it shouldn't be. Or we take that mark back to Mr Fenn and ask him who's been in this yard who might use it. If the boat is still on the reach, the quay won't wait. Fenn will still be here in the morning.\" She looks at you. \"Which do you want?\"",
+ "words": 145,
+ "paragraphs": 3,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the quay now",
+   "Ask Mr Fenn about the mark"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (c6cddf69-ac5e-5b0a-84f3-169789487ae2). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the water while she answers.\n\n\"They came by boat and left by boat. A lighter, by the hitch and by the height of that scrape. Lightermen tie that knot without thinking about it.\" She turns the lock key over in her fingers. \"I don't know that chalk mark. It isn't one of ours.\"\n\n\"I see two ways. We can walk the quay now, while the fog is down, and look for a lighter tied up with a fresh mark on her gunwale or a crew that's awake when it shouldn't be. Or we take that mark back to Mr Fenn and ask him who's been in this yard who might use it. If the boat is still on the reach, the quay won't wait. Fenn will still be here in the morning.\" She looks at you. \"Which do you want?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Aldous and Bess talk over what to do next by the stack.\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"c6cddf69-ac5e-5b0a-84f3-169789487ae2\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Walk the quay now\",\"Ask Mr Fenn about the mark\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 729
+    },
+    {
+     "type": "text",
+     "chars": 701,
+     "text": "Bess keeps her eyes on the water while she answers.\n\n\"They came by boat and left by boat. A lighter, by the hitch and by the height of that scrape. Lightermen tie that knot without thinking about it.\" She turns the lock key over in her fingers. \"I don't know that chalk mark. It isn't one of ours.\"\n\n\"I see two ways. We can walk the quay now, while the fog is down, and look for a lighter tied up with a fresh mark on her gunwale or a crew that's awake when it shouldn't be. Or we take that mark back to Mr Fenn and ask him who's been in this yard who might use it. If the boat is still on the reach, the quay won't wait. Fenn will still be here in the morning.\" She looks at you. \"Which do you want?\""
+    },
+    {
+     "type": "tool_use",
+     "chars": 1164,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 80,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 198,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"c6cddf69-ac5e-5b0a-84f3-169789487ae2\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Walk the quay now\", \"Ask Mr Fenn about the mark\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 982,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 198,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  },
+  {
+   "kind": "time_words",
+   "detail": "{\"turn\":\"dfb88cb1-b1f1-4b76-8067-8a13278c6c05\",\"wrote\":[\"morning\"],\"clock\":\"night\",\"hhmm\":\"00:00\"}"
+  }
+ ],
+ "prompt": {
+  "chars": 43780,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

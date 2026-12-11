@@ -1,0 +1,134 @@
+{
+ "variant": "p6l3",
+ "variantWhat": "P6 page, L3: (k), (e) in F&F's shape",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "3354424a",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app",
+  "dietPage": "P6",
+  "dietLayer": "L3",
+  "writerOnly": true
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 48161,
+ "narration": "The stack stands at the edge of the quay in the lantern light. It is two rows of pale pine crates, each stencilled B.C.C. with a number. In the bottom row on the water side there are three gaps. The flagstones where those crates stood are dry, three clean squares, while the stones around them are wet with fog. The crates went recently. There are no scrape marks on the stones between the gaps and the quay edge, so they were lifted, not dragged. At the edge an iron mooring ring has a fresh pale rub mark on its rust, the kind a rope leaves when a boat is tied to it. The tarpaulin rope is tarred hemp in two round turns and two half hitches, with the loose ends bound in white twine. On the end of the crate beside the nearest gap someone has burned a small mark into the wood by hand: a circle with three short strokes coming out of it. It is not a company stencil.\n\nBess crouches by the knot and turns it over with one finger without untying it. \"That's a lighterman's hitch. River men tie it, the ones who work the barges below the locks. Canal men don't, and they don't bother with the twine.\" She stands and looks along the dark water toward the lock. \"Nothing came up through my lock once the lamps were lit. I'd have heard the gates.\"",
+ "words": 240,
+ "paragraphs": 2,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The stack stands at the edge of the quay in the lantern light. It is two rows of pale pine crates, each stencilled B.C.C. with a number. In the bottom row on the water side there are three gaps. The flagstones where those crates stood are dry, three clean squares, while the stones around them are wet with fog. The crates went recently. There are no scrape marks on the stones between the gaps and the quay edge, so they were lifted, not dragged. At the edge an iron mooring ring has a fresh pale rub mark on its rust, the kind a rope leaves when a boat is tied to it. The tarpaulin rope is tarred hemp in two round turns and two half hitches, with the loose ends bound in white twine. On the end of the crate beside the nearest gap someone has burned a small mark into the wood by hand: a circle with three short strokes coming out of it. It is not a company stencil.\n\nBess crouches by the knot and turns it over with one finger without untying it. \"That's a lighterman's hitch. River men tie it, the ones who work the barges below the locks. Canal men don't, and they don't bother with the twine.\" She stands and looks along the dark water toward the lock. \"Nothing came up through my lock once the lamps were lit. I'd have heard the gates.\"\n\n<ledger>\nplaces — Number Four Yard, water-side row: three empty spaces in the bottom row, dry squares on the wet flags; an iron mooring ring at the quay edge with a fresh rope rub\nplaces — Bess's lock, along the canal from the yard (she keeps the key)\nin sight — the crate stack, 5 ft east of the hero, still; the iron mooring ring at the quay edge, 10 ft south; the canal water past the quay, south; the lock, far along the canal to the west, unseen in the fog\nitems — Aldous holds Mr Fenn's lantern and the yard ledger, lent by Fenn; the ledger must go back on its nail by the office door\npeople — Bess Coldwater: plain-spoken, short sentences, practical; knows knots and boatmen; honest; says no boat passed her lock after the lamps were lit (true)\ntime — about 10 minutes; the hero is at the stack on the quay with Bess; Fenn is back by the office\nsecrets — hidden truth: the crates are being moved by a tidewater lighter crew that came up into the Basin before dusk and is lying up inside it (that is how they got past the lock without being heard); the crates marked with the burned circle-and-three-strokes hold sealed pressure cells from a closed foundry, the same make as the Kiln Rod's gauge; someone in the company sends the crews to collect t",
+   "calls": [],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2251
+    },
+    {
+     "type": "text",
+     "chars": 3250,
+     "text": "The stack stands at the edge of the quay in the lantern light. It is two rows of pale pine crates, each stencilled B.C.C. with a number. In the bottom row on the water side there are three gaps. The flagstones where those crates stood are dry, three clean squares, while the stones around them are wet with fog. The crates went recently. There are no scrape marks on the stones between the gaps and the quay edge, so they were lifted, not dragged. At the edge an iron mooring ring has a fresh pale rub mark on its rust, the kind a rope leaves when a boat is tied to it. The tarpaulin rope is tarred hemp in two round turns and two half hitches, with the loose ends bound in white twine. On the end of the crate beside the nearest gap someone has burned a small mark into the wood by hand: a circle wi"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: I take the lantern and the ledger and go down to the stack to look at the knot and the gap.\n\nNarration (canon, as the player saw it):\nThe stack stands at the edge of the quay in the lantern light. It is two rows of pale pine crates, each stencilled B.C.C. with a number. In the bottom row on the water side there are three gaps. The flagstones where those crates stood are dry, three clean squares, while the stones around them are wet with fog. The crates went recently. There are no scrape marks on the stones between the gaps and the quay edge, so they were lifted, not dragged. At the edge an iron mooring ring has a fresh pale rub mark on its rust, the kind a rope leaves when a boat is tied to it. The tarpaulin rope is tarred hemp in two round turns and two half hitches, with the loose ends bound in white twine. On the end of the crate beside the nearest gap someone has burned a small mark into the wood by hand: a circle with three short strokes coming out of it. It is not a company stencil.\n\nBess crouches by the knot and turns it over with one finger without untying it. \"That's a lighterman's hitch. River men tie it, the ones who work the barges below the locks. Canal men don't, and they don't bother with the twine.\" She stands and looks along the dark water toward the lock. \"Nothing came up through my lock once the lamps were lit. I'd have heard the gates.\"\n\nWriter's ledger (private):\nplaces — Number Four Yard, water-side row: three empty spaces in the bottom row, dry squares on the wet flags; an iron mooring ring at the quay edge with a fresh rope rub\nplaces — Bess's lock, along the canal from the yard (she keeps the key)\nin sight — the crate stack, 5 ft east of the hero, still; the iron mooring ring at the quay edge, 10 ft south; the canal water past the quay, south; the lock, far along the canal to the west, unseen in the fog\nitems — Aldous holds Mr Fenn's lantern and the yard ledger, lent by Fenn; the ledger must go back on its nail by the office door\npeople — Bess Coldwater: plain-spoken, short sentences, practical; knows knots and boatmen; honest; says no boat passed her lock after the lamps were lit (true)\ntime — about 10 minutes; the hero is at the stack on the quay with Bess; Fenn is back by the office\nsecrets — hidden truth: the crates are being moved by a tidewater lighter crew that came up into the Basin before dusk and is lying up inside it (that is how they got past the lock without being heard); the c"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36485,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}
