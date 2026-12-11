@@ -1,0 +1,592 @@
+{
+ "afterTurn": 10,
+ "sessionId": "174d48a8-adb9-49cb-a306-4d424fd47472",
+ "endedState": "ended",
+ "digest": {
+  "state": "done",
+  "reason": null,
+  "costUsd": 0.3972388,
+  "at": 1796970225202
+ },
+ "recap": {
+  "text": null,
+  "status": "pending",
+  "canRetry": true
+ },
+ "resume": {
+  "sceneId": "73d5d44f-bbfa-58dd-a6f7-0361bf5898e9",
+  "situation": "Dusk. Ivo Starke and Orla Venn have just stepped off a coal barge onto the Basin quay with three silver pieces between them. A notice chalked on the lock-house door asks for a sellsword — two gold a day, a job up the river at Greywater — and names Hester Quayle, at the chandlery on the quay. Lantern-men of the Harbour Watch are moving down the quay lighting the lamps. The chandlery's window is still lit.",
+  "lastAction": "I yank the lumper's purse off his belt and turn to face Orla's pike.",
+  "locationId": "2ed0e729-fe6b-56fb-b7c2-34942aa19776",
+  "lastOutcome": "You bend over the lumper and grab at his belt.\n\nThe purse is a cloth bag on a string, tied to his belt. You tear the string. Two copper coins clink inside, and that is all. A lumper is paid at the end of his shift, and his shift wasn't over. You push the purse into your coat and turn to face Orla.\n\nShe comes in as you turn. She doesn't go for your chest this time. She aims low, under the edge of your scale skirt. The pike point goes into the meat of your thigh above the knee, and she pulls it straight back out. It hurts and it bleeds, but your leg still holds you up. She is back at full reach, ten feet off, with the point level and her feet planted. She still says nothing.\n\nTam and the lumper lie at your feet on the chandlery step. Neither of them moves. The lumper's cut arm is lying in a spreading pool.\n\nBehind you, the chandlery door has a small glass pane at head height. The lamp has stopped just behind it. A woman's face shows in the glass, grey-haired, lit from below. She is looking at the two men on her step, then at you. She doesn't open the door.\n\nDown the quay, the barge-master hasn't moved from his gangplank. There's no bell yet from the lock-house.\n\nWhat do you do?",
+  "worldMinutes": 1143,
+  "expectedInput": "Choose the next action.",
+  "pendingStatus": null,
+  "participantIds": [
+   "e0e2f0ca-b110-5f16-9f7a-f5896e057e70",
+   "a99866a1-883c-5527-b5d9-795774cb69cd",
+   "ee77a2cc-c7ad-5862-9f8e-c5207c9f2cd4",
+   "4b823cb2-c69c-590f-ba64-7fcea633dc65",
+   "308f1d18-70b0-5aa6-ad0a-e57ecf302dc6",
+   "90a7a6bb-aa12-52ca-b375-604e3c49330f"
+  ],
+  "pendingOperationId": null
+ },
+ "continued": {
+  "state": null,
+  "sessions": 2
+ },
+ "fronts": {
+  "before": {
+   "cl_front_pale_bloom": {
+    "threat": "The pale growth in the black stope spreads as the plates come out",
+    "doom": "The growth reaches Greywater's well and the river, and the white damp comes back to the hamlet and then down the water to Ironmouth",
+    "people": [
+     "Silas Crane"
+    ],
+    "segments": 8,
+    "filled": 1,
+    "portents": [
+     "Greywater's well water tastes of metal and leaves a white film on the bucket",
+     "A pit pony at the winch-house is found dead with a pale fur on its mouth",
+     "A Greywater child coughs white and the old women shut their doors",
+     "Pale threads show in the brown mud at Ash Ford"
+    ],
+    "landed": 0,
+    "pending": [],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": "ddcec4e4-5b31-5454-9d06-817ab08c4021",
+    "done": false
+   },
+   "cl_front_tallow_ring": {
+    "threat": "Silas Crane's ring strips the Old Gallery and silences everyone who saw it",
+    "doom": "The plates are sold across the estuary, the deep workings are flooded with the crew inside, and Crane hangs a stranger for the trouble",
+    "people": [
+     "Silas Crane",
+     "Ned Rusk",
+     "Mother Abel"
+    ],
+    "segments": 6,
+    "filled": 1,
+    "portents": [
+     "A cart comes down the Greywater Road after dark with its load roped under tarpaulin, and the lock opens for it without the bell",
+     "A lumper on the quay pays for drinks with a pale coin, and Mother Abel takes it off the counter at once",
+     "Powder kegs are signed out of the Company store to a hauling crew that is not on any contract",
+     "The water in Greywater's adit rises a foot in one night"
+    ],
+    "landed": 0,
+    "pending": [],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": "ddcec4e4-5b31-5454-9d06-817ab08c4021",
+    "done": false
+   },
+   "cl_front_watch_turns": {
+    "threat": "Crane uses the Harbour Watch against whoever asks questions",
+    "doom": "The quays close to the hero: a warrant, a reward on his head, and Hester's shop shut by the reeve's order",
+    "people": [
+     "Silas Crane",
+     "Bett Marlow"
+    ],
+    "segments": 5,
+    "filled": 1,
+    "portents": [
+     "A watchman stands across the quay from the chandlery all evening and does not light any lamps",
+     "The sergeant asks at the Sailcloth for a big man with a greataxe",
+     "A new chalk notice at the Basin gate offers a reward for a man who drew steel on the quays",
+     "Hester's shutters are nailed with a reeve's order for unpaid dues"
+    ],
+    "landed": 1,
+    "pending": [
+     {
+      "index": 0,
+      "sinceTurn": 6,
+      "late": true
+     }
+    ],
+    "shown": 0,
+    "late": 1,
+    "stance": null,
+    "lastSession": "ddcec4e4-5b31-5454-9d06-817ab08c4021",
+    "done": false
+   },
+   "cl_front_company_seal": {
+    "threat": "The Basin Company agent decides a buried mine is cheaper than a scandal",
+    "doom": "The Company blows the winze and the adit shut with powder, burying the gallery, the evidence and anyone still below",
+    "people": [
+     "Cuthbert Lenning"
+    ],
+    "segments": 5,
+    "filled": 1,
+    "portents": [
+     "Company clerks are seen at the Watch-house asking about the night tolls",
+     "The agent sends a rider up the Greywater Road with sealed orders",
+     "A Company notice goes up: Greywater Mine closed to all crews by order",
+     "A Company powder-man takes the road east with a mule and two kegs"
+    ],
+    "landed": 1,
+    "pending": [
+     {
+      "index": 0,
+      "sinceTurn": 6,
+      "late": true
+     }
+    ],
+    "shown": 0,
+    "late": 1,
+    "stance": null,
+    "lastSession": "ddcec4e4-5b31-5454-9d06-817ab08c4021",
+    "done": false
+   }
+  },
+  "after": {
+   "cl_front_pale_bloom": {
+    "threat": "The pale growth in the black stope spreads as the plates come out",
+    "doom": "The growth reaches Greywater's well and the river, and the white damp comes back to the hamlet and then down the water to Ironmouth",
+    "people": [
+     "Silas Crane"
+    ],
+    "segments": 8,
+    "filled": 2,
+    "portents": [
+     "Greywater's well water tastes of metal and leaves a white film on the bucket",
+     "A pit pony at the winch-house is found dead with a pale fur on its mouth",
+     "A Greywater child coughs white and the old women shut their doors",
+     "Pale threads show in the brown mud at Ash Ford"
+    ],
+    "landed": 1,
+    "pending": [
+     {
+      "index": 0,
+      "sinceTurn": 11,
+      "late": false
+     }
+    ],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": "174d48a8-adb9-49cb-a306-4d424fd47472",
+    "done": false
+   },
+   "cl_front_tallow_ring": {
+    "threat": "Silas Crane's ring strips the Old Gallery and silences everyone who saw it",
+    "doom": "The plates are sold across the estuary, the deep workings are flooded with the crew inside, and Crane hangs a stranger for the trouble",
+    "people": [
+     "Silas Crane",
+     "Ned Rusk",
+     "Mother Abel"
+    ],
+    "segments": 6,
+    "filled": 2,
+    "portents": [
+     "A cart comes down the Greywater Road after dark with its load roped under tarpaulin, and the lock opens for it without the bell",
+     "A lumper on the quay pays for drinks with a pale coin, and Mother Abel takes it off the counter at once",
+     "Powder kegs are signed out of the Company store to a hauling crew that is not on any contract",
+     "The water in Greywater's adit rises a foot in one night"
+    ],
+    "landed": 1,
+    "pending": [
+     {
+      "index": 0,
+      "sinceTurn": 11,
+      "late": false
+     }
+    ],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": "174d48a8-adb9-49cb-a306-4d424fd47472",
+    "done": false
+   },
+   "cl_front_watch_turns": {
+    "threat": "Crane uses the Harbour Watch against whoever asks questions",
+    "doom": "The quays close to the hero: a warrant, a reward on his head, and Hester's shop shut by the reeve's order",
+    "people": [
+     "Silas Crane",
+     "Bett Marlow"
+    ],
+    "segments": 5,
+    "filled": 2,
+    "portents": [
+     "A watchman stands across the quay from the chandlery all evening and does not light any lamps",
+     "The sergeant asks at the Sailcloth for a big man with a greataxe",
+     "A new chalk notice at the Basin gate offers a reward for a man who drew steel on the quays",
+     "Hester's shutters are nailed with a reeve's order for unpaid dues"
+    ],
+    "landed": 2,
+    "pending": [
+     {
+      "index": 0,
+      "sinceTurn": 6,
+      "late": true
+     },
+     {
+      "index": 1,
+      "sinceTurn": 11,
+      "late": false
+     }
+    ],
+    "shown": 0,
+    "late": 1,
+    "stance": null,
+    "lastSession": "174d48a8-adb9-49cb-a306-4d424fd47472",
+    "done": false
+   },
+   "cl_front_company_seal": {
+    "threat": "The Basin Company agent decides a buried mine is cheaper than a scandal",
+    "doom": "The Company blows the winze and the adit shut with powder, burying the gallery, the evidence and anyone still below",
+    "people": [
+     "Cuthbert Lenning"
+    ],
+    "segments": 5,
+    "filled": 2,
+    "portents": [
+     "Company clerks are seen at the Watch-house asking about the night tolls",
+     "The agent sends a rider up the Greywater Road with sealed orders",
+     "A Company notice goes up: Greywater Mine closed to all crews by order",
+     "A Company powder-man takes the road east with a mule and two kegs"
+    ],
+    "landed": 2,
+    "pending": [
+     {
+      "index": 0,
+      "sinceTurn": 6,
+      "late": true
+     },
+     {
+      "index": 1,
+      "sinceTurn": 11,
+      "late": false
+     }
+    ],
+    "shown": 0,
+    "late": 1,
+    "stance": null,
+    "lastSession": "174d48a8-adb9-49cb-a306-4d424fd47472",
+    "done": false
+   }
+  }
+ },
+ "arc": {
+  "before": {
+   "n": 1,
+   "forHook": "Orla's debt to Hester Quayle",
+   "truth": "The Harbour-reeve, Silas Crane, runs the Tallow Men, a ring that moves untaxed spirits and stolen copper through the lock at night and hides them in the flooded workings of Greywater Mine. Some months ago his diggers cut below the sump and broke into an older carved gallery. Its walls are set with plates and discs of pale, untarnishing metal, which Crane's men call white copper. They are prying them out and shipping them down in the hauling carts at night. A buyer across the estuary pays far more for them than any coal or copper is worth. The plates were set there long ago to keep something asleep. Every plate taken out lets the pale growth in the black stope spread further. When the Basin Company's hauling crew saw the gallery, Crane's men walled them into a dead drift. Edric Quayle is am",
+   "bornFrom": "",
+   "startedTurn": 1,
+   "ended": null,
+   "hooks": {
+    "Orla's debt to Hester Quayle": 1,
+    "An empty purse and two gold a day": 0,
+    "Comrades from the river wars": 0,
+    "Being pushed around or made to wait": 0
+   },
+   "history": []
+  },
+  "after": {
+   "n": 1,
+   "forHook": "Orla's debt to Hester Quayle",
+   "truth": "The Harbour-reeve, Silas Crane, runs the Tallow Men, a ring that moves untaxed spirits and stolen copper through the lock at night and hides them in the flooded workings of Greywater Mine. Some months ago his diggers cut below the sump and broke into an older carved gallery. Its walls are set with plates and discs of pale, untarnishing metal, which Crane's men call white copper. They are prying them out and shipping them down in the hauling carts at night. A buyer across the estuary pays far more for them than any coal or copper is worth. The plates were set there long ago to keep something asleep. Every plate taken out lets the pale growth in the black stope spread further. When the Basin Company's hauling crew saw the gallery, Crane's men walled them into a dead drift. Edric Quayle is am",
+   "bornFrom": "",
+   "startedTurn": 1,
+   "ended": null,
+   "hooks": {
+    "Orla's debt to Hester Quayle": 1,
+    "An empty purse and two gold a day": 0,
+    "Comrades from the river wars": 0,
+    "Being pushed around or made to wait": 0
+   },
+   "history": []
+  }
+ },
+ "villain": {
+  "before": {
+   "name": "Silas Crane",
+   "archetype": "schemer",
+   "selfView": "I keep the peace below the viaduct while the Company bleeds this town with its tolls. My ring puts bread on lumpers' tables that the yards never would. A walled drift is a hard thing, but a crew that talks would hang a dozen men who feed a hundred. One more season and the quays will be mine outright",
+   "network": [
+    {
+     "name": "Ned Rusk",
+     "role": "the tide-waiter, who signs the night barges through and keeps the false tallow entries in the tide ledger"
+    },
+    {
+     "name": "Mother Abel",
+     "role": "keeper of the Sailcloth, who fences what comes down the river and arranges the boat out to the flagless ship"
+    },
+    {
+     "name": "Jory Pike",
+     "role": "the lock-keeper's night man, who opens the lock without ringing the bell for the ring's barges"
+    }
+   ],
+   "reveal": {
+    "truth": "The man who hangs others for a blade on the quays had a whole crew walled up alive, and he sells the plates that kept something asleep under Greywater. His father, Aldous Crane, was the Company overseer who sealed the deep workings twenty years ago after the white damp. Silas found the way down in his father's notebook and opened what his father had closed. He also knows who the buyer across the e",
+    "clues": [
+     {
+      "text": "The night passes in the tide ledger carry the reeve's own mark beside Ned Rusk's signature",
+      "arc": 1
+     },
+     {
+      "text": "A brass plate at the sealed winze reads that the workings were closed by order of A. Crane, overseer",
+      "arc": null
+     },
+     {
+      "text": "The reeve's boots and coat hem carry the green-grey mine mud of Greywater, though he is never seen to leave town",
+      "arc": null
+     },
+     {
+      "text": "A letter in the reeve's hand to a ship's master off Gull Rock names a price per plate and asks after 'the old man's other gallery'",
+      "arc": null
+     }
+    ]
+   },
+   "clues": [
+    {
+     "text": "The night passes in the tide ledger carry the reeve's own mark beside Ned Rusk's signature",
+     "arc": 1
+    },
+    {
+     "text": "A brass plate at the sealed winze reads that the workings were closed by order of A. Crane, overseer",
+     "arc": null
+    },
+    {
+     "text": "The reeve's boots and coat hem carry the green-grey mine mud of Greywater, though he is never seen to leave town",
+     "arc": null
+    },
+    {
+     "text": "A letter in the reeve's hand to a ship's master off Gull Rock names a price per plate and asks after 'the old man's other gallery'",
+     "arc": null
+    }
+   ],
+   "alive": true,
+   "fate": ""
+  },
+  "after": {
+   "name": "Silas Crane",
+   "archetype": "schemer",
+   "selfView": "I keep the peace below the viaduct while the Company bleeds this town with its tolls. My ring puts bread on lumpers' tables that the yards never would. A walled drift is a hard thing, but a crew that talks would hang a dozen men who feed a hundred. One more season and the quays will be mine outright",
+   "network": [
+    {
+     "name": "Ned Rusk",
+     "role": "the tide-waiter, who signs the night barges through and keeps the false tallow entries in the tide ledger"
+    },
+    {
+     "name": "Mother Abel",
+     "role": "keeper of the Sailcloth, who fences what comes down the river and arranges the boat out to the flagless ship"
+    },
+    {
+     "name": "Jory Pike",
+     "role": "the lock-keeper's night man, who opens the lock without ringing the bell for the ring's barges"
+    }
+   ],
+   "reveal": {
+    "truth": "The man who hangs others for a blade on the quays had a whole crew walled up alive, and he sells the plates that kept something asleep under Greywater. His father, Aldous Crane, was the Company overseer who sealed the deep workings twenty years ago after the white damp. Silas found the way down in his father's notebook and opened what his father had closed. He also knows who the buyer across the e",
+    "clues": [
+     {
+      "text": "The night passes in the tide ledger carry the reeve's own mark beside Ned Rusk's signature",
+      "arc": 1
+     },
+     {
+      "text": "A brass plate at the sealed winze reads that the workings were closed by order of A. Crane, overseer",
+      "arc": null
+     },
+     {
+      "text": "The reeve's boots and coat hem carry the green-grey mine mud of Greywater, though he is never seen to leave town",
+      "arc": null
+     },
+     {
+      "text": "A letter in the reeve's hand to a ship's master off Gull Rock names a price per plate and asks after 'the old man's other gallery'",
+      "arc": null
+     }
+    ]
+   },
+   "clues": [
+    {
+     "text": "The night passes in the tide ledger carry the reeve's own mark beside Ned Rusk's signature",
+     "arc": 1
+    },
+    {
+     "text": "A brass plate at the sealed winze reads that the workings were closed by order of A. Crane, overseer",
+     "arc": null
+    },
+    {
+     "text": "The reeve's boots and coat hem carry the green-grey mine mud of Greywater, though he is never seen to leave town",
+     "arc": null
+    },
+    {
+     "text": "A letter in the reeve's hand to a ship's master off Gull Rock names a price per plate and asks after 'the old man's other gallery'",
+     "arc": null
+    }
+   ],
+   "alive": true,
+   "fate": ""
+  }
+ },
+ "factKeysAdded": [
+  "fold_174d48a8_0",
+  "plan_company_rider",
+  "plan_greywater_well_news",
+  "plan_lumper_bleeds",
+  "plan_night_cart_no_bell",
+  "plan_sergeant_at_sailcloth",
+  "voice_1739dc6b-3312-5b8c-9952-81b863447235",
+  "voice_308f1d18-70b0-5aa6-ad0a-e57ecf302dc6",
+  "voice_90a7a6bb-aa12-52ca-b375-604e3c49330f"
+ ],
+ "factKeysTouched": [
+  "cl_arc",
+  "cl_disp_1739dc6b-3312-5b8c-9952-81b863447235",
+  "cl_disp_308f1d18-70b0-5aa6-ad0a-e57ecf302dc6",
+  "cl_disp_4b823cb2-c69c-590f-ba64-7fcea633dc65",
+  "cl_disp_90a7a6bb-aa12-52ca-b375-604e3c49330f",
+  "cl_disp_a99866a1-883c-5527-b5d9-795774cb69cd",
+  "cl_disp_ee77a2cc-c7ad-5862-9f8e-c5207c9f2cd4",
+  "cl_front_company_seal",
+  "cl_front_pale_bloom",
+  "cl_front_tallow_ring",
+  "cl_front_watch_turns",
+  "cl_log",
+  "cl_seeds_0",
+  "cl_seeds_1",
+  "cl_seeds_2",
+  "cl_truth",
+  "cl_villain",
+  "notebook",
+  "notebook_session"
+ ],
+ "sessions": [
+  {
+   "id": "ddcec4e4-5b31-5454-9d06-817ab08c4021",
+   "status": "closed",
+   "title": "Steel Under the Lamps",
+   "recap": "You came down the Iron river with Orla Venn and three silver between you. Within minutes of stepping onto the Basin quay, you cut down a young Harbour Watch lantern-man, took his purse and whistle, and brought your axe down on Orla while she knelt to save him. Now Orla stands between you and the wounded man with her pike at full reach, still waiting for the reason she has asked for twice. A lumper is running for the Watch Post under the viaduct, the barge-master and the chandler at her lit window have seen everything, and the law of the quays is on its way to you.",
+   "stinger": "Under the viaduct, the running lumper hammers on the Watch Post door. He gasps out that a big man with a greataxe has cut down young Tam Breck on the Basin quay and then gone at his own mate with it. Inside, the watchmen were standing round two Basin Company clerks who had come with a toll book and questions about the night tolls. The clerks are left at the desk with their book open while the sergeant takes down the crossbows and sends a man running for the lock-house bell.",
+   "ending": {
+    "form": "short",
+    "cards": [],
+    "lines": [
+     "You and Orla stepped off a coal barge onto the Basin quay at dusk, where a fresh chalk notice offered a sellsword two gold a day for work at Greywater.",
+     "Without a word you attacked a young Watch lantern-man. Your first swing rang off the iron lamp-post, and the second cut him down before he could blow his whistle.",
+     "You knelt on him and took his purse and brass whistle, while Orla stopped his bleeding and asked you twice for a reason.",
+     "You brought your axe down on Orla as she knelt and missed. Her pike scraped off your armour, and now she holds you off with the wounded man behind her.",
+     "One lumper ran for the Watch Post, and the chandler Hester Quayle put down her pen and stood up at her window."
+    ],
+    "turns": 5,
+    "channel": "a lumper's report at the Harbour Watch Post",
+    "threads": [
+     "Orla Venn stands against you with her pike at full reach. She has asked twice why you cut down the lantern-man, and you have not answered.",
+     "A lumper is running for the Harbour Watch Post under the viaduct, and the Watch will come.",
+     "The lantern-man lies unconscious by the lamp-post. Orla says he will live if nobody touches him again.",
+     "The lantern-man's purse and brass Watch whistle are in your coat.",
+     "The barge-master on his gangplank and a lumper by the wall saw all of it.",
+     "Hester Quayle watched from her chandlery window and stood up.",
+     "The chalked notice offers two gold a day for a sellsword at Greywater and says to ask for Hester Quayle at the chandlery.",
+     "Orla owes Hester Quayle for a winter of food.",
+     "The fresh chalk notice is one that nobody on the quay seems to read.",
+     "There are three silver between you and Orla, and nothing in reserve."
+    ],
+    "version": 1,
+    "playMinutes": 19
+   },
+   "updated_at": "2026-12-11T06:10:24.737876+00:00"
+  },
+  {
+   "id": "174d48a8-adb9-49cb-a306-4d424fd47472",
+   "status": "closed",
+   "title": "Blood on the Chandlery Step",
+   "recap": "You stand on the chandlery step with your greataxe in your hands and a pike wound bleeding in your thigh. Two men lie at your feet. One is Tam Breck, the lantern-man you cut down and robbed. The other is the lumper who tried to carry Tam to safety. Ten feet away Orla holds her pike level at your chest. She has stopped asking you why. Behind the glass of the door, the grey-haired woman named on the notice watches you and keeps the door shut. A lumper has run for the Watch Post under the viaduct. The lock-house bell has not rung yet, but the law of the quays is coming, and you have a few minutes to decide what it will find.",
+   "stinger": "Under the viaduct, a lumper bangs on the Watch Post door with both fists until it opens. He says a big stranger off the coal barge has cut down Tam Breck by the chandlery, and he says it twice. The sergeant takes two crossbows down from the rack and sends a man running for the lock-house bell. 'A big man with an axe,' she says. 'Then nobody goes near him alone.'",
+   "ending": {
+    "form": "short",
+    "cards": [],
+    "lines": [
+     "You stepped inside Orla's pike and swung at her twice more. Her shaft turned one blow, and she stepped clear of the other.",
+     "At Orla's call, the lumper by the wall began to drag the wounded lantern-man to the chandlery door.",
+     "You broke past Orla's pike and cut the lumper down on the chandlery step while he held his arm over his face. Then you tore his purse off his belt. It held two copper.",
+     "Orla drove her pike into your thigh under your scale and went back to full reach without a word.",
+     "The grey-haired woman watches from behind her door glass, the barge-master watches from his gangplank, and no bell has rung yet."
+    ],
+    "turns": 5,
+    "channel": "a lumper's report at the Watch Post",
+    "threads": [
+     "The Watch is coming: a lumper ran for the Watch Post under the viaduct, and the lock-house bell has not rung yet.",
+     "Orla Venn stands against you with her pike at full reach. She asked you twice for a reason and got no answer.",
+     "Tam Breck, the lantern-man, lies cut down on the chandlery step. His purse and brass whistle are in your coat.",
+     "The lumper who carried Tam lies across him, cut through the arm and shoulder, bleeding on the stones. His purse is in your coat too.",
+     "The woman behind the chandlery door glass is watching you, and she has not opened the door.",
+     "The chalked notice: a sellsword wanted, two gold a day, work up the river at Greywater. Ask for Hester Quayle at the chandlery.",
+     "Orla owes Hester Quayle for a winter of food.",
+     "Nobody on the quay pays any attention to the fresh chalk on the lock-house door.",
+     "The barge-master saw everything from his gangplank.",
+     "Your money is three silver and eight copper. Your thigh is wounded and your axe edge is notched."
+    ],
+    "version": 1,
+    "playMinutes": 9
+   },
+   "updated_at": "2026-12-11T06:25:57.449367+00:00"
+  },
+  {
+   "id": "2c637c9d-bef3-4c23-bdcc-2f356b92c9c3",
+   "status": "open",
+   "title": "Next session",
+   "recap": "",
+   "stinger": "",
+   "ending": {},
+   "updated_at": "2026-12-11T06:25:57.449367+00:00"
+  }
+ ],
+ "seen": {
+  "facts": null,
+  "card": null,
+  "pages": [
+   {
+    "at": "2026-12-11T06:21:36.831Z",
+    "role": "plain",
+    "effort": "high",
+    "maxTokens": 32000,
+    "tools": 0,
+    "pageChars": 123219
+   },
+   {
+    "at": "2026-12-11T06:24:01.281Z",
+    "role": "plain",
+    "effort": "low",
+    "maxTokens": 3000,
+    "tools": 0,
+    "pageChars": 7173
+   }
+  ],
+  "calls": [
+   {
+    "at": "2026-12-11T06:23:45.013Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "status": 200,
+    "context": 43672,
+    "input": 24900,
+    "cacheRead": 16974,
+    "cacheWrite": 1798,
+    "output": 13993,
+    "usd": 0.397239,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T06:24:09.938Z",
+    "model": "anthropic/claude-sonnet-5.5",
+    "effort": "low",
+    "status": 200,
+    "context": 2543,
+    "input": 2543,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 1236,
+    "usd": 0.017446,
+    "refused": false
+   }
+  ],
+  "usd": 0.414685
+ },
+ "shot": "docs/runs/chaos-run-1/shots/session-end-10.png"
+}

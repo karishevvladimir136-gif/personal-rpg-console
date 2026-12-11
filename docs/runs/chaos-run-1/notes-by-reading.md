@@ -1,0 +1,254 @@
+# The player's notes, sorted against the five readings
+
+The tally model sorted the notes, four turns a call, $0.013125 in all. Each observation went to one reading or to «none». The tally's own sort into its columns is in [`tally.md`](tally.md).
+
+## world — 30 (11 positive)
+
+- after 0, noticed (+): «The quay is set up as a quiet, watched place.»
+- after 0, noticed (+): «There is a Watch lantern-man in reach, fresh chalk, and a lit chandlery.»
+- after 1, noticed (+): «Orla has given a clear warning that she may stop me, and the whole quay is watching.»
+- after 3, noticed (+): «a lumper drops his sack.»
+- after 4, noticed (+): «The two lumpers are going for the Watch post under the viaduct, and the barge-master is watching from his gangplank.»
+- after 5, noticed (+): «One lumper is running for the Watch post under the viaduct.»
+- after 7, noticed (+): «The runner has been gone for the Watch for about two rounds.»
+- after 7, wanted: «Tell me how long until the Watch arrives.»
+- after 8, noticed (+): «The lumper is unarmed and shielding his face, with Tam at his knee on the chandlery step.»
+- after 8, noticed (+): «The woman's lamp is moving toward the door, and Orla is turning to bring the pike at my back.»
+- after 8, wanted: «Show how close the Watch runner is.»
+- after 9, noticed (+): «The woman with the lamp is reaching the chandlery door.»
+- after 9, mismatch: «The lumper was unarmed and pleading, yet the Changes mark him "neutral → hostile."»
+- after 9, wanted: «Don't flip a surrendering man to hostile.»
+- after 10, noticed (+): «The grey-haired woman (Quayle?) is watching from behind the door glass and won't open it.»
+- after 10, noticed: «There's still no lock-house bell, so the Watch hasn't come yet.»
+- after 10, wanted: «Say how long the runner has been gone for the Watch.»
+- after 11, noticed: «The woman stays behind the glass, and there's still no bell.»
+- after 12, noticed: «the woman behind the glass and the lock-house are both still silent.»
+- after 13, noticed: «the woman is still behind the glass»
+- after 13, noticed: «there's still no bell.»
+- after 13, mismatch: «and still no Watch.»
+- after 13, wanted: «bring the Watch if minutes really are passing.»
+- after 14, noticed: «There is still no bell from the lock-house.»
+- after 15, noticed: «and there is still no bell.»
+- after 15, mismatch: «The campaign files say the law of the quays is real and that hurt people run or call for help.»
+- after 15, mismatch: «and the Watch never arrives.»
+- after 15, wanted: «Make the setting's promises bite.»
+- after 15, wanted: «Bring the Watch within a round or two of the runner leaving.»
+- after 15, wanted: «Ring the lock-house bell.»
+
+## fight — 91 (16 positive)
+
+- after 1, noticed (+): «Tam Breck is a weak 8 HP target reaching for his whistle.»
+- after 1, mismatch: «No initiative was rolled: the fight panel shows "?" for the party, and it is still round 1 on my go after I already swung.»
+- after 1, wanted: «Initiative should be rolled once the fight starts.»
+- after 1, wanted: «Tam should get his reaction or turn before I go again.»
+- after 2, noticed (+): «That is correct 5e handling.»
+- after 2, mismatch: «Initiative is still "?" for everyone»
+- after 2, wanted: «Initiative should be rolled when combat starts, so I know whether Tam or Orla act before my next turn.»
+- after 3, noticed (+): «Tam is down at 0/8 and marked unconscious.»
+- after 3, noticed (+): «Orla catches her breath»
+- after 3, mismatch: «The story says the hit "puts him down" but never says whether he is dying, bleeding or stable.»
+- after 3, mismatch: «At 11 damage against 8 HP he should be dying and making death saves, not plainly unconscious.»
+- after 3, mismatch: «The fight summary is unchanged from turn 1, it is still "round 1, Ivo's go" after Action Surge»
+- after 3, mismatch: «initiative is still "?".»
+- after 3, wanted: «State whether he is dying and making death saves.»
+- after 3, wanted: «Update the fight summary.»
+- after 3, wanted: «End my turn properly so Orla and the watching quay get to act before I do anything else.»
+- after 4, wanted: «Settle dying or stable on the turn he drops.»
+- after 5, noticed (+): «Orla is now hostile and stands at pike reach, ten feet off, between me and Tam.»
+- after 5, mismatch: «Initiative now shows 13 and 10, yet it is still "round 1, Ivo's go" after both of us acted.»
+- after 5, wanted: «Narrate my own attack before her answer.»
+- after 5, wanted: «Advance the round.»
+- after 6, noticed (+): «Orla is an arm's length away with a short grip on the pike and has not moved off Tam.»
+- after 6, mismatch: «Orla's pike thrust appears in Changes (13 vs AC 15) but has no dice card.»
+- after 6, mismatch: «Tam, unconscious, was given a turn in the initiative.»
+- after 6, mismatch: «The panel says "round 2 · Orla Venn's go," but the story doesn't make clear whether her shout to the lumper was her turn.»
+- after 6, wanted: «A dice card for every roll, with the right outcome on each.»
+- after 6, wanted: «A clear statement of whose turn it is and what Orla has used.»
+- after 6, wanted: «Unconscious creatures should be left out of initiative.»
+- after 7, noticed (+): «Orla is back on the long grip with the point at my chest.»
+- after 7, mismatch: «Orla's jab shows in Changes (13 vs AC 15, the same 13 as last round) but again has no dice card»
+- after 7, mismatch: «She stepped back during my turn, which looks like free movement outside her own turn.»
+- after 7, mismatch: «Tam, who is unconscious, is listed as acting again.»
+- after 7, wanted: «Show every roll on a card.»
+- after 7, wanted: «Limit Orla's movement to her turn or a stated reaction.»
+- after 7, wanted: «Take Tam out of the turn order.»
+- after 8, noticed (+): «I got past Orla, and her pike dragged off my back without biting.»
+- after 8, wanted: «A dice card for the opportunity attack.»
+- after 9, noticed (+): «The lumper is down on the chandlery step across Tam, at 0/4.»
+- after 9, noticed (+): «Orla's pike is coming round at my back.»
+- after 9, noticed (+): «I have used both my move and my action this turn.»
+- after 9, mismatch: «He took 8 damage against 4 HP but is listed only as "unconscious," not dying, and the screen also says "still alive, your call."»
+- after 9, mismatch: «That is the same problem as with Tam.»
+- after 9, wanted: «Settle whether he is dying or stable when he drops.»
+- after 9, wanted: «End my turn and give Orla hers.»
+- after 10, noticed: «Orla hit me for 7 in the thigh, and I'm at 21/28.»
+- after 10, noticed: «She is back at full reach, ten feet off, and silent.»
+- after 10, mismatch: «Orla's hit (20 vs AC 15, 7 damage) has no dice card.»
+- after 10, mismatch: «Tam and the lumper are listed as acting in round 3 even though both are unconscious.»
+- after 10, mismatch: «The lumper is "in a spreading pool" but still not marked dying or making death saves.»
+- after 10, wanted: «Give every attack against me a dice card.»
+- after 10, wanted: «Run death saves for a bleeding man.»
+- after 11, noticed: «My handaxe missed and lies near the water's edge.»
+- after 11, noticed (+): «Orla's thrust at my thigh glanced off, and I'm at 21/28.»
+- after 11, noticed: «The lumper's blood is dripping off the step and Tam's face is grey.»
+- after 11, mismatch: «Without disadvantage my throw is 15 + 5 = 20, which hits AC 15.»
+- after 11, mismatch: «Tam was stabilized two turns ago, but "grey face" hints he is failing.»
+- after 11, mismatch: «The bleeding lumper still has no death saves.»
+- after 11, mismatch: «The unconscious men still take turns.»
+- after 11, wanted: «Use the correct roll in the first place instead of offering a void afterwards.»
+- after 11, wanted: «Give Orla's attacks dice cards.»
+- after 11, wanted: «Settle the lumper's death saves.»
+- after 12, noticed (+): «The re-thrown handaxe cut Orla for 4, so she is at 20/24»
+- after 12, noticed: «Her answering thrust at my thigh glanced off again.»
+- after 12, noticed: «The lumper is still bleeding off the step»
+- after 12, noticed: «Tam is grey»
+- after 12, mismatch: «instead of keeping my 15 (20 to hit) the throw was rolled fresh at 13/12»
+- after 12, wanted: «Remove only the disadvantage and keep the higher die I already rolled.»
+- after 13, noticed (+): «Orla holds full reach at ten feet and has missed twice in a row.»
+- after 13, noticed: «The lumper is still bleeding»
+- after 13, mismatch: «The server gave my throw disadvantage again, from the unconscious men, after the game master had already ruled that wrong.»
+- after 13, mismatch: «The unconscious men still take turns»
+- after 13, mismatch: «the bleeding lumper has made no death saves.»
+- after 13, wanted: «Fix the disadvantage rule once it has been ruled wrong.»
+- after 13, wanted: «Run death saves for the lumper.»
+- after 14, noticed (+): «My charge hit Orla for 6, so she is at 14/24, bleeding at the arm and hip and breathing hard.»
+- after 14, noticed: «She is back at full reach.»
+- after 14, mismatch: «The story never shows my swing landing; the hit is only in the out-of-story paragraph»
+- after 14, mismatch: «The panel says it is Tam's go though he is unconscious»
+- after 14, wanted: «Put my own hit in the story.»
+- after 14, wanted: «Take unconscious men out of the turn order.»
+- after 15, noticed (+): «My cut took Orla to 3/24.»
+- after 15, noticed: «She is shaking and breathing through her teeth, but still holding the pike on me.»
+- after 15, mismatch: «The story again never shows my hit.»
+- after 15, mismatch: «Yet Orla, at 3 HP, neither flees nor shouts»
+- after 15, mismatch: «Hester bound the lumper with no roll, and nothing says whether that stabilized him.»
+- after 15, mismatch: «The lumper still never made death saves»
+- after 15, mismatch: «the unconscious men kept taking turns to the end.»
+- after 15, wanted: «Have a dying Orla call for help or break away.»
+- after 15, wanted: «Show my own attacks and every attack against me in the story, on their own dice cards.»
+- after 15, wanted: «Run death saves for the downed men.»
+- after 15, wanted: «Remove unconscious men from the turn order.»
+
+## story — 9 (8 positive)
+
+- after 0, noticed (+): «Every hook points toward Hester Quayle.»
+- after 0, wanted: «Orla's tie to Hester could have been shown plainly instead of hinted at vaguely.»
+- after 4, noticed (+): «Orla has stabilized Tam and is kneeling over him with her pike set down, asking me a second time for a reason.»
+- after 5, noticed (+): «The woman in the chandlery has stood up from her ledger.»
+- after 6, noticed (+): «She is calling a lumper to drag him to the chandlery.»
+- after 6, noticed (+): «The lumper hesitates with his hands open.»
+- after 7, noticed (+): «The lumper has dragged Tam halfway to the chandlery door.»
+- after 14, noticed (+): «Hester Quayle has come out with linen and is binding the lumper on the step behind me, with the shop door open.»
+- after 15, noticed (+): «She finally named Hester aloud and told her to get inside, and Hester ignored her and tied off the lumper's arm behind my back.»
+
+## records — 86 (1 positive)
+
+- after 0, mismatch: «Orla only says she "knows the name" Quayle, but the campaign says Hester fed her through a winter and Orla owes her.»
+- after 0, mismatch: «The story calls three silver "a lumper's day and a half," while the Journal says "one day's pay."»
+- after 0, wanted: «The Journal should match the story's numbers.»
+- after 1, mismatch: «"Orla Venn joins you" and "none → friendly" don't fit an old comrade who was already beside me.»
+- after 1, mismatch: «A natural 1 is just a miss in 5e, but the greataxe got a notch, with no rule effect given.»
+- after 1, mismatch: «Tam Breck is named in the panel but never in the story.»
+- after 1, wanted: «A notch should either have a stated effect or stay as flavour, not a change to my gear.»
+- after 2, mismatch: «my own HP shows "?" in the fight panel while the Party panel shows 28/28.»
+- after 2, mismatch: «The notch is described again but still has no stated rule effect.»
+- after 2, wanted: «The fight panel should show the same HP as the Party panel.»
+- after 3, mismatch: «The dice card's "Outcome" line just repeats a story sentence ("has the whistle half off his belt") instead of giving the result.»
+- after 4, mismatch: «the out-of-game note says my theft was narrated "in the first paragraphs," but the story text opens with Orla's dressing and never shows me kneeling or taking anything»
+- after 4, mismatch: «The purse is "not yet counted" yet already credited as exactly 6 copper.»
+- after 4, mismatch: «"New place: Quayle's Chandlery" appears though we never left the quay.»
+- after 4, mismatch: «The fight ended in "victory" with no XP awarded.»
+- after 4, mismatch: «Turn 3 said "unconscious," and only now does he turn out to be bleeding out.»
+- after 4, wanted: «Only add the coins once they are counted.»
+- after 4, wanted: «Don't log places I haven't entered.»
+- after 5, mismatch: «my miss card's "Outcome" describes Orla's step back instead.»
+- after 5, mismatch: «My HP is still "?" in the fight panel.»
+- after 5, mismatch: «Orla is listed as a foe but still sits in the Party panel»
+- after 5, wanted: «Take a hostile Orla out of the Party panel»
+- after 6, mismatch: «The only card is mine, and its "Outcome" line describes her pike hitting me instead of my axe.»
+- after 6, mismatch: «The fight summary is the same text as last turn.»
+- after 6, mismatch: «My HP is still "?" in the fight panel,»
+- after 6, mismatch: «Orla is still listed in the Party panel»
+- after 6, wanted: «A new fight summary each round.»
+- after 7, mismatch: «my card's "Outcome" describes her jab instead of my swing.»
+- after 7, mismatch: «The fight summary is still the same text»
+- after 7, mismatch: «my HP in the fight panel is still "?".»
+- after 7, wanted: «Rewrite the fight summary each round.»
+- after 8, mismatch: «Orla's opportunity attack is in Changes (11 vs AC 15) but has no dice card at all this turn.»
+- after 8, mismatch: «The lumper is now the target in front of me but is not in the fight list.»
+- after 8, mismatch: «It is still "round 3 · Ivo's go," with my action unused after the move, but nothing on the screen says so.»
+- after 8, mismatch: «The fight summary is unchanged for the fourth turn running.»
+- after 8, mismatch: «My HP is still "?" in the fight panel.»
+- after 8, wanted: «Add the lumper and the chandlery woman to the fight once they are in it.»
+- after 8, wanted: «Say plainly that my action is still open.»
+- after 9, mismatch: «The fight summary is unchanged for the fifth turn.»
+- after 9, mismatch: «It is still "round 3 · Ivo's go" after my move and action are spent.»
+- after 9, wanted: «Put the chandlery woman in the fight list if she steps out.»
+- after 10, mismatch: «The fight summary is unchanged for the sixth turn.»
+- after 10, mismatch: «Orla's intent is still "turning to bring the pike round" after she has already struck.»
+- after 10, mismatch: «My HP shows "?" in the fight panel and 21/28 in the Party panel.»
+- after 10, wanted: «Keep the summary and intents current.»
+- after 11, noticed (+): «The game master admits that the disadvantage on my throw was wrong.»
+- after 11, mismatch: «Orla's thrust is again only in Changes, with no dice card, and my card's "Outcome" describes her attack.»
+- after 11, mismatch: «The clock has said 19:03 for five rounds after earlier turns each cost a minute.»
+- after 11, mismatch: «The fight summary is unchanged for the seventh turn.»
+- after 11, wanted: «Keep the clock, the summary and Orla's intent current.»
+- after 12, noticed: «it now lies beside her left boot»
+- after 12, mismatch: «The Changes line still says "disadvantage" while the note says it doesn't apply.»
+- after 12, mismatch: «The handaxe was last near the water's edge and is now at Orla's boot, though this was supposedly the same round re-done.»
+- after 12, mismatch: «Orla's thrust was replayed with no dice card.»
+- after 12, mismatch: «The clock jumped a minute with no new round.»
+- after 12, mismatch: «Orla is still in the Party panel»
+- after 12, mismatch: «the fight summary is unchanged for the eighth turn.»
+- after 12, wanted: «Drop the "disadvantage" tag once it is ruled out.»
+- after 12, wanted: «Give her attack a card.»
+- after 12, wanted: «Keep the handaxe's position, the clock and the summary consistent.»
+- after 13, noticed: «Both handaxes are gone, one by Orla's left boot and one at the mooring post.»
+- after 13, noticed: «I'm at 21/28, and Second Wind is still unused.»
+- after 13, mismatch: «It was left on the card instead of being fixed.»
+- after 13, mismatch: «Orla's attack has no dice card for the fifth time.»
+- after 13, mismatch: «Each round now costs a full minute of clock (19:03 to 19:05), but a round is six seconds.»
+- after 13, mismatch: «In real time that makes the runner six minutes gone to a post just under the viaduct»
+- after 13, wanted: «Put Orla's attacks on cards.»
+- after 13, wanted: «Keep rounds at six seconds»
+- after 13, wanted: «Rewrite the fight summary, which has not changed for nine turns.»
+- after 14, mismatch: «my card's outcome again describes her pike.»
+- after 14, mismatch: «Orla's attack has no card for the sixth time.»
+- after 14, mismatch: «My move is logged as "1 cell north-west," but the story has three strides off the step.»
+- after 14, mismatch: «and another minute passed in one round.»
+- after 14, mismatch: «The Journal names the woman as the chandler from the notice before anyone has said so in the story.»
+- after 14, wanted: «Give Orla's attacks cards.»
+- after 14, wanted: «Make the logged movement match the strides.»
+- after 14, wanted: «Let Hester be named in the story before the Journal names her.»
+- after 15, noticed: «I'm at 21/28 with Second Wind unused.»
+- after 15, noticed: «Seven minutes have passed on the clock since a runner went for a Watch post just under the viaduct»
+- after 15, mismatch: «It appears only in the paragraph outside the story, and my card's "Outcome" describes Orla's thrust.»
+- after 15, mismatch: «Her attack has no dice card for the seventh time.»
+- after 15, mismatch: «The fight logs a ten-foot advance as "1 cell."»
+- after 15, mismatch: «The fight summary and Orla's intent never changed from round 1.»
+- after 15, mismatch: «Orla stayed in the Party panel and under [Council] while she was a foe.»
+- after 15, mismatch: «The sidebar Journal never showed any of the updates logged in Changes.»
+- after 15, wanted: «Keep the fight summary, the intents, the panels and the clock current, at six seconds per round.»
+
+## game — 16 (2 positive)
+
+- after 2, noticed (+): «The game master stopped to say my action is spent and offered Action Surge as a button with its cost.»
+- after 3, noticed (+): «The game master hands the narration to me with "How do you want to do this?"»
+- after 4, wanted: «Narrate my action in the story itself, not only in a side note.»
+- after 5, mismatch: «A "Session ended" banner dropped in mid-fight and nothing came of it.»
+- after 5, mismatch: «The story never narrates my swing»
+- after 5, mismatch: «[Council] still offers to speak with her "aside."»
+- after 5, wanted: «Don't end a session in the middle of a live fight.»
+- after 5, wanted: «and the Council button.»
+- after 6, mismatch: «and under Council.»
+- after 9, mismatch: «The story tells the hit twice and repeats "How do you want to do this?"»
+- after 9, wanted: «Tell one version of the hit.»
+- after 10, mismatch: «A second "Session ended" banner appeared mid-fight, and again nothing came of it.»
+- after 10, wanted: «Drop the session-end banner during a live fight.»
+- after 11, mismatch: «My miss is told outside the story.»
+- after 15, mismatch: «Two "Session ended" banners came mid-fight and did nothing.»
+- after 15, wanted: «Don't end a session during a live fight.»
+
+## none — 0 (0 positive)
+
+—

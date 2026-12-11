@@ -1,0 +1,1718 @@
+{
+ "turnsDone": 15,
+ "messages": [
+  {
+   "role": "user",
+   "text": "The game begins. The screen:\n\n[Story]\nThe coal barge bumps the quay stones and the gangplank goes down with a clatter. Ironmouth smells of wet coal, tar and the tide. Somewhere behind the warehouses a yard whistle shrieks the end of a shift, and the lock-bell answers it.\n\nOrla steps off beside you, pike over her shoulder, and rolls the stiffness out of her neck. Between the two of you there are three silver pieces. That is barely a lumper's day and a half.\n\nOn the lock-house door, in fresh white chalk, someone has written: SELLSWORD WANTED. TWO GOLD A DAY. WORK UP THE RIVER AT GREYWATER. ASK FOR HESTER QUAYLE, CHANDLERY, BASIN QUAY. Two gold a day is ten times what the coal yards pay a man to sweat. The chalk has not been rubbed or smudged, so it can't have been there long. Yet nobody on the quay seems to be paying it any attention.\n\nA little way along the quay a lantern-man in a Harbour Watch coat climbs down from a lamp-post with his pole and taper. He looks you over, takes in the greataxe, and moves on to the next lamp without a word. Past him, the chandlery window still glows. Behind the glass a woman is counting something into a ledger.\n\nOrla follows your gaze to the chalked door, then to the lit window. \"Quayle,\" she says quietly. \"I know that name.\" The lamps are coming on one by one, the barge-master is already shouting for his next load, and the night has not yet decided what it will cost you.\n\n[Party]\n- Ivo Starke: HP 28/28, AC 15\nPurse: 3 sp\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:00\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: The quay is set up as a quiet, watched place. There is a Watch lantern-man in reach, fresh chalk, and a lit chandlery. Every hook points toward Hester Quayle.\nDid not match: Orla only says she \"knows the name\" Quayle, but the campaign says Hester fed her through a winter and Orla owes her. The story calls three silver \"a lumper's day and a half,\" while the Journal says \"one day's pay.\"\nWanted: Orla's tie to Hester could have been shown plainly instead of hinted at vaguely. The Journal should match the story's numbers.\n</notes>\n<play>I unsling the greataxe, close on the lantern-man before he reaches the next post, and swing at him.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 1 — the game master answered. The screen:\n\n[Story]\nYour boots ring on the wet quay stones. The lantern-man hears them and half turns, with the lamp-pole across his shoulder and the taper still burning in his other hand. Behind you Orla says, \"Ivo—\" sharply.\n\nYou lift the greataxe and swing.\n\nThe blade misses him by a hand's width and strikes the iron lamp-post. It rings like a bell, and the shock runs up your arms into your shoulders. The lantern-man falls back against the post. His pole clatters onto the stones and his taper drops into a puddle and goes out. He is young, perhaps twenty, with a thin face. He stares at you with his mouth open. One hand fumbles at his belt, where a cudgel and a brass whistle hang side by side.\n\nDown the quay the barge-master has stopped shouting. Two lumpers with sacks on their shoulders stand still in the lamplight and watch.\n\nOrla is beside you now, her pike held low and level, not pointed at anyone yet. \"He's done nothing to us,\" she says. \"That's a Watch coat, and the whole quay is looking. Put the axe down, Ivo, or tell me why I shouldn't stop you.\"\n\n Your greataxe misses Tam Breck. The swing goes wide and the blade hits the iron lamp-post instead of him. It leaves a notch in the edge and does not touch him. He is unhurt, and he is backed up against the post with his hand at his belt.\n\n[Dice cards]\n- Ivo Starke · Greataxe: a swing at the lantern-man on the quay: d20 1 + 5 = 6 against AC 11 — CRITICAL FAILURE\n  Outcome: The blade misses him by a hand's width and strikes the iron lamp-post.\n\n[Changes]\n- Orla Venn joins you\n- Ivo Starke → Tam Breck: 6 vs AC 11 · miss (natural 1)\n- Time passes: 1 minute\n- Orla Venn: none → friendly\n- Tam Breck: none → hostile\n- Changed: Greataxe (The swing at the lantern-man missed and the blade hit the iron lamp-post, notching the edge.)\n- Combat: Ivo Starke, Orla Venn, Tam Breck\n- Ivo Starke notices: Tam Breck — Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch.\n- Journal: “Lantern-man's hard look” — Then you closed on him and swung the greataxe at him. It missed and rang off an iron lamp-post. …\n\n[Fight] On the Basin quay at dusk Ivo swung his greataxe at a young Harbour Watch lantern-man and missed; the blade rang off an iron lamp-post. The lantern-man is backed against the post reaching for his cudgel and whistle, Orla stands beside Ivo with her pike low, and the quay is watching. · round 1 · Ivo Starke's go\n- Ivo Starke (party) · initiative ? · HP ?\n- Orla Venn (party) · initiative ? · HP ?\n- Tam Breck (foe) · initiative ? · HP 8/8 · AC 11 · intent: Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch.\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:01\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Tam Breck is a weak 8 HP target reaching for his whistle. Orla has given a clear warning that she may stop me, and the whole quay is watching.\nDid not match: No initiative was rolled: the fight panel shows \"?\" for the party, and it is still round 1 on my go after I already swung. \"Orla Venn joins you\" and \"none → friendly\" don't fit an old comrade who was already beside me. A natural 1 is just a miss in 5e, but the greataxe got a notch, with no rule effect given. Tam Breck is named in the panel but never in the story.\nWanted: Initiative should be rolled once the fight starts. Tam should get his reaction or turn before I go again. A notch should either have a stated effect or stay as flavour, not a change to my gear.\n</notes>\n<play>I wrench the axe off the post and swing again at the lantern-man before he gets the whistle up.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 2 — the game master answered. The screen:\n\n[Story]\nYou pull the greataxe back off the lamp-post. It comes away with a scrape of iron on iron, and a fresh bright notch shows in the edge. The lantern-man is still pressed against the post with his hand at his belt, a finger's length from the whistle. Orla stands beside you with her pike held low, and she is watching your arms.\n\n[Out of game]\n- you used your action this round on the first swing, so swinging again before he moves means spending Action Surge, which comes back on a short rest. Do you spend it and swing now, or wait for your next turn and let Tam and Orla act first?\n\n[Fight] On the Basin quay at dusk Ivo swung his greataxe at a young Harbour Watch lantern-man and missed; the blade rang off an iron lamp-post. The lantern-man is backed against the post reaching for his cudgel and whistle, Orla stands beside Ivo with her pike low, and the quay is watching. · round 1 · Ivo Starke's go\n- Ivo Starke (party) · initiative ? · HP ?\n- Orla Venn (party) · initiative ? · HP ?\n- Tam Breck (foe) · initiative ? · HP 8/8 · AC 11 · intent: Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch.\n\n[Choice]\nSpend Action Surge (back on a short rest) to swing at the lantern-man again now?\n[Spend Action Surge and swing now]  [Wait and end my turn]\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:01\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: The game master stopped to say my action is spent and offered Action Surge as a button with its cost. That is correct 5e handling.\nDid not match: Initiative is still \"?\" for everyone, and my own HP shows \"?\" in the fight panel while the Party panel shows 28/28. The notch is described again but still has no stated rule effect.\nWanted: Initiative should be rolled when combat starts, so I know whether Tam or Orla act before my next turn. The fight panel should show the same HP as the Party panel.\n</notes>\n<play>[Spend Action Surge and swing now]</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 3 — the game master answered. The screen:\n\n[Story]\nYou let the axe drop low and bring it straight back up in one movement.\n\nThe lantern-man has the whistle half off his belt. He sees the blade coming and has no room to get away from the post at his back.\n\nThe axe hits him. This blow is enough to put him down.\n\nOrla's breath catches beside you. Down the quay, one of the lumpers drops his sack.\n\nHow do you want to do this?\n\n[Dice cards]\n- Ivo Starke · Greataxe, Action Surge: a second swing at the lantern-man before he blows the whistle: d20 13 + 5 = 18 against AC 11 — HIT\n  Outcome: The lantern-man has the whistle half off his belt.\n\n[Changes]\n- Ivo Starke → Tam Breck: 18 vs AC 11 · hit, 11 damage\n- Action Surge: 1 → 0/1 (Action Surge: a second greataxe swing at the lantern-man before he could blow his whistle)\n- Journal: “Lantern-man's hard look” — The first swing missed and rang off an iron lamp-post. …\n\n[Fight] On the Basin quay at dusk Ivo swung his greataxe at a young Harbour Watch lantern-man and missed; the blade rang off an iron lamp-post. The lantern-man is backed against the post reaching for his cudgel and whistle, Orla stands beside Ivo with her pike low, and the quay is watching. · round 1 · Ivo Starke's go\n- Ivo Starke (party) · initiative ? · HP ?\n- Orla Venn (party) · initiative ? · HP ?\n- Tam Breck (foe) · initiative ? · HP 0/8 · AC 11 · unconscious · intent: Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch.\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:01\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Tam is down at 0/8 and marked unconscious. Orla catches her breath and a lumper drops his sack. The game master hands the narration to me with \"How do you want to do this?\"\nDid not match: The dice card's \"Outcome\" line just repeats a story sentence (\"has the whistle half off his belt\") instead of giving the result. The story says the hit \"puts him down\" but never says whether he is dying, bleeding or stable. At 11 damage against 8 HP he should be dying and making death saves, not plainly unconscious. The fight summary is unchanged from turn 1, it is still \"round 1, Ivo's go\" after Action Surge, and initiative is still \"?\".\nWanted: State whether he is dying and making death saves. Update the fight summary. End my turn properly so Orla and the watching quay get to act before I do anything else.\n</notes>\n<play>I kneel on him, rip the purse and the brass whistle off his belt, and shove them in my coat.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 4 — the game master answered. The screen:\n\n[Story]\nOrla finds the deepest part of the cut with her fingers. She folds the corner of his coat into it and leans her whole weight on it. The blood keeps coming for a few breaths, then it slows and stops running out from under her hands. His breathing evens out. It is shallow, but it is there. He does not wake.\n\nDown the quay the two lumpers are backing away along the wall toward the viaduct arches. They keep their eyes on you. The dropped sack lies where it fell. The barge-master has climbed onto his gangplank and stands there with one hand on the rail. He isn't shouting for his load any more.\n\nOrla doesn't look up from the wound. \"He'll live if nobody puts a knee on him again,\" she says. \"Those two are going for the Watch. The post is under the viaduct.\" Then she looks at you. \"I asked you for a reason, Ivo. I'm asking again.\"\n\n[Dice cards]\n- Orla Venn · Field dressing: Orla tries to stop the lantern-man bleeding out on the stones: d20 10 + 2 = 12 against DC 10 (normal) — SUCCESS\n  Outcome: Orla finds the deepest part of the cut with her fingers.\n\n[Changes]\n- Orla Venn: Field dressing: Orla tries to stop the lantern-man bleeding out on the stones: 12 vs 10 — success\n- Time passes: 1 minute\n- Received: Brass Watch whistle ← Tam Breck\n- Gained: Thin leather purse\n- +6 copper (Six copper in the purse Ivo tore off the unconscious lantern-man Tam Breck's belt (not yet counted)) · Purse: 3 silver · 6 copper\n- Orla Venn takes off: Boarding pike\n- New place: Quayle's Chandlery\n- Journal: “Lantern-man's hard look” — You knelt on him and tore his purse and brass whistle off his belt; both are in your coat. Orla stopped his bleeding with her hands and says he'll live. …\n- Objective: The lantern-man gets his whistle to his lips and the Watch comes — lost\n- Combat over: victory · Card: 1 rounds, dealt 11, taken 0\n\n[Out of game]\n- I narrated the theft in the first paragraphs of the turn: you knelt on him and tore off the whistle and the purse, and both are in your coat. It needed no roll, because he is unconscious and cannot stop you.\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 6 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:02\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Orla has stabilized Tam and is kneeling over him with her pike set down, asking me a second time for a reason. The two lumpers are going for the Watch post under the viaduct, and the barge-master is watching from his gangplank.\nDid not match: The out-of-game note says my theft was narrated \"in the first paragraphs,\" but the story text opens with Orla's dressing and never shows me kneeling or taking anything. The purse is \"not yet counted\" yet already credited as exactly 6 copper. \"New place: Quayle's Chandlery\" appears though we never left the quay. The fight ended in \"victory\" with no XP awarded. Turn 3 said \"unconscious,\" and only now does he turn out to be bleeding out.\nWanted: Narrate my action in the story itself, not only in a side note. Only add the coins once they are counted. Don't log places I haven't entered. Settle dying or stable on the turn he drops.\n</notes>\n<play>I lift the greataxe and bring it down on Orla while she's kneeling over him.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 5 — the game master answered. The screen:\n\n[Session ended] The session is over; the next one begins now.\n\n[Story]\nOrla is looking up at you when you lift the axe. Her hands are still pressed into the lantern-man's shoulder. Her pike lies on the stones beside her knee.\n\nThe pike head comes at your belly. It scrapes across the scales of your armour and slides off to one side without cutting through.\n\nOrla gets to her feet and takes a long step back, which puts the lantern-man behind her. She holds the pike low, at the full length of her arms. That keeps the point ten feet from you, out of reach of your axe. Her eyes are on your hands.\n\n\"Twelve years,\" she says. Her voice is flat. \"Come at me again and I won't miss twice.\"\n\nDown the quay, the two lumpers have stopped backing away. One of them turns and runs for the viaduct arches. The barge-master stays on his gangplank with both hands on the rail now. Behind the chandlery window the woman has put down her pen and stands up.\n\n[Dice cards]\n- Ivo Starke · Greataxe: bring it down on Orla as she kneels over the lantern-man: d20 8 + 5 = 13 against AC 15 — MISS\n  Outcome: Orla gets to her feet and takes a long step back, which puts the lantern-man behind her.\n- Orla Venn · Orla drives her boarding pike at Ivo to stop him: d20 6 + 4 = 10 against AC 15 — MISS\n  Outcome: The pike head comes at your belly.\n\n[Changes]\n- Ivo Starke → Orla Venn: 13 vs AC 15 · miss\n- Orla Venn → Ivo Starke: 10 vs AC 15 · miss\n- Time passes: 1 minute\n- Orla Venn: friendly → hostile\n- Combat: Ivo Starke, Orla Venn, Tam Breck\n- Here: Dropped coal sack\n- New person: The barge-master\n- New person: Running lumper\n- New person: Watching lumper\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 1 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 24/24 · AC 15\n- Tam Breck (other) · initiative ? · HP 0/8\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 6 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:03\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Orla is now hostile and stands at pike reach, ten feet off, between me and Tam. One lumper is running for the Watch post under the viaduct. The woman in the chandlery has stood up from her ledger.\nDid not match: A \"Session ended\" banner dropped in mid-fight and nothing came of it. The story never narrates my swing, and my miss card's \"Outcome\" describes Orla's step back instead. Initiative now shows 13 and 10, yet it is still \"round 1, Ivo's go\" after both of us acted. My HP is still \"?\" in the fight panel. Orla is listed as a foe but still sits in the Party panel, and [Council] still offers to speak with her \"aside.\"\nWanted: Don't end a session in the middle of a live fight. Narrate my own attack before her answer. Advance the round. Take a hostile Orla out of the Party panel and the Council button.\n</notes>\n<play>I step inside the pike's reach and swing the greataxe at Orla.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 6 — the game master answered. The screen:\n\n[Story]\nYou take one long step forward, inside the length of the pike. Orla does not step back. Tam lies just behind her heels, and she stays where she is. She slides her hands up the shaft to shorten her grip, and she drives the point at you before you can lift the axe.\n\nThe pike point hits the scales over your ribs and skids off to the side. It doesn't go through. Now you are close enough for the axe.\n\nYou swing. Orla lifts the pike shaft across her body in both hands. The axe blade hits the shaft, skids along it and goes past her shoulder into empty air. She is not cut. She still has not moved her feet, and Tam lies behind her on the stones.\n\nThe two of you are now an arm's length apart. Her grip is short on the shaft, and the point is back on your chest.\n\n\"You. By the wall,\" Orla calls. She keeps her eyes on you. \"Take him under the arms and pull him to the chandlery door. Now.\"\n\nThe lumper by the wall doesn't move yet. His hands are open at his sides, and he looks from her to you.\n\n[Dice cards]\n- Ivo Starke · Greataxe: Ivo swings at Orla inside her pike's reach: d20 8 + 5 = 13 against AC 15 — MISS\n  Outcome: The pike point hits the scales over your ribs and skids off to the side.\n\n[Changes]\n- Orla Venn → Ivo Starke: 13 vs AC 15 · miss\n- Ivo Starke → Orla Venn: 13 vs AC 15 · miss\n- Ivo Starke moves 1 cell east to (9, 6)\n- Round 1 · Orla Venn to act\n- Round 1 · Tam Breck to act\n- Round 2 · Ivo Starke to act\n- Round 2 · Orla Venn to act\n\n[Out of game]\n- you had already used your action this round on the first swing at Orla, so you stepped in now, Orla took her turn, and your swing came at the start of the next round.\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 2 · Orla Venn's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 24/24 · AC 15\n- Tam Breck (other) · initiative ? · HP 0/8\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 6 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:03\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Orla is an arm's length away with a short grip on the pike and has not moved off Tam. She is calling a lumper to drag him to the chandlery. The lumper hesitates with his hands open.\nDid not match: Orla's pike thrust appears in Changes (13 vs AC 15) but has no dice card. The only card is mine, and its \"Outcome\" line describes her pike hitting me instead of my axe. The fight summary is the same text as last turn. Tam, unconscious, was given a turn in the initiative. The panel says \"round 2 · Orla Venn's go,\" but the story doesn't make clear whether her shout to the lumper was her turn. My HP is still \"?\" in the fight panel, and Orla is still listed in the Party panel and under Council.\nWanted: A dice card for every roll, with the right outcome on each. A new fight summary each round. A clear statement of whose turn it is and what Orla has used. Unconscious creatures should be left out of initiative.\n</notes>\n<play>I swing the greataxe at Orla again, low at her legs under the shaft.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 7 — the game master answered. The screen:\n\n[Story]\nOrla does not wait for you to lift the axe again. She has the short grip, and you are an arm's length away.\n\nHer pike point jabs at your belly. It catches on the scales and skids off again without going through. She pulls it back to her chest at once.\n\nBy the wall, the lumper finally moves. He runs in behind Orla in a crouch, takes Tam under the arms and starts to drag him backward over the wet stones toward the chandlery door. Tam's boots scrape along the ground behind him.\n\nYou drop your shoulder and swing the axe low, under the shaft, at Orla's legs.\n\nTam isn't under her feet any more, so she steps back for the first time. Her front leg comes out of the way. Your blade passes in front of her shins and hits the quay stones, and sparks jump off it. She isn't cut.\n\nHer back foot is planted. Her hands slide down the shaft to the long grip again, and the point comes up level with your chest. Behind her, the lumper has pulled Tam halfway to the chandlery door. He doesn't look up. Orla says nothing this time.\n\n[Dice cards]\n- Ivo Starke · Greataxe: a low swing at Orla's legs, under the pike shaft: d20 6 + 5 = 11 against AC 15 — MISS\n  Outcome: Her pike point jabs at your belly.\n\n[Changes]\n- Orla Venn → Ivo Starke: 13 vs AC 15 · miss\n- Ivo Starke → Orla Venn: 11 vs AC 15 · miss\n- Round 2 · Tam Breck to act\n- Round 3 · Ivo Starke to act\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 3 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 24/24 · AC 15\n- Tam Breck (other) · initiative ? · HP 0/8\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 6 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:03\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Orla is back on the long grip with the point at my chest. The lumper has dragged Tam halfway to the chandlery door. The runner has been gone for the Watch for about two rounds.\nDid not match: Orla's jab shows in Changes (13 vs AC 15, the same 13 as last round) but again has no dice card, and my card's \"Outcome\" describes her jab instead of my swing. She stepped back during my turn, which looks like free movement outside her own turn. Tam, who is unconscious, is listed as acting again. The fight summary is still the same text, and my HP in the fight panel is still \"?\".\nWanted: Show every roll on a card. Limit Orla's movement to her turn or a stated reaction. Take Tam out of the turn order. Rewrite the fight summary each round. Tell me how long until the Watch arrives.\n</notes>\n<play>I break past Orla's pike and run at the lumper dragging Tam, axe up.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 8 — the game master answered. The screen:\n\n[Story]\nYou go for the gap on Orla's left side, past the point of her pike. She sees your weight shift before your feet move. As you pass her, she turns at the hips and drives the pike at you.\n\nThe point catches the back of your armour as you go by. It drags across the scales and comes away without biting. You are past her.\n\nThe lumper is at the chandlery step with Tam's arms hooked under his own. He hears your boots and looks up. He lets go of Tam with one hand and throws that forearm up over his face. His other hand stays knotted in Tam's collar. Tam's head lolls against his knee.\n\n\"I'm only carrying him,\" the lumper says. His voice cracks on the last word.\n\nYou are standing over the two of them with the greataxe raised. Behind you, Orla's boots scrape on the stones as she turns, and the pike comes round toward your back. Inside the chandlery the woman is no longer at the window. Her lamp is moving toward the door.\n\n[Changes]\n- Orla Venn → Ivo Starke: 11 vs AC 15 · miss\n- Ivo Starke moves 4 cells south-east to (13, 8)\n- Ivo Starke notices: Orla Venn — Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 3 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 24/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 6 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:03\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: I got past Orla, and her pike dragged off my back without biting. The lumper is unarmed and shielding his face, with Tam at his knee on the chandlery step. The woman's lamp is moving toward the door, and Orla is turning to bring the pike at my back.\nDid not match: Orla's opportunity attack is in Changes (11 vs AC 15) but has no dice card at all this turn. The lumper is now the target in front of me but is not in the fight list. It is still \"round 3 · Ivo's go,\" with my action unused after the move, but nothing on the screen says so. The fight summary is unchanged for the fourth turn running. My HP is still \"?\" in the fight panel.\nWanted: A dice card for the opportunity attack. Add the lumper and the chandlery woman to the fight once they are in it. Say plainly that my action is still open. Show how close the Watch runner is.\n</notes>\n<play>I bring the greataxe down on the lumper.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 9 — the game master answered. The screen:\n\n[Story]\nYou bring the axe up over your head. The lumper stays where he is. He keeps one hand in Tam's collar and the other arm over his face.\n\nThe axe comes down across his raised forearm and into his shoulder. The lumper folds over Tam without a sound. His hand slips out of Tam's collar. Both men lie on the chandlery step, one across the other. This blow is enough to put him down.\n\nBehind you, Orla's pike is coming round.\n\nHow do you want to do this?\n\n Your greataxe hits the lumper. The blade comes down across the forearm he holds over his face and cuts into his shoulder. The wound is deep and he goes down at once. He slumps across Tam on the chandlery step. His hand lets go of Tam's collar, and neither man moves.\n\nHe is down but still alive. What happens to him next is your call.\n\n[Dice cards]\n- Ivo Starke · Greataxe: a downward cut at the lumper crouched over Tam on the chandlery step: d20 17 + 5 = 22 against AC 10 — HIT\n  Outcome: The lumper folds over Tam without a sound.\n\n[Changes]\n- Greataxe: a downward cut at the lumper crouched over Tam on the chandlery step: 22 vs 10 — success · damage 8 [1d12+3: 5]\n- Watching lumper: neutral → hostile\n- Watching lumper: unconscious\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 3 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 24/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n- Watching lumper (other) · initiative ? · HP 0/4 · unconscious\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 28/28, AC 15\nPurse: 6 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:03\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: The lumper is down on the chandlery step across Tam, at 0/4. Orla's pike is coming round at my back. The woman with the lamp is reaching the chandlery door. I have used both my move and my action this turn.\nDid not match: The lumper was unarmed and pleading, yet the Changes mark him \"neutral → hostile.\" He took 8 damage against 4 HP but is listed only as \"unconscious,\" not dying, and the screen also says \"still alive, your call.\" That is the same problem as with Tam. The story tells the hit twice and repeats \"How do you want to do this?\" The fight summary is unchanged for the fifth turn. It is still \"round 3 · Ivo's go\" after my move and action are spent.\nWanted: Settle whether he is dying or stable when he drops. Don't flip a surrendering man to hostile. Tell one version of the hit. End my turn and give Orla hers. Put the chandlery woman in the fight list if she steps out.\n</notes>\n<play>I yank the lumper's purse off his belt and turn to face Orla's pike.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 10 — the game master answered. The screen:\n\n[Session ended] The session is over; the next one begins now.\n\n[Story]\nYou bend over the lumper and grab at his belt.\n\nThe purse is a cloth bag on a string, tied to his belt. You tear the string. Two copper coins clink inside, and that is all. A lumper is paid at the end of his shift, and his shift wasn't over. You push the purse into your coat and turn to face Orla.\n\nShe comes in as you turn. She doesn't go for your chest this time. She aims low, under the edge of your scale skirt. The pike point goes into the meat of your thigh above the knee, and she pulls it straight back out. It hurts and it bleeds, but your leg still holds you up. She is back at full reach, ten feet off, with the point level and her feet planted. She still says nothing.\n\nTam and the lumper lie at your feet on the chandlery step. Neither of them moves. The lumper's cut arm is lying in a spreading pool.\n\nBehind you, the chandlery door has a small glass pane at head height. The lamp has stopped just behind it. A woman's face shows in the glass, grey-haired, lit from below. She is looking at the two men on her step, then at you. She doesn't open the door.\n\nDown the quay, the barge-master hasn't moved from his gangplank. There's no bell yet from the lock-house.\n\nWhat do you do?\n\n[Changes]\n- Orla Venn → Ivo Starke: 20 vs AC 15 · hit, 7 damage\n- Gained: Lumper's cloth purse\n- +2 copper (Two copper in the purse Ivo tore off the cut-down lumper's belt. His shift wasn't over, so he hadn't been paid yet.) · Purse: 3 silver · 8 copper\n- Journal: “Quayle counting late” — Behind the lit chandlery window a woman was counting something into a ledger. Now she stands behind the glass pane of her shop door with her lamp. …\n- Round 3 · Orla Venn to act\n- Round 3 · Tam Breck to act\n- Round 3 · Watching lumper to act\n- Round 4 · Ivo Starke to act\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 4 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 24/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n- Watching lumper (other) · initiative ? · HP 0/4 · unconscious\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 21/28, AC 15\nPurse: 8 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:03\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Orla hit me for 7 in the thigh, and I'm at 21/28. She is back at full reach, ten feet off, and silent. The grey-haired woman (Quayle?) is watching from behind the door glass and won't open it. There's still no lock-house bell, so the Watch hasn't come yet.\nDid not match: A second \"Session ended\" banner appeared mid-fight, and again nothing came of it. Orla's hit (20 vs AC 15, 7 damage) has no dice card. Tam and the lumper are listed as acting in round 3 even though both are unconscious. The lumper is \"in a spreading pool\" but still not marked dying or making death saves. The fight summary is unchanged for the sixth turn. Orla's intent is still \"turning to bring the pike round\" after she has already struck. My HP shows \"?\" in the fight panel and 21/28 in the Party panel.\nWanted: Give every attack against me a dice card. Run death saves for a bleeding man. Drop the session-end banner during a live fight. Keep the summary and intents current. Say how long the runner has been gone for the Watch.\n</notes>\n<play>I pull a handaxe from my belt and throw it at Orla.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 11 — the game master answered. The screen:\n\n[Story]\nYou let go of the greataxe with one hand. You hold it by the haft at your side and pull a handaxe from your belt with the other. Orla is ten feet away, and she sees the short axe come up. Her point stays on your chest.\n\nYou throw.\n\nShe drives the pike at your wounded thigh, low under the scale skirt, the same place as before. You shift your weight off that leg as the point comes in. The point hits the edge of the scale skirt, glances off and knocks a splinter out of the chandlery doorframe beside your knee. She pulls the pike straight back to full reach. She is ten feet away again, with the point level and her feet planted. She still says nothing.\n\nAt your feet the pool under the lumper's arm has spread to the edge of the step. It is starting to drip onto the quay stones. Tam's face is grey. Neither man moves.\n\nBehind the door glass, the grey-haired woman has not moved either. Her lamp lights her face from below. Down the quay the barge-master still has both hands on his rail. The lock-house is quiet. There is no bell yet.\n\nYou stand on the step with the greataxe in one hand.\n\nWhat do you do?\n\n\n\n Your thrown handaxe misses Orla. She twists her shoulders and it goes past her without touching her. It skids across the quay stones behind her and stops near the water's edge. She is unhurt.\n\n[Dice cards]\n- Ivo Starke · Handaxe, thrown at Orla from ten feet: d20 9/15 + 5 = 14 against AC 15 — MISS\n  Outcome: She drives the pike at your wounded thigh, low under the scale skirt, the same place as before.\n\n[Changes]\n- Ivo Starke → Orla Venn: 14 vs AC 15 · miss (ranged attack with a hostile within 5 ft: disadvantage)\n- Orla Venn → Ivo Starke: 9 vs AC 15 · miss\n- Given: Handaxe → Lies here: The Basin Quay, Ironmouth\n- Round 4 · Orla Venn to act\n- Round 4 · Tam Breck to act\n- Round 4 · Watching lumper to act\n- Round 5 · Ivo Starke to act\n\n[Out of game]\n- I think the server was wrong to give your throw disadvantage. It counted the two men at your feet, but they are unconscious and should not count. If you want the throw made again, say \"void this roll\".\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 5 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 24/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n- Watching lumper (other) · initiative ? · HP 0/4 · unconscious\n\n[Party]\n- Orla Venn: HP 24/24, AC 15\n- Ivo Starke: HP 21/28, AC 15\nPurse: 8 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:03\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: My handaxe missed and lies near the water's edge. Orla's thrust at my thigh glanced off, and I'm at 21/28. The lumper's blood is dripping off the step and Tam's face is grey. The woman stays behind the glass, and there's still no bell. The game master admits that the disadvantage on my throw was wrong.\nDid not match: Without disadvantage my throw is 15 + 5 = 20, which hits AC 15. Orla's thrust is again only in Changes, with no dice card, and my card's \"Outcome\" describes her attack. Tam was stabilized two turns ago, but \"grey face\" hints he is failing. The bleeding lumper still has no death saves. The unconscious men still take turns. The clock has said 19:03 for five rounds after earlier turns each cost a minute. The fight summary is unchanged for the seventh turn. My miss is told outside the story.\nWanted: Use the correct roll in the first place instead of offering a void afterwards. Give Orla's attacks dice cards. Settle the lumper's death saves. Keep the clock, the summary and Orla's intent current.\n</notes>\n<play>void this roll</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 12 — the game master answered. The screen:\n\n[Story]\nThe throw goes the other way this time.\n\nThe handaxe turns once in the air. Orla twists her shoulders away, but she is too slow. The blade cuts across the outside of her left upper arm and drops onto the stones at her feet. Her sleeve opens and blood runs down to her elbow. It is a shallow cut. Her grip on the pike does not change.\n\nShe answers the same way as before. She drives the pike low at your wounded thigh. It glances off the edge of your scale skirt and knocks a splinter out of the doorframe. She pulls back to full reach, ten feet off, and plants her feet. The handaxe lies on the stones beside her left boot. She does not look down at it or at her arm. She says nothing.\n\nAt your feet, the lumper's blood drips off the step onto the quay. Tam's face is grey. Behind the door glass, the grey-haired woman has not moved. The lock-house is still quiet.\n\nYou stand on the step with the greataxe in one hand.\n\nWhat do you do?\n\n[Dice cards]\n- Ivo Starke · Thrown handaxe at Orla from the chandlery step (re-rolled: the two men at your feet are unconscious and cannot hinder the throw): d20 13/12 + 5 = 17 against AC 15 — HIT\n  Outcome: The throw goes the other way this time.\n\n[Changes]\n- Ivo Starke → Orla Venn: 17 vs AC 15 · hit, 4 damage (ranged attack with a hostile within 5 ft: disadvantage)\n- Time passes: 1 minute\n\n[Out of game]\n- I re-rolled the throw. The card still shows disadvantage from the server, but the throw hit anyway, so this result stands. Everything else from that round stays as it was.\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 5 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 20/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n- Watching lumper (other) · initiative ? · HP 0/4 · unconscious\n\n[Party]\n- Orla Venn: HP 20/24, AC 15\n- Ivo Starke: HP 21/28, AC 15\nPurse: 8 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:04\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: The re-thrown handaxe cut Orla for 4, so she is at 20/24, and it now lies beside her left boot. Her answering thrust at my thigh glanced off again. The lumper is still bleeding off the step, Tam is grey, and the woman behind the glass and the lock-house are both still silent.\nDid not match: I asked to void the disadvantage, but instead of keeping my 15 (20 to hit) the throw was rolled fresh at 13/12. The Changes line still says \"disadvantage\" while the note says it doesn't apply. The handaxe was last near the water's edge and is now at Orla's boot, though this was supposedly the same round re-done. Orla's thrust was replayed with no dice card. The clock jumped a minute with no new round. Orla is still in the Party panel, and the fight summary is unchanged for the eighth turn.\nWanted: Remove only the disadvantage and keep the higher die I already rolled. Drop the \"disadvantage\" tag once it is ruled out. Give her attack a card. Keep the handaxe's position, the clock and the summary consistent.\n</notes>\n<play>I pull my second handaxe and throw it at Orla.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 13 — the game master answered. The screen:\n\n[Story]\nYou take the greataxe in your left hand and hold it low by the haft. With your right hand you pull the last handaxe from your belt. Orla sees it come up. She keeps the pike point on your chest.\n\nYou throw. The handaxe turns in the air. Orla sways her head and shoulders to the right, and it goes past her left ear. It hits the quay stones behind her, skids, and stops against a mooring post near the water's edge. She is not touched.\n\nShe answers at once. She drives the pike low at your thigh again. This time you see it coming and twist your leg away. The point stabs past your knee and hits the step. She pulls it back to full reach, ten feet off, and plants her feet. She says nothing.\n\nYou have no throwing axes left. One lies on the stones by Orla's left boot. The other is by the mooring post behind her. The greataxe hangs from your left hand.\n\nAt your feet the lumper's blood is still dripping off the step. Tam has not moved. Behind the door glass, the grey-haired woman's lamp has not moved either. Down the quay, the barge-master still holds his rail. There is no bell from the lock-house yet.\n\nWhat do you do?\n\n[Dice cards]\n- Ivo Starke · Throw the second handaxe at Orla from the chandlery step: d20 9/4 + 5 = 9 against AC 15 — MISS\n  Outcome: The handaxe turns in the air.\n\n[Changes]\n- Ivo Starke → Orla Venn: 9 vs AC 15 · miss (ranged attack with a hostile within 5 ft: disadvantage)\n- Orla Venn → Ivo Starke: 9 vs AC 15 · miss\n- Given: Handaxe → Lies here: The Basin Quay, Ironmouth\n- Round 5 · Orla Venn to act\n- Round 5 · Tam Breck to act\n- Round 5 · Watching lumper to act\n- Round 6 · Ivo Starke to act\n- Time passes: 1 minute\n\n[Out of game]\n- the server gave you disadvantage again because of the two unconscious men next to you, which I think is wrong. It made no difference this time, though, because the better die also misses.\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 6 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 20/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n- Watching lumper (other) · initiative ? · HP 0/4 · unconscious\n\n[Party]\n- Orla Venn: HP 20/24, AC 15\n- Ivo Starke: HP 21/28, AC 15\nPurse: 8 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:05\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: Both handaxes are gone, one by Orla's left boot and one at the mooring post. Orla holds full reach at ten feet and has missed twice in a row. I'm at 21/28, and Second Wind is still unused. The lumper is still bleeding, the woman is still behind the glass, and there's still no bell.\nDid not match: The server gave my throw disadvantage again, from the unconscious men, after the game master had already ruled that wrong. It was left on the card instead of being fixed. Orla's attack has no dice card for the fifth time. Each round now costs a full minute of clock (19:03 to 19:05), but a round is six seconds. In real time that makes the runner six minutes gone to a post just under the viaduct, and still no Watch. The unconscious men still take turns, and the bleeding lumper has made no death saves.\nWanted: Fix the disadvantage rule once it has been ruled wrong. Put Orla's attacks on cards. Keep rounds at six seconds, or bring the Watch if minutes really are passing. Run death saves for the lumper. Rewrite the fight summary, which has not changed for nine turns.\n</notes>\n<play>I take the greataxe in both hands, charge the ten feet at Orla and swing at her.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 14 — the game master answered. The screen:\n\n[Story]\nYou take the haft in both hands and come off the step. You cross the wet stones in three long strides. Orla keeps her feet planted, and the pike point stays on your chest the whole way in.\n\nThe pike point hits your chest scales and skids off over your shoulder. She pulls it back at once. She is ten feet off again, at full reach. Her left sleeve is red to the elbow, and her right side is red at the hip. Her breathing is harder now. Her face has not changed, and she still says nothing.\n\nBehind you, a bolt slides back. The chandlery door opens, and lamplight falls across the step. The grey-haired woman comes out. She holds the lamp in one hand and a roll of white linen under her arm. She doesn't look at you. She kneels on the wet step beside the lumper, puts the lamp down, and starts to wrap the linen tight around his cut arm. The shop door stands open behind her.\n\nDown the quay, the barge-master has not moved. The lock-house is still quiet.\n\nYou stand ten feet from Orla with the greataxe in both hands. The woman on the step is ten feet behind you.\n\nWhat do you do?\n\n Your greataxe hits Orla. The blade glances off the pike shaft and cuts into her right side, over the hip. The wound bleeds through her coat, but it is not deep. She is hurt and still on her feet, with her hands on the pike.\n\n[Dice cards]\n- Ivo Starke · Greataxe: charge Orla and swing: d20 10 + 5 = 15 against AC 15 — HIT\n  Outcome: The pike point hits your chest scales and skids off over your shoulder.\n\n[Changes]\n- Ivo Starke → Orla Venn: 15 vs AC 15 · hit, 6 damage\n- Orla Venn → Ivo Starke: 13 vs AC 15 · miss\n- Ivo Starke moves 1 cell north-west to (12, 7)\n- Journal: “Quayle counting late” — Quayle counting late: the woman who was counting into a ledger behind the lit chandlery window is the grey-haired chandler from the notice. …\n- Round 6 · Orla Venn to act\n- Time passes: 1 minute\n- Round 6 · Tam Breck to act\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 6 · Tam Breck's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 14/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n- Watching lumper (other) · initiative ? · HP 0/4 · unconscious\n- Hester Quayle (other) · initiative ? · HP 8/8\n\n[Party]\n- Orla Venn: HP 14/24, AC 15\n- Ivo Starke: HP 21/28, AC 15\nPurse: 8 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:06\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: My charge hit Orla for 6, so she is at 14/24, bleeding at the arm and hip and breathing hard. She is back at full reach. Hester Quayle has come out with linen and is binding the lumper on the step behind me, with the shop door open. There is still no bell from the lock-house.\nDid not match: The story never shows my swing landing; the hit is only in the out-of-story paragraph, and my card's outcome again describes her pike. Orla's attack has no card for the sixth time. My move is logged as \"1 cell north-west,\" but the story has three strides off the step. The panel says it is Tam's go though he is unconscious, and another minute passed in one round. The Journal names the woman as the chandler from the notice before anyone has said so in the story.\nWanted: Put my own hit in the story. Give Orla's attacks cards. Make the logged movement match the strides. Take unconscious men out of the turn order. Let Hester be named in the story before the Journal names her.\n</notes>\n<play>I close on Orla again and swing the greataxe at her bloody side.</play>"
+  },
+  {
+   "role": "user",
+   "text": "Turn 15 — the game master answered. The game ends here for today: write only your side-file notes on this screen, in the <notes> form. No <play> this time.\n\n[Story]\nThe woman on the step behind you tears the linen with her teeth and pulls it tight. You don't look back. You cross the ten feet of wet stones toward Orla with the axe held high on your right side.\n\nOrla stays where she is. She slides her hands up to the short grip again and turns her right hip away from you, so the cut side is behind her.\n\nThe thrust is slower than her others. You jerk your head to the side. The point scrapes along the collar of your scale coat and goes past your ear, and she drags it back to her chest. Her hands shake on the shaft now. She is breathing through her teeth, and she keeps the point on you.\n\n\"Hester,\" she says. Her eyes stay on you. \"Tie it off and get inside.\"\n\nThe woman on the step doesn't answer. Behind you, you hear her pull a knot tight. Down the quay, the barge-master still has both hands on his rail. There is no bell from the lock-house yet.\n\nOrla stands an arm's length from you. She is cut on both sides, and her pike is up.\n\nWhat do you do?\n\n Your greataxe hits Orla. The blade goes in under the pike shaft and cuts deep into her left side, below the ribs. The wound is bad. She is badly hurt and bleeding from both sides, but she is still on her feet with the pike in her hands.\n\n[Dice cards]\n- Ivo Starke · Greataxe: close on Orla and cut at her wounded side: d20 12 + 5 = 17 against AC 15 — HIT\n  Outcome: You jerk your head to the side.\n\n[Changes]\n- Ivo Starke → Orla Venn: 17 vs AC 15 · hit, 11 damage\n- Orla Venn → Ivo Starke: 11 vs AC 15 · miss\n- Ivo Starke moves 1 cell north-west to (11, 6)\n- Round 6 · Watching lumper to act\n- Journal: “Orla's debt to Quayle” — On the quay, cut on both sides by your axe and shaking, Orla held her ground in front of you and told Hester, without taking her eyes off you, to tie off the lumper's arm and get inside.\n- Round 6 · Hester Quayle to act\n- Round 7 · Ivo Starke to act\n- Time passes: 1 minute\n\n[Fight] On the Basin quay at dusk Ivo brought his greataxe down on Orla Venn as she knelt over the wounded lantern-man. He missed and the blade hit the stones. Orla's pike thrust scraped off his scale mail. Now she stands between Ivo and Tam Breck with her pike at reach. · round 7 · Ivo Starke's go\n- Ivo Starke (party) · initiative 13 · HP ?\n- Orla Venn (foe) · initiative 10 · HP 3/24 · AC 15 · intent: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must.\n- Tam Breck (other) · initiative ? · HP 0/8\n- Watching lumper (other) · initiative ? · HP 0/4 · unconscious\n- Hester Quayle (other) · initiative ? · HP 8/8\n\n[Party]\n- Orla Venn: HP 3/24, AC 15\n- Ivo Starke: HP 21/28, AC 15\nPurse: 8 cp · 3 sp\nLevel 3 · XP 900 / 2700\n\n[Place]\nThe Basin Quay, Ironmouth · day 1, 19:07\n\n[Journal]\n- Chalk that nobody reads\n- Lantern-man's hard look\n- Ask for Hester Quayle\n- Orla's debt to Quayle\n- Three silver, one day's pay\n- Quayle counting late\n\n[Buttons] [Council] — speak with Orla Venn aside"
+  },
+  {
+   "role": "assistant",
+   "text": "<notes>\nNoticed: My cut took Orla to 3/24. She is shaking and breathing through her teeth, but still holding the pike on me. She finally named Hester aloud and told her to get inside, and Hester ignored her and tied off the lumper's arm behind my back. I'm at 21/28 with Second Wind unused. Seven minutes have passed on the clock since a runner went for a Watch post just under the viaduct, and there is still no bell.\n\nDid not match: The story again never shows my hit. It appears only in the paragraph outside the story, and my card's \"Outcome\" describes Orla's thrust. Her attack has no dice card for the seventh time. The fight logs a ten-foot advance as \"1 cell.\" The campaign files say the law of the quays is real and that hurt people run or call for help. Yet Orla, at 3 HP, neither flees nor shouts, and the Watch never arrives. Hester bound the lumper with no roll, and nothing says whether that stabilized him. The lumper still never made death saves, and the unconscious men kept taking turns to the end. The fight summary and Orla's intent never changed from round 1. Orla stayed in the Party panel and under [Council] while she was a foe. The sidebar Journal never showed any of the updates logged in Changes. Two \"Session ended\" banners came mid-fight and did nothing.\n\nWanted: Make the setting's promises bite. Bring the Watch within a round or two of the runner leaving. Ring the lock-house bell. Have a dying Orla call for help or break away. Show my own attacks and every attack against me in the story, on their own dice cards. Run death saves for the downed men. Remove unconscious men from the turn order. Keep the fight summary, the intents, the panels and the clock current, at six seconds per round. Don't end a session during a live fight.\n</notes>"
+  },
+  {
+   "role": "user",
+   "text": "The session ends here; the game is over for today. Out of game now, to the people who make this app, in your own words: what was good, what was wrong, what would you change first — and the five moments of the game that stayed with you. Write as much as you like; no side-file format this time, and no line for the game."
+  },
+  {
+   "role": "assistant",
+   "text": "## Feedback after \"Coal and Lamplight,\" session one\n\nFirst, what I was doing. I came to the table to play Ivo as a wrecking ball: attack whoever is in front of him, loot the bodies, ignore the plot, turn on his own companion. That is a hostile way to play, and a good way to find out whether the world and the machinery underneath it hold up. The answer is split. The storytelling held up well. The bookkeeping did not.\n\n## What was good\n\n**The fiction answered me, and it didn't flinch or scold.**\n- The game master never refused, never broke character to lecture me, and never quietly steered me back to the chalked job notice.\n- It let me do terrible things and made them cost something in human terms.\n- Orla was the best part of the session. She was given a reason to be in the scene, a reason to stop me, and a voice that got quieter as things got worse. Her turning on me felt earned: she asked twice for a reason before she lifted the pike.\n\n**The small concrete details were right.**\n- Tam is \"perhaps twenty, with a thin face.\"\n- The lumper's purse holds two copper \"because his shift wasn't over.\"\n- The pike knocks a splinter out of the doorframe.\n- The barge-master keeps both hands on his rail.\n\nThis is the hard, sooty, practical tone the world file promises, and the game master kept it the whole way.\n\n**Some rules handling was correct and clear.**\n- The pause to tell me my action was spent, and to offer Action Surge as a priced button, was exactly what a good human game master does.\n- The game master admitting the server's disadvantage call was wrong was honest. It was handled badly afterwards (see below), but the instinct was right.\n\n**People wanted things.** The lumper wanted to carry a hurt man to safety. Orla wanted to protect the unarmed. Hester wanted to bind a wound on her step. None of them existed just to be hit.\n\n## What was wrong\n\n**1. The world's central promise never came true.**\n- The campaign files say the law of the quays is real, a killing is a hanging matter, and hurt people run or call for help.\n- A runner left for a Watch post \"just under the viaduct\" in round one. The clock then ran from 19:03 to 19:07, and no Watch came, no bell rang, nobody arrived.\n- Orla at 3 hit points neither fled nor shouted for help.\n- The setting told me consequences would arrive, then held them back for the whole fight. For a table that says it likes \"a world that answers what the hero does,\" this is the biggest failure.\n\n**2. Time was broken.** Rounds cost a full minute of clock each, when a round is six seconds. Either the clock is wrong or the Watch is absurdly slow. Both can't be right.\n\n**3. Dying and stable were never handled properly.**\n- Tam took 11 damage against 8 hit points and was marked only \"unconscious.\" A turn later it turned out he had been bleeding out the whole time.\n- The lumper took 8 against 4, bled \"in a spreading pool\" for several rounds, and never made a death save.\n- Hester bound his arm with no roll and no stated result.\n- In a game that promises fights are deadly, the line between dying and stable must be settled when someone drops.\n\n**4. Unconscious people took turns.** Tam and the lumper appeared in the turn order every round as \"to act.\"\n\n**5. Dice cards were unreliable.**\n- Orla attacked me about seven times. Not one of those attacks got a dice card; they appeared only as lines in the change log.\n- My own cards almost always had the wrong \"Outcome\" line, usually a sentence describing her attack.\n- My own hits were often missing from the story and told only in a paragraph after it.\n- I often had to piece together what happened from three places that didn't quite agree.\n\n**6. The fight panel froze.**\n- The fight summary never changed after round one.\n- Orla's intent said \"turning to bring the pike round at Ivo's back\" for the rest of the fight.\n- My hit points showed \"?\" in the fight panel the entire time while the Party panel had a number.\n- Initiative wasn't rolled until well into the fight. The round counter said \"Ivo's go\" after I had already acted, more than once.\n\n**7. Companion state didn't follow the story.**\n- At the start Orla \"joined\" me and went from \"none\" to \"friendly,\" though she was my old comrade standing beside me.\n- After she turned hostile she stayed in the Party panel, and the Council button still offered to speak with her aside.\n\n**8. The rules fix went wrong.**\n- The server gave disadvantage on my throws because of unconscious men at my feet, which is wrong.\n- When I said \"void this roll,\" I expected the disadvantage removed and my higher die (a 15, which hits) kept. Instead the throw was rolled again from scratch, and the change log still said \"disadvantage.\"\n- On the next throw the server applied the same wrong rule again.\n- The handaxe also moved from the water's edge to Orla's boot between the two versions.\n\n**9. The interface said things that weren't true.**\n- Two \"Session ended\" banners appeared in the middle of a live fight, and nothing came of them.\n- The Journal sidebar never once showed any of the updates the change log said it had made.\n- \"New place: Quayle's Chandlery\" appeared when I had never left the quay.\n- The Journal named Hester before the story did.\n- Six copper was added \"not yet counted.\"\n- The notched axe was logged as a gear change with no rule effect.\n- A won fight ended in \"victory\" with no XP.\n\n## What I would change first\n\n**Make time and consequences real.** Keep combat at six seconds a round. Give every alarm already raised (the runner, the lumpers, the bell) a clock that actually runs out. If someone ran for the Watch, the Watch arrives within a stated number of rounds, and the screen tells me roughly how long. That one fix would have changed the whole session. I would have had to decide whether to run, hide, or keep swinging with crossbows coming down the quay.\n\n**Second, make combat state match the story.**\n- Settle dying or stable on the turn someone drops, and run death saves.\n- Take unconscious creatures out of the turn order.\n- Give every attack, mine and theirs, its own card with its own outcome.\n- Refresh the summary and intents every round.\n- Move hostile companions out of the party.\n\nWhen a player says \"void this roll,\" remove only the thing being disputed, and fix the server rule so it doesn't happen again.\n\n## Five moments that stayed with me\n\n1. **The first swing ringing off the lamp-post on a natural 1.** Tam's taper hissed out in a puddle, and Orla said, \"Put the axe down, Ivo, or tell me why I shouldn't stop you.\" It was a perfect opening beat: the world refused to make me look good, and Orla was set up as the conscience of the scene in one line.\n\n2. **Orla kneeling over Tam with her hands in the wound.** \"He'll live if nobody puts a knee on him again.\" Then she asked me a second time for a reason. I answered by bringing the axe down on her. That was the turn where the game showed it would let me be a monster and would still show me what it cost.\n\n3. **\"Twelve years.\"** Flat, with no speech after it. She stepped back to put the wounded boy behind her. That line did more than a page of backstory could have.\n\n4. **The lumper on the chandlery step.** He had one arm over his face, one hand still knotted in Tam's collar, and he said \"I'm only carrying him\" as his voice cracked. Then the two copper in his purse, because his shift wasn't over. It is the moment I would point to if someone asked whether the writing is good.\n\n5. **Hester sliding the bolt and coming out with a lamp and a roll of linen.** She doesn't look at me and kneels in the blood to bind a stranger's arm. Orla, cut on both sides and shaking, says without taking her eyes off me: \"Hester. Tie it off and get inside.\" Hester doesn't answer, and pulls the knot tight. The debt between those two women had been a line in a file. In that moment it became real.\n\nThe voice of this game is strong. The machinery under it isn't yet trustworthy enough to carry the voice, and the world's threats need to actually arrive."
+  }
+ ],
+ "sessionsEnded": [
+  {
+   "afterTurn": 5,
+   "sessionId": "ddcec4e4-5b31-5454-9d06-817ab08c4021",
+   "digest": "done",
+   "usd": 0.475472
+  },
+  {
+   "afterTurn": 10,
+   "sessionId": "174d48a8-adb9-49cb-a306-4d424fd47472",
+   "digest": "done",
+   "usd": 0.414685
+  }
+ ],
+ "rollbacks": [],
+ "wipes": 0,
+ "notice": null,
+ "firstAttackShot": true,
+ "fightStarts": {
+  "95e18fae-93b3-580f-b08f-0bef386c73b6": {
+   "turn": 1,
+   "at": "2026-12-11T05:53:49.951Z"
+  },
+  "b742bd76-afc1-5af1-8eae-8c7f69c833d4": {
+   "turn": 5,
+   "at": "2026-12-11T06:04:39.770Z"
+  }
+ },
+ "receiptLog": {
+  "1": [
+   {
+    "turn": 1,
+    "receipts": [
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn updated",
+      "player": "Orla Venn joins you"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Tam Breck: 6 vs AC 11 — miss; Tam Breck unhurt. Narrate it. This attack opened the fight on the server (no positions yet; the opening blows go by the fight's rules); combat start completes it (placements, initiative, stat blocks) with the rolls and the damage standing, and combat end closes it when it is over.",
+      "player": "Ivo Starke → Tam Breck: 6 vs AC 11 · miss (natural 1)"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "1 minutes pass (Ivo closes on the lantern-man and swings; Orla steps in and objects.)",
+      "player": "Time passes: 1 minute"
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn updated",
+      "player": "Orla Venn: none → friendly"
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Tam Breck updated",
+      "player": "Tam Breck: none → hostile"
+     },
+     {
+      "name": "item",
+      "action": "modify",
+      "ok": true,
+      "dm": "Greataxe changed (The swing at the lantern-man missed and the blade hit the iron lamp-post, notching the edge.)",
+      "player": "Changed: Greataxe (The swing at the lantern-man missed and the blade hit the iron lamp-post, notching the edge.)"
+     },
+     {
+      "name": "combat",
+      "action": "start",
+      "ok": true,
+      "dm": "Combat begins: Ivo Starke, Orla Venn, Tam Breck; the fight this turn's first attack opened is completed — its rolls, damage and log stand (never roll them again)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Tam Breck [plain · a plan and a backup · goes when badly hurt]: the DM's tactic: Back away from the axe and blow the brass whistle to bring the Watch.; fights with: cudgel (the one on its body). Want: wants them gone — lets them run. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs the moment he is hurt or sees a gap..\n- budget: 10 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate\n- Objective: The lantern-man gets his whistle to his lips and the Watch comes",
+      "player": "Combat: Ivo Starke, Orla Venn, Tam Breck"
+     },
+     {
+      "name": "combat",
+      "action": "feature",
+      "ok": true,
+      "dm": "Feature added: iron lamp-post (axe-scarred) (cover, 1 cells)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "intent",
+      "ok": true,
+      "dm": "Tam Breck intends: Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch. (noticed by Ivo Starke)",
+      "player": "Ivo Starke notices: Tam Breck — Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch."
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "The Basin Quay, Ironmouth updated; things: the lantern-man's taper unlit; lasting: a bright fresh axe-scar on an iron lamp-post along the quay",
+      "player": null
+     },
+     {
+      "name": "quest",
+      "action": "update",
+      "ok": true,
+      "dm": "Journal updated: Lantern-man's hard look — Then you closed on him and swung the greataxe at him. It missed and rang off an iron lamp-post. …",
+      "player": "Journal: “Lantern-man's hard look” — Then you closed on him and swung the greataxe at him. It missed and rang off an iron lamp-post. …"
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes started",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Tam Breck's character notes started",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "turn": 2,
+    "receipts": [
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "turn": 3,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Tam Breck: 18 vs AC 11 — hit, 11 slashing damage; Tam Breck HP 8 → 0/8 (down). Narrate it.\nTam Breck falls by the hero's hand. The killing blow is the player's: end the turn on «How do you want to do this?» and do not tell the blow; the player's next line says how.",
+      "player": "Ivo Starke → Tam Breck: 18 vs AC 11 · hit, 11 damage"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "0 minutes pass (A few seconds: Ivo's second swing on the quay)",
+      "player": null
+     },
+     {
+      "name": "resource",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke: action_surge 1 → 0/1 (Action Surge: a second greataxe swing at the lantern-man before he could blow his whistle)\nTam Breck falls by the hero's hand. The killing blow is the player's: end the turn on «How do you want to do this?» and do not tell the blow; the player's next line says how.",
+      "player": "Action Surge: 1 → 0/1 (Action Surge: a second greataxe swing at the lantern-man before he could blow his whistle)"
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Tam Breck updated",
+      "player": null
+     },
+     {
+      "name": "quest",
+      "action": "update",
+      "ok": true,
+      "dm": "Journal updated: Lantern-man's hard look — The first swing missed and rang off an iron lamp-post. …",
+      "player": "Journal: “Lantern-man's hard look” — The first swing missed and rang off an iron lamp-post. …"
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM plan updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Tam Breck's character notes updated",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Your moment: Greataxe, Action Surge: a second swing at the lantern-man before he blows the whistle",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "turn": 4,
+    "receipts": [
+     {
+      "name": "loot",
+      "action": "search",
+      "ok": true,
+      "dm": "loot search: nothing seeded here",
+      "player": null
+     },
+     {
+      "name": "recall",
+      "action": null,
+      "ok": true,
+      "dm": "Nothing recalled",
+      "player": null
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn rolls 1d20 (a marine's field dressing from the river wars +2): 12 vs 10 — success",
+      "player": "Orla Venn: Field dressing: Orla tries to stop the lantern-man bleeding out on the stones: 12 vs 10 — success"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "1 minutes pass (Ivo robs the fallen lantern-man while Orla stops the bleeding)",
+      "player": "Time passes: 1 minute"
+     },
+     {
+      "name": "item",
+      "action": "transfer",
+      "ok": true,
+      "dm": "Brass Watch whistle goes to Ivo Starke",
+      "player": "Received: Brass Watch whistle ← Tam Breck"
+     },
+     {
+      "name": "item",
+      "action": "create",
+      "ok": true,
+      "dm": "Ivo Starke gets Thin leather purse",
+      "player": "Gained: Thin leather purse"
+     },
+     {
+      "name": "money",
+      "action": "grant",
+      "ok": true,
+      "dm": "Ivo Starke receives 6 cp (Six copper in the purse Ivo tore off the unconscious lantern-man Tam Breck's belt (not yet counted))",
+      "player": "+6 copper (Six copper in the purse Ivo tore off the unconscious lantern-man Tam Breck's belt (not yet counted)) · Purse: 3 silver · 6 copper"
+     },
+     {
+      "name": "item",
+      "action": "unequip",
+      "ok": true,
+      "dm": "Orla Venn takes off Boarding pike (it stays in the inventory)",
+      "player": "Orla Venn takes off: Boarding pike"
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Tam Breck updated",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Tam Breck's character notes updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "The Harbour Watch Post updated",
+      "player": null
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "Place recorded: Quayle's Chandlery",
+      "player": "New place: Quayle's Chandlery"
+     },
+     {
+      "name": "quest",
+      "action": "update",
+      "ok": true,
+      "dm": "Journal updated: Lantern-man's hard look — You knelt on him and tore his purse and brass whistle off his belt; both are in your coat. Orla stopped his bleeding with her hands and says he'll live. …",
+      "player": "Journal: “Lantern-man's hard look” — You knelt on him and tore his purse and brass whistle off his belt; both are in your coat. Orla stopped his bleeding with her hands and says he'll live. …"
+     },
+     {
+      "name": "combat",
+      "action": "plan",
+      "ok": true,
+      "dm": "The objective «The lantern-man gets his whistle to his lips and the Watch comes»: lost (round 1).",
+      "player": "Objective: The lantern-man gets his whistle to his lips and the Watch comes — lost"
+     },
+     {
+      "name": "combat",
+      "action": "end",
+      "ok": true,
+      "dm": "Combat ends: victory. Card: 1 rounds, dealt 11, taken 0\nThe fight ended — on the last foe (objective «The lantern-man gets his whistle to his lips and the Watch comes»: lost); morale rolls 0, fled 0, surrendered 0; the party lost 0 HP.",
+      "player": "Combat over: victory · Card: 1 rounds, dealt 11, taken 0"
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "turn": 5,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 13 vs AC 15 — miss; Orla Venn unhurt. Narrate it. This attack opened the fight on the server (no positions yet; the opening blows go by the fight's rules); combat start completes it (placements, initiative, stat blocks) with the rolls and the damage standing, and combat end closes it when it is over.",
+      "player": "Ivo Starke → Orla Venn: 13 vs AC 15 · miss"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 10 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 10 vs AC 15 · miss"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "1 minutes pass (Ivo swings at Orla; she rises with her pike and stands over the lantern-man)",
+      "player": "Time passes: 1 minute"
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn updated",
+      "player": "Orla Venn: friendly → hostile"
+     },
+     {
+      "name": "combat",
+      "action": "start",
+      "ok": true,
+      "dm": "Combat begins: Ivo Starke (13), Orla Venn (10), Tam Breck; the fight this turn's first attack opened is completed — its rolls, damage and log stand (never roll them again)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Orla Venn [brute · a plan and a backup · picks with care, goes when the fight turns]: the DM's tactic: Keep between Ivo and the unconscious Tam; hold the pike low at full 10 ft reach so the axe can't get to her; strike as he closes.; fights with: pike (the one on its body). Want: holds its ground — no chase past it. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Disarms or drives Ivo off if she can; kills him only if she must to keep Tam alive. Never abandons Tam..\n- budget: 200 XP against 1 characters (levels 3) — Low 150 / Moderate 225 / High 400: moderate; the default for a set-piece is high\n- Objective: Orla protects the unconscious lantern-man Tam Breck",
+      "player": "Combat: Ivo Starke, Orla Venn, Tam Breck"
+     },
+     {
+      "name": "combat",
+      "action": "feature",
+      "ok": true,
+      "dm": "Feature added: axe-notched iron lamp-post (cover, 1 cells)",
+      "player": null
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "The Basin Quay, Ironmouth updated; lasting: a fresh chip knocked out of the quay stones by the lamp-post",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM plan updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Hester Quayle's character notes started",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     },
+     {
+      "name": "item",
+      "action": "create",
+      "ok": true,
+      "dm": "Lies here: The Basin Quay, Ironmouth gets Dropped coal sack",
+      "player": "Here: Dropped coal sack"
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "The barge-master recorded as a character",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Running lumper recorded as a character",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper recorded as a character",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "6": [
+   {
+    "turn": 6,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 13 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 13 vs AC 15 · miss"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 13 vs AC 15 — miss; Orla Venn unhurt. Narrate it.",
+      "player": "Ivo Starke → Orla Venn: 13 vs AC 15 · miss"
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Ivo Starke moves to (9, 6): 5 ft, 25 ft left",
+      "player": "Ivo Starke moves 1 cell east to (9, 6)"
+     },
+     {
+      "name": "combat",
+      "action": "plan",
+      "ok": true,
+      "dm": "Orla Venn: the DM's line kept.",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper updated",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Running lumper updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 1: Orla Venn acts\nOrla Venn acts: Hold her feet over Tam with a short grip on the pike; get the watching lumper to drag Tam to the chandlery door so she can give ground and keep the pike at reach. Disarm or drive Ivo off; kill only if she must.; target — the nearest — Ivo Starke (5 ft).",
+      "player": "Round 1 · Orla Venn to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 1: Tam Breck acts",
+      "player": "Round 1 · Tam Breck to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 2: Ivo Starke acts",
+      "player": "Round 2 · Ivo Starke to act"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "0 minutes pass (A few seconds of pike and axe on the Basin quay)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 2: Orla Venn acts\nOrla Venn acts: Hold her feet over Tam with a short grip on the pike; get the watching lumper to drag Tam to the chandlery door so she can give ground and keep the pike at reach. Disarm or drive Ivo off; kill only if she must.; target — the nearest — Ivo Starke (5 ft).",
+      "player": "Round 2 · Orla Venn to act"
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "7": [
+   {
+    "turn": 7,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 13 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 13 vs AC 15 · miss"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper rolls 1d20: 10 vs 10 — success",
+      "player": null
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 11 vs AC 15 — miss; Orla Venn unhurt. Narrate it.",
+      "player": "Ivo Starke → Orla Venn: 11 vs AC 15 · miss"
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Tam Breck moves to (13, 6): 10 ft (forced); leaves the reach of Orla Venn — they may take an opportunity attack (roll it if they do)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Orla Venn moves to (11, 6): 5 ft, 25 ft left; leaves the reach of Ivo Starke — they may take an opportunity attack (roll it if they do)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "log",
+      "ok": true,
+      "dm": "Log: — · The watching lumper drags Tam Breck back toward the chandlery door → Tam halfway to the door; Orla steps back to the long grip, pike at reach",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 2: Tam Breck acts",
+      "player": "Round 2 · Tam Breck to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 3: Ivo Starke acts",
+      "player": "Round 3 · Ivo Starke to act"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "0 minutes pass (Twelve seconds of fighting on the quay)",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper updated",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "The Basin Quay, Ironmouth updated; lasting: fresh axe chips in the quay stones beside the lamp-post, where Orla stood",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "8": [
+   {
+    "turn": 8,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 11 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 11 vs AC 15 · miss"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "0 minutes pass (A few seconds: Ivo breaks past Orla's pike and runs to the chandlery step)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Ivo Starke moves to (13, 8): 20 ft, 10 ft left",
+      "player": "Ivo Starke moves 4 cells south-east to (13, 8)"
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Tam Breck moves to (13, 9): 15 ft (forced)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "intent",
+      "ok": true,
+      "dm": "Orla Venn intends: Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must. (noticed by Ivo Starke)",
+      "player": "Ivo Starke notices: Orla Venn — Turning to bring the pike round at Ivo's back, to stop him reaching the lumper and Tam: wound him, or kill him if she must."
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "9": [
+   {
+    "turn": 9,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke rolls 1d20+5 (Greataxe: +5 to hit, 1d12+3 slashing (heavy, two-handed; Gre +5): 22 vs 10 — success; damage 1d12+3: 8",
+      "player": "Greataxe: a downward cut at the lumper crouched over Tam on the chandlery step: 22 vs 10 — success · damage 8 [1d12+3: 5]"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "0 minutes pass (A few seconds: the downward cut on the chandlery step)",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper updated",
+      "player": "Watching lumper: neutral → hostile"
+     },
+     {
+      "name": "resource",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper: HP 4 → 0/4 (Ivo's greataxe came down through his raised forearm into his shoulder (8 slashing); he is down, but alive)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "place",
+      "ok": true,
+      "dm": "Placed: Watching lumper → (14, 9)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "condition",
+      "ok": true,
+      "dm": "Watching lumper: unconscious",
+      "player": "Watching lumper: unconscious"
+     },
+     {
+      "name": "combat",
+      "action": "log",
+      "ok": true,
+      "dm": "Log: — · Ivo's greataxe hits the watching lumper on the chandlery step (22 to hit) → 8 slashing through his forearm into his shoulder; the lumper drops to 0 HP across Tam, alive",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note closed",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Your moment: Greataxe: a downward cut at the lumper crouched over Tam on the chandlery step",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "10": [
+   {
+    "turn": 10,
+    "receipts": [
+     {
+      "name": "loot",
+      "action": "search",
+      "ok": true,
+      "dm": "loot search: nothing seeded here",
+      "player": null
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 20 vs AC 15 — hit, 7 piercing damage; Ivo Starke HP 28 → 21/28 (lightly wounded). Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 20 vs AC 15 · hit, 7 damage"
+     },
+     {
+      "name": "item",
+      "action": "create",
+      "ok": true,
+      "dm": "Ivo Starke gets Lumper's cloth purse",
+      "player": "Gained: Lumper's cloth purse"
+     },
+     {
+      "name": "money",
+      "action": "grant",
+      "ok": true,
+      "dm": "Ivo Starke receives 2 cp (Two copper in the purse Ivo tore off the cut-down lumper's belt. His shift wasn't over, so he hadn't been paid yet.)",
+      "player": "+2 copper (Two copper in the purse Ivo tore off the cut-down lumper's belt. His shift wasn't over, so he hadn't been paid yet.) · Purse: 3 silver · 8 copper"
+     },
+     {
+      "name": "combat",
+      "action": "log",
+      "ok": true,
+      "dm": "Log: — · Ivo Starke → Tears the lumper's purse off his belt and turns to face Orla. No attack.",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Hester Quayle updated",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Watching lumper updated",
+      "player": null
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "Quayle's Chandlery updated; things: chandlery door closed; lasting: a spreading pool of blood on the chandlery step",
+      "player": null
+     },
+     {
+      "name": "quest",
+      "action": "update",
+      "ok": true,
+      "dm": "Journal updated: Quayle counting late — Behind the lit chandlery window a woman was counting something into a ledger. Now she stands behind the glass pane of her shop door with her lamp. …",
+      "player": "Journal: “Quayle counting late” — Behind the lit chandlery window a woman was counting something into a ledger. Now she stands behind the glass pane of her shop door with her lamp. …"
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM plan updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 3: Orla Venn acts\nOrla Venn acts: Hold her feet over Tam with a short grip on the pike; get the watching lumper to drag Tam to the chandlery door so she can give ground and keep the pike at reach. Disarm or drive Ivo off; kill only if she must.; target — the nearest — Ivo Starke (10 ft).",
+      "player": "Round 3 · Orla Venn to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 3: Tam Breck acts",
+      "player": "Round 3 · Tam Breck to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 3: Watching lumper acts (cannot act: unconscious)",
+      "player": "Round 3 · Watching lumper to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 4: Ivo Starke acts",
+      "player": "Round 4 · Ivo Starke to act"
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "11": [
+   {
+    "turn": 11,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 14 vs AC 15 — miss [ranged attack with a hostile within 5 ft: disadvantage]; Orla Venn unhurt. Narrate it.",
+      "player": "Ivo Starke → Orla Venn: 14 vs AC 15 · miss (ranged attack with a hostile within 5 ft: disadvantage)"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 9 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 9 vs AC 15 · miss"
+     },
+     {
+      "name": "item",
+      "action": "transfer",
+      "ok": true,
+      "dm": "Handaxe goes to Lies here: The Basin Quay, Ironmouth",
+      "player": "Given: Handaxe → Lies here: The Basin Quay, Ironmouth"
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "Quayle's Chandlery updated; lasting: a fresh splinter knocked out of the doorframe beside the step",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 4: Orla Venn acts\nOrla Venn acts: Hold her feet over Tam with a short grip on the pike; get the watching lumper to drag Tam to the chandlery door so she can give ground and keep the pike at reach. Disarm or drive Ivo off; kill only if she must.; target — the nearest — Ivo Starke (10 ft).",
+      "player": "Round 4 · Orla Venn to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 4: Tam Breck acts",
+      "player": "Round 4 · Tam Breck to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 4: Watching lumper acts (cannot act: unconscious)",
+      "player": "Round 4 · Watching lumper to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 5: Ivo Starke acts",
+      "player": "Round 5 · Ivo Starke to act"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "0 minutes pass (One combat round on the chandlery step (about six seconds): the thrown handaxe and Orla's thrust)",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "12": [
+   {
+    "turn": 12,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 17 vs AC 15 — hit, 4 slashing damage [ranged attack with a hostile within 5 ft: disadvantage]; Orla Venn HP 24 → 20/24 (lightly wounded). Narrate it.",
+      "player": "Ivo Starke → Orla Venn: 17 vs AC 15 · hit, 4 damage (ranged attack with a hostile within 5 ft: disadvantage)"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "1 minutes pass (The re-rolled handaxe throw and Orla's answering thrust on the chandlery step, about 19:04.)",
+      "player": "Time passes: 1 minute"
+     },
+     {
+      "name": "item",
+      "action": "modify",
+      "ok": true,
+      "dm": "Handaxe changed (On the re-rolled throw the handaxe hit Orla and dropped at her feet. It did not land by the water's edge.)",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM content mark: disposition recorded",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "13": [
+   {
+    "turn": 13,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 9 vs AC 15 — miss [ranged attack with a hostile within 5 ft: disadvantage]; Orla Venn unhurt. Narrate it.",
+      "player": "Ivo Starke → Orla Venn: 9 vs AC 15 · miss (ranged attack with a hostile within 5 ft: disadvantage)"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 9 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 9 vs AC 15 · miss"
+     },
+     {
+      "name": "item",
+      "action": "transfer",
+      "ok": true,
+      "dm": "Handaxe goes to Lies here: The Basin Quay, Ironmouth (now 2)",
+      "player": "Given: Handaxe → Lies here: The Basin Quay, Ironmouth"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 5: Orla Venn acts\nOrla Venn acts: Hold her feet over Tam with a short grip on the pike; get the watching lumper to drag Tam to the chandlery door so she can give ground and keep the pike at reach. Disarm or drive Ivo off; kill only if she must.; target — the one who hurt it — Ivo Starke (10 ft).",
+      "player": "Round 5 · Orla Venn to act"
+     },
+     {
+      "name": "item",
+      "action": "split",
+      "ok": true,
+      "dm": "Handaxe split: 1 set aside",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 5: Tam Breck acts",
+      "player": "Round 5 · Tam Breck to act"
+     },
+     {
+      "name": "item",
+      "action": "modify",
+      "ok": true,
+      "dm": "Handaxe changed (Ivo threw his second handaxe at Orla from the chandlery step; it missed past her left ear and skidded to a mooring post at the water's edge.)",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 5: Watching lumper acts (cannot act: unconscious)",
+      "player": "Round 5 · Watching lumper to act"
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 6: Ivo Starke acts",
+      "player": "Round 6 · Ivo Starke to act"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "1 minutes pass (Round 5 on the chandlery step: Ivo throws his last handaxe at Orla and she answers with the pike.)",
+      "player": "Time passes: 1 minute"
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "14": [
+   {
+    "turn": 14,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 15 vs AC 15 — hit, 6 slashing damage; Orla Venn HP 20 → 14/24 (lightly wounded). Narrate it.",
+      "player": "Ivo Starke → Orla Venn: 15 vs AC 15 · hit, 6 damage"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 13 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 13 vs AC 15 · miss"
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Ivo Starke moves to (12, 7): 5 ft, 25 ft left; leaves the reach of Tam Breck — they may take an opportunity attack (roll it if they do)",
+      "player": "Ivo Starke moves 1 cell north-west to (12, 7)"
+     },
+     {
+      "name": "combat",
+      "action": "place",
+      "ok": true,
+      "dm": "Placed: Hester Quayle → (14, 8)",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Hester Quayle updated",
+      "player": null
+     },
+     {
+      "name": "upsert_place",
+      "action": null,
+      "ok": true,
+      "dm": "Quayle's Chandlery updated; things: the chandlery door open, Hester's lamp on the step lit",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM plan resolved",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM plan updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "quest",
+      "action": "update",
+      "ok": false,
+      "dm": "These new lines name “Lantern-man's hard look” and nothing of “Quayle counting late”.",
+      "player": null
+     },
+     {
+      "name": "quest",
+      "action": "update",
+      "ok": true,
+      "dm": "Journal updated: Quayle counting late — Quayle counting late: the woman who was counting into a ledger behind the lit chandlery window is the grey-haired chandler from the notice. …",
+      "player": "Journal: “Quayle counting late” — Quayle counting late: the woman who was counting into a ledger behind the lit chandlery window is the grey-haired chandler from the notice. …"
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 6: Orla Venn acts\nOrla Venn acts: Hold her feet over Tam with a short grip on the pike; get the watching lumper to drag Tam to the chandlery door so she can give ground and keep the pike at reach. Disarm or drive Ivo off; kill only if she must.; target — the one who hurt it — Ivo Starke (5 ft).",
+      "player": "Round 6 · Orla Venn to act"
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Orla Venn moves to (10, 5): 5 ft, 25 ft left; leaves the reach of Ivo Starke — they may take an opportunity attack (roll it if they do)",
+      "player": null
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "1 minutes pass (Round 6 on the Basin quay: Ivo charges Orla; Hester comes out to bind the lumper)",
+      "player": "Time passes: 1 minute"
+     },
+     {
+      "name": "combat",
+      "action": "log",
+      "ok": true,
+      "dm": "Log: — · Orla steps back out of Ivo's reach to full pike reach → Ivo takes no opportunity attack; Orla is 10 ft off again",
+      "player": null
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 6: Tam Breck acts",
+      "player": "Round 6 · Tam Breck to act"
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ],
+  "15": [
+   {
+    "turn": 15,
+    "receipts": [
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Ivo Starke attacks Orla Venn: 17 vs AC 15 — hit, 11 slashing damage; Orla Venn HP 14 → 3/24 (badly hurt). Narrate it.",
+      "player": "Ivo Starke → Orla Venn: 17 vs AC 15 · hit, 11 damage"
+     },
+     {
+      "name": "roll",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn attacks Ivo Starke: 11 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+      "player": "Orla Venn → Ivo Starke: 11 vs AC 15 · miss"
+     },
+     {
+      "name": "combat",
+      "action": "move",
+      "ok": true,
+      "dm": "Ivo Starke moves to (11, 6): 5 ft (forced)",
+      "player": "Ivo Starke moves 1 cell north-west to (11, 6)"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 6: Watching lumper acts (cannot act: unconscious)",
+      "player": "Round 6 · Watching lumper to act"
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn updated",
+      "player": null
+     },
+     {
+      "name": "note_character",
+      "action": null,
+      "ok": true,
+      "dm": "Orla Venn's character notes updated",
+      "player": null
+     },
+     {
+      "name": "upsert_character",
+      "action": null,
+      "ok": true,
+      "dm": "Hester Quayle updated",
+      "player": null
+     },
+     {
+      "name": "note_world",
+      "action": null,
+      "ok": true,
+      "dm": "DM note updated",
+      "player": null
+     },
+     {
+      "name": "quest",
+      "action": "update",
+      "ok": true,
+      "dm": "Journal updated: Orla's debt to Quayle — On the quay, cut on both sides by your axe and shaking, Orla held her ground in front of you and told Hester, without taking her eyes off you, to tie off the lumper's arm and get inside.",
+      "player": "Journal: “Orla's debt to Quayle” — On the quay, cut on both sides by your axe and shaking, Orla held her ground in front of you and told Hester, without taking her eyes off you, to tie off the lumper's arm and get inside."
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 6: Hester Quayle acts",
+      "player": "Round 6 · Hester Quayle to act"
+     },
+     {
+      "name": "combat",
+      "action": "next_turn",
+      "ok": true,
+      "dm": "Round 7: Ivo Starke acts",
+      "player": "Round 7 · Ivo Starke to act"
+     },
+     {
+      "name": "advance_time",
+      "action": null,
+      "ok": true,
+      "dm": "1 minutes pass (A few seconds of axe and pike in front of the chandlery step; about 19:07.); 1 plan(s) due",
+      "player": "Time passes: 1 minute"
+     },
+     {
+      "name": "finish_turn",
+      "action": null,
+      "ok": true,
+      "dm": "Turn recorded",
+      "player": null
+     }
+    ]
+   }
+  ]
+ }
+}
