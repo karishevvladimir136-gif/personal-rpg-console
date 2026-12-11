@@ -1,5 +1,5 @@
 // FIGHT_FEEL_1 Part 2 item 4: morale by event, never by HP alone. The leader down, heavy damage in one turn (≥ half of
-// max), the aim lost, half the band fallen → a WIS save on the server (DC 10, 15 for the disciplined; the mindless and
+// max), down to half its hit points (MERGE_ROUND_4 item 3, once a fight), the aim lost, half the band fallen → a WIS save on the server (DC 10, 15 for the disciplined; the mindless and
 // the fanatic never roll). A failure breaks the creature for a turn; how it breaks follows its contour and its hit
 // points (Ammann's goblins: 1–2 HP flee, 3–4 withdraw and stalk, caught — surrender; the Angry GM's keywords: flee,
 // retreat, surrender, call for help). The DM may set a foe's breaking point in its stat block (`breaks`), or overrule a
@@ -35,8 +35,8 @@ export function moraleResponse(contour: Contour, s: { hp: number; max: number; c
 }
 
 export const EVENT_WORD: Record<"en" | "ru", Record<MoraleEvent, string>> = {
-  en: { leader: "the leader is down", heavy: "a heavy blow, half its HP in one turn", aim: "its aim is lost", half: "half the band has fallen", dm: "the DM's event" },
-  ru: { leader: "вожак пал", heavy: "тяжёлый удар, половина хитов за ход", aim: "его цель потеряна", half: "пала половина отряда", dm: "событие ведущего" },
+  en: { leader: "the leader is down", heavy: "a heavy blow, half its HP in one turn", aim: "its aim is lost", half: "half the band has fallen", dm: "the DM's event", bloodied: "down to half its hit points" },
+  ru: { leader: "вожак пал", heavy: "тяжёлый удар, половина хитов за ход", aim: "его цель потеряна", half: "пала половина отряда", dm: "событие ведущего", bloodied: "осталась половина хитов" },
 };
 export const RESPONSE_WORD: Record<"en" | "ru", Record<MoraleResponse, string>> = {
   en: { flee: "flees", withdraw: "withdraws, to stalk the one who hurt it", surrender: "surrenders and grovels", call: "calls for help (the alarm: the second group is on its way)", hide: "hides, to ambush later" },

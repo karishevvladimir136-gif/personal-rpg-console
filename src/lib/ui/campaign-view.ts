@@ -363,7 +363,9 @@ export function partyOf(data: CampaignSnapshot, play?: PlaySnapshot | null): Par
   const present = new Set(play?.configuration?.presentEntityIds ?? []);
   const known = play?.configuration !== null && play?.configuration !== undefined;
   return data.entities
-    .filter((row) => row.kind === "companion")
+    // MERGE_ROUND_4 item 5: a companion who turned on the hero is out of the party (the Party screen lists her among the
+    // people nearby, marked «turned»; the council never offers her a talk aside)
+    .filter((row) => row.kind === "companion" && !profileOf(row).turned)
     .map((entity) => ({ entity, present: known ? present.has(entity.id) : true }))
     .sort((a, b) => Number(b.present) - Number(a.present) || a.entity.name.localeCompare(b.entity.name));
 }
@@ -441,7 +443,7 @@ export function journalOf(data: CampaignSnapshot) {
 
 export const profileOf = (entity: Entity): PublicProfile => (entity.public_profile && typeof entity.public_profile === "object" ? entity.public_profile : {});
 
-export type CodexGroup = { id: "allies" | "family" | "ally" | "murky" | "neutral" | "foe" | "known"; title: string; entries: Entity[] };
+export type CodexGroup = { id: "allies" | "turned" | "family" | "ally" | "murky" | "neutral" | "foe" | "known"; title: string; entries: Entity[] };
 /** Only records the player can see, grouped by the hero's known relation (UI_DATA_NEEDS #7). */
 export function codexOf(data: CampaignSnapshot, query: string, lang: Lang): CodexGroup[] {
   const needle = query.trim().toLocaleLowerCase();
@@ -453,7 +455,9 @@ export function codexOf(data: CampaignSnapshot, query: string, lang: Lang): Code
     ({ id, title, entries: npcs.filter(filter).sort(byName) });
   const relation = (row: Entity) => profileOf(row).relation?.group ?? null;
   const groups: CodexGroup[] = [
-    { id: "allies", title: pick(lang, "Спутники", "Companions"), entries: data.entities.filter((row) => row.kind === "companion" && !profileOf(row).unmet && match(row)).sort(byName) },
+    { id: "allies", title: pick(lang, "Спутники", "Companions"), entries: data.entities.filter((row) => row.kind === "companion" && !profileOf(row).unmet && !profileOf(row).turned && match(row)).sort(byName) },
+    // MERGE_ROUND_4 item 5: a companion who turned is no longer listed as one
+    { id: "turned", title: pick(lang, "Обернулись против героя", "Turned against the hero"), entries: data.entities.filter((row) => row.kind === "companion" && !!profileOf(row).turned && match(row)).sort(byName) },
     group("family", pick(lang, "Семья и свои", "Family"), (row) => relation(row) === "family"),
     group("ally", pick(lang, "Союзники", "Allies"), (row) => relation(row) === "ally"),
     group("murky", pick(lang, "Мутные", "Murky"), (row) => relation(row) === "murky"),

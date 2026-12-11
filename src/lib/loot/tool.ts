@@ -14,6 +14,7 @@ import type { Level } from "../live2d/dungeon/level.ts";
 import { parseSeedAnswer } from "./seed.ts";
 import type { SlotSpec } from "./slots.ts";
 import { checkSeed, PROTECTED } from "./validate.ts";
+import { bodyThings, type BodyState } from "./bodies.ts";
 
 export { LOOT_ACTIONS, LOOT_TOOL } from "./tool-schema.ts";
 
@@ -23,7 +24,9 @@ type ItemResult = { ok: boolean; value?: unknown; player?: string | null; summar
 /** The few things of the turn's shadow state the tool reads. */
 export type LootShadow = {
   snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; name: string; detail?: unknown }[];
-    entities: readonly { id: string; name: string; kind?: string; stats?: Record<string, number> | null }[] };
+    entities: readonly { id: string; name: string; kind?: string; stats?: Record<string, number> | null }[];
+    /** MERGE_ROUND_4 item 2: what a body carries (the executor's shadow has them; a test's stand-in may not). */
+    items?: BodyState["snapshot"]["items"] };
   resolve(value: unknown, families: ("locations" | "entities")[], what: string): { id: string };
   partyIds(): string[];
 };
@@ -50,8 +53,9 @@ export function applyOps(ledger: Ledger, ops: readonly LootOp[]): Ledger {
 export function replayLoot(base: LootBase | null | undefined, receipts: readonly Receipt[]): Ledger {
   let ledger = (base ?? emptyLootBase()).ledger;
   for (const receipt of receipts) {
-    if (receipt.call.name !== "loot" || !receipt.result.ok) continue;
-    const ops = (receipt.result.value as { ops?: LootOp[] } | undefined)?.ops;
+    if (!receipt.result.ok) continue;
+    // MERGE_ROUND_4 item 2: a robbery written by hand (item, money) carries its ledger record as `lootOps`
+    const ops = receipt.call.name === "loot" ? (receipt.result.value as { ops?: LootOp[] } | undefined)?.ops : (receipt.result.value as { lootOps?: LootOp[] } | undefined)?.lootOps;
     if (Array.isArray(ops)) ledger = applyOps(ledger, ops);
   }
   return ledger;
@@ -124,10 +128,14 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       if (!here) fail("The party has no current place.");
       let pool = ledger.things.filter((row) => atPlace(row, here, parent));
       const foe = str(args.foe), node = str(args.node);
+      let body: LootThing[] = [];
       if (foe) {
         let ids = [foe];
         try { ids = [foe, shadow.resolve(foe, ["entities"], "foe").id]; } catch { /* a level's content key */ }
         pool = ledger.things.filter((row) => row.where.foe && (ids.includes(row.where.foe) || nameKey(row.where.label).startsWith(nameKey(foe))));
+        // MERGE_ROUND_4 item 2: a person's body carries what they hold — laid out as found things the first time it is searched
+        const person = ids.length > 1 ? ids[1] : null;
+        if (person && shadow.snapshot.items) body = bodyThings({ snapshot: { entities: shadow.snapshot.entities, items: shadow.snapshot.items }, partyIds: () => shadow.partyIds() }, person, pool, turn);
       } else if (node) pool = pool.filter((row) => row.where.node === node);
       // a foe's thing is on the body: a search of the room names the body; the body's own search (foe) lays it out
       const seeded = pool.filter((row) => row.status === "seeded");
@@ -137,6 +145,13 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       // 2b (i): a boss's or a hidden place's slot here left empty by the seeding is owed — the DM seeds it now
       const owed = foe ? [] : ledger.scopes.filter((row) => !row.closed && (row.placeId === here)).flatMap((row) => row.owedSlots).filter((row) => !node || row.node === node);
       const owing = owed.length ? ` Owed here: ${owed.map((row) => `the ${row.slot} slot at ${row.label}`).join(", ")} — loot seed it (slot ${owed[0].slot}${owed[0].node ? `, node ${owed[0].node}` : ""}) with a thing that changes something; the server sets its rarity.` : "";
+      if (body.length) {
+        const ops: LootOp[] = body.map((row) => ({ add: row }));
+        const onIt = [...body, ...pool.filter((row) => row.status === "found")];
+        const taken = pool.filter((row) => row.status === "taken").map((row) => row.name);
+        return { value: { action: "search", found: onIt.map((row) => show(row, null)), said: `On the body: ${onIt.map((row) => `${row.name} (${row.key})`).join(", ")} — narrate them in things; loot take hands one over.${taken.length ? ` Taken from it before: ${taken.join(", ")}.` : ""}`, ops },
+          summary: `loot search: ${onIt.length} on the body`, player: null };
+      }
       if (!open.length) {
         const done = pool.filter((row) => row.status !== "seeded").map((row) => row.name);
         return { value: { action: "search", found: [], said: `${done.length ? `Found here before: ${done.join(", ")}.` : bodies.length ? "Nothing else lies loose here." : "The ledger holds nothing here: improvise trimmings, or seed if the story needs a thing."}${owing}${onBody}`, ops: [] },
@@ -176,12 +191,16 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
         paid = doors.money({ action: "spend", currency: "gp", amount: thing.value, fromRef: holder, reason: ru ? `куплено: ${thing.name}` : `bought: ${thing.name}` });
         if (!paid.ok) fail(paid.reason ?? `${thing.name} costs ${thing.value} gp.`, "Haggle, trade or leave it on the shelf.");
       }
-      if (thing.coins) result = doors.money({ action: "grant", currency: thing.coins.currency, amount: thing.coins.amount, toRef: holder, reason: ru ? `найдено: ${thing.name}` : `found: ${thing.name}`, sourceRef: `loot:${thing.key}` });
+      // MERGE_ROUND_4 item 2: a body's own thing changes hands (the record it is), never a new one
+      const fromBody = thing.where.foe && thing.holderId === thing.where.foe && !shadow.partyIds().includes(thing.holderId) ? thing.holderId : null;
+      if (fromBody && thing.coins) result = doors.money({ action: "transfer", currency: thing.coins.currency, amount: thing.coins.amount, fromRef: fromBody, toRef: holder, reason: ru ? `с тела: ${thing.where.label}` : `off the body: ${thing.where.label}` });
+      else if (fromBody && thing.itemId) result = doors.item({ action: "transfer", itemRef: thing.itemId, ownerRef: holder });
+      else if (thing.coins) result = doors.money({ action: "grant", currency: thing.coins.currency, amount: thing.coins.amount, toRef: holder, reason: ru ? `найдено: ${thing.name}` : `found: ${thing.name}`, sourceRef: `loot:${thing.key}` });
       else result = doors.item(itemArgs({ ...thing, told }, holder, ru));
       if (!result.ok) fail(result.reason ?? `${thing.name} could not be given.`);
-      const itemId = (result.value as { id?: unknown } | undefined)?.id;
+      const itemId = fromBody ? thing.itemId : (result.value as { id?: unknown } | undefined)?.id;
       const ops: LootOp[] = [{ key: thing.key, set: { status: "taken", holderId: holder, told, foundTurn: thing.foundTurn ?? turn, ...(typeof itemId === "string" ? { itemId } : {}) } }];
-      return { value: { action: "take", taken: show(thing, fragment), holder: shadow.snapshot.entities.find((row) => row.id === holder)?.name ?? holder, ops,
+      return { value: { action: "take", taken: show(thing, fragment), ...(fromBody ? { fromBody, thing: thing.name } : {}), holder: shadow.snapshot.entities.find((row) => row.id === holder)?.name ?? holder, ops,
         said: `${thing.name} goes to ${shadow.snapshot.entities.find((row) => row.id === holder)?.name ?? "the holder"}${asleep(thing) ? `; its power sleeps (${thing.opens!.text})` : ""}.` },
         summary: `loot take: ${thing.name}${paid ? ` (bought, ${thing.value} gp)` : ""}`, player: [paid?.player, result.player].filter(Boolean).join("\n") || null };
     }

@@ -71,7 +71,9 @@ export function countsOf(name, place, encounter, state, log) {
     partyHpSpent: state.partyHp,
     fled: state.foes.filter((foe) => foe.morale.some((m) => m.response === "flee" || m.response === "withdraw" || m.response === "hide")).map((foe) => foe.name),
     surrendered: state.foes.filter((foe) => foe.morale.some((m) => m.response === "surrender")).map((foe) => foe.name),
-    looted: state.foes.filter((foe) => foe.looted.length).map((foe) => `${foe.name} → ${foe.looted.join(", ")}`),
+    // MERGE_ROUND_4 item 2: what the party took off a body counts too («Tam Breck's body → Brass Watch whistle, …»)
+    looted: [...state.foes.filter((foe) => foe.looted.length).map((foe) => `${foe.name} → ${foe.looted.join(", ")}`),
+      ...state.foes.filter((foe) => foe.robbed?.length).map((foe) => `${foe.name}'s body → ${foe.robbed.join(", ")}`)],
     telegraphs, telegraphAnswered: telegraphs.some((t) => t.answered),
     objective: state.objective ? `${state.objective.text}: ${state.objective.status}` : null,
     moraleRolls: morale.length, morale,

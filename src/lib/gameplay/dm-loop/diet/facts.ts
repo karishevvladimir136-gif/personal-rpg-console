@@ -4,6 +4,7 @@
 // date, so it cannot drift); the hero's purse; the hero's promises; where the party is and who is present. The DM is told
 // these are the table's facts and that a line contradicting them is wrong. The playtest's three complaints are its tests:
 // the fee «in four days» told as «the day after tomorrow» too early, the clock stuck after a rewind, the purse never seen.
+import { activeFightClock } from "../../../fight/context-part.ts";
 import type { RuntimeSource } from "../../server-contracts.ts";
 import type { Quest } from "../../../persistence/contracts.ts";
 import { walletLine, walletOfEntity } from "../../../inventory/model.ts";
@@ -43,8 +44,11 @@ export function factsTable(source: RuntimeSource, ru = false): string {
   const controlled = new Set(runtime.configuration?.controlledEntityIds ?? []);
   const present = (runtime.configuration?.presentEntityIds ?? []).filter((id) => id !== hero?.id).map(name).filter((n): n is string => !!n);
   const lines: string[] = [];
-  lines.push(ru ? `- Сейчас: день ${campaignDay(now, rests)}, ${hhmm(now)}${place ? `; место: ${place.name}${parent ? ` (${parent.name})` : ""}` : ""}.`
-    : `- Now: day ${campaignDay(now, rests)}, ${hhmm(now)}${place ? `; at ${place.name}${parent ? ` (${parent.name})` : ""}` : ""}.`);
+  // MERGE_ROUND_4 item 4: in a fight the time to the second (a round is 6 seconds)
+  const inFight = activeFightClock(source);
+  const clockText = inFight ?? hhmm(now);
+  lines.push(ru ? `- Сейчас: день ${campaignDay(now, rests)}, ${clockText}${place ? `; место: ${place.name}${parent ? ` (${parent.name})` : ""}` : ""}.`
+    : `- Now: day ${campaignDay(now, rests)}, ${clockText}${place ? `; at ${place.name}${parent ? ` (${parent.name})` : ""}` : ""}.`);
   if (present.length) lines.push(ru ? `- Рядом: ${present.join(", ")}.` : `- Present: ${present.join(", ")}.`);
   if (hero) lines.push(`- ${walletLine(walletOfEntity(hero), ru ? "ru" : "en")}.`);
   const open = snapshot.quests.filter((row) => row.campaign_id === snapshot.campaign.id && row.status === "open");

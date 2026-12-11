@@ -27,7 +27,7 @@ export function levelingBandInputOf(shadow: ShadowState, operationId: string): L
 
 /** combat start: the budget check. Returns the line and the receipt's value (null when leveling does not run or no foe has a
  * row); throws the refusal when the fight is deadly beyond the factor and not deliberate. */
-export function checkFightStart(shadow: ShadowState, args: Record<string, unknown>, ctx: ToolContext, input: { encounterId: string; locationId: string | null }):
+export function checkFightStart(shadow: ShadowState, args: Record<string, unknown>, ctx: ToolContext, input: { encounterId: string; locationId: string | null; opened?: boolean }):
   { line: string; value: JsonObject } | null {
   if (!levelingOn({ snapshot: shadow.snapshot, runtime: shadow.runtime })) return null;
   const party = new Set(shadow.partyIds());
@@ -47,7 +47,9 @@ export function checkFightStart(shadow: ShadowState, args: Record<string, unknow
   const band = fightBand({ party: shadow.partyIds().map((id) => shadow.entity(id)).filter((row): row is NonNullable<typeof row> => !!row), placeId: input.locationId,
     settlement: !!currentSettlement(shadow.snapshot), leveling: { record, places: shadow.snapshot.locations as LevelingBandInput["places"], earned: progress.earned } });
   const level = band.level;
-  const check = checkFight({ foes, bandLevel: level, partyLevel: progress.earned, partySize: party.size, deadlyFactor: band.deadlyFactor, deliberate: args.deliberate === true });
+  // MERGE_ROUND_4 item 1 (CHAOS_RUN_1, fight 1): a fight the hero's first attack already opened is rated and its foes kept
+  // for the end's XP like any other — never refused (the blows have landed), so `opened` stands for `deliberate` there.
+  const check = checkFight({ foes, bandLevel: level, partyLevel: progress.earned, partySize: party.size, deadlyFactor: band.deadlyFactor, deliberate: args.deliberate === true || input.opened === true });
   if (check.refused) { const refusal = refusalOf(check, record.deadlyFactor); throw new ToolReject(refusal.reason, refusal.hint); }
   const line = `${fightLine(check)}${held ? "" : " (No band at this place: the party's level stands in for it.)"}`;
   if (check.counted.length) {
@@ -55,7 +57,7 @@ export function checkFightStart(shadow: ShadowState, args: Record<string, unknow
     writeRecord(shadow, record);
   }
   return { line, value: { xp: check.xp, counted: check.counted.length, rating: check.rating, bandLevel: level, partySize: party.size, low: check.band.low, moderate: check.band.moderate, high: check.band.high,
-    ...(check.deliberate ? { deliberate: true } : {}), ...(check.unrated.length ? { unrated: check.unrated } : {}), ...(check.strays.length ? { strays: check.strays } : {}) } };
+    ...(args.deliberate === true ? { deliberate: true } : {}), ...(input.opened ? { opened: true } : {}), ...(check.unrated.length ? { unrated: check.unrated } : {}), ...(check.strays.length ? { strays: check.strays } : {}) } };
 }
 
 /** combat end: the fight's XP, per character (the foes' total over the party), unless the party escaped. */

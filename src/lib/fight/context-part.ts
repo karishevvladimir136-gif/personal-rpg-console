@@ -36,6 +36,20 @@ function fightNow(source: FightSource) {
   return { active, state, field, fighters, party, standing, significant };
 }
 
+/** MERGE_ROUND_4 item 4: the clock in a fight, to the second (HH:MM:SS): the fight's start minute and its seconds since. */
+export function fightClock(worldMinutes: number, clock: { startMinutes: number; seconds: number } | null): string {
+  const total = clock ? clock.startMinutes * 60 + clock.seconds : worldMinutes * 60;
+  const day = ((total % 86400) + 86400) % 86400;
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${two(Math.floor(day / 3600))}:${two(Math.floor((day % 3600) / 60))}:${two(day % 60)}`;
+}
+/** The active fight's clock to the second, or null (no fight with the stage's state). */
+export function activeFightClock(source: FightSource): string | null {
+  const active = source.runtime.encounters.find((row) => row.status === "active");
+  const state = active ? parseFightState((source.privateState.npc as Record<string, unknown> | undefined)?.[fightKey(active.id)]) : null;
+  return active && state ? fightClock(source.runtime.worldMinutes, state.clock) : null;
+}
+
 export function fightPart(source: FightSource): { text: string; dropped: string[]; used: number } {
   const l: Lang = source.snapshot.campaign.language === "ru" ? "ru" : "en";
   const ru = l === "ru";
@@ -60,6 +74,9 @@ export function fightPart(source: FightSource): { text: string; dropped: string[
       const step = state.plan.find((s) => s.status === "open");
       lines.push(`- ${ru ? "Босс" : "Boss"} ${boss.name}: ${ru ? "действия злодея использованы" : "villain actions used"} ${boss.vaUsed.length}/${boss.block.villainActions.length}${step ? (ru ? `; следующий шаг плана: «${step.text}»` : `; the plan's next step: «${step.text}»`) : ""}`);
     }
+    // MERGE_ROUND_4 item 4: the time scale of a fight (last, after the foes' lines) — a round is 6 seconds, the clock moves with the rounds
+    lines.push(ru ? `- Время: раунд ${active.round}, ${fightClock(source.runtime.worldMinutes, state.clock)} — раунд длится 6 секунд; часы двигает сервер вместе с раундами (advance_time в бою не нужен).`
+      : `- Time: round ${active.round}, ${fightClock(source.runtime.worldMinutes, state.clock)} — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight).`);
   }
   const text = lines.join("\n");
   return { text, dropped: [], used: Math.ceil(text.length / 3.5) };

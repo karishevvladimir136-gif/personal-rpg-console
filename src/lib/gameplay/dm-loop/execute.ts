@@ -50,7 +50,9 @@ import { levelTool, LEVEL_UP_CALL, heroLevelGuard } from "../../leveling/tool.ts
 import { checkFightStart, fightXpAtEnd } from "../../leveling/fight.ts";
 import { isLevelingKey } from "../../leveling/record.ts";
 import type { AskedCheck } from "../asked-check.ts";
-import { withFight, type FightContext } from "../../fight/hooks.ts";
+import { fightTimeGuard, noteRobbed, withFight, type FightContext } from "../../fight/hooks.ts";
+import { robberyOf } from "../../loot/bodies.ts";
+import { turnCompanion } from "../../fight/turned.ts";
 
 export type ToolContext = {
   input: TurnInput;
@@ -1060,7 +1062,11 @@ function upsertCharacter(shadow: ShadowState, args: Args, ctx: ToolContext): DmL
     config.controlledEntityIds = party ? [...new Set([...config.controlledEntityIds, entity.id])] : config.controlledEntityIds.filter((id) => id !== entity.id);
     if (party) config.presentEntityIds = [...new Set([...config.presentEntityIds, entity.id])];
     shadow.setConfiguration(config);
-    return ok({ id: entity.id, name: (values.name as string) ?? entity.name, kind, present, party,
+    // MERGE_ROUND_4 item 5 (CHAOS_RUN_1 T5): a companion the DM takes out of the party as a foe has turned — marked, so the
+    // screens stop calling her a companion and an active fight counts her among its foes (fight/turned.ts).
+    const turned = wasInParty && !party && kind === "companion" && dispositionAfter === "foe"
+      ? turnCompanion(shadow, entity.id, { operationId: ctx.input.operationId, receipts: [...ctx.receipts, { call: { name: "upsert_character", arguments: args }, result: { ok: true } }], language: ctx.language }) : null;
+    return ok({ id: entity.id, name: (values.name as string) ?? entity.name, kind, present, party, ...(turned ? { turned } : {}),
       ...(settled ? { pendingDamage: `the ${settled} damage an opening attack dealt is subtracted: HP ${shadow.entity(entity.id)!.hp}/${shadow.entity(entity.id)!.max_hp}` } : {}),
       ...(gear.created.length ? { gear: gear.created, ...(gear.notEquipped.length ? { notEquipped: gear.notEquipped } : {}) } : {}),
       ...(args.statblock !== undefined && !gear.created.length ? gearHint(shadow, shadow.entity(entity.id)!, str(args.statblock)) : {}) },
@@ -1244,6 +1250,7 @@ function dueAfterTime(shadow: ShadowState, before: number): JsonObject {
 }
 function advanceTime(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
   const minutes = int(args.minutes) ?? 0;
+  fightTimeGuard(shadow, minutes, fightContext(ctx));
   const before = shadow.worldMinutes;
   advanceMinutes(shadow, minutes, "advance_time", ctx);
   const due = dueAfterTime(shadow, before);
@@ -2563,7 +2570,8 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
         // MAPS_2 Part 2: the stat block's name, public (the kind's token picture)
         kind: typeof row.kind === "string" ? row.kind.normalize("NFC").replace(/\s+/g, " ").trim().slice(0, 40) : "" }]));
     // LEVELING_1: the fight against the place's band budget — reported, refused only when deadly beyond the owner's factor.
-    const budget = opened ? null : checkFightStart(shadow, args, ctx, { encounterId: id, locationId: field.locationId });
+    // MERGE_ROUND_4 item 1: an opened fight is rated too (before, it was skipped, so its foes never reached combat end's XP).
+    const budget = checkFightStart(shadow, args, ctx, { encounterId: id, locationId: field.locationId, opened: !!opened });
     const initiativeOf = new Map(placed.map((row) => [row.entity.id, row.initiative]));
     // Order: initiative totals when given (party first on ties), else the party first as before.
     const ordered = [...participants].sort((a, b) => ((initiativeOf.get(b.id) ?? -99) - (initiativeOf.get(a.id) ?? -99)) || (Number(partyIds.has(b.id)) - Number(partyIds.has(a.id))));
@@ -3144,6 +3152,11 @@ export function playerMomentGate(shadow: ShadowState, ctx: ToolContext, nextTens
   if (!won) return { accepted: false, reason: "the hero's roll failed; a failure is never handed over as a moment" };
   const tense = ctx.tension !== "calm" || (nextTension !== null && nextTension !== "calm") || shadow.runtime.encounters.some((row) => row.status === "active");
   if (!tense) return { accepted: false, reason: "the scene is calm; a moment belongs to a tense or climactic scene" };
+  // MERGE_ROUND_4 Part 2 item 8: massive damage killed the foe outright — that is told, never handed over as a choice
+  // (unless a killing blow was asked on another foe this turn)
+  const outright = ctx.receipts.find((row) => row.result.ok && typeof row.result.value.deadOutright === "string");
+  if (outright?.result.ok && !ctx.receipts.some((row) => row.result.ok && typeof row.result.value.killingBlow === "string"))
+    return { accepted: false, reason: `${str(outright.result.value.deadOutright)} died outright of massive damage — tell it; no choice to offer` };
   const receipt = ctx.receipts.find((row) => row.result.ok && row.call.name === "roll" && row.result.value.checkId === won.id);
   const reason = receipt && receipt.result.ok ? str(receipt.result.value.reason) : "";
   return { accepted: true, reason: reason || (ctx.language === "ru" ? "решающий бросок" : "the decisive roll") };
@@ -3260,6 +3273,20 @@ const fightContext = (ctx: ToolContext): FightContext => ({ language: ctx.langua
   dungeonLocations: ctx.dungeon?.levels.map((level) => level.locationId) ?? [] });
 
 /** Run one call. Shadow mutations of a rejected call are discarded. */
+/** MERGE_ROUND_4 item 2: an item or money call that robs a fallen person by hand (an item moved off the body to the party,
+ * a thing or coins made for the party with a reason naming the fallen) is that body's loot: recorded in the ledger (the
+ * receipt's `lootOps`) and in the fight's «looted». */
+function robbery(before: ShadowState, after: ShadowState, call: DmLoopToolCall, args: Args, ctx: ToolContext, result: DmLoopReceiptResult): DmLoopReceiptResult {
+  if (!result.ok) return result;
+  const resolve = (ref: unknown) => { for (const family of ["entities", "items"] as const) { try { return after.resolve(ref, [family], "ref").id; } catch { /* the other family */ } } return null; };
+  const value = (result.value && typeof result.value === "object" && !Array.isArray(result.value) ? result.value : {}) as Record<string, unknown>;
+  const found = robberyOf(before, after, call, args, value, ctx.input.operationId, resolve);
+  if (!found) return result;
+  noteRobbed(after, found.personId, found.what);
+  const who = after.entity(found.personId)?.name ?? "the fallen";
+  return { ...result, value: { ...value, lootOps: found.ops } as unknown as JsonObject, summary: `${result.summary} (off ${who}'s body: the loot ledger and the fight's «looted» keep it)` };
+}
+
 export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx: ToolContext): ExecutedTool {
   if (ctx.toolCalls >= turnCallCap(ctx.limits))
     return { result: { ok: false, reason: `This turn reached its ${turnCallCap(ctx.limits)}-call limit (two batches of ${ctx.limits.toolCallsPerTurn}).`,
@@ -3278,8 +3305,8 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "upsert_character": executed = { result: upsertCharacter(candidate, args, ctx) }; break;
       case "upsert_place": executed = { result: upsertPlace(candidate, args, ctx) }; break;
       case "move_party": executed = { result: moveParty(candidate, args, ctx) }; break;
-      case "item": executed = { result: itemTool(candidate, args, ctx) }; break;
-      case "money": executed = { result: moneyTool(candidate, args, ctx) }; break;
+      case "item": executed = { result: robbery(shadow, candidate, call, args, ctx, itemTool(candidate, args, ctx)) }; break;
+      case "money": executed = { result: robbery(shadow, candidate, call, args, ctx, moneyTool(candidate, args, ctx)) }; break;
       case "resource": { const result = withFight(candidate, call, args, fightContext(ctx), () => resourceTool(candidate, args, ctx), (a) => combatTool(candidate, a, ctx)); const counter = liveCounterOf(candidate, args); executed = { result, ...(counter ? { counter } : {}) }; break; }
       case "quest": executed = { result: questTool(candidate, args, ctx) }; break;
       case "advance_time": executed = { result: advanceTime(candidate, args, ctx) }; break;
@@ -3291,6 +3318,8 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "dungeon": { const done = dungeonTool(candidate, args, ctx); executed = { result: ok(done.value as unknown as JsonObject, done.summary) }; break; }
       case "loot": { const done = lootTool(candidate, args, { ...ctx, operationId: ctx.input.operationId, playerLine: ctx.input.input, language: ctx.language },
         { item: (a) => itemTool(candidate, a, { ...ctx, lootCall: true }), money: (a) => moneyTool(candidate, a, ctx) });
+        // MERGE_ROUND_4 item 2: a thing taken off a fallen foe's body counts in the fight's «looted»
+        if (typeof done.value.fromBody === "string" && typeof done.value.thing === "string") noteRobbed(candidate, done.value.fromBody, done.value.thing);
         executed = { result: ok(done.value as unknown as JsonObject, done.summary, null, done.player) }; break; }
       case "level": executed = { result: levelTool(candidate, args, ctx, call.id.startsWith(`${LEVEL_UP_CALL}:`)) }; break;
       case "finish_turn": executed = finishTurn(candidate, args, ctx); break;

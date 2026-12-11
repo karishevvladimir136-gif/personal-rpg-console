@@ -34,7 +34,8 @@ export function RegistryParty({ data, play, onSaved, preview }: {
   const party = partyOf(data, play);
   const hero = heroOf(data, play);
   const present = new Set(play?.configuration?.presentEntityIds ?? []);
-  const nearby = data.entities.filter((row) => row.kind === "npc" && present.has(row.id) && !row.public_profile?.unmet);
+  // MERGE_ROUND_4 item 5: a companion who turned stands among the people nearby, marked «turned»
+  const nearby = data.entities.filter((row) => (row.kind === "npc" || (row.kind === "companion" && !!row.public_profile?.turned)) && present.has(row.id) && !row.public_profile?.unmet);
   const combat = inCombat(play);
   const mounts = mountsOf(data);
   const companions = party.filter((row) => row.present).map((row) => row.entity);
@@ -71,7 +72,7 @@ export function RegistryParty({ data, play, onSaved, preview }: {
         <div className={s.cards}>
           {lists[group].map((entity) => (
             <MemberCard key={entity.id} data={data} entity={entity}
-              tag={entity.kind === "player" ? c("герой", "hero") : group === "party" ? c("в отряде", "in party") : group === "reserve" ? c("в резерве", "in reserve") : c("рядом", "nearby")}
+              tag={entity.kind === "player" ? c("герой", "hero") : entity.public_profile?.turned ? c("обернулась против", "turned") : group === "party" ? c("в отряде", "in party") : group === "reserve" ? c("в резерве", "in reserve") : c("рядом", "nearby")}
               canTalk={entity.kind === "companion" && group === "party" && !combat} combat={combat}
               onTalk={() => setTalk({ id: entity.id, council: false })} onRedraw={() => setRedraw(entity.id)} />
           ))}

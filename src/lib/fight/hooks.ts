@@ -21,12 +21,13 @@ import { currentSettlement } from "../gameplay/dm-loop/town-detail.ts";
 import { budgetDefault, checkBudget, fightBand, type Difficulty, type FightKind } from "./band.ts";
 import { contourLine, contourOf, rolesReport, wantFromWords, type Contour, type Lang } from "./contour.ts";
 import { EVENT_WORD, RESPONSE_PLAYER, RESPONSE_WORD, rollMorale } from "./morale.ts";
-import { fightKey, newFightState, parseFightState, serializeFightState, type FightState, type FoeState, type MoraleEvent } from "./state.ts";
+import { fightKey, newFightState, parseFightState, serializeFightState, storedFights, type FightState, type FoeState, type MoraleEvent } from "./state.ts";
 import { crText, foeBlock, hasTrait, hpRowFloor, WANTS, type Want } from "./stat-block.ts";
 import { storyWeapons, weaponFamilies, weaponLine, weaponName } from "./story-weapons.ts";
 import { suggestTarget, targetText, type PartyTarget } from "./targets.ts";
 import { fightOptions } from "./options.ts";
 import { levelingBandInputOf } from "../leveling/fight.ts";
+import { turnedByAttack } from "./turned.ts";
 
 export const FIGHT_TOOLS: ReadonlySet<string> = new Set(["combat", "roll", "resource", "rest"]);
 export type FightContext = { language: string; operationId: string; random: (min: number, max: number) => number; receipts: readonly DmLoopReceipt[];
@@ -96,6 +97,32 @@ function modelWords(shadow: ShadowState, entityId: string): string[] {
   } catch { return []; }
 }
 const contourFor = (foe: FoeState): Contour => contourOf(foe.block, foe.modelWords);
+function newFoe(shadow: ShadowState, id: string, name: string, block: FoeState["block"], down: boolean): FoeState {
+  return { id, name, block, modelWords: modelWords(shadow, id), hitBy: null, took: 0, down, broken: null, telegraph: null, morale: [], vaAnnounced: [], vaUsed: [], looted: [], robbed: [], outright: false };
+}
+/** MERGE_ROUND_4 items 3 and 5 (CHAOS_RUN_1): a foe who comes into the fight after its start — a bystander drawn in (the
+ * lumper Orla called), a companion who turned on the hero — joins the fight's foes with a contour from their block, so
+ * morale, the killing blow and the counts see them (before, only the foes at combat start and arriving reinforcements). */
+function joinFoes(shadow: ShadowState, state: FightState, view: View, struck: string | null = null) {
+  // a bystander the party just struck (the lumper the hero cut on the chandlery step) is in the fight's count too
+  for (const fighter of view.fighters.filter((row) => (row.side === "foe" || (row.side === "other" && row.entityId === struck)) && row.entityId && !state.foes.some((foe) => foe.id === row.entityId))) {
+    const entity = shadow.entity(fighter.entityId!);
+    const text = shadow.privateValue("npc", `statblock_${fighter.entityId}`);
+    state.foes.push(newFoe(shadow, fighter.entityId!, fighter.name, foeBlock({ name: fighter.name, entity: entity ?? null, statblockText: typeof text === "string" ? text : null }), isDown(fighter)));
+  }
+}
+/** The damage this call dealt to `targetId`, when the call says it (a roll's damage, an attack's total, an hp change). */
+function damageDealt(shadow: ShadowState, call: { name: string }, args: Args, result: DmLoopReceiptResult): { targetId: string | null; amount: number } | null {
+  const value = result.ok && isRecord(result.value) ? result.value : {};
+  if (call.name === "roll") {
+    const damage = isRecord(value.damage) ? value.damage : null;
+    return damage && typeof damage.total === "number" ? { targetId: refId(shadow, args.targetRef) ?? refId(shadow, args.actorRef), amount: damage.total } : null;
+  }
+  if (call.name === "combat" && args.action === "attack" && typeof value.totalDamage === "number") return { targetId: refId(shadow, args.targetRef), amount: value.totalDamage };
+  if (call.name === "combat" && args.action === "hp" && typeof args.delta === "number" && args.delta < 0) return { targetId: refId(shadow, args.actorRef), amount: -args.delta };
+  if (call.name === "resource" && String(args.resource).toLowerCase() === "hp" && typeof args.delta === "number" && args.delta < 0) return { targetId: refId(shadow, args.actorRef), amount: -args.delta };
+  return null;
+}
 
 function partyTargets(shadow: ShadowState, view: View): PartyTarget[] {
   return view.fighters.filter((row) => row.side === "party" && !isOut(row) && row.entityId).map((row) => {
@@ -134,13 +161,17 @@ function onStart(shadow: ShadowState, args: Args, ctx: FightContext, view: View,
   const state = newFightState({ encounterId: view.encounterId, op: ctx.operationId, round: view.round, kind });
   state.deliberate = args.deliberate === true;
   state.rolesKept = args.rolesKept === true;
+  // MERGE_ROUND_4 item 4: the fight keeps its own clock, 6 seconds a round, from the world minute it began at.
+  state.clock = { startMinutes: shadow.worldMinutes, seconds: 0 };
+  // item 3: a fight this turn's hero attack opened counts as the hero's act in this round
+  if (ctx.receipts.some((row) => row.result.ok && ((row.call.name === "roll" && (row.call.arguments as Args).kind === "attack") || (row.call.name === "combat" && (row.call.arguments as Args).action === "attack"))
+    && refId(shadow, (row.call.arguments as Args).actorRef) === shadow.hero().id)) state.heroActed = { op: ctx.operationId, round: view.round };
   const rows = new Map(((args.hp as Record<string, unknown>[] | undefined) ?? []).flatMap((row) => { const id = refId(shadow, row.actorRef); return id ? [[id, row] as const] : []; }));
   for (const fighter of view.fighters.filter((row) => row.side === "foe" && row.entityId)) {
     const entity = shadow.entity(fighter.entityId!);
     const text = shadow.privateValue("npc", `statblock_${fighter.entityId}`);
     const block = foeBlock({ name: fighter.name, row: rows.get(fighter.entityId!) ?? null, entity: entity ?? null, statblockText: typeof text === "string" ? text : null });
-    state.foes.push({ id: fighter.entityId!, name: fighter.name, block, modelWords: modelWords(shadow, fighter.entityId!), hitBy: null, took: 0, down: isDown(fighter),
-      broken: null, telegraph: null, morale: [], vaAnnounced: [], vaUsed: [], looted: [] });
+    state.foes.push(newFoe(shadow, fighter.entityId!, fighter.name, block, isDown(fighter)));
   }
   if (state.foes.some((foe) => foe.block.boss) && kind !== "boss" && args.fightKind === undefined) state.kind = "boss";
   // the objective, the plan, the clocks, the reinforcements (all the DM's)
@@ -270,12 +301,16 @@ function addReinforcements(shadow: ShadowState, state: FightState, raw: unknown,
 
 // --- the events after any call -------------------------------------------------------------------------------------------
 type Outcome = { lines: string[]; player: string[]; value: JsonObject };
-function afterCall(shadow: ShadowState, call: { name: string }, args: Args, ctx: FightContext, before: View, after: View, state: FightState, combat: Runner): Outcome {
+function afterCall(shadow: ShadowState, call: { name: string }, args: Args, ctx: FightContext, before: View, after: View, state: FightState, combat: Runner, result: DmLoopReceiptResult | null = null): Outcome {
   const l = lang(ctx), ru = l === "ru";
   const out: Outcome = { lines: [], player: [], value: {} };
-  const was = new Map(before.fighters.map((row) => [row.pid, row]));
+  const dealt = result ? damageDealt(shadow, call, args, result) : null;
   const heroId = shadow.hero().id;
   const attackerId = refId(shadow, call.name === "combat" && args.action === "hp" ? args.byRef : args.actorRef);
+  const struck = dealt && attackerId && shadow.partyIds().includes(attackerId) ? dealt.targetId : null;
+  joinFoes(shadow, state, before, struck);
+  joinFoes(shadow, state, after, struck);
+  const was = new Map(before.fighters.map((row) => [row.pid, row]));
   const attacker = after.fighters.find((row) => row.entityId === attackerId) ?? null;
   const events: { foe: FoeState; event: MoraleEvent }[] = [];
   const foesNow = after.fighters.filter((row) => row.side !== "party");
@@ -322,20 +357,35 @@ function afterCall(shadow: ShadowState, call: { name: string }, args: Args, ctx:
     const row = foesNow.find((r) => r.entityId === foe.id);
     const prior = row ? was.get(row.pid) : undefined;
     if (!row || !prior) continue;
+    const max = row.max ?? foe.block.hpMax ?? 0;
     if (prior.hp !== null && row.hp !== null && row.hp < prior.hp) {
       foe.took += prior.hp - row.hp;
       if (attacker?.side === "party" && attacker.entityId) foe.hitBy = attacker.entityId;
-      const max = row.max ?? foe.block.hpMax ?? 0;
       if (!isDown(row) && max > 0 && foe.took >= max / 2 && !foe.morale.some((m) => m.event === "heavy" && m.round === after.round)) events.push({ foe, event: "heavy" });
+      // MERGE_ROUND_4 item 3: crossing to half its hit points or below is an event too (once a fight) — Orla's fight never
+      // saw a heavy blow (11 at most in a turn against her 24) and so never rolled.
+      else if (!isDown(row) && max > 0 && prior.hp > max / 2 && row.hp <= max / 2 && !foe.morale.some((m) => m.event === "bloodied")) events.push({ foe, event: "bloodied" });
+    }
+    // MERGE_ROUND_4 Part 2 item 8 (the owner, 12-11): massive damage wins over the killing blow. By 5e as written, a creature
+    // dropped to 0 with damage left over equal to its hit point maximum or more dies outright (the lumper: 8 damage on 4 HP).
+    const massive = !foe.down && !foe.outright && isDown(row) && !isDead(row) && dealt !== null && dealt.targetId === foe.id && prior.hp !== null && prior.hp > 0
+      && max > 0 && dealt.amount - prior.hp >= max;
+    if (massive) {
+      const had = prior.hp ?? 0;
+      foe.outright = true;
+      try { combat({ action: "condition", actorRef: foe.id, add: ["dead"], remove: ["unconscious", "dying", "stable"] }); } catch { /* the line still stands */ }
+      out.value.deadOutright = foe.name;
+      out.lines.push(ru ? `${foe.name} мёртв на месте (огромный урон: ${dealt!.amount} при ${had} хитах, остаток ${dealt!.amount - had} ≥ максимума ${max}). Расскажи это; выбора не предлагай.`
+        : `${foe.name} is dead outright (massive damage: ${dealt!.amount} on ${had} HP, ${dealt!.amount - had} left over ≥ its maximum ${max}) — tell it; no choice to offer.`);
     }
     if (!foe.down && (isDown(row) || isOut(row))) {
       foe.down = true;
       const contour = contourFor(foe);
       if (contour.leader && isDown(row)) leaderFell = true;
-      // the killing blow is the player's (a significant foe by the hero's hand)
+      // the killing blow is the player's (a significant foe by the hero's hand) — only when massive damage did not kill it
       const standing = state.foes.filter((f) => !f.down);
       const significant = foe.block.boss || shadow.privateValue("npc", `character_${foe.id}`) !== null || standing.length === 0;
-      if (isDown(row) && attackerId === heroId && significant && fightOptions(shadow.source.dmOptions).killingBlow) {
+      if (isDown(row) && !foe.outright && attackerId === heroId && significant && fightOptions(shadow.source.dmOptions).killingBlow) {
         state.pause = { op: ctx.operationId, kind: "killing-blow", who: foe.name, refused: false };
         state.asks.push(foe.name);
         out.lines.push(ru ? `${foe.name} падает от руки героя. Добивающий удар — за игроком: закончи ход на «Как ты хочешь это сделать?» и не рассказывай удар; следующей репликой игрок скажет, как.`
@@ -408,6 +458,12 @@ function onNextTurn(shadow: ShadowState, ctx: FightContext, before: View, after:
   }
   const newRound = after.round > before.round;
   if (newRound) {
+    // MERGE_ROUND_4 item 4 (CHAOS_RUN_1: seven rounds took seven minutes — the DM advanced the clock a minute a turn): a round
+    // is 6 seconds; the world clock follows the fight's seconds (whole minutes only) and the fight block tells the scale.
+    state.clock ??= { startMinutes: shadow.worldMinutes, seconds: 0 };
+    state.clock.seconds += 6 * (after.round - before.round);
+    const target = state.clock.startMinutes + Math.floor(state.clock.seconds / 60);
+    if (target > shadow.worldMinutes) { const step = target - shadow.worldMinutes; shadow.source.runtime.worldMinutes += step; shadow.minutesAdvanced += step; }
     for (const clock of state.clocks.filter((c) => !c.done)) {
       clock.left -= 1;
       if (clock.grow && clock.grow.laid < clock.grow.cells.length) {
@@ -428,8 +484,7 @@ function onNextTurn(shadow: ShadowState, ctx: FightContext, before: View, after:
           if (state.foes.some((f) => f.id === ref)) continue;
           const entity = shadow.entity(ref);
           const text = shadow.privateValue("npc", `statblock_${ref}`);
-          state.foes.push({ id: ref, name: entity?.name ?? ref, block: foeBlock({ name: entity?.name ?? ref, entity: entity ?? null, statblockText: typeof text === "string" ? text : null }),
-            modelWords: modelWords(shadow, ref), hitBy: null, took: 0, down: false, broken: null, telegraph: null, morale: [], vaAnnounced: [], vaUsed: [], looted: [] });
+          state.foes.push(newFoe(shadow, ref, entity?.name ?? ref, foeBlock({ name: entity?.name ?? ref, entity: entity ?? null, statblockText: typeof text === "string" ? text : null }), false));
         }
         const names = group.refs.map((ref) => shadow.entity(ref)?.name ?? ref).join(", ");
         out.lines.push(ru ? `Подкрепление прибыло: ${names} — на клетках плана, в конце очереди; бой продолжается.` : `Reinforcements arrive: ${names} — on the plan's cells, at the end of the order; the fight goes on.`);
@@ -580,9 +635,30 @@ function onEnd(args: Args, ctx: FightContext, view: View, state: FightState, out
 // --- the wrapper ------------------------------------------------------------------------------------------------------------
 /** The hook named in execute.ts: wraps one call of `combat`, `roll`, `resource` or `rest`. `run` is the existing tool on
  * the same candidate shadow; `combat` runs the existing combat tool for the layer's own public writes. */
+/** MERGE_ROUND_4 item 2: a thing the party took off a fallen foe's body, kept on the foe in the fight that has them (the
+ * newest), for the report's «looted». */
+export function noteRobbed(shadow: ShadowState, personId: string, what: string) {
+  const state = storedFights(shadow.source.privateState as Record<string, unknown>).find((row) => row.foes.some((foe) => foe.id === personId));
+  const foe = state?.foes.find((row) => row.id === personId);
+  if (!state || !foe || foe.robbed.includes(what)) return;
+  foe.robbed = [...foe.robbed, what].slice(-8);
+  saveFight(shadow, state);
+}
+
+/** MERGE_ROUND_4 item 4: advance_time while a fight is on is asked once — a fight's time runs by rounds (6 seconds each, the
+ * server moves the clock with them); the second call goes through (a real pause in the fight). */
+export function fightTimeGuard(shadow: ShadowState, minutes: number, ctx: FightContext) {
+  if (minutes <= 0 || refusedBefore(ctx, "time")) return;
+  const view = viewOf(shadow);
+  if (!view || !readFight(shadow, view.encounterId)) return;
+  const ru = lang(ctx) === "ru";
+  throw new ToolReject(`${ONCE}time ${ru ? "Идёт бой: его время идёт раундами — 6 секунд раунд, часы двигает сервер вместе с раундами (combat next_turn). advance_time в бою не нужен." : "A fight is on: its time runs by rounds — 6 seconds a round, and the server moves the clock with them (combat next_turn). No advance_time in a fight."}`,
+    ru ? "Если время и правда прыгнуло (долгая пауза в бою), повтори вызов — второй пройдёт." : "If time really jumps (a long pause in the fight), call it again — the second one goes through.");
+}
+
 export function withFight(shadow: ShadowState, call: { name: string }, args: Args, ctx: FightContext, run: () => DmLoopReceiptResult, combat: Runner): DmLoopReceiptResult {
   if (call.name === "rest") return restWithBand(shadow, args, ctx, run);
-  const before = viewOf(shadow);
+  let before = viewOf(shadow);
   const action = call.name === "combat" ? str(args.action, 20) : "";
   let state = before ? readFight(shadow, before.encounterId) : null;
   const l = lang(ctx), ru = l === "ru";
@@ -616,11 +692,42 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
           ru ? "Повтори вызов, чтобы разрешить без ответа." : "Call it again to resolve it with no answer offered.");
     }
   }
+  // MERGE_ROUND_4 item 3 (CHAOS_RUN_1, the ossuary): the DM never called combat next_turn, so the round stayed 1 for the
+  // whole fight — the reinforcements due in round 2 never came, the clocks never moved, no morale event of a new round.
+  // A new turn's attack by the hero in the round the hero already acted in (an earlier turn) means the round has passed:
+  // the server runs the turns in between itself (each next_turn with its events: clocks, reinforcements, villain actions)
+  // until the hero is up in the next round, and says so. Another attack in the same turn is the same round (Action Surge).
+  const heroAttack = (call.name === "roll" && args.kind === "attack") || (call.name === "combat" && action === "attack") ? refId(shadow, args.actorRef) === shadow.hero().id : false;
+  const moved: Outcome = { lines: [], player: [], value: {} };
+  if (before && state && heroAttack && state.heroActed && state.heroActed.op !== ctx.operationId && state.heroActed.round === before.round && !state.pause) {
+    const heroId = shadow.hero().id;
+    const passed: Outcome = { lines: [], player: [], value: {} };
+    let view: View = before;
+    for (let step = 0; step <= before.fighters.length + 1; step++) {
+      try { combat({ action: "next_turn" }); } catch { break; }
+      const now = viewOf(shadow);
+      if (!now) break;
+      onNextTurn(shadow, ctx, view, now, state, combat, passed);
+      view = now;
+      if (now.round > before.round && now.fighters.find((row) => row.pid === now.field.activeParticipantId)?.entityId === heroId) break;
+    }
+    if (view.round > before.round) {
+      // the turns that passed are not prompted again (their «X acts» lines); the round's events stand
+      const events = [...new Set(passed.lines.filter((line) => !/^[^:]{1,60} (?:acts|ходит): /u.test(line)))];
+      moved.lines.push(ru ? `Раунд ${view.round}: сервер сдвинул раунд (герой уже действовал в раунде ${before.round} прошлым ходом, а combat next_turn так и не прозвучал) — ходы между ними прошли. Дальше веди их сам: combat next_turn после хода каждого.`
+        : `Round ${view.round}: the server moved the round on (the hero acted in round ${before.round} on an earlier turn and no combat next_turn followed) — the turns in between have passed. From here, run them yourself: combat next_turn after each one's turn.`, ...events);
+      moved.player.push(...passed.player);
+      moved.value.roundMoved = view.round;
+      before = view;
+    }
+  }
   const result = run();
   if (!result.ok) return result;
+  // MERGE_ROUND_4 item 5: the hero's attack on a companion of the party turns her (out of the party, among the foes).
+  const turned = turnedByAttack(shadow, call, args, ctx);
   const after = viewOf(shadow);
-  const lines: string[] = [], player: string[] = [];
-  let value: JsonObject = {};
+  const lines: string[] = [...moved.lines, ...(turned ? [turned] : [])], player: string[] = [...moved.player];
+  let value: JsonObject = { ...moved.value };
   if (call.name === "combat" && action === "start" && after) {
     const started = onStart(shadow, args, ctx, after, combat, result.value);
     lines.push(ru ? "Линии боя (по умолчанию сервера из стат-блоков; ведущий может оспорить, сказав об этом — tactic, want, breaks в строке hp или combat plan):" : "The fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):", ...started.lines);
@@ -628,7 +735,8 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
     state = readFight(shadow, after.encounterId);
   } else if (before && state) {
     const view = after ?? { ...before, fighters: viewAfterEnd(shadow, before) };
-    const out = afterCall(shadow, call, args, ctx, before, view, state, combat);
+    const out = afterCall(shadow, call, args, ctx, before, view, state, combat, result);
+    if (heroAttack) state.heroActed = { op: ctx.operationId, round: view.round };
     if (call.name === "combat" && action === "next_turn" && after) onNextTurn(shadow, ctx, before, after, state, combat, out);
     if (call.name === "combat" && action === "reaction") for (const foe of state.foes.filter((f) => f.telegraph && !f.telegraph.landed)) { foe.telegraph!.asked = true; if (args.resolved === true) foe.telegraph!.answered = true; }
     if (advancing && (action === "attack" || call.name === "roll")) {
@@ -637,10 +745,16 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
     }
     if (call.name === "combat" && action === "end") onEnd(args, ctx, before, state, out);
     saveFight(shadow, state);
-    lines.push(...out.lines); player.push(...out.player.filter(Boolean)); value = out.value;
+    lines.push(...out.lines); player.push(...out.player.filter(Boolean)); value = { ...value, ...out.value };
   }
-  if (!lines.length && !player.length) return result;
-  return { ...result, summary: `${result.summary}\n${lines.join("\n")}`, value: { ...result.value, ...value },
+  // MERGE_ROUND_4 item 10: in a fight with the stage's state the killing blow is asked by the hook alone — never when massive
+  // damage killed the foe, never for a foe the hook does not ask about (Fix run B3's «player's moment» predates it; on T9
+  // it asked about the lumper while the record stayed empty). The ask and the record are one.
+  const moment = state && result.ok && isRecord(result.value) && typeof result.value.playerMoment === "string" && !value.killingBlow;
+  if (!lines.length && !player.length && !moment) return result;
+  const merged: JsonObject = { ...result.value, ...value };
+  if (moment) delete merged.playerMoment;
+  return { ...result, summary: lines.length ? `${result.summary}\n${lines.join("\n")}` : result.summary, value: merged,
     player: [result.player, ...player].filter(Boolean).join(" · ") || null };
 }
 /** After `combat end` the encounter is no longer active: the fighters as they stood at the end (same rows). */

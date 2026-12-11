@@ -40,6 +40,8 @@ export type PublicProfile = {
   /** Polish: recorded by the DM ahead of the story; the hero has not met them yet,
    * so the player's screens keep them out until the narration names them. */
   unmet?: boolean;
+  /** MERGE_ROUND_4 item 5: a companion who turned on the hero (or the hero on them): out of the party, among the foes. */
+  turned?: { from: "companion"; op: string };
 };
 export type Preferences = Revision & {
   language: Language;

@@ -58,6 +58,7 @@ import { handlesOf, withHandles, HANDLES_PREFIX, type Handles } from "./diet/han
 import { dietWriterTools } from "./diet/tools.ts";
 import { dietPage, partyStatus } from "./diet/page.ts";
 import { sceneBase, sceneSplit, SCENE_BASE_KEY, type SceneSplit } from "./diet/scene-base.ts";
+import { fallen } from "../../loot/bodies.ts";
 
 /** Polish 3 §7: the cards chosen for a turn, as one block of the volatile tail (empty when none). */
 export function craftCardsBlock(cards: ContextCard[]): string {
@@ -758,7 +759,11 @@ function currentState(source: RuntimeSource, input: TurnInput, presence: Presenc
   });
   const storages = snapshot.storages.filter((row) => !presence || (row.entity_id ? listedIds.has(row.entity_id) : row.kind !== "place" || row.detail?.locationId === place?.id)).map((row) => {
     const wallet = walletOfStorage(row);
-    return { id: row.id, name: row.name, kind: row.kind, owner: row.entity_id, ...(row.detail?.holding ? { holding: row.detail.holding } : {}),
+    // MERGE_ROUND_4 item 2: a person's own things are stored as «merchant» (the table's kinds); the page calls them what
+    // they are — a person's, or a body's once the person is down (loot search with foe lays a body out)
+    const holder = row.entity_id ? snapshot.entities.find((entity) => entity.id === row.entity_id) : undefined;
+    const kind = row.kind === "merchant" && holder && (holder.kind === "npc" || holder.kind === "companion") ? (fallen(holder) ? "body" : "person") : row.kind;
+    return { id: row.id, name: row.name, kind, owner: row.entity_id, ...(row.detail?.holding ? { holding: row.detail.holding } : {}),
       ...(row.kind === "place" ? { place: row.detail?.locationId ?? null, here: row.detail?.locationId === place?.id } : {}),
       ...(Object.keys(wallet).length ? { wallet } : {}) };
   });

@@ -11,7 +11,7 @@ export const FIGHT_KEY_PREFIX = "fight_";
 export const fightKey = (encounterId: string) => `${FIGHT_KEY_PREFIX}${encounterId}`;
 export const PRIVATE_NOTE_MAX = 6000;
 
-export type MoraleEvent = "leader" | "heavy" | "aim" | "half" | "dm";
+export type MoraleEvent = "leader" | "heavy" | "aim" | "half" | "dm" | "bloodied";
 export type MoraleResponse = "flee" | "withdraw" | "surrender" | "call" | "hide";
 export type MoraleRoll = { round: number; event: MoraleEvent; roll: number; total: number; dc: number; broke: boolean; response: MoraleResponse | null };
 export type Telegraph = { text: string; round: number; op: string; asked: boolean; landed: boolean; answered: boolean };
@@ -32,6 +32,10 @@ export type FoeState = {
   vaAnnounced: number[];
   vaUsed: number[];
   looted: string[];
+  /** MERGE_ROUND_4 item 2: what the party took from this body (things and coins, by name), for the report's «looted». */
+  robbed: string[];
+  /** MERGE_ROUND_4 Part 2 item 8: dead outright by massive damage (5e: dropped to 0 with damage left ≥ its maximum). */
+  outright: boolean;
 };
 export type Clock = { key: string; label: string; left: number; lands: string; grow: { key: string; kind: "difficult" | "burning" | "wall" | "cover"; cells: [number, number][]; perRound: number; laid: number } | null; done: boolean };
 export type Reinforcement = { key: string; refs: string[]; cells: [number, number][]; inRounds: number; onCall: boolean; due: number | null; arrived: boolean };
@@ -63,11 +67,17 @@ export type FightState = {
   end: { outcome: string; by: "objective" | "last-foe" | "party-down" | "foes-broke" | "other"; round: number } | null;
   /** DM_PROMPT_DIET_1 D′ fix 3: the foe the server made the boss by default (a High or deadly fight's leader), or null. */
   defaultBoss: string | null;
+  /** MERGE_ROUND_4 item 4: the fight's own clock — the world minute it began at and the seconds since (6 a round). */
+  clock: { startMinutes: number; seconds: number } | null;
+  /** MERGE_ROUND_4 item 3: the round the hero last acted in, and the turn (operation) that did it — a new turn's attack in
+   * the same round is asked once to move the round first (combat next_turn). */
+  heroActed: { op: string; round: number } | null;
 };
 
 export function newFightState(input: { encounterId: string; op: string; round: number; kind: FightKind }): FightState {
   return { v: 1, encounterId: input.encounterId, startedOp: input.op, startedRound: input.round, kind: input.kind, deliberate: false, rolesKept: false,
-    objective: null, plan: [], clocks: [], reinforcements: [], foes: [], budget: null, halfRolled: false, activeId: null, pause: null, asks: [], deaths: [], wipe: null, partyHp: 0, end: null, defaultBoss: null };
+    objective: null, plan: [], clocks: [], reinforcements: [], foes: [], budget: null, halfRolled: false, activeId: null, pause: null, asks: [], deaths: [], wipe: null, partyHp: 0, end: null, defaultBoss: null,
+    clock: null, heroActed: null };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
@@ -109,7 +119,8 @@ export function parseFightState(raw: unknown): FightState | null {
       morale: Array.isArray(f.morale) ? f.morale.filter(isRecord).map((m) => ({ round: int(m.round, 0), event: String(m.event) as MoraleEvent, roll: int(m.roll, 0), total: int(m.total, 0), dc: int(m.dc, 10), broke: m.broke === true, response: (m.response ?? null) as MoraleResponse | null })).slice(-6) : [],
       vaAnnounced: Array.isArray(f.vaAnnounced) ? f.vaAnnounced.filter((n): n is number => typeof n === "number") : [],
       vaUsed: Array.isArray(f.vaUsed) ? f.vaUsed.filter((n): n is number => typeof n === "number") : [],
-      looted: Array.isArray(f.looted) ? f.looted.map((t) => str(t, 80)).filter(Boolean).slice(0, 6) : [] }];
+      looted: Array.isArray(f.looted) ? f.looted.map((t) => str(t, 80)).filter(Boolean).slice(0, 6) : [],
+      robbed: Array.isArray(f.robbed) ? f.robbed.map((t) => str(t, 80)).filter(Boolean).slice(0, 8) : [], outright: f.outright === true }];
   }).slice(0, 20) : [];
   const objective = isRecord(v.objective) && str(v.objective.text, 200) ? { text: str(v.objective.text, 200), rounds: typeof v.objective.rounds === "number" ? v.objective.rounds : null,
     status: (["open", "met", "lost"].includes(String(v.objective.status)) ? v.objective.status : "open") as "open" | "met" | "lost", round: typeof v.objective.round === "number" ? v.objective.round : null } : null;
@@ -132,6 +143,8 @@ export function parseFightState(raw: unknown): FightState | null {
     partyHp: Math.max(0, int(v.partyHp, 0)),
     end: isRecord(v.end) ? { outcome: str(v.end.outcome, 40), by: String(v.end.by) as NonNullable<FightState["end"]>["by"], round: int(v.end.round, 0) } : null,
     defaultBoss: typeof v.defaultBoss === "string" ? v.defaultBoss : null,
+    clock: isRecord(v.clock) && typeof v.clock.startMinutes === "number" ? { startMinutes: int(v.clock.startMinutes, 0), seconds: Math.max(0, int(v.clock.seconds, 0)) } : null,
+    heroActed: isRecord(v.heroActed) && typeof v.heroActed.op === "string" ? { op: v.heroActed.op, round: int(v.heroActed.round, 1) } : null,
   };
 }
 
@@ -148,7 +161,7 @@ export function serializeFightState(state: FightState): string {
   text = stringify(slim);
   if (text.length <= PRIVATE_NOTE_MAX) return text;
   for (const foe of slim.foes) {
-    foe.name = foe.name.slice(0, 30); foe.morale = foe.morale.slice(-1); foe.looted = []; foe.block.kind = null; foe.block.traits = foe.block.traits.slice(0, 2);
+    foe.name = foe.name.slice(0, 30); foe.morale = foe.morale.slice(-1); foe.looted = []; foe.robbed = (foe.robbed ?? []).slice(0, 2); foe.block.kind = null; foe.block.traits = foe.block.traits.slice(0, 2);
     foe.block.villainActions = foe.block.villainActions.map((line) => line.slice(0, 40)); foe.block.tactic = foe.block.tactic?.slice(0, 60) ?? null; foe.block.breaks = foe.block.breaks?.slice(0, 60) ?? null;
     if (foe.telegraph) foe.telegraph.text = foe.telegraph.text.slice(0, 60);
   }
