@@ -14,9 +14,10 @@ const attack = (actorRef, targetRef, attackBonus, damage, extra = {}) => combat(
 const npc = (localKey, name, hp) => ({ name: "upsert_character", arguments: { localKey, name, kind: "npc", present: true, hp, maxHp: hp, description: `${name} (synthetic).` } });
 const sheetLevel = (level) => `coalesce(character_sheet, '{}'::jsonb) || '{"level":${level}}'::jsonb`;
 
-/** A level-3 hero (24 HP) and Tam, a level-3 companion (20 HP), on a fresh campaign. */
+/** A level-3 hero (24 HP) and Tam, a level-3 companion (20 HP), on a fresh campaign — or on `options.campaign`, one
+ * already attached to the DM loop (MERGE_ROUND_4's upgrade path lays the party on a database it upgraded). */
 export async function fightParty(options = {}) {
-  const c = await loopCampaign({ ...(options.language ? { language: options.language } : {}), ...(options.example ? { example: options.example } : {}) });
+  const c = options.campaign ?? await loopCampaign({ ...(options.language ? { language: options.language } : {}), ...(options.example ? { example: options.example } : {}) });
   await c.f.query(`update public.rpg_entities set hp = 24, max_hp = 24, character_sheet = ${sheetLevel(3)}, revision = revision + 1 where id = $1`, [c.hero]);
   const joined = await c.turn("Tam comes along.", [{ text: "Tam shoulders the pack.", toolCalls: [
     { name: "upsert_character", arguments: { localKey: "tam", name: "Tam", kind: "companion", party: true, present: true, description: "A dry, careful porter with a lantern.", hp: 20, maxHp: 20 } },

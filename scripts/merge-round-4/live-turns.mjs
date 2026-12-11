@@ -113,7 +113,7 @@ let firstSystem = null;
 const passes = [];
 const watched = (inner, pass) => ({ providerId: inner.providerId, modelId: inner.modelId, stream(request) {
   if (pass === "writer" && firstSystem === null) firstSystem = request.system.map((block) => block.text).join("\n\n");
-  passes.push(pass);
+  passes.push({ pass, maxTokens: request.maxOutputTokens ?? null, effort: request.effort ?? request.reasoning ?? null });
   return inner.stream(request);
 } });
 const depsOf = async () => c.deps(standWriter(), { model: (pin) => watched(dry ? standWriter() : createDmModel(pin), "writer"),
@@ -148,7 +148,7 @@ async function live(n, aim, line) {
   const entities = await c.f.query("select id, name, kind, hp, max_hp, conditions, resources, public_profile from public.rpg_entities where campaign_id = $1 and kind in ('player','companion','npc') order by name", [c.cid]);
   const config = (await c.state()).runtime.configuration;
   const spent = partRows().slice(before);
-  const calls = spent.map((r, i) => ({ pass: passes[i] ?? null, usd: r.usd ?? null, input: r.usage?.input_tokens ?? null, output: r.usage?.output_tokens ?? null,
+  const calls = spent.map((r) => ({ model: r.model ?? null, effort: r.effort ?? null, maxTokens: r.maxTokens ?? null, usd: r.usd ?? null, input: r.usage?.input_tokens ?? null, output: r.usage?.output_tokens ?? null,
     cacheWrite: r.usage?.cache_creation_input_tokens ?? null, cacheRead: r.usage?.cache_read_input_tokens ?? null, refused: r.refused ?? null }));
   const narration = shown?.narration ?? row?.narration ?? "";
   const turn = {
@@ -166,7 +166,8 @@ async function live(n, aim, line) {
       return { controlled: config.controlledEntityIds.map((id) => entities.find((e) => e.id === id)?.name ?? id), council: partyOf(all).map((m) => m.entity.name),
         codex: Object.fromEntries(codexOf(all, "", "en").filter((g) => g.entries.length).map((g) => [g.id, g.entries.map((e) => e.name)])) }; })(),
     loot: (await c.lootRead()).ledger.things.filter((t) => t.where?.foe).map((t) => ({ body: t.where.label, name: t.name, status: t.status, rarity: t.rarity })),
-    usage: { requests: spent.length, usd: Number(usd(spent).toFixed(6)), calls },
+    // the passes in the order the app asked them (writer / bookkeeper, each request's output ask); the ledger's calls in order
+    passes: passes.splice(0), usage: { requests: spent.length, usd: Number(usd(spent).toFixed(6)), calls },
   };
   run.turns.push(turn);
   run.spentUsd = Number(usd(partRows()).toFixed(6));
