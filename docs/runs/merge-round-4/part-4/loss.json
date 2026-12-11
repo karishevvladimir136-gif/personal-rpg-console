@@ -1,0 +1,187 @@
+{
+ "stage": "FIGHT_FEEL_1 Part 4 item 18",
+ "fight": "loss",
+ "title": "the ossuary below the mine — the party loses",
+ "commit": "6ec08364",
+ "dry": false,
+ "model": "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "ru",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true,
+   "dietLayer": "L0",
+   "dietTools": false
+  }
+ },
+ "cap": 2.5,
+ "writerMax": 6000,
+ "bookkeeperMax": 8000,
+ "dmOptionsAdded": {
+  "dietLayer": "L0",
+  "dietTools": false
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "player": "Tam holds the lantern up. I go forward between the bone stacks, sword out.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "Tam lifts the lantern high. Its light moves over the skulls on both sides. They are stacked in walls taller than you, with leg bones packed in rows between them. The aisle between the stacks is about five feet wide. The floor is packed dirt with old bone chips in it.\n\nYou walk forward. Tam follows two steps behind you. The chewing sound gets louder.\n\nAbout forty feet in, the aisle opens into a wider space. At the edge of the light something crouches over a body on the ground. It is shaped like a man, thin and grey, and it has no clothes. It holds a forearm in both hands and bites into it. The body wears a miner's leather apron and one boot. The other boot lies a few feet away.\n\nThe thing stops chewing. It turns its head into the light. Its eyes are yellow and they do not blink. It does not run.\n\nBehind the skull wall on your left, something scrapes along the bones at the height of your knee. It is moving the same way you came.\n\nTam's voice is low. \"That miner's arms are locked stiff. My uncle said the grave-eaters do that with a scratch. You can't move after.\"\n\nThe thing in front of you is still watching you, and the scraping on your left has stopped.",
+   "words": 225,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [],
+   "receipts": [
+    {
+     "name": "dungeon",
+     "action": "plan",
+     "ok": false,
+     "dm": "The dungeon records are not available in this turn.",
+     "player": null
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "2 minutes pass (Walking forty feet down the bone aisle with the lantern)",
+     "player": "Time passes: 2 minutes"
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: The feeding space in the ossuary",
+     "player": "New place: The feeding space in the ossuary"
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "The ossuary below the mine updated",
+     "player": null
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": "Ghoul: none → hostile"
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: The dead miner in the ossuary",
+     "player": "Lead: The dead miner in the ossuary"
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated; it came due as time passed",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated; it came due as time passed",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes started",
+     "player": null
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": null,
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 6,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 9,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": null,
+   "followUp": null,
+   "diagnostics": [
+    "depth"
+   ],
+   "usage": {
+    "requests": 3,
+    "usd": 0.605303,
+    "input": 10,
+    "output": 6563,
+    "cacheRead": 21791,
+    "cacheWrite": 63839,
+    "refused": 0
+   },
+   "writerMaxAsked": [
+    64000,
+    64000
+   ],
+   "bookkeeperMaxAsked": [
+    64000
+   ]
+  }
+ ]
+}
