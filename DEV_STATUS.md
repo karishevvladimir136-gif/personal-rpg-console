@@ -8,6 +8,25 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## DM_PROMPT_DIET_1 — the DM's page on a diet (`claude/dm-prompt-diet-1`) — 2026-12-11
+
+Branch `claude/dm-prompt-diet-1` from `origin/claude/play-5` (081e770e). **Owner acceptance pending.** Report:
+`docs/runs/dm-prompt-diet-1-report.md`. Progress: `docs/runs/dm-prompt-diet-1-progress.md`. Play prompt:
+`docs/PLAY_PROMPT.md`. The page rule: `docs/CLOUD.md` «The DM's page» and the head of `dm-loop/context.ts`.
+
+- **The default page of the split's writer is now P6 + L1** (`src/lib/gameplay/dm-loop/diet/`, every change behind a flag
+  in the campaign's DM options — `dietPage`, `dietLayer`, `diet*`; P0 + L0 is the page as it was). P6: the facts table
+  last, people by presence, the canon as a page digest with `recall`, scene folds by the bookkeeper, the scene packet as
+  the cache unit, situational tools, short handles. L1: the layer in nineteen lines of twelve words or fewer.
+- **Measured** on a synthetic 200-turn stand (provider tokens): the writer's page 176k → 49k, the bookkeeper's 93k → 75k;
+  playtest turn 39's writer 56k → 36k. Form 4.3 → 5.8 (Haiku, 3 and 4 turns); the last column 0 → 0 by hand.
+- **Part D′'s four fixes** (from MERGE_ROUND_3's «Needs the owner») with their tests; one older test (fix-s2-a1 A3) changed
+  with fix 4. Four tests that read the old page now ask for P0 (`loopCampaign({ diet: "P0" })` or the source's options);
+  PLAY_4_FIXES_2 item 9's split test reads L1's short lines.
+- **`pnpm eval:dm`** — the DM's regression check at the app's defaults, $1 cap, writes `docs/runs/eval-dm/<date>.md`
+  against the previous one (`scripts/eval/README.md`).
+- No migration. Not touched: FRAME, VIDEO, World Lab; the single loop's page (a council line to a companion runs it).
+
 ## MERGE_ROUND_3 — play-5: loot, leveling and the fights in one branch, the «this turn» card (`claude/play-5`) — 2026-12-09
 
 Branch `claude/play-5` from `origin/claude/play-4` (b4e47a66). **Owner acceptance pending.** Report:

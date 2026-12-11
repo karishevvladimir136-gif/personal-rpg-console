@@ -1,0 +1,179 @@
+{
+ "variant": "app",
+ "variantWhat": "the app's default page and layer on the split (pnpm eval:dm)",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "37c9cf0b",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 57957,
+ "narration": "You crouch and hold the lantern low over the gap. The fog has wet the quay boards dark everywhere except for three squares of pale, dry plank in a row. They are the size of crates, and their edges are clean and sharp. The crates sat there while the fog came down, and they were moved not long ago. There are no scrape marks on the boards. Someone lifted them straight up. Nobody slid them.\n\nThe lantern light shows more at the quay edge in front of the gap. A fresh pale scrape runs across the top of the timber facing, and the iron bollard beside it has a bright band where the rust has been rubbed away. A rope ran around that bollard tonight, and whatever hung on it went down to the water.\n\nThe rest of the stack is still under the tarpaulin, and the rope is pulled tight over it again. The knot sits at the corner. It is a long turn of rope wrapped back on itself, and the tail is tucked under twice.\n\nBess leans past your shoulder, looks at it once and straightens up.\n\n\"That's a lighterman's hitch. The tideway men tie it on the river barges. Nobody on the canal ties it.\" She looks out at the black water past the bollard. \"And no river boat comes up this reach without going through my lock.\"\n\nSomething else is stuck to the knot. A lump of grey wax about the size of a thumbnail is pressed over the end of the tail and holds it down. Someone stamped a sign into the soft wax: a ring cut by three short strokes, with a line of very small letters running around the edge. The letters are worn, and they are older than any hand you have seen on a shipping mark. You bring the lantern closer to read them.",
+ "words": 314,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "917ebd6f-bb6d-5860-b317-e95c0bfce78d",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "History",
+   "reason": "History (old scripts): read the worn letters and the sign pressed into the wax seal",
+   "formula": "1d20",
+   "actorRef": "f0b3768d-a0b1-50e5-8167-4324c2479447",
+   "difficulty": "hard",
+   "visibility": "player"
+  },
+  "skill": "History",
+  "reason": "History (old scripts): read the worn letters and the sign pressed into the wax seal",
+  "actorId": "f0b3768d-a0b1-50e5-8167-4324c2479447",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: History +7",
+    "value": 7,
+    "source": "History"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "hard",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "You crouch and hold the lantern low over the gap. The fog has wet the quay boards dark everywhere except for three squares of pale, dry plank in a row. They are the size of crates, and their edges are clean and sharp. The crates sat there while the fog came down, and they were moved not long ago. There are no scrape marks on the boards. Someone lifted them straight up. Nobody slid them.\n\nThe lantern light shows more at the quay edge in front of the gap. A fresh pale scrape runs across the top of the timber facing, and the iron bollard beside it has a bright band where the rust has been rubbed away. A rope ran around that bollard tonight, and whatever hung on it went down to the water.\n\nThe rest of the stack is still under the tarpaulin, and the rope is pulled tight over it again. The knot sits at the corner. It is a long turn of rope wrapped back on itself, and the tail is tucked under twice.\n\nBess leans past your shoulder, looks at it once and straightens up.\n\n\"That's a lighterman's hitch. The tideway men tie it on the river barges. Nobody on the canal ties it.\" She looks out at the black water past the bollard. \"And no river boat comes up this reach without going through my lock.\"\n\nSomething else is stuck to the knot. A lump of grey wax about the size of a thumbnail is pressed over the end of the tail and holds it down. Someone stamped a sign into the soft wax: a ring cut by three short strokes, with a line of very small letters running around the edge. The letters are worn, and they are older than any hand you have seen on a shipping mark. You bring the lantern closer to read them.\n\n<ledger>\nplaces — the quay edge in front of the water-side row, Number Four Yard: a fresh scrape on the timber facing, and a rope-rubbed band on the iron bollard\nin sight — a grey wax seal on the tail of the knot, on the stack's tarpaulin, 2 ft from the hero; it does not move\nin sight — the canal water below the quay edge, 5 ft north of the hero; dark, nothing on it that the hero can see\npeople — Bess Coldwater: speaks plainly in short sentences; she knows the knots and the boats of the canal; she is concerned because no river boat should pass her lock unseen\ntime — 5 minutes; the hero is crouched at the stack on the quay; Bess is at his shoulder; Fenn is up by the office\nsecrets — hidden truth (the arc): a tideway lighter crew is lifting the crates by water. They work under the mark of the old Ironmouth Lightermen's Company, a guild dissolved long ago whose charter claimed ",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"reason\": \"History (old scripts): read the worn letters and the sign pressed into the wax seal\", \"skill\": \"History\", \"difficulty\": \"hard\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2770
+    },
+    {
+     "type": "text",
+     "chars": 3325,
+     "text": "You crouch and hold the lantern low over the gap. The fog has wet the quay boards dark everywhere except for three squares of pale, dry plank in a row. They are the size of crates, and their edges are clean and sharp. The crates sat there while the fog came down, and they were moved not long ago. There are no scrape marks on the boards. Someone lifted them straight up. Nobody slid them.\n\nThe lantern light shows more at the quay edge in front of the gap. A fresh pale scrape runs across the top of the timber facing, and the iron bollard beside it has a bright band where the rust has been rubbed away. A rope ran around that bollard tonight, and whatever hung on it went down to the water.\n\nThe rest of the stack is still under the tarpaulin, and the rope is pulled tight over it again. The knot "
+    },
+    {
+     "type": "tool_use",
+     "chars": 174,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: What do I find in the gap? What do the knot and the stack tell me?\n\nNarration (canon, as the player saw it):\nYou crouch and hold the lantern low over the gap. The fog has wet the quay boards dark everywhere except for three squares of pale, dry plank in a row. They are the size of crates, and their edges are clean and sharp. The crates sat there while the fog came down, and they were moved not long ago. There are no scrape marks on the boards. Someone lifted them straight up. Nobody slid them.\n\nThe lantern light shows more at the quay edge in front of the gap. A fresh pale scrape runs across the top of the timber facing, and the iron bollard beside it has a bright band where the rust has been rubbed away. A rope ran around that bollard tonight, and whatever hung on it went down to the water.\n\nThe rest of the stack is still under the tarpaulin, and the rope is pulled tight over it again. The knot sits at the corner. It is a long turn of rope wrapped back on itself, and the tail is tucked under twice.\n\nBess leans past your shoulder, looks at it once and straightens up.\n\n\"That's a lighterman's hitch. The tideway men tie it on the river barges. Nobody on the canal ties it.\" She looks out at the black water past the bollard. \"And no river boat comes up this reach without going through my lock.\"\n\nSomething else is stuck to the knot. A lump of grey wax about the size of a thumbnail is pressed over the end of the tail and holds it down. Someone stamped a sign into the soft wax: a ring cut by three short strokes, with a line of very small letters running around the edge. The letters are worn, and they are older than any hand you have seen on a shipping mark. You bring the lantern closer to read them.\n\nWriter's ledger (private):\nplaces — the quay edge in front of the water-side row, Number Four Yard: a fresh scrape on the timber facing, and a rope-rubbed band on the iron bollard\nin sight — a grey wax seal on the tail of the knot, on the stack's tarpaulin, 2 ft from the hero; it does not move\nin sight — the canal water below the quay edge, 5 ft north of the hero; dark, nothing on it that the hero can see\npeople — Bess Coldwater: speaks plainly in short sentences; she knows the knots and the boats of the canal; she is concerned because no river boat should pass her lock unseen\ntime — 5 minutes; the hero is crouched at the stack on the quay; Bess is at his shoulder; Fenn is up by the office\nsecrets — hidden truth (the arc): a t"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36195,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

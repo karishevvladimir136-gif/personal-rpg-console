@@ -46,3 +46,24 @@
   0 vs 0 by hand). Layer **L1** (L0 4.75 / fragments 2, L1 4.25 / 1, L2 2.75 / 3, L3 4.0 / 3 over t1, t2, t5, t30:
   L0 beats L2 and L3, not L1 — L1 has fewer fragments — so the cheaper L1 wins). L1's dialect rose (8 vs 0): for the owner.
 - Default set to P6 + L1 (`diet/flags.ts`). L1's order line is now Part D′ fix 2's line word for word.
+
+## Part D — the live check (2026-12-11, `part-d/live-check/`)
+- Credit read first (free): remaining **$203.119525** (= the first read minus Parts B and C, $9.855123).
+- `plateau-live.mjs --script check` on the fixed stand at the app's default (P6 + L1), Opus 5.5 writer + bookkeeper,
+  high, OpenRouter pinned, 5-minute cache, cap $2: **3 of 4 turns, $1.697326**, all committed; turn 4 (the plan)
+  projected at $0.64 and would have crossed $2.
+- Shown: the facts table (turn 1: the DM answered day 23, about nine, the willowbark due tomorrow evening — as the table
+  says); a scene fold after `move_party` (turn 2: «Scene fold 1 written (151 words)»; the server takes 60–220); the card
+  on every turn; handles resolved (`p84`, `p90`, `n7`, `n23`, `t12`, `t43`, `t48`, `t56` → their records).
+- Turn 3 cost $0.64: leaving the dungeon dropped `dungeon` from the writer's tools and changed the bookkeeper's list, so
+  both passes restarted the cache (writer wrote 44,190 / read 0; bookkeeper 69,973 / 0).
+- Haiku on the three turns ($0.008351): form 4, 3, 4; fragments 1, 0, 2; dialect 0; last column 1 (doubtful by hand).
+- A first start of this run was stopped by me before any paid call (it had loaded L1's text before the long-move line
+  was fixed); no ledger row.
+
+## Part E — `pnpm eval:dm`, once (2026-12-11 00:35Z, `docs/runs/eval-dm/2026-12-11-00-35.md`)
+- $0.731809 of its $1 cap. MERGE_ROUND_1's four turns, all committed (form 4, 4, 6, 4; fragments 2; dialect 4; last
+  column 0). The plateau's first turn: its first writer call ran ($0.269406), then the door refused the next call — its
+  worst case ($0.30 for the cached input) no longer fitted under $1 — and the turn failed («configuration»). The file
+  says «the plateau 1 of 3» for that failed turn; the script now counts committed turns only and does not start a turn
+  that cannot finish under the cap, so at $1 the eval plays MERGE_ROUND_1 only (`--cap 1.6` fits the plateau too).

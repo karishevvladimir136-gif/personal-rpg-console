@@ -1,0 +1,131 @@
+{
+ "variant": "app",
+ "variantWhat": "the app's default page and layer on the split (pnpm eval:dm)",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "37c9cf0b",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 57599,
+ "narration": "The lantern throws a yellow circle across the wet planks as you walk down to the water-side row. The stack stands on dunnage boards at the edge of the quay, under a tarred tarpaulin. The canal runs black and slow below the edge, and you can hear it slapping at the piles.\n\nThe gap is plain to see once you lift the corner of the tarpaulin. Three crates are missing from the end of the row nearest the water. Where they stood there are three clean rectangles on the boards. The fog has wet every plank around them, but the wood inside the rectangles is still pale and almost dry. Nothing on the yard side of the stack has been disturbed. There are no drag marks toward the gate and no scrape across the planking.\n\nThe quay edge is different. On the timber facing, just below the lip, there are two fresh pale scuffs where something hard has rubbed the old tar away. The iron mooring ring beside them has a few strands of brown hemp fibre caught in its rust.\n\nThe knot holds the tarpaulin rope to a cleat on the dunnage. It is small and tight, with the tail tucked back under itself and pulled flat. Whoever tied it did it fast and in the dark, and did it well.\n\nThe crate standing at the edge of the gap has the company's stencil on its side. Below the stencil, low down on the end that faces the water, is a mark in white chalk the size of your palm. It is a circle with one line through it, and a small hook hangs from the line's lower end. The fog has beaded on the wood all around it. The beads sit on the chalk lines too, but the chalk has not run or smeared where they sit.\n\nBess crouches beside you, takes the rope end between finger and thumb and turns the knot over.\n\n\"That's no canal knot,\" she says. \"Boatmen on this reach tie a round turn and two half hitches, every one of them, because the lock-keepers taught them. This is a tideway knot. The lightermen on the river tie their cargo down like that.\" She lets the rope drop and looks at the scuffs on the quay edge. \"A boat lay alongside here, and not long ago. Only a tideway boat comes through my lock after dark if somebody lets it.\"\n\nBehind you, up by the office, Mr Fenn is still standing in the doorway with his arms folded, watching the lantern.",
+ "words": 427,
+ "paragraphs": 8,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "The lantern throws a yellow circle across the wet planks as you walk down to the water-side row. The stack stands on dunnage boards at the edge of the quay, under a tarred tarpaulin. The canal runs black and slow below the edge, and you can hear it slapping at the piles.\n\nThe gap is plain to see once you lift the corner of the tarpaulin. Three crates are missing from the end of the row nearest the water. Where they stood there are three clean rectangles on the boards. The fog has wet every plank around them, but the wood inside the rectangles is still pale and almost dry. Nothing on the yard side of the stack has been disturbed. There are no drag marks toward the gate and no scrape across the planking.\n\nThe quay edge is different. On the timber facing, just below the lip, there are two fresh pale scuffs where something hard has rubbed the old tar away. The iron mooring ring beside them has a few strands of brown hemp fibre caught in its rust.\n\nThe knot holds the tarpaulin rope to a cleat on the dunnage. It is small and tight, with the tail tucked back under itself and pulled flat. Whoever tied it did it fast and in the dark, and did it well.\n\nThe crate standing at the edge of the gap has the company's stencil on its side. Below the stencil, low down on the end that faces the water, is a mark in white chalk the size of your palm. It is a circle with one line through it, and a small hook hangs from the line's lower end. The fog has beaded on the wood all around it. The beads sit on the chalk lines too, but the chalk has not run or smeared where they sit.\n\nBess crouches beside you, takes the rope end between finger and thumb and turns the knot over.\n\n\"That's no canal knot,\" she says. \"Boatmen on this reach tie a round turn and two half hitches, every one of them, because the lock-keepers taught them. This is a tideway knot. The lightermen on the river tie their cargo down like that.\" She lets the rope drop and looks at the scuffs on the quay edge. \"A boat lay alongside here, and not long ago. Only a tideway boat comes through my lock after dark if somebody lets it.\"\n\nBehind you, up by the office, Mr Fenn is still standing in the doorway with his arms folded, watching the lantern.\n\n<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger, lent by Fenn; Fenn wants the ledger back on its nail by the office door\npeople — Bess Coldwater: plain, practical speech, short sentences, speaks from her trade; proud of the lock-keepers' discipline; uneasy that a",
+   "calls": [],
+   "args": [],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 2383
+    },
+    {
+     "type": "text",
+     "chars": 4039,
+     "text": "The lantern throws a yellow circle across the wet planks as you walk down to the water-side row. The stack stands on dunnage boards at the edge of the quay, under a tarred tarpaulin. The canal runs black and slow below the edge, and you can hear it slapping at the piles.\n\nThe gap is plain to see once you lift the corner of the tarpaulin. Three crates are missing from the end of the row nearest the water. Where they stood there are three clean rectangles on the boards. The fog has wet every plank around them, but the wood inside the rectangles is still pale and almost dry. Nothing on the yard side of the stack has been disturbed. There are no drag marks toward the gate and no scrape across the planking.\n\nThe quay edge is different. On the timber facing, just below the lip, there are two fre"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: I take the lantern and the ledger and go down to the stack to look at the knot and the gap.\n\nNarration (canon, as the player saw it):\nThe lantern throws a yellow circle across the wet planks as you walk down to the water-side row. The stack stands on dunnage boards at the edge of the quay, under a tarred tarpaulin. The canal runs black and slow below the edge, and you can hear it slapping at the piles.\n\nThe gap is plain to see once you lift the corner of the tarpaulin. Three crates are missing from the end of the row nearest the water. Where they stood there are three clean rectangles on the boards. The fog has wet every plank around them, but the wood inside the rectangles is still pale and almost dry. Nothing on the yard side of the stack has been disturbed. There are no drag marks toward the gate and no scrape across the planking.\n\nThe quay edge is different. On the timber facing, just below the lip, there are two fresh pale scuffs where something hard has rubbed the old tar away. The iron mooring ring beside them has a few strands of brown hemp fibre caught in its rust.\n\nThe knot holds the tarpaulin rope to a cleat on the dunnage. It is small and tight, with the tail tucked back under itself and pulled flat. Whoever tied it did it fast and in the dark, and did it well.\n\nThe crate standing at the edge of the gap has the company's stencil on its side. Below the stencil, low down on the end that faces the water, is a mark in white chalk the size of your palm. It is a circle with one line through it, and a small hook hangs from the line's lower end. The fog has beaded on the wood all around it. The beads sit on the chalk lines too, but the chalk has not run or smeared where they sit.\n\nBess crouches beside you, takes the rope end between finger and thumb and turns the knot over.\n\n\"That's no canal knot,\" she says. \"Boatmen on this reach tie a round turn and two half hitches, every one of them, because the lock-keepers taught them. This is a tideway knot. The lightermen on the river tie their cargo down like that.\" She lets the rope drop and looks at the scuffs on the quay edge. \"A boat lay alongside here, and not long ago. Only a tideway boat comes through my lock after dark if somebody lets it.\"\n\nBehind you, up by the office, Mr Fenn is still standing in the doorway with his arms folded, watching the lantern.\n\nWriter's ledger (private):\nitems — Aldous holds Mr Fenn's lantern and the yard ledger, lent by Fenn; Fenn w"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 36884,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

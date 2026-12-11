@@ -63,7 +63,10 @@ if (!args.includes("--skip-mr1")) run("MERGE_ROUND_1's four turns (the app's def
 // 3. the plateau's first three turns
 const plateauDir = path.join(runDir, "plateau");
 if (!args.includes("--skip-plateau")) run("the plateau's first three turns (the writer real)", "scripts/diet/plateau-live.mjs",
-  ["--out", plateauDir, "--turns", "3", "--writer-only", "--cap", String(cap - 0.03), "--first", "0.3", "--floor", "0.2", ...(dry ? ["--dry"] : [])]);
+  // the first turn is projected at its cold call ($0.27) plus the door's worst case for the next call ($0.30 for a cached
+  // ≈60k-token input, priced as a write): a turn that cannot finish under the cap is not started (the first run's
+  // turn 1 was cut by the door after its first call, 2026-12-11)
+  ["--out", plateauDir, "--turns", "3", "--writer-only", "--cap", String(cap - 0.03), "--first", "0.6", "--floor", "0.5", ...(dry ? ["--dry"] : [])]);
 // 4. the Haiku table (the plateau's last column against its truth file)
 if (existsSync(mr1Dir)) run("Haiku: MERGE_ROUND_1's turns", "scripts/diet/score.mjs", ["--dir", mr1Dir, "--kind", "mr1", ...(dry ? ["--dry"] : [])]);
 if (existsSync(plateauDir)) run("Haiku: the plateau's turns", "scripts/diet/score.mjs", ["--dir", plateauDir, "--kind", "plateau", "--variant", "app", "--truth", path.join(plateauDir, "plateau-truth.json"), ...(dry ? ["--dry"] : [])]);
@@ -97,7 +100,9 @@ const lines = [
   `# pnpm eval:dm — ${data.at.slice(0, 16).replace("T", " ")} UTC`, "",
   `Branch commit ${spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root, encoding: "utf8" }).stdout.trim()}; the app's defaults; the Opus 5.5 writer real (high), the bookkeeper a scripted stand-in; OpenRouter pinned to Anthropic. ` +
   `Spent $${data.spentUsd} of $${cap}${dry ? " (dry: stand-ins, $0)" : ""}.${credit?.tail ? ` Credit before: ${(/"remaining":([\d.]+)/.exec(credit.tail) ?? [])[1] ?? "?"} USD.` : ""}`, "",
-  `Played: MERGE_ROUND_1 ${scores.filter((s) => s.set === "MERGE_ROUND_1").length} of 4, the plateau ${plateauTurns.length} of 3.${plateauStop ? ` Not played: ${plateauStop}.` : ""}`, "",
+  `Played: MERGE_ROUND_1 ${scores.filter((s) => s.set === "MERGE_ROUND_1").length} of 4, the plateau ${plateauTurns.filter((t) => t.status === "committed").length} of 3` +
+  `${plateauTurns.some((t) => t.status !== "committed") ? ` (not committed: ${plateauTurns.filter((t) => t.status !== "committed").map((t) => `turn ${t.n} ${t.status}${t.failure ? ` «${t.failure}»` : ""}`).join(", ")})` : ""}.` +
+  `${plateauStop ? ` Stopped: ${plateauStop}.` : ""}`, "",
   `Previous file: ${previousFile ?? "none (this is the first)"}.`, "",
   "| measure | now | change |", "|---|---|---|",
   ...[["form (mean, 0–10)", "form"], ["fragments (all turns)", "fragments"], ["dialect", "dialect"], ["intensifiers", "intensifiers"], ["words a turn (mean)", "words"],

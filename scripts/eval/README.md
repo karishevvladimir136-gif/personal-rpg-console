@@ -4,7 +4,8 @@
 
 One command, $1 cap, at the app's own defaults (the page and the layer the app plays with, the writer + bookkeeper
 split, Opus 5.5 at high, OpenRouter pinned to Anthropic). It reads the credit free, plays MERGE_ROUND_1's four turns
-(the writer real, the bookkeeper a stand-in) and the plateau stand's first three turns (both real), scores every
+(the writer real, the bookkeeper a stand-in) and the plateau stand's first three turns (the writer real, the bookkeeper a
+stand-in; a turn is started only if it can finish under the cap), scores every
 narration with Haiku (form, sentence shape, fragments, dialect, intensifiers, words, second person, told before the
 roll, asked at the right moment, and the last column — what the DM did not know — against the plateau's truth file),
 and writes `docs/runs/eval-dm/<date>.md` with the mass per call, the calls and cost per turn and the cache write/read,
@@ -13,8 +14,13 @@ child process runs with every other `APP_*` and `*_KEY` removed.
 
 ```sh
 pnpm eval:dm            # paid, ≤ $1
+pnpm eval:dm --cap 1.6  # room for the plateau's three turns too (≈ $1.5 in all)
 pnpm eval:dm --dry      # the same steps with scripted stand-ins, $0
 ```
+
+At $1 only MERGE_ROUND_1's four turns fit (≈ $0.45): the plateau's first turn costs ≈ $0.27 for its cold call, and the
+door reserves its worst case (≈ $0.30) before the next call, so it is not started. The first run (2026-12-11) started it
+and the door cut it after its first call (`docs/runs/eval-dm/2026-12-11-00-35.md`).
 
 It replaces, as the routine check, the hand-run chain of the language measurement — `fix-play-1-language.mjs` (the
 four turns), `fix-play-1-score.mjs` (the rubric), `merge-round-1-mass.mjs` (the mass) and `merge-round-1-table.mjs`

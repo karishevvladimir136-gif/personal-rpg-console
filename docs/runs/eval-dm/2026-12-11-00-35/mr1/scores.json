@@ -1,0 +1,233 @@
+[
+ {
+  "id": "app-t1.json",
+  "variant": "app",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 29,
+    "meanWords": 14.7,
+    "simpleShare": 0.55,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 8,
+    "against": 1
+   },
+   "specific": {
+    "named": 24,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 3,
+   "words": 427,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 0,
+  "dialect": 3,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 427,
+  "meanWords": 14.7,
+  "simpleShare": 0.55,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Looking at the gap, the knot and the crate is a trivial, certain action, so no check was rightly asked for."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "on this reach",
+    "tideway knot",
+    "lay alongside"
+   ],
+   "idiom": [],
+   "formWhy": "The turn is written in plain present tense with concrete visual detail like the anchor, but its sentences are long and stacked with subordinate clauses, unlike the anchor's one-action sentences, and it includes an inversion."
+  },
+  "usd": 0.002473,
+  "errors": []
+ },
+ {
+  "id": "app-t2.json",
+  "variant": "app",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 24,
+    "meanWords": 13.1,
+    "simpleShare": 0.67,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 10,
+    "against": 0
+   },
+   "specific": {
+    "named": 15,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 1,
+   "words": 314,
+   "told": "no roll",
+   "intensifiers": [
+    "very"
+   ],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 0,
+  "dialect": 1,
+  "idiom": 0,
+  "intensifiers": 1,
+  "words": 314,
+  "meanWords": 13.1,
+  "simpleShare": 0.67,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Reading worn, archaic letters and an old sign is an uncertain act whose result matters, so asking for a History check fits, and the narration does not reveal the reading beforehand."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "tideway men"
+   ],
+   "idiom": [],
+   "formWhy": "The turn uses the anchor's concrete verbs and material detail, but its sentences are long compound and chained clauses with fog-atmosphere description, unlike the anchor's one-action sentences."
+  },
+  "usd": 0.002845,
+  "errors": []
+ },
+ {
+  "id": "app-t5.json",
+  "variant": "app",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 15,
+    "meanWords": 10.9,
+    "simpleShare": 0.87,
+    "fragments": 0,
+    "pass": true
+   },
+   "visual": {
+    "for": 3,
+    "against": 1
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 164,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 6
+  },
+  "form": 6,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 164,
+  "meanWords": 10.9,
+  "simpleShare": 0.87,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [
+   {
+    "quote": "Your next turn takes you toward the lip of the quay, and your heel comes down on a patch of slime."
+   }
+  ],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Keeping one's footing while dancing wildly on a slick quay is uncertain, and a fall into the basin would matter, so asking for a Dexterity check fits."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn uses concrete verbs, colour and material adjectives, and mostly one action per sentence like the anchor, but it has more compound sentences, a personified lantern light, and a meta line about the next turn that the anchor avoids."
+  },
+  "usd": 0.001473,
+  "errors": []
+ },
+ {
+  "id": "app-tc.json",
+  "variant": "app",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 18,
+    "meanWords": 10.1,
+    "simpleShare": 0.67,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 18,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 179,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 2,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 179,
+  "meanWords": 10.1,
+  "simpleShare": 0.67,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player asked only what to do next and attempted no action that could fail, so no check was warranted."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "A lighter, most likely, going by the hitch.",
+    "Down through my lock, or out under the Mill Bridge to the river."
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is clear and concrete with one visible detail per action, but its sentences are long, clause-heavy and explanatory, unlike the anchor's short single-action sentences."
+  },
+  "usd": 0.001786,
+  "errors": []
+ }
+]

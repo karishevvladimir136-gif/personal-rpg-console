@@ -1,0 +1,192 @@
+{
+ "variant": "app",
+ "variantWhat": "the app's default page and layer on the split (pnpm eval:dm)",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "37c9cf0b",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 34767,
+ "narration": "Bess keeps her eyes on the water while she answers.\n\n\"A boat took them. The marks go to the edge and stop, and that scrape is a gunwale. A lighter, most likely, going by the hitch.\" She taps the lock key on its cord. \"There are two ways out of the Basin by water. Down through my lock, or out under the Mill Bridge to the river. Nothing goes through my lock at night without the keeper writing it down. So we can walk to the lock and read the keeper's book. If it shows nothing, the boat went the river way.\"\n\nShe nods toward the far side of the basin, where the moored lighters sit dark in the fog.\n\n\"Or we go to the moorings and ask the lightermen who ties a hitch like that. They'll all know whose it is. They won't all say.\"\n\nShe looks at the chalk on the crate, then at you.\n\n\"I don't know that mark, Mr Wren. O.H.P. means nothing to me. Which do you want, the lock book or the boatmen?\"",
+ "words": 179,
+ "paragraphs": 6,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "The lock keeper's book",
+   "Ask the lightermen at the moorings"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (8389b098-32a1-568b-a2e7-045215bced49). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess keeps her eyes on the water while she answers.\n\n\"A boat took them. The marks go to the edge and stop, and that scrape is a gunwale. A lighter, most likely, going by the hitch.\" She taps the lock key on its cord. \"There are two ways out of the Basin by water. Down through my lock, or out under the Mill Bridge to the river. Nothing goes through my lock at night without the keeper writing it down. So we can walk to the lock and read the keeper's book. If it shows nothing, the boat went the river way.\"\n\nShe nods toward the far side of the basin, where the moored lighters sit dark in the fog.\n\n\"Or we go to the moorings and ask the lightermen who ties a hitch like that. They'll all know whose it is. They won't all say.\"\n\nShe looks at the chalk on the crate, then at you.\n\n\"I don't know that mark, Mr Wren. O.H.P. means nothing to me. Which do you want, the lock book or the boatmen?\"",
+   "calls": [
+    "note_character",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"Talking it over with Bess by the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\",\"mystery\"], \"spotlight\": [\"8389b098-32a1-568b-a2e7-045215bced49\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"The lock keeper's book\",\"Ask the lightermen at the moorings\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 494
+    },
+    {
+     "type": "text",
+     "chars": 892,
+     "text": "Bess keeps her eyes on the water while she answers.\n\n\"A boat took them. The marks go to the edge and stop, and that scrape is a gunwale. A lighter, most likely, going by the hitch.\" She taps the lock key on its cord. \"There are two ways out of the Basin by water. Down through my lock, or out under the Mill Bridge to the river. Nothing goes through my lock at night without the keeper writing it down. So we can walk to the lock and read the keeper's book. If it shows nothing, the boat went the river way.\"\n\nShe nods toward the far side of the basin, where the moored lighters sit dark in the fog.\n\n\"Or we go to the moorings and ask the lightermen who ties a hitch like that. They'll all know whose it is. They won't all say.\"\n\nShe looks at the chalk on the crate, then at you.\n\n\"I don't know that "
+    },
+    {
+     "type": "tool_use",
+     "chars": 1180,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 63,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 221,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\", \"mystery\"], \"spotlight\": [\"8389b098-32a1-568b-a2e7-045215bced49\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"The lock keeper's book\", \"Ask the lightermen at the moorings\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 945,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 221,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 43780,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

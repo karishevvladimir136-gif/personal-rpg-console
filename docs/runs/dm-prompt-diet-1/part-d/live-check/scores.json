@@ -1,0 +1,177 @@
+[
+ {
+  "id": "turn-01-dates.json",
+  "variant": "P6L1",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 9.4,
+    "simpleShare": 0.69,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 0
+   },
+   "specific": {
+    "named": 14,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 150,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 1,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 150,
+  "meanWords": 9.4,
+  "simpleShare": 0.69,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The hero only asked questions, and asking for the day and a deadline is not an action that could fail."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Day twenty-three."
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is dialogue-heavy with many subordinate clauses and a stated time-and-errand rationale, whereas the anchor uses short single-action sentences with concrete verbs and material detail, and this turn has only one visual phrase and one speech fragment."
+  },
+  "usd": 0.002063,
+  "errors": []
+ },
+ {
+  "id": "turn-02-climb.json",
+  "variant": "P6L1",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 21,
+    "meanWords": 11.1,
+    "simpleShare": 0.67,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 5,
+    "against": 2
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 1,
+   "dialect": 0,
+   "words": 234,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 1,
+  "intensifiers": 0,
+  "words": 234,
+  "meanWords": 11.1,
+  "simpleShare": 0.67,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "The hero's climb back to the mine head is trivial and uncertain in no way that matters, so the turn correctly asked for no check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [
+    "Fenn's oil doesn't wait either"
+   ],
+   "formWhy": "The turn relies on long compound sentences, atmospheric description and figurative phrasing, while the anchor uses short single-action sentences with concrete verbs and no metaphor."
+  },
+  "usd": 0.002737,
+  "errors": []
+ },
+ {
+  "id": "turn-03-talk.json",
+  "variant": "P6L1",
+  "turn": "t3",
+  "lines": {
+   "shape": {
+    "sentences": 27,
+    "meanWords": 9.1,
+    "simpleShare": 0.7,
+    "fragments": 2,
+    "pass": false
+   },
+   "visual": {
+    "for": 1,
+    "against": 1
+   },
+   "specific": {
+    "named": 19,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 2,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 245,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 2,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 245,
+  "meanWords": 9.1,
+  "simpleShare": 0.7,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player only asked Corwin for his opinion and attempted no action that could fail, so no check was called for or needed."
+  },
+  "lastColumn": [
+   {
+    "fact": "Tobin Wick — Saltmere (the carters' quay)",
+    "quote": "Give him the coin for the bark and a note for Iona, and he drives to the crossing today.",
+    "why": "The narration has Tobin available in Greywater to take the coin and note, but the records place him at Saltmere."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Twice, then nothing",
+    "Six hours each way."
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The anchor uses short, single-action sentences with concrete verbs and visible detail, while this turn leans on long compound and subordinate sentences, dialogue-heavy exposition, and a couple of speech fragments."
+  },
+  "usd": 0.003551,
+  "errors": []
+ }
+]

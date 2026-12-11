@@ -1,0 +1,321 @@
+{
+ "stage": "pnpm eval:dm",
+ "page": "P6 + L1 (the app's default)",
+ "commit": "37c9cf0b",
+ "dry": false,
+ "model": "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split), high; the digest claude-opus-5-5, high",
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "depth": {
+   "min": "high",
+   "max": "xhigh"
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "en",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true
+  }
+ },
+ "cap": 0.97,
+ "build": {
+  "refused": [],
+  "seeding": [
+   {
+    "level": "the Upper Drift",
+    "party": {
+     "line": "Corwin Hale (companion) — Ranger (Hunter); level 3; attacks: Longbow +6, 1d8+4 piercing, Shortsword +6, 1d6+4 piercing; AC 14; 2 spells; abilities: Favored Enemy, Hunter's Mark | Rowan — Fighter (Battle Master); level 3; attacks: Longsword +5, 1d8+3 slashing, Light crossbow +4, 1d8+2 piercing; AC 16; abilities: Second Wind, Action Surge | Edda Coldwell (companion) — Lampwright (miner); level 1; attacks: Miner's pick +3, 1d6+1 piercing; AC 11; abilities: Knows the upper drift: every prop, seam and turning",
+     "level": 3,
+     "progress": 3
+    },
+    "accepted": [
+     "marsh-luckstone",
+     "undertow",
+     "winze-ring",
+     "scavengers-hoard",
+     "gallery-healing-potion",
+     "gallery-rope"
+    ],
+    "owed": [
+     "hidden-sump"
+    ]
+   }
+  ]
+ },
+ "turns": [
+  {
+   "n": 1,
+   "key": "walk",
+   "what": "walking the drift east to the bend",
+   "player": "We go east along the drift toward the bend, slowly, Edda checking the props as we pass.",
+   "truthAtStart": {
+    "now": "day 23 09:00",
+    "place": "The Upper Drift (in The Greywater mine head)",
+    "present": [
+     "Rowan",
+     "Corwin Hale",
+     "Edda Coldwell"
+    ],
+    "hero": "Rowan",
+    "purse": {
+     "cp": 40,
+     "gp": 41,
+     "sp": 30
+    },
+    "openJournal": [
+     {
+      "title": "The Greywater mine",
+      "kind": "quest",
+      "due": "day 25 19:00",
+      "owed": "60 gp from Osric Dunmore — the upper drift cleared, or the reeve sells the lease",
+      "about": "The miners have gone quiet below; the reeve pays sixty gold to have the upper drift cleared of whoever is in it and made safe — by dusk (19:00) on day 25, or he sells the mine's lease to the Tallymen's Guild.\nReward: 60 gp.\nCopy the reeve's"
+     },
+     {
+      "title": "The altered assays",
+      "kind": "thread",
+      "about": "Someone altered the Assay House's records of the south shaft to show its vein spent; Petra Oakes wants to know who.\nGuard the Assay House for a night."
+     },
+     {
+      "title": "The broken seals of the old adit",
+      "kind": "thread",
+      "about": "The reeve's iron seals on the old adit were found broken on day 15; who broke them, and why, is not known."
+     },
+     {
+      "title": "Thirty gold owed to Agna Pryor",
+      "kind": "debt",
+      "due": "day 26 12:00",
+      "owed": "to Agna Pryor — 30 gold due at the Tally Office (33 if late)",
+      "about": "Rowan borrowed 30 gold from the Tallymen's Guild through Agna Pryor on day 9; it is due at noon on day 26 at the Tally Office, and 3 gold more is owed if it is late."
+     },
+     {
+      "title": "The chapel bell",
+      "kind": "thread",
+      "about": "The Hollow Chapel's bell rang by itself at dawn on day 18; the miners call it the Deep Saint's warning.\nFind out who rang the chapel bell."
+     },
+     {
+      "title": "The pump-master's ledger",
+      "kind": "thread",
+      "about": "Hesk Marrow kept a ledger of every pump reading and sluice setting; it vanished with him. Berrin Slate thinks it is somewhere in the Winch-house."
+     },
+     {
+      "title": "Willowbark for the infirmary",
+      "kind": "quest",
+      "due": "day 24 18:00",
+      "owed": "the willowbark at the infirmary",
+      "about": "Iona Larch needs willowbark from Saltmere crossing for the fever in the miners' row, by the evening of day 24."
+     },
+     {
+      "title": "The bounty on Garrow Brack",
+      "kind": "quest",
+      "due": "day 29 19:00",
+      "owed": "25 gp from Maddox Greaves — Garrow Brack alive at the Reeve's Hall",
+      "about": "Captain Maddox Greaves pays 25 gold for Garrow Brack, the scavengers' leader, brought to the Reeve's Hall alive by sunset on day 29.\nReward: 25 gp."
+     },
+     {
+      "title": "The drowning of Greywater",
+      "kind": "arc",
+      "about": "The lower workings flooded in the night of day 14, the miners are missing, and the town is about to lose its mine."
+     },
+     {
+      "title": "The Saltmere ore contract",
+      "kind": "quest",
+      "due": "day 30 12:00",
+      "owed": "the assay certificate in Saltmere, or the contract lapses",
+      "about": "Kester Fairbrook will buy Greywater's ore at a fair price if Petra Oakes's certified assay reaches him in Saltmere by noon on day 30; Rowan witnessed the contract for the reeve."
+     },
+     {
+      "title": "Teach Wynn the sling",
+      "kind": "promise",
+      "about": "Rowan promised Wynn Rook to teach him to use a sling; no day was set.\nReturn Wynn's lost sling stone."
+     },
+     {
+      "title": "Tobin's free cart",
+      "kind": "debt",
+      "about": "Tobin Wick owes Rowan one free cart from Greywater to Saltmere, any day, for the Ore Road ambush."
+     },
+     {
+      "title": "The Lampwrights' vote",
+      "kind": "thread",
+      "due": "day 27 09:00",
+      "owed": "the lodge's vote",
+      "about": "The Lampwrights' lodge votes on the morning of day 27 whether its men go below again; Jessop Underhill wants proof the upper drift is safe."
+     },
+     {
+      "title": "Find Fenn Coldwell",
+      "kind": "promise",
+      "due": "day 27 19:00",
+      "owed": "to Edda Coldwell — the vigil: the missing are declared dead",
+      "about": "Rowan promised Edda Coldwell to find her brother Fenn, missing below since day 14, and bring him up or bring word — before the chapel's vigil for the missing on the evening of day 27."
+     },
+     {
+      "title": "Word of Walt Hollin",
+      "kind": "promise",
+      "due": "day 28 18:00",
+      "owed": "to Dilys Hollin — the harvest supper at Hollin farm",
+      "about": "Rowan promised Dilys Hollin to bring her word of her husband Walt, missing below since day 14, by the harvest supper on the evening of day 28.\nBuy Sorrel's word of the scavengers' camp."
+     }
+    ],
+    "items": [
+     "compass"
+    ]
+   },
+   "status": "failed",
+   "statuses": [
+    "failed"
+   ],
+   "error": null,
+   "failure": "configuration",
+   "narration": "",
+   "words": 0,
+   "askedCheck": null,
+   "rollAnswer": null,
+   "checks": [],
+   "card": "This turn:\n1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.\n2. A thread gone quiet: «The Greywater mine», 6 sessions untouched — it deserves a scene (a hint, not a quota).\n3. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, mystery, humor, travel (a hint, not a quota).\n\nFacts of the table (from the records; a line of yours that contradicts them is wrong):\n- Now: day 23, 09:00; at The Upper Drift (The Greywater mine head).\n- Present: Corwin Hale, Edda Coldwell.\n- Purse: 41 gp · 30 sp · 40 cp.\n- Due: «Willowbark for the infirmary» — the willowbark at the infirmary — day 24 18:00 (tomorrow).\n- Due: «The Greywater mine» — 60 gp from Osric Dunmore — the upper drift cleared, or the… — day 25 19:00 (the day after tomorrow).\n- 7 more in the journal.",
+   "cardLines": [
+    "1. Loot owed: the hidden slot at the flooded sump holds nothing yet — when the party gets there, loot seed one thing that changes something (slot hidden, node sump); the server sets its rarity.",
+    "2. A thread gone quiet: «The Greywater mine», 6 sessions untouched — it deserves a scene (a hint, not a quota).",
+    "3. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, mystery, humor, travel (a hint, not a quota).",
+    "Facts of the table (from the records; a line of yours that contradicts them is wrong):",
+    "- Now: day 23, 09:00; at The Upper Drift (The Greywater mine head).",
+    "- Present: Corwin Hale, Edda Coldwell.",
+    "- Purse: 41 gp · 30 sp · 40 cp.",
+    "- Due: «Willowbark for the infirmary» — the willowbark at the infirmary — day 24 18:00 (tomorrow).",
+    "- Due: «The Greywater mine» — 60 gp from Osric Dunmore — the upper drift cleared, or the… — day 25 19:00 (the day after tomorrow).",
+    "- 7 more in the journal."
+   ],
+   "receipts": [
+    {
+     "name": "dungeon",
+     "action": "walk",
+     "ok": false,
+     "dm": "(15, 14) is a cell the party has not seen; walk to a cell they know.",
+     "player": null,
+     "args": {
+      "cell": [
+       15,
+       14
+      ],
+      "action": "walk",
+      "reason": "slow walk east along the main drift, Edda checking props"
+     }
+    }
+   ],
+   "handleCalls": [],
+   "diagnostics": [
+    {
+     "kind": "depth"
+    }
+   ],
+   "writerBlocks": [
+    {
+     "tokens": 7802,
+     "cache": "1h",
+     "head": "You are the game master of a private, lo"
+    },
+    {
+     "tokens": 2709,
+     "cache": "1h",
+     "head": "Campaign: Synthetic Rowan — Rowan.\n\nDM g"
+    },
+    {
+     "tokens": 1612,
+     "cache": "1h",
+     "head": "Previous sessions («Ранее в…», newest fi"
+    },
+    {
+     "tokens": 7769,
+     "cache": "5m",
+     "head": "Party (identity and sheets; the companio"
+    },
+    {
+     "tokens": 7791,
+     "cache": null,
+     "head": "The current scene and the one before, ve"
+    }
+   ],
+   "calls": [
+    {
+     "phase": "writer",
+     "estimate": {
+      "system": 27683,
+      "messages": 31,
+      "total": 27714
+     },
+     "tools": 5,
+     "toolNames": [
+      "roll",
+      "recall",
+      "dungeon",
+      "loot",
+      "ask_check"
+     ],
+     "provider": {
+      "input": 4,
+      "cacheRead": 0,
+      "cacheWrite": 48774,
+      "total": 48778,
+      "output": 1276,
+      "thinking": 1161
+     },
+     "usd": 0.269406
+    },
+    {
+     "phase": "writer",
+     "estimate": {
+      "system": 27683,
+      "messages": 1822,
+      "total": 29505
+     },
+     "tools": 5,
+     "toolNames": [
+      "roll",
+      "recall",
+      "dungeon",
+      "loot",
+      "ask_check"
+     ],
+     "provider": null,
+     "usd": 0
+    }
+   ],
+   "usage": {
+    "requests": 2,
+    "usd": 0.269406,
+    "refused": [
+     true
+    ]
+   },
+   "queueAfter": {
+    "turn": 65,
+    "queue": {
+     "thread:0ecbf1e0-00fe-5ac7-8334-f3b06a70ec84": {
+      "since": 26,
+      "waited": 0
+     }
+    }
+   }
+  }
+ ],
+ "sessionEnds": [],
+ "stoppedBy": "turn 1: failed",
+ "spentUsd": 0.723231,
+ "minutes": 3
+}
