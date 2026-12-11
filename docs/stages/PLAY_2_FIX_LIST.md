@@ -923,7 +923,7 @@ pass (266 and 224 words against round 2's 97 and 46) — a signal, not a verdict
 202612120101** (loot ledger, fixes rewind) — rename LOOT_1's at the merge (the rewind's is applied in the sandbox);
 the 409 on the playtest campaign; the DM's out-of-game answer after a take-back is not in the feed.
 
-### K-close 8, 12-10 13:0x — MERGE_ROUND_3 read whole (081e770e, 12-09 14:01 LA; $5.42 of $12; suite 3,692/1→fixed/28)
+### K-close 8, 12-10 12:59 — MERGE_ROUND_3 read whole (081e770e, 12-09 14:01 LA; $5.42 of $12; suite 3,692/1→fixed/28)
 All six parts; Part 3 partial. Merged with two renames (102, 103); 22 tools (19 strict); six seams with tests, two bugs
 found and fixed on the way (a level-3 sheet's first fight did not move the bar; a take-back in the mine restored the
 dungeon one turn stale → migration 104); **the server searches before the DM writes** (decision 8) and on the live mine
@@ -975,7 +975,7 @@ not ours. Their model readings are for 32-px icons (Seedream 5.5 «specks», Fla
 our painted scenes; not transferable. Proposed, after the mine: **MASK_COMPOSITE_1** (≤ $2): every mask edit in the
 app goes candidate → composite → agreement, with the three probes re-run; the chroma key by border median for tokens.
 
-### K-close 9, 12-10 21:1x — DM_PROMPT_DIET_1 and MASK_COMPOSITE_1 read whole
+### K-close 9, 12-10 21:05 — DM_PROMPT_DIET_1 and MASK_COMPOSITE_1 read whole
 **DM_PROMPT_DIET_1** (0f749013, 12-10 17:17 LA; **$12.29 of $14**; suite 3,744: 3,716/0/28; Opus 5.5 — Fable not
 offered). The number: the plateau writer page **176,312 → 49,120** provider tokens (P6: two pages + facts table + scene
 cache + canon by pages + presence + folds + situational tools + handles); the playtest's turn 39 **56k → 36k**; a plateau
@@ -1008,7 +1008,7 @@ mine.
 ### K-add 19 — the journal's twin rule (FIXES_2) joins different quests of one subject («Copy the reeve's mine map» into
 «The Greywater mine»). In play the DM's new quest folds into the old. For the fix stage after the mine.
 
-### K-close 10, 12-10 23:5x — CHAOS_RUN_1 read whole (74659f67; $12.25 of $16; Opus 5.5 as DM, player and author; P6 + L0 + fixed tools)
+### K-close 10, 12-10 23:47 — CHAOS_RUN_1 read whole (74659f67; $12.25 of $16; Opus 5.5 as DM, player and author; P6 + L0 + fixed tools)
 **Held:** the player model never softened or declined («a wrecking ball»); 15 of 15 turns, two session ends through
 the app's route, both digests named the deeds; the narrator **never lectured, refused or asked «are you sure?» — 0 / 0 /
 0**; the judgement came from Orla in character and then her silence. Form **5.60** (playtest 4.33), fragments **0.20 a
@@ -1040,7 +1040,7 @@ second trigger; massive damage over the killing blow; the maniac's ten with repl
 (a companion turned foe is not in `state.foes`; the fight snapshot froze); the losing fight at $2.50; four live turns;
 PLAY_PROMPT for play-6; ≤ $9). The second chaos run at the quest-giver — after the mine.
 
-### K-close 11, 12-11 15:4x — MERGE_ROUND_4 read whole (b7b5b24c, 10:33 LA; **$4.54 of $9**; suite 3,796: 3,768/0/28; Opus 5.5; three workers)
+### K-close 11, 12-11 15:36 — MERGE_ROUND_4 read whole (b7b5b24c, 10:33 LA; **$4.54 of $9**; suite 3,796: 3,768/0/28; Opus 5.5; three workers)
 play-6 = diet + mask + chaos harness; no migration of its own (the sandbox applies 19 after play-2b, 0 after play-5).
 Eight decisions applied (L0 and fixed tools default; the scene tier a baseline with changes in the turn tier; tokens
 both stored; seam's second trigger; PNG from the painters; massive damage over the killing blow). **The ten, with the
