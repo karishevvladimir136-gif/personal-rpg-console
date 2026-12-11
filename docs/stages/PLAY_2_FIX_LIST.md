@@ -1034,6 +1034,12 @@ the clock 6 s a round and the DM's timed plans against it (6), a companion turni
 damage does not apply (13). The rest — after the mine. Reading 3 (the story outlives its quest-givers) was not
 exercised: nobody died, Hester was never attacked.
 
+**The owner, 12-11 07:25 — «Да. Везде. Эти вещи точно нужно пофиксить»** → MERGE_ROUND_4 written (play-6 from the
+diet's branch: the mask merged, the chaos harness merged; L0 and fixed tools the defaults; tokens both stored; the seam's
+second trigger; massive damage over the killing blow; the maniac's ten with replay tests — morale's two suspects named
+(a companion turned foe is not in `state.foes`; the fight snapshot froze); the losing fight at $2.50; four live turns;
+PLAY_PROMPT for play-6; ≤ $9). The second chaos run at the quest-giver — after the mine.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
