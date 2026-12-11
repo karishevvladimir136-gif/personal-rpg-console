@@ -1,0 +1,199 @@
+{
+ "variant": "app",
+ "variantWhat": "the app's default page and layer on the split (pnpm eval:dm)",
+ "turn": "t2",
+ "game": "turn 2",
+ "input": "What do I find in the gap? What do the knot and the stack tell me?",
+ "commit": "bd02b821",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 35382,
+ "narration": "The tarpaulin covers a stack of pine crates. Each crate is about three feet on a side and stencilled \"B.C.C.\" in black paint. Three crates are missing from the row nearest the water. The fog has wet the stone everywhere else, but the spots where those three crates stood are still dry. Two scrape lines run from the dry spots straight to the edge of the quay. They do not run toward the yard gate. An iron mooring ring is set in the stone at the edge. No boat is tied to it now.\n\nThe rope on the tarpaulin is hemp, and it is newer than the tarpaulin. The knot goes twice around the cleat, and the end is tucked back under itself twice.\n\nBess crouches beside you and looks at the knot. \"That's a barge hitch. The upriver boats tie it so they can pull it loose with one hand. Nobody in this yard ties it.\" She looks at the ring, then out at the dark water.\n\nThere may be more on the crates and the stones, but you will have to look closely by lantern light to find it.",
+ "words": 191,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "03768b3f-c2cb-5b05-9662-972eb4b10315",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: go over the stack, the dry spots and the quay edge by lantern light",
+   "formula": "1d20",
+   "actorRef": "03b689ae-f8e7-5691-944b-3cb0b4b2db5f",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: go over the stack, the dry spots and the quay edge by lantern light",
+  "actorId": "03b689ae-f8e7-5691-944b-3cb0b4b2db5f",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   }
+  ],
+  "modifier": 7,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: What do I find in the gap? What do the knot and the stack tell me?"
+  },
+  {
+   "role": "assistant",
+   "text": "The tarpaulin covers a stack of pine crates. Each crate is about three feet on a side and stencilled \"B.C.C.\" in black paint. Three crates are missing from the row nearest the water. The fog has wet the stone everywhere else, but the spots where those three crates stood are still dry. Two scrape lines run from the dry spots straight to the edge of the quay. They do not run toward the yard gate. An iron mooring ring is set in the stone at the edge. No boat is tied to it now.\n\nThe rope on the tarpaulin is hemp, and it is newer than the tarpaulin. The knot goes twice around the cleat, and the end is tucked back under itself twice.\n\nBess crouches beside you and looks at the knot. \"That's a barge hitch. The upriver boats tie it so they can pull it loose with one hand. Nobody in this yard ties it.\" She looks at the ring, then out at the dark water.\n\nThere may be more on the crates and the stones, but you will have to look closely by lantern light to find it.",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"reason\": \"Investigation: go over the stack, the dry spots and the quay edge by lantern light\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1549
+    },
+    {
+     "type": "text",
+     "chars": 966,
+     "text": "The tarpaulin covers a stack of pine crates. Each crate is about three feet on a side and stencilled \"B.C.C.\" in black paint. Three crates are missing from the row nearest the water. The fog has wet the stone everywhere else, but the spots where those three crates stood are still dry. Two scrape lines run from the dry spots straight to the edge of the quay. They do not run toward the yard gate. An iron mooring ring is set in the stone at the edge. No boat is tied to it now.\n\nThe rope on the tarpaulin is hemp, and it is newer than the tarpaulin. The knot goes twice around the cleat, and the end is tucked back under itself twice.\n\nBess crouches beside you and looks at the knot. \"That's a barge hitch. The upriver boats tie it so they can pull it loose with one hand. Nobody in this yard ties i"
+    },
+    {
+     "type": "tool_use",
+     "chars": 181,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The narration is complete but the ledger is missing. Send the ledger now — the private <ledger> … </ledger> block with the headings that apply (items, money, debts and promises, people, places, time, plans, combat, secrets, the player, scene) — and nothing else: no more narration, no rolls."
+  },
+  {
+   "role": "assistant",
+   "text": "\n\n<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for him; Fenn wants the ledger back on its nail by the office door\ndebts and promises — Aldous agreed to return the ledger to Fenn\npeople — Bess Coldwater, canal warden: speaks in short plain sentences, practical, knows boat knots; recognised the knot as an upriver barge hitch; she watches the water\npeople — Silas Fenn, yard clerk: polite, exact, says \"Mr Wren\"; wants his count to add up and his book returned; stays up by the office\non the spot — Bess at Aldous's side at the stack; Fenn up by the office, in sight\nplaces — the quay edge of Number Four Yard, with an iron mooring ring and no boat at it now\nin sight — stack of pine crates stencilled B.C.C. under a tarpaulin, at hand; three dry spots where the missing crates stood; two scrape lines from the spots to the quay edge; the iron mooring ring at the quay edge, about 10 ft west, no boat; the yard gate behind, to the east\ntime — about 10 minutes; the party is at the stack by the water in Number Four Yard, after dark, lamps lit\nsecrets — the crates were taken by water: a boat came alongside the ring and the crates were dragged to the edge and lowered; the knot is a barge hitch tied by the upriver boatmen\nsecrets — the investigation can find a small mark scratched in old script on the cleat or the quay stone (a ward or tally sign); Aldous can read old scripts; the arc's larger truth is to be built from it\nsecrets — clues_crates: seen — dry spots, drag lines to the water, the barge hitch (Bess); next — the scratched old-script mark, and the ledger's six o'clock entry\nscene — exploration and mystery; in focus Aldous and Bess; Bess spoke on her own (the knot); nobody refused the hero; next tension: calm to tense; Investigation check pending\n</ledger>",
+   "calls": [],
+   "args": [],
+   "blocks": [
+    {
+     "type": "text",
+     "chars": 1795,
+     "text": "<ledger>\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for him; Fenn wants the ledger back on its nail by the office door\ndebts and promises — Aldous agreed to return the ledger to Fenn\npeople — Bess Coldwater, canal warden: speaks in short plain sentences, practical, knows boat knots; recognised the knot as an upriver barge hitch; she watches the water\npeople — Silas Fenn, yard clerk: polite, exact, says \"Mr Wren\"; wants his count to add up and his book returned; stays up by the office\non the spot — Bess at Aldous's side at the stack; Fenn up by the office, in sight\nplaces — the quay edge of Number Four Yard, with an iron mooring ring and no boat at it now\nin sight — stack of pine crates stencilled B.C.C. under a tarpaulin, at hand; three dry spots where the missing crates st"
+    }
+   ]
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: What do I find in the gap? What do the knot and the stack tell me?\n\nNarration (canon, as the player saw it):\nThe tarpaulin covers a stack of pine crates. Each crate is about three feet on a side and stencilled \"B.C.C.\" in black paint. Three crates are missing from the row nearest the water. The fog has wet the stone everywhere else, but the spots where those three crates stood are still dry. Two scrape lines run from the dry spots straight to the edge of the quay. They do not run toward the yard gate. An iron mooring ring is set in the stone at the edge. No boat is tied to it now.\n\nThe rope on the tarpaulin is hemp, and it is newer than the tarpaulin. The knot goes twice around the cleat, and the end is tucked back under itself twice.\n\nBess crouches beside you and looks at the knot. \"That's a barge hitch. The upriver boats tie it so they can pull it loose with one hand. Nobody in this yard ties it.\" She looks at the ring, then out at the dark water.\n\nThere may be more on the crates and the stones, but you will have to look closely by lantern light to find it.\n\nWriter's ledger (private):\nitems — Aldous holds Mr Fenn's lantern and the yard ledger for him; Fenn wants the ledger back on its nail by the office door\ndebts and promises — Aldous agreed to return the ledger to Fenn\npeople — Bess Coldwater, canal warden: speaks in short plain sentences, practical, knows boat knots; recognised the knot as an upriver barge hitch; she watches the water\npeople — Silas Fenn, yard clerk: polite, exact, says \"Mr Wren\"; wants his count to add up and his book returned; stays up by the office\non the spot — Bess at Aldous's side at the stack; Fenn up by the office, in sight\nplaces — the quay edge of Number Four Yard, with an iron mooring ring and no boat at it now\nin sight — stack of pine crates stencilled B.C.C. under a tarpaulin, at hand; three dry spots where the missing crates stood; two scrape lines from the spots to the quay edge; the iron mooring ring at the quay edge, about 10 ft west, no boat; the yard gate behind, to the east\ntime — about 10 minutes; the party is at the stack by the water in Number Four Yard, after dark, lamps lit\nsecrets — the crates were taken by water: a boat came alongside the ring and the crates were dragged to the edge and lowered; the knot is a barge hitch tied by the upriver boatmen\nsecrets — the investigation can find a small mark scratched in old script on the cleat or the quay stone (a ward or tall"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  },
+  {
+   "kind": "ledger_asked"
+  }
+ ],
+ "prompt": {
+  "chars": 36775,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

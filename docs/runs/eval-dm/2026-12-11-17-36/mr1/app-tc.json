@@ -1,0 +1,202 @@
+{
+ "variant": "app",
+ "variantWhat": "the app's default page and layer on the split (pnpm eval:dm)",
+ "turn": "tc",
+ "game": "companion",
+ "input": "what should we do next?",
+ "commit": "bd02b821",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "medium",
+  "bookkeeper": null
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 42255,
+ "narration": "Bess looks at the scrape on the quay stones, then out at the fog over the water.\n\n\"A boat took them. That hitch is lighterman's work, and the drag marks stop at the edge. I shut my lock at dusk, and nothing has come through it since. So that boat did not go up the reach. It went down toward the river, or it is still tied up somewhere in the Basin.\"\n\nShe turns the lock key over in her fingers.\n\n\"I see two ways. We can walk the moorings now with that lantern and look for a lighter with a fresh scrape on her side. Or we can ask Fenn which boats were in the yard after six. He keeps a book for that as well. I don't know that chalk mark, Mr Wren. I want to know who does before we knock on any hulls. Which do you want?\"",
+ "words": 151,
+ "paragraphs": 4,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": {
+  "options": [
+   "Walk the moorings with the lantern",
+   "Ask Fenn which boats were in after six"
+  ]
+ },
+ "askedCheck": null,
+ "calls": [
+  {
+   "name": "advance_time",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": false,
+   "reason": "Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "name": "note_world",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  },
+  {
+   "name": "note_character",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "The player speaks to Bess Coldwater (dc45e00b-bc50-521f-8fb4-cc490a79e686). The companion answers in their own voice from what they know.\n\nPlayer: what should we do next?"
+  },
+  {
+   "role": "assistant",
+   "text": "Bess looks at the scrape on the quay stones, then out at the fog over the water.\n\n\"A boat took them. That hitch is lighterman's work, and the drag marks stop at the edge. I shut my lock at dusk, and nothing has come through it since. So that boat did not go up the reach. It went down toward the river, or it is still tied up somewhere in the Basin.\"\n\nShe turns the lock key over in her fingers.\n\n\"I see two ways. We can walk the moorings now with that lantern and look for a lighter with a fresh scrape on her side. Or we can ask Fenn which boats were in the yard after six. He keeps a book for that as well. I don't know that chalk mark, Mr Wren. I want to know who does before we knock on any hulls. Which do you want?\"",
+   "calls": [
+    "note_character",
+    "note_world",
+    "advance_time",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "advance_time",
+     "arguments": "{\"minutes\": 2, \"reason\": \"A short talk with Bess at the stack\"}"
+    },
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"dc45e00b-bc50-521f-8fb4-cc490a79e686\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\":[\"Walk the moorings with the lantern\",\"Ask Fenn which boats were in after six\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 604
+    },
+    {
+     "type": "text",
+     "chars": 722,
+     "text": "Bess looks at the scrape on the quay stones, then out at the fog over the water.\n\n\"A boat took them. That hitch is lighterman's work, and the drag marks stop at the edge. I shut my lock at dusk, and nothing has come through it since. So that boat did not go up the reach. It went down toward the river, or it is still tied up somewhere in the Basin.\"\n\nShe turns the lock key over in her fingers.\n\n\"I see two ways. We can walk the moorings now with that lantern and look for a lighter with a fresh scrape on her side. Or we can ask Fenn which boats were in the yard after six. He keeps a book for that as well. I don't know that chalk mark, Mr Wren. I want to know who does before we knock on any hulls. Which do you want?\""
+    },
+    {
+     "type": "tool_use",
+     "chars": 1362,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 294,
+     "name": "note_world"
+    },
+    {
+     "type": "tool_use",
+     "chars": 60,
+     "name": "advance_time"
+    },
+    {
+     "type": "tool_use",
+     "chars": 227,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "The server rejected one call of your last message. Fix each as the reason says and resend them in your next message, then finish_turn again; no more narration text:\n- note_character: Bess Coldwater's identity is established and does not change in play."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "note_character",
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\": [\"conversation\"], \"spotlight\": [\"dc45e00b-bc50-521f-8fb4-cc490a79e686\"], \"playerMoment\": false, \"nextTension\": \"calm\", \"choice\": {\"options\": [\"Walk the moorings with the lantern\", \"Ask Fenn which boats were in after six\"]}}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 964,
+     "name": "note_character"
+    },
+    {
+     "type": "tool_use",
+     "chars": 227,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "medium",
+   "reason": "a council line (light call)",
+   "tension": "calm"
+  },
+  {
+   "kind": "records_retry_asked",
+   "calls": [
+    "note_character"
+   ]
+  }
+ ],
+ "prompt": {
+  "chars": 43780,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

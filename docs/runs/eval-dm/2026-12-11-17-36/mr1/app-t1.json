@@ -1,0 +1,190 @@
+{
+ "variant": "app",
+ "variantWhat": "the app's default page and layer on the split (pnpm eval:dm)",
+ "turn": "t1",
+ "game": "turn 1",
+ "input": "I take the lantern and the ledger and go down to the stack to look at the knot and the gap.",
+ "commit": "bd02b821",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 31779,
+ "narration": "You carry the lantern down to the edge of the quay. Bess walks a step behind you, out of the light.\n\nThe stack is pine crates, each about three feet long, stencilled \"B.C.C.\" with a number in black paint. It stands four crates high. In the top tier of the water-side row, three crates are gone. The tarpaulin has been pulled back down over the empty space and tied tight, so from the office door the stack looks whole.\n\nThe rope is tarred hemp. The knot sits on the water side of the stack, where nobody in the yard would see it. It has three turns and an end tucked back under itself. The tar on the turns is still soft.\n\nBelow the gap, two pale scrape lines cross the edge stones of the quay. They run straight to the water and stop at the drop.\n\nYou lift the lantern to the knot and look at how it was made.",
+ "words": 160,
+ "paragraphs": 5,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "bbf6ff44-8748-5799-ba8e-8f1d363db07d",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "skill": "Investigation",
+   "reason": "Investigation: read the knot — how it was tied, and from where",
+   "bonuses": [
+    {
+     "value": 1,
+     "source": "Fenn's lantern held close"
+    }
+   ],
+   "formula": "1d20",
+   "actorRef": "871fd0e5-e2b6-5511-aeca-e89c67e73bb0",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": "Investigation",
+  "reason": "Investigation: read the knot — how it was tied, and from where",
+  "actorId": "871fd0e5-e2b6-5511-aeca-e89c67e73bb0",
+  "addends": [
+   {
+    "kind": "sheet",
+    "basis": "sheet: Investigation +7",
+    "value": 7,
+    "source": "Investigation"
+   },
+   {
+    "kind": "fiction",
+    "value": 1,
+    "source": "Fenn's lantern held close"
+   }
+  ],
+  "modifier": 8,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: I take the lantern and the ledger and go down to the stack to look at the knot and the gap."
+  },
+  {
+   "role": "assistant",
+   "text": "You carry the lantern down to the edge of the quay. Bess walks a step behind you, out of the light.\n\nThe stack is pine crates, each about three feet long, stencilled \"B.C.C.\" with a number in black paint. It stands four crates high. In the top tier of the water-side row, three crates are gone. The tarpaulin has been pulled back down over the empty space and tied tight, so from the office door the stack looks whole.\n\nThe rope is tarred hemp. The knot sits on the water side of the stack, where nobody in the yard would see it. It has three turns and an end tucked back under itself. The tar on the turns is still soft.\n\nBelow the gap, two pale scrape lines cross the edge stones of the quay. They run straight to the water and stop at the drop.\n\nYou lift the lantern to the knot and look at how it was made.\n\n<ledger>\nitems — Aldous holds Fenn's lantern and the yard ledger, lent; Fenn wants the ledger back on its nail by the office door\nplaces — Number Four Yard quay: the crate stack at the water's edge, the office door with the ledger nail\nin sight — the crate stack, 5 ft in front of the hero, does not move; the scrape lines on the quay edge stones, at the hero's feet, running to the water\ntime — a few minutes; the party is at the stack on the quay\nsecrets — hidden truth (DM): the crates were lowered over the quay edge into a boat at night, not carried out through the yard; the knot is a river lighterman's hitch from the tidal river, tied by a man standing in a boat below the edge, not by a canal hand\nsecrets — larger layer (DM, to grow): the remaining crates in that row carry an old brass-burned seal under the stencil — the mark of the defunct Kilnwrights' Guild, the same makers' tradition as the Kiln Rod; why a carrying company ships guild-sealed goods off the books is the deeper question\nsecrets — Fenn's ledger discrepancy is older than tonight; the six o'clock count may itself be wrong. Fenn's role is undecided and stays open\nclues_missing_crates — seen: tarp retied to hide the gap, knot on the water side with soft tar, scrape lines to the edge. next: what the knot shows (Investigation), Bess's knowledge of river vs canal knots, the ledger's earlier entries, the seal under the stencil\nscene — exploration, mystery; in focus Aldous; nobody refused; next tension: calm; check pending on the knot\n</ledger>",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"Aldous Wren\", \"kind\": \"skill\", \"skill\": \"Investigation\", \"difficulty\": \"normal\", \"reason\": \"Investigation: read the knot — how it was tied, and from where\", \"bonuses\": [{\"source\": \"Fenn's lantern held close\", \"value\": 1}]}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1683
+    },
+    {
+     "type": "text",
+     "chars": 2338,
+     "text": "You carry the lantern down to the edge of the quay. Bess walks a step behind you, out of the light.\n\nThe stack is pine crates, each about three feet long, stencilled \"B.C.C.\" with a number in black paint. It stands four crates high. In the top tier of the water-side row, three crates are gone. The tarpaulin has been pulled back down over the empty space and tied tight, so from the office door the stack looks whole.\n\nThe rope is tarred hemp. The knot sits on the water side of the stack, where nobody in the yard would see it. It has three turns and an end tucked back under itself. The tar on the turns is still soft.\n\nBelow the gap, two pale scrape lines cross the edge stones of the quay. They run straight to the water and stop at the drop.\n\nYou lift the lantern to the knot and look at how it"
+    },
+    {
+     "type": "tool_use",
+     "chars": 222,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: I take the lantern and the ledger and go down to the stack to look at the knot and the gap.\n\nNarration (canon, as the player saw it):\nYou carry the lantern down to the edge of the quay. Bess walks a step behind you, out of the light.\n\nThe stack is pine crates, each about three feet long, stencilled \"B.C.C.\" with a number in black paint. It stands four crates high. In the top tier of the water-side row, three crates are gone. The tarpaulin has been pulled back down over the empty space and tied tight, so from the office door the stack looks whole.\n\nThe rope is tarred hemp. The knot sits on the water side of the stack, where nobody in the yard would see it. It has three turns and an end tucked back under itself. The tar on the turns is still soft.\n\nBelow the gap, two pale scrape lines cross the edge stones of the quay. They run straight to the water and stop at the drop.\n\nYou lift the lantern to the knot and look at how it was made.\n\nWriter's ledger (private):\nitems — Aldous holds Fenn's lantern and the yard ledger, lent; Fenn wants the ledger back on its nail by the office door\nplaces — Number Four Yard quay: the crate stack at the water's edge, the office door with the ledger nail\nin sight — the crate stack, 5 ft in front of the hero, does not move; the scrape lines on the quay edge stones, at the hero's feet, running to the water\ntime — a few minutes; the party is at the stack on the quay\nsecrets — hidden truth (DM): the crates were lowered over the quay edge into a boat at night, not carried out through the yard; the knot is a river lighterman's hitch from the tidal river, tied by a man standing in a boat below the edge, not by a canal hand\nsecrets — larger layer (DM, to grow): the remaining crates in that row carry an old brass-burned seal under the stencil — the mark of the defunct Kilnwrights' Guild, the same makers' tradition as the Kiln Rod; why a carrying company ships guild-sealed goods off the books is the deeper question\nsecrets — Fenn's ledger discrepancy is older than tonight; the six o'clock count may itself be wrong. Fenn's role is undecided and stays open\nclues_missing_crates — seen: tarp retied to hide the gap, knot on the water side with soft tar, scrape lines to the edge. next: what the knot shows (Investigation), Bess's knowledge of river vs canal knots, the ledger's earlier entries, the seal under the stencil\nscene — exploration, mystery; in focus Aldous; nobody refused; next tension: calm; che"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 37464,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

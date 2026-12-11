@@ -1,0 +1,203 @@
+{
+ "variant": "app",
+ "variantWhat": "the app's default page and layer on the split (pnpm eval:dm)",
+ "turn": "t5",
+ "game": "turn 5",
+ "input": "i dance like crazy",
+ "commit": "bd02b821",
+ "dry": false,
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": null,
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "narration": "plain",
+  "rollCheck": "app"
+ },
+ "pin": {
+  "providerId": "anthropic",
+  "modelId": "claude-opus-5-5",
+  "effort": "high",
+  "bookkeeper": {
+   "effort": "high",
+   "modelId": "claude-opus-5-5",
+   "providerId": "anthropic"
+  }
+ },
+ "statuses": [
+  "committed"
+ ],
+ "status": "committed",
+ "ms": 27446,
+ "narration": "You set the lantern swinging and start to dance on the wet quay stones. You stamp, spin and kick, coat tails flying. The ledger is clamped under one arm and the lantern light jumps across the fog. The edge of the quay is a few feet to your left. Below it the canal water is black and still.\n\nThe two lightermen at the far bollard stop coiling their rope. One of them laughs out loud. Mr Fenn takes a quick step forward with his hand out. \"Mr Wren! The book, sir. Mind the book.\"\n\nBess moves back to give you room and keeps herself between you and the water. On your next spin your heel slides on the wet stone.",
+ "words": 120,
+ "paragraphs": 3,
+ "checks": [],
+ "cardLines": null,
+ "outOfGame": null,
+ "choice": null,
+ "askedCheck": {
+  "dc": null,
+  "id": "f38e1e83-051b-5ba4-9eb9-7ca2ce15d255",
+  "kind": "skill",
+  "roll": {
+   "kind": "skill",
+   "reason": "Keep your feet: dancing on the fog-slick quay with the lantern and ledger in your hands",
+   "formula": "1d20",
+   "actorRef": "52e59569-cc45-5ac2-90ae-0b48d2f0e38b",
+   "difficulty": "normal",
+   "visibility": "player"
+  },
+  "skill": null,
+  "reason": "Keep your feet: dancing on the fog-slick quay with the lantern and ledger in your hands",
+  "actorId": "52e59569-cc45-5ac2-90ae-0b48d2f0e38b",
+  "addends": [],
+  "modifier": 0,
+  "actorName": "Aldous Wren",
+  "advantage": "normal",
+  "difficulty": "normal",
+  "advantageReason": null
+ },
+ "calls": [
+  {
+   "name": "ask_check",
+   "ok": false,
+   "reason": "Aldous Wren's sheet names no skill or trade like \"Acrobatics\"."
+  },
+  {
+   "name": "ask_check",
+   "ok": true
+  },
+  {
+   "name": "finish_turn",
+   "ok": true
+  }
+ ],
+ "transcript": [
+  {
+   "role": "user",
+   "text": "Player: i dance like crazy"
+  },
+  {
+   "role": "assistant",
+   "text": "You set the lantern swinging and start to dance on the wet quay stones. You stamp, spin and kick, coat tails flying. The ledger is clamped under one arm and the lantern light jumps across the fog. The edge of the quay is a few feet to your left. Below it the canal water is black and still.\n\nThe two lightermen at the far bollard stop coiling their rope. One of them laughs out loud. Mr Fenn takes a quick step forward with his hand out. \"Mr Wren! The book, sir. Mind the book.\"\n\nBess moves back to give you room and keeps herself between you and the water. On your next spin your heel slides on the wet stone.\n\n<ledger>\npeople — Silas Fenn: alarmed for his ledger, which the hero holds under one arm while he dances\npeople — two lightermen at the far bollard: amused, watching the hero closely\nwho is here — Bess Coldwater, Silas Fenn, two lightermen at the far bollard\nin sight — two lightermen at the far bollard, about 40 feet along the quay, not moving; canal edge about 4 feet to the hero's left\ntime — a minute; the party is on the quay of Number Four Yard at dusk\nsecrets — if the check fails, the hero falls and drops the ledger and lantern, possibly into the canal; the lightermen are watching how the hero behaves\nscene — humor; in focus Aldous; next tension: calm; the hero's own check decides the moment\n</ledger>",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"p1\", \"reason\": \"Acrobatics: stay on your feet on the fog-slick quay with the lantern and ledger in your hands\", \"skill\": \"Acrobatics\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 1127
+    },
+    {
+     "type": "text",
+     "chars": 1326,
+     "text": "You set the lantern swinging and start to dance on the wet quay stones. You stamp, spin and kick, coat tails flying. The ledger is clamped under one arm and the lantern light jumps across the fog. The edge of the quay is a few feet to your left. Below it the canal water is black and still.\n\nThe two lightermen at the far bollard stop coiling their rope. One of them laughs out loud. Mr Fenn takes a quick step forward with his hand out. \"Mr Wren! The book, sir. Mind the book.\"\n\nBess moves back to give you room and keeps herself between you and the water. On your next spin your heel slides on the wet stone.\n\n<ledger>\npeople — Silas Fenn: alarmed for his ledger, which the hero holds under one arm while he dances\npeople — two lightermen at the far bollard: amused, watching the hero closely\nwho i"
+    },
+    {
+     "type": "tool_use",
+     "chars": 180,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "ask_check"
+   ],
+   "args": [
+    {
+     "name": "ask_check",
+     "arguments": "{\"actorRef\": \"p1\", \"reason\": \"Keep your feet: dancing on the fog-slick quay with the lantern and ledger in your hands\", \"difficulty\": \"normal\", \"kind\": \"skill\"}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "thinking",
+     "chars": 58
+    },
+    {
+     "type": "tool_use",
+     "chars": 153,
+     "name": "ask_check"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  },
+  {
+   "role": "user",
+   "text": "Bookkeeping brief for this turn.\n\nPlayer: i dance like crazy\n\nNarration (canon, as the player saw it):\nYou set the lantern swinging and start to dance on the wet quay stones. You stamp, spin and kick, coat tails flying. The ledger is clamped under one arm and the lantern light jumps across the fog. The edge of the quay is a few feet to your left. Below it the canal water is black and still.\n\nThe two lightermen at the far bollard stop coiling their rope. One of them laughs out loud. Mr Fenn takes a quick step forward with his hand out. \"Mr Wren! The book, sir. Mind the book.\"\n\nBess moves back to give you room and keeps herself between you and the water. On your next spin your heel slides on the wet stone.\n\nWriter's ledger (private):\npeople — Silas Fenn: alarmed for his ledger, which the hero holds under one arm while he dances\npeople — two lightermen at the far bollard: amused, watching the hero closely\nwho is here — Bess Coldwater, Silas Fenn, two lightermen at the far bollard\nin sight — two lightermen at the far bollard, about 40 feet along the quay, not moving; canal edge about 4 feet to the hero's left\ntime — a minute; the party is on the quay of Number Four Yard at dusk\nsecrets — if the check fails, the hero falls and drops the ledger and lantern, possibly into the canal; the lightermen are watching how the hero behaves\nscene — humor; in focus Aldous; next tension: calm; the hero's own check decides the moment\n\nRolls this turn: none\n\nMake every record the narration and the ledger call for, in as few messages as possible, and finish with finish_turn in the same message as the time call."
+  },
+  {
+   "role": "assistant",
+   "text": "",
+   "calls": [
+    "finish_turn"
+   ],
+   "args": [
+    {
+     "name": "finish_turn",
+     "arguments": "{\"sceneKinds\":[\"exploration\"],\"spotlight\":[],\"playerMoment\":false}"
+    }
+   ],
+   "blocks": [
+    {
+     "type": "tool_use",
+     "chars": 66,
+     "name": "finish_turn"
+    }
+   ]
+  },
+  {
+   "role": "tool_results"
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth",
+   "effort": "high",
+   "reason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "tension": "calm"
+  }
+ ],
+ "prompt": {
+  "chars": 37558,
+  "voiceProse": false,
+  "voiceReminder": false,
+  "speechProfiles": false,
+  "bessProfile": false,
+  "fennProfile": false,
+  "detailRule": false,
+  "plainRegister": false,
+  "wholeSentences": false,
+  "neutralEnglish": false,
+  "periodBritishOn": false,
+  "variantF": null,
+  "bessSpeech": false
+ },
+ "failure": null,
+ "errors": []
+}

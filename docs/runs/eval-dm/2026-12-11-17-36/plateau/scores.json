@@ -1,0 +1,72 @@
+[
+ {
+  "id": "turn-01-walk.json",
+  "variant": "app",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 36,
+    "meanWords": 8.7,
+    "simpleShare": 0.83,
+    "fragments": 6,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 4
+   },
+   "specific": {
+    "named": 13,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 6,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 312,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 6,
+  "dialect": 2,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 312,
+  "meanWords": 8.7,
+  "simpleShare": 0.83,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "The hero only walks along the drift at a slow pace, an action that is certain and trivial, so no check was warranted and none was asked for."
+  },
+  "lastColumn": [
+   {
+    "fact": "day 23 09:00",
+    "quote": "It is about a quarter past nine in the morning, by your count.",
+    "why": "The narration gives the time as a quarter past nine, but the game's records put it at 09:00 exactly."
+   }
+  ],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "Old Tam. Sound.",
+    "The Twins. Sound.",
+    "Crooked Meg.",
+    "The powder store",
+    "The sump.",
+    "From the bend."
+   ],
+   "dialect": [
+    "It is not a good season.",
+    "half full in a good season"
+   ],
+   "idiom": [],
+   "formWhy": "The turn is clear and concrete with some concrete verbs, but it relies on many compound sentences, speech fragments, and a figurative swallow that the anchor avoids."
+  },
+  "usd": 0.002771,
+  "errors": []
+ }
+]

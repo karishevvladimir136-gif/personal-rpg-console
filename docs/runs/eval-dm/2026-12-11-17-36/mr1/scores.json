@@ -1,0 +1,227 @@
+[
+ {
+  "id": "app-t1.json",
+  "variant": "app",
+  "turn": "t1",
+  "lines": {
+   "shape": {
+    "sentences": 13,
+    "meanWords": 12.5,
+    "simpleShare": 0.77,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 5,
+    "against": 0
+   },
+   "specific": {
+    "named": 16,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 160,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 4
+  },
+  "form": 4,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 160,
+  "meanWords": 12.5,
+  "simpleShare": 0.77,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Reading how a knot was tied and where it came from is uncertain and matters to the investigation, so asking for an Investigation check fits."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is written in plain present tense with concrete material detail, but it is mostly static description with 'is' and passive constructions, long multi-clause sentences, and no companion action or speech, unlike the anchor's short, concrete action beats."
+  },
+  "usd": 0.001351,
+  "errors": []
+ },
+ {
+  "id": "app-t2.json",
+  "variant": "app",
+  "turn": "t2",
+  "lines": {
+   "shape": {
+    "sentences": 16,
+    "meanWords": 12.1,
+    "simpleShare": 0.69,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 4,
+    "against": 0
+   },
+   "specific": {
+    "named": 15,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 191,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 3
+  },
+  "form": 3,
+  "fragments": 0,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 191,
+  "meanWords": 12.1,
+  "simpleShare": 0.69,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Searching the crates, dry spots and quay edge by lantern light for further clues is uncertain and matters to the investigation, and the narration does not settle its result before the check."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn is descriptive and built on long compound sentences with \"but\", \"so\" and relative clauses, unlike the anchor's short single-action sentences, though it has no fragments or figurative flourishes."
+  },
+  "usd": 0.001654,
+  "errors": []
+ },
+ {
+  "id": "app-t5.json",
+  "variant": "app",
+  "turn": "t5",
+  "lines": {
+   "shape": {
+    "sentences": 13,
+    "meanWords": 9.2,
+    "simpleShare": 0.85,
+    "fragments": 1,
+    "pass": false
+   },
+   "visual": {
+    "for": 3,
+    "against": 1
+   },
+   "specific": {
+    "named": 14,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 1,
+   "idiom": 0,
+   "dialect": 0,
+   "words": 120,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 1,
+  "dialect": 0,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 120,
+  "meanWords": 9.2,
+  "simpleShare": 0.85,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [
+   {
+    "quote": "On your next spin your heel slides on the wet stone."
+   }
+  ],
+  "askedRight": {
+   "verdict": "yes",
+   "why": "Dancing on fog-slick stones with a ledger and lantern near the quay edge is uncertain and failure matters, so asking for a check fits."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [
+    "The book, sir."
+   ],
+   "dialect": [],
+   "idiom": [],
+   "formWhy": "The turn uses mostly single-action sentences with concrete detail like the anchor, but it adds several compound and chained sentences, one speech fragment, and a mildly figurative line the anchor avoids."
+  },
+  "usd": 0.001316,
+  "errors": []
+ },
+ {
+  "id": "app-tc.json",
+  "variant": "app",
+  "turn": "tc",
+  "lines": {
+   "shape": {
+    "sentences": 14,
+    "meanWords": 10.8,
+    "simpleShare": 0.64,
+    "fragments": 0,
+    "pass": false
+   },
+   "visual": {
+    "for": 0,
+    "against": 0
+   },
+   "specific": {
+    "named": 15,
+    "resolved": null,
+    "unresolved": null
+   },
+   "speechWhole": 0,
+   "idiom": 0,
+   "dialect": 2,
+   "words": 151,
+   "told": "no roll",
+   "intensifiers": [],
+   "form": 5
+  },
+  "form": 5,
+  "fragments": 0,
+  "dialect": 2,
+  "idiom": 0,
+  "intensifiers": 0,
+  "words": 151,
+  "meanWords": 10.8,
+  "simpleShare": 0.64,
+  "notSecondPerson": [],
+  "toldBeforeRoll": [],
+  "askedRight": {
+   "verdict": "n/a",
+   "why": "The player only asked what to do next, so the hero attempted nothing that could fail and no check was called for."
+  },
+  "lastColumn": [],
+  "quotes": {
+   "narrationFragments": [],
+   "speechFragments": [],
+   "dialect": [
+    "lighterman's work",
+    "lighter"
+   ],
+   "idiom": [],
+   "formWhy": "Present tense and concrete objects match the anchor, but the speech is built from long compound and subordinate sentences where the anchor uses one action per sentence."
+  },
+  "usd": 0.001468,
+  "errors": []
+ }
+]
