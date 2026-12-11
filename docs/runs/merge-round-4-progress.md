@@ -87,3 +87,18 @@ Every process runs with `APP_*` and `*_KEY` removed except the one that pays; no
   14 turns) write median 22,485 / read 19,768 (everything after the 1-hour prefix rewritten each turn); after (Part 5
   turns 2–4) write 6,089 / 7,635 / 6,685, read 18,153 / 18,153 / 19,273. Turn 4 read 1,120 past the prefix (the scene
   tier held); turns 2 and 3 followed a scene change. The pages differ (≈37–48k before, ≈24–26k here).
+
+## The full suite's catch, and Part 6
+- The full suite on f045e432 + bd02b821 (keys removed) failed two tests, both mine: `fix-s2-e` E (item 75) pins
+  `partyOf`'s filter text (item 5 added «not turned»; widened, bd02b821) and `live2d-fights` «the ford ambush» (item 3's
+  round guard moved round 1 after an ambush's opening blow and the DM's first next_turn; 0f8b823d clears the mark on any
+  next_turn, with a replay case that fails without it). That run was stopped (its code had moved) and run again whole.
+- `pnpm eval:dm --cap 1.6` (paying wrapper): $1.084705; the credit before it $184.979972 (= the first read − Parts 4 and 5);
+  MERGE_ROUND_1's four turns and the plateau's turn 1; turn 2 cut by the door at the cap. File
+  `docs/runs/eval-dm/2026-12-11-17-36.md`.
+- On 0f8b823d: typecheck 0; lint 0 (no warnings); build 0 (separate checkout); the 15 stage checks 15 of 15 ok (VIEWS_1
+  46/46 — 45/46 once on the earlier build while the suite and the eval ran beside it; nothing it reads changed since Part 1).
+- The credit after the last paid call (free): **$183.895267** (17:56 UTC) — $4.539753 billed; the ledgers $4.539752.
+- PLAY_PROMPT for play-6; the upgrade path (`tests/merge-round-4-upgrade-path.test.mjs`); DEV_STATUS.
+- The full suite on the final code (272301f9 = 0f8b823d's app code + the eval records; keys removed): 3,796 tests —
+  3,768 pass, 0 fail, 28 skipped; exit 0. Report written: `docs/runs/merge-round-4-report.md`.

@@ -8,6 +8,26 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MERGE_ROUND_4 — play-6: the diet, the mask and the chaos run's fixes in one branch (`claude/play-6`) — 2026-12-11
+
+Branch `claude/play-6` from `origin/claude/dm-prompt-diet-1` (0f749013). **Owner acceptance pending.** Report:
+`docs/runs/merge-round-4-report.md`. Progress: `docs/runs/merge-round-4-progress.md`. Play prompt: `docs/PLAY_PROMPT.md`.
+
+- **What the branch holds:** dm-prompt-diet-1 + MASK_COMPOSITE_1 + CHAOS_RUN_1's harness and records, and:
+  - the owner's decisions: L0 the default layer, the situational tools off by default, the scene tier read from the cache;
+    tokens stored both ways (the full PNG and the 64-px token), the seam's second trigger (>10 % of the mask's edge),
+    the painters asking for PNG; massive damage wins over the killing blow;
+  - the chaos run's ten fight fixes, each with a test replaying its case: XP for a fight the hero opened; bodies are loot
+    slots; morale rolls roll (half HP crossed; the server moves a round nobody moved); a 6-second round clock; a companion
+    attacked turns; the downed and bystanders out of the order and the threat; a blow told once; a foe's attack has its
+    own card; no session end mid-fight; the killing blow only when massive damage does not apply.
+- **No migration** (122 files, as play-5): the owner's sandbox applies 19 from play-2b, none from play-5.
+- **Gates:** on the final code: typecheck 0, lint 0, build 0; suite 3,796 tests — 3,768 pass, 0 fail, 28 skipped;
+  the 15 stage checks 15 of 15; `pnpm eval:dm --cap 1.6` ran (plateau turn 2 cut at the cap).
+- **Paid:** $4.54 of $9 through OpenRouter, pinned — Part 4 $1.98 (cut at turn 5 by the door), Part 5 $1.48, the
+  eval $1.08. Credit $188.44 before, $183.90 after.
+- Not touched: FRAME, VIDEO, World Lab.
+
 ## DM_PROMPT_DIET_1 — the DM's page on a diet (`claude/dm-prompt-diet-1`) — 2026-12-11
 
 Branch `claude/dm-prompt-diet-1` from `origin/claude/play-5` (081e770e). **Owner acceptance pending.** Report:
