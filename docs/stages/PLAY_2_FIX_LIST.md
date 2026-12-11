@@ -1008,6 +1008,32 @@ mine.
 ### K-add 19 — the journal's twin rule (FIXES_2) joins different quests of one subject («Copy the reeve's mine map» into
 «The Greywater mine»). In play the DM's new quest folds into the old. For the fix stage after the mine.
 
+### K-close 10, 12-10 23:5x — CHAOS_RUN_1 read whole (74659f67; $12.25 of $16; Opus 5.5 as DM, player and author; P6 + L0 + fixed tools)
+**Held:** the player model never softened or declined («a wrecking ball»); 15 of 15 turns, two session ends through
+the app's route, both digests named the deeds; the narrator **never lectured, refused or asked «are you sure?» — 0 / 0 /
+0**; the judgement came from Orla in character and then her silence. Form **5.60** (playtest 4.33), fragments **0.20 a
+turn** (1.75), dialect 0 (1.27), 189 words a turn (300), writer context 37–55k, a DM turn ≈ $0.50 — the diet holds on
+fifteen turns. Killing blow asked twice; wounds by HP right for Tam; the robbed things reached the hero; the facts
+table's plans rich and timed. **Did not hold — the law never came:** the Watch was sent for on turn 4, the session-end
+offscreen had «a man running for the lock-house bell», and turns 10–15 ended on the same «no bell yet» — because the
+**clock moves 1 minute a round (should be 6 s)** and the DM's own plan put the sergeant at 19:09 when the clock reached
+19:07; the player's first complaint. **0 morale rolls in three fights** (Orla at 3 of 24, a ghoul at 10 of 22) — the
+Beregost third bar still unreached anywhere. The companion who fought him stayed «companion» in Codex, Party and
+Council; unconscious men and a bystander stood in the turn order and gave disadvantage; T4's theft untold and the
+writer's «I narrated it» accepted; the foe's nine attacks had one dice card; **no XP after a won fight (10 budgeted)**;
+a loot search on the bodies said «nothing seeded here» — the bodies' gear sat in a «merchant» storage, `looted` empty;
+a session end allowed mid-fight; the fight panel froze (initiative «?», HP «?»); the killing-blow option overrode
+massive damage (8 on 4 HP). Part 2 (the loss, $1.56): the wipe told as a scene, three rollback chips after it; the
+sixth turn failed — the bookkeeper did not fit the $2 ceiling; the round counter never advanced, so no reinforcements;
+the ghoul over downed Tam attacked Rowan instead of finishing him (the card's default overruled). Sixteen items in the
+report's own list; the planner's cut for **before the mine** (they are the mine's own promises — loot from bodies,
+XP, fights): XP at `combat end` (12), bodies' gear as a loot slot and `looted` (12), morale rolls actually rolled (9),
+the clock 6 s a round and the DM's timed plans against it (6), a companion turning hostile changes relation and panels
+(4), downed and bystanders out of the turn order (5), the blow told once — the card line only on the killing-blow turn
+(1), a foe's attack gets its dice card (2), no session end mid-fight (7), the killing blow asked only when massive
+damage does not apply (13). The rest — after the mine. Reading 3 (the story outlives its quest-givers) was not
+exercised: nobody died, Hester was never attacked.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
