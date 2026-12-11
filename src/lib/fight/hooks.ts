@@ -737,6 +737,9 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
     const view = after ?? { ...before, fighters: viewAfterEnd(shadow, before) };
     const out = afterCall(shadow, call, args, ctx, before, view, state, combat, result);
     if (heroAttack) state.heroActed = { op: ctx.operationId, round: view.round };
+    // item 3's guard is for a round nobody moved: once the DM runs combat next_turn, the order has moved on since the
+    // hero's act (an ambush's opening blow, then round 1 starting at the top with the hero, is not a round passed)
+    if (call.name === "combat" && action === "next_turn") state.heroActed = null;
     if (call.name === "combat" && action === "next_turn" && after) onNextTurn(shadow, ctx, before, after, state, combat, out);
     if (call.name === "combat" && action === "reaction") for (const foe of state.foes.filter((f) => f.telegraph && !f.telegraph.landed)) { foe.telegraph!.asked = true; if (args.resolved === true) foe.telegraph!.answered = true; }
     if (advancing && (action === "attack" || call.name === "roll")) {

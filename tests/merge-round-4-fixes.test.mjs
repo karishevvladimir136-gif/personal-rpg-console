@@ -134,6 +134,25 @@ test("item 3, the ossuary: the hero attacks again on a new turn while the round 
   } finally { await c.f.db.close(); }
 });
 
+test("item 3, the guard's edge (live2d-fights' ford ambush): the hero's opening blow, then the DM's next_turn — the hero's next attack is not a round passed", async () => {
+  const c = await chaosParty();
+  try {
+    await c.play("The ossuary.", [{ name: "upsert_character", arguments: { localKey: "g1", name: "Ghoul 1", kind: "npc", present: true, hp: 22, maxHp: 22, description: "Ghoul 1 (synthetic)." } },
+      combat({ action: "start", summary: "The ossuary", grid: { cols: 10, rows: 8 }, rules: true, participantRefs: ["Ghoul 1"],
+        placements: [{ actorRef: c.hero, x: 3, y: 3, initiative: 18 }, { actorRef: c.orla, x: 3, y: 4, initiative: 6 }, { actorRef: "Ghoul 1", x: 4, y: 3, initiative: 15 }],
+        hp: [{ actorRef: "Ghoul 1", current: 22, max: 22, ac: 12, cr: "1" }] }),
+      ivoSwings(c, "Ghoul 1", 12)], { dice: [4] });
+    // the DM ran the order on (Ghoul 1, Orla, the hero again) and the hero swings: the DM moved the round — nothing to move
+    const t2 = await c.play("Again!", [next, next, next, ivoSwings(c, "Ghoul 1", 12)], { dice: [4] });
+    assert.deepEqual(t2.refused, []);
+    const swing = t2.ok.find((row) => row.call.name === "roll");
+    assert.equal(swing.result.value.roundMoved, undefined, swing.result.summary);
+    assert.doesNotMatch(swing.result.summary, /the server moved the round on/);
+    // and one next_turn after the hero's act is enough, whatever round it lands in (the ambush's round 1 at the top)
+    const t3 = await c.play("Once more!", [next, ivoSwings(c, "Ghoul 1", 12)], { dice: [4] });
+    assert.equal(t3.ok.find((row) => row.call.name === "roll").result.value.roundMoved, undefined);
+  } finally { await c.f.db.close(); }
+});
 test("item 4: a round is 6 seconds — seven rounds from 19:00 → 19:00:42 in the fight block and the facts table; advance_time in a fight is asked once", async () => {
   const c = await chaosParty();
   try {
