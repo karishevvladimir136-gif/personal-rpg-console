@@ -43,7 +43,11 @@ Every process runs with `APP_*` and `*_KEY` removed except the one that pays; no
     wrote 910 — see «Needs the owner»).
   - item 3's round: first built as a once-refusal; three older tests (fix-s3-pre-1 ×2, merge-round-3-turn-card) showed the
     ordinary DM habit (an attack every turn, no next_turn) — so the server now moves the round itself and says so.
-- Items 6–8: a worker on its own checkout; merged below when done.
+- Items 6–8: f045e432 (a worker's 2389c0fa, cherry-picked clean), `tests/merge-round-4-fight-turns.test.mjs` (8 tests).
+  Four older asserts changed with the fixes they pinned the opposite of: fight-feel-1-loop and merge-round-3-turn-card (the
+  pre-emptive «do not tell the blow» line is gone from ordinary fight turns), fix-s3-pre-1 (a foe's attack has a card now),
+  dm-prompt-diet-1-blow-told («Клинок входит ему в бок» counts as told). With 1–5, 10: the merge-round-4 files and the
+  fight files 68/68, typecheck 0.
 - Part 2 items 4–7 (5f117cec, worker A): tokens both stored; the seam's second trigger over 10%; painters PNG.
 
 ## Harnesses (34410d7c, e5d4c801)
