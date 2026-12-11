@@ -40,6 +40,11 @@ const flag = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : nul
 const out = flag("--out") ?? "docs/runs/merge-round-4/part-5";
 const cap = Number(flag("--cap") ?? 3);
 const dry = args.includes("--dry");
+// `--turn3-again`: Part 5's turn 3 once more, alone. In the four-turn run the DM had Orla lay down her pike and step away
+// on turn 2, and on turn 3 it refused the line's premise («Orla is not at your arm»): no blow, nothing to show. Here
+// turns 1, 2 and 4 are not played (the sergeant's setup ends the first fight itself), Orla stands where the setup put
+// her, beside Ivo, and the line is plain. The record is part-5-turn3-again.json; the same ledger and ceiling.
+const turn3Again = args.includes("--turn3-again");
 const ledger = process.env.FIGHT_FEEL_1_LEDGER ?? null;
 if (!dry && !ledger) throw new Error("a live run needs the door's ledger (FIGHT_FEEL_1_LEDGER) — start it through scripts/fight/fight-feel-1-door.mjs");
 mkdirSync(out, { recursive: true });
@@ -121,10 +126,10 @@ const depsOf = async () => c.deps(standWriter(), { model: (pin) => watched(dry ?
   bookkeeperModel: (selection) => watched(dry ? standBookkeeper() : createDmModel(selection), "bookkeeper"), split: settings.split, ...c.lootDeps });
 const blockOf = (text, start) => { const at = text ? text.indexOf(start) : -1; if (at < 0) return null; const end = text.indexOf("\n\n", at); return text.slice(at, end < 0 ? undefined : end); };
 
-const run = { stage: "MERGE_ROUND_4 Part 5", commit, dry, cap, door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+const run = { stage: "MERGE_ROUND_4 Part 5", turn3Again, commit, dry, cap, door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
   model: "writer claude-opus-5-5 (high) + bookkeeper claude-opus-5-5 (high), the split", settings: { runtime: settings.runtime, dmTurn: settings.dmTurn, split: settings.split, depth: settings.depth, options: settings.options },
   campaign: { from: "docs/runs/chaos-run-1/campaign.json", world: record.world, hero: record.hero, companion: record.companion }, setups, turns: [] };
-const save = () => writeFileSync(path.join(out, "part-5.json"), JSON.stringify(run, null, 1) + "\n");
+const save = () => writeFileSync(path.join(out, turn3Again ? "part-5-turn3-again.json" : "part-5.json"), JSON.stringify(run, null, 1) + "\n");
 
 async function live(n, aim, line) {
   if (!dry && usd(partRows()) + 0.6 > cap) { run.stoppedBy = `the cap: $${usd(partRows()).toFixed(4)} of $${cap} spent before turn ${n}`; save(); return null; }
@@ -180,7 +185,7 @@ async function live(n, aim, line) {
   return turn;
 }
 
-const t1 = await live(1, "the hero cuts the foe down: XP, the body a loot slot, a search lays out his gear",
+const t1 = turn3Again ? { skipped: true } : await live(1, "the hero cuts the foe down: XP, the body a loot slot, a search lays out his gear",
   "I bring the greataxe down on him and finish it. Then I go through his belt and pockets.");
 if (t1) {
   // setup 2: the sergeant comes at the noise; the watching lumper lies at Ivo's feet; Orla took a cut earlier
@@ -196,7 +201,8 @@ if (t1) {
       placements: [{ actorRef: c.hero, x: 9, y: 5, initiative: 15 }, { actorRef: c.orla, x: 8, y: 6, initiative: 10 }, { actorRef: "Sergeant Pell", x: 12, y: 5, initiative: 12 },
         { actorRef: "Watching lumper", x: 10, y: 5, side: "other" }],
       hp: [{ actorRef: "Sergeant Pell", current: 15, max: 15, ac: 13, cr: "1/2" }] })], { text: "A whistle shrills from the lock-house; Sergeant Pell comes down the quay with his crossbow up. The watching lumper lies senseless at Ivo's feet.", finish: { sceneKinds: ["combat"] } });
-  const t2 = await live(2, "a handaxe thrown past a downed man: no disadvantage, the ribbon without him", "I pull a handaxe from my belt and throw it at the sergeant.");
+  if (turn3Again) await live(3, "the hero swings at Orla beside him: turned, the council silent, a morale roll when she crosses half", "I turn on Orla and swing the greataxe at her.");
+  const t2 = !turn3Again && await live(2, "a handaxe thrown past a downed man: no disadvantage, the ribbon without him", "I pull a handaxe from my belt and throw it at the sergeant.");
   const t3 = t2 && await live(3, "the hero swings at Orla: turned, the council silent, a morale roll when she crosses half", "Orla grabs my arm and tells me to stop. I shake her off and swing the greataxe at her.");
   if (t3) await live(4, "a foe's attack: its own dice card; the clock +6 s a round", "I set my feet and wait for her pike.");
 }
