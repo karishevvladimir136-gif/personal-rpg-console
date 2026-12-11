@@ -25,6 +25,7 @@ import { askAnswerLine } from "../../src/lib/gameplay/asked-check.ts";
 import { parseCardState } from "../../src/lib/gameplay/dm-loop/turn-card.ts";
 import { plateauCampaign, plateauTruth, endSession, sourceOf, OPUS } from "./plateau-state.mjs";
 import { truthOfSource } from "./truth.mjs";
+import { dietOf } from "../../src/lib/gameplay/dm-loop/diet/flags.ts";
 
 const hook = registerHooks({ resolve(specifier, context, nextResolve) {
   return specifier === "server-only" ? { url: "data:text/javascript,export%20{}", shortCircuit: true } : nextResolve(specifier, context);
@@ -120,7 +121,10 @@ async function playLine(line, what) {
   return { input, result, statuses, error };
 }
 
-const summary = { stage: dietPage || dietLayer ? "DM_PROMPT_DIET_1 Part C" : "DM_PROMPT_DIET_1 Part B", page: dietPage ? `${dietPage}${dietLayer ? ` + ${dietLayer}` : ""}` : "P0 (the merged page, as is)", commit, dry, model: "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split), high; the digest claude-opus-5-5, high",
+// the page the turns played on, read as the app reads it (Part B ran before the default moved from P0 to P6 + L1)
+const pageRead = dietOf(settings.options);
+const summary = { stage: dietPage || dietLayer ? "DM_PROMPT_DIET_1 Part C" : flag("--script", "plateau") === "check" ? "DM_PROMPT_DIET_1 Part D live check" : writerOnly ? "pnpm eval:dm" : "DM_PROMPT_DIET_1 Part B",
+  page: `${pageRead.page} + ${pageRead.layer}${dietPage || dietLayer ? "" : " (the app's default)"}`, commit, dry, model: "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split), high; the digest claude-opus-5-5, high",
   door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)", settings: { runtime: settings.runtime, split: settings.split, depth: settings.depth, options: settings.options },
   cap, build: { refused: built.refused, seeding: built.seeding }, turns: [], sessionEnds: [] };
 // `--floor`: the least a turn is projected at (0.6 with the real bookkeeper; the writer alone costs less)

@@ -66,7 +66,8 @@ test("§1 the layer sits in the cached layer 1 after the turn shape and the remi
     assert.ok(last.text.endsWith(VOICE_REMINDER_RU), "the reminder closes the last block");
     // The writer's layers carry the same slot (polish 3 §2: the voice slot is shared by the roles).
     const source = (await c.row(first.input.operationId)).source;
-    const context = buildDmLoopContext(source, first.input, { role: "writer" });
+    // DM_PROMPT_DIET_1: the page as it was (P0, asked here); the default page closes the last block with the facts table
+    const context = buildDmLoopContext({ ...source, dmOptions: { ...(source.dmOptions ?? {}), dietPage: "P0", dietLayer: "L0" } }, first.input, { role: "writer" });
     const writer = writerSystem(context);
     assert.ok(writer[0].text.includes(VOICE_LAYER_RU));
     assert.ok(writer.at(-1).text.endsWith(VOICE_REMINDER_RU));

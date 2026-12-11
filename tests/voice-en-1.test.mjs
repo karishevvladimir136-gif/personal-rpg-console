@@ -77,7 +77,9 @@ test("§1 an English campaign carries the English layer in the cached layer 1 af
     assert.equal(last.cache, false);
     assert.ok(last.text.endsWith(VOICE_REMINDER_EN), "the reminder closes the last block");
     const source = (await c.row(first.input.operationId)).source;
-    const writer = writerSystem(buildDmLoopContext(source, first.input, { role: "writer" }));
+    // DM_PROMPT_DIET_1: the reminder closes the writer's last block on the page as it was (P0, asked here); the default
+    // page closes it with the facts table (tests/dm-prompt-diet-1-diet.test.mjs)
+    const writer = writerSystem(buildDmLoopContext({ ...source, dmOptions: { ...(source.dmOptions ?? {}), dietPage: "P0", dietLayer: "L0" } }, first.input, { role: "writer" }));
     assert.ok(writer[0].text.includes(VOICE_LAYER_EN), "the writer's layer 1 too");
     assert.ok(writer.at(-1).text.endsWith(VOICE_REMINDER_EN), "the writer's last block too");
     // The replay's «off» variant leaves both out (the prompt before the voice stages).

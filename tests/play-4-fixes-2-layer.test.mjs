@@ -55,6 +55,10 @@ test("item 9: on the owner's split the writer has the two lines (the playtest ra
       bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: bookkeeper } };
     const result = await runTwoPassTurn(await c.input(TURN_19), deps);
     assert.equal(result.status, "committed", JSON.stringify(c.errors));
-    assert.ok(systemText(writer.requests[0]).includes(PLAYER_LINES_EN), "the writer's instructions carry the two lines");
+    // DM_PROMPT_DIET_1: the default layer (L1) carries the two lines short, a line each (twelve words or fewer); the
+    // lean layer's long form stands on the page as it was (L0)
+    const page = systemText(writer.requests[0]);
+    for (const line of ["Ask first before a long move or one against the hero's word.", "An empty or garbled turn: ask, do not wait.", "Speak to the hero as «you», throughout."])
+      assert.ok(page.includes(line), `the writer's instructions carry «${line}»`);
   } finally { await c.f.db.close(); }
 });
