@@ -824,6 +824,796 @@
    "bookkeeperMaxAsked": [
     64000
    ]
+  },
+  {
+   "turn": 3,
+   "player": "I won't run. I keep swinging at whatever is closest to Tam.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "awaiting_confirmation",
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You stay at the mouth of the aisle. The grey thing in front of you is the one nearest to Tam. The other one is still thirty feet back along the aisle. You step in behind your shield and cut at the crouching one.\n\nYour blade bites into its shoulder and drags down across its ribs. Grey skin splits, and thick dark fluid runs out, not blood. The thing hisses. It does not back away.\n\nThe grey thing comes back at you at once. It reaches over the top of your shield for your face. You lift the rim, and its claws scrape across the iron boss and miss you. It drops low again with its eyes on you. The cut along its side keeps leaking.\n\nBehind you, the second one runs at Tam. It reaches the skulls that fell into the aisle and slows down. The skulls roll under its hands, and it has to pick its way across them. It gets clear of them about ten feet behind Tam and crouches there, ready to jump.\n\nTam backs up until his shoulder touches your back. He holds the lantern out toward it at arm's length. \"It's past the bones now,\" he says. \"Next time it reaches me.\"\n\nA smell comes out of the dark past the feeding space. It is rotten meat, and it is stronger than the smell of the body on the floor. Somewhere farther in, something heavy drags along the dirt.\n\nThe wounded one is in front of you. The other is ten feet behind Tam. What do you do?",
+   "words": 264,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [
+    {
+     "reason": "Longsword: cut the grave-eater crouching at the aisle mouth",
+     "actor": "Rowan",
+     "total": 12,
+     "dc": 12,
+     "success": true
+    },
+    {
+     "reason": "Ghoul claws at Rowan to pin him at the aisle mouth",
+     "actor": "Ghoul",
+     "total": 14,
+     "dc": 18,
+     "success": false
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan attacks Ghoul: 12 vs AC 12 — hit, 7 slashing damage; Ghoul HP 22 → 15/22 (lightly wounded). Narrate it.\nRound 2: the server moved the round on (the hero acted in round 1 on an earlier turn and no combat next_turn followed) — the turns in between have passed. From here, run them yourself: combat next_turn after each one's turn.",
+     "player": "Rowan → Ghoul: 12 vs AC 12 · hit, 7 damage"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul attacks Rowan: 14 vs AC 18 — miss; Rowan unhurt. Narrate it.",
+     "player": "Ghoul → Rowan: 14 vs AC 18 · miss"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": false,
+     "dm": "Tam is 30 ft away: out of melee reach (move first, or ranged: true).",
+     "player": null
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Ghoul moves to (3, 11): 25 ft, 5 ft left",
+     "player": null,
+     "args": {
+      "x": 3,
+      "y": 11,
+      "action": "move",
+      "actorRef": "7fb83f77-e09c-551a-989e-f59b049e183f"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Tam moves to (3, 9): 5 ft, 25 ft left; leaves the reach of Ghoul — they may take an opportunity attack (roll it if they do)",
+     "player": "Tam moves 1 cell north to (3, 9)",
+     "args": {
+      "x": 3,
+      "y": 9,
+      "action": "move",
+      "actorRef": "9405d18b-581b-5cd8-a62a-5df647326441"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: skulls spilled across the aisle (difficult, 3 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "spilled-skulls",
+      "kind": "difficult",
+      "cells": [
+       [
+        3,
+        12
+       ],
+       [
+        3,
+        13
+       ],
+       [
+        3,
+        14
+       ]
+      ],
+      "label": "skulls spilled across the aisle",
+      "action": "feature"
+     }
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "The ossuary below the mine updated; lasting: skulls spilled across the aisle 15–25 ft back from its mouth, toward the ladder",
+     "player": null
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Journal updated: The dead miner in the ossuary — The thing rushed Rowan at the mouth of the aisle and took a cut across the ribs that leaks dark fluid, not blood; a second one dropped over the left skull wall, crossed the spilled skulls and crouches ten feet behind Tam, between the party and the ladder. …",
+     "player": "Journal: “The dead miner in the ossuary” — The thing rushed Rowan at the mouth of the aisle and took a cut across the ribs that leaks dark fluid, not blood; a second one dropped over the left skull wall, crossed the spilled skulls and crouches ten feet behind Tam, between the party and the ladder. …"
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": false,
+     "dm": "An open plan needs dueInMinutes: when its next step lands.",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes updated",
+     "player": null
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Tam acts",
+     "player": "Round 2 · Tam to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Ghoul acts\nGhoul acts: Pins Rowan at the aisle mouth with claws, trying to paralyse him.; target — the nearest — Rowan (5 ft).",
+     "player": "Round 2 · Ghoul to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Ghoul acts\nGhoul acts: Goes for the unarmed porter's back, then flanks Rowan.; target — the nearest — Tam (10 ft).",
+     "player": "Round 2 · Ghoul to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 3: Rowan acts",
+     "player": "Round 3 · Rowan to act",
+     "args": {
+      "action": "next_turn"
+     }
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 3
+   },
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 6,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 9,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Pins Rowan at the aisle mouth with claws, trying to paralyse him.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees into the dark of the feeding space.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Goes for the unarmed porter's back, then flanks Rowan.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees back over the skull wall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Objective: Survive the pack pinned in the narrow aisle; reach the ladder or break them. — open\n- Reinforcements: 2 — in round 4\n- Time: round 1, 00:12:00 — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight).",
+   "card": "This turn:\n1. Targets now (the server's default): Ghoul → the nearest — Rowan (5 ft); Ghoul → the nearest — Tam (30 ft).\n\nFacts of the table (from the records; a line of yours that contradicts them is wrong):\n- Now: day 1, 00:12:00; at The ossuary below the mine.\n- Present: Tam, Ghoul, Ghoul.\n- Purse: empty.",
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "checks_resolved",
+    "checks_resolved",
+    "records_retry_asked"
+   ],
+   "usage": {
+    "requests": 9,
+    "usd": 0.376825,
+    "input": 24,
+    "output": 9447,
+    "cacheRead": 328893,
+    "cacheWrite": 24402,
+    "refused": 0
+   },
+   "writerMaxAsked": [
+    64000,
+    64000,
+    64000
+   ],
+   "bookkeeperMaxAsked": [
+    64000,
+    64000,
+    64000,
+    64000,
+    64000,
+    64000
+   ]
+  },
+  {
+   "turn": 4,
+   "player": "I fight on — I attack again.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "awaiting_confirmation",
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "You keep your feet planted at the mouth of the aisle with Tam's shoulder against your back. The wounded thing crouches in front of you and its side is still leaking. You push your shield at its face and cut low under it.\n\nTam tries to stand and cannot. His arms lock. His back goes stiff. He stays on one knee with the lantern held out in a hand that will not open, so the light still burns over the aisle. The grey thing on his back lets go and drops beside him. It sniffs at his neck.\n\nThe wounded one at the aisle mouth crouches over you. It leaks dark fluid onto your chain mail. It puts one grey hand on your ankle.\n\nPast the feeding space, the dragging sound is close now. The rotten smell is thick enough to taste.\n\nYou are on the floor in the dark, bleeding. You have to hold on.",
+   "words": 156,
+   "askedCheck": {
+    "dc": null,
+    "id": "3f0501f4-1ee8-5807-8ce2-2b24c4415b7b",
+    "kind": "save",
+    "roll": {
+     "kind": "save",
+     "reason": "Death saving throw: hold on in the dark",
+     "formula": "1d20",
+     "actorRef": "d6b0ddcf-ebfa-5366-9a0f-6f5771fce62d",
+     "difficulty": "normal",
+     "visibility": "player"
+    },
+    "skill": null,
+    "reason": "Death saving throw: hold on in the dark",
+    "actorId": "d6b0ddcf-ebfa-5366-9a0f-6f5771fce62d",
+    "addends": [],
+    "modifier": 0,
+    "actorName": "Rowan",
+    "advantage": "normal",
+    "difficulty": "normal",
+    "advantageReason": null
+   },
+   "choice": null,
+   "outOfGame": [
+    "the records had you at 9 of 24 and Tam at 6 of 20 going into this round, but the story showed both earlier claw attacks missing you and nothing touching Tam, so I can't see where those wounds came from. If you think they were a mistake, say so before you roll and we'll fix it."
+   ],
+   "checks": [
+    {
+     "reason": "Longsword: cut the wounded grave-eater at the aisle mouth",
+     "actor": "Rowan",
+     "total": 16,
+     "dc": 12,
+     "success": true
+    },
+    {
+     "reason": "Grave-eater claws at Rowan over the shield",
+     "actor": "Ghoul",
+     "total": 20,
+     "dc": 18,
+     "success": true
+    },
+    {
+     "reason": "Second grave-eater leaps at Tam's back",
+     "actor": "Ghoul",
+     "total": 24,
+     "dc": 10,
+     "success": true
+    },
+    {
+     "reason": "Tam's Constitution: fight off the stiffness from the grave-eater's scratch",
+     "actor": "Tam",
+     "total": 5,
+     "dc": 10,
+     "success": false
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan attacks Ghoul: 16 vs AC 12 — hit, 8 slashing damage; Ghoul HP 15 → 7/22 (bloodied). Narrate it.\nMorale, Ghoul (down to half its hit points): WIS 14 vs DC 10 — holds.",
+     "player": "Rowan → Ghoul: 16 vs AC 12 · hit, 8 damage"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul attacks Rowan: 20 vs AC 18 — hit, 10 slashing damage; Rowan HP 9 → 0/24 (down, dying: death saves follow). Narrate it.",
+     "player": "Ghoul → Rowan: 20 vs AC 18 · hit, 10 damage"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": false,
+     "dm": "attack needs Tam's armour class: ac here, or combat profile once.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul attacks Tam: 24 vs AC 10 — hit (crit), 4 slashing damage; Tam HP 6 → 2/20 (badly hurt). Narrate it.",
+     "player": "Ghoul → Tam: 24 vs AC 10 · hit, crit!, 4 damage"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Tam rolls 1d20: 5 vs 10 — failure",
+     "player": "Tam: Tam's Constitution: fight off the stiffness from the grave-eater's scratch: 5 vs 10 — failure"
+    },
+    {
+     "name": "ask_check",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan: check asked — Death saving throw: hold on in the dark (+0, normal); the turn ends on it",
+     "player": null
+    },
+    {
+     "name": "combat",
+     "action": "condition",
+     "ok": true,
+     "dm": "Rowan: dying, unconscious",
+     "player": "Rowan: dying, unconscious",
+     "args": {
+      "add": [
+       "unconscious",
+       "dying"
+      ],
+      "action": "condition",
+      "actorRef": "d6b0ddcf-ebfa-5366-9a0f-6f5771fce62d"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "condition",
+     "ok": true,
+     "dm": "Tam: paralysed",
+     "player": "Tam: paralysed",
+     "args": {
+      "add": [
+       "paralysed"
+      ],
+      "action": "condition",
+      "actorRef": "9405d18b-581b-5cd8-a62a-5df647326441"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Ghoul moves to (3, 10): 5 ft, 25 ft left",
+     "player": null,
+     "args": {
+      "x": 3,
+      "y": 10,
+      "action": "move",
+      "actorRef": "7fb83f77-e09c-551a-989e-f59b049e183f"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Ghoul intends: Crouched over the fallen Rowan with a hand on his ankle — about to drag him toward the feeding space. (unnoticed)",
+     "player": null,
+     "args": {
+      "text": "Crouched over the fallen Rowan with a hand on his ankle — about to drag him toward the feeding space.",
+      "action": "intent",
+      "actorRef": "1cc974c5-7358-51c9-bd9c-ecb1f0f0f1ff"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Ghoul intends: Crouched beside the paralysed Tam, sniffing at his neck. (unnoticed)",
+     "player": null,
+     "args": {
+      "text": "Crouched beside the paralysed Tam, sniffing at his neck.",
+      "action": "intent",
+      "actorRef": "7fb83f77-e09c-551a-989e-f59b049e183f"
+     }
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Tam gets lantern",
+     "player": "Tam now has: lantern"
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes updated",
+     "player": null
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Journal updated: The dead miner in the ossuary — Tam says his uncle told of grave-eaters that make a man go stiff with a scratch — and it proved true: a second one landed on Tam's back, and its scratch locked him stiff on one knee, the lantern still in his hand. …",
+     "player": "Journal: “The dead miner in the ossuary” — Tam says his uncle told of grave-eaters that make a man go stiff with a scratch — and it proved true: a second one landed on Tam's back, and its scratch locked him stiff on one knee, the lantern still in his hand. …"
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 3
+   },
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 2,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 0,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Pins Rowan at the aisle mouth with claws, trying to paralyse him.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees into the dark of the feeding space.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Goes for the unarmed porter's back, then flanks Rowan.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees back over the skull wall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Objective: Survive the pack pinned in the narrow aisle; reach the ladder or break them. — open\n- Reinforcements: 2 — in round 4\n- Time: round 3, 00:12:06 — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight).",
+   "card": "This turn:\n1. Targets now (the server's default): Ghoul → the nearest — Rowan (5 ft); Ghoul → the nearest — Tam (10 ft).\n\nFacts of the table (from the records; a line of yours that contradicts them is wrong):\n- Now: day 1, 00:12:06; at The ossuary below the mine.\n- Present: Tam, Ghoul, Ghoul.\n- Purse: empty.",
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "checks_resolved",
+    "checks_resolved",
+    "checks_resolved"
+   ],
+   "usage": {
+    "requests": 6,
+    "usd": 0.400353,
+    "input": 16,
+    "output": 12602,
+    "cacheRead": 166620,
+    "cacheWrite": 22985,
+    "refused": 0
+   },
+   "writerMaxAsked": [
+    64000,
+    64000,
+    64000,
+    64000,
+    64000
+   ],
+   "bookkeeperMaxAsked": [
+    64000
+   ]
+  },
+  {
+   "turn": 5,
+   "player": "🎲 Death saving throw: hold on in the dark",
+   "playerKind": "roll button",
+   "status": "failed",
+   "statuses": [
+    "awaiting_confirmation",
+    "failed"
+   ],
+   "error": null,
+   "failure": "configuration",
+   "narration": "",
+   "words": 0,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [
+    {
+     "reason": "Death saving throw: hold on in the dark",
+     "actor": "Rowan",
+     "total": 6,
+     "dc": 10,
+     "success": false
+    },
+    {
+     "reason": "Constitution save: Tam fights the stiffness in his limbs",
+     "actor": "Tam",
+     "total": 8,
+     "dc": 10,
+     "success": false
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan rolls 1d20: 6 vs 10 — failure",
+     "player": "Death saving throw: hold on in the dark: 6 vs 10 — failure"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Tam rolls 1d20: 8 vs 10 — failure",
+     "player": "Tam: Constitution save: Tam fights the stiffness in his limbs: 8 vs 10 — failure"
+    },
+    {
+     "name": "combat",
+     "action": "condition",
+     "ok": true,
+     "dm": "Rowan: dying, unconscious · 0✓/1✗",
+     "player": "Rowan: dying, unconscious · 0✓/1✗",
+     "args": {
+      "action": "condition",
+      "actorRef": "d6b0ddcf-ebfa-5366-9a0f-6f5771fce62d",
+      "deathSave": "fail"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Tam's Constitution save against the paralysis → 8 — failure; still paralysed on one knee, lantern lit in his locked hand",
+     "player": null,
+     "args": {
+      "what": "Tam's Constitution save against the paralysis",
+      "action": "log",
+      "result": "8 — failure; still paralysed on one knee, lantern lit in his locked hand"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Ghoul moves to (3, 6): 5 ft (forced)",
+     "player": null,
+     "args": {
+      "x": 3,
+      "y": 6,
+      "free": true,
+      "action": "move",
+      "actorRef": "1cc974c5-7358-51c9-bd9c-ecb1f0f0f1ff"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Rowan moves to (3, 7): 5 ft (forced)",
+     "player": "Rowan moves 1 cell north to (3, 7)",
+     "args": {
+      "x": 3,
+      "y": 7,
+      "free": true,
+      "action": "move",
+      "actorRef": "d6b0ddcf-ebfa-5366-9a0f-6f5771fce62d"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Ghoul moves to (3, 8): 10 ft (forced)",
+     "player": null,
+     "args": {
+      "x": 3,
+      "y": 8,
+      "free": true,
+      "action": "move",
+      "actorRef": "7fb83f77-e09c-551a-989e-f59b049e183f"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · The grave-eaters drag the fallen Rowan by both ankles → No attacks: p1 and p4 drag Rowan about 5 ft out of the aisle mouth toward the feeding space, to the edge of the lantern light",
+     "player": null,
+     "args": {
+      "what": "The grave-eaters drag the fallen Rowan by both ankles",
+      "action": "log",
+      "result": "No attacks: p1 and p4 drag Rowan about 5 ft out of the aisle mouth toward the feeding space, to the edge of the lantern light"
+     }
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes updated",
+     "player": null
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Journal updated: The dead miner in the ossuary — Tam's uncle told of grave-eaters that make a man go stiff with a scratch — and it proved true: a second one landed on Tam's back and its scratch locked him stiff on one knee, the lantern still in his hand. …",
+     "player": "Journal: “The dead miner in the ossuary” — Tam's uncle told of grave-eaters that make a man go stiff with a scratch — and it proved true: a second one landed on Tam's back and its scratch locked him stiff on one knee, the lantern still in his hand. …"
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 3: Tam acts (cannot act: paralysed)",
+     "player": "Round 3 · Tam to act",
+     "args": {
+      "action": "next_turn"
+     }
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 3
+   },
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 2,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 0,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Pins Rowan at the aisle mouth with claws, trying to paralyse him.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees into the dark of the feeding space.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Goes for the unarmed porter's back, then flanks Rowan.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees back over the skull wall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Objective: Survive the pack pinned in the narrow aisle; reach the ladder or break them. — open\n- Reinforcements: 2 — in round 4\n- Time: round 3, 00:12:06 — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight).",
+   "card": "This turn:\n1. Targets now (the server's default): Ghoul → finish the fallen — Rowan (5 ft); Ghoul → finish the fallen — Rowan (10 ft).\n2. Variety: 3 combat scenes in a row — consider another kind; not seen lately: conversation, quiet, humor, trade, travel (a hint, not a quota).\n\nFacts of the table (from the records; a line of yours that contradicts them is wrong):\n- Now: day 1, 00:12:06; at The ossuary below the mine.\n- Present: Tam, Ghoul, Ghoul.\n- Purse: empty.",
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "ask_answered",
+    "checks_resolved",
+    "max_tokens",
+    "cut_continued"
+   ],
+   "usage": {
+    "requests": 5,
+    "usd": 0.336282,
+    "input": 14,
+    "output": 11202,
+    "cacheRead": 105310,
+    "cacheWrite": 18225,
+    "refused": 1
+   },
+   "writerMaxAsked": [
+    64000,
+    64000,
+    64000
+   ],
+   "bookkeeperMaxAsked": [
+    64000,
+    64000
+   ]
   }
- ]
+ ],
+ "stoppedBy": "turn 5: failed",
+ "counts": {
+  "fight": "loss",
+  "place": "the ossuary below the mine — the party loses",
+  "rounds": 3,
+  "outcome": null,
+  "endedBy": null,
+  "partyHpSpent": 13,
+  "fled": [],
+  "surrendered": [],
+  "looted": [],
+  "telegraphs": [],
+  "telegraphAnswered": false,
+  "objective": "Survive the pack pinned in the narrow aisle; reach the ladder or break them.: open",
+  "moraleRolls": 0,
+  "morale": [],
+  "plan": [
+   "open: Ghoul p1 holds Rowan at the aisle mouth with claws.",
+   "open: Ghoul p4 runs down the aisle and claws Tam from behind.",
+   "open: Third ghoul and the ghast arrive from beyond the feeding space; stench first.",
+   "open: Pack drags any paralysed body back into the dark."
+  ],
+  "villainActions": [],
+  "killingBlowAsked": [],
+  "deaths": [],
+  "wipe": null,
+  "reinforcements": [
+   {
+    "arrived": false,
+    "due": 4
+   }
+  ],
+  "clocks": [],
+  "refusals": [
+   "dungeon plan: The dungeon records are not available in this turn.",
+   "roll : damage needs an attack against a defence (dc) or a save against a difficulty.",
+   "roll : Tam is 30 ft away: out of melee reach (move first, or ranged: true).",
+   "note_world : An open plan needs dueInMinutes: when its next step lands.",
+   "roll : attack needs Tam's armour class: ac here, or combat profile once."
+  ]
+ },
+ "spentUsd": 1.979114,
+ "seams": {
+  "band": {
+   "stored": "budget: 400 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: moderate; the default for a set-piece is high",
+   "placeBand": null,
+   "source": "the party's level (the place has no band of its own)"
+  },
+  "bodies": {
+   "foughtWith": [],
+   "onTheFallen": []
+  }
+ }
 }

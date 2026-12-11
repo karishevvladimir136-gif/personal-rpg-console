@@ -57,3 +57,15 @@ Every process runs with `APP_*` and `*_KEY` removed except the one that pays; no
 
 ## Money
 - Credit read free before the first paid call: **$188.43502** remaining (2026-12-11 16:57 UTC; CHAOS_RUN_1 ended at $188.44).
+
+## Part 4 — the losing fight, once (≤ $2.5)
+- `fight-feel-1-live.mjs --fight loss --writer-max 6000 --bookkeeper-max 8000 --dm-options '{"dietLayer":"L0","dietTools":false}'`
+  through the door (ledger `docs/runs/merge-round-4/part-4/ledger.jsonl`, ceiling $2.50), on f045e432's code.
+- Spent **$1.979114** (27 calls; one refused by the door's ceiling, $0). Five turns; turn 5 failed («configuration»): its
+  writer hit the 6,000 cap (cut, continued), then the bookkeeper's next call was refused — $1.9791 spent + $0.4979 input
+  worst case left 1,146 output tokens. Not a 402; not run again (the stage: once).
+- The five questions: the death save — asked as Rowan's roll when he fell (T4), rolled 6, a failure (T5, not kept); no wipe.
+  The round — the server moved round 1 on (T3), the DM ran 2 → 3; reinforcements «2 — in round 4», never reached. Morale —
+  the ghoul at 7/22: «WIS 14 vs DC 10 — holds» (T4). The fallen — Rowan (Tam was paralysed at 2 HP, not down); the card
+  «finish the fallen — Rowan» for both ghouls; the DM dragged him off to eat (the ghouls' want) instead (T5, not kept).
+  The wipe and its chips — not reached.
