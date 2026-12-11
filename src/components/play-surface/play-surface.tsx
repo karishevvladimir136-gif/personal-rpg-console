@@ -34,6 +34,7 @@ import { useChrome, useDmSettings, type CampaignScreenId } from "../registry/she
 import { Gauge, registry as r, useCopy } from "../registry/primitives";
 import { activeEncounter, battleView } from "../live2d/battle/battle-model";
 import { battleStateOf, defaultView, fightTokensOf, initiativeOfFight, mapViewOf, presentPeopleOf, regionStateOf, sceneStateOf, type SurfacePicture, type SurfaceView } from "./surface-states";
+import { SEAM_LINE } from "@/lib/pictures/composite";
 import { useKindTokenAsk, useKindTokenPictures, usePortraitPictures } from "./use-kind-tokens";
 import { usePaintingPins } from "./use-painting-pins";
 import { placeTopDown } from "@/lib/live2d-gl/place-top-down";
@@ -521,6 +522,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         </div>
         <span className={s.title}>{title}</span>
         {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
+        {/* MASK_COMPOSITE_1 Part 2: a map edited by mask whose model repainted what it was to keep — one small line */}
+        {region?.painting?.seam && <span className={s.stageBadge} data-seam="1">{c(SEAM_LINE.ru, SEAM_LINE.en)}</span>}
         {region && region.crumbs.length > 1 && (
           <nav className={s.crumbs} aria-label={c("Уровни карты", "Map levels")}>
             {region.crumbs.map((row, i) => (i < region.crumbs.length - 1
@@ -616,6 +619,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             <h3 className={s.railHead}>
               <span>{c("Карта", "Map")}</span> <span className={s.railTitle}>{title}</span>
               {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
+              {region?.painting?.seam && <span className={s.stageBadge} data-seam="1">{c(SEAM_LINE.ru, SEAM_LINE.en)}</span>}
             </h3>
             {pictureBox}
             {scene && <SceneThumb picture={scene.state.picture ?? null} title={scene.state.title} painting={placeStage?.painting === "asked"} disabled={false} onOpen={() => setSceneOpen(true)}

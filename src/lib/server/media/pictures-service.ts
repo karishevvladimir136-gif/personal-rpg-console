@@ -849,7 +849,9 @@ export async function restyleCampaign(campaignId: string, value: unknown, schedu
 /** The paid work of one picture, with the server's keys (fal for fal models, OpenAI for GPT Image).
  * A ready anchor of a person or a place without a visual profile gets one drafted (polish 2 §3). */
 export async function runPictureJob(ctx: PicturesContext, pictureId: string, options: { extraCostUsdMicros?: number } = {}) {
-  const picture = await runJob(ctx, pictureId, { apiKey: process.env.FAL_KEY ?? "", openAIApiKey: process.env.OPENAI_API_KEY ?? "", extraCostUsdMicros: options.extraCostUsdMicros });
+  const picture = await runJob(ctx, pictureId, { apiKey: process.env.FAL_KEY ?? "", openAIApiKey: process.env.OPENAI_API_KEY ?? "", extraCostUsdMicros: options.extraCostUsdMicros,
+    // MASK_COMPOSITE_1 Part 2: a token's edge binarised and scaled by whole factors; RPG_TOKEN_EDGE=model keeps the old path
+    tokenEdge: process.env.RPG_TOKEN_EDGE === "model" ? "model" : "pixel" });
   // PICTURE_COMPOSER_1: a composed frame («manual») is the hand's own: no automatic check and no automatic redraw, so the
   // price on the button stays the whole charge; «Redraw» is the hand's.
   if (picture?.status === "ready" && picture.kind === "frame" && picture.trigger !== "manual") {

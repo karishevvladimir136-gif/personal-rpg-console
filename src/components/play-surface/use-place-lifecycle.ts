@@ -243,7 +243,8 @@ export function usePlaceLifecycle(input: {
   const mapPaintingOf = useCallback((scale: RegionScale, anchorId: string | null, key: string): SurfacePainting | null => {
     const record = mapRecords.get(mapRefKey({ scale, anchorId }));
     if (!record || record.key !== key || record.status !== "ready" || !record.pictureId) return null;
-    return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(record.pictureId)}`, width: record.width ?? 1376, height: record.height ?? 768 };
+    return { url: `/api/place/picture?campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(record.pictureId)}`, width: record.width ?? 1376, height: record.height ?? 768,
+      ...(record.seam ? { seam: true } : {}) };
   }, [mapRecords, campaignId]);
 
   const sketchOf = useCallback((locationId: string) => sceneStateOf({ snapshot, board, locationId, presentIds, language, picture: () => null }), [snapshot, board, presentIds, language]);
