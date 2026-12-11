@@ -1,0 +1,157 @@
+{
+ "measure": "a warm writer turn's first request: cache write / read (provider tokens)",
+ "before": {
+  "from": "CHAOS_RUN_1 (docs/runs/chaos-run-1/ledgers)",
+  "n": 14,
+  "writeMedian": 22484.5,
+  "readMedian": 19768,
+  "usdMedian": 0.1620625,
+  "turns": [
+   {
+    "at": "2026-12-11T06:00:35.380Z",
+    "effort": "high",
+    "write": 3969,
+    "read": 32686,
+    "input": 4,
+    "usd": 0.045558
+   },
+   {
+    "at": "2026-12-11T06:01:55.130Z",
+    "effort": "xhigh",
+    "write": 17905,
+    "read": 18941,
+    "input": 4,
+    "usd": 0.138649
+   },
+   {
+    "at": "2026-12-11T06:03:14.579Z",
+    "effort": "xhigh",
+    "write": 2384,
+    "read": 40588,
+    "input": 4,
+    "usd": 0.022994
+   },
+   {
+    "at": "2026-12-11T06:04:40.178Z",
+    "effort": "high",
+    "write": 18392,
+    "read": 18941,
+    "input": 4,
+    "usd": 0.117764
+   },
+   {
+    "at": "2026-12-11T06:10:38.167Z",
+    "effort": "xhigh",
+    "write": 22020,
+    "read": 18941,
+    "input": 4,
+    "usd": 0.200705
+   },
+   {
+    "at": "2026-12-11T06:12:55.921Z",
+    "effort": "xhigh",
+    "write": 21833,
+    "read": 19768,
+    "input": 4,
+    "usd": 0.161975
+   },
+   {
+    "at": "2026-12-11T06:15:01.547Z",
+    "effort": "xhigh",
+    "write": 22469,
+    "read": 19768,
+    "input": 4,
+    "usd": 0.259735
+   },
+   {
+    "at": "2026-12-11T06:17:39.299Z",
+    "effort": "xhigh",
+    "write": 22500,
+    "read": 19768,
+    "input": 4,
+    "usd": 0.16215
+   },
+   {
+    "at": "2026-12-11T06:19:31.529Z",
+    "effort": "xhigh",
+    "write": 24681,
+    "read": 18941,
+    "input": 4,
+    "usd": 0.207505
+   },
+   {
+    "at": "2026-12-11T06:26:09.633Z",
+    "effort": "xhigh",
+    "write": 26926,
+    "read": 18941,
+    "input": 4,
+    "usd": 0.195458
+   },
+   {
+    "at": "2026-12-11T06:28:21.980Z",
+    "effort": "high",
+    "write": 25018,
+    "read": 20189,
+    "input": 4,
+    "usd": 0.153124
+   },
+   {
+    "at": "2026-12-11T06:29:46.750Z",
+    "effort": "high",
+    "write": 27339,
+    "read": 18941,
+    "input": 4,
+    "usd": 0.168413
+   },
+   {
+    "at": "2026-12-11T06:31:24.053Z",
+    "effort": "high",
+    "write": 27342,
+    "read": 20239,
+    "input": 4,
+    "usd": 0.155054
+   },
+   {
+    "at": "2026-12-11T06:33:30.772Z",
+    "effort": "xhigh",
+    "write": 28263,
+    "read": 20239,
+    "input": 4,
+    "usd": 0.199939
+   }
+  ]
+ },
+ "after": {
+  "from": "docs/runs/merge-round-4/part-5/part-5.json",
+  "n": 3,
+  "writeMedian": 6685,
+  "readMedian": 18153,
+  "usdMedian": 0.078742,
+  "turns": [
+   {
+    "turn": 2,
+    "effort": "high",
+    "write": 6089,
+    "read": 18153,
+    "input": 4,
+    "usd": 0.064532
+   },
+   {
+    "turn": 3,
+    "effort": "high",
+    "write": 7635,
+    "read": 18153,
+    "input": 4,
+    "usd": 0.078742
+   },
+   {
+    "turn": 4,
+    "effort": "xhigh",
+    "write": 6685,
+    "read": 19273,
+    "input": 4,
+    "usd": 0.080816
+   }
+  ]
+ }
+}

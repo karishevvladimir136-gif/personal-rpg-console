@@ -322,7 +322,8 @@ test("E wiring: the session close shows «Что было» or the cards with po
 test("E (item 75): the party council never offers the hero as a listener, and the council's people are the companions", () => {
   const composer = src("src/components/gameplay-composer.tsx");
   assert.match(composer, /row\.id !== companionId && row\.kind !== "player" &&\s*play\.configuration\?\.presentEntityIds\.includes\(row\.id\)/);
-  assert.match(src("src/lib/ui/campaign-view.ts"), /export function partyOf[^]*?\.filter\(\(row\) => row\.kind === "companion"\)/);
+  // MERGE_ROUND_4 item 5: the council's people are the companions who have not turned on the hero
+  assert.match(src("src/lib/ui/campaign-view.ts"), /export function partyOf[^]*?\.filter\(\(row\) => row\.kind === "companion"(?: && !profileOf\(row\)\.turned)?\)/);
 });
 
 test("E (items 77, 80): the frame button says every answer in words; the gallery holds every frame in story order by session with its own caption", async () => {

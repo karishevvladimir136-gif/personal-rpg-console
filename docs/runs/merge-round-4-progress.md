@@ -69,3 +69,21 @@ Every process runs with `APP_*` and `*_KEY` removed except the one that pays; no
   the ghoul at 7/22: «WIS 14 vs DC 10 — holds» (T4). The fallen — Rowan (Tam was paralysed at 2 HP, not down); the card
   «finish the fallen — Rowan» for both ghouls; the DM dragged him off to eat (the ghouls' want) instead (T5, not kept).
   The wipe and its chips — not reached.
+
+## Part 5 — the fixes shown live (≤ $3)
+- `scripts/merge-round-4/live-turns.mjs` through the door (ledger `docs/runs/merge-round-4/part-5/ledger.jsonl`, ceiling $3),
+  the chaos campaign rebuilt on PGlite, the owner's DM settings as CHAOS_RUN_1 recorded them. Record `part-5.json`.
+- Four turns, **$1.207726**: (1) the killing blow told; «XP: 10 for the fight, 5 each … the bar 905/2700»; `loot search`
+  «4 on the body» (Watch coat, Brass Watch whistle, Cudgel, 6 cp); the DM's advance_time in the fight refused once.
+  (2) the handaxe at Pell: one d20, no rule (no disadvantage) with the lumper down at Ivo's feet; the ribbon Ivo, Pell, Orla;
+  Pell's shot its own card. The DM had Orla lay down her pike and surrender to the Watch. (3) the DM refused the line's
+  premise («Orla is not at your arm» — she stood 15 ft off): no blow. (4) Pell's shot its own card; the clock had moved
+  19:02:00 → 19:02:06 with round 2 (turn 2); turn 4 stayed in round 2.
+- Turn 3 again, alone (`--turn3-again`, record `part-5-turn3-again.json`, **$0.268207**): Orla beside Ivo, «I turn on Orla
+  and swing the greataxe at her» — 12 vs AC 15, a miss; «Orla Venn has turned: out of the party, relation foe, on the foes'
+  side»; controlled: Ivo only; the council: no one; the Codex: «turned». No morale roll: the miss left her HP as it was.
+- Part 5 in all: **$1.475933**.
+- Part 2 item 3 live (`docs/runs/merge-round-4/part-5/cache.json`): a warm writer turn's first request — before (CHAOS_RUN_1,
+  14 turns) write median 22,485 / read 19,768 (everything after the 1-hour prefix rewritten each turn); after (Part 5
+  turns 2–4) write 6,089 / 7,635 / 6,685, read 18,153 / 18,153 / 19,273. Turn 4 read 1,120 past the prefix (the scene
+  tier held); turns 2 and 3 followed a scene change. The pages differ (≈37–48k before, ≈24–26k here).
