@@ -15,6 +15,9 @@
 // the process's own environment, read by the app's door by name, never here. `--cap` stops new turns once this fight's
 // lines in the ledger reach it (the door's FIGHT_FEEL_1_PART_CAP_USD stops calls). `--dry` plays a scripted stand-in ($0).
 //   node --import ./scripts/fight/fight-feel-1-door.mjs scripts/fight/fight-feel-1-live.mjs --fight scavengers --out docs/runs/fight-feel-1/live --cap 1.1
+// CHAOS_RUN_1 Part 2: `--writer-max N` caps the writer's output (its `maxOutputTokens`, thinking included) at N tokens
+// on every writer request; `--dm-options '<json>'` adds DM options to the campaign's (e.g. the owner's diet call:
+// '{"dietLayer":"L0","dietTools":false}'), saved as the settings screen saves them. The record names both.
 import { registerHooks } from "node:module";
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -44,6 +47,9 @@ const dry = args.includes("--dry");
 // against the place's band (seam 2) and the record says so; N = the party's level keeps the fight's rating as designed.
 const bandAt = flag("--band") === null ? null : Number(flag("--band"));
 const ledger = process.env.FIGHT_FEEL_1_LEDGER ?? null;
+const writerMax = flag("--writer-max") === null ? null : Number(flag("--writer-max"));
+if (writerMax !== null && !(Number.isInteger(writerMax) && writerMax > 0)) throw new Error("--writer-max takes a positive whole number of tokens");
+const extraOptions = flag("--dm-options") === null ? {} : JSON.parse(flag("--dm-options"));
 mkdirSync(out, { recursive: true });
 const commit = (() => { try { return execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim(); } catch { return null; } })();
 const OPUS = { providerId: "anthropic", modelId: "claude-opus-5-5", reasoning: null };
@@ -157,11 +163,12 @@ const ledgerRows = () => (ledger && existsSync(ledger) ? readFileSync(ledger, "u
 const partRows = () => ledgerRows().filter((row) => row.part === process.env.FIGHT_FEEL_1_PART);
 const usd = (rows) => rows.reduce((sum, row) => sum + (row.usd ?? 0), 0);
 
-const c = await fightParty({ language: "en", example: EXAMPLE, dmOptions: { fightMode: "saves", killingBlow: true } });
+const c = await fightParty({ language: "en", example: EXAMPLE, dmOptions: { fightMode: "saves", killingBlow: true, ...extraOptions } });
 // the split, saved as the settings screen saves it
 const current = await c.settings.read();
 await c.settings.save({ expectedRevision: current.revision, runtime: current.runtime, dmTurn: current.dmTurn, split: { writer: OPUS, bookkeeper: OPUS }, options: current.options });
 const settings = await c.settings.read();
+for (const [key, value] of Object.entries(extraOptions)) if (JSON.stringify(settings.options?.[key]) !== JSON.stringify(value)) throw new Error(`the DM option ${key} did not save (${JSON.stringify(settings.options?.[key])})`);
 if (fight.hurt) {
   await c.f.query("update public.rpg_entities set hp = $2, revision = revision + 1 where id = $1", [c.hero, fight.hurt.hero]);
   await c.f.query("update public.rpg_entities set hp = $2, revision = revision + 1 where id = $1", [c.tam, fight.hurt.tam]);
@@ -181,9 +188,12 @@ if (refused.length) throw new Error(`the setup turn refused: ${JSON.stringify(re
 const standWriter = () => createScriptedDmModel([{ text: `The stand-in DM nods.\n\n${LEDGER_OPEN}\nnothing\n${LEDGER_CLOSE}`, toolCalls: [] }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
 const standBookkeeper = () => createScriptedDmModel([{ text: "", toolCalls: [finish(["combat"])] }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
 let firstSystem = null;
+const writerAsked = [];
 const seen = (inner) => ({ providerId: inner.providerId, modelId: inner.modelId, stream(request) {
   if (firstSystem === null) firstSystem = request.system.map((block) => block.text).join("\n\n");
-  return inner.stream(request);
+  if (writerMax === null) return inner.stream(request);
+  writerAsked.push(request.maxOutputTokens ?? null);
+  return inner.stream({ ...request, maxOutputTokens: Math.min(request.maxOutputTokens ?? writerMax, writerMax) });
 } });
 const depsOf = async () => {
   const writer = dry ? standWriter() : null, bookkeeper = dry ? standBookkeeper() : null;
@@ -191,7 +201,8 @@ const depsOf = async () => {
 };
 
 const record = { stage: "FIGHT_FEEL_1 Part 4 item 18", fight: which, title: fight.title, commit, dry, model: "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
-  door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)", settings: { runtime: settings.runtime, split: settings.split, options: settings.options }, cap, turns: [] };
+  door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)", settings: { runtime: settings.runtime, split: settings.split, options: settings.options }, cap,
+  writerMax, dmOptionsAdded: extraOptions, turns: [] };
 const log = [];
 let next = { kind: "scripted", line: fight.lines[0] };
 let scripted = 0;
@@ -238,6 +249,7 @@ for (let index = 0; index < maxTurns; index++) {
     usage: { requests: spent.length, usd: Number(usd(spent).toFixed(6)), input: spent.reduce((s, r) => s + (r.usage?.input_tokens ?? 0), 0), output: spent.reduce((s, r) => s + (r.usage?.output_tokens ?? 0), 0),
       cacheRead: spent.reduce((s, r) => s + (r.usage?.cache_read_input_tokens ?? 0), 0), cacheWrite: spent.reduce((s, r) => s + (r.usage?.cache_creation_input_tokens ?? 0), 0), refused: spent.filter((r) => r.refused).length },
   };
+  if (writerMax !== null) turn.writerMaxAsked = writerAsked.splice(0);
   record.turns.push(turn);
   log.push({ turn: turn.turn, say: turn.player, context: { block: fightBlock, followUp }, receipts });
   writeFileSync(path.join(out, `${which}.json`), JSON.stringify(record, null, 1) + "\n");
