@@ -18,6 +18,8 @@
 // CHAOS_RUN_1 Part 2: `--writer-max N` caps the writer's output (its `maxOutputTokens`, thinking included) at N tokens
 // on every writer request; `--dm-options '<json>'` adds DM options to the campaign's (e.g. the owner's diet call:
 // '{"dietLayer":"L0","dietTools":false}'), saved as the settings screen saves them. The record names both.
+// MERGE_ROUND_4 Part 4: `--bookkeeper-max N` caps the bookkeeper's output the same way (CHAOS_RUN_1's T13: one bookkeeper
+// reply ran to ~26k tokens); the record names it and every request's ask.
 import { registerHooks } from "node:module";
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -49,6 +51,8 @@ const bandAt = flag("--band") === null ? null : Number(flag("--band"));
 const ledger = process.env.FIGHT_FEEL_1_LEDGER ?? null;
 const writerMax = flag("--writer-max") === null ? null : Number(flag("--writer-max"));
 if (writerMax !== null && !(Number.isInteger(writerMax) && writerMax > 0)) throw new Error("--writer-max takes a positive whole number of tokens");
+const bookkeeperMax = flag("--bookkeeper-max") === null ? null : Number(flag("--bookkeeper-max"));
+if (bookkeeperMax !== null && !(Number.isInteger(bookkeeperMax) && bookkeeperMax > 0)) throw new Error("--bookkeeper-max takes a positive whole number of tokens");
 const extraOptions = flag("--dm-options") === null ? {} : JSON.parse(flag("--dm-options"));
 mkdirSync(out, { recursive: true });
 const commit = (() => { try { return execSync("git rev-parse --short HEAD", { encoding: "utf8" }).trim(); } catch { return null; } })();
@@ -195,14 +199,20 @@ const seen = (inner) => ({ providerId: inner.providerId, modelId: inner.modelId,
   writerAsked.push(request.maxOutputTokens ?? null);
   return inner.stream({ ...request, maxOutputTokens: Math.min(request.maxOutputTokens ?? writerMax, writerMax) });
 } });
+const bookkeeperAsked = [];
+const capped = (inner) => ({ providerId: inner.providerId, modelId: inner.modelId, stream(request) {
+  if (bookkeeperMax === null) return inner.stream(request);
+  bookkeeperAsked.push(request.maxOutputTokens ?? null);
+  return inner.stream({ ...request, maxOutputTokens: Math.min(request.maxOutputTokens ?? bookkeeperMax, bookkeeperMax) });
+} });
 const depsOf = async () => {
   const writer = dry ? standWriter() : null, bookkeeper = dry ? standBookkeeper() : null;
-  return c.deps(writer ?? standWriter(), { model: (pin) => seen(writer ?? createDmModel(pin)), bookkeeperModel: (selection) => bookkeeper ?? createDmModel(selection), split: settings.split });
+  return c.deps(writer ?? standWriter(), { model: (pin) => seen(writer ?? createDmModel(pin)), bookkeeperModel: (selection) => capped(bookkeeper ?? createDmModel(selection)), split: settings.split });
 };
 
 const record = { stage: "FIGHT_FEEL_1 Part 4 item 18", fight: which, title: fight.title, commit, dry, model: "writer claude-opus-5-5 + bookkeeper claude-opus-5-5 (the split)",
   door: dry ? null : "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)", settings: { runtime: settings.runtime, split: settings.split, options: settings.options }, cap,
-  writerMax, dmOptionsAdded: extraOptions, turns: [] };
+  writerMax, bookkeeperMax, dmOptionsAdded: extraOptions, turns: [] };
 const log = [];
 let next = { kind: "scripted", line: fight.lines[0] };
 let scripted = 0;
@@ -250,6 +260,7 @@ for (let index = 0; index < maxTurns; index++) {
       cacheRead: spent.reduce((s, r) => s + (r.usage?.cache_read_input_tokens ?? 0), 0), cacheWrite: spent.reduce((s, r) => s + (r.usage?.cache_creation_input_tokens ?? 0), 0), refused: spent.filter((r) => r.refused).length },
   };
   if (writerMax !== null) turn.writerMaxAsked = writerAsked.splice(0);
+  if (bookkeeperMax !== null) turn.bookkeeperMaxAsked = bookkeeperAsked.splice(0);
   record.turns.push(turn);
   log.push({ turn: turn.turn, say: turn.player, context: { block: fightBlock, followUp }, receipts });
   writeFileSync(path.join(out, `${which}.json`), JSON.stringify(record, null, 1) + "\n");
