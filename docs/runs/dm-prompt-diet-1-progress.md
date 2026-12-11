@@ -57,7 +57,7 @@
   on every turn; handles resolved (`p84`, `p90`, `n7`, `n23`, `t12`, `t43`, `t48`, `t56` → their records).
 - Turn 3 cost $0.64: leaving the dungeon dropped `dungeon` from the writer's tools and changed the bookkeeper's list, so
   both passes restarted the cache (writer wrote 44,190 / read 0; bookkeeper 69,973 / 0).
-- Haiku on the three turns ($0.008351): form 4, 3, 4; fragments 1, 0, 2; dialect 0; last column 1 (doubtful by hand).
+- Haiku on the three turns ($0.008353): form 4, 3, 4; fragments 1, 0, 2; dialect 0; last column 1 (doubtful by hand).
 - A first start of this run was stopped by me before any paid call (it had loaded L1's text before the long-move line
   was fixed); no ledger row.
 
@@ -67,3 +67,14 @@
   worst case ($0.30 for the cached input) no longer fitted under $1 — and the turn failed («configuration»). The file
   says «the plateau 1 of 3» for that failed turn; the script now counts committed turns only and does not start a turn
   that cannot finish under the cap, so at $1 the eval plays MERGE_ROUND_1 only (`--cap 1.6` fits the plateau too).
+
+## Part E — the gates (2026-12-11 00:32–01:30Z, keys removed)
+- Typecheck pass; build pass (at `37c9cf0b`, the app code final).
+- Lint: 0 errors, 37 warnings on the final code — all unused names in this stage's `scripts/diet/` files. Removed in
+  `267b5809`; lint now has no warnings. The stand rebuilt three times after: the same truth file but for the «present»
+  list's order, which differs from run to run.
+- The full suite (`--test-concurrency=2`, started at `37c9cf0b`): **3,744 tests, 3,716 pass, 0 fail, 28 skipped**.
+- MERGE_ROUND_3's stage checks on `next start` :3417 (LIVE2D_ENGINE_PREVIEW=1, no `.env.local`, no keys): all pass;
+  VIEWS_1 45/46 in the sequence while the suite ran beside it (the register chip's save not seen within 10 s), 46/46 on a
+  rerun alone. `part-e/stage-checks.json`. The server stopped after.
+- Credit at the end (free read, 00:45:29Z): **$200.682039**; the ten ledgers add up to $12.292613.

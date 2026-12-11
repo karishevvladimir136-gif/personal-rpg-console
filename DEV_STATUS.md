@@ -25,6 +25,8 @@ Branch `claude/dm-prompt-diet-1` from `origin/claude/play-5` (081e770e). **Owner
   PLAY_4_FIXES_2 item 9's split test reads L1's short lines.
 - **`pnpm eval:dm`** — the DM's regression check at the app's defaults, $1 cap, writes `docs/runs/eval-dm/<date>.md`
   against the previous one (`scripts/eval/README.md`).
+- **Gates:** typecheck and build pass; lint has no warnings; the full suite 3,744 tests — 3,716 pass, 0 fail, 28 skipped;
+  MERGE_ROUND_3's stage checks all pass. Spent $12.29 of the $14 ceiling (OpenRouter, pinned to Anthropic).
 - No migration. Not touched: FRAME, VIDEO, World Lab; the single loop's page (a council line to a companion runs it).
 
 ## MERGE_ROUND_3 — play-5: loot, leveling and the fights in one branch, the «this turn» card (`claude/play-5`) — 2026-12-09

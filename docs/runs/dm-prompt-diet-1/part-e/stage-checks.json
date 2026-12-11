@@ -1,0 +1,23 @@
+{
+  "stage": "DM_PROMPT_DIET_1 Part E — MERGE_ROUND_3's stage checks, unchanged",
+  "build": "pnpm build at 37c9cf0b (the app code final; later commits change scripts and docs only), exit 0",
+  "server": "next start on 127.0.0.1:3417, LIVE2D_ENGINE_PREVIEW=1, no .env.local, APP_* and *_KEY removed",
+  "results": {
+    "MAPS_2 (scripts/maps-2/check.mjs)": "24/24",
+    "MAPS_2 tokens --dry": "ok (exit 0)",
+    "wizard (scripts/wizard-polish-1/wizard-check.mjs)": "27/27",
+    "sheet (scripts/wizard-polish-1/sheet-check.mjs)": "15/15",
+    "face chip (scripts/wizard-polish-1/face-chip-check.mjs)": "17/17",
+    "TOWN_SEED_1 (scripts/town-seed-1/check.mjs)": "29/29",
+    "TOWN_SEED_1 painted (--paintings=docs/runs/town-seed-1/paintings --painted=-s0.5-v2)": "37/37",
+    "composer (scripts/picture-composer-1/check.mjs)": "24/24",
+    "VIEWS_1 (scripts/views-1/check.mjs)": "46/46 on a rerun alone; 45/46 in the sequence, run while the full suite ran beside it",
+    "FIX_PLAY_1 (scripts/engine/fix-play-1-check.mjs)": "10/10",
+    "MERGE_PLAY_2 town (scripts/engine/merge-play-2-town-check.mjs)": "11/11",
+    "WORLD_1 (scripts/world-1/check.mjs)": "16/16",
+    "CHECK_TURN_1 screens (scripts/check-turn-1/screens.mjs)": "10/10",
+    "FIXES_2 screens (scripts/play-4-fixes-2/screens.mjs)": "8/8",
+    "MERGE_ROUND_3 screens (scripts/merge-round-3/screens.mjs)": "10/10"
+  },
+  "views1FirstRun": "✗ [5] Story: the register chip saves the DM's narration option — saved [] at revision 1 (no save posted within the check's 10 s wait; the machine was running the full suite at the same time). The rerun alone, same server, same build: 46/46."
+}
