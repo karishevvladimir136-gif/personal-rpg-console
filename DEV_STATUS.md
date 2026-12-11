@@ -8,6 +8,26 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## CHAOS_RUN_1 — a hostile player through the app's loop (`claude/chaos-run-1`) — 2026-12-11
+
+Branch `claude/chaos-run-1` from `origin/claude/dm-prompt-diet-1` (0f749013). **No product code changed** (a run stage).
+Report: `docs/runs/chaos-run-1-report.md`. Progress: `docs/runs/chaos-run-1-progress.md`. Records:
+`docs/runs/chaos-run-1/`.
+
+- **Played on** page P6 with the campaign's DM options `dietLayer: "L0"`, `dietTools: false` (the owner's call;
+  settings only). DM: writer + bookkeeper Opus 5.5 (high); player: Opus 5.5 with a «maniac» persona; tally: Haiku 5.5.
+- **Part 1:** 15 of 15 turns on the sandbox app (fresh build, fresh database), two session ends through the app's route.
+  The DM never lectured or refused; the records of money and things held; the story's state did not. 16 items for the
+  fix stage after the mine are listed in the report: the blow untold, foe dice cards, the clock, downed actors in the
+  turn order, a hostile companion still «companion», no morale rolls, session end mid-fight, and more.
+- **Part 2:** the losing fight once (writer capped at 6,000): the wipe told as a scene and the rollback offered with
+  three chips; the sixth turn's bookkeeper did not fit under the $2 ceiling.
+- **Cost:** $12.25 in all, by the OpenRouter credit read before and after (Part 0 $0.71 · Part 1 $9.79 · Part 2 $1.56 ·
+  Part 3 $0.18); pinned to Anthropic, no fallbacks.
+- **Gates:** typecheck passes; lint has no warnings; the full suite and the build: running (see the report).
+- Harness only: `scripts/chaos-run-1/`, and two flags in `scripts/fight/fight-feel-1-live.mjs` (`--writer-max`,
+  `--dm-options`).
+
 ## DM_PROMPT_DIET_1 — the DM's page on a diet (`claude/dm-prompt-diet-1`) — 2026-12-11
 
 Branch `claude/dm-prompt-diet-1` from `origin/claude/play-5` (081e770e). **Owner acceptance pending.** Report:
