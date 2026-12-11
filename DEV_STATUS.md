@@ -8,6 +8,25 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## MASK_COMPOSITE_1 — every mask edit through a protected composite; the token's hard edge (`claude/mask-composite-1`) — 2026-12-11
+
+Branch `claude/mask-composite-1` from `origin/claude/play-5` (081e770e). **Owner acceptance pending.** Report:
+`docs/runs/mask-composite-1-report.md`. Progress: `docs/runs/mask-composite-1-progress.md`. Spent **$0.396184** of $3.
+
+- **The library** (`src/lib/pictures/composite.ts`): the model's picture kept only inside the mask, the source byte for
+  byte outside (self-checked), with the agreement and a seam measure; a chroma key measured on the border; alpha on or off;
+  whole-factor scaling. Ideas from Pixel Studio (MIT), re-done here, nothing copied (`docs/THIRD_PARTY.md`).
+- **Edits** (`src/lib/visual-frame/picture-edit.ts`): `editPictureByMask` on Nano Banana 3 (mask), Seedream 5.5 (magenta
+  guide) or GPT Image 2.6 (markup) → a new picture row, a revision; the old stays. First caller: a town whose plan changed
+  in a part gets that part repainted, not the whole map (`editPlanMap`, `town-plan-edit.ts`). A seam warning shows as
+  «the edge may show a seam — redo?» on the map.
+- **Tokens** (`src/lib/pictures/token-edge.ts`): the cut-out's alpha made hard and the figure shrunk to 64 px by whole
+  factors (block mean); the old path behind `RPG_TOKEN_EDGE=model`.
+- **Proof** (the probe's inn edit on three models): the models changed 0.9 % / 45.9 % / 41.6 % of the picture outside the
+  mask; every composite changed 0 bytes there. GPT 2.6 left a visible seam the agreement did not flag (see the report).
+- **Gates on the final code** (no keys): typecheck, lint (0 warnings) and build pass; __SUITE__
+- **Next:** the report's «Needs the owner» (token look, the seam trigger, the plan's edit model, JPEG sources).
+
 ## MERGE_ROUND_3 — play-5: loot, leveling and the fights in one branch, the «this turn» card (`claude/play-5`) — 2026-12-09
 
 Branch `claude/play-5` from `origin/claude/play-4` (b4e47a66). **Owner acceptance pending.** Report:

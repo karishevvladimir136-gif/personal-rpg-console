@@ -1,6 +1,6 @@
 # MASK_COMPOSITE_1 — progress
 
-Branch `claude/mask-composite-1` from `origin/claude/play-5` (081e770e). Session model: Claude Opus 5.5 (`claude-opus-5-5`);
+Branch `claude/mask-composite-1` from `origin/claude/play-5` (081e770e). Session model: Opus 5.5;
 Fable 5.2 was not offered to this session. Autocompact: the session reports the model default (threshold 901,600 of
 980,000), not a raised maximum — that setting is the owner's, before the first message.
 
@@ -62,3 +62,15 @@ Fable 5.2 was not offered to this session. Autocompact: the session reports the 
 - fal's balance: 20.217375 before #1, 19.864894 after #8: $0.352480 — the ledger's seven fal lines sum to $0.352481.
   OpenAI has no balance to read; its line is the reply's usage × the listed prices.
 - Total: **$0.396184** of Part 3's $2.5 (the stage's $3). No 402, no refusal, no failure.
+
+## Part 4 ($0)
+
+- `docs/THIRD_PARTY.md` (new): Pixel Studio, its URL and licence (MIT © 2026 Alan Frigo), the three ideas learned, nothing
+  copied. The attribution line is at the head of `src/lib/pictures/composite.ts`.
+- Gates on the final code (bc4f1640), every command through `clean.sh` (no `APP_*`, no `*_KEY`): `pnpm typecheck` pass;
+  `pnpm lint --max-warnings 0` pass; `pnpm build` pass; the full suite (`node --test --test-concurrency=2 tests/*.test.mjs`):
+  __SUITE__ (the same command at the stage's start, before its test files existed: 3,721 tests, 3,693 pass, 0 fail,
+  28 skipped).
+- `DEV_STATUS.md` updated; the report `docs/runs/mask-composite-1-report.md`.
+- Nothing under `dm-loop/`, `fight/`, `loot/`, `leveling/` or `supabase/` changed; no migration; no key value in any file
+  (checked by value, printing only a count).
