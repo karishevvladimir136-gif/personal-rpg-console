@@ -9,7 +9,13 @@ Every process runs with `APP_*` and `*_KEY` removed except the one that pays; no
 - 1.2 `origin/claude/chaos-run-1` (74659f67) merged: 1b5e64bf. Files: `scripts/chaos-run-1/`, `scripts/fight/fight-feel-1-live.mjs`
   (`--writer-max`, `--dm-options`), `docs/runs/chaos-run-1*`. Nothing under `src/`. Its `DEV_STATUS.md` section not taken
   (the stage names only those paths; Part 6 rewrites DEV_STATUS).
-- 1.3 gates on 1b5e64bf (keys removed): typecheck exit 0; lint exit 0, no warnings; the suite and build: below.
+- 1.3 gates on 1b5e64bf (keys removed): typecheck exit 0; lint exit 0, no warnings; the full suite 3,763 tests — 3,735 pass,
+  0 fail, 28 skipped (exit 0); `pnpm build` exit 0 (in a separate checkout of 1b5e64bf).
+- 1.4 the 15 stage checks against `next start` of that build on 127.0.0.1:3417 (`LIVE2D_ENGINE_PREVIEW=1`, no `.env.local`,
+  keys removed), run by `scripts/merge-round-4/stage-checks.mjs` (each check's screenshots into its own scratch folder):
+  **15 of 15 ok** — MAPS_2 24/24; tokens --dry exit 0; wizard 27/27; sheet 15/15; face chip 17/17; TOWN_SEED_1 29/29;
+  painted 37/37; composer 24/24; VIEWS_1 46/46; FIX_PLAY_1 10/10; MERGE_PLAY_2 town 11/11; WORLD_1 exit 0;
+  CHECK_TURN_1 screens 10/10; FIXES_2 screens exit 0; MERGE_ROUND_3 screens 10/10. Server stopped after.
 
 ## Part 2 — decisions ($0)
 - 1. L0 is the default layer (`DIET_DEFAULT_LAYER = "L0"`); L1 stays selectable (`dietLayer: "L1"`). The older tests that pin
@@ -28,3 +34,22 @@ Every process runs with `APP_*` and `*_KEY` removed except the one that pays; no
   before — the scene tier rewritten on 5 of 5 warm turns; after — once (the turn after the bookkeeper changed Hedda's model).
   Warm turns' cache write / read (estimated tokens): before 382/7677, 493/7677, 636/7677, 646/7677, 636/7677; after
   0/8032, 0/8032, 326/7677, 0/8003, 0/8003. The synthetic scene is small (≈ 350 tokens); the live one is ≈ 8k (Part 5).
+
+## Part 3 — the ten fixes ($0)
+- Item 9 (no session end mid-fight): c2af00d3, `tests/merge-round-4-session-end.test.mjs`.
+- Items 1–5, 10 and Part 2 item 8: 6c310a75, `tests/merge-round-4-fixes.test.mjs` (9 tests, on CHAOS_RUN_1's records' shapes,
+  `tests/merge-round-4-fixture.mjs`). The related files (63, 314 tests) pass.
+  - item 1: Tam Breck (CR 0) is 10 XP; the party is two, LEVELING_1 shares per character: 5 each, the bar 905 (the stage
+    wrote 910 — see «Needs the owner»).
+  - item 3's round: first built as a once-refusal; three older tests (fix-s3-pre-1 ×2, merge-round-3-turn-card) showed the
+    ordinary DM habit (an attack every turn, no next_turn) — so the server now moves the round itself and says so.
+- Items 6–8: a worker on its own checkout; merged below when done.
+- Part 2 items 4–7 (5f117cec, worker A): tokens both stored; the seam's second trigger over 10%; painters PNG.
+
+## Harnesses (34410d7c, e5d4c801)
+- `fight-feel-1-live.mjs --bookkeeper-max N`; `scripts/merge-round-4/stage-checks.mjs`; `scripts/merge-round-4/live-turns.mjs`
+  (Part 5; `--dry` played for $0: four setups, no refusal; four stand-in turns committed).
+- Part 6's upgrade path: `tests/merge-round-4-upgrade-path.test.mjs` (play-6 adds no migration; 1 test, pass).
+
+## Money
+- Credit read free before the first paid call: **$188.43502** remaining (2026-12-11 16:57 UTC; CHAOS_RUN_1 ended at $188.44).
