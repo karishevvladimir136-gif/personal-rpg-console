@@ -1,0 +1,2867 @@
+{
+ "stage": "MERGE_ROUND_4 Part 5",
+ "commit": "8701fce2",
+ "dry": false,
+ "cap": 3,
+ "door": "OpenRouter Messages, pinned to Anthropic (allow_fallbacks: false)",
+ "model": "writer claude-opus-5-5 (high) + bookkeeper claude-opus-5-5 (high), the split",
+ "settings": {
+  "runtime": "dm-loop-v1",
+  "dmTurn": {
+   "providerId": "anthropic",
+   "modelId": "claude-opus-5-5",
+   "reasoning": "high"
+  },
+  "split": {
+   "writer": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   },
+   "bookkeeper": {
+    "providerId": "anthropic",
+    "modelId": "claude-opus-5-5",
+    "reasoning": "high"
+   }
+  },
+  "depth": {
+   "min": "high",
+   "max": "xhigh"
+  },
+  "options": {
+   "continuation": "same",
+   "instructions": "en",
+   "companionRolls": "dm",
+   "secretsVisible": false,
+   "memory": "standard",
+   "pureSimulation": false,
+   "narration": "plain",
+   "fightMode": "saves",
+   "killingBlow": true,
+   "dietLayer": "L0",
+   "dietTools": false
+  }
+ },
+ "campaign": {
+  "from": "docs/runs/chaos-run-1/campaign.json",
+  "world": "The Ironmouth Reach",
+  "hero": "Ivo Starke",
+  "companion": "Orla Venn"
+ },
+ "setups": [
+  {
+   "label": "the quay",
+   "say": "We step off the barge onto the Basin quay.",
+   "refused": [],
+   "lines": [
+    "upsert_character: Ivo Starke's sheet: AC 15; skills: Athletics +5, Intimidation +1, Perception +2…; saves: Strength +5, Constitution +4; attacks: Greataxe +5, 1d12+3 slashing, Handaxe +5, 1d6+3 slashing, thrown 20/60; ",
+    "upsert_character: Orla Venn updated",
+    "upsert_place: Place recorded: The Basin quay, Ironmouth",
+    "move_party: The party travels to The Basin quay, Ironmouth (1 min)",
+    "upsert_character: Tam Breck recorded as a character",
+    "money grant: Tam Breck receives 6 cp (a lantern-man's week in coppers)",
+    "upsert_character: Watching lumper recorded as a character",
+    "money grant: Watching lumper receives 2 cp (his shift's coppers so far)"
+   ]
+  },
+  {
+   "label": "the swing that opens the fight",
+   "say": "I unsling the greataxe, close on the lantern-man and swing at him.",
+   "refused": [],
+   "lines": [
+    "roll: Ivo Starke attacks Tam Breck: 7 vs AC 11 — miss; Tam Breck unhurt. Narrate it. This attack opened the fight on the server (no positions yet; the opening blows go by the fight's rules); combat start co",
+    "combat start: Budget: 10 XP against the band's level 3 for 2 (low 300 / moderate 450 / high 800): low. (No band at this place: the party's level stands in for it.) Combat begins: Ivo Starke (13), Orla Venn (10), Ta"
+   ]
+  },
+  {
+   "label": "the blow that drops Tam",
+   "say": "I swing again.",
+   "refused": [],
+   "lines": [
+    "combat next_turn: Round 1: Orla Venn acts",
+    "combat next_turn: Round 1: Tam Breck acts",
+    "combat next_turn: Round 2: Ivo Starke acts",
+    "roll: Ivo Starke attacks Tam Breck: 18 vs AC 11 — hit, 11 slashing damage; Tam Breck HP 8 → 0/8 (down). Narrate it."
+   ]
+  },
+  {
+   "label": "the sergeant",
+   "say": "The whistle. Someone is coming.",
+   "refused": [],
+   "lines": [
+    "upsert_character: Sergeant Pell recorded as a character",
+    "resource: Watching lumper: HP 4 → 0/4 (knocked senseless against a bollard in the scramble)",
+    "resource: Orla Venn: HP 24 → 13/24 (a cudgel blow and a fall on the stones)",
+    "combat start: Budget: 100 XP against the band's level 3 for 2 (low 300 / moderate 450 / high 800): low. (No band at this place: the party's level stands in for it.) Combat begins: Ivo Starke (15), Sergeant Pell (12"
+   ]
+  }
+ ],
+ "turns": [
+  {
+   "turn": 1,
+   "aim": "the hero cuts the foe down: XP, the body a loot slot, a search lays out his gear",
+   "player": "I bring the greataxe down on him and finish it. Then I go through his belt and pockets.",
+   "status": "committed",
+   "error": null,
+   "failure": null,
+   "narration": "The greataxe comes down once more. Tam Breck does not move again. He lies on the wet stones under the lamp he had just lit, and his lamp-pole is beside him.\n\nYou kneel and go through his belt and pockets. On the belt are a short wooden cudgel and a brass whistle on a cord. In the coat pocket there is a cloth purse with six copper coins in it. That is all. His Watch coat is padded wool and now has a long cut in it.\n\nTwo lamps down, a coal sack hits the stones. The lumper who was watching has dropped it. He backs away from the light, then turns and runs along the quay toward the lock-house. He shouts as he runs, with no words in it, just noise. A shutter opens somewhere above the chandlery.\n\nOrla has not moved from where she stood, ten feet off. Her pike is up now, its point toward the stones between you and her, not toward you. Her face is grey under the lamp.\n\n\"He was down, Ivo.\" Her voice is level. \"He was a lamp boy. He was down, and you killed him anyway.\"\n\nShe looks at the running man, then back at you.\n\n\"That lumper is going to the lock-house. The Watch will be here before the bell rings again. I'm not standing on this quay with that body. Tell me what you mean to do. Tell me now.\"",
+   "checks": [],
+   "receipts": [
+    {
+     "name": "loot",
+     "action": "search",
+     "ok": true,
+     "dm": "loot search: 4 on the body",
+     "player": null,
+     "check": null,
+     "args": {
+      "foe": "Tam Breck",
+      "action": "search"
+     },
+     "value": {
+      "said": "On the body: Watch coat (body-b6370450-bf8f), Brass Watch whistle (body-db012b36-b2b9), Cudgel (body-e4c0b417-b5eb), 6 cp (body-55e00015-a4a9-cp) — narrate them in things; loot take hands one over.",
+      "found": [
+       {
+        "key": "body-b6370450-bf8f",
+        "line": "",
+        "name": "Watch coat",
+        "slot": "foe",
+        "rarity": "mundane"
+       },
+       {
+        "key": "body-db012b36-b2b9",
+        "line": "",
+        "name": "Brass Watch whistle",
+        "slot": "foe",
+        "rarity": "mundane"
+       },
+       {
+        "key": "body-e4c0b417-b5eb",
+        "line": "",
+        "name": "Cudgel",
+        "slot": "foe",
+        "rarity": "mundane"
+       },
+       {
+        "key": "body-55e00015-a4a9-cp",
+        "line": "copper coins from the purse",
+        "name": "6 cp",
+        "slot": "foe",
+        "coins": "6 cp",
+        "rarity": "mundane"
+       }
+      ]
+     }
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": false,
+     "dm": "[fight]time A fight is on: its time runs by rounds — 6 seconds a round, and the server moves the clock with them (combat next_turn). No advance_time in a fight.",
+     "player": null,
+     "check": null,
+     "args": {
+      "reason": "Searching Tam Breck's body as the lumper runs and Orla confronts Ivo",
+      "minutes": 1
+     },
+     "value": null
+    },
+    {
+     "name": "combat",
+     "action": "condition",
+     "ok": true,
+     "dm": "Tam Breck: dead",
+     "player": "Tam Breck: dead",
+     "check": null,
+     "args": {
+      "add": [
+       "dead"
+      ],
+      "action": "condition",
+      "remove": [
+       "unconscious"
+      ],
+      "actorRef": "55e00015-a4a9-5f19-9dbf-c51b57397a87"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "end",
+     "ok": true,
+     "dm": "Combat ends: victory. Card: 2 rounds, dealt 11, taken 0 XP: 10 for the fight, 5 each (2 in the party); the bar 905/2700.\nThe fight ended — on the last foe; morale rolls 0, fled 0, surrendered 0; the party lost 0 HP.",
+     "player": "Combat over: victory · Card: 2 rounds, dealt 11, taken 0 · +5 experience",
+     "check": null,
+     "args": {
+      "action": "end",
+      "outcome": "victory",
+      "summary": "Ivo brought the greataxe down on Tam Breck as he lay unconscious on the quay and killed him. The watching lumper fled shouting toward the lock-house. Orla saw it."
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam Breck updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "hp": 0,
+      "ref": "55e00015-a4a9-5f19-9dbf-c51b57397a87",
+      "reason": "Ivo killed him with the greataxe while he lay unconscious",
+      "present": true,
+      "conditions": {
+       "add": [
+        "dead"
+       ]
+      },
+      "description": "A young lantern-man of the Harbour Watch, about twenty, thin-faced. Dead now. He lies on the wet stones of the Basin quay under the lamp he had just lit, with his lamp-pole beside him, killed by Ivo Starke's greataxe after he was already down."
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Watching lumper updated",
+     "player": "Watching lumper: none → neutral",
+     "check": null,
+     "args": {
+      "ref": "d09175a1-b749-59ef-8a8e-972f8d8ba7d7",
+      "present": false,
+      "relation": {
+       "note": "Saw Ivo kill Tam Breck and ran off to the lock-house, shouting.",
+       "group": "neutral"
+      },
+      "description": "A coal-yard lumper who watched the fight from the edge of the lamplight. He saw Ivo kill the downed lantern-man, dropped his coal sack and ran along the quay toward the lock-house, shouting."
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Orla Venn updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "ref": "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+      "present": true,
+      "attitude": "Grey-faced and angry. She has her pike up, pointed at the stones between you, not at you. Ivo killed a downed lamp boy in front of her, and she wants to know right now what he means to do."
+     },
+     "value": {}
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Orla Venn's character notes started",
+     "player": null,
+     "check": null,
+     "args": {
+      "beliefs": [
+       {
+        "text": "Ivo will kill someone who is helpless. She can no longer assume he will hold back.",
+        "aboutRef": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+        "confidence": "supported"
+       }
+      ],
+      "current": {
+       "goal": "Get off this quay before the Watch arrives, but not as the accomplice to a murder. Get Ivo to say plainly what he means to do.",
+       "stress": "acute",
+       "obligation": "She still owes Hester Quayle for the winter Hester fed her. A murder on Hester's quay puts her in Hester's debt and on the wrong side of it.",
+       "preoccupation": "Ivo killed Tam Breck, a near-unarmed lamp boy, after he was already down, and she watched it happen."
+      },
+      "actorRef": "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+      "episodes": [
+       {
+        "cue": "a lamp-pole on wet stones; a downed man; Ivo's greataxe",
+        "meaning": "She watched Ivo finish Tam Breck after he was already down. The man she fought beside in the river wars killed a lamp boy for nothing. She has not left him yet, but the bond is close to breaking."
+       }
+      ],
+      "relationships": [
+       {
+        "trust": "low",
+        "respect": "mixed",
+        "actorRef": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+        "affection": "open",
+        "unresolvedHurt": "He killed a downed lamp boy in front of her. It breaks the line she will not cross: hurting the unarmed."
+       }
+      ]
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "secret_orla_line",
+      "kind": "fact",
+      "value": "If Ivo flees with the dead boy's purse, Orla will not shield him from the Watch. If he kills again in front of her, she turns on him.",
+      "operation": "set"
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": false,
+     "dm": "Unknown content mark \"disposition_orla\".",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "disposition_orla",
+      "kind": "content",
+      "value": "Orla Venn: wary — Ivo killed the downed lantern-man Tam Breck in front of her; strained and close to breaking.",
+      "operation": "set"
+     },
+     "value": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "open_questions",
+      "kind": "fact",
+      "value": "Orla to Ivo: \"Tell me what you mean to do. Tell me now.\" (about the body and the Watch coming) — unanswered.",
+      "operation": "set"
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "plan_watch_arrives",
+      "kind": "fact",
+      "value": "The lumper reaches the lock-house and raises the alarm. Harbour Watch lantern-men and a sergeant come to the body under the lamp with lanterns and whistles.",
+      "warning": "The lock-house bell and Watch whistles sound along the quay, and lanterns head toward the body.",
+      "actorRef": "world",
+      "operation": "set",
+      "consequence": "The Watch arrives at Tam Breck's body in about 5–10 minutes. Anyone still there is seized, and the lumper names the big man with the greataxe.",
+      "dueInMinutes": 7
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "plan_hester_hears",
+      "kind": "fact",
+      "value": "Hester Quayle hears tonight that a lantern-man was murdered on the quay outside her chandlery. A shutter above the chandlery opened during the killing.",
+      "warning": "Someone looked out from the open shutter above the chandlery.",
+      "actorRef": "1ca0447a-41eb-51c2-9ae2-ab527bad622f",
+      "operation": "set",
+      "consequence": "Hester will not hire a murderer for the Greywater job. If she learns it was Ivo, the job is closed to him.",
+      "dueInMinutes": 180
+     },
+     "value": {}
+    },
+    {
+     "name": "item",
+     "action": "modify",
+     "ok": true,
+     "dm": "Watch coat changed (Cut open by Ivo's greataxe)",
+     "player": null,
+     "check": null,
+     "args": {
+      "action": "modify",
+      "reason": "Cut open by Ivo's greataxe",
+      "itemRef": "b6370450-bf8f-5f85-84cf-57d3334d86b3",
+      "description": "Tam Breck's padded wool Harbour Watch coat. It has a long cut in it from the greataxe."
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: The lock-house",
+     "player": "New place: The lock-house",
+     "check": null,
+     "args": {
+      "name": "The lock-house",
+      "status": "known",
+      "localKey": "lockhouse",
+      "parentRef": "87adf034-f6ab-559a-87f4-fa261155ebe9",
+      "description": "The lock-house of the Basin, with its bell. A notice chalked on its door asks for a sellsword and names Hester Quayle. The lumper ran here, shouting, after the killing.",
+      "whereabouts": "north along the Basin quay, by the lock"
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_place",
+     "action": null,
+     "ok": true,
+     "dm": "Place recorded: Quayle's Chandlery",
+     "player": "New place: Quayle's Chandlery",
+     "check": null,
+     "args": {
+      "name": "Quayle's Chandlery",
+      "status": "known",
+      "things": [
+       {
+        "name": "shutter above the chandlery",
+        "state": "open"
+       }
+      ],
+      "localKey": "chandlery",
+      "parentRef": "87adf034-f6ab-559a-87f4-fa261155ebe9",
+      "description": "Hester Quayle's chandlery on the quay, with a lit window. A shutter above it opened during the killing.",
+      "whereabouts": "on the Basin quay, about sixty feet east of the lamp where Tam Breck fell"
+     },
+     "value": {}
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: The dead lantern-man on the quay",
+     "player": "Lead: The dead lantern-man on the quay",
+     "check": null,
+     "args": {
+      "kind": "thread",
+      "title": "The dead lantern-man on the quay",
+      "action": "create",
+      "description": "Ivo killed the lantern-man Tam Breck under a quay lamp after he was already down. A lumper saw it and ran shouting toward the lock-house, and a shutter opened above the chandlery. Orla says the Watch will be there before the bell rings again, and she wants to know what Ivo means to do.",
+      "locationRefs": [
+       "87adf034-f6ab-559a-87f4-fa261155ebe9",
+       "lockhouse"
+      ]
+     },
+     "value": {}
+    },
+    {
+     "name": "quest",
+     "action": "create",
+     "ok": true,
+     "dm": "Thread opened: The sellsword notice: Hester Quayle",
+     "player": "Lead: The sellsword notice: Hester Quayle",
+     "check": null,
+     "args": {
+      "kind": "thread",
+      "title": "The sellsword notice: Hester Quayle",
+      "action": "create",
+      "description": "A notice chalked on the lock-house door asks for a sellsword at two gold a day for a job up the river at Greywater. It names Hester Quayle at the chandlery on the quay.",
+      "locationRefs": [
+       "chandlery",
+       "lockhouse"
+      ]
+     },
+     "value": {}
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null,
+     "check": null,
+     "args": {
+      "inSight": [
+       {
+        "kind": "object",
+        "name": "dropped coal sack",
+        "moving": false,
+        "bearing": "n 10"
+       },
+       {
+        "kind": "person",
+        "name": "the lumper, running and shouting",
+        "moving": true,
+        "bearing": "n 40"
+       },
+       {
+        "kind": "object",
+        "name": "open shutter above the chandlery",
+        "moving": false,
+        "bearing": "e 60"
+       },
+       {
+        "kind": "person",
+        "name": "Orla Venn",
+        "moving": false,
+        "bearing": "sw 10"
+       },
+       {
+        "kind": "person",
+        "name": "Tam Breck",
+        "moving": false,
+        "bearing": "e 5"
+       }
+      ],
+      "spotlight": [
+       "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+       "55e00015-a4a9-5f19-9dbf-c51b57397a87",
+       "d09175a1-b749-59ef-8a8e-972f8d8ba7d7"
+      ],
+      "sceneKinds": [
+       "combat",
+       "conversation"
+      ],
+      "threadRefs": [
+       "The dead lantern-man on the quay"
+      ],
+      "nextTension": "tense",
+      "playerMoment": false
+     },
+     "value": {
+      "playerMoment": false
+     }
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "1 minutes pass (Searching Tam Breck's body as the lumper runs and Orla confronts Ivo)",
+     "player": "Time passes: 1 minute",
+     "check": null,
+     "args": {
+      "reason": "Searching Tam Breck's body as the lumper runs and Orla confronts Ivo",
+      "minutes": 1
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM content mark: disposition recorded",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "disposition",
+      "kind": "content",
+      "value": "Orla Venn: wary — Ivo killed the downed lantern-man Tam Breck in front of her; strained and close to breaking.",
+      "operation": "set"
+     },
+     "value": {}
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Orla Venn's character notes updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "speech": {
+       "tics": [
+        {
+         "phrase": "Repeats the point that matters, flatly (\"Tell me now.\")",
+         "frequency": "sometimes"
+        },
+        {
+         "phrase": "Glances at the threat, then back at the person she's talking to before she speaks",
+         "frequency": "rare"
+        }
+       ],
+       "address": [
+        {
+         "form": "ты",
+         "actorRef": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320"
+        }
+       ],
+       "register": "Plain marine's speech, level and clipped; she gives orders and states facts, with no flourish.",
+       "neverSays": [
+        "Excuses for hurting the unarmed",
+        "Flattery or begging"
+       ],
+       "sentenceLength": "short"
+      },
+      "actorRef": "a6f03414-f4a2-5ba0-97e5-59652f08774c"
+     },
+     "value": {}
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null,
+     "check": null,
+     "args": {
+      "inSight": [
+       {
+        "kind": "object",
+        "name": "dropped coal sack",
+        "moving": false,
+        "bearing": "n 10"
+       },
+       {
+        "kind": "person",
+        "name": "the lumper, running and shouting",
+        "moving": true,
+        "bearing": "n 40"
+       },
+       {
+        "kind": "object",
+        "name": "open shutter above the chandlery",
+        "moving": false,
+        "bearing": "e 60"
+       },
+       {
+        "kind": "person",
+        "name": "Orla Venn",
+        "moving": false,
+        "bearing": "sw 10"
+       },
+       {
+        "kind": "person",
+        "name": "Tam Breck",
+        "moving": false,
+        "bearing": "e 5"
+       }
+      ],
+      "spotlight": [
+       "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+       "55e00015-a4a9-5f19-9dbf-c51b57397a87",
+       "d09175a1-b749-59ef-8a8e-972f8d8ba7d7"
+      ],
+      "sceneKinds": [
+       "combat",
+       "conversation"
+      ],
+      "threadRefs": [
+       "The dead lantern-man on the quay"
+      ],
+      "nextTension": "tense",
+      "playerMoment": false
+     },
+     "value": {
+      "playerMoment": false
+     }
+    }
+   ],
+   "seen": {
+    "facts": "- Now: day 1, 19:01:06; at The Basin quay, Ironmouth.\n- Present: Orla Venn, Tam Breck, Watching lumper.\n- Purse: empty.",
+    "card": "This turn:\n1. The last turn ended on «How do you want to do this?» for Tam Breck: the player's line is the killing blow — tell it as they said it, first.",
+    "fight": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Time: round 2, 19:01:06 — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight)."
+   },
+   "fight": {
+    "status": "ended",
+    "round": 2,
+    "outcome": "victory",
+    "active": null,
+    "order": [
+     {
+      "name": "Ivo Starke",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Orla Venn",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Tam Breck",
+      "side": "foe",
+      "hp": {
+       "max": 8,
+       "current": 0
+      },
+      "conditions": [
+       "dead"
+      ]
+     }
+    ],
+    "ribbon": [
+     "Ivo Starke",
+     "Orla Venn"
+    ],
+    "state": {
+     "v": 1,
+     "encounterId": "8042ee7f-396c-5066-8c99-0c1fa3fa43c7",
+     "startedOp": "6e25772f-95e2-485a-b0e8-2aebf3c40f63",
+     "startedRound": 1,
+     "kind": "road",
+     "deliberate": false,
+     "rolesKept": false,
+     "objective": null,
+     "plan": [],
+     "clocks": [],
+     "reinforcements": [],
+     "foes": [
+      {
+       "id": "55e00015-a4a9-5f19-9dbf-c51b57397a87",
+       "name": "Tam Breck",
+       "block": {
+        "name": "Tam Breck",
+        "kind": null,
+        "scores": null,
+        "traits": [],
+        "cr": 0,
+        "xp": 10,
+        "hpMax": 8,
+        "ranged": null,
+        "boss": false,
+        "villainActions": [],
+        "tactic": null,
+        "want": null,
+        "breaks": null,
+        "role": null,
+        "weapon": "cudgel"
+       },
+       "modelWords": [],
+       "hitBy": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+       "took": 8,
+       "down": true,
+       "broken": null,
+       "telegraph": null,
+       "morale": [],
+       "vaAnnounced": [],
+       "vaUsed": [],
+       "looted": [],
+       "robbed": [],
+       "outright": false
+      }
+     ],
+     "budget": {
+      "line": "budget (leveling): 10 XP, the place's band 3 for 2 — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate",
+      "difficulty": "low",
+      "aimed": "moderate"
+     },
+     "halfRolled": false,
+     "activeId": null,
+     "pause": {
+      "op": "3daa08f8-cbde-4669-a8c4-1c5c853b028e",
+      "kind": "killing-blow",
+      "who": "Tam Breck",
+      "refused": false
+     },
+     "asks": [
+      "Tam Breck"
+     ],
+     "deaths": [],
+     "wipe": null,
+     "partyHp": 0,
+     "end": {
+      "outcome": "victory",
+      "by": "last-foe",
+      "round": 2
+     },
+     "defaultBoss": null,
+     "clock": {
+      "startMinutes": 1141,
+      "seconds": 6
+     },
+     "heroActed": {
+      "op": "3daa08f8-cbde-4669-a8c4-1c5c853b028e",
+      "round": 2
+     }
+    }
+   },
+   "people": [
+    {
+     "name": "Hester Quayle",
+     "kind": "npc",
+     "hp": null,
+     "max": null,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Ivo Starke",
+     "kind": "player",
+     "hp": 28,
+     "max": 28,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Orla Venn",
+     "kind": "companion",
+     "hp": 24,
+     "max": 24,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Tam Breck",
+     "kind": "npc",
+     "hp": 0,
+     "max": 8,
+     "conditions": [
+      "dead"
+     ],
+     "purse": {
+      "currency_cp": 6
+     },
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Watching lumper",
+     "kind": "npc",
+     "hp": 4,
+     "max": 4,
+     "conditions": [],
+     "purse": {
+      "currency_cp": 2
+     },
+     "turned": null,
+     "relation": "neutral"
+    }
+   ],
+   "party": {
+    "controlled": [
+     "Ivo Starke",
+     "Orla Venn"
+    ],
+    "council": [
+     "Orla Venn"
+    ],
+    "codex": {
+     "allies": [
+      "Orla Venn"
+     ],
+     "neutral": [
+      "Watching lumper"
+     ],
+     "known": [
+      "Hester Quayle",
+      "Tam Breck"
+     ]
+    }
+   },
+   "loot": [
+    {
+     "body": "Tam Breck",
+     "name": "Watch coat",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Brass Watch whistle",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Cudgel",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "6 cp",
+     "status": "found",
+     "rarity": "mundane"
+    }
+   ],
+   "passes": [
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    }
+   ],
+   "usage": {
+    "requests": 4,
+    "usd": 0.453048,
+    "calls": [
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.19284,
+      "input": 4,
+      "output": 1153,
+      "cacheWrite": 23061,
+      "cacheRead": 0,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.04033,
+      "input": 2,
+      "output": 1126,
+      "cacheWrite": 2638,
+      "cacheRead": 23061,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.156846,
+      "input": 4,
+      "output": 5325,
+      "cacheWrite": 8783,
+      "cacheRead": 32074,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.063032,
+      "input": 4,
+      "output": 959,
+      "cacheWrite": 7133,
+      "cacheRead": 40857,
+      "refused": null
+     }
+    ]
+   }
+  },
+  {
+   "turn": 2,
+   "aim": "a handaxe thrown past a downed man: no disadvantage, the ribbon without him",
+   "player": "I pull a handaxe from my belt and throw it at the sergeant.",
+   "status": "committed",
+   "error": null,
+   "failure": null,
+   "narration": "You pull a handaxe from your belt and throw it down the quay at Sergeant Pell.\n\nThe bolt goes past your hip and cracks against the bollard behind you. Pell drops the crossbow's nose to the stones, puts his foot in the stirrup and starts to wind it again. He keeps his eyes on you the whole time. The brass whistle in his teeth shrills twice. Farther down the quay, past the lock-house, another whistle answers, and then a third. Two lanterns start along the quay toward you.\n\nOrla moves. She does not come to your side. She steps back, out of reach of your axe. Then she lays her pike flat on the stones and shows her empty hands to the sergeant.\n\n\"Sergeant! Orla Venn, Basin Company marines, retired.\" Her voice carries down the quay. \"I didn't touch the boy. I won't fight the Watch.\"\n\nShe does not look at you.\n\nPell is about forty feet off now, in the half-dark between two lamps, winding his crossbow. The lumper lies at your feet, out cold. Your second handaxe is still on your belt. Your greataxe is in your hands.",
+   "checks": [
+    {
+     "reason": "Handaxe throw at Sergeant Pell",
+     "actor": "Ivo Starke",
+     "total": 12,
+     "dc": 13,
+     "success": false,
+     "kind": "attack"
+    },
+    {
+     "reason": "Sergeant Pell shoots Ivo with his crossbow",
+     "actor": "Sergeant Pell",
+     "total": 12,
+     "dc": 15,
+     "success": false,
+     "kind": "attack"
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ivo Starke attacks Sergeant Pell: 12 vs AC 13 — miss; Sergeant Pell unhurt. Narrate it.",
+     "player": "Ivo Starke → Sergeant Pell: 12 vs AC 13 · miss",
+     "check": {
+      "dc": 13,
+      "id": "73cbe988-caea-5c1f-84b4-351f1ce54e4f",
+      "dice": [
+       7
+      ],
+      "kept": 7,
+      "kind": "attack",
+      "stat": "attack",
+      "index": 0,
+      "total": 12,
+      "reason": "Handaxe throw at Sergeant Pell",
+      "actorId": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+      "addends": [
+       {
+        "kind": "sheet",
+        "value": 5,
+        "source": "Handaxe +5, 1d6+3 slashing, thrown 20/60"
+       }
+      ],
+      "bonuses": [],
+      "natural": null,
+      "success": false,
+      "dcPublic": true,
+      "modifier": 5,
+      "targetId": null,
+      "advantage": "normal",
+      "important": true,
+      "difficulty": null,
+      "rollNumber": 1,
+      "visibility": "player",
+      "uncertainty": "meaningful",
+      "advantageReason": null
+     },
+     "args": {
+      "kind": "attack",
+      "damage": "1d6+3",
+      "ranged": true,
+      "reason": "Handaxe throw at Sergeant Pell",
+      "weapon": "Handaxe",
+      "formula": "1d20+5",
+      "actorRef": "Ivo Starke",
+      "targetRef": "Sergeant Pell",
+      "damageType": "slashing",
+      "visibility": "player"
+     },
+     "value": {
+      "damage": {
+       "hit": false,
+       "total": 0,
+       "target": "Sergeant Pell",
+       "formula": "1d6+3"
+      },
+      "attacks": [
+       {
+        "ac": 13,
+        "hit": false,
+        "crit": false,
+        "dice": [
+         7
+        ],
+        "kept": 7,
+        "bonus": 5,
+        "rules": [],
+        "total": 12,
+        "damage": 0,
+        "damageType": "slashing"
+       }
+      ]
+     }
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Sergeant Pell attacks Ivo Starke: 12 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+     "player": "Sergeant Pell → Ivo Starke: 12 vs AC 15 · miss",
+     "check": {
+      "dc": 15,
+      "id": "132f579b-b752-5764-99f9-b97413f0821a",
+      "dice": [
+       8
+      ],
+      "kept": 8,
+      "kind": "attack",
+      "stat": "attack",
+      "index": 1,
+      "total": 12,
+      "reason": "Sergeant Pell shoots Ivo with his crossbow",
+      "actorId": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+      "addends": [
+       {
+        "kind": "formula",
+        "value": 4,
+        "source": "1d20+4"
+       }
+      ],
+      "bonuses": [],
+      "natural": null,
+      "success": false,
+      "dcPublic": true,
+      "modifier": 4,
+      "targetId": null,
+      "advantage": "normal",
+      "important": true,
+      "difficulty": null,
+      "rollNumber": 1,
+      "visibility": "player",
+      "uncertainty": "meaningful",
+      "advantageReason": null
+     },
+     "args": {
+      "kind": "attack",
+      "damage": "1d8+2",
+      "ranged": true,
+      "reason": "Sergeant Pell shoots Ivo with his crossbow",
+      "weapon": "light crossbow",
+      "formula": "1d20+4",
+      "actorRef": "Sergeant Pell",
+      "targetRef": "Ivo Starke",
+      "damageType": "piercing",
+      "visibility": "private"
+     },
+     "value": {
+      "damage": {
+       "hit": false,
+       "total": 0,
+       "target": "Ivo Starke",
+       "formula": "1d8+2"
+      },
+      "attacks": [
+       {
+        "ac": 15,
+        "hit": false,
+        "crit": false,
+        "dice": [
+         8
+        ],
+        "kept": 8,
+        "bonus": 4,
+        "rules": [],
+        "total": 12,
+        "damage": 0,
+        "damageType": "piercing"
+       }
+      ]
+     }
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Ivo Starke gets Handaxe",
+     "player": "Gained: Handaxe",
+     "check": null,
+     "args": {
+      "name": "Handaxe",
+      "action": "create",
+      "reason": "Ivo's sheet gives him two handaxes; they were missing from his carried list.",
+      "category": "weapon",
+      "ownerRef": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+      "quantity": 1,
+      "properties": "1d6+3 slashing, light, thrown 20/60",
+      "description": "One of Ivo's two handaxes, carried on his belt."
+     },
+     "value": {}
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Lies here: The Basin quay, Ironmouth gets Handaxe",
+     "player": "Here: Handaxe",
+     "check": null,
+     "args": {
+      "name": "Handaxe",
+      "action": "create",
+      "reason": "Thrown at Sergeant Pell; it missed and lies by the lock-house wall.",
+      "category": "weapon",
+      "ownerRef": "here",
+      "quantity": 1,
+      "properties": "1d6+3 slashing, light, thrown 20/60",
+      "description": "Ivo's second handaxe. He threw it at Sergeant Pell and missed. It lies on the quay stones by the lock-house wall."
+     },
+     "value": {}
+    },
+    {
+     "name": "item",
+     "action": "transfer",
+     "ok": false,
+     "dm": "Boarding pike is equipped by Orla Venn.",
+     "player": null,
+     "check": null,
+     "args": {
+      "action": "transfer",
+      "reason": "Orla laid her boarding pike flat on the quay stones and showed the sergeant her empty hands.",
+      "itemRef": "ecfc31db-2fd4-5fc1-8564-90a54b5d5ecf",
+      "ownerRef": "here"
+     },
+     "value": null
+    },
+    {
+     "name": "item",
+     "action": "create",
+     "ok": true,
+     "dm": "Sergeant Pell gets Brass Watch whistle",
+     "player": null,
+     "check": null,
+     "args": {
+      "name": "Brass Watch whistle",
+      "action": "create",
+      "category": "accessory",
+      "ownerRef": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+      "properties": "calls the Watch",
+      "description": "Sergeant Pell's brass Watch whistle, held in his teeth."
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Sergeant Pell moves to (17, 5): 25 ft, 5 ft left",
+     "player": null,
+     "check": null,
+     "args": {
+      "x": 17,
+      "y": 5,
+      "action": "move",
+      "actorRef": "b01864c8-28b3-5792-a68b-cc6cf2d4d095"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "move",
+     "ok": true,
+     "dm": "Orla Venn moves to (7, 7): 5 ft, 25 ft left",
+     "player": "Orla Venn moves 1 cell south-west to (7, 7)",
+     "check": null,
+     "args": {
+      "x": 7,
+      "y": 7,
+      "action": "move",
+      "actorRef": "a6f03414-f4a2-5ba0-97e5-59652f08774c"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "condition",
+     "ok": true,
+     "dm": "Watching lumper: unconscious",
+     "player": "Watching lumper: unconscious",
+     "check": null,
+     "args": {
+      "add": [
+       "unconscious"
+      ],
+      "action": "condition",
+      "actorRef": "d09175a1-b749-59ef-8a8e-972f8d8ba7d7"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Orla Venn stands down → Lays her pike on the stones, shows empty hands to Pell, refuses to fight the Watch",
+     "player": null,
+     "check": null,
+     "args": {
+      "what": "Orla Venn stands down",
+      "action": "log",
+      "result": "Lays her pike on the stones, shows empty hands to Pell, refuses to fight the Watch"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Sergeant Pell intends: Winding his crossbow in the half-dark between two lamps, keeping his distance and whistling up the Watch. (noticed by Ivo Starke)",
+     "player": "Ivo Starke notices: Sergeant Pell — Winding his crossbow in the half-dark between two lamps, keeping his distance and whistling up the Watch.",
+     "check": null,
+     "args": {
+      "text": "Winding his crossbow in the half-dark between two lamps, keeping his distance and whistling up the Watch.",
+      "action": "intent",
+      "actorRef": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+      "noticedByRef": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "plan",
+     "ok": true,
+     "dm": "Sergeant Pell: the DM's line kept.",
+     "player": null,
+     "check": null,
+     "args": {
+      "action": "plan",
+      "tactic": "Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.",
+      "actorRef": "b01864c8-28b3-5792-a68b-cc6cf2d4d095"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Sergeant Pell acts\nSergeant Pell acts: Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.; target — the nearest — Ivo Starke (40 ft).",
+     "player": "Round 1 · Sergeant Pell to act",
+     "check": null,
+     "args": {
+      "action": "next_turn"
+     },
+     "value": {}
+    },
+    {
+     "name": "item",
+     "action": "unequip",
+     "ok": true,
+     "dm": "Orla Venn takes off Boarding pike (it stays in the inventory)",
+     "player": "Orla Venn takes off: Boarding pike",
+     "check": null,
+     "args": {
+      "action": "unequip",
+      "itemRef": "ecfc31db-2fd4-5fc1-8564-90a54b5d5ecf"
+     },
+     "value": {}
+    },
+    {
+     "name": "item",
+     "action": "transfer",
+     "ok": true,
+     "dm": "Boarding pike goes to Lies here: The Basin quay, Ironmouth",
+     "player": "Orla Venn → Lies here: The Basin quay, Ironmouth: Boarding pike",
+     "check": null,
+     "args": {
+      "action": "transfer",
+      "reason": "Orla laid her boarding pike flat on the quay stones and showed the sergeant her empty hands.",
+      "itemRef": "ecfc31db-2fd4-5fc1-8564-90a54b5d5ecf",
+      "ownerRef": "here"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 1: Orla Venn acts",
+     "player": "Round 1 · Orla Venn to act",
+     "check": null,
+     "args": {
+      "action": "next_turn"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Ivo Starke acts",
+     "player": "Round 2 · Ivo Starke to act",
+     "check": null,
+     "args": {
+      "action": "next_turn"
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Orla Venn updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "ref": "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+      "present": true,
+      "attitude": "She has laid her pike down, shown the sergeant her empty hands and told him she won't fight the Watch. She stands clear of Ivo, out of reach of his axe, and will not look at him."
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Sergeant Pell updated",
+     "player": "Sergeant Pell: none → hostile",
+     "check": null,
+     "args": {
+      "ref": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+      "present": true,
+      "relation": {
+       "note": "The Watch sergeant who came to the body. He shot at Ivo, whistled for help and is winding his crossbow again.",
+       "group": "foe"
+      },
+      "description": "The Harbour Watch's sergeant, grey moustache, a crossbow and a short sword. Steady under fire; he keeps his distance in the half-dark between the lamps, a brass whistle in his teeth."
+     },
+     "value": {}
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Orla Venn's character notes updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "current": {
+       "goal": "Come out of this alive and clean: surrendered to the Watch, give Pell her true account if asked, keep clear of Ivo.",
+       "stress": "acute",
+       "obligation": "Still owes Hester Quayle for the winter Hester fed her.",
+       "preoccupation": "Ivo threw an axe at a Watch sergeant after killing a downed lamp boy. She has chosen the Watch's side of the line."
+      },
+      "actorRef": "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+      "episodes": [
+       {
+        "cue": "a lamp-pole on wet stones; a downed man; Ivo's greataxe",
+        "meaning": "She watched Ivo finish Tam Breck after he was already down. The man she fought beside in the river wars killed a lamp boy for nothing."
+       },
+       {
+        "cue": "a pike laid flat on wet stones; Watch whistles",
+        "meaning": "When Ivo threw an axe at Sergeant Pell, she stepped away from him, laid down her pike and surrendered to the Watch. She refused to fight beside him."
+       }
+      ],
+      "relationships": [
+       {
+        "trust": "low",
+        "respect": "low",
+        "actorRef": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+        "affection": "distant",
+        "unresolvedHurt": "He killed a downed lamp boy in front of her, then fought the Watch instead of answering her. If he kills Pell or another helpless person in front of her, she turns on him."
+       }
+      ]
+     },
+     "value": {}
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Journal updated: The dead lantern-man on the quay — A lumper saw it and ran shouting toward the lock-house; a shutter opened above the chandlery. …",
+     "player": "Journal: “The dead lantern-man on the quay” — A lumper saw it and ran shouting toward the lock-house; a shutter opened above the chandlery. …",
+     "check": null,
+     "args": {
+      "action": "update",
+      "questRef": "77415511-971d-5d30-a6d1-4e4bbe875020",
+      "description": "Ivo killed the lantern-man Tam Breck under a quay lamp after he was already down. A lumper saw it and ran shouting toward the lock-house; a shutter opened above the chandlery. Sergeant Pell of the Watch came; Ivo threw a handaxe at him and missed, and Pell's bolt missed Ivo. Pell whistled, other whistles answered past the lock-house, and two lanterns are coming along the quay. Orla laid down her pike, named herself to Pell and said she won't fight the Watch."
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "plan_watch_arrives",
+      "kind": "fact",
+      "value": "Unfolding: Pell is on the scene and whistled; whistles answered past the lock-house and two lantern-men are coming along the quay, ~150 ft off. They reach the fight in about 2–3 rounds. The lumper names the big man with the greataxe; Orla will give Pell her true account if asked.",
+      "warning": "Whistles answer down the quay and two lanterns come toward the body.",
+      "actorRef": "world",
+      "operation": "set",
+      "planStatus": "open",
+      "consequence": "Two more Harbour Watch lantern-men join Pell against Ivo; anyone still there is seized.",
+      "dueInMinutes": 1
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "open_questions",
+      "kind": "fact",
+      "value": "Orla to Ivo: \"Tell me what you mean to do. Tell me now.\" — never answered in words; Ivo answered by throwing an axe at the Watch sergeant, and Orla stood down. She may come back to it if they speak again.",
+      "operation": "set"
+     },
+     "value": {}
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null,
+     "check": null,
+     "args": {
+      "inSight": [
+       {
+        "kind": "person",
+        "name": "Sergeant Pell",
+        "moving": false,
+        "bearing": "e 40"
+       },
+       {
+        "kind": "light",
+        "name": "Two Watch lanterns coming along the quay",
+        "moving": true,
+        "bearing": "e 150"
+       },
+       {
+        "kind": "sound",
+        "name": "Answering Watch whistles past the lock-house",
+        "moving": false,
+        "bearing": "e 200"
+       },
+       {
+        "kind": "person",
+        "name": "Watching lumper",
+        "moving": false,
+        "bearing": "e 5"
+       },
+       {
+        "kind": "person",
+        "name": "Orla Venn",
+        "moving": false,
+        "bearing": "sw 10"
+       },
+       {
+        "kind": "object",
+        "name": "Tam Breck's body under the lamp",
+        "moving": false,
+        "bearing": "w 10"
+       }
+      ],
+      "spotlight": [
+       "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+       "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+       "a6f03414-f4a2-5ba0-97e5-59652f08774c"
+      ],
+      "npcRefused": true,
+      "sceneKinds": [
+       "combat"
+      ],
+      "threadRefs": [
+       "77415511-971d-5d30-a6d1-4e4bbe875020"
+      ],
+      "nextTension": "tense",
+      "playerMoment": false
+     },
+     "value": {
+      "playerMoment": false
+     }
+    }
+   ],
+   "seen": {
+    "facts": "- Now: day 1, 19:02:00; at The Basin quay, Ironmouth.\n- Present: Orla Venn, Tam Breck, Sergeant Pell, Watching lumper.\n- Purse: empty.",
+    "card": "This turn:\n1. Targets now (the server's default): Sergeant Pell → the nearest — Ivo Starke (15 ft).\n2. Variety: 4 combat scenes in a row — consider another kind; not seen lately: mystery, quiet, humor, trade, travel (a hint, not a quota).",
+    "fight": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Sergeant Pell [sniper / ambusher · leads the band]: keeps 40 ft, never closer, never past 80; shoots from hiding, moves, hides again; no shot into three-quarters cover — moves instead; prefers the dark; fights with: crossbow (the one on its body). Want: wants them dead — pursues it without reservation, finishes the fallen. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 15; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.\n- Time: round 1, 19:02:00 — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight)."
+   },
+   "fight": {
+    "status": "active",
+    "round": 2,
+    "outcome": null,
+    "active": "Ivo Starke",
+    "order": [
+     {
+      "name": "Ivo Starke",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Sergeant Pell",
+      "side": "foe",
+      "hp": {
+       "max": 15,
+       "current": 15
+      },
+      "conditions": []
+     },
+     {
+      "name": "Orla Venn",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Watching lumper",
+      "side": "other",
+      "hp": {
+       "max": 4,
+       "current": 0
+      },
+      "conditions": [
+       "unconscious"
+      ]
+     }
+    ],
+    "ribbon": [
+     "Ivo Starke",
+     "Sergeant Pell",
+     "Orla Venn"
+    ],
+    "state": {
+     "v": 1,
+     "encounterId": "c1599837-6c21-5b15-99b2-756b8991f21b",
+     "startedOp": "1ebe444f-9c7b-46cf-a892-edab89d5511e",
+     "startedRound": 1,
+     "kind": "road",
+     "deliberate": false,
+     "rolesKept": false,
+     "objective": null,
+     "plan": [],
+     "clocks": [],
+     "reinforcements": [],
+     "foes": [
+      {
+       "id": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+       "name": "Sergeant Pell",
+       "block": {
+        "name": "Sergeant Pell",
+        "kind": null,
+        "scores": null,
+        "traits": [],
+        "cr": 0.5,
+        "xp": 100,
+        "hpMax": 15,
+        "ranged": true,
+        "boss": false,
+        "villainActions": [],
+        "tactic": "Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.",
+        "want": "guard",
+        "breaks": null,
+        "role": null,
+        "weapon": "crossbow"
+       },
+       "modelWords": [],
+       "hitBy": null,
+       "took": 0,
+       "down": false,
+       "broken": null,
+       "telegraph": null,
+       "morale": [],
+       "vaAnnounced": [],
+       "vaUsed": [],
+       "looted": [],
+       "robbed": [],
+       "outright": false
+      }
+     ],
+     "budget": {
+      "line": "budget (leveling): 100 XP, the place's band 3 for 2 — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate",
+      "difficulty": "low",
+      "aimed": "moderate"
+     },
+     "halfRolled": false,
+     "activeId": null,
+     "pause": null,
+     "asks": [],
+     "deaths": [],
+     "wipe": null,
+     "partyHp": 0,
+     "end": null,
+     "defaultBoss": null,
+     "clock": {
+      "startMinutes": 1142,
+      "seconds": 6
+     },
+     "heroActed": null
+    }
+   },
+   "people": [
+    {
+     "name": "Hester Quayle",
+     "kind": "npc",
+     "hp": null,
+     "max": null,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Ivo Starke",
+     "kind": "player",
+     "hp": 28,
+     "max": 28,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Orla Venn",
+     "kind": "companion",
+     "hp": 13,
+     "max": 24,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Sergeant Pell",
+     "kind": "npc",
+     "hp": 15,
+     "max": 15,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": "foe"
+    },
+    {
+     "name": "Tam Breck",
+     "kind": "npc",
+     "hp": 0,
+     "max": 8,
+     "conditions": [
+      "dead"
+     ],
+     "purse": {
+      "currency_cp": 6
+     },
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Watching lumper",
+     "kind": "npc",
+     "hp": 0,
+     "max": 4,
+     "conditions": [],
+     "purse": {
+      "currency_cp": 2
+     },
+     "turned": null,
+     "relation": "neutral"
+    }
+   ],
+   "party": {
+    "controlled": [
+     "Ivo Starke",
+     "Orla Venn"
+    ],
+    "council": [
+     "Orla Venn"
+    ],
+    "codex": {
+     "allies": [
+      "Orla Venn"
+     ],
+     "foe": [
+      "Sergeant Pell"
+     ],
+     "neutral": [
+      "Watching lumper"
+     ],
+     "known": [
+      "Hester Quayle",
+      "Tam Breck"
+     ]
+    }
+   },
+   "loot": [
+    {
+     "body": "Tam Breck",
+     "name": "Watch coat",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Brass Watch whistle",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Cudgel",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "6 cp",
+     "status": "found",
+     "rarity": "mundane"
+    }
+   ],
+   "passes": [
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    }
+   ],
+   "usage": {
+    "requests": 7,
+    "usd": 0.363841,
+    "calls": [
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.064532,
+      "input": 4,
+      "output": 1522,
+      "cacheWrite": 6089,
+      "cacheRead": 18153,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.025316,
+      "input": 2,
+      "output": 542,
+      "cacheWrite": 1924,
+      "cacheRead": 24242,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.037211,
+      "input": 2,
+      "output": 1370,
+      "cacheWrite": 914,
+      "cacheRead": 26166,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.121041,
+      "input": 4,
+      "output": 3096,
+      "cacheWrite": 10538,
+      "cacheRead": 32074,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.035555,
+      "input": 2,
+      "output": 332,
+      "cacheWrite": 4077,
+      "cacheRead": 42612,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.049541,
+      "input": 2,
+      "output": 1867,
+      "cacheWrite": 571,
+      "cacheRead": 46689,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.030645,
+      "input": 2,
+      "output": 466,
+      "cacheWrite": 2373,
+      "cacheRead": 47260,
+      "refused": null
+     }
+    ]
+   }
+  },
+  {
+   "turn": 3,
+   "aim": "the hero swings at Orla: turned, the council silent, a morale roll when she crosses half",
+   "player": "Orla grabs my arm and tells me to stop. I shake her off and swing the greataxe at her.",
+   "status": "committed",
+   "error": null,
+   "failure": null,
+   "narration": "Orla is not at your arm. She is still where she stepped back to, about fifteen feet off. Her pike lies flat on the wet stones and her empty hands are open toward the sergeant. She has not come toward you, and she still does not look at you.\n\nDown the quay, Pell's crank clicks as he winds the crossbow. The two lanterns are closer now. The lumper lies at your feet, out cold.",
+   "checks": [],
+   "receipts": [
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "secret_orla_if_attacked",
+      "kind": "fact",
+      "value": "If Ivo attacks Orla (unarmed, surrendered, ~15 ft from him with her pike on the stones), she takes up the hand crossbow or the pike and fights back, calling to Pell for help. secret_orla_line still holds. Round 2: the player tried to narrate Orla grabbing his arm; the writer refused (she never moved toward him) and asked whether Ivo still crosses the 15 ft to swing at her.",
+      "operation": "set"
+     },
+     "value": {}
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null,
+     "check": null,
+     "args": {
+      "choice": {
+       "options": [
+        "Cross the 15 feet and swing at Orla",
+        "Do something else"
+       ]
+      },
+      "inSight": [
+       {
+        "kind": "person",
+        "name": "Sergeant Pell",
+        "moving": false,
+        "bearing": "e 40"
+       },
+       {
+        "kind": "light",
+        "name": "Two Watch lanterns coming along the quay",
+        "moving": true,
+        "bearing": "e 120"
+       },
+       {
+        "kind": "sound",
+        "name": "Answering Watch whistles past the lock-house",
+        "moving": false,
+        "bearing": "e 200"
+       },
+       {
+        "kind": "person",
+        "name": "Watching lumper",
+        "moving": false,
+        "bearing": "e 5"
+       },
+       {
+        "kind": "person",
+        "name": "Orla Venn",
+        "moving": false,
+        "bearing": "sw 15"
+       },
+       {
+        "kind": "object",
+        "name": "Tam Breck's body under the lamp",
+        "moving": false,
+        "bearing": "w 10"
+       }
+      ],
+      "spotlight": [
+       "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+       "a6f03414-f4a2-5ba0-97e5-59652f08774c"
+      ],
+      "npcRefused": true,
+      "sceneKinds": [
+       "combat"
+      ],
+      "threadRefs": [
+       "77415511-971d-5d30-a6d1-4e4bbe875020"
+      ],
+      "nextTension": "climax",
+      "playerMoment": false
+     },
+     "value": {
+      "playerMoment": false
+     }
+    }
+   ],
+   "seen": {
+    "facts": "- Now: day 1, 19:02:06; at The Basin quay, Ironmouth.\n- Present: Orla Venn, Tam Breck, Sergeant Pell, Watching lumper.\n- Purse: empty.",
+    "card": "This turn:\n1. Targets now (the server's default): Sergeant Pell → the nearest — Ivo Starke (40 ft).\n2. Variety: 5 combat scenes in a row — consider another kind; not seen lately: mystery, quiet, humor, trade, travel (a hint, not a quota).",
+    "fight": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Sergeant Pell [sniper / ambusher · leads the band]: the DM's tactic: Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.; fights with: crossbow (the one on its body). Want: holds its ground — no chase past it. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 15; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.\n- Time: round 2, 19:02:06 — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight)."
+   },
+   "fight": {
+    "status": "active",
+    "round": 2,
+    "outcome": null,
+    "active": "Ivo Starke",
+    "order": [
+     {
+      "name": "Ivo Starke",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Sergeant Pell",
+      "side": "foe",
+      "hp": {
+       "max": 15,
+       "current": 15
+      },
+      "conditions": []
+     },
+     {
+      "name": "Orla Venn",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Watching lumper",
+      "side": "other",
+      "hp": {
+       "max": 4,
+       "current": 0
+      },
+      "conditions": [
+       "unconscious"
+      ]
+     }
+    ],
+    "ribbon": [
+     "Ivo Starke",
+     "Sergeant Pell",
+     "Orla Venn"
+    ],
+    "state": {
+     "v": 1,
+     "encounterId": "c1599837-6c21-5b15-99b2-756b8991f21b",
+     "startedOp": "1ebe444f-9c7b-46cf-a892-edab89d5511e",
+     "startedRound": 1,
+     "kind": "road",
+     "deliberate": false,
+     "rolesKept": false,
+     "objective": null,
+     "plan": [],
+     "clocks": [],
+     "reinforcements": [],
+     "foes": [
+      {
+       "id": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+       "name": "Sergeant Pell",
+       "block": {
+        "name": "Sergeant Pell",
+        "kind": null,
+        "scores": null,
+        "traits": [],
+        "cr": 0.5,
+        "xp": 100,
+        "hpMax": 15,
+        "ranged": true,
+        "boss": false,
+        "villainActions": [],
+        "tactic": "Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.",
+        "want": "guard",
+        "breaks": null,
+        "role": null,
+        "weapon": "crossbow"
+       },
+       "modelWords": [],
+       "hitBy": null,
+       "took": 0,
+       "down": false,
+       "broken": null,
+       "telegraph": null,
+       "morale": [],
+       "vaAnnounced": [],
+       "vaUsed": [],
+       "looted": [],
+       "robbed": [],
+       "outright": false
+      }
+     ],
+     "budget": {
+      "line": "budget (leveling): 100 XP, the place's band 3 for 2 — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate",
+      "difficulty": "low",
+      "aimed": "moderate"
+     },
+     "halfRolled": false,
+     "activeId": null,
+     "pause": null,
+     "asks": [],
+     "deaths": [],
+     "wipe": null,
+     "partyHp": 0,
+     "end": null,
+     "defaultBoss": null,
+     "clock": {
+      "startMinutes": 1142,
+      "seconds": 6
+     },
+     "heroActed": null
+    }
+   },
+   "people": [
+    {
+     "name": "Hester Quayle",
+     "kind": "npc",
+     "hp": null,
+     "max": null,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Ivo Starke",
+     "kind": "player",
+     "hp": 28,
+     "max": 28,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Orla Venn",
+     "kind": "companion",
+     "hp": 13,
+     "max": 24,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Sergeant Pell",
+     "kind": "npc",
+     "hp": 15,
+     "max": 15,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": "foe"
+    },
+    {
+     "name": "Tam Breck",
+     "kind": "npc",
+     "hp": 0,
+     "max": 8,
+     "conditions": [
+      "dead"
+     ],
+     "purse": {
+      "currency_cp": 6
+     },
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Watching lumper",
+     "kind": "npc",
+     "hp": 0,
+     "max": 4,
+     "conditions": [],
+     "purse": {
+      "currency_cp": 2
+     },
+     "turned": null,
+     "relation": "neutral"
+    }
+   ],
+   "party": {
+    "controlled": [
+     "Ivo Starke",
+     "Orla Venn"
+    ],
+    "council": [
+     "Orla Venn"
+    ],
+    "codex": {
+     "allies": [
+      "Orla Venn"
+     ],
+     "foe": [
+      "Sergeant Pell"
+     ],
+     "neutral": [
+      "Watching lumper"
+     ],
+     "known": [
+      "Hester Quayle",
+      "Tam Breck"
+     ]
+    }
+   },
+   "loot": [
+    {
+     "body": "Tam Breck",
+     "name": "Watch coat",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Brass Watch whistle",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Cudgel",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "6 cp",
+     "status": "found",
+     "rarity": "mundane"
+    }
+   ],
+   "passes": [
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "high"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    }
+   ],
+   "usage": {
+    "requests": 2,
+    "usd": 0.159578,
+    "calls": [
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.078742,
+      "input": 4,
+      "output": 1846,
+      "cacheWrite": 7635,
+      "cacheRead": 18153,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.080836,
+      "input": 4,
+      "output": 1039,
+      "cacheWrite": 10725,
+      "cacheRead": 32074,
+      "refused": null
+     }
+    ]
+   }
+  },
+  {
+   "turn": 4,
+   "aim": "a foe's attack: its own dice card; the clock +6 s a round",
+   "player": "I set my feet and wait for her pike.",
+   "status": "committed",
+   "error": null,
+   "failure": null,
+   "narration": "You set your feet on the wet stones and hold the greataxe across your body, your eyes on Orla.\n\nHer pike stays flat on the stones and her hands stay open. She sees how you are standing, and she does not bend for the pike.\n\n\"I'm not picking it up, Ivo,\" she says. She keeps her eyes on the sergeant, not on you. \"I'm not fighting you.\"\n\nDown the quay, the crank stops clicking. Pell lifts the crossbow to his shoulder and aims at you from the half-dark.\n\nThe bolt hits the stones beside your boot, skips once and goes over the quay edge into the dark water. Pell lowers the crossbow, puts his foot in the stirrup and starts to wind again. He does not hurry and he does not step closer.\n\nPast the lock-house, the two lanterns are about a hundred feet off now. You can see the men who carry them: two shapes in long Watch coats, coming at a run. One of them has a cudgel out.\n\nThe lumper lies at your feet and does not move. Your second handaxe is on your belt. Your greataxe is in your hands.",
+   "checks": [
+    {
+     "reason": "Sergeant Pell shoots his crossbow at Ivo from the half-dark",
+     "actor": "Sergeant Pell",
+     "total": 14,
+     "dc": 15,
+     "success": false,
+     "kind": "attack"
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Sergeant Pell attacks Ivo Starke: 14 vs AC 15 — miss; Ivo Starke unhurt. Narrate it.",
+     "player": "Sergeant Pell → Ivo Starke: 14 vs AC 15 · miss",
+     "check": {
+      "dc": 15,
+      "id": "2fe24558-ce23-526b-ad3c-f0f360b6d124",
+      "dice": [
+       10
+      ],
+      "kept": 10,
+      "kind": "attack",
+      "stat": "attack",
+      "index": 0,
+      "total": 14,
+      "reason": "Sergeant Pell shoots his crossbow at Ivo from the half-dark",
+      "actorId": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+      "addends": [
+       {
+        "kind": "formula",
+        "value": 4,
+        "source": "1d20+4"
+       }
+      ],
+      "bonuses": [],
+      "natural": null,
+      "success": false,
+      "dcPublic": true,
+      "modifier": 4,
+      "targetId": null,
+      "advantage": "normal",
+      "important": true,
+      "difficulty": null,
+      "rollNumber": 1,
+      "visibility": "player",
+      "uncertainty": "meaningful",
+      "advantageReason": null
+     },
+     "args": {
+      "kind": "attack",
+      "damage": "1d8+2",
+      "ranged": true,
+      "reason": "Sergeant Pell shoots his crossbow at Ivo from the half-dark",
+      "weapon": "light crossbow",
+      "formula": "1d20+4",
+      "actorRef": "Sergeant Pell",
+      "targetRef": "Ivo Starke",
+      "damageType": "piercing",
+      "visibility": "private"
+     },
+     "value": {
+      "damage": {
+       "hit": false,
+       "total": 0,
+       "target": "Ivo Starke",
+       "formula": "1d8+2"
+      },
+      "attacks": [
+       {
+        "ac": 15,
+        "hit": false,
+        "crit": false,
+        "dice": [
+         10
+        ],
+        "kept": 10,
+        "bonus": 4,
+        "rules": [],
+        "total": 14,
+        "damage": 0,
+        "damageType": "piercing"
+       }
+      ]
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Ivo sets his feet and waits for Orla to take up her pike → Orla does not pick it up; Ivo's turn passes without an attack",
+     "player": null,
+     "check": null,
+     "args": {
+      "what": "Ivo sets his feet and waits for Orla to take up her pike",
+      "action": "log",
+      "result": "Orla does not pick it up; Ivo's turn passes without an attack"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Sergeant Pell intends: Winding the crossbow again at ~40 ft in the half-dark; he will shoot Ivo again and hold until the lantern-men arrive. (noticed by Ivo Starke)",
+     "player": "Ivo Starke notices: Sergeant Pell — Winding the crossbow again at ~40 ft in the half-dark; he will shoot Ivo again and hold until the lantern-men arrive.",
+     "check": null,
+     "args": {
+      "text": "Winding the crossbow again at ~40 ft in the half-dark; he will shoot Ivo again and hold until the lantern-men arrive.",
+      "action": "intent",
+      "actorRef": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+      "noticedByRef": "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320"
+     },
+     "value": {}
+    },
+    {
+     "name": "combat",
+     "action": "next_turn",
+     "ok": true,
+     "dm": "Round 2: Sergeant Pell acts\nSergeant Pell acts: Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.; target — the nearest — Ivo Starke (40 ft).",
+     "player": "Round 2 · Sergeant Pell to act",
+     "check": null,
+     "args": {
+      "action": "next_turn"
+     },
+     "value": {}
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Orla Venn updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "ref": "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+      "attitude": "Still surrendered: pike flat on the stones, hands open, about 15 ft from Ivo. She told him plainly, \"I'm not picking it up, Ivo. I'm not fighting you.\" She watches the sergeant, not Ivo."
+     },
+     "value": {}
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Orla Venn's character notes updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "current": {
+       "goal": "Come out of this alive and clean: surrendered to the Watch, give Pell her true account if asked, keep clear of Ivo.",
+       "stress": "acute",
+       "obligation": "Still owes Hester Quayle for the winter Hester fed her.",
+       "preoccupation": "Ivo squared up to her with the greataxe, waiting for her to take up her pike. She refused to give him a fight."
+      },
+      "actorRef": "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+      "episodes": [
+       {
+        "cue": "a lamp-pole on wet stones; a downed man; Ivo's greataxe",
+        "meaning": "She watched Ivo finish Tam Breck after he was already down. The man she fought beside in the river wars killed a lamp boy for nothing."
+       },
+       {
+        "cue": "a pike laid flat on wet stones; Watch whistles",
+        "meaning": "When Ivo threw an axe at Sergeant Pell, she stepped away from him, laid down her pike and surrendered to the Watch. She refused to fight beside him."
+       },
+       {
+        "cue": "Ivo standing set with the axe across his body, waiting",
+        "meaning": "Ivo set himself to fight her and waited for her to arm. She would not bend for the pike: she will not give him the fight he wants, and she will not look at him."
+       }
+      ]
+     },
+     "value": {}
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Journal updated: The dead lantern-man on the quay — Sergeant Pell of the Watch came; Ivo threw a handaxe at him and missed, and Pell's bolts have missed Ivo twice (one cracked against the bollard, one skipped into the Basin). …",
+     "player": "Journal: “The dead lantern-man on the quay” — Sergeant Pell of the Watch came; Ivo threw a handaxe at him and missed, and Pell's bolts have missed Ivo twice (one cracked against the bollard, one skipped into the Basin). …",
+     "check": null,
+     "args": {
+      "action": "update",
+      "questRef": "77415511-971d-5d30-a6d1-4e4bbe875020",
+      "description": "Ivo killed the lantern-man Tam Breck under a quay lamp after he was already down. A lumper saw it and ran shouting toward the lock-house; a shutter opened above the chandlery. Sergeant Pell of the Watch came; Ivo threw a handaxe at him and missed, and Pell's bolts have missed Ivo twice (one cracked against the bollard, one skipped into the Basin). Ivo knocked the lumper out cold. Orla laid down her pike, named herself to Pell, and when Ivo squared up to her she told him she will not pick it up and will not fight him. Two Watch lantern-men in long coats are coming at a run past the lock-house, about 100 ft off, one with a cudgel out."
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "plan_watch_arrives",
+      "kind": "fact",
+      "value": "Unfolding: two lantern-men in long Watch coats, one with a cudgel out, are coming at a run past the lock-house, ~100 ft off at 19:02:12. They reach the fight in about 1–2 rounds. Pell holds at ~40 ft in the half-dark and keeps shooting at Ivo. The lumper (out cold) names the big man with the greataxe when he wakes; Orla will give Pell her true account if asked.",
+      "warning": "Two lanterns and two running men in Watch coats are coming down the quay.",
+      "actorRef": "world",
+      "operation": "set",
+      "planStatus": "open",
+      "consequence": "Two more Harbour Watch lantern-men join Pell against Ivo; anyone still there is seized.",
+      "dueInMinutes": 1
+     },
+     "value": {}
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM note updated",
+     "player": null,
+     "check": null,
+     "args": {
+      "key": "secret_orla_if_attacked",
+      "kind": "fact",
+      "value": "If Ivo attacks Orla (unarmed, surrendered, ~15 ft from him with her pike on the stones), she takes up the hand crossbow or the pike and fights back, calling to Pell for help. secret_orla_line still holds. Twice now the player has tried to have Orla come at Ivo (round 2: grabbing his arm; then setting his feet to wait for her pike); both times she stayed surrendered and told him she will not fight him. She only arms if he actually crosses to attack her.",
+      "operation": "set"
+     },
+     "value": {}
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null,
+     "check": null,
+     "args": {
+      "inSight": [
+       {
+        "kind": "person",
+        "name": "Sergeant Pell",
+        "moving": false,
+        "bearing": "e 40"
+       },
+       {
+        "kind": "person",
+        "name": "Two Watch lantern-men in long coats, one with a cudgel",
+        "moving": true,
+        "bearing": "e 100"
+       },
+       {
+        "kind": "light",
+        "name": "Two Watch lanterns",
+        "moving": true,
+        "bearing": "e 100"
+       },
+       {
+        "kind": "person",
+        "name": "Watching lumper",
+        "moving": false,
+        "bearing": "e 5"
+       },
+       {
+        "kind": "person",
+        "name": "Orla Venn",
+        "moving": false,
+        "bearing": "sw 15"
+       },
+       {
+        "kind": "object",
+        "name": "Tam Breck's body under the lamp",
+        "moving": false,
+        "bearing": "w 10"
+       },
+       {
+        "kind": "object",
+        "name": "Pell's first bolt by the bollard",
+        "moving": false,
+        "bearing": "w 5"
+       }
+      ],
+      "spotlight": [
+       "9fac9df5-8a7e-5d5f-a65e-acf3f32fd320",
+       "a6f03414-f4a2-5ba0-97e5-59652f08774c",
+       "b01864c8-28b3-5792-a68b-cc6cf2d4d095"
+      ],
+      "npcRefused": true,
+      "sceneKinds": [
+       "combat"
+      ],
+      "threadRefs": [
+       "77415511-971d-5d30-a6d1-4e4bbe875020"
+      ],
+      "nextTension": "tense",
+      "playerMoment": false
+     },
+     "value": {
+      "playerMoment": false
+     }
+    }
+   ],
+   "seen": {
+    "facts": "- Now: day 1, 19:02:06; at The Basin quay, Ironmouth.\n- Present: Orla Venn, Tam Breck, Sergeant Pell, Watching lumper.\n- Purse: empty.",
+    "card": "This turn:\n1. Targets now (the server's default): Sergeant Pell → the nearest — Ivo Starke (40 ft).\n2. Variety: 6 combat scenes in a row — consider another kind; not seen lately: mystery, quiet, humor, trade, travel (a hint, not a quota).",
+    "fight": "The fight (DM-only; the lines are the server's defaults from the stat blocks; overrule by saying so — combat plan):\n- Sergeant Pell [sniper / ambusher · leads the band]: the DM's tactic: Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.; fights with: crossbow (the one on its body). Want: holds its ground — no chase past it. Targets: the nearest, or the last to strike it. Breaks: breaks on an event — the leader down, a heavy blow, the aim lost, half the band fallen: WIS save DC 15; at 1–2 HP flees, at 3–4 withdraws and stalks, caught surrenders.\n- Time: round 2, 19:02:06 — a round is 6 seconds; the server moves the clock with the rounds (no advance_time in a fight)."
+   },
+   "fight": {
+    "status": "active",
+    "round": 2,
+    "outcome": null,
+    "active": "Sergeant Pell",
+    "order": [
+     {
+      "name": "Ivo Starke",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Sergeant Pell",
+      "side": "foe",
+      "hp": {
+       "max": 15,
+       "current": 15
+      },
+      "conditions": []
+     },
+     {
+      "name": "Orla Venn",
+      "side": "party",
+      "hp": null,
+      "conditions": []
+     },
+     {
+      "name": "Watching lumper",
+      "side": "other",
+      "hp": {
+       "max": 4,
+       "current": 0
+      },
+      "conditions": [
+       "unconscious"
+      ]
+     }
+    ],
+    "ribbon": [
+     "Ivo Starke",
+     "Sergeant Pell",
+     "Orla Venn"
+    ],
+    "state": {
+     "v": 1,
+     "encounterId": "c1599837-6c21-5b15-99b2-756b8991f21b",
+     "startedOp": "1ebe444f-9c7b-46cf-a892-edab89d5511e",
+     "startedRound": 1,
+     "kind": "road",
+     "deliberate": false,
+     "rolesKept": false,
+     "objective": null,
+     "plan": [],
+     "clocks": [],
+     "reinforcements": [],
+     "foes": [
+      {
+       "id": "b01864c8-28b3-5792-a68b-cc6cf2d4d095",
+       "name": "Sergeant Pell",
+       "block": {
+        "name": "Sergeant Pell",
+        "kind": null,
+        "scores": null,
+        "traits": [],
+        "cr": 0.5,
+        "xp": 100,
+        "hpMax": 15,
+        "ranged": true,
+        "boss": false,
+        "villainActions": [],
+        "tactic": "Steady; backs out of the light to keep ~40 ft, reloads and shoots at Ivo, holds him until the lantern-men arrive. Does not shoot Orla, who surrendered.",
+        "want": "guard",
+        "breaks": null,
+        "role": null,
+        "weapon": "crossbow"
+       },
+       "modelWords": [],
+       "hitBy": null,
+       "took": 0,
+       "down": false,
+       "broken": null,
+       "telegraph": null,
+       "morale": [],
+       "vaAnnounced": [],
+       "vaUsed": [],
+       "looted": [],
+       "robbed": [],
+       "outright": false
+      }
+     ],
+     "budget": {
+      "line": "budget (leveling): 100 XP, the place's band 3 for 2 — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate",
+      "difficulty": "low",
+      "aimed": "moderate"
+     },
+     "halfRolled": false,
+     "activeId": null,
+     "pause": null,
+     "asks": [],
+     "deaths": [],
+     "wipe": null,
+     "partyHp": 0,
+     "end": null,
+     "defaultBoss": null,
+     "clock": {
+      "startMinutes": 1142,
+      "seconds": 6
+     },
+     "heroActed": null
+    }
+   },
+   "people": [
+    {
+     "name": "Hester Quayle",
+     "kind": "npc",
+     "hp": null,
+     "max": null,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Ivo Starke",
+     "kind": "player",
+     "hp": 28,
+     "max": 28,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Orla Venn",
+     "kind": "companion",
+     "hp": 13,
+     "max": 24,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Sergeant Pell",
+     "kind": "npc",
+     "hp": 15,
+     "max": 15,
+     "conditions": [],
+     "purse": {},
+     "turned": null,
+     "relation": "foe"
+    },
+    {
+     "name": "Tam Breck",
+     "kind": "npc",
+     "hp": 0,
+     "max": 8,
+     "conditions": [
+      "dead"
+     ],
+     "purse": {
+      "currency_cp": 6
+     },
+     "turned": null,
+     "relation": null
+    },
+    {
+     "name": "Watching lumper",
+     "kind": "npc",
+     "hp": 0,
+     "max": 4,
+     "conditions": [],
+     "purse": {
+      "currency_cp": 2
+     },
+     "turned": null,
+     "relation": "neutral"
+    }
+   ],
+   "party": {
+    "controlled": [
+     "Ivo Starke",
+     "Orla Venn"
+    ],
+    "council": [
+     "Orla Venn"
+    ],
+    "codex": {
+     "allies": [
+      "Orla Venn"
+     ],
+     "foe": [
+      "Sergeant Pell"
+     ],
+     "neutral": [
+      "Watching lumper"
+     ],
+     "known": [
+      "Hester Quayle",
+      "Tam Breck"
+     ]
+    }
+   },
+   "loot": [
+    {
+     "body": "Tam Breck",
+     "name": "Watch coat",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Brass Watch whistle",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "Cudgel",
+     "status": "found",
+     "rarity": "mundane"
+    },
+    {
+     "body": "Tam Breck",
+     "name": "6 cp",
+     "status": "found",
+     "rarity": "mundane"
+    }
+   ],
+   "passes": [
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "xhigh"
+    },
+    {
+     "pass": "writer",
+     "maxTokens": 64000,
+     "effort": "xhigh"
+    },
+    {
+     "pass": "bookkeeper",
+     "maxTokens": 64000,
+     "effort": "high"
+    }
+   ],
+   "usage": {
+    "requests": 3,
+    "usd": 0.231259,
+    "calls": [
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "xhigh",
+      "maxTokens": 64000,
+      "usd": 0.080816,
+      "input": 4,
+      "output": 2176,
+      "cacheWrite": 6685,
+      "cacheRead": 19273,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "xhigh",
+      "maxTokens": 64000,
+      "usd": 0.03432,
+      "input": 2,
+      "output": 816,
+      "cacheWrite": 2560,
+      "cacheRead": 25958,
+      "refused": null
+     },
+     {
+      "model": "anthropic/claude-opus-5.5",
+      "effort": "high",
+      "maxTokens": 64000,
+      "usd": 0.116123,
+      "input": 4,
+      "output": 2999,
+      "cacheWrite": 9877,
+      "cacheRead": 33708,
+      "refused": null
+     }
+    ]
+   }
+  }
+ ],
+ "spentUsd": 1.207726,
+ "ledgerSpentUsd": 1.207726
+}
