@@ -26,6 +26,7 @@ import { chaosParty, combat, finish, ivoSwings, next } from "../../tests/merge-r
 import { runCampaignTurn, resumeCampaignTurn, LEDGER_OPEN, LEDGER_CLOSE } from "../../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { createScriptedDmModel } from "../../src/lib/gameplay/dm-loop/scripted-model.ts";
 import { parseField } from "../../src/lib/live2d/battle/contracts.ts";
+import { takesTurn } from "../../src/lib/live2d/battle/acting.ts";
 import { codexOf, partyOf } from "../../src/lib/ui/campaign-view.ts";
 
 const hook = registerHooks({ resolve(specifier, context, nextResolve) {
@@ -157,7 +158,10 @@ async function live(n, aim, line) {
     receipts,
     seen: { facts: blockOf(firstSystem, "- Now: day"), card: blockOf(firstSystem, "This turn:\n"), fight: blockOf(firstSystem, "The fight (DM-only") },
     fight: encounter ? { status: encounter.status, round: encounter.round, outcome: encounter.outcome, active: participants.find((p) => [p.id, p.entity_id].includes(field?.activeParticipantId))?.public_name ?? null,
-      ribbon: participants.map((p) => ({ name: p.public_name, side: p.public_resources?.side ?? null, hp: p.public_resources?.hp ?? null, conditions: p.public_resources?.conditions ?? [] })),
+      order: participants.map((p) => ({ name: p.public_name, side: p.public_resources?.side ?? null, hp: p.public_resources?.hp ?? null, conditions: p.public_resources?.conditions ?? [] })),
+      // the battle screen's ribbon: the fighters who take a turn (acting.ts, as battle-screen.tsx filters them)
+      ribbon: participants.filter((p) => takesTurn({ combatant: { side: p.public_resources?.side ?? "foe", conditions: p.public_resources?.conditions ?? [], withdrawn: !!p.public_resources?.withdrawn, hp: p.public_resources?.hp ?? null } },
+        entities.find((e) => e.id === p.entity_id)?.hp ?? null)).map((p) => p.public_name),
       state: (await c.fights()).find((s) => s.encounterId === encounter.id) ?? null } : null,
     people: entities.map((e) => ({ name: e.name, kind: e.kind, hp: e.hp, max: e.max_hp, conditions: e.conditions, purse: Object.fromEntries(Object.entries(e.resources ?? {}).filter(([k]) => k.startsWith("currency_"))),
       turned: e.public_profile?.turned ?? null, relation: e.public_profile?.relation?.group ?? null })),
