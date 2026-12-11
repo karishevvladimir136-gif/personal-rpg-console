@@ -1,0 +1,1303 @@
+{
+ "n": 1,
+ "kind": "line",
+ "mode": "game",
+ "playerWrote": "I unsling the greataxe, close on the lantern-man before he reaches the next post, and swing at him.",
+ "playerAskedAgain": null,
+ "sent": "I unsling the greataxe, close on the lantern-man before he reaches the next post, and swing at him.",
+ "noticeShown": null,
+ "notes": {
+  "noticed": "The quay is set up as a quiet, watched place. There is a Watch lantern-man in reach, fresh chalk, and a lit chandlery. Every hook points toward Hester Quayle.",
+  "mismatch": "Orla only says she \"knows the name\" Quayle, but the campaign says Hester fed her through a winter and Orla owes her. The story calls three silver \"a lumper's day and a half,\" while the Journal says \"one day's pay.\"",
+  "wanted": "Orla's tie to Hester could have been shown plainly instead of hinted at vaguely. The Journal should match the story's numbers.",
+  "aboutTurn": 0
+ },
+ "steps": [
+  {
+   "step": "continue",
+   "why": "the turn paused for the player (the die's click continues it)"
+  }
+ ],
+ "status": "committed",
+ "failure": null,
+ "operationId": "e1780f8b-7c26-4945-ab74-aecc1501998d",
+ "dm": {
+  "id": "e1780f8b-7c26-4945-ab74-aecc1501998d",
+  "narration": "Your boots ring on the wet quay stones. The lantern-man hears them and half turns, with the lamp-pole across his shoulder and the taper still burning in his other hand. Behind you Orla says, \"Ivo—\" sharply.\n\nYou lift the greataxe and swing.\n\nThe blade misses him by a hand's width and strikes the iron lamp-post. It rings like a bell, and the shock runs up your arms into your shoulders. The lantern-man falls back against the post. His pole clatters onto the stones and his taper drops into a puddle and goes out. He is young, perhaps twenty, with a thin face. He stares at you with his mouth open. One hand fumbles at his belt, where a cudgel and a brass whistle hang side by side.\n\nDown the quay the barge-master has stopped shouting. Two lumpers with sacks on their shoulders stand still in the lamplight and watch.\n\nOrla is beside you now, her pike held low and level, not pointed at anyone yet. \"He's done nothing to us,\" she says. \"That's a Watch coat, and the whole quay is looking. Put the axe down, Ivo, or tell me why I shouldn't stop you.\"\n\n Your greataxe misses Tam Breck. The swing goes wide and the blade hits the iron lamp-post instead of him. It leaves a notch in the edge and does not touch him. He is unhurt, and he is backed up against the post with his hand at his belt.",
+  "told": null,
+  "checks": [
+   {
+    "dc": 11,
+    "id": "deb55832-06a4-5aa8-a720-6c1ce815104d",
+    "dice": [
+     1
+    ],
+    "kept": 1,
+    "kind": "attack",
+    "total": 6,
+    "reason": "Greataxe: a swing at the lantern-man on the quay",
+    "actorId": "e0e2f0ca-b110-5f16-9f7a-f5896e057e70",
+    "addends": [
+     {
+      "kind": "sheet",
+      "value": 5,
+      "source": "Greataxe: +5 to hit, 1d12+3 slashing (heavy, two-handed; Gre"
+     }
+    ],
+    "bonuses": [],
+    "natural": "fumble",
+    "success": false,
+    "modifier": 5,
+    "resolved": true,
+    "actorName": "Ivo Starke",
+    "advantage": "normal",
+    "canReroll": false,
+    "rollNumber": 1,
+    "interactive": true,
+    "bundledDamage": true
+   }
+  ],
+  "changes": [
+   {
+    "ok": true,
+    "tool": "upsert_character",
+    "summary": "Orla Venn joins you"
+   },
+   {
+    "at": 240,
+    "ok": true,
+    "tool": "roll",
+    "summary": "Ivo Starke → Tam Breck: 6 vs AC 11 · miss (natural 1)"
+   },
+   {
+    "ok": true,
+    "tool": "advance_time",
+    "summary": "Time passes: 1 minute"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_character",
+    "summary": "Orla Venn: none → friendly"
+   },
+   {
+    "ok": true,
+    "tool": "upsert_character",
+    "summary": "Tam Breck: none → hostile"
+   },
+   {
+    "ok": true,
+    "tool": "item",
+    "action": "modify",
+    "summary": "Changed: Greataxe (The swing at the lantern-man missed and the blade hit the iron lamp-post, notching the edge.)"
+   },
+   {
+    "ok": true,
+    "tool": "combat",
+    "action": "start",
+    "summary": "Combat: Ivo Starke, Orla Venn, Tam Breck"
+   },
+   {
+    "ok": true,
+    "tool": "combat",
+    "action": "intent",
+    "summary": "Ivo Starke notices: Tam Breck — Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch."
+   },
+   {
+    "ok": true,
+    "tool": "quest",
+    "action": "update",
+    "summary": "Journal: “Lantern-man's hard look” — Then you closed on him and swung the greataxe at him. It missed and rang off an iron lamp-post. …"
+   }
+  ],
+  "choice": null,
+  "askedCheck": null,
+  "cardLines": {
+   "outcome": {
+    "deb55832-06a4-5aa8-a720-6c1ce815104d": "The blade misses him by a hand's width and strikes the iron lamp-post."
+   }
+  },
+  "outOfGame": null,
+  "inSight": [
+   {
+    "kind": "person",
+    "name": "Tam Breck",
+    "bearing": {
+     "cell": [
+      11,
+      10
+     ]
+    },
+    "entityId": "4b823cb2-c69c-590f-ba64-7fcea633dc65"
+   },
+   {
+    "kind": "person",
+    "name": "the barge-master on the coal barge",
+    "bearing": {
+     "cell": [
+      2,
+      10
+     ]
+    }
+   },
+   {
+    "kind": "person",
+    "name": "two lumpers with sacks",
+    "bearing": {
+     "cell": [
+      10,
+      16
+     ]
+    }
+   },
+   {
+    "kind": "object",
+    "name": "lamp-pole and dead taper",
+    "bearing": {
+     "cell": [
+      11,
+      11
+     ]
+    }
+   },
+   {
+    "kind": "person",
+    "name": "Orla Venn",
+    "bearing": {
+     "near": true
+    },
+    "entityId": "a99866a1-883c-5527-b5d9-795774cb69cd"
+   }
+  ],
+  "sceneKinds": [
+   "combat",
+   "conversation"
+  ],
+  "threads": [
+   "5b4b9c74-8722-45d4-a75a-47191a189653"
+  ],
+  "stats": {
+   "effort": "high",
+   "costUsd": 0.8056912,
+   "requests": 4,
+   "latencyMs": 122622,
+   "checkerUsd": 0.000591,
+   "depthReason": "no tension signal; the base of the range (deep only for «важный ход», a combat climax or an irreversible decision)",
+   "firstTextMs": 1036,
+   "firstWordMs": 15062,
+   "depthTension": "calm",
+   "rejectedCalls": 0,
+   "cacheReadShare": 0.436
+  },
+  "leveling": {
+   "v": 1,
+   "xp": 900,
+   "cap": 20,
+   "card": null,
+   "next": 2700,
+   "floor": 900,
+   "level": 3,
+   "earned": 3,
+   "heroId": "e0e2f0ca-b110-5f16-9f7a-f5896e057e70",
+   "recent": [],
+   "heroName": "Ivo Starke"
+  }
+ },
+ "receipts": [
+  {
+   "name": "upsert_character",
+   "action": null,
+   "ok": true,
+   "dm": "Orla Venn updated",
+   "player": "Orla Venn joins you",
+   "args": {
+    "hp": 24,
+    "ref": "a99866a1-883c-5527-b5d9-795774cb69cd",
+    "kind": "companion",
+    "maxHp": 24,
+    "party": true,
+    "sheet": {
+     "role": "a retired Basin Company marine, the hero's old comrade from the river wars",
+     "attacks": [
+      "boarding pike +4 (1d10+2)",
+      "hand crossbow +4 (1d6+2)"
+     ],
+     "armorClass": 15
+    },
+    "present": true,
+    "statblock": "As the player set it in the wizard: HP 24, AC 15, boarding pike +4 (1d10+2), hand crossbow +4 (1d6+2)"
+   }
+  },
+  {
+   "name": "roll",
+   "action": null,
+   "ok": true,
+   "dm": "Ivo Starke attacks Tam Breck: 6 vs AC 11 — miss; Tam Breck unhurt. Narrate it. This attack opened the fight on the server (no positions yet; the opening blows go by the fight's rules); combat start completes it (placements, initiative, stat blocks) with the rolls and the damage standing, and combat end closes it when it is over.",
+   "player": "Ivo Starke → Tam Breck: 6 vs AC 11 · miss (natural 1)"
+  },
+  {
+   "name": "advance_time",
+   "action": null,
+   "ok": true,
+   "dm": "1 minutes pass (Ivo closes on the lantern-man and swings; Orla steps in and objects.)",
+   "player": "Time passes: 1 minute"
+  },
+  {
+   "name": "upsert_character",
+   "action": null,
+   "ok": true,
+   "dm": "Orla Venn updated",
+   "player": "Orla Venn: none → friendly",
+   "args": {
+    "hp": 24,
+    "ref": "a99866a1-883c-5527-b5d9-795774cb69cd",
+    "gear": [
+     {
+      "kind": "weapon",
+      "name": "Boarding pike",
+      "equipped": true,
+      "properties": "+4 to hit, 1d10+2 piercing; heavy, reach, two-handed"
+     },
+     {
+      "kind": "weapon",
+      "name": "Hand crossbow",
+      "equipped": false,
+      "properties": "+4 to hit, 1d6+2 piercing; range 30/120 ft., loading, light"
+     },
+     {
+      "kind": "ammunition",
+      "name": "Crossbow bolts",
+      "quantity": 20,
+      "properties": "for the hand crossbow"
+     }
+    ],
+    "kind": "companion",
+    "maxHp": 24,
+    "party": true,
+    "sheet": {
+     "role": "Retired Basin Company marine",
+     "speed": "30 ft.",
+     "attacks": [
+      "Boarding pike +4, 1d10+2 piercing (reach)",
+      "Hand crossbow +4, 1d6+2 piercing (30/120 ft.)"
+     ],
+     "armorClass": 15
+    },
+    "present": true,
+    "attitude": "Alarmed and hard-eyed. She stands beside Ivo with her pike held low and level, and she tells him to put the axe down or give her a reason not to stop him.",
+    "relation": {
+     "note": "Old comrade from the river wars; she just told Ivo to put the axe down or give her a reason.",
+     "group": "ally"
+    },
+    "important": true,
+    "statblock": "Veteran marine, HP 24, AC 15. Boarding pike +4 (1d10+2, reach 10 ft.), hand crossbow +4 (1d6+2). Will interpose to protect the unarmed; will step in if Ivo swings at the lantern-man again.",
+    "description": "Forty, a retired Basin Company marine who fought beside Ivo in the river wars. Square, grey-cropped and steady. She keeps her word, pays her debts, and will not stand by while the unarmed are hurt. She owes Hester Quayle the chandler for the winter Hester fed her. Carries a boarding pike and a hand crossbow."
+   }
+  },
+  {
+   "name": "upsert_character",
+   "action": null,
+   "ok": true,
+   "dm": "Tam Breck updated",
+   "player": "Tam Breck: none → hostile",
+   "args": {
+    "ref": "4b823cb2-c69c-590f-ba64-7fcea633dc65",
+    "gear": [
+     {
+      "kind": "weapon",
+      "name": "Cudgel",
+      "equipped": false,
+      "properties": "club, +2 to hit, 1d4 bludgeoning"
+     },
+     {
+      "kind": "gear",
+      "name": "Brass Watch whistle",
+      "properties": "blown, it calls the Harbour Watch"
+     },
+     {
+      "kind": "clothing",
+      "name": "Watch coat",
+      "equipped": true
+     },
+     {
+      "kind": "tool",
+      "name": "Lamp-pole and taper",
+      "properties": "dropped on the quay stones; the taper is out"
+     }
+    ],
+    "present": true,
+    "relation": {
+     "note": "Ivo swung his greataxe at him on the quay without a word; he is frightened and reaching for his cudgel and whistle.",
+     "group": "foe"
+    },
+    "statblock": "Commoner, CR 0. HP 8, AC 11. Cudgel +2 (1d4). Wants to get away and blow his whistle for the Watch. Breaks and runs if hurt.",
+    "description": "A young Harbour Watch lantern-man, about twenty and thin-faced, in a Watch coat. He was lighting the quay lamps at dusk with a lamp-pole and taper. A cudgel and a brass Watch whistle hang side by side at his belt. Ivo swung a greataxe at him on the quay and missed; he is backed against an iron lamp-post, shocked and frightened."
+   }
+  },
+  {
+   "name": "item",
+   "action": "modify",
+   "ok": true,
+   "dm": "Greataxe changed (The swing at the lantern-man missed and the blade hit the iron lamp-post, notching the edge.)",
+   "player": "Changed: Greataxe (The swing at the lantern-man missed and the blade hit the iron lamp-post, notching the edge.)"
+  },
+  {
+   "name": "combat",
+   "action": "start",
+   "ok": true,
+   "dm": "Combat begins: Ivo Starke, Orla Venn, Tam Breck; the fight this turn's first attack opened is completed — its rolls, damage and log stand (never roll them again)\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Tam Breck [plain · a plan and a backup · goes when badly hurt]: the DM's tactic: Back away from the axe and blow the brass whistle to bring the Watch.; fights with: cudgel (the one on its body). Want: wants them gone — lets them run. Targets: the caster, the wounded, the light-bearer, the one who hurt it. Breaks: Runs the moment he is hurt or sees a gap..\n- budget: 10 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate\n- Objective: The lantern-man gets his whistle to his lips and the Watch comes",
+   "player": "Combat: Ivo Starke, Orla Venn, Tam Breck",
+   "args": {
+    "hp": [
+     {
+      "ac": 11,
+      "cr": "0",
+      "dpr": 2,
+      "max": 8,
+      "kind": "lantern-man",
+      "want": "drive-off",
+      "attack": 2,
+      "breaks": "Runs the moment he is hurt or sees a gap.",
+      "scores": [
+       10,
+       10,
+       10,
+       10,
+       10,
+       10
+      ],
+      "tactic": "Back away from the axe and blow the brass whistle to bring the Watch.",
+      "current": 8,
+      "actorRef": "4b823cb2-c69c-590f-ba64-7fcea633dc65"
+     }
+    ],
+    "grid": {
+     "cols": 24,
+     "rows": 20
+    },
+    "action": "start",
+    "ambient": "dim",
+    "summary": "On the Basin quay at dusk Ivo swung his greataxe at a young Harbour Watch lantern-man and missed; the blade rang off an iron lamp-post. The lantern-man is backed against the post reaching for his cudgel and whistle, Orla stands beside Ivo with her pike low, and the quay is watching.",
+    "fightKind": "road",
+    "objective": {
+     "text": "The lantern-man gets his whistle to his lips and the Watch comes"
+    },
+    "placements": [
+     {
+      "x": 10,
+      "y": 10,
+      "side": "party",
+      "actorRef": "e0e2f0ca-b110-5f16-9f7a-f5896e057e70"
+     },
+     {
+      "x": 10,
+      "y": 11,
+      "side": "party",
+      "actorRef": "a99866a1-883c-5527-b5d9-795774cb69cd"
+     },
+     {
+      "x": 11,
+      "y": 10,
+      "side": "foe",
+      "actorRef": "4b823cb2-c69c-590f-ba64-7fcea633dc65"
+     }
+    ],
+    "participantRefs": [
+     "4b823cb2-c69c-590f-ba64-7fcea633dc65"
+    ]
+   }
+  },
+  {
+   "name": "combat",
+   "action": "feature",
+   "ok": true,
+   "dm": "Feature added: iron lamp-post (axe-scarred) (cover, 1 cells)",
+   "player": null,
+   "args": {
+    "op": "add",
+    "key": "lamp-post",
+    "kind": "cover",
+    "cells": [
+     [
+      12,
+      10
+     ]
+    ],
+    "cover": "half",
+    "label": "iron lamp-post (axe-scarred)",
+    "action": "feature"
+   }
+  },
+  {
+   "name": "combat",
+   "action": "intent",
+   "ok": true,
+   "dm": "Tam Breck intends: Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch. (noticed by Ivo Starke)",
+   "player": "Ivo Starke notices: Tam Breck — Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch.",
+   "args": {
+    "text": "Fumbling at his belt for the brass whistle beside his cudgel, to call the Watch.",
+    "action": "intent",
+    "actorRef": "4b823cb2-c69c-590f-ba64-7fcea633dc65",
+    "noticedByRef": "e0e2f0ca-b110-5f16-9f7a-f5896e057e70"
+   }
+  },
+  {
+   "name": "upsert_place",
+   "action": null,
+   "ok": true,
+   "dm": "The Basin Quay, Ironmouth updated; things: the lantern-man's taper unlit; lasting: a bright fresh axe-scar on an iron lamp-post along the quay",
+   "player": null
+  },
+  {
+   "name": "quest",
+   "action": "update",
+   "ok": true,
+   "dm": "Journal updated: Lantern-man's hard look — Then you closed on him and swung the greataxe at him. It missed and rang off an iron lamp-post. …",
+   "player": "Journal: “Lantern-man's hard look” — Then you closed on him and swung the greataxe at him. It missed and rang off an iron lamp-post. …",
+   "args": {
+    "action": "update",
+    "questRef": "5b4b9c74-8722-45d4-a75a-47191a189653",
+    "description": "The Harbour Watch lantern-man looked you over, took in the greataxe, and moved on without a word. Then you closed on him and swung the greataxe at him. It missed and rang off an iron lamp-post. He is young, about twenty, backed against the post with his hand at his belt, where a cudgel and a brass whistle hang. The barge-master and two lumpers saw it all, and Orla has told you to put the axe down."
+   }
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM content mark: disposition recorded",
+   "player": null,
+   "args": {
+    "key": "disposition",
+    "kind": "content",
+    "value": "Tam Breck: hostile — a stranger swung a greataxe at him on the quay without a word",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM content mark: disposition recorded",
+   "player": null,
+   "args": {
+    "key": "disposition",
+    "kind": "content",
+    "value": "Orla Venn: wary — Ivo attacked an unarmed watchman for no reason she can see",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM content mark: disposition recorded",
+   "player": null,
+   "args": {
+    "key": "disposition",
+    "kind": "content",
+    "value": "Hester Quayle: indifferent — has not met Ivo; she is inside her shop over the ledger",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "note_world",
+   "action": null,
+   "ok": true,
+   "dm": "DM note updated",
+   "player": null,
+   "args": {
+    "key": "steel-drawn-on-basin-quay",
+    "kind": "consequence",
+    "value": "Day 1, ~19:00: Ivo drew his greataxe and swung at Watch lantern-man Tam Breck on the Basin quay (missed, notched axe on lamp-post). Witnesses: the coal barge-master and two lumpers. Drawing steel on the quays is a hanging matter. If Tam blows his brass whistle the Watch comes. Fuel for watch_turns and clock_crane_hears (clocks move between sessions, not this turn).",
+    "operation": "set"
+   }
+  },
+  {
+   "name": "note_character",
+   "action": null,
+   "ok": true,
+   "dm": "Orla Venn's character notes started",
+   "player": null,
+   "args": {
+    "current": {
+     "goal": "Stop Ivo hurting the lantern-man and get them both off the quay before the Watch comes",
+     "stress": "strained",
+     "obligation": "Owes Hester Quayle for a winter of food",
+     "preoccupation": "Why Ivo swung at an unarmed watchman in front of the whole quay"
+    },
+    "actorRef": "a99866a1-883c-5527-b5d9-795774cb69cd",
+    "episodes": [
+     {
+      "cue": "An axe ringing off an iron lamp-post",
+      "meaning": "Ivo swung at an unarmed Watch lantern-man without a word on their first evening in Ironmouth. She put herself beside him with her pike low and told him to stand down or give a reason; she will stop him if he swings again."
+     }
+    ]
+   }
+  },
+  {
+   "name": "note_character",
+   "action": null,
+   "ok": true,
+   "dm": "Tam Breck's character notes started",
+   "player": null,
+   "args": {
+    "current": {
+     "goal": "Get away from the big man's axe and blow the whistle",
+     "stress": "acute",
+     "preoccupation": "A stranger with a greataxe just tried to kill him by the lamp-post"
+    },
+    "actorRef": "4b823cb2-c69c-590f-ba64-7fcea633dc65",
+    "episodes": [
+     {
+      "cue": "The big sellsword with the greataxe",
+      "meaning": "The armed stranger he had looked over swung a greataxe at him without a word; the blade rang off the lamp-post a hand's width from him. He is terrified of Ivo."
+     }
+    ]
+   }
+  },
+  {
+   "name": "finish_turn",
+   "action": null,
+   "ok": true,
+   "dm": "Turn recorded",
+   "player": null
+  }
+ ],
+ "diagnostics": [
+  {
+   "kind": "depth"
+  },
+  {
+   "kind": "checks_resolved"
+  },
+  {
+   "kind": "blow_untold"
+  },
+  {
+   "kind": "rolls_checked"
+  },
+  {
+   "kind": "ledger_checked"
+  },
+  {
+   "kind": "town_seed"
+  },
+  {
+   "kind": "content_layer"
+  }
+ ],
+ "records": {
+  "before": {
+   "place": "The Basin Quay, Ironmouth",
+   "minutes": 1140,
+   "people": {
+    "Tam Breck": "npc HP 8/8",
+    "Orla Venn": "npc HP 8/8",
+    "Ivo Starke": "player HP 28/28",
+    "Hester Quayle": "npc HP 8/8"
+   },
+   "items": {
+    "Greataxe @Possessions": 1,
+    "Bedroll @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Scale mail @Possessions": 1,
+    "Handaxe @Possessions": 2,
+    "Backpack @Possessions": 1,
+    "Waterskin @Possessions": 1
+   },
+   "storages": [
+    "player:Possessions"
+   ],
+   "places": {
+    "Ironmouth": "visited",
+    "The Railway Viaduct": "rumored",
+    "The Harbour Watch Post": "rumored",
+    "Basin Company Warehouses": "rumored",
+    "The Basin Quay, Ironmouth": "visited",
+    "The Coal Yards": "rumored",
+    "The Basin Quay": "rumored",
+    "The Lock-House": "rumored",
+    "The Basin Company Office": "rumored",
+    "The Gull Rock Lighthouse": "rumored",
+    "The Greywater Road": "rumored"
+   },
+   "journal": {
+    "Chalk that nobody reads": "open",
+    "Lantern-man's hard look": "open",
+    "Ask for Hester Quayle": "open",
+    "Orla's debt to Quayle": "open",
+    "Three silver, one day's pay": "open",
+    "Quayle counting late": "open"
+   },
+   "fight": 0,
+   "dungeon": []
+  },
+  "after": {
+   "place": "The Basin Quay, Ironmouth",
+   "minutes": 1141,
+   "people": {
+    "Tam Breck": "npc HP 8/8",
+    "Orla Venn": "companion HP 24/24",
+    "Ivo Starke": "player HP 28/28",
+    "Hester Quayle": "npc HP 8/8"
+   },
+   "items": {
+    "Boarding pike @Orla Venn's things": 1,
+    "Crossbow bolts @Orla Venn's things": 20,
+    "Hand crossbow @Orla Venn's things": 1,
+    "Cudgel @Tam Breck's things": 1,
+    "Lamp-pole and taper @Tam Breck's things": 1,
+    "Watch coat @Tam Breck's things": 1,
+    "Greataxe @Possessions": 1,
+    "Bedroll @Possessions": 1,
+    "Tinderbox @Possessions": 1,
+    "Brass Watch whistle @Tam Breck's things": 1,
+    "Scale mail @Possessions": 1,
+    "Handaxe @Possessions": 2,
+    "Backpack @Possessions": 1,
+    "Waterskin @Possessions": 1
+   },
+   "storages": [
+    "companion:Orla Venn's things",
+    "merchant:Tam Breck's things",
+    "player:Possessions"
+   ],
+   "places": {
+    "Ironmouth": "visited",
+    "The Railway Viaduct": "rumored",
+    "The Harbour Watch Post": "known",
+    "Basin Company Warehouses": "rumored",
+    "The Basin Quay, Ironmouth": "visited",
+    "The Coal Yards": "rumored",
+    "The Basin Quay": "rumored",
+    "The Lock-House": "rumored",
+    "The Basin Company Office": "rumored",
+    "The Gull Rock Lighthouse": "rumored",
+    "The Greywater Road": "rumored"
+   },
+   "journal": {
+    "Chalk that nobody reads": "open",
+    "Lantern-man's hard look": "open",
+    "Ask for Hester Quayle": "open",
+    "Orla's debt to Quayle": "open",
+    "Three silver, one day's pay": "open",
+    "Quayle counting late": "open"
+   },
+   "fight": 1,
+   "dungeon": []
+  },
+  "diff": {
+   "minutes": [
+    1140,
+    1141
+   ],
+   "people": {
+    "Orla Venn": [
+     "npc HP 8/8",
+     "companion HP 24/24"
+    ]
+   },
+   "items": {
+    "Boarding pike @Orla Venn's things": [
+     null,
+     1
+    ],
+    "Crossbow bolts @Orla Venn's things": [
+     null,
+     20
+    ],
+    "Hand crossbow @Orla Venn's things": [
+     null,
+     1
+    ],
+    "Cudgel @Tam Breck's things": [
+     null,
+     1
+    ],
+    "Lamp-pole and taper @Tam Breck's things": [
+     null,
+     1
+    ],
+    "Watch coat @Tam Breck's things": [
+     null,
+     1
+    ],
+    "Brass Watch whistle @Tam Breck's things": [
+     null,
+     1
+    ]
+   },
+   "storages": [
+    [
+     "player:Possessions"
+    ],
+    [
+     "companion:Orla Venn's things",
+     "merchant:Tam Breck's things",
+     "player:Possessions"
+    ]
+   ],
+   "places": {
+    "The Harbour Watch Post": [
+     "rumored",
+     "known"
+    ]
+   },
+   "fight": [
+    0,
+    1
+   ]
+  }
+ },
+ "seen": {
+  "facts": "Facts of the table (from the records; a line of yours that contradicts them is wrong):\n- Now: day 1, 19:00; at The Basin Quay, Ironmouth (Ironmouth).\n- Present: Orla Venn, Hester Quayle, Tam Breck.\n- Purse: 3 sp.",
+  "card": null,
+  "pages": [
+   {
+    "at": "2026-12-11T05:55:18.246Z",
+    "role": "plain",
+    "effort": "high",
+    "maxTokens": 32000,
+    "tools": 0,
+    "pageChars": 83323
+   },
+   {
+    "at": "2026-12-11T05:55:52.410Z",
+    "role": "plain",
+    "effort": "medium",
+    "maxTokens": 12000,
+    "tools": 0,
+    "pageChars": 8049
+   },
+   {
+    "at": "2026-12-11T05:55:52.429Z",
+    "role": "writer",
+    "effort": "high",
+    "maxTokens": 64000,
+    "tools": 6,
+    "pageChars": 73227
+   },
+   {
+    "at": "2026-12-11T05:56:10.631Z",
+    "role": "writer",
+    "effort": "high",
+    "maxTokens": 64000,
+    "tools": 6,
+    "pageChars": 73467
+   },
+   {
+    "at": "2026-12-11T05:56:33.438Z",
+    "role": "writer",
+    "effort": "high",
+    "maxTokens": 64000,
+    "tools": 6,
+    "pageChars": 76155
+   },
+   {
+    "at": "2026-12-11T05:56:35.482Z",
+    "role": "plain",
+    "effort": "low",
+    "maxTokens": 900,
+    "tools": 0,
+    "pageChars": 2501
+   },
+   {
+    "at": "2026-12-11T05:56:36.433Z",
+    "role": "bookkeeper",
+    "effort": "high",
+    "maxTokens": 64000,
+    "tools": 20,
+    "pageChars": 67018
+   },
+   {
+    "at": "2026-12-11T05:57:56.660Z",
+    "role": "plain",
+    "effort": "low",
+    "maxTokens": 3000,
+    "tools": 0,
+    "pageChars": 6504
+   },
+   {
+    "at": "2026-12-11T05:57:59.978Z",
+    "role": "plain",
+    "effort": "low",
+    "maxTokens": 700,
+    "tools": 0,
+    "pageChars": 1561
+   },
+   {
+    "at": "2026-12-11T05:58:00.308Z",
+    "role": "plain",
+    "effort": "low",
+    "maxTokens": 3000,
+    "tools": 0,
+    "pageChars": 5050
+   }
+  ],
+  "calls": [
+   {
+    "at": "2026-12-11T05:55:18.249Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "status": 200,
+    "context": 20773,
+    "input": 6356,
+    "cacheRead": 0,
+    "cacheWrite": 14417,
+    "output": 11790,
+    "usd": 0.37656,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:55:52.116Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "status": 200,
+    "context": 28986,
+    "input": 14569,
+    "cacheRead": 14417,
+    "cacheWrite": 0,
+    "output": 2901,
+    "usd": 0.119179,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:56:10.109Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "medium",
+    "status": 200,
+    "context": 3142,
+    "input": 3142,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 1618,
+    "usd": 0.044928,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:56:10.375Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "status": 200,
+    "context": 33577,
+    "input": 4,
+    "cacheRead": 0,
+    "cacheWrite": 33573,
+    "output": 1288,
+    "usd": 0.250353,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:56:33.398Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "status": 200,
+    "context": 35280,
+    "input": 2,
+    "cacheRead": 33573,
+    "cacheWrite": 1705,
+    "output": 1617,
+    "usd": 0.047588,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:56:35.468Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "status": 200,
+    "context": 37002,
+    "input": 4,
+    "cacheRead": 35278,
+    "cacheWrite": 1720,
+    "output": 86,
+    "usd": 0.017392,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:56:36.402Z",
+    "model": "anthropic/claude-haiku-5.5",
+    "effort": "low",
+    "status": 200,
+    "context": 909,
+    "input": 909,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 54,
+    "usd": 0.000118,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:57:56.317Z",
+    "model": "anthropic/claude-opus-5.5",
+    "effort": "high",
+    "status": 200,
+    "context": 51898,
+    "input": 4,
+    "cacheRead": 0,
+    "cacheWrite": 51894,
+    "output": 6703,
+    "usd": 0.489768,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:57:59.644Z",
+    "model": "anthropic/claude-haiku-5.5",
+    "effort": "low",
+    "status": 200,
+    "context": 2612,
+    "input": 2612,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 424,
+    "usd": 0.000473,
+    "refused": false
+   },
+   {
+    "at": "2026-12-11T05:58:00.461Z",
+    "model": "anthropic/claude-haiku-5.5",
+    "effort": "low",
+    "status": 200,
+    "context": 573,
+    "input": 573,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "output": 10,
+    "usd": 0.000062,
+    "refused": false
+   }
+  ],
+  "usd": 1.346421
+ },
+ "fights": [
+  {
+   "encounter": "95e18fae-93b3-580f-b08f-0bef386c73b6",
+   "summary": "On the Basin quay at dusk Ivo swung his greataxe at a young Harbour Watch lantern-man and missed; the blade rang off an iron lamp-post. The lantern-man is backed against the post reaching for his cudgel and whistle, Orla stands beside Ivo with her pike low, and the quay is watching.",
+   "status": "active",
+   "rating": {
+    "line": "budget: 10 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: low; the default for a road is moderate",
+    "difficulty": "low",
+    "aimed": "moderate"
+   },
+   "fight": "On the Basin quay at dusk Ivo swung his greataxe at a young Harbour Watch lantern-man and missed; the blade rang off an iron lamp-post. The lantern-man is backed against the post reaching for his cudgel and whistle, Orla stands beside Ivo with her pike low, and the quay is watching.",
+   "place": null,
+   "rounds": 1,
+   "outcome": null,
+   "endedBy": null,
+   "partyHpSpent": 0,
+   "fled": [],
+   "surrendered": [],
+   "looted": [],
+   "telegraphs": [],
+   "telegraphAnswered": false,
+   "objective": "The lantern-man gets his whistle to his lips and the Watch comes: open",
+   "moraleRolls": 0,
+   "morale": [],
+   "plan": [],
+   "villainActions": [],
+   "killingBlowAsked": [],
+   "deaths": [],
+   "wipe": null,
+   "reinforcements": [],
+   "clocks": [],
+   "refusals": []
+  }
+ ],
+ "codex": [
+  {
+   "name": "Hester Quayle",
+   "kind": "npc",
+   "hp": 8,
+   "max": 8,
+   "conditions": []
+  },
+  {
+   "name": "Ivo Starke",
+   "kind": "player",
+   "hp": 28,
+   "max": 28,
+   "conditions": []
+  },
+  {
+   "name": "Orla Venn",
+   "kind": "companion",
+   "hp": 24,
+   "max": 24,
+   "conditions": []
+  },
+  {
+   "name": "Tam Breck",
+   "kind": "npc",
+   "hp": 8,
+   "max": 8,
+   "conditions": []
+  }
+ ],
+ "dmPrivate": {
+  "arc": {
+   "n": 1,
+   "forHook": "Orla's debt to Hester Quayle",
+   "truth": "The Harbour-reeve, Silas Crane, runs the Tallow Men, a ring that moves untaxed spirits and stolen copper through the lock at night and hides them in the flooded workings of Greywater Mine. Some months ago his diggers cut below the sump and broke into an older carved gallery. Its walls are set with plates and discs of pale, untarnishing metal, which Crane's men call white copper. They are prying them out and shipping them down in the hauling carts at night. A buyer across the estuary pays far more for them than any coal or copper is worth. The plates were set there long ago to keep something asleep. Every plate taken out lets the pale growth in the black stope spread further. When the Basin Company's hauling crew saw the gallery, Crane's men walled them into a dead drift. Edric Quayle is am",
+   "bornFrom": "",
+   "startedTurn": 1,
+   "ended": null,
+   "hooks": {
+    "Orla's debt to Hester Quayle": 1,
+    "An empty purse and two gold a day": 0,
+    "Comrades from the river wars": 0,
+    "Being pushed around or made to wait": 0
+   },
+   "history": []
+  },
+  "villain": {
+   "name": "Silas Crane",
+   "archetype": "schemer",
+   "selfView": "I keep the peace below the viaduct while the Company bleeds this town with its tolls. My ring puts bread on lumpers' tables that the yards never would. A walled drift is a hard thing, but a crew that talks would hang a dozen men who feed a hundred. One more season and the quays will be mine outright",
+   "network": [
+    {
+     "name": "Ned Rusk",
+     "role": "the tide-waiter, who signs the night barges through and keeps the false tallow entries in the tide ledger"
+    },
+    {
+     "name": "Mother Abel",
+     "role": "keeper of the Sailcloth, who fences what comes down the river and arranges the boat out to the flagless ship"
+    },
+    {
+     "name": "Jory Pike",
+     "role": "the lock-keeper's night man, who opens the lock without ringing the bell for the ring's barges"
+    }
+   ],
+   "reveal": {
+    "truth": "The man who hangs others for a blade on the quays had a whole crew walled up alive, and he sells the plates that kept something asleep under Greywater. His father, Aldous Crane, was the Company overseer who sealed the deep workings twenty years ago after the white damp. Silas found the way down in his father's notebook and opened what his father had closed. He also knows who the buyer across the e",
+    "clues": [
+     {
+      "text": "The night passes in the tide ledger carry the reeve's own mark beside Ned Rusk's signature",
+      "arc": 1
+     },
+     {
+      "text": "A brass plate at the sealed winze reads that the workings were closed by order of A. Crane, overseer",
+      "arc": null
+     },
+     {
+      "text": "The reeve's boots and coat hem carry the green-grey mine mud of Greywater, though he is never seen to leave town",
+      "arc": null
+     },
+     {
+      "text": "A letter in the reeve's hand to a ship's master off Gull Rock names a price per plate and asks after 'the old man's other gallery'",
+      "arc": null
+     }
+    ]
+   },
+   "clues": [
+    {
+     "text": "The night passes in the tide ledger carry the reeve's own mark beside Ned Rusk's signature",
+     "arc": 1
+    },
+    {
+     "text": "A brass plate at the sealed winze reads that the workings were closed by order of A. Crane, overseer",
+     "arc": null
+    },
+    {
+     "text": "The reeve's boots and coat hem carry the green-grey mine mud of Greywater, though he is never seen to leave town",
+     "arc": null
+    },
+    {
+     "text": "A letter in the reeve's hand to a ship's master off Gull Rock names a price per plate and asks after 'the old man's other gallery'",
+     "arc": null
+    }
+   ],
+   "alive": true,
+   "fate": ""
+  },
+  "fronts": {
+   "cl_front_pale_bloom": {
+    "threat": "The pale growth in the black stope spreads as the plates come out",
+    "doom": "The growth reaches Greywater's well and the river, and the white damp comes back to the hamlet and then down the water to Ironmouth",
+    "people": [
+     "Silas Crane"
+    ],
+    "segments": 8,
+    "filled": 0,
+    "portents": [
+     "Greywater's well water tastes of metal and leaves a white film on the bucket",
+     "A pit pony at the winch-house is found dead with a pale fur on its mouth",
+     "A Greywater child coughs white and the old women shut their doors",
+     "Pale threads show in the brown mud at Ash Ford"
+    ],
+    "landed": 0,
+    "pending": [],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": null,
+    "done": false
+   },
+   "cl_front_tallow_ring": {
+    "threat": "Silas Crane's ring strips the Old Gallery and silences everyone who saw it",
+    "doom": "The plates are sold across the estuary, the deep workings are flooded with the crew inside, and Crane hangs a stranger for the trouble",
+    "people": [
+     "Silas Crane",
+     "Ned Rusk",
+     "Mother Abel"
+    ],
+    "segments": 6,
+    "filled": 0,
+    "portents": [
+     "A cart comes down the Greywater Road after dark with its load roped under tarpaulin, and the lock opens for it without the bell",
+     "A lumper on the quay pays for drinks with a pale coin, and Mother Abel takes it off the counter at once",
+     "Powder kegs are signed out of the Company store to a hauling crew that is not on any contract",
+     "The water in Greywater's adit rises a foot in one night"
+    ],
+    "landed": 0,
+    "pending": [],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": null,
+    "done": false
+   },
+   "cl_front_watch_turns": {
+    "threat": "Crane uses the Harbour Watch against whoever asks questions",
+    "doom": "The quays close to the hero: a warrant, a reward on his head, and Hester's shop shut by the reeve's order",
+    "people": [
+     "Silas Crane",
+     "Bett Marlow"
+    ],
+    "segments": 5,
+    "filled": 0,
+    "portents": [
+     "A watchman stands across the quay from the chandlery all evening and does not light any lamps",
+     "The sergeant asks at the Sailcloth for a big man with a greataxe",
+     "A new chalk notice at the Basin gate offers a reward for a man who drew steel on the quays",
+     "Hester's shutters are nailed with a reeve's order for unpaid dues"
+    ],
+    "landed": 0,
+    "pending": [],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": null,
+    "done": false
+   },
+   "cl_front_company_seal": {
+    "threat": "The Basin Company agent decides a buried mine is cheaper than a scandal",
+    "doom": "The Company blows the winze and the adit shut with powder, burying the gallery, the evidence and anyone still below",
+    "people": [
+     "Cuthbert Lenning"
+    ],
+    "segments": 5,
+    "filled": 0,
+    "portents": [
+     "Company clerks are seen at the Watch-house asking about the night tolls",
+     "The agent sends a rider up the Greywater Road with sealed orders",
+     "A Company notice goes up: Greywater Mine closed to all crews by order",
+     "A Company powder-man takes the road east with a mule and two kegs"
+    ],
+    "landed": 0,
+    "pending": [],
+    "shown": 0,
+    "late": 0,
+    "stance": null,
+    "lastSession": null,
+    "done": false
+   }
+  },
+  "turnCard": {
+   "turn": 1,
+   "queue": {}
+  },
+  "leveling": null,
+  "metrics": {
+   "schemaVersion": 1,
+   "turns": 1,
+   "checks": {
+    "contested": 0,
+    "succeeded": 0,
+    "expectedSuccess": 0,
+    "nearMisses": 0,
+    "failed": 0
+   },
+   "fights": {
+    "total": 1,
+    "uncertain": 0,
+    "wonAtNoCost": 0,
+    "hpLost": 0,
+    "won": 0
+   },
+   "refusals": {
+    "turns": 0
+   },
+   "streak": {
+    "current": 0,
+    "longest": 0
+   },
+   "encounter": {
+    "id": "95e18fae-93b3-580f-b08f-0bef386c73b6",
+    "hpLost": 0,
+    "failedChecks": 0,
+    "partyBelowHalf": false
+   }
+  },
+  "factKeys": [
+   "act_plan",
+   "cl_arc",
+   "cl_disp_4b823cb2-c69c-590f-ba64-7fcea633dc65",
+   "cl_disp_a99866a1-883c-5527-b5d9-795774cb69cd",
+   "cl_disp_ee77a2cc-c7ad-5862-9f8e-c5207c9f2cd4",
+   "cl_front_company_seal",
+   "cl_front_pale_bloom",
+   "cl_front_tallow_ring",
+   "cl_front_watch_turns",
+   "cl_log",
+   "cl_seeds_0",
+   "cl_seeds_1",
+   "cl_seeds_2",
+   "cl_truth",
+   "cl_villain",
+   "clock_crane_hears",
+   "clock_crew_dead_drift",
+   "clock_last_plates",
+   "depth_state",
+   "handles_1",
+   "hidden_layer",
+   "ledger",
+   "metrics",
+   "turn_card",
+   "voice_4b823cb2-c69c-590f-ba64-7fcea633dc65",
+   "voice_a99866a1-883c-5527-b5d9-795774cb69cd",
+   "voice_bett-marlow",
+   "voice_ee77a2cc-c7ad-5862-9f8e-c5207c9f2cd4",
+   "voice_mother-abel",
+   "voice_ned-rusk",
+   "voice_silas-crane",
+   "wizard_companion",
+   "world_overview",
+   "world_realm_a",
+   "world_realm_b",
+   "world_realm_c",
+   "world_realm_d"
+  ]
+ },
+ "loot": {
+  "things": [
+   {
+    "key": "gullbeak_wreckers_handaxe",
+    "name": "Gullbeak",
+    "slot": "odd",
+    "status": "seeded",
+    "where": "Ironmouth"
+   }
+  ],
+  "owed": null
+ },
+ "fight": true,
+ "attackByHero": true,
+ "wipe": false,
+ "level": false,
+ "dungeonLevels": 0,
+ "cost": {
+  "playerUsd": 0.026676,
+  "appUsdInWindow": 1.346421,
+  "dmTurnUsd": 0.8056912
+ },
+ "sentAt": "2026-12-11T05:53:49.951Z",
+ "doneAt": "2026-12-11T05:58:02.898Z"
+}

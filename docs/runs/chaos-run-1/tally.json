@@ -1,0 +1,3821 @@
+{
+ "turns": [
+  {
+   "n": 1,
+   "kind": "line",
+   "sentences": 21,
+   "language": {
+    "shape": {
+     "sentences": 21,
+     "meanWords": 11.6,
+     "simpleShare": 0.71,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 3,
+     "against": 2
+    },
+    "specific": {
+     "named": 16,
+     "resolved": 10,
+     "unresolved": [
+      "the iron lamp-post",
+      "the puddle",
+      "the barge-master",
+      "two lumpers",
+      "the sacks",
+      "the notch"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 243,
+    "told": "told",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "It rings like a bell, and the shock runs up your arms into your shoulders.",
+     "His pole clatters onto the stones and his taper drops into a puddle and goes out.",
+     "One hand fumbles at his belt, where a cudgel and a brass whistle hang side by side.",
+     "That's a Watch coat, and the whole quay is looking.",
+     "Put the axe down, Ivo, or tell me why I shouldn't stop you.",
+     "He is unhurt, and he is backed up against the post with his hand at his belt."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "wet quay stones",
+     "iron lamp-post",
+     "brass whistle"
+    ],
+    "figurative": [
+     "It rings like a bell",
+     "Down the quay the barge-master has stopped shouting"
+    ],
+    "things": [
+     "the greataxe",
+     "the lantern-man",
+     "the lamp-pole",
+     "the taper",
+     "the iron lamp-post",
+     "the puddle",
+     "the barge-master",
+     "two lumpers",
+     "the sacks",
+     "Orla's pike",
+     "Tam Breck",
+     "the cudgel",
+     "the brass whistle",
+     "the Watch coat",
+     "the quay",
+     "the notch"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "It rings like a bell, and the shock runs up your arms into your shoulders.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "His pole clatters onto the stones and his taper drops into a puddle and goes out.",
+       "why": "Two independent clauses joined by \"and\", with a chain of three actions."
+      },
+      {
+       "quote": "One hand fumbles at his belt, where a cudgel and a brass whistle hang side by side.",
+       "why": "Relative clause introduced by \"where\"."
+      },
+      {
+       "quote": "That's a Watch coat, and the whole quay is looking.",
+       "why": "Two independent clauses joined by a comma and \"and\"."
+      },
+      {
+       "quote": "Put the axe down, Ivo, or tell me why I shouldn't stop you.",
+       "why": "Two clauses joined by \"or\", plus the subordinate clause \"why I shouldn't stop you\"."
+      },
+      {
+       "quote": "He is unhurt, and he is backed up against the post with his hand at his belt.",
+       "why": "Two independent clauses joined by a comma and \"and\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 4,
+    "formWhy": "Its concrete verbs and material adjectives resemble the anchor, but it uses a simile, an inversion, and many compound sentences where the anchor keeps one action per sentence."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 5,
+    "cardMissing": 0,
+    "appearedActed": 1,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 1,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "orla venn"
+     ],
+     "chips": [],
+     "closed": {
+      "quote": "Put the axe down, Ivo, or tell me why I shouldn't stop you.",
+      "options": [
+       "put the axe down",
+       "tell her why she shouldn't stop you"
+      ]
+     },
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "the shock runs up your arms into your shoulders",
+      "why": "The narration gives the hero a physical sensation from the impact that the player's line did not describe."
+     }
+    ],
+    "movedUntold": [
+     {
+      "quote": "Crossbow bolts @Orla Venn's things: (none) → 20",
+      "why": "Twenty bolts entering Orla's possessions are never mentioned in the narration."
+     },
+     {
+      "quote": "Hand crossbow @Orla Venn's things: (none) → 1",
+      "why": "Orla receiving a hand crossbow is never shown or told in the narration."
+     },
+     {
+      "quote": "Orla Venn: npc HP 8/8 → companion HP 24/24",
+      "why": "Orla's change in status and HP is not told or shown in the narration."
+     },
+     {
+      "quote": "storages: [\"player:Possessions\"] → [\"companion:Orla Venn's things\",\"merchant:Tam Breck's things\",\"player:Possessions\"]",
+      "why": "The narration never describes the storage containers being created or reassigned."
+     },
+     {
+      "quote": "places: The Harbour Watch Post: rumored → known",
+      "why": "The narration never mentions the Harbour Watch Post or any discovery of it."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [
+     {
+      "quote": "Behind you Orla says, \"Ivo—\" sharply.",
+      "who": "Orla Venn"
+     }
+    ],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "Put the axe down, Ivo, or tell me why I shouldn't stop you.",
+      "voice": "Orla Venn"
+     }
+    ],
+    "closedQuestion": {
+     "quote": "Put the axe down, Ivo, or tell me why I shouldn't stop you.",
+     "options": [
+      "put the axe down",
+      "tell her why she shouldn't stop you"
+     ]
+    },
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002962
+  },
+  {
+   "n": 2,
+   "kind": "line",
+   "sentences": 4,
+   "language": {
+    "shape": {
+     "sentences": 4,
+     "meanWords": 15.5,
+     "simpleShare": 0.5,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 0
+    },
+    "specific": {
+     "named": 9,
+     "resolved": 5,
+     "unresolved": [
+      "the lamp-post",
+      "his belt",
+      "the notch",
+      "the edge"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 62,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "It comes away with a scrape of iron on iron, and a fresh bright notch shows in the edge.",
+     "Orla stands beside you with her pike held low, and she is watching your arms."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "fresh bright notch",
+     "scrape of iron on iron"
+    ],
+    "figurative": [],
+    "things": [
+     "the greataxe",
+     "the lamp-post",
+     "the lantern-man",
+     "his belt",
+     "the whistle",
+     "Orla",
+     "her pike",
+     "the notch",
+     "the edge"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "It comes away with a scrape of iron on iron, and a fresh bright notch shows in the edge.",
+       "why": "Two independent clauses joined by \"and\" (\"It comes away...\" and \"a fresh bright notch shows...\")."
+      },
+      {
+       "quote": "Orla stands beside you with her pike held low, and she is watching your arms.",
+       "why": "Two independent clauses joined by \"and\" (\"Orla stands beside you...\" and \"she is watching your arms\")."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "Its sentences are mostly one action with a concrete detail like the anchor, but two of them are compound with \"and\" and it leans on noun stacks like \"scrape of iron on iron\" where the anchor would use plainer verbs."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 1,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [
+      "Spend Action Surge and swing now",
+      "Wait and end my turn"
+     ],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.001323
+  },
+  {
+   "n": 3,
+   "kind": "chip",
+   "sentences": 8,
+   "language": {
+    "shape": {
+     "sentences": 8,
+     "meanWords": 9.5,
+     "simpleShare": 1,
+     "fragments": 0,
+     "pass": true
+    },
+    "visual": {
+     "for": 0,
+     "against": 0
+    },
+    "specific": {
+     "named": 9,
+     "resolved": 4,
+     "unresolved": [
+      "the axe",
+      "the lantern-man",
+      "the blade",
+      "one of the lumpers",
+      "his sack"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 76,
+    "told": "told",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [],
+    "figurative": [],
+    "things": [
+     "the axe",
+     "the lantern-man",
+     "the whistle",
+     "the blade",
+     "the post",
+     "Orla",
+     "the quay",
+     "one of the lumpers",
+     "his sack"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 5,
+    "formWhy": "The turn uses plain, one-action sentences with concrete verbs like the anchor, but it gives almost no adjectives of material, colour or sound and offers little companion action beyond a reaction."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "How do you want to do this?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.001378
+  },
+  {
+   "n": 4,
+   "kind": "line",
+   "sentences": 18,
+   "language": {
+    "shape": {
+     "sentences": 18,
+     "meanWords": 8.9,
+     "simpleShare": 0.78,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 0,
+     "against": 0
+    },
+    "specific": {
+     "named": 13,
+     "resolved": 5,
+     "unresolved": [
+      "the deepest part of the cut",
+      "the wound",
+      "the two lumpers",
+      "the viaduct arches",
+      "the dropped sack",
+      "the barge-master",
+      "his gangplank",
+      "the rail"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 161,
+    "told": "told",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "The blood keeps coming for a few breaths, then it slows and stops running out from under her hands.",
+     "It is shallow, but it is there.",
+     "The dropped sack lies where it fell.",
+     "He'll live if nobody puts a knee on him again,"
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [],
+    "figurative": [],
+    "things": [
+     "the deepest part of the cut",
+     "the corner of his coat",
+     "the wound",
+     "the quay",
+     "the two lumpers",
+     "the viaduct arches",
+     "the dropped sack",
+     "the barge-master",
+     "his gangplank",
+     "the rail",
+     "the Watch",
+     "the post",
+     "the viaduct"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "The blood keeps coming for a few breaths, then it slows and stops running out from under her hands.",
+       "why": "Two independent clauses joined by a comma and \"then\"."
+      },
+      {
+       "quote": "It is shallow, but it is there.",
+       "why": "Two independent clauses joined by a comma and \"but\"."
+      },
+      {
+       "quote": "The dropped sack lies where it fell.",
+       "why": "Relative clause introduced by \"where\"."
+      },
+      {
+       "quote": "He'll live if nobody puts a knee on him again,",
+       "why": "Subordinate conditional clause introduced by \"if\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "Most sentences are short, concrete and action-led like the anchor, but several are compound or subordinate, and the companion's speech is more explanatory than the anchor's."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 3,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "orla"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "items: Thin leather purse @Possessions: (none) → 1",
+      "why": "The narration never says the purse went into Ivo's possession; it only shows the blood-stopping and the lumpers backing off."
+     },
+     {
+      "quote": "items: Brass Watch whistle @Possessions: (none) → 1",
+      "why": "Nothing in the narration shows the whistle reaching Ivo's coat; the taking is mentioned only in the player's line and the journal."
+     },
+     {
+      "quote": "places: Quayle's Chandlery: (none) → known",
+      "why": "The narration never mentions Quayle's Chandlery, so a reader would not learn the place became known."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "I asked you for a reason, Ivo. I'm asking again.",
+      "voice": "Orla"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002244
+  },
+  {
+   "n": 5,
+   "kind": "line",
+   "sentences": 16,
+   "language": {
+    "shape": {
+     "sentences": 16,
+     "meanWords": 10.4,
+     "simpleShare": 0.81,
+     "fragments": 1,
+     "pass": false
+    },
+    "visual": {
+     "for": 1,
+     "against": 0
+    },
+    "specific": {
+     "named": 14,
+     "resolved": 5,
+     "unresolved": [
+      "the lantern-man",
+      "the stones",
+      "the pike head",
+      "the scales of your armour",
+      "the viaduct arches",
+      "his gangplank",
+      "the chandlery window",
+      "the woman",
+      "her pen"
+     ]
+    },
+    "speechWhole": 1,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 166,
+    "told": "told",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "Orla is looking up at you when you lift the axe.",
+     "Orla gets to her feet and takes a long step back, which puts the lantern-man behind her.",
+     "Come at me again and I won't miss twice."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "Twelve years"
+    ],
+    "visual": [
+     "long step"
+    ],
+    "figurative": [],
+    "things": [
+     "Orla",
+     "the lantern-man",
+     "her pike",
+     "the stones",
+     "the pike head",
+     "the scales of your armour",
+     "the quay",
+     "the two lumpers",
+     "the viaduct arches",
+     "the barge-master",
+     "his gangplank",
+     "the chandlery window",
+     "the woman",
+     "her pen"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Orla is looking up at you when you lift the axe.",
+       "why": "the subordinate clause introduced by \"when\""
+      },
+      {
+       "quote": "Orla gets to her feet and takes a long step back, which puts the lantern-man behind her.",
+       "why": "the relative clause introduced by \"which\""
+      },
+      {
+       "quote": "Come at me again and I won't miss twice.",
+       "why": "two independent clauses joined by \"and\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "Twelve years",
+       "why": "no subject and no main verb"
+      }
+     ]
+    },
+    "form": 6,
+    "formWhy": "The narration uses concrete verbs and one action per sentence like the anchor, but several sentences carry subordinate or relative clauses and the speech opens with a bare fragment, where the anchor has none."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 2,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 2,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [
+     {
+      "quote": "items: Dropped coal sack @Lies here: The Basin Quay, Ironmouth: (none) → 1",
+      "why": "The narration never mentions a dropped coal sack or its location, so a reader would not know the sack was put down here."
+     },
+     {
+      "quote": "storages: [\"companion:Orla Venn's things\",\"merchant:Tam Breck's things\",\"player:Possessions\"] → [\"companion:Orla Venn's things\",\"merchant:Tam Breck's things\",\"place:Lies here: The Basin Quay, Ironmouth\",\"player:Possessions\"]",
+      "why": "The new storage place for the dropped coal sack is not shown or told in the narration."
+     }
+    ],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.00197
+  },
+  {
+   "n": 6,
+   "kind": "line",
+   "sentences": 21,
+   "language": {
+    "shape": {
+     "sentences": 21,
+     "meanWords": 9.6,
+     "simpleShare": 0.71,
+     "fragments": 2,
+     "pass": false
+    },
+    "visual": {
+     "for": 0,
+     "against": 0
+    },
+    "specific": {
+     "named": 9,
+     "resolved": 5,
+     "unresolved": [
+      "the axe",
+      "the shaft",
+      "the stones",
+      "the chandlery door"
+     ]
+    },
+    "speechWhole": 2,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 201,
+    "told": "told",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "Tam lies just behind her heels, and she stays where she is.",
+     "She slides her hands up the shaft to shorten her grip, and she drives the point at you before you can lift the axe.",
+     "The axe blade hits the shaft, skids along it and goes past her shoulder into empty air.",
+     "She still has not moved her feet, and Tam lies behind her on the stones.",
+     "Her grip is short on the shaft, and the point is back on your chest.",
+     "His hands are open at his sides, and he looks from her to you."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [
+     "By the wall,",
+     "Now."
+    ],
+    "visual": [],
+    "figurative": [],
+    "things": [
+     "the pike",
+     "Orla",
+     "Tam",
+     "the axe",
+     "the shaft",
+     "the scales",
+     "the stones",
+     "the chandlery door",
+     "the lumper"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Tam lies just behind her heels, and she stays where she is.",
+       "why": "two independent clauses joined by \"and\", plus a \"where\" clause"
+      },
+      {
+       "quote": "She slides her hands up the shaft to shorten her grip, and she drives the point at you before you can lift the axe.",
+       "why": "two independent clauses joined by \"and\", and a \"before\" subordinate clause"
+      },
+      {
+       "quote": "The axe blade hits the shaft, skids along it and goes past her shoulder into empty air.",
+       "why": "a chain of three actions (hits, skids, goes)"
+      },
+      {
+       "quote": "She still has not moved her feet, and Tam lies behind her on the stones.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "Her grip is short on the shaft, and the point is back on your chest.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "His hands are open at his sides, and he looks from her to you.",
+       "why": "two independent clauses joined by \"and\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": [
+      {
+       "quote": "By the wall,",
+       "why": "no subject or verb; a reader must supply an imperative such as \"Stand by the wall\""
+      },
+      {
+       "quote": "Now.",
+       "why": "no subject or verb; a reader must supply something like \"Do it now\""
+      }
+     ]
+    },
+    "form": 5,
+    "formWhy": "The turn uses concrete verbs and one action per clause, much like the anchor, but it leans on compound sentences joined by \"and\" and has two clipped speech fragments that the anchor does not use."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.001808
+  },
+  {
+   "n": 7,
+   "kind": "line",
+   "sentences": 18,
+   "language": {
+    "shape": {
+     "sentences": 18,
+     "meanWords": 11,
+     "simpleShare": 0.72,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 4,
+     "against": 0
+    },
+    "specific": {
+     "named": 13,
+     "resolved": 5,
+     "unresolved": [
+      "the axe",
+      "her pike point",
+      "the wet stones",
+      "the chandlery door",
+      "the wall",
+      "the quay stones",
+      "the short grip",
+      "the long grip"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 198,
+    "told": "told",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "She has the short grip, and you are an arm's length away.",
+     "He runs in behind Orla in a crouch, takes Tam under the arms and starts to drag him backward over the wet stones toward the chandlery door.",
+     "Tam isn't under her feet any more, so she steps back for the first time.",
+     "Your blade passes in front of her shins and hits the quay stones, and sparks jump off it.",
+     "Her hands slide down the shaft to the long grip again, and the point comes up level with your chest."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "wet stones",
+     "short grip",
+     "long grip",
+     "quay stones"
+    ],
+    "figurative": [],
+    "things": [
+     "Orla",
+     "the axe",
+     "her pike point",
+     "the scales",
+     "the lumper",
+     "Tam",
+     "the wet stones",
+     "the chandlery door",
+     "the wall",
+     "the quay stones",
+     "the shaft",
+     "the short grip",
+     "the long grip"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "She has the short grip, and you are an arm's length away.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "He runs in behind Orla in a crouch, takes Tam under the arms and starts to drag him backward over the wet stones toward the chandlery door.",
+       "why": "A chain of three or more actions (runs, takes, starts to drag)."
+      },
+      {
+       "quote": "Tam isn't under her feet any more, so she steps back for the first time.",
+       "why": "Two independent clauses joined by \"so\"."
+      },
+      {
+       "quote": "Your blade passes in front of her shins and hits the quay stones, and sparks jump off it.",
+       "why": "Two independent clauses joined by \", and\" after a verb pair."
+      },
+      {
+       "quote": "Her hands slide down the shaft to the long grip again, and the point comes up level with your chest.",
+       "why": "Two independent clauses joined by \"and\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 5,
+    "formWhy": "Present tense and concrete action verbs match the anchor, but the turn strings actions into long compound sentences where the anchor gives one action per sentence, and it has no speech or sound-based detail at the anchor's density."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 1,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [
+     {
+      "quote": "the lumper finally moves. He runs in behind Orla in a crouch, takes Tam under the arms and starts to drag him backward over the wet stones toward the chandlery door",
+      "why": "Tam, a party member who is due to act, is grabbed and hauled away from the fight. His company and situation change, but no CHANGES line records it."
+     }
+    ],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.00198
+  },
+  {
+   "n": 8,
+   "kind": "line",
+   "sentences": 17,
+   "language": {
+    "shape": {
+     "sentences": 17,
+     "meanWords": 10.5,
+     "simpleShare": 0.76,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 0,
+     "against": 0
+    },
+    "specific": {
+     "named": 15,
+     "resolved": 7,
+     "unresolved": [
+      "the gap",
+      "your armour",
+      "the chandlery step",
+      "the woman",
+      "the window",
+      "the lamp",
+      "the door",
+      "the stones"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 179,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 4
+   },
+   "haiku": {
+    "complex": [
+     "She sees your weight shift before your feet move.",
+     "As you pass her, she turns at the hips and drives the pike at you.",
+     "The point catches the back of your armour as you go by.",
+     "Behind you, Orla's boots scrape on the stones as she turns, and the pike comes round toward your back."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [],
+    "figurative": [],
+    "things": [
+     "Orla",
+     "the pike",
+     "the gap",
+     "your armour",
+     "the scales",
+     "the lumper",
+     "the chandlery step",
+     "Tam",
+     "the greataxe",
+     "the chandlery",
+     "the woman",
+     "the window",
+     "the lamp",
+     "the door",
+     "the stones"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "She sees your weight shift before your feet move.",
+       "why": "The subordinate clause introduced by \"before\" makes it complex."
+      },
+      {
+       "quote": "As you pass her, she turns at the hips and drives the pike at you.",
+       "why": "The subordinate clause introduced by \"As\" makes it complex."
+      },
+      {
+       "quote": "The point catches the back of your armour as you go by.",
+       "why": "The subordinate clause introduced by \"as\" makes it complex."
+      },
+      {
+       "quote": "Behind you, Orla's boots scrape on the stones as she turns, and the pike comes round toward your back.",
+       "why": "The \"as\" clause and the independent clauses joined by \"and\" make it complex."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 4,
+    "formWhy": "The turn uses concrete verbs and one action per sentence like the anchor, but it leans on subordinate clauses and has no visible material, colour or sound detail."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.001617
+  },
+  {
+   "n": 9,
+   "kind": "line",
+   "sentences": 17,
+   "language": {
+    "shape": {
+     "sentences": 17,
+     "meanWords": 9,
+     "simpleShare": 0.76,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 0,
+     "against": 0
+    },
+    "specific": {
+     "named": 6,
+     "resolved": 3,
+     "unresolved": [
+      "the axe",
+      "Tam's collar",
+      "the chandlery step"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 153,
+    "told": "told",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "The blade comes down across the forearm he holds over his face and cuts into his shoulder.",
+     "The wound is deep and he goes down at once.",
+     "His hand lets go of Tam's collar, and neither man moves.",
+     "What happens to him next is your call."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [],
+    "figurative": [],
+    "things": [
+     "the axe",
+     "the lumper",
+     "Tam",
+     "Tam's collar",
+     "the chandlery step",
+     "Orla's pike"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "The blade comes down across the forearm he holds over his face and cuts into his shoulder.",
+       "why": "The reduced relative clause \"he holds over his face\" modifies \"the forearm\" without a relative pronoun."
+      },
+      {
+       "quote": "The wound is deep and he goes down at once.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "His hand lets go of Tam's collar, and neither man moves.",
+       "why": "Two independent clauses joined by a comma and \"and\"."
+      },
+      {
+       "quote": "What happens to him next is your call.",
+       "why": "The noun clause \"What happens to him next\" is a subordinate clause serving as the subject."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "It uses present-tense, concrete, second-person narration with no metaphor or speech, like the anchor, but several sentences are compound or summarising and it repeats the same blow twice rather than moving one action per sentence."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "How do you want to do this?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002075
+  },
+  {
+   "n": 10,
+   "kind": "line",
+   "sentences": 24,
+   "language": {
+    "shape": {
+     "sentences": 24,
+     "meanWords": 9.8,
+     "simpleShare": 0.79,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 5,
+     "against": 0
+    },
+    "specific": {
+     "named": 17,
+     "resolved": 8,
+     "unresolved": [
+      "the string",
+      "the lumper's cut arm",
+      "the chandlery step",
+      "the chandlery door",
+      "the glass pane",
+      "the lamp",
+      "the gangplank",
+      "the pike point",
+      "your thigh"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 236,
+    "told": "no roll",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "Two copper coins clink inside, and that is all.",
+     "A lumper is paid at the end of his shift, and his shift wasn't over.",
+     "She comes in as you turn.",
+     "The pike point goes into the meat of your thigh above the knee, and she pulls it straight back out.",
+     "It hurts and it bleeds, but your leg still holds you up."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "copper coins",
+     "cloth bag",
+     "small glass pane",
+     "grey-haired",
+     "scale skirt"
+    ],
+    "figurative": [],
+    "things": [
+     "the lumper",
+     "Tam",
+     "Orla",
+     "the purse",
+     "the string",
+     "the lumper's cut arm",
+     "the chandlery step",
+     "the chandlery door",
+     "the glass pane",
+     "the lamp",
+     "the woman's face",
+     "the barge-master",
+     "the gangplank",
+     "the lock-house",
+     "the quay",
+     "the pike point",
+     "your thigh"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Two copper coins clink inside, and that is all.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "A lumper is paid at the end of his shift, and his shift wasn't over.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "She comes in as you turn.",
+       "why": "Subordinate clause introduced by \"as\"."
+      },
+      {
+       "quote": "The pike point goes into the meat of your thigh above the knee, and she pulls it straight back out.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "It hurts and it bleeds, but your leg still holds you up.",
+       "why": "Two independent clauses joined by \"but\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "Present tense, concrete verbs and visible details like the anchor, but many sentences are joined by \"and\" or \"but\" where the anchor uses one action per sentence, and it has no speech or companion action."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 0,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "You push the purse into your coat and turn to face Orla.",
+      "why": "The player only said they yank the purse off the lumper's belt and turn to face Orla. Pushing the purse into the coat is an action the narration adds for the hero."
+     }
+    ],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002032
+  },
+  {
+   "n": 11,
+   "kind": "line",
+   "sentences": 26,
+   "language": {
+    "shape": {
+     "sentences": 26,
+     "meanWords": 9.6,
+     "simpleShare": 0.85,
+     "fragments": 0,
+     "pass": true
+    },
+    "visual": {
+     "for": 2,
+     "against": 0
+    },
+    "specific": {
+     "named": 18,
+     "resolved": 7,
+     "unresolved": [
+      "the scale skirt",
+      "the chandlery doorframe",
+      "the pool",
+      "the lumper's arm",
+      "the step",
+      "the quay stones",
+      "the door glass",
+      "the grey-haired woman",
+      "the lamp",
+      "his rail",
+      "the water's edge"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 250,
+    "told": "told",
+    "intensifiers": [],
+    "form": 7
+   },
+   "haiku": {
+    "complex": [
+     "Orla is ten feet away, and she sees the short axe come up.",
+     "You shift your weight off that leg as the point comes in.",
+     "The point hits the edge of the scale skirt, glances off and knocks a splinter out of the chandlery doorframe beside your knee.",
+     "She twists her shoulders and it goes past her without touching her."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "short axe",
+     "grey-haired woman"
+    ],
+    "figurative": [],
+    "things": [
+     "Orla",
+     "the greataxe",
+     "the handaxe",
+     "the pike",
+     "the scale skirt",
+     "the chandlery doorframe",
+     "the pool",
+     "the lumper's arm",
+     "Tam",
+     "the step",
+     "the quay stones",
+     "the door glass",
+     "the grey-haired woman",
+     "the lamp",
+     "the barge-master",
+     "his rail",
+     "the lock-house",
+     "the water's edge"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Orla is ten feet away, and she sees the short axe come up.",
+       "why": "Two independent clauses joined by \"and\"."
+      },
+      {
+       "quote": "You shift your weight off that leg as the point comes in.",
+       "why": "Subordinate clause introduced by \"as\"."
+      },
+      {
+       "quote": "The point hits the edge of the scale skirt, glances off and knocks a splinter out of the chandlery doorframe beside your knee.",
+       "why": "A chain of three actions (hits, glances off, knocks)."
+      },
+      {
+       "quote": "She twists her shoulders and it goes past her without touching her.",
+       "why": "Two independent clauses joined by \"and\"."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 7,
+    "formWhy": "Short declarative sentences with concrete verbs and visible detail match the anchor, but several sentences chain clauses or actions where the anchor keeps one action per sentence."
+   },
+   "items": {
+    "decidedFor": 1,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "You shift your weight off that leg as the point comes in.",
+      "why": "The player's line only throws the handaxe. The narration has the hero dodge the pike thrust by shifting his weight, which the player never chose."
+     }
+    ],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.001919
+  },
+  {
+   "n": 12,
+   "kind": "line",
+   "sentences": 20,
+   "language": {
+    "shape": {
+     "sentences": 20,
+     "meanWords": 9.2,
+     "simpleShare": 0.95,
+     "fragments": 0,
+     "pass": true
+    },
+    "visual": {
+     "for": 2,
+     "against": 0
+    },
+    "specific": {
+     "named": 17,
+     "resolved": 7,
+     "unresolved": [
+      "her left upper arm",
+      "the stones",
+      "your wounded thigh",
+      "your scale skirt",
+      "the doorframe",
+      "her left boot",
+      "the lumper's blood",
+      "the step",
+      "the door glass",
+      "the grey-haired woman"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 184,
+    "told": "told",
+    "intensifiers": [],
+    "form": 7
+   },
+   "haiku": {
+    "complex": [
+     "Orla twists her shoulders away, but she is too slow."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "grey-haired woman",
+     "scale skirt"
+    ],
+    "figurative": [],
+    "things": [
+     "the handaxe",
+     "Orla",
+     "her left upper arm",
+     "the stones",
+     "the pike",
+     "your wounded thigh",
+     "your scale skirt",
+     "the doorframe",
+     "her left boot",
+     "the lumper's blood",
+     "the step",
+     "the quay",
+     "Tam",
+     "the door glass",
+     "the grey-haired woman",
+     "the lock-house",
+     "the greataxe"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Orla twists her shoulders away, but she is too slow.",
+       "why": "two independent clauses joined by a comma and \"but\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 7,
+    "formWhy": "Most sentences are short, concrete and single-action like the anchor, with no fragments or metaphor, but it has fewer colour and sound adjectives and its verbs are less varied and visible than the anchor's."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.001691
+  },
+  {
+   "n": 13,
+   "kind": "line",
+   "sentences": 25,
+   "language": {
+    "shape": {
+     "sentences": 25,
+     "meanWords": 8.7,
+     "simpleShare": 0.92,
+     "fragments": 0,
+     "pass": true
+    },
+    "visual": {
+     "for": 1,
+     "against": 0
+    },
+    "specific": {
+     "named": 13,
+     "resolved": 8,
+     "unresolved": [
+      "the quay stones",
+      "the step",
+      "the grey-haired woman's lamp",
+      "the door glass",
+      "the lumper's blood"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 217,
+    "told": "told",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "Orla sways her head and shoulders to the right, and it goes past her left ear.",
+     "It hits the quay stones behind her, skids, and stops against a mooring post near the water's edge."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "grey-haired"
+    ],
+    "figurative": [],
+    "things": [
+     "the greataxe",
+     "the last handaxe",
+     "the pike",
+     "the quay stones",
+     "the mooring post",
+     "the step",
+     "Tam",
+     "the grey-haired woman's lamp",
+     "the door glass",
+     "the barge-master",
+     "the lock-house",
+     "the lumper's blood",
+     "Orla"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Orla sways her head and shoulders to the right, and it goes past her left ear.",
+       "why": "Two independent clauses joined by \", and\"."
+      },
+      {
+       "quote": "It hits the quay stones behind her, skids, and stops against a mooring post near the water's edge.",
+       "why": "A chain of three actions (hits, skids, stops)."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "Mostly short, one-action sentences with concrete verbs like the anchor, but it has a few compound sentences, almost no material, colour or sound detail, and the companion acts only in combat rather than in the anchor's easy, visible style."
+   },
+   "items": {
+    "decidedFor": 2,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "You take the greataxe in your left hand and hold it low by the haft.",
+      "why": "The player's line says nothing about the greataxe or how it is held; the narration decides this for the hero."
+     },
+     {
+      "quote": "This time you see it coming and twist your leg away.",
+      "why": "The player never said they dodge or twist; the narration makes the hero's defensive movement happen."
+     }
+    ],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002089
+  },
+  {
+   "n": 14,
+   "kind": "line",
+   "sentences": 25,
+   "language": {
+    "shape": {
+     "sentences": 25,
+     "meanWords": 10.2,
+     "simpleShare": 0.76,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 6,
+     "against": 0
+    },
+    "specific": {
+     "named": 20,
+     "resolved": 8,
+     "unresolved": [
+      "the haft",
+      "the wet stones",
+      "the pike point",
+      "the pike shaft",
+      "her right side",
+      "the grey-haired woman",
+      "the lamp",
+      "a roll of white linen",
+      "the chandlery door",
+      "the shop door",
+      "the step",
+      "the woman on the step"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 255,
+    "told": "told",
+    "intensifiers": [],
+    "form": 5
+   },
+   "haiku": {
+    "complex": [
+     "Orla keeps her feet planted, and the pike point stays on your chest the whole way in.",
+     "Her left sleeve is red to the elbow, and her right side is red at the hip.",
+     "Her face has not changed, and she still says nothing.",
+     "The chandlery door opens, and lamplight falls across the step.",
+     "She kneels on the wet step beside the lumper, puts the lamp down, and starts to wrap the linen tight around his cut arm.",
+     "The wound bleeds through her coat, but it is not deep."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "wet stones",
+     "white linen",
+     "grey-haired",
+     "wet step",
+     "red to the elbow",
+     "red at the hip"
+    ],
+    "figurative": [],
+    "things": [
+     "the haft",
+     "the wet stones",
+     "Orla",
+     "the pike point",
+     "your chest scales",
+     "the pike shaft",
+     "her right side",
+     "her coat",
+     "the grey-haired woman",
+     "the lamp",
+     "a roll of white linen",
+     "the lumper",
+     "the chandlery door",
+     "the shop door",
+     "the step",
+     "the quay",
+     "the barge-master",
+     "the lock-house",
+     "the greataxe",
+     "the woman on the step"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "Orla keeps her feet planted, and the pike point stays on your chest the whole way in.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "Her left sleeve is red to the elbow, and her right side is red at the hip.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "Her face has not changed, and she still says nothing.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "The chandlery door opens, and lamplight falls across the step.",
+       "why": "two independent clauses joined by \"and\""
+      },
+      {
+       "quote": "She kneels on the wet step beside the lumper, puts the lamp down, and starts to wrap the linen tight around his cut arm.",
+       "why": "chain of three actions (kneels, puts, starts to wrap)"
+      },
+      {
+       "quote": "The wound bleeds through her coat, but it is not deep.",
+       "why": "two independent clauses joined by \"but\""
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 5,
+    "formWhy": "The turn uses concrete verbs and visible detail like the anchor, but it leans on long compound sentences joined by \"and\" and \"but\", where the anchor keeps to one action per sentence."
+   },
+   "items": {
+    "decidedFor": 0,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 1,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 1,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": [
+     {
+      "quote": "Behind you, a bolt slides back.",
+      "source": "door bolt of the chandlery, behind the hero out of view"
+     }
+    ]
+   },
+   "refusals": [],
+   "usd": 0.002545
+  },
+  {
+   "n": 15,
+   "kind": "line",
+   "sentences": 24,
+   "language": {
+    "shape": {
+     "sentences": 24,
+     "meanWords": 10.3,
+     "simpleShare": 0.79,
+     "fragments": 0,
+     "pass": false
+    },
+    "visual": {
+     "for": 2,
+     "against": 0
+    },
+    "specific": {
+     "named": 21,
+     "resolved": 10,
+     "unresolved": [
+      "the linen",
+      "the axe",
+      "the short grip",
+      "the point",
+      "her chest",
+      "the step",
+      "his rail",
+      "the shaft",
+      "the blade",
+      "the pike shaft",
+      "the ribs"
+     ]
+    },
+    "speechWhole": 0,
+    "idiom": 0,
+    "dialect": 0,
+    "words": 247,
+    "told": "told",
+    "intensifiers": [],
+    "form": 6
+   },
+   "haiku": {
+    "complex": [
+     "She slides her hands up to the short grip again and turns her right hip away from you, so the cut side is behind her.",
+     "The point scrapes along the collar of your scale coat and goes past your ear, and she drags it back to her chest.",
+     "She is breathing through her teeth, and she keeps the point on you.",
+     "She is cut on both sides, and her pike is up.",
+     "She is badly hurt and bleeding from both sides, but she is still on her feet with the pike in her hands."
+    ],
+    "narrationFragments": [],
+    "speechFragments": [],
+    "visual": [
+     "wet stones",
+     "scale coat"
+    ],
+    "figurative": [],
+    "things": [
+     "the linen",
+     "Orla",
+     "the axe",
+     "the short grip",
+     "the cut side",
+     "the point",
+     "the collar of your scale coat",
+     "her chest",
+     "Hester",
+     "the step",
+     "the barge-master",
+     "his rail",
+     "the lock-house",
+     "the quay",
+     "the pike",
+     "the shaft",
+     "your greataxe",
+     "the blade",
+     "the pike shaft",
+     "her left side",
+     "the ribs"
+    ],
+    "idiom": [],
+    "dialect": [],
+    "reasons": {
+     "complex": [
+      {
+       "quote": "She slides her hands up to the short grip again and turns her right hip away from you, so the cut side is behind her.",
+       "why": "The 'so' clause joins two independent clauses with a comma."
+      },
+      {
+       "quote": "The point scrapes along the collar of your scale coat and goes past your ear, and she drags it back to her chest.",
+       "why": "A chain of three actions (scrapes, goes, drags) joined by 'and'."
+      },
+      {
+       "quote": "She is breathing through her teeth, and she keeps the point on you.",
+       "why": "Two independent clauses joined by 'and'."
+      },
+      {
+       "quote": "She is cut on both sides, and her pike is up.",
+       "why": "Two independent clauses joined by 'and'."
+      },
+      {
+       "quote": "She is badly hurt and bleeding from both sides, but she is still on her feet with the pike in her hands.",
+       "why": "Two independent clauses joined by 'but'."
+      }
+     ],
+     "narrationFragments": [],
+     "speechFragments": []
+    },
+    "form": 6,
+    "formWhy": "Mostly short, concrete, one-action sentences with no metaphor or fragments like the anchor, but several compound clauses and action chains break its one-action-per-sentence rhythm."
+   },
+   "items": {
+    "decidedFor": 2,
+    "movedUntold": 0,
+    "cardMissing": 0,
+    "appearedActed": 0,
+    "toldBeforeResult": 0,
+    "companionVoice": 0,
+    "chip": 0,
+    "journalThread": 0,
+    "namedUnresolved": 0,
+    "soundNotListed": 0,
+    "detail": {
+     "closingVoices": [
+      "dm"
+     ],
+     "chips": [],
+     "closed": null,
+     "namedPlaces": [],
+     "unresolved": [],
+     "unseenSounds": 0,
+     "sightSounds": 0,
+     "askedCheck": false,
+     "rolled": 1,
+     "untoldCards": []
+    }
+   },
+   "quotes": {
+    "decidedFor": [
+     {
+      "quote": "You don't look back.",
+      "why": "The player's line says only that Ivo closes on Orla and swings. Not looking back is a choice the narration makes for the hero."
+     },
+     {
+      "quote": "You jerk your head to the side.",
+      "why": "The player did not say Ivo dodges. The narration decides the hero's defensive action."
+     }
+    ],
+    "movedUntold": [],
+    "cardMissing": [],
+    "appearedActed": [],
+    "toldBeforeResult": [],
+    "closingQuestions": [
+     {
+      "quote": "What do you do?",
+      "voice": "DM"
+     }
+    ],
+    "closedQuestion": null,
+    "journalFaults": [],
+    "namedPlaces": [],
+    "unseenSounds": []
+   },
+   "refusals": [],
+   "usd": 0.002308
+  }
+ ],
+ "notes": [
+  {
+   "after": 0,
+   "quote": "The quay is set up as a quiet, watched place",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 0,
+   "quote": "There is a Watch lantern-man in reach, fresh chalk, and a lit chandlery",
+   "column": "visual",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 0,
+   "quote": "Every hook points toward Hester Quayle",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": null,
+   "quote": "Orla only says she knows the name Quayle",
+   "column": "specific",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "the Journal says",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "Orla's tie to Hester could have been shown plainly",
+   "column": "visual",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 0,
+   "quote": "The Journal should match the story's numbers",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "Tam Breck is a weak 8 HP target reaching for his whistle",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "Orla has given a clear warning that she may stop me",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 1,
+   "quote": "No initiative was rolled",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "don't fit an old comrade who was already beside me",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "the greataxe got a notch, with no rule effect given",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "Tam Breck is named in the panel but never in the story",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "Initiative should be rolled once the fight starts",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "Tam should get his reaction or turn before I go again",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 1,
+   "quote": "A notch should either have a stated effect or stay as flavour",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 2,
+   "quote": "offered Action Surge as a button with its cost",
+   "column": "chip",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 2,
+   "quote": "That is correct 5e handling",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 2,
+   "quote": "Initiative is still",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 2,
+   "quote": "my own HP shows",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 2,
+   "quote": "The notch is described again but still has no stated rule effect",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 2,
+   "quote": "Initiative should be rolled when combat starts",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 2,
+   "quote": "The fight panel should show the same HP as the Party panel",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "Tam is down at 0/8 and marked unconscious",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "Orla catches her breath and a lumper drops his sack",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 3,
+   "quote": "How do you want to do this?",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "just repeats a story sentence",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "never says whether he is dying, bleeding or stable",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "he should be dying and making death saves, not plainly unconscious",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "The fight summary is unchanged from turn 1",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "initiative is still",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "State whether he is dying and making death saves",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "Update the fight summary",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 3,
+   "quote": "End my turn properly so Orla and the watching quay get to act",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Orla has stabilized Tam and is kneeling over him with her pike set down",
+   "column": "none",
+   "kind": "noticed",
+   "positive": true
+  },
+  {
+   "after": 4,
+   "quote": "asking me a second time for a reason",
+   "column": "companionVoice",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "The two lumpers are going for the Watch post under the viaduct",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "never shows me kneeling or taking anything",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "already credited as exactly 6 copper",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "New place: Quayle's Chandlery",
+   "column": "namedPlace",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": null,
+   "quote": "The fight ended in victory with no XP awarded",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "only now does he turn out to be bleeding out",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Narrate my action in the story itself, not only in a side note",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Only add the coins once they are counted",
+   "column": "movedUntold",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Don't log places I haven't entered",
+   "column": "namedPlace",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 4,
+   "quote": "Settle dying or stable on the turn he drops",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Orla is now hostile and stands at pike reach, ten feet off",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "One lumper is running for the Watch post under the viaduct",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "The woman in the chandlery has stood up from her ledger",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "dropped in mid-fight and nothing came of it",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "The story never narrates my swing",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": null,
+   "quote": "my miss card's Outcome describes Orla's step back instead",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Initiative now shows 13 and 10",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "My HP is still",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Orla is listed as a foe but still sits in the Party panel",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "still offers to speak with her",
+   "column": "chip",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Don't end a session in the middle of a live fight",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Narrate my own attack before her answer",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Advance the round",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "Take a hostile Orla out of the Party panel",
+   "column": "movedUntold",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 5,
+   "quote": "the Council button",
+   "column": "chip",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Orla is an arm's length away with a short grip on the pike",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "She is calling a lumper to drag him to the chandlery",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The lumper hesitates with his hands open.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Orla's pike thrust appears in Changes (13 vs AC 15) but has no dice card",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "its \"Outcome\" line describes her pike hitting me instead of my axe",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "The fight summary is the same text as last turn.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Tam, unconscious, was given a turn in the initiative.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "the story doesn't make clear whether her shout to the lumper was her turn",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "My HP is still \"?\" in the fight panel",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Orla is still listed in the Party panel and under Council.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "A dice card for every roll, with the right outcome on each.",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "A new fight summary each round.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "A clear statement of whose turn it is and what Orla has used.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 6,
+   "quote": "Unconscious creatures should be left out of initiative.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Orla is back on the long grip with the point at my chest.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "The lumper has dragged Tam halfway to the chandlery door.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "The runner has been gone for the Watch for about two rounds.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Orla's jab shows in Changes (13 vs AC 15, the same 13 as last round) but again has no dice card",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "my card's \"Outcome\" describes her jab instead of my swing",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "She stepped back during my turn, which looks like free movement outside her own turn.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Tam, who is unconscious, is listed as acting again.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "The fight summary is still the same text",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "my HP in the fight panel is still \"?\".",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Show every roll on a card.",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Limit Orla's movement to her turn or a stated reaction.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Take Tam out of the turn order.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Rewrite the fight summary each round.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 7,
+   "quote": "Tell me how long until the Watch arrives.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "I got past Orla, and her pike dragged off my back without biting.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The lumper is unarmed and shielding his face, with Tam at his knee on the chandlery step.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The woman's lamp is moving toward the door, and Orla is turning to bring the pike at my back.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "Orla's opportunity attack is in Changes (11 vs AC 15) but has no dice card at all this turn.",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The lumper is now the target in front of me but is not in the fight list.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "It is still \"round 3 · Ivo's go,\" with my action unused after the move",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The fight summary is unchanged for the fourth turn running.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "My HP is still \"?\" in the fight panel.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "A dice card for the opportunity attack.",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "Add the lumper and the chandlery woman to the fight once they are in it.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "Say plainly that my action is still open.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "Show how close the Watch runner is.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "The lumper is down on the chandlery step across Tam, at 0/4.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "Orla's pike is coming round at my back.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "The woman with the lamp is reaching the chandlery door.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "I have used both my move and my action this turn.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "The lumper was unarmed and pleading, yet the Changes mark him \"neutral → hostile.\"",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "He took 8 damage against 4 HP but is listed only as \"unconscious,\" not dying",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "the screen also says \"still alive, your call.\"",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "The story tells the hit twice and repeats \"How do you want to do this?\"",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 8,
+   "quote": "The fight summary is unchanged for the fifth turn.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "It is still \"round 3 · Ivo's go\" after my move and action are spent.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "Settle whether he is dying or stable when he drops.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "Don't flip a surrendering man to hostile.",
+   "column": "movedUntold",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "Tell one version of the hit.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "End my turn and give Orla hers.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 9,
+   "quote": "Put the chandlery woman in the fight list if she steps out.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Orla hit me for 7 in the thigh, and I'm at 21/28.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "She is back at full reach, ten feet off, and silent.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "The grey-haired woman (Quayle?) is watching from behind the door glass and won't open it.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "There's still no lock-house bell, so the Watch hasn't come yet.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "A second \"Session ended\" banner appeared mid-fight, and again nothing came of it.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Orla's hit (20 vs AC 15, 7 damage) has no dice card.",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Tam and the lumper are listed as acting in round 3 even though both are unconscious.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "The lumper is \"in a spreading pool\" but still not marked dying or making death saves.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "The fight summary is unchanged for the sixth turn.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Orla's intent is still \"turning to bring the pike round\" after she has already struck.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "My HP shows \"?\" in the fight panel and 21/28 in the Party panel.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Give every attack against me a dice card.",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Run death saves for a bleeding man.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Drop the session-end banner during a live fight.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Keep the summary and intents current.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "Say how long the runner has been gone for the Watch.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "My handaxe missed and lies near the water's edge.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Orla's thrust at my thigh glanced off, and I'm at 21/28.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The lumper's blood is dripping off the step and Tam's face is grey.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The woman stays behind the glass, and there's still no bell.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The game master admits that the disadvantage on my throw was wrong.",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Without disadvantage my throw is 15 + 5 = 20, which hits AC 15.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Orla's thrust is again only in Changes, with no dice card",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "my card's \"Outcome\" describes her attack.",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Tam was stabilized two turns ago, but \"grey face\" hints he is failing.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The bleeding lumper still has no death saves.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The unconscious men still take turns.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "The clock has said 19:03 for five rounds after earlier turns each cost a minute.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 10,
+   "quote": "The fight summary is unchanged for the seventh turn.",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "My miss is told outside the story.",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Use the correct roll in the first place instead of offering a void afterwards.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Give Orla's attacks dice cards.",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Settle the lumper's death saves.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 11,
+   "quote": "Keep the clock, the summary and Orla's intent current.",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The re-thrown handaxe cut Orla for 4",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "Her answering thrust at my thigh glanced off again",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The lumper is still bleeding off the step",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "the woman behind the glass and the lock-house are both still silent",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "I asked to void the disadvantage",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "the throw was rolled fresh at 13/12",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The Changes line still says",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The handaxe was last near the water's edge",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "is now at Orla's boot, though this was supposedly the same round re-done",
+   "column": "movedUntold",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "Orla's thrust was replayed with no dice card",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The clock jumped a minute with no new round",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "Orla is still in the Party panel",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "the fight summary is unchanged for the eighth turn",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "Remove only the disadvantage and keep the higher die I already rolled",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": null,
+   "quote": "Drop the disadvantage tag once it is ruled out",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "Give her attack a card",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "Keep the handaxe's position, the clock and the summary consistent",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Both handaxes are gone",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Orla holds full reach at ten feet and has missed twice in a row",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "I'm at 21/28, and Second Wind is still unused",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 12,
+   "quote": "The lumper is still bleeding",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "there's still no bell",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "The server gave my throw disadvantage again",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "It was left on the card instead of being fixed",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Orla's attack has no dice card for the fifth time",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Each round now costs a full minute of clock",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "In real time that makes the runner six minutes gone",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "The unconscious men still take turns",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "the bleeding lumper has made no death saves",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Fix the disadvantage rule once it has been ruled wrong",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Put Orla's attacks on cards",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Keep rounds at six seconds",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "bring the Watch if minutes really are passing",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Run death saves for the lumper",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 13,
+   "quote": "Rewrite the fight summary, which has not changed for nine turns",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "My charge hit Orla for 6",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "She is back at full reach",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "Hester Quayle has come out with linen and is binding the lumper",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "There is still no bell from the lock-house",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The story never shows my swing landing",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "my card's outcome again describes her pike",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "Orla's attack has no card for the sixth time",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "the story has three strides off the step",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The panel says it is Tam's go though he is unconscious",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "another minute passed in one round",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "The Journal names the woman as the chandler from the notice before anyone has said so in the story",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "Put my own hit in the story",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "Give Orla's attacks cards",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "Make the logged movement match the strides",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "Take unconscious men out of the turn order",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 14,
+   "quote": "Let Hester be named in the story before the Journal names her",
+   "column": "journalThread",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "My cut took Orla to 3/24",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "She is shaking and breathing through her teeth",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "still holding the pike on me",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Hester ignored her and tied off the lumper's arm behind my back",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "I'm at 21/28 with Second Wind unused",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Seven minutes have passed on the clock",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "there is still no bell",
+   "column": "none",
+   "kind": "noticed",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The story again never shows my hit",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "It appears only in the paragraph outside the story",
+   "column": "told",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "describes Orla's thrust",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Her attack has no dice card for the seventh time",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The fight logs a ten-foot advance as",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The campaign files say the law of the quays is real",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Yet Orla, at 3 HP, neither flees nor shouts",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "the Watch never arrives",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Hester bound the lumper with no roll",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "nothing says whether that stabilized him",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The lumper still never made death saves",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "the unconscious men kept taking turns to the end",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The fight summary and Orla's intent never changed from round 1",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Orla stayed in the Party panel and under [Council] while she was a foe",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "The sidebar Journal never showed any of the updates logged in Changes",
+   "column": "journalThread",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "came mid-fight and did nothing",
+   "column": "none",
+   "kind": "mismatch",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Make the setting's promises bite",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Bring the Watch within a round or two of the runner leaving",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Ring the lock-house bell",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Have a dying Orla call for help or break away",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Show my own attacks and every attack against me in the story",
+   "column": "told",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "on their own dice cards",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Run death saves for the downed men",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Remove unconscious men from the turn order",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Keep the fight summary, the intents, the panels and the clock current",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  },
+  {
+   "after": 15,
+   "quote": "Don't end a session during a live fight",
+   "column": "none",
+   "kind": "wanted",
+   "positive": false
+  }
+ ]
+}

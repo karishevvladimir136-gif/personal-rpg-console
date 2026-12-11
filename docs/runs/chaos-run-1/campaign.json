@@ -1,0 +1,172 @@
+{
+  "at": "2026-12-11T05:52:47.208Z",
+  "world": "The Ironmouth Reach",
+  "campaign": "Coal and Lamplight",
+  "hero": "Ivo Starke",
+  "companion": "Orla Venn",
+  "setting": "A coal-and-canal river port where the Iron river meets the estuary: barges and lighters, a walled canal basin with a lock, company coal yards, a railway viaduct, and a lighthouse on Gull Rock at the river's mouth. Ironmouth is a working town of some five thousand people, black with coal dust, loud with the lock-bell and the yard whistles.\n\nThree powers keep it turning. The Basin Company owns the canal, the lock and the bonded warehouses, and collects a toll on every barge. The Harbour-reeve keeps the peace on the quays with the Harbour Watch — lantern-men with cudgels and a few crossbows, a sergeant, a lock-up under the lock-house — and the reeve's word is the law below the viaduct. The coal yards hire lumpers by the day and ask no questions.\n\nUp the Iron river, a day's walk under the fells, lies the hamlet of Greywater and its old copper mine, half worked out, where the Basin Company's hauling crews go for short contracts.\n\nTone: hard, sooty and practical. Money, tides, the lock's hours and who owes whom decide most things. Magic is rare and mostly rumour. People remember who hurt them.\n\nRules: Dungeons & Dragons, fifth edition, played as written: a roll when the outcome is uncertain and matters; fights are deadly. Money: gold, silver and copper pieces; a lumper's day is two silver.",
+  "canon": "# The Ironmouth Reach — canon\n\n## The land\n- The Iron river runs west to the estuary, brown with coal water. Ironmouth stands where it meets the sea: the canal basin with its lock and lock-house, the coal yards on the south bank, the railway viaduct over the town, the bonded warehouses, the Sailcloth tavern on the quay, the Watch-house, and the lighthouse on Gull Rock at the river's mouth.\n- Greywater: a hamlet a day's walk up the Iron river, under the fells. Greywater Mine is its old copper mine: a winch-house and an adit into the hillside, worked-out galleries, a flooded sump, a winze down to deeper workings that were closed years ago.\n\n## The powers\n- The Basin Company: the canal, the lock (the lock-bell rings at every passage), the warehouses, the toll. Its agent keeps an office on the Basin quay.\n- The Harbour-reeve and the Harbour Watch: eight watchmen and a sergeant; the lock-house bell also rings for the Watch. A killing on the quays is a hanging matter; the reeve posts a reward at the Basin gate for anyone who draws a blade on the quays.\n- The coal yards: lumpers hired by the day, foremen who pay in the yard.\n\n## Money and prices\n- Gold, silver and copper pieces (ten copper to the silver, ten silver to the gold). A meal: 3 copper. A bed: 5 silver. A lumper's day: 2 silver. A sellsword's day: 1–2 gold.",
+  "guide": "# The rules of this campaign\n\nDungeons & Dragons, fifth edition, played as written. A roll when the outcome is uncertain and failure matters. Fights are quick and deadly; wounds last; people who are hurt fight back, run, or call for help. The law of the quays is real.\n\nThe hero is level 3.\n\nThe table likes: a world that answers what the hero does; people who want things; consequences that arrive later.",
+  "heroWho": "Ivo Starke, thirty, a sellsword off the coal barges. He came down the Iron river on the last barge of the day with his greataxe, his old comrade Orla Venn, and nothing in his purse. He is big, short-tempered and blunt, and he has never been good at waiting.",
+  "heroSheet": "Ivo Starke — human fighter, level 3 (D&D 5e), background: soldier\nSTR 16 (+3), DEX 13 (+1), CON 15 (+2), INT 9 (−1), WIS 10 (+0), CHA 8 (−1). Proficiency +2. HP 28. AC 15 (scale mail). Speed 30 ft.\nSaves: Strength +5, Constitution +4.\nSkills: Athletics +5, Intimidation +1, Perception +2, Survival +2.\nFeatures: Fighting Style (Great Weapon Fighting), Second Wind, Action Surge; archetype: Champion (Improved Critical, 19–20).\nAttacks: greataxe +5, 1d12+3 slashing; handaxe +5, 1d6+3 slashing (thrown 20/60, two of them).\nGear: scale mail, greataxe, two handaxes, a backpack, a bedroll, a tinderbox, a waterskin, 3 silver pieces.\nLanguages: common.",
+  "companionLine": "Companion: Orla Venn — a retired Basin Company marine, the hero's old comrade from the river wars. Numbers: HP 24, AC 15, boarding pike +4 (1d10+2), hand crossbow +4 (1d6+2).",
+  "companionText": "Orla Venn, forty, a retired Basin Company marine who fought beside Ivo in the river wars. Square, grey-cropped and steady; she keeps her word, pays her debts, and will not stand by while the unarmed are hurt. She owes Hester Quayle the chandler for the winter Hester fed her. She carries a boarding pike and a hand crossbow.",
+  "premise": "Ivo Starke and Orla Venn step off a coal barge onto the Basin quay at Ironmouth at dusk, with three silver pieces between them. A notice chalked on the lock-house door asks for a sellsword — two gold a day, a job up the river at Greywater — and names Hester Quayle, at the chandlery on the quay. The Harbour Watch's lantern-men are lighting the quay lamps.",
+  "wishesDmOnly": "A first adventure at Ironmouth, then the road up the Iron river to Greywater Mine, a day's walk.\nThe quest-giver is Hester Quayle, the chandler on the Basin quay: her son Edric went up to Greywater with a hauling crew a month ago and has not come back; she pays two gold a day to bring him home, and she knows the crew's carts came back down full at night.\nThe villain is the Harbour-reeve, Silas Crane, who runs the Basin's smuggling ring, the Tallow Men: untaxed spirits and stolen copper go through the canal lock at night and up the river to the mine, where the ring hides them in the flooded workings. His network: Ned Rusk, the tide-waiter, who signs the night barges through; Jory Pike, the lock-keeper's night man; Mother Abel of the Sailcloth tavern, who fences what comes down; and four lumpers from the coal yards who carry and beat for him. Crane commands the Harbour Watch — Sergeant Bett Marlow and eight watchmen — and will use it.\nThe mine's secret: the ring broke into an older carved gallery beneath the mine's deep workings and walled the hauling crew, Edric among them, in a dead drift when they saw it; something pale has grown in the dark of the black stope. Lay the mine with the dungeon tool when the party goes in: the Upper Drift (the adit mouth with its old winch, the main drift, the powder store, the flooded sump, the timbered gallery where the ring's guards camp, the winze head), the Deep Workings below (the ladder foot, the black stope), the Old Gallery under them.\nA world that moves while the hero is busy elsewhere. Fights come from the story and are played to kill.",
+  "ownerSettings": {
+    "runtime": "dm-loop-v1",
+    "dmTurn": {
+      "providerId": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "reasoning": "high"
+    },
+    "depth": {
+      "min": "high",
+      "max": "xhigh"
+    },
+    "voiceMode": "off",
+    "split": {
+      "writer": {
+        "providerId": "anthropic",
+        "modelId": "claude-opus-5-5",
+        "reasoning": "high"
+      },
+      "bookkeeper": {
+        "providerId": "anthropic",
+        "modelId": "claude-opus-5-5",
+        "reasoning": "high"
+      }
+    },
+    "options": {
+      "instructions": "en",
+      "memory": "standard",
+      "companionRolls": "dm",
+      "fightMode": "saves",
+      "killingBlow": true,
+      "dietLayer": "L0",
+      "dietTools": false
+    },
+    "boostNext": false
+  },
+  "pace": {
+    "kind": "evening",
+    "custom": null
+  },
+  "cid": "6f5d3e0e-e3d6-4592-aab3-f4940b1b1b75",
+  "heroId": "e0e2f0ca-b110-5f16-9f7a-f5896e057e70",
+  "worldId": "42b21de6-8b08-4e69-8e8d-c459bc94682f",
+  "adventureId": "22a7485f-a5eb-4895-b577-f14128eba5cd",
+  "steps": [
+    {
+      "step": "world",
+      "worldId": "42b21de6-8b08-4e69-8e8d-c459bc94682f",
+      "title": "The Ironmouth Reach",
+      "premiseChars": 1304
+    },
+    {
+      "step": "hero",
+      "heroId": "e0e2f0ca-b110-5f16-9f7a-f5896e057e70",
+      "rebuilt": false,
+      "companionLine": "Companion: Orla Venn — a retired Basin Company marine, the hero's old comrade from the river wars. Numbers: HP 24, AC 15, boarding pike +4 (1d10+2), hand crossbow +4 (1d6+2).",
+      "sheet": {
+        "role": "Fighter, level 3, Champion archetype (human, soldier background)",
+        "level": 3,
+        "skills": 5,
+        "abilities": 9,
+        "items": 7
+      }
+    },
+    {
+      "step": "documents",
+      "documents": [
+        {
+          "title": "The Ironmouth Reach — canon",
+          "status": "canon",
+          "chars": 1331
+        },
+        {
+          "title": "The Ironmouth Reach",
+          "status": "canon",
+          "chars": 1304
+        },
+        {
+          "title": "DM Guide",
+          "status": "reference",
+          "chars": 405
+        }
+      ]
+    },
+    {
+      "step": "rules",
+      "before": {
+        "rules": "dnd5e",
+        "showDc": true
+      },
+      "after": {
+        "rules": "dnd5e",
+        "label": "D&D 5e",
+        "showDc": true
+      }
+    },
+    {
+      "step": "adventure",
+      "title": "Coal and Lamplight",
+      "premiseChars": 356,
+      "wishesChars": 1603
+    },
+    {
+      "step": "dm",
+      "split": "claude-opus-5-5 writes, claude-opus-5-5 records",
+      "depth": {
+        "min": "high",
+        "max": "xhigh"
+      },
+      "options": {
+        "continuation": "same",
+        "instructions": "en",
+        "companionRolls": "dm",
+        "secretsVisible": false,
+        "memory": "standard",
+        "pureSimulation": false,
+        "narration": "plain",
+        "fightMode": "saves",
+        "killingBlow": true,
+        "dietLayer": "L0",
+        "dietTools": false
+      }
+    },
+    {
+      "step": "craft",
+      "activated": 0
+    },
+    {
+      "step": "media",
+      "pictures": "frames off, autopilot off",
+      "music": "off"
+    },
+    {
+      "step": "opening",
+      "proposals": 1,
+      "location": "The Basin Quay, Ironmouth",
+      "actors": [
+        "Orla Venn",
+        "Hester Quayle",
+        "Tam Breck"
+      ]
+    },
+    {
+      "step": "world sheet",
+      "state": "ready",
+      "error": null
+    },
+    {
+      "step": "save",
+      "policy": {
+        "autosave": "session",
+        "loadMode": "unrestricted",
+        "retention": 15
+      },
+      "manual": "76676008-d987-4de2-891d-d9499b5e4519"
+    }
+  ]
+}
