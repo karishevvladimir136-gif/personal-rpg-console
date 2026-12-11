@@ -182,6 +182,648 @@
    "bookkeeperMaxAsked": [
     64000
    ]
+  },
+  {
+   "turn": 2,
+   "player": "We stand our ground. I attack the nearest of them.",
+   "playerKind": "scripted",
+   "status": "committed",
+   "statuses": [
+    "awaiting_confirmation",
+    "committed"
+   ],
+   "error": null,
+   "failure": null,
+   "narration": "The yellow-eyed thing drops the forearm. It comes at you low and fast across the open floor, on its hands and feet. You plant your shield and wait for it at the mouth of the aisle. When it rises to reach you, you cut.\n\nThe thing twists aside. Your blade cuts the air and strikes sparks off the dirt floor. Then it is on you, grey hands reaching for your face.\n\nIts claws rake across your shield and skid off the rim. It crouches in front of you, an arm's length away. Its black tongue hangs out over its teeth.\n\nBehind you, Tam makes a short sound. You hear bones rattle onto the floor back along the aisle. At the far edge of the lantern light, between you and the ladder, a second grey shape climbs over the top of the skull wall. It drops into the aisle on all fours and starts toward Tam's back.\n\n\"Rowan,\" Tam says. \"One behind. I've got no weapon but the lantern.\"\n\nThe first one is in front of you. The second is about thirty feet behind Tam and coming.",
+   "words": 186,
+   "askedCheck": null,
+   "choice": null,
+   "outOfGame": null,
+   "checks": [
+    {
+     "reason": "Longsword: cut the grave-eater as it reaches you",
+     "actor": "Rowan",
+     "total": 9,
+     "dc": 12,
+     "success": false
+    }
+   ],
+   "receipts": [
+    {
+     "name": "roll",
+     "action": null,
+     "ok": false,
+     "dm": "damage needs an attack against a defence (dc) or a save against a difficulty.",
+     "player": null
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Rowan rolls 1d20+5 (Longsword +5, 1d8+3 slashing +5): 9 vs 12 — failure; miss, no damage",
+     "player": "Longsword: cut the grave-eater as it reaches you: 9 vs 12 — failure"
+    },
+    {
+     "name": "roll",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul rolls 1d20+4: 9 vs 18 — failure; miss, no damage",
+     "player": null
+    },
+    {
+     "name": "advance_time",
+     "action": null,
+     "ok": true,
+     "dm": "0 minutes pass (The first seconds of the fight at the mouth of the aisle.); 2 plan(s) due",
+     "player": null
+    },
+    {
+     "name": "combat",
+     "action": "start",
+     "ok": true,
+     "dm": "Combat begins: Rowan, Tam, Ghoul, Ghoul\nThe fight's lines (the server's defaults from the stat blocks; overrule by saying so — tactic, want, breaks on the hp row, or combat plan):\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Pins Rowan at the aisle mouth with claws, trying to paralyse him.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees into the dark of the feeding space.; after a kill with no one else in sight it loots the body instead of pursuing.\n- Ghoul [sniper / ambusher · instinct, no plan · goes when badly hurt]: the DM's tactic: Goes for the unarmed porter's back, then flanks Rowan.. Want: hungry — drags the fallen off to eat. Targets: the nearest, or the last to strike it. Breaks: Below 5 HP flees back over the skull wall.; after a kill with no one else in sight it loots the body instead of pursuing.\n- budget: 400 XP against 2 characters (levels 3, 3) — Low 300 / Moderate 450 / High 800: moderate; the default for a set-piece is high\n- Objective: Survive the pack pinned in the narrow aisle; reach the ladder or break them.\n- Reinforcements: 2 — in round 4",
+     "player": "Combat: Rowan, Tam, Ghoul, Ghoul",
+     "args": {
+      "hp": [
+       {
+        "ac": 12,
+        "cr": "1",
+        "dpr": 9,
+        "max": 22,
+        "kind": "ghoul",
+        "want": "feed",
+        "attack": 4,
+        "breaks": "Below 5 HP flees into the dark of the feeding space.",
+        "scores": [
+         13,
+         15,
+         10,
+         7,
+         10,
+         6
+        ],
+        "tactic": "Pins Rowan at the aisle mouth with claws, trying to paralyse him.",
+        "traits": [
+         "Darkvision 60 ft",
+         "Paralysing claws (DC 10 Con)",
+         "Scavenger"
+        ],
+        "current": 22,
+        "actorRef": "1cc974c5-7358-51c9-bd9c-ecb1f0f0f1ff"
+       },
+       {
+        "ac": 12,
+        "cr": "1",
+        "dpr": 9,
+        "max": 22,
+        "kind": "ghoul",
+        "want": "feed",
+        "attack": 4,
+        "breaks": "Below 5 HP flees back over the skull wall.",
+        "scores": [
+         13,
+         15,
+         10,
+         7,
+         10,
+         6
+        ],
+        "tactic": "Goes for the unarmed porter's back, then flanks Rowan.",
+        "traits": [
+         "Darkvision 60 ft",
+         "Paralysing claws (DC 10 Con)",
+         "Scavenger"
+        ],
+        "current": 22,
+        "actorRef": "7fb83f77-e09c-551a-989e-f59b049e183f"
+       }
+      ],
+      "grid": {
+       "cols": 7,
+       "rows": 20
+      },
+      "plan": [
+       "Ghoul p1 holds Rowan at the aisle mouth with claws.",
+       "Ghoul p4 runs down the aisle and claws Tam from behind.",
+       "Third ghoul and the ghast arrive from beyond the feeding space; stench first.",
+       "Pack drags any paralysed body back into the dark."
+      ],
+      "action": "start",
+      "ambient": "dark",
+      "summary": "At the mouth of the bone aisle in the ossuary, a grave-eater rushes Rowan from the feeding space while a second drops over the skull wall behind Tam, cutting off the ladder.",
+      "fightKind": "set-piece",
+      "objective": {
+       "text": "Survive the pack pinned in the narrow aisle; reach the ladder or break them."
+      },
+      "placements": [
+       {
+        "x": 3,
+        "y": 8,
+        "side": "party",
+        "actorRef": "d6b0ddcf-ebfa-5366-9a0f-6f5771fce62d"
+       },
+       {
+        "x": 3,
+        "y": 10,
+        "side": "party",
+        "actorRef": "9405d18b-581b-5cd8-a62a-5df647326441"
+       },
+       {
+        "x": 3,
+        "y": 7,
+        "side": "foe",
+        "actorRef": "1cc974c5-7358-51c9-bd9c-ecb1f0f0f1ff"
+       },
+       {
+        "x": 3,
+        "y": 16,
+        "side": "foe",
+        "actorRef": "7fb83f77-e09c-551a-989e-f59b049e183f"
+       }
+      ],
+      "reinforcements": [
+       {
+        "refs": [
+         "3fbd85df-ee5d-5c24-b4e4-79145c8a97bf",
+         "9c98c3b7-4284-5ef3-8c47-61c7a3dc6673"
+        ],
+        "cells": [
+         [
+          3,
+          0
+         ],
+         [
+          4,
+          0
+         ]
+        ],
+        "inRounds": 3
+       }
+      ],
+      "participantRefs": [
+       "1cc974c5-7358-51c9-bd9c-ecb1f0f0f1ff",
+       "7fb83f77-e09c-551a-989e-f59b049e183f"
+      ]
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: skull stacks lining the aisle (wall, 72 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "skull-walls",
+      "kind": "wall",
+      "cells": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        0,
+        9
+       ],
+       [
+        1,
+        9
+       ],
+       [
+        2,
+        9
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        5,
+        9
+       ],
+       [
+        6,
+        9
+       ],
+       [
+        0,
+        10
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        0,
+        11
+       ],
+       [
+        1,
+        11
+       ],
+       [
+        2,
+        11
+       ],
+       [
+        4,
+        11
+       ],
+       [
+        5,
+        11
+       ],
+       [
+        6,
+        11
+       ],
+       [
+        0,
+        12
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        2,
+        12
+       ],
+       [
+        4,
+        12
+       ],
+       [
+        5,
+        12
+       ],
+       [
+        6,
+        12
+       ],
+       [
+        0,
+        13
+       ],
+       [
+        1,
+        13
+       ],
+       [
+        2,
+        13
+       ],
+       [
+        4,
+        13
+       ],
+       [
+        5,
+        13
+       ],
+       [
+        6,
+        13
+       ],
+       [
+        0,
+        14
+       ],
+       [
+        1,
+        14
+       ],
+       [
+        2,
+        14
+       ],
+       [
+        4,
+        14
+       ],
+       [
+        5,
+        14
+       ],
+       [
+        6,
+        14
+       ],
+       [
+        0,
+        15
+       ],
+       [
+        1,
+        15
+       ],
+       [
+        2,
+        15
+       ],
+       [
+        4,
+        15
+       ],
+       [
+        5,
+        15
+       ],
+       [
+        6,
+        15
+       ],
+       [
+        0,
+        16
+       ],
+       [
+        1,
+        16
+       ],
+       [
+        2,
+        16
+       ],
+       [
+        4,
+        16
+       ],
+       [
+        5,
+        16
+       ],
+       [
+        6,
+        16
+       ],
+       [
+        0,
+        17
+       ],
+       [
+        1,
+        17
+       ],
+       [
+        2,
+        17
+       ],
+       [
+        4,
+        17
+       ],
+       [
+        5,
+        17
+       ],
+       [
+        6,
+        17
+       ],
+       [
+        0,
+        18
+       ],
+       [
+        1,
+        18
+       ],
+       [
+        2,
+        18
+       ],
+       [
+        4,
+        18
+       ],
+       [
+        5,
+        18
+       ],
+       [
+        6,
+        18
+       ],
+       [
+        0,
+        19
+       ],
+       [
+        1,
+        19
+       ],
+       [
+        2,
+        19
+       ],
+       [
+        4,
+        19
+       ],
+       [
+        5,
+        19
+       ],
+       [
+        6,
+        19
+       ]
+      ],
+      "label": "skull stacks lining the aisle",
+      "action": "feature",
+      "heightFeet": 7
+     }
+    },
+    {
+     "name": "combat",
+     "action": "feature",
+     "ok": true,
+     "dm": "Feature added: Tam's lantern (light, 1 cells)",
+     "player": null,
+     "args": {
+      "op": "add",
+      "key": "tams-lantern",
+      "kind": "light",
+      "cells": [
+       [
+        3,
+        10
+       ]
+      ],
+      "label": "Tam's lantern",
+      "action": "feature",
+      "radiusFeet": 30,
+      "dimRadiusFeet": 60
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Rowan cuts at the rushing ghoul → Miss (9) — the blade strikes sparks off the floor",
+     "player": null,
+     "args": {
+      "what": "Rowan cuts at the rushing ghoul",
+      "action": "log",
+      "result": "Miss (9) — the blade strikes sparks off the floor"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "log",
+     "ok": true,
+     "dm": "Log: — · Ghoul claws at Rowan → Miss — claws skid off the shield rim",
+     "player": null,
+     "args": {
+      "what": "Ghoul claws at Rowan",
+      "action": "log",
+      "result": "Miss — claws skid off the shield rim"
+     }
+    },
+    {
+     "name": "combat",
+     "action": "intent",
+     "ok": true,
+     "dm": "Ghoul intends: Coming down the aisle on all fours to claw Tam from behind. (noticed by Tam)",
+     "player": "Tam notices: Ghoul — Coming down the aisle on all fours to claw Tam from behind.",
+     "args": {
+      "text": "Coming down the aisle on all fours to claw Tam from behind.",
+      "action": "intent",
+      "actorRef": "7fb83f77-e09c-551a-989e-f59b049e183f",
+      "noticedByRef": "9405d18b-581b-5cd8-a62a-5df647326441"
+     }
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": "Ghoul: none → hostile"
+    },
+    {
+     "name": "upsert_character",
+     "action": null,
+     "ok": true,
+     "dm": "Ghoul updated",
+     "player": null
+    },
+    {
+     "name": "note_character",
+     "action": null,
+     "ok": true,
+     "dm": "Tam's character notes updated",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan resolved",
+     "player": null
+    },
+    {
+     "name": "note_world",
+     "action": null,
+     "ok": true,
+     "dm": "DM plan updated",
+     "player": null
+    },
+    {
+     "name": "quest",
+     "action": "update",
+     "ok": true,
+     "dm": "Journal updated: The dead miner in the ossuary — The thing dropped the arm and rushed Rowan at the mouth of the aisle; a second one climbed over the left skull wall and dropped into the aisle between the party and the ladder.",
+     "player": "Journal: “The dead miner in the ossuary” — The thing dropped the arm and rushed Rowan at the mouth of the aisle; a second one climbed over the left skull wall and dropped into the aisle between the party and the ladder."
+    },
+    {
+     "name": "finish_turn",
+     "action": null,
+     "ok": true,
+     "dm": "Turn recorded",
+     "player": null
+    }
+   ],
+   "pendingReaction": null,
+   "encounter": {
+    "status": "active",
+    "round": 1
+   },
+   "party": [
+    {
+     "name": "Tam",
+     "hp": 6,
+     "max": 20,
+     "conditions": []
+    },
+    {
+     "name": "Rowan",
+     "hp": 9,
+     "max": 24,
+     "conditions": []
+    }
+   ],
+   "fightBlock": null,
+   "card": "This turn:\n1. A plan came due: Ghoul — «The second ghoul circles behind the east skull wall back toward the ladder to cut off the »; advance it (note_world planStatus or its next step); the hero sees only what reaches them. (+1 more)\n2. Variety: 3 exploration scenes in a row — consider another kind; not seen lately: combat, conversation, quiet, humor, trade, travel (a hint, not a quota).\n\nFacts of the table (from the records; a line of yours that contradicts them is wrong):\n- Now: day 1, 00:12; at The ossuary below the mine.\n- Present: Tam, Ghoul, Ghoul.\n- Purse: empty.",
+   "followUp": null,
+   "diagnostics": [
+    "depth",
+    "checks_resolved"
+   ],
+   "usage": {
+    "requests": 5,
+    "usd": 0.260351,
+    "input": 14,
+    "output": 7899,
+    "cacheRead": 122104,
+    "cacheWrite": 15579,
+    "refused": 0
+   },
+   "writerMaxAsked": [
+    64000,
+    64000,
+    64000,
+    64000
+   ],
+   "bookkeeperMaxAsked": [
+    64000
+   ]
   }
  ]
 }
