@@ -10,6 +10,7 @@ import type { ShadowState } from "../shadow.ts";
 import { dietBookkeeperTools, toolsetOf } from "./tools.ts";
 import { FOLD_KEY, foldNote, foldRefusal, foldWritten, sceneClosedBy } from "./history.ts";
 import { handlesOf, handleWrites, resolveHandles, withHandles } from "./handles.ts";
+import { SCENE_BASE_KEY } from "./scene-base.ts";
 
 /** The writer's toolset this turn (null: the merged page's). */
 export function dietWriterToolset(context: DmLoopContext) {
@@ -53,8 +54,10 @@ export function dietIntercept(input: { context: DmLoopContext; phase: "writer" |
   return null;
 }
 
-/** At the turn's end: the handles the page used, with this turn's new records numbered, kept in the record. */
+/** At the turn's end: the handles the page used, with this turn's new records numbered, kept in the record; and the scene's
+ * baseline, when this turn opened a scene (MERGE_ROUND_4 Part 2 item 3: the next turn's scene tier is this turn's). */
 export function dietAfterTurn(context: DmLoopContext, shadow: ShadowState, source: RuntimeSource) {
+  if (context.diet?.sceneBase) shadow.setPrivate("fact", SCENE_BASE_KEY, context.diet.sceneBase);
   if (!context.diet?.handles) return;
   const after = handlesOf({ snapshot: shadow.snapshot, runtime: shadow.runtime, privateState: source.privateState });
   for (const write of handleWrites(after, source.privateState)) shadow.setPrivate("fact", write.key, write.value);

@@ -52,9 +52,16 @@ test("diet flags: absent keys read as the default; each page variant; the option
   assert.throws(() => parseDmOptionsPatch({ dietPage: "P7" }), /dietPage/);
 });
 
-test("the default layer (L1): twelve words a line or fewer, the campaign's language named, D′ fix 2's order line word for word", () => {
-  assert.equal(dietOf({}).layer, "L1");
+// MERGE_ROUND_4 Part 2 items 1–2 (the owner, 12-11): L0 is the default layer and the default page keeps every tool; L1 stays
+// selectable (`dietLayer: "L1"`) and its lines are pinned below as before.
+test("the default layer is L0 and the default page keeps every tool; L1 (selectable): twelve words a line or fewer, the campaign's language named, D′ fix 2's order line word for word", () => {
+  assert.equal(dietOf({}).layer, "L0");
   assert.equal(DIET_DEFAULT_PAGE, "P6");
+  assert.equal(dietOf({}).tools, false, "the default page: every tool on the list (dietTools false)");
+  assert.equal(dietOf({ dietTools: true }).tools, true, "dietTools: true turns the situational tools back on");
+  assert.equal(dietOf({ dietPage: "P6" }).tools, true, "a named page variant is the variant as measured");
+  assert.equal(dietOf({ dietLayer: "L1" }).layer, "L1", "L1 stays selectable");
+  assert.deepEqual({ ...dietOf({}), tools: true }, { ...PAGE_VARIANTS.P6, page: "P6", layer: "L0" }, "otherwise the default page is P6");
   const words = (line) => line.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
   for (const line of [...DIET_LINES_EN, ...DIET_LINES_RU]) assert.ok(words(line) <= 12, `${words(line)} words: ${line}`);
   assert.ok(dietLayerText("L1", false, "English").startsWith("Write plain English"));

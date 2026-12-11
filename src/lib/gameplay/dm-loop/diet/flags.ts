@@ -24,9 +24,16 @@ export const PAGE_VARIANTS: Readonly<Record<DietPage, Readonly<Record<DietFlag, 
   P5: { ...NONE, tools: true },
   P6: { facts: true, twoPages: true, canonPages: true, presence: true, history: true, tools: true, sceneCache: true, handles: true },
 });
-/** Part C's winner (docs/runs/dm-prompt-diet-1-report.md): the page and the layer a campaign gets unless its options say otherwise. */
+/** Part C's winner (docs/runs/dm-prompt-diet-1-report.md): the page and the layer a campaign gets unless its options say otherwise.
+ * MERGE_ROUND_4 Part 2 item 1 (the owner, 12-11): L0 is the default layer — the maniac's fifteen turns on L0 scored form
+ * 5.60, fragments 0.20 a turn, dialect 0 (CHAOS_RUN_1); L1 stays selectable (`dietLayer: "L1"`). */
 export const DIET_DEFAULT_PAGE: DietPage = "P6";
-export const DIET_DEFAULT_LAYER: DietLayer = "L1";
+export const DIET_DEFAULT_LAYER: DietLayer = "L0";
+/** MERGE_ROUND_4 Part 2 item 2 (the owner, 12-11): the default page keeps every tool on the list (`dietTools: false`) — a
+ * change in the tool list clears the provider's cache (+$0.22–0.28 a turn, measured twice in DM_PROMPT_DIET_1) against
+ * ≈ $0.003 a turn for keeping every tool. Applied over the default page only: a campaign that names a page variant
+ * (`dietPage`) gets the variant as measured, and `dietTools: true` turns the situational tools back on. */
+export const DIET_DEFAULT_OVERRIDES: Readonly<Partial<Record<DietFlag, boolean>>> = Object.freeze({ tools: false });
 
 /** The option keys of the diet (`dietPage`, `dietLayer`, `dietFacts` …) with their allowed values, for options.ts. */
 export const DIET_OPTION_VALUES = {
@@ -44,7 +51,7 @@ export function dietOf(options: unknown): Diet {
   const stored = options && typeof options === "object" && !Array.isArray(options) ? options as Record<string, unknown> : {};
   const page = (DIET_PAGES as readonly unknown[]).includes(stored.dietPage) ? stored.dietPage as DietPage : DIET_DEFAULT_PAGE;
   const layer = (DIET_LAYERS as readonly unknown[]).includes(stored.dietLayer) ? stored.dietLayer as DietLayer : DIET_DEFAULT_LAYER;
-  const flags = { ...PAGE_VARIANTS[page] } as Record<DietFlag, boolean>;
+  const flags = { ...PAGE_VARIANTS[page], ...(stored.dietPage === undefined || !(DIET_PAGES as readonly unknown[]).includes(stored.dietPage) ? DIET_DEFAULT_OVERRIDES : {}) } as Record<DietFlag, boolean>;
   for (const flag of DIET_FLAGS) if (typeof stored[KEY[flag]] === "boolean") flags[flag] = stored[KEY[flag]] as boolean;
   return { ...flags, page, layer };
 }

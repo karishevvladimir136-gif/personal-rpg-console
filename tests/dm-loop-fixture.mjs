@@ -28,7 +28,7 @@ export async function loopCampaign(options = {}) {
   // default (`instructions: null`) or for "ru"; a choice saved in the campaign's DM settings still wins, as in the app.
   const instructions = options.instructions === undefined ? (options.language === "ru" ? "en" : null) : options.instructions;
   // MERGE_ROUND_2 decision 1: the lean layer is the default; a test of the older voice layer asks for it (`legacyVoiceLayer`).
-  // DM_PROMPT_DIET_1: the split's writer gets the diet's page by default (P6, L1); a test of the page as it was asks for
+  // DM_PROMPT_DIET_1: the split's writer gets the diet's page by default (P6, L0 since MERGE_ROUND_4); a test of the page as it was asks for
   // it (`diet: "P0"` pins dietPage P0 and dietLayer L0 under the stored options, like `instructions`).
   return attachLoop(f, { instructions, ...(options.legacyVoiceLayer ? { legacyVoiceLayer: true } : {}), ...(options.diet ? { diet: options.diet } : {}) });
 }

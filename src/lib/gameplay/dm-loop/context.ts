@@ -21,7 +21,7 @@
 // counts of characters; what a budget drops is reported, never lost silently.
 //
 // THE PAGE RULE (DM_PROMPT_DIET_1; whole text in docs/CLOUD.md «The DM's page»). The split's writer gets the diet's
-// page by default (diet/flags.ts: page P6, layer L1; `dietPage`, `dietLayer` and the `diet*` flags in the DM options
+// page by default (diet/flags.ts: page P6, layer L0, every tool on the list — MERGE_ROUND_4 Part 2; `dietPage`, `dietLayer` and the `diet*` flags in the DM options
 // override it), in four tiers by life: campaign (1h: how to DM, the layer, the world, the canon as a page digest),
 // session (1h: recaps, notebook, likes), scene (5m: party, people by presence ≤ 8,000 tokens, journal, plans, ledger),
 // turn (no mark: this session's scene folds, the current and previous scene verbatim ≤ 12,000 tokens, the live blocks,
@@ -57,6 +57,7 @@ import { dietLayerText } from "./diet/layer.ts";
 import { handlesOf, withHandles, HANDLES_PREFIX, type Handles } from "./diet/handles.ts";
 import { dietWriterTools } from "./diet/tools.ts";
 import { dietPage, partyStatus } from "./diet/page.ts";
+import { sceneBase, sceneSplit, SCENE_BASE_KEY, type SceneSplit } from "./diet/scene-base.ts";
 
 /** Polish 3 §7: the cards chosen for a turn, as one block of the volatile tail (empty when none). */
 export function craftCardsBlock(cards: ContextCard[]): string {
@@ -325,10 +326,30 @@ const companySubtitle = (source: RuntimeSource) => companyOn(source.dmOptions) &
   row.name === source.snapshot.campaign.subtitle && isPlayerCharacter(row, source.runtime.configuration?.controlledEntityIds ?? [], true));
 /** A person's place in a company table's order (the player characters first, by the round); 0 for all at any other. */
 const seatRank = (order: readonly string[] | null, id: string) => { if (!order) return 0; const at = order.indexOf(id); return at < 0 ? order.length : at; };
+/** MERGE_ROUND_4 Part 2 item 3: the turn tier's people — those changed since the scene opened, come into it, or named by the
+ * player's line — and the counts of the tics the scene tier's people sounded lately (they change with every narration). */
+function sceneMoves(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence, split: SceneSplit, ru: boolean): string {
+  const title = ru ? "Люди, изменившиеся или вошедшие с начала сцены (их нынешний вид; он главнее записи выше)" : "People changed or come in since the scene opened (as they are now; this wins over the entry above)";
+  const codex = codexOfPeople(source, input, models, presence, false, { keep: split.turnKeeps, title }).text;
+  const modelsText = peopleModels(source, input, models, presence, false, { keep: split.turnKeeps, title: `${title} — models:`,
+    statKeep: (id) => split.turnKeeps(id) && !split.sceneKeeps(id) }).text;
+  const tics = [...models.values()].filter((model) => split.frozen.tierOf(model.actorId) === "scene" && split.sceneKeeps(model.actorId)).map((model) => {
+    const uses = recentSignatureUses(source.snapshot.scenes, model);
+    const name = source.snapshot.entities.find((row) => row.id === model.actorId)?.name;
+    return name && Object.keys(uses).length ? `- ${name}: ${Object.entries(uses).map(([phrase, n]) => `«${phrase}» ×${n}`).join(", ")}` : "";
+  }).filter(Boolean);
+  const names = (ids: readonly string[]) => ids.map((id) => source.snapshot.entities.find((row) => row.id === id)?.name).filter(Boolean).join(", ");
+  return [codex, modelsText, tics.length ? `${ru ? "Звучало в последних сценах (разнообразь; присказка не чаще раза за сцену)" : "Sounded in the last scenes (vary; a tic once a scene at most)"}:\n${tics.join("\n")}` : "",
+    split.left.length ? `${ru ? "Ушли из сцены с её начала" : "Left the scene since it opened"}: ${names(split.left)}.` : ""].filter(Boolean).join("\n\n");
+}
+
 /** The session tail's Character Models (polish item 8): people present in the
  * scene get their full model, people mentioned or relevant the core, the rest
  * one line — while the models budget lasts. */
-function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence | null = null, others = true): Budgeted {
+/** MERGE_ROUND_4 Part 2 item 3: `keep` lists only some people (the scene tier's unchanged, the turn tier's moved); `tics`
+ * false leaves the per-turn «sounded in the last scenes» counts out (they go to the turn tier, `ticLines`). */
+type PeopleCut = { keep?: (id: string) => boolean; tics?: boolean; title?: string; statKeep?: (id: string) => boolean };
+function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence | null = null, others = true, cut: PeopleCut = {}): Budgeted {
   const { snapshot, runtime } = source;
   const present = new Set(runtime.configuration?.presentEntityIds ?? []);
   const controlled = new Set(runtime.configuration?.controlledEntityIds ?? []);
@@ -346,23 +367,23 @@ function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, p
       : present.has(row.id) || controlled.has(row.id) || row.id === input.companionId ? "present"
       : mentioned || !!profileOf(row).important || distance(row.id) === 1 ? "relevant" : "other";
     return { row, model, tier, rank: tier === "present" ? 0 : tier === "relevant" ? 1 : 2 };
-  }).filter((entry): entry is NonNullable<typeof entry> => entry !== null && (others || entry.tier !== "other"))
+  }).filter((entry): entry is NonNullable<typeof entry> => entry !== null && (others || entry.tier !== "other") && (!cut.keep || cut.keep(entry.row.id)))
     .sort((a, b) => a.rank - b.rank || seatRank(order, a.row.id) - seatRank(order, b.row.id) || a.row.name.localeCompare(b.row.name));
-  const signatureLine = (model: CharacterModel) => { const uses = recentSignatureUses(snapshot.scenes, model); return Object.keys(uses).length
+  const signatureLine = (model: CharacterModel) => { if (cut.tics === false) return ""; const uses = recentSignatureUses(snapshot.scenes, model); return Object.keys(uses).length
     ? ` — sounded in the last scenes: ${Object.entries(uses).map(([phrase, n]) => `«${phrase}» ×${n}`).join(", ")} (vary; a tic once a scene at most)` : ""; };
   // Findings S3 §6: a person in the scene brings their voice block, in their card (and a present person without a model, the block alone).
   const voices = innerVoices(source.privateState);
   const voiceOf = (row: Entity) => { const text = innerVoiceFor(row, voices); return text ? `\n  ${innerVoiceLine(text)}` : ""; };
   const unmodelled = (order ? inCompanyOrder(snapshot.entities, (row) => row.id, order) : snapshot.entities).filter((row) => (row.kind === "npc" || row.kind === "companion") && !models.has(row.id) &&
-    (present.has(row.id) || controlled.has(row.id) || row.id === input.companionId) && innerVoiceFor(row, voices))
+    (present.has(row.id) || controlled.has(row.id) || row.id === input.companionId) && innerVoiceFor(row, voices) && (!cut.keep || cut.keep(row.id)))
     .map((row) => ({ label: row.name, text: `- ${row.name} (${row.id}, in the scene)${voiceOf(row)}` }));
   const entries = [...rows.map(({ row, model, tier }) => tier === "present"
     ? { label: row.name, text: `- ${row.name} (${row.id}, in the scene) — model: ${modelText(snapshot, model, characterSpeechOff(source))}${signatureLine(model)}${voiceOf(row)}` }
     : tier === "relevant" ? { label: row.name, text: `- ${row.name} (${row.id}) — core: ${modelCore(source, model)}` }
       : { label: row.name, text: `- ${row.name} (${row.id}): ${clipChars(model.current.goal ?? model.identity.wants[0] ?? model.identity.observableVoice, 160)}` }), ...unmodelled];
-  const budgeted = withinBudget(entries, presence ? PRESENCE_MODELS : memoryBudgets(source).models, "Character Models (private; full for people in the scene, the core for people mentioned or relevant, one line for the rest; identity is fixed, current state and episodes evolve with note_character):");
+  const budgeted = withinBudget(entries, presence ? PRESENCE_MODELS : memoryBudgets(source).models, cut.title ?? "Character Models (private; full for people in the scene, the core for people mentioned or relevant, one line for the rest; identity is fixed, current state and episodes evolve with note_character):");
   const statblocks = Object.entries((source.privateState.npc as JsonObject | undefined) ?? {})
-    .filter(([key, value]) => key.startsWith("statblock_") && typeof value === "string")
+    .filter(([key, value]) => key.startsWith("statblock_") && typeof value === "string" && (!(cut.statKeep ?? cut.keep) || (cut.statKeep ?? cut.keep)!(key.slice("statblock_".length))))
     .map(([key, value]) => { const actor = snapshot.entities.find((row) => row.id === key.slice("statblock_".length)); return actor ? `- ${actor.name}: ${clipChars(String(value), 600)}` : null; })
     .filter(Boolean);
   if (statblocks.length) budgeted.text += `${budgeted.text ? "\n" : ""}Stat blocks (private):\n${statblocks.join("\n")}`;
@@ -372,7 +393,7 @@ function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, p
 /** The codex of people (stable within a session): identity, relation, faction,
  * home, importance — important first, then by relationship distance; never a
  * model (those are the tail's, by presence). */
-function codexOfPeople(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence | null = null, others = true): Budgeted {
+function codexOfPeople(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence | null = null, others = true, cut: PeopleCut = {}): Budgeted {
   const { snapshot, runtime } = source;
   const controlled = new Set(runtime.configuration?.controlledEntityIds ?? []);
   const people = snapshot.entities.filter((row) => (row.kind === "npc" || row.kind === "companion") && !controlled.has(row.id));
@@ -390,7 +411,7 @@ function codexOfPeople(source: RuntimeSource, input: TurnInput, models: Models, 
   if (presence) {
     const rank = { scene: 0, session: 1, other: 2 } as const;
     // P1: the writer's scene packet leaves everyone else to the bookkeeper's page (no line at all).
-    const tiered = rows.map((entry) => ({ ...entry, tier: presence.tierOf(entry.row.id) })).filter((entry) => others || entry.tier !== "other").sort((a, b) => rank[a.tier] - rank[b.tier]);
+    const tiered = rows.map((entry) => ({ ...entry, tier: presence.tierOf(entry.row.id) })).filter((entry) => (others || entry.tier !== "other") && (!cut.keep || cut.keep(entry.row.id))).sort((a, b) => rank[a.tier] - rank[b.tier]);
     const lines = tiered.map(({ row, profile, tier }) => {
       const faction = profile.factionId ? snapshot.entities.find((e) => e.id === profile.factionId)?.name ?? null : null;
       if (tier === "scene") {
@@ -401,7 +422,7 @@ function codexOfPeople(source: RuntimeSource, input: TurnInput, models: Models, 
       if (tier === "session") return { label: row.name, text: `- ${row.name} (${row.id}${faction ? `, ${faction}` : ""}${profile.relation?.group ? `, ${profile.relation.group}` : ""}): ${clipChars(row.details, 140)}` };
       return { label: row.name, text: `- ${row.name} (${row.id}${faction ? `, ${faction}` : ""})` };
     });
-    const kept = withinBudget(lines, PRESENCE_CODEX, "Codex of people (in the scene whole, named this session in short, everyone else one line; their private Character Models are in the session tail):");
+    const kept = withinBudget(lines, PRESENCE_CODEX, cut.title ? `${cut.title} — codex:` : "Codex of people (in the scene whole, named this session in short, everyone else one line; their private Character Models are in the session tail):");
     if (kept.dropped.length) kept.text += `\n${kept.dropped.length} more people are in the records (refer to them by their exact name).`;
     return kept;
   }
@@ -484,7 +505,7 @@ function pinnedFacts(source: RuntimeSource): Budgeted {
 
 const RESERVED_FACTS = new Set(["notebook", "notebook_session", "ledger", "variety", "metrics", "depth_state", TIME_CHECK_KEY, HIDDEN_LAYER_KEY, TURN_CARD_KEY]);
 // Findings S3 §6: a person's voice block travels in their card (peopleModels), never in the general notes.
-const serverKept = (_kind: string, key: string) => isLevelingKey(key) || key.startsWith("world_") || key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key) || key.startsWith(FOLD_PREFIX) || key.startsWith(HANDLES_PREFIX);
+const serverKept = (_kind: string, key: string) => isLevelingKey(key) || key.startsWith("world_") || key.startsWith("act_") || key.startsWith("quest_reward_") || key.startsWith("paid_grant_") || key.startsWith("holding_") || key.startsWith("plan_") || RESERVED_FACTS.has(key) || isInnerVoiceKey(key) || isContentKey(key) || key.startsWith(FOLD_PREFIX) || key.startsWith(HANDLES_PREFIX) || key === SCENE_BASE_KEY;
 /** Fix run B1/B2: the owner's secrets and the hidden layer head the private notes and are never budget-dropped; the
  * notes follow in priority order (open clocks and consequences, open facts newest first, closed ones last) with their
  * validity, so a budget drops the closed notes first. */
@@ -799,7 +820,9 @@ export type DmLoopContext = {
   memoryQuery: string;
   /** DM_PROMPT_DIET_1 Part D: the writer's diet (absent on the single loop's page): its switches, the handles of the page,
    * the writer's tools this turn (null: as they were) and the bookkeeper's added lines (the fold's). */
-  diet?: { settings: Diet; handles: Handles | null; writerTools: string[] | null; bookkeeperLines: string };
+  diet?: { settings: Diet; handles: Handles | null; writerTools: string[] | null; bookkeeperLines: string;
+    /** MERGE_ROUND_4 Part 2 item 3: the scene's baseline to store at the turn's end (null: the stored one is this scene's). */
+    sceneBase?: string | null };
 };
 
 /** Explicit memory queries, built before retrieval without a model call: the
@@ -994,21 +1017,33 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     craft: { selected: selectedCards, library: craft?.library ?? [] }, user, cachedPrefixBytes,
     totalBytes: cachedPrefixBytes + bytes(writerTail) + bytes(writerNow) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
   // DM_PROMPT_DIET_1 item 3 (and P1): the writer's page from its own list, in the cache order campaign → session → scene → turn.
+  let sceneBaseValue: string | null = null;
   if (diet.sceneCache || diet.twoPages) {
     const guideLine = guideText ? `DM guide (owner's standing guidance for this campaign):\n${guideText}` : "";
     const writerWorld = diet.twoPages
       ? [`Campaign: ${snapshot.campaign.title}${snapshot.campaign.subtitle && !companySubtitle(source) ? ` — ${snapshot.campaign.subtitle}` : ""}.`, guideLine,
         diet.canonPages ? canonText.text : "", rollMode(source)].filter(Boolean).join("\n\n")
       : world.replace(likesText ? `${likesText}\n\n` : "\u0000", "");
+    // MERGE_ROUND_4 Part 2 item 3: on the two pages the scene tier is the scene as it opened (the baseline, scene-base.ts);
+    // what a turn rewrites — the party's wounds and things, the open journal, the secrets, the seeds, the plans, the ledger,
+    // the people changed or come in, the tic counts — is the turn tier's, so the scene tier is read from the cache.
+    const based = diet.twoPages && presence ? sceneBase(source, presence) : null;
+    const split = based && presence ? sceneSplit(source, based.base, presence) : null;
+    sceneBaseValue = based?.write ?? null;
     const paged = dietPage({ diet, ru, howToDm, world: writerWorld,
       session: [named.recaps.text, named.notebook.text, likesText, volatile.playerLikes.text],
-      scene: diet.twoPages
+      scene: split
+        ? [named.party.text, codexOfPeople(source, input, models, split.frozen, false, { keep: split.sceneKeeps }).text,
+          peopleModels(source, input, models, split.frozen, false, { keep: split.sceneKeeps, tics: false }).text, named.factions.text, named.journalStable.text, named.pins.text, named.adventure.text]
+        : diet.twoPages
         ? [named.party.text, partyStatus(source), codexOfPeople(source, input, models, presence, false).text, peopleModels(source, input, models, presence, false).text, named.factions.text, named.journalStable.text, volatile.journalOpen.text, named.pins.text,
           volatile.secrets.text, volatile.content.text, volatile.plans.text, named.adventure.text, volatile.ledger.text]
         : [named.party.text, writerCodex.text, named.factions.text, named.journalStable.text, named.pins.text, named.adventure.text, writerModels.text,
           volatile.journalOpen.text, volatile.secrets.text, volatile.content.text, volatile.plans.text, volatile.ledger.text],
       history: history.blocks,
-      turn: [volatile.tableNotes.text, volatile.battlefield.text, volatile.fight.text, volatile.dungeon.text, volatile.loot.text, volatile.leveling.text, cardsText, timeLine,
+      turn: [...(split && presence ? [partyStatus(source), sceneMoves(source, input, models, presence, split, ru), volatile.journalOpen.text, volatile.secrets.text,
+        volatile.content.text, volatile.plans.text, volatile.ledger.text] : []),
+        volatile.tableNotes.text, volatile.battlefield.text, volatile.fight.text, volatile.dungeon.text, volatile.loot.text, volatile.leveling.text, cardsText, timeLine,
         retrieved.text, diet.twoPages ? "" : writerState.text, clock, content, speech, reminder, card, facts] });
     built = { ...built, system: paged.system, layers: paged.layers.length === paged.system.length ? paged.layers : built.layers,
       cachedPrefixBytes: paged.system.filter((block) => block.cache).reduce((sum, block) => sum + bytes(block.text), 0) };
@@ -1021,7 +1056,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
       living: withHandles(built.parts.living, handles), tail: withHandles(built.parts.tail, handles), tailBase: withHandles(built.parts.tailBase, handles),
       now: withHandles(built.parts.now, handles), card: withHandles(built.parts.card, handles) } };
   if (role === "writer") built.diet = { settings: diet, handles, writerTools: dietWriterTools(source, diet),
-    bookkeeperLines: diet.history ? (ru ? FOLD_LINE_RU : FOLD_LINE_EN) : "" };
+    bookkeeperLines: diet.history ? (ru ? FOLD_LINE_RU : FOLD_LINE_EN) : "", sceneBase: sceneBaseValue };
   return ru ? localizedContext(built) : built;
 }
 

@@ -55,10 +55,20 @@ test("item 9: on the owner's split the writer has the two lines (the playtest ra
       bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: bookkeeper } };
     const result = await runTwoPassTurn(await c.input(TURN_19), deps);
     assert.equal(result.status, "committed", JSON.stringify(c.errors));
-    // DM_PROMPT_DIET_1: the default layer (L1) carries the two lines short, a line each (twelve words or fewer); the
-    // lean layer's long form stands on the page as it was (L0)
-    const page = systemText(writer.requests[0]);
+    // MERGE_ROUND_4 Part 2 item 1: the default layer is L0 again — the lean layer's long form on the writer's page.
+    assert.ok(systemText(writer.requests[0]).includes(PLAYER_LINES_EN), "L0 (the default): the lean layer's two lines");
+    // DM_PROMPT_DIET_1: L1 (selectable) carries the two lines short, a line each (twelve words or fewer).
+    const current = await c.settings.read();
+    await c.settings.save({ expectedRevision: current.revision, runtime: current.runtime, dmTurn: current.dmTurn, depth: current.depth, split: current.split,
+      limits: current.limits, options: { ...(current.options ?? {}), dietLayer: "L1" } });
+    const writerL1 = createScriptedDmModel([{ text: "The whole road, then.\n\n<ledger>\ntime: 1 minute\n</ledger>" }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
+    const bookkeeperL1 = createScriptedDmModel([{ text: "", toolCalls: [finish] }], { providerId: "anthropic", modelId: "claude-opus-5-5" });
+    const baseL1 = await c.deps(writerL1, { rollCheck: noCheck });
+    const again = await runTwoPassTurn(await c.input(TURN_19), { ...baseL1, pin: async (claim) => ({ ...(await baseL1.pin(claim)), providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high" }),
+      bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: bookkeeperL1 } });
+    assert.equal(again.status, "committed", JSON.stringify(c.errors));
+    const page = systemText(writerL1.requests[0]);
     for (const line of ["Ask first before a long move or one against the hero's word.", "An empty or garbled turn: ask, do not wait.", "Speak to the hero as «you», throughout."])
-      assert.ok(page.includes(line), `the writer's instructions carry «${line}»`);
+      assert.ok(page.includes(line), `L1: the writer's instructions carry «${line}»`);
   } finally { await c.f.db.close(); }
 });

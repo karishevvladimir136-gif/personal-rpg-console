@@ -1,0 +1,53 @@
+{
+ "root": "(checkout)",
+ "rows": [
+  {
+   "turn": 1,
+   "scene": 355,
+   "sceneChanged": null,
+   "turnTier": 655,
+   "write": 8032,
+   "read": 0
+  },
+  {
+   "turn": 2,
+   "scene": 355,
+   "sceneChanged": false,
+   "turnTier": 201,
+   "write": 0,
+   "read": 8032
+  },
+  {
+   "turn": 3,
+   "scene": 355,
+   "sceneChanged": false,
+   "turnTier": 1266,
+   "write": 0,
+   "read": 8032
+  },
+  {
+   "turn": 4,
+   "scene": 326,
+   "sceneChanged": true,
+   "turnTier": 1227,
+   "write": 326,
+   "read": 7677
+  },
+  {
+   "turn": 5,
+   "scene": 326,
+   "sceneChanged": false,
+   "turnTier": 1429,
+   "write": 0,
+   "read": 8003
+  },
+  {
+   "turn": 6,
+   "scene": 326,
+   "sceneChanged": false,
+   "turnTier": 1097,
+   "write": 0,
+   "read": 8003
+  }
+ ]
+}
