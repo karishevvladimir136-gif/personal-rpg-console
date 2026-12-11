@@ -40,6 +40,7 @@ import { attackRuling, damageRuling, rulesOnByDefault, rulesText, type AppliedRu
 import { conditionsText } from "../../live2d/battle/words.ts";
 import { deriveSheet5e, endsAtOwnTurn, isFifthEdition } from "../../live2d/battle/rules-5e.ts";
 import { darknessRuling } from "../../live2d/battle/light-5e.ts";
+import { hostileSides, takesTurn, threatens } from "../../live2d/battle/acting.ts";
 import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { namesThread, sameSubject, subjectWords } from "../journal-subject.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
@@ -2390,6 +2391,8 @@ type FightAttackResult = { value: JsonObject; summary: string; check: RecordedCh
 
 /** One attack in the open fight, resolved on the server: distance and cover measured, the rules module applied and named, the
  * hit points taken (a foe's mirror and record, a party member's record), the log line written, the attacker's action spent. */
+/** MERGE_ROUND_4 item 8: the checks of a turn kept free for the party's own rolls when foes' attacks take cards. */
+const FOE_CARD_RESERVE = 3;
 function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, field: Field, fighters: BattleFighter[], a: FightSide, t: FightSide, input: FightAttackInput): FightAttackResult {
   const l = ctx.language;
   const active = fight.active!;
@@ -2414,8 +2417,12 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
   const look = af.placement.x !== null && af.placement.y !== null && tf.placement.x !== null && tf.placement.y !== null
     ? sight(field, { x: af.placement.x, y: af.placement.y }, { x: tf.placement.x, y: tf.placement.y }) : null;
   // 5e: a hostile able to act within 5 ft of the shooter puts a ranged attack at disadvantage (the server measures it).
+  // MERGE_ROUND_4 item 6 (chaos T11): only a foe of the shooter's side who can act — never a bystander (side «other»), and
+  // never one who is incapacitated, unconscious, paralysed, petrified, stunned, dying, dead or at 0 HP (Tam lay at 0 HP
+  // beside the hero with no condition word on his fight row, and the thrown handaxe took disadvantage from him).
   const hostileAdjacent = ranged && af.placement.x !== null && af.placement.y !== null && adjacentIds(field, { x: af.placement.x, y: af.placement.y },
-    fighters.filter((f) => f.participantId !== af.participantId && f.combatant.side !== af.combatant.side && !f.combatant.conditions.some((c) => /dead|unconscious|paralysed|fled|мертв|без сознания|парализ/iu.test(c))).map((f) => ({ id: f.participantId, placement: f.placement }))).length > 0;
+    fighters.filter((f) => f.participantId !== af.participantId && hostileSides(af.combatant.side, f.combatant.side) && threatens(f, f.entityId ? shadow.entity(f.entityId)?.hp : null))
+      .map((f) => ({ id: f.participantId, placement: f.placement }))).length > 0;
   const fiction = input.fiction && input.fiction.advantage !== "normal" ? input.fiction : null;
   const ruling = field.rules ? attackRuling({ attacker: af.combatant, target: tf.combatant, feet, cover: look?.cover ?? null, ranged, hostileAdjacent, fiction })
     : { advantage: fiction?.advantage ?? "normal" as const, autoCrit: false, acBonus: 0, rules: [] as AppliedRule[], impossible: null as string | null };
@@ -2423,7 +2430,13 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
   reject(!look || look.visible, `${attacker.name} has no line of sight to ${target.name} (${look?.blockedBy?.label ?? "a wall"}).`);
   if (!ranged && feet !== null) reject(feet <= 10, `${target.name} is ${feet} ft away: out of melee reach (move first, or ranged: true).`);
   const controlled = new Set(shadow.runtime.configuration?.controlledEntityIds ?? [shadow.hero().id]);
-  const visibleCard = controlled.has(attacker.id) && count === 1 && ctx.checks.length < L.maxChecksPerTurn;
+  // MERGE_ROUND_4 item 8 (chaos T10: Orla's pike hit the hero 28 → 21, and of her nine attack rolls the player saw one
+  // card): a foe's single attack roll is a card too, the same record as the hero's (its own die, AC, verdict and damage).
+  // Not for a fighter this turn created (a check's actor must already be on record), and only while three of the turn's
+  // eight checks stay free for the party's own rolls. The dice are the same either way (one roll, or two with an edge).
+  const foeCard = !controlled.has(attacker.id) && !shadow.createdIds.has(attacker.id) && count === 1 && ctx.checks.length < L.maxChecksPerTurn - FOE_CARD_RESERVE
+    && ac! + ruling.acBonus >= 1 && ac! + ruling.acBonus <= 40 && Math.abs(input.bonus) <= 100;
+  const visibleCard = (controlled.has(attacker.id) && count === 1 && ctx.checks.length < L.maxChecksPerTurn) || foeCard;
   const results: JsonObject[] = [];
   const playerLines: string[] = [];
   let recorded: RecordedCheck | null = null;
@@ -2707,7 +2720,9 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
     reject(!cost.blocked, `${entity.name} cannot pass ${cost.blocked?.label ?? "a wall"} on that line.`, "Move around it in two steps.");
     const free = args.free === true;
     reject(free || cost.feet <= fighter.combatant.economy.moveFeet, `${entity.name} has ${fighter.combatant.economy.moveFeet} ft of movement left; that move is ${cost.feet} ft.`, "Move a shorter way, or free: true when the movement is forced.");
-    const opportunity = adjacentIds(field, from, fighters.filter((f) => f.participantId !== fighter.participantId && f.combatant.side !== fighter.combatant.side && f.combatant.economy.reaction && !f.combatant.conditions.some((c) => /dead|unconscious|paralysed|fled/.test(c))).map((f) => ({ id: f.participantId, placement: f.placement })))
+    // MERGE_ROUND_4 item 6 (chaos T14: «leaves the reach of Tam Breck», Tam at 0 HP): only a foe who can act may take it.
+    const opportunity = adjacentIds(field, from, fighters.filter((f) => f.participantId !== fighter.participantId && hostileSides(f.combatant.side, fighter.combatant.side) && f.combatant.economy.reaction
+      && threatens(f, f.entityId ? shadow.entity(f.entityId)?.hp : null)).map((f) => ({ id: f.participantId, placement: f.placement })))
       .filter((pid) => cellDistance({ x: x!, y: y! }, { x: fighters.find((f) => f.participantId === pid)!.placement.x!, y: fighters.find((f) => f.participantId === pid)!.placement.y! }) > 1)
       .map((pid) => fighters.find((f) => f.participantId === pid)!.name);
     fighter.placement = { ...fighter.placement, x: x!, y: y! };
@@ -2722,7 +2737,10 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
       null, partyIds.has(entity.id) ? player : null);
   }
   if (action === "next_turn") {
-    const alive = fighters.filter((row) => !row.combatant.withdrawn && !row.combatant.conditions.some((c) => c === "dead" || c === "fled"));
+    // MERGE_ROUND_4 item 6 (chaos T10–T15): the order is the fighters who take a turn — a foe who is down (unconscious,
+    // dying, dead, at 0 HP) and a bystander (side «other») are skipped, where they stood «to act» every round before.
+    // A party member who is down keeps their turn: a dying hero or companion rolls the death saves on it (5e).
+    const alive = fighters.filter((row) => takesTurn(row, row.entityId ? shadow.entity(row.entityId)?.hp : null));
     reject(alive.length > 0, "Nobody is left to act.");
     const current = fighters.find((row) => row.participantId === field.activeParticipantId) ?? fighters.find((row) => row.combatant.active) ?? null;
     // Fix S3-pre B-2: after an ambush's opening (turn 0 of round 1) the order starts at its top, in the same round.

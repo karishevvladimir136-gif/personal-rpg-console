@@ -9,6 +9,7 @@ import { appendToComposerDraft, draftStorage } from "@/lib/ui/composer-draft";
 import { anchorFor } from "@/lib/visual-frame/pictures";
 import { battleMapOf, type Live2dBoard } from "@/lib/live2d/contracts";
 import { fightCard } from "@/lib/live2d/battle/battlefield";
+import { takesTurn } from "@/lib/live2d/battle/acting";
 import { usePictures } from "../../registry/live-frames";
 import { useChrome, type CampaignScreenId } from "../../registry/shell";
 import { registry as r, useCopy } from "../../registry/primitives";
@@ -110,7 +111,9 @@ export function BattleScreen({ snapshot, play, board, images, preview = false, o
         {back}{textLink}
       </div>
       <div className={s.ribbon} role="group" aria-label={c("Порядок хода", "Initiative order")}>
-        {fighters.map((row) => {
+        {/* MERGE_ROUND_4 item 6 (chaos T11: «Ivo and Orla only»): the ribbon is the turn order — only the fighters who
+            take a turn; a downed foe and a bystander (side «other») stay on the map, not here. */}
+        {fighters.filter((row) => takesTurn(row, hpOf(row, snapshot)?.current ?? null)).map((row) => {
           const hp = hpOf(row, snapshot);
           const down = row.combatant.conditions.some((word) => /dead|unconscious|без сознания|мертв|fled|бежал/iu.test(word)) || (hp !== null && hp.current <= 0);
           const url = portraitUrl(row.entityId);

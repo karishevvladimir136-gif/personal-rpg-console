@@ -141,7 +141,10 @@ test("part 1: a bare attack in the fight is refused with the fix; an enemy's att
     assert.equal(other.result.ok, true, "a roll that is not an attack keeps the plain path");
     assert.equal(other.result.value.resolvedBy, undefined);
     assert.equal(enemy.result.value.resolvedBy, "fight");
-    assert.equal(enemy.result.check, null, "an enemy's attack has no card");
+    // MERGE_ROUND_4 item 8 (CHAOS_RUN_1 T10: Orla's hit on the hero had no card): an enemy's attack has its own card —
+    // shown, never the player's to roll (resolved as it is recorded: tests/merge-round-4-fight-turns.test.mjs)
+    assert.ok(enemy.result.check && enemy.result.check.actorId !== c.hero && enemy.result.check.kind === "attack", "an enemy's attack has its own card");
+    assert.deepEqual([enemy.result.check.dice, enemy.result.check.success], [[5], false]);
     assert.equal(enemy.result.value.attacks[0].hit, false, "5 + 3 against the hero's AC");
     assert.match(enemy.result.player, /^Пузо → .*: 8 против КД \d+ · промах/, "the player sees the enemy's numbers, as with the single DM's combat attack");
     assert.equal(again.result.value.resolvedBy, "fight");

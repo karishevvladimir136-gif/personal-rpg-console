@@ -18,6 +18,15 @@ export type OutcomeCard = {
   title: string;
   /** An attack's target and weapon also name its subject. */
   extra?: string[];
+  /** MERGE_ROUND_4 item 8: an attack card's own blow — its «Outcome:» line is the first sentence after it that tells this
+   * blow (never another fighter's sentence: chaos T5 put Orla's step back on the hero's card); none: no line. */
+  blow?: (sentence: string) => boolean;
+  /** MERGE_ROUND_4 item 8: a card the player does not roll (a foe's attack): its line when told, never the «not told»
+   * interface line and never a retry. */
+  quiet?: boolean;
+  /** MERGE_ROUND_4 item 7: the killing blow's card — its outcome is asked of the player («How do you want to do this?»),
+   * not told: never a retry, never the «not told» line, no line. */
+  asked?: boolean;
 };
 export type OutcomeVerdict = {
   checkId: string;
@@ -26,6 +35,8 @@ export type OutcomeVerdict = {
   last: boolean;
   /** The first sentence after the card (the card's «Outcome:» line), when the outcome is told. */
   sentence: string | null;
+  /** MERGE_ROUND_4 item 8: the card's `quiet`. */
+  quiet?: boolean;
 };
 
 // ---- out-of-game notes ----
@@ -173,9 +184,11 @@ export function outcomeVerdicts(text: string, cards: readonly OutcomeCard[], lan
   const prose = blanked(text);
   const outcome = language === "ru" ? OUTCOME_RU : OUTCOME_EN;
   return cards.map((card) => {
+    if (card.asked) return { checkId: card.checkId, told: true, last: false, sentence: null, ...(card.quiet ? { quiet: true } : {}) };
     const after = card.at >= 0 && card.at < prose.length ? prose.slice(card.at) : "";
     const sentences = sentencesOf(after);
-    if (!sentences.length) return { checkId: card.checkId, told: false, last: true, sentence: null };
+    const quiet = card.quiet ? { quiet: true } : {};
+    if (!sentences.length) return { checkId: card.checkId, told: false, last: true, sentence: null, ...quiet };
     const stems = subjectStems(card.title, card.extra ?? []);
     const names = (sentence: string) => {
       const lower = sentence.toLocaleLowerCase();
@@ -183,7 +196,10 @@ export function outcomeVerdicts(text: string, cards: readonly OutcomeCard[], lan
     };
     // the card's «Outcome:» line is the first sentence after it that tells (a companion's aside before it is not the outcome)
     const first = sentences.find((sentence) => names(sentence) || outcome.test(sentence)) ?? null;
-    return { checkId: card.checkId, told: !!first, last: false, sentence: first && (first.length > 220 ? `${first.slice(0, 217).replace(/\s+\S*$/u, "")}…` : first) };
+    // MERGE_ROUND_4 item 8: an attack card's line is its own blow's sentence (the verdict, which the retry reads, stays)
+    const line = card.blow ? sentences.find((sentence) => card.blow!(sentence)) ?? null : first;
+    const told = !!first || (!!card.quiet && !!line);
+    return { checkId: card.checkId, told, last: false, sentence: line && (line.length > 220 ? `${line.slice(0, 217).replace(/\s+\S*$/u, "")}…` : line), ...quiet };
   });
 }
 

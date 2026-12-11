@@ -23,7 +23,7 @@ import { inSightOf, settleInSight } from "../../things-in-sight.ts";
 import type { JsonObject as JsonObjectValue, PublicTurn, ResumeInput, TurnInput } from "../../contracts.ts";
 import type { RecordedCheck, RuntimeSource, TurnClaim } from "../../server-contracts.ts";
 import { withUnifiedMemory } from "../../../memory/unified-context.ts";
-import { isDisplayedCheck, recordServerRoll, stableGameplayId, withNatural } from "../../dice.ts";
+import { isDisplayedCheck, isShownCheck, recordServerRoll, stableGameplayId, withNatural } from "../../dice.ts";
 import { requireClaimTimeline, requireTurnTimeline } from "../../timeline.ts";
 import { requireRule, safeTurnFailure, TurnError } from "../../turn-errors.ts";
 import { DmError } from "../../dm-errors.ts";
@@ -346,6 +346,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           const check = executed.result.check;
           if (pausesForPlayer(source, check)) pause = true;
           if (isDisplayedCheck(source, check)) outcomePending = true;
+          // MERGE_ROUND_4 item 8: a foe's attack card is shown, never the player's to roll — resolved as it is recorded (it
+          // never waits at a pause, never takes a reroll)
+          else if (isShownCheck(source, check)) diagnostic({ kind: "checks_resolved", ids: [check.id] });
         }
         if ("meta" in executed && executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
         // The writer's ask ends the story, not the turn: the bookkeeper still records it and closes it.
@@ -754,7 +757,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     if (moved) narration = offTable.text;
     if (narration.length > L.maxNarrationChars) narration = `${narration.slice(0, L.maxNarrationChars - 1)}…`;
     // FIX_PLAY_1 Part 1: each told card's «Outcome:» line, each untold one's interface line, each ruling's three lines.
-    const cardLines = cardLinesOf(outcomeVerdicts(loop.text, outcomeCardsOf(source, loop, checkpoint.checks).cards, language), standingReceipts(loop.receipts, loop.diagnostics));
+    // MERGE_ROUND_4 item 8: every shown card, a foe's attack too, with its own line
+    const cardLines = cardLinesOf(outcomeVerdicts(loop.text, outcomeCardsOf(source, loop, checkpoint.checks, { shown: true }).cards, language), standingReceipts(loop.receipts, loop.diagnostics));
     if (cardLines?.untold?.length) diagnostic({ kind: "outcome_untold", cards: cardLines.untold });
     const leakCheck = suspectedLiteralLeaks(informed, input, narration);
     for (const leak of leakCheck.leaks) diagnostic({ kind: "suspected_leak", detail: leak });

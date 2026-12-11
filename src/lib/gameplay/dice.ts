@@ -77,6 +77,15 @@ export function isDisplayedCheck(
   );
 }
 
+/** MERGE_ROUND_4 item 8 (chaos T10: Orla's pike hit the hero 28 → 21 and the player saw no dice card): a check the
+ * player's screen shows as a card — player-visible under the table's dice presentation — whoever rolled it: the hero, a
+ * companion or a foe (the public turn shows every one; `isDisplayedCheck` stays the party's own card, the one that pauses
+ * the turn and takes a reroll). */
+export function isShownCheck(source: RuntimeSource, check: CheckProposal): boolean {
+  const settings = source.snapshot.settings.values;
+  return check.visibility === "player" && settings.dicePresentation !== "hidden" && (settings.dicePresentation === "all-player-rolls" || check.important);
+}
+
 /** Explicit projection: internal check fields/targets and hidden-roll counts never cross this boundary. */
 export function visibleChecks(
   source: RuntimeSource,

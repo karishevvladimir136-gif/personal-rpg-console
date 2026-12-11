@@ -193,10 +193,15 @@ function lineIndexOf(check: VisibleCheck, changes: NonNullable<PublicTurn["chang
   return changes.findIndex((change, index) => {
     if (used.has(index)) return false;
     // As the turn's timeline reads it: the actor and the reason, then a number (a reroll changes the total).
-    if (change.tool === "roll") return change.summary.startsWith(prefix) && /^-?\d/u.test(change.summary.slice(prefix.length));
-    if (change.tool === "combat") return change.summary.split("\n").some((row) => row.startsWith(`${check.actorName} → `) && row.includes(`: ${check.total} `));
+    if (change.tool === "roll") return (change.summary.startsWith(prefix) && /^-?\d/u.test(change.summary.slice(prefix.length))) || fightLine(check, change.summary) !== null;
+    if (change.tool === "combat") return fightLine(check, change.summary) !== null;
     return false;
   });
+}
+/** The fight's attack line of a check: «Orla Venn → Ivo Starke: 20 vs AC 15 · hit, 7 damage» — from `combat attack`, and
+ * (MERGE_ROUND_4 item 8, chaos T10) from a `roll` the open fight resolved, a foe's as the hero's: its damage card too. */
+function fightLine(check: VisibleCheck, summary: string): string | null {
+  return summary.split("\n").find((row) => row.startsWith(`${check.actorName} → `) && row.includes(`: ${check.total} `)) ?? null;
 }
 
 /** Every card of a turn, in the record's order: each roll card (and after a hit, the DM's line and the damage card), then
@@ -214,7 +219,7 @@ export function turnCards(turn: CardTurn, options: { heroId: string | null; word
     const at = lineIndexOf(check, changes, used, options.heroId);
     if (at >= 0) used.add(at);
     const change = at >= 0 ? changes[at] : null;
-    const row = change?.tool === "combat" ? change.summary.split("\n").find((line) => line.startsWith(`${check.actorName} → `) && line.includes(`: ${check.total} `)) ?? null : change?.summary ?? null;
+    const row = change ? fightLine(check, change.summary) ?? (change.tool === "combat" ? null : change.summary) : null;
     // An attack deals its damage only on a hit; a save's or a check's line names the damage it dealt, if any.
     const missed = check.kind === "attack" && (check.natural === "fumble" || !(check.success || check.natural === "crit"));
     const damage = missed ? null : damageCardOf(check, row);

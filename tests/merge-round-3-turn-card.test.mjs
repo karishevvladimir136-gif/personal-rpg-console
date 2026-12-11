@@ -175,7 +175,9 @@ test("on the fight fixture: the card closes the context, last before the player'
     assert.equal(count(all, "This turn:"), 1, "one card");
     for (const line of card.text.split("\n").slice(1)) assert.equal(count(all, line.replace(/^\d\. /u, "").replace(/…$/u, "")), 1, `once: ${line}`);
     // the hints the modules used to carry in their own blocks: only on the card, or (waiting) nowhere
-    assert.equal(count(all, "The killing blow is the player's"), 1, "the ask: on the card only");
+    // MERGE_ROUND_4 item 7: an ordinary fight turn carries no killing-blow ask at all — the card has it only on the turn
+    // whose killing blow is asked (tests/merge-round-4-fight-turns.test.mjs)
+    assert.equal(count(all, "The killing blow is the player's"), 0, "the ask: not on an ordinary fight turn");
     assert.equal(count(all, "Targets now"), card.text.includes("Targets now") ? 1 : 0);
     assert.equal(count(all, "A portent landed"), 1);
     assert.equal(count(all, "A portent landed between sessions"), 0, "the old «now» line is gone");

@@ -22,6 +22,7 @@ import { sideColorsOf, type StyleLook } from "@/lib/visual-frame/palette";
 import { pinCounts, pinnedPois, standsAtOf, type PinPass } from "@/lib/live2d/pins";
 import { foeKindOf } from "@/lib/visual-frame/foe-kinds";
 import { activeEncounter, battleView, hpOf } from "../live2d/battle/battle-model";
+import { takesTurn } from "@/lib/live2d/battle/acting";
 import type { VisibleCheck } from "@/lib/gameplay/contracts";
 import { initiativeEntries, initiativeModifierOf, type InitiativeEntry } from "./initiative-cards";
 
@@ -293,7 +294,8 @@ export function initiativeOfFight(input: { play: PlaySnapshot | null | undefined
   const portraits = new Map((input.battle?.tokens ?? []).filter((row) => row.entityId && row.portrait).map((row) => [row.entityId!, row.portrait!.url]));
   const sheets = new Map(input.snapshot.entities.map((row) => [row.id, row.character_sheet as Record<string, unknown> | null]));
   return initiativeEntries({
-    fighters: view.fighters.filter((row) => !row.combatant.withdrawn).map((row) => ({ participantId: row.participantId, entityId: row.entityId, name: row.name, side: row.combatant.side, initiative: row.combatant.initiative, turnOrder: row.turnOrder })),
+    // MERGE_ROUND_4 item 6: the card in the ribbon lists the fighters who take a turn (a downed foe and a bystander are out).
+    fighters: view.fighters.filter((row) => takesTurn(row, hpOf(row, input.snapshot)?.current ?? null)).map((row) => ({ participantId: row.participantId, entityId: row.entityId, name: row.name, side: row.combatant.side, initiative: row.combatant.initiative, turnOrder: row.turnOrder })),
     heroId: view.hero?.entityId ?? null, portraitOf: (id) => portraits.get(id) ?? null, modifierOf: (id) => initiativeModifierOf(sheets.get(id)), checks: input.checks,
   });
 }

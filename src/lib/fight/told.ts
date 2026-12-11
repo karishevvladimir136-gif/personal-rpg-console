@@ -6,9 +6,16 @@
 // a miss (or the sentence after it, about the target alone, when the first names no one else). If not, the DM is told
 // once (a refused finish_turn on the single loop, a note to the writer on the split); the turn is never refused whole.
 // A blow that drops its target is the player's moment (the killing blow is asked, not told) and is not checked. Pure.
+// MERGE_ROUND_4 item 7 (CHAOS_RUN_1 finding 1): the guard appends only when the narration really lacks the blow. T1 and
+// T9 were told twice — the writer told the blow of «the lantern-man» / «the lumper» by its weapon and a pronoun («The
+// blade misses him», «The axe comes down across his raised forearm»), and the target's name never had a distinctive word
+// in the story; T5 was never told — the hero's blow at Orla, a companion until that turn, was skipped as a blow at the
+// party, and «takes a long step back» read as a dodge. Now: a blow at a party member is checked too; a step back or aside
+// counts only beside the blow's own words; and a sentence that tells the blow by the attacker's weapon (or the blow's own
+// noun) at «him / her / it», with no other outsider named since, tells it.
 import type { DmLoopReceipt } from "../gameplay/dm-loop/contracts.ts";
 import type { ShadowState } from "../gameplay/dm-loop/shadow.ts";
-import { nameMatch, tokensOf, type Token } from "./story-weapons.ts";
+import { nameMatch, tokensOf, weaponFamilies, type Token } from "./story-weapons.ts";
 
 export type UntoldBlow = { target: string; line: string };
 type Person = { id: string; name: string };
@@ -21,6 +28,8 @@ const BY_ATTACKER = wordsRe([
   "hits?", "hitting", "struck", "strikes? home", "lands?", "landed", "landing", "connects?", "connected", "wounds?", "wounded", "bites?", "biting",
   "cuts? (?:into|through|deep|open|across|him|her|it)", "slash(?:es|ed)? (?:into|through|across|open)", "gash(?:es|ed)?", "blood", "bloodied", "bleeds?", "bleeding",
   "pierces?", "pierced", "stabs?", "stabbed", "(?:goes|went|sinks?|sank|sunk|drives?|drove) (?:in|home|into|deep)", "punch(?:es|ed)? (?:through|into)",
+  // MERGE_ROUND_4 item 7 (chaos T9: «The axe comes down across his raised forearm and into his shoulder»)
+  "(?:comes?|came|coming) down (?:on|onto|across|into|through)",
   "tears? (?:into|through|open)", "tore (?:into|through)", "rips? (?:into|through|open)", "smash(?:es|ed)? (?:into|against)", "crunch(?:es|ed)?", "cracks? (?:into|against|across)",
   "miss(?:es|ed)?", "goes wide", "went wide", "glances? off", "glanced off", "skids? off", "skitters? off", "rings? off", "scrapes? (?:off|along|across)",
   "falls? short", "fell short", "whistles? past", "finds? (?:only )?(?:air|nothing)", "cuts? (?:only )?air", "harmlessly", "wide of",
@@ -33,23 +42,85 @@ const BY_ATTACKER = wordsRe([
 const BY_TARGET = wordsRe([
   "staggers?", "staggered", "reels?", "reeled", "crumples?", "crumpled", "doubles over", "grunts?", "gasps?", "howls?", "screams?", "cries out", "winces?", "flinches?",
   "stumbles?", "unhurt", "untouched", "unharmed", "parr(?:y|ies|ied|ying)", "blocks?", "blocked", "deflects?", "deflected", "dodges?", "dodged", "ducks?", "ducked",
-  "sidesteps?", "sidestepped", "twists? (?:aside|away)", "steps? (?:back|aside|out of reach)", "jerks? (?:back|away)", "leans? away", "slips? (?:aside|past)",
+  "sidesteps?", "sidestepped",
   "шата\\p{L}*", "пошатну\\p{L}*", "оседа\\p{L}*", "осел", "осела", "вскрикива\\p{L}*", "вскрикну\\p{L}*", "охает", "охнул\\p{L}*", "хрипит", "морщит\\p{L}*",
   "уклоня\\p{L}*", "уклони\\p{L}*", "увернул\\p{L}*", "уворачива\\p{L}*", "отбива\\p{L}*", "отбил\\p{L}*", "отбит\\p{L}*", "парир\\p{L}*", "блокир\\p{L}*",
-  "пригиба\\p{L}*", "пригнул\\p{L}*", "отшатыва\\p{L}*", "отшатну\\p{L}*", "отпрыгива\\p{L}*", "отпрыгну\\p{L}*", "невредим\\p{L}*", "принима\\p{L}* на щит", "принял\\p{L}* на щит",
+  "пригиба\\p{L}*", "пригнул\\p{L}*", "отшатыва\\p{L}*", "отшатну\\p{L}*", "невредим\\p{L}*", "принима\\p{L}* на щит", "принял\\p{L}* на щит",
 ].join("|"));
+// MERGE_ROUND_4 item 7 (chaos T5: «Orla gets to her feet and takes a long step back» was read as her dodge): a step back
+// or aside is a dodge only in a sentence that names the blow (the attacker's weapon or the blow's own noun).
+const MOVES = wordsRe([
+  "twists? (?:aside|away)", "steps? (?:back|aside|out of reach)", "jerks? (?:back|away)", "leans? away", "slips? (?:aside|past)", "отпрыгива\\p{L}*", "отпрыгну\\p{L}*",
+].join("|"));
+/** MERGE_ROUND_4 item 7: the blow's own nouns, whatever the weapon («the blade», «the swing», «удар»). */
+const BLOW_NOUN = /^(?:blades?|edge|steel|swing|blow|stroke|strike|cut|thrust|lunge|клин(?:ок|ка|ку|ком|ке)|лезви\p{L}*|удар|удара|ударом|замах\p{L}*|выпад\p{L}*)$/u;
+/** Someone else's thing: «his dagger», «Orla's pike» (the party's own blows are told with «your» or «the»). */
+const THIRD_POSS = /^(?:his|her|its|their|его|её|ее|их)$/u;
+/** MERGE_ROUND_4 item 7: the blow's words in a sentence — the attacker's weapon (its family: «Greataxe» → «the axe»)
+ * or the blow's own noun, not another's («his dagger»). */
+function namesTheBlow(tokens: readonly Token[], weapons: ReadonlySet<string>): boolean {
+  return tokens.some((token, i) => (BLOW_NOUN.test(token.low) || [...weaponFamilies(token.low)].some((family) => weapons.has(family)))
+    && ![tokens[i - 1], tokens[i - 2]].some((t) => !!t && (t.poss || THIRD_POSS.test(t.low))));
+}
 const AT_HERO = /^(?:you|your|yours|yourself|ты|тебя|тебе|тобой|тво\p{L}*|вас|вам|ваш\p{L}*)$/u;
 const PRONOUN = /^(?:he|him|his|she|her|it|its|they|them|their|он|его|ему|него|нему|ним|нём|она|её|ее|ей|неё|нее|ней|они|их|им|них)$/u;
 
-/** Whether a sentence says what a blow did: a target's word, or an attacker's word not aimed at the hero. */
-function saysBlow(sentence: string): boolean {
+/** Whether a sentence says what a blow did: a target's word, or an attacker's word not aimed at the hero. MERGE_ROUND_4
+ * item 7: a step back or aside only beside the blow's words (`weapons`: the attacker's weapon families). */
+function saysBlow(sentence: string, weapons: ReadonlySet<string> = new Set()): boolean {
   BY_TARGET.lastIndex = 0;
   if (BY_TARGET.test(sentence)) return true;
+  MOVES.lastIndex = 0;
+  if (MOVES.test(sentence) && namesTheBlow(tokensOf(sentence), weapons)) return true;
   for (const match of sentence.matchAll(BY_ATTACKER)) {
+    if (afterPossessive(sentence, match.index ?? 0)) continue;
     const after = tokensOf(sentence.slice((match.index ?? 0) + match[0].length)).slice(0, 5);
     if (!after.some((token) => AT_HERO.test(token.low))) return true;
   }
   return false;
+}
+/** MERGE_ROUND_4 items 7–8 (chaos T11: «She drives the pike at your wounded thigh»): an attacker's word right after a
+ * possessive is a word of the body («your wounded thigh», «his bloodied arm»), not this blow. */
+const POSSESSIVE = /^(?:your|yours|my|our|his|her|its|their|тво\p{L}*|ваш\p{L}*|мо[йяеёюи]\p{L}*|его|её|ее|их)$/u;
+function afterPossessive(sentence: string, at: number): boolean {
+  const previous = tokensOf(sentence.slice(0, at)).at(-1);
+  return !!previous && POSSESSIVE.test(previous.low);
+}
+
+/** MERGE_ROUND_4 item 8: a blow at the hero — a hit or a miss word with «you / your» close after it (the pike «goes into the
+ * meat of your thigh»), or in a sentence whose subject is not the hero (the point «hits the edge of the scale skirt … beside
+ * your knee»), or «you» ducking, parrying, stepping aside. «Your axe bites into him» is the hero's own. */
+function blowAtHero(sentence: string, tokens: readonly Token[], weapons: ReadonlySet<string>): boolean {
+  if (!tokens.some((token) => AT_HERO.test(token.low))) return false;
+  const heroSubject = !!tokens[0] && AT_HERO.test(tokens[0].low);
+  BY_ATTACKER.lastIndex = 0;
+  for (const match of sentence.matchAll(BY_ATTACKER)) {
+    if (afterPossessive(sentence, match.index ?? 0)) continue;
+    const after = tokensOf(sentence.slice((match.index ?? 0) + match[0].length)).slice(0, 6);
+    if (after.some((token) => AT_HERO.test(token.low))) return true;
+    const before = tokensOf(sentence.slice(0, match.index ?? 0)).slice(-3);
+    if (!heroSubject && !before.some((token) => AT_HERO.test(token.low))) return true;
+  }
+  for (const words of [BY_TARGET, MOVES]) {
+    words.lastIndex = 0;
+    for (const match of sentence.matchAll(words)) {
+      const before = tokensOf(sentence.slice(0, match.index ?? 0)).slice(-2);
+      if (before.some((token) => AT_HERO.test(token.low)) && (words === BY_TARGET || namesTheBlow(tokens, weapons))) return true;
+    }
+  }
+  return false;
+}
+
+/** MERGE_ROUND_4 item 8 (chaos T5 and T11: the hero's card's «Outcome» carried Orla's sentence): whether a sentence tells
+ * this attack's own blow, by its direction — a foe's at the hero (`blowAtHero`), or one at someone else: what the blow did
+ * (not a blow at «you»), with the target, a pronoun, «you» or the weapon in the sentence. Pure. */
+export function tellsAttack(sentence: string, attack: { atHero: boolean; target: string | null; weapon: string | null; people?: readonly Person[] }): boolean {
+  const tokens = tokensOf(sentence);
+  const weapons = weaponFamilies(attack.weapon ?? "");
+  if (attack.atHero) return blowAtHero(sentence, tokens, weapons);
+  if (!saysBlow(sentence, weapons) || blowAtHero(sentence, tokens, new Set())) return false;
+  const named = attack.target ? wordsOf({ id: `target:${attack.target}`, name: attack.target }, attack.people ?? []) : [];
+  return tokens.some((token) => PRONOUN.test(token.low) || AT_HERO.test(token.low)) || names(tokens, named) || namesTheBlow(tokens, weapons);
 }
 
 /** A person's distinctive name words (four letters or more, no other person's); capitalised in the record, capitalised in
@@ -61,11 +132,13 @@ function wordsOf(person: Person, people: readonly Person[]): { word: string; cap
 }
 const names = (tokens: readonly Token[], words: readonly { word: string; capital: boolean }[]) => tokens.some((token) => words.some((word) => nameMatch(token, word)));
 
-/** The party's blows of this turn: each ok attack (`roll` kind attack, `combat` attack) by a party member at someone
- * outside the party, with its target's name and its card line; a blow that dropped its target is left out. */
-export function partyBlows(receipts: readonly Pick<DmLoopReceipt, "call" | "result">[], party: ReadonlySet<string>, people: readonly Person[]): UntoldBlow[] {
+/** A party blow as the guard reads it: the card's line, the target, and (MERGE_ROUND_4 item 7) the attacker's weapon
+ * families and whether the target is a record. */
+type Blow = UntoldBlow & { weapons: Set<string>; record: Person | null };
+
+function blowsOf(receipts: readonly Pick<DmLoopReceipt, "call" | "result">[], party: ReadonlySet<string>, people: readonly Person[], own: ReadonlySet<string>): Blow[] {
   const byRef = (ref: unknown) => (typeof ref === "string" ? people.find((p) => p.id === ref) ?? people.find((p) => p.name.toLocaleLowerCase() === ref.trim().toLocaleLowerCase()) ?? null : null);
-  const out: UntoldBlow[] = [];
+  const out: Blow[] = [];
   for (const row of receipts) {
     if (!row.result.ok) continue;
     const args = row.call.arguments as Record<string, unknown>;
@@ -77,45 +150,73 @@ export function partyBlows(receipts: readonly Pick<DmLoopReceipt, "call" | "resu
     const named = typeof damage?.target === "string" ? damage.target : typeof value.target === "string" ? value.target : null;
     const target = byRef(args.targetRef) ?? byRef(named);
     const targetName = target?.name ?? named;
-    if (!targetName || (target && party.has(target.id))) continue;
+    // MERGE_ROUND_4 item 7 (chaos T5): the player's own blow at a party member is told too — the hero's axe at Orla, his
+    // companion until that turn, was skipped and never told. A companion's blow at the hero stays out (a blow at the
+    // player's side, as a foe's).
+    if (!targetName || target?.id === attacker.id || (target && party.has(target.id) && !own.has(attacker.id))) continue;
     // the killing blow: the player's moment — narrated up to the blow, then asked
     const applied = isRecord(damage?.applied) ? damage!.applied as Record<string, unknown> : null;
     if (typeof value.playerMoment === "string" || applied?.after === 0 || /→ 0\/\d|coup de grâce|добит/u.test(row.result.summary)) continue;
     const line = (row.result.player ?? row.result.summary).split("\n")[0]!.slice(0, 160);
-    if (!out.some((blow) => blow.target === targetName)) out.push({ target: targetName, line });
+    // the weapon: the call's, the result's, or the reason's head («Greataxe: a swing at the lantern-man»)
+    const weapon = [args.weapon, value.weapon, typeof args.reason === "string" ? args.reason.split(":")[0] : null].filter((w): w is string => typeof w === "string").join(" ");
+    if (!out.some((blow) => blow.target === targetName)) out.push({ target: targetName, line, weapons: weaponFamilies(weapon), record: target });
   }
   return out;
 }
 
+/** The party's blows of this turn: each ok attack (`roll` kind attack, `combat` attack) by a party member at someone
+ * else, with its target's name and its card line; a blow that dropped its target is left out. */
+export function partyBlows(receipts: readonly Pick<DmLoopReceipt, "call" | "result">[], party: ReadonlySet<string>, people: readonly Person[],
+  own: ReadonlySet<string> = new Set()): UntoldBlow[] {
+  return blowsOf(receipts, party, people, own).map(({ target, line }) => ({ target, line }));
+}
+
 /** The party's blows the narration does not tell. */
-export function untoldBlows(input: { receipts: readonly Pick<DmLoopReceipt, "call" | "result">[]; narration: string; party: ReadonlySet<string>; people: readonly Person[] }): UntoldBlow[] {
-  const blows = partyBlows(input.receipts, input.party, input.people);
+export function untoldBlows(input: { receipts: readonly Pick<DmLoopReceipt, "call" | "result">[]; narration: string; party: ReadonlySet<string>; people: readonly Person[];
+  /** MERGE_ROUND_4 item 7: the player's own characters (the hero, the controlled): their blow at a party member is told too. */
+  own?: ReadonlySet<string> }): UntoldBlow[] {
+  const blows = blowsOf(input.receipts, input.party, input.people, input.own ?? new Set());
   if (!blows.length) return [];
   const paragraphs = input.narration.split(/\n\s*\n/u).map((paragraph) => paragraph.split(/(?<=[.!?…])\s+|\n+/u).filter((s) => s.trim())
     .map((text) => ({ text, tokens: tokensOf(text) })));
+  const sentences = paragraphs.flat();
   const outsiders = input.people.filter((p) => !input.party.has(p.id));
   return blows.filter((blow) => {
-    const target = input.people.find((p) => p.name === blow.target) ?? { id: `target:${blow.target}`, name: blow.target };
+    const target = blow.record ?? input.people.find((p) => p.name === blow.target) ?? { id: `target:${blow.target}`, name: blow.target };
     const mine = wordsOf(target, input.people);
-    if (!mine.length) return false; // a target with no distinctive word cannot be checked: never a refusal
     const others = outsiders.filter((p) => p.id !== target.id).map((p) => wordsOf(p, input.people)).filter((w) => w.length);
     const told = paragraphs.some((sentences) => sentences.some((sentence, i) => {
       if (!names(sentence.tokens, mine)) return false;
-      if (saysBlow(sentence.text)) return true;
+      if (saysBlow(sentence.text, blow.weapons)) return true;
       // «You swing at Vane. The blade bites into his shoulder.»: the sentence after, about the target alone
       const next = sentences[i + 1];
-      return !!next && !others.some((w) => names(sentence.tokens, w) || names(next.tokens, w)) && next.tokens.some((t) => PRONOUN.test(t.low)) && saysBlow(next.text);
+      return !!next && !others.some((w) => names(sentence.tokens, w) || names(next.tokens, w)) && next.tokens.some((t) => PRONOUN.test(t.low)) && saysBlow(next.text, blow.weapons);
     }));
-    return !told;
-  });
+    if (told) return false;
+    // MERGE_ROUND_4 item 7 (chaos T1, T9): the blow told by its weapon at «him» — «The blade misses him by a hand's width»,
+    // «The axe comes down across his raised forearm» — of a target on record that the story calls by no name word («the
+    // lantern-man», «the lumper»): the attacker's weapon or the blow's own noun, a hit or a miss, a pronoun, and no other
+    // outsider named in that sentence or last named before it.
+    if (!mine.length) return false; // a target with no distinctive word cannot be checked: never a refusal
+    if (!blow.record) return true;
+    const byWeapon = sentences.some((sentence, i) => {
+      if (!namesTheBlow(sentence.tokens, blow.weapons) || !sentence.tokens.some((t) => PRONOUN.test(t.low)) || !saysBlow(sentence.text, blow.weapons)) return false;
+      if (others.some((w) => names(sentence.tokens, w))) return false;
+      const lastNamed = sentences.slice(0, i).reverse().find((before) => names(before.tokens, mine) || others.some((w) => names(before.tokens, w)));
+      return !lastNamed || !others.some((w) => names(lastNamed.tokens, w));
+    });
+    return !byWeapon;
+  }).map(({ target, line }) => ({ target, line }));
 }
 
 /** The same, read from the shadow: the party is the controlled characters and the hero; the people every record. */
 export function untoldBlowsOf(shadow: ShadowState, receipts: readonly Pick<DmLoopReceipt, "call" | "result">[], narration: string): UntoldBlow[] {
-  const party = new Set([...(shadow.runtime.configuration?.controlledEntityIds ?? []), ...shadow.partyIds()]);
-  try { party.add(shadow.hero().id); } catch { /* no hero record: the controlled ones */ }
+  const own = new Set(shadow.runtime.configuration?.controlledEntityIds ?? []);
+  try { own.add(shadow.hero().id); } catch { /* no hero record: the controlled ones */ }
+  const party = new Set([...own, ...shadow.partyIds()]);
   const people = shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction").map((row) => ({ id: row.id, name: row.name }));
-  return untoldBlows({ receipts, narration, party, people });
+  return untoldBlows({ receipts, narration, party, people, own });
 }
 
 /** The refused finish_turn's reason and hint (the instructions' language). */

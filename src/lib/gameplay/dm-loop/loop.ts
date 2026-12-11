@@ -17,7 +17,7 @@ import type { JsonObject as JsonObjectValue, PublicTurn, ResumeInput, TurnInput 
 import type { RecordedCheck, RuntimeSource, TurnClaim, TurnStore } from "../server-contracts.ts";
 import type { MemoryStore, SummaryProvider } from "../../memory/server-contracts.ts";
 import { withUnifiedMemory } from "../../memory/unified-context.ts";
-import { isDisplayedCheck, recordServerRoll, stableGameplayId, withNatural } from "../dice.ts";
+import { isDisplayedCheck, isShownCheck, recordServerRoll, stableGameplayId, withNatural } from "../dice.ts";
 import { heroicInspiration, rerollsLeft, rerollsLeftFor, rollPauseAvailable } from "../reroll-allowance.ts";
 import { companyOn, companyRequest, isPlayerCharacter, playerCharacterIds } from "./company.ts";
 import { requireClaimTimeline, requireTurnTimeline } from "../timeline.ts";
@@ -49,7 +49,7 @@ import { dmLoopTools } from "./tools.ts";
 import { dungeonSave, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { lootSave } from "../../loot/tool.ts";
 import { isUntoldFindsAsk, untoldFinds, untoldFindsAsk, untoldFindsRefusal } from "../../loot/told.ts";
-import { isUntoldBlowsAsk, untoldBlowsAsk, untoldBlowsOf, untoldBlowsRefusal } from "../../fight/told.ts";
+import { isUntoldBlowsAsk, tellsAttack, untoldBlowsAsk, untoldBlowsOf, untoldBlowsRefusal } from "../../fight/told.ts";
 import type { LootBase } from "../../loot/records.ts";
 import type { Ledger } from "../../loot/ledger.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
@@ -337,12 +337,14 @@ export function rollTextOffsets(transcript: { role: string; text?: string; toolC
 }
 
 /** FIX_PLAY_1 Part 1: the roll cards the player saw this turn (a displayed check: a roll, or an attack of the fight), each
- * where it stands in the told text, with its card line for the retry's note. A withdrawn or voided card is not one. */
+ * where it stands in the told text, with its card line for the retry's note. A withdrawn or voided card is not one.
+ * MERGE_ROUND_4 item 8: `shown` — every card the screen shows, a foe's attack too (the cards' «Outcome:» lines at the
+ * turn's end; a foe's card is `quiet`: never a retry, never the «not told» line); each attack card reads its own blow. */
 export function outcomeCardsOf(source: RuntimeSource, loop: Pick<DmLoopCheckpoint, "receipts" | "diagnostics" | "transcript">,
-  checks: readonly RecordedCheck[]): { cards: OutcomeCard[]; lines: Map<string, string> } {
+  checks: readonly RecordedCheck[], options: { shown?: boolean } = {}): { cards: OutcomeCard[]; lines: Map<string, string> } {
   const receipts = standingReceipts(loop.receipts, loop.diagnostics).filter((receipt) => receipt.result.ok && receipt.result.check &&
     (receipt.call.name === "roll" || (receipt.call.name === "combat" && receipt.call.arguments.action === "attack")) &&
-    isDisplayedCheck(source, receipt.result.check));
+    (options.shown ? isShownCheck(source, receipt.result.check) : isDisplayedCheck(source, receipt.result.check)));
   if (!receipts.length) return { cards: [], lines: new Map() };
   const offsets = cardTextOffsets(loop.transcript, new Map(receipts.map((receipt) => [receipt.call.id, receipt.position])), joinText);
   const shown = new Map(visibleRolls(receipts, heroIdOf(source), [...checks], loop.diagnostics).map((row) => [row.position, row.line]));
@@ -353,16 +355,38 @@ export function outcomeCardsOf(source: RuntimeSource, loop: Pick<DmLoopCheckpoin
     const target = typeof args.targetRef === "string" ? source.snapshot.entities.find((row) => row.id === args.targetRef)?.name ?? args.targetRef : null;
     lines.set(check.id, shown.get(receipt.position) ?? check.reason ?? "");
     return { checkId: check.id, at: isAnswerReceipt(receipt) ? 0 : offsets.get(receipt.position) ?? Number.MAX_SAFE_INTEGER, title: check.reason ?? "",
-      extra: [typeof args.weapon === "string" ? args.weapon : "", target ?? ""].filter(Boolean) };
+      extra: [typeof args.weapon === "string" ? args.weapon : "", target ?? ""].filter(Boolean),
+      ...attackCardBlow(source, receipt, check), ...(isDisplayedCheck(source, check) ? {} : { quiet: true }),
+      // MERGE_ROUND_4 item 7: the card of the blow whose killing blow is asked (the fight hook's mark on its result)
+      ...(receipt.result.ok && typeof (receipt.result.value as { killingBlow?: unknown }).killingBlow === "string" ? { asked: true } : {}) };
   });
   return { cards, lines };
+}
+
+/** MERGE_ROUND_4 item 8: an attack card's own blow (its direction: at the hero, or at someone else) for its «Outcome:»
+ * line; a roll that is no attack has none. */
+function attackCardBlow(source: RuntimeSource, receipt: DmLoopReceipt, check: RecordedCheck): Pick<OutcomeCard, "blow"> {
+  if (check.kind !== "attack") return {};
+  const args = receipt.call.arguments as Record<string, unknown>;
+  const value = (receipt.result.ok && receipt.result.value && typeof receipt.result.value === "object" ? receipt.result.value : {}) as Record<string, unknown>;
+  const entityOf = (ref: unknown) => (typeof ref === "string" ? source.snapshot.entities.find((row) => row.id === ref || row.name.toLocaleLowerCase() === ref.trim().toLocaleLowerCase()) ?? null : null);
+  const damage = value.damage && typeof value.damage === "object" ? value.damage as Record<string, unknown> : null;
+  const target = entityOf(args.targetRef) ?? entityOf(value.target) ?? entityOf(damage?.target);
+  const targetName = target?.name ?? (typeof value.target === "string" ? value.target : typeof args.targetRef === "string" ? args.targetRef : null);
+  const heroId = heroOfSource(source);
+  const hero = heroId ? source.snapshot.entities.find((row) => row.id === heroId) ?? null : null;
+  const weapon = [args.weapon, value.weapon, check.reason?.split(":")[0]].filter((w): w is string => typeof w === "string").join(" ");
+  const people = source.snapshot.entities.filter((row) => row.kind !== "faction").map((row) => ({ id: row.id, name: row.name }));
+  const attack = { atHero: !!hero && (target?.id === hero.id || targetName === hero.name), target: targetName, weapon, people };
+  return { blow: (sentence: string) => tellsAttack(sentence, attack) };
 }
 
 /** FIX_PLAY_1: what the cards carry beside the check — the first sentence told after each (its «Outcome:» line), the cards
  * the DM never told (the interface line), the rulings (amendment 15-cont: check, cost, ceiling, from the roll's call). */
 export function cardLinesOf(verdicts: readonly OutcomeVerdict[], receipts: readonly DmLoopReceipt[]): NonNullable<DmLoopMeta["cardLines"]> | null {
   const outcome = Object.fromEntries(verdicts.filter((row) => row.told && row.sentence).map((row) => [row.checkId, row.sentence!]));
-  const untold = verdicts.filter((row) => !row.told).map((row) => row.checkId);
+  // MERGE_ROUND_4 item 8: a foe's card never carries the «not told» line (the player rolls none of it)
+  const untold = verdicts.filter((row) => !row.told && !row.quiet).map((row) => row.checkId);
   const ruling: Record<string, DmRuling> = {};
   for (const receipt of receipts) {
     const check = receipt.result.ok ? receipt.result.check : null;
@@ -692,6 +716,9 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           const check = executed.result.check;
           if (pausesForPlayer(source, check)) pause = true;
           if (isDisplayedCheck(source, check)) outcomePending = true;
+          // MERGE_ROUND_4 item 8: a foe's attack card is shown, never the player's to roll — resolved as it is recorded (it
+          // never waits at a pause, never takes a reroll)
+          else if (isShownCheck(source, check)) diagnostic({ kind: "checks_resolved", ids: [check.id] });
         }
         if (executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
         if (loop.receipts.length === limits.toolCallsPerTurn) diagnostic({ kind: "record_batch", calls: loop.receipts.length });
@@ -999,7 +1026,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     if (narration.length > L.maxNarrationChars) narration = `${narration.slice(0, L.maxNarrationChars - 1)}…`;
     // FIX_PLAY_1 Part 1: the cards' last word — each told card's first sentence after it (its «Outcome:» line), each untold
     // one the interface line (the retry was spent), each ruling's three lines.
-    const finalVerdicts = outcomeVerdicts(stripToolMarkup(loop.text), outcomeCardsOf(source, loop, checkpoint.checks).cards, language);
+    // MERGE_ROUND_4 item 8: every shown card, a foe's attack too, with its own line
+    const finalVerdicts = outcomeVerdicts(stripToolMarkup(loop.text), outcomeCardsOf(source, loop, checkpoint.checks, { shown: true }).cards, language);
     const cardLines = cardLinesOf(finalVerdicts, standingReceipts(loop.receipts, loop.diagnostics));
     if (cardLines?.untold?.length) diagnostic({ kind: "outcome_untold", cards: cardLines.untold });
     const leakCheck = suspectedLiteralLeaks(informed, input, narration);

@@ -25,8 +25,12 @@ test("fix 4, the rule: the live turn 3 without the hit is untold; with it, or to
   assert.deepEqual(blows(TOLD), []);
   assert.deepEqual(blows("You step in and cut at Vane. The longsword opens a red line across his ribs, and he grunts."), [], "the sentence after, of the target alone");
   assert.deepEqual(blows("You lunge at Vane. He turns the blade aside with the haft and steps back."), [], "a miss told by the target's parry");
-  assert.deepEqual(blows("Ты рубишь Вейна. Клинок входит ему в бок.", [{ ...LIVE, result: { ...LIVE.result, value: { ...LIVE.result.value, damage: { ...LIVE.result.value.damage, target: "Гаррик Вейн" } } } }]).length, 1,
+  const ruNamed = [{ ...LIVE, result: { ...LIVE.result, value: { ...LIVE.result.value, damage: { ...LIVE.result.value.damage, target: "Гаррик Вейн" } } } }];
+  assert.deepEqual(blows("Ты рубишь Вейна, и Вейн шатается.", ruNamed).length, 1,
     "a Russian target must be a record: the English record's name is not in the Russian story");
+  // MERGE_ROUND_4 item 7 (chaos T1, T9): the blow told by the weapon at «him» is told, whatever the name — «Клинок входит
+  // ему в бок» says the hit, and the guard no longer tells it a second time
+  assert.deepEqual(blows("Ты рубишь Вейна. Клинок входит ему в бок.", ruNamed), []);
   const ru = [{ id: "rowan", name: "Роуэн" }, { id: "vane", name: "Гаррик Вейн" }];
   const ruReceipt = { ...LIVE, result: { ...LIVE.result, value: { actor: "Роуэн", damage: { ...LIVE.result.value.damage, target: "Гаррик Вейн" } } } };
   assert.deepEqual(untoldBlows({ receipts: [ruReceipt], narration: "Ты рубишь Вейна, и клинок входит ему в бок.", party: new Set(["rowan"]), people: ru }), []);

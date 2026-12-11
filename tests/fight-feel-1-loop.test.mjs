@@ -60,7 +60,10 @@ test("boss: the HP row, the villain actions at the end of the hero's turns, the 
   assert.match(lines(log, 5), /Villain action 3 \(explode\)/);
   assert.match(lines(log, 6), /The Foreman falls by the hero's hand\. The killing blow is the player's: end the turn on «How do you want to do this\?»/);
   assert.match(lines(log, 6), /Morale, Pit Hand \(the leader is down\)/);
-  assert.match(log[5].context.card, /The killing blow is the player's: if the hero's blow drops The Foreman, end the turn on «How do you want to do this\?»/, "the split's writer sees the ask before it narrates (on the «this turn» card)");
+  // MERGE_ROUND_4 item 7 (CHAOS_RUN_1: the pre-emptive ask stood on every fight turn and the writer left ordinary blows
+  // untold): the card no longer carries it at the turn's start — on the killing-blow turn the ask comes with the blow's own
+  // result (the fight hook's line above, on the roll or the combat call that dropped the foe, before that blow is narrated)
+  assert.doesNotMatch(log[5].context.card, /do not tell the blow|if the hero's blow drops/, "no pre-emptive «do not tell the blow» on the card");
   assert.doesNotMatch(log[5].context.block, /The killing blow is the player's/, "once: not in the fight block too");
   assert.match(log[6].context.followUp, /The last turn ended on «How do you want to do this\?» for The Foreman: the player's line is the killing blow — tell it as they said it, first/);
   assert.deepEqual(counts.telegraphs.map((t) => [t.landed, t.asked, t.answered]), [[true, true, true]]);

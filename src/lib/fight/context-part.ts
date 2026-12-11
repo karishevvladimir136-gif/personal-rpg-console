@@ -2,6 +2,7 @@
 // objective, the clocks, the reinforcements, the boss's plan. Empty when there is no fight. MERGE_ROUND_3 Part 4: what
 // this turn is for — the targets the server suggests now and the killing-blow ask, or, the turn after, the answer to the
 // ask, a death or a wipe — is the fight's one line on the «this turn» card (`fightHint`), no longer in the block.
+// MERGE_ROUND_4 item 7: the killing-blow ask only on the turn whose killing blow is asked.
 import type { RuntimeSource } from "../gameplay/server-contracts.ts";
 import { battlefieldFighters } from "../gameplay/dm-loop/battlefield.ts";
 import { parseField } from "../live2d/battle/contracts.ts";
@@ -83,27 +84,34 @@ export function fightPart(source: FightSource): { text: string; dropped: string[
 }
 
 /** MERGE_ROUND_3 Part 4: the fight's one line on the «this turn» card (tier 2, what is happening now). The turn after a
- * pause: what this turn is for (the killing blow's answer, a death, a wipe). In a fight: the killing-blow ask first (the
- * writer of the split narrates before the bookkeeper's combat call sets the pause: it reads the ask here), then the
- * targets the server suggests now, foe by foe. Null with no fight and nothing pending. */
-export function fightHint(source: FightSource): { key: string; tier: 2; line: string } | null {
+ * pause: what this turn is for (the killing blow's answer, a death, a wipe). In a fight: the killing-blow ask on the turn
+ * whose killing blow is asked, then the targets the server suggests now, foe by foe. Null with no fight and nothing
+ * pending.
+ * MERGE_ROUND_4 item 7 (chaos T1–T11): the ask «if the hero's blow drops X … do not tell the blow» stood on every fight
+ * turn with a significant foe standing, and the writer read «do not tell the blow» as a rule for every blow — T5's miss
+ * was never told. Now the ask stands only on the turn whose killing blow is asked (the fight's pause «killing-blow» for
+ * `operationId`); on that turn the DM, writer or single loop, also has it from the blow's own result (the fight hook's
+ * line on the roll or the combat call that dropped the foe, before the narration of it is written). */
+export function fightHint(source: FightSource, operationId: string | null = null): { key: string; tier: 2; line: string } | null {
   const l: Lang = source.snapshot.campaign.language === "ru" ? "ru" : "en";
   const ru = l === "ru";
   const options = fightOptions(source.dmOptions);
-  const last = source.runtime.turns.filter((turn) => turn.status === "committed").at(-1)?.id ?? null;
-  const recent = storedFights(source.privateState as Record<string, unknown>).find((row) => row.pause && row.pause.op === last) ?? null;
+  // MERGE_ROUND_4 item 7: the turn before this one (a card built for a turn already on record skips that turn itself)
+  const last = source.runtime.turns.filter((turn) => turn.status === "committed" && turn.id !== operationId).at(-1)?.id ?? null;
+  const fights = storedFights(source.privateState as Record<string, unknown>);
+  const recent = fights.find((row) => row.pause && row.pause.op === last) ?? null;
   if (recent?.pause) return { key: "fight", tier: 2, line: followUp(recent, l, options.mode) };
+  const asked = operationId ? fights.find((row) => row.pause?.kind === "killing-blow" && row.pause.op === operationId)?.pause ?? null : null;
   const now = fightNow(source);
-  if (!now) return null;
-  const { state, fighters, party, field, significant } = now;
+  if (!now && !asked) return null;
   const parts: string[] = [];
-  if (significant.length && options.killingBlow)
-    parts.push(ru ? `Добивающий удар — за игроком: если удар героя валит ${significant.join(", ")}, закончи ход на «Как ты хочешь это сделать?» — сам удар не рассказывай.`
-      : `The killing blow is the player's: if the hero's blow drops ${significant.join(", ")}, end the turn on «How do you want to do this?» — do not tell the blow.`);
-  const targets = state.foes.flatMap((foe) => {
-    const row = fighters.find((f) => f.entityId === foe.id);
+  if (asked && options.killingBlow)
+    parts.push(ru ? `Добивающий удар — за игроком: ${asked.who} падает от руки героя — закончи ход на «Как ты хочешь это сделать?» — сам удар не рассказывай.`
+      : `The killing blow is the player's: ${asked.who} falls by the hero's hand — end the turn on «How do you want to do this?» — do not tell the blow.`);
+  const targets = !now ? [] : now.state.foes.flatMap((foe) => {
+    const row = now.fighters.find((f) => f.entityId === foe.id);
     if (!row || foe.down) return [];
-    const text = targetText(suggestTarget({ foe: row, contour: contourOf(foe.block, foe.modelWords), party, field, hitBy: foe.hitBy }), l);
+    const text = targetText(suggestTarget({ foe: row, contour: contourOf(foe.block, foe.modelWords), party: now.party, field: now.field, hitBy: foe.hitBy }), l);
     return text ? [`${foe.name} → ${text}`] : [];
   });
   if (targets.length) parts.push(`${ru ? "Цели сейчас (умолчание сервера)" : "Targets now (the server's default)"}: ${targets.join("; ")}.`);

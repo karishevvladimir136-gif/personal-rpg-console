@@ -10,6 +10,7 @@ import type { Fighter } from "../battle/battlefield.ts";
 import { lightAt, moveCost, sight, type Cell } from "../battle/geometry.ts";
 import type { EngineGrade } from "./grade.ts";
 import { marksOf, type EngineEffect, type MarkGlyph } from "./effects.ts";
+import { takesTurn } from "../battle/acting.ts";
 
 export type EngineLanguage = "ru" | "en";
 /** The renderer's invention, chosen per place kind: which procedural material each kind of cell is drawn with. */
@@ -216,7 +217,10 @@ export function engineBattleState(input: {
     grid: { cols, rows, feetPerCell }, ambient: field.ambient, theme: input.theme, ...(input.tiles ? { tiles: input.tiles } : {}),
     features: field.features.map((row) => ({ key: row.key, kind: row.kind, label: row.label, cells: row.cells.map(([x, y]) => [x, y] as [number, number]), cover: row.cover ?? null, heightFeet: row.heightFeet ?? null })),
     light, seen, tokens, reach: legalMoves(field, hero, input.activeId, fighters, language, heroDown),
-    order: [...fighters].filter((row) => row.placement.x !== null && row.placement.y !== null).sort((a, b) => a.turnOrder - b.turnOrder).map((row) => row.participantId),
+    // MERGE_ROUND_4 item 6 (chaos T11: the ribbon should read «Ivo and Orla only»): the row lists only the fighters who
+    // take a turn — a foe who is down and a bystander (side «other») stay on the map as tokens, but not in the order.
+    order: [...fighters].filter((row) => row.placement.x !== null && row.placement.y !== null && takesTurn(row, input.hp(row)?.current ?? null))
+      .sort((a, b) => a.turnOrder - b.turnOrder).map((row) => row.participantId),
     ...(input.effects?.length ? { effects: [...input.effects] } : {}),
   };
   return { ...body, key: engineHash(JSON.stringify(body)) };

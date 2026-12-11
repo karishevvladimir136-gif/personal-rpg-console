@@ -227,7 +227,8 @@ export function cardHints(source: RuntimeSource, operationId: string | null, pla
     safe(() => deadlineHint(source)),
     // a pure simulation has no content layer (its fronts never reach the DM)
     parseDmOptions(source.dmOptions).pureSimulation ? null : safe(() => portentHint(frontsOf(source), turn, ru)),
-    safe(() => fightHint(source)),
+    // MERGE_ROUND_4 item 7: the turn's own id — the killing-blow ask only on the turn whose killing blow is asked
+    safe(() => fightHint(source, operationId)),
     ...(safe(() => lootHints(source)) ?? []),
     // the turn the player pressed «Level up» takes the level before the DM's first word (the opening says so): no
     // «the card waits» line on that turn
