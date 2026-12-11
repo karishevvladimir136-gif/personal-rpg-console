@@ -10,6 +10,8 @@ import { DmError } from "../../gameplay/dm-errors";
 import { scheduleDigest } from "../session-digest";
 import { readDmSettings } from "../dm-settings";
 import { DM_LOOP_RUNTIME } from "../../gameplay/dm-loop/contracts";
+import { createTurnStore } from "../dm/store";
+import { endSessionOutsideFight } from "../../memory/session-end";
 
 async function authorizedMemory(campaignId: string, timeline?: TimelineFence) {
   const { user } = await authorizeCampaign(campaignId);
@@ -24,7 +26,8 @@ export async function mutateMemory(
   action: "end" | "continue" | "retry",
   value: unknown,
 ) {
-  const { user } = await authorizeCampaign(campaignId);
+  const owner = await authorizeCampaign(campaignId);
+  const { user } = owner;
   const input =
     action === "end"
       ? validateMemoryRequest(value, campaignId, "end")
@@ -32,11 +35,17 @@ export async function mutateMemory(
         ? validateMemoryRequest(value, campaignId, "continue")
         : validateMemoryRequest(value, campaignId, "retry");
   if (!input.timeline) throw new DmError("validation");
-  const store = createMemoryStore(user.id, undefined, input.timeline);
-  const production = productionServices(user.id, campaignId, input.timeline);
+  const timeline = input.timeline;
+  const store = createMemoryStore(user.id, undefined, timeline);
+  const production = productionServices(user.id, campaignId, timeline);
   const snapshot =
     action === "end"
-      ? await store.end(validateMemoryRequest(value, campaignId, "end"))
+      // MERGE_ROUND_4 item 9: never mid-fight — an active encounter refuses the end in one plain line.
+      ? await endSessionOutsideFight(validateMemoryRequest(value, campaignId, "end"), {
+          encounters: async () => (await createTurnStore(user.id, undefined, timeline).readPlay(campaignId)).encounters,
+          language: async () => (await owner.client.from("rpg_campaigns").select("language").eq("id", campaignId).maybeSingle()).data?.language,
+          end: (request) => store.end(request),
+        })
       : action === "continue"
         ? await store.continueSession(
             validateMemoryRequest(value, campaignId, "continue"),

@@ -213,7 +213,7 @@ export function SessionMemoryPanel({
         await recordsChanged();
       } else if (
         cause instanceof MemoryClientError &&
-        ["conflict", "validation", "not_found"].includes(cause.code)
+        ["conflict", "validation", "not_found", "fight_active"].includes(cause.code)
       ) {
         writeAttempt(null);
       }

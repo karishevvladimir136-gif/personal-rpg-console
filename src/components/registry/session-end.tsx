@@ -10,6 +10,7 @@ import { continueSession, endSession, memoryErrorMessage } from "@/lib/memory/cl
 import { readJson } from "@/lib/persistence/client";
 import { createBackoffPoll } from "@/lib/ui/backoff-poll";
 import { journalOf, questsOf, sessionStanding } from "@/lib/ui/campaign-view";
+import { sessionEndShows } from "@/lib/memory/session-end";
 import { fateEntityId, fatePortraitPlan } from "@/lib/visual-frame/pictures";
 import type { SessionEnding } from "@/lib/persistence/contracts";
 import { usePictures } from "./live-frames";
@@ -38,7 +39,9 @@ export function SessionEnd({ sessionId, compact = false }: { sessionId: string |
   const pictures = usePictures();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [status, setStatus] = useState<DigestStatus>(null);
+  // MERGE_ROUND_4 item 9: the digest's answer, kept with its session (undefined: not asked yet for this one).
+  const [asked, setAsked] = useState<{ sessionId: string; status: DigestStatus } | null>(null);
+  const status = asked && asked.sessionId === sessionId ? asked.status : undefined;
   const attempt = useRef<{ requestId: string; sessionId: string } | null>(null);
   const session = data?.sessions.find((row) => row.id === sessionId) ?? null;
   const boundary = memory.snapshot?.currentBoundary?.sessionId === sessionId ? memory.snapshot.currentBoundary : null;
@@ -46,6 +49,9 @@ export function SessionEnd({ sessionId, compact = false }: { sessionId: string |
   const closed = session?.status === "closed" || (!!boundary && boundary.state !== "continued");
   const digested = !!session?.recap.trim();
   const polling = closed && !digested;
+  // MERGE_ROUND_4 item 9: never a «pending» recap — the card waits for the digest (or says it failed), and so does
+  // «Start the next session».
+  const shows = sessionEndShows(closed, session?.recap, status);
   // Fix S3-accept Е1: «Судьбы» show each person's portrait; the people without one are drawn in one batch — the digest
   // asks at the close, and a chapter shown without them (closed before, or the batch met the cap) asks once more here.
   const [redrawId, setRedrawId] = useState<string | null>(null);
@@ -70,9 +76,10 @@ export function SessionEnd({ sessionId, compact = false }: { sessionId: string |
     const tick = async () => {
       const result = await readJson<{ status: DigestStatus }>(`/api/campaigns/${encodeURIComponent(campaignId)}/dossier?view=digest&session=${encodeURIComponent(sessionId)}`);
       if (!live) return;
-      setStatus(result.status);
-      if (result.status?.state === "failed" || result.status?.state === "skipped") settled.current = true;
-      if (result.status?.state === "done" || result.status === null) { settled.current = true; await refresh().catch(() => {}); }
+      setAsked({ sessionId, status: result.status });
+      // Item 9: none on record (null), failed or skipped settles; «done» refreshes the records until the recap shows.
+      if (result.status === null || result.status.state === "failed" || result.status.state === "skipped") settled.current = true;
+      if (result.status?.state === "done") await refresh().catch(() => {});
     };
     void tick().catch(() => {});
     const poll = createBackoffPoll({ run: tick, active: () => !settled.current, baseMs: 3000, maxMs: 15000 });
@@ -102,7 +109,7 @@ export function SessionEnd({ sessionId, compact = false }: { sessionId: string |
     try {
       const result = await readJson<{ status: DigestStatus }>(`/api/campaigns/${encodeURIComponent(campaignId)}/dossier`,
         { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "digest", sessionId }) });
-      setStatus(result.status);
+      setAsked({ sessionId, status: result.status });
       settled.current = false;
     } catch { setError(c("Не удалось запустить итог заново. Попробуй ещё раз через минуту.", "The digest could not be started again. Try again in a minute.")); }
     finally { setBusy(false); }
@@ -155,7 +162,6 @@ export function SessionEnd({ sessionId, compact = false }: { sessionId: string |
     ...journal.threads.map((entry) => ({ id: entry.quest.id, title: entry.quest.title, kind: c("зацепка", "lead") })),
     ...journal.debts.map((entry) => ({ id: entry.quest.id, title: entry.quest.title, kind: c("долг", "debt") })),
     ...journal.promises.map((entry) => ({ id: entry.quest.id, title: entry.quest.title, kind: c("обещание", "promise") }))].slice(0, 8);
-  const failed = status?.state === "failed" || status?.state === "skipped";
   const ending = endingOf(session.ending);
   const threads = ending?.threads.length ? ending.threads : null;
   // FIX_S4 11t: one compact summary at the session's end (the open threads follow below, as before).
@@ -163,13 +169,13 @@ export function SessionEnd({ sessionId, compact = false }: { sessionId: string |
   const redrawName = redrawId ? data.entities.find((row) => row.id === redrawId)?.name ?? "" : "";
   return (
     <section className={g.sessionEnd} aria-label={c("Итог сессии", "Session summary")}>
-      {!digested && !failed && (
+      {shows === "waiting" && (
         <p role="status" className={g.sessionWait}>
           <Sparkles size={18} aria-hidden="true" />{c("Ведущий подводит итог сессии…", "The DM is summing up the session…")}
           {polling && <span className={g.caret} aria-hidden="true" />}
         </p>
       )}
-      {!digested && failed && (
+      {shows === "failed" && (
         <div role="alert" className={r.stack}>
           <span>{status?.state === "skipped"
             ? c("Итог не написан: ", "No summary was written: ") + (status.reason ?? "")
@@ -254,7 +260,8 @@ export function SessionEnd({ sessionId, compact = false }: { sessionId: string |
       )}
       <div className={r.row}>
         {boundary && boundary.state !== "continued" && (
-          <button type="button" className={r.btnMain} disabled={busy} onClick={() => void next()}>
+          <button type="button" className={r.btnMain} disabled={busy || shows === "waiting"} aria-busy={shows === "waiting"}
+            title={shows === "waiting" ? c("Сначала ведущий допишет итог", "The DM finishes the summary first") : undefined} onClick={() => void next()}>
             {c("Начать следующую сессию", "Start the next session")}
           </button>
         )}

@@ -4,6 +4,7 @@ import type {
   MemorySnapshot,
   RetryMemoryInput,
 } from "./contracts.ts";
+import { MID_FIGHT_LINE } from "./session-end.ts";
 
 const errorCodes = new Set([
   "unauthenticated",
@@ -15,17 +16,24 @@ const errorCodes = new Set([
   "not_configured",
   "context",
   "unavailable",
+  // MERGE_ROUND_4 item 9: the end refused mid-fight; the server's plain line is kept.
+  "fight_active",
 ]);
 export class MemoryClientError extends Error {
   code: string;
-  constructor(code = "unavailable") {
+  /** The server's plain line, for a refusal only (never any other error body). */
+  line: string;
+  constructor(code = "unavailable", line = "") {
     super(errorCodes.has(code) ? code : "unavailable");
     this.code = this.message;
+    this.line = this.code === "fight_active" ? line : "";
   }
 }
 export function memoryErrorMessage(cause: unknown): string {
   const code = cause instanceof MemoryClientError ? cause.code : "unavailable";
   switch (code) {
+    case "fight_active":
+      return (cause as MemoryClientError).line || MID_FIGHT_LINE.en;
     case "unauthenticated":
       return "Please sign in again. Your saved session is preserved.";
     case "forbidden":
@@ -70,6 +78,7 @@ async function request(
   if (!response.ok)
     throw new MemoryClientError(
       typeof value?.error?.code === "string" ? value.error.code : "unavailable",
+      typeof value?.error?.message === "string" ? value.error.message : "",
     );
   if (
     !value ||
