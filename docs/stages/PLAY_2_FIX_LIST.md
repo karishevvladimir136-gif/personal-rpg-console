@@ -975,6 +975,39 @@ not ours. Their model readings are for 32-px icons (Seedream 5.5 «specks», Fla
 our painted scenes; not transferable. Proposed, after the mine: **MASK_COMPOSITE_1** (≤ $2): every mask edit in the
 app goes candidate → composite → agreement, with the three probes re-run; the chroma key by border median for tokens.
 
+### K-close 9, 12-10 21:1x — DM_PROMPT_DIET_1 and MASK_COMPOSITE_1 read whole
+**DM_PROMPT_DIET_1** (0f749013, 12-10 17:17 LA; **$12.29 of $14**; suite 3,744: 3,716/0/28; Opus 5.5 — Fable not
+offered). The number: the plateau writer page **176,312 → 49,120** provider tokens (P6: two pages + facts table + scene
+cache + canon by pages + presence + folds + situational tools + handles); the playtest's turn 39 **56k → 36k**; a plateau
+turn **$1.07 → $0.67**; form 4.33 → **5.75** on the four turns played; the «did not know» column 0 by hand on both. The
+facts table answered the dates right (day 23; due day 24 18:00); the session end ran once on P6 (fronts moved, the
+notebook wrote); handles resolved in every call. Part A: the writer's page at turn 1 is 22.7k, half of it layer 1 (9.7k)
+and the tools (8.1k); the bookkeeper's tools alone 27.2k; thinking 17.7 % of the DM's cost; cache-read share 0.48 with
+three cold turns; layer 1 by class — 10 % goes, 2k more trimmable; the fragments are in every speaker (Pell 31, Harrow
+20), not two voices. **Layers:** L1 (nineteen DIET lines) won by the stage's own rule (fragments 1 vs 2) but form 4.25 vs
+L0's 4.75 (3.67 in the live check) and dialect 8 vs 0 («guv'nor», «mind») — the owner's ear says no to that; the planner
+recommends **L0 as the default**. **Situational tools cost more than they save**: a change in the tool list clears the
+provider cache — +$0.22–0.28 on the next turn against $0.003 a turn for keeping every tool (measured twice); the
+planner recommends `dietTools: false` — the 8 refused `dungeon` calls on P0 are the dungeon tool's fault (K-add 18), not
+the tool list's. Samples smaller than asked (3 of 10 on P0; P6 4 of 10, 1 of 2 session ends; layers once on 4 turns):
+≈ $4–5 more would fill them. The scene block is rewritten every turn (≈ $0.06) — later. The council line still runs
+the old page. The journal's twin rule joins different quests (K-add 19). `pnpm eval:dm` exists; its first file 4.5 / 2
+fragments at 48.8k a call.
+**MASK_COMPOSITE_1** (52ce0992; **$0.40 of $3**; suite 3,740: 3,712/0/28; nothing fetched from Pixel Studio, the
+library written from the stage's description; `docs/THIRD_PARTY.md`). The edit on 3C's inn, three models: outside the
+mask **0 bytes for all three** (self-check, the proof script, PIL), against 0.9 % / 45.9 % / 41.6 % in the models' own
+answers; agreement Nano 0.999 · Seedream 0.945 · GPT 0.981; the seam measure caught GPT's misaligned floor joints
+(138 of 1,066 edge pairs vs 40 / 41) where agreement did not. First caller: the town plan's change (≤ 20 % of the plan →
+Seedream edits the last painting). Tokens: stored at 64 px, hard alpha, block mean (0 soft px vs 378 before). The keyed
+cut (Seedream on magenta): the key measured at 306°–323°, a magenta scarf survives, enclosed pockets stay pink (a limit;
+Nano stays the cutter). Ten «Needs the owner» — in the room.
+
+### K-add 18 — the `dungeon` tool refused 8 calls in one turn on the plateau's P0 (and 5 of 9, 3 of 3 in the playtest's
+new level): the refusal's reason must say where new floor may start; the DM retries blind. For the fix stage after the
+mine.
+### K-add 19 — the journal's twin rule (FIXES_2) joins different quests of one subject («Copy the reeve's mine map» into
+«The Greywater mine»). In play the DM's new quest folds into the old. For the fix stage after the mine.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
