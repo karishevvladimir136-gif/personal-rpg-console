@@ -69,7 +69,7 @@ Fable 5.2 was not offered to this session. Autocompact: the session reports the 
   copied. The attribution line is at the head of `src/lib/pictures/composite.ts`.
 - Gates on the final code (bc4f1640), every command through `clean.sh` (no `APP_*`, no `*_KEY`): `pnpm typecheck` pass;
   `pnpm lint --max-warnings 0` pass; `pnpm build` pass; the full suite (`node --test --test-concurrency=2 tests/*.test.mjs`):
-  __SUITE__ (the same command at the stage's start, before its test files existed: 3,721 tests, 3,693 pass, 0 fail,
+  3,740 tests, 3,712 pass, 0 fail, 28 skipped (the same command at the stage's start, before its test files existed: 3,721 tests, 3,693 pass, 0 fail,
   28 skipped).
 - `DEV_STATUS.md` updated; the report `docs/runs/mask-composite-1-report.md`.
 - Nothing under `dm-loop/`, `fight/`, `loot/`, `leveling/` or `supabase/` changed; no migration; no key value in any file

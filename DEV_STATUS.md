@@ -24,7 +24,7 @@ Branch `claude/mask-composite-1` from `origin/claude/play-5` (081e770e). **Owner
   factors (block mean); the old path behind `RPG_TOKEN_EDGE=model`.
 - **Proof** (the probe's inn edit on three models): the models changed 0.9 % / 45.9 % / 41.6 % of the picture outside the
   mask; every composite changed 0 bytes there. GPT 2.6 left a visible seam the agreement did not flag (see the report).
-- **Gates on the final code** (no keys): typecheck, lint (0 warnings) and build pass; __SUITE__
+- **Gates on the final code** (no keys): typecheck, lint (0 warnings) and build pass; the suite 3,740 tests, 3,712 pass, 0 fail, 28 skipped.
 - **Next:** the report's «Needs the owner» (token look, the seam trigger, the plan's edit model, JPEG sources).
 
 ## MERGE_ROUND_3 — play-5: loot, leveling and the fights in one branch, the «this turn» card (`claude/play-5`) — 2026-12-09

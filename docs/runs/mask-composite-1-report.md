@@ -1,12 +1,13 @@
 # MASK_COMPOSITE_1 — report
 
-- **Branch:** `claude/mask-composite-1` from `origin/claude/play-5` (081e770e). Final code commit __CODE__; this report,
-  `docs/THIRD_PARTY.md` and `DEV_STATUS.md` are the commit after it.
+- **Branch:** `claude/mask-composite-1` from `origin/claude/play-5` (081e770e). Final code commit bc4f1640; this report,
+  `docs/THIRD_PARTY.md` and `DEV_STATUS.md` are the two commits after it (docs only).
 - **Parts:** 1 pass · 2 pass · 3 pass · 4 pass (typecheck, lint with 0 warnings, build; the suite below).
 - **Cost:** **$0.396184** of the $3 ceiling (Part 3's cap $2.5; Parts 1, 2 and 4 $0). Ledger:
   `docs/runs/mask-composite-1-ledger.json`. fal's balance moved $0.352480 over the seven fal calls; their ledger lines sum to
   $0.352481. No 402, no refusal, no failed call.
-- **Suite (final code, no keys):** __SUITE__
+- **Suite (final code, no keys):** 3,740 tests, 3,712 pass, **0 fail**, 28 skipped
+  (`node --test --test-concurrency=2 tests/*.test.mjs`); at the stage's start, before its test files: 3,721 / 3,693 / 0 / 28.
 - **Written by:** Opus 5.5 (Fable 5.2 was not offered to this session).
 
 Progress: `docs/runs/mask-composite-1-progress.md`. Pictures: `docs/runs/mask-composite-1/` (NOTICE.md there).
