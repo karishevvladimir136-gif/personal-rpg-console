@@ -9,13 +9,15 @@
 // → the candidate (scaled back by a whole factor if the model answered at one, else rejected: geometry_mismatch) → the
 // composite (the model's answer only inside the mask, the source byte for byte everywhere else, checked) → a NEW picture
 // row, a revision of the old (its id in `shot.edit.revisionOf`, the old one never touched and still loadable), with the
-// composite's report in its private shot. The report's agreement under 0.6 is the seam warning: kept on the row
-// (`shot.edit.seam`) and shown by the caller as one small line under the picture (SEAM_LINE).
+// composite's report in its private shot. The report's agreement under 0.6 is the seam warning, and (MERGE_ROUND_4 item 5)
+// so are seam pairs over 10 % of the mask's edge (composite.ts seamWarning): kept on the row (`shot.edit.seam`) and shown
+// by the caller as one small line under the picture (SEAM_LINE). The edit reads PNG only — no JPEG decoder (MERGE_ROUND_4
+// item 7): a JPEG painting is refused before any row, the reason saying its painter returned JPEG (JPEG_NOT_EDITABLE).
 // No environment access, as picture-job.ts: the server passes the keys; tests and the stage's proof pass fakes. One
 // request, never a retry (no double charge); the cost stays on the row when anything after the call fails.
 import { decodePng, encodePng, type Rgba } from "../live2d/dungeon/server/png.ts";
-import { CompositeError, binarizeMask, changedShare, compositeProtected, exactFactor, fitInteger, guideImage, markupLayer, maskBox, seamReport, type CompositeReport,
-  type SeamReport } from "../pictures/composite.ts";
+import { CompositeError, SEAM_EDGE_WARNING, binarizeMask, changedShare, compositeProtected, exactFactor, fitInteger, guideImage, markupLayer, maskBox, seamReport, seamWarning,
+  type CompositeReport, type SeamReport } from "../pictures/composite.ts";
 import { FalImageError, falChargedUsdMicros, falImagePriceUsdMicros, falQueueRoot, referenceDataUrl, runFalQueue, sniffImage, type FalImageModelId, type FalReference } from "./fal-image.ts";
 import { openAIImageCostUsdMicros } from "./openai-image.ts";
 import { briefPictureRow, createPictureRow, pictureStoragePath, privatePicture, updatePictureRow, type PictureJobContext } from "./picture-job.ts";
@@ -28,7 +30,18 @@ export const MASK_EDIT_MODELS = {
 } as const;
 export type MaskEditModel = keyof typeof MASK_EDIT_MODELS;
 export const isMaskEditModel = (value: unknown): value is MaskEditModel => typeof value === "string" && value in MASK_EDIT_MODELS;
-export { SEAM_LINE } from "../pictures/composite.ts";
+export { SEAM_LINE, SEAM_SHARE_LIMIT } from "../pictures/composite.ts";
+/** MERGE_ROUND_4 item 7: why a JPEG painting is refused — the `unsupported_format` error's detail, thrown before any row
+ * or call; the caller puts it in its own report (the town plan: `town_plan_edit_skipped`). The painters that can return
+ * PNG ask for it (fal-image.ts PNG_PAINTER_MODELS, paint-place.ts PAINT_FORMAT); a picture drawn as JPEG (a frame, an
+ * anchor, a painting made before this) is not editable by mask: no JPEG decoder is added. */
+export const JPEG_NOT_EDITABLE = "image/jpeg: this painting is not editable by mask — its painter returned JPEG and the mask edit reads PNG only";
+/** The reason a stored picture of this type cannot be edited by mask; null for a PNG. */
+export function maskEditRefusal(contentType: string | null): string | null {
+  if (contentType === "image/png") return null;
+  if (contentType === "image/jpeg") return JPEG_NOT_EDITABLE;
+  return contentType ? `${contentType}: this painting is not editable by mask — the mask edit reads PNG only` : "missing: the painting's file is not in storage";
+}
 /** Seedream 5.5's smallest and largest picture (fal's page; fal-image.ts). */
 const SEEDREAM_PIXELS = { min: 921_600, max: 8_294_400 } as const;
 const MAGENTA = [255, 0, 255] as const;
@@ -167,6 +180,9 @@ export type MaskEditReport = CompositeReport & {
   outsideChangedAfter: number;
   insideChanged: number;
   seam: Omit<SeamReport, "boxes"> & { boxes: SeamReport["boxes"] };
+  /** MERGE_ROUND_4 item 5: what raised the seam line — the agreement under the floor (`seamLikely`), seam pairs over
+   * SEAM_SHARE_LIMIT of the mask's edge pairs, or both. */
+  seamBy: { agreement: boolean; edge: boolean };
 };
 export type MaskEditOptions = {
   model: MaskEditModel;
@@ -211,7 +227,7 @@ export async function editPictureByMask(ctx: PictureJobContext, pictureId: strin
   if (old.status !== "ready" || !old.storagePath) throw new MaskEditError("not_ready");
   const stored = await ctx.storage.get(old.storagePath);
   const source = stored && sniffImage(stored.bytes) === "image/png" ? decodePng(stored.bytes) : null;
-  if (!source) throw new MaskEditError("unsupported_format", stored ? sniffImage(stored.bytes) : "missing");
+  if (!source) throw new MaskEditError("unsupported_format", maskEditRefusal(stored ? sniffImage(stored.bytes) ?? "an unknown type" : null) ?? "image/png: the painting could not be read");
   const mask = sniffImage(maskPng) === "image/png" ? decodePng(maskPng) : null;
   if (!mask || mask.width !== source.width || mask.height !== source.height)
     throw new MaskEditError("mask_mismatch", mask ? `mask ${mask.width}×${mask.height}, source ${source.width}×${source.height}` : "not a PNG");
@@ -254,21 +270,23 @@ export async function editPictureByMask(ctx: PictureJobContext, pictureId: strin
     const { image, report: composite } = compositeProtected(source, candidate, mask);
     const after = changedShare(source, image, mask);
     const seam = seamReport(source, candidate, mask);
-    const report: MaskEditReport = { ...composite, model: options.model, box, candidate: { width: decoded.width, height: decoded.height }, fitted,
+    const warning = seamWarning(composite, seam);
+    const report: MaskEditReport = { ...composite, warnings: [...composite.warnings, ...(warning.edge ? [SEAM_EDGE_WARNING] : [])], model: options.model, box,
+      candidate: { width: decoded.width, height: decoded.height }, fitted,
       outsideChangedBefore: before.share, outsideChangedAfter: after.share, insideChanged: changedShare(source, candidate, mask, { region: "inside" }).share,
-      seam: { ...seam, boxes: seam.boxes.slice(0, 8) } };
+      seam: { ...seam, boxes: seam.boxes.slice(0, 8) }, seamBy: { agreement: warning.agreement, edge: warning.edge } };
     options.accept?.(image, report);
     const png = encodePng(image);
     const storagePath = pictureStoragePath(ctx.campaignId, id, "image/png");
     await ctx.storage.put(storagePath, png, "image/png");
     // the report on the row (its private shot), while it is still «generating»; then the row is ready
     await briefPictureRow(ctx, { id, prompt: maskEditPrompt(options.model, words, options.extra), referenceIds: [pictureId],
-      shot: { ...baseShot, edit: { ...editShot, report, seam: composite.seamLikely } } });
+      shot: { ...baseShot, edit: { ...editShot, report, seam: warning.seam } } });
     await updatePictureRow(ctx, { id, status: "ready", output: { storagePath, contentType: "image/png", width: image.width, height: image.height, bytes: png.byteLength, sha256: ctx.sha256(png) },
       costUsdMicros: priceUsdMicros, ...(answer.requestId ? { requestId: answer.requestId } : {}), elapsedMs: Date.now() - started, model: spec.model });
     ctx.log?.("picture_mask_edit", { campaignId: ctx.campaignId, pictureId: id, revisionOf: pictureId, model: options.model, ms: Date.now() - started, providerMs: answer.elapsedMs,
-      costUsdMicros: priceUsdMicros, edited: composite.editedPixels, agreement: composite.candidateAgreement, seam: composite.seamLikely, outsideBefore: before.share, fitted });
-    return { status: "ready", pictureId: id, revisionOf: pictureId, model: options.model, priceUsdMicros, report, seam: composite.seamLikely };
+      costUsdMicros: priceUsdMicros, edited: composite.editedPixels, agreement: composite.candidateAgreement, seam: warning.seam, seamShare: seam.seamShare, outsideBefore: before.share, fitted });
+    return { status: "ready", pictureId: id, revisionOf: pictureId, model: options.model, priceUsdMicros, report, seam: warning.seam };
   } catch (error) {
     if (error instanceof MaskEditError && error.priceUsdMicros) priceUsdMicros = error.priceUsdMicros;
     const reason = reasonOf(error);
@@ -279,5 +297,5 @@ export async function editPictureByMask(ctx: PictureJobContext, pictureId: strin
 }
 
 /** The seam warning a row carries (its private shot, read on the server): true when the composite's agreement was under
- * the floor. Rows that are no mask edit carry none. */
+ * the floor or its seam pairs passed SEAM_SHARE_LIMIT of the mask's edge. Rows that are no mask edit carry none. */
 export const rowSeam = (shot: unknown) => isRecord(shot) && isRecord(shot.edit) && shot.edit.seam === true;

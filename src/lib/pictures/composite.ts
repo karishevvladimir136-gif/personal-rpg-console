@@ -22,8 +22,9 @@ export const AGREEMENT_FLOOR = 0.6;
 export const SEAM_WARNING = "the model repainted the protected area; a seam at the mask's edge is likely";
 export const EMPTY_MASK_WARNING = "the mask is empty: the output is the source";
 export const FULL_MASK_WARNING = "the mask covers the whole picture: nothing is protected";
-/** The one small line under an edited picture whose model repainted the protected area (agreement under the floor). Here,
- * not in picture-edit.ts, so a client component can show it without the server's codec. */
+/** The one small line under an edited picture whose model repainted the protected area (agreement under the floor) or
+ * whose composite steps at the mask's edge (seamWarning). Here, not in picture-edit.ts, so a client component can show it
+ * without the server's codec. */
 export const SEAM_LINE = { en: "the edge may show a seam — redo?", ru: "на краю может быть шов — перерисовать?" } as const;
 
 export type CompositeErrorCode = "geometry_mismatch" | "mask_mismatch" | "protected_changed" | "invalid_image";
@@ -243,6 +244,20 @@ export function seamReport(source: Rgba, candidate: Rgba, mask: Rgba, options: {
   }
   boxes.sort((a, b) => b.pairs - a.pairs);
   return { edgePairs, seamPairs, seamShare: edgePairs ? seamPairs / edgePairs : 0, boxes };
+}
+
+/** MERGE_ROUND_4 item 5: the seam line's second trigger — the composite steps at more than this share of the mask's edge
+ * pairs (seamReport). MASK_COMPOSITE_1 Part 3 measured GPT Image 2.6's visible seam at 13 % (138 of 1,066 pairs) while
+ * its agreement (0.981) stayed far over the floor; Nano Banana 3's and Seedream 5.5's faint ones at 4 % (40, 41): over
+ * 10 % flags the first and leaves the others quiet. No feather. */
+export const SEAM_SHARE_LIMIT = 0.1;
+export const SEAM_EDGE_WARNING = "seam pairs pass 10 % of the mask's edge: a seam at the mask's edge is likely";
+/** Whether an edited picture carries the seam line («redo?»): the model repainted the protected area (the composite's
+ * agreement under AGREEMENT_FLOOR — `agreement`), or the composite steps at more than SEAM_SHARE_LIMIT of the mask's edge
+ * pairs (`edge`). Either one is enough. */
+export function seamWarning(composite: Pick<CompositeReport, "seamLikely">, seam: Pick<SeamReport, "edgePairs" | "seamPairs">): { seam: boolean; agreement: boolean; edge: boolean } {
+  const edge = seam.edgePairs > 0 && seam.seamPairs / seam.edgePairs > SEAM_SHARE_LIMIT;
+  return { seam: composite.seamLikely || edge, agreement: composite.seamLikely, edge };
 }
 
 // ---- the measured key -----------------------------------------------------------------------------------------------

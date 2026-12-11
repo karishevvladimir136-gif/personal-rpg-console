@@ -22,13 +22,14 @@ export function usePortraitPictures(pictures: Pictures): (entityId: string) => D
   }, [pictures]);
 }
 
-/** The ready token of a foe kind, or null. */
+/** The ready token of a foe kind, or null. MERGE_ROUND_4 item 4: the grid draws the 64-px token stored beside the
+ * model's PNG (the full picture for an old row; the server decides). */
 export function useKindTokenPictures(pictures: Pictures): (kind: string) => DiscPicture | null {
   return useMemo(() => {
     const tokens = pictures ? kindTokens(pictures.board) : new Map();
     return (kind: string) => {
       const picture = tokens.get(kind);
-      const url = picture && pictures ? pictures.urlFor(picture) : null;
+      const url = picture && pictures ? pictures.tokenUrlFor(picture) : null;
       return picture && url ? { id: picture.id, url } : null;
     };
   }, [pictures]);

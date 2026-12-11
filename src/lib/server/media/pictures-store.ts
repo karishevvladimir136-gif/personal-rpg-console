@@ -6,7 +6,7 @@ import { databaseError, PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import { sniffImage, type FalReference } from "../../visual-frame/fal-image";
 import { isTimeZone, newCampaignPictureSettings, parsePicture, parsePictureBoard, parsePictureSettings, parsePictureStyle, parseVisualProfile, stylePreset, type PictureBoard } from "../../visual-frame/pictures";
-import { privatePicture, styleStoragePath, type PictureJobContext, type PictureRpcAction } from "../../visual-frame/picture-job";
+import { pictureFilePath, privatePicture, styleStoragePath, type PictureJobContext, type PictureRpcAction } from "../../visual-frame/picture-job";
 
 export { createPictureRow, loadReferences, pictureStoragePath, privatePicture, updatePictureRow } from "../../visual-frame/picture-job";
 
@@ -149,13 +149,15 @@ export async function hidePicture(campaignId: string, value: unknown) {
 /** MERGE_ROUND_2 decision 12: a dungeon level's painting (its row is the ledger's line; the whole level, cells never seen
  * included) never leaves by this door — only its fog-cut copy does, by the dungeon's own route. */
 export const isDungeonPicture = (picture: { shot: unknown }) => isRecord(picture.shot) && isRecord(picture.shot.dungeon);
-/** Signed, short-lived URL of a ready picture of this campaign (the only way pixels reach a client). */
-export async function signedPictureUrl(campaignId: string, pictureId: string) {
+/** Signed, short-lived URL of a ready picture of this campaign (the only way pixels reach a client). `token`
+ * (MERGE_ROUND_4 item 4): the 64-px token stored beside a cut-out, what the grid draws — the picture itself for a row
+ * without one. */
+export async function signedPictureUrl(campaignId: string, pictureId: string, variant: "full" | "token" = "full") {
   if (!isUuid(campaignId) || !isUuid(pictureId)) throw new PersistenceError("not_found");
   const ctx = await picturesContext(campaignId);
   const picture = await privatePicture(ctx, pictureId);
   if (picture.status !== "ready" || !picture.storagePath || isDungeonPicture(picture)) throw new PersistenceError("not_found");
-  return signedUrl(ctx.client, picture.storagePath, 300);
+  return signedUrl(ctx.client, pictureFilePath(picture, campaignId, variant) ?? picture.storagePath, 300);
 }
 export async function signedStyleReferenceUrl(campaignId: string, styleId: string) {
   if (!isUuid(campaignId) || !isUuid(styleId)) throw new PersistenceError("not_found");

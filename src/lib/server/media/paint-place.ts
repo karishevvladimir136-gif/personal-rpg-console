@@ -65,6 +65,9 @@ import type { PublicPicture } from "../../visual-frame/pictures";
 // the map's record, one small line under the map).
 
 export const PAINT_MODEL: FalImageModelId = PLACE_PAINTERS.seedream.model;
+/** MERGE_ROUND_4 item 7: both place painters return PNG (fal's `output_format` for Seedream 5.5, OpenAI's for Sunburst), so
+ * every painting can be edited by mask later (picture-edit.ts reads PNG only; no JPEG decoder is added). */
+export const PAINT_FORMAT = "png" as const;
 /** Seedream's 2K picture (a town's detail pass): 16:9 at 2560 × 1440. */
 const SEEDREAM_2K = { width: 2560, height: 1440 } as const;
 /** The keys this server holds, by name and presence only (never sent anywhere but to their own provider). */
@@ -82,13 +85,13 @@ async function paintWith(painters: readonly PainterId[], request: { prompt: (pai
     try {
       if (painter === "seedream") {
         // MERGE_ROUND_2 decision 11: 1280 × 720 (Seedream's smallest 16:9), the sketch first and the style picture second
-        const made = await generateFalImage(process.env.FAL_KEY ?? "", { model: PLACE_PAINTERS.seedream.model, prompt: request.prompt("seedream"), size: "landscape_16_9", format: "jpeg", references: request.references,
+        const made = await generateFalImage(process.env.FAL_KEY ?? "", { model: PLACE_PAINTERS.seedream.model, prompt: request.prompt("seedream"), size: "landscape_16_9", format: PAINT_FORMAT, references: request.references,
           ...(request.resolution === "2K" ? { imageSize: SEEDREAM_2K } : {}) });
         return { ...made, painter, fallback: index > 0, tried };
       }
       const spec = PLACE_PAINTERS.sunburst, big = request.resolution === "2K";
       const made = await generateOpenAIImage(process.env.OPENAI_API_KEY ?? "", { model: spec.model, prompt: request.prompt("sunburst"), width: big ? 2048 : spec.width, height: big ? 1152 : spec.height,
-        quality: spec.quality, format: "jpeg", references: request.references }, { timeoutMs: 150_000 });
+        quality: spec.quality, format: PAINT_FORMAT, references: request.references }, { timeoutMs: 150_000 });
       return { bytes: made.bytes, contentType: made.contentType, width: made.width, height: made.height, model: made.model, endpoint: made.endpoint, requestId: null,
         priceUsdMicros: made.priceUsdMicros, elapsedMs: made.elapsedMs, painter, fallback: index > 0, tried };
     } catch (error) {

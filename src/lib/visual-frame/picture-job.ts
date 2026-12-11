@@ -4,8 +4,12 @@
 // at most one softened re-submit after a content refusal and one bounded fallback
 // model, storage, the row's result. Errors end in the row, never in a retry loop.
 // No environment access: the server passes the keys, tests pass fakes.
+// MERGE_ROUND_4 item 4: a token cut-out keeps the model's full PNG as the row's picture (for zoom and later cuts); the
+// 64-px hard-edged token (token-edge.ts) is derived beside it — a second stored file, `<id>.token.png`, its metadata on
+// the row's private shot (`tokenFile`, written by `picture.brief` while the row is still «generating»: no migration) —
+// and that is what the grid draws (pictureFilePath, `variant=token`).
 import { isUuid } from "../persistence/validation.ts";
-import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, falModel, generateFalImage, isContentRefusal, softenPrompt, type FalImageModelId, type FalReference } from "./fal-image.ts";
+import { FAL_SIZES, FAST_FAL_IMAGE_MODEL, falModel, generateFalImage, isContentRefusal, paintsPng, softenPrompt, type FalImageModelId, type FalReference } from "./fal-image.ts";
 import { generateOpenAIImage, type OpenAIImageModelId } from "./openai-image.ts";
 import { isOpenAIPictureModel, maxReferencesFor, parsePicture, pictureSizeFor, type PictureComposition, type PictureSubjectKind, type PictureTier, type PictureTrigger, type PublicPicture } from "./pictures.ts";
 import { composedSizeOf } from "./composer.ts";
@@ -30,6 +34,31 @@ export class PictureJobError extends Error {
 const extension = (contentType: string) => (contentType === "image/png" ? "png" : contentType === "image/webp" ? "webp" : "jpg");
 export const pictureStoragePath = (campaignId: string, pictureId: string, contentType: string) => `${campaignId}/pictures/${pictureId}.${extension(contentType)}`;
 export const styleStoragePath = (styleId: string, contentType: string) => `styles/${styleId}/reference.${extension(contentType)}`;
+/** MERGE_ROUND_4 item 4: the token derived beside a cut-out's full PNG. */
+export const tokenStoragePath = (campaignId: string, pictureId: string) => `${campaignId}/pictures/${pictureId}.token.png`;
+
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const count = (v: unknown) => typeof v === "number" && Number.isSafeInteger(v) && v > 0;
+/** The token file a row's private shot names (MERGE_ROUND_4 item 4); null for a row without one (an old row, the
+ * `RPG_TOKEN_EDGE=model` path, a cut-out the edge could not read). */
+export type TokenFile = { storagePath: string; contentType: "image/png"; width: number; height: number; bytes: number; sha256: string };
+export function tokenFileOf(shot: unknown): TokenFile | null {
+  const file = isRecord(shot) ? shot.tokenFile : null;
+  if (!isRecord(file) || typeof file.storagePath !== "string" || file.storagePath.length > 500 || !file.storagePath.endsWith(".token.png") || file.storagePath.includes("..") ||
+    file.storagePath.includes("\\") || file.contentType !== "image/png" || !count(file.width) || !count(file.height) || !count(file.bytes) || typeof file.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(file.sha256))
+    return null;
+  return { storagePath: file.storagePath, contentType: "image/png", width: file.width as number, height: file.height as number, bytes: file.bytes as number, sha256: file.sha256 };
+}
+/** Which stored file a picture's URL serves: `token` — the token file when the row has one in this campaign (the grid's
+ * discs), else the picture itself (an old row: the full picture, as before); `full` — the picture itself (zoom, the
+ * gallery, references). */
+export function pictureFilePath(picture: { storagePath: string | null; shot: unknown }, campaignId: string, variant: "full" | "token" = "full"): string | null {
+  if (variant === "token") {
+    const token = tokenFileOf(picture.shot);
+    if (token && token.storagePath.startsWith(`${campaignId}/pictures/`)) return token.storagePath;
+  }
+  return picture.storagePath;
+}
 
 export type PrivatePicture = PublicPicture & { prompt: string; shot: unknown; storagePath: string | null; contentType: string | null; sha256: string | null; referenceIds: string[]; requestId: string | null };
 export async function privatePicture(ctx: PictureJobContext, id: string): Promise<PrivatePicture> {
@@ -100,12 +129,14 @@ export type PictureJobOptions = {
   fetcher?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
   /** MASK_COMPOSITE_1 Part 2: a token cut-out's edge — «pixel» (the default): alpha binarised (a keyed ground cut by its
-   * measured key first) and the figure scaled to the token's size by a whole factor (token-edge.ts); «model»: the old
-   * path, the model's PNG as it came (kept for the comparison; the server's RPG_TOKEN_EDGE=model). */
+   * measured key first) and the figure scaled to the token's size by a whole factor (token-edge.ts), stored beside the
+   * model's full PNG (MERGE_ROUND_4 item 4); «model»: the old path, the model's PNG as it came and no token derived (kept
+   * for the comparison; the server's RPG_TOKEN_EDGE=model). */
   tokenEdge?: "pixel" | "model";
 };
 type Drawn = { bytes: Uint8Array; contentType: "image/png" | "image/jpeg" | "image/webp"; width: number; height: number; model: string; endpoint: string; requestId: string | null; priceUsdMicros: number; elapsedMs: number;
-  edge?: TokenEdgeReport };
+  /** MERGE_ROUND_4 item 4: the token derived from the cut-out (the row keeps `bytes`, the model's full PNG). */
+  token?: { bytes: Uint8Array; width: number; height: number; edge: TokenEdgeReport } };
 
 /** One request to whichever provider serves the model: fal's queue or OpenAI's images API. The
  * price comes back with the picture (fal at its list price, OpenAI from the reply's usage), so the
@@ -122,16 +153,35 @@ async function draw(model: string, prompt: string, composition: PictureCompositi
     }, { fetcher: options.fetcher });
     return { ...result, requestId: null };
   }
-  // MERGE_ROUND_2 decision 11: a token on a model that cuts out (Nano Banana 3) comes as a PNG on a transparent ground
+  // MERGE_ROUND_2 decision 11: a token on a model that cuts out (Nano Banana 3) comes as a PNG on a transparent ground;
+  // MERGE_ROUND_4 item 7: the painters a mask edit may take (Seedream 5.5, Nano Banana 3) return PNG whatever they draw
   const spec = falModel(model);
   const cutOut = composition === "token" && !!spec && "transparent" in spec;
   const result = await generateFalImage(options.apiKey, {
-    model: model as FalImageModelId, prompt, size, format: cutOut ? "png" : "jpeg", references: references.slice(0, maxReferencesFor(model)), ...(cutOut ? { transparent: true } : {}),
+    model: model as FalImageModelId, prompt, size, format: cutOut || paintsPng(model) ? "png" : "jpeg", references: references.slice(0, maxReferencesFor(model)), ...(cutOut ? { transparent: true } : {}),
     ...(model === "fal-ai/flux-2-pro" && (composition === "portrait" || composition === "figure") ? { safetyTolerance: "4" as const } : {}),
   }, { fetcher: options.fetcher, sleep: options.sleep });
-  // MASK_COMPOSITE_1 Part 2: the cut-out's edge (binarised alpha, whole-factor scaling); unreadable or empty: as it came
+  // MASK_COMPOSITE_1 Part 2: the cut-out's edge (binarised alpha, whole-factor scaling); unreadable or empty: no token.
+  // MERGE_ROUND_4 item 4: derived beside the model's PNG, which stays the row's picture
   const edged = cutOut && options.tokenEdge !== "model" && result.contentType === "image/png" ? tokenEdge(result.bytes) : null;
-  return edged ? { ...result, bytes: edged.png, width: edged.width, height: edged.height, edge: edged.report } : result;
+  return edged ? { ...result, token: { bytes: edged.png, width: edged.width, height: edged.height, edge: edged.report } } : result;
+}
+
+/** MERGE_ROUND_4 item 4: the token beside the cut-out — its file, then its metadata on the row's private shot (`tokenFile`,
+ * by `picture.brief` while the row is «generating»; the prompt, references and caption as they are). A failure here
+ * leaves the picture without a token (the grid draws the full picture, as for an old row) and is logged; the picture
+ * itself is not failed for it. */
+async function storeToken(ctx: PictureJobContext, picture: PrivatePicture, token: NonNullable<Drawn["token"]>): Promise<TokenFile | null> {
+  try {
+    const storagePath = tokenStoragePath(ctx.campaignId, picture.id);
+    await ctx.storage.put(storagePath, token.bytes, "image/png");
+    const tokenFile: TokenFile = { storagePath, contentType: "image/png", width: token.width, height: token.height, bytes: token.bytes.byteLength, sha256: ctx.sha256(token.bytes) };
+    await briefPictureRow(ctx, { id: picture.id, prompt: picture.prompt, referenceIds: picture.referenceIds, shot: { ...(isRecord(picture.shot) ? picture.shot : {}), tokenFile } });
+    return tokenFile;
+  } catch (error) {
+    ctx.log?.("picture_token_failed", { campaignId: ctx.campaignId, pictureId: picture.id, code: (error as { code?: string })?.code ?? "failed" });
+    return null;
+  }
 }
 
 /** The ladder after a content refusal: one softened re-submit on the same model, then — bounded, a third
@@ -171,13 +221,14 @@ export async function runPictureJob(ctx: PictureJobContext, pictureId: string, o
     costUsdMicros += result.priceUsdMicros;
     const storagePath = pictureStoragePath(ctx.campaignId, pictureId, result.contentType);
     await ctx.storage.put(storagePath, result.bytes, result.contentType);
+    const tokenFile = result.token ? await storeToken(ctx, picture, result.token) : null;
     const ready = await updatePictureRow(ctx, {
       id: pictureId, status: "ready",
       output: { storagePath, contentType: result.contentType, width: result.width, height: result.height, bytes: result.bytes.byteLength, sha256: ctx.sha256(result.bytes) },
       costUsdMicros, ...(result.requestId ? { requestId: result.requestId } : {}), elapsedMs: Date.now() - started, model: result.model,
     });
     log("picture_ready", { campaignId: ctx.campaignId, pictureId, kind: picture.kind, model: result.model, endpoint: result.endpoint, references: references.length, ms: Date.now() - started, providerMs: result.elapsedMs, costUsdMicros,
-      ...(result.edge ? { tokenEdge: { way: result.edge.way, partialBefore: result.edge.before.partial, factor: result.edge.factor, size: result.edge.size } } : {}) });
+      ...(result.token ? { tokenEdge: { way: result.token.edge.way, partialBefore: result.token.edge.before.partial, factor: result.token.edge.factor, size: result.token.edge.size, stored: !!tokenFile } } : {}) });
     return ready;
   } catch (error) {
     const code = (error as { code?: string })?.code ?? "failed";

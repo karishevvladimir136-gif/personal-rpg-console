@@ -248,6 +248,11 @@ export const FAST_FAL_IMAGE_MODEL: FalImageModelId = "fal-ai/flux-2/klein/9b";
 /** MERGE_ROUND_2 decision 11: the token cutter (MAPS_2's kind tokens) — Nano Banana 3, a PNG on a transparent ground,
  * in place of the fast tier's model (FLUX.2 [klein]). */
 export const TOKEN_CUTTER_MODEL: FalImageModelId = "google/nano-banana-3";
+/** MERGE_ROUND_4 item 7: the painters whose paintings a mask edit may take (picture-edit.ts reads PNG only; no JPEG
+ * decoder is added) ask fal for PNG — `output_format: "png"`, which both offer: Seedream 5.5 (the place, plan and dungeon
+ * painter) and Nano Banana 3 (the token cutter). */
+export const PNG_PAINTER_MODELS: readonly FalImageModelId[] = ["bytedance/seedream/v5.5/text-to-image", "google/nano-banana-3"];
+export const paintsPng = (model: string) => (PNG_PAINTER_MODELS as readonly string[]).includes(model);
 
 export type FalComposition = "portrait" | "item" | "location" | "holding" | "figure" | "atlas" | "frame" | "scene" | "region" | "battle" | "spell" | "token";
 export const FAL_SIZES = {

@@ -391,6 +391,9 @@ export function galleryChapters(snapshot: CampaignSnapshot, turns: Parameters<ty
 }
 export const pictureUrl = (campaignId: string, pictureId: string) =>
   `/api/visual-frame?action=picture&campaignId=${encodeURIComponent(campaignId)}&pictureId=${encodeURIComponent(pictureId)}`;
+/** MERGE_ROUND_4 item 4: what the grid draws for a token picture — the 64-px token stored beside the model's full PNG;
+ * the server serves the full picture for a row without one (an old row). */
+export const pictureTokenUrl = (campaignId: string, pictureId: string) => `${pictureUrl(campaignId, pictureId)}&variant=token`;
 export const styleReferenceUrl = (campaignId: string, styleId: string) =>
   `/api/visual-frame?action=style-reference&campaignId=${encodeURIComponent(campaignId)}&styleId=${encodeURIComponent(styleId)}`;
 

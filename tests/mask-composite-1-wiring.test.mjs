@@ -144,7 +144,11 @@ test("MASK_COMPOSITE_1 Part 2: editPictureByMask — a 2× candidate fitted back
   assert.deepEqual(result.report.fitted, { direction: "down", k: 2 });
   assert.equal(result.report.editedPixels, BOX.w * BOX.h);
   assert.equal(result.report.candidateAgreement, 1);
-  assert.equal(result.seam, false);
+  // MERGE_ROUND_4 item 5: a flat red box in a gradient steps at every edge pair — no agreement trigger, the edge trigger
+  assert.equal(result.report.seamLikely, false);
+  assert.ok(result.report.seam.seamPairs / result.report.seam.edgePairs > 0.1);
+  assert.deepEqual(result.report.seamBy, { agreement: false, edge: true });
+  assert.equal(result.seam, true);
   assert.ok(result.report.outsideChangedBefore === 0, "3 levels is under the 8/255 measure");
   assert.equal(result.report.outsideChangedAfter, 0);
   // the new row: a revision (the old one as its reference), the composite stored as PNG, the report on its private shot
@@ -154,7 +158,7 @@ test("MASK_COMPOSITE_1 Part 2: editPictureByMask — a 2× candidate fitted back
   assert.equal(created[0].subjectId, old.subjectId);
   assert.equal(created[0].shot.edit.revisionOf, old.id);
   assert.equal(briefs.at(-1).shot.edit.report.editedPixels, BOX.w * BOX.h);
-  assert.equal(rowSeam(rows[result.pictureId].shot), false);
+  assert.equal(rowSeam(rows[result.pictureId].shot), true);
   const out = decodePng(stored[rows[result.pictureId].storagePath].bytes);
   for (let y = 0; y < 48; y++) for (let x = 0; x < 64; x++) assert.deepEqual(px(out, x, y), inBox(x, y) ? [200, 30, 30, 255] : px(SOURCE, x, y), `pixel ${x},${y}`);
   assert.equal(changedShare(SOURCE, out, MASK).moved, 0);
@@ -300,7 +304,7 @@ test("MASK_COMPOSITE_1 Part 2: the token edge — Nano's soft alpha binarised an
   assert.equal(tokenEdge(Uint8Array.from([1, 2, 3])), null);
 });
 
-test("MASK_COMPOSITE_1 Part 2: the token job — the edge by default (64 px, binarised), the old path behind the flag (the model's PNG as it came)", async () => {
+test("MASK_COMPOSITE_1 Part 2: the token job — the edge by default (64 px, binarised, beside the model's PNG), the old path behind the flag (the model's PNG as it came)", async () => {
   const soft = picture(128, 128, (x, y) => (Math.hypot(x - 64, y - 64) < 40 ? [120, 100, 80, Math.hypot(x - 64, y - 64) > 37 ? 100 : 255] : [0, 0, 0, 0]));
   const made = encodePng(soft);
   const token = () => pictureRow({ subjectKind: "entity", composition: "token", status: "queued", storagePath: null, contentType: null, width: null, height: null, model: TOKEN_CUTTER_MODEL, tier: "fast", trigger: "autopilot", shot: null, prompt: "Head-and-shoulders portrait for a round game token." });
@@ -308,8 +312,12 @@ test("MASK_COMPOSITE_1 Part 2: the token job — the edge by default (64 px, bin
   const a = fakeContext({ [one.id]: one });
   const ready = await runPictureJob(a.ctx, one.id, { apiKey: "test-key", fetcher: fakeFal(made, { units: "0.04" }).fetcher, sleep: noWait });
   assert.equal(ready.status, "ready");
-  assert.deepEqual([ready.width, ready.height], [64, 64]);
-  const kept = decodePng(Object.values(a.stored)[0].bytes);
+  // MERGE_ROUND_4 item 4: the row keeps the model's PNG (its size as fal reports it; this fake reports none: the size
+  // asked); the 64-px token is stored beside it
+  assert.deepEqual([ready.width, ready.height], [1024, 1024]);
+  assert.deepEqual(a.stored[a.rows[one.id].storagePath].bytes, made);
+  const kept = decodePng(a.stored[`${a.ctx.campaignId}/pictures/${one.id}.token.png`].bytes);
+  assert.deepEqual([kept.width, kept.height], [64, 64]);
   assert.equal(alphaCounts(kept).partial, 0);
   const two = token();
   const b = fakeContext({ [two.id]: two });

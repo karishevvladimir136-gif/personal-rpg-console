@@ -7,7 +7,7 @@ import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import { defaultPicturesTransport, type PicturesAction, type PicturesTransport } from "@/lib/ui/pictures-client";
-import { emptyPictureBoard, frameCaptionOf, frameFor, framesOfTurn, frameStatusText, openingAnchorTarget, pictureUrl, styleReferenceUrl, type PictureBoard, type PictureStyle, type PublicPicture } from "@/lib/visual-frame/pictures";
+import { emptyPictureBoard, frameCaptionOf, frameFor, framesOfTurn, frameStatusText, openingAnchorTarget, pictureTokenUrl, pictureUrl, styleReferenceUrl, type PictureBoard, type PictureStyle, type PublicPicture } from "@/lib/visual-frame/pictures";
 import { firstParagraph, isKeyMoment, outOfGameOnly } from "@/lib/visual-frame/shot";
 import { PictureComposer } from "./picture-composer";
 import { registry as r, useCopy } from "./primitives";
@@ -23,6 +23,9 @@ type PicturesState = {
   refresh: () => Promise<void>;
   send: (action: PicturesAction, input: unknown) => Promise<unknown>;
   urlFor: (picture: PublicPicture) => string | null;
+  /** MERGE_ROUND_4 item 4: a token picture as the grid draws it (the token beside the model's PNG; the full picture for
+   * an old row). */
+  tokenUrlFor: (picture: PublicPicture) => string | null;
   styleUrlFor: (style: PictureStyle) => string | null;
   preview: boolean;
 };
@@ -61,6 +64,7 @@ export function PicturesProvider({ data, transport = defaultPicturesTransport, c
   const value = useMemo<PicturesState>(() => ({
     board, loaded, refresh, send,
     urlFor: (picture) => (picture.status === "ready" ? pictureUrl(campaignId, picture.id) : null),
+    tokenUrlFor: (picture) => (picture.status === "ready" ? pictureTokenUrl(campaignId, picture.id) : null),
     styleUrlFor: (style) => (style.hasReference ? styleReferenceUrl(campaignId, style.id) : null),
     preview: false,
   }), [board, loaded, refresh, send, campaignId]);
@@ -72,6 +76,7 @@ export function PreviewPictures({ board, images, children }: { board: PictureBoa
   const value = useMemo<PicturesState>(() => ({
     board, loaded: true, refresh: async () => {}, send: async () => null,
     urlFor: (picture) => images[picture.id] ?? null,
+    tokenUrlFor: (picture) => images[picture.id] ?? null,
     styleUrlFor: (style) => images[style.id] ?? null,
     preview: true,
   }), [board, images]);

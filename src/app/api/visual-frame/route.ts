@@ -74,7 +74,7 @@ export async function GET(request: Request) {
       return publicJson(await readPictureBoard(campaignId));
     if (url.searchParams.get("action") === "picture" || url.searchParams.get("action") === "style-reference") {
       const signed = url.searchParams.get("action") === "picture"
-        ? await signedPictureUrl(campaignId, url.searchParams.get("pictureId") ?? "")
+        ? await signedPictureUrl(campaignId, url.searchParams.get("pictureId") ?? "", url.searchParams.get("variant") === "token" ? "token" : "full")
         : await signedStyleReferenceUrl(campaignId, url.searchParams.get("styleId") ?? "");
       return new Response(null, { status: 302, headers: { Location: signed, "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" } });
     }

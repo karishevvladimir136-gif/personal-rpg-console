@@ -79,7 +79,7 @@ test("decision 11: Seedream 5.5 paints first in every view; Sunburst only when t
   assert.deepEqual(paintersForPatch("fal-ai/nano-banana-pro", "eye", { fal: true, openai: true }), ["seedream", "sunburst"], "a Nano painting (before the decision) by the fal painter of today");
   // the app's place painter: the fallback runs only after the first painter failed, one call each, the row's model is the maker's
   const place = src("src/lib/server/media/paint-place.ts");
-  assert.match(place, /if \(painter === "seedream"\) \{[^]*?generateFalImage\(process\.env\.FAL_KEY \?\? "", \{ model: PLACE_PAINTERS\.seedream\.model, prompt: request\.prompt\("seedream"\), size: "landscape_16_9", format: "jpeg", references: request\.references,\n\s+\.\.\.\(request\.resolution === "2K" \? \{ imageSize: SEEDREAM_2K \} : \{\}\) \}\);/);
+  assert.match(place, /if \(painter === "seedream"\) \{[^]*?generateFalImage\(process\.env\.FAL_KEY \?\? "", \{ model: PLACE_PAINTERS\.seedream\.model, prompt: request\.prompt\("seedream"\), size: "landscape_16_9", format: PAINT_FORMAT, references: request\.references,\n\s+\.\.\.\(request\.resolution === "2K" \? \{ imageSize: SEEDREAM_2K \} : \{\}\) \}\);/);
   assert.match(place, /const SEEDREAM_2K = \{ width: 2560, height: 1440 \} as const;/);
   assert.match(place, /const painterKeys = \(\) => \(\{ fal: !!process\.env\.FAL_KEY, openai: !!process\.env\.OPENAI_API_KEY \}\);/);
   assert.match(place, /export const PAINT_MODEL: FalImageModelId = PLACE_PAINTERS\.seedream\.model;/);
