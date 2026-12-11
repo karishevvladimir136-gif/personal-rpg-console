@@ -24,3 +24,4 @@ Session model: Opus 5.5 (Fable 5.2 was not offered to this session).
 - 06:47 Part 3 done: last notes $0.0327, closing feedback $0.0795, tally and the notes' sorting $0.0654 (Haiku). The app stopped.
 - 06:47 Credit after, read free: used 2,511.56498 · **remaining 188.43502 USD** → the run used **$12.247019**; the three ledgers sum to $12.247023.
 - After: the turn table's context figures read from the app's event log (turn 1 had been paired by order and shifted); the first-attack screenshot retaken from a keyless app on the same sandbox; the gates run on the final code; the report written.
+- 07:29 Gates on the final code: typecheck exit 0, lint exit 0, the full suite 3,744 tests (3,716 pass, 0 fail, 28 skipped), build exit 0. The report written; the sandbox stopped.

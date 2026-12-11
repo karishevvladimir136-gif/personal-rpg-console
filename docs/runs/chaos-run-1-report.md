@@ -336,7 +336,7 @@ All are 1440 × 900 at scale 2, on the sandbox app.
 - Keys were used by name only and never printed. The app was the one paying process: its environment had every `APP_*` and `*_KEY` name removed, then only the OpenRouter key put back under the door's name. Every other process ran with those names removed. The records were searched for key patterns: 0 hits.
 - The first-attack screenshot timed out during the run (the 30-second default). It was retaken after the run on the same sandbox, from an app started with **no key at all**.
 - Turn 1's context figures in the first table draft paired the capture with the ledger by order, and a background call shifted them. They are now read from the app's event log (`ledgers/app-events.log`).
-- Gates on the final code: typecheck passes; lint has no warnings; the full suite and the build: still running at this commit (filled in by the next).
+- Gates on the final code, run with every key name removed: `pnpm typecheck` passes; `pnpm lint` has no warnings; the full suite (`node --test tests/*.test.mjs`) runs 3,744 tests: 3,716 pass, 0 fail, 28 skipped (the same as DM_PROMPT_DIET_1); `pnpm build` passes.
 
 ## Needs the owner
 

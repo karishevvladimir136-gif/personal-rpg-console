@@ -24,7 +24,7 @@ Report: `docs/runs/chaos-run-1-report.md`. Progress: `docs/runs/chaos-run-1-prog
   three chips; the sixth turn's bookkeeper did not fit under the $2 ceiling.
 - **Cost:** $12.25 in all, by the OpenRouter credit read before and after (Part 0 $0.71 · Part 1 $9.79 · Part 2 $1.56 ·
   Part 3 $0.18); pinned to Anthropic, no fallbacks.
-- **Gates:** typecheck passes; lint has no warnings; the full suite and the build: running (see the report).
+- **Gates:** typecheck and build pass; lint has no warnings; the full suite 3,744 tests — 3,716 pass, 0 fail, 28 skipped.
 - Harness only: `scripts/chaos-run-1/`, and two flags in `scripts/fight/fight-feel-1-live.mjs` (`--writer-max`,
   `--dm-options`).
 
