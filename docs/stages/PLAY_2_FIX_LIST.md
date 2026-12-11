@@ -1040,6 +1040,28 @@ second trigger; massive damage over the killing blow; the maniac's ten with repl
 (a companion turned foe is not in `state.foes`; the fight snapshot froze); the losing fight at $2.50; four live turns;
 PLAY_PROMPT for play-6; ≤ $9). The second chaos run at the quest-giver — after the mine.
 
+### K-close 11, 12-11 15:4x — MERGE_ROUND_4 read whole (b7b5b24c, 10:33 LA; **$4.54 of $9**; suite 3,796: 3,768/0/28; Opus 5.5; three workers)
+play-6 = diet + mask + chaos harness; no migration of its own (the sandbox applies 19 after play-2b, 0 after play-5).
+Eight decisions applied (L0 and fixed tools default; the scene tier a baseline with changes in the turn tier; tokens
+both stored; seam's second trigger; PNG from the painters; massive damage over the killing blow). **The ten, with the
+causes found:** XP — a fight opened by the hero's own swing was never rated, so carried none (now rated however it
+opens; 905 not 910: the party of two shares 10 → 5 each); bodies — `loot search` on a fallen foe lays the gear and what
+was taken, robbery fills `robbed` → «looted», the page says «person»/«body»; **morale — three causes:** none of Orla's
+wounds counted «heavy» and half HP was not an event (now «bloodied» is), the lumper was hit while outside the foe
+list (a fighter the party strikes joins), **the ossuary's round stayed 1 because the DM never called `next_turn`** (the
+server now runs the turns in between itself and tells the DM); the fight's own 6-s clock with `advance_time` refused in
+a fight; «turned» (out of party and council, on the foes' side, Codex «Turned against the hero»); downed and bystanders
+out of order, threat, ribbon and card; the blow told once (the line only on the killing-blow turn); a foe's attack has
+its own card; session end refused mid-fight (409 `fight_active`); killing blow asked only without massive damage and
+recorded. **Live, four turns $1.21:** «XP: 10, 5 each, the bar 905/2700»; «4 on the body» told as things; no
+disadvantage past the downed lumper; Pell's shot its own card; the clock +6 s a round; Orla «turned», council empty.
+**The losing fight ($1.98):** the death save rolled (6, a failure); the server moved round 1 on itself, the DM ran 2 → 3;
+**the first live morale roll — the ghoul at 7/22, WIS 14 vs DC 10, holds**; cut at turn 5 by the door's worst-case
+pricing (≈ $0.50 a bookkeeper call) before the wipe. **The eval ($1.08):** form 4.2 (−0.3), fragments 7 (+5, six in the
+plateau's first turn), words 187 (−84), one «did not know» (the plateau's day and hour) — the language is not settled;
+the mine's flags will say. Nine «Needs the owner» — in the room. PLAY_PROMPT for play-6 and the mine written; the
+upgrade-path test passes with the chaos party's first fight on the fixes.
+
 ## L. Round 3's first entry: PLAYTEST_MODEL_1 (the owner, 12-08 11:24)
 
 «Отдельным тестом запустить туда модель как игрока и на ходах так 50, чтобы дал подробный фидбек — как у нас в играх;
