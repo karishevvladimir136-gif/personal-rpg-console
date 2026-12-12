@@ -1,0 +1,65 @@
+[
+ {
+  "film": "b",
+  "file": "docs/runs/town-film-1/b.mp4",
+  "frames": 2880,
+  "seconds": 96,
+  "bytes": 12965434,
+  "mb": 12.36,
+  "video": {
+   "codec_name": "h264",
+   "width": 1920,
+   "height": 1080,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1"
+  },
+  "crf": 20,
+  "workers": 3,
+  "renderSeconds": 193,
+  "base": "http://127.0.0.1:3218",
+  "pageErrors": [],
+  "at": "2026-12-12T01:52:19.840Z"
+ },
+ {
+  "film": "a",
+  "file": "docs/runs/town-film-1/a.mp4",
+  "frames": 3630,
+  "seconds": 121,
+  "bytes": 11448165,
+  "mb": 10.92,
+  "video": {
+   "codec_name": "h264",
+   "width": 1920,
+   "height": 1080,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1"
+  },
+  "crf": 20,
+  "workers": 3,
+  "renderSeconds": 220,
+  "base": "http://127.0.0.1:3218",
+  "pageErrors": [],
+  "at": "2026-12-12T01:56:05.398Z"
+ },
+ {
+  "film": "c",
+  "file": "docs/runs/town-film-1/c.mp4",
+  "frames": 2820,
+  "seconds": 94,
+  "bytes": 12963605,
+  "mb": 12.36,
+  "video": {
+   "codec_name": "h264",
+   "width": 1920,
+   "height": 1080,
+   "pix_fmt": "yuv420p",
+   "r_frame_rate": "30/1"
+  },
+  "crf": 20,
+  "workers": 3,
+  "renderSeconds": 189,
+  "base": "http://127.0.0.1:3218",
+  "pageErrors": [],
+  "at": "2026-12-12T01:59:14.848Z"
+ }
+]

@@ -8,6 +8,22 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## TOWN_FILM_1 — three short films of the Town line, for a conference (`claude/town-film-1`) — 2026-12-12
+
+Branch `claude/town-film-1` from `origin/claude/play-6` (b7b5b24c). The research line (not the DM). **Owner acceptance
+pending.** Report: `docs/runs/town-film-1-report.md`. Progress: `docs/runs/town-film-1-progress.md`. The presenter's
+page: `docs/runs/town-film-1/film-notes.md`.
+
+- **The films** in `docs/runs/town-film-1/`: A «The Town» (121 s), B «They made a culture» (96 s), C «They voted
+  against us» (94 s). Each is 1920 × 1080, 30 fps, H.264 and silent, and also comes with its own music (`*-music.mp4`).
+- **The film mode** (route `/preview/live2d/town/film?script=a|b|c&t=`, behind `LIVE2D_ENGINE_PREVIEW=1`) draws a script
+  file (`scripts/town-film/films/*.json`) frame by frame. `scripts/town-film/render.mjs` renders it with Playwright and
+  ffmpeg. The town page `?set=town&world=` is unchanged (byte-equal to its baseline).
+- **Part 2's pictures**, through the app's own doors: the towns at 2K, eight citizens as painted cut-outs (Elm and Gale
+  are rings), three inserts painted from their words, three Lyria 3 Pro tracks. **$5.87 of $14**
+  (`docs/runs/town-film-1-ledger.json`).
+- No migration. Not touched: the DM, FRAME, VIDEO, World Lab, the town harness.
+
 ## MERGE_ROUND_4 — play-6: the diet, the mask and the chaos run's fixes in one branch (`claude/play-6`) — 2026-12-11
 
 Branch `claude/play-6` from `origin/claude/dm-prompt-diet-1` (0f749013). **Owner acceptance pending.** Report:

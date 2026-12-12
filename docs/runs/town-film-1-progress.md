@@ -183,3 +183,14 @@ Part 3 still owes: the renders, the music mux (`*-music.mp4`), `docs/runs/town-f
   A dev-server error badge seen in some stills: the renderer now logs every page error and hides the dev overlay; the
   films are rendered from a production build. Tests: `tests/town-film-1.test.mjs` **22 of 22**; the town page byte-equal
   **1 of 1**; typecheck ✓.
+- **01:5x Part 2 committed and pushed** (104caa3f).
+- **01:5x–02:0x Part 3, the renders.** `pnpm build` ✓ (54 s); the films rendered from the production server (`next start`,
+  port 3218, keys removed), three workers each: **A 121 s, 10.92 MB** (220 s), **B 96 s, 12.36 MB** (193 s), **C 94 s,
+  12.36 MB** (189 s); 1920 × 1080, 30 fps, H.264 CRF 20 yuv420p +faststart; **0 page errors** in every render.
+  The second eye pass from the files themselves (0/25/50/75/100 %, `docs/runs/town-film-1/stills/`): nothing to fix.
+- **The music versions** (`scripts/town-film/mux.mjs`: the video copied, the track cut to the film with a 2-s fade, AAC
+  160 kb/s): A 13.37 MB −18.3 LUFS, B 14.31 MB −18.4, C 14.23 MB −18.4. With them the folder is 94 MB (> 90): **not
+  committed**, by the stage's rule; the folder is 52 MB; the mux line and the command are in `film-notes.md`.
+- **The notes** (`scripts/town-film/notes.mjs` → `docs/runs/town-film-1/film-notes.md`): per film, time → on screen → from;
+  the colleague's questions. The report: `docs/runs/town-film-1-report.md`.
+- **Final checks** on the final code: typecheck 0, lint 0; the suite at `--test-concurrency=2` running.
